@@ -669,8 +669,7 @@ function Report-LifetimeNativeCrash
         Write-Host "Lifetime stress: native host crash detected (te.exe exit code=$teExitCode, new dumps=$($newDumps.Count), in-flight scenario(s)='$scenarioLabel'). Emitted a non-gating warning; the stage stays green."
     }
 
-    # Per-work-item record for the PostTestRun aggregation step
-    # (Helix/common/pipeline/Report-LifetimeNativeCrashTotals.ps1). Written for crash and warning-only cases.
+    # Per-work-item diagnostic record, written for crash and warning-only cases.
     if ($env:HELIX_WORKITEM_UPLOAD_ROOT)
     {
         $report = [ordered]@{

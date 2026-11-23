@@ -4,7 +4,7 @@
 Describe 'TaefHangWatchdog' {
     . (Join-Path $PSScriptRoot 'TaefHangWatchdog.ps1')
 
-    $crashDumpPolicyScript = Join-Path $PSScriptRoot '..\..\..\build\PipelineScripts\Set-SystemCompositionEngineCrashDumpPolicy.ps1'
+    $crashDumpPolicyScript = Join-Path $PSScriptRoot 'Set-SystemCompositionEngineCrashDumpPolicy.ps1'
 
     # Returns a minidump's stream types and the processor architecture it records: 0 for x86, 9 for x64, 12 for ARM64.
     function Get-DumpInfo
@@ -123,7 +123,7 @@ Describe 'TaefHangWatchdog' {
         }
     }
 
-    # Applies the crash dump policy that RunTestPassSliceOnBuildAgent.ps1 applies while the test host holds a token.
+    # Applies a temporary crash dump policy for a test host holding a token.
     function Invoke-HungStandInWithTokenPolicy
     {
         param ([string]$PingPath, [string]$DumpFolder)

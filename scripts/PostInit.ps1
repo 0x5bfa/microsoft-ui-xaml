@@ -24,16 +24,6 @@ else
     $buildPlatform = $env:BUILDPLATFORM
 }
 
-if ($env:WINUILKGCOMPILERFEEDURI -and (Test-Path "$repoRoot\build\PipelineScripts\GetLKGCompilerPackageInfoIfNeeded.ps1"))
-{
-    # Install the LKG toolset when its internal feed is configured.
-    # Retrieve default package info if needed.
-    . $repoRoot\build\PipelineScripts\GetLKGCompilerPackageInfoIfNeeded.ps1 -SourceDirectory $repoRoot
-    
-    # The following call skips download of the package if it already exists locally.
-    . $repoRoot\build\PipelineScripts\DownloadLKGCompiler.ps1 -SourceDirectory $repoRoot
-}
-
 [System.Collections.Generic.List[string]]$mainPkgs = @()
 
 # Regardless of the WinUI flavor we're building,
@@ -65,8 +55,7 @@ Write-Progress "Restoring packages for build platform $buildPlatform..." -Comple
 . $repoRoot\build\DownloadDotNetRuntimeInstaller.ps1
 
 # FrameworkUdk and WinUIDetails are consumed by raw path Import, not PackageReference, so no
-# solution restore pulls them. This is the local equivalent of the pipeline's
-# "Restore component dependencies" step in WinUI-InstallDependencies-Steps.yml.
+# solution restore pulls them. Restore them explicitly for the local build.
 Write-Host "Restoring component dependencies..."
 msbuild -nologo -t:Restore $repoRoot\eng\RestoreComponentDependencies.csproj -v:$Verbosity -p:Configuration=Release -p:NugetInteractive=true
 
