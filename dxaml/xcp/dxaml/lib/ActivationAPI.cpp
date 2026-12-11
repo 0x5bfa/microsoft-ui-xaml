@@ -9,11 +9,33 @@
 #include "CustomClassInfo.h"
 #include "CustomDependencyProperty.h"
 #include "DependencyObject.h"
+#include <framework.h>
+#include "FrameworkElement_Partial.h"
+#include "UnifiedFrameworkObject.h"
 #include "UriXStringGetters.h"
 #include "MediaPlayerElement_Partial.h"
 #include <wininet.h>
 
 using namespace DirectUI;
+
+static CREATEPFN GetBuiltInConstructorForActivation(_In_ const CClassInfo* type, _In_opt_ IInspectable* outer)
+{
+    // Composed instances are stateful. Uncomposed base objects can recreate their
+    // WinRT projection and still use the metadata constructor.
+    if (outer)
+    {
+        switch (type->GetIndex())
+        {
+            case KnownTypeIndex::DependencyObject:
+                return &UnifiedFrameworkObject<CDependencyObject, DependencyObject>::Create;
+            case KnownTypeIndex::FrameworkElement:
+                return &UnifiedFrameworkObject<CFrameworkElement, FrameworkElement>::Create;
+            default:
+                break;
+        }
+    }
+    return type->GetCoreConstructor();
+}
 
 // Activates a type.
 _Check_return_ HRESULT ActivationAPI::ActivateInstance(_In_ const CClassInfo* pType, _In_opt_ IInspectable* pOuter, _Outptr_ IInspectable** ppInstance)
@@ -27,11 +49,11 @@ _Check_return_ HRESULT ActivationAPI::ActivateInstance(_In_ const CClassInfo* pT
 
     if (pType->IsBuiltinType())
     {
-        // Create the core object first.
-        const CREATEPFN pfnCreate = pType->GetCoreConstructor();
+        // Create the native object, which can already contain its WinRT subobject.
+        const CREATEPFN pfnCreate = GetBuiltInConstructorForActivation(pType, pOuter);
         IFC(pfnCreate(&pCoreObject, &cp));
 
-        // And then create the framework object.
+        // Make the WinRT object available through the activation factory.
         IFC(pCore->GetPeer(pOuter, pCoreObject, &spDO));
         *ppInstance = ctl::iinspectable_cast(spDO.Detach());
     }

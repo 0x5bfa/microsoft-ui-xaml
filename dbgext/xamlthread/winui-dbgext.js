@@ -362,7 +362,7 @@ function __GetPeerDOForCDO(cdo)
         {
             if (!cdo.m_bitFields.fHasManagedPeer)
             {
-                return null;
+                return host.createPointerObject(0, module, "DirectUI::DependencyObject*");
             }
 
             // The native and WinRT bases have separate addresses within the complete object.
