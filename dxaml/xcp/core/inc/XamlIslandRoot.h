@@ -21,7 +21,7 @@ class CUIAHostWindow;
 class CUIAWindow;
 class VisualTree;
 
-class CXamlIslandRoot final : public CPanel
+class CXamlIslandRoot : public CPanel
 {
 private:
     CXamlIslandRoot(_In_ CCoreServices *pCore);
@@ -34,7 +34,7 @@ public:
     // UIA window, then clears the UIA window pointer. Safe to call multiple times.
     void DisconnectUIA();
 
-    DECLARE_CREATE(CXamlIslandRoot);
+    DECLARE_UNIFIED_CREATE();
 
     //
     //  Object initialization variants

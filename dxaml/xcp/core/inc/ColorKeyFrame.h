@@ -29,7 +29,7 @@ public:
     XUINT32 m_uValue = 0xFF000000;
 };
 
-class CLinearColorKeyFrame final : public CColorKeyFrame
+class CLinearColorKeyFrame : public CColorKeyFrame
 {
 protected:
     CLinearColorKeyFrame( _In_ CCoreServices *pCore )
@@ -43,7 +43,7 @@ public:
     {}
 #endif
 
-    DECLARE_CREATE(CLinearColorKeyFrame);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {
@@ -66,7 +66,7 @@ public:
 #pragma endregion
 };
 
-class CDiscreteColorKeyFrame final : public CColorKeyFrame
+class CDiscreteColorKeyFrame : public CColorKeyFrame
 {
 protected:
     CDiscreteColorKeyFrame( _In_ CCoreServices *pCore )
@@ -80,7 +80,7 @@ public:
     {}
 #endif
 
-    DECLARE_CREATE(CDiscreteColorKeyFrame);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {
@@ -146,7 +146,7 @@ public:
     CKeySpline* m_pKeySpline = nullptr;
 };
 
-class CEasingColorKeyFrame final : public CColorKeyFrame
+class CEasingColorKeyFrame : public CColorKeyFrame
 {
 protected:
     CEasingColorKeyFrame( _In_ CCoreServices *pCore )
@@ -162,7 +162,7 @@ public:
 
     ~CEasingColorKeyFrame() override;
 
-    DECLARE_CREATE(CEasingColorKeyFrame);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {
@@ -187,7 +187,7 @@ public:
     CDependencyObject *m_pEasingFunction = nullptr;
 };
 
-class CColorKeyFrameCollection final : public CKeyFrameCollection
+class CColorKeyFrameCollection : public CKeyFrameCollection
 {
 private:
     CColorKeyFrameCollection(_In_ CCoreServices *pCore)
@@ -201,7 +201,7 @@ public:
     {}
 #endif
 
-    DECLARE_CREATE(CColorKeyFrameCollection);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

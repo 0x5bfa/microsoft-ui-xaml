@@ -3,7 +3,7 @@
 
 #pragma once
 
-class CTransitionCollection final : public CDOCollection
+class CTransitionCollection : public CDOCollection
 {
 protected:
     CTransitionCollection(_In_ CCoreServices *pCore)
@@ -18,7 +18,7 @@ public:
 #endif
 
     // Creation method
-    DECLARE_CREATE(CTransitionCollection);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

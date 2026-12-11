@@ -23,7 +23,7 @@ private:
     _Check_return_ HRESULT HandleROEClosed(HRESULT hr);
 
 public:
-    DECLARE_CREATE(CXamlLight);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override;
 

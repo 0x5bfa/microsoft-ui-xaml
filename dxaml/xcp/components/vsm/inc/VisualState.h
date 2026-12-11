@@ -15,7 +15,7 @@ class CSetterBaseCollection;
 class CTemplateContent;
 class CStateTriggerCollection;
 
-class CVisualState final
+class CVisualState
     : public CDependencyObject
 {
 public:
@@ -24,7 +24,7 @@ public:
 
     ~CVisualState() override;
 
-    DECLARE_CREATE(CVisualState);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

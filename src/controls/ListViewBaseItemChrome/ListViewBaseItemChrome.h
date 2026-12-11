@@ -423,7 +423,7 @@ protected:
     _Check_return_ HRESULT OnPropertyChanged(_In_ const PropertyChangedParams& args) override;
 
 public:
-    DECLARE_CREATE(CListViewBaseItemChrome);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

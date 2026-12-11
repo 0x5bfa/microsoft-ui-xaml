@@ -5,7 +5,7 @@
 
 #include "docollection.h"
 
-class CValidationErrorsCollection final : public CDOCollection
+class CValidationErrorsCollection : public CDOCollection
 {
 private:
     CValidationErrorsCollection(_In_ CCoreServices *pCore)
@@ -14,7 +14,7 @@ private:
 
 // Creation method
 public:
-    DECLARE_CREATE(CValidationErrorsCollection);
+    DECLARE_UNIFIED_CREATE();
 
 // CDependencyObject overrides
 public:

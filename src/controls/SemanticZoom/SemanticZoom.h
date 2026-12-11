@@ -5,7 +5,7 @@
 
 #include <elements.h>
 
-class CSemanticZoom final : public CControl
+class CSemanticZoom : public CControl
 {
 protected:
     CSemanticZoom(_In_ CCoreServices *pCore)
@@ -19,7 +19,7 @@ protected:
     }
 
 public:
-    DECLARE_CREATE(CSemanticZoom);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const final
     {

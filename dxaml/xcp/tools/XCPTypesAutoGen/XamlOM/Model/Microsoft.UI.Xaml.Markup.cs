@@ -323,6 +323,7 @@ namespace Microsoft.UI.Xaml.Markup
     [Guids(ClassGuid = "43622c65-6db6-42bc-be67-2c34a6df463b")]
     [NativeName("CIsApiContractPresentPredicate")]
     [Implements(typeof(Microsoft.UI.Xaml.Markup.IXamlPredicate))]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     internal sealed class IsApiContractPresent
         : Microsoft.UI.Xaml.DependencyObject
     {
@@ -335,6 +336,7 @@ namespace Microsoft.UI.Xaml.Markup
     [Guids(ClassGuid = "ca2964a2-d3da-4aed-b266-f937028a3d63")]
     [NativeName("CIsApiContractNotPresentPredicate")]
     [Implements(typeof(Microsoft.UI.Xaml.Markup.IXamlPredicate))]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     internal sealed class IsApiContractNotPresent
         : Microsoft.UI.Xaml.DependencyObject
     {
@@ -347,6 +349,7 @@ namespace Microsoft.UI.Xaml.Markup
     [Guids(ClassGuid = "6328c17a-af24-4f3f-b99e-6813bd0b14ee")]
     [NativeName("CIsPropertyPresentPredicate")]
     [Implements(typeof(Microsoft.UI.Xaml.Markup.IXamlPredicate))]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     internal sealed class IsPropertyPresent
         : Microsoft.UI.Xaml.DependencyObject
     {
@@ -359,6 +362,7 @@ namespace Microsoft.UI.Xaml.Markup
     [Guids(ClassGuid = "7405ce51-1c13-45a8-b7b4-3859c1dd4749")]
     [NativeName("CIsPropertyNotPresentPredicate")]
     [Implements(typeof(Microsoft.UI.Xaml.Markup.IXamlPredicate))]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     internal sealed class IsPropertyNotPresent
         : Microsoft.UI.Xaml.DependencyObject
     {
@@ -371,6 +375,7 @@ namespace Microsoft.UI.Xaml.Markup
     [Guids(ClassGuid = "01da2943-8f8d-42ca-96ef-79cbc4d083ab")]
     [NativeName("CIsTypePresentPredicate")]
     [Implements(typeof(Microsoft.UI.Xaml.Markup.IXamlPredicate))]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     internal sealed class IsTypePresent
         : Microsoft.UI.Xaml.DependencyObject
     {
@@ -383,6 +388,7 @@ namespace Microsoft.UI.Xaml.Markup
     [Guids(ClassGuid = "e8c566d6-0e2e-414d-81a8-eb1be51a045e")]
     [NativeName("CIsTypeNotPresentPredicate")]
     [Implements(typeof(Microsoft.UI.Xaml.Markup.IXamlPredicate))]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     internal sealed class IsTypeNotPresent
         : Microsoft.UI.Xaml.DependencyObject
     {

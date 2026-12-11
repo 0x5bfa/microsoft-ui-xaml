@@ -3,7 +3,7 @@
 
 #pragma once
 
-class CInertiaRotationBehavior final : public CDependencyObject
+class CInertiaRotationBehavior : public CDependencyObject
 {
 protected:
     CInertiaRotationBehavior(_In_ CCoreServices *pCore)
@@ -12,7 +12,7 @@ protected:
 
 public:
 // Creation method
-    DECLARE_CREATE(CInertiaRotationBehavior);
+    DECLARE_UNIFIED_CREATE();
 
 // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

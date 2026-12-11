@@ -44,13 +44,13 @@ namespace VisibleBoundsMotionFlags
     };
 }
 
-class CVirtualSurfaceImageSource final : public CSurfaceImageSource
+class CVirtualSurfaceImageSource : public CSurfaceImageSource
 {
 public:
     CVirtualSurfaceImageSource(_In_ CCoreServices *pCore);
     ~CVirtualSurfaceImageSource() override;
 
-    DECLARE_CREATE(CVirtualSurfaceImageSource);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

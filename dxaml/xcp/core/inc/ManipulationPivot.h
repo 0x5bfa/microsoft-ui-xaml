@@ -3,7 +3,7 @@
 
 #pragma once
 
-class CManipulationPivot final : public CDependencyObject
+class CManipulationPivot : public CDependencyObject
 {
 protected:
     CManipulationPivot(_In_ CCoreServices *pCore)
@@ -12,7 +12,7 @@ protected:
 
 public:
 // Creation method
-    DECLARE_CREATE(CManipulationPivot);
+    DECLARE_UNIFIED_CREATE();
 
 // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

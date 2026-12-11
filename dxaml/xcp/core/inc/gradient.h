@@ -8,7 +8,7 @@
 #include <RenderTypes.h>
 #include <fwd/windows.ui.composition.h>
 
-class CGradientStop final : public CDependencyObject
+class CGradientStop : public CDependencyObject
 {
 private:
     CGradientStop(_In_ CCoreServices *pCore);
@@ -16,7 +16,7 @@ private:
 public:
 // Creation method
 
-    DECLARE_CREATE(CGradientStop);
+    DECLARE_UNIFIED_CREATE();
 
 // CDependencyObject overrides
 
@@ -47,7 +47,7 @@ public:
 //
 //------------------------------------------------------------------------
 
-class CGradientStopCollection final : public CDOCollection
+class CGradientStopCollection : public CDOCollection
 {
 private:
     CGradientStopCollection(_In_ CCoreServices *pCore)
@@ -57,7 +57,7 @@ private:
 public:
 // Creation methods
 
-    DECLARE_CREATE(CGradientStopCollection);
+    DECLARE_UNIFIED_CREATE();
 
 // CDependencyObject overrides
 

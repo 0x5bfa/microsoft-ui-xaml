@@ -133,7 +133,7 @@ namespace Microsoft.UI.Xaml.Media
     }
 
     [NativeName("CFloatCollection")]
-    [ClassFlags(HasTypeConverter = true, ForceIncludeInManifest = true)]
+    [ClassFlags(HasTypeConverter = true, ForceIncludeInManifest = true, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [Modifier(Modifier.Internal)]
     [Guids(ClassGuid = "a8e53ad3-a71d-433d-a5ab-643a8fbe6c68")]
     public sealed class FloatCollection
@@ -170,6 +170,7 @@ namespace Microsoft.UI.Xaml.Media
     [AllowsMultipleAssociations]
     [NativeName("CGeneralTransform")]
     [Guids(ClassGuid = "e1d641fe-43f4-4fa8-bbdf-8d0230bcd65d")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public abstract class GeneralTransform
      : Microsoft.UI.Xaml.DependencyObject
     {
@@ -289,6 +290,7 @@ namespace Microsoft.UI.Xaml.Media
     [NativeName("CTileBrush")]
     [DXamlIdlGroup("coretypes2")]
     [Guids(ClassGuid = "a06927f4-b09e-4fd7-af59-8d77b80b2a84")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public abstract class TileBrush
      : Microsoft.UI.Xaml.Media.Brush
     {
@@ -357,6 +359,7 @@ namespace Microsoft.UI.Xaml.Media
     [NativeName("CXamlCompositionBrush")]
     [Implements(typeof(IXamlCompositionBrushBasePrivates))]
     [Guids(ClassGuid = "4c29bfbe-4cff-4b3e-b75f-8217d05f0478")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public abstract class XamlCompositionBrushBase
      : Microsoft.UI.Xaml.Media.Brush
     {
@@ -414,6 +417,7 @@ namespace Microsoft.UI.Xaml.Media
 
     [NativeName("CXamlLight")]
     [Guids(ClassGuid = "dc77f7b0-d742-474a-9104-6612c0a1a951")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public class XamlLight
      : Microsoft.UI.Xaml.DependencyObject
     {
@@ -542,6 +546,7 @@ namespace Microsoft.UI.Xaml.Media
 
     [NativeName("CRotateTransform")]
     [Guids(ClassGuid = "ea45e69d-7527-4314-aea3-1bba433c65a9")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public sealed class RotateTransform
      : Microsoft.UI.Xaml.Media.Transform
     {
@@ -621,6 +626,7 @@ namespace Microsoft.UI.Xaml.Media
 
     [NativeName("CScaleTransform")]
     [Guids(ClassGuid = "9392595f-8bdb-43df-b216-64f488c6549c")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public sealed class ScaleTransform
      : Microsoft.UI.Xaml.Media.Transform
     {
@@ -718,6 +724,7 @@ namespace Microsoft.UI.Xaml.Media
 
     [NativeName("CSkewTransform")]
     [Guids(ClassGuid = "1e6ddde7-b10f-4066-855b-e5e0838ce0c6")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public sealed class SkewTransform
      : Microsoft.UI.Xaml.Media.Transform
     {
@@ -815,6 +822,7 @@ namespace Microsoft.UI.Xaml.Media
 
     [NativeName("CTranslateTransform")]
     [Guids(ClassGuid = "42e7c42a-302e-4d8f-a155-f50c9f588e46")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public sealed class TranslateTransform
      : Microsoft.UI.Xaml.Media.Transform
     {
@@ -874,7 +882,7 @@ namespace Microsoft.UI.Xaml.Media
         }
     }
 
-    [ClassFlags(HasBaseTypeInDXamlInterface = false)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [NativeName("CTransformCollection")]
     [Guids(ClassGuid = "f532992c-289a-4704-8194-07d48095de3e")]
     public sealed class TransformCollection
@@ -981,6 +989,7 @@ namespace Microsoft.UI.Xaml.Media
 
     [NativeName("CCompositeTransform")]
     [Guids(ClassGuid = "1c588959-eaf0-4409-9b95-9defaad6e7b3")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public sealed class CompositeTransform
      : Microsoft.UI.Xaml.Media.Transform
     {
@@ -1269,6 +1278,7 @@ namespace Microsoft.UI.Xaml.Media
     [NativeName("CLineSegment")]
     [DXamlIdlGroup("coretypes2")]
     [Guids(ClassGuid = "5a127562-bd9f-4c09-9469-5dd3f2f52c6f")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class LineSegment
      : Microsoft.UI.Xaml.Media.PathSegment
     {
@@ -1289,6 +1299,7 @@ namespace Microsoft.UI.Xaml.Media
     [NativeName("CBezierSegment")]
     [DXamlIdlGroup("coretypes2")]
     [Guids(ClassGuid = "3180d054-7a58-4753-909d-1cecb4bbbf5c")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class BezierSegment
      : Microsoft.UI.Xaml.Media.PathSegment
     {
@@ -1331,6 +1342,7 @@ namespace Microsoft.UI.Xaml.Media
     [NativeName("CQuadraticSegment")]
     [DXamlIdlGroup("coretypes2")]
     [Guids(ClassGuid = "a0a8c6e2-9ad7-403a-8294-391e5176649a")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class QuadraticBezierSegment
      : Microsoft.UI.Xaml.Media.PathSegment
     {
@@ -1362,6 +1374,7 @@ namespace Microsoft.UI.Xaml.Media
     [NativeName("CArcSegment")]
     [DXamlIdlGroup("coretypes2")]
     [Guids(ClassGuid = "79347acf-f714-4f22-98af-272f6c15e5d8")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class ArcSegment
      : Microsoft.UI.Xaml.Media.PathSegment
     {
@@ -1428,6 +1441,7 @@ namespace Microsoft.UI.Xaml.Media
     [ContentProperty("Points")]
     [DXamlIdlGroup("coretypes2")]
     [Guids(ClassGuid = "efee1d03-f84f-4066-af03-bfdb415d8af3")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class PolyLineSegment
      : Microsoft.UI.Xaml.Media.PathSegment
     {
@@ -1450,6 +1464,7 @@ namespace Microsoft.UI.Xaml.Media
     [ContentProperty("Points")]
     [DXamlIdlGroup("coretypes2")]
     [Guids(ClassGuid = "4fd6b5ef-a14d-461c-a849-73dd26b30a4f")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class PolyBezierSegment
      : Microsoft.UI.Xaml.Media.PathSegment
     {
@@ -1472,6 +1487,7 @@ namespace Microsoft.UI.Xaml.Media
     [ContentProperty("Points")]
     [DXamlIdlGroup("coretypes2")]
     [Guids(ClassGuid = "334f2a46-ef71-4563-8e90-9d0afddb28b3")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class PolyQuadraticBezierSegment
      : Microsoft.UI.Xaml.Media.PathSegment
     {
@@ -1490,7 +1506,7 @@ namespace Microsoft.UI.Xaml.Media
         public PolyQuadraticBezierSegment() { }
     }
 
-    [ClassFlags(HasBaseTypeInDXamlInterface = false)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [NativeName("CPathSegmentCollection")]
     [DXamlIdlGroup("coretypes2")]
     [Guids(ClassGuid = "452e14fe-10a1-40a4-b471-ea0ba769677d")]
@@ -1513,6 +1529,7 @@ namespace Microsoft.UI.Xaml.Media
     [ContentProperty("Segments")]
     [DXamlIdlGroup("coretypes2")]
     [Guids(ClassGuid = "2c77c8d3-1140-4a8f-95e8-0f668f5c6be8")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class PathFigure
      : Microsoft.UI.Xaml.DependencyObject
     {
@@ -1562,7 +1579,7 @@ namespace Microsoft.UI.Xaml.Media
         public PathFigure() { }
     }
 
-    [ClassFlags(HasBaseTypeInDXamlInterface = false)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [NativeName("CPathFigureCollection")]
     [DXamlIdlGroup("coretypes2")]
     [Guids(ClassGuid = "c9608ac9-2ac7-4b23-b50e-0be6fc06f32f")]
@@ -1616,6 +1633,7 @@ namespace Microsoft.UI.Xaml.Media
     [NativeName("CEllipseGeometry")]
     [DXamlIdlGroup("coretypes2")]
     [Guids(ClassGuid = "f79c4329-b583-4f5c-8b32-62bfa0162e61")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class EllipseGeometry
      : Microsoft.UI.Xaml.Media.Geometry
     {
@@ -1699,6 +1717,7 @@ namespace Microsoft.UI.Xaml.Media
     [NativeName("CLineGeometry")]
     [DXamlIdlGroup("coretypes2")]
     [Guids(ClassGuid = "57f2b55e-69da-439e-a01f-d0a130acce66")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class LineGeometry
      : Microsoft.UI.Xaml.Media.Geometry
     {
@@ -1726,7 +1745,7 @@ namespace Microsoft.UI.Xaml.Media
         public LineGeometry() { }
     }
 
-    [ClassFlags(HasBaseTypeInDXamlInterface = false)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [NativeName("CGeometryCollection")]
     [DXamlIdlGroup("coretypes2")]
     [Guids(ClassGuid = "78d18525-34f4-48ac-8967-a093e791d48f")]
@@ -1749,6 +1768,7 @@ namespace Microsoft.UI.Xaml.Media
     [ContentProperty("Children")]
     [DXamlIdlGroup("coretypes2")]
     [Guids(ClassGuid = "437cd0b2-bd87-48b7-b0c8-89c55eafd57e")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class GeometryGroup
      : Microsoft.UI.Xaml.Media.Geometry
     {
@@ -1779,7 +1799,7 @@ namespace Microsoft.UI.Xaml.Media
 
     [NativeName("CSolidColorBrush")]
     [ContentProperty("Color")]
-    [ClassFlags(HasTypeConverter = true)]
+    [ClassFlags(HasTypeConverter = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "4ad6b000-2d58-4d31-baab-ae1b6970b948")]
     public sealed class SolidColorBrush
      : Microsoft.UI.Xaml.Media.Brush
@@ -1840,6 +1860,7 @@ namespace Microsoft.UI.Xaml.Media
     [ContentProperty("Color")]
     [DXamlIdlGroup("coretypes2")]
     [Guids(ClassGuid = "92412d2f-8d04-4516-9155-b46c92072962")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class GradientStop
      : Microsoft.UI.Xaml.DependencyObject
     {
@@ -1866,7 +1887,7 @@ namespace Microsoft.UI.Xaml.Media
         public GradientStop() { }
     }
 
-    [ClassFlags(HasBaseTypeInDXamlInterface = false)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [NativeName("CGradientStopCollection")]
     [DXamlIdlGroup("coretypes2")]
     [Guids(ClassGuid = "9c0dbdd3-45c2-4dd0-9346-ef6ce2e1a327")]
@@ -1943,6 +1964,7 @@ namespace Microsoft.UI.Xaml.Media
     [Guids(ClassGuid = "194d6a64-ae13-41d4-89d0-64f0af6fb705")]
     [Platform("Feature_XamlMotionSystemHoldbacks", typeof(Microsoft.UI.Xaml.WinUIContract), 1)]
     [Velocity(Feature = "Feature_XamlMotionSystemHoldbacks")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public sealed class LinearGradientBrush
      : Microsoft.UI.Xaml.Media.GradientBrush
     {
@@ -2135,6 +2157,7 @@ namespace Microsoft.UI.Xaml.Media
     [NativeName("CImageBrush")]
     [DXamlIdlGroup("coretypes2")]
     [Guids(ClassGuid = "12a869de-963a-49d6-bd1d-30a4e488e8f7")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class ImageBrush
      : Microsoft.UI.Xaml.Media.TileBrush
     {
@@ -2233,6 +2256,7 @@ namespace Microsoft.UI.Xaml.Media
     [AllowsMultipleAssociations]
     [NativeName("CProjection")]
     [Guids(ClassGuid = "f91c8299-4647-4c0c-920a-a45640c37516")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public abstract class Projection
      : Microsoft.UI.Xaml.DependencyObject
     {
@@ -2241,6 +2265,7 @@ namespace Microsoft.UI.Xaml.Media
 
     [NativeName("CPlaneProjection")]
     [Guids(ClassGuid = "c4d3813f-0488-42e9-a3c2-5850af688808")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class PlaneProjection
      : Microsoft.UI.Xaml.Media.Projection
     {
@@ -2474,6 +2499,7 @@ namespace Microsoft.UI.Xaml.Media
     [NativeName("CMatrix3DProjection")]
     [ContentProperty("ProjectionMatrix")]
     [Guids(ClassGuid = "e311620f-674c-4135-9f15-d233a3e12381")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class Matrix3DProjection
      : Microsoft.UI.Xaml.Media.Projection
     {
@@ -2733,7 +2759,7 @@ namespace Microsoft.UI.Xaml.Media
     [Guids(ClassGuid = "8bea419f-558b-4bb7-8471-9ec1e89a267d")]
     [Implements(typeof(Windows.Foundation.IClosable))]
     [Implements(typeof(Microsoft.UI.Composition.ICompositionSurface))]
-    [ClassFlags(HasBaseTypeInDXamlInterface = false)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class LoadedImageSurface
         : Microsoft.UI.Xaml.DependencyObject
     {
@@ -2833,6 +2859,7 @@ namespace Microsoft.UI.Xaml.Media
     [NativeName("CThemeShadow")]
     [Guids(ClassGuid = "d9277c9a-1394-4082-9b56-f5a32064c14f")]
     [Implements(typeof(Microsoft.UI.Xaml.Media.IThemeShadowStaticsPrivate), IsStaticInterface = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public class ThemeShadow
          : Microsoft.UI.Xaml.Media.Shadow
     {
@@ -2860,6 +2887,7 @@ namespace Microsoft.UI.Xaml.Media
     [AllowsMultipleAssociations]
     [NativeName("CSystemBackdrop")]
     [Guids(ClassGuid = "4af42535-3f5d-4673-972d-86a2ef34cbef")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public abstract class SystemBackdrop
         : Microsoft.UI.Xaml.DependencyObject
     {

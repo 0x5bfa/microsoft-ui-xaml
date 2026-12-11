@@ -48,10 +48,10 @@ static const DirectUI::AutomationTextAttributesEnum AttributeIdInfo[] = {
 //  CTextRangeAdapter
 //
 //---------------------------------------------------------------------------
-class CTextRangeAdapter final : public CDependencyObject
+class CTextRangeAdapter : public CDependencyObject
 {
 public:
-    DECLARE_CREATE(CTextRangeAdapter);
+    DECLARE_UNIFIED_CREATE();
 
     CTextRangeAdapter(_In_ CCoreServices *pCore)
         : CDependencyObject(pCore)

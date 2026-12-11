@@ -14,6 +14,7 @@ namespace Microsoft.UI.Xaml.Hosting
     [TypeFlags(IsCreateableFromXAML = false)]
     [Guids(ClassGuid = "b3d608be-c816-469b-b645-9679b55717c7")]
     [ThreadingModel(ThreadingModel.Both)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class XamlIslandRoot
         : Microsoft.UI.Xaml.Controls.Panel
     {

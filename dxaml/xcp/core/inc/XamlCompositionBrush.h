@@ -6,7 +6,7 @@
 #include "brush.h"
 #include <ContentRoot.h>
 
-class CXamlCompositionBrush final : public CBrush
+class CXamlCompositionBrush : public CBrush
 {
 private:
     CXamlCompositionBrush(_In_ CCoreServices *pCore);
@@ -34,7 +34,7 @@ protected:
 public:
 // Creation method
 
-    DECLARE_CREATE(CXamlCompositionBrush);
+    DECLARE_UNIFIED_CREATE();
 
 // CDependencyObject overrides
 

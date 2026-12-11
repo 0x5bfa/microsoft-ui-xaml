@@ -72,7 +72,7 @@ namespace Resources {
 }
 
 // A collection of ResourceDictionaries
-class CResourceDictionaryCollection final : public CDOCollection
+class CResourceDictionaryCollection : public CDOCollection
 {
 private:
     CResourceDictionaryCollection(_In_ CCoreServices *pCore)
@@ -80,7 +80,7 @@ private:
     {}
 
 public:
-    DECLARE_CREATE(CResourceDictionaryCollection);
+    DECLARE_UNIFIED_CREATE();
 
 public:
     // CCollection overrides
@@ -133,7 +133,7 @@ public:
     ~CResourceDictionary() override;
 
     // Creation method
-    DECLARE_CREATE(CResourceDictionary);
+    DECLARE_UNIFIED_CREATE();
 
     // Creates a resource dictionary marked with the m_isSystemColorsDictionary set
     static HRESULT CreateSystemColors(
@@ -628,7 +628,7 @@ private:
     CustomResourceExtension(_In_ CCoreServices *pCore);
 };
 
-class CColorPaletteResources final
+class CColorPaletteResources
     : public CResourceDictionary
 {
     _Check_return_ HRESULT GetColor(
@@ -645,7 +645,7 @@ protected:
     {}
 
 public:
-    DECLARE_CREATE(CColorPaletteResources);
+    DECLARE_UNIFIED_CREATE();
     KnownTypeIndex GetTypeIndex() const override;
 
     template <KnownPropertyIndex propertyIndex>

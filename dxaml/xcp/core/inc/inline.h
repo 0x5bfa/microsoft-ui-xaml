@@ -192,7 +192,7 @@ protected:
 
 public:
 
-    DECLARE_CREATE(CInline);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {
@@ -331,7 +331,7 @@ public:
     CInlineCollection *m_pInlines;
 
 public:
-    DECLARE_CREATE(CSpan);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {
@@ -473,13 +473,13 @@ protected:
 //
 //------------------------------------------------------------------------
 
-class CLineBreak final : public CInline
+class CLineBreak : public CInline
 {
 private:
     CLineBreak(_In_ CCoreServices *pCore) : CInline(pCore) {}
 
 public:
-    DECLARE_CREATE(CLineBreak);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

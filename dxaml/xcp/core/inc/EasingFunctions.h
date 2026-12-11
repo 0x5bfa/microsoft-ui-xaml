@@ -73,14 +73,14 @@ public:
 //
 // Circle
 //
-class CCircInterpolator final : public CEasingFunctionImpl
+class CCircInterpolator : public CEasingFunctionImpl
 {
 public:
     CCircInterpolator(_In_ CCoreServices* pCore)
         : CEasingFunctionImpl(pCore)
     {}
 
-    DECLARE_CREATE(CCircInterpolator);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {
@@ -98,14 +98,14 @@ public:
 //
 // Back
 //
-class CBackInterpolator final : public CEasingFunctionImpl
+class CBackInterpolator : public CEasingFunctionImpl
 {
 public:
     CBackInterpolator(_In_ CCoreServices* pCore)
         : CEasingFunctionImpl(pCore)
     {}
 
-    DECLARE_CREATE(CBackInterpolator);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {
@@ -125,14 +125,14 @@ public:
 //
 // Exponential
 //
-class CExponentialInterpolator final : public CEasingFunctionImpl
+class CExponentialInterpolator : public CEasingFunctionImpl
 {
 public:
     CExponentialInterpolator(_In_ CCoreServices* pCore)
         : CEasingFunctionImpl(pCore)
     {}
 
-    DECLARE_CREATE(CExponentialInterpolator);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {
@@ -152,14 +152,14 @@ public:
 //
 // Power
 //
-class CPowerInterpolator final : public CEasingFunctionImpl
+class CPowerInterpolator : public CEasingFunctionImpl
 {
 public:
     CPowerInterpolator(_In_ CCoreServices* pCore)
         : CEasingFunctionImpl(pCore)
     {}
 
-    DECLARE_CREATE(CPowerInterpolator);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {
@@ -179,14 +179,14 @@ public:
 //
 // Quadratic
 //
-class CQuadraticInterpolator final : public CEasingFunctionImpl
+class CQuadraticInterpolator : public CEasingFunctionImpl
 {
 public:
     CQuadraticInterpolator(_In_ CCoreServices* pCore)
         : CEasingFunctionImpl(pCore)
     {}
 
-    DECLARE_CREATE(CQuadraticInterpolator);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {
@@ -204,14 +204,14 @@ public:
 //
 // Cubic
 //
-class CCubicInterpolator final : public CEasingFunctionImpl
+class CCubicInterpolator : public CEasingFunctionImpl
 {
 public:
     CCubicInterpolator(_In_ CCoreServices* pCore)
         : CEasingFunctionImpl(pCore)
     {}
 
-    DECLARE_CREATE(CCubicInterpolator);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {
@@ -229,14 +229,14 @@ public:
 //
 // Quartic
 //
-class CQuarticInterpolator final : public CEasingFunctionImpl
+class CQuarticInterpolator : public CEasingFunctionImpl
 {
 public:
     CQuarticInterpolator(_In_ CCoreServices* pCore)
         : CEasingFunctionImpl(pCore)
     {}
 
-    DECLARE_CREATE(CQuarticInterpolator);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {
@@ -254,14 +254,14 @@ public:
 //
 // Quintic
 //
-class CQuinticInterpolator final : public CEasingFunctionImpl
+class CQuinticInterpolator : public CEasingFunctionImpl
 {
 public:
     CQuinticInterpolator(_In_ CCoreServices* pCore)
         : CEasingFunctionImpl(pCore)
     {}
 
-    DECLARE_CREATE(CQuinticInterpolator);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {
@@ -279,14 +279,14 @@ public:
 //
 // Elastic
 //
-class CElasticInterpolator final : public CEasingFunctionImpl
+class CElasticInterpolator : public CEasingFunctionImpl
 {
 public:
     CElasticInterpolator(_In_ CCoreServices* pCore)
         : CEasingFunctionImpl(pCore)
     {}
 
-    DECLARE_CREATE(CElasticInterpolator);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {
@@ -312,14 +312,14 @@ public:
 //
 // Bounce
 //
-class CBounceInterpolator final : public CEasingFunctionImpl
+class CBounceInterpolator : public CEasingFunctionImpl
 {
 public:
     CBounceInterpolator(_In_ CCoreServices* pCore)
         : CEasingFunctionImpl(pCore)
     {}
 
-    DECLARE_CREATE(CBounceInterpolator);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {
@@ -343,14 +343,14 @@ private:
 //
 // Sine
 //
-class CSineInterpolator final : public CEasingFunctionImpl
+class CSineInterpolator : public CEasingFunctionImpl
 {
 public:
     CSineInterpolator(_In_ CCoreServices* pCore)
         : CEasingFunctionImpl(pCore)
     {}
 
-    DECLARE_CREATE(CSineInterpolator);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

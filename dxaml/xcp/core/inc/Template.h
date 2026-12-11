@@ -12,7 +12,7 @@ struct XamlQualifiedObject;
 class CFrameworkTemplate : public CNoParentShareableDependencyObject
 {
 public:
-    DECLARE_CREATE(CFrameworkTemplate);
+    DECLARE_UNIFIED_CREATE();
 
     CFrameworkTemplate() = delete;
     explicit CFrameworkTemplate(CCoreServices* pCore)
@@ -86,7 +86,7 @@ protected:
     }
 
 public:
-    DECLARE_CREATE(CControlTemplate);
+    DECLARE_UNIFIED_CREATE();
 
     _Check_return_ HRESULT LoadContent(_Outptr_result_maybenull_ CDependencyObject** pResult, _In_opt_ CDependencyObject *pTemplatedParent = nullptr) override;
 
@@ -160,7 +160,7 @@ protected:
     ~CDataTemplate() override;
 
 public:
-    DECLARE_CREATE(CDataTemplate);
+    DECLARE_UNIFIED_CREATE();
 
     _Check_return_ HRESULT LoadContent(_Outptr_result_maybenull_ CDependencyObject** result, _In_opt_ CDependencyObject *templatedParent = nullptr) override;
 
@@ -208,7 +208,7 @@ private:
 //  Since we don't have the concept of DataTemplateSelector we save this information in a separate template class.
 //
 
-class CDisplayMemberTemplate final : public CDataTemplate
+class CDisplayMemberTemplate : public CDataTemplate
 {
 protected:
     CDisplayMemberTemplate(CCoreServices* pCore) : CDataTemplate(pCore)
@@ -216,7 +216,7 @@ protected:
     }
 
 public:
-    DECLARE_CREATE(CDisplayMemberTemplate);
+    DECLARE_UNIFIED_CREATE();
 
     ~CDisplayMemberTemplate() override
     {
@@ -239,13 +239,13 @@ public:
 //  The ItemsPanelTemplate specifies the panel that is used for the layout of items in an ItemsControl.
 //
 
-class CItemsPanelTemplate final : public CFrameworkTemplate
+class CItemsPanelTemplate : public CFrameworkTemplate
 {
 protected:
     CItemsPanelTemplate(CCoreServices* pCore) : CFrameworkTemplate(pCore) {}
 
 public:
-    DECLARE_CREATE(CItemsPanelTemplate);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

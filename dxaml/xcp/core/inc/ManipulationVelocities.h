@@ -3,7 +3,7 @@
 
 #pragma once
 
-class CManipulationVelocities final : public CDependencyObject
+class CManipulationVelocities : public CDependencyObject
 {
 protected:
     CManipulationVelocities(_In_ CCoreServices *pCore)
@@ -12,7 +12,7 @@ protected:
 
 public:
 // Creation method
-    DECLARE_CREATE(CManipulationVelocities);
+    DECLARE_UNIFIED_CREATE();
 
 // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

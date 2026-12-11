@@ -7,14 +7,14 @@
 #include <DependencyObjectTraits.h>
 #include <DependencyObjectTraits.g.h>
 
-class CStoryboardCollection final : public CDOCollection
+class CStoryboardCollection : public CDOCollection
 {
 public:
     CStoryboardCollection(_In_ CCoreServices *pCore)
         : CDOCollection(pCore)
     {}
 
-    DECLARE_CREATE(CStoryboardCollection);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

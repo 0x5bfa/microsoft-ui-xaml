@@ -14,7 +14,7 @@ class CPathSegmentCollection;
 //
 //------------------------------------------------------------------------
 
-class CPathFigure final : public CDependencyObject
+class CPathFigure : public CDependencyObject
 {
 private:
     CPathFigure(_In_ CCoreServices *pCore)
@@ -25,7 +25,7 @@ private:
 
 public:
     // Creation method
-    DECLARE_CREATE(CPathFigure);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
 
@@ -59,7 +59,7 @@ public:
 //
 //------------------------------------------------------------------------
 
-class CPathFigureCollection final : public CDOCollection
+class CPathFigureCollection : public CDOCollection
 {
 private:
     CPathFigureCollection(_In_ CCoreServices *pCore)
@@ -68,7 +68,7 @@ private:
 
 public:
     // Creation method
-    DECLARE_CREATE(CPathFigureCollection);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
 

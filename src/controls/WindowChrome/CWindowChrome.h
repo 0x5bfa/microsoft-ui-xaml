@@ -33,7 +33,7 @@ protected:
 
 public:
     
-    DECLARE_CREATE(CWindowChrome);
+    DECLARE_UNIFIED_CREATE();
 
     
     XUINT32 ParticipatesInManagedTreeInternal() override

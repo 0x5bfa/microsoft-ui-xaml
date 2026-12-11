@@ -17,12 +17,12 @@ class CustomWriterRuntimeData;
 class CVisualTransitionCollection;
 class VisualStateGroupCollectionCustomRuntimeData;
 
-class CVisualStateGroupCollection final
+class CVisualStateGroupCollection
     : public CDOCollection
     , public ICustomWriterRuntimeDataReceiver
 {
 public:
-    DECLARE_CREATE(CVisualStateGroupCollection);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

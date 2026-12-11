@@ -3,7 +3,7 @@
 
 #pragma once
 
-class CPolyline final : public CShape
+class CPolyline : public CShape
 {
 protected:
     CPolyline(_In_ CCoreServices *pCore)
@@ -16,7 +16,7 @@ protected:
    ~CPolyline() override;
 
 public:
-    DECLARE_CREATE(CPolyline);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

@@ -11,10 +11,10 @@
 #include <DependencyObjectTraits.g.h>
 
 // This implemention was based heavily off of CPointCollection
-class CTextRangeCollection final : public CCollection
+class CTextRangeCollection : public CCollection
 {
 public:
-    DECLARE_CREATE(CTextRangeCollection);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

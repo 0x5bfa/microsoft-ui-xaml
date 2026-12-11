@@ -162,7 +162,7 @@ public:
 //
 //------------------------------------------------------------------------
 
-class CGlyphs final : public CFrameworkElement
+class CGlyphs : public CFrameworkElement
 {
 private:
     CGlyphs(_In_ CCoreServices *pCore)
@@ -186,7 +186,7 @@ public:
 
    // Constructor
 
-    DECLARE_CREATE(CGlyphs);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
 

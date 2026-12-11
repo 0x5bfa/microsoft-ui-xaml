@@ -23,7 +23,7 @@ protected:
     }
 
 public:
-    DECLARE_CREATE(CPointerKeyFrame);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {
@@ -50,7 +50,7 @@ private:
     {}
 
 public:
-    DECLARE_CREATE(CPointerKeyFrameCollection);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

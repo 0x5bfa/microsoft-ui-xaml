@@ -6,7 +6,7 @@
 //  Abstract:
 //      Definition of elliptical shape and geometry objects
 
-class CEllipse final : public CShape
+class CEllipse : public CShape
 {
 protected:
     CEllipse(_In_ CCoreServices *pCore)
@@ -17,7 +17,7 @@ protected:
 
 public:
     // Creation method
-    DECLARE_CREATE(CEllipse);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override
@@ -54,7 +54,7 @@ protected:
 //
 //------------------------------------------------------------------------
 
-class CEllipseGeometry final : public CGeometry
+class CEllipseGeometry : public CGeometry
 {
 private:
     CEllipseGeometry(_In_ CCoreServices *pCore)
@@ -64,7 +64,7 @@ private:
     }
 
 public:
-    DECLARE_CREATE(CEllipseGeometry);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

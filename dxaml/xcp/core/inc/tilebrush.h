@@ -28,7 +28,7 @@ protected:
 
 public:
 // Creation method
-    DECLARE_CREATE(CTileBrush);
+    DECLARE_UNIFIED_CREATE();
 
 // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

@@ -12,6 +12,7 @@ namespace Microsoft.UI.Xaml.Internal
     [TypeFlags(IsCreateableFromXAML = false)]
     [NativeName("CInternalTransform")]
     [Guids(ClassGuid = "2e93250c-816c-4575-9940-611cacd96e0c")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     internal sealed class InternalTransform
      : Microsoft.UI.Xaml.Media.GeneralTransform
     {
@@ -36,7 +37,7 @@ namespace Microsoft.UI.Xaml.Internal
     }
 
     [NativeName("CTextPointerWrapper")]
-    [ClassFlags(IsVisibleInXAML = false)]
+    [ClassFlags(IsVisibleInXAML = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "b087bd24-afb0-4aa1-a675-d3465e2114db")]
     internal sealed class TextPointerWrapper
      : Microsoft.UI.Xaml.DependencyObject
@@ -310,6 +311,7 @@ namespace Microsoft.UI.Xaml.Internal
     [TypeFlags(IsCreateableFromXAML = false, IsExcludedFromDXamlInterface = true)]
     [NativeName("CDisplayMemberTemplate")]
     [Guids(ClassGuid = "fed3a8d2-cb3a-42f8-bc78-05cd36719eec")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     internal sealed class DisplayMemberTemplate
      : Microsoft.UI.Xaml.DataTemplate
     {
@@ -330,6 +332,7 @@ namespace Microsoft.UI.Xaml.Internal
     [TypeFlags(IsCreateableFromXAML = false)]
     [NativeName("CManagedObjectReference")]
     [Guids(ClassGuid = "dc678962-0653-4c92-92cd-95943d593900")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     internal sealed class ExternalObjectReference
      : Microsoft.UI.Xaml.DependencyObject
     {
@@ -386,6 +389,7 @@ namespace Microsoft.UI.Xaml.Internal
     [NativeName("CResourceDictionaryCollection")]
     [Modifier(Modifier.Internal)]
     [Guids(ClassGuid = "f7825620-fda9-41f2-8622-2dc2a0563452")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class ResourceDictionaryCollection
      : Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection<ResourceDictionary>
     {
@@ -402,7 +406,7 @@ namespace Microsoft.UI.Xaml.Internal
     [CodeGen(partial: true)]
     [TypeFlags(IsCreateableFromXAML = false)]
     [NativeName("CVisualStateGroupCollection")]
-    [ClassFlags(IsVisibleInXAML = false)]
+    [ClassFlags(IsVisibleInXAML = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [Modifier(Modifier.Internal)]
     [Guids(ClassGuid = "6ccb6be8-8b1d-4212-a80d-c438bf7332d6")]
     public sealed class VisualStateGroupCollection
@@ -468,7 +472,7 @@ namespace Microsoft.UI.Xaml.Internal
     [Guids(ClassGuid = "a14b144f-848c-4e71-a8e8-56d64b7890e8")]
     [TypeFlags(IsCreateableFromXAML = false)]
     [NativeName("CStateTriggerCollection")]
-    [ClassFlags(IsVisibleInXAML = false)]
+    [ClassFlags(IsVisibleInXAML = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [Modifier(Modifier.Internal)]
     public sealed class StateTriggerCollection
      : Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection<Microsoft.UI.Xaml.StateTriggerBase>
@@ -485,7 +489,7 @@ namespace Microsoft.UI.Xaml.Internal
 
     [TypeFlags(IsCreateableFromXAML = false)]
     [NativeName("CVisualTransitionCollection")]
-    [ClassFlags(IsVisibleInXAML = false)]
+    [ClassFlags(IsVisibleInXAML = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [Modifier(Modifier.Internal)]
     [Guids(ClassGuid = "c1f47036-b831-436c-9935-a1d325c1eca8")]
     public sealed class VisualTransitionCollection
@@ -503,7 +507,7 @@ namespace Microsoft.UI.Xaml.Internal
 
     [TypeFlags(IsCreateableFromXAML = false)]
     [NativeName("CStoryboardCollection")]
-    [ClassFlags(IsVisibleInXAML = false)]
+    [ClassFlags(IsVisibleInXAML = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [Modifier(Modifier.Internal)]
     [Guids(ClassGuid = "69098eb0-dc2c-4d6e-9742-1ac49b6fd9b2")]
     public sealed class StoryboardCollection
@@ -521,7 +525,7 @@ namespace Microsoft.UI.Xaml.Internal
 
     [TypeFlags(IsCreateableFromXAML = false)]
     [NativeName("CVisualStateCollection")]
-    [ClassFlags(IsVisibleInXAML = false)]
+    [ClassFlags(IsVisibleInXAML = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [Modifier(Modifier.Internal)]
     [Guids(ClassGuid = "f1753425-b756-483a-a39b-6cd4b301554b")]
     public sealed class VisualStateCollection
@@ -539,7 +543,7 @@ namespace Microsoft.UI.Xaml.Internal
 
     [AllowsMultipleAssociations]
     [NativeName("CTemplateContent")]
-    [ClassFlags(IsVisibleInXAML = false)]
+    [ClassFlags(IsVisibleInXAML = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "a6e509db-665a-4eab-b140-7d6108d1e053")]
     internal sealed class TemplateContent
      : Microsoft.UI.Xaml.DependencyObject
@@ -642,6 +646,7 @@ namespace Microsoft.UI.Xaml.Internal
 
     [NativeName("CPointerKeyFrameCollection")]
     [Guids(ClassGuid = "c6e57ab3-3fd5-4317-be5b-4cd102e04e12")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     internal sealed class PointerKeyFrameCollection
      : Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection<PointerKeyFrame>
     {
@@ -708,6 +713,7 @@ namespace Microsoft.UI.Xaml.Internal
 
     [NativeName("CPointerKeyFrame")]
     [Guids(ClassGuid = "917596dc-9f87-44dc-a347-b7d6023fc6a0")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     internal sealed class PointerKeyFrame
      : Microsoft.UI.Xaml.DependencyObject
     {
@@ -732,6 +738,7 @@ namespace Microsoft.UI.Xaml.Internal
 
     [NativeName("CParametricCurveSegment")]
     [Guids(ClassGuid = "69b4af49-70c0-4770-9c03-fbcdd3d8d631")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     internal sealed class ParametricCurveSegment
      : Microsoft.UI.Xaml.DependencyObject
     {
@@ -780,6 +787,7 @@ namespace Microsoft.UI.Xaml.Internal
 
     [NativeName("CParametricCurveSegmentCollection")]
     [Guids(ClassGuid = "3c55e858-b4b5-48c7-b629-4611b1d2cd6a")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     internal sealed class ParametricCurveSegmentCollection
      : Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection<ParametricCurveSegment>
     {
@@ -826,6 +834,7 @@ namespace Microsoft.UI.Xaml.Internal
 
     [NativeName("CParametricCurveCollection")]
     [Guids(ClassGuid = "d46316ab-a992-489e-bd43-379aaf626dbb")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     internal sealed class ParametricCurveCollection
      : Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection<ParametricCurve>
     {
@@ -983,7 +992,7 @@ namespace Microsoft.UI.Xaml.Internal
     }
 
     [NativeName("CDeferredElement")]
-    [ClassFlags(IsVisibleInXAML = false)]
+    [ClassFlags(IsVisibleInXAML = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "dfb84602-dd75-4ca3-bbe1-1823d4b244b4")]
     internal sealed class DeferredElement
      : Microsoft.UI.Xaml.DependencyObject
@@ -1001,7 +1010,7 @@ namespace Microsoft.UI.Xaml.Internal
     }
 
     [NativeName("CNullKeyedResource")]
-    [ClassFlags(IsVisibleInXAML = false)]
+    [ClassFlags(IsVisibleInXAML = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "acb7908c-1d2a-4967-a8bf-14907ce57ff6")]
     internal sealed class NullKeyedResource
         : Microsoft.UI.Xaml.DependencyObject
@@ -1011,7 +1020,7 @@ namespace Microsoft.UI.Xaml.Internal
 
     [CodeGen(partial: true)]
     [TypeFlags(IsCreateableFromXAML = false)]
-    [ClassFlags(IsVisibleInXAML = false)]
+    [ClassFlags(IsVisibleInXAML = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [Modifier(Modifier.Internal)]
     [Guids(ClassGuid = "ca463f39-a1ae-4cc6-ae39-4d92798cc47e")]
     [HandWritten(InCore = true, InFramework = false)]

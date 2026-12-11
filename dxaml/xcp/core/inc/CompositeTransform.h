@@ -12,7 +12,7 @@ class WinRTExpressionConversionContext;
 // transformations in a fixed order.  This order is common in the
 // industry and allows designers to express most useful transforms
 // with much less XAML and consequently fewer DependencyObjects.
-class CCompositeTransform final : public CTransform
+class CCompositeTransform : public CTransform
 {
 private:
     CCompositeTransform(_In_ CCoreServices *pCore)
@@ -71,7 +71,7 @@ public:
         m_fDirty = true;    // This ctor is for testing, which will set fields directly and will not mark the transform as dirty.
     }
 
-    DECLARE_CREATE(CCompositeTransform);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

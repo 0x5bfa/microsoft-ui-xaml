@@ -22,7 +22,7 @@ protected:
     }
 
 public:
-    DECLARE_CREATE(CCommandBar);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const final
     {

@@ -26,7 +26,7 @@ class LinkedRichTextBlockView;
 class CTextHighlighterCollection;
 #include "TextHighlightMerge.h"
 
-class CRichTextBlock final : public CFrameworkElement,
+class CRichTextBlock : public CFrameworkElement,
                       public RichTextServices::ILinkedTextContainer
 {
     friend class JupiterTextHelper;
@@ -72,7 +72,7 @@ private:
 public:
     std::vector<HighlightRegion>     m_highlightRegions;            // common to TextBlock, RichTextBlock, and RichTextBlockOverflow
 
-    DECLARE_CREATE(CRichTextBlock);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

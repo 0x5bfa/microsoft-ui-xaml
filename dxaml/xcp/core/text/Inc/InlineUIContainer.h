@@ -22,7 +22,7 @@ struct IEmbeddedElementHost;
 //      the embedded UI element.
 //
 //------------------------------------------------------------------------
-class CInlineUIContainer final : public CInline
+class CInlineUIContainer : public CInline
 {
 private:
     CInlineUIContainer(_In_ CCoreServices *pCore);
@@ -31,7 +31,7 @@ public:
     CUIElement *m_pChild;
 
 public:
-    DECLARE_CREATE(CInlineUIContainer);
+    DECLARE_UNIFIED_CREATE();
     ~CInlineUIContainer() override;
 
     //

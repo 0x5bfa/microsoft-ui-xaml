@@ -597,7 +597,7 @@ private:
 //
 //------------------------------------------------------------------------
 
-class CInternalTransform final : public CGeneralTransform
+class CInternalTransform : public CGeneralTransform
 {
 private:
     CInternalTransform(_In_ CCoreServices *pCore)
@@ -619,7 +619,7 @@ protected:
     }
 
 public:
-    DECLARE_CREATE(CInternalTransform);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

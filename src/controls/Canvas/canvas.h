@@ -13,7 +13,7 @@ protected:
    ~CCanvas() override;
 
 public:
-    DECLARE_CREATE(CCanvas);
+    DECLARE_UNIFIED_CREATE();
 
     bool GetIsLayoutElement() const final { return false; }
 

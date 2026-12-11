@@ -13,7 +13,7 @@ protected:
     ~CContentPresenter() override;
 
 public:
-    DECLARE_CREATE(CContentPresenter);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

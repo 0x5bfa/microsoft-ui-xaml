@@ -13,7 +13,7 @@
 //      to properly initialize, cleanup (respectively) the PrintDocument
 //      object.
 
-class CPrintDocument final : public CDependencyObject
+class CPrintDocument : public CDependencyObject
 {
 private:
     CPrintDocument(_In_ CCoreServices *pCore)
@@ -49,7 +49,7 @@ private:
         );
 
 public:
-    DECLARE_CREATE(CPrintDocument);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

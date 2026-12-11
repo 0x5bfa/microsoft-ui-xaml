@@ -10,7 +10,7 @@ class CStyle;
 
 namespace Diagnostics { class DiagnosticsInterop; }
 
-class CSetter final : public CSetterBase
+class CSetter : public CSetterBase
 {
     friend class Diagnostics::DiagnosticsInterop;
 private:
@@ -32,7 +32,7 @@ public:
     }
 
     // Creation method
-    DECLARE_CREATE(CSetter);
+    DECLARE_UNIFIED_CREATE();
 
     // Getters that allow us to bypass/shortcut GetValue()
     _Check_return_ HRESULT GetProperty(_In_ KnownTypeIndex typeIndex, _Out_ KnownPropertyIndex *puiPropertyId);

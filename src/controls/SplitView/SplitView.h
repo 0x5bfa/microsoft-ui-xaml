@@ -10,7 +10,7 @@ class CUIElement;
 class CRectangleGeometry;
 class CSplitViewTemplateSettings;
 
-class CSplitView final : public CControl
+class CSplitView : public CControl
 {
 private:
     CSplitView(_In_ CCoreServices *pCore)
@@ -25,7 +25,7 @@ protected:
     _Check_return_ HRESULT LeaveImpl(_In_ CDependencyObject *pNamescopeOwner, _In_ LeaveParams params) override;
 
 public:
-    DECLARE_CREATE(CSplitView);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

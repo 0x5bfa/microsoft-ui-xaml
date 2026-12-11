@@ -24,7 +24,7 @@ class HWShapeRealization;
 //      Encompass a child with a border that has a thickness
 //
 //------------------------------------------------------------------------
-class CBorder final : public CFrameworkElement
+class CBorder : public CFrameworkElement
 {
 private:
     CBorder(_In_ CCoreServices *pCore)
@@ -39,7 +39,7 @@ private:
 
 public:
     // Creation method
-    DECLARE_CREATE(CBorder);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

@@ -353,7 +353,7 @@ public:
         {}
 #endif
 
-    DECLARE_CREATE(CDependencyObjectCollection);
+    DECLARE_UNIFIED_CREATE();
 
     static xref_ptr<CDependencyObjectCollection> MakeDiagnosticsRootCollection(_In_ CCoreServices* coreServices);
 

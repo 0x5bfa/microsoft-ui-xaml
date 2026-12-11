@@ -10,6 +10,7 @@ namespace Microsoft.UI.Xaml.Controls
     [Guids(ClassGuid = "084b23b7-41a9-44c6-a55d-f16b809e0dcf")]
     [NativeName("CTextBlock")]
     [ContentProperty("Inlines")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class TextBlock
         : Microsoft.UI.Xaml.FrameworkElement
     {

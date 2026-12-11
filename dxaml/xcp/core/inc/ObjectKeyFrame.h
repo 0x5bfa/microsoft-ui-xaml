@@ -37,7 +37,7 @@ public:
     CValue m_vValue;
 };
 
-class CDiscreteObjectKeyFrame final : public CObjectKeyFrame
+class CDiscreteObjectKeyFrame : public CObjectKeyFrame
 {
 protected:
     CDiscreteObjectKeyFrame( _In_ CCoreServices *pCore )
@@ -45,7 +45,7 @@ protected:
     {}
 
 public:
-    DECLARE_CREATE(CDiscreteObjectKeyFrame);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {
@@ -61,7 +61,7 @@ public:
     }
 };
 
-class CObjectKeyFrameCollection final : public CKeyFrameCollection
+class CObjectKeyFrameCollection : public CKeyFrameCollection
 {
 private:
     CObjectKeyFrameCollection(_In_ CCoreServices *pCore)
@@ -69,7 +69,7 @@ private:
     {}
 
 public:
-    DECLARE_CREATE(CObjectKeyFrameCollection);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

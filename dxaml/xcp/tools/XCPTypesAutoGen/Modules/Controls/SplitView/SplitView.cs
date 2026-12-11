@@ -45,6 +45,7 @@ namespace Microsoft.UI.Xaml.Controls
     [InstanceCountTelemetry]
     [Guids(ClassGuid = "abe890c2-bd57-423e-98f3-dd3ccd2d974c")]
     [Implements(typeof(Microsoft.Internal.FrameworkUdk.IBackButtonPressedListener))]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public class SplitView
      : Microsoft.UI.Xaml.Controls.Control
     {

@@ -205,7 +205,7 @@ protected:
 public:
     ~CGrid() override;
 
-    DECLARE_CREATE(CGrid);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

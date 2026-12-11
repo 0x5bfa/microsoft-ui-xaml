@@ -7,7 +7,7 @@
 
 class WinRTExpressionConversionContext;
 
-class CScaleTransform final : public CTransform
+class CScaleTransform : public CTransform
 {
 private:
     CScaleTransform(_In_ CCoreServices *pCore)
@@ -38,7 +38,7 @@ public:
     {}
 #endif
 
-    DECLARE_CREATE(CScaleTransform);
+    DECLARE_UNIFIED_CREATE();
 
     DECLARE_SHAREABLEDEPENDENCYOBJECT_CLONE(CScaleTransform);
 

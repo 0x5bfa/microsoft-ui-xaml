@@ -5,11 +5,11 @@
 
 #include <StateTriggerBase.h>
 
-class CAdaptiveTrigger final : public CStateTriggerBase
+class CAdaptiveTrigger : public CStateTriggerBase
 {
 public:
     // Creation method
-    DECLARE_CREATE(CAdaptiveTrigger);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

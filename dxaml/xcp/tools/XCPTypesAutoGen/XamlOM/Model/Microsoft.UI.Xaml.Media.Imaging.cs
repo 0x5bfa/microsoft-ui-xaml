@@ -51,6 +51,7 @@ namespace Microsoft.UI.Xaml.Media.Imaging
     [CodeGen(partial: true)]
     [NativeName("CWriteableBitmap")]
     [Guids(ClassGuid = "1a238ad6-83f6-4882-b4b0-c0892d263181")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class WriteableBitmap
      : Microsoft.UI.Xaml.Media.Imaging.BitmapSource
     {
@@ -79,6 +80,7 @@ namespace Microsoft.UI.Xaml.Media.Imaging
     [PartialFactory]
     [NativeName("CSurfaceImageSource")]
     [Guids(ClassGuid = "e37c8104-2001-42ac-8996-45febec92b9e")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public class SurfaceImageSource
      : Microsoft.UI.Xaml.Media.ImageSource
     {
@@ -94,6 +96,7 @@ namespace Microsoft.UI.Xaml.Media.Imaging
     [CodeGen(partial: true)]
     [NativeName("CVirtualSurfaceImageSource")]
     [Guids(ClassGuid = "5b02b1f2-fd33-441f-90f7-db0a76abccf9")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class VirtualSurfaceImageSource
      : Microsoft.UI.Xaml.Media.Imaging.SurfaceImageSource
     {
@@ -111,6 +114,7 @@ namespace Microsoft.UI.Xaml.Media.Imaging
     [CodeGen(partial: true)]
     [NativeName("CRenderTargetBitmap")]
     [Guids(ClassGuid = "b3432d35-9853-4d4d-b19a-e8acd3c46693")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class RenderTargetBitmap
      : Microsoft.UI.Xaml.Media.ImageSource
     {

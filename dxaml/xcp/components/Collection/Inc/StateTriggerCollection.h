@@ -5,11 +5,11 @@
 
 #pragma once
 
-class CStateTriggerCollection final : public CDOCollection
+class CStateTriggerCollection : public CDOCollection
 {
 public:
     // Creation method
-    DECLARE_CREATE(CStateTriggerCollection);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

@@ -6,10 +6,10 @@
 #include "Projection.h"
 #include "CMatrix.h"
 
-class CMatrix3DProjection final : public CProjection
+class CMatrix3DProjection : public CProjection
 {
 public:
-    DECLARE_CREATE(CMatrix3DProjection);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

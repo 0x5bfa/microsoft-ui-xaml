@@ -100,7 +100,7 @@ protected:
     ~CTransition() override;
 public:
 
-    DECLARE_CREATE(CTransition);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

@@ -19,7 +19,7 @@ protected:
     }
 
 public:
-    DECLARE_CREATE(CListViewBaseItem);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

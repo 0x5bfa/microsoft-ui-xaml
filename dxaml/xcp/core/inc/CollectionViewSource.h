@@ -3,7 +3,7 @@
 
 #pragma once
 
-class CCollectionViewSource final : public CDependencyObject
+class CCollectionViewSource : public CDependencyObject
 {
 protected:
     CCollectionViewSource(CCoreServices *pCore)
@@ -11,7 +11,7 @@ protected:
     {}
 
 public:
-    DECLARE_CREATE(CCollectionViewSource);
+    DECLARE_UNIFIED_CREATE();
 
     // overrides
     KnownTypeIndex GetTypeIndex() const override

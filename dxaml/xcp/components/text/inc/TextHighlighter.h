@@ -10,10 +10,10 @@
 class CBrush;
 class CTextRangeCollection;
 
-class CTextHighlighter final : public CDependencyObject
+class CTextHighlighter : public CDependencyObject
 {
 public:
-    DECLARE_CREATE(CTextHighlighter);
+    DECLARE_UNIFIED_CREATE();
     ~CTextHighlighter() override;
 
     KnownTypeIndex GetTypeIndex() const override

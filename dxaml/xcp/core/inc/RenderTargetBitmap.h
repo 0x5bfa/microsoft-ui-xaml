@@ -12,7 +12,7 @@ class CRenderTargetElementData;
 class HWTexture;
 class RenderTargetBitmapBase;
 
-class CRenderTargetBitmap final
+class CRenderTargetBitmap
     : public CImageSource
     , public IRenderTargetElement
     , public IRenderTargetBitmapExecutorControl
@@ -23,7 +23,7 @@ protected:
 public:
 
     ~CRenderTargetBitmap() override;
-    DECLARE_CREATE(CRenderTargetBitmap);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

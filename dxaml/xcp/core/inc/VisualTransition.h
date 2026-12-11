@@ -17,7 +17,7 @@ class CVisualStateGroup;
 class CDependencyObject;
 class CEventArgs;
 
-class CVisualTransition final
+class CVisualTransition
     : public CDependencyObject
 {
 private:
@@ -29,7 +29,7 @@ protected:
     ~CVisualTransition() override;
 
 public:
-    DECLARE_CREATE(CVisualTransition);
+    DECLARE_UNIFIED_CREATE();
 
     _Check_return_ HRESULT InitInstance() override;
 

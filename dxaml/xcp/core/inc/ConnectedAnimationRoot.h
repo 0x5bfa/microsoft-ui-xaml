@@ -4,13 +4,13 @@
 #pragma once
 #include "Framework.h"
 
-class CConnectedAnimationRoot final : public CFrameworkElement
+class CConnectedAnimationRoot : public CFrameworkElement
 {
 private:
     CConnectedAnimationRoot(_In_ CCoreServices *pCore);
 
 public:
-    DECLARE_CREATE(CConnectedAnimationRoot);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

@@ -21,12 +21,12 @@ public:
     virtual bool Evaluate(_In_ std::vector<xstring_ptr>& args) = 0;
 };
 
-class CIsApiContractPresentPredicate final
+class CIsApiContractPresentPredicate
     : public IXamlPredicate
 {
 public:
     // Creation method
-    DECLARE_CREATE(CIsApiContractPresentPredicate);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override
@@ -42,12 +42,12 @@ private:
     {}
 };
 
-class CIsApiContractNotPresentPredicate final
+class CIsApiContractNotPresentPredicate
     : public IXamlPredicate
 {
 public:
     // Creation method
-    DECLARE_CREATE(CIsApiContractNotPresentPredicate);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override
@@ -63,12 +63,12 @@ private:
     {}
 };
 
-class CIsPropertyPresentPredicate final
+class CIsPropertyPresentPredicate
     : public IXamlPredicate
 {
 public:
     // Creation method
-    DECLARE_CREATE(CIsPropertyPresentPredicate);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override
@@ -84,12 +84,12 @@ private:
     {}
 };
 
-class CIsPropertyNotPresentPredicate final
+class CIsPropertyNotPresentPredicate
     : public IXamlPredicate
 {
 public:
     // Creation method
-    DECLARE_CREATE(CIsPropertyNotPresentPredicate);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override
@@ -105,12 +105,12 @@ private:
     {}
 };
 
-class CIsTypePresentPredicate final
+class CIsTypePresentPredicate
     : public IXamlPredicate
 {
 public:
     // Creation method
-    DECLARE_CREATE(CIsTypePresentPredicate);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override
@@ -126,12 +126,12 @@ private:
     {}
 };
 
-class CIsTypeNotPresentPredicate final
+class CIsTypeNotPresentPredicate
     : public IXamlPredicate
 {
 public:
     // Creation method
-    DECLARE_CREATE(CIsTypeNotPresentPredicate);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

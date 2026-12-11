@@ -52,7 +52,7 @@ protected:
     ~CTimeline() override;
 
 public:
-    DECLARE_CREATE(CTimeline);
+    DECLARE_UNIFIED_CREATE();
 
     _Check_return_ HRESULT InitInstance() final;
 

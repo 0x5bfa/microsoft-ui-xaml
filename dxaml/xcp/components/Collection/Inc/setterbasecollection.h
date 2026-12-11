@@ -27,7 +27,7 @@ protected:
 public:
 // Creation method
 
-    DECLARE_CREATE(CSetterBaseCollection);
+    DECLARE_UNIFIED_CREATE();
 
     void SetIsSealed() { m_bIsSealed = true; }
 

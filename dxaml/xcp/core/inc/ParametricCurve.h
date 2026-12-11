@@ -14,7 +14,7 @@ private:
 
 public:
     // Creation methods
-    DECLARE_CREATE(CParametricCurveSegment);
+    DECLARE_UNIFIED_CREATE();
 
     _Check_return_ HRESULT GetParametricCurveSegmentDefinition(
         _Inout_ CParametricCurveSegmentDefinition *pDefinition);
@@ -51,7 +51,7 @@ private:
     {}
 
 public:
-    DECLARE_CREATE(CParametricCurveSegmentCollection);
+    DECLARE_UNIFIED_CREATE();
 
     void SortCollection();
     
@@ -146,7 +146,7 @@ private:
     {}
     
 public:
-    DECLARE_CREATE(CParametricCurveCollection);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

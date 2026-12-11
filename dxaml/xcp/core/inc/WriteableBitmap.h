@@ -6,7 +6,7 @@
 //  Synopsis:
 //      Allows caller to draw to specified bits
 
-class CWriteableBitmap final : public CBitmapSource
+class CWriteableBitmap : public CBitmapSource
 {
 protected:
     CWriteableBitmap(_In_ CCoreServices *pCore)
@@ -19,7 +19,7 @@ private:
     _Check_return_ HRESULT InitInstance() override;
 
 public:
-    DECLARE_CREATE(CWriteableBitmap);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

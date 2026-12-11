@@ -6,11 +6,11 @@
 #include <DOCollection.h>
 #include <weakref_ptr.h>
 
-class CVisualStateCollection final : public CDOCollection
+class CVisualStateCollection : public CDOCollection
 {
 public:
     // Creation method
-    DECLARE_CREATE(CVisualStateCollection);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override;
 

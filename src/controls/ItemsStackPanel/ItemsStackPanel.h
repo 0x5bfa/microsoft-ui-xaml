@@ -19,7 +19,7 @@ protected:
     }
 
 public:
-    DECLARE_CREATE(CItemsStackPanel);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

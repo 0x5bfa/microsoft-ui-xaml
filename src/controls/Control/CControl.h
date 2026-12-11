@@ -311,7 +311,7 @@ private:
 class CUserControl : public CControl
 {
 public:
-    DECLARE_CREATE(CUserControl);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

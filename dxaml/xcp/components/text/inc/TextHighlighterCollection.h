@@ -10,7 +10,7 @@
 class CTextHighlighterCollection : public CDOCollection
 {
 public:
-    DECLARE_CREATE(CTextHighlighterCollection);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

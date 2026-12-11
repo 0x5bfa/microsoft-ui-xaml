@@ -13,7 +13,7 @@ class CDependencyObject;
 class CFrameworkElement;
 class CStoryboard;
 
-class CVisualStateManager final
+class CVisualStateManager
     : public CDependencyObject
 {
 public:
@@ -31,7 +31,7 @@ public:
             _In_ bool useTransitions,
             _Out_opt_ bool* pSuccess = nullptr);
 
-    DECLARE_CREATE(CVisualStateManager);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

@@ -22,6 +22,7 @@ namespace Microsoft.UI.Xaml.Controls.Primitives
     [DXamlIdlGroup("Controls2")]
     [NativeName("CCalendarViewItemChrome")]
     [Guids(ClassGuid = "274b7c18-04f5-411a-8e73-25bea5e12a79")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     internal class CalendarViewItem
      : CalendarViewBaseItem
     {
@@ -200,6 +201,7 @@ namespace Microsoft.UI.Xaml.Controls
     [DXamlIdlGroup("Controls2")]
     [NativeName("CCalendarViewDayItemChrome")]
     [Guids(ClassGuid = "9e3ea06e-20e3-4517-9207-99a9aad67f27")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public class CalendarViewDayItem
      : Microsoft.UI.Xaml.Controls.Primitives.CalendarViewBaseItem
     {
@@ -228,6 +230,7 @@ namespace Microsoft.UI.Xaml.Controls
     [InstanceCountTelemetry]
     [NativeName("CCalendarView")]
     [Guids(ClassGuid = "75e4fc5d-5fba-49e5-a2e5-6bf05427e18c")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public class CalendarView
      : Microsoft.UI.Xaml.Controls.Control
     {

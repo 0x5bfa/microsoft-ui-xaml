@@ -9,11 +9,11 @@
 class HWWalk;
 class CMediaPlayerElement;
 
-class CMediaPlayerPresenter final : public CFrameworkElement, public IPLMListener
+class CMediaPlayerPresenter : public CFrameworkElement, public IPLMListener
 {
     friend class HWWalk;
 public:
-    DECLARE_CREATE(CMediaPlayerPresenter);
+    DECLARE_UNIFIED_CREATE();
 
     CMediaPlayerPresenter(_In_ CCoreServices *pCore)
         : CFrameworkElement(pCore),

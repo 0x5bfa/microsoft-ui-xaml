@@ -3,10 +3,10 @@
 
 #pragma once
 
-class CItemsPresenter final : public CFrameworkElement
+class CItemsPresenter : public CFrameworkElement
 {
 public:
-    DECLARE_CREATE(CItemsPresenter);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

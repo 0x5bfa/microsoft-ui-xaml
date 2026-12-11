@@ -6,7 +6,7 @@
 #include "Transform3D.h"
 #include "Matrix.h"
 
-class CPerspectiveTransform3D final : public CTransform3D
+class CPerspectiveTransform3D : public CTransform3D
 {
 public:
     CPerspectiveTransform3D()
@@ -16,7 +16,7 @@ public:
 
     ~CPerspectiveTransform3D() override = default;
 
-    DECLARE_CREATE(CPerspectiveTransform3D);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

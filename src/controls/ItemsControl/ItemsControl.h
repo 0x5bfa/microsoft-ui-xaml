@@ -23,7 +23,7 @@ protected:
 
 public:
     // Creation method
-    DECLARE_CREATE(CItemsControl);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override
@@ -116,7 +116,7 @@ protected:
     ~CMenuFlyoutPresenter() override;
 
 public:
-    DECLARE_CREATE(CMenuFlyoutPresenter);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

@@ -7,7 +7,7 @@
 
 class DCompTreeHost;
 
-class CScalarTransition final : public CDependencyObject
+class CScalarTransition : public CDependencyObject
 {
 protected:
     CScalarTransition(_In_ CCoreServices *pCore)
@@ -18,7 +18,7 @@ protected:
     ~CScalarTransition() override;
 
 public:
-    DECLARE_CREATE(CScalarTransition);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {
@@ -28,7 +28,7 @@ public:
     WUComp::ICompositionAnimationBase* GetWUCAnimationNoRef(_In_ DCompTreeHost* dcompTreeHost, const wrl::Wrappers::HStringReference& propertyName, float finalValue);
 };
 
-class CVector3Transition final : public CDependencyObject
+class CVector3Transition : public CDependencyObject
 {
 protected:
     CVector3Transition(_In_ CCoreServices *pCore)
@@ -39,7 +39,7 @@ protected:
     ~CVector3Transition() override;
 
 public:
-    DECLARE_CREATE(CVector3Transition);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {
@@ -52,7 +52,7 @@ public:
         const wfn::Vector3& finalValue);
 };
 
-class CBrushTransition final : public CDependencyObject
+class CBrushTransition : public CDependencyObject
 {
 protected:
     CBrushTransition(_In_ CCoreServices *pCore)
@@ -63,7 +63,7 @@ protected:
     ~CBrushTransition() override;
 
 public:
-    DECLARE_CREATE(CBrushTransition);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

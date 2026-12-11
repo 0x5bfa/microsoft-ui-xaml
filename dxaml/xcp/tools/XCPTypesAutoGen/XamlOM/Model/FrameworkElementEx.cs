@@ -12,6 +12,7 @@ namespace Microsoft.UI.Xaml
     [NativeName("CFrameworkElementEx")]
     [VelocityFeature("Feature_Xaml2018")]
     [Guids(ClassGuid = "d966489e-8ac3-4851-a506-4ec55d68420d")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public abstract class FrameworkElementEx
      : Microsoft.UI.Xaml.UIElement
     {

@@ -9,7 +9,7 @@
 // Conceptually similar to ExternalObjectReference, but separate to avoid overloading
 // the latter
 
-class CNullKeyedResource final
+class CNullKeyedResource
     : public CNoParentShareableDependencyObject
 {
     CNullKeyedResource(
@@ -20,7 +20,7 @@ class CNullKeyedResource final
 public:
     ~CNullKeyedResource() override = default;
 
-    DECLARE_CREATE(CNullKeyedResource);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

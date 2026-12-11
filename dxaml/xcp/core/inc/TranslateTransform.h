@@ -7,7 +7,7 @@
 
 class WinRTExpressionConversionContext;
 
-class CTranslateTransform final : public CTransform
+class CTranslateTransform : public CTransform
 {
 private:
     CTranslateTransform(_In_ CCoreServices *pCore)
@@ -33,7 +33,7 @@ public:
     {}
 #endif
 
-    DECLARE_CREATE(CTranslateTransform);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

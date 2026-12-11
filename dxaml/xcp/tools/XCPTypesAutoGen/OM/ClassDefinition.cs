@@ -631,7 +631,8 @@ namespace OM
         {
             get
             {
-                if (IsActivatable && !IsAEventArgs && !XamlClassFlags.UsesUnifiedFrameworkObject && !GenerateUnifiedNativeConstructor)
+                if (IsActivatable && !IsAEventArgs && !XamlClassFlags.UsesUnifiedFrameworkObject &&
+                    !(GenerateInCore && GenerateUnifiedNativeConstructor))
                 {
                     return "&" + FrameworkDefaultConstructor;
                 }

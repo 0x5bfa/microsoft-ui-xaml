@@ -10,7 +10,7 @@
 class CItemsControl;
 struct ICollectionChangeCallback;
 
-class CItemCollection final : public CDOCollection
+class CItemCollection : public CDOCollection
 {
 private:
     CItemCollection(_In_ CCoreServices *pCore)
@@ -22,7 +22,7 @@ private:
 
 // Creation method
 public:
-    DECLARE_CREATE(CItemCollection);
+    DECLARE_UNIFIED_CREATE();
 
 // CDependencyObject overrides
 public:

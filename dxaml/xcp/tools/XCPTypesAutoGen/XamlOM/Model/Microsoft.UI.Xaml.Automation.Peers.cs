@@ -9,6 +9,7 @@ namespace Microsoft.UI.Xaml.Automation.Peers
     [NativeName("CAutomationPeerCollection")]
     [Modifier(Modifier.Internal)]
     [Guids(ClassGuid = "758b8d2c-b5b0-4e4f-b992-c431d7da0579")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class AutomationPeerCollection
      : Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection<AutomationPeer>
     {
@@ -658,7 +659,7 @@ namespace Microsoft.UI.Xaml.Automation.Peers
     [CodeGen(partial: true)]
     [TypeFlags(IsCreateableFromXAML = false)]
     [NativeName("CTextRangeAdapter")]
-    [ClassFlags(CanConvertFromString = true)]
+    [ClassFlags(CanConvertFromString = true, GenerateUnifiedNativeConstructor = true)]
     [Implements(typeof(Microsoft.UI.Xaml.Automation.Provider.ITextRangeProvider))]
     [Guids(ClassGuid = "ca080273-d417-49fa-ab2b-e43d1896b811")]
     internal class TextRangeAdapter
@@ -1855,6 +1856,7 @@ namespace Microsoft.UI.Xaml.Automation.Peers
     [NativeName("CAutomationPeerAnnotationCollection")]
     [Modifier(Modifier.Internal)]
     [Guids(ClassGuid = "d240b3db-b699-4331-845f-4b067aefd5f7")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class AutomationPeerAnnotationCollection
      : Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection<AutomationPeerAnnotation>
     {

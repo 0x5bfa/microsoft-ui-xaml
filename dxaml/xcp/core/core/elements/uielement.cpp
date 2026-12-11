@@ -3483,8 +3483,11 @@ CUIElement::CreateChildrenCollection(
     _Outptr_ CUIElementCollection** ppChildrenCollection
     )
 {
-    HRESULT hr = S_OK;
-    CUIElementCollection *pUIElementCollection = NULL;
+    if (!ppChildrenCollection)
+    {
+        IFC_RETURN(E_INVALIDARG);
+    }
+
     EnterParams enterParams(
         /*isLive*/                IsActive(),
         /*skipNameRegistration*/  FALSE,
@@ -3495,26 +3498,16 @@ CUIElement::CreateChildrenCollection(
 
     enterParams.fCheckForResourceOverrides = ShouldCheckForResourceOverrides();
 
-    if (!ppChildrenCollection)
-    {
-        IFC(E_INVALIDARG);
-    }
-
-    // We need to create our Collection since we are being asked to
-    pUIElementCollection =  new CUIElementCollection(GetContext());
+    CREATEPARAMETERS parameters(GetContext());
+    xref_ptr<CDependencyObject> children;
+    IFC_RETURN(CUIElementCollection::Create(children.ReleaseAndGetAddressOf(), &parameters));
+    auto* collection = static_cast<CUIElementCollection*>(children.get());
 
     // Note: this association should be kept in sync with the UIElement.Children declaration in xcptypes.h.
-    IFC(pUIElementCollection->SetOwner(this, RENDERCHANGEDPFN(CUIElement::NWSetSubgraphDirty)));
-
-    IFC(pUIElementCollection->Enter(GetStandardNameScopeOwner(), enterParams));
-
-    *ppChildrenCollection = pUIElementCollection;
-    pUIElementCollection = NULL;
-
-Cleanup:
-    ReleaseInterface(pUIElementCollection);
-
-    RRETURN(hr);
+    IFC_RETURN(collection->SetOwner(this, RENDERCHANGEDPFN(CUIElement::NWSetSubgraphDirty)));
+    IFC_RETURN(collection->Enter(GetStandardNameScopeOwner(), enterParams));
+    *ppChildrenCollection = static_cast<CUIElementCollection*>(children.detach());
+    return S_OK;
 }
 
 //------------------------------------------------------------------------

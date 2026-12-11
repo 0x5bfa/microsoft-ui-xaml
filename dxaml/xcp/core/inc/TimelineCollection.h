@@ -5,7 +5,7 @@
 
 #include "TimingCollection.h"
 
-class CTimelineCollection final : public CTimingCollection
+class CTimelineCollection : public CTimingCollection
 {
 private:
     CTimelineCollection(_In_ CCoreServices *pCore)
@@ -19,7 +19,7 @@ public:
     {}
 #endif
 
-    DECLARE_CREATE(CTimelineCollection);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override;
 

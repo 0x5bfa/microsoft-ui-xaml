@@ -3,13 +3,13 @@
 
 #pragma once
 
-class CTransitionRoot final : public CCanvas
+class CTransitionRoot : public CCanvas
 {
 private:
     CTransitionRoot(_In_ CCoreServices *pCore): CCanvas(pCore) { };
 
 public:
-    DECLARE_CREATE(CTransitionRoot);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

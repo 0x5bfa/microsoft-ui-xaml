@@ -3,7 +3,7 @@
 
 #pragma once
 
-class CInertiaExpansionBehavior final : public CDependencyObject
+class CInertiaExpansionBehavior : public CDependencyObject
 {
 protected:
     CInertiaExpansionBehavior(_In_ CCoreServices *pCore)
@@ -12,7 +12,7 @@ protected:
 
 public:
 // Creation method
-    DECLARE_CREATE(CInertiaExpansionBehavior);
+    DECLARE_UNIFIED_CREATE();
 
 // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

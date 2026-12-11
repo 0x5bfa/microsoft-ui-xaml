@@ -3,7 +3,7 @@
 
 #pragma once
 
-class CManipulationDelta final : public CDependencyObject
+class CManipulationDelta : public CDependencyObject
 {
 protected:
     CManipulationDelta(_In_ CCoreServices *pCore)
@@ -12,7 +12,7 @@ protected:
 
 public:
 // Creation method
-    DECLARE_CREATE(CManipulationDelta);
+    DECLARE_UNIFIED_CREATE();
 
 // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

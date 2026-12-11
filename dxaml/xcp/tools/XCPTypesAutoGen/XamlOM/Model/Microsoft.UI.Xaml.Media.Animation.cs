@@ -104,6 +104,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
     [CodeGen(partial: true)]
     [NativeName("CTimeline")]
     [Guids(ClassGuid = "9947b284-352a-4dc9-9358-7796d1e96ee1")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public abstract class Timeline
      : Microsoft.UI.Xaml.DependencyObject
     {
@@ -229,6 +230,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
     [NativeName("CCircInterpolator")]
     [DXamlComposability(Modifier.Private)]
     [Guids(ClassGuid = "b21b9177-4ac9-434d-9b8b-368375c1887d")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public class CircleEase
      : Microsoft.UI.Xaml.Media.Animation.EasingFunctionBase
     {
@@ -238,6 +240,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
     [NativeName("CBackInterpolator")]
     [DXamlComposability(Modifier.Private)]
     [Guids(ClassGuid = "75780e85-dd59-4b56-ad01-78a18ec799e1")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public class BackEase
      : Microsoft.UI.Xaml.Media.Animation.EasingFunctionBase
     {
@@ -255,6 +258,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
     [NativeName("CExponentialInterpolator")]
     [DXamlComposability(Modifier.Private)]
     [Guids(ClassGuid = "8e2eecff-9a0b-466e-9b08-e6802e47c923")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public class ExponentialEase
      : Microsoft.UI.Xaml.Media.Animation.EasingFunctionBase
     {
@@ -272,6 +276,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
     [NativeName("CPowerInterpolator")]
     [DXamlComposability(Modifier.Private)]
     [Guids(ClassGuid = "9f361baa-8c67-4017-b39b-42c5bab6b427")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public class PowerEase
      : Microsoft.UI.Xaml.Media.Animation.EasingFunctionBase
     {
@@ -289,6 +294,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
     [NativeName("CQuadraticInterpolator")]
     [DXamlComposability(Modifier.Private)]
     [Guids(ClassGuid = "b602bfe3-7817-4456-98a0-2249c78905d3")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public class QuadraticEase
      : Microsoft.UI.Xaml.Media.Animation.EasingFunctionBase
     {
@@ -298,6 +304,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
     [NativeName("CCubicInterpolator")]
     [DXamlComposability(Modifier.Private)]
     [Guids(ClassGuid = "ea2c24e1-171b-4bac-a2b1-8e14d973f551")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public class CubicEase
      : Microsoft.UI.Xaml.Media.Animation.EasingFunctionBase
     {
@@ -307,6 +314,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
     [NativeName("CQuarticInterpolator")]
     [DXamlComposability(Modifier.Private)]
     [Guids(ClassGuid = "7dea9b41-a81b-4239-9e14-3b6fdf35a9ab")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public class QuarticEase
      : Microsoft.UI.Xaml.Media.Animation.EasingFunctionBase
     {
@@ -316,6 +324,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
     [NativeName("CQuinticInterpolator")]
     [DXamlComposability(Modifier.Private)]
     [Guids(ClassGuid = "3c808bdf-9cf6-4192-a26d-0dd1dc4acb87")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public class QuinticEase
      : Microsoft.UI.Xaml.Media.Animation.EasingFunctionBase
     {
@@ -325,6 +334,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
     [NativeName("CElasticInterpolator")]
     [DXamlComposability(Modifier.Private)]
     [Guids(ClassGuid = "22569172-8236-42aa-aa3a-856d1a773ef8")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public class ElasticEase
      : Microsoft.UI.Xaml.Media.Animation.EasingFunctionBase
     {
@@ -350,6 +360,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
     [NativeName("CBounceInterpolator")]
     [DXamlComposability(Modifier.Private)]
     [Guids(ClassGuid = "71481f67-6266-48fa-875f-53b9a38455da")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public class BounceEase
      : Microsoft.UI.Xaml.Media.Animation.EasingFunctionBase
     {
@@ -375,6 +386,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
     [NativeName("CSineInterpolator")]
     [DXamlComposability(Modifier.Private)]
     [Guids(ClassGuid = "18694f54-a460-44fd-945d-b99e5215abf3")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public class SineEase
      : Microsoft.UI.Xaml.Media.Animation.EasingFunctionBase
     {
@@ -384,6 +396,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
     [NativeName("CBeginStoryboard")]
     [ContentProperty("Storyboard")]
     [Guids(ClassGuid = "16a69bed-ff9d-4bdb-92c6-51c5d24a7f5e")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class BeginStoryboard
      : Microsoft.UI.Xaml.TriggerAction
     {
@@ -405,6 +418,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
     [ContentProperty("Children")]
     [CoreBaseType(typeof(Microsoft.UI.Xaml.Media.Animation.ParallelTimeline))]
     [Guids(ClassGuid = "443444f4-43ab-4998-a25d-8c502de96de4")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public sealed class Storyboard
      : Microsoft.UI.Xaml.Media.Animation.Timeline
     {
@@ -1248,7 +1262,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
     }
 
     [DXamlIdlGroup("coretypes2")]
-    [ClassFlags(HasBaseTypeInDXamlInterface = false)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [NativeName("CColorKeyFrameCollection")]
     [Guids(ClassGuid = "e7d1cf1b-9862-4cbe-b9ee-a2c87f035a7c")]
     public sealed class ColorKeyFrameCollection
@@ -1266,7 +1280,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
         public ColorKeyFrameCollection() { }
     }
 
-    [ClassFlags(HasBaseTypeInDXamlInterface = false)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [NativeName("CDoubleKeyFrameCollection")]
     [Guids(ClassGuid = "9854aadc-4b24-487b-a77e-fa5061e482f5")]
     public sealed class DoubleKeyFrameCollection
@@ -1285,7 +1299,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
     }
 
     [DXamlIdlGroup("coretypes2")]
-    [ClassFlags(HasBaseTypeInDXamlInterface = false)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [NativeName("CPointKeyFrameCollection")]
     [Guids(ClassGuid = "7f80847d-8398-4a48-8e5f-2f9131f5140c")]
     public sealed class PointKeyFrameCollection
@@ -1303,7 +1317,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
         public PointKeyFrameCollection() { }
     }
 
-    [ClassFlags(HasBaseTypeInDXamlInterface = false)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [NativeName("CObjectKeyFrameCollection")]
     [Guids(ClassGuid = "d12f34fc-8567-4406-9673-09c81b43fa91")]
     public sealed class ObjectKeyFrameCollection
@@ -1382,6 +1396,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
 
     [NativeName("CDiscreteDoubleKeyFrame")]
     [Guids(ClassGuid = "dbce3338-501a-49e0-8c09-266dd7510d4f")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class DiscreteDoubleKeyFrame
      : Microsoft.UI.Xaml.Media.Animation.DoubleKeyFrame
     {
@@ -1390,6 +1405,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
 
     [NativeName("CLinearDoubleKeyFrame")]
     [Guids(ClassGuid = "8344399d-36a4-4cee-834e-11f99e20d760")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class LinearDoubleKeyFrame
      : Microsoft.UI.Xaml.Media.Animation.DoubleKeyFrame
     {
@@ -1417,6 +1433,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
 
     [NativeName("CEasingDoubleKeyFrame")]
     [Guids(ClassGuid = "d296df57-dd91-4ae7-98fc-58b6eaba7f66")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class EasingDoubleKeyFrame
      : Microsoft.UI.Xaml.Media.Animation.DoubleKeyFrame
     {
@@ -1497,6 +1514,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
     [DXamlIdlGroup("coretypes2")]
     [NativeName("CDiscreteColorKeyFrame")]
     [Guids(ClassGuid = "66e97d62-2398-40fd-b8f1-a540e6bed225")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class DiscreteColorKeyFrame
      : Microsoft.UI.Xaml.Media.Animation.ColorKeyFrame
     {
@@ -1506,6 +1524,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
     [DXamlIdlGroup("coretypes2")]
     [NativeName("CLinearColorKeyFrame")]
     [Guids(ClassGuid = "5b8075f8-9d50-41bb-8710-7c268a1a4530")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class LinearColorKeyFrame
      : Microsoft.UI.Xaml.Media.Animation.ColorKeyFrame
     {
@@ -1535,6 +1554,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
     [DXamlIdlGroup("coretypes2")]
     [NativeName("CEasingColorKeyFrame")]
     [Guids(ClassGuid = "ac66af9d-21ce-49ac-98ff-49ae33dacf35")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class EasingColorKeyFrame
      : Microsoft.UI.Xaml.Media.Animation.ColorKeyFrame
     {
@@ -1615,6 +1635,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
     [DXamlIdlGroup("coretypes2")]
     [NativeName("CDiscretePointKeyFrame")]
     [Guids(ClassGuid = "b5cf70f5-9308-4ed0-ab85-26d30ec27fcc")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class DiscretePointKeyFrame
      : Microsoft.UI.Xaml.Media.Animation.PointKeyFrame
     {
@@ -1624,6 +1645,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
     [DXamlIdlGroup("coretypes2")]
     [NativeName("CLinearPointKeyFrame")]
     [Guids(ClassGuid = "c7785333-e097-4b40-a0d5-3e1392b53fc7")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class LinearPointKeyFrame
      : Microsoft.UI.Xaml.Media.Animation.PointKeyFrame
     {
@@ -1653,6 +1675,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
     [DXamlIdlGroup("coretypes2")]
     [NativeName("CEasingPointKeyFrame")]
     [Guids(ClassGuid = "01503db8-fe95-4a42-b754-6c2d52c38922")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class EasingPointKeyFrame
      : Microsoft.UI.Xaml.Media.Animation.PointKeyFrame
     {
@@ -1723,13 +1746,14 @@ namespace Microsoft.UI.Xaml.Media.Animation
 
     [NativeName("CDiscreteObjectKeyFrame")]
     [Guids(ClassGuid = "17587f66-538c-45a3-9197-3ac0170354fd")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class DiscreteObjectKeyFrame
      : Microsoft.UI.Xaml.Media.Animation.ObjectKeyFrame
     {
         public DiscreteObjectKeyFrame() { }
     }
 
-    [ClassFlags(HasBaseTypeInDXamlInterface = false)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [NativeName("CTimelineCollection")]
     [Guids(ClassGuid = "ad375b68-2393-44f4-91b6-65138f8e55ab")]
     public sealed class TimelineCollection
@@ -1765,6 +1789,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
     [Implements(typeof(Microsoft.UI.Xaml.Media.Animation.ITransitionPrivate))]
     [Implements(typeof(Microsoft.UI.Xaml.Media.Animation.ITransitionFactoryPrivate), IsStaticInterface = true)]
     [Guids(ClassGuid = "86c493cc-6096-4510-a9b5-4ba03fd412fd")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public class Transition
      : Microsoft.UI.Xaml.DependencyObject
     {
@@ -2144,7 +2169,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
     }
 
     [AllowsMultipleAssociations]
-    [ClassFlags(HasBaseTypeInDXamlInterface = false)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [NativeName("CTransitionCollection")]
     [Guids(ClassGuid = "fd7094ca-066e-405c-8230-4580987ca9bd")]
     public sealed class TransitionCollection

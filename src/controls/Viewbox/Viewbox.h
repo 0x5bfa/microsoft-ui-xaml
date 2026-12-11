@@ -6,7 +6,7 @@
 
 #pragma once
 
-class CViewbox final : public CFrameworkElement
+class CViewbox : public CFrameworkElement
 {
 private:
     CViewbox(_In_ CCoreServices *pCore)
@@ -21,7 +21,7 @@ private:
 
 public:
     // Creation method
-    DECLARE_CREATE(CViewbox);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

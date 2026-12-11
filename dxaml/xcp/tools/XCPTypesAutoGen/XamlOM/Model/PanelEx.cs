@@ -13,6 +13,7 @@ namespace Microsoft.UI.Xaml
     [VelocityFeature("Feature_Xaml2018")]
     [Guids(ClassGuid = "f8330cc6-6a96-44b2-8f59-04f38d07a3c9")]
     [ContentProperty("Children")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public class PanelEx
      : Microsoft.UI.Xaml.UIElement
     {

@@ -3,7 +3,7 @@
 
 #pragma once
 
-class CStackPanel final : public CPanel
+class CStackPanel : public CPanel
 {
 protected:
     CStackPanel(_In_ CCoreServices *pCore) : CPanel( pCore )
@@ -28,7 +28,7 @@ protected:
 
 public:
 // Creation method
-    DECLARE_CREATE(CStackPanel);
+    DECLARE_UNIFIED_CREATE();
 
 // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

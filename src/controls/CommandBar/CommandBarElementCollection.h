@@ -8,7 +8,7 @@
 #include <FxCallbacks.h>
 
 // This class is the native peer of CommandBar.PrimaryCommands & SecondaryCommands
-class CCommandBarElementCollection final : public CDependencyObjectCollection
+class CCommandBarElementCollection : public CDependencyObjectCollection
 {
 private:
     CCommandBarElementCollection(_In_ CCoreServices *pCore)
@@ -17,7 +17,7 @@ private:
     }
 
 public:
-    DECLARE_CREATE(CCommandBarElementCollection);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

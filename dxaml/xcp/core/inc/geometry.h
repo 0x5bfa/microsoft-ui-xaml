@@ -435,7 +435,7 @@ protected:
 //      A collection of geometries.
 //
 //------------------------------------------------------------------------
-class CGeometryCollection final : public CDOCollection
+class CGeometryCollection : public CDOCollection
 {
 private:
     CGeometryCollection(_In_ CCoreServices *pCore)
@@ -443,7 +443,7 @@ private:
     {}
 
 public:
-    DECLARE_CREATE(CGeometryCollection);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override
@@ -483,7 +483,7 @@ public:
 //
 //------------------------------------------------------------------------
 
-class CGeometryGroup final : public CGeometry
+class CGeometryGroup : public CGeometry
 {
 private:
     CGeometryGroup(_In_ CCoreServices *pCore)
@@ -507,7 +507,7 @@ protected:
         ) override;
 
 public:
-    DECLARE_CREATE(CGeometryGroup);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

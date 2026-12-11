@@ -7,7 +7,7 @@
 #include "DependencyObjectTraits.h"
 #include "DependencyObjectTraits.g.h"
 
-class CTransformCollection final : public CDOCollection
+class CTransformCollection : public CDOCollection
 {
     CTransformCollection(_In_ CCoreServices *pCore)
         : CDOCollection(pCore)
@@ -20,7 +20,7 @@ public:
     {}
 #endif
 
-    DECLARE_CREATE(CTransformCollection);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

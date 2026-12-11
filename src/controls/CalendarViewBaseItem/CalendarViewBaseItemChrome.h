@@ -322,7 +322,7 @@ protected:
     ~CCalendarViewItemChrome() override{}
 
 public:
-    DECLARE_CREATE(CCalendarViewItemChrome);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {
@@ -351,7 +351,7 @@ protected:
     ~CCalendarViewDayItemChrome() override{}
 
 public:
-    DECLARE_CREATE(CCalendarViewDayItemChrome);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

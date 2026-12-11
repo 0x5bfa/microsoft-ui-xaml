@@ -3,6 +3,16 @@
 
 #pragma once
 
+namespace DirectUI
+{
+    template <typename TNative, typename TFramework, bool ConstructFrameworkEagerly>
+    class UnifiedFrameworkObject;
+}
+
+#define DECLARE_UNIFIED_CREATE() \
+    template <typename, typename, bool> friend class DirectUI::UnifiedFrameworkObject; \
+    static _Check_return_ HRESULT Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+
 //
 // Macros for defining the object Create method.  Use these on any parser or OM objects to ensure
 // consistent behavior.

@@ -6,7 +6,7 @@
 #include <RPNode.h>
 #include <RPGraph.h>
 
-class CRelativePanel final : public CPanel
+class CRelativePanel : public CPanel
 {
 protected:
     CRelativePanel(_In_ CCoreServices *pCore);
@@ -18,7 +18,7 @@ public:
     ~CRelativePanel() override;
 
     // Creation method
-    DECLARE_CREATE(CRelativePanel);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

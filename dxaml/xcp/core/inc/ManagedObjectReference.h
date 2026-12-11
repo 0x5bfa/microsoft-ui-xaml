@@ -13,7 +13,7 @@
 //  It doesn't keep track of its parent, but can be shared.
 //
 
-class CManagedObjectReference final : public CNoParentShareableDependencyObject
+class CManagedObjectReference : public CNoParentShareableDependencyObject
 {
 public:
     CManagedObjectReference(_In_ CCoreServices *pCore)
@@ -36,7 +36,7 @@ public:
 
 // Creation method
 
-    DECLARE_CREATE(CManagedObjectReference);
+    DECLARE_UNIFIED_CREATE();
 
 // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

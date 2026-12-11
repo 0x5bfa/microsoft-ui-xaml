@@ -15,7 +15,7 @@ protected:
     {}
 
 public:
-    DECLARE_CREATE(CRangeBase);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

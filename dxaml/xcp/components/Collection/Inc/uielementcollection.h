@@ -12,7 +12,7 @@ class CTransitionRoot;
 class UIElementCollectionUnloadingStorage;
 struct ICollectionChangeCallback;
 
-class CUIElementCollection final : public CDOCollection
+class CUIElementCollection : public CDOCollection
 {
 public:
     CUIElementCollection(_In_ CCoreServices *pCore)
@@ -21,7 +21,7 @@ public:
 
     ~CUIElementCollection() override;
 
-    DECLARE_CREATE(CUIElementCollection);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

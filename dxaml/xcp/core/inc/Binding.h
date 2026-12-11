@@ -20,7 +20,7 @@ protected:
 
 public:
     // Creation method
-    DECLARE_CREATE(CBindingBase);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override
@@ -37,7 +37,7 @@ public:
 
 };
 
-class CBinding final : public CBindingBase
+class CBinding : public CBindingBase
 {
 private:
     CBinding(_In_ CCoreServices* pCore)
@@ -48,7 +48,7 @@ private:
 
 public:
     // Creation method
-    DECLARE_CREATE(CBinding);
+    DECLARE_UNIFIED_CREATE();
 
     _Check_return_ HRESULT SetBinding(
         _In_ CDependencyObject* pDependencyObject,
@@ -68,7 +68,7 @@ public:
     xstring_ptr m_strPath;
 };
 
-class CRelativeSource final : public CMarkupExtensionBase
+class CRelativeSource : public CMarkupExtensionBase
 {
 protected:
     CRelativeSource(_In_ CCoreServices *pCore)
@@ -82,7 +82,7 @@ protected:
     }
 
 public:
-    DECLARE_CREATE(CRelativeSource);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

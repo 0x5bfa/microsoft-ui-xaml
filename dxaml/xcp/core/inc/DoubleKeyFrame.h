@@ -31,7 +31,7 @@ public:
 };
 
 //
-class CLinearDoubleKeyFrame final : public CDoubleKeyFrame
+class CLinearDoubleKeyFrame : public CDoubleKeyFrame
 {
 protected:
     CLinearDoubleKeyFrame(_In_ CCoreServices *pCore)
@@ -45,7 +45,7 @@ public:
     {}
 #endif
 
-    DECLARE_CREATE(CLinearDoubleKeyFrame);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {
@@ -69,7 +69,7 @@ public:
 };
 
 //
-class CDiscreteDoubleKeyFrame final : public CDoubleKeyFrame
+class CDiscreteDoubleKeyFrame : public CDoubleKeyFrame
 {
 protected:
     CDiscreteDoubleKeyFrame(_In_ CCoreServices *pCore)
@@ -83,7 +83,7 @@ public:
     {}
 #endif
 
-    DECLARE_CREATE(CDiscreteDoubleKeyFrame);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {
@@ -151,7 +151,7 @@ public:
 };
 
 //
-class CEasingDoubleKeyFrame final : public CDoubleKeyFrame
+class CEasingDoubleKeyFrame : public CDoubleKeyFrame
 {
 protected:
     CEasingDoubleKeyFrame(_In_ CCoreServices *pCore)
@@ -167,7 +167,7 @@ public:
 
     ~CEasingDoubleKeyFrame() override;
 
-    DECLARE_CREATE(CEasingDoubleKeyFrame);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {
@@ -192,7 +192,7 @@ public:
 };
 
 //
-class CDoubleKeyFrameCollection final : public CKeyFrameCollection
+class CDoubleKeyFrameCollection : public CKeyFrameCollection
 {
 private:
     CDoubleKeyFrameCollection(_In_ CCoreServices *pCore)
@@ -206,7 +206,7 @@ public:
     {}
 #endif
 
-    DECLARE_CREATE(CDoubleKeyFrameCollection);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

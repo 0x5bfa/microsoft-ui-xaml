@@ -6,7 +6,7 @@
 
 class VisualTree;
 
-class CXamlIslandRootCollection final : public CPanel
+class CXamlIslandRootCollection : public CPanel
 {
 private:
     CXamlIslandRootCollection(_In_ CCoreServices *pCore)
@@ -17,7 +17,7 @@ private:
     ~CXamlIslandRootCollection() override;
 
 public:
-    DECLARE_CREATE(CXamlIslandRootCollection);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

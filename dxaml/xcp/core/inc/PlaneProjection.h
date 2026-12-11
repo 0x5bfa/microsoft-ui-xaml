@@ -5,12 +5,12 @@
 
 #include "Projection.h"
 
-class CPlaneProjection final : public CProjection
+class CPlaneProjection : public CProjection
 {
 public:
     ~CPlaneProjection() override {};
 
-    DECLARE_CREATE(CPlaneProjection);
+    DECLARE_UNIFIED_CREATE();
 
     // PlaneProjection accessor to get the 3D matrix used to create a given plane projection.
     _Check_return_ HRESULT static GetProjectionMatrix(

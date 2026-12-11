@@ -37,7 +37,7 @@ ProjectionClipAgainstNearPlane(
 class CProjection : public CMultiParentShareableDependencyObject
 {
 public:
-    DECLARE_CREATE(CProjection);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

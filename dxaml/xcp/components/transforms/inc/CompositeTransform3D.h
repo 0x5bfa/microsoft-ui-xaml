@@ -5,7 +5,7 @@
 
 #include "Transform3D.h"
 
-class CCompositeTransform3D final : public CTransform3D
+class CCompositeTransform3D : public CTransform3D
 {
 public:
     CCompositeTransform3D()
@@ -15,7 +15,7 @@ public:
 
     ~CCompositeTransform3D() override = default;
 
-    DECLARE_CREATE(CCompositeTransform3D);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

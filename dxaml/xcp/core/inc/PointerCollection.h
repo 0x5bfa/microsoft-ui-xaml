@@ -5,7 +5,7 @@
 
 #include <DOCollection.h>
 
-class CPointerCollection final : public CDOCollection
+class CPointerCollection : public CDOCollection
 {
 protected:
     CPointerCollection(_In_ CCoreServices *pCore)
@@ -13,7 +13,7 @@ protected:
     {}
 
 public:
-    DECLARE_CREATE(CPointerCollection);
+    DECLARE_UNIFIED_CREATE();
 
 public:
     KnownTypeIndex GetTypeIndex() const override

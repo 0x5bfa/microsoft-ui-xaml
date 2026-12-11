@@ -6,7 +6,7 @@
 #include <CDependencyObject.h>
 #include <DependencyObjectTraits.h>
 
-class CPointer final : public CDependencyObject
+class CPointer : public CDependencyObject
 {
 protected:
     CPointer(_In_ CCoreServices *pCore)
@@ -15,7 +15,7 @@ protected:
 
 public:
     // Creation method
-    DECLARE_CREATE(CPointer);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

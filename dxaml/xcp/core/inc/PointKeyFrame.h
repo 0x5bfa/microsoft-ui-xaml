@@ -28,7 +28,7 @@ public:
     XPOINTF m_ptValue = {};
 };
 
-class CLinearPointKeyFrame final : public CPointKeyFrame
+class CLinearPointKeyFrame : public CPointKeyFrame
 {
 protected:
     CLinearPointKeyFrame( _In_ CCoreServices *pCore )
@@ -36,7 +36,7 @@ protected:
     {}
 
 public:
-    DECLARE_CREATE(CLinearPointKeyFrame);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {
@@ -51,7 +51,7 @@ public:
     }
 };
 
-class CDiscretePointKeyFrame final : public CPointKeyFrame
+class CDiscretePointKeyFrame : public CPointKeyFrame
 {
 protected:
     CDiscretePointKeyFrame( _In_ CCoreServices *pCore )
@@ -59,7 +59,7 @@ protected:
     {}
 
 public:
-    DECLARE_CREATE(CDiscretePointKeyFrame);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {
@@ -101,7 +101,7 @@ public:
     CKeySpline *m_pKeySpline = nullptr;
 };
 
-class CEasingPointKeyFrame final : public CPointKeyFrame
+class CEasingPointKeyFrame : public CPointKeyFrame
 {
 protected:
     CEasingPointKeyFrame( _In_ CCoreServices *pCore )
@@ -111,7 +111,7 @@ protected:
     ~CEasingPointKeyFrame() override;
 
 public:
-    DECLARE_CREATE(CEasingPointKeyFrame);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {
@@ -127,7 +127,7 @@ public:
     CDependencyObject *m_pEasingFunction = nullptr;
 };
 
-class CPointKeyFrameCollection final : public CKeyFrameCollection
+class CPointKeyFrameCollection : public CKeyFrameCollection
 {
 private:
     CPointKeyFrameCollection(_In_ CCoreServices *pCore)
@@ -135,7 +135,7 @@ private:
     {}
 
 public:
-    DECLARE_CREATE(CPointKeyFrameCollection);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

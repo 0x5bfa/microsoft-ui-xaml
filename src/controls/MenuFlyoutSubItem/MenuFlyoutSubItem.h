@@ -22,7 +22,7 @@ protected:
     _Check_return_ HRESULT LeaveImpl(_In_ CDependencyObject *pNamescopeOwner, _In_ LeaveParams params) final;
 
 public:
-    DECLARE_CREATE(CMenuFlyoutSubItem);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

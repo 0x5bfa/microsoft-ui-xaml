@@ -6,11 +6,11 @@
 //  Abstract:
 //      A trivial AutomationPeerAnnotation Collection to facilitate DXAML marshalling.
 
-class CAutomationPeerCollection final : public CDOCollection
+class CAutomationPeerCollection : public CDOCollection
 {
 public:
     // Creation method
-    DECLARE_CREATE(CAutomationPeerCollection);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

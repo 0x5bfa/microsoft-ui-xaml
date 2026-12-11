@@ -20,7 +20,7 @@ protected:
     {}
 
 public:
-    DECLARE_CREATE(CGeneralTransform);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

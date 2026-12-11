@@ -13,7 +13,7 @@ class CDeferredElementStorage;
 class CDeferredStorage;
 
 // Element proxy object
-class CDeferredElement final
+class CDeferredElement
     : public CDependencyObject
     , public ICustomWriterRuntimeDataReceiver
 {
@@ -25,7 +25,7 @@ class CDeferredElement final
 public:
     ~CDeferredElement() override;
 
-    DECLARE_CREATE(CDeferredElement);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

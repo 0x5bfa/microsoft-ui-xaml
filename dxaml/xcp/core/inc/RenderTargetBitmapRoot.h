@@ -13,7 +13,7 @@ class HitTestPolygon;
 //  Synopsis: Used to hook up the disconnected elements needed for RenderTargetBitmaps
 //
 //------------------------------------------------------------------------
-class CRenderTargetBitmapRoot final : public CPanel
+class CRenderTargetBitmapRoot : public CPanel
 {
     friend class HWWalk;
 
@@ -45,7 +45,7 @@ public:
         return DependencyObjectTraits<CRenderTargetBitmapRoot>::Index;
     }
 
-    DECLARE_CREATE(CRenderTargetBitmapRoot);
+    DECLARE_UNIFIED_CREATE();
 
     bool GetIsLayoutElement() const final { return true; }
 

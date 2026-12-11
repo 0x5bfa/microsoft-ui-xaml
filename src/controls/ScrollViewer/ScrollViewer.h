@@ -12,7 +12,7 @@ protected:
     ~CScrollViewer() override;
 
 public:
-    DECLARE_CREATE(CScrollViewer);
+    DECLARE_UNIFIED_CREATE();
 
     _Check_return_ HRESULT EnsureManipulationTransformPropertySet(
         _Outptr_result_nullonfailure_ WUComp::ICompositionPropertySet **result);

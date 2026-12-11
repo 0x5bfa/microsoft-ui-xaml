@@ -13,7 +13,7 @@ protected:
     ~CPanelEx() override = default;
 
 public:
-    DECLARE_CREATE(CPanelEx);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const final
     {

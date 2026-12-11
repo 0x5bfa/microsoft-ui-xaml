@@ -91,6 +91,7 @@ namespace Microsoft.UI.Xaml.Controls
     [NativeName("CIconSourceElement")]
     [Platform(typeof(Microsoft.UI.Xaml.WinUIContract), 1)]
     [Guids(ClassGuid = "a4a27b61-eb74-4d59-88dd-4898820884a0")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public class IconSourceElement : Microsoft.UI.Xaml.Controls.IconElement
     {
         [NativeStorageType(ValueType.valueObject)]

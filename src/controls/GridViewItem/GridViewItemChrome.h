@@ -10,7 +10,7 @@ protected:
     ~CGridViewItemChrome() override { }
 
 public:
-    DECLARE_CREATE(CGridViewItemChrome);
+    DECLARE_UNIFIED_CREATE();
     KnownTypeIndex GetTypeIndex() const override
     {
         return DependencyObjectTraits<CGridViewItemChrome>::Index;

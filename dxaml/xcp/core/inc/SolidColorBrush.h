@@ -30,7 +30,7 @@ public:
         return DependencyObjectTraits<CSolidColorBrush>::Index;
     }
 
-    DECLARE_SHAREABLEDEPENDENCYOBJECT_CLONE(CSolidColorBrush);
+    _Check_return_ HRESULT Clone(_Outptr_ CNoParentShareableDependencyObject** clone) override;
 
     _Check_return_ HRESULT UpdateAcceleratedBrush(
         _In_ const D2DRenderParams &renderParams
@@ -85,7 +85,7 @@ public:
     bool m_isWUCBrushDirty          : 1;
 };
 
-class CTransparentUnoptimizedBrush final : public CSolidColorBrush
+class CTransparentUnoptimizedBrush : public CSolidColorBrush
 {
     CTransparentUnoptimizedBrush(_In_ CCoreServices *pCore)
         : CSolidColorBrush(pCore)
@@ -94,21 +94,6 @@ class CTransparentUnoptimizedBrush final : public CSolidColorBrush
     ~CTransparentUnoptimizedBrush() override {};
 
 public:
-    static _Check_return_ HRESULT Create(
-        _Outptr_ CDependencyObject **ppObject,
-        _In_ CREATEPARAMETERS *pCreate
-        )
-    {
-        HRESULT hr = S_OK;
-
-        CTransparentUnoptimizedBrush* _this = new CTransparentUnoptimizedBrush(pCreate->m_pCore);
-        IFC(ValidateAndInit(_this, ppObject));
-
-        _this = NULL;
-
-    Cleanup:
-        delete _this;
-        RRETURN(hr);
-    }
+    DECLARE_UNIFIED_CREATE();
 };
 

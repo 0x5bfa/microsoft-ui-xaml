@@ -8,7 +8,7 @@
 #include "UIElementWeakCollection.h"
 #include "ICollectionChangeCallback.h"
 
-class CThemeShadow final
+class CThemeShadow
     : public CShadow
     , public ICollectionChangeCallback
 {
@@ -23,7 +23,7 @@ protected:
 
 public:
 // Creation method
-    DECLARE_CREATE(CThemeShadow);
+    DECLARE_UNIFIED_CREATE();
 
 // CNoParentShareableDependencyObject overrides
     DECLARE_SHAREABLEDEPENDENCYOBJECT_CLONE(CThemeShadow);

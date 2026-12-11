@@ -22,7 +22,7 @@ public:
         Full
     };
 
-    DECLARE_CREATE(CFlyoutBase);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

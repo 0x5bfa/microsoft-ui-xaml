@@ -9,7 +9,7 @@ class CStateTriggerBase : public CMultiParentShareableDependencyObject
 {
 public:
     // Creation method
-    DECLARE_CREATE(CStateTriggerBase);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

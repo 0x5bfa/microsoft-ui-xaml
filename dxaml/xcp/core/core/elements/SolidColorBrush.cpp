@@ -5,6 +5,8 @@
 #include "TimeMgr.h"
 #include <CColor.h>
 #include <GraphicsUtility.h>
+#include "SolidColorBrush.g.h"
+#include "UnifiedFrameworkObject.h"
 
 //------------------------------------------------------------------------
 //
@@ -18,22 +20,39 @@ CSolidColorBrush::Create(
     _In_ CREATEPARAMETERS *pCreate
 )
 {
-    HRESULT hr = S_OK;
+    using Object = DirectUI::UnifiedFrameworkObject<CSolidColorBrush, DirectUI::SolidColorBrush, false>;
+    std::unique_ptr<CSolidColorBrush> brush(Object::Allocate(pCreate->m_outer, pCreate->m_pCore));
+    CDependencyObject* initialized = nullptr;
+    IFC_RETURN(ValidateAndInit(brush.get(), &initialized));
 
-    CSolidColorBrush* _this = new CSolidColorBrush(pCreate->m_pCore);
-    CDependencyObject *pTemp = nullptr;
-    IFC(ValidateAndInit(_this, &pTemp));
-
-    if ( pCreate->m_value.GetType() == valueString || pCreate->m_value.GetType() == valueColor)
+    if (pCreate->m_value.GetType() == valueString || pCreate->m_value.GetType() == valueColor)
     {
-        IFC(_this->FromStringOrColor(pCreate));
+        IFC_RETURN(brush->FromStringOrColor(pCreate));
     }
-   *ppObject = pTemp;
-    _this = nullptr;
+    *ppObject = brush.release();
+    return S_OK;
+}
 
-Cleanup:
-    if(pTemp) delete _this;
-    return hr;
+_Check_return_ HRESULT CSolidColorBrush::Clone(_Outptr_ CNoParentShareableDependencyObject** clone)
+{
+    using Object = DirectUI::UnifiedFrameworkObject<CSolidColorBrush, DirectUI::SolidColorBrush, false>;
+    HRESULT hr = S_OK;
+    xref_ptr<CSolidColorBrush> brush;
+    brush.attach(Object::Allocate(nullptr, *this, hr));
+    IFC_RETURN(hr);
+    IFC_RETURN(brush->ClonePropertySetField(this));
+    *clone = brush.detach();
+    return S_OK;
+}
+
+_Check_return_ HRESULT CTransparentUnoptimizedBrush::Create(
+    _Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = DirectUI::UnifiedFrameworkObject<CTransparentUnoptimizedBrush, DirectUI::SolidColorBrush, false>;
+    std::unique_ptr<CSolidColorBrush> brush(Object::Allocate(parameters->m_outer, parameters->m_pCore));
+    IFC_RETURN(ValidateAndInit(brush.get(), object));
+    brush.release();
+    return S_OK;
 }
 
 //------------------------------------------------------------------------

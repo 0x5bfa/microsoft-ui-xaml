@@ -7,7 +7,7 @@
 #include <DependencyObjectTraits.h>
 #include <DependencyObjectTraits.g.h>
 
-class CVisualTransitionCollection final : public CDOCollection
+class CVisualTransitionCollection : public CDOCollection
 {
 public:
     CVisualTransitionCollection(_In_ CCoreServices *pCore)
@@ -15,7 +15,7 @@ public:
     {}
 
     // Creation method
-    DECLARE_CREATE(CVisualTransitionCollection);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

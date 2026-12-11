@@ -22,7 +22,7 @@
 //      Object created for <Image> tag on Jupiter.
 //
 //------------------------------------------------------------------------
-class CImage final : public CImageBase, public IXcpImageSharingEngineNotify
+class CImage : public CImageBase, public IXcpImageSharingEngineNotify
 {
 protected:
     CImage(_In_ CCoreServices *pCore);
@@ -31,7 +31,7 @@ protected:
 
 public:
    // Creation method
-    DECLARE_CREATE(CImage);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

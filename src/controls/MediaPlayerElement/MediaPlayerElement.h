@@ -5,10 +5,10 @@
 
 class CMediaPlayerPresenter;
 
-class CMediaPlayerElement final : public CControl
+class CMediaPlayerElement : public CControl
 {
 public:
-    DECLARE_CREATE(CMediaPlayerElement);
+    DECLARE_UNIFIED_CREATE();
 
     CMediaPlayerElement(_In_ CCoreServices *pCore)
         : CControl(pCore),

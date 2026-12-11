@@ -64,7 +64,7 @@ enum class TextMode : uint32_t
 //
 //------------------------------------------------------------------------
 
-class CTextBlock final : public CFrameworkElement
+class CTextBlock : public CFrameworkElement
 {
     friend class JupiterTextHelper;
 
@@ -74,7 +74,7 @@ private:
 
 public:
 
-    DECLARE_CREATE(CTextBlock);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

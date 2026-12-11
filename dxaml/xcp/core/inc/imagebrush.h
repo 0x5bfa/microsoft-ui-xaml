@@ -70,7 +70,7 @@ protected:
     ~CImageBrush() override;
 
 public:
-    DECLARE_CREATE(CImageBrush);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
 

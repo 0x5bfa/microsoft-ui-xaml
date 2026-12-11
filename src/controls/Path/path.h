@@ -3,7 +3,7 @@
 
 #pragma once
 
-class CPath final : public CShape
+class CPath : public CShape
 {
 protected:
     CPath(_In_ CCoreServices *pCore)
@@ -15,7 +15,7 @@ protected:
    ~CPath() override;
 
 public:
-    DECLARE_CREATE(CPath);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

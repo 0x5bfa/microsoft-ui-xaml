@@ -7,7 +7,7 @@ class CStateTrigger : public CStateTriggerBase
 {
 public:
     // Creation method
-    DECLARE_CREATE(CStateTrigger);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

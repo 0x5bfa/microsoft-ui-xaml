@@ -7,7 +7,7 @@
 
 class WinRTExpressionConversionContext;
 
-class CRotateTransform final : public CTransform
+class CRotateTransform : public CTransform
 {
 private:
     CRotateTransform(_In_ CCoreServices *pCore)
@@ -36,7 +36,7 @@ public:
     {}
 #endif
 
-    DECLARE_CREATE(CRotateTransform);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

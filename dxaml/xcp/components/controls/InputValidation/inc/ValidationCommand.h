@@ -15,7 +15,7 @@ public:
 
     CInputValidationCommand(_In_ CCoreServices* core);
 
-    DECLARE_CREATE(CInputValidationCommand);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

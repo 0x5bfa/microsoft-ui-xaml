@@ -5,7 +5,7 @@
 
 class VisualContentRenderer;
 
-class CLine final : public CShape
+class CLine : public CShape
 {
 protected:
     CLine(_In_ CCoreServices *pCore)
@@ -13,7 +13,7 @@ protected:
     {}
 
 public:
-    DECLARE_CREATE(CLine);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override
@@ -41,7 +41,7 @@ public:
 //
 //------------------------------------------------------------------------
 
-class CLineGeometry final : public CGeometry
+class CLineGeometry : public CGeometry
 {
 private:
     CLineGeometry(_In_ CCoreServices *pCore)
@@ -49,7 +49,7 @@ private:
     {}
 
 public:
-    DECLARE_CREATE(CLineGeometry);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

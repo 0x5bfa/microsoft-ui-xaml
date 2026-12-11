@@ -21,7 +21,7 @@ protected:
     _Check_return_ HRESULT SetValue(_In_ const SetValueParams& args) override;
 
 public:
-    DECLARE_CREATE(CWindow);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

@@ -3,7 +3,7 @@
 
 #pragma once
 
-class CInertiaTranslationBehavior final : public CDependencyObject
+class CInertiaTranslationBehavior : public CDependencyObject
 {
 protected:
     CInertiaTranslationBehavior(_In_ CCoreServices *pCore)
@@ -12,7 +12,7 @@ protected:
 
 public:
 // Creation method
-    DECLARE_CREATE(CInertiaTranslationBehavior);
+    DECLARE_UNIFIED_CREATE();
 
 // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

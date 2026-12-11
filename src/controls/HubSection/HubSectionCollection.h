@@ -8,7 +8,7 @@
 #include <FxCallbacks.h>
 
 // This class is the native peer of Hub.Sections
-class CHubSectionCollection final : public CDependencyObjectCollection
+class CHubSectionCollection : public CDependencyObjectCollection
 {
 private:
     CHubSectionCollection(_In_ CCoreServices *pCore)
@@ -16,7 +16,7 @@ private:
     {}
 
 public:
-    DECLARE_CREATE(CHubSectionCollection);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

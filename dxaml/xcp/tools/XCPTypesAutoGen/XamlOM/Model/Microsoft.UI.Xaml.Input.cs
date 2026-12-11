@@ -707,6 +707,7 @@ namespace Microsoft.UI.Xaml.Input
     [NativeName("CPointerCollection")]
     [Modifier(Modifier.Internal)]
     [Guids(ClassGuid = "60e014d5-7025-4f7b-b57b-92095ee9142b")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class PointerCollection
      : Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection<Pointer>
     {
@@ -1319,7 +1320,7 @@ namespace Microsoft.UI.Xaml.Input
 
     [TypeFlags(IsCreateableFromXAML = false)]
     [NativeName("CManipulationDelta")]
-    [ClassFlags(HasBaseTypeInDXamlInterface = false, IsCreateableAfterV2 = false, IsVisibleInXAML = false)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, IsCreateableAfterV2 = false, IsVisibleInXAML = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "5ddadc0d-abfc-4738-b4aa-c7fbaad1cb6b")]
     internal sealed class ManipulationDelta
      : Microsoft.UI.Xaml.DependencyObject
@@ -1329,7 +1330,7 @@ namespace Microsoft.UI.Xaml.Input
 
     [TypeFlags(IsCreateableFromXAML = false)]
     [NativeName("CManipulationVelocities")]
-    [ClassFlags(HasBaseTypeInDXamlInterface = false, IsCreateableAfterV2 = false, IsVisibleInXAML = false)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, IsCreateableAfterV2 = false, IsVisibleInXAML = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "da49c6f7-6615-464f-8c47-539e5f26bac1")]
     internal sealed class ManipulationVelocities
      : Microsoft.UI.Xaml.DependencyObject
@@ -1340,7 +1341,7 @@ namespace Microsoft.UI.Xaml.Input
     [CodeGen(partial: true)]
     [TypeFlags(IsCreateableFromXAML = false)]
     [NativeName("CManipulationPivot")]
-    [ClassFlags(HasBaseTypeInDXamlInterface = false, IsCreateableAfterV2 = false, IsVisibleInXAML = false)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, IsCreateableAfterV2 = false, IsVisibleInXAML = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "b38574e9-ef01-4695-ad24-028bf9da6fe9")]
     public sealed class ManipulationPivot
      : Microsoft.UI.Xaml.DependencyObject
@@ -1371,7 +1372,7 @@ namespace Microsoft.UI.Xaml.Input
 
     [TypeFlags(IsCreateableFromXAML = false)]
     [NativeName("CInertiaExpansionBehavior")]
-    [ClassFlags(HasBaseTypeInDXamlInterface = false, IsCreateableAfterV2 = false, IsVisibleInXAML = false)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, IsCreateableAfterV2 = false, IsVisibleInXAML = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "db2325f4-7e34-46b9-9bf7-59ae4ee4a9e1")]
     public sealed class InertiaExpansionBehavior
      : Microsoft.UI.Xaml.DependencyObject
@@ -1399,7 +1400,7 @@ namespace Microsoft.UI.Xaml.Input
 
     [TypeFlags(IsCreateableFromXAML = false)]
     [NativeName("CInertiaRotationBehavior")]
-    [ClassFlags(HasBaseTypeInDXamlInterface = false, IsCreateableAfterV2 = false, IsVisibleInXAML = false)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, IsCreateableAfterV2 = false, IsVisibleInXAML = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "9cdeb78d-ca15-4fea-8c89-dab027bac148")]
     public sealed class InertiaRotationBehavior
      : Microsoft.UI.Xaml.DependencyObject
@@ -1427,7 +1428,7 @@ namespace Microsoft.UI.Xaml.Input
 
     [TypeFlags(IsCreateableFromXAML = false)]
     [NativeName("CInertiaTranslationBehavior")]
-    [ClassFlags(HasBaseTypeInDXamlInterface = false, IsCreateableAfterV2 = false, IsVisibleInXAML = false)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, IsCreateableAfterV2 = false, IsVisibleInXAML = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "dda979fb-f67f-459b-bb2d-f1f4edfd12eb")]
     public sealed class InertiaTranslationBehavior
      : Microsoft.UI.Xaml.DependencyObject
@@ -1455,7 +1456,7 @@ namespace Microsoft.UI.Xaml.Input
 
     [TypeFlags(IsCreateableFromXAML = false)]
     [NativeName("CPointer")]
-    [ClassFlags(HasBaseTypeInDXamlInterface = false, IsCreateableAfterV2 = false, IsVisibleInXAML = false)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, IsCreateableAfterV2 = false, IsVisibleInXAML = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "3f966f30-289a-45de-960c-049b5674cfde")]
     public sealed class Pointer
      : Microsoft.UI.Xaml.DependencyObject
@@ -1643,7 +1644,7 @@ namespace Microsoft.UI.Xaml.Input
 
     }
 
-    [ClassFlags(HasBaseTypeInDXamlInterface = false, IsHiddenFromIdl = true)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, IsHiddenFromIdl = true, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [TypeFlags(IsCreateableFromXAML = false)]
     [NativeName("CKeyboardAcceleratorCollection")]
     [Guids(ClassGuid = "d7c34d6a-076e-466f-84f6-7d8af5585b9f")]

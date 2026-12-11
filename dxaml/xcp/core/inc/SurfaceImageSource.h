@@ -20,7 +20,7 @@ protected:
 public:
     ~CSurfaceImageSource() override;
 
-    DECLARE_CREATE(CSurfaceImageSource);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

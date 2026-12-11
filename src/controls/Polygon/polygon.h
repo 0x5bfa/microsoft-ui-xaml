@@ -3,7 +3,7 @@
 
 #pragma once
 
-class CPolygon final : public CShape
+class CPolygon : public CShape
 {
 protected:
     CPolygon(_In_ CCoreServices *pCore)
@@ -16,7 +16,7 @@ protected:
    ~CPolygon() override;
 
 public:
-    DECLARE_CREATE(CPolygon);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

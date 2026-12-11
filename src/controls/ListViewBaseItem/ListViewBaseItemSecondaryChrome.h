@@ -30,7 +30,7 @@ protected:
     }
 
 public:
-    DECLARE_CREATE(CListViewBaseItemSecondaryChrome);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

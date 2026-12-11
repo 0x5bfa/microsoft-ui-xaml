@@ -20,7 +20,7 @@ class CPlainTextPosition;
 //
 //---------------------------------------------------------------------------
 
-class CTextPointerWrapper final : public CDependencyObject
+class CTextPointerWrapper : public CDependencyObject
 {
 public:
     struct ElementEdge
@@ -34,7 +34,7 @@ public:
         };
     };
 
-    DECLARE_CREATE(CTextPointerWrapper);
+    DECLARE_UNIFIED_CREATE();
     CTextPointerWrapper(_In_ CCoreServices *pCore);
 
     KnownTypeIndex GetTypeIndex() const override

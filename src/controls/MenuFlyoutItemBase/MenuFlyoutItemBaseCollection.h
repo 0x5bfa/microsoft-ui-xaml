@@ -6,7 +6,7 @@
 #include <FxCallbacks.h>
 
 // This class is the native peer of MenuFlyoutItemBaseCollection
-class CMenuFlyoutItemBaseCollection final : public CDependencyObjectCollection
+class CMenuFlyoutItemBaseCollection : public CDependencyObjectCollection
 {
 private:
     CMenuFlyoutItemBaseCollection(_In_ CCoreServices *pCore)
@@ -14,7 +14,7 @@ private:
     {}
 
 public:
-    DECLARE_CREATE(CMenuFlyoutItemBaseCollection);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

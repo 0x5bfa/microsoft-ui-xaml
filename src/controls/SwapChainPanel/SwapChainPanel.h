@@ -16,7 +16,7 @@ public:
         return DependencyObjectTraits<CSwapChainPanel>::Index;
     }
 
-    DECLARE_CREATE(CSwapChainPanel);
+    DECLARE_UNIFIED_CREATE();
 
     XUINT32 ParticipatesInManagedTreeInternal() override
     {

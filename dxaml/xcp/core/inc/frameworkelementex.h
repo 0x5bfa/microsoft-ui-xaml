@@ -13,7 +13,7 @@ protected:
     ~CFrameworkElementEx() override = default;
 
 public:
-    DECLARE_CREATE(CFrameworkElementEx);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const final
     {

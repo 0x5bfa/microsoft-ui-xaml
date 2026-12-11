@@ -8,7 +8,7 @@
 #include <FacadeAnimationHelper.h>
 #include <FacadeStorage.h>
 
-class CLinearGradientBrush final : public CGradientBrush
+class CLinearGradientBrush : public CGradientBrush
 {
 private:
     CLinearGradientBrush(_In_ CCoreServices *pCore)
@@ -26,7 +26,7 @@ protected:
 public:
 // Creation method
 
-    DECLARE_CREATE(CLinearGradientBrush);
+    DECLARE_UNIFIED_CREATE();
 
 // CDependencyObject overrides
 

@@ -8,7 +8,7 @@ class CVisualStateCollection;
 class CStoryboard;
 class CVisualStateChangedEventArgs;
 
-class CVisualStateGroup final
+class CVisualStateGroup
     : public CDependencyObject
 {
 private:
@@ -19,7 +19,7 @@ protected:
     _Check_return_ HRESULT LeaveImpl(_In_ CDependencyObject *pNamescopeOwner, _In_ LeaveParams params) override;
 
 public:
-    DECLARE_CREATE(CVisualStateGroup);
+    DECLARE_UNIFIED_CREATE();
 
     ~CVisualStateGroup() override;
 

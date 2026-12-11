@@ -21,7 +21,7 @@ class IContentRenderer;
 //  Overflow target for CRichTextBlock's content.
 //
 //------------------------------------------------------------------------
-class CRichTextBlockOverflow final : public CFrameworkElement,
+class CRichTextBlockOverflow : public CFrameworkElement,
                               public RichTextServices::ILinkedTextContainer
 {
 private:
@@ -44,7 +44,7 @@ public:
     bool m_isTextTrimmed = false;
     std::vector<HighlightRegion> m_highlightRegions;
 
-    DECLARE_CREATE(CRichTextBlockOverflow);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

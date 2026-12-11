@@ -16,7 +16,7 @@ protected:
 public:
 // Creation method
 
-    DECLARE_CREATE(CSystemBackdrop);
+    DECLARE_UNIFIED_CREATE();
 
 // CDependencyObject overrides
 

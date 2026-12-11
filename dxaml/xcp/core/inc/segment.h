@@ -39,7 +39,7 @@ public:
 //
 //------------------------------------------------------------------------
 
-class CPathSegmentCollection final : public CDOCollection
+class CPathSegmentCollection : public CDOCollection
 {
 private:
     CPathSegmentCollection(_In_ CCoreServices *pCore)
@@ -49,7 +49,7 @@ private:
 public:
 // Creation method
 
-    DECLARE_CREATE(CPathSegmentCollection);
+    DECLARE_UNIFIED_CREATE();
 
 // CDependencyObject overrides
 
@@ -76,7 +76,7 @@ public:
 //
 //------------------------------------------------------------------------
 
-class CLineSegment final : public CPathSegment
+class CLineSegment : public CPathSegment
 {
 private:
     CLineSegment(_In_ CCoreServices *pCore)
@@ -86,7 +86,7 @@ private:
 public:
 // Creation method
 
-    DECLARE_CREATE(CLineSegment);
+    DECLARE_UNIFIED_CREATE();
 
 // CDependencyObject overrides
 
@@ -117,7 +117,7 @@ public:
 //
 //------------------------------------------------------------------------
 
-class CBezierSegment final : public CPathSegment
+class CBezierSegment : public CPathSegment
 {
 private:
     CBezierSegment(_In_ CCoreServices *pCore)
@@ -129,7 +129,7 @@ private:
 public:
 // Creation method
 
-    DECLARE_CREATE(CBezierSegment);
+    DECLARE_UNIFIED_CREATE();
 
 // CDependencyObject overrides
 
@@ -170,7 +170,7 @@ public:
 //
 //------------------------------------------------------------------------
 
-class CQuadraticSegment final : public CPathSegment
+class CQuadraticSegment : public CPathSegment
 {
 private:
     CQuadraticSegment(_In_ CCoreServices *pCore)
@@ -182,7 +182,7 @@ private:
 public:
 // Creation method
 
-    DECLARE_CREATE(CQuadraticSegment);
+    DECLARE_UNIFIED_CREATE();
 
 // CDependencyObject overrides
 
@@ -221,7 +221,7 @@ public:
 //
 //------------------------------------------------------------------------
 
-class CArcSegment final : public CPathSegment
+class CArcSegment : public CPathSegment
 {
 private:
     CArcSegment(_In_ CCoreServices *pCore)
@@ -233,7 +233,7 @@ private:
 public:
 // Creation method
 
-    DECLARE_CREATE(CArcSegment);
+    DECLARE_UNIFIED_CREATE();
 
 // CDependencyObject overrides
 
@@ -277,7 +277,7 @@ public:
 //
 //------------------------------------------------------------------------
 
-class CPolyLineSegment final : public CPathSegment
+class CPolyLineSegment : public CPathSegment
 {
 private:
     CPolyLineSegment(_In_ CCoreServices *pCore)
@@ -289,7 +289,7 @@ private:
 public:
 // Creation method
 
-    DECLARE_CREATE(CPolyLineSegment);
+    DECLARE_UNIFIED_CREATE();
 
 // CDependencyObject overrides
 
@@ -320,7 +320,7 @@ public:
 //
 //------------------------------------------------------------------------
 
-class CPolyBezierSegment final : public CPathSegment
+class CPolyBezierSegment : public CPathSegment
 {
 private:
     CPolyBezierSegment(_In_ CCoreServices *pCore)
@@ -332,7 +332,7 @@ private:
 public:
 // Creation method
 
-    DECLARE_CREATE(CPolyBezierSegment);
+    DECLARE_UNIFIED_CREATE();
 
 // CDependencyObject overrides
 
@@ -363,7 +363,7 @@ public:
 //
 //------------------------------------------------------------------------
 
-class CPolyQuadraticSegment final : public CPathSegment
+class CPolyQuadraticSegment : public CPathSegment
 {
 private:
     CPolyQuadraticSegment(_In_ CCoreServices *pCore)
@@ -375,7 +375,7 @@ private:
 public:
 // Creation method
 
-    DECLARE_CREATE(CPolyQuadraticSegment);
+    DECLARE_UNIFIED_CREATE();
 
 // CDependencyObject overrides
 

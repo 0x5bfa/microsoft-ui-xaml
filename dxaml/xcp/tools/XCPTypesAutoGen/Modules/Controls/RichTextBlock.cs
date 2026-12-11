@@ -11,7 +11,7 @@ namespace Microsoft.UI.Xaml.Controls
     [Guids(ClassGuid = "8f1f4005-7e25-4daa-b0d2-e0508079f130")]
     [NativeName("CRichTextBlock")]
     [ContentProperty("Blocks")]
-    [ClassFlags(CanConvertFromString = true)]
+    [ClassFlags(CanConvertFromString = true, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class RichTextBlock
         : Microsoft.UI.Xaml.FrameworkElement
     {

@@ -3,7 +3,7 @@
 
 #pragma once
 
-class CSplitViewTemplateSettings final : public CDependencyObject
+class CSplitViewTemplateSettings : public CDependencyObject
 {
 private:
     CSplitViewTemplateSettings(_In_ CCoreServices *pCore)
@@ -12,7 +12,7 @@ private:
     }
 
 public:
-    DECLARE_CREATE(CSplitViewTemplateSettings);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

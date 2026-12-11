@@ -5,7 +5,7 @@
 
 class CCoreServices;
 
-class CKeyboardAcceleratorCollection final : public CDOCollection
+class CKeyboardAcceleratorCollection : public CDOCollection
 {
 private:
     CKeyboardAcceleratorCollection(_In_ CCoreServices *pCore)
@@ -15,7 +15,7 @@ private:
 public:
 // Creation method
 
-    DECLARE_CREATE(CKeyboardAcceleratorCollection);
+    DECLARE_UNIFIED_CREATE();
 
 // CDependencyObject overrides
 

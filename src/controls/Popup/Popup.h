@@ -140,7 +140,7 @@ public:
     // TODO: If the XcpList on PopupRoot goes away this shouldn't need to be public any longer
     ~CPopup() override;
 
-    DECLARE_CREATE(CPopup);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {
@@ -665,7 +665,7 @@ private:
 //                 the popup child and the popup element for data binding
 //
 //------------------------------------------------------------------------
-class CPopupRoot final : public CPanel
+class CPopupRoot : public CPanel
 {
     friend class HWWalk;
     friend class BaseContentRenderer;
@@ -718,7 +718,7 @@ public:
         return DependencyObjectTraits<CPopupRoot>::Index;
     }
 
-    DECLARE_CREATE(CPopupRoot);
+    DECLARE_UNIFIED_CREATE();
 
     bool GetIsLayoutElement() const final { return true; }
 

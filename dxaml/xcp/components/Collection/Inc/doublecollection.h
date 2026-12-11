@@ -57,7 +57,7 @@ private:
 };
 
 // Only exists for compat reasons... Not actively used by anything.
-class CFloatCollection final
+class CFloatCollection
     : public CDoubleCollection
 {
 private:
@@ -66,5 +66,5 @@ private:
     {}
 
 public:
-    DECLARE_CREATE(CFloatCollection);
+    DECLARE_UNIFIED_CREATE();
 };

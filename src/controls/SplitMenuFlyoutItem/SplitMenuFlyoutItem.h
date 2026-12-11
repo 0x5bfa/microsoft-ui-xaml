@@ -24,7 +24,7 @@ protected:
 
 
 public:
-    DECLARE_CREATE(CSplitMenuFlyoutItem);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

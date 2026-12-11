@@ -299,7 +299,7 @@ namespace Microsoft.UI.Xaml
 
     [CodeGen(CodeGenLevel.Idl)]
     [NativeName("CDependencyObject")]
-    [ClassFlags(IsTypeConverter = true, GenerateUnifiedNativeConstructor = true)]
+    [ClassFlags(IsTypeConverter = true, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [Implements(typeof(Microsoft.UI.Xaml.ISourceInfoPrivate))]
     [Implements(typeof(Microsoft.UI.Xaml.IMemoryInfoPrivate))]
     [HandWritten]
@@ -1495,7 +1495,7 @@ namespace Microsoft.UI.Xaml
 
     [CodeGen(partial: true)]
     [NativeName("CFrameworkElement")]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "ca0bea2c-b556-4b05-8650-b9d1af48b953")]
     [Platform("Feature_ExperimentalApi", typeof(Microsoft.UI.Xaml.WinUIContract), Microsoft.UI.Xaml.WinUIContract.Experimental)]
     public abstract partial class FrameworkElement
@@ -2016,7 +2016,7 @@ namespace Microsoft.UI.Xaml
         internal PVLStaggerFunction() { }
     }
 
-    [ClassFlags(HasBaseTypeInDXamlInterface = false)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [TypeFlags(IsCreateableFromXAML = false)]
     [NativeName("CTriggerCollection")]
     [Guids(ClassGuid = "920efa8e-1030-44ec-a287-424f713c100b")]
@@ -2045,6 +2045,7 @@ namespace Microsoft.UI.Xaml
     [NativeName("CEventTrigger")]
     [ContentProperty("Actions")]
     [Guids(ClassGuid = "5d36bb9d-a19a-4a41-8b7c-2486095bbb66")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class EventTrigger
      : Microsoft.UI.Xaml.TriggerBase
     {
@@ -2071,7 +2072,7 @@ namespace Microsoft.UI.Xaml
         public EventTrigger() { }
     }
 
-    [ClassFlags(HasBaseTypeInDXamlInterface = false)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [NativeName("CTriggerActionCollection")]
     [Guids(ClassGuid = "3144770e-fd38-48a1-8f6b-a2dca36c7009")]
     public sealed class TriggerActionCollection
@@ -2444,7 +2445,7 @@ namespace Microsoft.UI.Xaml
     [NativeName("CResourceDictionary")]
     [CoreBaseType(typeof(Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection<DependencyObject>))]
     [Implements(typeof(Windows.Foundation.Collections.IMap<Windows.Foundation.Object, Windows.Foundation.Object>))]
-    [ClassFlags(IsIDictionary = true)]
+    [ClassFlags(IsIDictionary = true, GenerateUnifiedNativeConstructor = true)]
     [Guids(ClassGuid = "22f9304f-eff6-4368-a49c-f193daf642b1")]
     public class ResourceDictionary
      : Microsoft.UI.Xaml.DependencyObject
@@ -2493,7 +2494,7 @@ namespace Microsoft.UI.Xaml
 
     [NativeName("CColorPaletteResources")]
     [Guids(ClassGuid = "ec22abc3-034e-4a37-a82d-eda167e9f28b")]
-    [ClassFlags(IsIDictionary = true)]
+    [ClassFlags(IsIDictionary = true, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public class ColorPaletteResources
         : Microsoft.UI.Xaml.ResourceDictionary
     {
@@ -3334,7 +3335,7 @@ namespace Microsoft.UI.Xaml
 
     [CodeGen(partial: true)]
     [TypeTable(IsExcludedFromCore = true)]
-    [ClassFlags(HasBaseTypeInDXamlInterface = false)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [Implements(typeof(Microsoft.UI.Xaml.IWindowPrivate))]
     [Implements(typeof(Microsoft.UI.Composition.ICompositionSupportsSystemBackdrop), Version = 1)]
     [Platform(typeof(Microsoft.UI.Xaml.WinUIContract), 1, ForcePrimaryInterfaceGeneration = true)]
@@ -3604,6 +3605,7 @@ namespace Microsoft.UI.Xaml
     [TemplatePart("MinimizeButton", typeof(Microsoft.UI.Xaml.Controls.Primitives.ButtonBase))]
     [TemplatePart("MaximizeButton", typeof(Microsoft.UI.Xaml.Controls.Primitives.ButtonBase))]
     [TemplatePart("CloseButton", typeof(Microsoft.UI.Xaml.Controls.Primitives.ButtonBase))] // will be created as a tracker pointer variable m_tpCloseButtonPart
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class WindowChrome
      : Microsoft.UI.Xaml.Controls.ContentControl
     {
@@ -3630,6 +3632,7 @@ namespace Microsoft.UI.Xaml
     [NativeName("CFrameworkTemplate")]
     [ContentProperty("Template", forceIncludeInIdl: true)]
     [Guids(ClassGuid = "6d5cf429-6dee-4cd6-8ca3-8c4dd694ff21")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public abstract class FrameworkTemplate
      : Microsoft.UI.Xaml.DependencyObject
     {
@@ -3800,6 +3803,7 @@ namespace Microsoft.UI.Xaml
     [Platform("Feature_ExperimentalApi", typeof(Microsoft.UI.Xaml.WinUIContract), Microsoft.UI.Xaml.WinUIContract.Experimental)]
     [DXamlIdlGroup("Controls")]
     [CodeGen(partial: true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public class DataTemplate
      : Microsoft.UI.Xaml.FrameworkTemplate
     {
@@ -3937,6 +3941,7 @@ namespace Microsoft.UI.Xaml
     [ContentProperty("Value")]
     [Guids(ClassGuid = "7c425f15-7da5-4f20-b7cc-39527248803b")]
     [Platform(2, typeof(Microsoft.UI.Xaml.WinUIContract), Microsoft.UI.Xaml.WinUIContract.WinAppSDK_2_2)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class Setter
      : Microsoft.UI.Xaml.SetterBase
     {
@@ -3978,7 +3983,7 @@ namespace Microsoft.UI.Xaml
         public Setter(Microsoft.UI.Xaml.Internal.DependencyPropertyProxy targetProperty, Windows.Foundation.Object value) { }
     }
 
-    [ClassFlags(HasBaseTypeInDXamlInterface = false)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeConstructor = true)]
     [NativeName("CSetterBaseCollection")]
     [DXamlComposability(Modifier.Private)]
     [Guids(ClassGuid = "9edbefcb-0185-4422-a049-e3dec4edbaa4")]
@@ -4017,7 +4022,7 @@ namespace Microsoft.UI.Xaml
 
     [CodeGen(partial: true)]
     [NativeName("CFullWindowMediaRoot")]
-    [ClassFlags(IsVisibleInXAML = false)]
+    [ClassFlags(IsVisibleInXAML = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "57ae47fb-9c04-4c89-b631-ce3721d14619")]
     internal sealed class FullWindowMediaRoot
      : Microsoft.UI.Xaml.Controls.Panel
@@ -4027,7 +4032,7 @@ namespace Microsoft.UI.Xaml
 
     [CodeGen(partial: true)]
     [NativeName("CPopupRoot")]
-    [ClassFlags(IsVisibleInXAML = false)]
+    [ClassFlags(IsVisibleInXAML = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "477028ef-82a2-46b8-a277-10df10fc39d3")]
     internal sealed class PopupRoot
      : Microsoft.UI.Xaml.Controls.Canvas
@@ -4036,7 +4041,7 @@ namespace Microsoft.UI.Xaml
     }
 
     [NativeName("CTransitionRoot")]
-    [ClassFlags(IsVisibleInXAML = false)]
+    [ClassFlags(IsVisibleInXAML = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "0db72294-3ad7-49e2-8e09-3c305e06fbd3")]
     internal sealed class TransitionRoot
      : Microsoft.UI.Xaml.Controls.Canvas
@@ -4045,7 +4050,7 @@ namespace Microsoft.UI.Xaml
     }
 
     [NativeName("CRenderTargetBitmapRoot")]
-    [ClassFlags(IsVisibleInXAML = false)]
+    [ClassFlags(IsVisibleInXAML = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "8788eb04-29e1-4ea2-97a6-a2342de92fdc")]
     internal sealed class RenderTargetBitmapRoot
      : Microsoft.UI.Xaml.Controls.Panel
@@ -4054,7 +4059,7 @@ namespace Microsoft.UI.Xaml
     }
 
     [NativeName("CConnectedAnimationRoot")]
-    [ClassFlags(IsVisibleInXAML = false)]
+    [ClassFlags(IsVisibleInXAML = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "22467b81-5594-4435-ad75-dabf1fe3d66a")]
     internal sealed class ConnectedAnimationRoot
      : Microsoft.UI.Xaml.FrameworkElement
@@ -4064,7 +4069,7 @@ namespace Microsoft.UI.Xaml
 
     [NativeName("CXamlIslandRootCollection")]
     [TypeFlags(IsCreateableFromXAML = false)]
-    [ClassFlags(IsVisibleInXAML = false)]
+    [ClassFlags(IsVisibleInXAML = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "de05fcb7-22f9-4459-b736-4fc40a9b88df")]
     internal sealed class XamlIslandRootCollection
      : Microsoft.UI.Xaml.Controls.Panel
@@ -4075,6 +4080,7 @@ namespace Microsoft.UI.Xaml
     [NativeName("CVisualState")]
     [ContentProperty("Storyboard")]
     [Guids(ClassGuid = "c3a4e1cb-ce7b-41ea-9ffd-2fb355cbe8e2")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class VisualState
      : Microsoft.UI.Xaml.DependencyObject
     {
@@ -4145,6 +4151,7 @@ namespace Microsoft.UI.Xaml
     [CodeGen(partial: true)]
     [NativeName("CStateTriggerBase")]
     [AllowsMultipleAssociations]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public abstract class StateTriggerBase
      : Microsoft.UI.Xaml.DependencyObject
     {
@@ -4168,6 +4175,7 @@ namespace Microsoft.UI.Xaml
     [Guids(ClassGuid = "71c12614-5a1c-4bdd-b44d-02fbf330e787")]
     [NativeName("CAdaptiveTrigger")]
     [AllowsMultipleAssociations]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public class AdaptiveTrigger
      : Microsoft.UI.Xaml.StateTriggerBase
     {
@@ -4193,6 +4201,7 @@ namespace Microsoft.UI.Xaml
     [AllowsMultipleAssociations]
     [Guids(ClassGuid = "cbc3a15e-2ec8-4334-80cc-8b488805ff4a")]
     [NativeName("CStateTrigger")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class StateTrigger
      : Microsoft.UI.Xaml.StateTriggerBase
     {
@@ -4276,7 +4285,7 @@ namespace Microsoft.UI.Xaml
     [Comment("This isn't a type converter, but it's private and shouldn't be parsed from XAML")]
     [NativeName("CVisualStateGroup")]
     [ContentProperty("States")]
-    [ClassFlags(IsPublicInSL4 = true, IsVisibleInXAML = false)]
+    [ClassFlags(IsPublicInSL4 = true, IsVisibleInXAML = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "f4fa1e98-85c9-4ecd-a13b-2a7b1e236df5")]
     public sealed class VisualStateGroup
      : Microsoft.UI.Xaml.DependencyObject
@@ -4336,7 +4345,7 @@ namespace Microsoft.UI.Xaml
 
     [NativeName("CVisualTransition")]
     [ContentProperty("Storyboard")]
-    [ClassFlags(IsPublicInSL4 = true, IsVisibleInXAML = false)]
+    [ClassFlags(IsPublicInSL4 = true, IsVisibleInXAML = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "8d9aa1b2-bfdf-4c34-b179-60eee810942f")]
     public class VisualTransition
      : Microsoft.UI.Xaml.DependencyObject
@@ -4432,7 +4441,7 @@ namespace Microsoft.UI.Xaml
 
     [CodeGen(partial: true)]
     [NativeName("CDependencyObjectCollection")]
-    [ClassFlags(IsObservable = true)]
+    [ClassFlags(IsObservable = true, GenerateUnifiedNativeConstructor = true)]
     [OldCodeGenBaseType(typeof(Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection<Windows.Foundation.Object>))]
     [Guids(ClassGuid = "db2b3183-1b6a-4be7-a31b-6ca9a395f272")]
     public class DependencyObjectCollection
@@ -4450,7 +4459,7 @@ namespace Microsoft.UI.Xaml
 
     [DXamlIdlGroup("coretypes2")]
     [NativeName("CPrintRoot")]
-    [ClassFlags(IsVisibleInXAML = false)]
+    [ClassFlags(IsVisibleInXAML = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "a683727d-a3eb-4367-b736-d33a8f0a4c3d")]
     internal sealed class PrintRoot
      : Microsoft.UI.Xaml.Controls.Canvas
@@ -4462,6 +4471,7 @@ namespace Microsoft.UI.Xaml
     [CodeGen(partial: true)]
     [NativeName("CVisualStateManager")]
     [Guids(ClassGuid = "85a77c1b-a554-4d4c-abc1-6d603c68a50f")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public class VisualStateManager
      : Microsoft.UI.Xaml.DependencyObject
     {

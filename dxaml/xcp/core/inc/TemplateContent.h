@@ -20,11 +20,11 @@ class ObjectWriter;
 class XamlWriter;
 class ObjectWriterSettings;
 
-class CTemplateContent final : public CShareableDependencyObject
+class CTemplateContent : public CShareableDependencyObject
 {
 public:
     // Creation method
-    DECLARE_CREATE(CTemplateContent);
+    DECLARE_UNIFIED_CREATE();
 
     _Check_return_ HRESULT RecordXaml(
         _In_ const std::shared_ptr<XamlServiceProviderContext>& spServiceProviderContext,

@@ -8,7 +8,7 @@ using XamlOM;
 namespace Microsoft.UI.Xaml
 {
     [CodeGen(partial: true)]
-    [ClassFlags(HasBaseTypeInDXamlInterface = false)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [NativeName("CBrushTransition")]
     [Guids(ClassGuid = "8711bf52-367e-4ae7-adf2-3c1e4087ee89")]
     public class BrushTransition
@@ -35,7 +35,7 @@ namespace Microsoft.UI.Xaml
     }
 
     [CodeGen(partial: true)]
-    [ClassFlags(HasBaseTypeInDXamlInterface = false)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [NativeName("CVector3Transition")]
     [Guids(ClassGuid = "a0eaff78-f11e-4ad0-8560-810f4a47786f")]
     public class Vector3Transition
@@ -60,7 +60,7 @@ namespace Microsoft.UI.Xaml
     }
 
     [CodeGen(partial: true)]
-    [ClassFlags(HasBaseTypeInDXamlInterface = false)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [NativeName("CScalarTransition")]
     [Guids(ClassGuid = "1c025b3d-11ae-466e-8d95-587103dc1a8e")]
     public partial class ScalarTransition

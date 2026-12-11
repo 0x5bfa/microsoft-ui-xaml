@@ -15,7 +15,7 @@ class VisualTransitionCompletedData;
 struct LayoutTransitionCompletedData;
 
 // Object created for <Storyboard> tag
-class CStoryboard final
+class CStoryboard
     : public CParallelTimeline
 {
 private:
@@ -39,7 +39,7 @@ public:
 
     ~CStoryboard() override;
 
-    DECLARE_CREATE(CStoryboard);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

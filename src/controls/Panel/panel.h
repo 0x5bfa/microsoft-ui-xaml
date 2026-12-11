@@ -22,7 +22,7 @@ protected:
     bool CanHaveChildren() const final { return true; }
 
 public:
-    DECLARE_CREATE(CPanel);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

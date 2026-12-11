@@ -7,7 +7,7 @@
 
 class WinRTExpressionConversionContext;
 
-class CSkewTransform final : public CTransform
+class CSkewTransform : public CTransform
 {
 private:
     CSkewTransform(_In_ CCoreServices *pCore)
@@ -38,7 +38,7 @@ public:
     {}
 #endif
 
-    DECLARE_CREATE(CSkewTransform);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

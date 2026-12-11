@@ -12,7 +12,7 @@ protected:
     ~CCalendarView() noexcept override;
 
 public:
-    DECLARE_CREATE(CCalendarView);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

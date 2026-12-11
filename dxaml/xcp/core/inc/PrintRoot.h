@@ -7,7 +7,7 @@
 //      Used as a root for an element to be printed to allow for proper
 //      Measure and Arrange
 
-class CPrintRoot final : public CPanel
+class CPrintRoot : public CPanel
 {
 private:
 
@@ -18,7 +18,7 @@ private:
     }
 
 public:
-    DECLARE_CREATE(CPrintRoot);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

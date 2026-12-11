@@ -15,7 +15,7 @@ class CCoreServices;
 //
 //------------------------------------------------------------------------
 
-class CTriggerCollection final : public CDOCollection
+class CTriggerCollection : public CDOCollection
 {
 private:
     CTriggerCollection(_In_ CCoreServices *pCore)
@@ -25,7 +25,7 @@ private:
 public:
 // Creation method
 
-    DECLARE_CREATE(CTriggerCollection);
+    DECLARE_UNIFIED_CREATE();
 
 // CDependencyObject overrides
 
@@ -49,7 +49,7 @@ public:
 //
 //------------------------------------------------------------------------
 
-class CTriggerActionCollection final : public CDOCollection
+class CTriggerActionCollection : public CDOCollection
 {
 private:
     CTriggerActionCollection(_In_ CCoreServices *pCore)
@@ -58,7 +58,7 @@ private:
 
 public:
 // Creation method
-    DECLARE_CREATE(CTriggerActionCollection);
+    DECLARE_UNIFIED_CREATE();
 
 // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override
@@ -107,7 +107,7 @@ public:
 //
 //------------------------------------------------------------------------
 
-class CEventTrigger final : public CTriggerBase
+class CEventTrigger : public CTriggerBase
 {
 private:
     CEventTrigger(_In_ CCoreServices *pCore)
@@ -119,7 +119,7 @@ private:
 public:
 // Creation method
 
-    DECLARE_CREATE(CEventTrigger);
+    DECLARE_UNIFIED_CREATE();
 
 // CDependencyObject overrides
 
@@ -176,7 +176,7 @@ public:
 //
 //------------------------------------------------------------------------
 
-class CBeginStoryboard final : public CTriggerAction
+class CBeginStoryboard : public CTriggerAction
 {
 private:
     CBeginStoryboard(_In_ CCoreServices *pCore)
@@ -188,7 +188,7 @@ private:
 public:
 // Creation method
 
-    DECLARE_CREATE(CBeginStoryboard);
+    DECLARE_UNIFIED_CREATE();
 
 // CDependencyObject overrides
 

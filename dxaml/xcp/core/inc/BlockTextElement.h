@@ -26,7 +26,7 @@ public:
         : CTextElement(pCore)
     {}
 
-    DECLARE_CREATE(CBlock);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {
@@ -140,11 +140,11 @@ private:
 //------------------------------------------------------------------------
 // Collection of block elements
 //------------------------------------------------------------------------
-class CBlockCollection final : public CTextElementCollection,
+class CBlockCollection : public CTextElementCollection,
                          private ITextContainer
 {
 public:
-    DECLARE_CREATE(CBlockCollection);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

@@ -8,6 +8,7 @@ namespace Microsoft.UI.Xaml.Controls.Primitives
     [NativeName("CSplitViewTemplateSettings")]
     [DXamlIdlGroup("Controls2")]
     [Guids(ClassGuid = "d3646b32-9a6e-4d57-b897-b3fbba994e38")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     public sealed class SplitViewTemplateSettings
      : Microsoft.UI.Xaml.DependencyObject
     {

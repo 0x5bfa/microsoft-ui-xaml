@@ -120,7 +120,7 @@ public:
 //
 //------------------------------------------------------------------------
 
-class CFontIcon final : public CIconElement
+class CFontIcon : public CIconElement
 {
 private:
     CFontIcon(_In_ CCoreServices *pCore)
@@ -140,7 +140,7 @@ protected:
     _Check_return_ HRESULT ApplyTemplate(_Inout_ bool& fAddedVisuals) final;
 
 public:
-    DECLARE_CREATE(CFontIcon);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {
@@ -238,7 +238,7 @@ protected:
     void ReleaseWriteableBitmapResources();
 
 public:
-    DECLARE_CREATE(CBitmapIcon);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {
@@ -280,7 +280,7 @@ private:
 //
 //------------------------------------------------------------------------
 
-class CIconSourceElement final : public CIconElement
+class CIconSourceElement : public CIconElement
 {
 private:
     CIconSourceElement(_In_ CCoreServices *pCore)
@@ -294,7 +294,7 @@ protected:
     _Check_return_ HRESULT ApplyTemplate(_Inout_ bool& fAddedVisuals) final;
 
 public:
-    DECLARE_CREATE(CIconSourceElement);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

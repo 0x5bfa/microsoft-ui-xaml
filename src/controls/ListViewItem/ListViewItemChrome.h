@@ -10,7 +10,7 @@ protected:
     ~CListViewItemChrome() override { }
 
 public:
-    DECLARE_CREATE(CListViewItemChrome);
+    DECLARE_UNIFIED_CREATE();
     KnownTypeIndex GetTypeIndex() const override
     {
         return DependencyObjectTraits<CListViewItemChrome>::Index;

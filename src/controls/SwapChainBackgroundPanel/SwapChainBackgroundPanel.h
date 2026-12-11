@@ -5,7 +5,7 @@
 
 #include "SwapChainPanel.h"
 
-class CSwapChainBackgroundPanel final : public CSwapChainPanel
+class CSwapChainBackgroundPanel : public CSwapChainPanel
 {
 protected:
     CSwapChainBackgroundPanel(_In_ CCoreServices *pCore);
@@ -17,7 +17,7 @@ public:
         return DependencyObjectTraits<CSwapChainBackgroundPanel>::Index;
     }
 
-    DECLARE_CREATE(CSwapChainBackgroundPanel);
+    DECLARE_UNIFIED_CREATE();
 
     _Check_return_ HRESULT SetValue(_In_ const SetValueParams& args) override;
 

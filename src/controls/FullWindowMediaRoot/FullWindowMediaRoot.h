@@ -5,10 +5,10 @@
 
 #include <DisplayListener.h>
 
-class CFullWindowMediaRoot final : public CPanel
+class CFullWindowMediaRoot : public CPanel
 {
 public:
-    DECLARE_CREATE(CFullWindowMediaRoot);
+    DECLARE_UNIFIED_CREATE();
 
     _Check_return_ HRESULT InitInstance() override;
 

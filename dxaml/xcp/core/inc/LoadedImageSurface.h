@@ -29,7 +29,7 @@ protected:
     ~CLoadedImageSurface() override;
 
 public:
-    DECLARE_CREATE(CLoadedImageSurface);
+    DECLARE_UNIFIED_CREATE();
 
     void SetDesiredSize(float width, float height);
     _Check_return_ HRESULT InitFromUri(_In_ xstring_ptr uri);

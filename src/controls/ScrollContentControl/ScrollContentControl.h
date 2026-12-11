@@ -19,7 +19,7 @@ protected:
     ~CScrollContentControl() override;
 
 public:
-    DECLARE_CREATE(CScrollContentControl);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {
