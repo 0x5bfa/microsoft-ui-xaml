@@ -55,7 +55,7 @@ IFACEMETHODIMP DirectUI::DragEventArgsGenerated::get_Handled(_Out_ BOOLEAN* pVal
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CDragEventArgs*>(pCoreEventArgsNoRef)->get_Handled(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -72,7 +72,7 @@ IFACEMETHODIMP DirectUI::DragEventArgsGenerated::put_Handled(BOOLEAN value)
 
     
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CDragEventArgs*>(pCoreEventArgsNoRef)->put_Handled(valueCore));
 
 
@@ -106,7 +106,7 @@ _Check_return_ HRESULT DirectUI::DragEventArgsGenerated::get_AllowDataAccess(_Ou
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CDragEventArgs*>(pCoreEventArgsNoRef)->get_AllowDataAccess(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -123,7 +123,7 @@ _Check_return_ HRESULT DirectUI::DragEventArgsGenerated::put_AllowDataAccess(BOO
 
     
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CDragEventArgs*>(pCoreEventArgsNoRef)->put_AllowDataAccess(valueCore));
 
 
@@ -189,7 +189,7 @@ IFACEMETHODIMP DirectUI::DragEventArgsGenerated::get_AcceptedOperation(_Out_ ABI
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CDragEventArgs*>(pCoreEventArgsNoRef)->get_AcceptedOperation(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -206,7 +206,7 @@ IFACEMETHODIMP DirectUI::DragEventArgsGenerated::put_AcceptedOperation(ABI::Wind
 
     
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CDragEventArgs*>(pCoreEventArgsNoRef)->put_AcceptedOperation(valueCore));
 
 
@@ -223,7 +223,7 @@ IFACEMETHODIMP DirectUI::DragEventArgsGenerated::get_AllowedOperations(_Out_ ABI
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CDragEventArgs*>(pCoreEventArgsNoRef)->get_AllowedOperations(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -240,7 +240,7 @@ _Check_return_ HRESULT DirectUI::DragEventArgsGenerated::put_AllowedOperations(A
 
     
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CDragEventArgs*>(pCoreEventArgsNoRef)->put_AllowedOperations(valueCore));
 
 
@@ -282,7 +282,7 @@ IFACEMETHODIMP DirectUI::DragEventArgsGenerated::GetPosition(_In_opt_ ABI::Micro
     ARG_VALIDRETURNPOINTER(pReturnValue);
     *pReturnValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CDragEventArgs*>(pCoreEventArgsNoRef)->GetPosition(pRelativeToCore, &returnValueCore));
 
     IFC(CValueBoxer::ConvertToFramework(returnValueCore, pReturnValue, /* fReleaseCoreValue */ TRUE));
@@ -298,16 +298,6 @@ Cleanup:
 
 namespace DirectUI
 {
-    _Check_return_ HRESULT OnFrameworkCreateDragEventArgs(_In_ CEventArgs* pCoreObject, _Out_ IInspectable** ppNewInstance)
-    {
-        HRESULT hr = S_OK;
-        ctl::ComPtr<DirectUI::DragEventArgs> spInstance;
-        *ppNewInstance = nullptr;
-        IFC(ctl::make(pCoreObject, &spInstance));
-        *ppNewInstance = ctl::iinspectable_cast(spInstance.Detach());
-    Cleanup:
-        RRETURN(hr);
-    }
     _Check_return_ IActivationFactory* CreateActivationFactory_DragEventArgs()
     {
         RRETURN(ctl::ActivationFactoryCreator<ctl::AbstractActivationFactory>::CreateActivationFactory());

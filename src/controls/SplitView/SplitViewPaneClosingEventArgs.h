@@ -14,7 +14,6 @@ public:
     {
     }
 
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer) override;
 
     // Cancel property.
     _Check_return_ HRESULT get_Cancel(_Out_ BOOLEAN* pbValue)

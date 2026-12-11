@@ -14839,7 +14839,7 @@ CDragDropState::CacheInitialState(
     m_dragEventArgs->SetGlobalPoint(m_dragPoint);
     // Peg the args object to avoid re-creating the managed peer
     // for each object we raise an event on.
-    IFC_RETURN(m_dragEventArgs->PegManagedPeerForRoutedEventArgs());
+    IFC_RETURN(m_dragEventArgs->PinForDispatch());
 
     return S_OK;
 }
@@ -15086,7 +15086,7 @@ CDragDropState::ClearCache(bool clearDragEnterEventArgsToo)
 
     if (m_dragEventArgs != nullptr)
     {
-        m_dragEventArgs->UnpegManagedPeerForRoutedEventArgs();
+        m_dragEventArgs->UnpinAfterDispatch();
         m_dragEventArgs = nullptr;
     }
 

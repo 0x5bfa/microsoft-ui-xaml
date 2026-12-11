@@ -5,11 +5,6 @@
 #include "Activators.g.h"
 #include "EffectiveViewportChangedEventArgs.h"
 
-_Check_return_ HRESULT CEffectiveViewportChangedEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** peer)
-{
-    RRETURN(DirectUI::OnFrameworkCreateEffectiveViewportChangedEventArgs(this, peer));
-}
-
 _Check_return_ HRESULT CEffectiveViewportChangedEventArgs::get_EffectiveViewport(_Out_ wf::Rect* value)
 {
     value->X = m_effectiveViewport.X;

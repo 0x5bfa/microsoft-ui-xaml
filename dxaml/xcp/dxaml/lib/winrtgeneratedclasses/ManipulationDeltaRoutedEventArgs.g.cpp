@@ -51,11 +51,6 @@ _Check_return_ HRESULT DirectUI::ManipulationDeltaRoutedEventArgsGenerated::Acti
     return S_OK;
 }
 
-CEventArgs* DirectUI::ManipulationDeltaRoutedEventArgsGenerated::CreateCorePeer()
-{
-    return new CManipulationDeltaEventArgs(DXamlCore::GetCurrent()->GetHandle());
-}
-
 // Properties.
 IFACEMETHODIMP DirectUI::ManipulationDeltaRoutedEventArgsGenerated::get_Container(_Outptr_result_maybenull_ ABI::Microsoft::UI::Xaml::IUIElement** ppValue)
 {
@@ -67,7 +62,7 @@ IFACEMETHODIMP DirectUI::ManipulationDeltaRoutedEventArgsGenerated::get_Containe
     ARG_VALIDRETURNPOINTER(ppValue);
     *ppValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CManipulationDeltaEventArgs*>(pCoreEventArgsNoRef)->get_Container(&pValueCore));
 
     IFC(CValueBoxer::ConvertToFramework(pValueCore, ppValue, /* fReleaseCoreValue */ TRUE));
@@ -85,7 +80,7 @@ IFACEMETHODIMP DirectUI::ManipulationDeltaRoutedEventArgsGenerated::get_Position
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CManipulationDeltaEventArgs*>(pCoreEventArgsNoRef)->get_Position(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -103,7 +98,7 @@ IFACEMETHODIMP DirectUI::ManipulationDeltaRoutedEventArgsGenerated::get_IsInerti
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CManipulationDeltaEventArgs*>(pCoreEventArgsNoRef)->get_IsInertial(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -151,7 +146,7 @@ IFACEMETHODIMP DirectUI::ManipulationDeltaRoutedEventArgsGenerated::get_Handled(
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CManipulationDeltaEventArgs*>(pCoreEventArgsNoRef)->get_Handled(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -168,7 +163,7 @@ IFACEMETHODIMP DirectUI::ManipulationDeltaRoutedEventArgsGenerated::put_Handled(
 
     
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CManipulationDeltaEventArgs*>(pCoreEventArgsNoRef)->put_Handled(valueCore));
 
 
@@ -185,7 +180,7 @@ IFACEMETHODIMP DirectUI::ManipulationDeltaRoutedEventArgsGenerated::get_PointerD
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CManipulationDeltaEventArgs*>(pCoreEventArgsNoRef)->get_PointerDeviceType(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -207,7 +202,7 @@ IFACEMETHODIMP DirectUI::ManipulationDeltaRoutedEventArgsGenerated::Complete()
 
     
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CManipulationDeltaEventArgs*>(pCoreEventArgsNoRef)->Complete());
 
 
@@ -222,16 +217,6 @@ Cleanup:
 
 namespace DirectUI
 {
-    _Check_return_ HRESULT OnFrameworkCreateManipulationDeltaRoutedEventArgs(_In_ CEventArgs* pCoreObject, _Out_ IInspectable** ppNewInstance)
-    {
-        HRESULT hr = S_OK;
-        ctl::ComPtr<DirectUI::ManipulationDeltaRoutedEventArgs> spInstance;
-        *ppNewInstance = nullptr;
-        IFC(ctl::make(pCoreObject, &spInstance));
-        *ppNewInstance = ctl::iinspectable_cast(spInstance.Detach());
-    Cleanup:
-        RRETURN(hr);
-    }
     _Check_return_ IActivationFactory* CreateActivationFactory_ManipulationDeltaRoutedEventArgs()
     {
         RRETURN(ctl::ActivationFactoryCreator<ctl::ActivationFactory<DirectUI::ManipulationDeltaRoutedEventArgs>>::CreateActivationFactory());

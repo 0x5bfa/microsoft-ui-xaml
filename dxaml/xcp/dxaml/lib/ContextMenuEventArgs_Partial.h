@@ -9,7 +9,5 @@ namespace DirectUI
 {
     PARTIAL_CLASS(ContextMenuEventArgs)
     {
-    protected:
-        CEventArgs * CreateCorePeer() override;
     };
 }

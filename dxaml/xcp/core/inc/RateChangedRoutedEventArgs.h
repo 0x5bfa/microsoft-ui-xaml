@@ -16,7 +16,6 @@ public:
     {
     }
 
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_result_nullonfailure_ IInspectable** ppPeer) override;
 
     XFLOAT m_rRate;
 };

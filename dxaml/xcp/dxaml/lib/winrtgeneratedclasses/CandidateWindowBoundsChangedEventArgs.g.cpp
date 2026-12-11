@@ -55,7 +55,7 @@ IFACEMETHODIMP DirectUI::CandidateWindowBoundsChangedEventArgs::get_Bounds(_Out_
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CCandidateWindowBoundsChangedEventArgs*>(pCoreEventArgsNoRef)->get_Bounds(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -72,7 +72,7 @@ _Check_return_ HRESULT DirectUI::CandidateWindowBoundsChangedEventArgs::put_Boun
 
     
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CCandidateWindowBoundsChangedEventArgs*>(pCoreEventArgsNoRef)->put_Bounds(valueCore));
 
 
@@ -85,16 +85,6 @@ Cleanup:
 
 namespace DirectUI
 {
-    _Check_return_ HRESULT OnFrameworkCreateCandidateWindowBoundsChangedEventArgs(_In_ CEventArgs* pCoreObject, _Out_ IInspectable** ppNewInstance)
-    {
-        HRESULT hr = S_OK;
-        ctl::ComPtr<DirectUI::CandidateWindowBoundsChangedEventArgs> spInstance;
-        *ppNewInstance = nullptr;
-        IFC(ctl::make(pCoreObject, &spInstance));
-        *ppNewInstance = ctl::iinspectable_cast(spInstance.Detach());
-    Cleanup:
-        RRETURN(hr);
-    }
     _Check_return_ IActivationFactory* CreateActivationFactory_CandidateWindowBoundsChangedEventArgs()
     {
         RRETURN(ctl::ActivationFactoryCreator<ctl::AbstractActivationFactory>::CreateActivationFactory());

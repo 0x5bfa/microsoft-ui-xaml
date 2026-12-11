@@ -17,7 +17,7 @@ _Check_return_ HRESULT DirectUI::ManipulationInertiaStartingRoutedEventArgs::get
     xref_ptr<CEventArgs> spCoreArgs;
     xref_ptr<CManipulationDelta> spDelta;
 
-    spCoreArgs.attach(GetCorePeer());
+    IFC(CopyEventState(spCoreArgs.ReleaseAndGetAddressOf()));
     IFC(static_cast<CManipulationInertiaStartingEventArgs*>(static_cast<CEventArgs*>(spCoreArgs))->GetDelta(spDelta.ReleaseAndGetAddressOf()));
     if (spDelta)
     {
@@ -47,7 +47,7 @@ _Check_return_ HRESULT DirectUI::ManipulationInertiaStartingRoutedEventArgs::get
     xref_ptr<CEventArgs> spCoreArgs;
     xref_ptr<CManipulationDelta> spCumulative;
 
-    spCoreArgs.attach(GetCorePeer());
+    IFC(CopyEventState(spCoreArgs.ReleaseAndGetAddressOf()));
     IFC(static_cast<CManipulationInertiaStartingEventArgs*>(static_cast<CEventArgs*>(spCoreArgs))->GetCumulative(spCumulative.ReleaseAndGetAddressOf()));
     if (spCumulative)
     {
@@ -79,7 +79,7 @@ _Check_return_ HRESULT DirectUI::ManipulationInertiaStartingRoutedEventArgs::get
 
     IFCPTR(pValue);
 
-    spCoreArgs.attach(GetCorePeer());
+    IFC(CopyEventState(spCoreArgs.ReleaseAndGetAddressOf()));
     IFC(static_cast<CManipulationInertiaStartingEventArgs*>(static_cast<CEventArgs*>(spCoreArgs))->GetVelocities(spVelocities.ReleaseAndGetAddressOf()));
     if (spVelocities)
     {
@@ -107,7 +107,7 @@ _Check_return_ HRESULT DirectUI::ManipulationInertiaStartingRoutedEventArgs::get
     xref_ptr<CEventArgs> spCoreArgs;
     CInertiaExpansionBehavior* pExpansion = nullptr;
 
-    spCoreArgs.attach(GetCorePeer());
+    IFC(CopyEventState(spCoreArgs.ReleaseAndGetAddressOf()));
     IFC(static_cast<CManipulationInertiaStartingEventArgs*>(static_cast<CEventArgs*>(spCoreArgs))->get_ExpansionBehavior(&pExpansion));
     IFC(CValueBoxer::ConvertToFramework(pExpansion, ppValue, /* fReleaseCoreValue */ TRUE));
 
@@ -127,7 +127,7 @@ _Check_return_ HRESULT DirectUI::ManipulationInertiaStartingRoutedEventArgs::put
 
     CInertiaExpansionBehavior* pValueCore = static_cast<CInertiaExpansionBehavior*>(pValue ? static_cast<DirectUI::InertiaExpansionBehavior*>(pValue)->GetHandle() : nullptr);
 
-    spCoreArgs.attach(GetCorePeer());
+    IFC_RETURN(CopyEventState(spCoreArgs.ReleaseAndGetAddressOf()));
     IFC_RETURN(static_cast<CManipulationInertiaStartingEventArgs*>(static_cast<CEventArgs*>(spCoreArgs))->put_ExpansionBehavior(pValueCore));
 
     return S_OK;
@@ -140,7 +140,7 @@ _Check_return_ HRESULT DirectUI::ManipulationInertiaStartingRoutedEventArgs::get
     xref_ptr<CEventArgs> spCoreArgs;
     CInertiaRotationBehavior* pRotation = nullptr;
 
-    spCoreArgs.attach(GetCorePeer());
+    IFC(CopyEventState(spCoreArgs.ReleaseAndGetAddressOf()));
     IFC(static_cast<CManipulationInertiaStartingEventArgs*>(static_cast<CEventArgs*>(spCoreArgs))->get_RotationBehavior(&pRotation));
     IFC(CValueBoxer::ConvertToFramework(pRotation, ppValue, /* fReleaseCoreValue */ TRUE));
 
@@ -160,7 +160,7 @@ _Check_return_ HRESULT DirectUI::ManipulationInertiaStartingRoutedEventArgs::put
 
     CInertiaRotationBehavior* pValueCore = static_cast<CInertiaRotationBehavior*>(pValue ? static_cast<DirectUI::InertiaRotationBehavior*>(pValue)->GetHandle() : nullptr);
 
-    spCoreArgs.attach(GetCorePeer());
+    IFC_RETURN(CopyEventState(spCoreArgs.ReleaseAndGetAddressOf()));
     IFC_RETURN(static_cast<CManipulationInertiaStartingEventArgs*>(static_cast<CEventArgs*>(spCoreArgs))->put_RotationBehavior(pValueCore));
 
     return S_OK;
@@ -173,7 +173,7 @@ _Check_return_ HRESULT DirectUI::ManipulationInertiaStartingRoutedEventArgs::get
     xref_ptr<CEventArgs> spCoreArgs;
     CInertiaTranslationBehavior* pTranslation = nullptr;
 
-    spCoreArgs.attach(GetCorePeer());
+    IFC(CopyEventState(spCoreArgs.ReleaseAndGetAddressOf()));
     IFC(static_cast<CManipulationInertiaStartingEventArgs*>(static_cast<CEventArgs*>(spCoreArgs))->get_TranslationBehavior(&pTranslation));
     IFC(CValueBoxer::ConvertToFramework(pTranslation, ppValue, /* fReleaseCoreValue */ TRUE));
 
@@ -193,7 +193,7 @@ _Check_return_ HRESULT DirectUI::ManipulationInertiaStartingRoutedEventArgs::put
 
     CInertiaTranslationBehavior* pValueCore = static_cast<CInertiaTranslationBehavior*>(pValue ? static_cast<DirectUI::InertiaTranslationBehavior*>(pValue)->GetHandle() : nullptr);
 
-    spCoreArgs.attach(GetCorePeer());
+    IFC_RETURN(CopyEventState(spCoreArgs.ReleaseAndGetAddressOf()));
     IFC_RETURN(static_cast<CManipulationInertiaStartingEventArgs*>(static_cast<CEventArgs*>(spCoreArgs))->put_TranslationBehavior(pValueCore));
 
     return S_OK;

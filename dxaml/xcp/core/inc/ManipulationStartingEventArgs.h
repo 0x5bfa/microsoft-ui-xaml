@@ -20,7 +20,6 @@ public:
         ReleaseInterface(m_pPivot);
     }
 
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer) override;
 
     _Check_return_ HRESULT get_Mode(_Out_ DirectUI::ManipulationModes* pValue)
     {

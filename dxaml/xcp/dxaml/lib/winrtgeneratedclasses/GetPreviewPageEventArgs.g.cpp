@@ -51,11 +51,6 @@ _Check_return_ HRESULT DirectUI::GetPreviewPageEventArgs::ActivateRuntimeEventAr
     return S_OK;
 }
 
-CEventArgs* DirectUI::GetPreviewPageEventArgs::CreateCorePeer()
-{
-    return new CGetPreviewPageEventArgs();
-}
-
 // Properties.
 IFACEMETHODIMP DirectUI::GetPreviewPageEventArgs::get_PageNumber(_Out_ INT* pValue)
 {
@@ -80,16 +75,6 @@ Cleanup:
 
 namespace DirectUI
 {
-    _Check_return_ HRESULT OnFrameworkCreateGetPreviewPageEventArgs(_In_ CEventArgs* pCoreObject, _Out_ IInspectable** ppNewInstance)
-    {
-        HRESULT hr = S_OK;
-        ctl::ComPtr<DirectUI::GetPreviewPageEventArgs> spInstance;
-        *ppNewInstance = nullptr;
-        IFC(ctl::make(pCoreObject, &spInstance));
-        *ppNewInstance = ctl::iinspectable_cast(spInstance.Detach());
-    Cleanup:
-        RRETURN(hr);
-    }
     _Check_return_ IActivationFactory* CreateActivationFactory_GetPreviewPageEventArgs()
     {
         RRETURN(ctl::ActivationFactoryCreator<ctl::ActivationFactory<DirectUI::GetPreviewPageEventArgs>>::CreateActivationFactory());

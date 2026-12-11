@@ -16,12 +16,9 @@ public:
         return this;
     }
 
-    _Check_return_ HRESULT GetFrameworkPeer(_Outptr_ IInspectable** ppPeer) override;
-
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer) override;
-
-    _Check_return_ HRESULT PegManagedPeerForRoutedEventArgs();
-    void UnpegManagedPeerForRoutedEventArgs();
+    HRESULT STDMETHODCALLTYPE QueryInterface(REFIID iid, _Outptr_ void** result) override;
+    _Check_return_ HRESULT PinForDispatch();
+    void UnpinAfterDispatch();
 
     _Check_return_ HRESULT get_Source(_Outptr_ CDependencyObject** ppSource);
     _Check_return_ HRESULT put_Source(_In_ CDependencyObject* pSource);
@@ -39,7 +36,7 @@ public:
     }
 
     CDependencyObject* m_pSource = nullptr;
-    IInspectable* m_pPeggedDXamlPeer = nullptr;
+    IInspectable* m_pPinnedArguments = nullptr;
     bool m_bHandled = false;
 #ifdef DBG
     DWORD m_threadId = 0;

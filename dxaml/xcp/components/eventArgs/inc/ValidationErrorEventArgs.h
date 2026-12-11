@@ -22,7 +22,6 @@ public:
     _Check_return_ HRESULT get_Error(_COM_Outptr_ IUnknown** error);
     _Check_return_ HRESULT put_Error(_In_ IUnknown* error);
 
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** peer) override;
 
     DirectUI::InputValidationErrorEventAction m_errorAction;
     Microsoft::WRL::ComPtr<xaml_controls::IInputValidationError> m_error;

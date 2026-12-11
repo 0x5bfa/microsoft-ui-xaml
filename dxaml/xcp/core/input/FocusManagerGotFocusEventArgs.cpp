@@ -16,10 +16,3 @@ _Check_return_ HRESULT CFocusManagerGotFocusEventArgs::get_CorrelationId(_Out_ G
     *pValue = m_correlationId;
     return S_OK;
 }
-
-_Check_return_ HRESULT CFocusManagerGotFocusEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    IFC_RETURN(DirectUI::OnFrameworkCreateFocusManagerGotFocusEventArgs(this, ppPeer));
-
-    return S_OK;
-}

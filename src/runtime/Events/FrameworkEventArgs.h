@@ -20,13 +20,22 @@ namespace DirectUI
         using RuntimeEventArgsType = EventArgs;
         static _Check_return_ HRESULT ActivateRuntimeEventArgs(_In_opt_ IInspectable* outer, _Outptr_ IInspectable** result);
 
-        _Check_return_ HRESULT Initialize(_In_ CEventArgs* pUnderlyingObject)
+        void SetEventState(_In_ CEventArgs* state)
         {
-            m_pUnderlyingObject = pUnderlyingObject;
-            return S_OK;
+            m_eventState = state;
         }
 
-        CEventArgs* GetCorePeer();
+        _Check_return_ HRESULT CopyEventState(_Outptr_ CEventArgs** state);
+
+        template <typename T>
+        _Check_return_ HRESULT CopyEventState(_Outptr_ T** state)
+        {
+            *state = nullptr;
+            CEventArgs* native = nullptr;
+            IFC_RETURN(CopyEventState(&native));
+            *state = static_cast<T*>(native);
+            return S_OK;
+        }
 
         _Check_return_ HRESULT EndShutdown() override;
 
@@ -35,11 +44,11 @@ namespace DirectUI
 
         HRESULT QueryInterfaceImpl(_In_ REFIID iid, _Outptr_ void** ppObject) override;
 
-        _Check_return_ HRESULT GetCorePeerNoRefWithValidation(_Outptr_ CEventArgs** ppPeer);
-        virtual CEventArgs* CreateCorePeer();
+        _Check_return_ HRESULT GetEventStateNoRef(_Outptr_ CEventArgs** state);
+        CEventArgs* TryGetEventStateNoRef() const { return m_eventState.get(); }
 
     private:
-        xref_ptr<CEventArgs> m_pUnderlyingObject;
+        xref_ptr<CEventArgs> m_eventState;
     };
 
     template <typename T>

@@ -13,7 +13,8 @@ _Check_return_ HRESULT DirectUI::ManipulationDeltaRoutedEventArgs::get_DeltaImpl
     HRESULT hr = S_OK;
     CManipulationDelta* pDelta = nullptr;
 
-    CEventArgs* const pCoreArgs = GetCorePeer();
+    CEventArgs* pCoreArgs = nullptr;
+    IFC_RETURN(CopyEventState(&pCoreArgs));
     IFC(static_cast<CManipulationDeltaEventArgs*>(pCoreArgs)->GetDelta(&pDelta));
     if (pDelta)
     {
@@ -44,7 +45,8 @@ _Check_return_ HRESULT DirectUI::ManipulationDeltaRoutedEventArgs::get_Cumulativ
     HRESULT hr = S_OK;
     CManipulationDelta* pCumulative = nullptr;
 
-    CEventArgs* const pCoreArgs = GetCorePeer();
+    CEventArgs* pCoreArgs = nullptr;
+    IFC_RETURN(CopyEventState(&pCoreArgs));
     IFC(static_cast<CManipulationDeltaEventArgs*>(pCoreArgs)->GetCumulative(&pCumulative));
     if (pCumulative)
     {
@@ -75,7 +77,7 @@ _Check_return_ HRESULT DirectUI::ManipulationDeltaRoutedEventArgs::get_Velocitie
     IFCPTR_RETURN(pValue);
 
     xref_ptr<CEventArgs> coreArgs;
-    coreArgs.attach(GetCorePeer());
+    IFC_RETURN(CopyEventState(coreArgs.ReleaseAndGetAddressOf()));
 
     xref_ptr<CManipulationVelocities> velocities;
     IFC_RETURN(static_cast<CManipulationDeltaEventArgs*>(coreArgs.get())->GetVelocities(velocities.ReleaseAndGetAddressOf()));

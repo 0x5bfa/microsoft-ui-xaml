@@ -19,7 +19,6 @@ public:
         ReleaseInterface(m_pCumulative);
     }
 
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer) override;
 
     _Check_return_ HRESULT GetCumulative(
         _Inout_ CManipulationDelta** ppCumulative)
@@ -38,5 +37,3 @@ public:
 public:
     CManipulationDelta* m_pCumulative;
 };
-
-

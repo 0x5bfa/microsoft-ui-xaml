@@ -21,13 +21,10 @@ public:
 
     ~<#= Model.CoreName #>() override = default;
 
-    <#= IndexGenerator.KnownTypeIndexEnumName #> GetEventArgsTypeIndex() const override
+    <#= IndexGenerator.KnownTypeIndexEnumName #> GetTypeIndex() const override
     {
         return <#= Model.IndexName #>;
     }
-
-    // Returns a framework peer that wraps this object. Eventually this should move into QueryInterface.
-    _Check_return_ HRESULT GetPeer(_Outptr_ IInspectable** ppPeer) override;
 
 <# foreach (var property in Model.InstanceProperties.Where(p => p.GenerateDefaultBody)) { #>
     <#= IncludeTemplate<EventArgsProperty>(property) #>

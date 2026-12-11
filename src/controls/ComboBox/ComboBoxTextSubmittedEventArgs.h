@@ -16,12 +16,6 @@ public:
         IFCFAILFAST(xstring_ptr::CloneRuntimeStringHandle(text, &m_text));
     }
 
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer) override
-    {
-        IFC_RETURN(DirectUI::OnFrameworkCreateComboBoxTextSubmittedEventArgs(this, ppPeer));
-        return S_OK;
-    }
-
     bool GetHandled() const
     {
         return m_handled;
@@ -49,4 +43,3 @@ private:
     bool m_handled = false;
     xstring_ptr m_text;
 };
-

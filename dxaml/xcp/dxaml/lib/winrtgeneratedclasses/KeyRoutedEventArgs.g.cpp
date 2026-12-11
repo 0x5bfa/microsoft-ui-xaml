@@ -55,7 +55,7 @@ IFACEMETHODIMP DirectUI::KeyRoutedEventArgsGenerated::get_Key(_Out_ ABI::Windows
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CKeyEventArgs*>(pCoreEventArgsNoRef)->get_Key(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -83,7 +83,7 @@ _Check_return_ HRESULT DirectUI::KeyRoutedEventArgsGenerated::get_Shift(_Out_ BO
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CKeyEventArgs*>(pCoreEventArgsNoRef)->get_Shift(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -100,7 +100,7 @@ _Check_return_ HRESULT DirectUI::KeyRoutedEventArgsGenerated::put_Shift(BOOLEAN 
 
     
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CKeyEventArgs*>(pCoreEventArgsNoRef)->put_Shift(valueCore));
 
 
@@ -117,7 +117,7 @@ _Check_return_ HRESULT DirectUI::KeyRoutedEventArgsGenerated::get_Ctrl(_Out_ BOO
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CKeyEventArgs*>(pCoreEventArgsNoRef)->get_Ctrl(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -134,7 +134,7 @@ _Check_return_ HRESULT DirectUI::KeyRoutedEventArgsGenerated::put_Ctrl(BOOLEAN v
 
     
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CKeyEventArgs*>(pCoreEventArgsNoRef)->put_Ctrl(valueCore));
 
 
@@ -151,7 +151,7 @@ IFACEMETHODIMP DirectUI::KeyRoutedEventArgsGenerated::get_Handled(_Out_ BOOLEAN*
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CKeyEventArgs*>(pCoreEventArgsNoRef)->get_Handled(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -168,7 +168,7 @@ IFACEMETHODIMP DirectUI::KeyRoutedEventArgsGenerated::put_Handled(BOOLEAN value)
 
     
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CKeyEventArgs*>(pCoreEventArgsNoRef)->put_Handled(valueCore));
 
 
@@ -185,7 +185,7 @@ IFACEMETHODIMP DirectUI::KeyRoutedEventArgsGenerated::get_OriginalKey(_Out_ ABI:
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CKeyEventArgs*>(pCoreEventArgsNoRef)->get_OriginalKey(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -203,7 +203,7 @@ IFACEMETHODIMP DirectUI::KeyRoutedEventArgsGenerated::get_DeviceId(_Out_ HSTRING
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CKeyEventArgs*>(pCoreEventArgsNoRef)->get_DeviceId(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -221,7 +221,7 @@ _Check_return_ HRESULT DirectUI::KeyRoutedEventArgsGenerated::get_HandledShouldN
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CKeyEventArgs*>(pCoreEventArgsNoRef)->get_HandledShouldNotImpedeTextInput(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -238,7 +238,7 @@ _Check_return_ HRESULT DirectUI::KeyRoutedEventArgsGenerated::put_HandledShouldN
 
     
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CKeyEventArgs*>(pCoreEventArgsNoRef)->put_HandledShouldNotImpedeTextInput(valueCore));
 
 
@@ -251,16 +251,6 @@ Cleanup:
 
 namespace DirectUI
 {
-    _Check_return_ HRESULT OnFrameworkCreateKeyRoutedEventArgs(_In_ CEventArgs* pCoreObject, _Out_ IInspectable** ppNewInstance)
-    {
-        HRESULT hr = S_OK;
-        ctl::ComPtr<DirectUI::KeyRoutedEventArgs> spInstance;
-        *ppNewInstance = nullptr;
-        IFC(ctl::make(pCoreObject, &spInstance));
-        *ppNewInstance = ctl::iinspectable_cast(spInstance.Detach());
-    Cleanup:
-        RRETURN(hr);
-    }
     _Check_return_ IActivationFactory* CreateActivationFactory_KeyRoutedEventArgs()
     {
         RRETURN(ctl::ActivationFactoryCreator<ctl::AbstractActivationFactory>::CreateActivationFactory());

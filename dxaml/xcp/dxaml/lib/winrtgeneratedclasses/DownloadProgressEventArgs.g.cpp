@@ -55,7 +55,7 @@ IFACEMETHODIMP DirectUI::DownloadProgressEventArgs::get_Progress(_Out_ INT* pVal
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CDownloadProgressEventArgs*>(pCoreEventArgsNoRef)->get_Progress(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -72,7 +72,7 @@ IFACEMETHODIMP DirectUI::DownloadProgressEventArgs::put_Progress(INT value)
 
     
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CDownloadProgressEventArgs*>(pCoreEventArgsNoRef)->put_Progress(valueCore));
 
 
@@ -85,16 +85,6 @@ Cleanup:
 
 namespace DirectUI
 {
-    _Check_return_ HRESULT OnFrameworkCreateDownloadProgressEventArgs(_In_ CEventArgs* pCoreObject, _Out_ IInspectable** ppNewInstance)
-    {
-        HRESULT hr = S_OK;
-        ctl::ComPtr<DirectUI::DownloadProgressEventArgs> spInstance;
-        *ppNewInstance = nullptr;
-        IFC(ctl::make(pCoreObject, &spInstance));
-        *ppNewInstance = ctl::iinspectable_cast(spInstance.Detach());
-    Cleanup:
-        RRETURN(hr);
-    }
     _Check_return_ IActivationFactory* CreateActivationFactory_DownloadProgressEventArgs()
     {
         RRETURN(ctl::ActivationFactoryCreator<ctl::AbstractActivationFactory>::CreateActivationFactory());

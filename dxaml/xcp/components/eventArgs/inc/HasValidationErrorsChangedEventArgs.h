@@ -15,7 +15,6 @@ public:
     _Check_return_ HRESULT get_NewValue(_Out_ BOOLEAN* newValue);
     _Check_return_ HRESULT put_NewValue(BOOLEAN newValue);
 
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** peer) override;
 private:
 
     bool m_newValue;

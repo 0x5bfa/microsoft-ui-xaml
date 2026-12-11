@@ -149,8 +149,3 @@ _Check_return_ HRESULT CDragEventArgs::GetIsDeferred(_In_ CCoreServices* core, _
 
     return S_OK;
 }
-
-_Check_return_ HRESULT CDragEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    RRETURN(DirectUI::OnFrameworkCreateDragEventArgs(this, ppPeer));
-}

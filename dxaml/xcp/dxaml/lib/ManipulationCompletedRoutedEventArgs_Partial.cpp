@@ -13,7 +13,8 @@ _Check_return_ HRESULT DirectUI::ManipulationCompletedRoutedEventArgs::get_Cumul
     HRESULT hr = S_OK;
     CManipulationDelta* pCumulative = nullptr;
 
-    CEventArgs* const pCoreArgs = GetCorePeer();
+    CEventArgs* pCoreArgs = nullptr;
+    IFC_RETURN(CopyEventState(&pCoreArgs));
     IFC(static_cast<CManipulationCompletedEventArgs*>(pCoreArgs)->GetCumulative(&pCumulative));
     if (pCumulative)
     {
@@ -44,7 +45,7 @@ _Check_return_ HRESULT DirectUI::ManipulationCompletedRoutedEventArgs::get_Veloc
     IFCPTR_RETURN(pValue);
 
     xref_ptr<CEventArgs> coreArgs;
-    coreArgs.attach(GetCorePeer());
+    IFC_RETURN(CopyEventState(coreArgs.ReleaseAndGetAddressOf()));
 
     xref_ptr<CManipulationVelocities> velocities;
     IFC_RETURN(static_cast<CManipulationCompletedEventArgs*>(coreArgs.get())->GetVelocities(velocities.ReleaseAndGetAddressOf()));

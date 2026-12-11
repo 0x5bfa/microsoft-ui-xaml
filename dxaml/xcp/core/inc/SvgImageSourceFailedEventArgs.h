@@ -6,7 +6,6 @@
 class CSvgImageSourceFailedEventArgs : public CEventArgs
 {
 public:
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer) override;
 
     // Handled property.
     _Check_return_ HRESULT get_Status(_Out_ DirectUI::SvgImageSourceLoadStatus* pbValue)
@@ -23,4 +22,3 @@ public:
     // CTextControlPasteEventArgs fields
     DirectUI::SvgImageSourceLoadStatus m_status = DirectUI::SvgImageSourceLoadStatus::Success;
 };
-

@@ -22,7 +22,6 @@ public:
         m_originalKeyCode = wsy::VirtualKey::VirtualKey_None;
     }
 
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer) override;
 
     _Check_return_ HRESULT get_Key(_Out_ DirectUI::VirtualKey* pVirtualKey)
     {

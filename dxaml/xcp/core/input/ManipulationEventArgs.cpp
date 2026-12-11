@@ -86,28 +86,3 @@ _Check_return_ HRESULT CManipulationEventArgs::put_Container(_In_ CUIElement* pM
     ReplaceInterface(m_pManipulationContainer, pManipulationContainer);
     RRETURN(S_OK);
 }
-
-_Check_return_ HRESULT CManipulationInertiaStartingEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    RRETURN(DirectUI::OnFrameworkCreateManipulationInertiaStartingRoutedEventArgs(this, ppPeer));
-}
-
-_Check_return_ HRESULT CManipulationCompletedEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    RRETURN(DirectUI::OnFrameworkCreateManipulationCompletedRoutedEventArgs(this, ppPeer));
-}
-
-_Check_return_ HRESULT CManipulationDeltaEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    RRETURN(DirectUI::OnFrameworkCreateManipulationDeltaRoutedEventArgs(this, ppPeer));
-}
-
-_Check_return_ HRESULT CManipulationStartingEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    RRETURN(DirectUI::OnFrameworkCreateManipulationStartingRoutedEventArgs(this, ppPeer));
-}
-
-_Check_return_ HRESULT CManipulationStartedEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    RRETURN(DirectUI::OnFrameworkCreateManipulationStartedRoutedEventArgs(this, ppPeer));
-}

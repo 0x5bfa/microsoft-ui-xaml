@@ -51,11 +51,6 @@ _Check_return_ HRESULT DirectUI::ContextRequestedEventArgs::ActivateRuntimeEvent
     return S_OK;
 }
 
-CEventArgs* DirectUI::ContextRequestedEventArgs::CreateCorePeer()
-{
-    return new CContextRequestedEventArgs(DXamlCore::GetCurrent()->GetHandle());
-}
-
 // Properties.
 IFACEMETHODIMP DirectUI::ContextRequestedEventArgs::get_Handled(_Out_ BOOLEAN* pValue)
 {
@@ -67,7 +62,7 @@ IFACEMETHODIMP DirectUI::ContextRequestedEventArgs::get_Handled(_Out_ BOOLEAN* p
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CContextRequestedEventArgs*>(pCoreEventArgsNoRef)->get_Handled(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -84,7 +79,7 @@ IFACEMETHODIMP DirectUI::ContextRequestedEventArgs::put_Handled(BOOLEAN value)
 
     
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CContextRequestedEventArgs*>(pCoreEventArgsNoRef)->put_Handled(valueCore));
 
 
@@ -115,16 +110,6 @@ Cleanup:
 
 namespace DirectUI
 {
-    _Check_return_ HRESULT OnFrameworkCreateContextRequestedEventArgs(_In_ CEventArgs* pCoreObject, _Out_ IInspectable** ppNewInstance)
-    {
-        HRESULT hr = S_OK;
-        ctl::ComPtr<DirectUI::ContextRequestedEventArgs> spInstance;
-        *ppNewInstance = nullptr;
-        IFC(ctl::make(pCoreObject, &spInstance));
-        *ppNewInstance = ctl::iinspectable_cast(spInstance.Detach());
-    Cleanup:
-        RRETURN(hr);
-    }
     _Check_return_ IActivationFactory* CreateActivationFactory_ContextRequestedEventArgs()
     {
         RRETURN(ctl::ActivationFactoryCreator<ctl::ActivationFactory<DirectUI::ContextRequestedEventArgs>>::CreateActivationFactory());

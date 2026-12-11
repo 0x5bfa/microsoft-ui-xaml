@@ -8,13 +8,3 @@
 
 #include "precomp.h"
 #include "<#= Model.CppCoreGeneratedHeaderFileName #>"
-#include "Activators.g.h"
-
-_Check_return_ HRESULT <#= Model.CoreName #>::GetPeer(_Outptr_ IInspectable** ppPeer)
-{
-<# if (Model.IsActivatable) { #>
-    RRETURN(<#= OMContext.DefaultImplementationNamespace #>::<#= Model.EventArgsFrameworkDefaultConstructor #>(this, ppPeer));
-<# } else { #>
-    RRETURN(E_NOTIMPL);
-<# } #>
-}

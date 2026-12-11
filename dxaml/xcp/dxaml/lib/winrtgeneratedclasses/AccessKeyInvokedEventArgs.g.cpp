@@ -55,7 +55,7 @@ IFACEMETHODIMP DirectUI::AccessKeyInvokedEventArgs::get_Handled(_Out_ BOOLEAN* p
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CAccessKeyInvokedEventArgs*>(pCoreEventArgsNoRef)->get_Handled(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -72,7 +72,7 @@ IFACEMETHODIMP DirectUI::AccessKeyInvokedEventArgs::put_Handled(BOOLEAN value)
 
     
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CAccessKeyInvokedEventArgs*>(pCoreEventArgsNoRef)->put_Handled(valueCore));
 
 
@@ -85,16 +85,6 @@ Cleanup:
 
 namespace DirectUI
 {
-    _Check_return_ HRESULT OnFrameworkCreateAccessKeyInvokedEventArgs(_In_ CEventArgs* pCoreObject, _Out_ IInspectable** ppNewInstance)
-    {
-        HRESULT hr = S_OK;
-        ctl::ComPtr<DirectUI::AccessKeyInvokedEventArgs> spInstance;
-        *ppNewInstance = nullptr;
-        IFC(ctl::make(pCoreObject, &spInstance));
-        *ppNewInstance = ctl::iinspectable_cast(spInstance.Detach());
-    Cleanup:
-        RRETURN(hr);
-    }
     _Check_return_ IActivationFactory* CreateActivationFactory_AccessKeyInvokedEventArgs()
     {
         RRETURN(ctl::ActivationFactoryCreator<ctl::ActivationFactory<DirectUI::AccessKeyInvokedEventArgs>>::CreateActivationFactory());

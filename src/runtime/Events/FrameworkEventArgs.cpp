@@ -8,9 +8,7 @@
 using namespace DirectUI;
 
 // Constructors/destructors.
-DirectUI::EventArgs::EventArgs() : m_pUnderlyingObject(nullptr)
-{
-}
+DirectUI::EventArgs::EventArgs() = default;
 
 DirectUI::EventArgs::~EventArgs()
 {
@@ -36,53 +34,30 @@ HRESULT DirectUI::EventArgs::QueryInterfaceImpl(_In_ REFIID iid, _Outptr_ void**
     RRETURN(S_OK);
 }
 
-_Check_return_ HRESULT DirectUI::EventArgs::GetCorePeerNoRefWithValidation(_Outptr_ CEventArgs** ppPeer)
+_Check_return_ HRESULT DirectUI::EventArgs::GetEventStateNoRef(_Outptr_ CEventArgs** state)
 {
-    HRESULT hr = S_OK;
-
-    IFC(CheckThread());
-
-    *ppPeer = GetCorePeer();
-    (*ppPeer)->Release(); // The caller does not expect a ref
-
-Cleanup:
-    return hr;
-}
-
-CEventArgs* DirectUI::EventArgs::GetCorePeer()
-{
-    if (!m_pUnderlyingObject)
+    *state = nullptr;
+    IFC_RETURN(CheckThread());
+    if (!m_eventState)
     {
-        m_pUnderlyingObject.attach(CreateCorePeer());
+        IFC_RETURN(RO_E_CLOSED);
     }
-
-    CEventArgs* pPeer = nullptr;
-    m_pUnderlyingObject.CopyTo(&pPeer);
-
-    return pPeer;
+    *state = m_eventState.get();
+    return S_OK;
 }
 
-CEventArgs* DirectUI::EventArgs::CreateCorePeer()
+_Check_return_ HRESULT DirectUI::EventArgs::CopyEventState(_Outptr_ CEventArgs** state)
 {
-    return new CEventArgs();
+    IFC_RETURN(GetEventStateNoRef(state));
+    (*state)->AddRef();
+    return S_OK;
 }
 
 _Check_return_ HRESULT DirectUI::EventArgs::EndShutdown()
 {
-    m_pUnderlyingObject.reset();
-    return S_OK;
-}
-
-namespace DirectUI
-{
-    _Check_return_ HRESULT OnFrameworkCreateEventArgs(_In_ CEventArgs* pCoreObject, _Out_ IInspectable** ppNewInstance)
+    if (auto state = m_eventState.detach())
     {
-        HRESULT hr = S_OK;
-        ctl::ComPtr<DirectUI::EventArgs> spInstance;
-        *ppNewInstance = nullptr;
-        IFC(ctl::make(pCoreObject, &spInstance));
-        *ppNewInstance = ctl::iinspectable_cast(spInstance.Detach());
-    Cleanup:
-        RRETURN(hr);
+        state->Release();
     }
+    return S_OK;
 }

@@ -18,7 +18,6 @@ public:
         m_platformKeyCode = wsy::VirtualKey::VirtualKey_None;
     }
 
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer) override;
 
     // Public methods
     _Check_return_ HRESULT get_Character(_Out_ WCHAR* pKeyCode);

@@ -11,9 +11,7 @@ public:
         m_nPropertyIndex = 0;
     }
 
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer) override;
 
 public:
     XUINT32 m_nPropertyIndex;        // The index of the changed property
 };
-

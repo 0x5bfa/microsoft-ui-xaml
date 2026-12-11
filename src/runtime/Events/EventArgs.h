@@ -12,7 +12,7 @@ namespace DirectUI
     class EventArgsAllocation
     {
     public:
-        virtual _Check_return_ HRESULT GetProjection(_Outptr_ IInspectable** projection) = 0;
+        virtual _Check_return_ HRESULT QueryInterface(REFIID iid, _Outptr_ void** result) = 0;
         virtual void DestroyNative() = 0;
 
     protected:
@@ -51,10 +51,6 @@ public:
         return KnownTypeIndex::EventArgs;
     }
 
-    virtual _Check_return_ HRESULT GetFrameworkPeer(_Outptr_ IInspectable** ppPeer);
-
-    virtual _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer);
-
     virtual bool IsErrorEventArgs() const
     {
         return false;
@@ -62,7 +58,12 @@ public:
 
     HRESULT STDMETHODCALLTYPE QueryInterface(REFIID riid, __RPC__deref_out void __RPC_FAR *__RPC_FAR *ppvObject) override
     {
-        return E_NOINTERFACE;
+        if (!ppvObject)
+        {
+            return E_POINTER;
+        }
+        *ppvObject = nullptr;
+        return m_allocation ? m_allocation->QueryInterface(riid, ppvObject) : E_NOINTERFACE;
     }
 
     ULONG STDMETHODCALLTYPE AddRef() override;

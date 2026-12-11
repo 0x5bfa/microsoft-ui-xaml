@@ -15,7 +15,6 @@ public:
     {
     }
 
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer) override;
 
     _Check_return_ HRESULT get_ErrorMessage(_Out_ xstring_ptr* pValue)
     {

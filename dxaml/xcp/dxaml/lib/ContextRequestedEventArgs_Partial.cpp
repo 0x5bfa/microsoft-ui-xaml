@@ -20,7 +20,7 @@ _Check_return_ HRESULT ContextRequestedEventArgs::TryGetPositionImpl(
 
     ARG_VALIDRETURNPOINTER(pReturnValue);
 
-    pCoreEventArgs.attach(GetCorePeer());
+    IFC_RETURN(CopyEventState(pCoreEventArgs.ReleaseAndGetAddressOf()));
     IFC_RETURN(static_cast<CContextRequestedEventArgs*>(pCoreEventArgs.get())->TryGetPosition(pRelativeToCore, pPositionCore, &returnValueCore));
 
     IFC_RETURN(CValueBoxer::ConvertToFramework(returnValueCore, pReturnValue, /* fReleaseCoreValue */ TRUE));

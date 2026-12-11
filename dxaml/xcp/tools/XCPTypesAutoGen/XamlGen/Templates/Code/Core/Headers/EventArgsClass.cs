@@ -45,11 +45,9 @@ namespace XamlGen.Templates.Code.Core.Headers
             this.Write(this.ToStringHelper.ToStringWithCulture(Model.CoreName));
             this.Write("() override = default;\r\n\r\n    ");
             this.Write(this.ToStringHelper.ToStringWithCulture(IndexGenerator.KnownTypeIndexEnumName));
-            this.Write(" GetEventArgsTypeIndex() const override\r\n    {\r\n        return ");
+            this.Write(" GetTypeIndex() const override\r\n    {\r\n        return ");
             this.Write(this.ToStringHelper.ToStringWithCulture(Model.IndexName));
-            this.Write(";\r\n    }\r\n\r\n    // Returns a framework peer that wraps this object. Eventually th" +
-                    "is should move into QueryInterface.\r\n    _Check_return_ HRESULT GetPeer(_Outptr_" +
-                    " IInspectable** ppPeer) override;\r\n\r\n");
+            this.Write(";\r\n    }\r\n\r\n");
  foreach (var property in Model.InstanceProperties.Where(p => p.GenerateDefaultBody)) { 
             this.Write("    ");
             this.Write(this.ToStringHelper.ToStringWithCulture(IncludeTemplate<EventArgsProperty>(property)));

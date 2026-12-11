@@ -2,26 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
-#include "Activators.g.h"
-#include "IsEnabledChangedEventArgs.h"
-#include "VisualStateChangedEventArgs.h"
-#include "RenderingEventArgs.h"
-#include "RenderedEventArgs.h"
-#include "ContextMenuEventArgs.h"
-#include "ExceptionRoutedEventArgs.h"
-#include "HyperlinkClickEventArgs.h"
-#include "HoldingEventArgs.h"
-#include "CandidateWindowBoundsChangedEventArgs.h"
-#include "TextChangedEventArgs.h"
-#include "TextControlPasteEventArgs.h"
-#include "TextControlCopyingToClipboardEventArgs.h"
-#include "TextControlCuttingToClipboardEventArgs.h"
-#include "TextCompositionEventArgs.h"
-#include "DownloadProgressEventArgs.h"
-#include "LoadedImageSourceLoadCompletedEventArgs.h"
+#include "RoutedEventArgs.h"
 #include "palthread.h" // uses PAL_Interlocked*
-#include "SvgImageSourceOpenedEventArgs.h"
-#include "SvgImageSourceFailedEventArgs.h"
 
 CRoutedEventArgs::CRoutedEventArgs()
     : CEventArgs()
@@ -41,14 +23,27 @@ CRoutedEventArgs::~CRoutedEventArgs()
         m_pSource->UnpegManagedPeer();
         ReleaseInterface(m_pSource);
     }
-    ReleaseInterface(m_pPeggedDXamlPeer);
+    ReleaseInterface(m_pPinnedArguments);
 }
 
-_Check_return_ HRESULT CRoutedEventArgs::PegManagedPeerForRoutedEventArgs()
+HRESULT STDMETHODCALLTYPE CRoutedEventArgs::QueryInterface(REFIID iid, _Outptr_ void** result)
 {
-    if (m_pPeggedDXamlPeer == nullptr)
+    if (m_pPinnedArguments)
     {
-        IFC_RETURN(CEventArgs::GetFrameworkPeer(&m_pPeggedDXamlPeer));
+        IFC_RETURN(m_pPinnedArguments->QueryInterface(iid, result));
+    }
+    else
+    {
+        IFC_RETURN(CEventArgs::QueryInterface(iid, result));
+    }
+    return S_OK;
+}
+
+_Check_return_ HRESULT CRoutedEventArgs::PinForDispatch()
+{
+    if (m_pPinnedArguments == nullptr)
+    {
+        IFC_RETURN(QueryInterface(IID_IInspectable, reinterpret_cast<void**>(&m_pPinnedArguments)));
     }
     else
     {
@@ -59,27 +54,9 @@ _Check_return_ HRESULT CRoutedEventArgs::PegManagedPeerForRoutedEventArgs()
     return S_OK;
 }
 
-void CRoutedEventArgs::UnpegManagedPeerForRoutedEventArgs()
+void CRoutedEventArgs::UnpinAfterDispatch()
 {
-    ReleaseInterface(m_pPeggedDXamlPeer);
-}
-
-_Check_return_ HRESULT CRoutedEventArgs::GetFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    if (m_pPeggedDXamlPeer != nullptr)
-    {
-        SetInterface(*ppPeer, m_pPeggedDXamlPeer);
-        RRETURN(S_OK);
-    }
-    else
-    {
-        RRETURN(CEventArgs::GetFrameworkPeer(ppPeer));
-    }
-}
-
-_Check_return_ HRESULT CRoutedEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    RRETURN(DirectUI::OnFrameworkCreateRoutedEventArgs(this, ppPeer));
+    ReleaseInterface(m_pPinnedArguments);
 }
 
 _Check_return_ HRESULT CRoutedEventArgs::get_Source(_Outptr_ CDependencyObject** ppSource)
@@ -105,116 +82,6 @@ _Check_return_ HRESULT CRoutedEventArgs::put_Source(_In_ CDependencyObject* pSou
     return S_OK;
 }
 
-_Check_return_ HRESULT CIsEnabledChangedEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    RRETURN(DirectUI::OnFrameworkCreateIsEnabledChangedEventArgs(this, ppPeer));
-}
-
-_Check_return_ HRESULT CVisualStateChangedEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    RRETURN(DirectUI::OnFrameworkCreateVisualStateChangedEventArgs(this, ppPeer));
-}
-
-_Check_return_ HRESULT CRenderingEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    RRETURN(DirectUI::OnFrameworkCreateRenderingEventArgs(this, ppPeer));
-}
-
-_Check_return_ HRESULT CRenderedEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    RRETURN(DirectUI::OnFrameworkCreateRenderedEventArgs(this, ppPeer));
-}
-
-_Check_return_ HRESULT CContextMenuEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    RRETURN(DirectUI::OnFrameworkCreateContextMenuEventArgs(this, ppPeer));
-}
-
-_Check_return_ HRESULT CExceptionRoutedEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    RRETURN(DirectUI::OnFrameworkCreateExceptionRoutedEventArgs(this, ppPeer));
-}
-
-_Check_return_ HRESULT CHyperlinkClickEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    RRETURN(DirectUI::OnFrameworkCreateHyperlinkClickEventArgs(this, ppPeer));
-}
-
-_Check_return_ HRESULT CHoldingEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    RRETURN(DirectUI::OnFrameworkCreateHoldingRoutedEventArgs(this, ppPeer));
-}
-
-_Check_return_ HRESULT CCandidateWindowBoundsChangedEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    RRETURN(DirectUI::OnFrameworkCreateCandidateWindowBoundsChangedEventArgs(this, ppPeer));
-}
-
-_Check_return_ HRESULT CTextChangedEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    RRETURN(DirectUI::OnFrameworkCreateTextChangedEventArgs(this, ppPeer));
-}
-
-_Check_return_ HRESULT CTextControlPasteEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    RRETURN(DirectUI::OnFrameworkCreateTextControlPasteEventArgs(this, ppPeer));
-}
-
-_Check_return_ HRESULT CTextControlCopyingToClipboardEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    RRETURN(DirectUI::OnFrameworkCreateTextControlCopyingToClipboardEventArgs(this, ppPeer));
-}
-
-_Check_return_ HRESULT CTextControlCuttingToClipboardEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    RRETURN(DirectUI::OnFrameworkCreateTextControlCuttingToClipboardEventArgs(this, ppPeer));
-}
-
-_Check_return_ HRESULT CSvgImageSourceOpenedEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    RRETURN(DirectUI::OnFrameworkCreateSvgImageSourceOpenedEventArgs(this, ppPeer));
-}
-
-_Check_return_ HRESULT CSvgImageSourceFailedEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    RRETURN(DirectUI::OnFrameworkCreateSvgImageSourceFailedEventArgs(this, ppPeer));
-}
-
-_Check_return_ HRESULT CTextCompositionStartedEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    return (DirectUI::OnFrameworkCreateTextCompositionStartedEventArgs(this, ppPeer));
-}
-
-_Check_return_ HRESULT CTextCompositionChangedEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    return(DirectUI::OnFrameworkCreateTextCompositionChangedEventArgs(this, ppPeer));
-}
-
-_Check_return_ HRESULT CTextCompositionEndedEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    return(DirectUI::OnFrameworkCreateTextCompositionEndedEventArgs(this, ppPeer));
-}
-
-_Check_return_ HRESULT CDownloadProgressEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    RRETURN(DirectUI::OnFrameworkCreateDownloadProgressEventArgs(this, ppPeer));
-}
-
-_Check_return_ HRESULT CEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    RRETURN(DirectUI::OnFrameworkCreateEventArgs(this, ppPeer));
-}
-
-_Check_return_ HRESULT CEventArgs::GetFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    if (m_allocation)
-    {
-        IFC_RETURN(m_allocation->GetProjection(ppPeer));
-        return S_OK;
-    }
-    RRETURN(CreateFrameworkPeer(ppPeer));
-}
-
 ULONG STDMETHODCALLTYPE CEventArgs::AddRef()
 {
     XUINT32 cRef = PAL_InterlockedIncrement((XINT32 *)&m_cRef);
@@ -238,9 +105,4 @@ ULONG STDMETHODCALLTYPE CEventArgs::Release()
     }
 
     return cRef;
-}
-
-_Check_return_ HRESULT CLoadedImageSourceLoadCompletedEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    RRETURN(DirectUI::OnFrameworkCreateLoadedImageSourceLoadCompletedEventArgs(this, ppPeer));
 }

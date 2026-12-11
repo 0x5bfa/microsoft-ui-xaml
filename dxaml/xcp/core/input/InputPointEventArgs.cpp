@@ -132,23 +132,3 @@ Cleanup:
     ReleaseInterface(pAT);
     RRETURN(hr);
 }
-
-_Check_return_ HRESULT CTappedEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    RRETURN(DirectUI::OnFrameworkCreateTappedRoutedEventArgs(this, ppPeer));
-}
-
-_Check_return_ HRESULT CDoubleTappedEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    RRETURN(DirectUI::OnFrameworkCreateDoubleTappedRoutedEventArgs(this, ppPeer));
-}
-
-_Check_return_ HRESULT CContextRequestedEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    RRETURN(DirectUI::OnFrameworkCreateContextRequestedEventArgs(this, ppPeer));
-}
-
-_Check_return_ HRESULT CRightTappedEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    RRETURN(DirectUI::OnFrameworkCreateRightTappedRoutedEventArgs(this, ppPeer));
-}

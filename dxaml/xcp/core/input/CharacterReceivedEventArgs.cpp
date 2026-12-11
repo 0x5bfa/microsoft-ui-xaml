@@ -4,11 +4,6 @@
 #include "precomp.h"
 #include "Activators.g.h"
 
-_Check_return_ HRESULT CCharacterReceivedRoutedEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    RRETURN(DirectUI::OnFrameworkCreateCharacterReceivedRoutedEventArgs(this, ppPeer));
-}
-
 _Check_return_ HRESULT 
 CCharacterReceivedRoutedEventArgs::get_Character(
     _Out_ WCHAR* pKeyCode)
@@ -16,4 +11,3 @@ CCharacterReceivedRoutedEventArgs::get_Character(
     *pKeyCode = static_cast<WCHAR>(m_platformKeyCode);
     return S_OK;
 }
-

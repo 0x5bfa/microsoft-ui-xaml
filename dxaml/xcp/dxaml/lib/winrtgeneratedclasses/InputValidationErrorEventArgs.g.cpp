@@ -57,7 +57,7 @@ IFACEMETHODIMP DirectUI::InputValidationErrorEventArgs::get_Action(_Out_ ABI::Mi
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CInputValidationErrorEventArgs*>(pCoreEventArgsNoRef)->get_Action(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -74,7 +74,7 @@ _Check_return_ HRESULT DirectUI::InputValidationErrorEventArgs::put_Action(ABI::
 
     
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CInputValidationErrorEventArgs*>(pCoreEventArgsNoRef)->put_Action(valueCore));
 
 
@@ -91,7 +91,7 @@ IFACEMETHODIMP DirectUI::InputValidationErrorEventArgs::get_Error(_Outptr_result
     ARG_VALIDRETURNPOINTER(ppValue);
     *ppValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CInputValidationErrorEventArgs*>(pCoreEventArgsNoRef)->get_Error(&pValueCore));
 
     IFC(CValueBoxer::ConvertToFramework(pValueCore, ppValue, /* fReleaseCoreValue */ TRUE));
@@ -108,7 +108,7 @@ _Check_return_ HRESULT DirectUI::InputValidationErrorEventArgs::put_Error(_In_op
 
     
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CInputValidationErrorEventArgs*>(pCoreEventArgsNoRef)->put_Error(pValueCore));
 
 
@@ -130,16 +130,6 @@ Cleanup:
 
 namespace DirectUI
 {
-    _Check_return_ HRESULT OnFrameworkCreateInputValidationErrorEventArgs(_In_ CEventArgs* pCoreObject, _Out_ IInspectable** ppNewInstance)
-    {
-        HRESULT hr = S_OK;
-        ctl::ComPtr<DirectUI::InputValidationErrorEventArgs> spInstance;
-        *ppNewInstance = nullptr;
-        IFC(ctl::make(pCoreObject, &spInstance));
-        *ppNewInstance = ctl::iinspectable_cast(spInstance.Detach());
-    Cleanup:
-        RRETURN(hr);
-    }
     _Check_return_ IActivationFactory* CreateActivationFactory_InputValidationErrorEventArgs()
     {
         RRETURN(ctl::ActivationFactoryCreator<InputValidationErrorEventArgsFactory>::CreateActivationFactory());

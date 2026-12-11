@@ -28,10 +28,3 @@ _Check_return_ HRESULT CNoFocusCandidateFoundEventArgs::get_InputDevice(_Out_ Di
     *inputDevice = m_inputDevice;
     return S_OK;
 }
-
-_Check_return_ HRESULT CNoFocusCandidateFoundEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    IFC_RETURN(DirectUI::OnFrameworkCreateNoFocusCandidateFoundEventArgs(this, ppPeer));
-
-    return S_OK;
-}

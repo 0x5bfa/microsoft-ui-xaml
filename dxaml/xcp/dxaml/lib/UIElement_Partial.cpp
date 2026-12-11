@@ -1635,7 +1635,7 @@ _Check_return_ HRESULT UIElement::OnBringIntoViewRequestedFromCore(_In_ CUIEleme
     ctl::ComPtr<DependencyObject> peer;
     ctl::ComPtr<IInspectable> argsPeer;
 
-    IFC_RETURN(args->GetFrameworkPeer(&argsPeer));
+    IFC_RETURN(ctl::do_query_interface(argsPeer, args));
     IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(pUIElement, &peer));
 
     if (peer)

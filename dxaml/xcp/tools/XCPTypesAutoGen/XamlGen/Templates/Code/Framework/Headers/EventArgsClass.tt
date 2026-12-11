@@ -92,7 +92,7 @@ namespace <#= OMContext.DefaultImplementationNamespace #>
     public:
         <#= Model.GeneratedClassName #>();
         ~<#= Model.GeneratedClassName #>() override;
-<# if (Model.IdlClassInfo.IsActivatable && Model.IsEventArgsWithCorePeer) { #>
+<# if (Model.IdlClassInfo.IsActivatable && Model.HasNativeEventState) { #>
 
         using RuntimeEventArgsType = <#= AsCppType(Model.AbiImplementationFullName) #>;
         static _Check_return_ HRESULT ActivateRuntimeEventArgs(_In_opt_ IInspectable* outer, _Outptr_ IInspectable** result);
@@ -110,9 +110,6 @@ namespace <#= OMContext.DefaultImplementationNamespace #>
 
     protected:
         HRESULT QueryInterfaceImpl(_In_ REFIID iid, _Outptr_ void** ppObject) override;
-<# if (Model.IdlClassInfo.IsActivatable && Model.IsEventArgsWithCorePeer) { #>
-        CEventArgs* CreateCorePeer() override;
-<# } #>
 
     private:
 <# // The type may have some customized properties or methods, but we only need to emit anything here if the class is not partial.

@@ -77,10 +77,3 @@ _Check_return_ HRESULT CLosingFocusEventArgs::put_Cancel(BOOLEAN cancel)
     m_bCancel = !!cancel;
     return S_OK;
 }
-
-_Check_return_ HRESULT CLosingFocusEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    IFC_RETURN(DirectUI::OnFrameworkCreateLosingFocusEventArgs(this, ppPeer));
-
-    return S_OK;
-}

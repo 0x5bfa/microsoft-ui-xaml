@@ -3053,7 +3053,7 @@ _Check_return_ HRESULT ScrollViewer::OnBringIntoViewRequested(
     }
 
     xref_ptr<CEventArgs> coreEventArgs;
-    coreEventArgs.attach(static_cast<BringIntoViewRequestedEventArgs*>(args)->GetCorePeer());
+    IFC_RETURN(static_cast<BringIntoViewRequestedEventArgs*>(args)->CopyEventState(coreEventArgs.ReleaseAndGetAddressOf()));
     CBringIntoViewRequestedEventArgs* coreRequestEventArgs = static_cast<CBringIntoViewRequestedEventArgs*>(coreEventArgs.get());
     ctl::ComPtr<xaml::IUIElement> spTargetObject;
     IFC_RETURN(args->get_TargetElement(&spTargetObject));

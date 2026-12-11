@@ -10,7 +10,6 @@ public:
     {
     }
 
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer) override;
 
     // OldValue property.
     _Check_return_ HRESULT get_OldValue(_Out_ BOOLEAN* pbValue)

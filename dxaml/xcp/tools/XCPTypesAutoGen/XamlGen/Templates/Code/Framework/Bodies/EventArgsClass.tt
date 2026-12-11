@@ -9,7 +9,7 @@
 #include "precomp.h"
 #include "<#= Model.CppFrameworkGeneratedHeaderFileName #>"
 #include "CoreEventArgsGroup.h"
-<# if (Model.IdlClassInfo.IsActivatable && Model.IsEventArgsWithCorePeer) { #>
+<# if (Model.IdlClassInfo.IsActivatable && Model.HasNativeEventState) { #>
 #include "UnifiedEventArgs.h"
 <# } #>
 
@@ -77,7 +77,7 @@ HRESULT <#= AsCppType(Model.GeneratedClassFullName) #>::QueryInterfaceImpl(_In_ 
     RRETURN(S_OK);
 }
 
-<# if (Model.IdlClassInfo.IsActivatable && Model.IsEventArgsWithCorePeer) { #>
+<# if (Model.IdlClassInfo.IsActivatable && Model.HasNativeEventState) { #>
 _Check_return_ HRESULT <#= AsCppType(Model.GeneratedClassFullName) #>::ActivateRuntimeEventArgs(_In_opt_ IInspectable* outer, _Outptr_ IInspectable** result)
 {
     using Event = UnifiedEventArgs<<#= Model.CoreName #>, <#= AsCppType(Model.AbiImplementationFullName) #>>;
@@ -85,14 +85,6 @@ _Check_return_ HRESULT <#= AsCppType(Model.GeneratedClassFullName) #>::ActivateR
     return S_OK;
 }
 
-CEventArgs* <#= AsCppType(Model.GeneratedClassFullName) #>::CreateCorePeer()
-{
-<#     if (Model.XamlClassFlags.RequiresCoreServices) { #>
-    return new <#= Model.CoreName #>(DXamlCore::GetCurrent()->GetHandle());
-<#     } else { #>
-    return new <#= Model.CoreName #>();
-<#     } #>
-}
 <# } #>
 
 // Properties.
@@ -109,26 +101,12 @@ CEventArgs* <#= AsCppType(Model.GeneratedClassFullName) #>::CreateCorePeer()
 <#= IncludeTemplate<ClassFactory>(Model) #>
 <# } #>
 
-<# if (Model.IsActivatable || Model.IdlClassInfo.HasRuntimeClass) { #>
+<# if (Model.IdlClassInfo.HasRuntimeClass) { #>
 namespace <#= OMContext.DefaultImplementationNamespace #>
 {
-<#     if (Model.IsActivatable) { #>
-    _Check_return_ HRESULT <#= Model.EventArgsFrameworkDefaultConstructor #>(_In_ CEventArgs* pCoreObject, _Out_ IInspectable** ppNewInstance)
-    {
-        HRESULT hr = S_OK;
-        ctl::ComPtr<<#= AsCppType(Model.AbiImplementationFullName) #>> spInstance;
-        *ppNewInstance = nullptr;
-        IFC(ctl::make(pCoreObject, &spInstance));
-        *ppNewInstance = ctl::iinspectable_cast(spInstance.Detach());
-    Cleanup:
-        RRETURN(hr);
-    }
-<#     }
-       if (Model.IdlClassInfo.HasRuntimeClass) { #>
     _Check_return_ IActivationFactory* <#= Model.FactoryConstructor #>()
     {
         RRETURN(ctl::ActivationFactoryCreator<<#= GetFactoryFullName(Model) #>>::CreateActivationFactory());
     }
-<#     } #>
 }
 <# } #>

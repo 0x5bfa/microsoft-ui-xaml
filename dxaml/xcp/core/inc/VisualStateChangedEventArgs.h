@@ -18,7 +18,6 @@ public:
 
     }
 
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer) override;
 
     // OldState property.
     _Check_return_ HRESULT get_OldState(_Outptr_result_maybenull_ CVisualState** ppValue)
@@ -62,4 +61,3 @@ private:
     xref_ptr<CControl> m_spControl;
 
 };
-

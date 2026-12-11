@@ -13,7 +13,6 @@ public:
     {
     }
 
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer) override;
 
     bool GetHandled() const
     {
@@ -35,4 +34,3 @@ public:
 private:
     bool m_bHandled;
 };
-

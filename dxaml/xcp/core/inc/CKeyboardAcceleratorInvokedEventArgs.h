@@ -9,11 +9,9 @@
 class CKeyboardAcceleratorInvokedEventArgs final : public CEventArgs
 {
 public:
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer) override;
 
     KnownTypeIndex GetTypeIndex() const override
     {
         return KnownTypeIndex::KeyboardAcceleratorInvokedEventArgs;
     }
 };
-

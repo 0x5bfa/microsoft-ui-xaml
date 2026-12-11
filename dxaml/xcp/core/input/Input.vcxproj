@@ -44,7 +44,6 @@
         <ClCompile Include="FrameworkInputViewHandler.cpp"/>
         <ClCompile Include="$(RuntimeSourcePath)\Events\RoutedEventArgs.cpp"/>
         <ClCompile Include="BringIntoViewHandler.cpp"/>
-        <ClCompile Include="pointereventargs.cpp"/>
         <ClCompile Include="inputpointeventargs.cpp"/>
         <ClCompile Include="manipulationeventargs.cpp"/>
         <ClCompile Include="InputPaneHandler.cpp"/>
@@ -55,7 +54,6 @@
         <ClCompile Include="GettingFocusEventArgs.cpp"/>
         <ClCompile Include="LosingFocusEventArgs.cpp"/>
         <ClCompile Include="NoFocusCandidateFoundEventArgs.cpp"/>
-        <ClCompile Include="CKeyboardAcceleratorInvokedEventArgs.cpp"/>
         <ClCompile Include="CKeyboardAccelerator.cpp"/>
         <ClCompile Include="FocusManagerLostFocusEventArgs.cpp"/>
         <ClCompile Include="FocusManagerGotFocusEventArgs.cpp"/>

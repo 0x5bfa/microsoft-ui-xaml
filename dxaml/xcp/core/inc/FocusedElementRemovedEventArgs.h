@@ -17,7 +17,6 @@ public:
     _Check_return_ HRESULT get_NewFocusedElement(_Outptr_ CDependencyObject** newFocusedElement);
     _Check_return_ HRESULT put_NewFocusedElement(_In_ CDependencyObject* newFocusedElement);
 
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer) final;
 
     CDependencyObject* GetNewFocusedElementNoRef() const
     {

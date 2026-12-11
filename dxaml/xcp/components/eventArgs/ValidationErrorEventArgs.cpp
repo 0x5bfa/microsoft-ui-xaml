@@ -42,9 +42,3 @@ _Check_return_ HRESULT CInputValidationErrorEventArgs::put_Error(_In_ IUnknown* 
     IFC_RETURN(error->QueryInterface(m_error.ReleaseAndGetAddressOf()));
     return S_OK;
 }
-
-_Check_return_ HRESULT CInputValidationErrorEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** peer)
-{
-    IFC_RETURN(DirectUI::OnFrameworkCreateInputValidationErrorEventArgs(this, peer));
-    return S_OK;
-}

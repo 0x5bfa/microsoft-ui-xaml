@@ -261,7 +261,9 @@ _Check_return_ HRESULT MenuFlyoutItem::AddProofingItemHandler(_In_ INTERNAL_EVEN
         IFC_RETURN(ctl::do_query_interface(spSender, pSender));
         IFC_RETURN(ctl::do_query_interface(spArgs, pArgs));
 
-        eventHandler(spSender->GetHandle(), spArgs->GetCorePeer());
+        xref_ptr<CEventArgs> state;
+        IFC_RETURN(spArgs->CopyEventState(state.ReleaseAndGetAddressOf()));
+        eventHandler(spSender->GetHandle(), state.get());
 
         return S_OK;
     }));
@@ -928,4 +930,3 @@ _Check_return_ HRESULT MenuFlyoutItem::UpdateTemplateSettings(_In_ double maxKey
 
     return S_OK;
 }
-

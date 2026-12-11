@@ -29,7 +29,7 @@ _Check_return_ HRESULT DirectUI::PointerRoutedEventArgs::GetCurrentPointImpl(
     IFC(PointerPointTransform::CreatePointerPointTransform(pRelativeTo, &pPointerPointTransform));
 
     // Get PointerPoint from the specified transform point
-    spArgs.attach(static_cast<CPointerEventArgs*>(GetCorePeer()));
+    IFC(CopyEventState(spArgs.ReleaseAndGetAddressOf()));
     IFC(spArgs->m_pPointerPoint->GetTransformedPoint(pPointerPointTransform, &pPointerPoint));
 
     *ppPointerPoint = pPointerPoint;
@@ -55,7 +55,7 @@ _Check_return_ HRESULT DirectUI::PointerRoutedEventArgs::GetIntermediatePointsIm
     IFC(PointerPointTransform::CreatePointerPointTransform(pRelativeTo, &pPointerPointTransform));
 
     // Get PointerPoint from the specified transform point
-    spArgs.attach(static_cast<CPointerEventArgs*>(GetCorePeer()));
+    IFC(CopyEventState(spArgs.ReleaseAndGetAddressOf()));
     if (spArgs)
     {
         if (spArgs->m_pPointerEventArgs)

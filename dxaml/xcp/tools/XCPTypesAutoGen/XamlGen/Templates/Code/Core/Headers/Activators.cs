@@ -27,8 +27,7 @@ namespace XamlGen.Templates.Code.Core.Headers
         public override string TransformText()
         {
             this.Write(this.ToStringHelper.ToStringWithCulture(IncludeTemplate<Copyright>()));
-            this.Write("\r\n\r\n#pragma once\r\n\r\nclass CREATEPARAMETERS;\r\nclass CDependencyObject;\r\nclass CEve" +
-                    "ntArgs;\r\n\r\n");
+            this.Write("\r\n\r\n#pragma once\r\n\r\nclass CREATEPARAMETERS;\r\nclass CDependencyObject;\r\n\r\n");
  foreach (var type in Model.GetAllClasses().Where(c => c.IsActivatableInCore)) { 
             this.Write("HRESULT ");
             this.Write(this.ToStringHelper.ToStringWithCulture(type.CoreDefaultConstructor));
@@ -39,15 +38,6 @@ namespace XamlGen.Templates.Code.Core.Headers
             this.Write(this.ToStringHelper.ToStringWithCulture(type.CoreDefaultConstructor));
             this.Write("(_Outptr_ CDependencyObject **ppObject, _In_ CREATEPARAMETERS *pCreate);\r\n");
  } 
-            this.Write("\r\nnamespace ");
-            this.Write(this.ToStringHelper.ToStringWithCulture(OMContext.DefaultImplementationNamespace));
-            this.Write("\r\n{\r\n");
- foreach (var type in Model.GetAllClasses().Where(c => c.IsAEventArgs && c.IsActivatable)) { 
-            this.Write("    _Check_return_ HRESULT ");
-            this.Write(this.ToStringHelper.ToStringWithCulture(type.EventArgsFrameworkDefaultConstructor));
-            this.Write("(_In_ CEventArgs* pCoreArgs, _Out_ IInspectable** ppNewInstance);\r\n");
- } 
-            this.Write("}\r\n");
             return this.GenerationEnvironment.ToString();
         }
     }

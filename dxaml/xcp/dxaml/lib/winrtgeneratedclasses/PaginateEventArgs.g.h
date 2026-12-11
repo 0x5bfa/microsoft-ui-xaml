@@ -47,7 +47,6 @@ namespace DirectUI
 
     protected:
         HRESULT QueryInterfaceImpl(_In_ REFIID iid, _Outptr_ void** ppObject) override;
-        CEventArgs* CreateCorePeer() override;
 
     private:
 
@@ -56,4 +55,3 @@ namespace DirectUI
 }
 
 #include "PaginateEventArgs_Partial.h"
-

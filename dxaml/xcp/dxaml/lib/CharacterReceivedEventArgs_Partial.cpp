@@ -12,7 +12,7 @@ _Check_return_ HRESULT DirectUI::CharacterReceivedRoutedEventArgs::get_KeyStatus
     xref_ptr<CEventArgs> spCoreArgs;
     IFCPTR_RETURN(pValue);
 
-    spCoreArgs.attach(GetCorePeer());
+    IFC_RETURN(CopyEventState(spCoreArgs.ReleaseAndGetAddressOf()));
     physicalKeyStatus = static_cast<CCharacterReceivedRoutedEventArgs*>(static_cast<CEventArgs*>(spCoreArgs))->m_physicalKeyStatus;
 
     pValue->RepeatCount = physicalKeyStatus.m_uiRepeatCount;
@@ -29,11 +29,10 @@ _Check_return_ HRESULT DirectUI::CharacterReceivedRoutedEventArgs::get_Character
 {
     xref_ptr<CEventArgs> spCoreArgs;
     IFCPTR_RETURN(pValue);
-    spCoreArgs.attach(GetCorePeer());
+    IFC_RETURN(CopyEventState(spCoreArgs.ReleaseAndGetAddressOf()));
     wsy::VirtualKey virtualKey = static_cast<CCharacterReceivedRoutedEventArgs*>(spCoreArgs.get())->m_platformKeyCode;
     ASSERT(virtualKey <= WCHAR_MAX);
     *pValue = static_cast<WCHAR>(virtualKey);
                     
     return S_OK;
 }
-

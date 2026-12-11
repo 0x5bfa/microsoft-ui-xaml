@@ -31,7 +31,6 @@ public:
     _Check_return_ HRESULT get_VerticalOffset(_Out_ DOUBLE* value);
     _Check_return_ HRESULT put_VerticalOffset(DOUBLE value);
 
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer) override;
 
     bool m_animationDesired = false;
     bool m_forceIntoView = false;

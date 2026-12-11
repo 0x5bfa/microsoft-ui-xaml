@@ -51,16 +51,6 @@ HRESULT DirectUI::XamlRootChangedEventArgs::QueryInterfaceImpl(_In_ REFIID iid, 
 
 namespace DirectUI
 {
-    _Check_return_ HRESULT OnFrameworkCreateXamlRootChangedEventArgs(_In_ CEventArgs* pCoreObject, _Out_ IInspectable** ppNewInstance)
-    {
-        HRESULT hr = S_OK;
-        ctl::ComPtr<DirectUI::XamlRootChangedEventArgs> spInstance;
-        *ppNewInstance = nullptr;
-        IFC(ctl::make(pCoreObject, &spInstance));
-        *ppNewInstance = ctl::iinspectable_cast(spInstance.Detach());
-    Cleanup:
-        RRETURN(hr);
-    }
     _Check_return_ IActivationFactory* CreateActivationFactory_XamlRootChangedEventArgs()
     {
         RRETURN(ctl::ActivationFactoryCreator<ctl::AbstractActivationFactory>::CreateActivationFactory());

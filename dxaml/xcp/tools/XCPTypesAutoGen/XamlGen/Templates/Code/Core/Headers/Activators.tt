@@ -10,7 +10,6 @@
 
 class CREATEPARAMETERS;
 class CDependencyObject;
-class CEventArgs;
 
 <# foreach (var type in Model.GetAllClasses().Where(c => c.IsActivatableInCore)) { #>
 HRESULT <#= type.CoreDefaultConstructor #>(_Outptr_ CDependencyObject **ppObject, _In_ CREATEPARAMETERS *pCreate);
@@ -18,10 +17,3 @@ HRESULT <#= type.CoreDefaultConstructor #>(_Outptr_ CDependencyObject **ppObject
    foreach (var type in Model.GetTypeTableEnums()) { #>
 HRESULT <#= type.CoreDefaultConstructor #>(_Outptr_ CDependencyObject **ppObject, _In_ CREATEPARAMETERS *pCreate);
 <# } #>
-
-namespace <#= OMContext.DefaultImplementationNamespace #>
-{
-<# foreach (var type in Model.GetAllClasses().Where(c => c.IsAEventArgs && c.IsActivatable)) { #>
-    _Check_return_ HRESULT <#= type.EventArgsFrameworkDefaultConstructor #>(_In_ CEventArgs* pCoreArgs, _Out_ IInspectable** ppNewInstance);
-<# } #>
-}

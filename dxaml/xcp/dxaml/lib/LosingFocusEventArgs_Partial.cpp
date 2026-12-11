@@ -8,7 +8,7 @@
 _Check_return_ HRESULT DirectUI::LosingFocusEventArgs::TryCancelImpl(_Out_ BOOLEAN* pReturnValue)
 {
     CEventArgs* pCoreEventArgsNoRef = nullptr;
-    IFC_RETURN(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC_RETURN(GetEventStateNoRef(&pCoreEventArgsNoRef));
     const bool canCancelFocus = static_cast<CLosingFocusEventArgs*>(pCoreEventArgsNoRef)->CanCancelOrRedirectFocus();
   
     if (canCancelFocus)
@@ -23,7 +23,7 @@ _Check_return_ HRESULT DirectUI::LosingFocusEventArgs::TryCancelImpl(_Out_ BOOLE
 _Check_return_ HRESULT DirectUI::LosingFocusEventArgs::TrySetNewFocusedElementImpl(_In_ xaml::IDependencyObject* pElement, _Out_ BOOLEAN* pReturnValue)
 {
     CEventArgs* pCoreEventArgsNoRef = nullptr;
-    IFC_RETURN(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC_RETURN(GetEventStateNoRef(&pCoreEventArgsNoRef));
     const bool canRedirectFocus = static_cast<CLosingFocusEventArgs*>(pCoreEventArgsNoRef)->CanCancelOrRedirectFocus();
 
     if (canRedirectFocus)

@@ -51,16 +51,6 @@ HRESULT DirectUI::FocusDisengagedEventArgs::QueryInterfaceImpl(_In_ REFIID iid, 
 
 namespace DirectUI
 {
-    _Check_return_ HRESULT OnFrameworkCreateFocusDisengagedEventArgs(_In_ CEventArgs* pCoreObject, _Out_ IInspectable** ppNewInstance)
-    {
-        HRESULT hr = S_OK;
-        ctl::ComPtr<DirectUI::FocusDisengagedEventArgs> spInstance;
-        *ppNewInstance = nullptr;
-        IFC(ctl::make(pCoreObject, &spInstance));
-        *ppNewInstance = ctl::iinspectable_cast(spInstance.Detach());
-    Cleanup:
-        RRETURN(hr);
-    }
     _Check_return_ IActivationFactory* CreateActivationFactory_FocusDisengagedEventArgs()
     {
         RRETURN(ctl::ActivationFactoryCreator<ctl::AbstractActivationFactory>::CreateActivationFactory());

@@ -51,11 +51,6 @@ _Check_return_ HRESULT DirectUI::VisualStateChangedEventArgs::ActivateRuntimeEve
     return S_OK;
 }
 
-CEventArgs* DirectUI::VisualStateChangedEventArgs::CreateCorePeer()
-{
-    return new CVisualStateChangedEventArgs();
-}
-
 // Properties.
 IFACEMETHODIMP DirectUI::VisualStateChangedEventArgs::get_OldState(_Outptr_result_maybenull_ ABI::Microsoft::UI::Xaml::IVisualState** ppValue)
 {
@@ -67,7 +62,7 @@ IFACEMETHODIMP DirectUI::VisualStateChangedEventArgs::get_OldState(_Outptr_resul
     ARG_VALIDRETURNPOINTER(ppValue);
     *ppValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CVisualStateChangedEventArgs*>(pCoreEventArgsNoRef)->get_OldState(&pValueCore));
 
     IFC(CValueBoxer::ConvertToFramework(pValueCore, ppValue, /* fReleaseCoreValue */ TRUE));
@@ -84,7 +79,7 @@ IFACEMETHODIMP DirectUI::VisualStateChangedEventArgs::put_OldState(_In_opt_ ABI:
 
     
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CVisualStateChangedEventArgs*>(pCoreEventArgsNoRef)->put_OldState(pValueCore));
 
 
@@ -101,7 +96,7 @@ IFACEMETHODIMP DirectUI::VisualStateChangedEventArgs::get_NewState(_Outptr_resul
     ARG_VALIDRETURNPOINTER(ppValue);
     *ppValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CVisualStateChangedEventArgs*>(pCoreEventArgsNoRef)->get_NewState(&pValueCore));
 
     IFC(CValueBoxer::ConvertToFramework(pValueCore, ppValue, /* fReleaseCoreValue */ TRUE));
@@ -118,7 +113,7 @@ IFACEMETHODIMP DirectUI::VisualStateChangedEventArgs::put_NewState(_In_opt_ ABI:
 
     
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CVisualStateChangedEventArgs*>(pCoreEventArgsNoRef)->put_NewState(pValueCore));
 
 
@@ -135,7 +130,7 @@ IFACEMETHODIMP DirectUI::VisualStateChangedEventArgs::get_Control(_Outptr_result
     ARG_VALIDRETURNPOINTER(ppValue);
     *ppValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CVisualStateChangedEventArgs*>(pCoreEventArgsNoRef)->get_Control(&pValueCore));
 
     IFC(CValueBoxer::ConvertToFramework(pValueCore, ppValue, /* fReleaseCoreValue */ TRUE));
@@ -152,7 +147,7 @@ IFACEMETHODIMP DirectUI::VisualStateChangedEventArgs::put_Control(_In_opt_ ABI::
 
     
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CVisualStateChangedEventArgs*>(pCoreEventArgsNoRef)->put_Control(pValueCore));
 
 
@@ -165,16 +160,6 @@ Cleanup:
 
 namespace DirectUI
 {
-    _Check_return_ HRESULT OnFrameworkCreateVisualStateChangedEventArgs(_In_ CEventArgs* pCoreObject, _Out_ IInspectable** ppNewInstance)
-    {
-        HRESULT hr = S_OK;
-        ctl::ComPtr<DirectUI::VisualStateChangedEventArgs> spInstance;
-        *ppNewInstance = nullptr;
-        IFC(ctl::make(pCoreObject, &spInstance));
-        *ppNewInstance = ctl::iinspectable_cast(spInstance.Detach());
-    Cleanup:
-        RRETURN(hr);
-    }
     _Check_return_ IActivationFactory* CreateActivationFactory_VisualStateChangedEventArgs()
     {
         RRETURN(ctl::ActivationFactoryCreator<ctl::ActivationFactory<DirectUI::VisualStateChangedEventArgs>>::CreateActivationFactory());

@@ -108,7 +108,6 @@
         <ClCompile Include="$(ControlsSourcePath)\CalendarView\CalendarLayoutStrategy_Partial.cpp"/>
         <ClCompile Include="..\WrappingLayoutStrategy_Partial.cpp"/>
         <ClCompile Include="..\StackingLayoutStrategy_Partial.cpp"/>
-        <ClCompile Include="..\ContextMenuEventArgs_Partial.cpp"/>
         <ClCompile Include="..\ElevationHelper.cpp"/>
     </ItemGroup>
 

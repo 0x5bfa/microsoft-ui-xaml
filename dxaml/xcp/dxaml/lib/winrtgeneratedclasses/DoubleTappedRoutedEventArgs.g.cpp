@@ -51,11 +51,6 @@ _Check_return_ HRESULT DirectUI::DoubleTappedRoutedEventArgs::ActivateRuntimeEve
     return S_OK;
 }
 
-CEventArgs* DirectUI::DoubleTappedRoutedEventArgs::CreateCorePeer()
-{
-    return new CDoubleTappedEventArgs(DXamlCore::GetCurrent()->GetHandle());
-}
-
 // Properties.
 IFACEMETHODIMP DirectUI::DoubleTappedRoutedEventArgs::get_PointerDeviceType(_Out_ ABI::Microsoft::UI::Input::PointerDeviceType* pValue)
 {
@@ -67,7 +62,7 @@ IFACEMETHODIMP DirectUI::DoubleTappedRoutedEventArgs::get_PointerDeviceType(_Out
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CDoubleTappedEventArgs*>(pCoreEventArgsNoRef)->get_PointerDeviceType(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -85,7 +80,7 @@ IFACEMETHODIMP DirectUI::DoubleTappedRoutedEventArgs::get_Handled(_Out_ BOOLEAN*
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CDoubleTappedEventArgs*>(pCoreEventArgsNoRef)->get_Handled(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -102,7 +97,7 @@ IFACEMETHODIMP DirectUI::DoubleTappedRoutedEventArgs::put_Handled(BOOLEAN value)
 
     
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CDoubleTappedEventArgs*>(pCoreEventArgsNoRef)->put_Handled(valueCore));
 
 
@@ -126,7 +121,7 @@ IFACEMETHODIMP DirectUI::DoubleTappedRoutedEventArgs::GetPosition(_In_opt_ ABI::
     ARG_VALIDRETURNPOINTER(pReturnValue);
     *pReturnValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CDoubleTappedEventArgs*>(pCoreEventArgsNoRef)->GetPosition(pRelativeToCore, &returnValueCore));
 
     IFC(CValueBoxer::ConvertToFramework(returnValueCore, pReturnValue, /* fReleaseCoreValue */ TRUE));
@@ -142,16 +137,6 @@ Cleanup:
 
 namespace DirectUI
 {
-    _Check_return_ HRESULT OnFrameworkCreateDoubleTappedRoutedEventArgs(_In_ CEventArgs* pCoreObject, _Out_ IInspectable** ppNewInstance)
-    {
-        HRESULT hr = S_OK;
-        ctl::ComPtr<DirectUI::DoubleTappedRoutedEventArgs> spInstance;
-        *ppNewInstance = nullptr;
-        IFC(ctl::make(pCoreObject, &spInstance));
-        *ppNewInstance = ctl::iinspectable_cast(spInstance.Detach());
-    Cleanup:
-        RRETURN(hr);
-    }
     _Check_return_ IActivationFactory* CreateActivationFactory_DoubleTappedRoutedEventArgs()
     {
         RRETURN(ctl::ActivationFactoryCreator<ctl::ActivationFactory<DirectUI::DoubleTappedRoutedEventArgs>>::CreateActivationFactory());

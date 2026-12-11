@@ -55,7 +55,7 @@ IFACEMETHODIMP DirectUI::LosingFocusEventArgs::get_OldFocusedElement(_Outptr_res
     ARG_VALIDRETURNPOINTER(ppValue);
     *ppValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CLosingFocusEventArgs*>(pCoreEventArgsNoRef)->get_OldFocusedElement(&pValueCore));
 
     IFC(CValueBoxer::ConvertToFramework(pValueCore, ppValue, /* fReleaseCoreValue */ TRUE));
@@ -73,7 +73,7 @@ IFACEMETHODIMP DirectUI::LosingFocusEventArgs::get_NewFocusedElement(_Outptr_res
     ARG_VALIDRETURNPOINTER(ppValue);
     *ppValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CLosingFocusEventArgs*>(pCoreEventArgsNoRef)->get_NewFocusedElement(&pValueCore));
 
     IFC(CValueBoxer::ConvertToFramework(pValueCore, ppValue, /* fReleaseCoreValue */ TRUE));
@@ -90,7 +90,7 @@ IFACEMETHODIMP DirectUI::LosingFocusEventArgs::put_NewFocusedElement(_In_opt_ AB
 
     
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CLosingFocusEventArgs*>(pCoreEventArgsNoRef)->put_NewFocusedElement(pValueCore));
 
 
@@ -107,7 +107,7 @@ IFACEMETHODIMP DirectUI::LosingFocusEventArgs::get_FocusState(_Out_ ABI::Microso
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CLosingFocusEventArgs*>(pCoreEventArgsNoRef)->get_FocusState(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -125,7 +125,7 @@ IFACEMETHODIMP DirectUI::LosingFocusEventArgs::get_Direction(_Out_ ABI::Microsof
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CLosingFocusEventArgs*>(pCoreEventArgsNoRef)->get_Direction(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -143,7 +143,7 @@ IFACEMETHODIMP DirectUI::LosingFocusEventArgs::get_Handled(_Out_ BOOLEAN* pValue
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CLosingFocusEventArgs*>(pCoreEventArgsNoRef)->get_Handled(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -160,7 +160,7 @@ IFACEMETHODIMP DirectUI::LosingFocusEventArgs::put_Handled(BOOLEAN value)
 
     
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CLosingFocusEventArgs*>(pCoreEventArgsNoRef)->put_Handled(valueCore));
 
 
@@ -177,7 +177,7 @@ IFACEMETHODIMP DirectUI::LosingFocusEventArgs::get_InputDevice(_Out_ ABI::Micros
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CLosingFocusEventArgs*>(pCoreEventArgsNoRef)->get_InputDevice(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -195,7 +195,7 @@ IFACEMETHODIMP DirectUI::LosingFocusEventArgs::get_Cancel(_Out_ BOOLEAN* pValue)
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CLosingFocusEventArgs*>(pCoreEventArgsNoRef)->get_Cancel(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -212,7 +212,7 @@ IFACEMETHODIMP DirectUI::LosingFocusEventArgs::put_Cancel(BOOLEAN value)
 
     
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CLosingFocusEventArgs*>(pCoreEventArgsNoRef)->put_Cancel(valueCore));
 
 
@@ -229,7 +229,7 @@ IFACEMETHODIMP DirectUI::LosingFocusEventArgs::get_CorrelationId(_Out_ GUID* pVa
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CLosingFocusEventArgs*>(pCoreEventArgsNoRef)->get_CorrelationId(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -280,16 +280,6 @@ Cleanup:
 
 namespace DirectUI
 {
-    _Check_return_ HRESULT OnFrameworkCreateLosingFocusEventArgs(_In_ CEventArgs* pCoreObject, _Out_ IInspectable** ppNewInstance)
-    {
-        HRESULT hr = S_OK;
-        ctl::ComPtr<DirectUI::LosingFocusEventArgs> spInstance;
-        *ppNewInstance = nullptr;
-        IFC(ctl::make(pCoreObject, &spInstance));
-        *ppNewInstance = ctl::iinspectable_cast(spInstance.Detach());
-    Cleanup:
-        RRETURN(hr);
-    }
     _Check_return_ IActivationFactory* CreateActivationFactory_LosingFocusEventArgs()
     {
         RRETURN(ctl::ActivationFactoryCreator<ctl::AbstractActivationFactory>::CreateActivationFactory());

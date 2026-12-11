@@ -1683,7 +1683,7 @@ DXamlCore::FireEvent(
 
         if (pCoreArgs != NULL)
         {
-            IFC(pCoreArgs->GetFrameworkPeer(&spArgs));
+            IFC(ctl::do_query_interface(spArgs, pCoreArgs));
         }
 
         // TODO: remove this BOOLEAN when 98214 is fixed, it's a work around for that as it leads to failure of 3 P0s
@@ -1755,7 +1755,7 @@ DXamlCore::RaiseEvent(_In_ CDependencyObject* target, _In_opt_ CEventArgs* pCore
     }
     if (pCoreArgs)
     {
-        IFC(pCoreArgs->GetFrameworkPeer(&spArgs));
+        IFC(ctl::do_query_interface(spArgs, pCoreArgs));
     }
 
     // TODO: remove this BOOLEAN when 98214 is fixed, it's a work around for that as it leads to failure of 3 P0s

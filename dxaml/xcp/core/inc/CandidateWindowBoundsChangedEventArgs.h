@@ -10,7 +10,6 @@ public:
     {
     }
 
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer) override;
 
     _Check_return_ HRESULT get_Bounds(_Out_ wf::Rect* pValue)
     {

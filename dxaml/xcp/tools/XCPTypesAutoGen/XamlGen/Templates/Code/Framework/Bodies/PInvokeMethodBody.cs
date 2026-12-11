@@ -126,7 +126,7 @@ namespace XamlGen.Templates.Code.Framework.Bodies
             this.Write(this.ToStringHelper.ToStringWithCulture(IncludeTemplate<ParameterValidation>(ParameterValidationModel.Create(Model))));
             this.Write("\r\n\r\n");
  if (Model.DeclaringClass.IsAEventArgs) { 
-            this.Write("    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));\r\n    IFC(static_ca" +
+            this.Write("    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));\r\n    IFC(static_ca" +
                     "st<");
             this.Write(this.ToStringHelper.ToStringWithCulture(AsCppType(Model.DeclaringClass.CoreName)));
             this.Write("*>(pCoreEventArgsNoRef)->");

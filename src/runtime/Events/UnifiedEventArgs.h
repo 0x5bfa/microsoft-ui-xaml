@@ -72,7 +72,15 @@ namespace DirectUI
 
         ~UnifiedEventArgs() {} // Both subobjects are released before their storage.
 
-        _Check_return_ HRESULT GetProjection(_Outptr_ IInspectable** result) override
+        _Check_return_ HRESULT QueryInterface(REFIID iid, _Outptr_ void** result) override
+        {
+            ctl::ComPtr<IInspectable> instance;
+            IFC_RETURN(GetProjection(&instance));
+            IFC_RETURN(instance->QueryInterface(iid, result));
+            return S_OK;
+        }
+
+        _Check_return_ HRESULT GetProjection(_Outptr_ IInspectable** result)
         {
             *result = nullptr;
             ctl::ComPtr<IWeakReference> weak;
@@ -108,7 +116,7 @@ namespace DirectUI
             auto releaseInitialReference = wil::scope_exit([projection] { projection->NonDelegatingRelease(); });
             IFC_RETURN(ctl::ComObjectBase::CreateInstanceBase(static_cast<ctl::ComBase*>(projection)));
             // EventArgs holds a native reference until shutdown or projection destruction.
-            IFC_RETURN(static_cast<EventArgs*>(projection)->Initialize(&m_native));
+            static_cast<EventArgs*>(projection)->SetEventState(&m_native);
 
             if (m_outer)
             {

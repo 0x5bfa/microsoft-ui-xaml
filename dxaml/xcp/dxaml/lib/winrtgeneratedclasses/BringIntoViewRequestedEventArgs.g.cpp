@@ -55,7 +55,7 @@ IFACEMETHODIMP DirectUI::BringIntoViewRequestedEventArgs::get_TargetElement(_Out
     ARG_VALIDRETURNPOINTER(ppValue);
     *ppValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CBringIntoViewRequestedEventArgs*>(pCoreEventArgsNoRef)->get_TargetElement(&pValueCore));
 
     IFC(CValueBoxer::ConvertToFramework(pValueCore, ppValue, /* fReleaseCoreValue */ TRUE));
@@ -72,7 +72,7 @@ IFACEMETHODIMP DirectUI::BringIntoViewRequestedEventArgs::put_TargetElement(_In_
 
     
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CBringIntoViewRequestedEventArgs*>(pCoreEventArgsNoRef)->put_TargetElement(pValueCore));
 
 
@@ -89,7 +89,7 @@ IFACEMETHODIMP DirectUI::BringIntoViewRequestedEventArgs::get_AnimationDesired(_
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CBringIntoViewRequestedEventArgs*>(pCoreEventArgsNoRef)->get_AnimationDesired(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -106,7 +106,7 @@ IFACEMETHODIMP DirectUI::BringIntoViewRequestedEventArgs::put_AnimationDesired(B
 
     
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CBringIntoViewRequestedEventArgs*>(pCoreEventArgsNoRef)->put_AnimationDesired(valueCore));
 
 
@@ -123,7 +123,7 @@ IFACEMETHODIMP DirectUI::BringIntoViewRequestedEventArgs::get_TargetRect(_Out_ A
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CBringIntoViewRequestedEventArgs*>(pCoreEventArgsNoRef)->get_TargetRect(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -140,7 +140,7 @@ IFACEMETHODIMP DirectUI::BringIntoViewRequestedEventArgs::put_TargetRect(ABI::Wi
 
     
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CBringIntoViewRequestedEventArgs*>(pCoreEventArgsNoRef)->put_TargetRect(valueCore));
 
 
@@ -157,7 +157,7 @@ IFACEMETHODIMP DirectUI::BringIntoViewRequestedEventArgs::get_HorizontalAlignmen
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CBringIntoViewRequestedEventArgs*>(pCoreEventArgsNoRef)->get_HorizontalAlignmentRatio(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -175,7 +175,7 @@ IFACEMETHODIMP DirectUI::BringIntoViewRequestedEventArgs::get_VerticalAlignmentR
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CBringIntoViewRequestedEventArgs*>(pCoreEventArgsNoRef)->get_VerticalAlignmentRatio(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -193,7 +193,7 @@ IFACEMETHODIMP DirectUI::BringIntoViewRequestedEventArgs::get_HorizontalOffset(_
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CBringIntoViewRequestedEventArgs*>(pCoreEventArgsNoRef)->get_HorizontalOffset(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -210,7 +210,7 @@ IFACEMETHODIMP DirectUI::BringIntoViewRequestedEventArgs::put_HorizontalOffset(D
 
     
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CBringIntoViewRequestedEventArgs*>(pCoreEventArgsNoRef)->put_HorizontalOffset(valueCore));
 
 
@@ -227,7 +227,7 @@ IFACEMETHODIMP DirectUI::BringIntoViewRequestedEventArgs::get_VerticalOffset(_Ou
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CBringIntoViewRequestedEventArgs*>(pCoreEventArgsNoRef)->get_VerticalOffset(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -244,7 +244,7 @@ IFACEMETHODIMP DirectUI::BringIntoViewRequestedEventArgs::put_VerticalOffset(DOU
 
     
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CBringIntoViewRequestedEventArgs*>(pCoreEventArgsNoRef)->put_VerticalOffset(valueCore));
 
 
@@ -261,7 +261,7 @@ IFACEMETHODIMP DirectUI::BringIntoViewRequestedEventArgs::get_Handled(_Out_ BOOL
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CBringIntoViewRequestedEventArgs*>(pCoreEventArgsNoRef)->get_Handled(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -278,7 +278,7 @@ IFACEMETHODIMP DirectUI::BringIntoViewRequestedEventArgs::put_Handled(BOOLEAN va
 
     
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CBringIntoViewRequestedEventArgs*>(pCoreEventArgsNoRef)->put_Handled(valueCore));
 
 
@@ -291,16 +291,6 @@ Cleanup:
 
 namespace DirectUI
 {
-    _Check_return_ HRESULT OnFrameworkCreateBringIntoViewRequestedEventArgs(_In_ CEventArgs* pCoreObject, _Out_ IInspectable** ppNewInstance)
-    {
-        HRESULT hr = S_OK;
-        ctl::ComPtr<DirectUI::BringIntoViewRequestedEventArgs> spInstance;
-        *ppNewInstance = nullptr;
-        IFC(ctl::make(pCoreObject, &spInstance));
-        *ppNewInstance = ctl::iinspectable_cast(spInstance.Detach());
-    Cleanup:
-        RRETURN(hr);
-    }
     _Check_return_ IActivationFactory* CreateActivationFactory_BringIntoViewRequestedEventArgs()
     {
         RRETURN(ctl::ActivationFactoryCreator<ctl::AbstractActivationFactory>::CreateActivationFactory());

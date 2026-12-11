@@ -17,7 +17,6 @@ public:
     
     CFocusManagerGotFocusEventArgs() {  }
     
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer) override;
 
     _Check_return_ HRESULT get_NewFocusedElement(_Outptr_ CDependencyObject** newFocusedElement);
     _Check_return_ HRESULT get_CorrelationId(_Out_ GUID* correlationId);

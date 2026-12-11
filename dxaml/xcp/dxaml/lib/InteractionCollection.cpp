@@ -190,7 +190,7 @@ _Check_return_ HRESULT InteractionCollection::DispatchInteraction(KnownEventInde
         IFC_RETURN(senderDO.As(&sender));
 
         ctl::ComPtr<IInspectable> args;
-        IFC_RETURN(coreArgs->GetFrameworkPeer(&args));
+        IFC_RETURN(ctl::do_query_interface(args, coreArgs));
 
         ctl::ComPtr<wfc::IVector<xaml::InteractionBase*>> interactions;
         IFC_RETURN(sender->get_Interactions(&interactions));

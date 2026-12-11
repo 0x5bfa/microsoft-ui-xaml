@@ -116,16 +116,6 @@ _Check_return_ HRESULT DirectUI::UnhandledExceptionEventArgsFactory::CheckActiva
 
 namespace DirectUI
 {
-    _Check_return_ HRESULT OnFrameworkCreateUnhandledExceptionEventArgs(_In_ CEventArgs* pCoreObject, _Out_ IInspectable** ppNewInstance)
-    {
-        HRESULT hr = S_OK;
-        ctl::ComPtr<DirectUI::UnhandledExceptionEventArgs> spInstance;
-        *ppNewInstance = nullptr;
-        IFC(ctl::make(pCoreObject, &spInstance));
-        *ppNewInstance = ctl::iinspectable_cast(spInstance.Detach());
-    Cleanup:
-        RRETURN(hr);
-    }
     _Check_return_ IActivationFactory* CreateActivationFactory_UnhandledExceptionEventArgs()
     {
         RRETURN(ctl::ActivationFactoryCreator<UnhandledExceptionEventArgsFactory>::CreateActivationFactory());

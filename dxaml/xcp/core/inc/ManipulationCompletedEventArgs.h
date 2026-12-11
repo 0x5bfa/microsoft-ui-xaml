@@ -24,7 +24,6 @@ public:
         ReleaseInterface(m_pVelocitiesFinal);
     }
 
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer) override;
 
     // IsInertial property.
     _Check_return_ HRESULT get_IsInertial(_Out_ BOOLEAN* pbValue)
@@ -70,4 +69,3 @@ public:
 
 private:
 };
-

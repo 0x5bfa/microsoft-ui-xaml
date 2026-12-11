@@ -55,7 +55,7 @@ IFACEMETHODIMP DirectUI::FocusedElementRemovedEventArgs::get_OldFocusedElement(_
     ARG_VALIDRETURNPOINTER(ppValue);
     *ppValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CFocusedElementRemovedEventArgs*>(pCoreEventArgsNoRef)->get_OldFocusedElement(&pValueCore));
 
     IFC(CValueBoxer::ConvertToFramework(pValueCore, ppValue, /* fReleaseCoreValue */ TRUE));
@@ -73,7 +73,7 @@ IFACEMETHODIMP DirectUI::FocusedElementRemovedEventArgs::get_NewFocusedElement(_
     ARG_VALIDRETURNPOINTER(ppValue);
     *ppValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CFocusedElementRemovedEventArgs*>(pCoreEventArgsNoRef)->get_NewFocusedElement(&pValueCore));
 
     IFC(CValueBoxer::ConvertToFramework(pValueCore, ppValue, /* fReleaseCoreValue */ TRUE));
@@ -90,7 +90,7 @@ IFACEMETHODIMP DirectUI::FocusedElementRemovedEventArgs::put_NewFocusedElement(_
 
     
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CFocusedElementRemovedEventArgs*>(pCoreEventArgsNoRef)->put_NewFocusedElement(pValueCore));
 
 
@@ -103,16 +103,6 @@ Cleanup:
 
 namespace DirectUI
 {
-    _Check_return_ HRESULT OnFrameworkCreateFocusedElementRemovedEventArgs(_In_ CEventArgs* pCoreObject, _Out_ IInspectable** ppNewInstance)
-    {
-        HRESULT hr = S_OK;
-        ctl::ComPtr<DirectUI::FocusedElementRemovedEventArgs> spInstance;
-        *ppNewInstance = nullptr;
-        IFC(ctl::make(pCoreObject, &spInstance));
-        *ppNewInstance = ctl::iinspectable_cast(spInstance.Detach());
-    Cleanup:
-        RRETURN(hr);
-    }
     _Check_return_ IActivationFactory* CreateActivationFactory_FocusedElementRemovedEventArgs()
     {
         RRETURN(ctl::ActivationFactoryCreator<ctl::AbstractActivationFactory>::CreateActivationFactory());

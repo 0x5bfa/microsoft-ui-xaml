@@ -85,7 +85,6 @@
         <ClCompile Include="..\deferredkeys.cpp"/>
         <ClCompile Include="$(ControlsSourcePath)\StackPanel\StackPanel.cpp"/>
         <ClCompile Include="$(ControlsSourcePath)\Grid\Grid.cpp"/>
-        <ClCompile Include="..\AccessKeyEvents.cpp"/>
         <ClCompile Include="..\XamlCompositionBrush.cpp"/>
         <ClCompile Include="..\SvgImageSource.cpp"/>
         <ClCompile Include="..\BringIntoViewRequestedEventArgs.cpp"/>

@@ -44,7 +44,7 @@
     <#= IncludeTemplate<ParameterValidation>(ParameterValidationModel.Create(Model)) #>
 
 <# if (Model.DeclaringClass.IsAEventArgs) { #>
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<<#= AsCppType(Model.DeclaringClass.CoreName) #>*>(pCoreEventArgsNoRef)-><#= Model.IdlMemberInfo.Name #>(<#= GetPInvokeArgumentListAsString(Model) #>));
 <# } else { #>
     <#= IncludeTemplate<CheckAPICall>(Model) #>

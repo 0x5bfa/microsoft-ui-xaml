@@ -26,7 +26,6 @@ public:
     _Check_return_ HRESULT get_BringIntoViewDistanceX(_Out_ DOUBLE* value);
     _Check_return_ HRESULT get_BringIntoViewDistanceY(_Out_ DOUBLE* value);
 
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** peer) override;
 
 private:
     XRECTF m_effectiveViewport;

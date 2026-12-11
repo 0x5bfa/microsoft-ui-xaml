@@ -48,19 +48,14 @@ public:
 class CTextCompositionStartedEventArgs : public CTextCompositionEventArgsBase
 {
 public:
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer) override;
 };
 
 class CTextCompositionChangedEventArgs : public CTextCompositionEventArgsBase
 {
 public:
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer) override;
 };
 
 class CTextCompositionEndedEventArgs : public CTextCompositionEventArgsBase
 {
 public:
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer) override;
 };
-
-

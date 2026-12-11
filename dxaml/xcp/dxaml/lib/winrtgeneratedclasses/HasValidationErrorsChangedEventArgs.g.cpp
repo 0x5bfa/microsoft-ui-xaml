@@ -55,7 +55,7 @@ IFACEMETHODIMP DirectUI::HasValidationErrorsChangedEventArgs::get_NewValue(_Out_
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CHasValidationErrorsChangedEventArgs*>(pCoreEventArgsNoRef)->get_NewValue(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -72,7 +72,7 @@ _Check_return_ HRESULT DirectUI::HasValidationErrorsChangedEventArgs::put_NewVal
 
     
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CHasValidationErrorsChangedEventArgs*>(pCoreEventArgsNoRef)->put_NewValue(valueCore));
 
 
@@ -94,16 +94,6 @@ Cleanup:
 
 namespace DirectUI
 {
-    _Check_return_ HRESULT OnFrameworkCreateHasValidationErrorsChangedEventArgs(_In_ CEventArgs* pCoreObject, _Out_ IInspectable** ppNewInstance)
-    {
-        HRESULT hr = S_OK;
-        ctl::ComPtr<DirectUI::HasValidationErrorsChangedEventArgs> spInstance;
-        *ppNewInstance = nullptr;
-        IFC(ctl::make(pCoreObject, &spInstance));
-        *ppNewInstance = ctl::iinspectable_cast(spInstance.Detach());
-    Cleanup:
-        RRETURN(hr);
-    }
     _Check_return_ IActivationFactory* CreateActivationFactory_HasValidationErrorsChangedEventArgs()
     {
         RRETURN(ctl::ActivationFactoryCreator<HasValidationErrorsChangedEventArgsFactory>::CreateActivationFactory());

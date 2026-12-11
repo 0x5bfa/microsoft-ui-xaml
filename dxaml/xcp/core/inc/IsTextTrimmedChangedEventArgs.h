@@ -10,11 +10,6 @@ class CIsTextTrimmedChangedEventArgs final : public CEventArgs
 
 public:
 
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer) override
-    {
-        RRETURN(DirectUI::OnFrameworkCreateIsTextTrimmedChangedEventArgs(this, ppPeer));
-    }
-
     KnownTypeIndex GetTypeIndex() const override
     {
         return DependencyObjectTraits<CIsTextTrimmedChangedEventArgs>::Index;

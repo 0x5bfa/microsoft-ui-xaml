@@ -51,7 +51,7 @@ _Check_return_ HRESULT DirectUI::IsEnabledChangedEventArgs::get_OldValue(_Out_ B
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CIsEnabledChangedEventArgs*>(pCoreEventArgsNoRef)->get_OldValue(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -69,7 +69,7 @@ _Check_return_ HRESULT DirectUI::IsEnabledChangedEventArgs::get_NewValue(_Out_ B
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CIsEnabledChangedEventArgs*>(pCoreEventArgsNoRef)->get_NewValue(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -79,18 +79,3 @@ Cleanup:
 }
 
 // Methods.
-
-
-namespace DirectUI
-{
-    _Check_return_ HRESULT OnFrameworkCreateIsEnabledChangedEventArgs(_In_ CEventArgs* pCoreObject, _Out_ IInspectable** ppNewInstance)
-    {
-        HRESULT hr = S_OK;
-        ctl::ComPtr<DirectUI::IsEnabledChangedEventArgs> spInstance;
-        *ppNewInstance = nullptr;
-        IFC(ctl::make(pCoreObject, &spInstance));
-        *ppNewInstance = ctl::iinspectable_cast(spInstance.Detach());
-    Cleanup:
-        RRETURN(hr);
-    }
-}

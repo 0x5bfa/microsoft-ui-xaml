@@ -21,7 +21,6 @@ public:
         return S_OK;
     }
 
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer) override;
 
 private:
     DirectUI::LoadedImageSourceLoadStatus m_status = DirectUI::LoadedImageSourceLoadStatus::Success;

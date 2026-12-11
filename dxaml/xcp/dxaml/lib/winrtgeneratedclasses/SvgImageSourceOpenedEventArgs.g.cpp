@@ -51,16 +51,6 @@ HRESULT DirectUI::SvgImageSourceOpenedEventArgs::QueryInterfaceImpl(_In_ REFIID 
 
 namespace DirectUI
 {
-    _Check_return_ HRESULT OnFrameworkCreateSvgImageSourceOpenedEventArgs(_In_ CEventArgs* pCoreObject, _Out_ IInspectable** ppNewInstance)
-    {
-        HRESULT hr = S_OK;
-        ctl::ComPtr<DirectUI::SvgImageSourceOpenedEventArgs> spInstance;
-        *ppNewInstance = nullptr;
-        IFC(ctl::make(pCoreObject, &spInstance));
-        *ppNewInstance = ctl::iinspectable_cast(spInstance.Detach());
-    Cleanup:
-        RRETURN(hr);
-    }
     _Check_return_ IActivationFactory* CreateActivationFactory_SvgImageSourceOpenedEventArgs()
     {
         RRETURN(ctl::ActivationFactoryCreator<ctl::AbstractActivationFactory>::CreateActivationFactory());

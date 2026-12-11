@@ -306,7 +306,7 @@ _Check_return_ HRESULT TextControlFlyout::OnOpened(_In_ IInspectable* sender, _I
 _Check_return_ HRESULT TextControlFlyout::OnActiveOwnerLosingFocus(_In_ IUIElement* sender, _In_ ILosingFocusEventArgs* eventArgs)
 {
     xref_ptr<CEventArgs> coreEventArgs;
-    coreEventArgs.attach(static_cast<LosingFocusEventArgs*>(eventArgs)->GetCorePeer());
+    IFC_RETURN(static_cast<LosingFocusEventArgs*>(eventArgs)->CopyEventState(coreEventArgs.ReleaseAndGetAddressOf()));
 
     auto coreLosingFocusEventArgs = static_cast<CLosingFocusEventArgs*>(coreEventArgs.get());
 

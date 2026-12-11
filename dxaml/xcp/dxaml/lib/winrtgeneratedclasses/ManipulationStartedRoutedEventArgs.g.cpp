@@ -51,11 +51,6 @@ _Check_return_ HRESULT DirectUI::ManipulationStartedRoutedEventArgs::ActivateRun
     return S_OK;
 }
 
-CEventArgs* DirectUI::ManipulationStartedRoutedEventArgs::CreateCorePeer()
-{
-    return new CManipulationStartedEventArgs(DXamlCore::GetCurrent()->GetHandle());
-}
-
 // Properties.
 IFACEMETHODIMP DirectUI::ManipulationStartedRoutedEventArgs::get_Container(_Outptr_result_maybenull_ ABI::Microsoft::UI::Xaml::IUIElement** ppValue)
 {
@@ -67,7 +62,7 @@ IFACEMETHODIMP DirectUI::ManipulationStartedRoutedEventArgs::get_Container(_Outp
     ARG_VALIDRETURNPOINTER(ppValue);
     *ppValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CManipulationStartedEventArgs*>(pCoreEventArgsNoRef)->get_Container(&pValueCore));
 
     IFC(CValueBoxer::ConvertToFramework(pValueCore, ppValue, /* fReleaseCoreValue */ TRUE));
@@ -85,7 +80,7 @@ IFACEMETHODIMP DirectUI::ManipulationStartedRoutedEventArgs::get_Position(_Out_ 
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CManipulationStartedEventArgs*>(pCoreEventArgsNoRef)->get_Position(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -103,7 +98,7 @@ IFACEMETHODIMP DirectUI::ManipulationStartedRoutedEventArgs::get_Handled(_Out_ B
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CManipulationStartedEventArgs*>(pCoreEventArgsNoRef)->get_Handled(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -120,7 +115,7 @@ IFACEMETHODIMP DirectUI::ManipulationStartedRoutedEventArgs::put_Handled(BOOLEAN
 
     
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CManipulationStartedEventArgs*>(pCoreEventArgsNoRef)->put_Handled(valueCore));
 
 
@@ -137,7 +132,7 @@ IFACEMETHODIMP DirectUI::ManipulationStartedRoutedEventArgs::get_PointerDeviceTy
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CManipulationStartedEventArgs*>(pCoreEventArgsNoRef)->get_PointerDeviceType(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -169,7 +164,7 @@ IFACEMETHODIMP DirectUI::ManipulationStartedRoutedEventArgs::Complete()
 
     
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CManipulationStartedEventArgs*>(pCoreEventArgsNoRef)->Complete());
 
 
@@ -220,16 +215,6 @@ IFACEMETHODIMP DirectUI::ManipulationStartedRoutedEventArgsFactory::CreateInstan
 
 namespace DirectUI
 {
-    _Check_return_ HRESULT OnFrameworkCreateManipulationStartedRoutedEventArgs(_In_ CEventArgs* pCoreObject, _Out_ IInspectable** ppNewInstance)
-    {
-        HRESULT hr = S_OK;
-        ctl::ComPtr<DirectUI::ManipulationStartedRoutedEventArgs> spInstance;
-        *ppNewInstance = nullptr;
-        IFC(ctl::make(pCoreObject, &spInstance));
-        *ppNewInstance = ctl::iinspectable_cast(spInstance.Detach());
-    Cleanup:
-        RRETURN(hr);
-    }
     _Check_return_ IActivationFactory* CreateActivationFactory_ManipulationStartedRoutedEventArgs()
     {
         RRETURN(ctl::ActivationFactoryCreator<ManipulationStartedRoutedEventArgsFactory>::CreateActivationFactory());

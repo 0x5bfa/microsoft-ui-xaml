@@ -14,7 +14,7 @@ _Check_return_ HRESULT DirectUI::KeyRoutedEventArgs::get_KeyStatusImpl(
 
     IFCPTR_RETURN(pCorePhysicalKeyStatus);
 
-    spCoreArgs.attach(GetCorePeer());
+    IFC_RETURN(CopyEventState(spCoreArgs.ReleaseAndGetAddressOf()));
 
     IFCEXPECT_ASSERT_RETURN(spCoreArgs);
     IFC_RETURN(static_sp_cast<CKeyEventArgs>(spCoreArgs)->GetKeyStatus(&physicalKeyStatus));
@@ -28,4 +28,3 @@ _Check_return_ HRESULT DirectUI::KeyRoutedEventArgs::get_KeyStatusImpl(
 
     return S_OK;
 }
-

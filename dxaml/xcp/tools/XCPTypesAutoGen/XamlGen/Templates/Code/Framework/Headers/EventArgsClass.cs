@@ -169,7 +169,7 @@ namespace XamlGen.Templates.Code.Framework.Headers
             this.Write("();\r\n        ~");
             this.Write(this.ToStringHelper.ToStringWithCulture(Model.GeneratedClassName));
             this.Write("() override;\r\n");
- if (Model.IdlClassInfo.IsActivatable && Model.IsEventArgsWithCorePeer) {
+ if (Model.IdlClassInfo.IsActivatable && Model.HasNativeEventState) {
             this.Write("\r\n        using RuntimeEventArgsType = ");
             this.Write(this.ToStringHelper.ToStringWithCulture(AsCppType(Model.AbiImplementationFullName)));
             this.Write(";\r\n        static _Check_return_ HRESULT ActivateRuntimeEventArgs(_In_opt_ IInspectable* outer, _Outptr_ IInspectable** result);\r\n");
@@ -188,9 +188,6 @@ namespace XamlGen.Templates.Code.Framework.Headers
      } 
             this.Write("\r\n    protected:\r\n        HRESULT QueryInterfaceImpl(_In_ REFIID iid, _Outptr_ vo" +
                     "id** ppObject) override;\r\n");
- if (Model.IdlClassInfo.IsActivatable && Model.IsEventArgsWithCorePeer) { 
-            this.Write("        CEventArgs* CreateCorePeer() override;\r\n");
- } 
             this.Write("\r\n    private:\r\n");
  // The type may have some customized properties or methods, but we only need to emit anything here if the class is not partial.
    // For a partial type, simply define the FooImpl function in the Foo_Partial.h/.cpp files and it will build.

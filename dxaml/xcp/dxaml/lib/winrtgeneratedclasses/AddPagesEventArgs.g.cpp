@@ -51,11 +51,6 @@ _Check_return_ HRESULT DirectUI::AddPagesEventArgsGenerated::ActivateRuntimeEven
     return S_OK;
 }
 
-CEventArgs* DirectUI::AddPagesEventArgsGenerated::CreateCorePeer()
-{
-    return new CAddPagesEventArgs();
-}
-
 // Properties.
 IFACEMETHODIMP DirectUI::AddPagesEventArgsGenerated::get_PrintTaskOptions(_Outptr_result_maybenull_ ABI::Windows::Graphics::Printing::IPrintTaskOptionsCore** ppValue)
 {
@@ -82,16 +77,6 @@ Cleanup:
 
 namespace DirectUI
 {
-    _Check_return_ HRESULT OnFrameworkCreateAddPagesEventArgs(_In_ CEventArgs* pCoreObject, _Out_ IInspectable** ppNewInstance)
-    {
-        HRESULT hr = S_OK;
-        ctl::ComPtr<DirectUI::AddPagesEventArgs> spInstance;
-        *ppNewInstance = nullptr;
-        IFC(ctl::make(pCoreObject, &spInstance));
-        *ppNewInstance = ctl::iinspectable_cast(spInstance.Detach());
-    Cleanup:
-        RRETURN(hr);
-    }
     _Check_return_ IActivationFactory* CreateActivationFactory_AddPagesEventArgs()
     {
         RRETURN(ctl::ActivationFactoryCreator<ctl::ActivationFactory<DirectUI::AddPagesEventArgs>>::CreateActivationFactory());

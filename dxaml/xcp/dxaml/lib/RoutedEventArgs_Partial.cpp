@@ -5,73 +5,85 @@
 #include "RoutedEventArgs.g.h"
 #include "RoutedEventArgs.h"
 
-CEventArgs* DirectUI::RoutedEventArgs::CreateCorePeer()
+DirectUI::RoutedEventArgs::~RoutedEventArgs()
 {
-    return new CRoutedEventArgs();
+    IGNOREHR(SetLocalSource(nullptr));
 }
 
-_Check_return_ HRESULT 
-DirectUI::RoutedEventArgs::IsHandled(_Out_ bool* pHandled)
+_Check_return_ HRESULT DirectUI::RoutedEventArgs::EndShutdown()
 {
-    xref_ptr<CEventArgs> corePeer;
-    corePeer.attach(GetCorePeer());
-    IFCEXPECT_ASSERT_RETURN(corePeer);
-    IFCEXPECT_ASSERT_RETURN(pHandled);
-    *pHandled = static_sp_cast<CRoutedEventArgs>(corePeer)->m_bHandled;
+    IFC_RETURN(SetLocalSource(nullptr));
+    IFC_RETURN(EventArgs::EndShutdown());
     return S_OK;
 }
 
-_Check_return_ HRESULT 
-DirectUI::RoutedEventArgs::SetHandled(_In_ bool bHandled)
+_Check_return_ HRESULT DirectUI::RoutedEventArgs::IsHandled(_Out_ bool* handled)
 {
-    xref_ptr<CEventArgs> corePeer;
-    corePeer.attach(GetCorePeer());
-    IFCEXPECT_ASSERT_RETURN(corePeer);
-    static_sp_cast<CRoutedEventArgs>(corePeer)->m_bHandled = bHandled;
+    IFCPTR_RETURN(handled);
+    auto state = static_cast<CRoutedEventArgs*>(TryGetEventStateNoRef());
+    *handled = state ? !!state->m_bHandled : m_localHandled;
     return S_OK;
 }
 
-_Check_return_ HRESULT
-DirectUI::RoutedEventArgs::get_OriginalSourceImpl(_Outptr_ IInspectable** ppValue)
+_Check_return_ HRESULT DirectUI::RoutedEventArgs::SetHandled(bool handled)
 {
-    HRESULT hr = S_OK;
-    CDependencyObject* pSource = NULL;
-    ctl::ComPtr<DependencyObject> spDO;
-
-    *ppValue = nullptr;
-
-    CEventArgs* const pCorePeer = GetCorePeer();
-    IFC(static_cast<CRoutedEventArgs*>(pCorePeer)->get_Source(&pSource));
-    if (pSource != nullptr)
+    if (auto state = static_cast<CRoutedEventArgs*>(TryGetEventStateNoRef()))
     {
-        IFC(DirectUI::DependencyObject::GetRuntimeInterface(static_cast<CDependencyObject*>(pSource), &spDO));
-        *ppValue = ctl::as_iinspectable(spDO.Detach());
-    }
-
-Cleanup:
-    ReleaseInterfaceNoNULL(pCorePeer);
-    ReleaseInterface(pSource);
-    RRETURN(hr);
-}
-
-_Check_return_ HRESULT
-DirectUI::RoutedEventArgs::put_OriginalSourceImpl(_In_ IInspectable* pValue)
-{
-    HRESULT hr = S_OK;
-    ctl::ComPtr<DependencyObject> spDO;
-
-    CEventArgs* const pCorePeer = GetCorePeer();
-    spDO.Attach(static_cast<DependencyObject*>(ctl::query_interface<xaml::IDependencyObject>(pValue)));
-    if (spDO != nullptr)
-    {
-        IFC(static_cast<CRoutedEventArgs*>(pCorePeer)->put_Source(spDO->GetHandle()));
+        state->m_bHandled = handled;
     }
     else
     {
-        IFC(static_cast<CRoutedEventArgs*>(pCorePeer)->put_Source(nullptr));
+        m_localHandled = handled;
     }
+    return S_OK;
+}
 
-Cleanup:
-    ReleaseInterfaceNoNULL(pCorePeer);
-    RRETURN(hr);
+_Check_return_ HRESULT DirectUI::RoutedEventArgs::get_OriginalSourceImpl(_Outptr_ IInspectable** result)
+{
+    *result = nullptr;
+    auto source = m_localSource;
+    if (auto state = static_cast<CRoutedEventArgs*>(TryGetEventStateNoRef()))
+    {
+        IFC_RETURN(state->get_Source(source.ReleaseAndGetAddressOf()));
+    }
+    if (source)
+    {
+        IFC_RETURN(DependencyObject::GetRuntimeInterface(source.get(), result));
+    }
+    return S_OK;
+}
+
+_Check_return_ HRESULT DirectUI::RoutedEventArgs::put_OriginalSourceImpl(_In_opt_ IInspectable* value)
+{
+    auto source = ctl::query_interface_cast<xaml::IDependencyObject>(value);
+    auto nativeSource = source ? static_cast<DependencyObject*>(source.Get())->GetHandle() : nullptr;
+    if (auto state = static_cast<CRoutedEventArgs*>(TryGetEventStateNoRef()))
+    {
+        IFC_RETURN(state->put_Source(nativeSource));
+    }
+    else
+    {
+        IFC_RETURN(SetLocalSource(nativeSource));
+    }
+    return S_OK;
+}
+
+_Check_return_ HRESULT DirectUI::RoutedEventArgs::SetLocalSource(_In_opt_ CDependencyObject* source)
+{
+    if (source == m_localSource.get())
+    {
+        return S_OK;
+    }
+    // Take the new peg before releasing the source previously held by the event.
+    if (source)
+    {
+        IFC_RETURN(source->PegManagedPeer());
+    }
+    auto previous = std::move(m_localSource);
+    m_localSource = source;
+    if (previous)
+    {
+        previous->UnpegManagedPeer();
+    }
+    return S_OK;
 }

@@ -77,10 +77,3 @@ _Check_return_ HRESULT CGettingFocusEventArgs::put_Cancel(BOOLEAN cancel)
     m_bCancel = !!cancel;
     return S_OK;
 }
-
-_Check_return_ HRESULT CGettingFocusEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    IFC_RETURN(DirectUI::OnFrameworkCreateGettingFocusEventArgs(this, ppPeer));
-
-    return S_OK;
-}

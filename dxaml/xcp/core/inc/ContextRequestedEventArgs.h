@@ -15,7 +15,6 @@ public:
     {
     }
 
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer) override;
 
     _Check_return_ HRESULT TryGetPosition(_In_opt_ CUIElement* pRelativeTo, _Out_ wf::Point* pPosition, _Out_ BOOLEAN* pReturnValue)
     {

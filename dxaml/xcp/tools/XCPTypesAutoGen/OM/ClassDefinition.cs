@@ -601,19 +601,6 @@ namespace OM
             }
         }
 
-        public string EventArgsFrameworkDefaultConstructor
-        {
-            get
-            {
-                if (!IsActivatable)
-                {
-                    throw new InvalidOperationException();
-                }
-
-                return "OnFrameworkCreate" + Name;
-            }
-        }
-
         // Generated native classes with the standard Create contract can use
         // the same allocation for their native state and WinRT interfaces.
         public bool GenerateUnifiedNativeConstructor =>
@@ -1017,7 +1004,7 @@ namespace OM
             set;
         }
 
-        public bool IsEventArgsWithCorePeer
+        public bool HasNativeEventState
         {
             get
             {

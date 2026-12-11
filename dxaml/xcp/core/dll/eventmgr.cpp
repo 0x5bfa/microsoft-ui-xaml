@@ -931,14 +931,14 @@ bool CEventManager::RaiseRoutedEventBubbling(
     // Peg the args object to avoid re-creating the managed peer
     // for each object we raise an event on.
 
-    if (FAILED(pArgs->PegManagedPeerForRoutedEventArgs()))
+    if (FAILED(pArgs->PinForDispatch()))
     {
         return false;
     }
 
     auto guard = wil::scope_exit([&pArgs]()
     {
-        pArgs->UnpegManagedPeerForRoutedEventArgs();
+        pArgs->UnpinAfterDispatch();
     });
 
     const bool isKeyDown = hEvent == KnownEventIndex::UIElement_KeyDown;
@@ -1039,7 +1039,7 @@ void CEventManager::RaiseRoutedEventTunnelling(
     {
         if (bPegged)
         {
-            pArgs->UnpegManagedPeerForRoutedEventArgs();
+            pArgs->UnpinAfterDispatch();
         }
 
         this->m_topDownPathToSource.clear();
@@ -1062,7 +1062,7 @@ void CEventManager::RaiseRoutedEventTunnelling(
 
     // Peg the args object to avoid re-creating the managed peer
     // for each object on which we raise an event.
-    bPegged = SUCCEEDED(pArgs->PegManagedPeerForRoutedEventArgs());
+    bPegged = SUCCEEDED(pArgs->PinForDispatch());
 
     if (bPegged)
     {

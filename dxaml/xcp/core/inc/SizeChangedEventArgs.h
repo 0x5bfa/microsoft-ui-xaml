@@ -10,7 +10,6 @@ public:
         : m_previousSize(previousSize), m_newSize(newSize)
     {}
 
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer) override;
 
     _Check_return_ HRESULT get_PreviousSize(_Out_ wf::Size* pValue)
     {

@@ -10,7 +10,6 @@ public:
     {
     }
 
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer) override;
 
     _Check_return_ HRESULT get_FrameDuration(_In_ wf::TimeSpan* pFrameDuration)
     {
@@ -26,4 +25,3 @@ public:
 
     wf::TimeSpan m_frameDuration;
 };
-

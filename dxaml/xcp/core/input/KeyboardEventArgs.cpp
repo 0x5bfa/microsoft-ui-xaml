@@ -4,11 +4,6 @@
 #include "precomp.h"
 #include "Activators.g.h"
 
-_Check_return_ HRESULT CKeyEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    RRETURN(DirectUI::OnFrameworkCreateKeyRoutedEventArgs(this, ppPeer));
-}
-
 _Check_return_ HRESULT 
 CKeyEventArgs::GetKeyStatus(
     _Out_ PhysicalKeyStatus* pKeyStatus)

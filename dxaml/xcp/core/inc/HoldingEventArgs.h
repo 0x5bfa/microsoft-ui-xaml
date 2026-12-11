@@ -11,7 +11,6 @@ public:
         m_holdingState = DirectUI::HoldingState::Started;
     }
 
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer) override;
 
     _Check_return_ HRESULT get_HoldingState(_Out_ DirectUI::HoldingState* pValue)
     {

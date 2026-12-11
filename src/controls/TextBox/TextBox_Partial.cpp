@@ -729,7 +729,7 @@ _Check_return_ HRESULT TextBox::RaiseNative(
 
     IFC_RETURN(ctl::do_query_interface(spArgs, pArgs));
     xref_ptr<CEventArgs> coreArgs;
-    coreArgs.attach(spArgs->GetCorePeer());
+    IFC_RETURN(spArgs->CopyEventState(coreArgs.ReleaseAndGetAddressOf()));
 
     IFC_RETURN(CoreImports::Control_Raise(
         static_cast<CControl*>(pTextBoxBase->GetHandle()),

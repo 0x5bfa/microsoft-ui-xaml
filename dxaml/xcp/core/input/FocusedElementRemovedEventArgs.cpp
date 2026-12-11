@@ -25,10 +25,3 @@ _Check_return_ HRESULT CFocusedElementRemovedEventArgs::put_NewFocusedElement(_I
 
     return S_OK;
 }
-
-_Check_return_ HRESULT CFocusedElementRemovedEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    IFC_RETURN(DirectUI::OnFrameworkCreateFocusedElementRemovedEventArgs(this, ppPeer));
-
-    return S_OK;
-}

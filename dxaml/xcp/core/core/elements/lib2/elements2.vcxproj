@@ -55,7 +55,6 @@
         <ClCompile Include="..\transitionroot.cpp"/>
         <ClCompile Include="..\nullextension.cpp"/>
         <ClCompile Include="..\DragEventArgs.cpp"/>
-        <ClCompile Include="..\SizeChangedEventArgs.cpp"/>
         <ClCompile Include="..\GeometryGroupSink.cpp"/>
         <ClCompile Include="..\HitTestHelper.cpp"/>
         <ClCompile Include="..\PointHitTestHelper.cpp"/>

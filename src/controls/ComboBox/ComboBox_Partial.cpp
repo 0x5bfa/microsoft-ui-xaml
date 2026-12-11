@@ -4320,7 +4320,7 @@ _Check_return_ HRESULT ComboBox::RaiseTextSubmittedEvent(
 
     //// Raise TextSubmitted event
     ctl::ComPtr<IInspectable> pArgsAsI;
-    IFC_RETURN(eventArgs->GetFrameworkPeer(&pArgsAsI));
+    IFC_RETURN(ctl::do_query_interface(pArgsAsI, eventArgs.get()));
     ctl::ComPtr<IComboBoxTextSubmittedEventArgs> pArgs;
     pArgsAsI.As(&pArgs);
     TextSubmittedEventSourceType *pEventSource = nullptr;

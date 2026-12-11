@@ -26,7 +26,6 @@ namespace DirectUI
     private:
         _Check_return_ HRESULT GetWinRtDragInfo(_Outptr_ mui::DragDrop::IDragInfo** ppDragInfo);
 
-        CDragEventArgs* GetCorePeerAsCDragEventArgs();
 
         ctl::ComPtr<xaml::IDragUIOverride> m_spDragUIOverride;
     };

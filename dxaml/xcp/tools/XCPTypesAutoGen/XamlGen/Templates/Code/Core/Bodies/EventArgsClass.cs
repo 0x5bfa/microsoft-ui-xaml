@@ -31,19 +31,7 @@ namespace XamlGen.Templates.Code.Core.Bodies
             this.Write(this.ToStringHelper.ToStringWithCulture(IncludeTemplate<Copyright>()));
             this.Write("\r\n\r\n#include \"precomp.h\"\r\n#include \"");
             this.Write(this.ToStringHelper.ToStringWithCulture(Model.CppCoreGeneratedHeaderFileName));
-            this.Write("\"\r\n#include \"Activators.g.h\"\r\n\r\n_Check_return_ HRESULT ");
-            this.Write(this.ToStringHelper.ToStringWithCulture(Model.CoreName));
-            this.Write("::GetPeer(_Outptr_ IInspectable** ppPeer)\r\n{\r\n");
- if (Model.IsActivatable) { 
-            this.Write("    RRETURN(");
-            this.Write(this.ToStringHelper.ToStringWithCulture(OMContext.DefaultImplementationNamespace));
-            this.Write("::");
-            this.Write(this.ToStringHelper.ToStringWithCulture(Model.EventArgsFrameworkDefaultConstructor));
-            this.Write("(this, ppPeer));\r\n");
- } else { 
-            this.Write("    RRETURN(E_NOTIMPL);\r\n");
- } 
-            this.Write("}\r\n");
+            this.Write("\"\r\n");
             return this.GenerationEnvironment.ToString();
         }
     }

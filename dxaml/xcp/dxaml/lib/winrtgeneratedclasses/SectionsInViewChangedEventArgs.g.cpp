@@ -114,16 +114,6 @@ HRESULT DirectUI::SectionsInViewChangedEventArgsFactory::QueryInterfaceImpl(_In_
 
 namespace DirectUI
 {
-    _Check_return_ HRESULT OnFrameworkCreateSectionsInViewChangedEventArgs(_In_ CEventArgs* pCoreObject, _Out_ IInspectable** ppNewInstance)
-    {
-        HRESULT hr = S_OK;
-        ctl::ComPtr<DirectUI::SectionsInViewChangedEventArgs> spInstance;
-        *ppNewInstance = nullptr;
-        IFC(ctl::make(pCoreObject, &spInstance));
-        *ppNewInstance = ctl::iinspectable_cast(spInstance.Detach());
-    Cleanup:
-        RRETURN(hr);
-    }
     _Check_return_ IActivationFactory* CreateActivationFactory_SectionsInViewChangedEventArgs()
     {
         RRETURN(ctl::ActivationFactoryCreator<SectionsInViewChangedEventArgsFactory>::CreateActivationFactory());

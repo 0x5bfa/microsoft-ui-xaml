@@ -23,7 +23,6 @@ public:
         ReleaseInterface(m_pPointer);
     }
 
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer) override;
 
     _Check_return_ HRESULT get_KeyModifiers(_Out_ DirectUI::VirtualKeyModifiers* pValue)
     {

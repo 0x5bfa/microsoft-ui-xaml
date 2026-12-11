@@ -16,7 +16,6 @@ public:
     {
     }
 
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer) override;
 
     // Handled property.
     _Check_return_ HRESULT get_Handled(_Out_ BOOLEAN* pbValue)
@@ -33,4 +32,3 @@ public:
     // CTextControlPasteEventArgs fields
     bool m_bHandled;
 };
-

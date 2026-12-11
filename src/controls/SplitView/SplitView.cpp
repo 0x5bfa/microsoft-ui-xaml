@@ -708,7 +708,3 @@ CSplitView::LeaveImpl(_In_ CDependencyObject *pNamescopeOwner, _In_ LeaveParams 
 }
 
 // Event Args
-_Check_return_ HRESULT CSplitViewPaneClosingEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    RRETURN(DirectUI::OnFrameworkCreateSplitViewPaneClosingEventArgs(this, ppPeer));
-}

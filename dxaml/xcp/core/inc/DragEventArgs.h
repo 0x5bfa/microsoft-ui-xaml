@@ -11,7 +11,6 @@ class CDragEventArgs final : public CInputPointEventArgs
 public:
     static _Check_return_ HRESULT Create(_In_ CCoreServices* pCore, _Outptr_ CDragEventArgs** ppArgs, _In_opt_ IInspectable* pWinRtDragInfo = nullptr, _In_opt_ IInspectable* pDragDropAsyncOperation = nullptr);
 
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer) override;
 
     xstring_ptr m_strFilePaths;
 

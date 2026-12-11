@@ -55,7 +55,7 @@ IFACEMETHODIMP DirectUI::TextCompositionChangedEventArgs::get_StartIndex(_Out_ I
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CTextCompositionChangedEventArgs*>(pCoreEventArgsNoRef)->get_StartIndex(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -72,7 +72,7 @@ _Check_return_ HRESULT DirectUI::TextCompositionChangedEventArgs::put_StartIndex
 
     
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CTextCompositionChangedEventArgs*>(pCoreEventArgsNoRef)->put_StartIndex(valueCore));
 
 
@@ -89,7 +89,7 @@ IFACEMETHODIMP DirectUI::TextCompositionChangedEventArgs::get_Length(_Out_ INT* 
     ARG_VALIDRETURNPOINTER(pValue);
     *pValue={};
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CTextCompositionChangedEventArgs*>(pCoreEventArgsNoRef)->get_Length(&valueCore));
 
     IFC(CValueBoxer::ConvertToFramework(valueCore, pValue, /* fReleaseCoreValue */ TRUE));
@@ -106,7 +106,7 @@ _Check_return_ HRESULT DirectUI::TextCompositionChangedEventArgs::put_Length(INT
 
     
 
-    IFC(GetCorePeerNoRefWithValidation(&pCoreEventArgsNoRef));
+    IFC(GetEventStateNoRef(&pCoreEventArgsNoRef));
     IFC(static_cast<CTextCompositionChangedEventArgs*>(pCoreEventArgsNoRef)->put_Length(valueCore));
 
 
@@ -119,16 +119,6 @@ Cleanup:
 
 namespace DirectUI
 {
-    _Check_return_ HRESULT OnFrameworkCreateTextCompositionChangedEventArgs(_In_ CEventArgs* pCoreObject, _Out_ IInspectable** ppNewInstance)
-    {
-        HRESULT hr = S_OK;
-        ctl::ComPtr<DirectUI::TextCompositionChangedEventArgs> spInstance;
-        *ppNewInstance = nullptr;
-        IFC(ctl::make(pCoreObject, &spInstance));
-        *ppNewInstance = ctl::iinspectable_cast(spInstance.Detach());
-    Cleanup:
-        RRETURN(hr);
-    }
     _Check_return_ IActivationFactory* CreateActivationFactory_TextCompositionChangedEventArgs()
     {
         RRETURN(ctl::ActivationFactoryCreator<ctl::AbstractActivationFactory>::CreateActivationFactory());

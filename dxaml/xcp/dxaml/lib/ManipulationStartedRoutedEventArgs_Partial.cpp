@@ -12,7 +12,8 @@ _Check_return_ HRESULT DirectUI::ManipulationStartedRoutedEventArgs::get_Cumulat
     HRESULT hr = S_OK;
     CManipulationDelta* pCumulative = nullptr;
 
-    CEventArgs* const pCoreArgs = GetCorePeer();
+    CEventArgs* pCoreArgs = nullptr;
+    IFC_RETURN(CopyEventState(&pCoreArgs));
     IFC(static_cast<CManipulationStartedEventArgs*>(pCoreArgs)->GetCumulative(&pCumulative));
     if (pCumulative)
     {
@@ -36,4 +37,3 @@ Cleanup:
     ReleaseInterface(pCumulative);
     RRETURN(hr);
 }
-

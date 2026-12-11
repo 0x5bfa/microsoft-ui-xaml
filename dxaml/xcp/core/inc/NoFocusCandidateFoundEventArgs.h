@@ -15,7 +15,6 @@ public:
     m_inputDevice(deviceKind)
     {  }
 
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer) override;
 
     _Check_return_ HRESULT get_Direction(_Out_ DirectUI::FocusNavigationDirection* focusNavigationDirection);
 

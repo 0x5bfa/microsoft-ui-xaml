@@ -11,7 +11,6 @@ public:
     // Destructor
     ~CTextControlCuttingToClipboardEventArgs() override = default;
 
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer) override;
 
     // Handled property.
     _Check_return_ HRESULT get_Handled(_Out_ BOOLEAN* pbValue)
@@ -28,4 +27,3 @@ public:
     // CTextControlCuttingToClipboardEventArgs fields
     bool m_bHandled = false;
 };
-

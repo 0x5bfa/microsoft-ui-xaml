@@ -51,11 +51,6 @@ _Check_return_ HRESULT DirectUI::PaginateEventArgsGenerated::ActivateRuntimeEven
     return S_OK;
 }
 
-CEventArgs* DirectUI::PaginateEventArgsGenerated::CreateCorePeer()
-{
-    return new CPaginateEventArgs();
-}
-
 // Properties.
 IFACEMETHODIMP DirectUI::PaginateEventArgsGenerated::get_PrintTaskOptions(_Outptr_result_maybenull_ ABI::Windows::Graphics::Printing::IPrintTaskOptionsCore** ppValue)
 {
@@ -101,16 +96,6 @@ Cleanup:
 
 namespace DirectUI
 {
-    _Check_return_ HRESULT OnFrameworkCreatePaginateEventArgs(_In_ CEventArgs* pCoreObject, _Out_ IInspectable** ppNewInstance)
-    {
-        HRESULT hr = S_OK;
-        ctl::ComPtr<DirectUI::PaginateEventArgs> spInstance;
-        *ppNewInstance = nullptr;
-        IFC(ctl::make(pCoreObject, &spInstance));
-        *ppNewInstance = ctl::iinspectable_cast(spInstance.Detach());
-    Cleanup:
-        RRETURN(hr);
-    }
     _Check_return_ IActivationFactory* CreateActivationFactory_PaginateEventArgs()
     {
         RRETURN(ctl::ActivationFactoryCreator<ctl::ActivationFactory<DirectUI::PaginateEventArgs>>::CreateActivationFactory());

@@ -43,7 +43,7 @@ namespace DirectUI
         auto args = MakeRuntimeEventArgsRef<CInputValidationErrorEventArgs>(
             static_cast<DirectUI::InputValidationErrorEventAction>(action), error);
         ctl::ComPtr<IInspectable> projection;
-        IFCFAILFAST(args->GetFrameworkPeer(&projection));
+        IFCFAILFAST(ctl::do_query_interface(projection, args.get()));
         IFCFAILFAST(ctl::do_query_interface(*instance, projection.Get()));
         return S_OK;
     }
@@ -52,7 +52,7 @@ namespace DirectUI
     {
         auto args = MakeRuntimeEventArgsRef<CHasValidationErrorsChangedEventArgs>(newValue != FALSE);
         ctl::ComPtr<IInspectable> projection;
-        IFCFAILFAST(args->GetFrameworkPeer(&projection));
+        IFCFAILFAST(ctl::do_query_interface(projection, args.get()));
         IFCFAILFAST(ctl::do_query_interface(*instance, projection.Get()));
         return S_OK;
     }

@@ -1339,10 +1339,8 @@ _Check_return_ HRESULT Control::ShowContextFlyout(
 {
     ctl::ComPtr<xaml_input::IContextRequestedEventArgs> args(pArgs);
 
-    // Unlike GetHandle(), GetCorePeer() adds a reference to its return value,
-    // so we need to make sure we clean it up.
     xref_ptr<CEventArgs> coreArgs;
-    coreArgs.attach(args.Cast<ContextRequestedEventArgs>()->GetCorePeer());
+    IFC_RETURN(args.Cast<ContextRequestedEventArgs>()->CopyEventState(coreArgs.ReleaseAndGetAddressOf()));
 
     IFC_RETURN(CUIElement::OnContextRequestedCore(GetHandle(), pContextFlyoutControl->GetHandle(), coreArgs.get()));
     return S_OK;

@@ -16,7 +16,8 @@ _Check_return_ HRESULT DirectUI::DragEventArgs::get_DataImpl(_COM_Outptr_ wadt::
     ctl::ComPtr<IInspectable> spDataInspectable;
     ctl::ComPtr<wadt::IDataPackage> spData;
 
-    CEventArgs* const pCorePeer = GetCorePeer();
+    CEventArgs* pCorePeer = nullptr;
+    IFC_RETURN(CopyEventState(&pCorePeer));
 
     IFC(static_cast<CDragEventArgs*>(pCorePeer)->get_Data(&spDataInspectable));
     IFC(spDataInspectable.As(&spData));
@@ -33,7 +34,7 @@ _Check_return_ HRESULT DirectUI::DragEventArgs::put_DataImpl(_In_opt_ wadt::IDat
     HRESULT hr = S_OK;
     xref_ptr<CDragEventArgs> spCoreDragEventArgs;
 
-    spCoreDragEventArgs.attach(GetCorePeerAsCDragEventArgs());
+    IFC(CopyEventState(spCoreDragEventArgs.ReleaseAndGetAddressOf()));
     IFC(spCoreDragEventArgs->put_Data(value));
 
 Cleanup:
@@ -95,7 +96,7 @@ _Check_return_ HRESULT DirectUI::DragEventArgs::GetDeferralImpl(_Outptr_ IDragOp
 
     *returnValue = nullptr;
 
-    spCoreDragEventArgs.attach(GetCorePeerAsCDragEventArgs());
+    IFC_RETURN(CopyEventState(spCoreDragEventArgs.ReleaseAndGetAddressOf()));
 
     IFC_RETURN(spCoreDragEventArgs->GetDragDropAsyncOperation(&spRaiseDragDropEventAsyncOperationAsI));
 
@@ -123,7 +124,7 @@ _Check_return_ HRESULT DirectUI::DragEventArgs::GetWinRtDragInfo(_Outptr_ mui::D
 
     *ppDragInfo = nullptr;
 
-    spCoreDragEventArgs.attach(GetCorePeerAsCDragEventArgs());
+    IFC(CopyEventState(spCoreDragEventArgs.ReleaseAndGetAddressOf()));
 
     IFC(spCoreDragEventArgs->GetWinRtDragInfo(&spWinRtCoreDragInfoAsInspectable));
     IFC(spWinRtCoreDragInfoAsInspectable.As(&spWinRtCoreDragInfo));
@@ -131,13 +132,6 @@ _Check_return_ HRESULT DirectUI::DragEventArgs::GetWinRtDragInfo(_Outptr_ mui::D
     *ppDragInfo = spWinRtCoreDragInfo.Detach();
 Cleanup:
     RRETURN(hr);
-}
-
-CDragEventArgs* DirectUI::DragEventArgs::GetCorePeerAsCDragEventArgs()
-{
-    CEventArgs* const pCoreArgs = GetCorePeer();
-
-    return static_cast<CDragEventArgs*>(pCoreArgs);
 }
 
 /*static*/
@@ -171,7 +165,7 @@ _Check_return_ HRESULT DirectUI::DragEventArgs::get_DragUIOverrideImpl(
         xref_ptr<CDragEventArgs> spCoreDragEventArgs;
         ctl::ComPtr<IInspectable> spRaiseDragDropEventAsyncOperationAsI;
 
-        spCoreDragEventArgs.attach(GetCorePeerAsCDragEventArgs());
+        IFC_RETURN(CopyEventState(spCoreDragEventArgs.ReleaseAndGetAddressOf()));
         IFC_RETURN(spCoreDragEventArgs->GetDragDropAsyncOperation(&spRaiseDragDropEventAsyncOperationAsI));
 
         ctl::ComPtr<DragUIOverride> spDragUIOverride;

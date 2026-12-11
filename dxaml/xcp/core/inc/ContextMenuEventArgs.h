@@ -21,7 +21,6 @@ public:
         m_showSelectAll = false;
     }
 
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer) override;
 
     _Check_return_ HRESULT get_CursorLeft(_Out_ DOUBLE* pnValue)
     {
@@ -57,4 +56,3 @@ public:
     bool        m_showRedo      : 1;
     bool        m_showSelectAll : 1;
 };
-

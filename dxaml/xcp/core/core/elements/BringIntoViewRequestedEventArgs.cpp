@@ -129,10 +129,3 @@ _Check_return_ HRESULT CBringIntoViewRequestedEventArgs::put_VerticalOffset(DOUB
     m_verticalOffset = value;
     return S_OK;
 }
-
-_Check_return_ HRESULT CBringIntoViewRequestedEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer)
-{
-    IFC_RETURN(DirectUI::OnFrameworkCreateBringIntoViewRequestedEventArgs(this, ppPeer));
-
-    return S_OK;
-}

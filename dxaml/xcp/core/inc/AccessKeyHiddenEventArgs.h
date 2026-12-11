@@ -11,6 +11,4 @@ class CAccessKeyDisplayDismissedEventArgs final : public CEventArgs
 public:
     CAccessKeyDisplayDismissedEventArgs() = default;
 
-    _Check_return_ HRESULT CreateFrameworkPeer(_Outptr_ IInspectable** ppPeer) override;
 };
-

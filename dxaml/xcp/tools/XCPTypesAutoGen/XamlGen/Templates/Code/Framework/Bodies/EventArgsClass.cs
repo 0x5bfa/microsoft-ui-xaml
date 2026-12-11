@@ -32,7 +32,7 @@ namespace XamlGen.Templates.Code.Framework.Bodies
             this.Write("\r\n\r\n#include \"precomp.h\"\r\n#include \"");
             this.Write(this.ToStringHelper.ToStringWithCulture(Model.CppFrameworkGeneratedHeaderFileName));
             this.Write("\"\r\n#include \"CoreEventArgsGroup.h\"\r\n");
- if (Model.IdlClassInfo.IsActivatable && Model.IsEventArgsWithCorePeer) {
+ if (Model.IdlClassInfo.IsActivatable && Model.HasNativeEventState) {
             this.Write("#include \"UnifiedEventArgs.h\"\r\n");
  }
             this.Write("\r\nusing namespace ");
@@ -113,7 +113,7 @@ namespace XamlGen.Templates.Code.Framework.Bodies
             this.Write(this.ToStringHelper.ToStringWithCulture(GetBaseClassName(Model)));
             this.Write("::QueryInterfaceImpl(iid, ppObject));\r\n    }\r\n\r\n    AddRefOuter();\r\n    RRETURN(S" +
                     "_OK);\r\n}\r\n\r\n");
- if (Model.IdlClassInfo.IsActivatable && Model.IsEventArgsWithCorePeer) { 
+ if (Model.IdlClassInfo.IsActivatable && Model.HasNativeEventState) {
             this.Write("_Check_return_ HRESULT ");
             this.Write(this.ToStringHelper.ToStringWithCulture(AsCppType(Model.GeneratedClassFullName)));
             this.Write("::ActivateRuntimeEventArgs(_In_opt_ IInspectable* outer, _Outptr_ IInspectable** result)\r\n{\r\n    using Event = UnifiedEventArgs<");
@@ -125,19 +125,6 @@ namespace XamlGen.Templates.Code.Framework.Bodies
             this.Write(", DXamlCore::GetCurrent()->GetHandle()");
      }
             this.Write("));\r\n    return S_OK;\r\n}\r\n\r\n");
-            this.Write("CEventArgs* ");
-            this.Write(this.ToStringHelper.ToStringWithCulture(AsCppType(Model.GeneratedClassFullName)));
-            this.Write("::CreateCorePeer()\r\n{\r\n");
-     if (Model.XamlClassFlags.RequiresCoreServices) { 
-            this.Write("    return new ");
-            this.Write(this.ToStringHelper.ToStringWithCulture(Model.CoreName));
-            this.Write("(DXamlCore::GetCurrent()->GetHandle());\r\n");
-     } else { 
-            this.Write("    return new ");
-            this.Write(this.ToStringHelper.ToStringWithCulture(Model.CoreName));
-            this.Write("();\r\n");
-     } 
-            this.Write("}\r\n");
  } 
             this.Write("\r\n// Properties.\r\n");
  foreach (var property in Model.InstanceProperties.Where(m => m.GenerateStub)) { 
@@ -155,27 +142,15 @@ namespace XamlGen.Templates.Code.Framework.Bodies
             this.Write("\r\n");
  } 
             this.Write("\r\n");
- if (Model.IsActivatable || Model.IdlClassInfo.HasRuntimeClass) { 
+ if (Model.IdlClassInfo.HasRuntimeClass) {
             this.Write("namespace ");
             this.Write(this.ToStringHelper.ToStringWithCulture(OMContext.DefaultImplementationNamespace));
             this.Write("\r\n{\r\n");
-     if (Model.IsActivatable) { 
-            this.Write("    _Check_return_ HRESULT ");
-            this.Write(this.ToStringHelper.ToStringWithCulture(Model.EventArgsFrameworkDefaultConstructor));
-            this.Write("(_In_ CEventArgs* pCoreObject, _Out_ IInspectable** ppNewInstance)\r\n    {\r\n      " +
-                    "  HRESULT hr = S_OK;\r\n        ctl::ComPtr<");
-            this.Write(this.ToStringHelper.ToStringWithCulture(AsCppType(Model.AbiImplementationFullName)));
-            this.Write("> spInstance;\r\n        *ppNewInstance = nullptr;\r\n        IFC(ctl::make(pCoreObje" +
-                    "ct, &spInstance));\r\n        *ppNewInstance = ctl::iinspectable_cast(spInstance.D" +
-                    "etach());\r\n    Cleanup:\r\n        RRETURN(hr);\r\n    }\r\n");
-     }
-       if (Model.IdlClassInfo.HasRuntimeClass) { 
             this.Write("    _Check_return_ IActivationFactory* ");
             this.Write(this.ToStringHelper.ToStringWithCulture(Model.FactoryConstructor));
             this.Write("()\r\n    {\r\n        RRETURN(ctl::ActivationFactoryCreator<");
             this.Write(this.ToStringHelper.ToStringWithCulture(GetFactoryFullName(Model)));
             this.Write(">::CreateActivationFactory());\r\n    }\r\n");
-     } 
             this.Write("}\r\n");
  } 
             return this.GenerationEnvironment.ToString();

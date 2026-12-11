@@ -51,11 +51,6 @@ _Check_return_ HRESULT DirectUI::RoutedEventArgsGenerated::ActivateRuntimeEventA
     return S_OK;
 }
 
-CEventArgs* DirectUI::RoutedEventArgsGenerated::CreateCorePeer()
-{
-    return new CRoutedEventArgs();
-}
-
 // Properties.
 IFACEMETHODIMP DirectUI::RoutedEventArgsGenerated::get_OriginalSource(_Outptr_result_maybenull_ IInspectable** ppValue)
 {
@@ -118,16 +113,6 @@ IFACEMETHODIMP DirectUI::RoutedEventArgsFactory::CreateInstance(_In_opt_ IInspec
 
 namespace DirectUI
 {
-    _Check_return_ HRESULT OnFrameworkCreateRoutedEventArgs(_In_ CEventArgs* pCoreObject, _Out_ IInspectable** ppNewInstance)
-    {
-        HRESULT hr = S_OK;
-        ctl::ComPtr<DirectUI::RoutedEventArgs> spInstance;
-        *ppNewInstance = nullptr;
-        IFC(ctl::make(pCoreObject, &spInstance));
-        *ppNewInstance = ctl::iinspectable_cast(spInstance.Detach());
-    Cleanup:
-        RRETURN(hr);
-    }
     _Check_return_ IActivationFactory* CreateActivationFactory_RoutedEventArgs()
     {
         RRETURN(ctl::ActivationFactoryCreator<RoutedEventArgsFactory>::CreateActivationFactory());
