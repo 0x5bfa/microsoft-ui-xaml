@@ -4,6 +4,7 @@
 #pragma once
 
 #include <ReferenceTrackerExtension.h>
+#include <unordered_map>
 #include <unordered_set>
 
 class CoreWindowRootScale;
@@ -47,24 +48,20 @@ namespace DirectUI
     //
     //------------------------------------------------------------------------
 
+    // A non-null value is a dependency object with native state attached.
+    // A null value is a standalone tracker whose registration holds an expected reference.
+    using ReferenceTrackerKey = xaml_hosting::IReferenceTrackerInternal*;
 #if XCP_MONITOR
-    // We use the LeakIgnoringAllocator here because the unordered_set stores it's buckets in a vector that it doesn't resize
-    // when you use .clear(). The lookup/insert/erase benefits of unordered_set (compared to std::set) outweigh this little nuance.
-    // We should verify during post test cleanup that these tables are clear.
-    typedef std::unordered_set<DependencyObject*, std::hash<DependencyObject*>, std::equal_to<DependencyObject*>, XcpAllocation::LeakIgnoringAllocator<DependencyObject*>> PeerTable;
-    typedef std::unordered_set<xaml_hosting::IReferenceTrackerInternal*,
-                            std::hash<xaml_hosting::IReferenceTrackerInternal*>,
-                            std::equal_to<xaml_hosting::IReferenceTrackerInternal*>,
-                            XcpAllocation::LeakIgnoringAllocator<xaml_hosting::IReferenceTrackerInternal*>> ReferenceTrackerTable;
+    using ReferenceTrackerTable = std::unordered_map<ReferenceTrackerKey, DependencyObject*,
+        std::hash<ReferenceTrackerKey>, std::equal_to<ReferenceTrackerKey>,
+        XcpAllocation::LeakIgnoringAllocator<std::pair<const ReferenceTrackerKey, DependencyObject*>>>;
 #else
-    typedef std::unordered_set<DependencyObject*> PeerTable;
-    typedef std::unordered_set<xaml_hosting::IReferenceTrackerInternal*> ReferenceTrackerTable;
+    using ReferenceTrackerTable = std::unordered_map<ReferenceTrackerKey, DependencyObject*>;
 #endif
 
     interface IPeerTableHost
     {
-        virtual PeerTable& GetPeers() = 0;
-        virtual ReferenceTrackerTable& GetReferenceTrackers() = 0;
+        virtual const ReferenceTrackerTable& GetReferenceTrackers() const = 0;
 
         virtual void AddToReferenceTrackingList(_In_ xaml_hosting::IReferenceTrackerInternal* pItem) = 0;
         virtual void RemoveFromReferenceTrackingList(_In_ xaml_hosting::IReferenceTrackerInternal* pItem) = 0;

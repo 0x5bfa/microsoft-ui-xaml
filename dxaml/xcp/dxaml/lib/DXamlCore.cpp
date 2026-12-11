@@ -559,7 +559,7 @@ _Check_return_ HRESULT DXamlCore::InitializeInstance(_In_ InitializationType ini
     IFC(Window::Create(this, &m_uwpWindowNoRef));
     initDxamlCoreTest.set_flag(TIP_reason(DXamlInitializeCoreTest::reason::created_uwp_window));
 
-    // The Window needs to be pegged because it doesn't have an entry in the PeerTable,
+    // The Window needs to be pegged because it doesn't have a native dependency object,
     // and its members can potentially be GCed.
     m_uwpWindowNoRef->UpdatePeg(true);
 
@@ -979,11 +979,6 @@ _Check_return_ HRESULT DXamlCore::CommonShutdown()
 
 void DXamlCore::CheckForLeaks()
 {
-    if (!m_Peers.empty())
-    {
-        LOG_LEAK_EX(L"Peer table on DXamlCore is not empty!");
-    }
-
     if (!m_ReferenceTrackers.empty())
     {
         LOG_LEAK_EX(L"Reference tracker table on DXamlCore is not empty!");
@@ -1736,7 +1731,7 @@ DXamlCore::GetPeerPrivate(
 
                 // Track the framework reference graph and shutdown for both
                 // independently allocated interfaces and unified objects.
-                m_Peers.insert(pDO);
+                m_ReferenceTrackers.emplace(ctl::interface_cast<xaml_hosting::IReferenceTrackerInternal>(pDO), pDO);
                 pCoreDO->SetDXamlPeer(pDO);
 
                 IFC(CoreImports::DependencyObject_ShouldCreatePeerWithStrongRef(pCoreDO, &fForceStrong));
@@ -1778,8 +1773,7 @@ DXamlCore::GetPeerPrivate(
                 /* bIsCustomType */ pDO->IsComposed() || pDO->GetHasState() || pDO->IsExternalObjectReference(),
                 fForceStrong));
 
-            // NOTE:
-            // Do not include PrepareState in the PeerTable lock because PrepareState can call into Managed (eg. GetOtherMetadataProviders)
+            // Do not include PrepareState in the reference lock because it can call into Managed (eg. GetOtherMetadataProviders)
             // and cause a deadlock with a background GC.
 
             // allow constructed managed peers to setup state
@@ -1806,114 +1800,67 @@ Cleanup:
 void
 DXamlCore::RemovePeer(_In_ DependencyObject* pDO)
 {
-    if (DXamlCore::Initialized == m_state || DXamlCore::Deinitializing == m_state)
+    if (m_state == Initialized || m_state == Deinitializing)
     {
-        // Don't update tracked references while the ReferenceTrackerManager is running
-        AutoReentrantReferenceLock peerTableLock(this);
-        CDependencyObject* pCoreDO = pDO->GetHandle();
-
-        // Ordinarily, just remove the entry from the map
-        m_Peers.erase(pDO);
-
-        // Shrink down the backing vector if there are too many empty buckets. We have scenarios where lots of tabs are
-        // opened and closed, and after garbage collection this set has over 260k buckets yet only ~300 items, which
-        // unnecessarily takes up memory. As a heuristic, shrink when there are 100x more buckets than items. Also only
-        // shrink if there are more than 500 buckets so we don't thrash when there are only a few elements.
-        if (m_Peers.bucket_count() > 500 && m_Peers.load_factor() < 0.01)
+        AutoReentrantReferenceLock lock(this);
+        const auto tracker = ctl::interface_cast<xaml_hosting::IReferenceTrackerInternal>(pDO);
+        const auto entry = m_ReferenceTrackers.find(tracker);
+        if (entry != m_ReferenceTrackers.end() && entry->second == pDO)
         {
-            // Note: rehash in <xhash> only increases the number of buckets. We have to build a new unordered_set.
-            PeerTable shrunk(std::make_move_iterator(m_Peers.begin()), std::make_move_iterator(m_Peers.end()));
-
-            TraceLoggingProviderWrite(
-                XamlTelemetry, "Memory_ResizePeersUnorderedSet",
-                TraceLoggingUInt64(m_Peers.bucket_count(), "OriginalBucketCount"),
-                TraceLoggingUInt64(shrunk.bucket_count(), "NewBucketCount"),
-                TraceLoggingLevel(WINEVENT_LEVEL_VERBOSE));
-
-            m_Peers = std::move(shrunk);
+            m_ReferenceTrackers.erase(entry);
+            CompactReferenceTrackerTable();
         }
 
-        if (pCoreDO)
+        if (auto* native = pDO->GetHandle())
         {
-            pCoreDO->SetDXamlPeer(nullptr);
+            native->SetDXamlPeer(nullptr);
         }
-
     }
 }
 
-void DXamlCore::AddToReferenceTrackingList(_In_ xaml_hosting::IReferenceTrackerInternal* pItem)
+void DXamlCore::AddToReferenceTrackingList(_In_ xaml_hosting::IReferenceTrackerInternal* tracker)
 {
-    if (pItem != NULL)
+    if (tracker)
     {
-        // Don't update tracked references while the ReferenceTrackerManager is running
-        AutoReentrantReferenceLock peerTableLock(this);
-
-#if DBG
-        // ASSERT visible to Prefast fre build but references DBG-only method
-        ASSERT(!IsInReferenceTrackingList(pItem));
-#endif
-
-        m_ReferenceTrackers.insert(pItem);
-        ctl::addref_expected(pItem, ctl::ExpectedRef_Tree);
-
+        AutoReentrantReferenceLock lock(this);
+        const auto inserted = m_ReferenceTrackers.emplace(tracker, nullptr).second;
+        ASSERT(inserted);
+        if (inserted)
+        {
+            ctl::addref_expected(tracker, ctl::ExpectedRef_Tree);
+        }
     }
 }
 
-void
-DXamlCore::RemoveFromReferenceTrackingList(_In_ xaml_hosting::IReferenceTrackerInternal* pItem)
+void DXamlCore::RemoveFromReferenceTrackingList(_In_ xaml_hosting::IReferenceTrackerInternal* tracker)
 {
-    if (DXamlCore::Initialized == m_state || DXamlCore::Deinitializing == m_state || DXamlCore::Idle == m_state)
+    if (tracker && (m_state == Initialized || m_state == Deinitializing || m_state == Idle))
     {
-        if (pItem != NULL)
+        AutoReentrantReferenceLock lock(this);
+        const auto entry = m_ReferenceTrackers.find(tracker);
+        if (entry != m_ReferenceTrackers.end() && !entry->second)
         {
-            auto it = m_ReferenceTrackers.find(pItem);
-
-            if (it != m_ReferenceTrackers.end())
-            {
-                // Don't update tracked references while the ReferenceTrackerManager is running
-
-                AutoReentrantReferenceLock peerTableLock(this);
-
-                ctl::release_expected(pItem);
-
-                // Ordinarily, just remove the entry from the map
-                m_ReferenceTrackers.erase(pItem);
-
-                // Shrink down the backing vector if there are too many empty buckets. We have scenarios where lots of
-                // tabs are opened and closed, and after garbage collection this set has over 260k buckets yet only ~250
-                // items, which unnecessarily takes up memory. As a heuristic, shrink when there are 100x more buckets
-                // than items. Also only shrink if there are more than 500 buckets so we don't thrash when there are
-                // only a few elements.
-                if (m_ReferenceTrackers.bucket_count() > 500 && m_ReferenceTrackers.load_factor() < 0.01)
-                {
-                    // Note: rehash in <xhash> only increases the number of buckets. We have to build a new unordered_set.
-                    ReferenceTrackerTable shrunk(std::make_move_iterator(m_ReferenceTrackers.begin()), std::make_move_iterator(m_ReferenceTrackers.end()));
-
-                    TraceLoggingProviderWrite(
-                        XamlTelemetry, "Memory_ResizeReferenceTrackerUnorderedSet",
-                        TraceLoggingUInt64(m_ReferenceTrackers.bucket_count(), "OriginalBucketCount"),
-                        TraceLoggingUInt64(shrunk.bucket_count(), "NewBucketCount"),
-                        TraceLoggingLevel(WINEVENT_LEVEL_VERBOSE));
-
-                    m_ReferenceTrackers = std::move(shrunk);
-                }
-#if DBG
-                // ASSERT visible to Prefast fre build but references DBG-only method
-                ASSERT(!IsInReferenceTrackingList(pItem));
-#endif
-
-#if XCP_MONITOR
-                if (m_ReferenceTrackers.empty())
-                {
-                    m_ReferenceTrackers.clear();
-                }
-#endif
-
-
-            }
+            m_ReferenceTrackers.erase(entry);
+            ctl::release_expected(tracker);
+            CompactReferenceTrackerTable();
         }
     }
+}
 
+void DXamlCore::CompactReferenceTrackerTable()
+{
+    // XAML trees can shrink considerably after collection. MSVC's rehash cannot
+    // reduce the bucket count, so replace the table when it is mostly empty.
+    if (m_ReferenceTrackers.bucket_count() > 500 && m_ReferenceTrackers.load_factor() < 0.01)
+    {
+        ReferenceTrackerTable compact(m_ReferenceTrackers.begin(), m_ReferenceTrackers.end());
+        TraceLoggingProviderWrite(
+            XamlTelemetry, "Memory_ResizeReferenceTrackerUnorderedSet",
+            TraceLoggingUInt64(m_ReferenceTrackers.bucket_count(), "OriginalBucketCount"),
+            TraceLoggingUInt64(compact.bucket_count(), "NewBucketCount"),
+            TraceLoggingLevel(WINEVENT_LEVEL_VERBOSE));
+        m_ReferenceTrackers.swap(compact);
+    }
 }
 
 _Check_return_ HRESULT DXamlCore::ShutdownAllPeers()
@@ -1935,48 +1882,63 @@ _Check_return_ HRESULT DXamlCore::ShutdownAllPeers()
         ReferenceTrackerManager::OnShutdownAllPeers();
     }
 
-    // Separate the framework peers from their core peers, so that when we start
-    // to release everything, we're not bothering to call back into the framework from the core.
-
-    // Reference cycles can cause DXaml peers to remain in the peer table (e.g. a Canvas referencing its XamlLightCollection, which
-    // references a XamlLight inside, which was defined by the app and references back to the Canvas that it's connected to). Once we
-    // break the cycle in BeginShutdown (via DisconnectManagedPeer -> ResetReferencesFromSparsePropertyValues to remove the reference
-    // from the CCanvas to the CXamlLightCollection), these peers can all get deleted and removed from the peer list. That means the
-    // list can change as we iterate over it, so make a copy first and make sure each entry is still in the original list before
-    // calling BeginShutdown on it.
-    PeerTable clonedTable(m_Peers);
-    for (auto it = clonedTable.begin(); it != clonedTable.end(); ++it)
+    // BeginShutdown can break cycles and release other objects in the table.
+    // Take a snapshot of the keys and look up each object again before calling it.
+    std::vector<ReferenceTrackerKey> connected;
+    for (const auto& entry : m_ReferenceTrackers)
     {
-        if (m_Peers.find(*it) != m_Peers.end())
+        if (entry.second)
         {
-            (*it)->BeginShutdown();
+            connected.push_back(entry.first);
         }
     }
 
-    // Go to each framework peer and release everything it references, including
-    // the reference to the core peer.
-
-    while (!m_Peers.empty())
+    for (auto* tracker : connected)
     {
-        DependencyObject* pDO = *m_Peers.begin();
-        CDependencyObject* pCoreDO = pDO->GetHandle();
-        if (pCoreDO)
+        const auto entry = m_ReferenceTrackers.find(tracker);
+        if (entry != m_ReferenceTrackers.end() && entry->second)
         {
-            pCoreDO->SetDXamlPeer(nullptr);
+            entry->second->BeginShutdown();
         }
-        VERIFYRECORDFAILURE(pDO->EndShutdown());
-        m_Peers.erase(pDO);
     }
+
+    // Disconnect dependency objects before closing standalone trackers. The
+    // calls can remove entries or register objects while the table is draining.
+    do
+    {
+        for (auto* tracker : connected)
+        {
+            const auto entry = m_ReferenceTrackers.find(tracker);
+            if (entry != m_ReferenceTrackers.end() && entry->second)
+            {
+                auto* object = entry->second;
+                if (auto* native = object->GetHandle())
+                {
+                    native->SetDXamlPeer(nullptr);
+                }
+                VERIFYRECORDFAILURE(object->EndShutdown());
+                m_ReferenceTrackers.erase(tracker);
+            }
+        }
+
+        connected.clear();
+        for (const auto& entry : m_ReferenceTrackers)
+        {
+            if (entry.second)
+            {
+                connected.push_back(entry.first);
+            }
+        }
+    }
+    while (!connected.empty());
 
     while (!m_ReferenceTrackers.empty())
     {
-        auto pTracker = *m_ReferenceTrackers.begin();
-        VERIFYHR(pTracker->EndShutdown());
-        m_ReferenceTrackers.erase(pTracker);
+        auto* tracker = m_ReferenceTrackers.begin()->first;
+        VERIFYHR(tracker->EndShutdown());
+        m_ReferenceTrackers.erase(tracker);
     }
 
-    ASSERT(m_Peers.empty());
-    ASSERT(m_ReferenceTrackers.empty());
     IFC(recordHr);
 
 Cleanup:

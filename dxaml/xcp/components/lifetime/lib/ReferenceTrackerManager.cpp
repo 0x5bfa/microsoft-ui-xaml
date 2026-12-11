@@ -10,7 +10,6 @@
 #include <CStaticLock.h>
 #include "LifetimeExterns.h"
 #include "TrackerTargetReference.h"
-#include "DependencyObjectAbstractionHelpers.h"
 #include "MUX-ETWEvents.h"
 
 using namespace DirectUI;
@@ -29,56 +28,6 @@ bool ReferenceTrackerManager::s_enableBackgroundGC = false;
 
 
 
-
-//+----------------------------------------------------------------------------------
-//
-//  Helpers for Custom Iterator of Peer Table
-//
-//+----------------------------------------------------------------------------------
-
-PeerMapEntriesHelper::Iterator::Iterator(_In_ IDXamlCore *pCore, _In_ bool fEnd)
-{
-    // The IDXamlCore PeerMapEntry starts with the Window (if present) and
-    // then iterates over the PeerMapTable
-    XCP_WEAK(&m_pCore);
-    m_pCore = pCore;
-    if (!fEnd)
-    {
-        m_PeersIterator = m_pCore->GetPeers().begin();
-        m_ReferenceTrackersIterator = m_pCore->GetReferenceTrackers().begin();
-    }
-    else
-    {
-        m_PeersIterator = m_pCore->GetPeers().end();
-        m_ReferenceTrackersIterator = m_pCore->GetReferenceTrackers().end();
-    }
-}
-
-PeerMapEntriesHelper::Iterator& PeerMapEntriesHelper::Iterator::operator++()
-{
-    if (m_PeersIterator != m_pCore->GetPeers().end())
-    {
-        ++m_PeersIterator;
-    }
-    else if (m_ReferenceTrackersIterator != m_pCore->GetReferenceTrackers().end())
-    {
-        ++m_ReferenceTrackersIterator;
-    }
-    return *this;
-}
-
-
-xaml_hosting::IReferenceTrackerInternal* PeerMapEntriesHelper::Iterator::operator*()
-{
-    if (m_PeersIterator != m_pCore->GetPeers().end())
-    {
-        return DependencyObjectAbstractionHelpers::DOtoIRTI(*m_PeersIterator);
-    }
-    else
-    {
-        return *m_ReferenceTrackersIterator;
-    }
-}
 
 //static
 IDXamlCore* ReferenceTrackerManager::SearchCoresForObject(_In_ xaml_hosting::IReferenceTrackerInternal *pObject)
@@ -441,13 +390,11 @@ ReferenceTrackerManager::ReferenceTrackingStarted()
 
         ASSERT(!pCore->IsShutdown());
 
-        PeerMapEntriesHelper peerMap(pCore);
-
         // Unpeg all tracker targets
 
-        for (auto it = peerMap.begin(); it != peerMap.end(); ++it)
+        for (const auto& entry : pCore->GetReferenceTrackers())
         {
-            xaml_hosting::IReferenceTrackerInternal* pObject = *it;
+            auto* pObject = entry.first;
             ASSERT( pObject != NULL );
 
             pObject->ReferenceTrackerWalk( RTW_Unpeg, /* fIsRoot */ TRUE );
@@ -467,9 +414,9 @@ ReferenceTrackerManager::ReferenceTrackingStarted()
         // DependencyObject::FindTrackerTargets), we can prune the tree walks
         // on an object if this pegging already walked through it.
 
-        for (auto it = peerMap.begin(); it != peerMap.end(); ++it)
+        for (const auto& entry : pCore->GetReferenceTrackers())
         {
-            xaml_hosting::IReferenceTrackerInternal *pObject = *it;
+            auto* pObject = entry.first;
             ASSERT( pObject != NULL );
 
             pObject->ReferenceTrackerWalk( RTW_Peg, /* fIsRoot */ TRUE );
@@ -505,17 +452,15 @@ ReferenceTrackerManager::ResetLastFindWalkIdForAllPeers()
     for (auto core_iterator = m_activeCores.begin(); core_iterator != m_activeCores.end(); ++core_iterator)
     {
         IDXamlCore* pCore = *core_iterator;
-        PeerMapEntriesHelper peerMap(pCore);
-
 #if DBG
         // Make sure we already have the SRW lock (acquired in ReferenceTrackingStarted)
         // SRW locks are not recursive, TryAcquireSRWLockExclusive will fail if we
         // already have access.
         ASSERT(TryAcquireSRWLockExclusive(&pCore->GetReferenceSrwLock()) == FALSE);
 #endif
-        for (auto it = peerMap.begin(); it != peerMap.end(); ++it)
+        for (const auto& entry : pCore->GetReferenceTrackers())
         {
-            (*it)->ResetLastFindWalkId();
+            entry.first->ResetLastFindWalkId();
         }
     }
 }
@@ -552,14 +497,12 @@ ReferenceTrackerManager::FindTrackerTargetsCompleted( _In_ BOOLEAN findFailed )
 
         ASSERT(!pCore->IsShutdown());
 
-        PeerMapEntriesHelper peerMap(pCore);
-
         // Walk the tree from any object that is either pegged or directly referenced
         // by a tracker source.
 
-        for (auto it = peerMap.begin(); it != peerMap.end(); ++it)
+        for (const auto& entry : pCore->GetReferenceTrackers())
         {
-            xaml_hosting::IReferenceTrackerInternal *pObject = *it;
+            auto* pObject = entry.first;
             ASSERT( pObject != NULL );
 
             //
@@ -612,14 +555,12 @@ ReferenceTrackerManager::ReferenceTrackingCompleted()
 
             ASSERT(!pCore->IsShutdown());
 
-            PeerMapEntriesHelper peerMap(pCore);
-
             // Walk the tree from any object that is either pegged or directly referenced
             // by a tracker source.
 
-            for (auto it = peerMap.begin(); it != peerMap.end(); ++it)
+            for (const auto& entry : pCore->GetReferenceTrackers())
             {
-                xaml_hosting::IReferenceTrackerInternal *pObject = *it;
+                auto* pObject = entry.first;
                 ASSERT( pObject != NULL );
 
                 // If this is a pegged object, or referenced by a tracker source,
@@ -643,9 +584,9 @@ ReferenceTrackerManager::ReferenceTrackingCompleted()
             // For any object that isn't reachable by a pegged object or by a tracker source,
             // clear the object's weak references.
 
-            for (auto it = peerMap.begin(); it != peerMap.end(); ++it)
+            for (const auto& entry : pCore->GetReferenceTrackers())
             {
-                xaml_hosting::IReferenceTrackerInternal *pObject = *it;
+                auto* pObject = entry.first;
                 ASSERT(pObject != NULL);
                 pObject->OnReferenceTrackingProcessed(pCore);
             }
@@ -715,11 +656,9 @@ ReferenceTrackerManager::RunValidation()
     if( _pReferenceTrackerHost != NULL && pCore->IsFinalReleaseQueueEmpty() )
     {
         AutoReentrantReferenceLock peerTableLock(pCore);
-        PeerMapEntriesHelper peerMap(pCore);
-
-        for (auto it = peerMap.begin(); it != peerMap.end(); ++it)
+        for (const auto& entry : pCore->GetReferenceTrackers())
         {
-            xaml_hosting::IReferenceTrackerInternal *pObject = *it;
+            auto* pObject = entry.first;
             ASSERT(pObject != NULL);
 
             if (!pObject->IsReferenceTrackerPegSet() && !pObject->IsPegged(false /*isRefCountPegged*/) && pObject->IsAlive() && pObject->ImplicitPegAllowed())
@@ -777,7 +716,6 @@ ReferenceTrackerManager::ValidateTrackerPtrs( IDXamlCore *pCore)
 
     pCore->SetTrackerPtrsNeedValidation(FALSE);
 
-    PeerMapEntriesHelper peerMap(pCore);
     CStaticLock lock;
 
     // Reset the flag in all the TrackerPtrs
@@ -790,9 +728,9 @@ ReferenceTrackerManager::ValidateTrackerPtrs( IDXamlCore *pCore)
     }
 
     // Walk all the peer objects, setting the above flag
-    for (auto pObject : peerMap)
+    for (const auto& entry : pCore->GetReferenceTrackers())
     {
-        pObject->ReferenceTrackerWalk( RTW_TrackerPtrTest, TRUE);
+        entry.first->ReferenceTrackerWalk( RTW_TrackerPtrTest, TRUE);
     }
 
     // Verify that the flag got set in all TrackerPtrs

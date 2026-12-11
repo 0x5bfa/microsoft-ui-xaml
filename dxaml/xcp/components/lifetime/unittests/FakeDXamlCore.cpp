@@ -34,8 +34,10 @@ void FakeDXamlCore::AddToReferenceTrackingList(_In_ xaml_hosting::IReferenceTrac
     {
         // Don't update tracked references while the ReferenceTrackerManager is running
         AutoReentrantReferenceLock peerTableLock(this);
-        m_referenceTrackers.insert(item);
-        ctl::addref_expected(item, ctl::ExpectedRef_Tree);
+        if (m_referenceTrackers.emplace(item, nullptr).second)
+        {
+            ctl::addref_expected(item, ctl::ExpectedRef_Tree);
+        }
     }
 }
 
@@ -43,15 +45,10 @@ void FakeDXamlCore::RemoveFromReferenceTrackingList(_In_ xaml_hosting::IReferenc
 {
     if (item != nullptr)
     {
-        auto it = m_referenceTrackers.find(item);
-
-        if (it != m_referenceTrackers.end())
+        AutoReentrantReferenceLock peerTableLock(this);
+        if (m_referenceTrackers.erase(item))
         {
-            // Don't update tracked references while the ReferenceTrackerManager is running
-            AutoReentrantReferenceLock peerTableLock(this);
             ctl::release_expected(item);
-            // Ordinarily, just remove the entry from the map
-            m_referenceTrackers.erase(item);
         }
     }
 }

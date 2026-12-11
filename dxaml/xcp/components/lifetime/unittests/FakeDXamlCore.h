@@ -21,8 +21,7 @@ namespace DirectUI
         ~FakeDXamlCore();
 
         // IPeerTableHost
-        PeerTable& GetPeers() override { return m_peers; }
-        ReferenceTrackerTable& GetReferenceTrackers() override { return m_referenceTrackers; }
+        const ReferenceTrackerTable& GetReferenceTrackers() const override { return m_referenceTrackers; }
 
         void AddToReferenceTrackingList(_In_ xaml_hosting::IReferenceTrackerInternal* item) override;
         void RemoveFromReferenceTrackingList(_In_ xaml_hosting::IReferenceTrackerInternal* item) override;
@@ -63,7 +62,6 @@ namespace DirectUI
         static IDXamlCore* GetCurrentDXamlCore() { return s_currentDXamlCore; }
 
     private:
-        PeerTable m_peers;
         ReferenceTrackerTable m_referenceTrackers;
 
         std::vector<ctl::WeakReferenceSourceNoThreadId*> m_unreachableQueue;

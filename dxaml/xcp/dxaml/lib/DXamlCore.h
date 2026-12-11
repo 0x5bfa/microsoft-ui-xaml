@@ -187,8 +187,7 @@ namespace DirectUI
         bool IsShuttingDown() { return m_state == Deinitializing; }
         bool IsIdle() { return m_state == Idle; }
 
-        PeerTable& GetPeers() override { return m_Peers; }
-        ReferenceTrackerTable& GetReferenceTrackers() override { return m_ReferenceTrackers; }
+        const ReferenceTrackerTable& GetReferenceTrackers() const override { return m_ReferenceTrackers; }
         void AddToReferenceTrackingList(_In_ xaml_hosting::IReferenceTrackerInternal* pItem) override;
         void RemoveFromReferenceTrackingList(_In_ xaml_hosting::IReferenceTrackerInternal* pItem) override;
         _Check_return_ HRESULT ShutdownAllPeers() override;
@@ -769,8 +768,8 @@ namespace DirectUI
         ctl::ComPtr<xaml::IDataContextChangedEventArgs> m_spDataContextChangedEventArgs;
         ctl::ComPtr<wfc::IVectorChangedEventArgs> m_spVectorChangedEventArgs;
 
-        PeerTable m_Peers;
         ReferenceTrackerTable m_ReferenceTrackers;
+        void CompactReferenceTrackerTable();
 
         // map of IWeakReference of IFrameworkElements. IFrameworkElement key is used as handle and should never be deref'ed.
         containers::vector_map<HANDLE, ctl::WeakRefPtr> m_LayoutUpdatedEventSources;
