@@ -1746,10 +1746,10 @@ CDependencyObject::OnParentChange(
 // subtree can be marked as reachable during GC walk.
 //
 // Peers are pegged at creation, (see DXamlCore::GetPeerPrivate's call to SetReferenceTrackerPeg,)
-// because they will be walked for GC from m_Peers. However, a core object without a peer
+// because they will be walked for GC by the reference tracker. However, a core object without a peer
 // need not be pegged at creation, because it cannot be be walked for GC until it is added
 // to m_PegNoRefCoreObjectsWithoutPeers or to a subtree. When a core object is added
-// to a subtree, this method needs to be called because the subtree may have peers in m_Peers,
+// to a subtree, this method needs to be called because the subtree may have peers by the reference tracker,
 // so the subtree needs to be marked as reachable during that GC walk. This method essentially moves
 // the peg from the child to the subtree root -- note that the caller unpegs the child after calling
 // this method.
@@ -1767,7 +1767,7 @@ void CDependencyObject::EnsureGCRootPegOnAncestor(
         {
             // AssociationOwner is not parent aware. If it is not associated, it needs to
             // be pegged as a GC root, because its subtree may have peers that will be
-            // walked for GC from m_Peers. Otherwise subroot will not be marked as reachable
+            // walked for GC by the reference tracker. Otherwise subroot will not be marked as reachable
             // during GC walk. If it is associated, it is already part of a subtree whose
             // root has been pegged.
             if (!pParentOrAssociationOwner->IsAssociated())
@@ -1779,7 +1779,7 @@ void CDependencyObject::EnsureGCRootPegOnAncestor(
         {
             // Parent is parent aware. If the parent doesn't have a parent, it needs to
             // be pegged as a GC root, because the the subtree may have peers that will be
-            // walked for GC from m_Peers. Otherwise subroot will not be marked as reachable
+            // walked for GC by the reference tracker. Otherwise subroot will not be marked as reachable
             // during GC walk. If it has a parent, it is already part of a subtree whose
             // root has been pegged.
             if (!pParentOrAssociationOwner->GetParentInternal(false /*publicParentOnly*/))
@@ -2553,44 +2553,10 @@ void CDependencyObject::SetHasManagedPeer( XUINT32 fHasManagedPeer, XUINT32 fIsC
     }
 }
 
-// Set/Clear if a peer has ever existed.
-// To save a bit field, this state is stored in LSB of m_pDXAMLPeer.
-// because m_hasEverHadManagedPeer & m_pDXAMLPeer are in a union.
-void CDependencyObject::SetHasEverHadManagedPeer(
-    bool setHasEverHadManagedPeer)
+void CDependencyObject::SetHasEverHadManagedPeer(bool hadManagedPeer)
 {
-    if (setHasEverHadManagedPeer)
-    {
-        m_hasEverHadManagedPeer |= c_hasEverHadManagedPeer;
-    }
-    else
-    {
-        ASSERT(!HasManagedPeer());
-        m_hasEverHadManagedPeer &= ~c_hasEverHadManagedPeer;
-    }
-}
-
-// Set/Clear pointer to peer
-// Note that m_hasEverHadManagedPeer & m_pDXAMLPeer are in a union.
-void CDependencyObject::SetDXamlPeer(
-    _In_opt_ DirectUI::DependencyObject* pDXamlPeer)
-{
-    if (m_usesUnifiedFrameworkObject)
-    {
-        SetUnifiedFrameworkObjectConnected(pDXamlPeer != nullptr);
-        return;
-    }
-
-    bool hasEverHadManagedPeer = HasEverHadManagedPeer();
-
-    ASSERT((reinterpret_cast<uintptr_t>(pDXamlPeer) & c_hasEverHadManagedPeer) == 0);
-    m_pDXAMLPeer = pDXamlPeer;
-
-    // Restore HasEverHadManagedPeer because it is in a union with m_pDXAMLPeer
-    if (hasEverHadManagedPeer)
-    {
-        SetHasEverHadManagedPeer(true);
-    }
+    ASSERT(hadManagedPeer || !HasManagedPeer());
+    m_hasEverHadManagedPeer = hadManagedPeer;
 }
 
 //------------------------------------------------------------------------

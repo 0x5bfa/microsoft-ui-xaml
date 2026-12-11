@@ -21,8 +21,10 @@ enum HyperlinkStates
     HYPERLINK_PRESSED
 };
 
- class CHyperlink final : public CSpan
+ class CHyperlink : public CSpan
  {
+    DECLARE_UNIFIED_ALLOCATOR(CHyperlink);
+
 
 public:
     // Properties

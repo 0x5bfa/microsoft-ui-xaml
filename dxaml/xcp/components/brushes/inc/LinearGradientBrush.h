@@ -37,7 +37,7 @@ public:
 
 // CNoParentShareableDependencyObject overrides
 
-    DECLARE_SHAREABLEDEPENDENCYOBJECT_CLONE(CLinearGradientBrush);
+    DECLARE_UNIFIED_SHAREABLE_CLONE(CLinearGradientBrush);
 
 // CLinearGradientBrush fields
 

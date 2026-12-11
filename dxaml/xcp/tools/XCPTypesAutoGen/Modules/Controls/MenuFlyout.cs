@@ -181,7 +181,7 @@ namespace Microsoft.UI.Xaml.Controls
     [FrameworkTypePattern]
     [Implements(typeof(Microsoft.UI.Xaml.Controls.ISubMenuOwner))]
     [Guids(ClassGuid = "cb6688cb-2d2c-4270-9a0b-32cf8d447c9c")]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public sealed class MenuFlyoutSubItem
      : Microsoft.UI.Xaml.Controls.MenuFlyoutItemBase
     {
@@ -233,7 +233,7 @@ namespace Microsoft.UI.Xaml.Controls
     [InstanceCountTelemetry]
     [Implements(typeof(Microsoft.UI.Xaml.Controls.ISubMenuOwner))]
     [Guids(ClassGuid = "f3e4d2a1-8b7c-4e9f-a1b2-c3d4e5f6789a")]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public class SplitMenuFlyoutItem
      : Microsoft.UI.Xaml.Controls.MenuFlyoutItem
     {
@@ -261,7 +261,7 @@ namespace Microsoft.UI.Xaml.Controls
     }
 
     [CodeGen(partial: true)]
-    [ClassFlags(IsHiddenFromIdl = true, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(IsHiddenFromIdl = true, GenerateUnifiedNativeConstructor = true)]
     [NativeName("CMenuFlyoutItemBaseCollection")]
     [TypeTable(IsExcludedFromVisualTree = true, IsExcludedFromReferenceTrackerWalk = true)]
     [Guids(ClassGuid = "dc3758f8-50c1-4dae-a8aa-590fe0c5f059")]
@@ -287,7 +287,7 @@ namespace Microsoft.UI.Xaml.Controls
     [InstanceCountTelemetry]
     [Implements(typeof(Microsoft.UI.Xaml.Controls.IMenu))]
     [Guids(ClassGuid = "8eec1227-1eed-454b-baa3-6402349d57dd")]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public class MenuFlyout
      : Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase
     {
@@ -322,7 +322,7 @@ namespace Microsoft.UI.Xaml.Controls
     [Implements(typeof(Microsoft.UI.Xaml.Controls.IMenuPresenter))]
     [Guids(ClassGuid = "a21c5006-9b67-4df9-829a-0ed60a5ad01e")]
     [Platform(2, typeof(Microsoft.UI.Xaml.WinUIContract), 5)]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public class MenuFlyoutPresenter
      : Microsoft.UI.Xaml.Controls.ItemsControl
     {

@@ -128,8 +128,7 @@ namespace DirectUI
 
     public:
 
-        static _Check_return_ HRESULT CreateAggregableDO(
-            DependencyObject* (*creatorfunc)(IInspectable* /* pOuter */),
+        static _Check_return_ HRESULT InitializeFrameworkObject(
             _In_ CDependencyObject* pCoreDO,
             _In_opt_ IInspectable* pOuter,
             _Out_ IInspectable** ppNewInstance)
@@ -140,12 +139,10 @@ namespace DirectUI
             IFCEXPECT(pCoreDO != nullptr);
             IFCPTR(ppNewInstance);
 
-            pDO = pCoreDO->UsesUnifiedFrameworkObject()
-                ? pCoreDO->AcquireUnifiedFrameworkObject(pOuter)
-                : (*creatorfunc)(pOuter);
+            pDO = pCoreDO->AcquireUnifiedFrameworkObject(pOuter);
             if (!pDO)
             {
-                IFC(E_UNEXPECTED);
+                IFC(E_FAIL);
             }
             IFC(pDO->Initialize(pCoreDO));
             *ppNewInstance = ctl::as_iinspectable(pDO);
@@ -631,11 +628,7 @@ namespace DirectUI
         typedef containers::vector_map<KnownEventIndex, IUntypedEventSource*> EventMapping;
         std::unique_ptr<EventMapping> m_pEventMap;
 
-        union
-        {
-            XUINT32 m_uThreadId;
-            CDependencyObject* m_pDO;
-        };
+        XUINT32 m_uThreadId;
 
         // Mapping of dependency property to effective value
         typedef containers::vector_map<KnownPropertyIndex, std::unique_ptr<EffectiveValueEntry>> EffectiveValueStore;

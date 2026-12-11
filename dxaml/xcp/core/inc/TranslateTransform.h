@@ -42,7 +42,7 @@ public:
 
     _Check_return_ HRESULT SetValue(_In_ const SetValueParams& args) override;
 
-    DECLARE_SHAREABLEDEPENDENCYOBJECT_CLONE(CTranslateTransform);
+    DECLARE_UNIFIED_SHAREABLE_CLONE(CTranslateTransform);
 
     void GetTransform(_Out_ CMILMatrix *pMatrix) override;
 

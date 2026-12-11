@@ -115,7 +115,7 @@ namespace Microsoft.UI.Xaml.Controls
     [CodeGen(partial: true)]
     [DXamlIdlGroup("Controls2")]
     [NativeName("CHubSectionCollection")]
-    [ClassFlags(HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeConstructor = true)]
     [Guids(ClassGuid = "3df2d721-6551-47aa-8447-43da41afa38b")]
     public sealed class HubSectionCollection
      : Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection<HubSection>

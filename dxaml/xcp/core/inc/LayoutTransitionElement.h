@@ -21,9 +21,10 @@ namespace Microsoft { namespace UI { namespace Xaml { namespace Tests { namespac
 //        this element may not render or may render with stale content.
 //
 //---------------------------------------------------------------------------------------------------------------------
-class CLayoutTransitionElement final : public CUIElement
+class CLayoutTransitionElement : public CUIElement
 {
     friend class HWWalk;
+    template <typename, typename, bool> friend class DirectUI::UnifiedFrameworkObject;
     friend class Microsoft::UI::Xaml::Tests::Foundation::Elements::UIElementFlagTests;
 
 private:

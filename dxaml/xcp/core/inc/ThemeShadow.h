@@ -26,7 +26,7 @@ public:
     DECLARE_UNIFIED_CREATE();
 
 // CNoParentShareableDependencyObject overrides
-    DECLARE_SHAREABLEDEPENDENCYOBJECT_CLONE(CThemeShadow);
+    DECLARE_UNIFIED_SHAREABLE_CLONE(CThemeShadow);
 
 // CMultiParentShareableDependencyObject overrides
     void NWPropagateDirtyFlag(DirtyFlags flags) override;

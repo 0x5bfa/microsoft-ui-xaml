@@ -8,7 +8,7 @@ namespace Microsoft.UI.Xaml.Printing
     [CodeGen(partial: true)]
     [NativeName("CPrintDocument")]
     [Guids(ClassGuid = "00f4014b-5d4a-4f4c-b5d3-dc9cd6163fa6")]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public class PrintDocument
      : Microsoft.UI.Xaml.DependencyObject
     {

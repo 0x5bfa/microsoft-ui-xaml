@@ -49,6 +49,14 @@ _Check_return_ HRESULT <#= type.CoreName #>::Create(_Outptr_ CDependencyObject**
 }
 
 <# } #>
+<# foreach (var type in Model.GetAllTypeTableTypes().OfType<ClassDefinition>().Where(c => c.XamlClassFlags.GenerateUnifiedNativeCloneAllocator)) { #>
+<#= type.CoreName #>* <#= type.CoreName #>::AllocateRuntimeClone(_In_ const <#= type.CoreName #>& original, _Out_ HRESULT& hr)
+{
+    using Object = UnifiedFrameworkObject<<#= type.CoreName #>, <#= type.AbiImplementationFullName.Replace(".", "::") #>, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(nullptr, original, hr);
+}
+
+<# } #>
 // Type activation information.
 extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
 {

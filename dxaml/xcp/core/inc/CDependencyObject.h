@@ -109,7 +109,6 @@ class CPopup;
 // because the state would be lost.
 #define PARTICIPATES_IN_MANAGED_TREE             2
 
-const uintptr_t c_hasEverHadManagedPeer = 0x00000001;
 
 namespace DirectUI
 {
@@ -1333,7 +1332,7 @@ private:
         _Out_opt_ bool* pfPegged = NULL);
 
     void SetHasEverHadManagedPeer(bool setHasEverHadManagedPeer);
-    bool HasEverHadManagedPeer() const { return ((m_hasEverHadManagedPeer & c_hasEverHadManagedPeer) ? true : false); }
+    bool HasEverHadManagedPeer() const { return m_hasEverHadManagedPeer; }
 
 public:
 
@@ -1483,18 +1482,13 @@ public:
 
     DirectUI::DependencyObject* GetDXamlPeer() const
     {
-        if (m_usesUnifiedFrameworkObject)
-        {
-            return GetUnifiedFrameworkObject();
-        }
-        return reinterpret_cast<DirectUI::DependencyObject*>(
-            reinterpret_cast<uintptr_t>(m_pDXAMLPeer) & ~c_hasEverHadManagedPeer);
+        return m_usesUnifiedFrameworkObject ? GetUnifiedFrameworkObject() : nullptr;
     }
-    void SetDXamlPeer(_In_opt_ DirectUI::DependencyObject* pDXamlPeer);
 
     bool UsesUnifiedFrameworkObject() const { return m_usesUnifiedFrameworkObject; }
     virtual DirectUI::DependencyObject* AcquireUnifiedFrameworkObject(_In_opt_ IInspectable*) { return nullptr; }
     virtual bool IsUnifiedFrameworkObjectDisconnected() const { return false; }
+    virtual void SetUnifiedFrameworkObjectConnected(bool) {}
 
 protected:
     bool CanRecreateFrameworkObject()
@@ -1503,7 +1497,6 @@ protected:
     }
 
     virtual DirectUI::DependencyObject* GetUnifiedFrameworkObject() const { return nullptr; }
-    virtual void SetUnifiedFrameworkObjectConnected(bool) {}
 
 public:
     _Check_return_ HRESULT ValidateStrictnessOnProperty(_In_ const CPropertyBase* prop);
@@ -1777,18 +1770,6 @@ protected:
     std::unique_ptr<SparseValueTable>       m_pValueTable;                      // Sparse property storage.
 
 private:
-    // Holds the peer pointer, or its offset from this object when the two share storage.
-    // In free builds, the low bit also holds the HasEverHadManagedPeer state.
-    #if !DBG
-    union
-    {
-    #endif
-        DirectUI::DependencyObject*     m_pDXAMLPeer = nullptr;
-        uintptr_t                       m_hasEverHadManagedPeer;
-    #if !DBG
-    };
-    #endif
-
     // Caution: m_pParent is a WeakRef to the parent if fParentIsInheritanceContextOnly is TRUE
     union
     {
@@ -1825,6 +1806,7 @@ private:
     bool m_isUIElement                                      : 1;    // 13- Cached: is this a UIElement?
     bool m_isFrameworkElement                               : 1;    // 14- Cached: is this a FrameworkElement?
     bool m_usesUnifiedFrameworkObject                       : 1;    // 15
+    bool m_hasEverHadManagedPeer                            : 1;    // 16
 
 #if DBG
     bool                                m_fCalledOnManagedPeerCreated     = false;

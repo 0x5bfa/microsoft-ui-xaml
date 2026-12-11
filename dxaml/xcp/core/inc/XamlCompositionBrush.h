@@ -51,7 +51,7 @@ public:
 
 // CNoParentShareableDependencyObject overrides
 
-    DECLARE_SHAREABLEDEPENDENCYOBJECT_CLONE(CXamlCompositionBrush);
+    DECLARE_UNIFIED_SHAREABLE_CLONE(CXamlCompositionBrush);
 
 // CBrush overrides
 

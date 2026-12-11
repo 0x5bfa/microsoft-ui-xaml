@@ -15,7 +15,7 @@ class TextSelectionManager;
 //
 //---------------------------------------------------------------------------
 
-class CTextAdapter final : public CDependencyObject
+class CTextAdapter : public CDependencyObject
 {
 public:
     CTextAdapter(_In_ CCoreServices *pCore)
@@ -28,33 +28,7 @@ public:
 
 public:
     // Creation method
-    static _Check_return_ HRESULT Create(
-        _Outptr_ CDependencyObject **ppObject,
-        _In_ CREATEPARAMETERS *pCreate
-        )
-    {
-        HRESULT hr = S_OK;
-        CTextAdapter *pObject = nullptr;
-
-        IFCEXPECT(pCreate);
-        if (pCreate->m_value.GetType() != valueObject)
-        {
-            IFC(E_NOTIMPL);
-        }
-        else
-        {
-            pObject = new CTextAdapter(pCreate->m_pCore, pCreate->m_value);
-            IFC(ValidateAndInit(pObject, ppObject));
-
-            // On success we've transferred ownership
-
-            pObject = nullptr;
-        }
-
-    Cleanup:
-        delete pObject;
-        return hr;
-    }
+    DECLARE_UNIFIED_CREATE();
 
     static _Check_return_ HRESULT GetContentEndPointers(
         _In_ CDependencyObject* pObject,

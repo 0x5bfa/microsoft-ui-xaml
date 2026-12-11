@@ -7,5 +7,4 @@
 // <#= Model.FullName #>
 {
     <#= AsMethodPointer(Model.CoreDefaultConstructorPointer) #>, // Core constructor
-    nullptr, // Framework constructor
 }

@@ -324,7 +324,7 @@ DependencyObject::DependencyObject()
     : m_pDPChangedEventSource(NULL)
     , m_pInheritanceContextChangedEventSource(NULL)
     , m_pM3Parents(NULL)
-    , m_pDO(NULL)
+    , m_uThreadId(0)
 #if DBG
     , m_ulPegRefCountShutDownException(0)
 #endif
@@ -371,14 +371,7 @@ DependencyObject::Initialize(CDependencyObject* pDO)
 
     // Can only be called once.
     ASSERT(m_bIsDisconnectedFromCore);
-    if (pDO->UsesUnifiedFrameworkObject())
-    {
-        ASSERT(GetUnifiedCoreObject() == pDO);
-    }
-    else
-    {
-        m_pDO = pDO;
-    }
+    IFCEXPECT_RETURN(GetUnifiedCoreObject() == pDO);
     m_bIsDisconnectedFromCore = FALSE;
 
     // Call standard initializer.
@@ -564,7 +557,7 @@ DependencyObject::GetHandle() const
     {
         return nullptr;
     }
-    return m_pDO ? m_pDO : GetUnifiedCoreObject();
+    return GetUnifiedCoreObject();
 }
 
 CDependencyObject*
@@ -624,7 +617,6 @@ DependencyObject::DisconnectFrameworkPeerCore()
 
         pDO->DisconnectManagedPeer();
         ReleaseInterface(pDO);
-        m_pDO = NULL;
 
         // Store the thread ID the DO belonged to.
         m_uThreadId = uThreadId;

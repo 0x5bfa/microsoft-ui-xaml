@@ -614,32 +614,6 @@ namespace OM
             }
         }
 
-        public string FrameworkDefaultConstructor
-        {
-            get
-            {
-                if (!IsActivatable)
-                {
-                    throw new InvalidOperationException();
-                }
-
-                return "ctl::CreateComObjectInstanceNoInit<" + AbiImplementationFullName.Replace(".", "::") + ">";
-            }
-        }
-
-        public string FrameworkDefaultConstructorPointer
-        {
-            get
-            {
-                if (IsActivatable && !IsAEventArgs && !XamlClassFlags.UsesUnifiedFrameworkObject &&
-                    !(GenerateInCore && GenerateUnifiedNativeConstructor))
-                {
-                    return "&" + FrameworkDefaultConstructor;
-                }
-                return string.Empty;
-            }
-        }
-
         // Generated native classes with the standard Create contract can use
         // the same allocation for their native state and WinRT interfaces.
         public bool GenerateUnifiedNativeConstructor =>

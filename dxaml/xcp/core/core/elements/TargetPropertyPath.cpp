@@ -120,7 +120,7 @@ CTargetPropertyPath::FromString(_In_ CREATEPARAMETERS *pCreate)
             if (xamlType && SUCCEEDED(xamlType->GetDependencyProperty(propertyName, xamlProperty)))
             {
                 xref_ptr<CDependencyPropertyProxy> spResolvedProperty;
-                IFC_RETURN(spResolvedProperty.init(new CDependencyPropertyProxy(GetContext())));
+                IFC_RETURN(spResolvedProperty.init(CDependencyPropertyProxy::AllocateRuntimeObject(GetContext())));
                 IFC_RETURN(spResolvedProperty->FromXamlProperty(xamlProperty));
 
                 CValue propAsValue;
@@ -332,7 +332,8 @@ CTargetPropertyPath::ResolveTargetForStyleSetter(
         {
             cachedTargetPropertyIndex = pDP->GetIndex();
 
-            xref_ptr<CDependencyPropertyProxy> spResolvedProperty = make_xref<CDependencyPropertyProxy>(GetContext());
+            xref_ptr<CDependencyPropertyProxy> spResolvedProperty;
+            spResolvedProperty.attach(CDependencyPropertyProxy::AllocateRuntimeObject(GetContext()));
             spResolvedProperty->SetDP(pDP);
 
             CValue propAsValue;

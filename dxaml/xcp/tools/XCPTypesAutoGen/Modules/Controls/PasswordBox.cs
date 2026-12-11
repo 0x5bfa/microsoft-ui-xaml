@@ -31,7 +31,7 @@ namespace Microsoft.UI.Xaml.Controls
     [Implements(typeof(Microsoft.UI.Xaml.Controls.IInputValidationControl), Velocity = "Feature_InputValidation")]
     [Implements(typeof(Microsoft.UI.Xaml.Controls.IInputValidationControl2), Velocity = "Feature_InputValidation")]
     [InputProperty("Password")]
-    [ClassFlags(GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeAllocator = true)]
     public sealed class PasswordBox
         : Microsoft.UI.Xaml.Controls.Control
     {
@@ -238,7 +238,7 @@ namespace Microsoft.UI.Xaml.Automation.Peers
     [TypeFlags(IsCreateableFromXAML = false)]
     [DXamlIdlGroup("Controls")]
     [NativeName("CPasswordBoxAutomationPeer")]
-    [ClassFlags(CanConvertFromString = true, GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(CanConvertFromString = true, GenerateUnifiedNativeAllocator = true)]
     [Guids(ClassGuid = "b01161e3-5171-48e9-95b0-c37bce3f53d9")]
     public class PasswordBoxAutomationPeer
         : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer

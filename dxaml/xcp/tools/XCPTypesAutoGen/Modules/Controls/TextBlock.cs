@@ -10,7 +10,7 @@ namespace Microsoft.UI.Xaml.Controls
     [Guids(ClassGuid = "084b23b7-41a9-44c6-a55d-f16b809e0dcf")]
     [NativeName("CTextBlock")]
     [ContentProperty("Inlines")]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public sealed class TextBlock
         : Microsoft.UI.Xaml.FrameworkElement
     {
@@ -419,7 +419,7 @@ namespace Microsoft.UI.Xaml.Automation.Peers
     [TypeFlags(IsCreateableFromXAML = false)]
     [DXamlIdlGroup("Controls")]
     [TypeTable(IsExcludedFromCore = true)]
-    [ClassFlags(CanConvertFromString = true, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(CanConvertFromString = true, GenerateUnifiedNativeConstructor = true)]
     [NativeName("CTextBlockAutomationPeer")]
     [Guids(ClassGuid = "091308ab-0a81-4956-9288-de1bf67b5ba9")]
     public class TextBlockAutomationPeer

@@ -1599,7 +1599,7 @@ _Check_return_ HRESULT BinaryFormatObjectWriter::TypeConvertResolvedProperty(
     ASSERT(createValueTypeAsObject == false);
     IFC_RETURN(m_spContext->get_SchemaContext(spSchemaContext));
     CCoreServices* const core = spSchemaContext->GetCore();
-    IFC_RETURN(spResolvedProperty.init(new CDependencyPropertyProxy(core)));
+    IFC_RETURN(spResolvedProperty.init(CDependencyPropertyProxy::AllocateRuntimeObject(core)));
     IFC_RETURN(spResolvedProperty->FromXamlProperty(node.GetXamlPropertyProxy()));
 
     IFC_RETURN(XamlQualifiedObject::CreateNoAddRef(

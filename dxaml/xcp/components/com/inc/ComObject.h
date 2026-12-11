@@ -7,19 +7,13 @@
 #include <new>
 #include <utility>
 
-namespace DirectUI { class DependencyObject; }
-
 namespace ctl
 {
-    template <typename T> DirectUI::DependencyObject* CreateComObjectInstanceNoInit(_In_ IInspectable* const pOuter);
-
     template <class TBASE>
     class ComObject final :
         public ComObjectBase,
         public TBASE
     {
-        friend DirectUI::DependencyObject* CreateComObjectInstanceNoInit<TBASE>(_In_ IInspectable* const pOuter);
-
     private:
         ComObject(_In_opt_ IInspectable* pOuter) : ComObjectBase(pOuter)
         {
@@ -194,9 +188,4 @@ namespace ctl
         }
     };
 
-    template <typename T>
-    DirectUI::DependencyObject* CreateComObjectInstanceNoInit(_In_ IInspectable* const pOuter)
-    {
-        return static_cast<DirectUI::DependencyObject*>(new ComObject<T>(pOuter));
-    }
 }

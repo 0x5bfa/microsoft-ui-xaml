@@ -355,6 +355,7 @@ public:
 
     DECLARE_UNIFIED_CREATE();
 
+    static CDependencyObjectCollection* AllocateRuntimeObject(_In_ CCoreServices* core, bool shouldBeParentToItems);
     static xref_ptr<CDependencyObjectCollection> MakeDiagnosticsRootCollection(_In_ CCoreServices* coreServices);
 
 // CDependencyObject overrides

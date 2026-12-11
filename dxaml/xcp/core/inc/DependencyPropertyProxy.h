@@ -3,7 +3,7 @@
 
 #pragma once
 
-class CDependencyPropertyProxy final : public CNoParentShareableDependencyObject
+class CDependencyPropertyProxy : public CNoParentShareableDependencyObject
 {
 public:
     CDependencyPropertyProxy(CCoreServices *pCore)
@@ -12,7 +12,7 @@ public:
 
     ~CDependencyPropertyProxy() override = default;
 
-    DECLARE_CREATE_WITH_TYPECONVERTER(CDependencyPropertyProxy);
+    DECLARE_UNIFIED_CREATE_WITH_TYPECONVERTER(CDependencyPropertyProxy);
 
     _Check_return_ HRESULT FromString(CREATEPARAMETERS *pCreate);
 

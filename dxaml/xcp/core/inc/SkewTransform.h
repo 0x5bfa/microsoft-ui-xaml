@@ -47,7 +47,7 @@ public:
 
     _Check_return_ HRESULT SetValue(_In_ const SetValueParams& args) override;
 
-    DECLARE_SHAREABLEDEPENDENCYOBJECT_CLONE(CSkewTransform);
+    DECLARE_UNIFIED_SHAREABLE_CLONE(CSkewTransform);
 
     void GetTransform(_Out_ CMILMatrix *pMatrix) override;
 

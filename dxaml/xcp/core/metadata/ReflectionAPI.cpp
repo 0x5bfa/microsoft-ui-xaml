@@ -394,18 +394,6 @@ const CREATEPFN CClassInfo::GetCoreConstructor() const
     }
 }
 
-const CREATEPFNFX CClassInfo::GetFrameworkConstructor() const
-{
-    if (MetadataAPI::IsKnownIndex(m_nIndex))
-    {
-        return c_aTypeActivations[static_cast<UINT>(m_nIndex)].m_pfnCreateFramework;
-    }
-    else
-    {
-        return nullptr;
-    }
-}
-
 const CEnterDependencyProperty* CClassInfo::GetFirstEnterProperty() const
 {
     if (MetadataAPI::IsKnownIndex(m_nIndex))

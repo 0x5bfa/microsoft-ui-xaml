@@ -13,7 +13,7 @@ namespace Microsoft.UI.Xaml.Controls
     [NativeName("CMediaPlayerPresenter")]
     [DXamlIdlGroup("Controls2")]
     [Guids(ClassGuid = "c9dc45d1-1576-4ca7-ab3c-b6ae8ae1476e")]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public class MediaPlayerPresenter
      : Microsoft.UI.Xaml.FrameworkElement
     {

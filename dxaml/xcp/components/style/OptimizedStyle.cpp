@@ -673,7 +673,7 @@ _Check_return_ HRESULT OptimizedStyle::FaultInOwnedSetters(_In_ const xref_ptr<C
         {
             // Otherwise, create a new Setter object
             // Create property proxy
-            proxy = make_xref<CDependencyPropertyProxy>(m_style->GetContext());
+            proxy.attach(CDependencyPropertyProxy::AllocateRuntimeObject(m_style->GetContext()));
             proxy->SetPropertyIndex(propIndex);
 
             propertyVal.SetObjectAddRef(proxy.get());

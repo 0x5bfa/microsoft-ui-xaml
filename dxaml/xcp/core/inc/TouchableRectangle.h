@@ -14,7 +14,7 @@ class CRichEditGripper;
 class CTouchableRectangle : public CRectangle
 {
 public:
-    DECLARE_CREATE(CTouchableRectangle);
+    DECLARE_UNIFIED_CREATE();
 
     static XPOINT ConvertToIntPoint(_In_ const XPOINTF& coordinate);
 

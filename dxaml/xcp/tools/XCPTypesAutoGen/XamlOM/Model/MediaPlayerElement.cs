@@ -18,7 +18,7 @@ namespace Microsoft.UI.Xaml.Controls
     [TemplatePart("TransportControlsPresenter", typeof(Microsoft.UI.Xaml.Controls.ContentPresenter))]
     [TemplatePart("TimedTextSourcePresenter", typeof(UIElement))]
     [TemplatePart("PosterImage", typeof(Microsoft.UI.Xaml.Controls.Image))]
-    [ClassFlags(IsISupportInitialize = true, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(IsISupportInitialize = true, GenerateUnifiedNativeConstructor = true)]
     [Implements(typeof(Microsoft.UI.Xaml.ComponentModel.ISupportInitialize))]
     [Platform(typeof(Microsoft.UI.Xaml.WinUIContract), 3)]
     public class MediaPlayerElement

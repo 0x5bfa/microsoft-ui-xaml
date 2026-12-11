@@ -63,7 +63,7 @@ _Check_return_ HRESULT CRichEditGripperChild::Create(
     else
     {
         xref_ptr<CRichEditGripperChild> pObj;
-        pObj.attach(new CRichEditGripperChild(pCreate->m_pCore));
+        pObj.attach(AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer));
         IFC_RETURN(ValidateAndInit(pObj, ppObject));
         *ppObject = pObj.detach();
     }

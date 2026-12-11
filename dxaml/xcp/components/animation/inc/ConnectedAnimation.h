@@ -46,6 +46,9 @@ public:
     CConnectedAnimation(_In_ CCoreServices *pCore, _In_ CConnectedAnimation * baseAnimation, _In_ CConnectedAnimationService* service);
     ~CConnectedAnimation() override;
 
+    static CConnectedAnimation* AllocateRuntimeObject(xstring_ptr& key, CCoreServices* core, CConnectedAnimationService* service);
+    static CConnectedAnimation* AllocateRuntimeObject(CCoreServices* core, CConnectedAnimation* baseAnimation, CConnectedAnimationService* service);
+
     KnownTypeIndex GetTypeIndex() const override;
 
     _Check_return_ HRESULT Prepare(_In_ CUIElement* sourceElement);

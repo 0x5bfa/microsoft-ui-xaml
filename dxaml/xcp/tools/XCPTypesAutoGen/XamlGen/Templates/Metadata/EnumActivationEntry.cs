@@ -32,7 +32,7 @@ namespace XamlGen.Templates.Metadata
             this.Write(this.ToStringHelper.ToStringWithCulture(Model.FullName));
             this.Write("\r\n{\r\n    ");
             this.Write(this.ToStringHelper.ToStringWithCulture(AsMethodPointer(Model.CoreDefaultConstructorPointer)));
-            this.Write(", // Core constructor\r\n    nullptr, // Framework constructor\r\n}");
+            this.Write(", // Core constructor\r\n}");
             return this.GenerationEnvironment.ToString();
         }
     }

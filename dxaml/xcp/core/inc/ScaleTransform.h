@@ -40,7 +40,7 @@ public:
 
     DECLARE_UNIFIED_CREATE();
 
-    DECLARE_SHAREABLEDEPENDENCYOBJECT_CLONE(CScaleTransform);
+    DECLARE_UNIFIED_SHAREABLE_CLONE(CScaleTransform);
 
     KnownTypeIndex GetTypeIndex() const override
     {

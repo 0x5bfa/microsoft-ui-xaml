@@ -23,7 +23,6 @@ struct MetaDataType
 struct MetaDataTypeActivation
 {
     CREATEPFN                 m_pfnCreate;
-    CREATEPFNFX               m_pfnCreateFramework;
 };
 
 struct MetaDataTypeNameInfo

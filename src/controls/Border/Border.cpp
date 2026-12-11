@@ -926,7 +926,7 @@ void CBorder::SetHWRealizationCache(_In_opt_ HWRealization *pNewRenderingCache)
 
 /*static*/ _Check_return_ HRESULT CBorder::CreateForFocusRendering(_In_ CCoreServices* core, _Outptr_ CBorder** newBorder)
 {
-    CBorder* border = new CBorder(core);
+    CBorder* border = AllocateRuntimeObject(core);
 
     border->EnsurePropertyRenderData(RWT_WinRTComposition);
 

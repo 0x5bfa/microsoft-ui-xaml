@@ -139,7 +139,7 @@ namespace Microsoft.UI.Xaml.Shapes
 
     [NativeName("CPath")]
     [Guids(ClassGuid = "c60b2ff5-9a62-49e4-9012-3d2752ff3c3e")]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public class Path
      : Microsoft.UI.Xaml.Shapes.Shape
     {
@@ -161,7 +161,7 @@ namespace Microsoft.UI.Xaml.Shapes
     [NativeName("CEllipse")]
     [DXamlComposability(Modifier.Private)]
     [Guids(ClassGuid = "af868e54-8484-4a49-ace2-03c94ce7c23a")]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public class Ellipse
      : Microsoft.UI.Xaml.Shapes.Shape
     {
@@ -170,7 +170,7 @@ namespace Microsoft.UI.Xaml.Shapes
 
     [NativeName("CLine")]
     [Guids(ClassGuid = "d0d8a3d1-7559-4055-b841-4dd9684e2438")]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public sealed class Line
      : Microsoft.UI.Xaml.Shapes.Shape
     {
@@ -223,7 +223,7 @@ namespace Microsoft.UI.Xaml.Shapes
 
     [NativeName("CPolygon")]
     [Guids(ClassGuid = "2a3756f2-801e-4947-865e-06041fbecf7c")]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public sealed class Polygon
      : Microsoft.UI.Xaml.Shapes.Shape
     {
@@ -255,7 +255,7 @@ namespace Microsoft.UI.Xaml.Shapes
 
     [NativeName("CPolyline")]
     [Guids(ClassGuid = "0d7b50f1-4277-44c1-995c-a4ba0d863140")]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public sealed class Polyline
      : Microsoft.UI.Xaml.Shapes.Shape
     {

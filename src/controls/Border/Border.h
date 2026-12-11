@@ -40,6 +40,7 @@ private:
 public:
     // Creation method
     DECLARE_UNIFIED_CREATE();
+    DECLARE_UNIFIED_ALLOCATOR(CBorder);
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

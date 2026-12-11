@@ -8,7 +8,7 @@ namespace Microsoft.UI.Xaml.Controls
     [CodeGen(partial: true)]
     [NativeName("CRichTextBlockOverflow")]
     [Guids(ClassGuid = "28b1261a-787e-402c-8c99-70e0e5afa1f8")]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public sealed class RichTextBlockOverflow
         : Microsoft.UI.Xaml.FrameworkElement
     {
@@ -137,7 +137,7 @@ namespace Microsoft.UI.Xaml.Automation.Peers
     [DXamlIdlGroup("Controls")]
     [NativeName("CRichTextBlockOverflowAutomationPeer")]
     [TypeTable(IsExcludedFromCore = true)]
-    [ClassFlags(CanConvertFromString = true, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(CanConvertFromString = true, GenerateUnifiedNativeConstructor = true)]
     [Guids(ClassGuid = "2c2086b4-6899-44ba-8324-376ed6d845d5")]
     public class RichTextBlockOverflowAutomationPeer
         : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer

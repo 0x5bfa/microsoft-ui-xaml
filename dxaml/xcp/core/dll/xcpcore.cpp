@@ -11670,7 +11670,7 @@ void CCoreServices::EnsureConnectedAnimationService()
 {
     if (m_connectedAnimationService == nullptr)
     {
-        m_connectedAnimationService.attach(new CConnectedAnimationService(this));
+        m_connectedAnimationService.attach(CConnectedAnimationService::AllocateRuntimeObject(this));
     }
 }
 

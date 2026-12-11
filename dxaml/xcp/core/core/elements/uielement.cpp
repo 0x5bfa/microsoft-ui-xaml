@@ -2,6 +2,12 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "GripperPopup.h"
+#include "LayoutTransitionElement.g.h"
+#include "Popup_Partial.h"
+#include "Rectangle.g.h"
+#include "TouchableRectangle.h"
+#include "UnifiedFrameworkObject.h"
 #include <RenderingResourceDiagnostics.h>
 #include <XamlProfilerTracing.h>
 #include "XamlTelemetry.h"
@@ -9721,14 +9727,29 @@ _Check_return_ HRESULT CUIElement::RemoveAbsolutelyPositionedLayoutTransitionRen
 //      Static factory method
 //
 //------------------------------------------------------------------------
+_Check_return_ HRESULT CGripperPopup::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = DirectUI::UnifiedFrameworkObject<CGripperPopup, DirectUI::Popup, false>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CTouchableRectangle::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = DirectUI::UnifiedFrameworkObject<CTouchableRectangle, DirectUI::Rectangle, false>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
 /*static*/ _Check_return_ HRESULT CLayoutTransitionElement::Create(
     _In_ CUIElement *pTargetUIE,
     bool isAbsolutelyPositioned,
     _Outptr_ CLayoutTransitionElement **ppLTE
     )
 {
+    using Object = DirectUI::UnifiedFrameworkObject<CLayoutTransitionElement, DirectUI::LayoutTransitionElement, false>;
     xref_ptr<CLayoutTransitionElement> LTE;
-    LTE.attach(new CLayoutTransitionElement(pTargetUIE, isAbsolutelyPositioned));
+    LTE.attach(Object::Allocate(nullptr, pTargetUIE, isAbsolutelyPositioned));
 
     IFC_RETURN(LTE->Initialize());
 

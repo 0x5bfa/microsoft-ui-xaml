@@ -38,7 +38,7 @@ public:
         return DependencyObjectTraits<CMatrixTransform>::Index;
     }
 
-    DECLARE_SHAREABLEDEPENDENCYOBJECT_CLONE(CMatrixTransform);
+    DECLARE_UNIFIED_SHAREABLE_CLONE(CMatrixTransform);
 
     void GetTransform(_Out_ CMILMatrix *pMatrix) override;
 

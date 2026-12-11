@@ -368,8 +368,8 @@ function __GetPeerDOForCDO(cdo)
             // The native and WinRT bases have separate addresses within the complete object.
             var unifiedObject = cdo.dereference().runtimeTypedObject;
             var peerType = host.getModuleType(module, "DirectUI::DependencyObject");
-            var peerOffset = peerType.fields.m_pDO.offset;
-            var unifiedPeerAddress = unifiedObject.m_projection.m_pDO.targetLocation.address.subtract(peerOffset);
+            var field = peerType.fields.m_uThreadId;
+            var unifiedPeerAddress = unifiedObject.m_projection.m_uThreadId.targetLocation.address.subtract(field.offset);
             return host.createPointerObject(unifiedPeerAddress, peerType.createPointerTo());
         }
 
@@ -2966,12 +2966,12 @@ function dumpXamlElement(elementAddr)
         return null;
     }
 
-    if (element.m_pDXAMLPeer == undefined)
+    if (element.m_usesUnifiedFrameworkObject == undefined && element.m_pDXAMLPeer == undefined)
     {
         // Maybe this is a pointer to the peer.
         //host.diagnostics.debugLog("Non-core type detected. Checking to see if it is a DXaml peer.\n");
         element = __createRuntimeTypedObjectPointer(element.dereference().runtimeTypedObject);
-        if (element.isNull || element.m_pDO == undefined)
+        if (element.isNull || (element.m_owner == undefined && element.m_pDO == undefined))
         {
             host.diagnostics.debugLog("Error: Unable detect address as core or dxaml element pointer.\n");
             return null;
@@ -2981,7 +2981,17 @@ function dumpXamlElement(elementAddr)
             host.diagnostics.debugLog("Warning: Element disconnected from core.\n");
             return element;
         }
-        element = element.m_pDO;
+        if (element.m_owner != undefined)
+        {
+            var coreType = host.getModuleType(XAML_DLL_Module_from_targetType(element.targetType), "CDependencyObject");
+            var bits = element.m_owner.m_bitFields;
+            var coreAddress = bits.targetLocation.address.subtract(coreType.fields.m_bitFields.offset);
+            element = host.createPointerObject(coreAddress, coreType.createPointerTo());
+        }
+        else
+        {
+            element = element.m_pDO;
+        }
         if (!element.isNull)
         {
             // element is currently a CDependencyObject*. Convert to derived type.

@@ -773,7 +773,7 @@ namespace Microsoft.UI.Xaml.Controls
     [CodeGen(partial: true)]
     [DXamlIdlGroup("Controls2")]
     [NativeName("CSymbolIcon")]
-    [ClassFlags(HasTypeConverter = true, GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(HasTypeConverter = true, GenerateUnifiedNativeAllocator = true)]
     [Guids(ClassGuid = "610584aa-9a0f-4a60-93bc-52bb48367145")]
     public sealed class SymbolIcon
      : Microsoft.UI.Xaml.Controls.IconElement
@@ -795,7 +795,7 @@ namespace Microsoft.UI.Xaml.Controls
     [DXamlIdlGroup("Controls2")]
     [NativeName("CFontIcon")]
     [Guids(ClassGuid = "e552d78b-fadf-4e3f-b438-e14b1fab23ea")]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public class FontIcon
      : Microsoft.UI.Xaml.Controls.IconElement
     {
@@ -869,7 +869,7 @@ namespace Microsoft.UI.Xaml.Controls
 
     [DXamlIdlGroup("Controls2")]
     [NativeName("CPathIcon")]
-    [ClassFlags(HasTypeConverter = true, GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(HasTypeConverter = true, GenerateUnifiedNativeAllocator = true)]
     [Guids(ClassGuid = "21aa1b55-3a07-4c16-a333-70484c4cca73")]
     public class PathIcon
      : Microsoft.UI.Xaml.Controls.IconElement
@@ -889,7 +889,7 @@ namespace Microsoft.UI.Xaml.Controls
     [DXamlIdlGroup("Controls2")]
     [NativeName("CBitmapIcon")]
     [Guids(ClassGuid = "c7031ab4-1abf-4bbc-980f-88d87c7938f3")]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public class BitmapIcon
      : Microsoft.UI.Xaml.Controls.IconElement
     {
@@ -1083,7 +1083,6 @@ namespace Microsoft.UI.Xaml.Controls
 
     [CodeGen(partial: true)]
     [NativeName("CButton")]
-    [ClassFlags(UsesUnifiedFrameworkObject = true)]
     [VersionPostfix(2, "WithFlyout")]
     [Guids(ClassGuid = "17182bd4-1444-4239-bca2-8b91ee62e565")]
     public class Button
@@ -1101,7 +1100,7 @@ namespace Microsoft.UI.Xaml.Controls
 
     [CodeGen(partial: true)]
     [InstanceCountTelemetry]
-    [ClassFlags(HasCustomCoreCreate = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(HasCustomCoreCreate = true)]
     [Guids(ClassGuid = "3ffc61bb-63e7-4f0c-9153-2650261e4bd8")]
     public class CheckBox
      : Microsoft.UI.Xaml.Controls.Primitives.ToggleButton
@@ -1508,7 +1507,7 @@ namespace Microsoft.UI.Xaml.Controls
     [ContentProperty("Content")]
     [InstanceCountTelemetry]
     [Guids(ClassGuid = "5c847e10-cf37-4efa-a9c9-51970b5d5941")]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public class Flyout
      : Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase
     {
@@ -1541,7 +1540,7 @@ namespace Microsoft.UI.Xaml.Controls
 
     [CodeGen(partial: true)]
     [InstanceCountTelemetry]
-    [ClassFlags(HasCustomCoreCreate = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(HasCustomCoreCreate = true)]
     [Guids(ClassGuid = "773ee7eb-b2f9-4e42-bcac-42d7ec8b92d2")]
     public class HyperlinkButton
      : Microsoft.UI.Xaml.Controls.Primitives.ButtonBase
@@ -1600,7 +1599,7 @@ namespace Microsoft.UI.Xaml.Controls
 
     [CodeGen(partial: true)]
     [InstanceCountTelemetry]
-    [ClassFlags(HasCustomCoreCreate = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(HasCustomCoreCreate = true)]
     [Guids(ClassGuid = "55b2e7ce-5da4-49af-86e7-d8bd98ef0748")]
     public class RadioButton
      : Microsoft.UI.Xaml.Controls.Primitives.ToggleButton
@@ -1902,7 +1901,7 @@ namespace Microsoft.UI.Xaml.Controls
     [Implements(typeof(Microsoft.UI.Xaml.Controls.IScrollViewerPrivate))]
     [Implements(typeof(Microsoft.UI.Xaml.Controls.IScrollAnchorProvider))]
     [NativeName("CScrollViewer")]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public class ScrollViewer
      : Microsoft.UI.Xaml.Controls.ScrollContentControl
     {
@@ -2527,7 +2526,7 @@ namespace Microsoft.UI.Xaml.Controls
     [Guids(ClassGuid = "c4d89a08-d1fc-4c96-9e52-8033e4803cf2")]
     [CodeGen(partial: true)]
     [NativeName("CImage")]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public sealed class Image
      : Microsoft.UI.Xaml.FrameworkElement
     {
@@ -2607,7 +2606,7 @@ namespace Microsoft.UI.Xaml.Controls
     }
 
     [NativeName("CRelativePanel")]
-    [ClassFlags(AreMeasureAndArrangeSealed = true, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(AreMeasureAndArrangeSealed = true, GenerateUnifiedNativeConstructor = true)]
     [Guids(ClassGuid = "c5501c0d-6852-46f3-a28e-57c4aa63f503")]
     public class RelativePanel
         : Microsoft.UI.Xaml.Controls.Panel
@@ -2951,7 +2950,7 @@ namespace Microsoft.UI.Xaml.Controls
     // There was no IUIElementCollection in Windows 8, so use that name instead.
     [VersionPostfix(2, "")]
     [DXamlIdlGroup("Main")]
-    [ClassFlags(HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeConstructor = true)]
     [TypeFlags(IsCreateableFromXAML = false)]
     [NativeName("CUIElementCollection")]
     [Platform(2, typeof(Microsoft.UI.Xaml.WinUIContract), 1)]
@@ -2992,7 +2991,6 @@ namespace Microsoft.UI.Xaml.Controls
     [DXamlIdlGroup("Main")]
     [ControlPattern]
     [NativeName("CControl")]
-    [ClassFlags(UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "7ef20697-b515-4ddc-903d-5605d6dfae81")]
     public abstract class Control
      : Microsoft.UI.Xaml.FrameworkElement
@@ -3471,7 +3469,7 @@ namespace Microsoft.UI.Xaml.Controls
 
     [CodeGen(partial: true)]
     [NativeName("CStackPanel")]
-    [ClassFlags(AreMeasureAndArrangeSealed = true, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(AreMeasureAndArrangeSealed = true, GenerateUnifiedNativeConstructor = true)]
     [Implements(typeof(Microsoft.UI.Xaml.Controls.Primitives.IScrollSnapPointsInfo))]
     [Implements(typeof(Microsoft.UI.Xaml.Controls.IItemLookupPanel))]
     [Implements(typeof(Microsoft.UI.Xaml.Controls.IInsertionPanel))]
@@ -3801,7 +3799,7 @@ namespace Microsoft.UI.Xaml.Controls
 
     [NativeName("CRowDefinition")]
     [Guids(ClassGuid = "e74b21a7-8081-4f19-bade-3fb9abda1ce5")]
-    [ClassFlags(HasTypeConverter = true, GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(HasTypeConverter = true, GenerateUnifiedNativeAllocator = true)]
     [ContentProperty(nameof(Height))]
     public sealed class RowDefinition
      : Microsoft.UI.Xaml.DependencyObject
@@ -3848,7 +3846,7 @@ namespace Microsoft.UI.Xaml.Controls
 
     [NativeName("CColumnDefinition")]
     [Guids(ClassGuid = "21210372-dbf3-4f19-91ba-ee08043b5de8")]
-    [ClassFlags(HasTypeConverter = true, GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(HasTypeConverter = true, GenerateUnifiedNativeAllocator = true)]
     [ContentProperty(nameof(Width))]
     public sealed class ColumnDefinition
      : Microsoft.UI.Xaml.DependencyObject
@@ -4033,7 +4031,7 @@ namespace Microsoft.UI.Xaml.Controls
         }
     }
 
-    [ClassFlags(HasBaseTypeInDXamlInterface = false, HasTypeConverter = true, GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, HasTypeConverter = true, GenerateUnifiedNativeAllocator = true)]
     [TypeFlags(IsCreateableFromXAML = false)]
     [NativeName("CRowDefinitionCollection")]
     [Guids(ClassGuid = "1d4e2cf0-d66f-47d2-87f5-1516520a5ea5")]
@@ -4050,7 +4048,7 @@ namespace Microsoft.UI.Xaml.Controls
         internal RowDefinitionCollection() { }
     }
 
-    [ClassFlags(HasBaseTypeInDXamlInterface = false, HasTypeConverter = true, GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, HasTypeConverter = true, GenerateUnifiedNativeAllocator = true)]
     [TypeFlags(IsCreateableFromXAML = false)]
     [NativeName("CColumnDefinitionCollection")]
     [Guids(ClassGuid = "4a83c97d-4e54-456d-a921-82b57d317445")]
@@ -4071,7 +4069,7 @@ namespace Microsoft.UI.Xaml.Controls
     [NativeName("CSwapChainBackgroundPanel")]
     [DXamlIdlGroup("Controls2")]
     [Guids(ClassGuid = "9ae0ce29-4849-4b27-a378-66673305eaca")]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public class SwapChainBackgroundPanel
      : Microsoft.UI.Xaml.Controls.Grid
     {
@@ -4140,7 +4138,7 @@ namespace Microsoft.UI.Xaml.Controls
     [NativeName("CUserControl")]
     [ContentProperty("Content")]
     [Guids(ClassGuid = "fd08e601-4165-4aaf-8ed5-e91bddb43f6a")]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public class UserControl
      : Microsoft.UI.Xaml.Controls.Control
     {
@@ -4159,7 +4157,7 @@ namespace Microsoft.UI.Xaml.Controls
     [CodeGen(partial: true)]
     [TypeFlags(IsCreateableFromXAML = false)]
     [NativeName("CItemCollection")]
-    [ClassFlags(IsObservable = true, HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(IsObservable = true, HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeConstructor = true)]
     [OldCodeGenBaseType(typeof(Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection<Windows.Foundation.Object>))]
     [Guids(ClassGuid = "39c26b2c-d5be-4ba8-a808-61f166b9a63f")]
     public sealed class ItemCollection
@@ -5416,7 +5414,7 @@ namespace Microsoft.UI.Xaml.Controls
     [Implements(typeof(Microsoft.UI.Xaml.Controls.IOrientedPanel))]
     [NativeName("CItemsStackPanel")]
     [Guids(ClassGuid = "9a58eb99-67ae-4361-b09f-6901cb9da053")]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public sealed class ItemsStackPanel
         : Microsoft.UI.Xaml.Controls.ModernCollectionBasePanel
     {
@@ -5635,7 +5633,7 @@ namespace Microsoft.UI.Xaml.Controls
     [NativeName("CViewbox")]
     [ContentProperty("Child")]
     [Guids(ClassGuid = "d3e3f989-57ae-43d0-a6e6-6e789d188657")]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public sealed class Viewbox
      : Microsoft.UI.Xaml.FrameworkElement
     {
@@ -5673,7 +5671,7 @@ namespace Microsoft.UI.Xaml.Controls
     [NativeName("CBorder")]
     [ContentProperty("Child")]
     [Guids(ClassGuid = "112ecdb8-acd6-4fb5-b8c8-f223d7cd94bf")]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true, GenerateUnifiedNativeAllocator = true)]
     public sealed class Border
      : Microsoft.UI.Xaml.FrameworkElement
     {
@@ -5778,7 +5776,6 @@ namespace Microsoft.UI.Xaml.Controls
 
     [CodeGen(partial: true)]
     [NativeName("CContentControl")]
-    [ClassFlags(UsesUnifiedFrameworkObject = true)]
     [ContentProperty("Content")]
     [Implements(typeof(Microsoft.UI.Xaml.Controls.IContentControlPrivate))]
     [Guids(ClassGuid = "5a0b869f-3144-4ee6-bea5-9fa5f4ba5009")]
@@ -6152,7 +6149,7 @@ namespace Microsoft.UI.Xaml.Controls
 
     [NativeName("CItemsPanelTemplate")]
     [Guids(ClassGuid = "421f4b9a-6327-4501-a8f2-1a53f8b0387d")]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public sealed class ItemsPanelTemplate
      : Microsoft.UI.Xaml.FrameworkTemplate
     {
@@ -6164,7 +6161,7 @@ namespace Microsoft.UI.Xaml.Controls
     [Implements(typeof(Microsoft.UI.Xaml.Controls.Primitives.IScrollInfo))]
     [Implements(typeof(Microsoft.UI.Xaml.Controls.Primitives.IScrollSnapPointsInfo))]
     [Guids(ClassGuid = "83545f9b-b339-4858-8756-f550c38f39af")]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public sealed class ItemsPresenter
      : Microsoft.UI.Xaml.FrameworkElement
     {
@@ -6793,7 +6790,7 @@ namespace Microsoft.UI.Xaml.Controls
     [CodeGen(partial: true)]
     [DXamlIdlGroup("Controls2")]
     [Comment("Represents a selectable item in a ListView or GridView.")]
-    [ClassFlags(IsHiddenFromIdl = true, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(IsHiddenFromIdl = true, GenerateUnifiedNativeConstructor = true)]
     [Implements(typeof(Microsoft.UI.Xaml.Media.Animation.ITransitionContextProvider))]
     [NativeName("CListViewBaseItem")]
     [Guids(ClassGuid = "d91e6ee3-8fa0-430b-a59f-93a24e9f89f4")]
@@ -7099,7 +7096,7 @@ namespace Microsoft.UI.Xaml.Controls
     [ContentProperty("ZoomedInView")]
     [Implements(typeof(Microsoft.Internal.FrameworkUdk.IBackButtonPressedListener))]
     [Guids(ClassGuid = "ce486330-0cc2-400f-8a75-945c018a8506")]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public sealed class SemanticZoom
      : Microsoft.UI.Xaml.Controls.Control
     {
@@ -7765,7 +7762,7 @@ namespace Microsoft.UI.Xaml.Controls
 
     [Platform(typeof(PrivateApiContract), 1)]
     [Guids(ClassGuid = "4a8b17ef-c73f-428c-a646-81f02a300901")]
-    [ClassFlags(HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeConstructor = true)]
     [NativeName("CInputValidationCommand")]
     [VelocityFeature("Feature_InputValidation")]
     public class InputValidationCommand : Microsoft.UI.Xaml.DependencyObject

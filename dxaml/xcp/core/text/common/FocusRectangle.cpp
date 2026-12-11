@@ -23,7 +23,8 @@ _Check_return_ HRESULT CFocusRectangle::Create(
     auto focusRect = make_xref<CFocusRectangle>(pCore);
 
     CValue val;
-    auto dashArrayCollection = make_xref<CDoubleCollection>(pCore);
+    xref_ptr<CDoubleCollection> dashArrayCollection;
+    dashArrayCollection.attach(CDoubleCollection::AllocateRuntimeObject(pCore));
     val.SetFloat(1.0f);
     VERIFYHR(dashArrayCollection->Append(val));
     VERIFYHR(dashArrayCollection->Append(val));

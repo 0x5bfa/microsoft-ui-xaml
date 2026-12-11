@@ -1367,7 +1367,7 @@ xref_ptr<CDependencyObjectCollection> CDependencyObjectCollection::MakeDiagnosti
     // The roots shouldn't have a parent. Since this CDependencyObjectCollection won't ever have a parent
     // and it's not supposed to be the parent to it's items. We get what we want.
     const bool shouldBeParentToItems = false;
-    collection.attach(new CDependencyObjectCollection(coreServices, shouldBeParentToItems));
+    collection.attach(AllocateRuntimeObject(coreServices, shouldBeParentToItems));
     return collection;
 }
 

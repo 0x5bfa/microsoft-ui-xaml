@@ -119,12 +119,20 @@ Cleanup: \
 //  (4) All is well, give the clone back to caller via ppClone.
 
 #define DECLARE_SHAREABLEDEPENDENCYOBJECT_CLONE(T) \
+    DECLARE_SHAREABLEDEPENDENCYOBJECT_CLONE_IMPL(T, new T(*this, hr))
+
+#define DECLARE_UNIFIED_SHAREABLE_CLONE(T) \
+    template <typename, typename, bool> friend class DirectUI::UnifiedFrameworkObject; \
+    static T* AllocateRuntimeClone(_In_ const T& original, _Out_ HRESULT& hr); \
+    DECLARE_SHAREABLEDEPENDENCYOBJECT_CLONE_IMPL(T, AllocateRuntimeClone(*this, hr))
+
+#define DECLARE_SHAREABLEDEPENDENCYOBJECT_CLONE_IMPL(T, allocation) \
 virtual _Check_return_ HRESULT Clone( _Outptr_ CNoParentShareableDependencyObject **ppClone ) \
 { \
     HRESULT hr = S_OK; \
     T *pLocalClone = NULL; \
     \
-    pLocalClone = new T(*this, hr); \
+    pLocalClone = allocation; \
     \
     IFC(hr); \
     \

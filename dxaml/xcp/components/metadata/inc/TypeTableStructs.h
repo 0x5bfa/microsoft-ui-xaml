@@ -30,7 +30,6 @@ enum class FocusVisualType : uint8_t;
 namespace DirectUI { class DependencyObject; }
 
 typedef _Check_return_ HRESULT(__stdcall *CREATEPFN)(_Outptr_ CDependencyObject** ppObject, _In_ CREATEPARAMETERS* pCreate);
-typedef DirectUI::DependencyObject* (__stdcall *CREATEPFNFX)(_In_ IInspectable* const pOuter);
 typedef HRESULT(__stdcall *METHODPFN)(_In_ CDependencyObject* pObject, _In_ UINT32 cArgs, _Inout_updates_(cArgs) CValue* pArgs, _In_opt_ IInspectable* pValueOuter, _Out_ CValue* pResult);
 
 #include "CreateGroupFn.h"
@@ -199,7 +198,6 @@ public:
     }
 
     const CREATEPFN GetCoreConstructor() const;
-    const CREATEPFNFX GetFrameworkConstructor() const;
 
     const CClassInfo* GetBaseType() const;
 

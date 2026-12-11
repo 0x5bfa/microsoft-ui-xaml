@@ -9,11 +9,74 @@
 #include "CustomClassInfo.h"
 #include "CustomDependencyProperty.h"
 #include "DependencyObject.h"
+#include "Canvas.g.h"
+#include "ConnectedAnimation.h"
+#include "ConnectedAnimation_partial.h"
+#include "ConnectedAnimationService.h"
+#include "ConnectedAnimationService_Partial.h"
+#include "DependencyObjectCollection_Partial.h"
+#include "DoubleCollection.g.h"
+#include "doublecollection.h"
+#include "docollection.h"
+#include "RichEditGripperChild.h"
+#include "TextAdapter.h"
+#include "TextAdapter_Partial.h"
+#include "UnifiedFrameworkObject.h"
 #include "UriXStringGetters.h"
 #include "MediaPlayerElement_Partial.h"
 #include <wininet.h>
 
 using namespace DirectUI;
+
+CConnectedAnimation* CConnectedAnimation::AllocateRuntimeObject(
+    xstring_ptr& key, CCoreServices* core, CConnectedAnimationService* service)
+{
+    using Object = UnifiedFrameworkObject<CConnectedAnimation, ConnectedAnimation, false>;
+    return Object::Allocate(nullptr, key, core, service);
+}
+
+CConnectedAnimation* CConnectedAnimation::AllocateRuntimeObject(
+    CCoreServices* core, CConnectedAnimation* baseAnimation, CConnectedAnimationService* service)
+{
+    using Object = UnifiedFrameworkObject<CConnectedAnimation, ConnectedAnimation, false>;
+    return Object::Allocate(nullptr, core, baseAnimation, service);
+}
+
+CConnectedAnimationService* CConnectedAnimationService::AllocateRuntimeObject(_In_ CCoreServices* core)
+{
+    using Object = UnifiedFrameworkObject<CConnectedAnimationService, ConnectedAnimationService, false>;
+    return Object::Allocate(nullptr, core);
+}
+
+CDependencyObjectCollection* CDependencyObjectCollection::AllocateRuntimeObject(
+    _In_ CCoreServices* core, bool shouldBeParentToItems)
+{
+    using Object = UnifiedFrameworkObject<CDependencyObjectCollection, DependencyObjectCollection, false>;
+    return Object::Allocate(nullptr, core, shouldBeParentToItems);
+}
+
+CRichEditGripperChild* CRichEditGripperChild::AllocateRuntimeObject(
+    _In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CRichEditGripperChild, Canvas, false>;
+    return Object::Allocate(outer, core);
+}
+
+_Check_return_ HRESULT CTextAdapter::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    IFCEXPECT_RETURN(parameters);
+    using Object = UnifiedFrameworkObject<CTextAdapter, TextAdapter, false>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CFloatCollection::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    // The XBF compatibility type has always projected as DoubleCollection.
+    using Object = UnifiedFrameworkObject<CFloatCollection, DoubleCollection, false>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
 
 // Activates a type.
 _Check_return_ HRESULT ActivationAPI::ActivateInstance(_In_ const CClassInfo* pType, _In_opt_ IInspectable* pOuter, _Outptr_ IInspectable** ppInstance)

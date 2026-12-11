@@ -628,7 +628,7 @@ public:
     }
 
     // CNoParentShareableDependencyObject overrides
-    DECLARE_SHAREABLEDEPENDENCYOBJECT_CLONE(CInternalTransform);
+    DECLARE_UNIFIED_SHAREABLE_CLONE(CInternalTransform);
 
     // CGeneralTransform overrides
     _Check_return_ HRESULT TransformPoints(

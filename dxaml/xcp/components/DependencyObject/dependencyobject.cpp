@@ -64,6 +64,7 @@ CDependencyObject::CDependencyObject(_In_opt_ CCoreServices* pCore)
     , m_isUIElement(false)
     , m_isFrameworkElement(false)
     , m_usesUnifiedFrameworkObject(false)
+    , m_hasEverHadManagedPeer(false)
 {}
 
 KnownTypeIndex CDependencyObject::GetTypeIndex() const

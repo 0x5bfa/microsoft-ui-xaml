@@ -11,7 +11,7 @@ namespace Microsoft.UI.Xaml.Controls
     [Guids(ClassGuid = "8f1f4005-7e25-4daa-b0d2-e0508079f130")]
     [NativeName("CRichTextBlock")]
     [ContentProperty("Blocks")]
-    [ClassFlags(CanConvertFromString = true, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(CanConvertFromString = true, GenerateUnifiedNativeConstructor = true)]
     public sealed class RichTextBlock
         : Microsoft.UI.Xaml.FrameworkElement
     {
@@ -447,7 +447,7 @@ namespace Microsoft.UI.Xaml.Automation.Peers
     [DXamlIdlGroup("Controls")]
     [NativeName("CRichTextBlockAutomationPeer")]
     [TypeTable(IsExcludedFromCore = true)]
-    [ClassFlags(CanConvertFromString = true, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(CanConvertFromString = true, GenerateUnifiedNativeConstructor = true)]
     [Guids(ClassGuid = "53107323-b33c-41dd-8d2e-58ea8594573b")]
     public class RichTextBlockAutomationPeer
         : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer

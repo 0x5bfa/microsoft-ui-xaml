@@ -45,7 +45,7 @@ public:
 
     _Check_return_ HRESULT SetValue(_In_ const SetValueParams& args) override;
 
-    DECLARE_SHAREABLEDEPENDENCYOBJECT_CLONE(CRotateTransform);
+    DECLARE_UNIFIED_SHAREABLE_CLONE(CRotateTransform);
 
     void GetTransform(_Out_ CMILMatrix *pMatrix) override;
 

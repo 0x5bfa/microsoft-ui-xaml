@@ -12,6 +12,7 @@ class CConnectedAnimationService : public CDependencyObject
 {
 public:
     CConnectedAnimationService(_In_ CCoreServices *pCore);
+    static CConnectedAnimationService* AllocateRuntimeObject(_In_ CCoreServices* core);
 
     KnownTypeIndex GetTypeIndex() const override;
     bool ControlsManagedPeerLifetime() override

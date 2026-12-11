@@ -7,5 +7,4 @@
 // <#= Model.GenericClrFullName #>
 {
     <#= AsMethodPointer(Model.CoreDefaultConstructorPointer) #>, // Core constructor
-    <#= AsMethodPointer(Model.FrameworkDefaultConstructorPointer) #>, // Framework constructor
 }

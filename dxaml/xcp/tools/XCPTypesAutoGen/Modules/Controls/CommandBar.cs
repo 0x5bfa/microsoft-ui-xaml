@@ -131,7 +131,7 @@ namespace Microsoft.UI.Xaml.Controls
     }
 
     [CodeGen(partial: true)]
-    [ClassFlags(IsObservable = true, IsHiddenFromIdl = true, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(IsObservable = true, IsHiddenFromIdl = true, GenerateUnifiedNativeConstructor = true)]
     [NativeName("CCommandBarElementCollection")]
     [OldCodeGenBaseType(typeof(Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection<ICommandBarElement>))]
     [TypeTable(IsExcludedFromVisualTree = true, IsExcludedFromReferenceTrackerWalk = true)]
@@ -160,7 +160,7 @@ namespace Microsoft.UI.Xaml.Controls
     [Implements(typeof(Microsoft.UI.Xaml.Controls.ICommandBarStaticsPrivate), IsStaticInterface = true)]
     [Implements(typeof(Microsoft.UI.Xaml.Controls.IMenu))]
     [Guids(ClassGuid = "07a2d60d-8cd0-4673-a1af-7897772c0c48")]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public class CommandBar
      : Microsoft.UI.Xaml.Controls.AppBar
     {

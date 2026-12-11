@@ -35,7 +35,7 @@ _Check_return_ HRESULT CHyperlink::Create(
     CDependencyObject* pForegroundBrushDO = nullptr;
 
     // Start the creation process.
-    pHyperlink = new CHyperlink(pCreate->m_pCore);
+    pHyperlink = AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer);
 
     IFC(pHyperlink->UpdateForegroundColor(HYPERLINK_NORMAL));
     IFC(pHyperlink->UpdateUnderline());

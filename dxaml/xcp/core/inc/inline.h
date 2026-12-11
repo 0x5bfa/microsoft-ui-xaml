@@ -394,6 +394,8 @@ protected:
 
  class CUnderline : public CSpan
  {
+    DECLARE_UNIFIED_ALLOCATOR(CUnderline);
+
  private:
      CUnderline(_In_ CCoreServices *pCore) : CSpan(pCore)
      {
@@ -423,6 +425,8 @@ protected:
 
  class CItalic : public CSpan
  {
+    DECLARE_UNIFIED_ALLOCATOR(CItalic);
+
  private:
      CItalic(_In_ CCoreServices *pCore) : CSpan(pCore)
      {
@@ -452,6 +456,8 @@ protected:
 
  class CBold : public CSpan
  {
+    DECLARE_UNIFIED_ALLOCATOR(CBold);
+
  private:
      CBold(_In_ CCoreServices *pCore) : CSpan(pCore)
      {

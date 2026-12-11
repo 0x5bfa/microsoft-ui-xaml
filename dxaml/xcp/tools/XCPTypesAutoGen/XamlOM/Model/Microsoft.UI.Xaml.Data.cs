@@ -62,7 +62,7 @@ namespace Microsoft.UI.Xaml.Data
         event Microsoft.UI.Xaml.Data.PropertyChangedEventHandler PropertyChanged;
     }
 
-    [ClassFlags(CoreTypeIsExternalObjectReference = true, IsMarkupExtension = true, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(CoreTypeIsExternalObjectReference = true, IsMarkupExtension = true, GenerateUnifiedNativeConstructor = true)]
     [OldCodeGenBaseType(typeof(Microsoft.UI.Xaml.DependencyObject))]
     [NativeName("CRelativeSource")]
     [Guids(ClassGuid = "b874679c-e5c6-4b65-9793-7529c3b31592")]
@@ -102,7 +102,7 @@ namespace Microsoft.UI.Xaml.Data
 
     [CodeGen(partial: true)]
     [CoreBaseType(typeof(Microsoft.UI.Xaml.DependencyObject), NewCodeGenBaseType = typeof(BindingBase))]
-    [ClassFlags(CoreTypeIsExternalObjectReference = true, IsISupportInitialize = true, IsMarkupExtension = true, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(CoreTypeIsExternalObjectReference = true, IsISupportInitialize = true, IsMarkupExtension = true, GenerateUnifiedNativeConstructor = true)]
     [Implements(typeof(Microsoft.UI.Xaml.ComponentModel.ISupportInitialize))]
     [NativeName("CBinding")]
     [Guids(ClassGuid = "9fe108de-6fec-4a38-972d-dd6015ab7621")]
@@ -524,7 +524,7 @@ namespace Microsoft.UI.Xaml.Data
     [NativeName("CCollectionViewSource")]
     [Guids(ClassGuid = "a7dfaf16-d646-4018-99b6-a35729153b5f")]
     [Platform("Feature_ExperimentalApi", typeof(Microsoft.UI.Xaml.WinUIContract), Microsoft.UI.Xaml.WinUIContract.Experimental)]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public sealed class CollectionViewSource
      : Microsoft.UI.Xaml.DependencyObject
     {

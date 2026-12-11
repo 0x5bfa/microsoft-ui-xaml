@@ -8,7 +8,7 @@ namespace Microsoft.UI.Xaml.Media.Media3D
     [NativeName("CPerspectiveTransform3D")]
     [Guids(ClassGuid = "1ec4edfa-a1e0-433c-81e9-23da5e5962bd")]
     [DXamlIdlGroup("coretypes2")]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public sealed class PerspectiveTransform3D
      : Microsoft.UI.Xaml.Media.Media3D.Transform3D
     {
@@ -48,7 +48,7 @@ namespace Microsoft.UI.Xaml.Media.Media3D
     [NativeName("CCompositeTransform3D")]
     [Guids(ClassGuid = "63982bde-b6cd-47f0-9e1f-50cbda62bb89")]
     [DXamlIdlGroup("coretypes2")]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public sealed class CompositeTransform3D
      : Microsoft.UI.Xaml.Media.Media3D.Transform3D
     {

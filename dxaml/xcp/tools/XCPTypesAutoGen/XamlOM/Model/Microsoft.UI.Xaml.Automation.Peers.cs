@@ -9,7 +9,7 @@ namespace Microsoft.UI.Xaml.Automation.Peers
     [NativeName("CAutomationPeerCollection")]
     [Modifier(Modifier.Internal)]
     [Guids(ClassGuid = "758b8d2c-b5b0-4e4f-b992-c431d7da0579")]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public sealed class AutomationPeerCollection
      : Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection<AutomationPeer>
     {
@@ -553,7 +553,7 @@ namespace Microsoft.UI.Xaml.Automation.Peers
     [TypeFlags(IsCreateableFromXAML = false)]
     [DXamlIdlGroup("Controls")]
     [NativeName("CImageAutomationPeer")]
-    [ClassFlags(CanConvertFromString = true, GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(CanConvertFromString = true, GenerateUnifiedNativeAllocator = true)]
     [Guids(ClassGuid = "0397b28f-e884-431b-b41d-2a2a4a9cb18c")]
     public class ImageAutomationPeer
      : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer
@@ -712,7 +712,7 @@ namespace Microsoft.UI.Xaml.Automation.Peers
     [CodeGen(partial: true)]
     [TypeFlags(IsCreateableFromXAML = false)]
     [TypeTable(IsExcludedFromCore = true)]
-    [ClassFlags(CanConvertFromString = true, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(CanConvertFromString = true, GenerateUnifiedNativeConstructor = true)]
     [Implements(typeof(Microsoft.UI.Xaml.Automation.Provider.IInvokeProvider))]
     [NativeName("CHyperlinkAutomationPeer")]
     [Guids(ClassGuid = "cd7d8887-bf19-4f3d-914e-5beb4c2cc52e")]
@@ -1856,7 +1856,7 @@ namespace Microsoft.UI.Xaml.Automation.Peers
     [NativeName("CAutomationPeerAnnotationCollection")]
     [Modifier(Modifier.Internal)]
     [Guids(ClassGuid = "d240b3db-b699-4331-845f-4b067aefd5f7")]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public sealed class AutomationPeerAnnotationCollection
      : Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection<AutomationPeerAnnotation>
     {

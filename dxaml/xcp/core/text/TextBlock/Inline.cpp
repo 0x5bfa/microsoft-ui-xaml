@@ -326,7 +326,7 @@ _Check_return_ HRESULT CUnderline::Create(
     CUnderline          *pUnderline            = NULL;
     CValue               decorationsUnderline;
 
-    pUnderline = new CUnderline(pCreate->m_pCore);
+    pUnderline = AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer);
 
     decorationsUnderline.Set(DirectUI::TextDecorations::Underline);
     IFC(pUnderline->SetValueByKnownIndex(KnownPropertyIndex::TextElement_TextDecorations, decorationsUnderline));
@@ -357,7 +357,7 @@ _Check_return_ HRESULT CItalic::Create(
     CItalic             *pItalic      = NULL;
     CValue               styleItalic;
 
-    pItalic = new CItalic(pCreate->m_pCore);
+    pItalic = AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer);
 
     styleItalic.Set(DirectUI::FontStyle::Italic);
     IFC(pItalic->SetValueByKnownIndex(KnownPropertyIndex::TextElement_FontStyle, styleItalic));
@@ -388,7 +388,7 @@ _Check_return_ HRESULT CBold::Create(
     CBold               *pBold         = NULL;
     CValue               weightBold;
 
-    pBold = new CBold(pCreate->m_pCore);
+    pBold = AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer);
 
     weightBold.Set(DirectUI::CoreFontWeight::Bold);
     IFC(pBold->SetValueByKnownIndex(KnownPropertyIndex::TextElement_FontWeight, weightBold));

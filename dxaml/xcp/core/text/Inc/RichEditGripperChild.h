@@ -22,6 +22,7 @@ class CRichEditGripper;
 class CRichEditGripperChild : public CCanvas
 {
     CRichEditGripperChild(_In_ CCoreServices *pCore);
+    DECLARE_UNIFIED_ALLOCATOR(CRichEditGripperChild);
 
 public:
 

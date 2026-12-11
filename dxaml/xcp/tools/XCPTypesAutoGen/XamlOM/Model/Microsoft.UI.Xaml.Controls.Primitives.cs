@@ -239,7 +239,7 @@ namespace Microsoft.UI.Xaml.Controls.Primitives
 
     [CodeGen(partial: true)]
     [InstanceCountTelemetry]
-    [ClassFlags(HasCustomCoreCreate = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(HasCustomCoreCreate = true)]
     [Guids(ClassGuid = "5752c258-e1ad-41e1-9747-38b10fec6b3a")]
     public class ToggleButton
      : Microsoft.UI.Xaml.Controls.Primitives.ButtonBase
@@ -271,7 +271,7 @@ namespace Microsoft.UI.Xaml.Controls.Primitives
     }
 
     [CodeGen(partial: true)]
-    [ClassFlags(HasCustomCoreCreate = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(HasCustomCoreCreate = true)]
     [Guids(ClassGuid = "bf6b7629-ce9e-436c-a3c5-7b39c238ca46")]
     public sealed class RepeatButton
      : Microsoft.UI.Xaml.Controls.Primitives.ButtonBase
@@ -292,7 +292,7 @@ namespace Microsoft.UI.Xaml.Controls.Primitives
     }
 
     [CodeGen(partial: true)]
-    [ClassFlags(HasCustomCoreCreate = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(HasCustomCoreCreate = true)]
     [Guids(ClassGuid = "12abc41a-bba3-4a29-96a7-1be5ef3ff7a7")]
     public abstract class ButtonBase
      : Microsoft.UI.Xaml.Controls.ContentControl
@@ -689,7 +689,7 @@ namespace Microsoft.UI.Xaml.Controls.Primitives
     [CodeGen(partial: true)]
     [NativeName("CRangeBase")]
     [Guids(ClassGuid = "478496af-bcc2-4c59-aeff-65f260ee218b")]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public abstract class RangeBase
      : Microsoft.UI.Xaml.Controls.Control
     {
@@ -1665,7 +1665,7 @@ namespace Microsoft.UI.Xaml.Controls.Primitives
 
     [Comment("Represents the second, private layer of chrome in a ListViewBaseItem")]
     [CodeGen(partial: true)]
-    [ClassFlags(IsHiddenFromIdl = true, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(IsHiddenFromIdl = true, GenerateUnifiedNativeConstructor = true)]
     [NativeName("CListViewBaseItemSecondaryChrome")]
     [DXamlIdlGroup("Controls2")]
     [Guids(ClassGuid = "bb3055ca-b3da-4750-94c7-2e621425f4ed")]
@@ -1715,7 +1715,7 @@ namespace Microsoft.UI.Xaml.Controls.Primitives
     [NativeName("CListViewItemChrome")]
     [DXamlIdlGroup("Controls2")]
     [Guids(ClassGuid = "db9feda1-2a2c-42a8-be1a-7deb6837c638")]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public class ListViewItemPresenter
      : Microsoft.UI.Xaml.Controls.Primitives.ListViewBaseItemPresenter
     {
@@ -2122,7 +2122,7 @@ namespace Microsoft.UI.Xaml.Controls.Primitives
     [NativeName("CGridViewItemChrome")]
     [DXamlIdlGroup("Controls2")]
     [Guids(ClassGuid = "60d77662-f823-4524-9433-7e49c6d21a1c")]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public class GridViewItemPresenter
      : Microsoft.UI.Xaml.Controls.Primitives.ListViewBaseItemPresenter
     {

@@ -373,7 +373,7 @@ namespace Microsoft.UI.Xaml.Documents
     [TypeFlags(IsCreateableFromXAML = false)]
     [NativeName("CInlineCollection")]
     [CoreBaseType(typeof(Microsoft.UI.Xaml.Documents.TextElementCollection<Inline>))]
-    [ClassFlags(IsWhitespaceSignificant = true, HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(IsWhitespaceSignificant = true, HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeAllocator = true)]
     [Guids(ClassGuid = "c13ae71b-0fe7-4d63-95a8-6a2d35aba929")]
     public sealed class InlineCollection
      : Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection<Inline>
@@ -391,7 +391,7 @@ namespace Microsoft.UI.Xaml.Documents
     }
 
     [CodeGen(partial: true)]
-    [ClassFlags(HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeConstructor = true)]
     [TypeFlags(IsCreateableFromXAML = false)]
     [NativeName("CBlockCollection")]
     [CoreBaseType(typeof(Microsoft.UI.Xaml.Documents.TextElementCollection<Block>))]
@@ -414,7 +414,7 @@ namespace Microsoft.UI.Xaml.Documents
     [DXamlIdlGroup("Controls2")]
     [NativeName("CGlyphs")]
     [Guids(ClassGuid = "a1ba5ea2-aee8-4085-b254-6c97a8de1afe")]
-    [ClassFlags(GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public sealed class Glyphs
      : Microsoft.UI.Xaml.FrameworkElement
     {
@@ -531,7 +531,7 @@ namespace Microsoft.UI.Xaml.Documents
 
     [NativeName("CRun")]
     [ContentProperty("Text")]
-    [ClassFlags(HasTypeConverter = true, GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(HasTypeConverter = true, GenerateUnifiedNativeAllocator = true)]
     [Guids(ClassGuid = "931868a3-bfd3-4c3d-a2b7-3a23e64bf790")]
     public sealed class Run
      : Microsoft.UI.Xaml.Documents.Inline
@@ -569,7 +569,7 @@ namespace Microsoft.UI.Xaml.Documents
     [NativeName("CParagraph")]
     [ContentProperty("Inlines")]
     [Guids(ClassGuid = "e5be8404-0542-40ac-bc21-3feb69d11f3d")]
-    [ClassFlags(GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(GenerateUnifiedNativeAllocator = true)]
     public sealed class Paragraph
      : Microsoft.UI.Xaml.Documents.Block
     {
@@ -637,6 +637,7 @@ namespace Microsoft.UI.Xaml.Documents
 
     [NativeName("CUnderline")]
     [Guids(ClassGuid = "4aa23829-f883-4798-a663-84e9094ce85a")]
+    [ClassFlags(GenerateUnifiedNativeAllocator = true)]
     public sealed class Underline
      : Microsoft.UI.Xaml.Documents.Span
     {
@@ -649,6 +650,7 @@ namespace Microsoft.UI.Xaml.Documents
 
     [NativeName("CItalic")]
     [Guids(ClassGuid = "625d6594-1d04-472b-8de7-7266fd7a6918")]
+    [ClassFlags(GenerateUnifiedNativeAllocator = true)]
     public sealed class Italic
      : Microsoft.UI.Xaml.Documents.Span
     {
@@ -661,6 +663,7 @@ namespace Microsoft.UI.Xaml.Documents
 
     [NativeName("CBold")]
     [Guids(ClassGuid = "e1ed42af-044a-4295-84a4-f644a65e1df4")]
+    [ClassFlags(GenerateUnifiedNativeAllocator = true)]
     public sealed class Bold
      : Microsoft.UI.Xaml.Documents.Span
     {
@@ -675,6 +678,7 @@ namespace Microsoft.UI.Xaml.Documents
     [NativeName("CHyperlink")]
     [DXamlIdlGroup("Controls2")]
     [Guids(ClassGuid = "a30a93ea-2114-4001-8093-b1b354950758")]
+    [ClassFlags(GenerateUnifiedNativeAllocator = true)]
     public sealed class Hyperlink
      : Microsoft.UI.Xaml.Documents.Span
     {
@@ -810,7 +814,7 @@ namespace Microsoft.UI.Xaml.Documents
     }
     
     [NativeName("CLineBreak")]
-    [ClassFlags(TrimSurroundingWhitespace = true, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(TrimSurroundingWhitespace = true, GenerateUnifiedNativeConstructor = true)]
     [Guids(ClassGuid = "b807a1f7-a0d5-4680-aed1-470cd347e386")]
     public sealed class LineBreak
      : Microsoft.UI.Xaml.Documents.Inline
@@ -830,7 +834,7 @@ namespace Microsoft.UI.Xaml.Documents
 
     [CodeGen(partial: true)]
     [NativeName("CTextHighlighter")]
-    [ClassFlags(HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeConstructor = true)]
     [InterfaceDetails(ClassGuid = "adce57f4-4ae7-4f92-a19b-04c186bdcbe3")]
     public class TextHighlighter : TextHighlighterBase
     {
@@ -873,7 +877,7 @@ namespace Microsoft.UI.Xaml.Documents
     }
 
     [CodeGen(partial: true)]
-    [ClassFlags(IsHiddenFromIdl = true, HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(IsHiddenFromIdl = true, HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeConstructor = true)]
     [TypeFlags(IsCreateableFromXAML = false)]
     [NativeName("CTextRangeCollection")]
     [InterfaceDetails(ClassGuid = "e930ef7a-2524-4844-b74f-d829ec42eab0")]
@@ -893,7 +897,7 @@ namespace Microsoft.UI.Xaml.Documents
     }
 
     [CodeGen(partial: true)]
-    [ClassFlags(IsHiddenFromIdl = true, HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
+    [ClassFlags(IsHiddenFromIdl = true, HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeConstructor = true)]
     [TypeFlags(IsCreateableFromXAML = false)]
     [NativeName("CTextHighlighterCollection")]
     [InterfaceDetails(ClassGuid = "924121f4-cb70-4966-9748-6b6a90d47a99")]

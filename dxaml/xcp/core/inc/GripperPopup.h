@@ -15,7 +15,7 @@ class CGripperPopup : public CPopup
 
 public:
 
-    DECLARE_CREATE(CGripperPopup);
+    DECLARE_UNIFIED_CREATE();
     
     //override
     bool ControlsManagedPeerLifetime() override

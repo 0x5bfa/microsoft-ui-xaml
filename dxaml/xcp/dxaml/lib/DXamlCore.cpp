@@ -1692,19 +1692,7 @@ DXamlCore::GetPeerPrivate(
         {
             IFCEXPECT(pCoreDO->GetTypeIndex() != KnownTypeIndex::UnknownType);
 
-            // Only objects with separate peers need a second constructor.
-            CREATEPFNFX pfnCreate = nullptr;
-            if (!pCoreDO->UsesUnifiedFrameworkObject())
-            {
-                pfnCreate = c_aTypeActivations[static_cast<int>(pCoreDO->GetTypeIndex())].m_pfnCreateFramework;
-                if (!pfnCreate)
-                {
-                    hr = E_FAIL;
-                    goto Cleanup;
-                }
-            }
-
-            IFC_NOTRACE(DependencyObject::CreateAggregableDO(pfnCreate, pCoreDO, pOuter, &spNewInstance));
+            IFC_NOTRACE(DependencyObject::InitializeFrameworkObject(pCoreDO, pOuter, &spNewInstance));
 
             // This event is only enabled when the user turns on the Diagnostics provider. Generally this isn't
             // done during perf profiling as there are VERY verbose events that get enabled. However, it is used for AppAnalysis
@@ -1732,7 +1720,7 @@ DXamlCore::GetPeerPrivate(
                 // Track the framework reference graph and shutdown for both
                 // independently allocated interfaces and unified objects.
                 m_ReferenceTrackers.emplace(ctl::interface_cast<xaml_hosting::IReferenceTrackerInternal>(pDO), pDO);
-                pCoreDO->SetDXamlPeer(pDO);
+                pCoreDO->SetUnifiedFrameworkObjectConnected(true);
 
                 IFC(CoreImports::DependencyObject_ShouldCreatePeerWithStrongRef(pCoreDO, &fForceStrong));
 
@@ -1813,7 +1801,7 @@ DXamlCore::RemovePeer(_In_ DependencyObject* pDO)
 
         if (auto* native = pDO->GetHandle())
         {
-            native->SetDXamlPeer(nullptr);
+            native->SetUnifiedFrameworkObjectConnected(false);
         }
     }
 }
@@ -1914,7 +1902,7 @@ _Check_return_ HRESULT DXamlCore::ShutdownAllPeers()
                 auto* object = entry->second;
                 if (auto* native = object->GetHandle())
                 {
-                    native->SetDXamlPeer(nullptr);
+                    native->SetUnifiedFrameworkObjectConnected(false);
                 }
                 VERIFYRECORDFAILURE(object->EndShutdown());
                 m_ReferenceTrackers.erase(tracker);

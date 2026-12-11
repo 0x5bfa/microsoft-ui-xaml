@@ -15,8 +15,15 @@
 #include <FlyweightCoreAdapter.h>
 #include <CDOSharedState.h>
 #include <VisualTree.h>
+#include <DependencyPropertyProxy.h>
 
 class CD3D11Device;
+
+CDependencyPropertyProxy* CDependencyPropertyProxy::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable*)
+{
+    // The compiler host resolves properties without a WinRT runtime instance.
+    return new CDependencyPropertyProxy(core);
+}
 
 //
 // CCoreServices Stub Implementation for XamlParser

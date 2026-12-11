@@ -58,7 +58,7 @@ _Check_return_ HRESULT CConnectedAnimationService::CreateAnimation(const xstring
     xref_ptr<CConnectedAnimation> animation;
     xstring_ptr promotedKey;
     IFC_RETURN(key.Promote(&promotedKey));
-    animation.attach(new CConnectedAnimation(promotedKey, GetContext(), this));
+    animation.attach(CConnectedAnimation::AllocateRuntimeObject(promotedKey, GetContext(), this));
 
     m_animations.push_back(animation);
 
@@ -70,7 +70,7 @@ _Check_return_ HRESULT CConnectedAnimationService::CreateAnimation(const xstring
 _Check_return_ HRESULT CConnectedAnimationService::CreateCoordinatedAnimation(_In_ CConnectedAnimation * baseAnimation, _Outptr_ CConnectedAnimation ** connectedAnimation)
 {
     xref_ptr<CConnectedAnimation> animation;
-    animation.attach(new CConnectedAnimation(GetContext(), baseAnimation, this));
+    animation.attach(CConnectedAnimation::AllocateRuntimeObject(GetContext(), baseAnimation, this));
 
     m_animations.push_back(animation);
 

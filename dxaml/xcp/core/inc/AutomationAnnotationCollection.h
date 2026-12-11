@@ -6,11 +6,11 @@
 //  Abstract:
 //      A trivial AutomationAnnotation Collection to facilitate DXAML marshalling.
 
-class CAutomationAnnotationCollection final : public CDependencyObjectCollection
+class CAutomationAnnotationCollection : public CDependencyObjectCollection
 {
 public:
     // Creation method
-    DECLARE_CREATE(CAutomationAnnotationCollection);
+    DECLARE_UNIFIED_CREATE();
 
     // CDependencyObject overrides
     KnownTypeIndex GetTypeIndex() const override

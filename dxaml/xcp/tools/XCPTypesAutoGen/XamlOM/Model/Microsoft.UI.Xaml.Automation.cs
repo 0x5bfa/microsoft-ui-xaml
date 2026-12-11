@@ -986,6 +986,7 @@ namespace Microsoft.UI.Xaml.Automation
     [Modifier(Modifier.Internal)]
     [Guids(ClassGuid = "351283d7-08b3-4858-b7de-7bc6efab4995")]
 
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     public sealed class AutomationAnnotationCollection
      : Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection<AutomationAnnotation>
     {

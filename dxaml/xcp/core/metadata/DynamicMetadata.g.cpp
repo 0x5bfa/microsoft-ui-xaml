@@ -2618,6 +2618,13 @@ _Check_return_ HRESULT CAppBarLightDismissAutomationPeer::Create(_Outptr_ CDepen
     return S_OK;
 }
 
+_Check_return_ HRESULT CAutomationAnnotationCollection::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CAutomationAnnotationCollection, DirectUI::AutomationAnnotationCollection, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
 _Check_return_ HRESULT CAutomationPeerAnnotationCollection::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
 {
     using Object = UnifiedFrameworkObject<CAutomationPeerAnnotationCollection, DirectUI::AutomationPeerAnnotationCollection, false /* ConstructFrameworkEagerly */>;
@@ -2797,13 +2804,6 @@ _Check_return_ HRESULT CFlipViewItemAutomationPeer::Create(_Outptr_ CDependencyO
 {
     using Object = UnifiedFrameworkObject<CFlipViewItemAutomationPeer, DirectUI::FlipViewItemAutomationPeer, false /* ConstructFrameworkEagerly */>;
     IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
-    return S_OK;
-}
-
-_Check_return_ HRESULT CFloatCollection::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
-{
-    using Object = UnifiedFrameworkObject<CFloatCollection, DirectUI::FloatCollection, false /* ConstructFrameworkEagerly */>;
-    IFC_RETURN(Object::Create(object, parameters));
     return S_OK;
 }
 
@@ -4394,6 +4394,12 @@ CColumnDefinition* CColumnDefinition::AllocateRuntimeObject(_In_ CCoreServices* 
     return Object::Allocate(outer, core);
 }
 
+CDependencyPropertyProxy* CDependencyPropertyProxy::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CDependencyPropertyProxy, DirectUI::DependencyPropertyProxy, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
 CFontFamily* CFontFamily::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
 {
     using Object = UnifiedFrameworkObject<CFontFamily, DirectUI::FontFamily, false /* ConstructFrameworkEagerly */>;
@@ -4580,6 +4586,12 @@ CBitmapImage* CBitmapImage::AllocateRuntimeObject(_In_ CCoreServices* core, _In_
     return Object::Allocate(outer, core);
 }
 
+CBorder* CBorder::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CBorder, DirectUI::Border, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
 CBrushCollection* CBrushCollection::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
 {
     using Object = UnifiedFrameworkObject<CBrushCollection, DirectUI::BrushCollection, false /* ConstructFrameworkEagerly */>;
@@ -4682,6 +4694,24 @@ CXamlLightCollection* CXamlLightCollection::AllocateRuntimeObject(_In_ CCoreServ
     return Object::Allocate(outer, core);
 }
 
+CBold* CBold::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CBold, DirectUI::Bold, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CHyperlink* CHyperlink::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CHyperlink, DirectUI::Hyperlink, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CItalic* CItalic::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CItalic, DirectUI::Italic, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
 CPasswordBox* CPasswordBox::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
 {
     using Object = UnifiedFrameworkObject<CPasswordBox, DirectUI::PasswordBox, false /* ConstructFrameworkEagerly */>;
@@ -4718,6 +4748,12 @@ CTextBox* CTextBox::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IIn
     return Object::Allocate(outer, core);
 }
 
+CUnderline* CUnderline::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CUnderline, DirectUI::Underline, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
 CInlineCollection* CInlineCollection::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
 {
     using Object = UnifiedFrameworkObject<CInlineCollection, DirectUI::InlineCollection, false /* ConstructFrameworkEagerly */>;
@@ -4730,5033 +4766,4094 @@ CTextSelectionGripper* CTextSelectionGripper::AllocateRuntimeObject(_In_ CCoreSe
     return Object::Allocate(outer, core);
 }
 
+CInternalTransform* CInternalTransform::AllocateRuntimeClone(_In_ const CInternalTransform& original, _Out_ HRESULT& hr)
+{
+    using Object = UnifiedFrameworkObject<CInternalTransform, DirectUI::InternalTransform, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(nullptr, original, hr);
+}
+
+CThemeShadow* CThemeShadow::AllocateRuntimeClone(_In_ const CThemeShadow& original, _Out_ HRESULT& hr)
+{
+    using Object = UnifiedFrameworkObject<CThemeShadow, DirectUI::ThemeShadow, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(nullptr, original, hr);
+}
+
+CXamlCompositionBrush* CXamlCompositionBrush::AllocateRuntimeClone(_In_ const CXamlCompositionBrush& original, _Out_ HRESULT& hr)
+{
+    using Object = UnifiedFrameworkObject<CXamlCompositionBrush, DirectUI::XamlCompositionBrushBase, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(nullptr, original, hr);
+}
+
+CCompositeTransform* CCompositeTransform::AllocateRuntimeClone(_In_ const CCompositeTransform& original, _Out_ HRESULT& hr)
+{
+    using Object = UnifiedFrameworkObject<CCompositeTransform, DirectUI::CompositeTransform, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(nullptr, original, hr);
+}
+
+CLinearGradientBrush* CLinearGradientBrush::AllocateRuntimeClone(_In_ const CLinearGradientBrush& original, _Out_ HRESULT& hr)
+{
+    using Object = UnifiedFrameworkObject<CLinearGradientBrush, DirectUI::LinearGradientBrush, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(nullptr, original, hr);
+}
+
+CMatrixTransform* CMatrixTransform::AllocateRuntimeClone(_In_ const CMatrixTransform& original, _Out_ HRESULT& hr)
+{
+    using Object = UnifiedFrameworkObject<CMatrixTransform, DirectUI::MatrixTransform, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(nullptr, original, hr);
+}
+
+CRotateTransform* CRotateTransform::AllocateRuntimeClone(_In_ const CRotateTransform& original, _Out_ HRESULT& hr)
+{
+    using Object = UnifiedFrameworkObject<CRotateTransform, DirectUI::RotateTransform, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(nullptr, original, hr);
+}
+
+CScaleTransform* CScaleTransform::AllocateRuntimeClone(_In_ const CScaleTransform& original, _Out_ HRESULT& hr)
+{
+    using Object = UnifiedFrameworkObject<CScaleTransform, DirectUI::ScaleTransform, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(nullptr, original, hr);
+}
+
+CSkewTransform* CSkewTransform::AllocateRuntimeClone(_In_ const CSkewTransform& original, _Out_ HRESULT& hr)
+{
+    using Object = UnifiedFrameworkObject<CSkewTransform, DirectUI::SkewTransform, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(nullptr, original, hr);
+}
+
+CTransformGroup* CTransformGroup::AllocateRuntimeClone(_In_ const CTransformGroup& original, _Out_ HRESULT& hr)
+{
+    using Object = UnifiedFrameworkObject<CTransformGroup, DirectUI::TransformGroup, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(nullptr, original, hr);
+}
+
+CTranslateTransform* CTranslateTransform::AllocateRuntimeClone(_In_ const CTranslateTransform& original, _Out_ HRESULT& hr)
+{
+    using Object = UnifiedFrameworkObject<CTranslateTransform, DirectUI::TranslateTransform, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(nullptr, original, hr);
+}
+
 // Type activation information.
 extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
 {
     // UnknownType
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Foundation.Collections.IObservableVector`1[Windows.Foundation.Object]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Foundation.Collections.IObservableVector`1[Microsoft.UI.Xaml.Controls.GroupStyle]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Foundation.Collections.IObservableVector`1[Microsoft.UI.Xaml.Data.SortDescription]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Foundation.Collections.IObservableVector`1[Microsoft.UI.Xaml.Data.GroupDescription]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Foundation.Collections.IObservableVector`1[Windows.Foundation.String]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Foundation.Collections.IVector`1[Windows.Foundation.Float]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Foundation.Collections.IVector`1[Microsoft.UI.Xaml.Navigation.PageStackEntry]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Foundation.Collections.IVector`1[Windows.Foundation.DateTime]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Foundation.Collections.IVectorView`1[Microsoft.UI.Xaml.Data.ItemIndexRange]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Foundation.Byte
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Foundation.Char16
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Foundation.DateTime
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.GeneratorPosition
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Foundation.Guid
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Interop.IBindableIterable
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Interop.IBindableIterator
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Interop.IBindableObservableVector
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Interop.IBindableVector
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Interop.IBindableVectorView
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Data.ICollectionView
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.ICommand
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Markup.IDataTemplateComponent
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.IDataTemplateExtension
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.IElementFactory
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Media.Playback.IMediaPlaybackSource
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Foundation.Int16
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Foundation.Int64
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Graphics.Printing.IPrintDocumentSource
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Markup.IProvideValueTarget
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Markup.IRootObjectProvider
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.IScrollAnchorProvider
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ISemanticZoomInformation
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Text.ITextDocument
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Markup.IUriContext
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Data.IValueConverter
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.IXamlServiceProvider
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Markup.IXamlTypeResolver
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Foundation.Numerics.Matrix3x2
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Foundation.Numerics.Matrix4x4
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Foundation.Object
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Foundation.Numerics.Quaternion
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Foundation.Float
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.UI.Xaml.Interop.TypeName
     {
         &OnCoreCreateTypeName, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Foundation.UInt16
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Foundation.UInt32
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Foundation.UInt64
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Foundation.Numerics.Vector2
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Foundation.Numerics.Vector3
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.AutomationProperties
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Colors
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.DataTemplateSelector
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.DependencyObject
     {
         &OnCoreCreateDependencyObject, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Hosting.ElementCompositionPreview
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.EventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Foundation.EventHandlerStub
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.GroupStyleCollection
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.GroupStyleSelector
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Input.InputCursor
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.InputValidationContext
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.InteractionBase
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ItemContainerGenerator
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ListViewPersistenceHelper
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Markup.MarkupExtension
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Media.Playback.MediaPlayer
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.MediaTransportControlsHelper
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Markup.ParserServiceProvider
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.StyleSelector
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.TextOptions
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ToolTipService
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Documents.Typography
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Foundation.Uri
     {
         &OnCoreCreateUri, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Markup.XamlBindingHelper
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Markup.XamlMarkupHelper
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Imaging.XamlRenderingBackgroundTask
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.AccessKeyDisplayDismissedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.AccessKeyDisplayRequestedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.AccessKeyInvokedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Printing.AddPagesEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.AnchorRequestedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.AppBarButtonTemplateSettings
     {
         &OnCoreCreateAppBarButtonTemplateSettings, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.AppBarTemplateSettings
     {
         &OnCoreCreateAppBarTemplateSettings, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.AppBarToggleButtonTemplateSettings
     {
         &OnCoreCreateAppBarToggleButtonTemplateSettings, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Application
     {
         &OnCoreCreateApplication, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ApplicationBarService
     {
         &OnCoreCreateApplicationBarService, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.AutomationAnnotation
     {
         &OnCoreCreateAutomationAnnotation, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.AutomationPeer
     {
         &OnCoreCreateAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::AutomationPeer>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.AutomationPeerAnnotation
     {
         &OnCoreCreateAutomationPeerAnnotation, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.AutomationPeerEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.AutoSuggestBoxQuerySubmittedEventArgs
     {
         &OnCoreCreateAutoSuggestBoxQuerySubmittedEventArgs, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.AutoSuggestBoxSuggestionChosenEventArgs
     {
         &OnCoreCreateAutoSuggestBoxSuggestionChosenEventArgs, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.AutoSuggestBoxTextChangedEventArgs
     {
         &OnCoreCreateAutoSuggestBoxTextChangedEventArgs, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Printing.BeginPrintEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.BindingFailedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Foundation.Boolean
     {
         &OnCoreCreateBoolean, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Brush
     {
         &OnCoreCreateBrush, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::Brush>, // Framework constructor
     },
     // Microsoft.UI.Xaml.BrushTransition
     {
         &OnCoreCreateBrushTransition, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.CacheMode
     {
         &OnCoreCreateCacheMode, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::CacheMode>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.CalendarDatePickerDateChangedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.CalendarViewDayItemChangingEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.CalendarViewSelectedDatesChangedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.CalendarViewTemplateSettings
     {
         &OnCoreCreateCalendarViewTemplateSettings, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.CandidateWindowBoundsChangedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.CanExecuteRequestedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Data.CollectionView
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Data.CollectionViewGroup
     {
         &OnCoreCreateCollectionViewGroup, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Data.CollectionViewSource
     {
         &OnCoreCreateCollectionViewSource, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.UI.Color
     {
         &OnCoreCreateColor, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.ColorKeyFrame
     {
         &OnCoreCreateColorKeyFrame, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ColorKeyFrame>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ColumnDefinition
     {
         &OnCoreCreateColumnDefinition, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.ComboBoxTemplateSettings
     {
         &OnCoreCreateComboBoxTemplateSettings, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ComboBoxTextSubmittedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.CommandBarTemplateSettings
     {
         &OnCoreCreateCommandBarTemplateSettings, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.CommandingContextChangedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.ConnectedAnimation
     {
         &OnCoreCreateConnectedAnimation, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ConnectedAnimation>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.ConnectedAnimationService
     {
         &OnCoreCreateConnectedAnimationService, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ConnectedAnimationService>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ContentDialogButtonClickEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ContentDialogClosedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ContentDialogClosingEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ContentDialogOpenedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.CornerRadius
     {
         &OnCoreCreateCornerRadius, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Data.CurrentChangingEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.DatePickerSelectedValueChangedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.DatePickerValueChangedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.DebugSettings
     {
         &OnCoreCreateDebugSettings, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.DeferredElement
     {
         &OnCoreCreateDeferredElement, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.DependencyObjectWrapper
     {
         &OnCoreCreateDependencyObjectWrapper, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.DependencyPropertyProxy
     {
         &OnCoreCreateDependencyPropertyProxy, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::DependencyPropertyProxy>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Deployment
     {
         &OnCoreCreateDeployment, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Hosting.DesktopWindowXamlSourceGotFocusEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Hosting.DesktopWindowXamlSourceTakeFocusRequestedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Foundation.Double
     {
         &OnCoreCreateDouble, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.DoubleKeyFrame
     {
         &OnCoreCreateDoubleKeyFrame, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::DoubleKeyFrame>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Imaging.DownloadProgressEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.DragItemsCompletedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.DragItemsStartingEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.DynamicOverflowItemsChangingEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.EasingFunctionBase
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.EffectiveViewportChangedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Printing.EndPrintEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Foundation.Enumerated
     {
         &OnCoreCreateEnumerated, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.ErrorEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.ExecuteRequestedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.ExternalObjectReference
     {
         &OnCoreCreateExternalObjectReference, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase
     {
         &OnCoreCreateFlyoutBase, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::FlyoutBase>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.FlyoutBaseClosingEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.FocusedElementRemovedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.FocusManagerGotFocusEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.FocusManagerLostFocusEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.FontFamily
     {
         &OnCoreCreateFontFamily, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.UI.Text.FontWeight
     {
         &OnCoreCreateFontWeight, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.FrameworkTemplate
     {
         &OnCoreCreateFrameworkTemplate, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::FrameworkTemplate>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.GeneralTransform
     {
         &OnCoreCreateGeneralTransform, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::GeneralTransform>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Geometry
     {
         &OnCoreCreateGeometry, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Printing.GetPreviewPageEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.GradientStop
     {
         &OnCoreCreateGradientStop, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.GridLength
     {
         &OnCoreCreateGridLength, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Data.GroupDescription
     {
         &OnCoreCreateGroupDescription, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.GroupStyle
     {
         &OnCoreCreateGroupStyle, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.HasValidationErrorsChangedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.HubSectionHeaderClickEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.HWCompNode
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.IconSource
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.ImageSource
     {
         &OnCoreCreateImageSource, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.InertiaExpansionBehavior
     {
         &OnCoreCreateInertiaExpansionBehavior, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.InertiaRotationBehavior
     {
         &OnCoreCreateInertiaRotationBehavior, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.InertiaTranslationBehavior
     {
         &OnCoreCreateInertiaTranslationBehavior, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.InputScope
     {
         &OnCoreCreateInputScope, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.InputScopeName
     {
         &OnCoreCreateInputScopeName, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.InputValidationCommand
     {
         &OnCoreCreateInputValidationCommand, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.InputValidationErrorEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Foundation.Int32
     {
         &OnCoreCreateInt32, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Provider.IRawElementProviderSimple
     {
         &OnCoreCreateIRawElementProviderSimple, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Markup.IsApiContractNotPresent
     {
         &OnCoreCreateIsApiContractNotPresent, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Markup.IsApiContractPresent
     {
         &OnCoreCreateIsApiContractPresent, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.IsEnabledChangedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Markup.IsPropertyNotPresent
     {
         &OnCoreCreateIsPropertyNotPresent, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Markup.IsPropertyPresent
     {
         &OnCoreCreateIsPropertyPresent, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.IsTextTrimmedChangedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Markup.IsTypeNotPresent
     {
         &OnCoreCreateIsTypeNotPresent, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Markup.IsTypePresent
     {
         &OnCoreCreateIsTypePresent, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.KeyboardAccelerator
     {
         &OnCoreCreateKeyboardAccelerator, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.KeyboardAcceleratorInvokedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.KeySpline
     {
         &OnCoreCreateKeySpline, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.LayoutTransitionStaggerItem
     {
         &OnCoreCreateLayoutTransitionStaggerItem, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.LengthConverter
     {
         &OnCoreCreateLengthConverter, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.ListViewBaseItemTemplateSettings
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.LoadedImageSourceLoadCompletedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.LoadedImageSurface
     {
         &OnCoreCreateLoadedImageSurface, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.ManipulationDelta
     {
         &OnCoreCreateManipulationDelta, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.ManipulationPivot
     {
         &OnCoreCreateManipulationPivot, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.ManipulationVelocities
     {
         &OnCoreCreateManipulationVelocities, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.MarkupExtensionBase
     {
         &OnCoreCreateMarkupExtensionBase, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Matrix
     {
         &OnCoreCreateMatrix, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Media3D.Matrix3D
     {
         &OnCoreCreateMatrix3D, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.MediaPlaybackItemConverter
     {
         &OnCoreCreateMediaPlaybackItemConverter, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.MediaTransportControlsThumbnailRequestedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.MenuFlyoutItemTemplateSettings
     {
         &OnCoreCreateMenuFlyoutItemTemplateSettings, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.MenuFlyoutPresenterTemplateSettings
     {
         &OnCoreCreateMenuFlyoutPresenterTemplateSettings, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Navigation.NavigatingCancelEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Navigation.NavigationEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Navigation.NavigationFailedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.NavigationTransitionInfo
     {
         &OnCoreCreateNavigationTransitionInfo, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.NullKeyedResource
     {
         &OnCoreCreateNullKeyedResource, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.ObjectKeyFrame
     {
         &OnCoreCreateObjectKeyFrame, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ObjectKeyFrame>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Navigation.PageStackEntry
     {
         &OnCoreCreatePageStackEntry, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Printing.PaginateEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.ParametricCurve
     {
         &OnCoreCreateParametricCurve, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.ParametricCurveSegment
     {
         &OnCoreCreateParametricCurveSegment, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.PasswordBoxPasswordChangingEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.PathFigure
     {
         &OnCoreCreatePathFigure, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.PathSegment
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Foundation.Point
     {
         &OnCoreCreatePoint, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.Pointer
     {
         &OnCoreCreatePointer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.PointerKeyFrame
     {
         &OnCoreCreatePointerKeyFrame, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.PointKeyFrame
     {
         &OnCoreCreatePointKeyFrame, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::PointKeyFrame>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Printing.PrintDocument
     {
         &OnCoreCreatePrintDocument, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Printing.PrintPageEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Projection
     {
         &OnCoreCreateProjection, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::Projection>, // Framework constructor
     },
     // Microsoft.UI.Xaml.PropertyPath
     {
         &OnCoreCreatePropertyPath, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Foundation.Rect
     {
         &OnCoreCreateRect, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.RenderedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.RenderingEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.ResourceManagerRequestedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.RichEditBoxSelectionChangingEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.RichEditBoxTextChangingEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.RoutedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.RowDefinition
     {
         &OnCoreCreateRowDefinition, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.ScalarTransition
     {
         &OnCoreCreateScalarTransition, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ScrollViewerViewChangedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ScrollViewerViewChangingEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.SecondaryContentRelationship
     {
         &OnCoreCreateSecondaryContentRelationship, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.SectionsInViewChangedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.SemanticZoomViewChangedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.SetterBase
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Shadow
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Foundation.Size
     {
         &OnCoreCreateSize, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Data.SortDescription
     {
         &OnCoreCreateSortDescription, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.SplitViewPaneClosingEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.SplitViewTemplateSettings
     {
         &OnCoreCreateSplitViewTemplateSettings, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.StaggerFunctionBase
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.StartupEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.StateTriggerBase
     {
         &OnCoreCreateStateTriggerBase, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::StateTriggerBase>, // Framework constructor
     },
     // Windows.Foundation.String
     {
         &OnCoreCreateString, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Style
     {
         &OnCoreCreateStyle, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Imaging.SvgImageSourceFailedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Imaging.SvgImageSourceOpenedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.SystemBackdrop
     {
         &OnCoreCreateSystemBackdrop, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.TargetPropertyPath
     {
         &OnCoreCreateTargetPropertyPath, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.TemplateContent
     {
         &OnCoreCreateTemplateContent, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.TextAdapter
     {
         &OnCoreCreateTextAdapter, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::TextAdapter>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.TextBoxBeforeTextChangingEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.TextBoxSelectionChangingEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.TextBoxTextChangingEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.TextCompositionChangedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.TextCompositionEndedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.TextCompositionStartedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.TextControlCopyingToClipboardEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.TextControlCuttingToClipboardEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.TextControlPasteEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Documents.TextElement
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Documents.TextHighlighterBase
     {
         &OnCoreCreateTextHighlighterBase, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.TextPointerWrapper
     {
         &OnCoreCreateTextPointerWrapper, // Core constructor
-        nullptr, // Framework constructor
     },
     // MS.Internal.Automation.TextProvider
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Documents.TextRange
     {
         &OnCoreCreateTextRange, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.TextRangeAdapter
     {
         &OnCoreCreateTextRangeAdapter, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::TextRangeAdapter>, // Framework constructor
     },
     // MS.Internal.Automation.TextRangeProvider
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Thickness
     {
         &OnCoreCreateThickness, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.Timeline
     {
         &OnCoreCreateTimeline, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::Timeline>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.TimePickerSelectedValueChangedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.TimePickerValueChangedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Foundation.TimeSpan
     {
         &OnCoreCreateTimeSpan, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.ToggleSwitchTemplateSettings
     {
         &OnCoreCreateToggleSwitchTemplateSettings, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.ToolTipTemplateSettings
     {
         &OnCoreCreateToolTipTemplateSettings, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Media3D.Transform3D
     {
         &OnCoreCreateTransform3D, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::Transform3D>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.Transition
     {
         &OnCoreCreateTransition, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.TransitionTarget
     {
         &OnCoreCreateTransitionTarget, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.TriggerAction
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.TriggerBase
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.UIElement
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.UnhandledExceptionEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Vector3Transition
     {
         &OnCoreCreateVector3Transition, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.VisualState
     {
         &OnCoreCreateVisualState, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.VisualStateChangedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.VisualStateGroup
     {
         &OnCoreCreateVisualStateGroup, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.VisualStateManager
     {
         &OnCoreCreateVisualStateManager, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.VisualTransition
     {
         &OnCoreCreateVisualTransition, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Window
     {
         &OnCoreCreateWindow, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.WindowCreatedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.XamlLight
     {
         &OnCoreCreateXamlLight, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.XamlResourceReferenceFailedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.XamlRootChangedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.XamlUICommand
     {
         &OnCoreCreateXamlUICommand, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.UIElement]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.Media.Animation.Transition]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.Media.Animation.Timeline]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.Input.Pointer]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.TriggerBase]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.DependencyObject]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.ResourceDictionary]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.SetterBase]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.Media.XamlLight]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.Input.KeyboardAccelerator]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.Automation.Peers.AutomationPeer]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.Automation.Peers.AutomationPeerAnnotation]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.TriggerAction]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.StateTriggerBase]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.VisualTransition]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.VisualState]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.VisualStateGroup]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.Media.Animation.Storyboard]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Windows.Foundation.Double]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Windows.Foundation.Float]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Windows.Foundation.Point]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.Media.Brush]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.Media.Transform]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.Media.PathSegment]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.Media.PathFigure]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.Media.Geometry]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.Media.GradientStop]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.Media.Animation.ColorKeyFrame]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.Media.Animation.DoubleKeyFrame]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.Media.Animation.PointKeyFrame]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.Media.Animation.ObjectKeyFrame]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.Input.InputScopeName]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.Documents.TextElement]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.Documents.TextRange]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.Documents.TextHighlighter]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.Controls.RowDefinition]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.Controls.ColumnDefinition]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.Controls.HubSection]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.Controls.MenuFlyoutItemBase]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.Internal.PointerKeyFrame]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.Internal.ParametricCurveSegment]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.Internal.ParametricCurve]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.Automation.AutomationAnnotation]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.AdaptiveTrigger
     {
         &OnCoreCreateAdaptiveTrigger, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.AddDeleteThemeTransition
     {
         &OnCoreCreateAddDeleteThemeTransition, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.ArcSegment
     {
         &OnCoreCreateArcSegment, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.BackEase
     {
         &OnCoreCreateBackEase, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.BeginStoryboard
     {
         &OnCoreCreateBeginStoryboard, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.BezierSegment
     {
         &OnCoreCreateBezierSegment, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Data.BindingBase
     {
         &OnCoreCreateBindingBase, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::BindingBase>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.BitmapCache
     {
         &OnCoreCreateBitmapCache, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.BitmapIconSource
     {
         &OnCoreCreateBitmapIconSource, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Imaging.BitmapSource
     {
         &OnCoreCreateBitmapSource, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::BitmapSource>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Documents.Block
     {
         &OnCoreCreateBlock, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::Block>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.BounceEase
     {
         &OnCoreCreateBounceEase, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.BringIntoViewRequestedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.CalendarViewHeaderAutomationPeer
     {
         &OnCoreCreateCalendarViewHeaderAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.CharacterReceivedRoutedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.CircleEase
     {
         &OnCoreCreateCircleEase, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.CleanUpVirtualizedItemEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.ColorAnimation
     {
         &OnCoreCreateColorAnimation, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ColorAnimation>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.ColorAnimationUsingKeyFrames
     {
         &OnCoreCreateColorAnimationUsingKeyFrames, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Media3D.CompositeTransform3D
     {
         &OnCoreCreateCompositeTransform3D, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.ContentDialogOpenCloseThemeTransition
     {
         &OnCoreCreateContentDialogOpenCloseThemeTransition, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.ContentThemeTransition
     {
         &OnCoreCreateContentThemeTransition, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ContextMenuEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.ContextRequestedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ControlTemplate
     {
         &OnCoreCreateControlTemplate, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ControlTemplate>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.CubicEase
     {
         &OnCoreCreateCubicEase, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.CustomResource
     {
         &OnCoreCreateCustomResource, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.DataTemplate
     {
         &OnCoreCreateDataTemplate, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::DataTemplate>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.DiscreteColorKeyFrame
     {
         &OnCoreCreateDiscreteColorKeyFrame, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.DiscreteDoubleKeyFrame
     {
         &OnCoreCreateDiscreteDoubleKeyFrame, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.DiscreteObjectKeyFrame
     {
         &OnCoreCreateDiscreteObjectKeyFrame, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.DiscretePointKeyFrame
     {
         &OnCoreCreateDiscretePointKeyFrame, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.DispatcherTimer
     {
         &OnCoreCreateDispatcherTimer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.DoubleAnimation
     {
         &OnCoreCreateDoubleAnimation, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::DoubleAnimation>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.DoubleAnimationUsingKeyFrames
     {
         &OnCoreCreateDoubleAnimationUsingKeyFrames, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::DoubleAnimationUsingKeyFrames>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.DoubleTappedRoutedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.DragCompletedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.DragDeltaEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.DragEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.DragStartedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.DragStartingEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.DropCompletedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Duration
     {
         &OnCoreCreateDuration, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.DynamicTimeline
     {
         &OnCoreCreateDynamicTimeline, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.EasingColorKeyFrame
     {
         &OnCoreCreateEasingColorKeyFrame, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.EasingDoubleKeyFrame
     {
         &OnCoreCreateEasingDoubleKeyFrame, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.EasingPointKeyFrame
     {
         &OnCoreCreateEasingPointKeyFrame, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.EdgeUIThemeTransition
     {
         &OnCoreCreateEdgeUIThemeTransition, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.ElasticEase
     {
         &OnCoreCreateElasticEase, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.EllipseGeometry
     {
         &OnCoreCreateEllipseGeometry, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.EntranceThemeTransition
     {
         &OnCoreCreateEntranceThemeTransition, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.EventTrigger
     {
         &OnCoreCreateEventTrigger, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.ExceptionRoutedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.ExponentialEase
     {
         &OnCoreCreateExponentialEase, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Flyout
     {
         &OnCoreCreateFlyout, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.FocusDisengagedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.FocusEngagedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.FontIconSource
     {
         &OnCoreCreateFontIconSource, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.FrameworkElement
     {
         &OnCoreCreateFrameworkElement, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer
     {
         &OnCoreCreateFrameworkElementAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::FrameworkElementAutomationPeer>, // Framework constructor
     },
     // Microsoft.UI.Xaml.FrameworkElementEx
     {
         &OnCoreCreateFrameworkElementEx, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.GeometryGroup
     {
         &OnCoreCreateGeometryGroup, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.GettingFocusEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.GradientBrush
     {
         &OnCoreCreateGradientBrush, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::GradientBrush>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.GridViewItemTemplateSettings
     {
         &OnCoreCreateGridViewItemTemplateSettings, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Data.GroupedDataCollectionView
     {
         &OnCoreCreateGroupedDataCollectionView, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.HoldingRoutedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.HWCompLeafNode
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.HWCompTreeNode
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.HyperlinkAutomationPeer
     {
         &OnCoreCreateHyperlinkAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Documents.HyperlinkClickEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Documents.Inline
     {
         &OnCoreCreateInline, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::Inline>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.InputPaneThemeTransition
     {
         &OnCoreCreateInputPaneThemeTransition, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.InternalTransform
     {
         &OnCoreCreateInternalTransform, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::InternalTransform>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ItemAutomationPeer
     {
         &OnCoreCreateItemAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ItemClickEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ItemsPanelTemplate
     {
         &OnCoreCreateItemsPanelTemplate, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.KeyRoutedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.KeyTime
     {
         &OnCoreCreateKeyTime, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.LayoutTransitionElement
     {
         nullptr, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::LayoutTransitionElement>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.LinearColorKeyFrame
     {
         &OnCoreCreateLinearColorKeyFrame, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.LinearDoubleKeyFrame
     {
         &OnCoreCreateLinearDoubleKeyFrame, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.LinearPointKeyFrame
     {
         &OnCoreCreateLinearPointKeyFrame, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.LineGeometry
     {
         &OnCoreCreateLineGeometry, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.LineSegment
     {
         &OnCoreCreateLineSegment, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.ListViewItemTemplateSettings
     {
         &OnCoreCreateListViewItemTemplateSettings, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.LosingFocusEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.ManipulationCompletedRoutedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.ManipulationDeltaRoutedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.ManipulationInertiaStartingRoutedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.ManipulationStartedRoutedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.ManipulationStartingRoutedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Matrix3DProjection
     {
         &OnCoreCreateMatrix3DProjection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.MediaSwapChainElement
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.MenuFlyout
     {
         &OnCoreCreateMenuFlyout, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.MenuPopupThemeTransition
     {
         &OnCoreCreateMenuPopupThemeTransition, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.NoFocusCandidateFoundEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.NullExtension
     {
         &OnCoreCreateNullExtension, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.ObjectAnimationUsingKeyFrames
     {
         &OnCoreCreateObjectAnimationUsingKeyFrames, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.PanelEx
     {
         &OnCoreCreatePanelEx, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.PaneThemeTransition
     {
         &OnCoreCreatePaneThemeTransition, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.ParallelTimeline
     {
         &OnCoreCreateParallelTimeline, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.PathGeometry
     {
         &OnCoreCreatePathGeometry, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.PathIconSource
     {
         &OnCoreCreatePathIconSource, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Media3D.PerspectiveTransform3D
     {
         &OnCoreCreatePerspectiveTransform3D, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.PickerFlyoutThemeTransition
     {
         &OnCoreCreatePickerFlyoutThemeTransition, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.PlaneProjection
     {
         &OnCoreCreatePlaneProjection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.PointAnimation
     {
         &OnCoreCreatePointAnimation, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::PointAnimation>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.PointAnimationUsingKeyFrames
     {
         &OnCoreCreatePointAnimationUsingKeyFrames, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.PointerAnimationUsingKeyFrames
     {
         &OnCoreCreatePointerAnimationUsingKeyFrames, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.PointerRoutedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.PolyBezierSegment
     {
         &OnCoreCreatePolyBezierSegment, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.PolyLineSegment
     {
         &OnCoreCreatePolyLineSegment, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.PolyQuadraticBezierSegment
     {
         &OnCoreCreatePolyQuadraticBezierSegment, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.PopupThemeTransition
     {
         &OnCoreCreatePopupThemeTransition, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.PowerEase
     {
         &OnCoreCreatePowerEase, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Data.PropertyGroupDescription
     {
         &OnCoreCreatePropertyGroupDescription, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.PVLStaggerFunction
     {
         &OnCoreCreatePVLStaggerFunction, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.QuadraticBezierSegment
     {
         &OnCoreCreateQuadraticBezierSegment, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.QuadraticEase
     {
         &OnCoreCreateQuadraticEase, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.QuarticEase
     {
         &OnCoreCreateQuarticEase, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.QuinticEase
     {
         &OnCoreCreateQuinticEase, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.RangeBaseValueChangedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.RectangleGeometry
     {
         &OnCoreCreateRectangleGeometry, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Data.RelativeSource
     {
         &OnCoreCreateRelativeSource, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Imaging.RenderTargetBitmap
     {
         &OnCoreCreateRenderTargetBitmap, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.ReorderThemeTransition
     {
         &OnCoreCreateReorderThemeTransition, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.RepositionThemeTransition
     {
         &OnCoreCreateRepositionThemeTransition, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.RightTappedRoutedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.ScrollEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.SelectionChangedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Setter
     {
         &OnCoreCreateSetter, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.SineEase
     {
         &OnCoreCreateSineEase, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.SizeChangedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Imaging.SoftwareBitmapSource
     {
         &OnCoreCreateSoftwareBitmapSource, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.SolidColorBrush
     {
         &OnCoreCreateSolidColorBrush, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.SplineColorKeyFrame
     {
         &OnCoreCreateSplineColorKeyFrame, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.SplineDoubleKeyFrame
     {
         &OnCoreCreateSplineDoubleKeyFrame, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.SplinePointKeyFrame
     {
         &OnCoreCreateSplinePointKeyFrame, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.StandardUICommand
     {
         &OnCoreCreateStandardUICommand, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.StateTrigger
     {
         &OnCoreCreateStateTrigger, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.StaticResource
     {
         &OnCoreCreateStaticResource, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Imaging.SurfaceImageSource
     {
         &OnCoreCreateSurfaceImageSource, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::SurfaceImageSource>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Imaging.SvgImageSource
     {
         &OnCoreCreateSvgImageSource, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.SwapChainElement
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.SymbolIconSource
     {
         &OnCoreCreateSymbolIconSource, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.TappedRoutedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Data.TemplateBinding
     {
         &OnCoreCreateTemplateBinding, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.TextChangedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Documents.TextHighlighter
     {
         &OnCoreCreateTextHighlighter, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.ThemeResource
     {
         &OnCoreCreateThemeResource, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.ThemeShadow
     {
         &OnCoreCreateThemeShadow, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ThemeShadow>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.TileBrush
     {
         &OnCoreCreateTileBrush, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::TileBrush>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Transform
     {
         &OnCoreCreateTransform, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Data.VectorCollectionView
     {
         &OnCoreCreateVectorCollectionView, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Data.VectorViewCollectionView
     {
         &OnCoreCreateVectorViewCollectionView, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.XamlCompositionBrushBase
     {
         &OnCoreCreateXamlCompositionBrushBase, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::XamlCompositionBrushBase>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.ObservablePresentationFrameworkCollection`1[Windows.Foundation.Object]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.ObservablePresentationFrameworkCollection`1[Microsoft.UI.Xaml.DependencyObject]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.ObservablePresentationFrameworkCollection`1[Microsoft.UI.Xaml.Controls.InputValidationError]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.ObservablePresentationFrameworkCollection`1[Microsoft.UI.Xaml.Controls.ICommandBarElement]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.AppBarAutomationPeer
     {
         &OnCoreCreateAppBarAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.AppBarLightDismissAutomationPeer
     {
         &OnCoreCreateAppBarLightDismissAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.AutomationAnnotationCollection
     {
         &OnCoreCreateAutomationAnnotationCollection, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::AutomationAnnotationCollection>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.AutomationPeerAnnotationCollection
     {
         &OnCoreCreateAutomationPeerAnnotationCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.AutomationPeerCollection
     {
         &OnCoreCreateAutomationPeerCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.AutoSuggestBoxAutomationPeer
     {
         &OnCoreCreateAutoSuggestBoxAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Data.Binding
     {
         &OnCoreCreateBinding, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Imaging.BitmapImage
     {
         &OnCoreCreateBitmapImage, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Border
     {
         &OnCoreCreateBorder, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::Border>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.BrushCollection
     {
         &OnCoreCreateBrushCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ButtonBaseAutomationPeer
     {
         &OnCoreCreateButtonBaseAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.CalendarDatePickerAutomationPeer
     {
         &OnCoreCreateCalendarDatePickerAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.CalendarViewAutomationPeer
     {
         &OnCoreCreateCalendarViewAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.CalendarViewBaseItemAutomationPeer
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.ColorKeyFrameCollection
     {
         &OnCoreCreateColorKeyFrameCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ColumnDefinitionCollection
     {
         &OnCoreCreateColumnDefinitionCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ComboBoxItemAutomationPeer
     {
         &OnCoreCreateComboBoxItemAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ComboBoxLightDismissAutomationPeer
     {
         &OnCoreCreateComboBoxLightDismissAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.CompositeTransform
     {
         &OnCoreCreateCompositeTransform, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::CompositeTransform>, // Framework constructor
     },
     // Microsoft.UI.Xaml.ConnectedAnimationRoot
     {
         &OnCoreCreateConnectedAnimationRoot, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ContentPresenter
     {
         &OnCoreCreateContentPresenter, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ContentPresenter>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Control
     {
         &OnCoreCreateControl, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.DatePickerAutomationPeer
     {
         &OnCoreCreateDatePickerAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.DisplayMemberTemplate
     {
         &OnCoreCreateDisplayMemberTemplate, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.DoubleCollection
     {
         &OnCoreCreateDoubleCollection, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::DoubleCollection>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.DoubleKeyFrameCollection
     {
         &OnCoreCreateDoubleKeyFrameCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.DragItemThemeAnimation
     {
         &OnCoreCreateDragItemThemeAnimation, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.DragOverThemeAnimation
     {
         &OnCoreCreateDragOverThemeAnimation, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.DrillInThemeAnimation
     {
         &OnCoreCreateDrillInThemeAnimation, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.DrillOutThemeAnimation
     {
         &OnCoreCreateDrillOutThemeAnimation, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.DropTargetItemThemeAnimation
     {
         &OnCoreCreateDropTargetItemThemeAnimation, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.FaceplateContentPresenterAutomationPeer
     {
         &OnCoreCreateFaceplateContentPresenterAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.FadeInThemeAnimation
     {
         &OnCoreCreateFadeInThemeAnimation, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.FadeOutThemeAnimation
     {
         &OnCoreCreateFadeOutThemeAnimation, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.FlipViewItemAutomationPeer
     {
         &OnCoreCreateFlipViewItemAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.FloatCollection
     {
         &OnCoreCreateFloatCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.FlyoutPresenterAutomationPeer
     {
         &OnCoreCreateFlyoutPresenterAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.FullWindowMediaRootAutomationPeer
     {
         &OnCoreCreateFullWindowMediaRootAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.GeometryCollection
     {
         &OnCoreCreateGeometryCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Documents.Glyphs
     {
         &OnCoreCreateGlyphs, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.GradientStopCollection
     {
         &OnCoreCreateGradientStopCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.GroupItemAutomationPeer
     {
         &OnCoreCreateGroupItemAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.HubAutomationPeer
     {
         &OnCoreCreateHubAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.HubSectionAutomationPeer
     {
         &OnCoreCreateHubSectionAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.HubSectionCollection
     {
         &OnCoreCreateHubSectionCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.HWCompMediaNode
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.HWCompRenderDataNode
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.HWCompSwapChainNode
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.HWRedirectedCompTreeNodeWinRT
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.IconElement
     {
         &OnCoreCreateIconElement, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Image
     {
         &OnCoreCreateImage, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ImageAutomationPeer
     {
         &OnCoreCreateImageAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.ImageBrush
     {
         &OnCoreCreateImageBrush, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Documents.InlineUIContainer
     {
         &OnCoreCreateInlineUIContainer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::InlineUIContainer>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.InputScopeNameCollection
     {
         &OnCoreCreateInputScopeNameCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ItemsControlAutomationPeer
     {
         &OnCoreCreateItemsControlAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ItemsPresenter
     {
         &OnCoreCreateItemsPresenter, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Data.IterableCollectionView
     {
         &OnCoreCreateIterableCollectionView, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.KeyboardAcceleratorCollection
     {
         &OnCoreCreateKeyboardAcceleratorCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.LandmarkTargetAutomationPeer
     {
         &OnCoreCreateLandmarkTargetAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.LinearGradientBrush
     {
         &OnCoreCreateLinearGradientBrush, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::LinearGradientBrush>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Documents.LineBreak
     {
         &OnCoreCreateLineBreak, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ListBoxItemAutomationPeer
     {
         &OnCoreCreateListBoxItemAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ListViewBaseHeaderItemAutomationPeer
     {
         &OnCoreCreateListViewBaseHeaderItemAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ListViewBaseItemAutomationPeer
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.ListViewBaseItemSecondaryChrome
     {
         &OnCoreCreateListViewBaseItemSecondaryChrome, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.MatrixTransform
     {
         &OnCoreCreateMatrixTransform, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::MatrixTransform>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.MediaBase
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.MediaFailedRoutedEventArgs
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.MediaPlayerElementAutomationPeer
     {
         &OnCoreCreateMediaPlayerElementAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.MediaPlayerPresenter
     {
         &OnCoreCreateMediaPlayerPresenter, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.MediaTransportControlsAutomationPeer
     {
         &OnCoreCreateMediaTransportControlsAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.MenuFlyoutItemAutomationPeer
     {
         &OnCoreCreateMenuFlyoutItemAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.MenuFlyoutItemBaseCollection
     {
         &OnCoreCreateMenuFlyoutItemBaseCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.MenuFlyoutSubItemAutomationPeer
     {
         &OnCoreCreateMenuFlyoutSubItemAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.NamedContainerAutomationPeer
     {
         &OnCoreCreateNamedContainerAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.ObjectKeyFrameCollection
     {
         &OnCoreCreateObjectKeyFrameCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Panel
     {
         &OnCoreCreatePanel, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::Panel>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Documents.Paragraph
     {
         &OnCoreCreateParagraph, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.ParametricCurveCollection
     {
         &OnCoreCreateParametricCurveCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.ParametricCurveSegmentCollection
     {
         &OnCoreCreateParametricCurveSegmentCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.PasswordBoxAutomationPeer
     {
         &OnCoreCreatePasswordBoxAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.PathFigureCollection
     {
         &OnCoreCreatePathFigureCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.PathSegmentCollection
     {
         &OnCoreCreatePathSegmentCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.PointCollection
     {
         &OnCoreCreatePointCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.PointerCollection
     {
         &OnCoreCreatePointerCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.PointerDownThemeAnimation
     {
         &OnCoreCreatePointerDownThemeAnimation, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.PointerKeyFrameCollection
     {
         &OnCoreCreatePointerKeyFrameCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.PointerUpThemeAnimation
     {
         &OnCoreCreatePointerUpThemeAnimation, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.PointKeyFrameCollection
     {
         &OnCoreCreatePointKeyFrameCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.PopInThemeAnimation
     {
         &OnCoreCreatePopInThemeAnimation, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.PopOutThemeAnimation
     {
         &OnCoreCreatePopOutThemeAnimation, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.Popup
     {
         &OnCoreCreatePopup, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::Popup>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.PopupAutomationPeer
     {
         &OnCoreCreatePopupAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.PopupRootAutomationPeer
     {
         &OnCoreCreatePopupRootAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.RangeBaseAutomationPeer
     {
         &OnCoreCreateRangeBaseAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.RepeatBehavior
     {
         &OnCoreCreateRepeatBehavior, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.RepositionThemeAnimation
     {
         &OnCoreCreateRepositionThemeAnimation, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.ResourceDictionary
     {
         &OnCoreCreateResourceDictionary, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ResourceDictionary>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.ResourceDictionaryCollection
     {
         &OnCoreCreateResourceDictionaryCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.RichEditBoxAutomationPeer
     {
         &OnCoreCreateRichEditBoxAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.RichTextBlock
     {
         &OnCoreCreateRichTextBlock, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.RichTextBlockAutomationPeer
     {
         &OnCoreCreateRichTextBlockAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.RichTextBlockOverflow
     {
         &OnCoreCreateRichTextBlockOverflow, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.RichTextBlockOverflowAutomationPeer
     {
         &OnCoreCreateRichTextBlockOverflowAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.RotateTransform
     {
         &OnCoreCreateRotateTransform, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::RotateTransform>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.RowDefinitionCollection
     {
         &OnCoreCreateRowDefinitionCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Documents.Run
     {
         &OnCoreCreateRun, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.ScaleTransform
     {
         &OnCoreCreateScaleTransform, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ScaleTransform>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ScrollViewerAutomationPeer
     {
         &OnCoreCreateScrollViewerAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.SelectorItemAutomationPeer
     {
         &OnCoreCreateSelectorItemAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.SemanticZoomAutomationPeer
     {
         &OnCoreCreateSemanticZoomAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.SetterBaseCollection
     {
         &OnCoreCreateSetterBaseCollection, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::SetterBaseCollection>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Shapes.Shape
     {
         &OnCoreCreateShape, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::Shape>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.SkewTransform
     {
         &OnCoreCreateSkewTransform, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::SkewTransform>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Documents.Span
     {
         &OnCoreCreateSpan, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::Span>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.SplitCloseThemeAnimation
     {
         &OnCoreCreateSplitCloseThemeAnimation, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.SplitMenuFlyoutItemAutomationPeer
     {
         &OnCoreCreateSplitMenuFlyoutItemAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.SplitOpenThemeAnimation
     {
         &OnCoreCreateSplitOpenThemeAnimation, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.SplitViewLightDismissAutomationPeer
     {
         &OnCoreCreateSplitViewLightDismissAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.SplitViewPaneAutomationPeer
     {
         &OnCoreCreateSplitViewPaneAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.StateTriggerCollection
     {
         &OnCoreCreateStateTriggerCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.Storyboard
     {
         &OnCoreCreateStoryboard, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::Storyboard>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.StoryboardCollection
     {
         &OnCoreCreateStoryboardCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.SwipeBackThemeAnimation
     {
         &OnCoreCreateSwipeBackThemeAnimation, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.SwipeHintThemeAnimation
     {
         &OnCoreCreateSwipeHintThemeAnimation, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.TextBlock
     {
         &OnCoreCreateTextBlock, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.TextBlockAutomationPeer
     {
         &OnCoreCreateTextBlockAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.TextBoxAutomationPeer
     {
         &OnCoreCreateTextBoxAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.TextBoxBaseAutomationPeer
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.TextBoxView
     {
         &OnCoreCreateTextBoxView, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Documents.TextElementCollection
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Documents.TextHighlighterCollection
     {
         &OnCoreCreateTextHighlighterCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Documents.TextRangeCollection
     {
         &OnCoreCreateTextRangeCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.ThemeAnimationBase
     {
         &OnCoreCreateThemeAnimationBase, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ThumbAutomationPeer
     {
         &OnCoreCreateThumbAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.TimelineCollection
     {
         &OnCoreCreateTimelineCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.TimePickerAutomationPeer
     {
         &OnCoreCreateTimePickerAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ToggleMenuFlyoutItemAutomationPeer
     {
         &OnCoreCreateToggleMenuFlyoutItemAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ToggleSwitchAutomationPeer
     {
         &OnCoreCreateToggleSwitchAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ToolTipAutomationPeer
     {
         &OnCoreCreateToolTipAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.TransformCollection
     {
         &OnCoreCreateTransformCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.TransformGroup
     {
         &OnCoreCreateTransformGroup, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::TransformGroup>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.TransitionCollection
     {
         &OnCoreCreateTransitionCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.TranslateTransform
     {
         &OnCoreCreateTranslateTransform, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::TranslateTransform>, // Framework constructor
     },
     // Microsoft.UI.Xaml.TriggerActionCollection
     {
         &OnCoreCreateTriggerActionCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.TriggerCollection
     {
         &OnCoreCreateTriggerCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.UIElementCollection
     {
         &OnCoreCreateUIElementCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.UIElementWeakCollection
     {
         &OnCoreCreateUIElementWeakCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Viewbox
     {
         &OnCoreCreateViewbox, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Imaging.VirtualSurfaceImageSource
     {
         &OnCoreCreateVirtualSurfaceImageSource, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.VisualStateCollection
     {
         &OnCoreCreateVisualStateCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.VisualStateGroupCollection
     {
         &OnCoreCreateVisualStateGroupCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.VisualTransitionCollection
     {
         &OnCoreCreateVisualTransitionCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Imaging.WriteableBitmap
     {
         &OnCoreCreateWriteableBitmap, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.XamlLightCollection
     {
         &OnCoreCreateXamlLightCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Documents.TextElementCollection`1[Microsoft.UI.Xaml.Documents.Inline]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Documents.TextElementCollection`1[Microsoft.UI.Xaml.Documents.Block]
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.AppBarSeparator
     {
         &OnCoreCreateAppBarSeparator, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.BasedOnSetterCollection
     {
         &OnCoreCreateBasedOnSetterCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.BitmapIcon
     {
         &OnCoreCreateBitmapIcon, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Documents.Bold
     {
         &OnCoreCreateBold, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::Bold>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ButtonAutomationPeer
     {
         &OnCoreCreateButtonAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.CalendarDatePicker
     {
         &OnCoreCreateCalendarDatePicker, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.CalendarScrollViewerAutomationPeer
     {
         &OnCoreCreateCalendarScrollViewerAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.CalendarView
     {
         &OnCoreCreateCalendarView, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.CalendarViewBaseItem
     {
         &OnCoreCreateCalendarViewBaseItem, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::CalendarViewBaseItem>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.CalendarViewDayItemAutomationPeer
     {
         &OnCoreCreateCalendarViewDayItemAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.CalendarViewItemAutomationPeer
     {
         &OnCoreCreateCalendarViewItemAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Canvas
     {
         &OnCoreCreateCanvas, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::Canvas>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.CaretBrowsingCaret
     {
         &OnCoreCreateCaretBrowsingCaret, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.ColorPaletteResources
     {
         &OnCoreCreateColorPaletteResources, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ComboBoxItemDataAutomationPeer
     {
         &OnCoreCreateComboBoxItemDataAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.CommandBarElementCollection
     {
         &OnCoreCreateCommandBarElementCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.CommandingContainer
     {
         &OnCoreCreateCommandingContainer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ContentControl
     {
         &OnCoreCreateContentControl, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.DatePicker
     {
         &OnCoreCreateDatePicker, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.DependencyObjectCollection
     {
         &OnCoreCreateDependencyObjectCollection, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::DependencyObjectCollection>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Shapes.Ellipse
     {
         &OnCoreCreateEllipse, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.FlipViewItemDataAutomationPeer
     {
         &OnCoreCreateFlipViewItemDataAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.FontIcon
     {
         &OnCoreCreateFontIcon, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.FullWindowMediaRoot
     {
         &OnCoreCreateFullWindowMediaRoot, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Grid
     {
         &OnCoreCreateGrid, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::Grid>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.GridViewHeaderItemAutomationPeer
     {
         &OnCoreCreateGridViewHeaderItemAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.GridViewItemAutomationPeer
     {
         &OnCoreCreateGridViewItemAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Hub
     {
         &OnCoreCreateHub, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.HubSection
     {
         &OnCoreCreateHubSection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.HWWindowedPopupCompTreeNodeWinRT
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Documents.Hyperlink
     {
         &OnCoreCreateHyperlink, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::Hyperlink>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.HyperlinkButtonAutomationPeer
     {
         &OnCoreCreateHyperlinkButtonAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.IconSourceElement
     {
         &OnCoreCreateIconSourceElement, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Documents.Italic
     {
         &OnCoreCreateItalic, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::Italic>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ItemCollection
     {
         &OnCoreCreateItemCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ItemsControl
     {
         &OnCoreCreateItemsControl, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ItemsControl>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Shapes.Line
     {
         &OnCoreCreateLine, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ListBoxItemDataAutomationPeer
     {
         &OnCoreCreateListBoxItemDataAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ListViewBaseItemDataAutomationPeer
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.ListViewBaseItemPresenter
     {
         &OnCoreCreateListViewBaseItemPresenter, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ListViewBaseItemPresenter>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ListViewHeaderItemAutomationPeer
     {
         &OnCoreCreateListViewHeaderItemAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ListViewItemAutomationPeer
     {
         &OnCoreCreateListViewItemAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.MediaPlayerElement
     {
         &OnCoreCreateMediaPlayerElement, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.MediaTransportControls
     {
         &OnCoreCreateMediaTransportControls, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.MenuFlyoutItemBase
     {
         &OnCoreCreateMenuFlyoutItemBase, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.MenuFlyoutPresenterAutomationPeer
     {
         &OnCoreCreateMenuFlyoutPresenterAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ModernCollectionBasePanel
     {
         &OnCoreCreateModernCollectionBasePanel, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.PasswordBox
     {
         &OnCoreCreatePasswordBox, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Shapes.Path
     {
         &OnCoreCreatePath, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.PathIcon
     {
         &OnCoreCreatePathIcon, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Shapes.Polygon
     {
         &OnCoreCreatePolygon, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Shapes.Polyline
     {
         &OnCoreCreatePolyline, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.RangeBase
     {
         &OnCoreCreateRangeBase, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Shapes.Rectangle
     {
         &OnCoreCreateRectangle, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::Rectangle>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.RelativePanel
     {
         &OnCoreCreateRelativePanel, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.RenderTargetBitmapRoot
     {
         &OnCoreCreateRenderTargetBitmapRoot, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.RepeatButtonAutomationPeer
     {
         &OnCoreCreateRepeatButtonAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.RichEditBox
     {
         &OnCoreCreateRichEditBox, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.RootVisual
     {
         &OnCoreCreateRootVisual, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ScrollBarAutomationPeer
     {
         &OnCoreCreateScrollBarAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ScrollContentPresenter
     {
         &OnCoreCreateScrollContentPresenter, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.SelectorAutomationPeer
     {
         &OnCoreCreateSelectorAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.SemanticZoom
     {
         &OnCoreCreateSemanticZoom, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.SliderAutomationPeer
     {
         &OnCoreCreateSliderAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.SplitView
     {
         &OnCoreCreateSplitView, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.StackPanel
     {
         &OnCoreCreateStackPanel, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.SymbolIcon
     {
         &OnCoreCreateSymbolIcon, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.TextBox
     {
         &OnCoreCreateTextBox, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.TextBoxBase
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.Thumb
     {
         &OnCoreCreateThumb, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.TickBar
     {
         &OnCoreCreateTickBar, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.TimePicker
     {
         &OnCoreCreateTimePicker, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ToggleButtonAutomationPeer
     {
         &OnCoreCreateToggleButtonAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ToggleSwitch
     {
         &OnCoreCreateToggleSwitch, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Documents.Underline
     {
         &OnCoreCreateUnderline, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::Underline>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.UserControl
     {
         &OnCoreCreateUserControl, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.ValidationErrorsCollection
     {
         &OnCoreCreateValidationErrorsCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.VariableSizedWrapGrid
     {
         &OnCoreCreateVariableSizedWrapGrid, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.VirtualizingPanel
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Hosting.XamlIslandRoot
     {
         &OnCoreCreateXamlIslandRoot, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.XamlIslandRootCollection
     {
         &OnCoreCreateXamlIslandRootCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.AppBar
     {
         &OnCoreCreateAppBar, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.AppBarButtonAutomationPeer
     {
         &OnCoreCreateAppBarButtonAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.AppBarElementContainer
     {
         &OnCoreCreateAppBarElementContainer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.AppBarLightDismiss
     {
         &OnCoreCreateAppBarLightDismiss, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.AppBarToggleButtonAutomationPeer
     {
         &OnCoreCreateAppBarToggleButtonAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.AutoSuggestBox
     {
         &OnCoreCreateAutoSuggestBox, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Documents.BlockCollection
     {
         &OnCoreCreateBlockCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.ButtonBase
     {
         &OnCoreCreateButtonBase, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.CalendarPanel
     {
         &OnCoreCreateCalendarPanel, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.CalendarViewDayItem
     {
         &OnCoreCreateCalendarViewDayItem, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.CalendarViewItem
     {
         &OnCoreCreateCalendarViewItem, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.CarouselPanel
     {
         &OnCoreCreateCarouselPanel, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.CheckBoxAutomationPeer
     {
         &OnCoreCreateCheckBoxAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ComboBoxAutomationPeer
     {
         &OnCoreCreateComboBoxAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ComboBoxLightDismiss
     {
         &OnCoreCreateComboBoxLightDismiss, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.CommandBarOverflowPresenter
     {
         &OnCoreCreateCommandBarOverflowPresenter, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ContentDialog
     {
         &OnCoreCreateContentDialog, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.FlipViewAutomationPeer
     {
         &OnCoreCreateFlipViewAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.FlyoutPresenter
     {
         &OnCoreCreateFlyoutPresenter, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Frame
     {
         &OnCoreCreateFrame, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.GridViewItemDataAutomationPeer
     {
         &OnCoreCreateGridViewItemDataAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.GridViewItemPresenter
     {
         &OnCoreCreateGridViewItemPresenter, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.GroupItem
     {
         &OnCoreCreateGroupItem, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Documents.InlineCollection
     {
         &OnCoreCreateInlineCollection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ItemsStackPanel
     {
         &OnCoreCreateItemsStackPanel, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ItemsWrapGrid
     {
         &OnCoreCreateItemsWrapGrid, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ListBoxAutomationPeer
     {
         &OnCoreCreateListBoxAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ListViewBaseAutomationPeer
     {
         &OnCoreCreateListViewBaseAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ListViewBaseHeaderItem
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ListViewItemDataAutomationPeer
     {
         &OnCoreCreateListViewItemDataAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.ListViewItemPresenter
     {
         &OnCoreCreateListViewItemPresenter, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.MenuFlyoutItem
     {
         &OnCoreCreateMenuFlyoutItem, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.MenuFlyoutPresenter
     {
         &OnCoreCreateMenuFlyoutPresenter, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.MenuFlyoutSeparator
     {
         &OnCoreCreateMenuFlyoutSeparator, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.MenuFlyoutSubItem
     {
         &OnCoreCreateMenuFlyoutSubItem, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.OrientedVirtualizingPanel
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Page
     {
         &OnCoreCreatePage, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.PopupRoot
     {
         &OnCoreCreatePopupRoot, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.PrintRoot
     {
         &OnCoreCreatePrintRoot, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.RadioButtonAutomationPeer
     {
         &OnCoreCreateRadioButtonAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.ScrollBar
     {
         &OnCoreCreateScrollBar, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ScrollContentControl
     {
         &OnCoreCreateScrollContentControl, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ScrollContentControl>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.SeekSliderAutomationPeer
     {
         &OnCoreCreateSeekSliderAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.Selector
     {
         nullptr, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.SelectorItem
     {
         &OnCoreCreateSelectorItem, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Slider
     {
         &OnCoreCreateSlider, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.SwapChainBackgroundPanel
     {
         &OnCoreCreateSwapChainBackgroundPanel, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.SwapChainPanel
     {
         &OnCoreCreateSwapChainPanel, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::SwapChainPanel>, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.TextSelectionGripper
     {
         &OnCoreCreateTextSelectionGripper, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ToolTip
     {
         &OnCoreCreateToolTip, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.TransitionRoot
     {
         &OnCoreCreateTransitionRoot, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.WindowChrome
     {
         &OnCoreCreateWindowChrome, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Button
     {
         &OnCoreCreateButton, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ComboBox
     {
         &OnCoreCreateComboBox, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ComboBoxItem
     {
         &OnCoreCreateComboBoxItem, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.CommandBar
     {
         &OnCoreCreateCommandBar, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.FlipView
     {
         &OnCoreCreateFlipView, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.FlipViewItem
     {
         &OnCoreCreateFlipViewItem, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.GridViewAutomationPeer
     {
         &OnCoreCreateGridViewAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.GridViewHeaderItem
     {
         &OnCoreCreateGridViewHeaderItem, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.HyperlinkButton
     {
         &OnCoreCreateHyperlinkButton, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ListBox
     {
         &OnCoreCreateListBox, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ListBoxItem
     {
         &OnCoreCreateListBoxItem, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ListViewAutomationPeer
     {
         &OnCoreCreateListViewAutomationPeer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ListViewBase
     {
         &OnCoreCreateListViewBase, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ListViewBaseItem
     {
         &OnCoreCreateListViewBaseItem, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ListViewHeaderItem
     {
         &OnCoreCreateListViewHeaderItem, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.RepeatButton
     {
         &OnCoreCreateRepeatButton, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ScrollViewer
     {
         &OnCoreCreateScrollViewer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.SplitMenuFlyoutItem
     {
         &OnCoreCreateSplitMenuFlyoutItem, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.ToggleButton
     {
         &OnCoreCreateToggleButton, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ToggleMenuFlyoutItem
     {
         &OnCoreCreateToggleMenuFlyoutItem, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.VirtualizingStackPanel
     {
         &OnCoreCreateVirtualizingStackPanel, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.WrapGrid
     {
         &OnCoreCreateWrapGrid, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.AppBarButton
     {
         &OnCoreCreateAppBarButton, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.AppBarToggleButton
     {
         &OnCoreCreateAppBarToggleButton, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.CheckBox
     {
         &OnCoreCreateCheckBox, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.GridView
     {
         &OnCoreCreateGridView, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.GridViewItem
     {
         &OnCoreCreateGridViewItem, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ListView
     {
         &OnCoreCreateListView, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ListViewItem
     {
         &OnCoreCreateListViewItem, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.RadioButton
     {
         &OnCoreCreateRadioButton, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.RootScrollViewer
     {
         &OnCoreCreateRootScrollViewer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.AccessibilityView
     {
         &OnCoreCreateAccessibilityView, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.AlignmentX
     {
         &OnCoreCreateAlignmentX, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.AlignmentY
     {
         &OnCoreCreateAlignmentY, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.AnimationDirection
     {
         &OnCoreCreateAnimationDirection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.AnnotationType
     {
         &OnCoreCreateAnnotationType, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.AppBarClosedDisplayMode
     {
         &OnCoreCreateAppBarClosedDisplayMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.ApplicationHighContrastAdjustment
     {
         &OnCoreCreateApplicationHighContrastAdjustment, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.ApplicationRequiresPointerMode
     {
         &OnCoreCreateApplicationRequiresPointerMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.ApplicationTheme
     {
         &OnCoreCreateApplicationTheme, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.AutomationActiveEnd
     {
         &OnCoreCreateAutomationActiveEnd, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.AutomationAnimationStyle
     {
         &OnCoreCreateAutomationAnimationStyle, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.AutomationBulletStyle
     {
         &OnCoreCreateAutomationBulletStyle, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.AutomationCaretBidiMode
     {
         &OnCoreCreateAutomationCaretBidiMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.AutomationCaretPosition
     {
         &OnCoreCreateAutomationCaretPosition, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.AutomationControlType
     {
         &OnCoreCreateAutomationControlType, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.AutomationEvents
     {
         &OnCoreCreateAutomationEvents, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.AutomationFlowDirections
     {
         &OnCoreCreateAutomationFlowDirections, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.AutomationHeadingLevel
     {
         &OnCoreCreateAutomationHeadingLevel, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.AutomationLandmarkType
     {
         &OnCoreCreateAutomationLandmarkType, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting
     {
         &OnCoreCreateAutomationLiveSetting, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.AutomationNavigationDirection
     {
         &OnCoreCreateAutomationNavigationDirection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.AutomationNotificationKind
     {
         &OnCoreCreateAutomationNotificationKind, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.AutomationNotificationProcessing
     {
         &OnCoreCreateAutomationNotificationProcessing, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.AutomationOrientation
     {
         &OnCoreCreateAutomationOrientation, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.AutomationOutlineStyles
     {
         &OnCoreCreateAutomationOutlineStyles, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.AutomationStructureChangeType
     {
         &OnCoreCreateAutomationStructureChangeType, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.AutomationStyleId
     {
         &OnCoreCreateAutomationStyleId, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.AutomationTextDecorationLineStyle
     {
         &OnCoreCreateAutomationTextDecorationLineStyle, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.AutomationTextEditChangeType
     {
         &OnCoreCreateAutomationTextEditChangeType, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.AutoSuggestionBoxTextChangeReason
     {
         &OnCoreCreateAutoSuggestionBoxTextChangeReason, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.BackgroundSizing
     {
         &OnCoreCreateBackgroundSizing, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Data.BindingMode
     {
         &OnCoreCreateBindingMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Imaging.BitmapCreateOptions
     {
         &OnCoreCreateBitmapCreateOptions, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.BrushMappingMode
     {
         &OnCoreCreateBrushMappingMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.CalendarViewDisplayMode
     {
         &OnCoreCreateCalendarViewDisplayMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.CalendarViewSelectionMode
     {
         &OnCoreCreateCalendarViewSelectionMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.CandidateWindowAlignment
     {
         &OnCoreCreateCandidateWindowAlignment, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.CharacterCasing
     {
         &OnCoreCreateCharacterCasing, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ClickMode
     {
         &OnCoreCreateClickMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.ClockState
     {
         &OnCoreCreateClockState, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Foundation.Collections.CollectionChange
     {
         &OnCoreCreateCollectionChange, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Data.CollectionViewSortDirection
     {
         &OnCoreCreateCollectionViewSortDirection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Data.CollectionViewStringComparison
     {
         &OnCoreCreateCollectionViewStringComparison, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.ColorInterpolationMode
     {
         &OnCoreCreateColorInterpolationMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ComboBoxSelectionChangedTrigger
     {
         &OnCoreCreateComboBoxSelectionChangedTrigger, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.CommandBarDefaultLabelPosition
     {
         &OnCoreCreateCommandBarDefaultLabelPosition, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.CommandBarDynamicOverflowAction
     {
         &OnCoreCreateCommandBarDynamicOverflowAction, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.CommandBarLabelPosition
     {
         &OnCoreCreateCommandBarLabelPosition, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.CommandBarOverflowButtonVisibility
     {
         &OnCoreCreateCommandBarOverflowButtonVisibility, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.ComponentResourceLocation
     {
         &OnCoreCreateComponentResourceLocation, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.ConnectedAnimationComponent
     {
         &OnCoreCreateConnectedAnimationComponent, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ContentDialogButton
     {
         &OnCoreCreateContentDialogButton, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ContentDialogPlacement
     {
         &OnCoreCreateContentDialogPlacement, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ContentDialogResult
     {
         &OnCoreCreateContentDialogResult, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ControlHeaderPlacement
     {
         &OnCoreCreateControlHeaderPlacement, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.UI.Core.CoreCursorType
     {
         &OnCoreCreateCoreCursorType, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.ApplicationModel.DataTransfer.DataPackageOperation
     {
         &OnCoreCreateDataPackageOperation, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Globalization.DayOfWeek
     {
         &OnCoreCreateDayOfWeek, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Imaging.DecodePixelType
     {
         &OnCoreCreateDecodePixelType, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.DisabledFormattingAccelerators
     {
         &OnCoreCreateDisabledFormattingAccelerators, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.DockPosition
     {
         &OnCoreCreateDockPosition, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.EasingMode
     {
         &OnCoreCreateEasingMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.EdgeTransitionLocation
     {
         &OnCoreCreateEdgeTransitionLocation, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.ElementCompositeMode
     {
         &OnCoreCreateElementCompositeMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.ElementHighContrastAdjustment
     {
         &OnCoreCreateElementHighContrastAdjustment, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.ElementSoundKind
     {
         &OnCoreCreateElementSoundKind, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.ElementSoundMode
     {
         &OnCoreCreateElementSoundMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.ElementSoundPlayerState
     {
         &OnCoreCreateElementSoundPlayerState, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.ElementSpatialAudioMode
     {
         &OnCoreCreateElementSpatialAudioMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.ElementTheme
     {
         &OnCoreCreateElementTheme, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.ExpandCollapseState
     {
         &OnCoreCreateExpandCollapseState, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.Media.Playback.FailedMediaStreamKind
     {
         &OnCoreCreateFailedMediaStreamKind, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.FastPlayFallbackBehaviour
     {
         &OnCoreCreateFastPlayFallbackBehaviour, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.FillBehavior
     {
         &OnCoreCreateFillBehavior, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.FillRule
     {
         &OnCoreCreateFillRule, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.FlowDirection
     {
         &OnCoreCreateFlowDirection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.FlyoutPlacementMode
     {
         &OnCoreCreateFlyoutPlacementMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.FlyoutShowMode
     {
         &OnCoreCreateFlyoutShowMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.FocusInputDeviceKind
     {
         &OnCoreCreateFocusInputDeviceKind, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.FocusNavigationDirection
     {
         &OnCoreCreateFocusNavigationDirection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.FocusState
     {
         &OnCoreCreateFocusState, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.FocusVisualKind
     {
         &OnCoreCreateFocusVisualKind, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.FontCapitals
     {
         &OnCoreCreateFontCapitals, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.FontEastAsianLanguage
     {
         &OnCoreCreateFontEastAsianLanguage, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.FontEastAsianWidths
     {
         &OnCoreCreateFontEastAsianWidths, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.FontFraction
     {
         &OnCoreCreateFontFraction, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.FontNumeralAlignment
     {
         &OnCoreCreateFontNumeralAlignment, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.FontNumeralStyle
     {
         &OnCoreCreateFontNumeralStyle, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.UI.Text.FontStretch
     {
         &OnCoreCreateFontStretch, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.UI.Text.FontStyle
     {
         &OnCoreCreateFontStyle, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.FontVariants
     {
         &OnCoreCreateFontVariants, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.GeneratorDirection
     {
         &OnCoreCreateGeneratorDirection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.GestureModes
     {
         &OnCoreCreateGestureModes, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.GradientSpreadMethod
     {
         &OnCoreCreateGradientSpreadMethod, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.GridUnitType
     {
         &OnCoreCreateGridUnitType, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.GroupHeaderPlacement
     {
         &OnCoreCreateGroupHeaderPlacement, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Input.HoldingState
     {
         &OnCoreCreateHoldingState, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.HorizontalAlignment
     {
         &OnCoreCreateHorizontalAlignment, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.IncrementalLoadingTrigger
     {
         &OnCoreCreateIncrementalLoadingTrigger, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.InputScopeNameValue
     {
         &OnCoreCreateInputScopeNameValue, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.InputValidationErrorEventAction
     {
         &OnCoreCreateInputValidationErrorEventAction, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.InputValidationKind
     {
         &OnCoreCreateInputValidationKind, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.InputValidationMode
     {
         &OnCoreCreateInputValidationMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ItemsUpdatingScrollMode
     {
         &OnCoreCreateItemsUpdatingScrollMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.KeyboardAcceleratorPlacementMode
     {
         &OnCoreCreateKeyboardAcceleratorPlacementMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.KeyboardNavigationMode
     {
         &OnCoreCreateKeyboardNavigationMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.KeyTipPlacementMode
     {
         &OnCoreCreateKeyTipPlacementMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.LightDismissOverlayMode
     {
         &OnCoreCreateLightDismissOverlayMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.LineStackingStrategy
     {
         &OnCoreCreateLineStackingStrategy, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.ListViewItemPresenterCheckMode
     {
         &OnCoreCreateListViewItemPresenterCheckMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.ListViewItemPresenterSelectionIndicatorMode
     {
         &OnCoreCreateListViewItemPresenterSelectionIndicatorMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ListViewReorderMode
     {
         &OnCoreCreateListViewReorderMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ListViewSelectionMode
     {
         &OnCoreCreateListViewSelectionMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.LoadedImageSourceLoadStatus
     {
         &OnCoreCreateLoadedImageSourceLoadStatus, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Documents.LogicalDirection
     {
         &OnCoreCreateLogicalDirection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.ManipulationModes
     {
         &OnCoreCreateManipulationModes, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.MarkupExtensionType
     {
         &OnCoreCreateMarkupExtensionType, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Navigation.NavigationCacheMode
     {
         &OnCoreCreateNavigationCacheMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Navigation.NavigationMode
     {
         &OnCoreCreateNavigationMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Interop.NotifyCollectionChangedAction
     {
         &OnCoreCreateNotifyCollectionChangedAction, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.OpticalMarginAlignment
     {
         &OnCoreCreateOpticalMarginAlignment, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Orientation
     {
         &OnCoreCreateOrientation, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.PanelScrollingDirection
     {
         &OnCoreCreatePanelScrollingDirection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.PasswordRevealMode
     {
         &OnCoreCreatePasswordRevealMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.PatternInterface
     {
         &OnCoreCreatePatternInterface, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.PenLineCap
     {
         &OnCoreCreatePenLineCap, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.PenLineJoin
     {
         &OnCoreCreatePenLineJoin, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.PlacementMode
     {
         &OnCoreCreatePlacementMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Input.PointerDeviceType
     {
         &OnCoreCreatePointerDeviceType, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.PointerDirection
     {
         &OnCoreCreatePointerDirection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.PopupPlacementMode
     {
         &OnCoreCreatePopupPlacementMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Printing.PreviewPageCountType
     {
         &OnCoreCreatePreviewPageCountType, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Printing.PrintDocumentFormat
     {
         &OnCoreCreatePrintDocumentFormat, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Data.RelativeSourceMode
     {
         &OnCoreCreateRelativeSourceMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.RequiresPointer
     {
         &OnCoreCreateRequiresPointer, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.RichEditClipboardFormat
     {
         &OnCoreCreateRichEditClipboardFormat, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.RowOrColumnMajor
     {
         &OnCoreCreateRowOrColumnMajor, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.ScrollAmount
     {
         &OnCoreCreateScrollAmount, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ScrollBarVisibility
     {
         &OnCoreCreateScrollBarVisibility, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.ScrollEventType
     {
         &OnCoreCreateScrollEventType, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.ScrollingIndicatorMode
     {
         &OnCoreCreateScrollingIndicatorMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ScrollIntoViewAlignment
     {
         &OnCoreCreateScrollIntoViewAlignment, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ScrollMode
     {
         &OnCoreCreateScrollMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.SelectionMode
     {
         &OnCoreCreateSelectionMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.SliderSnapsTo
     {
         &OnCoreCreateSliderSnapsTo, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.SnapPointsAlignment
     {
         &OnCoreCreateSnapPointsAlignment, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.SnapPointsType
     {
         &OnCoreCreateSnapPointsType, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.SplitViewDisplayMode
     {
         &OnCoreCreateSplitViewDisplayMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.SplitViewPanePlacement
     {
         &OnCoreCreateSplitViewPanePlacement, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.StandardUICommandKind
     {
         &OnCoreCreateStandardUICommandKind, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Stretch
     {
         &OnCoreCreateStretch, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.StretchDirection
     {
         &OnCoreCreateStretchDirection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.StyleSimulations
     {
         &OnCoreCreateStyleSimulations, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.SupportedTextSelection
     {
         &OnCoreCreateSupportedTextSelection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Imaging.SvgImageSourceLoadStatus
     {
         &OnCoreCreateSvgImageSourceLoadStatus, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.SweepDirection
     {
         &OnCoreCreateSweepDirection, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Symbol
     {
         &OnCoreCreateSymbol, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.SynchronizedInputType
     {
         &OnCoreCreateSynchronizedInputType, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.TextAlignment
     {
         &OnCoreCreateTextAlignment, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.UI.Text.TextDecorations
     {
         &OnCoreCreateTextDecorations, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.TextFormattingMode
     {
         &OnCoreCreateTextFormattingMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.TextHintingMode
     {
         &OnCoreCreateTextHintingMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.TextLineBounds
     {
         &OnCoreCreateTextLineBounds, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.TextReadingOrder
     {
         &OnCoreCreateTextReadingOrder, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.TextRenderingMode
     {
         &OnCoreCreateTextRenderingMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.TextTrimming
     {
         &OnCoreCreateTextTrimming, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.TextWrapping
     {
         &OnCoreCreateTextWrapping, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.TickPlacement
     {
         &OnCoreCreateTickPlacement, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.ToggleState
     {
         &OnCoreCreateToggleState, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.UI.Xaml.Interop.TypeKind
     {
         &OnCoreCreateTypeKind, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Documents.UnderlineStyle
     {
         &OnCoreCreateUnderlineStyle, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Data.UpdateSourceTrigger
     {
         &OnCoreCreateUpdateSourceTrigger, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Vector3TransitionComponents
     {
         &OnCoreCreateVector3TransitionComponents, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.VerticalAlignment
     {
         &OnCoreCreateVerticalAlignment, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.VirtualizationMode
     {
         &OnCoreCreateVirtualizationMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.System.VirtualKey
     {
         &OnCoreCreateVirtualKey, // Core constructor
-        nullptr, // Framework constructor
     },
     // Windows.System.VirtualKeyModifiers
     {
         &OnCoreCreateVirtualKeyModifiers, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Visibility
     {
         &OnCoreCreateVisibility, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.WindowInteractionState
     {
         &OnCoreCreateWindowInteractionState, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.WindowVisualState
     {
         &OnCoreCreateWindowVisualState, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.XYFocusKeyboardNavigationMode
     {
         &OnCoreCreateXYFocusKeyboardNavigationMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.XYFocusNavigationStrategy
     {
         &OnCoreCreateXYFocusNavigationStrategy, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.XYFocusNavigationStrategyOverride
     {
         &OnCoreCreateXYFocusNavigationStrategyOverride, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ZoomMode
     {
         &OnCoreCreateZoomMode, // Core constructor
-        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.ZoomUnit
     {
         &OnCoreCreateZoomUnit, // Core constructor
-        nullptr, // Framework constructor
     },
 };
 
