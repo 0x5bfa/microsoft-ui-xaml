@@ -6,7 +6,6 @@
 #include "Button.g.h"
 #include "ButtonAutomationPeer.g.h"
 #include "FlyoutBase.h"
-#include "InlineFrameworkObjectStorage.h"
 #include "UnifiedFrameworkObject.h"
 
 using namespace DirectUI;
@@ -14,10 +13,6 @@ using namespace DirectUISynonyms;
 
 _Check_return_ HRESULT CButton::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
 {
-    if (parameters->m_outer)
-    {
-        return InlineFrameworkObjectStorage<CButton, DirectUI::Button>::Create(object, parameters);
-    }
     return UnifiedFrameworkObject<CButton, DirectUI::Button>::Create(object, parameters);
 }
 
