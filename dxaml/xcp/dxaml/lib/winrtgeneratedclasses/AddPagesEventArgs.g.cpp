@@ -12,6 +12,7 @@
 #include "precomp.h"
 #include "AddPagesEventArgs.g.h"
 #include "CoreEventArgsGroup.h"
+#include "UnifiedEventArgs.h"
 
 using namespace DirectUI;
 
@@ -41,6 +42,13 @@ HRESULT DirectUI::AddPagesEventArgsGenerated::QueryInterfaceImpl(_In_ REFIID iid
 
     AddRefOuter();
     RRETURN(S_OK);
+}
+
+_Check_return_ HRESULT DirectUI::AddPagesEventArgsGenerated::ActivateRuntimeEventArgs(_In_opt_ IInspectable* outer, _Outptr_ IInspectable** result)
+{
+    using Event = UnifiedEventArgs<CAddPagesEventArgs, DirectUI::AddPagesEventArgs>;
+    IFC_RETURN(Event::Activate(outer, result));
+    return S_OK;
 }
 
 CEventArgs* DirectUI::AddPagesEventArgsGenerated::CreateCorePeer()

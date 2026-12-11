@@ -12,6 +12,7 @@
 #include "precomp.h"
 #include "ManipulationDeltaRoutedEventArgs.g.h"
 #include "CoreEventArgsGroup.h"
+#include "UnifiedEventArgs.h"
 
 using namespace DirectUI;
 
@@ -41,6 +42,13 @@ HRESULT DirectUI::ManipulationDeltaRoutedEventArgsGenerated::QueryInterfaceImpl(
 
     AddRefOuter();
     RRETURN(S_OK);
+}
+
+_Check_return_ HRESULT DirectUI::ManipulationDeltaRoutedEventArgsGenerated::ActivateRuntimeEventArgs(_In_opt_ IInspectable* outer, _Outptr_ IInspectable** result)
+{
+    using Event = UnifiedEventArgs<CManipulationDeltaEventArgs, DirectUI::ManipulationDeltaRoutedEventArgs>;
+    IFC_RETURN(Event::Activate(outer, result, DXamlCore::GetCurrent()->GetHandle()));
+    return S_OK;
 }
 
 CEventArgs* DirectUI::ManipulationDeltaRoutedEventArgsGenerated::CreateCorePeer()

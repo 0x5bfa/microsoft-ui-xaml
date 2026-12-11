@@ -12,6 +12,7 @@
 #include "precomp.h"
 #include "VisualStateChangedEventArgs.g.h"
 #include "CoreEventArgsGroup.h"
+#include "UnifiedEventArgs.h"
 
 using namespace DirectUI;
 
@@ -41,6 +42,13 @@ HRESULT DirectUI::VisualStateChangedEventArgs::QueryInterfaceImpl(_In_ REFIID ii
 
     AddRefOuter();
     RRETURN(S_OK);
+}
+
+_Check_return_ HRESULT DirectUI::VisualStateChangedEventArgs::ActivateRuntimeEventArgs(_In_opt_ IInspectable* outer, _Outptr_ IInspectable** result)
+{
+    using Event = UnifiedEventArgs<CVisualStateChangedEventArgs, DirectUI::VisualStateChangedEventArgs>;
+    IFC_RETURN(Event::Activate(outer, result));
+    return S_OK;
 }
 
 CEventArgs* DirectUI::VisualStateChangedEventArgs::CreateCorePeer()

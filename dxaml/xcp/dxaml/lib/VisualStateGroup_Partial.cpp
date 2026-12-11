@@ -108,7 +108,7 @@ VisualStateGroup::RaiseCurrentStateChanging(
     VisualStateGroup::CurrentStateChangingEventSourceType* pChangingEventSource = nullptr;
     ctl::ComPtr<VisualStateChangedEventArgs> spArgs;
 
-    IFC(ctl::make(&spArgs));
+    IFC(DirectUI::MakeRuntimeFrameworkEventArgs(&spArgs));
     IFC(spArgs->put_OldState(pOldState));
     IFC(spArgs->put_NewState(pNewState));
     IFC(spArgs->put_Control(pControl));
@@ -131,7 +131,7 @@ VisualStateGroup::RaiseCurrentStateChanged(
     CurrentStateChangedEventSourceType* pChangedEventSource = nullptr;
     ctl::ComPtr<VisualStateChangedEventArgs> spArgs;
 
-    IFC(ctl::make(&spArgs));
+    IFC(DirectUI::MakeRuntimeFrameworkEventArgs(&spArgs));
     IFC(spArgs->put_OldState(pOldState));
     IFC(spArgs->put_NewState(pNewState));
     IFC(spArgs->put_Control(pControl));

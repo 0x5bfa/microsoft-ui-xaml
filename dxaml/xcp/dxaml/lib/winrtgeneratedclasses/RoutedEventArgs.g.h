@@ -34,6 +34,9 @@ namespace DirectUI
         RoutedEventArgsGenerated();
         ~RoutedEventArgsGenerated() override;
 
+        using RuntimeEventArgsType = DirectUI::RoutedEventArgs;
+        static _Check_return_ HRESULT ActivateRuntimeEventArgs(_In_opt_ IInspectable* outer, _Outptr_ IInspectable** result);
+
         // Properties.
         IFACEMETHOD(get_OriginalSource)(_Outptr_result_maybenull_ IInspectable** ppValue) override;
         _Check_return_ HRESULT put_OriginalSource(_In_opt_ IInspectable* pValue);

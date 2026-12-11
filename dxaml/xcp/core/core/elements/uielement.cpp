@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "NativeEventArgsFactory.h"
 #include "GripperPopup.h"
 #include "LayoutTransitionElement.g.h"
 #include "Popup_Partial.h"
@@ -6863,7 +6864,7 @@ void CUIElement::RaiseRequestBringIntoViewEvent(
     if (pEventManager)
     {
         // Create the DO that represents the event args.
-        pArgs = new CBringIntoViewRequestedEventArgs();
+        pArgs = DirectUI::MakeRuntimeEventArgs<CBringIntoViewRequestedEventArgs>();
 
         pArgs->m_targetRect = rectangle;
         IFCFAILFAST(pArgs->put_Source(this));
@@ -15213,7 +15214,7 @@ bool CUIElement::RaiseAccessKeyInvoked()
         ASSERT(pEventManager);
 
         xref_ptr<CAccessKeyInvokedEventArgs> spArgs;
-        VERIFYHR(spArgs.init(new CAccessKeyInvokedEventArgs()));
+        VERIFYHR(spArgs.init(DirectUI::MakeRuntimeEventArgs<CAccessKeyInvokedEventArgs>()));
 
         pEventManager->Raise(
             EventHandle(KnownEventIndex::UIElement_AccessKeyInvoked),
@@ -15238,7 +15239,7 @@ void CUIElement::RaiseAccessKeyShown(_In_z_ const wchar_t* strPressedKeys)
         ASSERT(pEventManager);
 
         xref_ptr<CAccessKeyDisplayRequestedEventArgs> spArgs;
-        IFCFAILFAST(spArgs.init(new CAccessKeyDisplayRequestedEventArgs(strPressedKeys)));
+        IFCFAILFAST(spArgs.init(DirectUI::MakeRuntimeEventArgs<CAccessKeyDisplayRequestedEventArgs>(strPressedKeys)));
 
         pEventManager->Raise(
             EventHandle(KnownEventIndex::UIElement_AccessKeyDisplayRequested),
@@ -15259,7 +15260,7 @@ void CUIElement::RaiseAccessKeyHidden()
         ASSERT(pEventManager);
 
         xref_ptr<CAccessKeyDisplayDismissedEventArgs> spArgs;
-        IFCFAILFAST(spArgs.init(new CAccessKeyDisplayDismissedEventArgs()));
+        IFCFAILFAST(spArgs.init(DirectUI::MakeRuntimeEventArgs<CAccessKeyDisplayDismissedEventArgs>()));
 
         pEventManager->Raise(
             EventHandle(KnownEventIndex::UIElement_AccessKeyDisplayDismissed),
@@ -15407,7 +15408,7 @@ void CUIElement::FireShownHiddenEvent(KnownEventIndex eventIndex)
         CEventManager* pEventManager = core->GetEventManager();
 
         xref_ptr<CEventArgs> args;
-        args.attach(new CEventArgs());
+        args.attach(DirectUI::MakeRuntimeEventArgs<CEventArgs>());
 
         pEventManager->Raise(
             EventHandle(eventIndex),

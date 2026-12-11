@@ -6,6 +6,7 @@
 #include "ComBase.h"
 #include "InterfaceForwarder.h"
 #include "ComObject.h"
+#include <type_traits>
 
 namespace DirectUI
 {
@@ -18,6 +19,14 @@ namespace DirectUI
 
 namespace ctl
 {
+    template <typename T, typename = void>
+    inline constexpr bool HasRuntimeEventArgs = false;
+
+    // Derived event args cannot use the base allocator because they expose different interfaces.
+    template <typename T>
+    inline constexpr bool HasRuntimeEventArgs<T, std::void_t<typename T::RuntimeEventArgsType>> =
+        std::is_same_v<T, typename T::RuntimeEventArgsType>;
+
     template <class T>
     class ActivationFactoryCreator
     {
@@ -160,7 +169,14 @@ namespace ctl
         STDMETHODIMP ActivateInstanceImpl(_Outptr_ IInspectable **instance) final
         {
             IFC_RETURN(CheckActivationAllowed());
-            IFC_RETURN(ComObject<T>::CreateInstance(instance));
+            if constexpr (HasRuntimeEventArgs<T>)
+            {
+                IFC_RETURN(T::ActivateRuntimeEventArgs(nullptr, instance));
+            }
+            else
+            {
+                IFC_RETURN(ComObject<T>::CreateInstance(instance));
+            }
             return S_OK;
         }
     };
@@ -207,31 +223,12 @@ namespace ctl
 
         static _Check_return_ HRESULT ActivateInstanceStatic(_In_opt_ IInspectable* pOuter, _Outptr_ IInspectable **instance, bool shouldCheckActivationAllowed, bool isFreeThreaded)
         {
-            HRESULT hr = S_OK;
-            T* pObj = NULL;
-            ComObject<T>* pObjAsAggregable = NULL;
-
             if (shouldCheckActivationAllowed)
             {
-                IFC(ctl::BaseActivationFactory::CheckActivationAllowedStatic(isFreeThreaded));
+                IFC_RETURN(ctl::BaseActivationFactory::CheckActivationAllowedStatic(isFreeThreaded));
             }
-
-            if (pOuter)
-            {
-                IFC(ComObject<T>::CreateInstance(pOuter, &pObj));
-                pObjAsAggregable = static_cast<ComObject<T>*>(pObj);
-                IFC(pObjAsAggregable->NonDelegatingQueryInterface(IID_IInspectable, (void **)instance));
-                pObjAsAggregable->NonDelegatingRelease();
-                pObj = NULL;
-            }
-            else
-            {
-                IFC(ComObject<T>::CreateInstance(instance));
-            }
-
-        Cleanup:
-            ctl::release_interface(pObj);
-            return hr;
+            IFC_RETURN(CreateInstance(pOuter, instance));
+            return S_OK;
         }
 
         _Check_return_ HRESULT ActivateInstance(_In_opt_ IInspectable* pOuter, _Outptr_ IInspectable **instance)
@@ -243,27 +240,24 @@ namespace ctl
 
         static _Check_return_ HRESULT CreateInstance(_In_opt_ IInspectable* pOuter, _Outptr_ IInspectable **instance)
         {
-            HRESULT hr = S_OK;
-            T* pObj = NULL;
-            ComObject<T>* pObjAsAggregable = NULL;
-
-            if (pOuter)
+            if constexpr (HasRuntimeEventArgs<T>)
             {
-                IFC(ComObject<T>::CreateInstance(pOuter, &pObj));
-                pObjAsAggregable = static_cast<ComObject<T>*>(pObj);
-                IFC(pObjAsAggregable->NonDelegatingQueryInterface(IID_IInspectable, (void **)instance));
-                pObjAsAggregable->NonDelegatingRelease();
-                pObj = NULL;
+                IFC_RETURN(T::ActivateRuntimeEventArgs(pOuter, instance));
+            }
+            else if (pOuter)
+            {
+                T* object = nullptr;
+                IFC_RETURN(ComObject<T>::CreateInstance(pOuter, &object));
+                auto* inner = static_cast<ComObject<T>*>(object);
+                const HRESULT hr = inner->NonDelegatingQueryInterface(IID_IInspectable, reinterpret_cast<void**>(instance));
+                inner->NonDelegatingRelease();
+                IFC_RETURN(hr);
             }
             else
             {
-                IFC(ComObject<T>::CreateInstance(instance));
+                IFC_RETURN(ComObject<T>::CreateInstance(instance));
             }
-
-        Cleanup:
-
-            ctl::release_interface(pObj);
-            return hr;
+            return S_OK;
         }
     };
 

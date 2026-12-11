@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "NativeEventArgsFactory.h"
 #include "LoadedImageSurface.h"
 #include "LoadedImageSourceLoadCompletedEventArgs.h"
 #include "eventmgr.h"
@@ -353,7 +354,7 @@ _Check_return_ HRESULT CLoadedImageSurface::FireLoadCompleted(HRESULT result)
     CEventManager* eventManager = GetContext()->GetEventManager();
     IFCEXPECT_RETURN(eventManager);
 
-    auto eventArgs = make_xref<CLoadedImageSourceLoadCompletedEventArgs>();
+    auto eventArgs = DirectUI::MakeRuntimeEventArgsRef<CLoadedImageSourceLoadCompletedEventArgs>();
     IFC_RETURN(eventArgs->put_Status(GetLoadStatusFromHRESULT(result)));
 
     eventManager->Raise(

@@ -892,7 +892,7 @@ _Check_return_ HRESULT ButtonBase::OnClick()
     ctl::ComPtr<RoutedEventArgs> spArgs;
 
     // Create the args
-    IFC_RETURN(ctl::make(&spArgs));
+    IFC_RETURN(DirectUI::MakeRuntimeFrameworkEventArgs(&spArgs));
     IFC_RETURN(spArgs->put_OriginalSource(ctl::as_iinspectable(this)));
 
     // Raise the event

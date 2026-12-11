@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "NativeEventArgsFactory.h"
 #include "DragEventArgs.h"
 #include "Activators.g.h"
 
@@ -12,7 +13,10 @@ _Check_return_ HRESULT CDragEventArgs::Create(_In_ CCoreServices* pCore, _Outptr
 {
     xref_ptr<CDragEventArgs> spArgs;
 
-    spArgs.attach(new CDragEventArgs(pCore));
+    spArgs.attach(DirectUI::MakeRuntimeEventArgsWith<CDragEventArgs>([pCore](void* storage)
+    {
+        return ::new (storage) CDragEventArgs(pCore);
+    }));
 
     IFC_RETURN(FxCallbacks::DragDrop_PopulateDragEventArgs(spArgs.get()));
 

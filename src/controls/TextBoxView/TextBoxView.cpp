@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "NativeEventArgsFactory.h"
 #include "TextBoxView.h"
 #include "TextBoxBase.h"
 #include "HWRenderTarget.h"
@@ -385,7 +386,7 @@ _Check_return_ HRESULT CTextBoxView::MarkInheritedPropertyDirty(
             CEventManager *pEventManager = GetContext()->GetEventManager();
             IFCPTR_RETURN(pEventManager);
             xref_ptr<CEventArgs> pArgs;
-            pArgs.attach(new CEventArgs());
+            pArgs.attach(DirectUI::MakeRuntimeEventArgs<CEventArgs>());
             pEventManager->Raise(EventHandle(KnownEventIndex::Control_InheritedPropertyChanged), TRUE, m_pTextControl, pArgs);
         }
         m_fInheritedPropertiesDirty = TRUE;

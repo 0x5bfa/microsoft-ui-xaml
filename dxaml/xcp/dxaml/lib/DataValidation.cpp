@@ -3,6 +3,9 @@
 
 #include "precomp.h"
 #include "comInstantiation.h"
+#include "NativeEventArgsFactory.h"
+#include "ValidationErrorEventArgs.h"
+#include "HasValidationErrorsChangedEventArgs.h"
 #include "InputValidationError.g.h"
 #include "DataErrorsChangedEventArgs.g.h"
 #include "InputValidationErrorEventArgs.g.h"
@@ -37,20 +40,20 @@ namespace DirectUI
 
     _Check_return_ HRESULT InputValidationErrorEventArgsFactory::CreateInstanceImpl(xaml_controls::InputValidationErrorEventAction action, _In_ xaml_controls::IInputValidationError* error, _Outptr_ xaml_controls::IInputValidationErrorEventArgs** instance)
     {
-        ctl::ComPtr<InputValidationErrorEventArgs> errorArgs;
-        IFCFAILFAST(ctl::make<InputValidationErrorEventArgs>(&errorArgs));
-        IFCFAILFAST(errorArgs->put_Error(error));
-        IFCFAILFAST(errorArgs->put_Action(action));
-        *instance = errorArgs.Detach();
+        auto args = MakeRuntimeEventArgsRef<CInputValidationErrorEventArgs>(
+            static_cast<DirectUI::InputValidationErrorEventAction>(action), error);
+        ctl::ComPtr<IInspectable> projection;
+        IFCFAILFAST(args->GetFrameworkPeer(&projection));
+        IFCFAILFAST(ctl::do_query_interface(*instance, projection.Get()));
         return S_OK;
     }
 
     _Check_return_ HRESULT HasValidationErrorsChangedEventArgsFactory::CreateInstanceImpl(BOOLEAN newValue, _Outptr_ xaml_controls::IHasValidationErrorsChangedEventArgs** instance)
     {
-        ctl::ComPtr<HasValidationErrorsChangedEventArgs> eventArgs;
-        IFCFAILFAST(ctl::make<HasValidationErrorsChangedEventArgs>(&eventArgs));
-        IFCFAILFAST(eventArgs->put_NewValue(newValue));
-        *instance = eventArgs.Detach();
+        auto args = MakeRuntimeEventArgsRef<CHasValidationErrorsChangedEventArgs>(newValue != FALSE);
+        ctl::ComPtr<IInspectable> projection;
+        IFCFAILFAST(args->GetFrameworkPeer(&projection));
+        IFCFAILFAST(ctl::do_query_interface(*instance, projection.Get()));
         return S_OK;
     }
 

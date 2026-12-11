@@ -38,6 +38,9 @@ namespace DirectUI
         ManipulationInertiaStartingRoutedEventArgs();
         ~ManipulationInertiaStartingRoutedEventArgs() override;
 
+        using RuntimeEventArgsType = DirectUI::ManipulationInertiaStartingRoutedEventArgs;
+        static _Check_return_ HRESULT ActivateRuntimeEventArgs(_In_opt_ IInspectable* outer, _Outptr_ IInspectable** result);
+
         // Properties.
         IFACEMETHOD(get_Container)(_Outptr_result_maybenull_ ABI::Microsoft::UI::Xaml::IUIElement** ppValue) override;
         IFACEMETHOD(get_ExpansionBehavior)(_Outptr_result_maybenull_ ABI::Microsoft::UI::Xaml::Input::IInertiaExpansionBehavior** ppValue) override;

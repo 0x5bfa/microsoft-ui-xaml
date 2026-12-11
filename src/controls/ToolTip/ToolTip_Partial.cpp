@@ -1975,7 +1975,7 @@ _Check_return_ HRESULT ToolTip::OnOpened()
     ctl::ComPtr<RoutedEventArgs> spArgs;
 
     // Create the args
-    IFC(ctl::make<RoutedEventArgs>(&spArgs));
+    IFC(DirectUI::MakeRuntimeFrameworkEventArgs<DirectUI::RoutedEventArgs>(&spArgs));
     IFC(spArgs->put_OriginalSource(ctl::as_iinspectable(this)));
 
     // Raise the event
@@ -1993,7 +1993,7 @@ _Check_return_ HRESULT ToolTip::OnClosed()
     ctl::ComPtr<RoutedEventArgs> spArgs;
 
     // Create the args
-    IFC(ctl::make<RoutedEventArgs>(&spArgs));
+    IFC(DirectUI::MakeRuntimeFrameworkEventArgs<DirectUI::RoutedEventArgs>(&spArgs));
     IFC(spArgs->put_OriginalSource(ctl::as_iinspectable(this)));
 
     // Raise the event

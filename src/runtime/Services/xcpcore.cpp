@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "NativeEventArgsFactory.h"
 
 #include "xcptypes.h"
 #include "DependencyObjectTraits.g.h"
@@ -3500,7 +3501,7 @@ CCoreServices::CLR_FireEvent(
 
                 if ((pErrEventArgs->m_eType == ImageError) || (pErrEventArgs->m_eType == MediaError))
                 {
-                    pExceptionRoutedEventArgs = new CExceptionRoutedEventArgs();
+                    pExceptionRoutedEventArgs = DirectUI::MakeRuntimeEventArgs<CExceptionRoutedEventArgs>();
 
                     // Update the error message from error code if the error message is not yet set.
                     IGNOREHR(pErrEventArgs->UpdateErrorMessage());
@@ -4526,7 +4527,7 @@ CCoreServices::CallPerFrameCallback(XFLOAT time)
         TracePerFrameCallbackBegin();
 
         xref_ptr<CRenderingEventArgs> pArgs;
-        pArgs.attach(new CRenderingEventArgs());
+        pArgs.attach(DirectUI::MakeRuntimeEventArgs<CRenderingEventArgs>());
 
         // Convert seconds to ticks.
         ts.Duration = static_cast<INT64>(time * /* MillisecondsPerSecond */ 1000 * /* TicksPerMillisecond */ 10000);
@@ -6963,7 +6964,7 @@ CCoreServices::NWDrawTree(
                     // Set RenderedEventArgs frame render duration as a TimeSpan in ticks
                     wf::TimeSpan timeSpan = {};
                     xref_ptr<CRenderedEventArgs> renderedEventArgs;
-                    renderedEventArgs.attach(new CRenderedEventArgs());
+                    renderedEventArgs.attach(DirectUI::MakeRuntimeEventArgs<CRenderedEventArgs>());
                     timeSpan.Duration = static_cast<INT64>(frameDurationInMilliseconds * CCORESERVICES_TICKS_PER_MILLISECOND);
                     IFC(renderedEventArgs->put_FrameDuration(timeSpan));
 

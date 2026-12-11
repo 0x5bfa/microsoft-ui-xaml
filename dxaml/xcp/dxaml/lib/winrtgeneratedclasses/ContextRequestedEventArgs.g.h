@@ -35,6 +35,9 @@ namespace DirectUI
         ContextRequestedEventArgs();
         ~ContextRequestedEventArgs() override;
 
+        using RuntimeEventArgsType = DirectUI::ContextRequestedEventArgs;
+        static _Check_return_ HRESULT ActivateRuntimeEventArgs(_In_opt_ IInspectable* outer, _Outptr_ IInspectable** result);
+
         // Properties.
         IFACEMETHOD(get_Handled)(_Out_ BOOLEAN* pValue) override;
         IFACEMETHOD(put_Handled)(BOOLEAN value) override;

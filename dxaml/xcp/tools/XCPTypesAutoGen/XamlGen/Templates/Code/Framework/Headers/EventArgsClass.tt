@@ -92,6 +92,11 @@ namespace <#= OMContext.DefaultImplementationNamespace #>
     public:
         <#= Model.GeneratedClassName #>();
         ~<#= Model.GeneratedClassName #>() override;
+<# if (Model.IdlClassInfo.IsActivatable && Model.IsEventArgsWithCorePeer) { #>
+
+        using RuntimeEventArgsType = <#= AsCppType(Model.AbiImplementationFullName) #>;
+        static _Check_return_ HRESULT ActivateRuntimeEventArgs(_In_opt_ IInspectable* outer, _Outptr_ IInspectable** result);
+<# } #>
 
         // Properties.
 <# foreach (var property in Model.InstanceProperties) { #>

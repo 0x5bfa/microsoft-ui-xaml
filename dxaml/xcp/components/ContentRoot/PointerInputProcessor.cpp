@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "NativeEventArgsFactory.h"
 #include "InputManager.h"
 #include "PointerInputProcessor.h"
 
@@ -128,7 +129,7 @@ _Check_return_ HRESULT PointerInputProcessor::RaiseRightTappedEventFromContextMe
     }
 
     xref_ptr<CRightTappedEventArgs> rightTappedEventArgs;
-    rightTappedEventArgs.init(new CRightTappedEventArgs(&m_inputManager.m_coreServices));
+    rightTappedEventArgs.init(DirectUI::MakeRuntimeEventArgs<CRightTappedEventArgs>(&m_inputManager.m_coreServices));
 
     // Set the original source element
     IFC_RETURN(rightTappedEventArgs->put_Source(pSource));
@@ -365,7 +366,7 @@ _Check_return_ HRESULT PointerInputProcessor::ProcessPointerInput(
     }
 
     // Create PointerEventArgs for PointerDown/Move/Up events
-    pPointerArgs.attach(new CPointerEventArgs(&m_inputManager.m_coreServices));
+    pPointerArgs.attach(DirectUI::MakeRuntimeEventArgs<CPointerEventArgs>(&m_inputManager.m_coreServices));
 
     pPointerArgs->SetGlobalPoint(xpContact);
     pPointerArgs->m_pPointerPoint = pMsg->m_pPointerPointNoRef;
@@ -496,7 +497,7 @@ _Check_return_ HRESULT PointerInputProcessor::ProcessPointerInput(
                     // If there is no flyout, app code may have done some processing during ContextRequested
                     // So, we fire ContextCanceled so that app code can undo whatever processing was done during ContextRequested
                     xref_ptr<CRoutedEventArgs> contextCancelArgs;
-                    IFC(contextCancelArgs.init(new CRoutedEventArgs()));
+                    IFC(contextCancelArgs.init(DirectUI::MakeRuntimeEventArgs<CRoutedEventArgs>()));
                     IFC(contextCancelArgs->put_Source(spDOContact.get()));
                     m_inputManager.m_coreServices.GetEventManager()->RaiseRoutedEvent(
                         EventHandle(KnownEventIndex::UIElement_ContextCanceled),
@@ -1552,7 +1553,7 @@ _Check_return_ HRESULT PointerInputProcessor::ReleasePointerCapture(_In_ CDepend
     // The PointerCaptureLost event is raised at the location of the last known
     // input device state.
     xref_ptr<CPointerEventArgs> pArgs;
-    pArgs.attach(new CPointerEventArgs(&m_inputManager.m_coreServices));
+    pArgs.attach(DirectUI::MakeRuntimeEventArgs<CPointerEventArgs>(&m_inputManager.m_coreServices));
 
     pArgs->SetGlobalPoint(pointLast);
 

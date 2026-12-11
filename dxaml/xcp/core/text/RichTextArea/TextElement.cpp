@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "NativeEventArgsFactory.h"
 
 #include <AccessKeyInvokedEventArgs.h>
 #include <AccessKeyShownEventArgs.h>
@@ -490,7 +491,7 @@ bool CTextElement::RaiseAccessKeyInvoked()
         ASSERT(pEventManager);
 
         xref_ptr<CAccessKeyInvokedEventArgs> spArgs;
-        spArgs.init(new CAccessKeyInvokedEventArgs());
+        spArgs.init(DirectUI::MakeRuntimeEventArgs<CAccessKeyInvokedEventArgs>());
 
         pEventManager->Raise(
             EventHandle(KnownEventIndex::TextElement_AccessKeyInvoked),
@@ -515,7 +516,7 @@ void CTextElement::RaiseAccessKeyShown(_In_z_ const wchar_t* strPressedKeys)
         ASSERT(pEventManager);
 
         xref_ptr<CAccessKeyDisplayRequestedEventArgs> spArgs;
-        IFCFAILFAST(spArgs.init(new CAccessKeyDisplayRequestedEventArgs(strPressedKeys)));
+        IFCFAILFAST(spArgs.init(DirectUI::MakeRuntimeEventArgs<CAccessKeyDisplayRequestedEventArgs>(strPressedKeys)));
 
         pEventManager->Raise(
             EventHandle(KnownEventIndex::TextElement_AccessKeyDisplayRequested),
@@ -536,7 +537,7 @@ void CTextElement::RaiseAccessKeyHidden()
         ASSERT(pEventManager);
 
         xref_ptr<CAccessKeyDisplayDismissedEventArgs> spArgs;
-        IFCFAILFAST(spArgs.init(new CAccessKeyDisplayDismissedEventArgs()));
+        IFCFAILFAST(spArgs.init(DirectUI::MakeRuntimeEventArgs<CAccessKeyDisplayDismissedEventArgs>()));
 
         pEventManager->Raise(
             EventHandle(KnownEventIndex::TextElement_AccessKeyDisplayDismissed),

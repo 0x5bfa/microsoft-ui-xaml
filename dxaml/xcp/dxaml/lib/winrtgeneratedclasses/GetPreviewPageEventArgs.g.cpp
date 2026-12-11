@@ -12,6 +12,7 @@
 #include "precomp.h"
 #include "GetPreviewPageEventArgs.g.h"
 #include "CoreEventArgsGroup.h"
+#include "UnifiedEventArgs.h"
 
 using namespace DirectUI;
 
@@ -41,6 +42,13 @@ HRESULT DirectUI::GetPreviewPageEventArgs::QueryInterfaceImpl(_In_ REFIID iid, _
 
     AddRefOuter();
     RRETURN(S_OK);
+}
+
+_Check_return_ HRESULT DirectUI::GetPreviewPageEventArgs::ActivateRuntimeEventArgs(_In_opt_ IInspectable* outer, _Outptr_ IInspectable** result)
+{
+    using Event = UnifiedEventArgs<CGetPreviewPageEventArgs, DirectUI::GetPreviewPageEventArgs>;
+    IFC_RETURN(Event::Activate(outer, result));
+    return S_OK;
 }
 
 CEventArgs* DirectUI::GetPreviewPageEventArgs::CreateCorePeer()

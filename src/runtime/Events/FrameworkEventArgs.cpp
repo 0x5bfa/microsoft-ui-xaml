@@ -3,6 +3,7 @@
 
 #include "precomp.h"
 #include "FrameworkEventArgs.h"
+#include "UnifiedEventArgs.h"
 
 using namespace DirectUI;
 
@@ -13,6 +14,11 @@ DirectUI::EventArgs::EventArgs() : m_pUnderlyingObject(nullptr)
 
 DirectUI::EventArgs::~EventArgs()
 {
+}
+
+_Check_return_ HRESULT DirectUI::EventArgs::ActivateRuntimeEventArgs(_In_opt_ IInspectable* outer, _Outptr_ IInspectable** result)
+{
+    return UnifiedEventArgs<CEventArgs, EventArgs>::Activate(outer, result);
 }
 
 HRESULT DirectUI::EventArgs::QueryInterfaceImpl(_In_ REFIID iid, _Outptr_ void** ppObject)

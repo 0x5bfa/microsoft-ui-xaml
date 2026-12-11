@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "NativeEventArgsFactory.h"
 #include "TextContextMenu.h"
 #include "TextBlockCommandHandler.h"
 #include "RichTextBlockCommandHandler.h"
@@ -214,7 +215,7 @@ _Check_return_ HRESULT TextContextMenu::RaiseContextMenuOpeningEvent(
 
         // Create the DO that represents the event args.
         xref_ptr<CContextMenuEventArgs> pArgs;
-        pArgs.attach(new CContextMenuEventArgs());
+        pArgs.attach(DirectUI::MakeRuntimeEventArgs<CContextMenuEventArgs>());
 
         pArgs->m_cursorLeft    = point.x;
         pArgs->m_cursorTop     = point.y;

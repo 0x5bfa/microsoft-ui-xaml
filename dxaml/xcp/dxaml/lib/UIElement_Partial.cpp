@@ -1649,7 +1649,7 @@ _Check_return_ HRESULT UIElement::OnBringIntoViewRequestedFromCore(_In_ CUIEleme
     ctl::ComPtr<DependencyObject> peer;
     ctl::ComPtr<IInspectable> argsPeer;
 
-    IFC_RETURN(args->CreateFrameworkPeer(&argsPeer));
+    IFC_RETURN(args->GetFrameworkPeer(&argsPeer));
     IFC_RETURN(DXamlCore::GetCurrent()->TryGetPeer(pUIElement, &peer));
 
     if (peer)

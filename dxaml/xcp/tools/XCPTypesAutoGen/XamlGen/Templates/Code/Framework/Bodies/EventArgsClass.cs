@@ -31,7 +31,11 @@ namespace XamlGen.Templates.Code.Framework.Bodies
             this.Write(this.ToStringHelper.ToStringWithCulture(IncludeTemplate<Copyright>()));
             this.Write("\r\n\r\n#include \"precomp.h\"\r\n#include \"");
             this.Write(this.ToStringHelper.ToStringWithCulture(Model.CppFrameworkGeneratedHeaderFileName));
-            this.Write("\"\r\n#include \"CoreEventArgsGroup.h\"\r\n\r\nusing namespace ");
+            this.Write("\"\r\n#include \"CoreEventArgsGroup.h\"\r\n");
+ if (Model.IdlClassInfo.IsActivatable && Model.IsEventArgsWithCorePeer) {
+            this.Write("#include \"UnifiedEventArgs.h\"\r\n");
+ }
+            this.Write("\r\nusing namespace ");
             this.Write(this.ToStringHelper.ToStringWithCulture(OMContext.DefaultImplementationNamespace));
             this.Write(";\r\n\r\n// Constructors/destructors.\r\n");
             this.Write(this.ToStringHelper.ToStringWithCulture(AsCppType(Model.GeneratedClassFullName)));
@@ -110,6 +114,17 @@ namespace XamlGen.Templates.Code.Framework.Bodies
             this.Write("::QueryInterfaceImpl(iid, ppObject));\r\n    }\r\n\r\n    AddRefOuter();\r\n    RRETURN(S" +
                     "_OK);\r\n}\r\n\r\n");
  if (Model.IdlClassInfo.IsActivatable && Model.IsEventArgsWithCorePeer) { 
+            this.Write("_Check_return_ HRESULT ");
+            this.Write(this.ToStringHelper.ToStringWithCulture(AsCppType(Model.GeneratedClassFullName)));
+            this.Write("::ActivateRuntimeEventArgs(_In_opt_ IInspectable* outer, _Outptr_ IInspectable** result)\r\n{\r\n    using Event = UnifiedEventArgs<");
+            this.Write(this.ToStringHelper.ToStringWithCulture(Model.CoreName));
+            this.Write(", ");
+            this.Write(this.ToStringHelper.ToStringWithCulture(AsCppType(Model.AbiImplementationFullName)));
+            this.Write(">;\r\n    IFC_RETURN(Event::Activate(outer, result");
+     if (Model.XamlClassFlags.RequiresCoreServices) {
+            this.Write(", DXamlCore::GetCurrent()->GetHandle()");
+     }
+            this.Write("));\r\n    return S_OK;\r\n}\r\n\r\n");
             this.Write("CEventArgs* ");
             this.Write(this.ToStringHelper.ToStringWithCulture(AsCppType(Model.GeneratedClassFullName)));
             this.Write("::CreateCorePeer()\r\n{\r\n");

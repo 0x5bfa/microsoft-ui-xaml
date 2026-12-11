@@ -9,6 +9,9 @@
 #include "precomp.h"
 #include "<#= Model.CppFrameworkGeneratedHeaderFileName #>"
 #include "CoreEventArgsGroup.h"
+<# if (Model.IdlClassInfo.IsActivatable && Model.IsEventArgsWithCorePeer) { #>
+#include "UnifiedEventArgs.h"
+<# } #>
 
 using namespace <#= OMContext.DefaultImplementationNamespace #>;
 
@@ -75,6 +78,13 @@ HRESULT <#= AsCppType(Model.GeneratedClassFullName) #>::QueryInterfaceImpl(_In_ 
 }
 
 <# if (Model.IdlClassInfo.IsActivatable && Model.IsEventArgsWithCorePeer) { #>
+_Check_return_ HRESULT <#= AsCppType(Model.GeneratedClassFullName) #>::ActivateRuntimeEventArgs(_In_opt_ IInspectable* outer, _Outptr_ IInspectable** result)
+{
+    using Event = UnifiedEventArgs<<#= Model.CoreName #>, <#= AsCppType(Model.AbiImplementationFullName) #>>;
+    IFC_RETURN(Event::Activate(outer, result<# if (Model.XamlClassFlags.RequiresCoreServices) { #>, DXamlCore::GetCurrent()->GetHandle()<# } #>));
+    return S_OK;
+}
+
 CEventArgs* <#= AsCppType(Model.GeneratedClassFullName) #>::CreateCorePeer()
 {
 <#     if (Model.XamlClassFlags.RequiresCoreServices) { #>

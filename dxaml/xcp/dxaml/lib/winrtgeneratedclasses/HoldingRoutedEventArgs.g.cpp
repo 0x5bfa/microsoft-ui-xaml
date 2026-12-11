@@ -12,6 +12,7 @@
 #include "precomp.h"
 #include "HoldingRoutedEventArgs.g.h"
 #include "CoreEventArgsGroup.h"
+#include "UnifiedEventArgs.h"
 
 using namespace DirectUI;
 
@@ -41,6 +42,13 @@ HRESULT DirectUI::HoldingRoutedEventArgs::QueryInterfaceImpl(_In_ REFIID iid, _O
 
     AddRefOuter();
     RRETURN(S_OK);
+}
+
+_Check_return_ HRESULT DirectUI::HoldingRoutedEventArgs::ActivateRuntimeEventArgs(_In_opt_ IInspectable* outer, _Outptr_ IInspectable** result)
+{
+    using Event = UnifiedEventArgs<CHoldingEventArgs, DirectUI::HoldingRoutedEventArgs>;
+    IFC_RETURN(Event::Activate(outer, result, DXamlCore::GetCurrent()->GetHandle()));
+    return S_OK;
 }
 
 CEventArgs* DirectUI::HoldingRoutedEventArgs::CreateCorePeer()

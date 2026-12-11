@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "NativeEventArgsFactory.h"
 #include <limits.h>
 #include "NodeStreamCache.h"
 #include <ParserAPI.h>
@@ -145,7 +146,7 @@ CApplication::FireStartupEvent()
         CEventManager *pEventManager = GetContext()->GetEventManager();
         if (pEventManager)
         {
-            CStartupEventArgs* pArgs = new CStartupEventArgs();
+            CStartupEventArgs* pArgs = DirectUI::MakeRuntimeEventArgs<CStartupEventArgs>();
 
             pEventManager->Raise(EventHandle(KnownEventIndex::Application_Startup), TRUE, this, pArgs);
             ReleaseInterface(pArgs);
@@ -226,7 +227,7 @@ CApplication::FireStartingEvent()
         CEventManager *pEventManager = GetContext()->GetEventManager();
         if (pEventManager)
         {
-            CStartupEventArgs* pArgs = new CStartupEventArgs();
+            CStartupEventArgs* pArgs = DirectUI::MakeRuntimeEventArgs<CStartupEventArgs>();
 
             pEventManager->Raise(EventHandle(KnownEventIndex::Application_Starting), TRUE, this, pArgs);
             ReleaseInterface(pArgs);

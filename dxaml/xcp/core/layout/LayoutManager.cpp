@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "NativeEventArgsFactory.h"
 #include "XamlTelemetry.h"
 #include "InputServices.h"
 
@@ -623,7 +624,7 @@ void CLayoutManager::RaiseSizeChangedEvents()
 
             if (auto layoutStorage = item.m_pElement->GetLayoutStorage())
             {
-                xref_ptr<CSizeChangedEventArgs> args = make_xref<CSizeChangedEventArgs>(item.m_oldSize, item.m_pElement->RenderSize);
+                xref_ptr<CSizeChangedEventArgs> args = DirectUI::MakeRuntimeEventArgsRef<CSizeChangedEventArgs>(item.m_oldSize, item.m_pElement->RenderSize);
                 // AddRef for args is done on the managed side
 
                 IGNOREHR(FxCallbacks::JoltHelper_RaiseEvent(
@@ -671,7 +672,7 @@ void CLayoutManager::RaiseEffectiveViewportChangedEvents()
             CREATEPARAMETERS cp(m_pCoreServices);
 
             xref_ptr<CEffectiveViewportChangedEventArgs> args;
-            args.init(new CEffectiveViewportChangedEventArgs(
+            args.init(DirectUI::MakeRuntimeEventArgs<CEffectiveViewportChangedEventArgs>(
                 item.GetEffectiveViewport(),
                 item.GetMaxViewport(),
                 item.GetBringIntoViewDistanceX(),

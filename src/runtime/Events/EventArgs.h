@@ -7,8 +7,25 @@
 class CAutomationPeerEventArgs;
 class CRoutedEventArgs;
 
+namespace DirectUI
+{
+    class EventArgsAllocation
+    {
+    public:
+        virtual _Check_return_ HRESULT GetProjection(_Outptr_ IInspectable** projection) = 0;
+        virtual void DestroyNative() = 0;
+
+    protected:
+        ~EventArgsAllocation() = default;
+    };
+
+    template <typename TNative, typename TFramework> class UnifiedEventArgs;
+}
+
 class CEventArgs: public IUnknown
 {
+    template <typename, typename> friend class DirectUI::UnifiedEventArgs;
+
 public:
     CEventArgs() : m_cRef(1)
     {
@@ -52,5 +69,6 @@ public:
     ULONG STDMETHODCALLTYPE Release() override;
 
 private:
+    DirectUI::EventArgsAllocation* m_allocation = nullptr;
     XUINT32 m_cRef;
 };

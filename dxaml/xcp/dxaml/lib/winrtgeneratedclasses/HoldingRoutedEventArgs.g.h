@@ -35,6 +35,9 @@ namespace DirectUI
         HoldingRoutedEventArgs();
         ~HoldingRoutedEventArgs() override;
 
+        using RuntimeEventArgsType = DirectUI::HoldingRoutedEventArgs;
+        static _Check_return_ HRESULT ActivateRuntimeEventArgs(_In_opt_ IInspectable* outer, _Outptr_ IInspectable** result);
+
         // Properties.
         IFACEMETHOD(get_PointerDeviceType)(_Out_ ABI::Microsoft::UI::Input::PointerDeviceType* pValue) override;
         IFACEMETHOD(get_HoldingState)(_Out_ ABI::Microsoft::UI::Input::HoldingState* pValue) override;

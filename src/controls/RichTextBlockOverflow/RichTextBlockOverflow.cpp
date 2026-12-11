@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "NativeEventArgsFactory.h"
 
 #include "BlockLayoutEngine.h"
 #include "DrawingContext.h"
@@ -1059,7 +1060,7 @@ void CRichTextBlockOverflow::RaiseIsTextTrimmedChangedEvent()
     CEventManager *const eventManager = GetContext()->GetEventManager();
     // Create the DO that represents the event args.
     xref_ptr<CIsTextTrimmedChangedEventArgs> args;
-    args.init(new CIsTextTrimmedChangedEventArgs());
+    args.init(DirectUI::MakeRuntimeEventArgs<CIsTextTrimmedChangedEventArgs>());
     // Raise event.
     eventManager->Raise(EventHandle(KnownEventIndex::RichTextBlockOverflow_IsTextTrimmedChanged), true, this, args);
 }

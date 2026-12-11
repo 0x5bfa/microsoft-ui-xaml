@@ -15064,7 +15064,7 @@ ScrollViewer::RaiseDirectManipulationStarted()
     if (pEventSource->HasHandlers())
     {
         ctl::ComPtr<EventArgs> spArgs;
-        IFC(ctl::make(&spArgs));
+        IFC(DirectUI::MakeRuntimeFrameworkEventArgs(&spArgs));
         IFC(pEventSource->Raise(ctl::as_iinspectable(this), spArgs.Get()));
     }
 
@@ -15082,7 +15082,7 @@ ScrollViewer::RaiseDirectManipulationCompleted()
     if (pEventSource->HasHandlers())
     {
         ctl::ComPtr<EventArgs> spArgs;
-        IFC(ctl::make(&spArgs));
+        IFC(DirectUI::MakeRuntimeFrameworkEventArgs(&spArgs));
         IFC(pEventSource->Raise(ctl::as_iinspectable(this), spArgs.Get()));
     }
 

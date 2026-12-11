@@ -36,6 +36,9 @@ namespace DirectUI
         ManipulationStartingRoutedEventArgs();
         ~ManipulationStartingRoutedEventArgs() override;
 
+        using RuntimeEventArgsType = DirectUI::ManipulationStartingRoutedEventArgs;
+        static _Check_return_ HRESULT ActivateRuntimeEventArgs(_In_opt_ IInspectable* outer, _Outptr_ IInspectable** result);
+
         // Properties.
         IFACEMETHOD(get_Mode)(_Out_ ABI::Microsoft::UI::Xaml::Input::ManipulationModes* pValue) override;
         IFACEMETHOD(put_Mode)(ABI::Microsoft::UI::Xaml::Input::ManipulationModes value) override;

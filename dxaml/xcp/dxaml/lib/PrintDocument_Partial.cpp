@@ -95,7 +95,7 @@ HRESULT PrintDocument::PaginateImpl(
         spContext->m_pPrintTaskOptions));
 
     // Create and initialize PaginateEventArgs
-    IFC(ctl::make(&spPaginateEventArgs));
+    IFC(DirectUI::MakeRuntimeFrameworkEventArgs(&spPaginateEventArgs));
     IFC(spPaginateEventArgs->put_PrintTaskOptions(spContext->m_pPrintTaskOptions));
     IFC(spPaginateEventArgs->put_CurrentPreviewPageNumber(spContext->m_currentJobPage));
 
@@ -138,7 +138,7 @@ HRESULT PrintDocument::MakePageImpl(
         spContext->m_makePageWidth,
         spContext->m_makePageHeight));
 
-    IFC(ctl::make(&spGetPreviewPageEventArgs));
+    IFC(DirectUI::MakeRuntimeFrameworkEventArgs(&spGetPreviewPageEventArgs));
     IFC(spGetPreviewPageEventArgs->put_PageNumber(spContext->m_makePageDesiredJobPage));
 
     // Raise the PrintDocument.GetPreviewPage event to request print visuals from the application.
@@ -169,7 +169,7 @@ HRESULT PrintDocument::MakeDocumentImpl(
         spContext->m_pPrintPackageTarget,
         spContext->m_pPrintTaskOptions));
 
-    IFC(ctl::make(&spAddPagesEventArgs));
+    IFC(DirectUI::MakeRuntimeFrameworkEventArgs(&spAddPagesEventArgs));
     IFC(spAddPagesEventArgs->put_PrintTaskOptions(spContext->m_pPrintTaskOptions));
 
     // Raise the PrintDocument.AddPages event to tell the application that it is time to print.

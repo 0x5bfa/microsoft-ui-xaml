@@ -68,6 +68,7 @@
         <ClCompile Include="..\DependencyObjectAbstractionHelpers.cpp"/>
         <ClCompile Include="..\DependencyPropertyHandle.cpp"/>
         <ClCompile Include="$(RuntimeSourcePath)\Events\FrameworkEventArgs.cpp"/>
+        <ClCompile Include="$(RuntimeSourcePath)\Events\NativeEventArgsFactory.cpp"/>
         <ClCompile Include="..\PropertyPathStep.cpp"/>
         <ClCompile Include="..\PropertyPath.cpp"/>
         <ClCompile Include="..\DependencyObjectPropertyAccess.cpp"/>

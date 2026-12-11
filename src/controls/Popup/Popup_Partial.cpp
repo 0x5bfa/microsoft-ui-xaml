@@ -1293,7 +1293,7 @@ _Check_return_ HRESULT Popup::SetPositionFromPlacement(float xPlacementTargetAdj
             if (ShouldRaiseEvent(static_cast<KnownEventIndex>(KnownEventIndex::Popup_ActualPlacementChanged)))
             {
                 ctl::ComPtr<EventArgs> eventArgs;
-                IFC_RETURN(ctl::make(&eventArgs));
+                IFC_RETURN(DirectUI::MakeRuntimeFrameworkEventArgs(&eventArgs));
 
                 ActualPlacementChangedEventSourceType* eventSource;
                 IFC_RETURN(PopupGenerated::GetActualPlacementChangedEventSourceNoRef(&eventSource));

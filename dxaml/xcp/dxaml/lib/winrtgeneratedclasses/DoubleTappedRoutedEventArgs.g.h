@@ -35,6 +35,9 @@ namespace DirectUI
         DoubleTappedRoutedEventArgs();
         ~DoubleTappedRoutedEventArgs() override;
 
+        using RuntimeEventArgsType = DirectUI::DoubleTappedRoutedEventArgs;
+        static _Check_return_ HRESULT ActivateRuntimeEventArgs(_In_opt_ IInspectable* outer, _Outptr_ IInspectable** result);
+
         // Properties.
         IFACEMETHOD(get_PointerDeviceType)(_Out_ ABI::Microsoft::UI::Input::PointerDeviceType* pValue) override;
         IFACEMETHOD(get_Handled)(_Out_ BOOLEAN* pValue) override;

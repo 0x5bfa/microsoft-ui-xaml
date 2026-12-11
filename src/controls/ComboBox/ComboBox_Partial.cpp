@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "NativeEventArgsFactory.h"
 #include "ComboBox.g.h"
 #include "ComboBoxAutomationPeer.g.h"
 #include "ComboBoxItem.g.h"
@@ -1889,7 +1890,7 @@ ComboBox::RaiseDropDownOpenChangedEvents(
     ctl::ComPtr<IInspectable> spArgsAsI;
 
     // Create the args
-    IFC(ctl::make(&spRoutedEventArgs));
+    IFC(DirectUI::MakeRuntimeFrameworkEventArgs(&spRoutedEventArgs));
     IFC(spRoutedEventArgs->put_OriginalSource(ctl::as_iinspectable(this)));
     IFC(spRoutedEventArgs.As(&spArgsAsI));
 
@@ -4315,11 +4316,11 @@ _Check_return_ HRESULT ComboBox::RaiseTextSubmittedEvent(
     _Out_ BOOLEAN* isHandled)
 {
     //// Create and set event args
-    xref_ptr<CComboBoxTextSubmittedEventArgs> eventArgs = make_xref<CComboBoxTextSubmittedEventArgs>(text.Get());
+    xref_ptr<CComboBoxTextSubmittedEventArgs> eventArgs = DirectUI::MakeRuntimeEventArgsRef<CComboBoxTextSubmittedEventArgs>(text.Get());
 
     //// Raise TextSubmitted event
     ctl::ComPtr<IInspectable> pArgsAsI;
-    IFC_RETURN(eventArgs->CreateFrameworkPeer(&pArgsAsI));
+    IFC_RETURN(eventArgs->GetFrameworkPeer(&pArgsAsI));
     ctl::ComPtr<IComboBoxTextSubmittedEventArgs> pArgs;
     pArgsAsI.As(&pArgs);
     TextSubmittedEventSourceType *pEventSource = nullptr;

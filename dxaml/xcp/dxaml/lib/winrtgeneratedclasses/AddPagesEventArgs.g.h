@@ -34,6 +34,9 @@ namespace DirectUI
         AddPagesEventArgsGenerated();
         ~AddPagesEventArgsGenerated() override;
 
+        using RuntimeEventArgsType = DirectUI::AddPagesEventArgs;
+        static _Check_return_ HRESULT ActivateRuntimeEventArgs(_In_opt_ IInspectable* outer, _Outptr_ IInspectable** result);
+
         // Properties.
         IFACEMETHOD(get_PrintTaskOptions)(_Outptr_result_maybenull_ ABI::Windows::Graphics::Printing::IPrintTaskOptionsCore** ppValue) override;
         _Check_return_ HRESULT put_PrintTaskOptions(_In_opt_ ABI::Windows::Graphics::Printing::IPrintTaskOptionsCore* pValue);

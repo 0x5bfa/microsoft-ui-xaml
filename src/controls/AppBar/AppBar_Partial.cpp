@@ -1022,7 +1022,7 @@ AppBar::OnIsOpenChanged(bool isOpen)
     // re-templated app, then fire the Opened/Closed events as well.
     {
         ctl::ComPtr<RoutedEventArgs> routedEventArgs;
-        IFC_RETURN(ctl::make(&routedEventArgs));
+        IFC_RETURN(DirectUI::MakeRuntimeFrameworkEventArgs(&routedEventArgs));
         IFC_RETURN(routedEventArgs->put_OriginalSource(ctl::as_iinspectable(this)));
         auto inspArgs = ctl::as_iinspectable(routedEventArgs.Get());
 
@@ -1231,7 +1231,7 @@ AppBar::OnDisplayModesStateChanged(_In_ IInspectable* pSender, xaml::IVisualStat
     {
         // Create the event args we'll use for our Opened/Closed events.
         ctl::ComPtr<RoutedEventArgs> routedEventArgs;
-        IFC_RETURN(ctl::make(&routedEventArgs));
+        IFC_RETURN(DirectUI::MakeRuntimeFrameworkEventArgs(&routedEventArgs));
         IFC_RETURN(routedEventArgs->put_OriginalSource(ctl::as_iinspectable(this)));
         auto inspArgs = ctl::as_iinspectable(routedEventArgs.Get());
 

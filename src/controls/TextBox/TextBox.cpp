@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "NativeEventArgsFactory.h"
 #include "TextBox.h"
 #include "Indexes.g.h"
 #include "XboxUtility.h"
@@ -422,7 +423,7 @@ _Check_return_ HRESULT CTextBox::UpdateTextProperty(_In_ const bool notifyProper
             m_isTextChangingFiring = false;
 
             xref_ptr<CTextChangedEventArgs> asyncArgs;
-            asyncArgs.attach(new CTextChangedEventArgs());
+            asyncArgs.attach(DirectUI::MakeRuntimeEventArgs<CTextChangedEventArgs>());
             pEventManager->RaiseRoutedEvent(EventHandle(KnownEventIndex::TextBox_TextChanged), this, asyncArgs);
 
             propertyChangeListening = core->UIAClientsAreListening(UIAXcp::AEPropertyChanged) == S_OK;
@@ -561,7 +562,7 @@ _Check_return_ HRESULT CTextBox::OnSelectionChanged()
     if (pEventManager)
     {
         xref_ptr<CRoutedEventArgs> spArgs;
-        spArgs.init(new CRoutedEventArgs());
+        spArgs.init(DirectUI::MakeRuntimeEventArgs<CRoutedEventArgs>());
 
         pEventManager->RaiseRoutedEvent(EventHandle(KnownEventIndex::TextBox_SelectionChanged), this, spArgs);
 

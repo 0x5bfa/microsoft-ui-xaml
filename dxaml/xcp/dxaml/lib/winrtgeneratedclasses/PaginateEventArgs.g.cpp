@@ -12,6 +12,7 @@
 #include "precomp.h"
 #include "PaginateEventArgs.g.h"
 #include "CoreEventArgsGroup.h"
+#include "UnifiedEventArgs.h"
 
 using namespace DirectUI;
 
@@ -41,6 +42,13 @@ HRESULT DirectUI::PaginateEventArgsGenerated::QueryInterfaceImpl(_In_ REFIID iid
 
     AddRefOuter();
     RRETURN(S_OK);
+}
+
+_Check_return_ HRESULT DirectUI::PaginateEventArgsGenerated::ActivateRuntimeEventArgs(_In_opt_ IInspectable* outer, _Outptr_ IInspectable** result)
+{
+    using Event = UnifiedEventArgs<CPaginateEventArgs, DirectUI::PaginateEventArgs>;
+    IFC_RETURN(Event::Activate(outer, result));
+    return S_OK;
 }
 
 CEventArgs* DirectUI::PaginateEventArgsGenerated::CreateCorePeer()

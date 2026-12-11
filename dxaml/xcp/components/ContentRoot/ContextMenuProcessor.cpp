@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "NativeEventArgsFactory.h"
 #include "ContextMenuProcessor.h"
 
 #include <Indexes.g.h>
@@ -49,7 +50,7 @@ _Check_return_ HRESULT ContextMenuProcessor::RaiseContextRequestedEvent(
     _In_ bool isTouchInput)
 {
     xref_ptr<CContextRequestedEventArgs> contextRequestedArgs;
-    IFC_RETURN(contextRequestedArgs.init(new CContextRequestedEventArgs(&m_contentRoot.GetCoreServices())));
+    IFC_RETURN(contextRequestedArgs.init(DirectUI::MakeRuntimeEventArgs<CContextRequestedEventArgs>(&m_contentRoot.GetCoreServices())));
 
     IFC_RETURN(contextRequestedArgs->put_Source(pSource));
     contextRequestedArgs->SetGlobalPoint(point);

@@ -433,7 +433,7 @@ SplitMenuFlyoutItem::OnKeyUp(_In_ xaml_input::IKeyRoutedEventArgs* args)
         key == wsy::VirtualKey_GamepadA)
     {
         ctl::ComPtr<RoutedEventArgs> spArgs;
-        IFC(ctl::make(&spArgs));
+        IFC(DirectUI::MakeRuntimeFrameworkEventArgs(&spArgs));
 
         bool primaryHasFocus = false;
         bool secondaryHasFocus = false;

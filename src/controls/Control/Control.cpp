@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "NativeEventArgsFactory.h"
 
 #include "ThemeResource.h"
 #include "FocusProperties.h"
@@ -869,7 +870,7 @@ _Check_return_ HRESULT CControl::RaiseIsEnabledChangedEvent(_In_ CValue *pValue)
     CEventManager *pEventManager = GetContext()->GetEventManager();
     CIsEnabledChangedEventArgs *pEventArgs = NULL;
 
-    pEventArgs = new CIsEnabledChangedEventArgs();
+    pEventArgs = DirectUI::MakeRuntimeEventArgs<CIsEnabledChangedEventArgs>();
 
     ASSERT(pValue->GetType() == valueBool);
     pEventArgs->m_fNewValue = pValue->AsBool();
@@ -905,7 +906,7 @@ void CControl::RaiseValidationErrorEvent(
     }
 
     xref_ptr<CInputValidationErrorEventArgs> eventArgs;
-    eventArgs.attach(new CInputValidationErrorEventArgs(action, error));
+    eventArgs.attach(DirectUI::MakeRuntimeEventArgs<CInputValidationErrorEventArgs>(action, error));
 
     GetContext()->GetEventManager()->Raise(EventHandle(GetTargetValidationErrorEvent()),TRUE, this, eventArgs.get());
 }
@@ -2055,6 +2056,6 @@ KnownEventIndex CControl::GetTargetValidationErrorEvent() const
 void CControl::RaiseHasValidationErrorsChanged(KnownEventIndex errorsChangedIndex, bool newValue)
 {
     xref_ptr<CHasValidationErrorsChangedEventArgs> eventArgs;
-    eventArgs.attach(new CHasValidationErrorsChangedEventArgs(newValue));
+    eventArgs.attach(DirectUI::MakeRuntimeEventArgs<CHasValidationErrorsChangedEventArgs>(newValue));
     GetContext()->GetEventManager()->Raise(EventHandle(errorsChangedIndex), TRUE, this, eventArgs.get());
 }

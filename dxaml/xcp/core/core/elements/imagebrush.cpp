@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "NativeEventArgsFactory.h"
 #include <ImageDecodeBoundsFinder.h>
 
 //------------------------------------------------------------------------
@@ -517,7 +518,7 @@ CImageBrush::FireImageFailed(_In_ XUINT32 iErrorCode)
     }
     else if (pEventManager)
     {
-        pErrArgs = new CErrorEventArgs(GetContext());
+        pErrArgs = DirectUI::MakeRuntimeEventArgs<CErrorEventArgs>(GetContext());
         pErrArgs->m_eType = ImageError;
         pErrArgs->m_iErrorCode = iErrorCode;
 
@@ -553,7 +554,7 @@ CImageBrush::FireImageOpened()
     IFCPTR(pEventManager);
 
     {
-        pEventArgs = new CRoutedEventArgs();
+        pEventArgs = DirectUI::MakeRuntimeEventArgs<CRoutedEventArgs>();
 
         pEventManager->Raise(
             EventHandle(KnownEventIndex::ImageBrush_ImageOpened),

@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "NativeEventArgsFactory.h"
 #include "XamlTelemetry.h"
 #include <RuntimeEnabledFeatures.h>
 #include <DependencyLocator.h>
@@ -2101,7 +2102,7 @@ CFocusManager::UpdateFocus(_In_ const FocusMovement& movement)
         else
         {
             xref_ptr<CFocusManagerLostFocusEventArgs>  spFocusManagerLostFocusEventArgs;
-            spFocusManagerLostFocusEventArgs.attach(new CFocusManagerLostFocusEventArgs(nullptr, correlationId));
+            spFocusManagerLostFocusEventArgs.attach(DirectUI::MakeRuntimeEventArgs<CFocusManagerLostFocusEventArgs>(nullptr, correlationId));
             // Raise the FocusManagerLostFocus event asynchronously
             pEventManager->Raise(
                 EventHandle(KnownEventIndex::FocusManager_LostFocus),
@@ -2117,7 +2118,7 @@ CFocusManager::UpdateFocus(_In_ const FocusMovement& movement)
         else
         {
             xref_ptr<CFocusManagerGotFocusEventArgs>  spFocusManagerGotFocusEventArgs;
-            spFocusManagerGotFocusEventArgs.attach(new CFocusManagerGotFocusEventArgs(m_pFocusedElement, correlationId));
+            spFocusManagerGotFocusEventArgs.attach(DirectUI::MakeRuntimeEventArgs<CFocusManagerGotFocusEventArgs>(m_pFocusedElement, correlationId));
             // Raise the FocusManagerGotFocus event asynchronously
             pEventManager->Raise(
                 EventHandle(KnownEventIndex::FocusManager_GotFocus),
@@ -2233,8 +2234,8 @@ CFocusManager::RaiseLostFocusEvent(
     IFCPTR_RETURN(pEventManager);
 
     // Create DO that represents the LostFocus event args
-    spLostFocusEventArgs.attach(new CRoutedEventArgs());
-    spFocusManagerLostFocusEventArgs.attach(new CFocusManagerLostFocusEventArgs(pLostFocusElement, correlationId));
+    spLostFocusEventArgs.attach(DirectUI::MakeRuntimeEventArgs<CRoutedEventArgs>());
+    spFocusManagerLostFocusEventArgs.attach(DirectUI::MakeRuntimeEventArgs<CFocusManagerLostFocusEventArgs>(pLostFocusElement, correlationId));
 
     // Set the LostFocus Source value on the routed event args
     IFCFAILFAST(spLostFocusEventArgs->put_Source(pLostFocusElement));
@@ -2366,8 +2367,8 @@ CFocusManager::RaiseGotFocusEvent(
     IFCPTR_RETURN(pEventManager);
 
     // Create DO that represents the GotFocus event args
-    spGotFocusEventArgs.attach(new CRoutedEventArgs());
-    spFocusManagerGotFocusEventArgs.attach(new CFocusManagerGotFocusEventArgs(m_pFocusedElement, correlationId));
+    spGotFocusEventArgs.attach(DirectUI::MakeRuntimeEventArgs<CRoutedEventArgs>());
+    spFocusManagerGotFocusEventArgs.attach(DirectUI::MakeRuntimeEventArgs<CFocusManagerGotFocusEventArgs>(m_pFocusedElement, correlationId));
 
     // Set the GotFocus Source value on the routed event args
     IFCFAILFAST(spGotFocusEventArgs->put_Source(pGotFocusElement));
@@ -2406,7 +2407,7 @@ CFocusManager::RaiseFocusElementRemovedEvent(
     _In_ CDependencyObject* currentNextFocusableElement)
 {
     xref_ptr<CFocusedElementRemovedEventArgs> eventArgs;
-    eventArgs.attach(new CFocusedElementRemovedEventArgs(m_pFocusedElement, currentNextFocusableElement));
+    eventArgs.attach(DirectUI::MakeRuntimeEventArgs<CFocusedElementRemovedEventArgs>(m_pFocusedElement, currentNextFocusableElement));
 
     VERIFYHR(FxCallbacks::JoltHelper_RaiseEvent(
         nullptr /* target */,
@@ -2904,7 +2905,7 @@ bool CFocusManager::RaiseChangingFocusEvent(
 
     DirectUI::FocusInputDeviceKind deviceKind =  m_contentRoot.GetInputManager().GetLastFocusInputDeviceKind();
 
-    pChangingFocusEventArgs.attach(new ChangingFocusEventArgs(
+    pChangingFocusEventArgs.attach(DirectUI::MakeRuntimeEventArgs<ChangingFocusEventArgs>(
         pLosingFocusElement,
         pGettingFocusElement,
         newFocusState,
@@ -3130,7 +3131,7 @@ void CFocusManager::RaiseNoFocusCandidateFoundEvent(
         CEventManager* const pEventManager = m_pCoreService->GetEventManager();
         DirectUI::FocusInputDeviceKind deviceKind = m_contentRoot.GetInputManager().GetLastFocusInputDeviceKind();
 
-        pNoFocusCandidateFoundEventArgs.attach(new CNoFocusCandidateFoundEventArgs(
+        pNoFocusCandidateFoundEventArgs.attach(DirectUI::MakeRuntimeEventArgs<CNoFocusCandidateFoundEventArgs>(
             navigationDirection,
             deviceKind
         ));
@@ -3310,7 +3311,7 @@ _Check_return_ HRESULT CFocusManager::SetWindowFocus(
     if (focusedElement)
     {
         // Create the DO that represents the event args
-        IFC_RETURN(args.init(new CRoutedEventArgs()));
+        IFC_RETURN(args.init(DirectUI::MakeRuntimeEventArgs<CRoutedEventArgs>()));
 
         // Call raise event AND reset handled to false if this is not ours
         if (isFocused)
@@ -3374,7 +3375,7 @@ _Check_return_ HRESULT CFocusManager::SetWindowFocus(
                     TRUE /* bIgnoreVisibility */);
 
                 xref_ptr<CFocusManagerLostFocusEventArgs> spFocusManagerLostFocusEventArgs;
-                spFocusManagerLostFocusEventArgs.attach(new CFocusManagerLostFocusEventArgs(nullptr, correlationId));
+                spFocusManagerLostFocusEventArgs.attach(DirectUI::MakeRuntimeEventArgs<CFocusManagerLostFocusEventArgs>(nullptr, correlationId));
                 // Raise the FocusManagerLostFocus event to the focus manager asynchronously
                 m_pCoreService->GetEventManager()->Raise(
                     EventHandle(KnownEventIndex::FocusManager_LostFocus),
@@ -3383,7 +3384,7 @@ _Check_return_ HRESULT CFocusManager::SetWindowFocus(
                     spFocusManagerLostFocusEventArgs.get());
 
                 xref_ptr<CFocusManagerGotFocusEventArgs> spFocusManagerGotFocusEventArgs;
-                spFocusManagerGotFocusEventArgs.attach(new CFocusManagerGotFocusEventArgs(focusedElement, correlationId));
+                spFocusManagerGotFocusEventArgs.attach(DirectUI::MakeRuntimeEventArgs<CFocusManagerGotFocusEventArgs>(focusedElement, correlationId));
                 // Raise the FocusManagerGotFocus event to the focus manager asynchronously
                 m_pCoreService->GetEventManager()->Raise(
                     EventHandle(KnownEventIndex::FocusManager_GotFocus),
@@ -3463,7 +3464,7 @@ _Check_return_ HRESULT CFocusManager::SetWindowFocus(
                 TRUE /* bIgnoreVisibility */);
 
             xref_ptr<CFocusManagerLostFocusEventArgs> spFocusManagerLostFocusEventArgs;
-            spFocusManagerLostFocusEventArgs.attach(new CFocusManagerLostFocusEventArgs(focusedElement, correlationId));
+            spFocusManagerLostFocusEventArgs.attach(DirectUI::MakeRuntimeEventArgs<CFocusManagerLostFocusEventArgs>(focusedElement, correlationId));
             // Raise the FocusManagerLostFocus event to the focus manager asynchronously
             m_pCoreService->GetEventManager()->Raise(
                 EventHandle(KnownEventIndex::FocusManager_LostFocus),
@@ -3472,7 +3473,7 @@ _Check_return_ HRESULT CFocusManager::SetWindowFocus(
                 spFocusManagerLostFocusEventArgs.get());
 
             xref_ptr<CFocusManagerGotFocusEventArgs> spFocusManagerGotFocusEventArgs;
-            spFocusManagerGotFocusEventArgs.attach(new CFocusManagerGotFocusEventArgs(nullptr, correlationId));
+            spFocusManagerGotFocusEventArgs.attach(DirectUI::MakeRuntimeEventArgs<CFocusManagerGotFocusEventArgs>(nullptr, correlationId));
             // Raise the FocusManagerGotFocus event to the focus manager asynchronously
             m_pCoreService->GetEventManager()->Raise(
                 EventHandle(KnownEventIndex::FocusManager_GotFocus),

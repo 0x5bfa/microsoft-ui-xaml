@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "NativeEventArgsFactory.h"
 #include <functional>
 
 #include "BlockLayoutEngine.h"
@@ -1570,7 +1571,7 @@ void CRichTextBlock::RaiseIsTextTrimmedChangedEvent()
     CEventManager *const eventManager = GetContext()->GetEventManager();
     // Create the DO that represents the event args.
     xref_ptr<CIsTextTrimmedChangedEventArgs> args;
-    args.init(new CIsTextTrimmedChangedEventArgs());
+    args.init(DirectUI::MakeRuntimeEventArgs<CIsTextTrimmedChangedEventArgs>());
     // Raise event.
     eventManager->Raise(EventHandle(KnownEventIndex::RichTextBlock_IsTextTrimmedChanged), true, this, args);
 }
@@ -2232,7 +2233,7 @@ _Check_return_ HRESULT CRichTextBlock::RaiseSelectionChangedEvent()
         pEventManager = core->GetEventManager();
         if (pEventManager)
         {
-            pArgs = make_xref<CRoutedEventArgs>();
+            pArgs = DirectUI::MakeRuntimeEventArgsRef<CRoutedEventArgs>();
 
             // Raise event.
             pEventManager->RaiseRoutedEvent(EventHandle(KnownEventIndex::RichTextBlock_SelectionChanged), this, pArgs.get());

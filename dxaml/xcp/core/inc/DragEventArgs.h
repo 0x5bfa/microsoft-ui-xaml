@@ -6,6 +6,8 @@
 
 class CDragEventArgs final : public CInputPointEventArgs
 {
+    template <typename, typename> friend class DirectUI::UnifiedEventArgs;
+
 public:
     static _Check_return_ HRESULT Create(_In_ CCoreServices* pCore, _Outptr_ CDragEventArgs** ppArgs, _In_opt_ IInspectable* pWinRtDragInfo = nullptr, _In_opt_ IInspectable* pDragDropAsyncOperation = nullptr);
 

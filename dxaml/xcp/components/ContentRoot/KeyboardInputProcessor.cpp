@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "NativeEventArgsFactory.h"
 #include "InputManager.h"
 
 #include "KeyboardInputProcessor.h"
@@ -105,7 +106,7 @@ _Check_return_ HRESULT KeyboardInputProcessor::ProcessKeyboardInput(
     }
 
     // Create the DO that represents the event args
-    keyEventArgs.init(new CKeyEventArgs());
+    keyEventArgs.init(DirectUI::MakeRuntimeEventArgs<CKeyEventArgs>());
 
     // set the platformKeyCode value
 
@@ -687,7 +688,7 @@ _Check_return_ HRESULT KeyboardInputProcessor::RaiseCharacterReceivedEvent(
     {
         CDependencyObject* source = contentRoot->GetFocusManagerNoRef()->GetFocusedElementNoRef();
         xref_ptr<CCharacterReceivedRoutedEventArgs> characterReceivedEventArgs;
-        characterReceivedEventArgs.init(new CCharacterReceivedRoutedEventArgs());
+        characterReceivedEventArgs.init(DirectUI::MakeRuntimeEventArgs<CCharacterReceivedRoutedEventArgs>());
 
         // Set the source as the public visual root if the focus isn't set or focus is on the root ScrollViewer.
         if (source == nullptr || source == contentRoot->GetVisualTreeNoRef()->GetRootScrollViewer())

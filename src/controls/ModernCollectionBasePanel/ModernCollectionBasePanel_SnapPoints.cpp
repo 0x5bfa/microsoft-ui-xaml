@@ -158,7 +158,7 @@ _Check_return_ HRESULT ModernCollectionBasePanel::UpdateSnapPoints()
             ctl::ComPtr<EventArgs> spArgs;
 
             // Create the args
-            IFC(ctl::make<EventArgs>(&spArgs));
+            IFC(DirectUI::MakeRuntimeFrameworkEventArgs<DirectUI::EventArgs>(&spArgs));
 
             // Raise the event
             IFC(GetHorizontalSnapPointsChangedEventSourceNoRef(&pEventSource));
@@ -170,7 +170,7 @@ _Check_return_ HRESULT ModernCollectionBasePanel::UpdateSnapPoints()
             ctl::ComPtr<EventArgs> spArgs;
 
             // Create the args
-            IFC(ctl::make<EventArgs>(&spArgs));
+            IFC(DirectUI::MakeRuntimeFrameworkEventArgs<DirectUI::EventArgs>(&spArgs));
 
             // Raise the event
             IFC(GetVerticalSnapPointsChangedEventSourceNoRef(&pEventSource));

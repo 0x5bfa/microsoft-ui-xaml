@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "NativeEventArgsFactory.h"
 #include <RenderingResourceDiagnostics.h>
 #include <XamlProfilerTracing.h>
 
@@ -565,7 +566,7 @@ CSwapChainPanel::RaiseCompositionScaleChangedEvent()
 
     CEventManager *pEventManager = GetContext()->GetEventManager();
     EventHandle hEvent(KnownEventIndex::SwapChainPanel_CompositionScaleChanged);
-    pArgs = new CEventArgs();
+    pArgs = DirectUI::MakeRuntimeEventArgs<CEventArgs>();
     pEventManager->Raise(hEvent, TRUE, this, pArgs);
 
     ReleaseInterfaceNoNULL(pArgs);

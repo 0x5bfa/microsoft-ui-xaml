@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "NativeEventArgsFactory.h"
 #include <UIThreadScheduler.h>
 #include "ReentrancyGuard.h"
 #include <IHwndComponentHost.h>
@@ -403,7 +404,7 @@ _Check_return_ HRESULT CEventManager::RaiseLoadedEvent()
         IFC_RETURN(E_FAIL);
     }
 
-    xref_ptr<CEventArgs> spLoadedArgs = make_xref<CRoutedEventArgs>();
+    xref_ptr<CEventArgs> spLoadedArgs = DirectUI::MakeRuntimeEventArgsRef<CRoutedEventArgs>();
 
     // Firing loaded events may add new objects to the loaded event list. To maintain historical
     // behavior, we must raise events on them synchronously, in the current invocation of RaiseLoadedEvent.

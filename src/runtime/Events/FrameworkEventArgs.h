@@ -5,6 +5,7 @@
 
 #include "WeakReferenceSource.h"
 #include "EventArgs.h" // uses CEventArgs
+#include <type_traits>
 #include <xref_ptr.h>
 
 namespace DirectUI
@@ -15,6 +16,9 @@ namespace DirectUI
     public:
         EventArgs();
         ~EventArgs() override;
+
+        using RuntimeEventArgsType = EventArgs;
+        static _Check_return_ HRESULT ActivateRuntimeEventArgs(_In_opt_ IInspectable* outer, _Outptr_ IInspectable** result);
 
         _Check_return_ HRESULT Initialize(_In_ CEventArgs* pUnderlyingObject)
         {
@@ -37,4 +41,14 @@ namespace DirectUI
     private:
         xref_ptr<CEventArgs> m_pUnderlyingObject;
     };
+
+    template <typename T>
+    _Check_return_ HRESULT MakeRuntimeFrameworkEventArgs(ctl::Internal::ComPtrRef<ctl::ComPtr<T>> result)
+    {
+        static_assert(std::is_same_v<T, typename T::RuntimeEventArgsType>);
+        ctl::ComPtr<IInspectable> instance;
+        IFC_RETURN(T::ActivateRuntimeEventArgs(nullptr, &instance));
+        IFC_RETURN(instance.As(result));
+        return S_OK;
+    }
 }

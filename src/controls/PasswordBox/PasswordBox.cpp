@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "NativeEventArgsFactory.h"
 #include "XamlTelemetry.h"
 #include "PasswordBox.h"
 #include "Indexes.g.h"
@@ -409,7 +410,7 @@ _Check_return_ HRESULT CPasswordBox::OnContentChanged(_In_ const bool fTextChang
             IFC_RETURN(FxCallbacks::PasswordBox_OnPasswordChangingHandler(this, fTextChanged));
 
             xref_ptr<CRoutedEventArgs> spArgs;
-            spArgs.init(new CRoutedEventArgs());
+            spArgs.init(DirectUI::MakeRuntimeEventArgs<CRoutedEventArgs>());
 
             pEventManager->RaiseRoutedEvent(
                 EventHandle(KnownEventIndex::PasswordBox_PasswordChanged), this, spArgs);

@@ -48,7 +48,7 @@ _Check_return_ HRESULT CRoutedEventArgs::PegManagedPeerForRoutedEventArgs()
 {
     if (m_pPeggedDXamlPeer == nullptr)
     {
-        IFC_RETURN(CreateFrameworkPeer(&m_pPeggedDXamlPeer));
+        IFC_RETURN(CEventArgs::GetFrameworkPeer(&m_pPeggedDXamlPeer));
     }
     else
     {
@@ -73,7 +73,7 @@ _Check_return_ HRESULT CRoutedEventArgs::GetFrameworkPeer(_Outptr_ IInspectable*
     }
     else
     {
-        RRETURN(CreateFrameworkPeer(ppPeer));
+        RRETURN(CEventArgs::GetFrameworkPeer(ppPeer));
     }
 }
 
@@ -207,6 +207,11 @@ _Check_return_ HRESULT CEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** p
 
 _Check_return_ HRESULT CEventArgs::GetFrameworkPeer(_Outptr_ IInspectable** ppPeer)
 {
+    if (m_allocation)
+    {
+        IFC_RETURN(m_allocation->GetProjection(ppPeer));
+        return S_OK;
+    }
     RRETURN(CreateFrameworkPeer(ppPeer));
 }
 
@@ -222,7 +227,14 @@ ULONG STDMETHODCALLTYPE CEventArgs::Release()
 
     if (cRef == 0)
     {
-        delete this;
+        if (m_allocation)
+        {
+            m_allocation->DestroyNative();
+        }
+        else
+        {
+            delete this;
+        }
     }
 
     return cRef;

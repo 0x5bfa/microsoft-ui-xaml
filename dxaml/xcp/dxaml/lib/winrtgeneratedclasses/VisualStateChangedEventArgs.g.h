@@ -35,6 +35,9 @@ namespace DirectUI
         VisualStateChangedEventArgs();
         ~VisualStateChangedEventArgs() override;
 
+        using RuntimeEventArgsType = DirectUI::VisualStateChangedEventArgs;
+        static _Check_return_ HRESULT ActivateRuntimeEventArgs(_In_opt_ IInspectable* outer, _Outptr_ IInspectable** result);
+
         // Properties.
         IFACEMETHOD(get_OldState)(_Outptr_result_maybenull_ ABI::Microsoft::UI::Xaml::IVisualState** ppValue) override;
         IFACEMETHOD(put_OldState)(_In_opt_ ABI::Microsoft::UI::Xaml::IVisualState* pValue) override;

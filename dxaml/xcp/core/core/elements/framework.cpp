@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "NativeEventArgsFactory.h"
 #include "MetadataAPI.h"
 #include <DOPointerCast.h>
 #include <TemplateBindingData.h>
@@ -2563,7 +2564,7 @@ CFrameworkElement::EnterImpl(_In_ CDependencyObject *pNamescopeOwner, _In_ Enter
         if (pEventManager)
         {
             xref_ptr<CEventArgs> spUnloadedArgs;
-            spUnloadedArgs = make_xref<CRoutedEventArgs>();
+            spUnloadedArgs = DirectUI::MakeRuntimeEventArgsRef<CRoutedEventArgs>();
             pEventManager->Raise(EventHandle(KnownEventIndex::FrameworkElement_Unloaded), FALSE, this, spUnloadedArgs);
         }
     }

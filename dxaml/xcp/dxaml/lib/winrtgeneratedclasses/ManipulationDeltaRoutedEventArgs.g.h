@@ -36,6 +36,9 @@ namespace DirectUI
         ManipulationDeltaRoutedEventArgsGenerated();
         ~ManipulationDeltaRoutedEventArgsGenerated() override;
 
+        using RuntimeEventArgsType = DirectUI::ManipulationDeltaRoutedEventArgs;
+        static _Check_return_ HRESULT ActivateRuntimeEventArgs(_In_opt_ IInspectable* outer, _Outptr_ IInspectable** result);
+
         // Properties.
         IFACEMETHOD(get_Container)(_Outptr_result_maybenull_ ABI::Microsoft::UI::Xaml::IUIElement** ppValue) override;
         IFACEMETHOD(get_Position)(_Out_ ABI::Windows::Foundation::Point* pValue) override;

@@ -2099,7 +2099,7 @@ _Check_return_ HRESULT FlyoutBase::RaiseOpenedEvent()
     ctl::ComPtr<EventArgs> spEventArgs;
     OpenedEventSourceType* pEventSource = nullptr;
 
-    IFC(ctl::make(&spEventArgs));
+    IFC(DirectUI::MakeRuntimeFrameworkEventArgs(&spEventArgs));
     IFC(FlyoutBaseGenerated::GetOpenedEventSourceNoRef(&pEventSource));
     IFC(pEventSource->Raise(ctl::as_iinspectable(this), ctl::as_iinspectable(spEventArgs.Get())));
 
@@ -2162,7 +2162,7 @@ _Check_return_ HRESULT FlyoutBase::RaiseClosedEvent()
     ctl::ComPtr<EventArgs> spEventArgs;
     ClosedEventSourceType* pEventSource = nullptr;
 
-    IFC(ctl::make(&spEventArgs));
+    IFC(DirectUI::MakeRuntimeFrameworkEventArgs(&spEventArgs));
     IFC(FlyoutBaseGenerated::GetClosedEventSourceNoRef(&pEventSource));
     IFC(pEventSource->Raise(ctl::as_iinspectable(this), ctl::as_iinspectable(spEventArgs.Get())));
 
@@ -2204,7 +2204,7 @@ _Check_return_ HRESULT FlyoutBase::RaiseOpeningEvent()
     ctl::ComPtr<EventArgs> spEventArgs;
     OpeningEventSourceType* pEventSource = nullptr;
 
-    IFC_RETURN(ctl::make(&spEventArgs));
+    IFC_RETURN(DirectUI::MakeRuntimeFrameworkEventArgs(&spEventArgs));
     IFC_RETURN(FlyoutBaseGenerated::GetOpeningEventSourceNoRef(&pEventSource));
     IFC_RETURN(pEventSource->Raise(ctl::as_iinspectable(this), ctl::as_iinspectable(spEventArgs.Get())));
 

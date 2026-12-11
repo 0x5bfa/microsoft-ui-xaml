@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "NativeEventArgsFactory.h"
 #include "InputServices.h"
 #include "TextBoxBase.h"
 #include "TextBoxView.h"
@@ -1320,7 +1321,7 @@ bool CTextBoxBase::RaiseCutEventAndCheckIfHandled()
     if (cutEventIndex != KnownEventIndex::UnknownType_UnknownEvent && pEventManager)
     {
         xref_ptr<CTextControlCuttingToClipboardEventArgs> spArgs;
-        spArgs.init(new CTextControlCuttingToClipboardEventArgs());
+        spArgs.init(DirectUI::MakeRuntimeEventArgs<CTextControlCuttingToClipboardEventArgs>());
 
         spArgs->m_bHandled = false;
         pEventManager->Raise(
@@ -1344,7 +1345,7 @@ bool CTextBoxBase::RaiseCopyEventAndCheckIfHandled()
     if (copyEventIndex != KnownEventIndex::UnknownType_UnknownEvent && pEventManager)
     {
         xref_ptr<CTextControlCopyingToClipboardEventArgs> spArgs;
-        spArgs.init(new CTextControlCopyingToClipboardEventArgs());
+        spArgs.init(DirectUI::MakeRuntimeEventArgs<CTextControlCopyingToClipboardEventArgs>());
 
         spArgs->m_bHandled = false;
         pEventManager->Raise(
@@ -1366,7 +1367,7 @@ bool CTextBoxBase::RaisePasteEventAndCheckIfHandled()
     if (pEventManager)
     {
         xref_ptr<CTextControlPasteEventArgs> spArgs;
-        spArgs.init(new CTextControlPasteEventArgs());
+        spArgs.init(DirectUI::MakeRuntimeEventArgs<CTextControlPasteEventArgs>());
 
         spArgs->m_bHandled = false;
         pEventManager->Raise(
@@ -4889,15 +4890,15 @@ _Check_return_ HRESULT CTextBoxBase::SendTextCompositionEvent(TextCompositionSta
 
         if (compositionStage == TextCompositionStage::CompositionStarted)
         {
-            spArgs.init(new CTextCompositionStartedEventArgs());
+            spArgs.init(DirectUI::MakeRuntimeEventArgs<CTextCompositionStartedEventArgs>());
         }
         else if (compositionStage == TextCompositionStage::CompositionEnded)
         {
-            spArgs.init(new CTextCompositionEndedEventArgs());
+            spArgs.init(DirectUI::MakeRuntimeEventArgs<CTextCompositionEndedEventArgs>());
         }
         else if (compositionStage == TextCompositionStage::CompositionChanged)
         {
-            spArgs.init(new CTextCompositionChangedEventArgs());
+            spArgs.init(DirectUI::MakeRuntimeEventArgs<CTextCompositionChangedEventArgs>());
         }
 
         // tomForward(0x3fffffff) is the default value of the composition start index set in RichEdit
@@ -5193,7 +5194,7 @@ _Check_return_ HRESULT CTextBoxBase::RaiseCandidateWindowBoundsChangedEvent(_In_
 
     if (CEventManager *eventManager = GetContext()->GetEventManager())
     {
-        auto args = make_xref<CCandidateWindowBoundsChangedEventArgs>();
+        auto args = DirectUI::MakeRuntimeEventArgsRef<CCandidateWindowBoundsChangedEventArgs>();
         args->m_bounds = xRect;
         eventManager->Raise(m_CandidateWindowevent, TRUE /* refire */, this, args.get());
     }

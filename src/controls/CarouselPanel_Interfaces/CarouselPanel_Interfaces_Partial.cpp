@@ -799,7 +799,7 @@ HRESULT CarouselPanel::OnHorizontalSnapPointsChanged()
     ctl::ComPtr<EventArgs> spArgs;
 
     // Create the args
-    IFC(ctl::make(&spArgs));
+    IFC(DirectUI::MakeRuntimeFrameworkEventArgs(&spArgs));
 
     // Raise the event
     IFC(GetHorizontalSnapPointsChangedEventSourceNoRef(&pEventSource));
@@ -825,7 +825,7 @@ HRESULT CarouselPanel::OnVerticalSnapPointsChanged()
     ctl::ComPtr<EventArgs> spArgs;
 
     // Create the args
-    IFC(ctl::make(&spArgs));
+    IFC(DirectUI::MakeRuntimeFrameworkEventArgs(&spArgs));
 
     // Raise the event
     IFC(GetVerticalSnapPointsChangedEventSourceNoRef(&pEventSource));

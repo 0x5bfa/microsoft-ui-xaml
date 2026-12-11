@@ -15,6 +15,7 @@
 // re-validated after these callouts return.
 
 #include "precomp.h"
+#include "NativeEventArgsFactory.h"
 #include "InputServices.h"
 #include "PointerAnimationUsingKeyFrames.h"
 #include "DirectManipulationServiceSharedState.h"
@@ -657,7 +658,7 @@ CInputServices::ProcessPointerExitedEventByPointerEnteredElementStateChange(
             // the original pointer entered element.
 
             // Create the pointer event arg.
-            pPointerArgs = new CPointerEventArgs(pCoreService);
+            pPointerArgs = DirectUI::MakeRuntimeEventArgs<CPointerEventArgs>(pCoreService);
 
             pPointerArgs->SetGlobalPoint(pointerState->GetLastPosition());
 
@@ -935,7 +936,7 @@ CInputServices::CreatePointerCaptureLostEventArgs(
     IFCPTR(ppPointerEventArgs);
     *ppPointerEventArgs = NULL;
 
-    pArgs = new CPointerEventArgs(pCoreService);
+    pArgs = DirectUI::MakeRuntimeEventArgs<CPointerEventArgs>(pCoreService);
 
     pArgs->SetGlobalPoint(pointLast);
 
@@ -2068,7 +2069,7 @@ CInputServices::RaiseManipulationStartingEvent(
     IFCPTR(pfPivotRadius);
 
     // Create CManipulationStartingEventArgs
-    pManipulationStartingArgs = new CManipulationStartingEventArgs(pCoreService);
+    pManipulationStartingArgs = DirectUI::MakeRuntimeEventArgs<CManipulationStartingEventArgs>(pCoreService);
 
     // Set the original source element
     IFC(pManipulationStartingArgs->put_Source(pElement));
@@ -2160,7 +2161,7 @@ CInputServices::RaiseManipulationInertiaStartingEvent(
     IFCPTR(pMsg);
 
     // Create CManipulationInertiaStartingEventArgs
-    pManipulationArgs = new CManipulationInertiaStartingEventArgs(pCoreService);
+    pManipulationArgs = DirectUI::MakeRuntimeEventArgs<CManipulationInertiaStartingEventArgs>(pCoreService);
 
     // Set the original source element
     IFC(pManipulationArgs->put_Source(pElement));
@@ -2356,25 +2357,25 @@ CInputServices::ProcessGestureInput(
     case XCP_GESTURETAP:
         if (pGestureElement->IsTapEnabled())
         {
-            pArgs = new CTappedEventArgs(pCoreService);
+            pArgs = DirectUI::MakeRuntimeEventArgs<CTappedEventArgs>(pCoreService);
         }
         break;
     case XCP_GESTUREDOUBLETAP:
         if (pGestureElement->IsDoubleTapEnabled())
         {
-            pArgs = new CDoubleTappedEventArgs(pCoreService);
+            pArgs = DirectUI::MakeRuntimeEventArgs<CDoubleTappedEventArgs>(pCoreService);
         }
         break;
     case XCP_GESTUREHOLD:
         if (pGestureElement->IsHoldEnabled())
         {
-            pArgs = new CHoldingEventArgs(pCoreService);
+            pArgs = DirectUI::MakeRuntimeEventArgs<CHoldingEventArgs>(pCoreService);
         }
         break;
     case XCP_GESTURERIGHTTAP:
         if (pGestureElement->IsRightTapEnabled())
         {
-            pArgs = new CRightTappedEventArgs(pCoreService);
+            pArgs = DirectUI::MakeRuntimeEventArgs<CRightTappedEventArgs>(pCoreService);
         }
         break;
     default:
@@ -2524,7 +2525,7 @@ CInputServices::RaiseRightTappedUnhandledEvent(
 
     if (pGestureElement->IsRightTapEnabled())
     {
-        pArgs = new CRightTappedEventArgs(pCoreService);
+        pArgs = DirectUI::MakeRuntimeEventArgs<CRightTappedEventArgs>(pCoreService);
     }
 
     if (pArgs == NULL)
@@ -2656,7 +2657,7 @@ CInputServices::RaiseRightTappedEvent(_In_ CDependencyObject* pElement, _In_ Dir
     CUIElement *pInvokeElement = NULL;
     CRightTappedEventArgs *pRightTappedEventArgs = NULL;
 
-    pRightTappedEventArgs = new CRightTappedEventArgs(m_pCoreService);
+    pRightTappedEventArgs = DirectUI::MakeRuntimeEventArgs<CRightTappedEventArgs>(m_pCoreService);
 
     // Set the original source element
     IFC(pRightTappedEventArgs->put_Source(pElement));
@@ -2720,7 +2721,7 @@ CInputServices::ProcessManipulationStartedInput(
     IFCPTR(pElement);
     IFCPTR(pMsg);
 
-    pManipulationArgs = new CManipulationStartedEventArgs(pCoreService);
+    pManipulationArgs = DirectUI::MakeRuntimeEventArgs<CManipulationStartedEventArgs>(pCoreService);
 
     // Set the original source element
     IFC(pManipulationArgs->put_Source(pElement));
@@ -2813,7 +2814,7 @@ CInputServices::ProcessManipulationDeltaInput(
     IFCPTR(pElement);
     IFCPTR(pMsg);
 
-    pManipulationArgs = new CManipulationDeltaEventArgs(pCoreService);
+    pManipulationArgs = DirectUI::MakeRuntimeEventArgs<CManipulationDeltaEventArgs>(pCoreService);
     const auto scale = RootScale::GetRasterizationScaleForElement(pElement);
 
     // Set the original source element
@@ -2942,7 +2943,7 @@ CInputServices::ProcessManipulationCompletedInput(
     IFCPTR(pElement);
     IFCPTR(pMsg);
 
-    pManipulationArgs = new CManipulationCompletedEventArgs(pCoreService);
+    pManipulationArgs = DirectUI::MakeRuntimeEventArgs<CManipulationCompletedEventArgs>(pCoreService);
 
     // Set the original source element
     IFC(pManipulationArgs->put_Source(pElement));

@@ -626,7 +626,7 @@ _Check_return_ HRESULT ToggleSwitch::OnToggledImpl()
     ToggledEventSourceType* pToggledEventSource = nullptr;
     ctl::ComPtr<RoutedEventArgs> spRoutedEventArgs;
 
-    IFC(ctl::make<RoutedEventArgs>(&spRoutedEventArgs));
+    IFC(DirectUI::MakeRuntimeFrameworkEventArgs<DirectUI::RoutedEventArgs>(&spRoutedEventArgs));
     IFC(spRoutedEventArgs->put_OriginalSource(ctl::as_iinspectable(this)));
 
     IFC(GetToggledEventSourceNoRef(&pToggledEventSource));

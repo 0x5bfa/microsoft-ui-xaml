@@ -30,6 +30,6 @@ _Check_return_ HRESULT CHasValidationErrorsChangedEventArgs::put_NewValue(BOOLEA
 
 _Check_return_ HRESULT CHasValidationErrorsChangedEventArgs::CreateFrameworkPeer(_Outptr_ IInspectable** peer)
 {
-    IFC_RETURN(DirectUI::OnFrameworkCreateInputValidationErrorEventArgs(this, peer));
+    IFC_RETURN(DirectUI::OnFrameworkCreateHasValidationErrorsChangedEventArgs(this, peer));
     return S_OK;
 }

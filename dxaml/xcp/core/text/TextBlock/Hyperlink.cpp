@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "NativeEventArgsFactory.h"
 
 #include "Theme.h"
 #include "ColorUtil.h"
@@ -551,7 +552,7 @@ _Check_return_ HRESULT CHyperlink::Navigate()
 
     if (pEventManager)
     {
-        pArgs = new CHyperlinkClickEventArgs();
+        pArgs = DirectUI::MakeRuntimeEventArgs<CHyperlinkClickEventArgs>();
 
         pEventManager->Raise(
             EventHandle(KnownEventIndex::Hyperlink_Click),

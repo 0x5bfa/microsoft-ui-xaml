@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "NativeEventArgsFactory.h"
 
 #include "Storyboard.h"
 #include "Animation.h"
@@ -139,7 +140,7 @@ CVisualStateGroup::NotifyVisualStateEvent(
     if (ShouldRaiseEvent(hEvent))
     {
         xref_ptr<CVisualStateChangedEventArgs> spArgs;
-        spArgs.init(new CVisualStateChangedEventArgs(pOldState, pNewState, pControl));
+        spArgs.init(DirectUI::MakeRuntimeEventArgs<CVisualStateChangedEventArgs>(pOldState, pNewState, pControl));
 
         // To maintain SL5 comptability, the VisualStateChanged/Changing events need to arrive with their sender set
         // to the template root, not the VSG

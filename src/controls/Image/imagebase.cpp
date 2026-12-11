@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "NativeEventArgsFactory.h"
 #include "MetadataAPI.h"
 #include "LayoutManager.h"
 
@@ -299,7 +300,7 @@ _Check_return_ HRESULT CImageBase::FireImageFailed(_In_ XUINT32 iErrorCode)
     if (pEventManager)
     {
         // Generate the ErrorEventArgs based on the error code.
-        pErrArgs = new CErrorEventArgs(GetContext());
+        pErrArgs = DirectUI::MakeRuntimeEventArgs<CErrorEventArgs>(GetContext());
         pErrArgs->m_eType = ImageError;
         pErrArgs->m_iErrorCode = iErrorCode;
 
@@ -356,7 +357,7 @@ _Check_return_ HRESULT CImageBase::FireImageOpened()
     // Generate the event args
     //
     {
-        pEventArgs = new CRoutedEventArgs();
+        pEventArgs = DirectUI::MakeRuntimeEventArgs<CRoutedEventArgs>();
 
         // Raise the event
         pEventManager->ThreadSafeRaise(hEvent, TRUE, this, reinterpret_cast<CEventArgs**>(&pEventArgs));

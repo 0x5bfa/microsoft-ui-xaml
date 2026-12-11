@@ -201,7 +201,7 @@ _Check_return_ HRESULT ToggleButton::OnChecked()
     IFC(UpdateVisualState());
 
     // Create the args
-    IFC(ctl::make<RoutedEventArgs>(&spArgs));
+    IFC(DirectUI::MakeRuntimeFrameworkEventArgs<DirectUI::RoutedEventArgs>(&spArgs));
     IFC(spArgs->put_OriginalSource(ctl::as_iinspectable(this)));
     
     // Raise the event
@@ -221,7 +221,7 @@ _Check_return_ HRESULT ToggleButton::OnUnchecked()
     IFC(UpdateVisualState());
 
     // Create the args
-    IFC(ctl::make<RoutedEventArgs>(&spArgs));
+    IFC(DirectUI::MakeRuntimeFrameworkEventArgs<DirectUI::RoutedEventArgs>(&spArgs));
     IFC(spArgs->put_OriginalSource(ctl::as_iinspectable(this)));
     
     // Raise the event
@@ -241,7 +241,7 @@ _Check_return_ HRESULT ToggleButton::OnIndeterminate()
     IFC(UpdateVisualState());
 
     // Create the args
-    IFC(ctl::make<RoutedEventArgs>(&spArgs));
+    IFC(DirectUI::MakeRuntimeFrameworkEventArgs<DirectUI::RoutedEventArgs>(&spArgs));
     IFC(spArgs->put_OriginalSource(ctl::as_iinspectable(this)));
     
     // Raise the event

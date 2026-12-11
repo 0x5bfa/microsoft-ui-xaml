@@ -301,7 +301,7 @@ StackPanel::OnHorizontalSnapPointsChanged()
     ctl::ComPtr<EventArgs> spArgs;
 
     // Create the args
-    IFC(ctl::make<EventArgs>(&spArgs));
+    IFC(DirectUI::MakeRuntimeFrameworkEventArgs<DirectUI::EventArgs>(&spArgs));
 
     // Raise the event
     IFC(GetHorizontalSnapPointsChangedEventSourceNoRef(&pEventSource));
@@ -327,7 +327,7 @@ StackPanel::OnVerticalSnapPointsChanged()
     ctl::ComPtr<EventArgs> spArgs;
 
     // Create the args
-    IFC(ctl::make<EventArgs>(&spArgs));
+    IFC(DirectUI::MakeRuntimeFrameworkEventArgs<DirectUI::EventArgs>(&spArgs));
 
     // Raise the event
     IFC(GetVerticalSnapPointsChangedEventSourceNoRef(&pEventSource));

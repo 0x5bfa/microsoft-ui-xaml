@@ -1455,7 +1455,7 @@ ToolTipService::OnOwnerPointerEnteredFromCore(
     ctl::ComPtr<IInspectable> argsPeer;
 
     IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(sender, &senderPeer));
-    IFC_RETURN(args->CreateFrameworkPeer(&argsPeer));
+    IFC_RETURN(args->GetFrameworkPeer(&argsPeer));
 
     if (senderPeer && argsPeer)
     {
@@ -1517,7 +1517,7 @@ ToolTipService::OnOwnerPointerExitedOrLostOrCanceledFromCore(
     ctl::ComPtr<IInspectable> argsPeer;
 
     IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(sender, &senderPeer));
-    IFC_RETURN(args->CreateFrameworkPeer(&argsPeer));
+    IFC_RETURN(args->GetFrameworkPeer(&argsPeer));
 
     if (senderPeer && argsPeer)
     {
@@ -1728,7 +1728,7 @@ ToolTipService::OnOwnerGotFocusFromCore(
     ctl::ComPtr<IInspectable> argsPeer;
 
     IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(sender, &senderPeer));
-    IFC_RETURN(args->CreateFrameworkPeer(&argsPeer));
+    IFC_RETURN(args->GetFrameworkPeer(&argsPeer));
 
     if (senderPeer && argsPeer)
     {
@@ -1766,7 +1766,7 @@ ToolTipService::OnOwnerLostFocusFromCore(
     ctl::ComPtr<IInspectable> argsPeer;
 
     IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(sender, &senderPeer));
-    IFC_RETURN(args->CreateFrameworkPeer(&argsPeer));
+    IFC_RETURN(args->GetFrameworkPeer(&argsPeer));
 
     if (senderPeer && argsPeer)
     {

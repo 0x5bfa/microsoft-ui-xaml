@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "NativeEventArgsFactory.h"
 #include <ImageCacheIdentifier.h>
 #include <RuntimeEnabledFeatures.h>
 #include <DependencyLocator.h>
@@ -1792,7 +1793,7 @@ CImageSource::FireImageFailed(_In_ XUINT32 iErrorCode)
         {
             if (OfTypeByIndex<KnownTypeIndex::BitmapImage>())
             {
-                auto errArgs = make_xref<CErrorEventArgs>(core);
+                auto errArgs = DirectUI::MakeRuntimeEventArgsRef<CErrorEventArgs>(core);
 
                 errArgs->m_eType = ImageError;
                 errArgs->m_iErrorCode = iErrorCode;
@@ -1811,7 +1812,7 @@ CImageSource::FireImageFailed(_In_ XUINT32 iErrorCode)
             else
             {
                 ASSERT(OfTypeByIndex<KnownTypeIndex::SvgImageSource>());
-                auto svgImageSourceFailedEventArgs = make_xref<CSvgImageSourceFailedEventArgs>();
+                auto svgImageSourceFailedEventArgs = DirectUI::MakeRuntimeEventArgsRef<CSvgImageSourceFailedEventArgs>();
                 DirectUI::SvgImageSourceLoadStatus status;
                 switch(iErrorCode)
                 {
@@ -1886,7 +1887,7 @@ _Check_return_ HRESULT CImageSource::FirePublicDownloadEvent()
             //
             // Generate the ErrorEventArgs based on the error code.
             //
-            pDownloadArgs = new CDownloadProgressEventArgs();
+            pDownloadArgs = DirectUI::MakeRuntimeEventArgs<CDownloadProgressEventArgs>();
 
             pDownloadArgs->m_downloadProgress = m_downloadProgress;
 
@@ -1937,7 +1938,7 @@ CImageSource::FireImageOpened()
     {
         if (!OfTypeByIndex<KnownTypeIndex::SvgImageSource>())
         {
-            auto eventArgs = make_xref<CRoutedEventArgs>();
+            auto eventArgs = DirectUI::MakeRuntimeEventArgsRef<CRoutedEventArgs>();
 
             // Raise the event
             pEventManager->Raise(
@@ -1949,7 +1950,7 @@ CImageSource::FireImageOpened()
         }
         else
         {
-            auto openedEventArgs = make_xref<CSvgImageSourceOpenedEventArgs>();
+            auto openedEventArgs = DirectUI::MakeRuntimeEventArgsRef<CSvgImageSourceOpenedEventArgs>();
             pEventManager->Raise(
                 EventHandle(KnownEventIndex::SvgImageSource_Opened),
                 true,

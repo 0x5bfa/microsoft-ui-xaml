@@ -33,6 +33,9 @@ namespace DirectUI
         GetPreviewPageEventArgs();
         ~GetPreviewPageEventArgs() override;
 
+        using RuntimeEventArgsType = DirectUI::GetPreviewPageEventArgs;
+        static _Check_return_ HRESULT ActivateRuntimeEventArgs(_In_opt_ IInspectable* outer, _Outptr_ IInspectable** result);
+
         // Properties.
         IFACEMETHOD(get_PageNumber)(_Out_ INT* pValue) override;
         _Check_return_ HRESULT put_PageNumber(INT value);

@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "NativeEventArgsFactory.h"
 #include "RichEditBox.h"
 #include "Indexes.g.h"
 #include <XamlTraceLogging.h>
@@ -234,7 +235,7 @@ _Check_return_ HRESULT CRichEditBox::OnContentChanged(_In_ const bool fTextChang
             IFC_RETURN(FxCallbacks::RichEditBox_OnTextChangingHandler(this, fTextChanged));
 
             xref_ptr<CRoutedEventArgs> args;
-            args.attach(new CRoutedEventArgs());
+            args.attach(DirectUI::MakeRuntimeEventArgs<CRoutedEventArgs>());
             eventManager->RaiseRoutedEvent(EventHandle(KnownEventIndex::RichEditBox_TextChanged), this, args);
 
             if (core->UIAClientsAreListening(UIAXcp::AETextPatternOnTextChanged) == S_OK)
@@ -319,7 +320,7 @@ _Check_return_ HRESULT CRichEditBox::OnSelectionChanged()
     if (pEventManager)
     {
         xref_ptr<CRoutedEventArgs> spArgs;
-        spArgs.init(new CRoutedEventArgs());
+        spArgs.init(DirectUI::MakeRuntimeEventArgs<CRoutedEventArgs>());
 
         pEventManager->RaiseRoutedEvent(EventHandle(KnownEventIndex::RichEditBox_SelectionChanged), this, spArgs);
 

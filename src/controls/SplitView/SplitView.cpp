@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "NativeEventArgsFactory.h"
 #include "SplitView.h"
 
 #include "EnumDefs.g.h"
@@ -216,7 +217,7 @@ CSplitView::TryCloseLightDismissiblePane()
 
     auto core = GetContext();
     xref_ptr<CSplitViewPaneClosingEventArgs> spArgs;
-    spArgs.init(new CSplitViewPaneClosingEventArgs);
+    spArgs.init(DirectUI::MakeRuntimeEventArgs<CSplitViewPaneClosingEventArgs>());
 
     // Raise the closing event to give the app a chance to cancel.
     CEventManager *pEventManager = core->GetEventManager();
@@ -439,7 +440,7 @@ _Check_return_ HRESULT CSplitView::OnPaneClosing()
     if (!m_isPaneClosingByLightDismiss)
     {
         xref_ptr<CSplitViewPaneClosingEventArgs> spArgs;
-        spArgs.init(new CSplitViewPaneClosingEventArgs);
+        spArgs.init(DirectUI::MakeRuntimeEventArgs<CSplitViewPaneClosingEventArgs>());
 
         // Raise the closing event to give the app a chance to cancel.
         CEventManager *pEventManager = GetContext()->GetEventManager();

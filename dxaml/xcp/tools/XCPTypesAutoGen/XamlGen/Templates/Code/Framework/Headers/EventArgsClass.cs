@@ -168,7 +168,13 @@ namespace XamlGen.Templates.Code.Framework.Headers
             this.Write(this.ToStringHelper.ToStringWithCulture(Model.GeneratedClassName));
             this.Write("();\r\n        ~");
             this.Write(this.ToStringHelper.ToStringWithCulture(Model.GeneratedClassName));
-            this.Write("() override;\r\n\r\n        // Properties.\r\n");
+            this.Write("() override;\r\n");
+ if (Model.IdlClassInfo.IsActivatable && Model.IsEventArgsWithCorePeer) {
+            this.Write("\r\n        using RuntimeEventArgsType = ");
+            this.Write(this.ToStringHelper.ToStringWithCulture(AsCppType(Model.AbiImplementationFullName)));
+            this.Write(";\r\n        static _Check_return_ HRESULT ActivateRuntimeEventArgs(_In_opt_ IInspectable* outer, _Outptr_ IInspectable** result);\r\n");
+ }
+            this.Write("\r\n        // Properties.\r\n");
  foreach (var property in Model.InstanceProperties) { 
             this.Write("        ");
             this.Write(this.ToStringHelper.ToStringWithCulture(IncludeTemplate<Property>(property)));
