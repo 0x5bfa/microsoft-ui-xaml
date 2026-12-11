@@ -316,7 +316,7 @@ _Check_return_ HRESULT CDependencyObject::AddExtraExpectedReferenceOnPeer()
 {
     if (HasManagedPeer())
     {
-        IFC_RETURN(FxCallbacks::FrameworkCallbacks_SetExpectedReferenceOnPeer(this));
+        IFC_RETURN(SetRuntimeExpectedReference());
     }
 
     return S_OK;
@@ -327,7 +327,7 @@ _Check_return_ HRESULT CDependencyObject::ClearExtraExpectedReferenceOnPeer()
 {
     if (HasManagedPeer())
     {
-        IFC_RETURN(FxCallbacks::FrameworkCallbacks_ClearExpectedReferenceOnPeer(this));
+        IFC_RETURN(ClearRuntimeExpectedReference());
     }
 
     return S_OK;

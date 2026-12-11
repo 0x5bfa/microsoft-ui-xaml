@@ -302,23 +302,7 @@ namespace FxCallbacks
 
     _Check_return_ HRESULT FrameworkCallbacks_CheckPeerType(_In_ CDependencyObject* nativeRoot, _In_ const xstring_ptr& strPeerType, _In_ XINT32 bCheckExact);
 
-    _Check_return_ HRESULT FrameworkCallbacks_OnParentUpdated(_In_ CDependencyObject* childElement, _In_opt_ CDependencyObject* oldParentElement, _In_opt_ CDependencyObject* newParentElement, _In_ bool isNewParentAlive);
-
     _Check_return_ HRESULT FrameworkCallbacks_PropagateDataContextChange(_In_ CFrameworkElement* element);
-
-    _Check_return_ HRESULT FrameworkCallbacks_CreateManagedPeer(_In_ CDependencyObject* element, _In_ KnownTypeIndex typeIndex, _In_ bool fPeggedNoRef, _In_ bool fPeggedRef, _In_ bool isShutdownException);
-
-    void FrameworkCallbacks_UnpegManagedPeerNoRef(_In_ CDependencyObject* element);
-
-    void FrameworkCallbacks_PegManagedPeerNoRef(_In_ CDependencyObject* element);
-
-    void FrameworkCallbacks_TryPegPeer(_In_ CDependencyObject* element, _Out_ bool* pPegged, _Out_ bool* pIsPendingDelete);
-
-    _Check_return_ HRESULT FrameworkCallbacks_ReferenceTrackerWalk(_In_ CDependencyObject* element, _In_ DirectUI::EReferenceTrackerWalkType walkType, _In_ bool isRoot, _Out_ bool* pIsPeerAlive, _Out_ bool* pWalked);
-
-    _Check_return_ HRESULT FrameworkCallbacks_SetExpectedReferenceOnPeer(_In_ CDependencyObject* element);
-
-    _Check_return_ HRESULT FrameworkCallbacks_ClearExpectedReferenceOnPeer(_In_ CDependencyObject* element);
 
     _Check_return_ HRESULT FrameworkCallbacks_Hyperlink_OnClick(_In_ CDependencyObject* nativeHost);
 

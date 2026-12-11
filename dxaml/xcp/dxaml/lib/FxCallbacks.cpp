@@ -102,95 +102,6 @@ public:
     }
 
     // Create a framework peer for a native object.
-    static _Check_return_ HRESULT CreateManagedPeer(
-        _In_ CDependencyObject* element,
-        _In_ KnownTypeIndex /*typeIndex*/,
-        _In_ bool fPeggedNoRef,
-        _In_ bool fPeggedRef,
-        _In_ bool isShutdownException)
-    {
-        HRESULT hr = S_OK;
-        DependencyObject* pObject = NULL;
-
-        // Validate element since we're ignoring failures (and hence validation) in
-        // the GetPeer call below
-        IFCPTR(element);
-
-        // We're not checking the GetPeer call with IFC because there are
-        // still a few types we don't wrap and can't create peers for (and
-        // failing in this method would tear everything down)
-        if (SUCCEEDED(DirectUI::DependencyObject::GetRuntimeInterface(element, &pObject)))
-        {
-            if (fPeggedNoRef)
-            {
-                pObject->PegNoRef();
-            }
-
-            if (fPeggedRef)
-            {
-                pObject->UpdatePegWithPossibleShutdownException(true, !!isShutdownException);
-            }
-        }
-
-    Cleanup:
-        ctl::release_interface(pObject);
-        RRETURN(hr);
-    }
-
-    static void PegManagedPeerNoRef(
-        _In_ CDependencyObject* element)
-    {
-        DependencyObject* pDO = NULL;
-
-        if (SUCCEEDED(DirectUI::DependencyObject::FindRuntimeInterface(element, &pDO)))
-        {
-            if (pDO)
-            {
-                pDO->PegNoRef();
-            }
-        }
-
-        ctl::release_interface(pDO);
-    }
-
-    static void UnpegManagedPeerNoRef(
-        _In_ CDependencyObject* element)
-    {
-        DependencyObject* pDO = NULL;
-
-        if (SUCCEEDED(DirectUI::DependencyObject::FindRuntimeInterface(element, &pDO)))
-        {
-            if (pDO)
-            {
-                pDO->UnpegNoRef();
-            }
-        }
-
-        ctl::release_interface(pDO);
-    }
-
-    static void TryPegPeer(
-        _In_ CDependencyObject* element,
-        _Out_ bool *pPegged,
-        _Out_ bool *pIsPendingDelete)
-    {
-        DependencyObject* pDO = NULL;
-
-        *pPegged = false;
-        *pIsPendingDelete = false;
-
-        if (SUCCEEDED(DirectUI::DependencyObject::FindRuntimeInterface(element, pIsPendingDelete, &pDO)))
-        {
-            if (pDO)
-            {
-                pDO->UpdatePegWithPossibleShutdownException(true, false);
-                *pPegged = true;
-            }
-        }
-
-        ctl::release_interface(pDO);
-    }
-
     static _Check_return_ HRESULT AreObjectsOfSameType(
         _In_ CDependencyObject* nativeObject1,
         _In_ CDependencyObject* nativeObject2,
@@ -1023,32 +934,8 @@ namespace FxCallbacks
     _Check_return_ HRESULT FrameworkCallbacks_CheckPeerType(_In_ CDependencyObject* nativeRoot, _In_ const xstring_ptr& strPeerType, _In_ XINT32 bCheckExact)
         { return DirectUI::XamlParserCallbacks::FrameworkCallbacks_CheckPeerType(nativeRoot, strPeerType, bCheckExact); }
 
-    _Check_return_ HRESULT FrameworkCallbacks_OnParentUpdated(_In_ CDependencyObject* childElement, _In_opt_ CDependencyObject* oldParentElement, _In_opt_ CDependencyObject* newParentElement, _In_ bool isNewParentAlive)
-        { return DirectUI::DependencyObject::OnParentUpdated(childElement, oldParentElement, newParentElement, isNewParentAlive); }
-
     _Check_return_ HRESULT FrameworkCallbacks_PropagateDataContextChange(_In_ CFrameworkElement* element)
         { return DirectUI::FrameworkElement::PropagateDataContextChange(element); }
-
-    _Check_return_ HRESULT FrameworkCallbacks_CreateManagedPeer(_In_ CDependencyObject* element, _In_ KnownTypeIndex typeIndex, _In_ bool fPeggedNoRef, _In_ bool fPeggedRef, _In_ bool isShutdownException)
-        { return AgCoreCallbacks::CreateManagedPeer(element, typeIndex, fPeggedNoRef, fPeggedRef, isShutdownException); }
-
-    void FrameworkCallbacks_UnpegManagedPeerNoRef(_In_ CDependencyObject* element)
-        { AgCoreCallbacks::UnpegManagedPeerNoRef(element); }
-
-    void FrameworkCallbacks_PegManagedPeerNoRef(_In_ CDependencyObject* element)
-        { AgCoreCallbacks::PegManagedPeerNoRef(element); }
-
-    void FrameworkCallbacks_TryPegPeer(_In_ CDependencyObject* element, _Out_ bool* pPegged, _Out_ bool* pIsPendingDelete)
-        { AgCoreCallbacks::TryPegPeer(element, pPegged, pIsPendingDelete); }
-
-    _Check_return_ HRESULT FrameworkCallbacks_ReferenceTrackerWalk(_In_ CDependencyObject* element, _In_ DirectUI::EReferenceTrackerWalkType walkType, _In_ bool isRoot, _Out_ bool* pIsPeerAlive, _Out_ bool* pWalked)
-        { return DirectUI::DependencyObject::ReferenceTrackerWalk(element, walkType, isRoot, pIsPeerAlive, pWalked); }
-
-    _Check_return_ HRESULT FrameworkCallbacks_SetExpectedReferenceOnPeer(_In_ CDependencyObject* element)
-        { return DirectUI::DependencyObject::SetExpectedReferenceOnPeer(element); }
-
-    _Check_return_ HRESULT FrameworkCallbacks_ClearExpectedReferenceOnPeer(_In_ CDependencyObject* element)
-        { return DirectUI::DependencyObject::ClearExpectedReferenceOnPeer(element); }
 
     _Check_return_ HRESULT FrameworkCallbacks_Hyperlink_OnClick(_In_ CDependencyObject* nativeHost)
         { return AgCoreCallbacks::FrameworkCallbacks_Hyperlink_OnClick(nativeHost); }

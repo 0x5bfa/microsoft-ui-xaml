@@ -136,35 +136,6 @@ bool DXamlCore::s_enableNotifyEndOfReferenceTrackingOnThread = true;
 bool DXamlCore::s_dynamicScrollbars = true;
 bool DXamlCore::s_dynamicScrollbarsDirty = true;
 
-bool TryPegManagedPeer(_In_ CDependencyObject* element, _In_ bool isShutdownException)
-{
-    ctl::ComPtr<DependencyObject> spDO;
-
-    if (SUCCEEDED(DirectUI::DependencyObject::FindRuntimeInterface(element, &spDO)))
-    {
-        if (spDO)
-        {
-            spDO->UpdatePegWithPossibleShutdownException(true, isShutdownException);
-            return true;
-        }
-    }
-
-    return false;
-}
-
-void TryUnpegManagedPeer(_In_ CDependencyObject* element, _In_ bool isShutdownException)
-{
-    ctl::ComPtr<DependencyObject> spDO;
-
-    if (SUCCEEDED(DirectUI::DependencyObject::FindRuntimeInterface(element, &spDO)))
-    {
-        if (spDO)
-        {
-            spDO->UpdatePegWithPossibleShutdownException(false, isShutdownException);
-        }
-    }
-}
-
 DXamlCore::DXamlCore()
 #ifndef MUX_PRERELEASE
     : m_shouldCheckGenericXamlFilePathFromMUX(false)

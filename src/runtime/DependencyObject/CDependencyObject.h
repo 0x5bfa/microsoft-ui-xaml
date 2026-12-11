@@ -1324,6 +1324,13 @@ private:
 
     // Create a peer for this object (if it doesn't already have one), and give the requested peg.
     // This is the main ensure-and-peg method that the other methods call.
+    _Check_return_ HRESULT NotifyRuntimeParentChanged(
+        _In_opt_ CDependencyObject* oldParent, _In_opt_ CDependencyObject* newParent, bool newParentIsAlive);
+    _Check_return_ HRESULT WalkRuntimeInterfaceReferences(
+        DirectUI::EReferenceTrackerWalkType walk, bool isRoot, _Out_ bool* isInterfaceAlive, _Out_ bool* walked);
+    _Check_return_ HRESULT SetRuntimeExpectedReference();
+    _Check_return_ HRESULT ClearRuntimeExpectedReference();
+
     _Check_return_ HRESULT PrivateEnsurePeerAndTryPeg(
         _In_ bool fPegNoRef,    // NoRef peg is not counted, and is removed automatically when the object enters the tree
         _In_ bool fPegRef,      // Ref peg is counted, and requires an UnpegManagedPeer call to remove

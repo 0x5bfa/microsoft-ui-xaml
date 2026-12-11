@@ -8,12 +8,12 @@
 
 #include "FxCallbacks.h"
 
-_Check_return_ HRESULT FxCallbacks::FrameworkCallbacks_SetExpectedReferenceOnPeer(_In_ CDependencyObject*)
+_Check_return_ HRESULT CDependencyObject::SetRuntimeExpectedReference()
 {
     return E_NOTIMPL;
 }
 
-_Check_return_ HRESULT FxCallbacks::FrameworkCallbacks_ClearExpectedReferenceOnPeer(_In_ CDependencyObject*)
+_Check_return_ HRESULT CDependencyObject::ClearRuntimeExpectedReference()
 {
     return E_NOTIMPL;
 }

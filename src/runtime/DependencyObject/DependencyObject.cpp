@@ -230,6 +230,144 @@ _Check_return_ HRESULT DependencyObject::ResolveRuntimeInterface(
     return S_OK;
 }
 
+_Check_return_ HRESULT CDependencyObject::NotifyRuntimeParentChanged(
+    _In_opt_ CDependencyObject* oldParent, _In_opt_ CDependencyObject* newParent, bool newParentIsAlive)
+{
+    IFC_RETURN(DependencyObject::OnParentUpdated(this, oldParent, newParent, newParentIsAlive));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CDependencyObject::WalkRuntimeInterfaceReferences(
+    EReferenceTrackerWalkType walk, bool isRoot, _Out_ bool* isInterfaceAlive, _Out_ bool* walked)
+{
+    IFC_RETURN(DependencyObject::ReferenceTrackerWalk(this, walk, isRoot, isInterfaceAlive, walked));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CDependencyObject::SetRuntimeExpectedReference()
+{
+    IFC_RETURN(DependencyObject::SetExpectedReferenceOnPeer(this));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CDependencyObject::ClearRuntimeExpectedReference()
+{
+    IFC_RETURN(DependencyObject::ClearExpectedReferenceOnPeer(this));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CDependencyObject::PrivateEnsurePeerAndTryPeg(
+    _In_ bool fPegNoRef, _In_ bool fPegRef, _In_ bool isShutdownException, _Out_opt_ bool* pfPegged)
+{
+    bool fPegged = false;
+    ctl::ComPtr<DependencyObject> instance;
+    if (!HasManagedPeer())
+    {
+        // Some native objects have no COM interfaces. Keep their callers
+        // independent of whether COM initialization succeeds.
+        if (SUCCEEDED(DependencyObject::GetRuntimeInterface(this, &instance)) && instance)
+        {
+            if (fPegNoRef)
+            {
+                instance->PegNoRef();
+            }
+            if (fPegRef)
+            {
+                instance->UpdatePegWithPossibleShutdownException(true, isShutdownException);
+            }
+        }
+        fPegged = fPegRef;
+    }
+    else if (fPegRef && SUCCEEDED(DependencyObject::FindRuntimeInterface(this, &instance)) && instance)
+    {
+        instance->UpdatePegWithPossibleShutdownException(true, isShutdownException);
+        fPegged = true;
+    }
+
+    if (pfPegged)
+    {
+        *pfPegged = fPegged;
+    }
+
+    return S_OK;
+}
+
+void CDependencyObject::PegManagedPeerNoRef()
+{
+    if( HasManagedPeer() )
+    {
+        ctl::ComPtr<DependencyObject> instance;
+        if (SUCCEEDED(DependencyObject::FindRuntimeInterface(this, &instance)) && instance)
+        {
+            instance->PegNoRef();
+        }
+    }
+    else
+    {
+        auto core = GetContext();
+        // If there is no peer, mark the core object as a GC root, so
+        // it can be reachable during GC
+        core->PegNoRefCoreObjectWithoutPeer(this);
+    }
+}
+
+void CDependencyObject::UnpegManagedPeerNoRef()
+{
+    auto core = GetContext();
+
+    core->UnpegNoRefCoreObjectWithoutPeer(this);
+
+    if( HasManagedPeer() )
+    {
+        ctl::ComPtr<DependencyObject> instance;
+        if (SUCCEEDED(DependencyObject::FindRuntimeInterface(this, &instance)) && instance)
+        {
+            instance->UnpegNoRef();
+        }
+    }
+}
+
+void
+CDependencyObject::TryPegPeer(
+    _Out_ bool *pPegged,
+    _Out_ bool *pIsPendingDelete)
+{
+    *pPegged = FALSE;
+    *pIsPendingDelete = FALSE;
+
+    if (!HasManagedPeer())
+    {
+        if (HasEverHadManagedPeer() && ParticipatesInManagedTree())
+        {
+            // Peer was deleted and cannot be resurrected
+            *pIsPendingDelete = TRUE;
+            return;
+        }
+    }
+    else
+    {
+        // Peg if peer exists. Otherwise check if peer is pending delete.
+        ctl::ComPtr<DependencyObject> instance;
+        if (SUCCEEDED(DependencyObject::FindRuntimeInterface(this, pIsPendingDelete, &instance)) && instance)
+        {
+            instance->UpdatePegWithPossibleShutdownException(true, false);
+            *pPegged = true;
+        }
+    }
+}
+
+void CDependencyObject::UnpegManagedPeer( bool isShutdownException )
+{
+    if( ParticipatesInManagedTreeInternal() != DOESNT_PARTICIPATE_IN_MANAGED_TREE  )
+    {
+        ctl::ComPtr<DependencyObject> instance;
+        if (SUCCEEDED(DependencyObject::FindRuntimeInterface(this, &instance)) && instance)
+        {
+            instance->UpdatePegWithPossibleShutdownException(false, isShutdownException);
+        }
+    }
+}
+
 class TearoffSourceInfoPrivate final :
     public xaml::ISourceInfoPrivate
 {

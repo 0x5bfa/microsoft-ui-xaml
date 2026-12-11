@@ -28,9 +28,6 @@
 
 using namespace DirectUI;
 
-bool TryPegManagedPeer(_In_ CDependencyObject* element, _In_ bool isShutdownException);
-void TryUnpegManagedPeer(_In_ CDependencyObject* element, _In_ bool isShutdownException);
-
 #define TRACE_DIRTY 0
 
 CDependencyObject::~CDependencyObject()
@@ -1716,11 +1713,10 @@ CDependencyObject::OnParentChange(
     // Notify peer that the parent has changed
     if (HasManagedPeer())
     {
-        IFC_RETURN(FxCallbacks::FrameworkCallbacks_OnParentUpdated(
-                this,
-                pOldParent,
-                pParent,
-                isEnteringLiveTree));
+        IFC_RETURN(NotifyRuntimeParentChanged(
+            pOldParent,
+            pParent,
+            isEnteringLiveTree));
     }
     else if (isEnteringLiveTree && do_pointer_cast<CFrameworkElement>(this))
     {
@@ -1937,8 +1933,7 @@ HRESULT CDependencyObject::SetExpectedReferenceOnPeerAndNotifyParentUpdated()
         {
             CDependencyObject *pParentNoRef = GetParentItem(parentIndex);
 
-            IFC_RETURN(FxCallbacks::FrameworkCallbacks_OnParentUpdated(
-                this,
+            IFC_RETURN(NotifyRuntimeParentChanged(
                 nullptr, // pOldParent -- Need not track previous parent
                 pParentNoRef,
                 // If this is a regular DO with a single parent, then we should specify whether
@@ -2141,8 +2136,7 @@ bool CDependencyObject::ReferenceTrackerWalkCore(
         bool walkedPeer = false;
         bool isPeerAlive = false;
 
-        IFC(FxCallbacks::FrameworkCallbacks_ReferenceTrackerWalk(
-            this,
+        IFC(WalkRuntimeInterfaceReferences(
             walkType,
             isRoot,
             &isPeerAlive,
@@ -2402,32 +2396,6 @@ CDependencyObject::GetContextInterface() const
 // This is the main ensure-and-peg method that the other methods call.
 //
 
-_Check_return_
-HRESULT
-CDependencyObject::PrivateEnsurePeerAndTryPeg(_In_ bool fPegNoRef, _In_ bool fPegRef, _In_ bool isShutdownException, _Out_opt_ bool* pfPegged)
-{
-    bool fPegged = false;
-
-    if(!HasManagedPeer())
-    {
-        // We don't already have a peer.  Create one with appropriate pegging.
-        IFC_RETURN(FxCallbacks::FrameworkCallbacks_CreateManagedPeer(this, GetTypeIndex(), fPegNoRef, fPegRef, isShutdownException));
-        fPegged = fPegRef;
-    }
-    else if (fPegRef)
-    {
-        // We already have the peer, put a peg on it.
-        fPegged = TryPegManagedPeer(this, isShutdownException);
-    }
-
-    if (pfPegged)
-    {
-        *pfPegged = fPegged;
-    }
-
-    return S_OK;
-}
-
 
 
 //------------------------------------------------------------------------
@@ -2572,33 +2540,6 @@ void CDependencyObject::SetHasEverHadManagedPeer(bool hadManagedPeer)
 //
 //------------------------------------------------------------------------
 
-void CDependencyObject::PegManagedPeerNoRef()
-{
-    if( HasManagedPeer() )
-    {
-        FxCallbacks::FrameworkCallbacks_PegManagedPeerNoRef(this);
-    }
-    else
-    {
-        auto core = GetContext();
-        // If there is no peer, mark the core object as a GC root, so
-        // it can be reachable during GC
-        core->PegNoRefCoreObjectWithoutPeer(this);
-    }
-}
-
-
-void CDependencyObject::UnpegManagedPeerNoRef()
-{
-    auto core = GetContext();
-
-    core->UnpegNoRefCoreObjectWithoutPeer(this);
-
-    if( HasManagedPeer() )
-    {
-        FxCallbacks::FrameworkCallbacks_UnpegManagedPeerNoRef(this);
-    }
-}
 
 //------------------------------------------------------------------------
 //
@@ -2609,30 +2550,6 @@ void CDependencyObject::UnpegManagedPeerNoRef()
 //  delete because peer has been deleted or is pending delete.
 //
 //------------------------------------------------------------------------
-
-void
-CDependencyObject::TryPegPeer(
-    _Out_ bool *pPegged,
-    _Out_ bool *pIsPendingDelete)
-{
-    *pPegged = FALSE;
-    *pIsPendingDelete = FALSE;
-
-    if (!HasManagedPeer())
-    {
-        if (HasEverHadManagedPeer() && ParticipatesInManagedTree())
-        {
-            // Peer was deleted and cannot be resurrected
-            *pIsPendingDelete = TRUE;
-            return;
-        }
-    }
-    else
-    {
-        // Peg if peer exists. Otherwise check if peer is pending delete.
-        FxCallbacks::FrameworkCallbacks_TryPegPeer(this, pPegged, pIsPendingDelete);
-    }
-}
 
 //-----------------------------------------------------------------------------
 //
@@ -2674,15 +2591,6 @@ _Check_return_ HRESULT CDependencyObject::PegManagedPeer( bool isShutdownExcepti
 
 
     return S_OK;
-}
-
-
-void CDependencyObject::UnpegManagedPeer( bool isShutdownException )
-{
-    if( ParticipatesInManagedTreeInternal() != DOESNT_PARTICIPATE_IN_MANAGED_TREE  )
-    {
-        TryUnpegManagedPeer(this, isShutdownException);
-    }
 }
 
 // Updates generation counters so that inherited properties know to re-query for the inherited value.
@@ -2903,7 +2811,7 @@ CDependencyObject::SetExpectedReferenceOnPeer()
     if (!HasExpectedReferenceOnPeer())
     {
         m_bitFields.hasExpectedReferenceOnPeer = TRUE;
-        IFC_RETURN(FxCallbacks::FrameworkCallbacks_SetExpectedReferenceOnPeer(this));
+        IFC_RETURN(SetRuntimeExpectedReference());
     }
 
     return S_OK;
@@ -2923,7 +2831,7 @@ CDependencyObject::ClearExpectedReferenceOnPeer()
     if (HasExpectedReferenceOnPeer())
     {
        m_bitFields.hasExpectedReferenceOnPeer = FALSE;
-       IFC_RETURN(FxCallbacks::FrameworkCallbacks_ClearExpectedReferenceOnPeer(this));
+       IFC_RETURN(ClearRuntimeExpectedReference());
     }
 
     return S_OK;
