@@ -41,6 +41,11 @@ namespace XamlOM
         public bool ForceIncludeInManifest { get; set; }
 
         /// <summary>
+        /// Generates a declaration for a native Create function implemented by hand.
+        /// </summary>
+        public bool HasCustomCoreCreate { get; set; }
+
+        /// <summary>
         /// Gets or sets a value indicating whether the type is observable (now it is applicable to Collections only).
         /// Example: INDEX_ITEM_COLLECTION
         /// </summary>

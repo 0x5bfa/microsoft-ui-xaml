@@ -109,24 +109,41 @@ namespace Microsoft { namespace UI { namespace Xaml { namespace Tests { namespac
         Generic::DependencyObjectTests<xaml_controls::Button>::CanInstantiate();
     }
 
-    void ButtonIntegrationTests::CanReleaseButtonOffThread()
+    void ButtonIntegrationTests::CanReleaseControlsOffThread()
     {
         TestCleanupWrapper cleanup;
-        xaml_controls::Button^ button = nullptr;
-        Platform::WeakReference weakButton;
+        std::vector<xaml_controls::Control^> controls;
+        std::vector<Platform::WeakReference> weakControls;
 
         RunOnUIThread([&]()
         {
-            button = ref new xaml_controls::Button();
-            weakButton = Platform::WeakReference(button);
+            controls = {
+                ref new xaml_controls::Button(),
+                ref new xaml_controls::AppBarButton(),
+                ref new xaml_controls::AppBarToggleButton(),
+                ref new xaml_controls::CheckBox(),
+                ref new xaml_controls::HyperlinkButton(),
+                ref new xaml_controls::RadioButton(),
+                ref new xaml_primitives::RepeatButton(),
+                ref new xaml_primitives::ToggleButton(),
+                ref new xaml_controls::ContentControl(),
+            };
+
+            for (auto control : controls)
+            {
+                weakControls.emplace_back(control);
+            }
         });
 
-        button = nullptr;
+        controls.clear();
         TestServices::WindowHelper->WaitForIdle();
 
         RunOnUIThread([&]()
         {
-            VERIFY_IS_NULL(weakButton.Resolve<xaml_controls::Button>());
+            for (auto& weakControl : weakControls)
+            {
+                VERIFY_IS_NULL(weakControl.Resolve<xaml_controls::Control>());
+            }
         });
     }
 

@@ -2,6 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "CRadioButton.g.h"
+#include "InlineFrameworkObjectStorage.h"
 #include "RadioButton.g.h"
 #include "RadioButtonAutomationPeer.g.h"
 #include "KeyboardNavigation.h"
@@ -11,6 +13,11 @@
 
 using namespace DirectUI;
 using namespace Focus;
+
+_Check_return_ HRESULT CRadioButton::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    return DirectUI::InlineFrameworkObjectStorage<CRadioButton, DirectUI::RadioButton>::Create(object, parameters);
+}
 
 // Initializes a new instance of the RadioButton class.
 RadioButton::RadioButton()

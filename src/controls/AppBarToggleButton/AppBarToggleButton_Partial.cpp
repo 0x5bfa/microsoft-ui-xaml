@@ -2,6 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "CAppBarToggleButton.g.h"
+#include "InlineFrameworkObjectStorage.h"
 #include "AppBarToggleButton.g.h"
 #include "AppBarToggleButtonAutomationPeer.g.h"
 #include "AppBarToggleButtonTemplateSettings.g.h"
@@ -22,6 +24,11 @@
 using namespace DirectUI;
 using namespace DirectUISynonyms;
 using namespace ::Windows::Internal;
+
+_Check_return_ HRESULT CAppBarToggleButton::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    return DirectUI::InlineFrameworkObjectStorage<CAppBarToggleButton, DirectUI::AppBarToggleButton>::Create(object, parameters);
+}
 
 template<>
 KnownPropertyIndex AppBarButtonHelpers::GetIsCompactDependencyProperty<AppBarToggleButton>()

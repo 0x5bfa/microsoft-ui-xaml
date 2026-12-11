@@ -2,6 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "CHyperlinkButton.g.h"
+#include "InlineFrameworkObjectStorage.h"
 #include "HyperLinkButton.g.h"
 #include "HyperlinkButtonAutomationPeer.g.h"
 #include "ContentPresenter.g.h"
@@ -11,6 +13,11 @@
 #include <Hyperlink.h>
 
 using namespace DirectUI;
+
+_Check_return_ HRESULT CHyperlinkButton::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    return DirectUI::InlineFrameworkObjectStorage<CHyperlinkButton, DirectUI::HyperlinkButton>::Create(object, parameters);
+}
 
 const WCHAR HyperlinkButton::c_ContentPresenterName[] = L"ContentPresenter";
 const WCHAR HyperlinkButton::c_ContentPresenterLegacyName[] = L"Text";

@@ -239,6 +239,7 @@ namespace Microsoft.UI.Xaml.Controls.Primitives
 
     [CodeGen(partial: true)]
     [InstanceCountTelemetry]
+    [ClassFlags(HasCustomCoreCreate = true)]
     [Guids(ClassGuid = "5752c258-e1ad-41e1-9747-38b10fec6b3a")]
     public class ToggleButton
      : Microsoft.UI.Xaml.Controls.Primitives.ButtonBase
@@ -270,6 +271,7 @@ namespace Microsoft.UI.Xaml.Controls.Primitives
     }
 
     [CodeGen(partial: true)]
+    [ClassFlags(HasCustomCoreCreate = true)]
     [Guids(ClassGuid = "bf6b7629-ce9e-436c-a3c5-7b39c238ca46")]
     public sealed class RepeatButton
      : Microsoft.UI.Xaml.Controls.Primitives.ButtonBase
@@ -290,6 +292,7 @@ namespace Microsoft.UI.Xaml.Controls.Primitives
     }
 
     [CodeGen(partial: true)]
+    [ClassFlags(HasCustomCoreCreate = true)]
     [Guids(ClassGuid = "12abc41a-bba3-4a29-96a7-1be5ef3ff7a7")]
     public abstract class ButtonBase
      : Microsoft.UI.Xaml.Controls.ContentControl

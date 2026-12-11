@@ -2,11 +2,18 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "CToggleButton.g.h"
+#include "InlineFrameworkObjectStorage.h"
 #include "ToggleButton.g.h"
 #include "ToggleButtonAutomationPeer.g.h"
 #include "KeyboardNavigation.h"
 
 using namespace DirectUI;
+
+_Check_return_ HRESULT CToggleButton::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    return DirectUI::InlineFrameworkObjectStorage<CToggleButton, DirectUI::ToggleButton>::Create(object, parameters);
+}
 
 // Initializes a new instance of the RadioButton class.
 ToggleButton::ToggleButton()

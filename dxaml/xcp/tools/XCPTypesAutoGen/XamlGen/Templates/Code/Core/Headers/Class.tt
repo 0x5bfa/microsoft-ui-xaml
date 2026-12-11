@@ -37,7 +37,9 @@ protected:
 
 public:
 <# if (Model.IsActivatableInCore) {
-       if (Model.IsAnAutomationPeer) { #>
+       if (Model.XamlClassFlags.HasCustomCoreCreate) { #>
+    static _Check_return_ HRESULT Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters);
+<#     } else if (Model.IsAnAutomationPeer) { #>
     DECLARE_CREATE_AP(<#= Model.CoreName #>);
 <#     } else { #>
     DECLARE_CREATE(<#= Model.CoreName #>);

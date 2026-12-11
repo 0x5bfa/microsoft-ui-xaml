@@ -2,11 +2,18 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "CCheckBox.g.h"
+#include "InlineFrameworkObjectStorage.h"
 #include "CheckBox.g.h"
 #include "CheckBoxAutomationPeer.g.h"
 #include "KeyboardNavigation.h"
 
 using namespace DirectUI;
+
+_Check_return_ HRESULT CCheckBox::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    return DirectUI::InlineFrameworkObjectStorage<CCheckBox, DirectUI::CheckBox>::Create(object, parameters);
+}
 
 // Initializes a new instance of the CheckBox class.
 CheckBox::CheckBox()

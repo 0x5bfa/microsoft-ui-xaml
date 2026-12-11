@@ -2,12 +2,19 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "ContentControl.h"
 #include "ContentControl.g.h"
+#include "InlineFrameworkObjectStorage.h"
 #include "ItemContainerGenerator.g.h"
 #include "RootScale.h"
 
 using namespace DirectUI;
 using namespace DirectUISynonyms;
+
+_Check_return_ HRESULT CContentControl::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    return InlineFrameworkObjectStorage<CContentControl, DirectUI::ContentControl>::Create(object, parameters);
+}
 
 // Provides the behavior for the Measure pass of layout. Classes can
 // override this method to define their own Measure pass behavior.

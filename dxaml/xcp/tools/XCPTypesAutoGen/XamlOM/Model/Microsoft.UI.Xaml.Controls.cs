@@ -1098,6 +1098,7 @@ namespace Microsoft.UI.Xaml.Controls
 
     [CodeGen(partial: true)]
     [InstanceCountTelemetry]
+    [ClassFlags(HasCustomCoreCreate = true)]
     [Guids(ClassGuid = "3ffc61bb-63e7-4f0c-9153-2650261e4bd8")]
     public class CheckBox
      : Microsoft.UI.Xaml.Controls.Primitives.ToggleButton
@@ -1536,6 +1537,7 @@ namespace Microsoft.UI.Xaml.Controls
 
     [CodeGen(partial: true)]
     [InstanceCountTelemetry]
+    [ClassFlags(HasCustomCoreCreate = true)]
     [Guids(ClassGuid = "773ee7eb-b2f9-4e42-bcac-42d7ec8b92d2")]
     public class HyperlinkButton
      : Microsoft.UI.Xaml.Controls.Primitives.ButtonBase
@@ -1594,6 +1596,7 @@ namespace Microsoft.UI.Xaml.Controls
 
     [CodeGen(partial: true)]
     [InstanceCountTelemetry]
+    [ClassFlags(HasCustomCoreCreate = true)]
     [Guids(ClassGuid = "55b2e7ce-5da4-49af-86e7-d8bd98ef0748")]
     public class RadioButton
      : Microsoft.UI.Xaml.Controls.Primitives.ToggleButton

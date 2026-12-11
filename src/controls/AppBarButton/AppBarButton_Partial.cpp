@@ -2,6 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "CAppBarButton.g.h"
+#include "InlineFrameworkObjectStorage.h"
 #include "AppBarButton.g.h"
 #include "AppBarButtonAutomationPeer.g.h"
 #include "AppBarButtonTemplateSettings.g.h"
@@ -28,6 +30,11 @@
 using namespace DirectUI;
 using namespace DirectUISynonyms;
 using namespace ::Windows::Internal;
+
+_Check_return_ HRESULT CAppBarButton::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    return DirectUI::InlineFrameworkObjectStorage<CAppBarButton, DirectUI::AppBarButton>::Create(object, parameters);
+}
 
 template<>
 KnownPropertyIndex AppBarButtonHelpers::GetIsCompactDependencyProperty<AppBarButton>()

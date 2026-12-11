@@ -69,7 +69,7 @@ class CControl
     : public CFrameworkElement
 {
 public:
-    DECLARE_CREATE(CControl);
+    static _Check_return_ HRESULT Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters);
 
     KnownTypeIndex GetTypeIndex() const override
     {
