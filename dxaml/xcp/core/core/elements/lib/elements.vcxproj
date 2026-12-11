@@ -35,7 +35,7 @@
         <ClCompile Include="$(ControlsSourcePath)\Canvas\canvas.cpp"/>
         <ClCompile Include="$(ControlsSourcePath)\Control\Control.cpp"/>
         <ClCompile Include="..\UIElement.g.cpp"/>
-        <ClCompile Include="..\depends.cpp"/>
+        <ClCompile Include="$(RuntimeSourcePath)\DependencyObject\CDependencyObject.cpp"/>
         <ClCompile Include="..\DefaultValues.cpp"/>
         <ClCompile Include="$(ControlsSourcePath)\Ellipse\ellipse.cpp"/>
         <ClCompile Include="..\figure.cpp"/>

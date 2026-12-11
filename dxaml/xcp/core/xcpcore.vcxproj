@@ -76,7 +76,7 @@
         <ClCompile Include="dll\focusmgr.cpp"/>
         <ClCompile Include="dll\purecall.cpp"/>
         <ClCompile Include="dll\rendertargetbitmapmgr.cpp"/>
-        <ClCompile Include="dll\xcpcore.cpp"/>
+        <ClCompile Include="$(RuntimeSourcePath)\Services\xcpcore.cpp"/>
         <ClCompile Include="dll\xcpcore_namescope.cpp"/>
         <ClCompile Include="dll\CoreImports.cpp"/>
         <ClCompile Include="dll\services.cpp"/>

@@ -1,5 +1,13 @@
 # Dxaml vs Core layers / Peer objects
 
+Dependency objects now allocate their native state and WinRT interfaces together. The runtime
+registers both forms of dependency object through the same reference tracker table. A stateless
+object can recreate its WinRT interfaces in its own storage after the previous weak reference
+source expires. The shared implementation lives in [src/runtime](../../src/runtime).
+
+The description below records the original division of responsibilities and the names still
+used by the runtime services and event dispatch code.
+
 ## Table of Contents
 
 - [Background](#background)
@@ -50,8 +58,8 @@ the two layers.
 ## Xaml Core
 
 The *Xaml core* - not to be confused with the Core *layer* in the Xaml code - is made up of 2 objects, each 
-corresponding to one of the layers: a [`DxamlCore`](../../dxaml/xcp/dxaml/lib/DxamlCore.h) object at the Dxaml layer 
-and a [`CCoreServices`](../../dxaml/xcp/core/inc/corep.h) object at the Core layer. Together they make up a **Xaml 
+corresponding to one of the layers: a [`DxamlCore`](../../src/runtime/Services/DXamlCore.h) object at the Dxaml layer
+and a [`CCoreServices`](../../src/runtime/Services/corep.h) object at the Core layer. Together they make up a **Xaml
 instance**, which is one per-thread because WinUI is a single-threaded framework.
 
 ## Peer objects

@@ -28,7 +28,7 @@
     <ItemGroup>
         <ClCompile Include="..\CNoParentShareableDependencyObject.cpp"/>
         <ClCompile Include="..\CMultiParentShareableDependencyObject.cpp"/>
-        <ClCompile Include="..\DependencyObject.cpp"/>
+        <ClCompile Include="$(RuntimeSourcePath)\DependencyObject\DependencyObjectState.cpp"/>
         <ClCompile Include="..\DependencyObjectCollection.cpp"/>
         <ClCompile Include="..\DependencyObjectDCompRegistry.cpp"/>
         <ClCompile Include="..\DependencyProperty.cpp"/>

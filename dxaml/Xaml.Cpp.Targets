@@ -53,6 +53,9 @@
         %(AdditionalIncludeDirectories);
         $(ProjectIncludeDirectories);
         $(RuntimeControlIncludePaths);
+        $(RuntimeSourcePath)\DependencyObject;
+        $(RuntimeSourcePath)\Events;
+        $(RuntimeSourcePath)\Services;
         $(OutDir.TrimEnd('\\'));  <!-- Bit of a hack to remove the trailing slash from OutDir.  It really doesn't affect anything except our validation code -->
         $(XamlPlatformSdkPaths);
         $(XamlCrtPaths);

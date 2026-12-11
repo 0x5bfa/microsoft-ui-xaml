@@ -29,6 +29,7 @@
 
     <MuxControlsPath>$(ProjectRoot)controls</MuxControlsPath>
     <ControlsSourcePath>$(ProjectRoot)src\controls</ControlsSourcePath>
+    <RuntimeSourcePath>$(ProjectRoot)src\runtime</RuntimeSourcePath>
   </PropertyGroup>
 
  <!-- Build artifacts related paths -->

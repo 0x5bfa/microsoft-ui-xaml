@@ -61,13 +61,13 @@
         <ClCompile Include="..\PropertyChangedParamsHelper.cpp"/>
         <ClCompile Include="..\CustomProperty.cpp"/>
         <ClCompile Include="..\UIAffinityReleaseQueue.cpp"/>
-        <ClCompile Include="..\DXamlCore.cpp"/>
+        <ClCompile Include="$(RuntimeSourcePath)\Services\DXamlCore.cpp"/>
         <ClCompile Include="..\XamlOptionalChanges_Partial.cpp"/>
         <ClCompile Include="..\XamlBinaryWriter.cpp"/>
-        <ClCompile Include="..\DependencyObject.cpp"/>
+        <ClCompile Include="$(RuntimeSourcePath)\DependencyObject\DependencyObject.cpp"/>
         <ClCompile Include="..\DependencyObjectAbstractionHelpers.cpp"/>
         <ClCompile Include="..\DependencyPropertyHandle.cpp"/>
-        <ClCompile Include="$(ControlsSourcePath)\Frame\FrameworkEventArgs.cpp"/>
+        <ClCompile Include="$(RuntimeSourcePath)\Events\FrameworkEventArgs.cpp"/>
         <ClCompile Include="..\PropertyPathStep.cpp"/>
         <ClCompile Include="..\PropertyPath.cpp"/>
         <ClCompile Include="..\DependencyObjectPropertyAccess.cpp"/>

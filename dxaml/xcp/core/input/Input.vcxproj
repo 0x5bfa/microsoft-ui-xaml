@@ -42,7 +42,7 @@
         <ClCompile Include="InputManagerDMViewportEventHandler.cpp"/>
         <ClCompile Include="InputServices.cpp"/>
         <ClCompile Include="FrameworkInputViewHandler.cpp"/>
-        <ClCompile Include="routedeventargs.cpp"/>
+        <ClCompile Include="$(RuntimeSourcePath)\Events\RoutedEventArgs.cpp"/>
         <ClCompile Include="BringIntoViewHandler.cpp"/>
         <ClCompile Include="pointereventargs.cpp"/>
         <ClCompile Include="inputpointeventargs.cpp"/>
