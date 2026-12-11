@@ -149,6 +149,16 @@ DXamlCore::~DXamlCore()
     ASSERT(!m_pControl);
 }
 
+_Check_return_ HRESULT CCoreServices::Create(_Out_ CCoreServices** services)
+{
+    *services = nullptr;
+    xref_ptr<CCoreServices> instance;
+    instance.attach(new DXamlCore);
+    IFC_RETURN(instance->InitializeServices());
+    *services = instance.detach();
+    return S_OK;
+}
+
 void DXamlCore::DetachFromThread()
 {
     m_servicesAvailable = false;
@@ -2388,10 +2398,18 @@ _Check_return_ HRESULT DXamlCore::InitializeImpl(_In_ InitializationType initial
     // Don't do anything if we are already initialized
     if (pCore->GetState() != DXamlCore::Initialized)
     {
+        ctl::ComPtr<ReferenceTrackerManager> keepAlive;
+        bool trackerRegistered = initializationType == InitializationType::FromIdle;
+
         // if instance initialization failed, we need to undo what was done
         // Note that destructor too accesses the instance and must be available through
         // GetCurrent() - even though it was not successfully initialized
-        auto undoOnFailure = wil::scope_exit([&pCore]() {
+        auto undoOnFailure = wil::scope_exit([&]() {
+            if (trackerRegistered)
+            {
+                IGNOREHR(pCore->DeinitializeInstance());
+                VERIFYHR(ReferenceTrackerManager::UnregisterCore(pCore));
+            }
             pCore->DetachFromThread();
             pCore->Release();
             pCore = nullptr;
@@ -2401,7 +2419,6 @@ _Check_return_ HRESULT DXamlCore::InitializeImpl(_In_ InitializationType initial
         // The ReferenceTrackerManager is a singleton that's shared between threads, so we need to hold a reference to
         // protect it from going away (in case another thread calls ReferenceTrackerManager::UnregisterCore before we call
         // RegisterCore).
-        ctl::ComPtr<ReferenceTrackerManager> keepAlive;
         IFC_RETURN(ReferenceTrackerManager::EnsureInitialized(&keepAlive));
 
         // Note that during InitializeInstance, the instance must be available through
@@ -2431,6 +2448,7 @@ _Check_return_ HRESULT DXamlCore::InitializeImpl(_In_ InitializationType initial
         if (InitializationType::FromIdle != initializationType)
         {
             IFC_RETURN(ReferenceTrackerManager::RegisterCore(pCore));
+            trackerRegistered = true;
         }
 
         // Initialize simple property callbacks for CUIElement.  This needs to happen regardless of initialization type,
@@ -2556,13 +2574,14 @@ _Check_return_ HRESULT DXamlCore::Deinitialize(_In_ DeinitializationType deiniti
         pReferenceTrackerManager = ReferenceTrackerManager::GetNoRef();
         AddRefInterface(pReferenceTrackerManager);
 
-        IFC(pCore->DeinitializeInstance());
+        const HRESULT shutdownResult = pCore->DeinitializeInstance();
         VERIFYHR(ReferenceTrackerManager::UnregisterCore(pCore));
 
         pCore->DetachFromThread();
         pCore->Release();
         pCore = NULL;
         IFC(DXamlInstanceStorage::SetValue(NULL));
+        IFC(shutdownResult);
     }
     else if (deinitializeType == DeinitializationType::ToIdle)
     {

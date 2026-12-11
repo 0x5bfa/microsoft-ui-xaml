@@ -68,6 +68,7 @@ namespace DirectUI
     class XamlRoot;
     class DXamlCore final : public IDXamlCore, public XAML::PLM::IPLMHandlerCallbacks, public CCoreServices
     {
+        friend class ::CCoreServices;
         friend class ::AgCoreCallbacks;
         friend class FrameworkElement;
         friend class ctl::WeakReferenceSource;

@@ -1210,19 +1210,6 @@ CCoreServices::~CCoreServices() noexcept
     LEAVESECTION(Main);
 }
 
-// Creates an instance of the core services object and initializes its
-// caches and state.
-_Check_return_ HRESULT
-CCoreServices::Create(_Out_ CCoreServices** services)
-{
-    *services = nullptr;
-    xref_ptr<CCoreServices> instance;
-    instance.attach(new CCoreServices);
-    IFC_RETURN(instance->InitializeServices());
-    *services = instance.detach();
-    return S_OK;
-}
-
 _Check_return_ HRESULT CCoreServices::InitializeServices()
 {
     TraceCoreServicesCreateBegin();

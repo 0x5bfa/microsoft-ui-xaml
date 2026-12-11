@@ -691,8 +691,10 @@ class CCoreServices : public IMediaServices, public IParserCoreServices
 {
     friend class DirectUI::DxamlCoreTestHooks;
 
-public:
+protected:
     CCoreServices();
+
+public:
     virtual ~CCoreServices() noexcept;
 
     static  _Check_return_ HRESULT Create(_Out_ CCoreServices **ppCore);
