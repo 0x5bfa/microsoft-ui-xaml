@@ -23,7 +23,7 @@ protected:
     }
 
 public:
-    DECLARE_CREATE(CButton);
+    static _Check_return_ HRESULT Create(_Outptr_ CDependencyObject** ppObject, _In_ CREATEPARAMETERS* pCreate);
 
     KnownTypeIndex GetTypeIndex() const override
     {

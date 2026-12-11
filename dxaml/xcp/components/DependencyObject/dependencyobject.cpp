@@ -63,6 +63,7 @@ CDependencyObject::CDependencyObject(_In_opt_ CCoreServices* pCore)
     , m_canParserOverwriteBaseUri(true)
     , m_isUIElement(false)
     , m_isFrameworkElement(false)
+    , m_usesInlineFrameworkObject(false)
 {}
 
 KnownTypeIndex CDependencyObject::GetTypeIndex() const

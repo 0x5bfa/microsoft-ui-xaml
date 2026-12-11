@@ -404,7 +404,7 @@ void CDependencyObject::ReleaseImpl(UINT32 cRef)
         }
         else
         {
-            delete this;
+            DestroyOnFinalRelease();
         }
     }
 }
@@ -2579,7 +2579,13 @@ void CDependencyObject::SetDXamlPeer(
 {
     bool hasEverHadManagedPeer = HasEverHadManagedPeer();
 
-    m_pDXAMLPeer = pDXamlPeer;
+    auto address = reinterpret_cast<uintptr_t>(pDXamlPeer);
+    if (pDXamlPeer && UsesInlineFrameworkObject())
+    {
+        address -= reinterpret_cast<uintptr_t>(this);
+    }
+    ASSERT((address & c_hasEverHadManagedPeer) == 0);
+    m_pDXAMLPeer = reinterpret_cast<DirectUI::DependencyObject*>(address);
 
     // Restore HasEverHadManagedPeer because it is in a union with m_pDXAMLPeer
     if (hasEverHadManagedPeer)

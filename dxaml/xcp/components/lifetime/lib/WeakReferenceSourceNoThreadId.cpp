@@ -990,7 +990,7 @@ WeakReferenceSourceNoThreadId::OnFinalReleaseOffThread(_In_ bool allowOffThreadD
         {
             CStaticLock lock;
             // attempt an off thread release
-            delete this;
+            DestroyOnFinalRelease();
             result = true;
         }
     }

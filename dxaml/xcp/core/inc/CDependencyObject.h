@@ -424,6 +424,10 @@ protected:
 
     virtual  ~CDependencyObject();
 
+    virtual void DestroyOnFinalRelease() { delete this; }
+
+    void SetUsesInlineFrameworkObject() { m_usesInlineFrameworkObject = true; }
+
     // TODO: Task 40510398: Remove Special DependencyObject AddRef/Release implementation methods
     UINT32 ThreadSafeAddRef();
     UINT32 ThreadSafeRelease();
@@ -1482,10 +1486,17 @@ public:
 
     DirectUI::DependencyObject* GetDXamlPeer() const
     {
-        // To get the actual DXaml peer, clear the low order bit of m_pDXAMLPeer (this is a no op on chk builds)
-        return reinterpret_cast<DirectUI::DependencyObject*>(reinterpret_cast<uintptr_t>(m_pDXAMLPeer) & ~c_hasEverHadManagedPeer);
+        auto address = reinterpret_cast<uintptr_t>(m_pDXAMLPeer) & ~c_hasEverHadManagedPeer;
+        if (address != 0 && UsesInlineFrameworkObject())
+        {
+            address += reinterpret_cast<uintptr_t>(this);
+        }
+        return reinterpret_cast<DirectUI::DependencyObject*>(address);
     }
     void SetDXamlPeer(_In_opt_ DirectUI::DependencyObject* pDXamlPeer);
+
+    bool UsesInlineFrameworkObject() const { return m_usesInlineFrameworkObject; }
+    virtual DirectUI::DependencyObject* ConstructInlineFrameworkObject(_In_opt_ IInspectable*) { return nullptr; }
 
     _Check_return_ HRESULT ValidateStrictnessOnProperty(_In_ const CPropertyBase* prop);
     _Check_return_ HRESULT DefaultStrictApiCheck();
@@ -1758,9 +1769,8 @@ protected:
     std::unique_ptr<SparseValueTable>       m_pValueTable;                      // Sparse property storage.
 
 private:
-    // Holds HadEverHadManagedPeer state and pointer to Peer to save space.
-    // HadEverHadManagedPeer is true if LSB of pointer to Peer is set
-    // (Fre builds only)
+    // Holds the peer pointer, or its offset from this object when the two share storage.
+    // In free builds, the low bit also holds the HasEverHadManagedPeer state.
     #if !DBG
     union
     {
@@ -1806,7 +1816,7 @@ private:
     bool m_canParserOverwriteBaseUri                                 : 1;    // 12
     bool m_isUIElement                                      : 1;    // 13- Cached: is this a UIElement?
     bool m_isFrameworkElement                               : 1;    // 14- Cached: is this a FrameworkElement?
-    bool                                                    : 1;    // 15- Unused
+    bool m_usesInlineFrameworkObject                        : 1;    // 15
     bool                                                    : 1;    // 16- Unused
 
 #if DBG

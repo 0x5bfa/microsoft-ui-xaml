@@ -1782,7 +1782,8 @@ Cleanup:
     //ASSERT( !fFailedResurrection );
     #endif
 
-    ctl::release_interface(pDO);
+    // A failure after construction still owns the initial non-delegating reference.
+    ctl::release_interface_inner(pDO);
     return hr;
 }
 

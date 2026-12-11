@@ -6,9 +6,137 @@
 #include "Button.g.h"
 #include "ButtonAutomationPeer.g.h"
 #include "FlyoutBase.h"
+#include <atomic>
 
 using namespace DirectUI;
 using namespace DirectUISynonyms;
+
+namespace
+{
+    class ButtonStorage;
+
+    class ButtonCore final : public CButton
+    {
+    public:
+        ButtonCore(ButtonStorage& storage, _In_ CCoreServices* core)
+            : CButton(core)
+            , m_storage(storage)
+        {
+            SetUsesInlineFrameworkObject();
+        }
+
+        DependencyObject* ConstructInlineFrameworkObject(_In_opt_ IInspectable* outer) override;
+
+    private:
+        void DestroyOnFinalRelease() override;
+
+        ButtonStorage& m_storage;
+    };
+
+    class ButtonProjection : public Button
+    {
+    public:
+        explicit ButtonProjection(ButtonStorage& storage)
+            : m_storage(storage)
+        {
+        }
+
+    private:
+        void DestroyOnFinalRelease() override;
+
+        ButtonStorage& m_storage;
+    };
+
+    // The native state and the COM projection share one allocation. Each is destroyed at
+    // its existing final-release point, which can occur in either order during shutdown.
+    class ButtonStorage final
+    {
+        using Projection = ctl::ComObject<ButtonProjection>;
+
+    public:
+        explicit ButtonStorage(_In_ CCoreServices* core)
+            : m_core(*this, core)
+        {
+        }
+
+        CButton* GetCore() { return &m_core; }
+
+        DependencyObject* ConstructProjection(_In_opt_ IInspectable* outer)
+        {
+            // The native state may outlive a COM projection and later acquire a new one.
+            // The slot must remain unavailable throughout any reentrant initialization or destruction.
+            if (m_hasProjection.exchange(true, std::memory_order_acq_rel))
+            {
+                return nullptr;
+            }
+
+            m_liveObjects.fetch_add(1, std::memory_order_relaxed);
+            return Projection::ConstructInPlace(&m_projection, outer, *this);
+        }
+
+        void DestroyCore()
+        {
+            m_core.~ButtonCore();
+            ReleaseStorage();
+        }
+
+        void DestroyProjection()
+        {
+            m_projection.~Projection();
+            m_hasProjection.store(false, std::memory_order_release);
+            ReleaseStorage();
+        }
+
+    private:
+        ~ButtonStorage() {} // The last release has already destroyed both subobjects.
+
+        void ReleaseStorage()
+        {
+            if (m_liveObjects.fetch_sub(1, std::memory_order_acq_rel) == 1)
+            {
+                delete this;
+            }
+        }
+
+        std::atomic<unsigned int> m_liveObjects{ 1 };
+        std::atomic<bool> m_hasProjection{ false };
+
+        // Manage each subobject's lifetime independently of the allocation.
+        union { ButtonCore m_core; };
+        union { Projection m_projection; };
+    };
+
+    DependencyObject* ButtonCore::ConstructInlineFrameworkObject(_In_opt_ IInspectable* outer)
+    {
+        return m_storage.ConstructProjection(outer);
+    }
+
+    void ButtonCore::DestroyOnFinalRelease()
+    {
+        m_storage.DestroyCore();
+    }
+
+    void ButtonProjection::DestroyOnFinalRelease()
+    {
+        m_storage.DestroyProjection();
+    }
+}
+
+_Check_return_ HRESULT CButton::Create(_Outptr_ CDependencyObject** ppObject, _In_ CREATEPARAMETERS* pCreate)
+{
+    if (pCreate->m_value.GetType() == valueString)
+    {
+        IFC_RETURN(E_NOTIMPL);
+    }
+
+    auto storage = new ButtonStorage(pCreate->m_pCore);
+    const HRESULT hr = ValidateAndInit(storage->GetCore(), ppObject);
+    if (FAILED(hr))
+    {
+        storage->DestroyCore();
+    }
+    return hr;
+}
 
 _Check_return_ HRESULT CButton::EnterImpl(_In_ CDependencyObject *pNamescopeOwner, _In_ EnterParams params)
 {

@@ -109,6 +109,27 @@ namespace Microsoft { namespace UI { namespace Xaml { namespace Tests { namespac
         Generic::DependencyObjectTests<xaml_controls::Button>::CanInstantiate();
     }
 
+    void ButtonIntegrationTests::CanReleaseButtonOffThread()
+    {
+        TestCleanupWrapper cleanup;
+        xaml_controls::Button^ button = nullptr;
+        Platform::WeakReference weakButton;
+
+        RunOnUIThread([&]()
+        {
+            button = ref new xaml_controls::Button();
+            weakButton = Platform::WeakReference(button);
+        });
+
+        button = nullptr;
+        TestServices::WindowHelper->WaitForIdle();
+
+        RunOnUIThread([&]()
+        {
+            VERIFY_IS_NULL(weakButton.Resolve<xaml_controls::Button>());
+        });
+    }
+
     void ButtonIntegrationTests::CanEnterAndLeaveLiveTree()
     {
         Generic::FrameworkElementTests<xaml_controls::Button>::CanEnterAndLeaveLiveTree();

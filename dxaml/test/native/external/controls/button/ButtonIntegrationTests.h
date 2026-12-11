@@ -25,6 +25,10 @@ public:
         TEST_METHOD_PROPERTY(L"Description", L"Validates that we can successfully create a Button.")
     END_TEST_METHOD()
 
+    BEGIN_TEST_METHOD(CanReleaseButtonOffThread)
+        TEST_METHOD_PROPERTY(L"Description", L"Validates final release and weak references when a Button is released off the UI thread.")
+    END_TEST_METHOD()
+
     BEGIN_TEST_METHOD(CanEnterAndLeaveLiveTree)
         TEST_METHOD_PROPERTY(L"Description", L"Validates that we can successfully add/remove a Button from the live tree.")
     END_TEST_METHOD()

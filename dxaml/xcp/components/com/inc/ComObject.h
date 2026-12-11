@@ -4,6 +4,8 @@
 #pragma once
 
 #include "ComObjectBase.h"
+#include <new>
+#include <utility>
 
 namespace DirectUI { class DependencyObject; }
 
@@ -19,11 +21,24 @@ namespace ctl
         friend DirectUI::DependencyObject* CreateComObjectInstanceNoInit<TBASE>(_In_ IInspectable* const pOuter);
 
     private:
-        ComObject(_In_ IInspectable* pOuter) : ComObjectBase(pOuter)
+        ComObject(_In_opt_ IInspectable* pOuter) : ComObjectBase(pOuter)
+        {
+        }
+
+        template <typename Arg, typename... Args>
+        ComObject(_In_opt_ IInspectable* pOuter, Arg&& arg, Args&&... args)
+            : ComObjectBase(pOuter)
+            , TBASE(std::forward<Arg>(arg), std::forward<Args>(args)...)
         {
         }
 
     public:
+        template <typename... Args>
+        static ComObject* ConstructInPlace(void* storage, _In_opt_ IInspectable* pOuter, Args&&... args)
+        {
+            return ::new (storage) ComObject(pOuter, std::forward<Args>(args)...);
+        }
+
         // IInspectable (non-delegating) implementation
         IFACEMETHODIMP NonDelegatingQueryInterface(REFIID iid, void **ppValue) final
         {

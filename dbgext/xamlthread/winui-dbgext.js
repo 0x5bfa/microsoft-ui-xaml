@@ -362,7 +362,11 @@ function __GetPeerDOForCDO(cdo)
         var peerAddress = peer.address;
         if (peerAddress & 1)
         {
-            peerAddress--;
+            peerAddress = peerAddress.add(-1);
+        }
+        if (cdo.m_usesInlineFrameworkObject && peerAddress.compareTo(0) != 0)
+        {
+            peerAddress = cdo.address.add(peerAddress);
         }
 
         peer = host.createPointerObject(peerAddress, XAML_DLL_Module_from_targetType(cdo.targetType), "DirectUI::DependencyObject*");

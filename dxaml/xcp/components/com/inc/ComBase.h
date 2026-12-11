@@ -217,6 +217,11 @@ namespace ctl
 
         virtual void OnFinalRelease()
         {
+            DestroyOnFinalRelease();
+        }
+
+        virtual void DestroyOnFinalRelease()
+        {
             delete this;
         }
 

@@ -127,30 +127,6 @@ namespace DirectUI
 
     public:
 
-        // Utility to wrap constructors as function pointers in the static
-        // type tables defined in DXamlTypeTable.g.h.  It will call the constructor.
-        static _Check_return_ HRESULT CreateNonAggregableDO(
-            DependencyObject* (*creatorfunc)(IInspectable* /* pOuter */),
-            _In_ CDependencyObject* pCoreDO,
-            _In_opt_ IInspectable* pOuter,
-            _Out_ IInspectable** ppNewInstance)
-        {
-            HRESULT hr = S_OK;
-            DependencyObject* pDO = nullptr;
-
-            IFCEXPECT(pCoreDO != nullptr);
-            IFCEXPECT(pOuter == nullptr);
-
-            pDO = (*creatorfunc)(nullptr /* pOuter */);
-            IFC(pDO->Initialize(pCoreDO));
-            *ppNewInstance = ctl::as_iinspectable(pDO);
-            pDO = NULL;
-
-        Cleanup:
-            ctl::release_interface(pDO);
-            RRETURN(hr);
-        }
-
         static _Check_return_ HRESULT CreateAggregableDO(
             DependencyObject* (*creatorfunc)(IInspectable* /* pOuter */),
             _In_ CDependencyObject* pCoreDO,
@@ -163,20 +139,19 @@ namespace DirectUI
             IFCEXPECT(pCoreDO != nullptr);
             IFCPTR(ppNewInstance);
 
-            if (pOuter != nullptr)
+            pDO = pCoreDO->UsesInlineFrameworkObject()
+                ? pCoreDO->ConstructInlineFrameworkObject(pOuter)
+                : (*creatorfunc)(pOuter);
+            if (!pDO)
             {
-                pDO = (*creatorfunc)(pOuter);
-                IFC(pDO->Initialize(pCoreDO));
-                *ppNewInstance = ctl::as_iinspectable(pDO);
-                pDO = nullptr;
+                IFC(E_UNEXPECTED);
             }
-            else
-            {
-                IFC(CreateNonAggregableDO(creatorfunc, pCoreDO, nullptr, ppNewInstance));
-            }
+            IFC(pDO->Initialize(pCoreDO));
+            *ppNewInstance = ctl::as_iinspectable(pDO);
+            pDO = nullptr;
 
         Cleanup:
-            ctl::release_interface(pDO);
+            ctl::release_interface_inner(pDO);
             RRETURN(hr);
         }
 
