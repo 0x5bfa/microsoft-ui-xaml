@@ -11,6 +11,7 @@ class AgCoreCallbacks;
 #include "Dispatcher.h"
 #include "UIAffinityReleaseQueue.h"
 #include "InitializationType.h"
+#include "corep.h"
 #include <fwd/windows.graphics.h>
 // wil::unique_registry_watcher_nothrow
 #include <wil\registry.h>
@@ -65,15 +66,12 @@ namespace DirectUI
     class FlyoutBase;
     class TextControlFlyout;
     class XamlRoot;
-    class RuntimeLifetime;
-
-    class DXamlCore final : public IDXamlCore, public XAML::PLM::IPLMHandlerCallbacks
+    class DXamlCore final : public IDXamlCore, public XAML::PLM::IPLMHandlerCallbacks, public CCoreServices
     {
         friend class ::AgCoreCallbacks;
         friend class FrameworkElement;
         friend class ctl::WeakReferenceSource;
         friend class DependencyObject;
-        friend class RuntimeLifetime;
 
         friend _Check_return_ HRESULT DirectUI::RegisterUntypedEventSourceInCore(_In_ IUntypedEventSource* pEventSource, _In_ bool bUseEventManager);
         friend _Check_return_ HRESULT DirectUI::UnregisterUntypedEventSourceInCore(_In_ IUntypedEventSource* pEventSource, _In_ bool bUseEventManager);
@@ -82,7 +80,7 @@ namespace DirectUI
         template <class TSOURCE, class THANDLER, class TARGS> friend class CRoutedEventSource;
 
     public:
-        ~DXamlCore();
+        ~DXamlCore() override;
 
         // For some private features such as TileRenderingService on phone, we need to be
         // able to run XAML Background Task without a Windows.UI.Core.CoreApplication object
@@ -133,7 +131,12 @@ namespace DirectUI
         void SignalWindowMutation(VisualMutationType type);
         CCoreServices* GetHandle() const
         {
-            return m_hCore;
+            return GetRuntimeContext();
+        }
+
+        DXamlCore* GetRuntimeContext() const override
+        {
+            return m_servicesAvailable ? const_cast<DXamlCore*>(this) : nullptr;
         }
 
         void PauseDispatchAtControl();
@@ -206,7 +209,7 @@ namespace DirectUI
 
         UINT32 GetThreadId() override
         {
-            return m_threadId;
+            return GetThreadID();
         }
 
 #if DBG
@@ -698,8 +701,8 @@ namespace DirectUI
         _Check_return_ HRESULT add_LeavingBackground(_In_ wf::IEventHandler<wa::LeavingBackgroundEventArgs*>* pHandler, _Out_ EventRegistrationToken* pToken);
         _Check_return_ HRESULT add_EnteredBackground(_In_ wf::IEventHandler<wa::EnteredBackgroundEventArgs*>* pHandler, _Out_ EventRegistrationToken* pToken);
 
-        explicit DXamlCore(_In_ RuntimeLifetime& lifetime);
-        RuntimeLifetime& m_lifetime;
+        DXamlCore();
+        void DetachFromThread();
 
         void EnsureDragDrop();
         void DeleteDragDrop();
@@ -763,7 +766,7 @@ namespace DirectUI
         SRWLOCK m_peerReferenceLock;
         LONG m_cReferenceLockEnters {0};
 
-        CCoreServices* m_hCore {nullptr};
+        std::atomic<bool> m_servicesAvailable {false};
         PauseNewDispatchAtControl* m_deferReentrancy {nullptr};
         
         CJupiterControl* m_pControl {nullptr};
@@ -804,7 +807,6 @@ namespace DirectUI
 
         wrl::WeakRef m_wpDebugInterop;
 
-        UINT32 m_threadId = ::GetCurrentThreadId();
 
         // Core-wide mapping of namespace names to NamespaceInfos used by RadioButton and
         // the FocusedIndices in those namespaces.

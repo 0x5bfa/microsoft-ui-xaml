@@ -775,6 +775,7 @@ CCoreServices::CCoreServices()
     m_pdoInSetValueFromManaged    = NULL;
     m_allowTransitionTargetsToBeCreated = FALSE;
     m_cRef                        = 1;
+    m_nThreadID                   = GetCurrentThreadId();
     m_pAllSurfaceImageSources = NULL;
     m_pAllVirtualSurfaceImageSources = NULL;
     m_pMainVisualTree             = NULL;
@@ -1212,26 +1213,31 @@ CCoreServices::~CCoreServices() noexcept
 // Creates an instance of the core services object and initializes its
 // caches and state.
 _Check_return_ HRESULT
-CCoreServices::Create(_Out_ CCoreServices **ppCore)
+CCoreServices::Create(_Out_ CCoreServices** services)
 {
-    HRESULT hr;
-    CCoreServices *pCore = nullptr;
+    *services = nullptr;
+    xref_ptr<CCoreServices> instance;
+    instance.attach(new CCoreServices);
+    IFC_RETURN(instance->InitializeServices());
+    *services = instance.detach();
+    return S_OK;
+}
 
+_Check_return_ HRESULT CCoreServices::InitializeServices()
+{
     TraceCoreServicesCreateBegin();
     ENTERSECTION(Main);
+    auto traceEnd = wil::scope_exit([] { TraceCoreServicesCreateEnd(); });
 
-    pCore = AllocateForRuntime();
-
-    pCore->m_nThreadID = GetCurrentThreadId();
-    pCore->m_objIdentity = gps->GenerateSecurityToken();
+    m_objIdentity = gps->GenerateSecurityToken();
 
     // Initialize the other context objects
 
-    pCore->InitializeContextObjects();
+    InitializeContextObjects();
 
-    pCore->m_spTheming.reset(new FrameworkTheming(
+    m_spTheming.reset(new FrameworkTheming(
         std::shared_ptr<SystemThemingInterop>(new SystemThemingInterop()),
-        [pCore](){ return pCore->NotifyThemeChange(); })
+        [this] { return NotifyThemeChange(); })
         );
 
     // This function gets called as a consequence of initializing the DXamlCore,
@@ -1249,47 +1255,32 @@ CCoreServices::Create(_Out_ CCoreServices **ppCore)
     // care of notifying of this change. Note that this does not apply to Desktop as
     // FrameworkView is not used to initialize DXamlCore in that environment
     // (see FrameworkApplication::StartDesktop).
-    IFC(pCore->m_spTheming->SetRequestedTheme(
+    IFC_RETURN(m_spTheming->SetRequestedTheme(
         FxCallbacks::FrameworkApplication_GetApplicationRequestedTheme(),
         false /* doNotifyThemeChange */));
 
     // Like RequestedTheme, FocusVisualKind may have been set on the Application before this core existed.
-    pCore->m_isApplicationFocusVisualKindReveal = FxCallbacks::FrameworkApplication_GetFocusVisualKind() == DirectUI::FocusVisualKind::Reveal;
+    m_isApplicationFocusVisualKindReveal = FxCallbacks::FrameworkApplication_GetFocusVisualKind() == DirectUI::FocusVisualKind::Reveal;
 
-    pCore->m_themeWalkResourceCache.reset(new ThemeWalkResourceCache());
+    m_themeWalkResourceCache.reset(new ThemeWalkResourceCache());
 
     // Create the queue manager for deferring certain types of media event processing
-    IFC( CMediaQueueManager::Create(&pCore->m_pmqm) );
+    IFC_RETURN( CMediaQueueManager::Create(&m_pmqm) );
 
     // Create the delayed download queue. Limit max download
     // queue length to 50 items
-    IFC(gps->QueueCreate(&(pCore->m_preqQueue)));
+    IFC_RETURN(gps->QueueCreate(&(m_preqQueue)));
 
-    IFC(gps->QueueCreate(&(pCore->m_pNativeManagedPeerQ)));
+    IFC_RETURN(gps->QueueCreate(&(m_pNativeManagedPeerQ)));
 
-    IFC(gps->CreateWorkItemFactory(&pCore->m_pWorkItemFactory));
+    IFC_RETURN(gps->CreateWorkItemFactory(&m_pWorkItemFactory));
 
-    IFC(pCore->GetTextCore(NULL));
+    IFC_RETURN(GetTextCore(NULL));
 
-    IFC(CRenderTargetBitmapManager::Create(pCore, &pCore->m_pRenderTargetBitmapManager));
+    IFC_RETURN(CRenderTargetBitmapManager::Create(this, &m_pRenderTargetBitmapManager));
 
-    // Now we can return the core services object to the caller
-
-    *ppCore = pCore;
-    pCore = NULL;
-    hr = S_OK;
-
-    CCoreServices::SetIsCoreServicesReady(TRUE);
-Cleanup:
-
-    TraceCoreServicesCreateEnd();
-
-    if (pCore)
-    {
-        pCore->Destroy();
-    }
-
-    RRETURN(hr);
+    SetIsCoreServicesReady(TRUE);
+    return S_OK;
 }
 
 void CCoreServices::InitializeContextObjects()
@@ -1542,7 +1533,7 @@ CCoreServices::Release()
 
     if (0 == cRef)
     {
-        Destroy();
+        delete this;
     }
 
     return cRef;

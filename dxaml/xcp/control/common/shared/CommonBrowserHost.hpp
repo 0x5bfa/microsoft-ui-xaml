@@ -126,7 +126,15 @@ CommonBrowserHost::Init(
     // Obtain the core services object.
     ReleaseInterface(m_pcs);
 
-    IFC(ObtainCoreServices(gps.Get(), &m_pcs));
+    if (auto runtime = pSite->GetHostingRuntime())
+    {
+        IFC(runtime->InitializeServices());
+        SetInterface(m_pcs, runtime);
+    }
+    else
+    {
+        IFC(ObtainCoreServices(gps.Get(), &m_pcs));
+    }
 
     m_pcs->RegisterHostSite(pSite);
 

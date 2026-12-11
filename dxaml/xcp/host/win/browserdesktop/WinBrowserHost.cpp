@@ -1135,7 +1135,14 @@ CXcpBrowserHost::ResetCore()
         ASSERT(m_pNWRenderTarget == NULL);
     }
 
-    IFC(ObtainCoreServices(gps.Get(), &m_pcs));
+    if (auto runtime = m_pSite ? m_pSite->GetHostingRuntime() : nullptr)
+    {
+        SetInterface(m_pcs, runtime);
+    }
+    else
+    {
+        IFC(ObtainCoreServices(gps.Get(), &m_pcs));
+    }
 
     // Let ErrorService know that core has been reset and pass it a pointer to the new core
     if(m_pErrorService)

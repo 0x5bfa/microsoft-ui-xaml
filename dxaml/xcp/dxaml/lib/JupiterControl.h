@@ -43,7 +43,7 @@ public:
 class CJupiterControl final : public CControlBase, public CReferenceCount
 {
 public:
-    static _Check_return_ HRESULT Create(_Outptr_ CJupiterControl** ppControl);
+    static _Check_return_ HRESULT Create(_In_ CCoreServices& runtime, _Outptr_ CJupiterControl** ppControl);
 
     _Check_return_ HRESULT Init() override;
     void Deinitialize();
@@ -82,6 +82,7 @@ public:
     }
 
     // IXcpHostSite functions
+    CCoreServices* GetHostingRuntime() const override { return m_hostingRuntime; }
 
     void IncrementReference() override { AddRef(); }
 
@@ -188,7 +189,7 @@ public:
     void SetHdrOutputOverride(bool isHdrOutputOverride);
 
 private:
-    CJupiterControl();
+    explicit CJupiterControl(_In_ CCoreServices& runtime);
     ~CJupiterControl() override;
 
     _Check_return_ HRESULT UpdateHdr() const;
@@ -197,6 +198,7 @@ private:
     bool HandleGenericMessage(_In_ UINT uMsg, _In_ WPARAM wParam, _In_ LPARAM lParam, _In_opt_ CContentRoot* contentRoot);
     bool HandleUpdateUIStateMessage(_In_ UINT uMsg, _In_ WPARAM wParam, _In_ LPARAM lParam, _In_opt_ CContentRoot* contentRoot);
 
+    CCoreServices* m_hostingRuntime;
     CJupiterWindow* m_pWindow;
     wrl::ComPtr<CUIAHostWindow> m_pUIAWindow;
 

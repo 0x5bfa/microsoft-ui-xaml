@@ -24,12 +24,12 @@ extern "C" ULONG APIENTRY GdiEntry13(VOID);
 #define LOCALE_CHANGE_MSG L"intl"
 #define IMMERSIVE_COLORSET_CHANGE_MSG L"ImmersiveColorSet"
 
-_Check_return_ HRESULT CJupiterControl::Create(_Outptr_ CJupiterControl** ppControl)
+_Check_return_ HRESULT CJupiterControl::Create(_In_ CCoreServices& runtime, _Outptr_ CJupiterControl** ppControl)
 {
     HRESULT hr = S_OK;
     CJupiterControl* pControl = nullptr;
 
-    pControl = new CJupiterControl();
+    pControl = new CJupiterControl(runtime);
 
     IFC(pControl->Init());
 
@@ -41,7 +41,8 @@ Cleanup:
     return hr;
 }
 
-CJupiterControl::CJupiterControl() :
+CJupiterControl::CJupiterControl(_In_ CCoreServices& runtime) :
+    m_hostingRuntime(&runtime),
     m_pWindow(nullptr),
     m_pUIAWindow(nullptr),
     m_isEnabledMockUIAClientsListening(false)
@@ -149,6 +150,7 @@ void CJupiterControl::Deinitialize()
     }
 
     ReleaseInterface(m_pWindow);
+    m_hostingRuntime = nullptr;
 }
 
 void CJupiterControl::DisconnectUIA()

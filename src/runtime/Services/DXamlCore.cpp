@@ -123,100 +123,6 @@ using namespace WRLHelper;
 using namespace DirectUI;
 using namespace DirectUISynonyms;
 
-class DirectUI::RuntimeLifetime final
-{
-public:
-    RuntimeLifetime() : m_winrt(*this) {}
-    DXamlCore* GetWinRTServices() { return &m_winrt; }
-
-    template <typename T>
-    HRESULT CreateNativeServices(T&& initialize)
-    {
-        auto* previousOwner = std::exchange(s_nativeOwner, this);
-        auto reset = wil::scope_exit([previousOwner] { s_nativeOwner = previousOwner; });
-        return initialize();
-    }
-
-    static CCoreServices* AllocateNativeServices()
-    {
-        // Consume the request before construction, which can call back into XAML.
-        auto* owner = std::exchange(s_nativeOwner, nullptr);
-        if (!owner)
-        {
-            // A browser host can reset its native services outside WinRT initialization.
-            return new CCoreServices;
-        }
-        ASSERT(owner->m_parts.load(std::memory_order_relaxed) == 1);
-        auto* native = ::new (owner->m_nativeStorage) CCoreServices;
-        native->m_runtimeLifetime = owner;
-        owner->m_parts.fetch_add(1, std::memory_order_relaxed);
-        return native;
-    }
-
-    bool OwnsNativeServices(_In_opt_ const CCoreServices* native) const
-    {
-        return native && native->m_runtimeLifetime == this;
-    }
-
-    void PublishContext() { m_context.store(&m_winrt, std::memory_order_release); }
-    void ClearContext() { m_context.store(nullptr, std::memory_order_release); }
-    DXamlCore* GetContext() const { return m_context.load(std::memory_order_acquire); }
-
-    void DestroyWinRTServices()
-    {
-        ClearContext();
-        m_winrt.~DXamlCore();
-        ReleasePart();
-    }
-
-    void DestroyNativeServices(CCoreServices* native)
-    {
-        native->~CCoreServices();
-        ReleasePart();
-    }
-
-private:
-    ~RuntimeLifetime() {} // ReleasePart runs after the live service subobjects are destroyed.
-
-    void ReleasePart()
-    {
-        if (m_parts.fetch_sub(1, std::memory_order_acq_rel) == 1)
-        {
-            delete this;
-        }
-    }
-
-    union { DXamlCore m_winrt; };
-    alignas(CCoreServices) unsigned char m_nativeStorage[sizeof(CCoreServices)];
-    std::atomic<DXamlCore*> m_context{ nullptr };
-    std::atomic<unsigned int> m_parts{ 1 };
-    static thread_local RuntimeLifetime* s_nativeOwner;
-};
-
-thread_local DirectUI::RuntimeLifetime* DirectUI::RuntimeLifetime::s_nativeOwner = nullptr;
-
-CCoreServices* CCoreServices::AllocateForRuntime()
-{
-    return RuntimeLifetime::AllocateNativeServices();
-}
-
-void CCoreServices::Destroy()
-{
-    if (m_runtimeLifetime)
-    {
-        m_runtimeLifetime->DestroyNativeServices(this);
-    }
-    else
-    {
-        delete this;
-    }
-}
-
-DXamlCore* CCoreServices::GetRuntimeContext() const
-{
-    return m_runtimeLifetime ? m_runtimeLifetime->GetContext() : nullptr;
-}
-
 extern HINSTANCE g_hInstance;
 
 // The platform-specific resource module handle - see dllentry.cpp
@@ -260,12 +166,9 @@ void TryUnpegManagedPeer(_In_ CDependencyObject* element, _In_ bool isShutdownEx
     }
 }
 
-DXamlCore::DXamlCore(_In_ RuntimeLifetime& lifetime)
-    : m_lifetime(lifetime)
-#ifdef MUX_PRERELEASE
-    , m_shouldCheckGenericXamlFilePathFromMUX(true)
-#else
-    , m_shouldCheckGenericXamlFilePathFromMUX(false)
+DXamlCore::DXamlCore()
+#ifndef MUX_PRERELEASE
+    : m_shouldCheckGenericXamlFilePathFromMUX(false)
 #endif
 {
     XCP_STRONG(&m_pDispatcher);
@@ -273,14 +176,27 @@ DXamlCore::DXamlCore(_In_ RuntimeLifetime& lifetime)
 
 DXamlCore::~DXamlCore()
 {
-    delete m_pDefaultStyles;
-    m_pDefaultStyles = NULL;
+    ASSERT(!m_pControl);
+}
 
-    ReleaseInterface(m_pControl);
-    ReleaseInterface(m_hCore);
+void DXamlCore::DetachFromThread()
+{
+    m_servicesAvailable = false;
+    if (m_pControl)
+    {
+        m_pControl->Deinitialize();
+        ReleaseInterface(m_pControl);
+    }
 
     RemoveAutoHideScrollBarsChangedHandler();
     RemoveAnimationsEnabledChangedHandler();
+    if (m_spDispatcherImpl)
+    {
+        m_spDispatcherImpl->Disconnect();
+        m_spDispatcherImpl.Reset();
+    }
+    m_spReleaseQueue.Reset();
+    delete std::exchange(m_pDefaultStyles, nullptr);
 }
 
 _Check_return_ HRESULT DXamlCore::UpdateAnimationsEnabled()
@@ -544,7 +460,6 @@ void DXamlCore::DeleteDragDrop()
 _Check_return_ HRESULT DXamlCore::InitializeInstance(_In_ InitializationType initializationType)
 {
     HRESULT hr = S_OK;
-    CCoreServices* pCore = NULL;
     SuspendingEventHandler* pSuspendingEventHandler = NULL;
     wf::IEventHandler<IInspectable*>* pResumingEventHandler = NULL;
 
@@ -605,16 +520,10 @@ _Check_return_ HRESULT DXamlCore::InitializeInstance(_In_ InitializationType ini
 
     XamlOneCoreTransforms::EnsureInitialized(XamlOneCoreTransforms::InitMode::Normal);
 
-    IFC(m_lifetime.CreateNativeServices([this] { return CJupiterControl::Create(&m_pControl); }));
-
-    pCore = m_pControl->GetCoreServices();
-    IFCEXPECT(m_lifetime.OwnsNativeServices(pCore));
-
-    IFC(pCore->SetCurrentApplication(NULL));
-
-    m_lifetime.PublishContext();
-    ReplaceInterface(m_hCore, pCore);
-    pCore = NULL;
+    IFC(CJupiterControl::Create(*this, &m_pControl));
+    IFCEXPECT(m_pControl->GetCoreServices() == static_cast<CCoreServices*>(this));
+    IFC(SetCurrentApplication(nullptr));
+    m_servicesAvailable = true;
 
 
     // TSF3 rely on CoreDispathcer. TextServicesManager checks for a CoreDispatcher to determine UIThread and fails in desktop/ island without CoreWindow, hence
@@ -622,7 +531,7 @@ _Check_return_ HRESULT DXamlCore::InitializeInstance(_In_ InitializationType ini
     if (initializationType == InitializationType::IslandsOnly)
     {
         initDxamlCoreTest.set_flag(TIP_reason(DXamlInitializeCoreTest::reason::init_type_islands_only));
-        m_hCore->ForceDisableTSF3();
+        ForceDisableTSF3();
         initDxamlCoreTest.set_flag(TIP_reason(DXamlInitializeCoreTest::reason::disabled_tsf3));
     }
 
@@ -636,7 +545,7 @@ _Check_return_ HRESULT DXamlCore::InitializeInstance(_In_ InitializationType ini
     // We only want to do this when not in design mode, since the design-mode process should use the legacy IMEs.
     ImmDisableLegacyIME();
 
-    m_hCore->SetInitializationType(initializationType);
+    SetInitializationType(initializationType);
 
     m_pDragDrop = NULL;
 
@@ -647,7 +556,7 @@ _Check_return_ HRESULT DXamlCore::InitializeInstance(_In_ InitializationType ini
 
     // Force the theming object to update system color brushes as well as
     // query initial system theme.
-    IFC(m_hCore->GetFrameworkTheming()->OnThemeChanged());
+    IFC(GetFrameworkTheming()->OnThemeChanged());
 
     IFC(EnsureEventArgs());
 
@@ -688,7 +597,6 @@ Cleanup:
         }
     }
 
-    ReleaseInterface(pCore);
     ReleaseInterface(pSuspendingEventHandler);
     ReleaseInterface(pResumingEventHandler);
 
@@ -747,7 +655,6 @@ _Check_return_ HRESULT DXamlCore::GetDispatcherQueue(_Outptr_ msy::IDispatcherQu
 _Check_return_ HRESULT DXamlCore::InitializeInstanceForXbf()
 {
     HRESULT hr = S_OK;
-    xref_ptr<CCoreServices> pCore;
 
     #if DBG
     WaitForDebuggerIfNeeded();
@@ -762,21 +669,12 @@ _Check_return_ HRESULT DXamlCore::InitializeInstanceForXbf()
 
     IFC(ErrorHelper::GetFinalUnhandledErrorDetectedRegistration()->AddRefRegistration());
 
-    // Obtain Core Services
-    IFC(m_lifetime.CreateNativeServices([&pCore] {
-        return ObtainCoreServices(gps.Get(), pCore.ReleaseAndGetAddressOf());
-    }));
+    IFC(InitializeServices());
+    SetInitializationType(InitializationType::Xbf);
 
-    IFCEXPECT(m_lifetime.OwnsNativeServices(pCore.get()));
-
-    pCore->SetInitializationType(InitializationType::Xbf);
-
-    // Initialize Error Service
-    IFC(pCore->CreateErrorServiceForXbfGenerator());
-    IFC(pCore->SetCurrentApplication(NULL));
-
-    m_lifetime.PublishContext();
-    m_hCore = pCore.detach();
+    IFC(CreateErrorServiceForXbfGenerator());
+    IFC(SetCurrentApplication(nullptr));
+    m_servicesAvailable = true;
 
     m_staticStoreGuard = StaticStore::GetInstance();
 
@@ -974,7 +872,7 @@ _Check_return_ HRESULT DXamlCore::CommonShutdown()
 
         if (auto interop = ::Diagnostics::GetDiagnosticsInterop(false))
         {
-            interop->OnCoreDeinitialized(m_threadId);
+            interop->OnCoreDeinitialized(GetThreadID());
         }
     }
     else if (m_wpDebugInterop)
@@ -1146,11 +1044,7 @@ _Check_return_ HRESULT DXamlCore::DeinitializeInstance()
 
     IFC(CommonShutdown());
 
-    if (m_hCore)
-    {
-        m_lifetime.ClearContext();
-        ReleaseInterface(m_hCore);
-    }
+    m_servicesAvailable = false;
 
     if (m_pControl)
     {
@@ -1355,12 +1249,12 @@ Cleanup:
 _Check_return_ HRESULT
 DXamlCore::OnThemeChanged()
 {
-    if (!m_hCore)
+    if (!m_servicesAvailable)
     {
         return S_OK;
     }
 
-    IFC_RETURN(m_hCore->GetFrameworkTheming()->OnThemeChanged());
+    IFC_RETURN(GetFrameworkTheming()->OnThemeChanged());
 
     return S_OK;
 }
@@ -1394,9 +1288,9 @@ DXamlCore::UpdateFontScale(_In_ XFLOAT newFontScale)
 {
     HRESULT hr = S_OK;
 
-    if (m_hCore)
+    if (m_servicesAvailable)
     {
-        IFC(m_hCore->UpdateFontScale(newFontScale));
+        IFC(CCoreServices::UpdateFontScale(newFontScale));
     }
 
 Cleanup:
@@ -1412,9 +1306,9 @@ DXamlCore::GetNonLocalizedErrorString(_In_ XUINT32 resourceStringID, _Out_ HSTRI
     IXcpBrowserHost* pBrowserHost = NULL;
 
     IFCPTR_RETURN(errorString);
-    IFCPTR_RETURN(m_hCore);
+    IFCPTR_RETURN(GetHandle());
 
-    pBrowserHost = m_hCore->GetBrowserHost();
+    pBrowserHost = GetBrowserHost();
     IFCPTR_RETURN(pBrowserHost);
 
     IFC_RETURN(pBrowserHost->GetNonLocalizedErrorString(resourceStringID, &strError));
@@ -1434,9 +1328,9 @@ DXamlCore::GetLocalizedResourceString(_In_ XUINT32 resourceStringID, _Out_ HSTRI
     IXcpBrowserHost* pBrowserHost = NULL;
 
     IFCPTR_RETURN(resourceString);
-    IFCPTR_RETURN(m_hCore);
+    IFCPTR_RETURN(GetHandle());
 
-    pBrowserHost = m_hCore->GetBrowserHost();
+    pBrowserHost = GetBrowserHost();
     IFCPTR_RETURN(pBrowserHost);
 
     IFC_RETURN(pBrowserHost->GetLocalizedResourceString(resourceStringID, &strResource));
@@ -1456,9 +1350,9 @@ DXamlCore::GetNonLocalizedResourceString(_In_ XUINT32 resourceStringID, _Out_ HS
     IXcpBrowserHost* pBrowserHost = NULL;
 
     IFCPTR_RETURN(resourceString);
-    IFCPTR_RETURN(m_hCore);
+    IFCPTR_RETURN(GetHandle());
 
-    pBrowserHost = m_hCore->GetBrowserHost();
+    pBrowserHost = GetBrowserHost();
     IFCPTR_RETURN(pBrowserHost);
 
     IFC_RETURN(pBrowserHost->GetNonLocalizedResourceString(resourceStringID, &strResource));
@@ -2844,7 +2738,7 @@ _Check_return_ HRESULT DXamlCore::SetCoreWindow(_In_ wuc::ICoreWindow* pCoreWind
 
     IFC_RETURN(XamlPalSetCoreWindow());
 
-    m_hCore->GetInputServices()->SetCoreWindow(pCoreWindow);
+    GetInputServices()->SetCoreWindow(pCoreWindow);
 
     return S_OK;
 }
@@ -2873,7 +2767,7 @@ _Check_return_ HRESULT DXamlCore::InitializeImpl(_In_ InitializationType initial
     }
     else
     {
-        pCore = (new RuntimeLifetime)->GetWinRTServices();
+        pCore = new DXamlCore;
     }
 
     // Don't do anything if we are already initialized
@@ -2883,7 +2777,8 @@ _Check_return_ HRESULT DXamlCore::InitializeImpl(_In_ InitializationType initial
         // Note that destructor too accesses the instance and must be available through
         // GetCurrent() - even though it was not successfully initialized
         auto undoOnFailure = wil::scope_exit([&pCore]() {
-            pCore->m_lifetime.DestroyWinRTServices();
+            pCore->DetachFromThread();
+            pCore->Release();
             pCore = nullptr;
             VERIFYHR(DXamlInstanceStorage::SetValue(NULL));
         });
@@ -3049,7 +2944,8 @@ _Check_return_ HRESULT DXamlCore::Deinitialize(_In_ DeinitializationType deiniti
         IFC(pCore->DeinitializeInstance());
         VERIFYHR(ReferenceTrackerManager::UnregisterCore(pCore));
 
-        pCore->m_lifetime.DestroyWinRTServices();
+        pCore->DetachFromThread();
+        pCore->Release();
         pCore = NULL;
         IFC(DXamlInstanceStorage::SetValue(NULL));
     }
@@ -3428,9 +3324,9 @@ void DXamlCore::QueueObjectForFinalRelease(_In_ ctl::WeakReferenceSourceNoThread
 void DXamlCore::ReleaseQueuedObjects( BOOLEAN bSync )
 {
 #if DBG
-    if (m_hCore)
+    if (m_servicesAvailable)
     {
-        XUINT32 nThreadID = m_hCore->GetThreadID();
+        XUINT32 nThreadID = GetThreadID();
         ASSERT(nThreadID == ::GetCurrentThreadId());
     }
 #endif
@@ -3649,7 +3545,7 @@ void DXamlCore::TrySetGenericXamlFilePathFromMUX(const xstring_ptr_view& strUri)
     if (resource)
     {
         IGNOREHR(resource->TryGetFilePath(&m_genericXamlFilePathFromMUX));
-        m_hCore->SetIsUsingGenericXamlFilePath(true);
+        SetIsUsingGenericXamlFilePath(true);
     }
 
     // Only check if the file exists once.
@@ -3680,7 +3576,7 @@ DXamlCore::XamlPalSetCoreWindow()
 {
     HRESULT hr = S_OK;
 
-    IFC(m_hCore->InitWaitForIdleEvents());
+    IFC(InitWaitForIdleEvents());
 
 Cleanup:
     return hr;
@@ -4565,9 +4461,9 @@ Cleanup:
 
 UINT32 DXamlCore::GenerateRawElementProviderRuntimeId()
 {
-    if (m_hCore != nullptr)
+    if (m_servicesAvailable)
     {
-        return m_hCore->GetNextRuntimeId();
+        return GetNextRuntimeId();
     }
 
     return 0;
@@ -4903,7 +4799,7 @@ ctl::ComPtr<DirectUI::NullKeyedResource> DXamlCore::GetCachedNullKeyedResource()
 
 bool DXamlCore::IsInBackgroundTask() const
 {
-    return m_hCore->IsInBackgroundTask();
+    return CCoreServices::IsInBackgroundTask();
 }
 
 _Check_return_ HRESULT DXamlCore::IsAnimationEnabled(_Out_ bool* result)

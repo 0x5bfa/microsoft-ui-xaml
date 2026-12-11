@@ -15,6 +15,7 @@ class CompositorScheduler;
 class RawData;
 class CContentRoot;
 class CUIAWindow;
+class CCoreServices;
 
 enum MouseCursor : uint8_t;
 
@@ -99,6 +100,9 @@ public:
     virtual void OnReentrancyDetected() = 0;
 
     virtual bool IsHdrOutput() const = 0;
+
+    // A runtime can host a window using its existing services and lifetime.
+    virtual CCoreServices* GetHostingRuntime() const { return nullptr; }
 };
 
 // Event related info used to pass parameters to event handlers
