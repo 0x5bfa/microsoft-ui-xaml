@@ -4,7 +4,7 @@
 #include "precomp.h"
 #include "ContentControl.h"
 #include "ContentControl.g.h"
-#include "InlineFrameworkObjectStorage.h"
+#include "UnifiedFrameworkObject.h"
 #include "ItemContainerGenerator.g.h"
 #include "RootScale.h"
 
@@ -13,7 +13,7 @@ using namespace DirectUISynonyms;
 
 _Check_return_ HRESULT CContentControl::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
 {
-    return InlineFrameworkObjectStorage<CContentControl, DirectUI::ContentControl>::Create(object, parameters);
+    return UnifiedFrameworkObject<CContentControl, DirectUI::ContentControl>::Create(object, parameters);
 }
 
 // Provides the behavior for the Measure pass of layout. Classes can

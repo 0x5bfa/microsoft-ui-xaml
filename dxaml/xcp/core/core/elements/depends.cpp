@@ -2453,9 +2453,7 @@ CDependencyObject::TryEnsureManagedPeer(
 {
     *pIsPeerAvailable = FALSE;
 
-    if (HasManagedPeer() ||                                      // Peer exists. Call CreateManagedPeer to peg if needed.
-       !HasEverHadManagedPeer() ||                                 // Peer has never been created
-       (HasEverHadManagedPeer() && !ParticipatesInManagedTree()))  // Peer is dead, but can be resurrected
+    if (HasManagedPeer() || AllowPeerResurrection())
     {
         IFC_RETURN(PrivateEnsurePeerAndTryPeg(fPegNoRef, fPegRef, isShutdownException, pfPegged));
         *pIsPeerAvailable = TRUE;
@@ -2585,13 +2583,8 @@ void CDependencyObject::SetDXamlPeer(
 
     bool hasEverHadManagedPeer = HasEverHadManagedPeer();
 
-    auto address = reinterpret_cast<uintptr_t>(pDXamlPeer);
-    if (pDXamlPeer && UsesInlineFrameworkObject())
-    {
-        address -= reinterpret_cast<uintptr_t>(this);
-    }
-    ASSERT((address & c_hasEverHadManagedPeer) == 0);
-    m_pDXAMLPeer = reinterpret_cast<DirectUI::DependencyObject*>(address);
+    ASSERT((reinterpret_cast<uintptr_t>(pDXamlPeer) & c_hasEverHadManagedPeer) == 0);
+    m_pDXAMLPeer = pDXamlPeer;
 
     // Restore HasEverHadManagedPeer because it is in a union with m_pDXAMLPeer
     if (hasEverHadManagedPeer)

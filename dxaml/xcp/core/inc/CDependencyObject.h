@@ -426,12 +426,7 @@ protected:
 
     virtual void DestroyOnFinalNativeRelease() { delete this; }
 
-    void SetUsesInlineFrameworkObject() { m_usesInlineFrameworkObject = true; }
-    void SetUsesUnifiedFrameworkObject()
-    {
-        m_usesInlineFrameworkObject = true;
-        m_usesUnifiedFrameworkObject = true;
-    }
+    void SetUsesUnifiedFrameworkObject() { m_usesUnifiedFrameworkObject = true; }
 
     // TODO: Task 40510398: Remove Special DependencyObject AddRef/Release implementation methods
     UINT32 ThreadSafeAddRef();
@@ -662,7 +657,8 @@ public:
         // If it hasn't ever had a managed peer, it's certainly OK to create one.
         // If it has, but it doesn't "participate in the managed tree", that means that the
         // peer is stateless and OK to re-create.
-        return !HasEverHadManagedPeer() || !ParticipatesInManagedTree();
+        return !IsUnifiedFrameworkObjectDisconnected() &&
+            (!HasEverHadManagedPeer() || !ParticipatesInManagedTree());
     }
 
     virtual XUINT32 ParticipatesInManagedTreeInternal();
@@ -1495,18 +1491,14 @@ public:
         {
             return GetUnifiedFrameworkObject();
         }
-        auto address = reinterpret_cast<uintptr_t>(m_pDXAMLPeer) & ~c_hasEverHadManagedPeer;
-        if (address != 0 && UsesInlineFrameworkObject())
-        {
-            address += reinterpret_cast<uintptr_t>(this);
-        }
-        return reinterpret_cast<DirectUI::DependencyObject*>(address);
+        return reinterpret_cast<DirectUI::DependencyObject*>(
+            reinterpret_cast<uintptr_t>(m_pDXAMLPeer) & ~c_hasEverHadManagedPeer);
     }
     void SetDXamlPeer(_In_opt_ DirectUI::DependencyObject* pDXamlPeer);
 
-    bool UsesInlineFrameworkObject() const { return m_usesInlineFrameworkObject; }
     bool UsesUnifiedFrameworkObject() const { return m_usesUnifiedFrameworkObject; }
-    virtual DirectUI::DependencyObject* AcquireInlineFrameworkObject(_In_opt_ IInspectable*) { return nullptr; }
+    virtual DirectUI::DependencyObject* AcquireUnifiedFrameworkObject(_In_opt_ IInspectable*) { return nullptr; }
+    virtual bool IsUnifiedFrameworkObjectDisconnected() const { return false; }
 
 protected:
     virtual DirectUI::DependencyObject* GetUnifiedFrameworkObject() const { return nullptr; }
@@ -1831,8 +1823,7 @@ private:
     bool m_canParserOverwriteBaseUri                                 : 1;    // 12
     bool m_isUIElement                                      : 1;    // 13- Cached: is this a UIElement?
     bool m_isFrameworkElement                               : 1;    // 14- Cached: is this a FrameworkElement?
-    bool m_usesInlineFrameworkObject                        : 1;    // 15
-    bool m_usesUnifiedFrameworkObject                       : 1;    // 16
+    bool m_usesUnifiedFrameworkObject                       : 1;    // 15
 
 #if DBG
     bool                                m_fCalledOnManagedPeerCreated     = false;

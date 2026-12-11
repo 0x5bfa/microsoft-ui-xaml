@@ -3,7 +3,7 @@
 
 #include "precomp.h"
 #include "CHyperlinkButton.g.h"
-#include "InlineFrameworkObjectStorage.h"
+#include "UnifiedFrameworkObject.h"
 #include "HyperLinkButton.g.h"
 #include "HyperlinkButtonAutomationPeer.g.h"
 #include "ContentPresenter.g.h"
@@ -16,7 +16,7 @@ using namespace DirectUI;
 
 _Check_return_ HRESULT CHyperlinkButton::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
 {
-    return DirectUI::InlineFrameworkObjectStorage<CHyperlinkButton, DirectUI::HyperlinkButton>::Create(object, parameters);
+    return DirectUI::UnifiedFrameworkObject<CHyperlinkButton, DirectUI::HyperlinkButton>::Create(object, parameters);
 }
 
 const WCHAR HyperlinkButton::c_ContentPresenterName[] = L"ContentPresenter";

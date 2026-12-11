@@ -612,10 +612,19 @@ namespace Microsoft { namespace UI { namespace Xaml { namespace Tests { namespac
                     THROW_IF_FAILED(wf::GetActivationFactory(
                         wrl::Wrappers::HStringReference(L"Microsoft.UI.Xaml.Controls.Button").Get(),
                         reinterpret_cast<IInspectable**>(&innerFactory)));
-                    safe_cast<xaml_controls::IButtonFactory^>(innerFactory)->CreateInstance(
+                    auto button = safe_cast<xaml_controls::IButtonFactory^>(innerFactory)->CreateInstance(
                         reinterpret_cast<Platform::Object^>(static_cast<IInspectable*>(this)),
                         &nonDelegatingInnerInspectable);
-                    // No need to SetComposableBasePointers for this test.
+
+                    wrl::ComPtr<IUnknown> outerIdentity;
+                    THROW_IF_FAILED(QueryInterface(IID_PPV_ARGS(&outerIdentity)));
+                    wrl::ComPtr<IUnknown> buttonIdentity;
+                    THROW_IF_FAILED(reinterpret_cast<IUnknown*>(button)->QueryInterface(IID_PPV_ARGS(&buttonIdentity)));
+                    VERIFY_ARE_EQUAL(outerIdentity.Get(), buttonIdentity.Get());
+
+                    wrl::ComPtr<IUnknown> innerIdentity;
+                    THROW_IF_FAILED(reinterpret_cast<IUnknown*>(nonDelegatingInnerInspectable)->QueryInterface(IID_PPV_ARGS(&innerIdentity)));
+                    VERIFY_ARE_NOT_EQUAL(outerIdentity.Get(), innerIdentity.Get());
                 }
                 CATCH_RETURN();
                 return S_OK;

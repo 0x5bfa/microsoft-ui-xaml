@@ -140,8 +140,8 @@ namespace DirectUI
             IFCEXPECT(pCoreDO != nullptr);
             IFCPTR(ppNewInstance);
 
-            pDO = pCoreDO->UsesInlineFrameworkObject()
-                ? pCoreDO->AcquireInlineFrameworkObject(pOuter)
+            pDO = pCoreDO->UsesUnifiedFrameworkObject()
+                ? pCoreDO->AcquireUnifiedFrameworkObject(pOuter)
                 : (*creatorfunc)(pOuter);
             if (!pDO)
             {

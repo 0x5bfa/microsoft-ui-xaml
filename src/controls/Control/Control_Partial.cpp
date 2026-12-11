@@ -4,7 +4,7 @@
 #include "precomp.h"
 #include "CControl.h"
 #include "Control.g.h"
-#include "InlineFrameworkObjectStorage.h"
+#include "UnifiedFrameworkObject.h"
 #include "ToolTipService.g.h"
 #include "Rectangle.g.h"
 #include "IsEnabledChangedEventArgs.g.h"
@@ -30,7 +30,7 @@ using namespace DirectUISynonyms;
 
 _Check_return_ HRESULT CControl::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
 {
-    return InlineFrameworkObjectStorage<CControl, DirectUI::Control>::Create(object, parameters);
+    return UnifiedFrameworkObject<CControl, DirectUI::Control>::Create(object, parameters);
 }
 
 // Initializes a new instance of the Control class.

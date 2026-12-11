@@ -357,6 +357,22 @@ function __GetPeerDOForCDO(cdo)
 
     try
     {
+        var module = XAML_DLL_Module_from_targetType(cdo.targetType);
+        if (cdo.m_usesUnifiedFrameworkObject)
+        {
+            if (!cdo.m_bitFields.fHasManagedPeer)
+            {
+                return null;
+            }
+
+            // The native and WinRT bases have separate addresses within the complete object.
+            var unifiedObject = cdo.dereference().runtimeTypedObject;
+            var peerType = host.getModuleType(module, "DirectUI::DependencyObject");
+            var peerOffset = peerType.fields.m_pDO.offset;
+            var unifiedPeerAddress = unifiedObject.m_pDO.targetLocation.address.subtract(peerOffset);
+            return host.createPointerObject(unifiedPeerAddress, peerType.createPointerTo());
+        }
+
         var peer = cdo.m_pDXAMLPeer;
 
         var peerAddress = peer.address;
@@ -369,7 +385,7 @@ function __GetPeerDOForCDO(cdo)
             peerAddress = cdo.address.add(peerAddress);
         }
 
-        peer = host.createPointerObject(peerAddress, XAML_DLL_Module_from_targetType(cdo.targetType), "DirectUI::DependencyObject*");
+        peer = host.createPointerObject(peerAddress, module, "DirectUI::DependencyObject*");
         return peer;
     }
     catch (exp)

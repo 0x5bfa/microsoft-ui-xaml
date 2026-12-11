@@ -60,7 +60,7 @@ namespace DirectUI
             return TNative::GetTypeIndex();
         }
 
-        DependencyObject* AcquireInlineFrameworkObject(_In_opt_ IInspectable* outer) override
+        DependencyObject* AcquireUnifiedFrameworkObject(_In_opt_ IInspectable* outer) override
         {
             auto expected = FrameworkState::Unclaimed;
             if (outer != m_outer || !m_frameworkState.compare_exchange_strong(expected, FrameworkState::Initializing))
@@ -79,6 +79,11 @@ namespace DirectUI
             return m_frameworkState.load(std::memory_order_acquire) == FrameworkState::Connected
                 ? const_cast<UnifiedFrameworkObject*>(this)
                 : nullptr;
+        }
+
+        bool IsUnifiedFrameworkObjectDisconnected() const override
+        {
+            return m_frameworkState.load(std::memory_order_acquire) == FrameworkState::Disconnected;
         }
 
         CDependencyObject* GetUnifiedCoreObject() const override

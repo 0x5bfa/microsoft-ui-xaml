@@ -3,7 +3,7 @@
 
 #include "precomp.h"
 #include "CButtonBase.g.h"
-#include "InlineFrameworkObjectStorage.h"
+#include "UnifiedFrameworkObject.h"
 #include "ButtonBase.g.h"
 #include "PointerRoutedEventArgs.g.h"
 #include "ButtonBaseKeyProcess.h"
@@ -16,7 +16,7 @@ using namespace DirectUISynonyms;
 
 _Check_return_ HRESULT CButtonBase::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
 {
-    return DirectUI::InlineFrameworkObjectStorage<CButtonBase, DirectUI::ButtonBase>::Create(object, parameters);
+    return DirectUI::UnifiedFrameworkObject<CButtonBase, DirectUI::ButtonBase>::Create(object, parameters);
 }
 
 // Initializes a new instance of the ButtonBase class.

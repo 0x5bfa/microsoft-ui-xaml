@@ -3,7 +3,7 @@
 
 #include "precomp.h"
 #include "CRepeatButton.g.h"
-#include "InlineFrameworkObjectStorage.h"
+#include "UnifiedFrameworkObject.h"
 #include "RepeatButton.g.h"
 #include "RepeatButtonAutomationPeer.g.h"
 
@@ -12,7 +12,7 @@ using namespace DirectUISynonyms;
 
 _Check_return_ HRESULT CRepeatButton::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
 {
-    return DirectUI::InlineFrameworkObjectStorage<CRepeatButton, DirectUI::RepeatButton>::Create(object, parameters);
+    return DirectUI::UnifiedFrameworkObject<CRepeatButton, DirectUI::RepeatButton>::Create(object, parameters);
 }
 
 RepeatButton::RepeatButton()

@@ -1678,6 +1678,17 @@ DXamlCore::GetPeerPrivate(
             }
         }
 
+        else if (pCoreDO->IsUnifiedFrameworkObjectDisconnected())
+        {
+            if (pIsPendingDelete)
+            {
+                *pIsPendingDelete = TRUE;
+            }
+            if (createMode == GetPeerPrivateCreateMode::CreateIfNecessary)
+            {
+                IFC(E_FAIL);
+            }
+        }
         // If it doesn't exist, can we create one?  We can create one if the caller specified CreateIfNecessary, or if the
         // caller specified TryCreateIfNecessary and it's OK to create.  It's OK to create in that case if the peer is resurrectable
         // (which generally means its currently stateless).
@@ -1686,13 +1697,16 @@ DXamlCore::GetPeerPrivate(
         {
             IFCEXPECT(pCoreDO->GetTypeIndex() != KnownTypeIndex::UnknownType);
 
-            // Instantiate the peer using the type table.
-            CREATEPFNFX pfnCreate = c_aTypeActivations[static_cast<int>(pCoreDO->GetTypeIndex())].m_pfnCreateFramework;
-            if (!pfnCreate)
+            // Only objects with separate peers need a second constructor.
+            CREATEPFNFX pfnCreate = nullptr;
+            if (!pCoreDO->UsesUnifiedFrameworkObject())
             {
-                // Type doesn't have a framework peer.
-                hr = E_FAIL;
-                goto Cleanup;
+                pfnCreate = c_aTypeActivations[static_cast<int>(pCoreDO->GetTypeIndex())].m_pfnCreateFramework;
+                if (!pfnCreate)
+                {
+                    hr = E_FAIL;
+                    goto Cleanup;
+                }
             }
 
             IFC_NOTRACE(DependencyObject::CreateAggregableDO(pfnCreate, pCoreDO, pOuter, &spNewInstance));
