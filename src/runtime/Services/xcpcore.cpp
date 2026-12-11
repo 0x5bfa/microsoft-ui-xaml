@@ -1219,7 +1219,7 @@ CCoreServices::Create(_Out_ CCoreServices **ppCore)
     TraceCoreServicesCreateBegin();
     ENTERSECTION(Main);
 
-    pCore = new CCoreServices;
+    pCore = AllocateForRuntime();
 
     pCore->m_nThreadID = GetCurrentThreadId();
     pCore->m_objIdentity = gps->GenerateSecurityToken();
@@ -1283,7 +1283,10 @@ Cleanup:
 
     TraceCoreServicesCreateEnd();
 
-    delete pCore;
+    if (pCore)
+    {
+        pCore->Destroy();
+    }
 
     RRETURN(hr);
 }
@@ -1538,7 +1541,7 @@ CCoreServices::Release()
 
     if (0 == cRef)
     {
-        delete this;
+        Destroy();
     }
 
     return cRef;

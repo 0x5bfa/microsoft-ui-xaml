@@ -117,10 +117,105 @@
 #include "DXamlCoreTipTests.h"
 
 #include "xcpwindow.h"
+#include <new>
 
 using namespace WRLHelper;
 using namespace DirectUI;
 using namespace DirectUISynonyms;
+
+class DirectUI::RuntimeLifetime final
+{
+public:
+    RuntimeLifetime() : m_winrt(*this) {}
+    DXamlCore* GetWinRTServices() { return &m_winrt; }
+
+    template <typename T>
+    HRESULT CreateNativeServices(T&& initialize)
+    {
+        auto* previousOwner = std::exchange(s_nativeOwner, this);
+        auto reset = wil::scope_exit([previousOwner] { s_nativeOwner = previousOwner; });
+        return initialize();
+    }
+
+    static CCoreServices* AllocateNativeServices()
+    {
+        // Consume the request before construction, which can call back into XAML.
+        auto* owner = std::exchange(s_nativeOwner, nullptr);
+        if (!owner)
+        {
+            // A browser host can reset its native services outside WinRT initialization.
+            return new CCoreServices;
+        }
+        ASSERT(owner->m_parts.load(std::memory_order_relaxed) == 1);
+        auto* native = ::new (owner->m_nativeStorage) CCoreServices;
+        native->m_runtimeLifetime = owner;
+        owner->m_parts.fetch_add(1, std::memory_order_relaxed);
+        return native;
+    }
+
+    bool OwnsNativeServices(_In_opt_ const CCoreServices* native) const
+    {
+        return native && native->m_runtimeLifetime == this;
+    }
+
+    void PublishContext() { m_context.store(&m_winrt, std::memory_order_release); }
+    void ClearContext() { m_context.store(nullptr, std::memory_order_release); }
+    DXamlCore* GetContext() const { return m_context.load(std::memory_order_acquire); }
+
+    void DestroyWinRTServices()
+    {
+        ClearContext();
+        m_winrt.~DXamlCore();
+        ReleasePart();
+    }
+
+    void DestroyNativeServices(CCoreServices* native)
+    {
+        native->~CCoreServices();
+        ReleasePart();
+    }
+
+private:
+    ~RuntimeLifetime() {} // ReleasePart runs after the live service subobjects are destroyed.
+
+    void ReleasePart()
+    {
+        if (m_parts.fetch_sub(1, std::memory_order_acq_rel) == 1)
+        {
+            delete this;
+        }
+    }
+
+    union { DXamlCore m_winrt; };
+    alignas(CCoreServices) unsigned char m_nativeStorage[sizeof(CCoreServices)];
+    std::atomic<DXamlCore*> m_context{ nullptr };
+    std::atomic<unsigned int> m_parts{ 1 };
+    static thread_local RuntimeLifetime* s_nativeOwner;
+};
+
+thread_local DirectUI::RuntimeLifetime* DirectUI::RuntimeLifetime::s_nativeOwner = nullptr;
+
+CCoreServices* CCoreServices::AllocateForRuntime()
+{
+    return RuntimeLifetime::AllocateNativeServices();
+}
+
+void CCoreServices::Destroy()
+{
+    if (m_runtimeLifetime)
+    {
+        m_runtimeLifetime->DestroyNativeServices(this);
+    }
+    else
+    {
+        delete this;
+    }
+}
+
+DXamlCore* CCoreServices::GetRuntimeContext() const
+{
+    return m_runtimeLifetime ? m_runtimeLifetime->GetContext() : nullptr;
+}
 
 extern HINSTANCE g_hInstance;
 
@@ -165,12 +260,12 @@ void TryUnpegManagedPeer(_In_ CDependencyObject* element, _In_ bool isShutdownEx
     }
 }
 
-DXamlCore::DXamlCore()
-:
+DXamlCore::DXamlCore(_In_ RuntimeLifetime& lifetime)
+    : m_lifetime(lifetime)
 #ifdef MUX_PRERELEASE
-     m_shouldCheckGenericXamlFilePathFromMUX(true)
+    , m_shouldCheckGenericXamlFilePathFromMUX(true)
 #else
-     m_shouldCheckGenericXamlFilePathFromMUX(false)
+    , m_shouldCheckGenericXamlFilePathFromMUX(false)
 #endif
 {
     XCP_STRONG(&m_pDispatcher);
@@ -182,6 +277,7 @@ DXamlCore::~DXamlCore()
     m_pDefaultStyles = NULL;
 
     ReleaseInterface(m_pControl);
+    ReleaseInterface(m_hCore);
 
     RemoveAutoHideScrollBarsChangedHandler();
     RemoveAnimationsEnabledChangedHandler();
@@ -509,14 +605,14 @@ _Check_return_ HRESULT DXamlCore::InitializeInstance(_In_ InitializationType ini
 
     XamlOneCoreTransforms::EnsureInitialized(XamlOneCoreTransforms::InitMode::Normal);
 
-    IFC(CJupiterControl::Create(&m_pControl));
+    IFC(m_lifetime.CreateNativeServices([this] { return CJupiterControl::Create(&m_pControl); }));
 
     pCore = m_pControl->GetCoreServices();
-    IFCEXPECT(pCore);
+    IFCEXPECT(m_lifetime.OwnsNativeServices(pCore));
 
     IFC(pCore->SetCurrentApplication(NULL));
 
-    pCore->SetRuntimeContext(this);
+    m_lifetime.PublishContext();
     ReplaceInterface(m_hCore, pCore);
     pCore = NULL;
 
@@ -651,7 +747,7 @@ _Check_return_ HRESULT DXamlCore::GetDispatcherQueue(_Outptr_ msy::IDispatcherQu
 _Check_return_ HRESULT DXamlCore::InitializeInstanceForXbf()
 {
     HRESULT hr = S_OK;
-    CCoreServices* pCore = NULL;
+    xref_ptr<CCoreServices> pCore;
 
     #if DBG
     WaitForDebuggerIfNeeded();
@@ -667,9 +763,11 @@ _Check_return_ HRESULT DXamlCore::InitializeInstanceForXbf()
     IFC(ErrorHelper::GetFinalUnhandledErrorDetectedRegistration()->AddRefRegistration());
 
     // Obtain Core Services
-    IFC(ObtainCoreServices(gps.Get(), &pCore));
+    IFC(m_lifetime.CreateNativeServices([&pCore] {
+        return ObtainCoreServices(gps.Get(), pCore.ReleaseAndGetAddressOf());
+    }));
 
-    IFCEXPECT(pCore);
+    IFCEXPECT(m_lifetime.OwnsNativeServices(pCore.get()));
 
     pCore->SetInitializationType(InitializationType::Xbf);
 
@@ -677,8 +775,8 @@ _Check_return_ HRESULT DXamlCore::InitializeInstanceForXbf()
     IFC(pCore->CreateErrorServiceForXbfGenerator());
     IFC(pCore->SetCurrentApplication(NULL));
 
-    pCore->SetRuntimeContext(this);
-    m_hCore = pCore;
+    m_lifetime.PublishContext();
+    m_hCore = pCore.detach();
 
     m_staticStoreGuard = StaticStore::GetInstance();
 
@@ -1050,7 +1148,7 @@ _Check_return_ HRESULT DXamlCore::DeinitializeInstance()
 
     if (m_hCore)
     {
-        m_hCore->SetRuntimeContext(nullptr);
+        m_lifetime.ClearContext();
         ReleaseInterface(m_hCore);
     }
 
@@ -2775,7 +2873,7 @@ _Check_return_ HRESULT DXamlCore::InitializeImpl(_In_ InitializationType initial
     }
     else
     {
-        pCore = new DXamlCore();
+        pCore = (new RuntimeLifetime)->GetWinRTServices();
     }
 
     // Don't do anything if we are already initialized
@@ -2785,7 +2883,7 @@ _Check_return_ HRESULT DXamlCore::InitializeImpl(_In_ InitializationType initial
         // Note that destructor too accesses the instance and must be available through
         // GetCurrent() - even though it was not successfully initialized
         auto undoOnFailure = wil::scope_exit([&pCore]() {
-            delete pCore;
+            pCore->m_lifetime.DestroyWinRTServices();
             pCore = nullptr;
             VERIFYHR(DXamlInstanceStorage::SetValue(NULL));
         });
@@ -2951,7 +3049,7 @@ _Check_return_ HRESULT DXamlCore::Deinitialize(_In_ DeinitializationType deiniti
         IFC(pCore->DeinitializeInstance());
         VERIFYHR(ReferenceTrackerManager::UnregisterCore(pCore));
 
-        delete pCore;
+        pCore->m_lifetime.DestroyWinRTServices();
         pCore = NULL;
         IFC(DXamlInstanceStorage::SetValue(NULL));
     }

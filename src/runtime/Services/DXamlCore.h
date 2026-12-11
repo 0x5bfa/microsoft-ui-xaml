@@ -65,6 +65,7 @@ namespace DirectUI
     class FlyoutBase;
     class TextControlFlyout;
     class XamlRoot;
+    class RuntimeLifetime;
 
     class DXamlCore final : public IDXamlCore, public XAML::PLM::IPLMHandlerCallbacks
     {
@@ -72,6 +73,7 @@ namespace DirectUI
         friend class FrameworkElement;
         friend class ctl::WeakReferenceSource;
         friend class DependencyObject;
+        friend class RuntimeLifetime;
 
         friend _Check_return_ HRESULT DirectUI::RegisterUntypedEventSourceInCore(_In_ IUntypedEventSource* pEventSource, _In_ bool bUseEventManager);
         friend _Check_return_ HRESULT DirectUI::UnregisterUntypedEventSourceInCore(_In_ IUntypedEventSource* pEventSource, _In_ bool bUseEventManager);
@@ -696,7 +698,8 @@ namespace DirectUI
         _Check_return_ HRESULT add_LeavingBackground(_In_ wf::IEventHandler<wa::LeavingBackgroundEventArgs*>* pHandler, _Out_ EventRegistrationToken* pToken);
         _Check_return_ HRESULT add_EnteredBackground(_In_ wf::IEventHandler<wa::EnteredBackgroundEventArgs*>* pHandler, _Out_ EventRegistrationToken* pToken);
 
-        DXamlCore();
+        explicit DXamlCore(_In_ RuntimeLifetime& lifetime);
+        RuntimeLifetime& m_lifetime;
 
         void EnsureDragDrop();
         void DeleteDragDrop();

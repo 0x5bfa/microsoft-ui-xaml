@@ -41,7 +41,7 @@
 
 #define  E_FOCUS_CHANGE_NOT_ALLOWED_DURING_FOCUS_CHANGING 32L
 
-namespace DirectUI { class DXamlCore; }
+namespace DirectUI { class DXamlCore; class RuntimeLifetime; }
 
 struct DeviceListener;
 struct DisplayListener;
@@ -690,6 +690,7 @@ typedef std::map<xstring_ptr, const CDependencyProperty*> ResolvedDPMap;
 class CCoreServices : public IMediaServices, public IParserCoreServices
 {
     friend class DirectUI::DxamlCoreTestHooks;
+    friend class DirectUI::RuntimeLifetime;
 
 public:
     CCoreServices();
@@ -1961,8 +1962,9 @@ private:
 
     IPALResourceManager        *m_pResourceManager;
 
-    // Opaque context stored here for the framework
-    DirectUI::DXamlCore*        m_runtimeContext = nullptr;
+    DirectUI::RuntimeLifetime* m_runtimeLifetime = nullptr;
+    static CCoreServices* AllocateForRuntime();
+    void Destroy();
 
     IPALMemory                 *m_pAppVerificationId;
 
@@ -2149,8 +2151,7 @@ private:
     InitializationType m_initializationType = InitializationType::Normal;
 
 public:
-    void SetRuntimeContext(_In_opt_ DirectUI::DXamlCore* context) { m_runtimeContext = context; }
-    DirectUI::DXamlCore* GetRuntimeContext() const { return m_runtimeContext; }
+    DirectUI::DXamlCore* GetRuntimeContext() const;
 
     static bool GetIsCoreServicesReady();
     static void SetIsCoreServicesReady(bool value);
