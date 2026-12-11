@@ -194,16 +194,6 @@ namespace CoreImports
         _In_ CCoreServices* pCore,
         _Out_ CValue* pObject);
 
-    _Check_return_ HRESULT LayoutInformation_SetLayoutExceptionElement(
-        _In_ CCoreServices* pCore,
-        _In_ CUIElement* pElement);
-
-    _Check_return_ HRESULT DependencyObject_Freeze(
-        _In_ CDependencyObject* pObject);
-
-    _Check_return_ HRESULT DependencyObject_Unfreeze(
-        _In_ CDependencyObject* pObject,
-        _Out_ bool* pbWasFrozen);
 
     _Check_return_ HRESULT DependencyObject_GetBaseUri(
         _In_ CDependencyObject *pObject,
@@ -261,9 +251,6 @@ namespace CoreImports
         _Out_ bool* pHasTransition,
         _Out_opt_ DirectUI::TransitionTrigger* pTransitionTrigger);
 
-    _Check_return_ HRESULT UIElement_CancelTransition(
-        _In_ CUIElement* pTarget);
-
     _Check_return_ HRESULT LayoutManager_GetLayoutTickForTransition(
         _In_ CUIElement* pTarget,
         _Out_ XINT16* pTick);
@@ -280,42 +267,12 @@ namespace CoreImports
         _In_ XPOINTF location,
         _Out_ XINT32* returnValue);
 
-    _Check_return_ HRESULT UIElement_Measure(
-        _In_ CUIElement* pElement,
-        _In_ XFLOAT fAvailableWidth,
-        _In_ XFLOAT fAvailableHeight);
-
-    _Check_return_ HRESULT UIElement_Arrange(
-        _In_ CUIElement* pElement,
-        _In_ XFLOAT fX,
-        _In_ XFLOAT fY,
-        _In_ XFLOAT fWidth,
-        _In_ XFLOAT fHeight);
-
-    _Check_return_ HRESULT UIElement_GetDesiredSize(
-        _In_ CUIElement* pElement,
-        _Inout_ XFLOAT* pfDesiredWidth,
-        _Inout_ XFLOAT* pfDesiredHeight);
-
-    _Check_return_ HRESULT UIElement_GetVisualOffset(
-        _In_ CUIElement* pElement,
-        _Inout_ XFLOAT* pfOffsetX,
-        _Inout_ XFLOAT* pfOffsetY);
-
-    _Check_return_ HRESULT UIElement_IsFocusable(
-        _In_ CUIElement* pElement,
-        _Out_ bool* pIsFocusable);
 
     _Check_return_ HRESULT DispatcherTimer_Start(
         _In_ CDispatcherTimer* pDispatcherTimer);
 
     _Check_return_ HRESULT DispatcherTimer_Stop(
         _In_ CDispatcherTimer* pDispatcherTimer);
-
-    _Check_return_ HRESULT Control_Raise(
-        _In_ CControl* pControl,
-        _In_ CEventArgs* pEventArgs,
-        _In_ KnownEventIndex nDelegateIndex);
 
     _Check_return_ HRESULT SetAutomationPeerParent(
         _In_ CAutomationPeer* pAutomationPeer,
@@ -395,9 +352,6 @@ namespace CoreImports
         _Out_ bool* pfIsAssociated,
         _Out_ bool* pfAllowsMultipleAssociations);
 
-    _Check_return_ HRESULT DependencyObject_ClearValue(
-        _In_ CDependencyObject* pObject,
-        _In_ const CDependencyProperty* pDP);
 
     _Check_return_ HRESULT DependencyObject_IsPropertyDefault(
         _In_ CDependencyObject* pObject,

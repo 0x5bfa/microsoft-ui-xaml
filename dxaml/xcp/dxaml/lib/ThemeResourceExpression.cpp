@@ -181,7 +181,11 @@ _Check_return_ HRESULT ThemeResourceExpression::SetThemeResourceBinding2(
         // Create the ThemeResourceExpression.
         IFC(ThemeResourceExpression::Create(pCoreThemeResource, &spExpression));
 
-        IFC(CoreImports::DependencyObject_Unfreeze(pdo, &bWasFrozen));
+        bWasFrozen = pdo->IsFrozen();
+        if (bWasFrozen)
+        {
+            pdo->SimulateUnfreeze();
+        }
 
         // Assign the expression to the target DP.
         IFC(spTarget->SetValueExpression(pTargetProperty, spExpression.Get(), baseValueSource));
@@ -194,7 +198,7 @@ _Check_return_ HRESULT ThemeResourceExpression::SetThemeResourceBinding2(
 Cleanup:
     if (bWasFrozen)
     {
-        IGNOREHR(CoreImports::DependencyObject_Freeze(pdo));
+        pdo->SimulateFreeze();
     }
 
     RRETURN(hr);

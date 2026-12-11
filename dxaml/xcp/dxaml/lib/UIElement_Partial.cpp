@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "LayoutManager.h"
 #include "UIElement.g.h"
 #include "AutomationPeer.g.h"
 #include "ContainerContentChangingEventArgs.g.h"
@@ -256,22 +257,20 @@ HRESULT STDMETHODCALLTYPE UIElement::GetVisualInternal(WUComp::IVisual** visual)
 _Check_return_ HRESULT UIElement::get_DesiredSizeImpl(
     _Out_ wf::Size* pValue)
 {
-    HRESULT hr = S_OK;
-    FLOAT width = 0.0;
-    FLOAT height = 0.0;
+    IFCPTR_RETURN(pValue);
+    auto element = static_cast<CUIElement*>(GetHandle());
+    IFCEXPECT_RETURN(element);
 
-    IFCPTR(pValue);
-
-    IFC(CoreImports::UIElement_GetDesiredSize(
-        static_cast<CUIElement*>(GetHandle()),
-        &width,
-        &height));
-
-    pValue->Width = width;
-    pValue->Height = height;
-
-Cleanup:
-    RRETURN(hr);
+    if (element->IsVisible() && element->HasLayoutStorage())
+    {
+        pValue->Width = element->DesiredSize.width;
+        pValue->Height = element->DesiredSize.height;
+    }
+    else
+    {
+        *pValue = {};
+    }
+    return S_OK;
 }
 
 // Updates the DesiredSize of a UIElement. Typically, objects that implement
@@ -280,26 +279,21 @@ Cleanup:
 _Check_return_ HRESULT UIElement::MeasureImpl(
     wf::Size availableSize)
 {
-    HRESULT hr = S_OK;
+    auto element = static_cast<CUIElement*>(GetHandle());
+    IFCEXPECT_RETURN(element);
 
     // availableSize should not have NaN values
     if (DoubleUtil::IsNaN(availableSize.Width) ||
         DoubleUtil::IsNaN(availableSize.Height))
     {
-        IFC(CoreImports::LayoutInformation_SetLayoutExceptionElement(
-            DXamlCore::GetCurrent()->GetHandle(),
-            static_cast<CUIElement*>(GetHandle())));
-        // TODO: Throw exception
-        IFC(E_FAIL);
+        auto runtime = DXamlCore::GetCurrent();
+        IFCEXPECT_RETURN(runtime && runtime->GetHandle());
+        runtime->GetMainLayoutManager()->SetLastExceptionElement(element);
+        IFC_RETURN(E_FAIL);
     }
 
-    IFC(CoreImports::UIElement_Measure(
-        static_cast<CUIElement*>(GetHandle()),
-        static_cast<FLOAT>(availableSize.Width),
-        static_cast<FLOAT>(availableSize.Height)));
-
-Cleanup:
-    RRETURN(hr);
+    IFC_RETURN(element->Measure({ availableSize.Width, availableSize.Height }));
+    return S_OK;
 }
 
 // Returns True when this element is about to be re-arranged.
@@ -316,7 +310,8 @@ bool UIElement::IsArrangeDirty()
 _Check_return_ HRESULT UIElement::ArrangeImpl(
     _In_ wf::Rect finalRect)
 {
-    HRESULT hr = S_OK;
+    auto element = static_cast<CUIElement*>(GetHandle());
+    IFCEXPECT_RETURN(element);
 
     // finalRect should not have NaN or Infinite values
     if (DoubleUtil::IsPositiveInfinity(finalRect.Width) ||
@@ -328,22 +323,14 @@ _Check_return_ HRESULT UIElement::ArrangeImpl(
         DoubleUtil::IsNaN(finalRect.X) ||
         DoubleUtil::IsNaN(finalRect.Y))
     {
-        IFC(CoreImports::LayoutInformation_SetLayoutExceptionElement(
-            DXamlCore::GetCurrent()->GetHandle(),
-            static_cast<CUIElement*>(GetHandle())));
-        // TODO: Throw exception
-        IFC(E_FAIL);
+        auto runtime = DXamlCore::GetCurrent();
+        IFCEXPECT_RETURN(runtime && runtime->GetHandle());
+        runtime->GetMainLayoutManager()->SetLastExceptionElement(element);
+        IFC_RETURN(E_FAIL);
     }
 
-    IFC(CoreImports::UIElement_Arrange(
-        static_cast<CUIElement*>(GetHandle()),
-        static_cast<FLOAT>(finalRect.X),
-        static_cast<FLOAT>(finalRect.Y),
-        static_cast<FLOAT>(finalRect.Width),
-        static_cast<FLOAT>(finalRect.Height)));
-
-Cleanup:
-    RRETURN(hr);
+    IFC_RETURN(element->Arrange({ finalRect.X, finalRect.Y, finalRect.Width, finalRect.Height }));
+    return S_OK;
 }
 
 _Check_return_ HRESULT UIElement::InvalidateArrangeImpl()

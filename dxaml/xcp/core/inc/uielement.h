@@ -2968,6 +2968,13 @@ public:
         return nDelegate > KnownEventIndex::UnknownType_UnknownEvent && nDelegate <= LastControlEvent;
     }
 
+    _Check_return_ HRESULT DispatchInputEvent(KnownEventIndex event, _In_ CEventArgs* args)
+    {
+        IFCEXPECT_RETURN(IsValidDelegate(event));
+        IFC_RETURN(Delegates[static_cast<XUINT32>(event) - 1](this, args));
+        return S_OK;
+    }
+
 protected:
     // ------------------------------------------------------------------------
     // CUIElement Default Event Handlers

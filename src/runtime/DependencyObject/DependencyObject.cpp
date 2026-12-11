@@ -1417,8 +1417,6 @@ _Check_return_ HRESULT DependencyObject::GetValue(_In_ const CDependencyProperty
 // Get core property value.
 _Check_return_ HRESULT DependencyObject::GetValueCore(_In_ const CDependencyProperty* pDP,  CValue& pValue)
 {
-    HRESULT hr = S_OK;
-
     // Check that it really is an attached inherited storage group property.
     // then ensure that the property is actually a property on the passed in class.
 
@@ -1426,16 +1424,14 @@ _Check_return_ HRESULT DependencyObject::GetValueCore(_In_ const CDependencyProp
         !pDP->Is<CCustomDependencyProperty>() && // Skip validation for custom DPs, because getting the actual type index of this instance is expensive.
         !MetadataAPI::IsAssignableFrom(pDP->GetTargetType()->GetIndex(), GetTypeIndex()))
     {
-        IFCEXPECT(false);
+        IFCEXPECT_RETURN(false);
     }
 
-    IFC(CoreImports::DependencyObject_GetValue(
-        GetHandle(),
-        pDP,
-        &pValue));
-
-Cleanup:
-    RRETURN(hr);
+    auto object = GetHandle();
+    IFCEXPECT_RETURN(object);
+    ASSERT(valueAny == pValue.GetType());
+    IFC_RETURN(object->GetValue(pDP, &pValue));
+    return S_OK;
 }
 
 _Check_return_ HRESULT DependencyObject::SetValueByKnownIndex(_In_ KnownPropertyIndex ePropertyIndex, _In_ const CValue& value)
@@ -2473,7 +2469,13 @@ DependencyObject::ClearValue(_In_ const CDependencyProperty* pDP)
         }
     }
 
-    IFC_RETURN(CoreImports::DependencyObject_ClearValue(GetHandle(), pDP));
+    auto object = GetHandle();
+    IFCEXPECT_RETURN(object);
+    if (pDP->IsReadOnly())
+    {
+        IFC_RETURN(E_INVALIDARG);
+    }
+    IFC_RETURN(object->ClearValue(pDP));
 
     return S_OK;
 }

@@ -14,6 +14,7 @@
 //      - Implements IOrientedPanel interface for logical and physical Orientation
 
 #include "precomp.h"
+#include "layouttransition.h"
 #include "XamlTelemetry.h"
 #include "OrientedVirtualizingPanel.g.h"
 #include "ScrollViewer.g.h"
@@ -2563,7 +2564,7 @@ OrientedVirtualizingPanel::CleanupRange(
             // is that we would like the element to still be transitioning if the user moves the screen a bit and back
             // however, this means we can't use the container for recycling and we will have to generate a new one
             // which is prohibitively costly.
-            IFC(CoreImports::UIElement_CancelTransition(static_cast<CUIElement*>(spChild.Cast<UIElement>()->GetHandle())));
+            IFC(CTransition::CancelTransitions(static_cast<CUIElement*>(spChild.Cast<UIElement>()->GetHandle())));
 
             // 2. simulate a leave, which is what we are effectively doing by cleaning up this range
             IFC(CoreImports::UIElement_SetIsLeaving(static_cast<CUIElement*>(spChild.Cast<UIElement>()->GetHandle()), true));

@@ -19,14 +19,11 @@ namespace DirectUI
 
         _Check_return_ HRESULT SetTitleBar(_In_opt_ xaml::IUIElement* titleBar);
         _Check_return_ HRESULT ApplyStyling();
-        void SetDesktopWindow(_In_ DesktopWindowImpl* window) {  m_desktopWindow = window; }
+        void SetDesktopWindow(_In_opt_ DesktopWindowImpl* window);
 
         bool HandleMessage(UINT uMsg, WPARAM wParam, LPARAM lParam, _Out_ LRESULT* pResult);
         void ResizeContainer(WPARAM wParam, LPARAM lParam);
         void RefreshContainerSizeAndPosition();
-        DesktopWindowImpl* GetDesktopWindowNoRef() const { return m_desktopWindow; }
-        HWND GetPositioningBridgeWindowHandle() const;
-        ctl::ComPtr<ixp::IAppWindow> GetAppWindow() const;
         bool CanDrag() const;
         bool ShouldPaintTopRowOfClientArea();
         void UpdateCanDragStatus(bool enabled);
@@ -59,21 +56,6 @@ namespace DirectUI
             }
         }
 
-        CUIElement* GetUserTitleBarNoRef() const
-        {
-            CUIElement* titleBar = nullptr;
-            if(m_userTitleBar.Get())
-            {
-                titleBar = static_cast<UIElement*>(m_userTitleBar.Get())->GetHandle();
-            }
-            return titleBar;
-        }
-        
-        ctl::ComPtr<ixp::IInputNonClientPointerSource> GetNonClientInputPtrSrc() const
-        {
-            return m_inputNonClientPtrSrc;
-        }
-        
         bool IsChromeActive() const;
         _Check_return_ HRESULT SetIsChromeActive(bool value);
 
@@ -85,11 +67,6 @@ namespace DirectUI
         ctl::EventPtr<FrameworkElementSizeChangedEventCallback> m_titlebarSizeChangedEventHandler;
         ctl::EventPtr<FrameworkElementLoadedEventCallback> m_LoadedEventHandler;
         
-        // ref to desktop window for calling its helper functions
-        // instantiated when windowchrome object is created, set to null when DesktopWindow is closing
-        DesktopWindowImpl* m_desktopWindow = nullptr;  
-        ctl::ComPtr<ixp::IInputNonClientPointerSource> m_inputNonClientPtrSrc;
-
         // Called when the Content property changes.
         _Check_return_ IFACEMETHOD(OnContentChanged)(_In_ IInspectable* pOldContent, _In_ IInspectable* pNewContent) override;
 

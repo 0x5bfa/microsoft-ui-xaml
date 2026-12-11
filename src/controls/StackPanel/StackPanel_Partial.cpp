@@ -605,7 +605,7 @@ StackPanel::GetLastItemIndexInViewport(
     xaml_controls::Orientation orientation;
     DOUBLE viewPortOffset = 0;
     UINT low, mid, high = 0;
-    XFLOAT offsetX = {0}, offsetY, orientedOffset = 0;
+    XFLOAT orientedOffset = 0;
 
     *pResult = -1;
 
@@ -645,11 +645,10 @@ StackPanel::GetLastItemIndexInViewport(
 
             mid = (low+high)/2;
             IFC(spChildren->GetAt(mid, spChild.GetAddressOf()));
-            IFC(CoreImports::UIElement_GetVisualOffset(
-                static_cast<CUIElement*>(static_cast<UIElement*>(spChild.Get())->GetHandle()),
-                &offsetX,
-                &offsetY));
-            orientedOffset = orientation == xaml_controls::Orientation_Horizontal ? offsetX : offsetY;
+            const auto child = static_cast<UIElement*>(spChild.Get())->GetHandle();
+            IFCEXPECT(child);
+            const auto offset = child->VisualOffset;
+            orientedOffset = orientation == xaml_controls::Orientation_Horizontal ? offset.x : offset.y;
 
             if (orientedOffset > viewPortOffset)
             {
@@ -662,11 +661,10 @@ StackPanel::GetLastItemIndexInViewport(
         }
 
         IFC(spChildren->GetAt(low, spResultChild.GetAddressOf()));
-        IFC(CoreImports::UIElement_GetVisualOffset(
-            static_cast<CUIElement*>(static_cast<UIElement*>(spResultChild.Get())->GetHandle()),
-            &offsetX,
-            &offsetY));
-        orientedOffset = orientation == xaml_controls::Orientation_Horizontal ? offsetX : offsetY;
+        const auto child = static_cast<UIElement*>(spResultChild.Get())->GetHandle();
+        IFCEXPECT(child);
+        const auto offset = child->VisualOffset;
+        orientedOffset = orientation == xaml_controls::Orientation_Horizontal ? offset.x : offset.y;
         *pResult = orientedOffset > viewPortOffset ? low-1 : low;
     }
 

@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "layouttransition.h"
 #include "XamlTelemetry.h"
 #include "ModernCollectionBasePanel.g.h"
 #include "ScrollViewer.g.h"
@@ -2411,7 +2412,7 @@ _Check_return_ HRESULT DirectUI::ModernCollectionBasePanel::ArrangeElements(
                 {
                     // Make sure transitions do not play
                     IFC_RETURN(CoreImports::UIElement_SetIsEntering(spCurrentElement.Cast<UIElement>()->GetHandle(), FALSE));
-                    IFC_RETURN(CoreImports::UIElement_CancelTransition(spCurrentElement.Cast<UIElement>()->GetHandle()));
+                    IFC_RETURN(CTransition::CancelTransitions(spCurrentElement.Cast<UIElement>()->GetHandle()));
 
                     IFC_RETURN(CoreImports::UIElement_SetCurrentTransitionLocation(
                         spCurrentElement.Cast<UIElement>()->GetHandle(),

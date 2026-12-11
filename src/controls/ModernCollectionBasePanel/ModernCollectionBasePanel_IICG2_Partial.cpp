@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "layouttransition.h"
 #include "XamlTelemetry.h"
 #include "ModernCollectionBasePanel.g.h"
 #include "IContainerRecyclingContext.g.h"
@@ -810,7 +811,7 @@ _Check_return_ HRESULT ModernCollectionBasePanel::RecycleLinkedContainer(_In_ xa
 
         ASSERT(GetElementIsGenerated(spContainer));
 
-        IFC_RETURN(CoreImports::UIElement_CancelTransition(static_cast<CUIElement*>(spContainer.Cast<UIElement>()->GetHandle())));
+        IFC_RETURN(CTransition::CancelTransitions(static_cast<CUIElement*>(spContainer.Cast<UIElement>()->GetHandle())));
 
         IFC_RETURN(spContainer.AsWeak(&wrContainer));
         m_recycleQueue.push_back(std::move(wrContainer));

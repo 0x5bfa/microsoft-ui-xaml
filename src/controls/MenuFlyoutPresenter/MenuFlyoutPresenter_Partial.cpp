@@ -177,11 +177,15 @@ MenuFlyoutPresenter::CycleFocus(
             if (spItemAsSplitMenuFlyoutItem)
             {
                 spItemAsSplitMenuFlyoutItem.As(&spSplitItem);
-                IFC_RETURN(CoreImports::UIElement_IsFocusable(static_cast<CUIElement *>(spSplitItem.Cast<SplitMenuFlyoutItem>()->GetHandle()), &isFocusable));
+                auto focusTarget = spSplitItem.Cast<SplitMenuFlyoutItem>()->GetHandle();
+                IFCEXPECT_RETURN(focusTarget);
+                isFocusable = focusTarget->IsFocusable();
             }
             else
             {
-                IFC_RETURN(CoreImports::UIElement_IsFocusable(static_cast<CUIElement *>(spItem.Cast<MenuFlyoutItem>()->GetHandle()), &isFocusable));
+                auto focusTarget = spItem.Cast<MenuFlyoutItem>()->GetHandle();
+                IFCEXPECT_RETURN(focusTarget);
+                isFocusable = focusTarget->IsFocusable();
             }
         }
         else
@@ -189,7 +193,9 @@ MenuFlyoutPresenter::CycleFocus(
             spSubItem = spItemAsIInspectable.AsOrNull<IMenuFlyoutSubItem>().Cast<MenuFlyoutSubItem>();
             if (spSubItem)
             {
-                IFC_RETURN(CoreImports::UIElement_IsFocusable(static_cast<CUIElement *>(spSubItem.Cast<MenuFlyoutSubItem>()->GetHandle()), &isFocusable));
+                auto focusTarget = spSubItem.Cast<MenuFlyoutSubItem>()->GetHandle();
+                IFCEXPECT_RETURN(focusTarget);
+                isFocusable = focusTarget->IsFocusable();
             }
         }
 

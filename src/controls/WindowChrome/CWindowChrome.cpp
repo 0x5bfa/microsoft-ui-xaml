@@ -13,7 +13,8 @@
 #include <shellapi.h>
 #include <ErrorHelper.h>
 #include <XcpErrorResource.h>
-#include "WindowChrome_Partial.h"
+#include "DesktopWindowImpl.h"
+#include "VisualTree.h"
 #include "comInstantiation.h"
 #include <VisualStateManager.h>
 #include "VisualTreeHelper.h"
@@ -25,7 +26,6 @@
 #include "XamlRoot.g.h"
 #include "Value.h"
 
-using WindowChrome = DirectUI::WindowChrome;
 using VisualTreeHelper = DirectUI::VisualTreeHelper;
 
 namespace RectHelpers = WindowHelpers::RectHelpers;
@@ -43,11 +43,53 @@ CWindowChrome::~CWindowChrome()
     m_topLevelWindow = NULL;
 }
 
-ctl::ComPtr<WindowChrome> CWindowChrome::GetPeer()
+ctl::ComPtr<ixp::IAppWindow> CWindowChrome::GetAppWindow() const
 {
-    ctl::ComPtr<DirectUI::DependencyObject> spPeer;
-    IFCFAILFAST(DirectUI::DXamlServices::FindRuntimeInterface(this, &spPeer));
-    return spPeer.Cast<WindowChrome>();
+    if (!m_desktopWindow)
+    {
+        return nullptr;
+    }
+
+    ctl::ComPtr<ixp::IAppWindow> appWindow;
+    if (FAILED(m_desktopWindow->get_AppWindowImpl(&appWindow)) || !appWindow)
+    {
+        return nullptr;
+    }
+
+    return appWindow;
+}
+
+_Check_return_ HRESULT CWindowChrome::EnsureNonClientPointerSource(bool titleBarRequested)
+{
+    if (m_nonClientPointerSource)
+    {
+        return S_OK;
+    }
+
+    ctl::ComPtr<ixp::IAppWindow> appWindow;
+    if (m_desktopWindow)
+    {
+        IFC_RETURN(m_desktopWindow->get_AppWindowImpl(&appWindow));
+    }
+
+    // Clearing a title bar is also part of closing a window.
+    if (!appWindow)
+    {
+        if (titleBarRequested)
+        {
+            IFCFAILFAST(E_NOTSUPPORTED);
+        }
+        return S_OK;
+    }
+
+    ctl::ComPtr<ixp::IInputNonClientPointerSourceStatics> statics;
+    IFC_RETURN(ctl::GetActivationFactory(
+        wrl_wrappers::HStringReference(RuntimeClass_Microsoft_UI_Input_InputNonClientPointerSource).Get(),
+        &statics));
+    mu::WindowId windowId{};
+    IFC_RETURN(appWindow->get_Id(&windowId));
+    IFC_RETURN(statics->GetForWindowId(windowId, &m_nonClientPointerSource));
+    return S_OK;
 }
 
 // to apply min, max and close style definitions to custom titlebar,
@@ -65,8 +107,7 @@ _Check_return_ HRESULT CWindowChrome::ApplyStyling()
 
 _Check_return_ HRESULT CWindowChrome::ConfigureWindowChrome()
 {
-    const auto& windowChrome = GetPeer();
-    auto appWindow = windowChrome->GetAppWindow();
+    auto appWindow = GetAppWindow();
     IFCPTR_RETURN(appWindow);
     ctl::ComPtr<ixp::IAppWindowTitleBar> appWindowTitlebar;
     IFC_RETURN(appWindow->get_TitleBar(&appWindowTitlebar));
@@ -227,16 +268,14 @@ bool CWindowChrome::ShouldPaintTopRowOfClientArea()
         return false;
     }
 
-    const auto windowChrome = GetPeer();
-
     // Close detaches the DesktopWindow before VisibilityChanged(false). Reentrant
     // HWND messages must not query AppWindow through the detached chrome.
-    if (!windowChrome->GetDesktopWindowNoRef())
+    if (!m_desktopWindow)
     {
         return false;
     }
 
-    ctl::ComPtr<ixp::IAppWindow> appWindow = windowChrome->GetAppWindow();
+    ctl::ComPtr<ixp::IAppWindow> appWindow = GetAppWindow();
     if (!appWindow)
     {
         return false;
@@ -358,7 +397,7 @@ void CWindowChrome::UpdateContainerSize(WPARAM wParam, LPARAM lParam)
 
 void CWindowChrome::UpdateBridgeWindowSizePosition()
 {
-    HWND bridgeWindow = GetPeer()->GetPositioningBridgeWindowHandle();
+    HWND bridgeWindow = m_desktopWindow ? m_desktopWindow->GetPositioningBridgeWindowHandle() : nullptr;
     ASSERT(bridgeWindow);
 
     RECT clientRect = {};
@@ -437,7 +476,7 @@ _Check_return_ HRESULT CWindowChrome::OnTitleBarSizeChanged()
     }
     else 
     {
-        auto userTitlebar = GetPeer()->GetUserTitleBarNoRef();
+        auto userTitlebar = m_userTitleBar.lock();
         const wf::Rect logicalWindowRect = WindowHelpers::GetLogicalWindowCoordinates(m_topLevelWindow);
         if (userTitlebar)
         {
@@ -454,7 +493,7 @@ _Check_return_ HRESULT CWindowChrome::OnTitleBarSizeChanged()
             RECT dragBarRect = {};
             if (userTitlebar->IsActive())
             {
-                dragBarRect = WindowHelpers::GetClientAreaLogicalRectForUIElement(userTitlebar);
+                dragBarRect = WindowHelpers::GetClientAreaLogicalRectForUIElement(userTitlebar.get());
             }
 
             if (m_enabledDrag != m_enabledDragCached || !::EqualRect(&m_dragRegionCached, &dragBarRect))
@@ -478,17 +517,20 @@ _Check_return_ HRESULT CWindowChrome::OnTitleBarSizeChanged()
 HRESULT CWindowChrome::RefreshToolbarOffset()
 {
     ctl::ComPtr<DirectUI::DependencyObject> peer;
-    ctl::ComPtr<DirectUI::UIElement> element;
     ctl::ComPtr<xaml::IUIElement> titlebarPeer;
-    auto xamlRoot = DirectUI::XamlRoot::GetForElementStatic(GetPeer().Get());
+    ctl::ComPtr<xaml::IXamlRoot> xamlRoot;
+    if (auto visualTree = VisualTree::GetForElementNoRef(this))
+    {
+        IFC_RETURN(ctl::do_query_interface(xamlRoot, visualTree->GetOrCreateXamlRootNoRef()));
+    }
 
     if (m_bIsActive)
     {
-        auto userTitlebar = GetPeer()->GetUserTitleBarNoRef();
+        auto userTitlebar = m_userTitleBar.lock();
 
         if (userTitlebar && userTitlebar->IsActive())
         {
-            IFC_RETURN(DirectUI::DXamlServices::FindRuntimeInterface(userTitlebar, &peer));
+            IFC_RETURN(DirectUI::DXamlServices::FindRuntimeInterface(userTitlebar.get(), &peer));
             IFC_RETURN(peer.As(&titlebarPeer));
             // If the titlebar is active, update the toolbar offset to account for it
             IFC_RETURN(Diagnostics::DiagnosticsInterop::UpdateToolbarOffset(titlebarPeer.Get()));
@@ -516,10 +558,11 @@ void CWindowChrome::UpdateCanDragStatus(bool enabled)
 
 _Check_return_ HRESULT CWindowChrome::SetDragRegion(RECT rf)
 {
+    IFCPTR_RETURN(m_nonClientPointerSource);
     UINT32 captionRectLength;
     wil::unique_cotaskmem_ptr<wgr::RectInt32[]> captionRects;
 
-    IFC_RETURN(GetPeer()->GetNonClientInputPtrSrc()->GetRegionRects(mui::NonClientRegionKind_Caption, &captionRectLength, wil::out_param(captionRects)));
+    IFC_RETURN(m_nonClientPointerSource->GetRegionRects(mui::NonClientRegionKind_Caption, &captionRectLength, wil::out_param(captionRects)));
 
     std::vector<wgr::RectInt32> captionRegions{ captionRects.get(), captionRects.get() + captionRectLength };
 
@@ -559,7 +602,7 @@ _Check_return_ HRESULT CWindowChrome::SetDragRegion(RECT rf)
 
     captionRegions.push_back(m_scaledDragRegionCached);
 
-    IFC_RETURN(GetPeer()->GetNonClientInputPtrSrc()->SetRegionRects(mui::NonClientRegionKind_Caption, captionRegions.size(), captionRegions.data()));
+    IFC_RETURN(m_nonClientPointerSource->SetRegionRects(mui::NonClientRegionKind_Caption, captionRegions.size(), captionRegions.data()));
     
     m_dragRegionCached = rf;
     m_enabledDragCached = m_enabledDrag;

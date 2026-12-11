@@ -567,7 +567,9 @@ Popup::GetTabStop(
                     }
                     if (isTabStop)
                     {
-                        IFC(CoreImports::UIElement_IsFocusable(static_cast<CUIElement*>(pChildAsNativeDONoRef), &isFocusable));
+                        auto focusTarget = static_cast<CUIElement*>(pChildAsNativeDONoRef);
+                        IFCEXPECT(focusTarget);
+                        isFocusable = focusTarget->IsFocusable();
                         if (isFocusable)
                         {
                             pTabStopNativeDO = pChildAsNativeDONoRef;

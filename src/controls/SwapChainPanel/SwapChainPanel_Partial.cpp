@@ -132,27 +132,6 @@ SwapChainPanel::GetSwapChainPanel()
 //------------------------------------------------------------------------
 //
 //  Synopsis:
-//      Helper function to get peer of a certain type
-//
-//------------------------------------------------------------------------
-template <typename T>
-_Check_return_ HRESULT
-TryGetPeer(_In_ CDependencyObject* pDO, _Out_ ctl::ComPtr<T>& spElement)
-{
-    HRESULT hr = S_OK;
-
-    ctl::ComPtr<DependencyObject> spPeer;
-    IFC(DirectUI::DependencyObject::FindRuntimeInterface(pDO, &spPeer));
-
-    spElement = spPeer.Cast<T>();
-
-Cleanup:
-    RRETURN(hr);
-}
-
-//------------------------------------------------------------------------
-//
-//  Synopsis:
 //      Entry point for the app to create and associate a CoreInput object
 //      with their SCP, or disassociate the current CoreInput object.
 //

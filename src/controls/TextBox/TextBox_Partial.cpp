@@ -703,7 +703,7 @@ Cleanup:
 //---------------------------------------------------------------------------
 //
 //  Synopsis:
-//      Passes control to the core layer.
+//      Dispatches the input event using its existing native state.
 //
 //---------------------------------------------------------------------------
 _Check_return_ HRESULT TextBox::RaiseNative(
@@ -731,10 +731,9 @@ _Check_return_ HRESULT TextBox::RaiseNative(
     xref_ptr<CEventArgs> coreArgs;
     IFC_RETURN(spArgs->CopyEventState(coreArgs.ReleaseAndGetAddressOf()));
 
-    IFC_RETURN(CoreImports::Control_Raise(
-        static_cast<CControl*>(pTextBoxBase->GetHandle()),
-        coreArgs,
-        nDelegate));
+    auto element = static_cast<CControl*>(pTextBoxBase->GetHandle());
+    IFCEXPECT_RETURN(element);
+    IFC_RETURN(element->DispatchInputEvent(nDelegate, coreArgs.get()));
 
     return S_OK;
 }

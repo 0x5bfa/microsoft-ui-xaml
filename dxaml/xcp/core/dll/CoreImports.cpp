@@ -421,49 +421,6 @@ _Check_return_ HRESULT LayoutInformation_GetLayoutExceptionElement(
 }
 
 
-//------------------------------------------------------------------------
-//
-//  Function:   LayoutInformation_SetLayoutExceptionElement
-//
-//  Synopsis: Sets the element that was being laid out when an exception
-//  occurred.
-//
-//------------------------------------------------------------------------
-_Check_return_ HRESULT LayoutInformation_SetLayoutExceptionElement(
-    _In_ CCoreServices* pCore,
-    _In_ CUIElement* pElement)
-{
-    IFCEXPECT_RETURN(pCore);
-    IFCEXPECT_RETURN(pElement);
-
-    pCore->GetMainLayoutManager()->SetLastExceptionElement(pElement);
-
-    return S_OK;
-}
-
-_Check_return_ HRESULT DependencyObject_Freeze(
-    _In_ CDependencyObject* pObject)
-{
-    pObject->SimulateFreeze();
-    RRETURN(S_OK);
-}
-
-_Check_return_ HRESULT DependencyObject_Unfreeze(
-    _In_ CDependencyObject* pObject,
-    _Out_ bool* pbWasFrozen)
-{
-    IFCEXPECT_RETURN(pbWasFrozen);
-    *pbWasFrozen = false;
-
-    if (pObject->IsFrozen())
-    {
-        pObject->SimulateUnfreeze();
-        *pbWasFrozen = true;
-    }
-
-    return S_OK;
-}
-
 // Export to call DependencyObject.Leave
 _Check_return_ HRESULT DependencyObject_Leave(
     _In_ CDependencyObject* pObject,
@@ -695,12 +652,6 @@ _Check_return_ HRESULT UIElement_GetHasTransition(
     return S_OK;
 }
 
-_Check_return_ HRESULT UIElement_CancelTransition(
-    _In_ CUIElement* pTarget)
-{
-    RRETURN(CTransition::CancelTransitions(pTarget));
-}
-
 // returns the tick that is going to be used during setup
 _Check_return_ HRESULT LayoutManager_GetLayoutTickForTransition(_In_ CUIElement* pTarget, _Out_ XINT16* pTick)
 {
@@ -724,89 +675,6 @@ _Check_return_ HRESULT CPanel_PanelGetClosestIndexSlow(
     RRETURN(pNativeInstance->PanelGetClosestIndexSlow(location, pReturnValue));
 }
 
-_Check_return_ HRESULT UIElement_Measure(
-    _In_ CUIElement* pElement,
-    _In_ XFLOAT fAvailableWidth,
-    _In_ XFLOAT fAvailableHeight)
-{
-    XSIZEF availableSize;
-
-    IFCEXPECT_RETURN(pElement);
-
-    availableSize.width = fAvailableWidth;
-    availableSize.height = fAvailableHeight;
-
-    IFC_RETURN(pElement->Measure(availableSize));
-
-    return S_OK;
-}
-
-_Check_return_ HRESULT UIElement_Arrange(
-    _In_ CUIElement* pElement,
-    _In_ XFLOAT fX,
-    _In_ XFLOAT fY,
-    _In_ XFLOAT fWidth,
-    _In_ XFLOAT fHeight)
-{
-    XRECTF finalRect;
-
-    IFCEXPECT_RETURN(pElement);
-
-    finalRect.X = fX;
-    finalRect.Y = fY;
-    finalRect.Width= fWidth;
-    finalRect.Height = fHeight;
-
-    IFC_RETURN(pElement->Arrange(finalRect));
-
-    return S_OK;
-}
-
-
-_Check_return_ HRESULT UIElement_GetDesiredSize(
-    _In_ CUIElement* pElement,
-    _Inout_ XFLOAT* pfDesiredWidth,
-    _Inout_ XFLOAT* pfDesiredHeight)
-{
-    IFCEXPECT_RETURN(pElement);
-    IFCPTR_RETURN(pfDesiredWidth);
-    IFCPTR_RETURN(pfDesiredHeight);
-
-    if(pElement->IsVisible() && pElement->HasLayoutStorage())
-    {
-        *pfDesiredWidth = pElement->DesiredSize.width;
-        *pfDesiredHeight = pElement->DesiredSize.height;
-    }
-    else
-    {
-        *pfDesiredWidth = 0.0f;
-        *pfDesiredHeight = 0.0f;
-    }
-
-    return S_OK;
-}
-
-_Check_return_ HRESULT UIElement_GetVisualOffset(
-    _In_ CUIElement* pElement,
-    _Inout_ XFLOAT* pfOffsetX,
-    _Inout_ XFLOAT* pfOffsetY)
-{
-    IFCEXPECT_RETURN(pElement && pfOffsetX && pfOffsetY);
-    *pfOffsetX = pElement->VisualOffset.x;
-    *pfOffsetY = pElement->VisualOffset.y;
-
-    return S_OK;
-}
-
-_Check_return_ HRESULT UIElement_IsFocusable(
-    _In_ CUIElement* pElement,
-    _Out_ bool* pIsFocusable)
-{
-    IFCEXPECT_RETURN(pElement);
-    *pIsFocusable = pElement->IsFocusable();
-
-    return S_OK;
-}
 
 _Check_return_ HRESULT DispatcherTimer_Start(
     _In_ CDispatcherTimer *pDispatcherTimer)
@@ -822,15 +690,6 @@ _Check_return_ HRESULT DispatcherTimer_Stop(
     IFC_RETURN(pDispatcherTimer->Stop());
 
     return S_OK;
-}
-
-_Check_return_ HRESULT Control_Raise(
-    _In_ CControl* pControl,
-    _In_ CEventArgs* pEventArgs,
-    _In_ KnownEventIndex nDelegateIndex)
-{
-    ASSERT(CControl::IsValidDelegate(nDelegateIndex));
-    RRETURN(CControl::Delegates[static_cast<XUINT32>(nDelegateIndex) - 1 /* UnknownEvent */](pControl, pEventArgs));
 }
 
 _Check_return_ HRESULT SetAutomationPeerParent(
@@ -1155,38 +1014,6 @@ _Check_return_ HRESULT DependencyObject_GetIsAssociated(
     return S_OK;
 }
 
-//------------------------------------------------------------------------
-//
-//  Method:   DependencyObject_ClearValue
-//
-//  Synopsis:
-//    clears the local value set on the dp
-//
-//------------------------------------------------------------------------
-_Check_return_ HRESULT DependencyObject_ClearValue(
-    _In_ CDependencyObject* pObject,
-    _In_ const CDependencyProperty* pDP)
-{
-    // First see if we can get the DP from the index given
-    IFCEXPECT_RETURN(pObject);
-
-    if (pDP->IsReadOnly())
-    {
-        IFC_RETURN(E_INVALIDARG);
-    }
-
-    IFC_RETURN(pObject->ClearValue(pDP));
-
-    return S_OK;
-}
-
-//------------------------------------------------------------------------
-//
-//  Function:   DependencyObject_HasValue
-//
-//  Synopsis:
-//          Returns the true if value has ever been set
-//------------------------------------------------------------------------
 _Check_return_ HRESULT DependencyObject_IsPropertyDefault(
     _In_ CDependencyObject* pObject,
     _In_ const CDependencyProperty* pDP,
@@ -1199,7 +1026,6 @@ _Check_return_ HRESULT DependencyObject_IsPropertyDefault(
     *pbIsPropertyDefault = pObject->IsPropertyDefault(pDP);
     return S_OK;
 }
-
 
 
 //---------------------------------------------------------------------------
@@ -1945,7 +1771,6 @@ _Check_return_ HRESULT CreateObjectByTypeIndex(
 
     return S_OK;
 }
-
 
 
 //------------------------------------------------------------------------

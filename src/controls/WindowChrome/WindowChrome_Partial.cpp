@@ -17,7 +17,13 @@
 using namespace DirectUI;
 namespace RectHelpers = WindowHelpers::RectHelpers;
 
-HWND WindowChrome::GetPositioningBridgeWindowHandle() const {return GetDesktopWindowNoRef()->GetPositioningBridgeWindowHandle();}
+void WindowChrome::SetDesktopWindow(_In_opt_ DesktopWindowImpl* window)
+{
+    if (auto chrome = static_cast<CWindowChrome*>(GetHandle()))
+    {
+        chrome->m_desktopWindow = window;
+    }
+}
 
 _Check_return_ HRESULT WindowChromeFactory::CreateInstanceImpl(
     _In_ xaml::IWindow* parent,
@@ -93,39 +99,14 @@ _Check_return_ HRESULT WindowChrome::SetTitleBar(_In_opt_ xaml::IUIElement* titl
 {
     auto pCoreWindowChrome = static_cast<CWindowChrome*>(GetHandle());
     IFCPTR_RETURN(pCoreWindowChrome);
-    if (!m_inputNonClientPtrSrc)
-    {
-        ctl::ComPtr<ixp::IInputNonClientPointerSourceStatics> inputNonClientPtrSrcStatics;
-        IFC_RETURN(ctl::GetActivationFactory(
-                wrl_wrappers::HStringReference(RuntimeClass_Microsoft_UI_Input_InputNonClientPointerSource).Get(),
-                &inputNonClientPtrSrcStatics));
-        
-        mu::WindowId windowId;
-        ctl::ComPtr<ixp::IAppWindow> appWindow;
-        IFC_RETURN(GetDesktopWindowNoRef()->get_AppWindowImpl(&appWindow));
-        
-        // SetTitleBar gets called with titleBar as nullptr during window close operations
-        // If the window is not a top level window, we should not failfast here
-        if (!appWindow && titleBar)
-        {
-             // custom titlebar code is being run in a scenario where appwindow is null and thus
-             // it cannot continue to run. it is running in an unsupported scenario.
-             // one such scenario is where a top level window is reparented to become a child window of another window
-            IFCFAILFAST(E_NOTSUPPORTED);
-        }
-        else if (appWindow)
-        {
-            IFC_RETURN(appWindow->get_Id(&windowId));
-            
-            IFC_RETURN(inputNonClientPtrSrcStatics->GetForWindowId(windowId, &m_inputNonClientPtrSrc));
-        }
-    }
-    
+    IFC_RETURN(pCoreWindowChrome->EnsureNonClientPointerSource(titleBar != nullptr));
+
     //detach everything from existing titlebar
     if(m_userTitleBar.Get())
     {
         IFC_RETURN(m_titlebarSizeChangedEventHandler.DetachEventHandler(ctl::iinspectable_cast(m_userTitleBar.Get())));
         m_userTitleBar.Clear();
+        pCoreWindowChrome->m_userTitleBar.reset();
     }
     
     // attach everything to new titlebar
@@ -138,6 +119,7 @@ _Check_return_ HRESULT WindowChrome::SetTitleBar(_In_opt_ xaml::IUIElement* titl
         IFC_RETURN(newTitleBarAsComPtr.As(&newTitleBarAsFE));
 
         SetPtrValueWithQIOrNull(m_userTitleBar, newTitleBarAsUIE.Get());
+        pCoreWindowChrome->m_userTitleBar = xref::weakref_ptr<CUIElement>(newTitleBarAsUIE->GetHandle());
         auto hr = m_titlebarSizeChangedEventHandler.AttachEventHandler(newTitleBarAsFE.Get(),
             [this](IInspectable* sender, xaml::ISizeChangedEventArgs* args)
             {
@@ -188,22 +170,6 @@ _Check_return_ HRESULT WindowChrome::OnContentChanged(_In_ IInspectable* oldCont
     xamlIslandRoot->GetContentRootNoRef()->AddPendingXamlRootChangedEvent(CContentRoot::ChangeType::Content);
 
     return S_OK;
-}
-
-ctl::ComPtr<ixp::IAppWindow> WindowChrome::GetAppWindow() const
-{
-    if (!m_desktopWindow)
-    {
-        return nullptr;
-    }
-
-    ctl::ComPtr<ixp::IAppWindow> appWindow;
-    if (FAILED(m_desktopWindow->get_AppWindowImpl(&appWindow)) || !appWindow)
-    {
-        return nullptr;
-    }
-
-    return appWindow;
 }
 
 bool WindowChrome::CanDrag() const

@@ -1268,7 +1268,9 @@ _Check_return_ HRESULT DirectUI::ListViewBase::FocusImpl(
     // Check if ListViewBase is focusable - if it is, it can take focus itself and there is no need to transfer
     // focus elsewhere. However, it may not be Focusable, e.g. IsTabStop=False, in which case focus should go to
     // a focused or focusable child.
-    IFC(CoreImports::UIElement_IsFocusable(static_cast<CUIElement *>(GetHandle()), &isFocusable));
+    auto focusTarget = GetHandle();
+    IFCEXPECT(focusTarget);
+    isFocusable = focusTarget->IsFocusable();
 
     if (!isFocusable)
     {

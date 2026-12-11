@@ -7,11 +7,13 @@
 #include "JoltClasses.h"
 #include <ContentControl.h>
 #include <EnumDefs.g.h>
+#include <weakref_ptr.h>
 #include <optional>
 
 namespace DirectUI
 {
     class WindowChrome;
+    class DesktopWindowImpl;
 }
 
 class CBrush;
@@ -19,6 +21,8 @@ class CUIElement;
 
 class CWindowChrome : public CContentControl
 {
+    friend class DirectUI::WindowChrome;
+
     // this is the same for all DPIs
     static constexpr const int topBorderVisibleHeight = 1;
     static constexpr const float defaultTitlebarHeight = 32.0f;
@@ -60,7 +64,6 @@ public:
     void UpdateBridgeWindowSizePosition();
     void UpdateContainerSize(WPARAM wParam, LPARAM lParam);
     
-    ctl::ComPtr<DirectUI::WindowChrome> GetPeer();
     _Check_return_ HRESULT SetIsChromeActive(bool isActive);
     bool IsChromeActive() const  { return m_bIsActive; }
 
@@ -79,6 +82,9 @@ public:
 private:
     enum class CaptionButtonState {Normal, Hover, Pressed};
 
+    _Check_return_ HRESULT EnsureNonClientPointerSource(bool titleBarRequested);
+    ctl::ComPtr<ixp::IAppWindow> GetAppWindow() const;
+
     [[nodiscard]] LRESULT OnCreate();
     
     
@@ -90,6 +96,9 @@ private:
 
     bool m_bIsActive = false;
     HWND m_topLevelWindow = NULL;
+    DirectUI::DesktopWindowImpl* m_desktopWindow = nullptr;
+    ctl::ComPtr<ixp::IInputNonClientPointerSource> m_nonClientPointerSource;
+    xref::weakref_ptr<CUIElement> m_userTitleBar;
     bool m_enabledDrag = true;
     bool m_enabledDragCached = true;
     RECT m_dragRegionCached{};
