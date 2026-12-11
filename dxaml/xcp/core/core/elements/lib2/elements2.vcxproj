@@ -73,7 +73,6 @@
         <ClCompile Include="$(ControlsSourcePath)\MenuFlyoutSubItem\MenuFlyoutSubItem.cpp"/>
         <ClCompile Include="$(ControlsSourcePath)\SplitMenuFlyoutItem\SplitMenuFlyoutItem.cpp"/>
         <ClCompile Include="$(ControlsSourcePath)\CommandBar\CommandBar.cpp"/>
-        <ClCompile Include="$(ControlsSourcePath)\Button\Button.cpp"/>
         <ClCompile Include="$(ControlsSourcePath)\IconElement\icon.cpp"/>
         <ClCompile Include="$(ControlsSourcePath)\FullWindowMediaRoot\FullWindowMediaRoot.cpp"/>
         <ClCompile Include="$(ControlsSourcePath)\ItemsStackPanel\ItemsStackPanel.cpp"/>

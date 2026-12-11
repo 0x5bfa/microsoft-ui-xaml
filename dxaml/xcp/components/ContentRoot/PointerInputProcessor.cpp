@@ -1130,7 +1130,7 @@ _Check_return_ HRESULT PointerInputProcessor::HitTestWithLightDismissAwareness(
                                 {
                                     if (auto placementTargetAsButtonNoRef = do_pointer_cast<CButton>(placementTargetNoRef))
                                     {
-                                        IFC_RETURN(FxCallbacks::Button_SuppressFlyoutOpening(placementTargetAsButtonNoRef));
+                                        placementTargetAsButtonNoRef->SetFlyoutOpeningSuppressed(true);
                                     }
                                 }
                                 contactDO = subtreeHitTestDO;

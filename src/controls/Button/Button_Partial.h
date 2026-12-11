@@ -14,7 +14,6 @@ namespace DirectUI
             // This is a non virtual function which work exactly same as virtual OnProcessKeyboardAcceleratorsImpl would have worked.
             // It's intentioanlly declared non virtual to avoid cost of vtable slot on UIElement and renamed to avoid confusion with above said function.
             _Check_return_ HRESULT OnProcessKeyboardAcceleratorsImplLocal(_In_ xaml_input::IProcessKeyboardAcceleratorEventArgs* pArgs) ;
-            static _Check_return_ HRESULT SuppressFlyoutOpening(_In_ CButton* button);
 
         protected:
             // Change to the correct visual state for the button.
@@ -36,7 +35,6 @@ namespace DirectUI
             virtual _Check_return_ HRESULT OpenAssociatedFlyout();
 
         private:
-            // True if we should skip the next attempt to open the flyout.
-            bool m_suppressFlyoutOpening{ false };
+            void ClearFlyoutOpeningSuppression();
     };
 }

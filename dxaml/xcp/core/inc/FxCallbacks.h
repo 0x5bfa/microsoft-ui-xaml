@@ -10,7 +10,6 @@
 
 class CAutomationPeer;
 class CBitmapSource;
-class CButton;
 class CContentRoot;
 class CControl;
 class CDependencyObject;
@@ -442,8 +441,6 @@ namespace FxCallbacks
     _Check_return_ HRESULT FlyoutBase_Hide(_In_opt_ CFlyoutBase* flyout);
 
     _Check_return_ HRESULT FlyoutBase_GetPlacementTargetNoRef(_In_ CFlyoutBase* flyout, _Outptr_ CFrameworkElement** placementTarget);
-
-    _Check_return_ HRESULT Button_SuppressFlyoutOpening(_In_ CButton* button);
 
     _Check_return_ HRESULT ElementSoundPlayerService_RequestInteractionSoundForElement(_In_ DirectUI::ElementSoundKind sound, _In_ CDependencyObject* pControl);
 

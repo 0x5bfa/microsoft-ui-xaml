@@ -63,7 +63,7 @@
         <ClCompile Include="$(ControlsSourcePath)\Control\Control_Partial.cpp"/>
         <ClCompile Include="$(ControlsSourcePath)\ContentPresenter\ContentPresenter_Partial.cpp"/>
         <ClCompile Include="$(ControlsSourcePath)\DatePicker\DatePicker_Partial.cpp"/>
-        <ClCompile Include="$(ControlsSourcePath)\Button\Button_Partial.cpp"/>
+        <ClCompile Include="$(ControlsSourcePath)\Button\Button.cpp"/>
         <ClCompile Include="$(ControlsSourcePath)\ButtonBase\ButtonBase_Partial.cpp"/>
         <ClCompile Include="$(ControlsSourcePath)\CheckBox\CheckBox_Partial.cpp"/>
         <ClCompile Include="$(ControlsSourcePath)\HyperlinkButton\HyperLinkButton_Partial.cpp"/>

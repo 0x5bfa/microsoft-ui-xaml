@@ -35,4 +35,16 @@ public:
         return PARTICIPATES_IN_MANAGED_TREE;
     }
 
+    void SetFlyoutOpeningSuppressed(bool suppressed)
+    {
+        m_suppressFlyoutOpening = suppressed;
+    }
+
+    bool IsFlyoutOpeningSuppressed() const
+    {
+        return m_suppressFlyoutOpening;
+    }
+
+private:
+    bool m_suppressFlyoutOpening{ false };
 };
