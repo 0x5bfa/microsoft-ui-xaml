@@ -22,7 +22,7 @@ CInputScopeName::Create(
     CInputScopeName      *pInputScopeName = NULL;
     CInputScopeNameValue *pNameValue      = NULL;
     
-    pInputScopeName = new CInputScopeName(pCreate->m_pCore);
+    pInputScopeName = CInputScopeName::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer);
 
     if (pCreate->m_value.GetType() == valueString)
     {
@@ -63,7 +63,7 @@ CInputScopeNameCollection::Create(
     CInputScopeNameCollection *pInputScopeNameCollection = NULL;
     CInputScopeName           *pInputScopeName           = NULL;
 
-    pInputScopeNameCollection = new CInputScopeNameCollection(pCreate->m_pCore);
+    pInputScopeNameCollection = CInputScopeNameCollection::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer);
 
     if (pCreate->m_value.GetType() == valueString)
     {
@@ -100,7 +100,7 @@ CInputScope::Create(
     CInputScope               *pInputScope               = NULL;
     CInputScopeNameCollection *pInputScopeNameCollection = NULL;
 
-    pInputScope = new CInputScope(pCreate->m_pCore);
+    pInputScope = CInputScope::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer);
 
     // Create the name collection from the CREATEPARAMETERS - if we've been given a string,
     // it will be parsed to the appropriate enumerated value and added to the list.

@@ -49,7 +49,7 @@ _Check_return_ HRESULT CTextBox::Create(
     )
 {
     xref_ptr<CTextBox> pTextBox;
-    pTextBox.attach(new CTextBox(pCreate->m_pCore));
+    pTextBox.attach(CTextBox::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer));
 
 
     IFC_RETURN(pTextBox->Initialize());

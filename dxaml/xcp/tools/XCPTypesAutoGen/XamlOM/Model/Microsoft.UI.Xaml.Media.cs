@@ -115,7 +115,7 @@ namespace Microsoft.UI.Xaml.Media
     }
 
     [NativeName("CDoubleCollection")]
-    [ClassFlags(HasTypeConverter = true, HasBaseTypeInDXamlInterface = false)]
+    [ClassFlags(HasTypeConverter = true, HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeAllocator = true)]
     [Guids(ClassGuid = "5e54181a-5b45-4480-b620-dac941726ed4")]
     public sealed class DoubleCollection
      : Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection<Windows.Foundation.Double>
@@ -150,7 +150,7 @@ namespace Microsoft.UI.Xaml.Media
     }
 
     [NativeName("CPointCollection")]
-    [ClassFlags(HasTypeConverter = true, HasBaseTypeInDXamlInterface = false)]
+    [ClassFlags(HasTypeConverter = true, HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "78c97fd6-09b0-4b74-a6bc-52f58d7b909a")]
     public sealed class PointCollection
      : Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection<Windows.Foundation.Point>
@@ -398,7 +398,7 @@ namespace Microsoft.UI.Xaml.Media
     }
 
     [NativeName("CBrushCollection")]
-    [ClassFlags(HasTypeConverter = true, HasBaseTypeInDXamlInterface = false)]
+    [ClassFlags(HasTypeConverter = true, HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "7aa6f6b1-8357-4496-907e-1e44e9f5b419")]
     public sealed class BrushCollection
      : Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection<Brush>
@@ -467,7 +467,7 @@ namespace Microsoft.UI.Xaml.Media
     }
 
     [NativeName("CXamlLightCollection")]
-    [ClassFlags(HasTypeConverter = true, HasBaseTypeInDXamlInterface = false)]
+    [ClassFlags(HasTypeConverter = true, HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "deb37c56-5ccd-40a5-baa6-5c44f179fdb1")]
     internal sealed class XamlLightCollection
      : Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection<XamlLight>
@@ -902,7 +902,7 @@ namespace Microsoft.UI.Xaml.Media
 
     [NativeName("CTransformGroup")]
     [ContentProperty("Children")]
-    [ClassFlags(HasTypeConverter = true)]
+    [ClassFlags(HasTypeConverter = true, GenerateUnifiedNativeAllocator = true)]
     [Guids(ClassGuid = "98c3db0a-f375-42e6-abd8-d2c2d963187c")]
     public sealed class TransformGroup
      : Microsoft.UI.Xaml.Media.Transform
@@ -950,7 +950,7 @@ namespace Microsoft.UI.Xaml.Media
     }
 
     [NativeName("CMatrixTransform")]
-    [ClassFlags(HasTypeConverter = true)]
+    [ClassFlags(HasTypeConverter = true, GenerateUnifiedNativeAllocator = true)]
     [Guids(ClassGuid = "fe6b2be9-8f0b-4b0a-addc-034be25a14bd")]
     public sealed class MatrixTransform
      : Microsoft.UI.Xaml.Media.Transform
@@ -1602,6 +1602,7 @@ namespace Microsoft.UI.Xaml.Media
     [ContentProperty("Figures")]
     [DXamlIdlGroup("coretypes2")]
     [Guids(ClassGuid = "7fc92dfe-3d28-48ff-9bb5-5740e50f914e")]
+    [ClassFlags(GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     public sealed class PathGeometry
      : Microsoft.UI.Xaml.Media.Geometry
     {
@@ -1673,6 +1674,7 @@ namespace Microsoft.UI.Xaml.Media
 
     [NativeName("CRectangleGeometry")]
     [Guids(ClassGuid = "f663b681-0135-4ed0-b5b7-7875e29009a0")]
+    [ClassFlags(GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     public sealed class RectangleGeometry
      : Microsoft.UI.Xaml.Media.Geometry
     {
@@ -2185,7 +2187,7 @@ namespace Microsoft.UI.Xaml.Media
 
     [AllowsMultipleAssociations]
     [NativeName("CFontFamily")]
-    [ClassFlags(HasTypeConverter = true, HasBaseTypeInDXamlInterface = false)]
+    [ClassFlags(HasTypeConverter = true, HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "bf8fa44a-c793-4d32-bd97-f1953dbdef1b")]
     public class FontFamily
      : Microsoft.UI.Xaml.DependencyObject
@@ -2529,6 +2531,7 @@ namespace Microsoft.UI.Xaml.Media
 
     [NativeName("CBitmapCache")]
     [Guids(ClassGuid = "bf491168-389a-46be-a955-cb2c1519b2d2")]
+    [ClassFlags(GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     public sealed class BitmapCache
      : Microsoft.UI.Xaml.Media.CacheMode
     {

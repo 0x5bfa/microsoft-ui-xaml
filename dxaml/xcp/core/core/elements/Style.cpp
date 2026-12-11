@@ -34,7 +34,7 @@ CStyle::Create(
     if (pCreate->m_value.GetType() == valueString) {
         IFC_RETURN(E_NOTIMPL);
     }
-    *ppObject = new CStyle(pCreate->m_pCore);
+    *ppObject = CStyle::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer);
     return S_OK;
 }
 

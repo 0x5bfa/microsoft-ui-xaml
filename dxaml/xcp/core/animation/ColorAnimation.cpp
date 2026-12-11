@@ -35,7 +35,7 @@ _Check_return_ HRESULT CColorAnimation::Create(
 {
     HRESULT hr = S_OK;
 
-    CColorAnimation * pAnimation = new CColorAnimation(pCreate->m_pCore);
+    CColorAnimation * pAnimation = CColorAnimation::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer);
 
     IFC(ValidateAndInit(pAnimation, ppObject));
 
@@ -361,7 +361,7 @@ _Check_return_ HRESULT CColorAnimationUsingKeyFrames::Create(
 {
     // Create type
     xref_ptr<CColorAnimationUsingKeyFrames> animation;
-    animation.init(new CColorAnimationUsingKeyFrames(pCreate->m_pCore));
+    animation.init(CColorAnimationUsingKeyFrames::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer));
 
     // Create internal members
     xref_ptr<CColorKeyFrameCollection> keyFrames;

@@ -234,7 +234,7 @@ namespace Microsoft.UI.Xaml.Internal
 
     [TypeFlags(IsCreateableFromXAML = false)]
     [NativeName("CTextSelectionGripper")]
-    [ClassFlags(IsVisibleInXAML = false)]
+    [ClassFlags(IsVisibleInXAML = false, GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "84ac1b5d-e4b8-4be5-aead-6e30a2de8a66")]
     internal class TextSelectionGripper
      : Microsoft.UI.Xaml.Controls.Canvas
@@ -245,7 +245,7 @@ namespace Microsoft.UI.Xaml.Internal
     [CodeGen(partial: true)]
     [TypeFlags(IsCreateableFromXAML = false)]
     [NativeName("CTextBoxView")]
-    [ClassFlags(IsVisibleInXAML = false)]
+    [ClassFlags(IsVisibleInXAML = false, GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     [Implements(typeof(Microsoft.UI.Xaml.Controls.Primitives.IScrollInfo))]
     [Guids(ClassGuid = "053f2498-8d9c-4a3f-b52b-d130903fba13")]
     internal sealed class TextBoxView
@@ -674,6 +674,7 @@ namespace Microsoft.UI.Xaml.Internal
     [NativeName("CPointerAnimationUsingKeyFrames")]
     [ContentProperty("KeyFrames")]
     [Guids(ClassGuid = "71c52fe6-9ed5-4814-9bbf-c16ac3a9ddbf")]
+    [ClassFlags(GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     internal sealed class PointerAnimationUsingKeyFrames
      : Microsoft.UI.Xaml.Media.Animation.Timeline
     {
@@ -803,6 +804,7 @@ namespace Microsoft.UI.Xaml.Internal
 
     [NativeName("CParametricCurve")]
     [Guids(ClassGuid = "4c7a0ea8-283d-4faa-be43-59c527b3c7e0")]
+    [ClassFlags(GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     internal sealed class ParametricCurve
      : Microsoft.UI.Xaml.DependencyObject
     {
@@ -851,6 +853,7 @@ namespace Microsoft.UI.Xaml.Internal
     [Platform(typeof(PrivateApiContract), 1)]
     [NativeName("CSecondaryContentRelationship")]
     [Guids(ClassGuid = "017b1a2a-1b24-42f2-9474-2051514b13da")]
+    [ClassFlags(GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     public sealed class SecondaryContentRelationship
      : Microsoft.UI.Xaml.DependencyObject
     {

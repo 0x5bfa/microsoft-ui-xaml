@@ -37,7 +37,7 @@ _Check_return_ HRESULT CXamlLightCollection::Create(
     _Outptr_ CDependencyObject** object,
     _In_ CREATEPARAMETERS* create)
 {
-    *object = new CXamlLightCollection(create->m_pCore);
+    *object = CXamlLightCollection::AllocateRuntimeObject(create->m_pCore, create->m_outer);
     return S_OK;
 }
 

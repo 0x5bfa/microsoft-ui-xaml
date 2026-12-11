@@ -32,7 +32,7 @@ private:
 //      Collection of Grid Rows
 //
 //------------------------------------------------------------------------
-class CRowDefinitionCollection final : public CDefinitionCollectionBase
+class CRowDefinitionCollection : public CDefinitionCollectionBase
 {
 private:
     explicit CRowDefinitionCollection(_In_ CCoreServices *pCore)
@@ -41,7 +41,7 @@ private:
 
 public:
 
-    DECLARE_CREATE_WITH_TYPECONVERTER(CRowDefinitionCollection);
+    DECLARE_UNIFIED_CREATE_WITH_TYPECONVERTER(CRowDefinitionCollection);
 
     KnownTypeIndex GetTypeIndex() const override
     {
@@ -68,7 +68,7 @@ private:
 //      Collection of Grid Columns
 //
 //------------------------------------------------------------------------
-class CColumnDefinitionCollection final : public CDefinitionCollectionBase
+class CColumnDefinitionCollection : public CDefinitionCollectionBase
 {
 private:
     explicit CColumnDefinitionCollection(_In_ CCoreServices *pCore)
@@ -76,7 +76,7 @@ private:
     {}
 
 public:
-    DECLARE_CREATE_WITH_TYPECONVERTER(CColumnDefinitionCollection);
+    DECLARE_UNIFIED_CREATE_WITH_TYPECONVERTER(CColumnDefinitionCollection);
 
     KnownTypeIndex GetTypeIndex() const override
     {

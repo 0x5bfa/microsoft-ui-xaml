@@ -14,7 +14,7 @@ _Check_return_ HRESULT CUIElementWeakCollection::Create(
     _Outptr_ CDependencyObject** object,
     _In_ CREATEPARAMETERS* create)
 {
-    *object = new CUIElementWeakCollection(create->m_pCore);
+    *object = CUIElementWeakCollection::AllocateRuntimeObject(create->m_pCore, create->m_outer);
     return S_OK;
 }
 

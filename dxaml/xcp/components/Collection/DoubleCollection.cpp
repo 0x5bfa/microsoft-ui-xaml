@@ -27,7 +27,7 @@ CDoubleCollection::Create(
 )
 {
     HRESULT hr = S_OK;
-    CDoubleCollection *pDoubleCollection = new CDoubleCollection(pCreate->m_pCore);
+    CDoubleCollection *pDoubleCollection = CDoubleCollection::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer);
 
     ASSERT((pCreate->m_value.GetType() == valueString) ||
            (pCreate->m_value.GetType() == valueAny) ||

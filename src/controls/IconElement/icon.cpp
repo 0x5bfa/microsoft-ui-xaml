@@ -275,7 +275,7 @@ CSymbolIcon::Create(
     )
 {
    HRESULT hr = S_OK;
-    CSymbolIcon* _this = new CSymbolIcon(pCreate->m_pCore);
+    CSymbolIcon* _this = CSymbolIcon::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer);
     CDependencyObject *pSymbol = NULL;
     CDependencyObject *pTemp = NULL;
     IFC(ValidateAndInit(_this, &pTemp));
@@ -945,7 +945,7 @@ CPathIcon::Create(
     )
 {
     HRESULT hr = S_OK;
-    CPathIcon* _this = new CPathIcon(pCreate->m_pCore);
+    CPathIcon* _this = CPathIcon::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer);
     CDependencyObject *pPath = NULL;
     CDependencyObject *pTemp = NULL;
     IFC(ValidateAndInit(_this, &pTemp));

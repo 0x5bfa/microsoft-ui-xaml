@@ -66,7 +66,7 @@ _Check_return_ HRESULT CPasswordBox::Create(
     )
 {
     xref_ptr<CPasswordBox> pCPasswordBox;
-    pCPasswordBox.attach(new CPasswordBox(pCreate->m_pCore));
+    pCPasswordBox.attach(CPasswordBox::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer));
 
 
     IFC_RETURN(pCPasswordBox->Initialize());

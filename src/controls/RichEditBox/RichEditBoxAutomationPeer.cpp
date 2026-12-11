@@ -46,7 +46,7 @@ _Check_return_ HRESULT CRichEditBoxAutomationPeer::Create(
     else
     {
         CRichEditBoxAutomationPeer *pPeer = 
-            new CRichEditBoxAutomationPeer(pCreate->m_pCore, pCreate->m_value);
+            CRichEditBoxAutomationPeer::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_value, pCreate->m_outer);
         IFC(ValidateAndInit(pPeer, ppObject));
     }
        

@@ -2268,6 +2268,13 @@ _Check_return_ HRESULT CGroupedDataCollectionView::Create(_Outptr_ CDependencyOb
     return S_OK;
 }
 
+_Check_return_ HRESULT CHyperlinkAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CHyperlinkAutomationPeer, DirectUI::HyperlinkAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
 _Check_return_ HRESULT CInline::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
 {
     using Object = UnifiedFrameworkObject<CInline, DirectUI::Inline, false /* ConstructFrameworkEagerly */>;
@@ -3150,10 +3157,24 @@ _Check_return_ HRESULT CRichTextBlock::Create(_Outptr_ CDependencyObject** objec
     return S_OK;
 }
 
+_Check_return_ HRESULT CRichTextBlockAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CRichTextBlockAutomationPeer, DirectUI::RichTextBlockAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
 _Check_return_ HRESULT CRichTextBlockOverflow::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
 {
     using Object = UnifiedFrameworkObject<CRichTextBlockOverflow, DirectUI::RichTextBlockOverflow, false /* ConstructFrameworkEagerly */>;
     IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CRichTextBlockOverflowAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CRichTextBlockOverflowAutomationPeer, DirectUI::RichTextBlockOverflowAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
     return S_OK;
 }
 
@@ -3287,6 +3308,13 @@ _Check_return_ HRESULT CTextBlock::Create(_Outptr_ CDependencyObject** object, _
 {
     using Object = UnifiedFrameworkObject<CTextBlock, DirectUI::TextBlock, false /* ConstructFrameworkEagerly */>;
     IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CTextBlockAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CTextBlockAutomationPeer, DirectUI::TextBlockAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
     return S_OK;
 }
 
@@ -4354,6 +4382,354 @@ _Check_return_ HRESULT CRootScrollViewer::Create(_Outptr_ CDependencyObject** ob
     return S_OK;
 }
 
+CAutomationPeer* CAutomationPeer::AllocateRuntimeObject(_In_ CCoreServices* core, _In_ CValue& owner, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CAutomationPeer, DirectUI::AutomationPeer, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core, owner);
+}
+
+CColumnDefinition* CColumnDefinition::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CColumnDefinition, DirectUI::ColumnDefinition, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CFontFamily* CFontFamily::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CFontFamily, DirectUI::FontFamily, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CInputScope* CInputScope::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CInputScope, DirectUI::InputScope, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CInputScopeName* CInputScopeName::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CInputScopeName, DirectUI::InputScopeName, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CKeyboardAccelerator* CKeyboardAccelerator::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CKeyboardAccelerator, DirectUI::KeyboardAccelerator, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CKeySpline* CKeySpline::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CKeySpline, DirectUI::KeySpline, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CParametricCurve* CParametricCurve::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CParametricCurve, DirectUI::ParametricCurve, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CPropertyPath* CPropertyPath::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CPropertyPath, DirectUI::PropertyPath, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CRowDefinition* CRowDefinition::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CRowDefinition, DirectUI::RowDefinition, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CSecondaryContentRelationship* CSecondaryContentRelationship::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CSecondaryContentRelationship, DirectUI::SecondaryContentRelationship, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CStyle* CStyle::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CStyle, DirectUI::Style, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CTargetPropertyPath* CTargetPropertyPath::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CTargetPropertyPath, DirectUI::TargetPropertyPath, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CBitmapCache* CBitmapCache::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CBitmapCache, DirectUI::BitmapCache, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CBitmapSource* CBitmapSource::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CBitmapSource, DirectUI::BitmapSource, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CColorAnimation* CColorAnimation::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CColorAnimation, DirectUI::ColorAnimation, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CColorAnimationUsingKeyFrames* CColorAnimationUsingKeyFrames::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CColorAnimationUsingKeyFrames, DirectUI::ColorAnimationUsingKeyFrames, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CDispatcherTimer* CDispatcherTimer::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CDispatcherTimer, DirectUI::DispatcherTimer, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CDoubleAnimation* CDoubleAnimation::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CDoubleAnimation, DirectUI::DoubleAnimation, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CDoubleAnimationUsingKeyFrames* CDoubleAnimationUsingKeyFrames::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CDoubleAnimationUsingKeyFrames, DirectUI::DoubleAnimationUsingKeyFrames, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CFrameworkElementAutomationPeer* CFrameworkElementAutomationPeer::AllocateRuntimeObject(_In_ CCoreServices* core, _In_ CValue& owner, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CFrameworkElementAutomationPeer, DirectUI::FrameworkElementAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core, owner);
+}
+
+CObjectAnimationUsingKeyFrames* CObjectAnimationUsingKeyFrames::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CObjectAnimationUsingKeyFrames, DirectUI::ObjectAnimationUsingKeyFrames, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CPathGeometry* CPathGeometry::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CPathGeometry, DirectUI::PathGeometry, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CPointAnimation* CPointAnimation::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CPointAnimation, DirectUI::PointAnimation, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CPointAnimationUsingKeyFrames* CPointAnimationUsingKeyFrames::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CPointAnimationUsingKeyFrames, DirectUI::PointAnimationUsingKeyFrames, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CPointerAnimationUsingKeyFrames* CPointerAnimationUsingKeyFrames::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CPointerAnimationUsingKeyFrames, DirectUI::PointerAnimationUsingKeyFrames, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CRectangleGeometry* CRectangleGeometry::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CRectangleGeometry, DirectUI::RectangleGeometry, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CSoftwareBitmapSource* CSoftwareBitmapSource::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CSoftwareBitmapSource, DirectUI::SoftwareBitmapSource, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CSplineColorKeyFrame* CSplineColorKeyFrame::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CSplineColorKeyFrame, DirectUI::SplineColorKeyFrame, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CSplineDoubleKeyFrame* CSplineDoubleKeyFrame::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CSplineDoubleKeyFrame, DirectUI::SplineDoubleKeyFrame, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CSplinePointKeyFrame* CSplinePointKeyFrame::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CSplinePointKeyFrame, DirectUI::SplinePointKeyFrame, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CSvgImageSource* CSvgImageSource::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CSvgImageSource, DirectUI::SvgImageSource, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CBitmapImage* CBitmapImage::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CBitmapImage, DirectUI::BitmapImage, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CBrushCollection* CBrushCollection::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CBrushCollection, DirectUI::BrushCollection, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CColumnDefinitionCollection* CColumnDefinitionCollection::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CColumnDefinitionCollection, DirectUI::ColumnDefinitionCollection, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CDoubleCollection* CDoubleCollection::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CDoubleCollection, DirectUI::DoubleCollection, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CImageAutomationPeer* CImageAutomationPeer::AllocateRuntimeObject(_In_ CCoreServices* core, _In_ CValue& owner, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CImageAutomationPeer, DirectUI::ImageAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core, owner);
+}
+
+CInputScopeNameCollection* CInputScopeNameCollection::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CInputScopeNameCollection, DirectUI::InputScopeNameCollection, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CMatrixTransform* CMatrixTransform::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CMatrixTransform, DirectUI::MatrixTransform, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CParagraph* CParagraph::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CParagraph, DirectUI::Paragraph, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CPasswordBoxAutomationPeer* CPasswordBoxAutomationPeer::AllocateRuntimeObject(_In_ CCoreServices* core, _In_ CValue& owner, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CPasswordBoxAutomationPeer, DirectUI::PasswordBoxAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core, owner);
+}
+
+CPointCollection* CPointCollection::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CPointCollection, DirectUI::PointCollection, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CRichEditBoxAutomationPeer* CRichEditBoxAutomationPeer::AllocateRuntimeObject(_In_ CCoreServices* core, _In_ CValue& owner, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CRichEditBoxAutomationPeer, DirectUI::RichEditBoxAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core, owner);
+}
+
+CRowDefinitionCollection* CRowDefinitionCollection::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CRowDefinitionCollection, DirectUI::RowDefinitionCollection, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CRun* CRun::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CRun, DirectUI::Run, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CTextBoxAutomationPeer* CTextBoxAutomationPeer::AllocateRuntimeObject(_In_ CCoreServices* core, _In_ CValue& owner, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CTextBoxAutomationPeer, DirectUI::TextBoxAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core, owner);
+}
+
+CTextBoxView* CTextBoxView::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CTextBoxView, DirectUI::TextBoxView, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CTransformGroup* CTransformGroup::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CTransformGroup, DirectUI::TransformGroup, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CUIElementWeakCollection* CUIElementWeakCollection::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CUIElementWeakCollection, DirectUI::UIElementWeakCollection, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CXamlLightCollection* CXamlLightCollection::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CXamlLightCollection, DirectUI::XamlLightCollection, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CPasswordBox* CPasswordBox::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CPasswordBox, DirectUI::PasswordBox, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CPathIcon* CPathIcon::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CPathIcon, DirectUI::PathIcon, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CRectangle* CRectangle::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CRectangle, DirectUI::Rectangle, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CRichEditBox* CRichEditBox::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CRichEditBox, DirectUI::RichEditBox, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CSymbolIcon* CSymbolIcon::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CSymbolIcon, DirectUI::SymbolIcon, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CTextBox* CTextBox::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CTextBox, DirectUI::TextBox, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CInlineCollection* CInlineCollection::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CInlineCollection, DirectUI::InlineCollection, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
+CTextSelectionGripper* CTextSelectionGripper::AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<CTextSelectionGripper, DirectUI::TextSelectionGripper, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core);
+}
+
 // Type activation information.
 extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
 {
@@ -4905,7 +5281,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.ColumnDefinition
     {
         &OnCoreCreateColumnDefinition, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ColumnDefinition>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.ComboBoxTemplateSettings
     {
@@ -5105,7 +5481,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Media.FontFamily
     {
         &OnCoreCreateFontFamily, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::FontFamily>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Windows.UI.Text.FontWeight
     {
@@ -5195,12 +5571,12 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Input.InputScope
     {
         &OnCoreCreateInputScope, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::InputScope>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.InputScopeName
     {
         &OnCoreCreateInputScopeName, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::InputScopeName>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.InputValidationCommand
     {
@@ -5265,7 +5641,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Input.KeyboardAccelerator
     {
         &OnCoreCreateKeyboardAccelerator, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::KeyboardAccelerator>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.KeyboardAcceleratorInvokedEventArgs
     {
@@ -5275,7 +5651,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Media.Animation.KeySpline
     {
         &OnCoreCreateKeySpline, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::KeySpline>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.LayoutTransitionStaggerItem
     {
@@ -5395,7 +5771,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Internal.ParametricCurve
     {
         &OnCoreCreateParametricCurve, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ParametricCurve>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.ParametricCurveSegment
     {
@@ -5460,7 +5836,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.PropertyPath
     {
         &OnCoreCreatePropertyPath, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::PropertyPath>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Windows.Foundation.Rect
     {
@@ -5500,7 +5876,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.RowDefinition
     {
         &OnCoreCreateRowDefinition, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::RowDefinition>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.ScalarTransition
     {
@@ -5520,7 +5896,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Internal.SecondaryContentRelationship
     {
         &OnCoreCreateSecondaryContentRelationship, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::SecondaryContentRelationship>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.SectionsInViewChangedEventArgs
     {
@@ -5585,7 +5961,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Style
     {
         &OnCoreCreateStyle, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::Style>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Imaging.SvgImageSourceFailedEventArgs
     {
@@ -5605,7 +5981,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.TargetPropertyPath
     {
         &OnCoreCreateTargetPropertyPath, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::TargetPropertyPath>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.TemplateContent
     {
@@ -6080,7 +6456,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Media.BitmapCache
     {
         &OnCoreCreateBitmapCache, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::BitmapCache>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.BitmapIconSource
     {
@@ -6135,7 +6511,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Media.Animation.ColorAnimationUsingKeyFrames
     {
         &OnCoreCreateColorAnimationUsingKeyFrames, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ColorAnimationUsingKeyFrames>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Media3D.CompositeTransform3D
     {
@@ -6205,7 +6581,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.DispatcherTimer
     {
         &OnCoreCreateDispatcherTimer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::DispatcherTimer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.DoubleAnimation
     {
@@ -6390,7 +6766,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.HyperlinkAutomationPeer
     {
         &OnCoreCreateHyperlinkAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::HyperlinkAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Documents.HyperlinkClickEventArgs
     {
@@ -6535,7 +6911,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Media.Animation.ObjectAnimationUsingKeyFrames
     {
         &OnCoreCreateObjectAnimationUsingKeyFrames, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ObjectAnimationUsingKeyFrames>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.PanelEx
     {
@@ -6555,7 +6931,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Media.PathGeometry
     {
         &OnCoreCreatePathGeometry, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::PathGeometry>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.PathIconSource
     {
@@ -6585,12 +6961,12 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Media.Animation.PointAnimationUsingKeyFrames
     {
         &OnCoreCreatePointAnimationUsingKeyFrames, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::PointAnimationUsingKeyFrames>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.PointerAnimationUsingKeyFrames
     {
         &OnCoreCreatePointerAnimationUsingKeyFrames, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::PointerAnimationUsingKeyFrames>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.PointerRoutedEventArgs
     {
@@ -6660,7 +7036,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Media.RectangleGeometry
     {
         &OnCoreCreateRectangleGeometry, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::RectangleGeometry>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Data.RelativeSource
     {
@@ -6715,7 +7091,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Media.Imaging.SoftwareBitmapSource
     {
         &OnCoreCreateSoftwareBitmapSource, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::SoftwareBitmapSource>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.SolidColorBrush
     {
@@ -6725,17 +7101,17 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Media.Animation.SplineColorKeyFrame
     {
         &OnCoreCreateSplineColorKeyFrame, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::SplineColorKeyFrame>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.SplineDoubleKeyFrame
     {
         &OnCoreCreateSplineDoubleKeyFrame, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::SplineDoubleKeyFrame>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.SplinePointKeyFrame
     {
         &OnCoreCreateSplinePointKeyFrame, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::SplinePointKeyFrame>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.StandardUICommand
     {
@@ -6760,7 +7136,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Media.Imaging.SvgImageSource
     {
         &OnCoreCreateSvgImageSource, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::SvgImageSource>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.SwapChainElement
     {
@@ -6885,7 +7261,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Media.Imaging.BitmapImage
     {
         &OnCoreCreateBitmapImage, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::BitmapImage>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Border
     {
@@ -6895,7 +7271,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Media.BrushCollection
     {
         &OnCoreCreateBrushCollection, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::BrushCollection>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ButtonBaseAutomationPeer
     {
@@ -6925,7 +7301,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.ColumnDefinitionCollection
     {
         &OnCoreCreateColumnDefinitionCollection, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ColumnDefinitionCollection>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ComboBoxItemAutomationPeer
     {
@@ -7105,7 +7481,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.ImageAutomationPeer
     {
         &OnCoreCreateImageAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ImageAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.ImageBrush
     {
@@ -7120,7 +7496,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Input.InputScopeNameCollection
     {
         &OnCoreCreateInputScopeNameCollection, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::InputScopeNameCollection>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ItemsControlAutomationPeer
     {
@@ -7240,7 +7616,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Documents.Paragraph
     {
         &OnCoreCreateParagraph, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::Paragraph>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.ParametricCurveCollection
     {
@@ -7255,7 +7631,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.PasswordBoxAutomationPeer
     {
         &OnCoreCreatePasswordBoxAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::PasswordBoxAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.PathFigureCollection
     {
@@ -7270,7 +7646,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Media.PointCollection
     {
         &OnCoreCreatePointCollection, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::PointCollection>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.PointerCollection
     {
@@ -7350,7 +7726,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.RichEditBoxAutomationPeer
     {
         &OnCoreCreateRichEditBoxAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::RichEditBoxAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.RichTextBlock
     {
@@ -7360,7 +7736,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.RichTextBlockAutomationPeer
     {
         &OnCoreCreateRichTextBlockAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::RichTextBlockAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.RichTextBlockOverflow
     {
@@ -7370,7 +7746,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.RichTextBlockOverflowAutomationPeer
     {
         &OnCoreCreateRichTextBlockOverflowAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::RichTextBlockOverflowAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.RotateTransform
     {
@@ -7380,12 +7756,12 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.RowDefinitionCollection
     {
         &OnCoreCreateRowDefinitionCollection, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::RowDefinitionCollection>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Documents.Run
     {
         &OnCoreCreateRun, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::Run>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.ScaleTransform
     {
@@ -7485,12 +7861,12 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.TextBlockAutomationPeer
     {
         &OnCoreCreateTextBlockAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::TextBlockAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.TextBoxAutomationPeer
     {
         &OnCoreCreateTextBoxAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::TextBoxAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.TextBoxBaseAutomationPeer
     {
@@ -7500,7 +7876,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Internal.TextBoxView
     {
         &OnCoreCreateTextBoxView, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::TextBoxView>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Documents.TextElementCollection
     {
@@ -7590,7 +7966,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.UIElementWeakCollection
     {
         &OnCoreCreateUIElementWeakCollection, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::UIElementWeakCollection>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Viewbox
     {
@@ -7625,7 +8001,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Media.XamlLightCollection
     {
         &OnCoreCreateXamlLightCollection, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::XamlLightCollection>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Documents.TextElementCollection`1[Microsoft.UI.Xaml.Documents.Inline]
     {
@@ -7875,7 +8251,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.PasswordBox
     {
         &OnCoreCreatePasswordBox, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::PasswordBox>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Shapes.Path
     {
@@ -7885,7 +8261,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.PathIcon
     {
         &OnCoreCreatePathIcon, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::PathIcon>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Shapes.Polygon
     {
@@ -7925,7 +8301,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.RichEditBox
     {
         &OnCoreCreateRichEditBox, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::RichEditBox>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.RootVisual
     {
@@ -7970,12 +8346,12 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.SymbolIcon
     {
         &OnCoreCreateSymbolIcon, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::SymbolIcon>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.TextBox
     {
         &OnCoreCreateTextBox, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::TextBox>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.TextBoxBase
     {
@@ -8160,7 +8536,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Documents.InlineCollection
     {
         &OnCoreCreateInlineCollection, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::InlineCollection>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ItemsStackPanel
     {
@@ -8285,7 +8661,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Internal.TextSelectionGripper
     {
         &OnCoreCreateTextSelectionGripper, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::TextSelectionGripper>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ToolTip
     {

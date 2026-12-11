@@ -199,7 +199,7 @@ namespace Microsoft.UI.Xaml
     public delegate void BindingFailedEventHandler(Windows.Foundation.Object sender, Microsoft.UI.Xaml.BindingFailedEventArgs e);
 
     [CodeGen(partial: true)]
-    [ClassFlags(HasTypeConverter = true)]
+    [ClassFlags(HasTypeConverter = true, GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     [NativeName("CPropertyPath")]
     [Guids(ClassGuid = "071dda43-6ef0-4621-936c-4a541e1c681f")]
     public sealed class PropertyPath
@@ -218,7 +218,7 @@ namespace Microsoft.UI.Xaml
         public PropertyPath([Optional] Windows.Foundation.String path) { }
     }
 
-    [ClassFlags(HasTypeConverter = true, HasBaseTypeInDXamlInterface = false)]
+    [ClassFlags(HasTypeConverter = true, HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     [NativeName("CTargetPropertyPath")]
     [Guids(ClassGuid = "1622e8d5-4563-478b-b7b0-0461ef918b96")]
     public sealed class TargetPropertyPath
@@ -3865,6 +3865,7 @@ namespace Microsoft.UI.Xaml
     [ContentProperty("Setters")]
     [TypeTable(IsExcludedFromVisualTree = true)]
     [Guids(ClassGuid = "2f4d5ca5-12c5-4473-a718-31c0fed45a79")]
+    [ClassFlags(GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     public sealed class Style
      : Microsoft.UI.Xaml.DependencyObject
     {
@@ -5891,7 +5892,7 @@ namespace Microsoft.UI.Xaml
     [CodeGen(partial: true)]
     [NativeName("CDispatcherTimer")]
     [CoreBaseType(typeof(Microsoft.UI.Xaml.Media.Animation.Timeline))]
-    [ClassFlags(HasBaseTypeInDXamlInterface = false)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "3ca35ce3-3c1f-4765-b605-dfc8ce330b19")]
     public class DispatcherTimer
      : Microsoft.UI.Xaml.DependencyObject
@@ -5984,7 +5985,7 @@ namespace Microsoft.UI.Xaml
     [NativeName("CUIElementWeakCollection")]
     [CodeGen(partial: true)]
     [Guids(ClassGuid = "6cac2469-5f7f-43ec-836d-fe8bb0dd0391")]
-    [ClassFlags(HasTypeConverter = true, HasBaseTypeInDXamlInterface = false)]
+    [ClassFlags(HasTypeConverter = true, HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     public class UIElementWeakCollection
      : Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection<UIElement>
     {

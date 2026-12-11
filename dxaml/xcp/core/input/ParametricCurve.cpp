@@ -105,7 +105,7 @@ CParametricCurve::Create(
     *ppObject = nullptr;
 
     // Create type
-    pParametricCurve = new CParametricCurve(pCreate->m_pCore);
+    pParametricCurve = CParametricCurve::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer);
 
     // Create internal members
     IFC(CParametricCurveSegmentCollection::Create(reinterpret_cast<CDependencyObject **>(&pCurveSegments), pCreate));
@@ -363,7 +363,7 @@ CSecondaryContentRelationship::Create(
     *ppObject = nullptr;
 
     // Create type
-    pSecondaryContentRelationship = new CSecondaryContentRelationship(pCreate->m_pCore);
+    pSecondaryContentRelationship = CSecondaryContentRelationship::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer);
 
     // Create internal members
     IFC(CParametricCurveCollection::Create(reinterpret_cast<CDependencyObject **>(&pCurves), pCreate));

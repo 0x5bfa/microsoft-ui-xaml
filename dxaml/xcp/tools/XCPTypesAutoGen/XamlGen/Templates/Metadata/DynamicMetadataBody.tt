@@ -41,6 +41,14 @@ _Check_return_ HRESULT <#= type.CoreName #>::Create(_Outptr_ CDependencyObject**
 }
 
 <# } #>
+<# foreach (var type in Model.GetAllTypeTableTypes().OfType<ClassDefinition>().Where(c => c.XamlClassFlags.GenerateUnifiedNativeAllocator)) { #>
+<#= type.CoreName #>* <#= type.CoreName #>::AllocateRuntimeObject(_In_ CCoreServices* core, <#= type.IsAnAutomationPeer ? "_In_ CValue& owner, " : "" #>_In_opt_ IInspectable* outer)
+{
+    using Object = UnifiedFrameworkObject<<#= type.CoreName #>, <#= type.AbiImplementationFullName.Replace(".", "::") #>, false /* ConstructFrameworkEagerly */>;
+    return Object::Allocate(outer, core<#= type.IsAnAutomationPeer ? ", owner" : "" #>);
+}
+
+<# } #>
 // Type activation information.
 extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
 {

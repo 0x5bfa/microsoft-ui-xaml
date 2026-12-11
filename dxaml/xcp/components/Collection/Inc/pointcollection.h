@@ -6,8 +6,12 @@
 #include <collectionbase.h>
 #include <point.h>
 
-class CPointCollection final : public CCollection
+class CPointCollection : public CCollection
 {
+public:
+    DECLARE_UNIFIED_ALLOCATOR(CPointCollection);
+
+private:
 private:
     CPointCollection(_In_ CCoreServices *pCore)
         : CCollection(pCore)

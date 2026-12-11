@@ -13,7 +13,7 @@ _Check_return_ HRESULT CPropertyPath::Create(
 
     *ppObject = nullptr;
 
-    _this = new CPropertyPath(pCreate->m_pCore);
+    _this = CPropertyPath::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer);
 
     if (pCreate->m_value.GetType() == valueString)
     {

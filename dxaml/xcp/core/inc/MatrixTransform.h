@@ -9,7 +9,7 @@
 class WinRTExpressionConversionContext;
 class CMatrix;
 
-class CMatrixTransform final : public CTransform
+class CMatrixTransform : public CTransform
 {
 private:
     CMatrixTransform(_In_ CCoreServices *pCore)
@@ -31,7 +31,7 @@ public:
 
     ~CMatrixTransform() override;
 
-    DECLARE_CREATE_WITH_TYPECONVERTER(CMatrixTransform);
+    DECLARE_UNIFIED_CREATE_WITH_TYPECONVERTER(CMatrixTransform);
 
     KnownTypeIndex GetTypeIndex() const override
     {

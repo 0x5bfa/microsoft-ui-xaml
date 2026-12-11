@@ -541,6 +541,10 @@ protected:
 
 class CPathGeometry : public CGeometry
 {
+public:
+    DECLARE_UNIFIED_ALLOCATOR(CPathGeometry);
+
+private:
 private:
     CPathGeometry(_In_ CCoreServices *pCore)
         : CGeometry(pCore)

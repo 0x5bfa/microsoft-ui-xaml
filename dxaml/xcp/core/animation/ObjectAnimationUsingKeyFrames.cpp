@@ -13,7 +13,7 @@ _Check_return_ HRESULT CObjectAnimationUsingKeyFrames::Create(
 {
     // Create type
     xref_ptr<CObjectAnimationUsingKeyFrames> animation;
-    animation.init(new CObjectAnimationUsingKeyFrames(pCreate->m_pCore));
+    animation.init(CObjectAnimationUsingKeyFrames::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer));
 
     // Create internal members
     xref_ptr<CObjectKeyFrameCollection> keyFrames;

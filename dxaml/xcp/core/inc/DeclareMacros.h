@@ -13,6 +13,14 @@ namespace DirectUI
     template <typename, typename, bool> friend class DirectUI::UnifiedFrameworkObject; \
     static _Check_return_ HRESULT Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
 
+#define DECLARE_UNIFIED_ALLOCATOR(T) \
+    template <typename, typename, bool> friend class DirectUI::UnifiedFrameworkObject; \
+    static T* AllocateRuntimeObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer = nullptr)
+
+#define DECLARE_UNIFIED_AUTOMATION_ALLOCATOR(T) \
+    template <typename, typename, bool> friend class DirectUI::UnifiedFrameworkObject; \
+    static T* AllocateRuntimeObject(_In_ CCoreServices* core, _In_ CValue& owner, _In_opt_ IInspectable* outer = nullptr)
+
 //
 // Macros for defining the object Create method.  Use these on any parser or OM objects to ensure
 // consistent behavior.
@@ -28,6 +36,13 @@ namespace DirectUI
 //
 
 #define DECLARE_CREATE_WITH_TYPECONVERTER(T) \
+    DECLARE_CREATE_WITH_TYPECONVERTER_IMPL(T, new T(pCreate->m_pCore))
+
+#define DECLARE_UNIFIED_CREATE_WITH_TYPECONVERTER(T) \
+    DECLARE_UNIFIED_ALLOCATOR(T); \
+    DECLARE_CREATE_WITH_TYPECONVERTER_IMPL(T, AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer))
+
+#define DECLARE_CREATE_WITH_TYPECONVERTER_IMPL(T, allocation) \
 static _Check_return_ HRESULT Create( \
     _Outptr_ CDependencyObject **ppObject, \
     _In_ CREATEPARAMETERS *pCreate \
@@ -35,7 +50,7 @@ static _Check_return_ HRESULT Create( \
 { \
     HRESULT hr = S_OK; \
     \
-    T* _this = new T(pCreate->m_pCore); \
+    T* _this = allocation; \
     CDependencyObject *pTemp = NULL; \
     IFC(ValidateAndInit(_this, &pTemp)); \
     if (pCreate->m_value.GetType() == valueString) \

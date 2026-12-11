@@ -11,6 +11,8 @@ class CUIElement;
 class CFrameworkElementAutomationPeer : public CAutomationPeer
 {
 public:
+    DECLARE_UNIFIED_AUTOMATION_ALLOCATOR(CFrameworkElementAutomationPeer);
+
     // Destructor
     ~CFrameworkElementAutomationPeer() override;
 
@@ -30,7 +32,7 @@ public:
         }
         else
         {
-            pObject = new CFrameworkElementAutomationPeer(pCreate->m_pCore, pCreate->m_value);
+            pObject = CFrameworkElementAutomationPeer::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_value, pCreate->m_outer);
             IFC(ValidateAndInit(pObject, ppObject));
 
             // On success we've transferred ownership

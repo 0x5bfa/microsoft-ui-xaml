@@ -419,7 +419,7 @@ namespace Microsoft.UI.Xaml.Automation.Peers
     [TypeFlags(IsCreateableFromXAML = false)]
     [DXamlIdlGroup("Controls")]
     [TypeTable(IsExcludedFromCore = true)]
-    [ClassFlags(CanConvertFromString = true)]
+    [ClassFlags(CanConvertFromString = true, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [NativeName("CTextBlockAutomationPeer")]
     [Guids(ClassGuid = "091308ab-0a81-4956-9288-de1bf67b5ba9")]
     public class TextBlockAutomationPeer

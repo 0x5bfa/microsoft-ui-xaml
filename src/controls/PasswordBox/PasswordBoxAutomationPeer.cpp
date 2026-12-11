@@ -47,7 +47,7 @@ _Check_return_ HRESULT CPasswordBoxAutomationPeer::Create(
     else
     {
         CPasswordBoxAutomationPeer *pPeer = 
-            new CPasswordBoxAutomationPeer(pCreate->m_pCore, pCreate->m_value);
+            CPasswordBoxAutomationPeer::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_value, pCreate->m_outer);
         IFC(ValidateAndInit(pPeer, ppObject));
     }
        

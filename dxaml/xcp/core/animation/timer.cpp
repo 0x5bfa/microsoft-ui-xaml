@@ -16,7 +16,7 @@ _Check_return_ HRESULT CDispatcherTimer::Create(
     CREATEPARAMETERS cp(pCreate->m_pCore);
     xref_ptr<CDispatcherTimer> pDispatcherTimer;
 
-    pDispatcherTimer.attach(new CDispatcherTimer(pCreate->m_pCore));
+    pDispatcherTimer.attach(CDispatcherTimer::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer));
 
     // Initialize with a default timespan.
     xref_ptr<CTimeSpan> pTime;

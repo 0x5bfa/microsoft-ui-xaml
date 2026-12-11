@@ -10,10 +10,11 @@ class CREATEPARAMETERS;
 struct IImageAvailableResponse;
 struct ID2D1DeviceContext5;
 
-class CSvgImageSource final
-    : public CImageSource
+class CSvgImageSource : public CImageSource
 {
 public:
+    DECLARE_UNIFIED_ALLOCATOR(CSvgImageSource);
+
 
     static _Check_return_ HRESULT Create(
         _Outptr_ CDependencyObject** ppObject,

@@ -17,6 +17,8 @@ class CRichEditBox;
 class CRichEditBoxAutomationPeer : public CTextBoxBaseAutomationPeer
 {
 public:
+    DECLARE_UNIFIED_AUTOMATION_ALLOCATOR(CRichEditBoxAutomationPeer);
+
     // Creation method
     _Check_return_ static HRESULT Create(
         _Outptr_ CDependencyObject **ppObject,

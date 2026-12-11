@@ -9,7 +9,7 @@
 class WinRTExpressionConversionContext;
 
 // A group of 2D transforms compounded
-class CTransformGroup final : public CTransform
+class CTransformGroup : public CTransform
 {
 private:
     CTransformGroup(_In_ CCoreServices *pCore)
@@ -35,7 +35,7 @@ public:
 
     ~CTransformGroup() override;
 
-    DECLARE_CREATE_WITH_TYPECONVERTER(CTransformGroup);
+    DECLARE_UNIFIED_CREATE_WITH_TYPECONVERTER(CTransformGroup);
 
     KnownTypeIndex GetTypeIndex() const override
     {

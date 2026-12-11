@@ -35,7 +35,7 @@ namespace Microsoft.UI.Xaml.Automation.Peers
     [CodeGen(partial: true)]
     [TypeFlags(IsCreateableFromXAML = false)]
     [NativeName("CAutomationPeer")]
-    [ClassFlags(CanConvertFromString = true)]
+    [ClassFlags(CanConvertFromString = true, GenerateUnifiedNativeAllocator = true)]
     [Guids(ClassGuid = "812cc853-129b-4cfb-b349-21c116f71ead")]
     [Implements(typeof(Microsoft.UI.Xaml.Automation.Peers.IAutomationPeerPrivate))]
     public abstract class AutomationPeer
@@ -502,7 +502,7 @@ namespace Microsoft.UI.Xaml.Automation.Peers
     [CodeGen(partial: true)]
     [TypeFlags(IsCreateableFromXAML = false)]
     [NativeName("CFrameworkElementAutomationPeer")]
-    [ClassFlags(CanConvertFromString = true)]
+    [ClassFlags(CanConvertFromString = true, GenerateUnifiedNativeAllocator = true)]
     [Implements(typeof(Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeerPrivate))]
     [Guids(ClassGuid = "5386ff01-f630-485d-b78d-7faff4bf303a")]
     public class FrameworkElementAutomationPeer
@@ -553,7 +553,7 @@ namespace Microsoft.UI.Xaml.Automation.Peers
     [TypeFlags(IsCreateableFromXAML = false)]
     [DXamlIdlGroup("Controls")]
     [NativeName("CImageAutomationPeer")]
-    [ClassFlags(CanConvertFromString = true)]
+    [ClassFlags(CanConvertFromString = true, GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "0397b28f-e884-431b-b41d-2a2a4a9cb18c")]
     public class ImageAutomationPeer
      : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer
@@ -712,7 +712,7 @@ namespace Microsoft.UI.Xaml.Automation.Peers
     [CodeGen(partial: true)]
     [TypeFlags(IsCreateableFromXAML = false)]
     [TypeTable(IsExcludedFromCore = true)]
-    [ClassFlags(CanConvertFromString = true)]
+    [ClassFlags(CanConvertFromString = true, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [Implements(typeof(Microsoft.UI.Xaml.Automation.Provider.IInvokeProvider))]
     [NativeName("CHyperlinkAutomationPeer")]
     [Guids(ClassGuid = "cd7d8887-bf19-4f3d-914e-5beb4c2cc52e")]

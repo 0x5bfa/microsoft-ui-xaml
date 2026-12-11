@@ -773,7 +773,7 @@ namespace Microsoft.UI.Xaml.Controls
     [CodeGen(partial: true)]
     [DXamlIdlGroup("Controls2")]
     [NativeName("CSymbolIcon")]
-    [ClassFlags(HasTypeConverter = true)]
+    [ClassFlags(HasTypeConverter = true, GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "610584aa-9a0f-4a60-93bc-52bb48367145")]
     public sealed class SymbolIcon
      : Microsoft.UI.Xaml.Controls.IconElement
@@ -869,7 +869,7 @@ namespace Microsoft.UI.Xaml.Controls
 
     [DXamlIdlGroup("Controls2")]
     [NativeName("CPathIcon")]
-    [ClassFlags(HasTypeConverter = true)]
+    [ClassFlags(HasTypeConverter = true, GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "21aa1b55-3a07-4c16-a333-70484c4cca73")]
     public class PathIcon
      : Microsoft.UI.Xaml.Controls.IconElement
@@ -3801,7 +3801,7 @@ namespace Microsoft.UI.Xaml.Controls
 
     [NativeName("CRowDefinition")]
     [Guids(ClassGuid = "e74b21a7-8081-4f19-bade-3fb9abda1ce5")]
-    [ClassFlags(HasTypeConverter = true)]
+    [ClassFlags(HasTypeConverter = true, GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     [ContentProperty(nameof(Height))]
     public sealed class RowDefinition
      : Microsoft.UI.Xaml.DependencyObject
@@ -3848,7 +3848,7 @@ namespace Microsoft.UI.Xaml.Controls
 
     [NativeName("CColumnDefinition")]
     [Guids(ClassGuid = "21210372-dbf3-4f19-91ba-ee08043b5de8")]
-    [ClassFlags(HasTypeConverter = true)]
+    [ClassFlags(HasTypeConverter = true, GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     [ContentProperty(nameof(Width))]
     public sealed class ColumnDefinition
      : Microsoft.UI.Xaml.DependencyObject
@@ -4033,7 +4033,7 @@ namespace Microsoft.UI.Xaml.Controls
         }
     }
 
-    [ClassFlags(HasBaseTypeInDXamlInterface = false, HasTypeConverter = true)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, HasTypeConverter = true, GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     [TypeFlags(IsCreateableFromXAML = false)]
     [NativeName("CRowDefinitionCollection")]
     [Guids(ClassGuid = "1d4e2cf0-d66f-47d2-87f5-1516520a5ea5")]
@@ -4050,7 +4050,7 @@ namespace Microsoft.UI.Xaml.Controls
         internal RowDefinitionCollection() { }
     }
 
-    [ClassFlags(HasBaseTypeInDXamlInterface = false, HasTypeConverter = true)]
+    [ClassFlags(HasBaseTypeInDXamlInterface = false, HasTypeConverter = true, GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     [TypeFlags(IsCreateableFromXAML = false)]
     [NativeName("CColumnDefinitionCollection")]
     [Guids(ClassGuid = "4a83c97d-4e54-456d-a921-82b57d317445")]

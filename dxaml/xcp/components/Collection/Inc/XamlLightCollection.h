@@ -5,8 +5,12 @@
 
 #include <DOCollection.h>
 
-class CXamlLightCollection final : public CDOCollection
+class CXamlLightCollection : public CDOCollection
 {
+public:
+    DECLARE_UNIFIED_ALLOCATOR(CXamlLightCollection);
+
+private:
 private:
     explicit CXamlLightCollection(_In_ CCoreServices* core);
 

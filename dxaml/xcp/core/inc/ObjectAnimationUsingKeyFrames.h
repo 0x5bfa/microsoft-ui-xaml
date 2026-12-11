@@ -8,8 +8,12 @@
 class CCoreServices;
 
 // Object created for <ObjectAnimationUsingKeyFrames> tag
-class CObjectAnimationUsingKeyFrames final : public CAnimation
+class CObjectAnimationUsingKeyFrames : public CAnimation
 {
+public:
+    DECLARE_UNIFIED_ALLOCATOR(CObjectAnimationUsingKeyFrames);
+
+private:
 private:
     CObjectAnimationUsingKeyFrames(_In_ CCoreServices *pCore)
         : CAnimation(pCore)

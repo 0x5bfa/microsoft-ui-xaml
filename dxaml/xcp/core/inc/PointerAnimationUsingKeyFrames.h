@@ -11,6 +11,10 @@ class CCoreServices;
 // rotation in the X axis, rotation in the Y axis, and scale.
 class CPointerAnimationUsingKeyFrames : public CDoubleAnimationUsingKeyFrames
 {
+public:
+    DECLARE_UNIFIED_ALLOCATOR(CPointerAnimationUsingKeyFrames);
+
+private:
 private:
     CPointerAnimationUsingKeyFrames(_In_ CCoreServices *pCore)
         : CDoubleAnimationUsingKeyFrames(pCore)

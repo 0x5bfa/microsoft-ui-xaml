@@ -13,9 +13,11 @@ class CInputScope;
 //  The DirectUI editable rich text control.
 //
 //---------------------------------------------------------------------------
-class CRichEditBox final : public CTextBoxBase
+class CRichEditBox : public CTextBoxBase
 {
 public:
+    DECLARE_UNIFIED_ALLOCATOR(CRichEditBox);
+
     // Public properties.
 
     _Check_return_ static HRESULT Create(

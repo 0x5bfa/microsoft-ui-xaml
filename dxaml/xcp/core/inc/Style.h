@@ -16,10 +16,13 @@ namespace Diagnostics
     struct StyleUnsealer;
 }
 
-class CStyle final
-    : public CNoParentShareableDependencyObject
+class CStyle : public CNoParentShareableDependencyObject
     , public ICustomWriterRuntimeDataReceiver
 {
+public:
+    DECLARE_UNIFIED_ALLOCATOR(CStyle);
+
+private:
     friend class OptimizedStyle;
     friend struct Diagnostics::StyleUnsealer;
 private:

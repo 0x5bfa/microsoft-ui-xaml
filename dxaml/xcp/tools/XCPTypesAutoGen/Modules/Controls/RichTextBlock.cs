@@ -447,7 +447,7 @@ namespace Microsoft.UI.Xaml.Automation.Peers
     [DXamlIdlGroup("Controls")]
     [NativeName("CRichTextBlockAutomationPeer")]
     [TypeTable(IsExcludedFromCore = true)]
-    [ClassFlags(CanConvertFromString = true)]
+    [ClassFlags(CanConvertFromString = true, GenerateUnifiedNativeConstructor = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "53107323-b33c-41dd-8d2e-58ea8594573b")]
     public class RichTextBlockAutomationPeer
         : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer

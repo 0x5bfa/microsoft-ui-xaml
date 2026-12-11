@@ -631,6 +631,8 @@ private:
 class CBitmapSource : public CImageSource
 {
 public:
+    DECLARE_UNIFIED_ALLOCATOR(CBitmapSource);
+
     static _Check_return_ HRESULT Create(
         _Outptr_ CDependencyObject** retObject,
         _In_ CREATEPARAMETERS* createParameters);
@@ -650,6 +652,8 @@ class CBitmapImage
     : public CBitmapSource
 {
 public:
+    DECLARE_UNIFIED_ALLOCATOR(CBitmapImage);
+
     static _Check_return_ HRESULT Create(
         _Outptr_ CDependencyObject** retObject,
         _In_ CREATEPARAMETERS* createParameters

@@ -12,8 +12,12 @@ class CCoreServices;
 
 // Holds the timeline spline point for keyframe spline interpolation.
 // This uses a cubic Bezier with fixed start (0,0) and end (1,1) points.
-class CKeySpline final : public CDependencyObject
+class CKeySpline : public CDependencyObject
 {
+public:
+    DECLARE_UNIFIED_ALLOCATOR(CKeySpline);
+
+private:
 private:
     CKeySpline(_In_ CCoreServices *pCore)
         : CDependencyObject(pCore)

@@ -17,6 +17,8 @@ class CTextBox;
 class CTextBoxAutomationPeer : public CTextBoxBaseAutomationPeer
 {
 public:
+    DECLARE_UNIFIED_AUTOMATION_ALLOCATOR(CTextBoxAutomationPeer);
+
     // Creation method
     _Check_return_ static HRESULT Create(
         _Outptr_ CDependencyObject **ppObject,

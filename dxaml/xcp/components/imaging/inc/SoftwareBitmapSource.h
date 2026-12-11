@@ -8,9 +8,12 @@ class CDependencyObject;
 class ImageCopyParams;
 class CREATEPARAMETERS;
 
-class CSoftwareBitmapSource final
-    : public CImageSource
+class CSoftwareBitmapSource : public CImageSource
 {
+public:
+    DECLARE_UNIFIED_ALLOCATOR(CSoftwareBitmapSource);
+
+private:
 protected:
     CSoftwareBitmapSource(_In_ CCoreServices* pCore)
         : CImageSource(pCore)

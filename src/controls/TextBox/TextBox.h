@@ -12,9 +12,11 @@ class CInputScope;
 //  The DirectUI editable plain text control.
 //
 //---------------------------------------------------------------------------
-class CTextBox final : public CTextBoxBase
+class CTextBox : public CTextBoxBase
 {
 public:
+    DECLARE_UNIFIED_ALLOCATOR(CTextBox);
+
     // Public properties.
     xstring_ptr m_strText;
     xstring_ptr m_strSelectedText;

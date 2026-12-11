@@ -10,6 +10,8 @@
 class CPropertyPath : public CDependencyObject
 {
 public:
+    DECLARE_UNIFIED_ALLOCATOR(CPropertyPath);
+
     CPropertyPath(_In_ CCoreServices *pCore) : CDependencyObject(pCore)
     {
     }

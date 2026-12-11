@@ -5,9 +5,11 @@
 
 class CCoreServices;
 
-class CKeyboardAccelerator final : public CDependencyObject
+class CKeyboardAccelerator : public CDependencyObject
 {
 public:
+    DECLARE_UNIFIED_ALLOCATOR(CKeyboardAccelerator);
+
     static _Check_return_ HRESULT Create(
         _Outptr_ CDependencyObject **ppObject,
         _In_     CREATEPARAMETERS   *pCreate

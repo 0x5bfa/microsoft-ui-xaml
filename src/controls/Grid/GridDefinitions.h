@@ -123,7 +123,7 @@ private:
     DirectUI::GridUnitType m_effectiveUnitType  = DirectUI::GridUnitType::Auto;
 };
 
-class CRowDefinition final : public CDefinitionBase
+class CRowDefinition : public CDefinitionBase
 {
 private:
     CRowDefinition(_In_ CCoreServices *pCore)
@@ -131,7 +131,7 @@ private:
     {}
 
 public:
-    DECLARE_CREATE_WITH_TYPECONVERTER(CRowDefinition);
+    DECLARE_UNIFIED_CREATE_WITH_TYPECONVERTER(CRowDefinition);
 
     KnownTypeIndex GetTypeIndex() const override
     {
@@ -142,7 +142,7 @@ protected:
     _Check_return_ HRESULT OnPropertyChanged(_In_ const PropertyChangedParams& args) override;
 };
 
-class CColumnDefinition final : public CDefinitionBase
+class CColumnDefinition : public CDefinitionBase
 {
 private:
     CColumnDefinition(_In_ CCoreServices *pCore)
@@ -150,7 +150,7 @@ private:
     {}
 
 public:
-    DECLARE_CREATE_WITH_TYPECONVERTER(CColumnDefinition);
+    DECLARE_UNIFIED_CREATE_WITH_TYPECONVERTER(CColumnDefinition);
 
     KnownTypeIndex GetTypeIndex() const override
     {

@@ -1040,6 +1040,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
 
     [NativeName("CDoubleAnimation")]
     [Guids(ClassGuid = "6c8ded1a-c669-4c99-8c5f-6c4a0948f11a")]
+    [ClassFlags(GenerateUnifiedNativeAllocator = true)]
     public sealed class DoubleAnimation
      : Microsoft.UI.Xaml.Media.Animation.Timeline
     {
@@ -1096,6 +1097,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
 
     [NativeName("CColorAnimation")]
     [Guids(ClassGuid = "e879403b-a747-4cff-8bec-c1e3cbac4ba0")]
+    [ClassFlags(GenerateUnifiedNativeAllocator = true)]
     public sealed class ColorAnimation
      : Microsoft.UI.Xaml.Media.Animation.Timeline
     {
@@ -1152,6 +1154,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
 
     [NativeName("CPointAnimation")]
     [Guids(ClassGuid = "5714c188-0d03-458e-9c6c-51d51c26fb5f")]
+    [ClassFlags(GenerateUnifiedNativeAllocator = true)]
     public sealed class PointAnimation
      : Microsoft.UI.Xaml.Media.Animation.Timeline
     {
@@ -1229,7 +1232,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
     }
 
     [NativeName("CKeySpline")]
-    [ClassFlags(HasTypeConverter = true)]
+    [ClassFlags(HasTypeConverter = true, GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "1403230b-bacb-4fc1-a85a-f624db3a9317")]
     public sealed class KeySpline
      : Microsoft.UI.Xaml.DependencyObject
@@ -1338,6 +1341,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
     [NativeName("CDoubleAnimationUsingKeyFrames")]
     [ContentProperty("KeyFrames")]
     [Guids(ClassGuid = "3f9998e0-55ee-494a-bec8-d2634699c071")]
+    [ClassFlags(GenerateUnifiedNativeAllocator = true)]
     public sealed class DoubleAnimationUsingKeyFrames
      : Microsoft.UI.Xaml.Media.Animation.Timeline
     {
@@ -1414,6 +1418,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
 
     [NativeName("CSplineDoubleKeyFrame")]
     [Guids(ClassGuid = "1fec1085-790a-4c2d-8585-93e3efb0e928")]
+    [ClassFlags(GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     public sealed class SplineDoubleKeyFrame
      : Microsoft.UI.Xaml.Media.Animation.DoubleKeyFrame
     {
@@ -1454,6 +1459,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
     [NativeName("CColorAnimationUsingKeyFrames")]
     [ContentProperty("KeyFrames")]
     [Guids(ClassGuid = "7e674b6c-518a-4b7f-9bab-7f0bbf02b6a9")]
+    [ClassFlags(GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     public sealed class ColorAnimationUsingKeyFrames
      : Microsoft.UI.Xaml.Media.Animation.Timeline
     {
@@ -1534,6 +1540,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
     [DXamlIdlGroup("coretypes2")]
     [NativeName("CSplineColorKeyFrame")]
     [Guids(ClassGuid = "2eb54730-f8a7-46de-8657-06539f744698")]
+    [ClassFlags(GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     public sealed class SplineColorKeyFrame
      : Microsoft.UI.Xaml.Media.Animation.ColorKeyFrame
     {
@@ -1575,6 +1582,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
     [NativeName("CPointAnimationUsingKeyFrames")]
     [ContentProperty("KeyFrames")]
     [Guids(ClassGuid = "06bd8185-84f1-47c7-83a1-fd34f625d8d6")]
+    [ClassFlags(GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     public sealed class PointAnimationUsingKeyFrames
      : Microsoft.UI.Xaml.Media.Animation.Timeline
     {
@@ -1655,6 +1663,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
     [DXamlIdlGroup("coretypes2")]
     [NativeName("CSplinePointKeyFrame")]
     [Guids(ClassGuid = "0eebbcc3-d99d-4562-8fc4-e0bc8ec996e6")]
+    [ClassFlags(GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     public sealed class SplinePointKeyFrame
      : Microsoft.UI.Xaml.Media.Animation.PointKeyFrame
     {
@@ -1695,6 +1704,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
     [NativeName("CObjectAnimationUsingKeyFrames")]
     [ContentProperty("KeyFrames")]
     [Guids(ClassGuid = "0cac866c-f012-44ff-8d9b-6ad750f31bfe")]
+    [ClassFlags(GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     public sealed class ObjectAnimationUsingKeyFrames
      : Microsoft.UI.Xaml.Media.Animation.Timeline
     {

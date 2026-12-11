@@ -19,6 +19,10 @@ class TransformAndClipStack;
 
 class CRectangle : public CShape
 {
+public:
+    DECLARE_UNIFIED_ALLOCATOR(CRectangle);
+
+private:
     friend class CMediaBase;    // For calling NWRenderPreChildrenEdgesAcceleratedVirtual
 
 protected:

@@ -287,6 +287,7 @@ namespace Microsoft.UI.Xaml.Shapes
 
     [NativeName("CRectangle")]
     [Guids(ClassGuid = "f08ddae9-8acc-4bf5-aa40-0e5431ec3409")]
+    [ClassFlags(GenerateUnifiedNativeAllocator = true)]
     public sealed class Rectangle
      : Microsoft.UI.Xaml.Shapes.Shape
     {

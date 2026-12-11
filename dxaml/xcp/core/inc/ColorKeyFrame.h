@@ -107,6 +107,10 @@ public:
 
 class CSplineColorKeyFrame : public CColorKeyFrame
 {
+public:
+    DECLARE_UNIFIED_ALLOCATOR(CSplineColorKeyFrame);
+
+private:
 protected:
     CSplineColorKeyFrame( _In_ CCoreServices *pCore )
         : CColorKeyFrame(pCore)

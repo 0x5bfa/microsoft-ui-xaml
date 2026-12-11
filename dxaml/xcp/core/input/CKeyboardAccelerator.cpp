@@ -100,7 +100,7 @@ _Check_return_ HRESULT CKeyboardAccelerator::Create(
     _In_     CREATEPARAMETERS   *pCreate
 )
 {
-    *ppObject = new CKeyboardAccelerator(pCreate->m_pCore);
+    *ppObject = CKeyboardAccelerator::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer);
     return S_OK;
 }
 

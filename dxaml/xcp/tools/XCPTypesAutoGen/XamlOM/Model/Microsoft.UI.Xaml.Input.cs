@@ -1547,7 +1547,7 @@ namespace Microsoft.UI.Xaml.Input
     }
 
     [NativeName("CInputScope")]
-    [ClassFlags(HasTypeConverter = true)]
+    [ClassFlags(HasTypeConverter = true, GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "1cabfa8e-eee3-45d0-aabd-6e73404576bb")]
     public sealed class InputScope
      : Microsoft.UI.Xaml.DependencyObject
@@ -1570,6 +1570,7 @@ namespace Microsoft.UI.Xaml.Input
     [NativeName("CInputScopeName")]
     [ContentProperty("NameValue")]
     [Guids(ClassGuid = "c805ef39-d016-4e1e-a77d-470c74e597b2")]
+    [ClassFlags(GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     public sealed class InputScopeName
      : Microsoft.UI.Xaml.DependencyObject
     {
@@ -1591,6 +1592,7 @@ namespace Microsoft.UI.Xaml.Input
     [NativeName("CInputScopeNameCollection")]
     [Modifier(Modifier.Internal)]
     [Guids(ClassGuid = "ec5da8a5-5da2-450b-bcd4-2713b7496ead")]
+    [ClassFlags(GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     public sealed class InputScopeNameCollection
      : Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection<InputScopeName>
     {
@@ -1670,6 +1672,7 @@ namespace Microsoft.UI.Xaml.Input
     [CodeGen(partial: true)]
     [NativeName("CKeyboardAccelerator")]
     [Guids(ClassGuid = "41b6ad62-c40c-4d7c-b5e5-abe7316539c6")]
+    [ClassFlags(GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     public class KeyboardAccelerator : Microsoft.UI.Xaml.DependencyObject
     {
         [NativeStorageType(OM.ValueType.valueEnum)]

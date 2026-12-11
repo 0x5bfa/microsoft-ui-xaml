@@ -8,8 +8,7 @@
 class CCoreServices;
 class CDependencyObject;
 
-class CTargetPropertyPath final
-    : public CDependencyObject
+class CTargetPropertyPath : public CDependencyObject
 {
 protected:
     CTargetPropertyPath(CCoreServices *pCore)
@@ -18,7 +17,7 @@ protected:
     }
 
 public:
-    DECLARE_CREATE_WITH_TYPECONVERTER(CTargetPropertyPath);
+    DECLARE_UNIFIED_CREATE_WITH_TYPECONVERTER(CTargetPropertyPath);
 
     _Check_return_ HRESULT FromString(_In_ CREATEPARAMETERS *pCreate);
 

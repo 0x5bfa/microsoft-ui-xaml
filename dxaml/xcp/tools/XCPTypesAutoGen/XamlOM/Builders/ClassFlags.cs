@@ -53,6 +53,9 @@ namespace XamlOM
         /// <summary>Generate an out-of-line native Create that also allocates the WinRT interfaces.</summary>
         public bool GenerateUnifiedNativeConstructor { get; set; }
 
+        /// <summary>Generate the allocation step for a hand-written native factory.</summary>
+        public bool GenerateUnifiedNativeAllocator { get; set; }
+
         /// <summary>
         /// Gets or sets a value indicating whether the type is observable (now it is applicable to Collections only).
         /// Example: INDEX_ITEM_COLLECTION

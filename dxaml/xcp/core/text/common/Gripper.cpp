@@ -42,7 +42,7 @@ _Check_return_ HRESULT CTextSelectionGripper::Create(
     }
     else
     {
-        pObj = new CTextSelectionGripper(pCreate->m_pCore);
+        pObj = CTextSelectionGripper::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer);
         IFC(ValidateAndInit(pObj, ppObject));
         *ppObject = pObj;
         pObj = NULL;

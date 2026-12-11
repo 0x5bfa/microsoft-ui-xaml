@@ -29,7 +29,7 @@ CBrushCollection::Create(
     _In_ CREATEPARAMETERS *pCreate
     )
 {
-    *ppObject = new CBrushCollection(pCreate->m_pCore);
+    *ppObject = CBrushCollection::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer);
     return S_OK;
 }
 

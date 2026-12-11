@@ -55,7 +55,7 @@ CImageAutomationPeer::Create(
     }
     else
     {
-        pPeer = new CImageAutomationPeer(pCreate->m_pCore, pCreate->m_value);
+        pPeer = CImageAutomationPeer::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_value, pCreate->m_outer);
         IFC(ValidateAndInit(pPeer, ppObject));
 
     // On success we've transferred ownership

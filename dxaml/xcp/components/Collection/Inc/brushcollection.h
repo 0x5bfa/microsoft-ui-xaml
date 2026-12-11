@@ -6,9 +6,12 @@
 #include <collectionbase.h>
 #include <point.h>
 
-class CBrushCollection final
-    : public CDOCollection
+class CBrushCollection : public CDOCollection
 {
+public:
+    DECLARE_UNIFIED_ALLOCATOR(CBrushCollection);
+
+private:
 private:
     CBrushCollection(_In_ CCoreServices *pCore)
         : CDOCollection(pCore)

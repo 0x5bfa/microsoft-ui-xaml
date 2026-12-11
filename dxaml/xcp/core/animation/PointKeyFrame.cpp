@@ -17,7 +17,7 @@ _Check_return_ HRESULT CSplinePointKeyFrame::Create(
     )
 {
     xref_ptr<CSplinePointKeyFrame> pPointKeyFrame;
-    pPointKeyFrame.attach(new CSplinePointKeyFrame(pCreate->m_pCore));
+    pPointKeyFrame.attach(CSplinePointKeyFrame::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer));
 
     IFC_RETURN(CKeySpline::Create(reinterpret_cast<CDependencyObject **>(&pPointKeyFrame->m_pKeySpline), pCreate));
 

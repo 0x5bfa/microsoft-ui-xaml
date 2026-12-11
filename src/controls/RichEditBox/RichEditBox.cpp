@@ -47,7 +47,7 @@ _Check_return_ HRESULT CRichEditBox::Create(
     )
 {
     xref_ptr<CRichEditBox> pRichEditBox;
-    pRichEditBox.attach(new CRichEditBox(pCreate->m_pCore));
+    pRichEditBox.attach(CRichEditBox::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer));
 
 
     IFC_RETURN(pRichEditBox->Initialize());

@@ -72,8 +72,12 @@ public:
 //
 //------------------------------------------------------------------------
 
-class CSymbolIcon final : public CIconElement
+class CSymbolIcon : public CIconElement
 {
+public:
+    DECLARE_UNIFIED_ALLOCATOR(CSymbolIcon);
+
+private:
 private:
     CSymbolIcon(_In_ CCoreServices *pCore)
         : CIconElement(pCore)
@@ -167,8 +171,12 @@ private:
 //
 //------------------------------------------------------------------------
 
-class CPathIcon final : public CIconElement
+class CPathIcon : public CIconElement
 {
+public:
+    DECLARE_UNIFIED_ALLOCATOR(CPathIcon);
+
+private:
 private:
     CPathIcon(_In_ CCoreServices *pCore)
         : CIconElement(pCore)

@@ -63,9 +63,11 @@ struct CTextBoxView_ScrollData
 //  control.
 //
 //---------------------------------------------------------------------------
-class CTextBoxView final : public CFrameworkElement, public IGripper
+class CTextBoxView : public CFrameworkElement, public IGripper
 {
 public:
+    DECLARE_UNIFIED_ALLOCATOR(CTextBoxView);
+
     _Check_return_ HRESULT static Create(
         _Outptr_ CDependencyObject **ppObject,
         _In_ CREATEPARAMETERS *pCreate

@@ -43,7 +43,7 @@ CPointCollection::Create(
     XPOINTF pt;
     CValue value;
 
-    theClone = new CPointCollection(pCreate->m_pCore);
+    theClone = CPointCollection::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer);
 
 // If we're passed a string then call call the point type converter to read all
 // of the points one at a time and append them to the collection.

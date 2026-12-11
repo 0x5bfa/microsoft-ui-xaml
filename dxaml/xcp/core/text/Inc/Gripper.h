@@ -15,8 +15,12 @@ class IXcpHandleInputProcessor;
 //  Encapsulates the logic for selection grippers.
 //
 //---------------------------------------------------------------------------
-class CTextSelectionGripper final : public CCanvas, public IGripper
+class CTextSelectionGripper : public CCanvas, public IGripper
 {
+public:
+    DECLARE_UNIFIED_ALLOCATOR(CTextSelectionGripper);
+
+private:
     friend class JupiterTextHelper;
 
     CTextSelectionGripper(_In_ CCoreServices *pCore);

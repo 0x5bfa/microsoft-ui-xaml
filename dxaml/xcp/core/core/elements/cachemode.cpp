@@ -53,7 +53,7 @@ CBitmapCache::Create(
     HRESULT hr = E_FAIL;
     CBitmapCache *pObject = NULL;
 
-    pObject = new CBitmapCache(pCreate->m_pCore);
+    pObject = CBitmapCache::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer);
     IFC(ValidateAndInit(pObject, ppObject));
 
 // On success we've transferred ownership

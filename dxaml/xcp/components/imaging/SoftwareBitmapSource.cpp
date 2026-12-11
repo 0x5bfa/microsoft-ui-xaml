@@ -44,7 +44,7 @@ CSoftwareBitmapSource::Create(
     HRESULT hr = S_OK;
     CSoftwareBitmapSource *pSoftwareBitmapSource = NULL;
 
-    pSoftwareBitmapSource = new CSoftwareBitmapSource(pCreate->m_pCore);
+    pSoftwareBitmapSource = CSoftwareBitmapSource::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer);
     IFC(ImageSurfaceWrapper::Create(pCreate->m_pCore, FALSE /* mustKeepSoftwareSurface */, &pSoftwareBitmapSource->m_pImageSurfaceWrapper));
 
     SetInterface(*ppObject, pSoftwareBitmapSource);

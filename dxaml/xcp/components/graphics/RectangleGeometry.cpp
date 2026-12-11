@@ -11,7 +11,7 @@ _Check_return_ HRESULT CRectangleGeometry::Create(
     HRESULT hr = S_OK;
     CRectangleGeometry *_this;
 
-    _this = new CRectangleGeometry(pCreate->m_pCore);
+    _this = CRectangleGeometry::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer);
 
     *ppObject = (CDependencyObject *) _this;
     RRETURN(hr);//RRETURN_REMOVAL

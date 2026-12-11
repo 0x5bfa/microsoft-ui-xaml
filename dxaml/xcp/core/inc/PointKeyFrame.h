@@ -77,6 +77,10 @@ public:
 
 class CSplinePointKeyFrame : public CPointKeyFrame
 {
+public:
+    DECLARE_UNIFIED_ALLOCATOR(CSplinePointKeyFrame);
+
+private:
 protected:
     CSplinePointKeyFrame( _In_ CCoreServices *pCore )
         : CPointKeyFrame(pCore)

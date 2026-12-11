@@ -20,7 +20,7 @@ _Check_return_ HRESULT CInlineCollection::Create(
     *ppObject = nullptr;
 
     // Create an instance of the inline collection.
-    pCollection = new CInlineCollection(pCreate->m_pCore);
+    pCollection = CInlineCollection::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer);
 
     // Assign outgoing object.
     *ppObject = pCollection;

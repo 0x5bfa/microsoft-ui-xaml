@@ -12,7 +12,7 @@ _Check_return_ HRESULT CKeySpline::Create(
     )
 {
     HRESULT hr = S_OK;
-    CKeySpline *pKeySpline = new CKeySpline(pCreate->m_pCore);
+    CKeySpline *pKeySpline = CKeySpline::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer);
 
     if (pCreate->m_value.GetType() == valueString)
     {

@@ -12,6 +12,10 @@ class CDependencyProperty;
 // Object created for <DoubleAnimation> tag
 class CDoubleAnimation : public CAnimation
 {
+public:
+    DECLARE_UNIFIED_ALLOCATOR(CDoubleAnimation);
+
+private:
 protected:
     CDoubleAnimation(_In_ CCoreServices *pCore)
         : CAnimation(pCore)

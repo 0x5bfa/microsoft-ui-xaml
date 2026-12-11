@@ -46,7 +46,7 @@ _Check_return_ HRESULT CTextBoxAutomationPeer::Create(
     else
     {
         CTextBoxAutomationPeer *pPeer = 
-            new CTextBoxAutomationPeer(pCreate->m_pCore, pCreate->m_value);
+            CTextBoxAutomationPeer::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_value, pCreate->m_outer);
         IFC(ValidateAndInit(pPeer, ppObject));
     }
        

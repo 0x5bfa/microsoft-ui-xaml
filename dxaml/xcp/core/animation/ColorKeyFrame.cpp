@@ -17,7 +17,7 @@ _Check_return_ HRESULT CSplineColorKeyFrame::Create(
     )
 {
     xref_ptr<CSplineColorKeyFrame> pColorKeyFrame;
-    pColorKeyFrame.attach(new CSplineColorKeyFrame(pCreate->m_pCore));
+    pColorKeyFrame.attach(CSplineColorKeyFrame::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer));
 
     IFC_RETURN(CKeySpline::Create(reinterpret_cast<CDependencyObject **>(&pColorKeyFrame->m_pKeySpline), pCreate));
 

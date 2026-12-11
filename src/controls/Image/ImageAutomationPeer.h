@@ -10,10 +10,11 @@ class CImage;
 //      Image automation peer for accessibility.
 //
 
-class CImageAutomationPeer final : public CFrameworkElementAutomationPeer
+class CImageAutomationPeer : public CFrameworkElementAutomationPeer
 {
-
 public:
+    DECLARE_UNIFIED_AUTOMATION_ALLOCATOR(CImageAutomationPeer);
+
     // Creation method
     static _Check_return_ HRESULT Create(
         _Outptr_ CDependencyObject **ppObject,

@@ -16,7 +16,7 @@ _Check_return_ HRESULT CPointAnimation::Create(
     HRESULT hr = S_OK;
 
 // Create type
-    CPointAnimation * pAnimation = new CPointAnimation(pCreate->m_pCore);
+    CPointAnimation * pAnimation = CPointAnimation::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer);
 
 //do base-class initialization and return new object
     IFC(ValidateAndInit(pAnimation, ppObject));
@@ -144,7 +144,7 @@ _Check_return_ HRESULT CPointAnimationUsingKeyFrames::Create(
 {
     // Create type
     xref_ptr<CPointAnimationUsingKeyFrames> animation;
-    animation.init(new CPointAnimationUsingKeyFrames(pCreate->m_pCore));
+    animation.init(CPointAnimationUsingKeyFrames::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer));
 
     // Create internal members
     xref_ptr<CPointKeyFrameCollection> keyFrames;

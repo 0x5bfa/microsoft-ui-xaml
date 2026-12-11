@@ -17,6 +17,8 @@ class CPasswordBox;
 class CPasswordBoxAutomationPeer : public CTextBoxBaseAutomationPeer
 {
 public:
+    DECLARE_UNIFIED_AUTOMATION_ALLOCATOR(CPasswordBoxAutomationPeer);
+
     // Creation method
     _Check_return_ static HRESULT Create(
         _Outptr_ CDependencyObject **ppObject,

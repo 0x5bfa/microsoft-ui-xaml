@@ -16,6 +16,7 @@ namespace Microsoft.UI.Xaml.Controls
     [Implements(typeof(Microsoft.UI.Xaml.Controls.IInputValidationControl), Velocity = "Feature_InputValidation")]
     [Implements(typeof(Microsoft.UI.Xaml.Controls.IInputValidationControl2), Velocity = "Feature_InputValidation")]
     [InputProperty("Text")]
+    [ClassFlags(GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     public class TextBox : Microsoft.UI.Xaml.Controls.Control
     {
         #region Properties
@@ -503,7 +504,7 @@ namespace Microsoft.UI.Xaml.Automation.Peers
     [TypeFlags(IsCreateableFromXAML = false)]
     [DXamlIdlGroup("Controls")]
     [NativeName("CTextBoxAutomationPeer")]
-    [ClassFlags(CanConvertFromString = true)]
+    [ClassFlags(CanConvertFromString = true, GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "52f31952-ba95-446b-8b0c-3082785aae4c")]
     public class TextBoxAutomationPeer
         : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer

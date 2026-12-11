@@ -10,6 +10,10 @@ class CCoreServices;
 // Object created for <PointAnimation> tag
 class CPointAnimation : public CAnimation
 {
+public:
+    DECLARE_UNIFIED_ALLOCATOR(CPointAnimation);
+
+private:
 protected:
     CPointAnimation(_In_ CCoreServices *pCore)
         : CAnimation(pCore)
@@ -64,8 +68,12 @@ public:
 };
 
 // Object created for <PointAnimationUsingKeyFrames> tag
-class CPointAnimationUsingKeyFrames final : public CPointAnimation
+class CPointAnimationUsingKeyFrames : public CPointAnimation
 {
+public:
+    DECLARE_UNIFIED_ALLOCATOR(CPointAnimationUsingKeyFrames);
+
+private:
 private:
     CPointAnimationUsingKeyFrames(_In_ CCoreServices *pCore)
         : CPointAnimation(pCore)

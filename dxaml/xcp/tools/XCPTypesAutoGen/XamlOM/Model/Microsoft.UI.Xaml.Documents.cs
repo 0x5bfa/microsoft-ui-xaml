@@ -373,7 +373,7 @@ namespace Microsoft.UI.Xaml.Documents
     [TypeFlags(IsCreateableFromXAML = false)]
     [NativeName("CInlineCollection")]
     [CoreBaseType(typeof(Microsoft.UI.Xaml.Documents.TextElementCollection<Inline>))]
-    [ClassFlags(IsWhitespaceSignificant = true, HasBaseTypeInDXamlInterface = false)]
+    [ClassFlags(IsWhitespaceSignificant = true, HasBaseTypeInDXamlInterface = false, GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "c13ae71b-0fe7-4d63-95a8-6a2d35aba929")]
     public sealed class InlineCollection
      : Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection<Inline>
@@ -531,7 +531,7 @@ namespace Microsoft.UI.Xaml.Documents
 
     [NativeName("CRun")]
     [ContentProperty("Text")]
-    [ClassFlags(HasTypeConverter = true)]
+    [ClassFlags(HasTypeConverter = true, GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "931868a3-bfd3-4c3d-a2b7-3a23e64bf790")]
     public sealed class Run
      : Microsoft.UI.Xaml.Documents.Inline
@@ -569,6 +569,7 @@ namespace Microsoft.UI.Xaml.Documents
     [NativeName("CParagraph")]
     [ContentProperty("Inlines")]
     [Guids(ClassGuid = "e5be8404-0542-40ac-bc21-3feb69d11f3d")]
+    [ClassFlags(GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     public sealed class Paragraph
      : Microsoft.UI.Xaml.Documents.Block
     {

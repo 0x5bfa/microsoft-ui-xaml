@@ -11,6 +11,8 @@ class CCoreServices;
 class CColorAnimation : public CAnimation
 {
 public:
+    DECLARE_UNIFIED_ALLOCATOR(CColorAnimation);
+
     CColorAnimation()
         : CAnimation(nullptr)
     {

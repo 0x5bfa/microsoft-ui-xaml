@@ -9,6 +9,10 @@
 class CDoubleCollection
     : public CCollection
 {
+public:
+    DECLARE_UNIFIED_ALLOCATOR(CDoubleCollection);
+
+private:
 protected:
     _Check_return_ HRESULT InitFromString(
         _In_ UINT32 cString,

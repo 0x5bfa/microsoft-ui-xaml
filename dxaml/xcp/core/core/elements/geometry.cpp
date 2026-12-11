@@ -1640,7 +1640,7 @@ CPathGeometry::Create(
     CPathGeometry *_this = NULL;
 
     // There is only one kind of path geometry.
-    _this = new CPathGeometry(pCreate->m_pCore);
+    _this = CPathGeometry::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer);
 
     ASSERT((pCreate->m_value.GetType() == valueString) || (pCreate->m_value.GetType() == valueAny));
     if (pCreate->m_value.GetType() == valueString)

@@ -72,9 +72,11 @@ private:
 //------------------------------------------------------------------------
 // Paragraph class, it can have children of type Inline
 //------------------------------------------------------------------------
-class CParagraph final : public CBlock
+class CParagraph : public CBlock
 {
 public:
+    DECLARE_UNIFIED_ALLOCATOR(CParagraph);
+
     CParagraph(_In_ CCoreServices *pCore)
         : CBlock(pCore)
     {}

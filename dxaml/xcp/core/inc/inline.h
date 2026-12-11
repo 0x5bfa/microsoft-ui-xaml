@@ -23,9 +23,11 @@ namespace RichTextServices
 //
 //------------------------------------------------------------------------
 
-class CInlineCollection final : public CTextElementCollection, public ITextContainer
+class CInlineCollection : public CTextElementCollection, public ITextContainer
 {
 public:
+    DECLARE_UNIFIED_ALLOCATOR(CInlineCollection);
+
 // Creation method
     static _Check_return_ HRESULT Create(
         _Outptr_ CDependencyObject **ppObject,
@@ -252,8 +254,12 @@ enum RunFlags // Note: run flags are powers of 2 and may be combined
 //
 //------------------------------------------------------------------------
 
-class CRun final : public CInline
+class CRun : public CInline
 {
+public:
+    DECLARE_UNIFIED_ALLOCATOR(CRun);
+
+private:
 private:
     CRun(_In_ CCoreServices *pCore) : CInline(pCore)
     {

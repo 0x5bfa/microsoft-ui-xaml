@@ -76,6 +76,10 @@ private:
 
 class CParametricCurve : public CDependencyObject
 {
+public:
+    DECLARE_UNIFIED_ALLOCATOR(CParametricCurve);
+
+private:
 private:
     CParametricCurve(_In_ CCoreServices *pCore)
         : CDependencyObject(pCore)
@@ -166,6 +170,10 @@ public:
 
 class CSecondaryContentRelationship : public CDependencyObject
 {
+public:
+    DECLARE_UNIFIED_ALLOCATOR(CSecondaryContentRelationship);
+
+private:
 private:
     CSecondaryContentRelationship(_In_ CCoreServices *pCore)
         : CDependencyObject(pCore)

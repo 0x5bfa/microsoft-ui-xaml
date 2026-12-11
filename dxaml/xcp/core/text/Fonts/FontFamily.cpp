@@ -23,7 +23,7 @@ _Check_return_ HRESULT CFontFamily::Create(
     HRESULT      hr          = S_OK;
     CFontFamily *pFontFamily = NULL;
 
-    pFontFamily = new CFontFamily(pCreate->m_pCore);
+    pFontFamily = CFontFamily::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer);
 
     IFCEXPECT((pCreate->m_value.GetType() == valueString) || (pCreate->m_value.GetType() == valueAny));
 

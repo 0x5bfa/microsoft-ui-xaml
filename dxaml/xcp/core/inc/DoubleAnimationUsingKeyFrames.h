@@ -12,6 +12,8 @@ class CCoreServices;
 class CDoubleAnimationUsingKeyFrames : public CDoubleAnimation
 {
 public:
+    DECLARE_UNIFIED_ALLOCATOR(CDoubleAnimationUsingKeyFrames);
+
     CDoubleAnimationUsingKeyFrames()
         : CDoubleAnimation()
         // The CDoubleAnimation(CCoreServices) ctor asserts that metadata lookups return non-null. Unit tests violate that assert.

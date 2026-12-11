@@ -23,7 +23,7 @@ _Check_return_ HRESULT CPointerAnimationUsingKeyFrames::Create(
 
     // Create type
     CPointerAnimationUsingKeyFrames *pPointerAnimationUsingKeyFrames =
-            new CPointerAnimationUsingKeyFrames(pCreate->m_pCore);
+            CPointerAnimationUsingKeyFrames::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer);
 
     // Create internal members
     IFC(CPointerKeyFrameCollection::Create(reinterpret_cast<CDependencyObject **>(&pKeyFrames), pCreate));

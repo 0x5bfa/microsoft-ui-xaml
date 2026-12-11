@@ -40,7 +40,7 @@ CRun::Create(
     HRESULT hr = S_OK;
     CRun* _this = NULL;
 
-    _this = new CRun(pCreate->m_pCore);
+    _this = CRun::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer);
     if (pCreate->m_value.GetType() == valueString)
     {
         IFC(_this->SetText(

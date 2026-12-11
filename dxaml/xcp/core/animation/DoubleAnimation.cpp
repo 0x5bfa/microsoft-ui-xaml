@@ -20,7 +20,7 @@ _Check_return_ HRESULT CDoubleAnimation::Create(
 {
     HRESULT hr = S_OK;
 
-    CDoubleAnimation * pDoubleAnimation = new CDoubleAnimation(pCreate->m_pCore);
+    CDoubleAnimation * pDoubleAnimation = CDoubleAnimation::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer);
 
     IFC(ValidateAndInit(pDoubleAnimation, ppObject));
 
@@ -295,7 +295,7 @@ _Check_return_ HRESULT CDoubleAnimationUsingKeyFrames::Create(
 {
     // Create type
     xref_ptr<CDoubleAnimationUsingKeyFrames> animation;
-    animation.init(new CDoubleAnimationUsingKeyFrames(pCreate->m_pCore));
+    animation.init(CDoubleAnimationUsingKeyFrames::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer));
 
     // Create internal members
     xref_ptr<CDoubleKeyFrameCollection> keyFrames;

@@ -8,9 +8,11 @@
 class CCoreServices;
 
 // Object created for <ColorAnimationUsingKeyFrames> tag
-class CColorAnimationUsingKeyFrames final : public CColorAnimation
+class CColorAnimationUsingKeyFrames : public CColorAnimation
 {
 public:
+    DECLARE_UNIFIED_ALLOCATOR(CColorAnimationUsingKeyFrames);
+
     CColorAnimationUsingKeyFrames()
         : CColorAnimationUsingKeyFrames(nullptr)
     {

@@ -8,8 +8,12 @@
 class TransformAndClipStack;
 class HWClip;
 
-class CRectangleGeometry final : public CGeometry
+class CRectangleGeometry : public CGeometry
 {
+public:
+    DECLARE_UNIFIED_ALLOCATOR(CRectangleGeometry);
+
+private:
 private:
     CRectangleGeometry(_In_ CCoreServices *pCore)
         : CGeometry(pCore)

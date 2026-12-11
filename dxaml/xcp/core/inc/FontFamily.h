@@ -405,8 +405,12 @@ namespace std {
 //
 //------------------------------------------------------------------------
 
-class CFontFamily final : public CMultiParentShareableDependencyObject
+class CFontFamily : public CMultiParentShareableDependencyObject
 {
+public:
+    DECLARE_UNIFIED_ALLOCATOR(CFontFamily);
+
+private:
     friend class CTextBlock;
 
     CCompositeFontFamily *m_pCompositeFontFamily = nullptr;

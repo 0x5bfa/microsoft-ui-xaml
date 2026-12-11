@@ -36,6 +36,7 @@ namespace Microsoft.UI.Xaml.Controls
     [NativeName("CRichEditBox")]
     [DXamlIdlGroup("Controls2")]
     [Implements(typeof(Microsoft.UI.Xaml.Controls.ITelemetryCollectionPriv))]
+    [ClassFlags(GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     public class RichEditBox : Microsoft.UI.Xaml.Controls.Control
     {
         #region Properties
@@ -391,7 +392,7 @@ namespace Microsoft.UI.Xaml.Automation.Peers
     [TypeFlags(IsCreateableFromXAML = false)]
     [DXamlIdlGroup("Controls2")]
     [NativeName("CRichEditBoxAutomationPeer")]
-    [ClassFlags(CanConvertFromString = true)]
+    [ClassFlags(CanConvertFromString = true, GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "90ace321-b1d9-4710-b50f-fec4f32f2e87")]
     public class RichEditBoxAutomationPeer : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer
     {

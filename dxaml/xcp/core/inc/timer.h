@@ -5,8 +5,12 @@
 
 #include "Timeline.h"
 
-class CDispatcherTimer final : public CTimeline
+class CDispatcherTimer : public CTimeline
 {
+public:
+    DECLARE_UNIFIED_ALLOCATOR(CDispatcherTimer);
+
+private:
 private:
     CDispatcherTimer(_In_ CCoreServices *pCore)
         : CTimeline(pCore)

@@ -80,7 +80,7 @@ _Check_return_ HRESULT CParagraph::Create(
     CParagraph             *pParagraph               = NULL;
 
     *ppObject  = NULL;
-    pParagraph = new CParagraph(pCreate->m_pCore);
+    pParagraph = CParagraph::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer);
 
     *ppObject = pParagraph;
     RRETURN(hr);//RRETURN_REMOVAL

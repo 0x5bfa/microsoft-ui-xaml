@@ -17,7 +17,7 @@ protected:
     }
 
 public:
-    DECLARE_CREATE_AP(CTextBlockAutomationPeer);
+    DECLARE_UNIFIED_CREATE();
 
     KnownTypeIndex GetTypeIndex() const override
     {

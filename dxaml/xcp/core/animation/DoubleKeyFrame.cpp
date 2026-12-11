@@ -17,7 +17,7 @@ _Check_return_ HRESULT CSplineDoubleKeyFrame::Create(
     )
 {
     xref_ptr<CSplineDoubleKeyFrame> pDoubleKeyFrame;
-    pDoubleKeyFrame.attach(new CSplineDoubleKeyFrame(pCreate->m_pCore));
+    pDoubleKeyFrame.attach(CSplineDoubleKeyFrame::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer));
 
     IFC_RETURN(CKeySpline::Create(reinterpret_cast<CDependencyObject **>(&pDoubleKeyFrame->m_pKeySpline), pCreate));
 

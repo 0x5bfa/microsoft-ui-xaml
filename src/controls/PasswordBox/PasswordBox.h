@@ -34,9 +34,11 @@ private:
     xstring_ptr& m_string;
 };
 
-class CPasswordBox final : public CTextBoxBase
+class CPasswordBox : public CTextBoxBase
 {
 public:
+    DECLARE_UNIFIED_ALLOCATOR(CPasswordBox);
+
     // Public properties.
     xstring_ptr m_strPassword;          // Password plaintext.
     xstring_ptr m_strPasswordChar;      // Substitute character used in place of password plaintext during display.

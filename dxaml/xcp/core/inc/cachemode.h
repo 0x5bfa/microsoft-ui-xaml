@@ -54,8 +54,12 @@ public:
 //      realization.
 //
 //------------------------------------------------------------------------
-class CBitmapCache final : public CCacheMode
+class CBitmapCache : public CCacheMode
 {
+public:
+    DECLARE_UNIFIED_ALLOCATOR(CBitmapCache);
+
+private:
 protected:
     CBitmapCache(_In_ CCoreServices* pCore)
         : CCacheMode(pCore)

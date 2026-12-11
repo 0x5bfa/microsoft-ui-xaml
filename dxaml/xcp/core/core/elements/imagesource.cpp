@@ -576,7 +576,7 @@ CBitmapSource::Create(
     )
 {
     xref_ptr<CBitmapSource> bitmapSource;
-    bitmapSource.attach(new CBitmapSource(createParameters->m_pCore));
+    bitmapSource.attach(CBitmapSource::AllocateRuntimeObject(createParameters->m_pCore, createParameters->m_outer));
 
     // Intentionally doesn't set CREATEPARAMETERS for CBitmapSource
     IFC_RETURN(bitmapSource->SetupImageSource(true /*mustKeepSoftwareSurface*/));
@@ -3754,7 +3754,7 @@ CBitmapImage::Create(
     //       which we want to avoid in favor of consumers using the Create method.  Thus it must
     //       use xref_ptr to attach to it and detach when it is done.
     xref_ptr<CBitmapImage> bitmapImage;
-    bitmapImage.attach(new CBitmapImage(createParameters->m_pCore));
+    bitmapImage.attach(CBitmapImage::AllocateRuntimeObject(createParameters->m_pCore, createParameters->m_outer));
 
     IFC_RETURN(bitmapImage->SetupImageSource(false /*mustKeepSoftwareSurface*/, createParameters));
 

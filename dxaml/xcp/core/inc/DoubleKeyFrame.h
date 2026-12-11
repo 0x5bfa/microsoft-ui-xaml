@@ -111,6 +111,10 @@ public:
 //
 class CSplineDoubleKeyFrame : public CDoubleKeyFrame
 {
+public:
+    DECLARE_UNIFIED_ALLOCATOR(CSplineDoubleKeyFrame);
+
+private:
 protected:
     CSplineDoubleKeyFrame(_In_ CCoreServices *pCore)
         : CDoubleKeyFrame(pCore)

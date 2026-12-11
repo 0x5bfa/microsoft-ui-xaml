@@ -44,7 +44,7 @@ CSvgImageSource::Create(
     )
 {
     xref_ptr<CSvgImageSource> svgImageSource;
-    svgImageSource.attach(new CSvgImageSource(createParameters->m_pCore));
+    svgImageSource.attach(CSvgImageSource::AllocateRuntimeObject(createParameters->m_pCore, createParameters->m_outer));
 
     IFC_RETURN(svgImageSource->SetupImageSource(false /*mustKeepSoftwareSurface*/, createParameters));
 

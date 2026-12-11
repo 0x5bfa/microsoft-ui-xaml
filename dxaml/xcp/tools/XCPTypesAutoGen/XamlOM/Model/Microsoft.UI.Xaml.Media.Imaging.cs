@@ -8,6 +8,7 @@ namespace Microsoft.UI.Xaml.Media.Imaging
     [CodeGen(partial: true)]
     [NativeName("CBitmapSource")]
     [Guids(ClassGuid = "7993a96a-3e53-4e8f-9e0d-2913a5ef38fe")]
+    [ClassFlags(GenerateUnifiedNativeAllocator = true)]
     public abstract class BitmapSource
      : Microsoft.UI.Xaml.Media.ImageSource
     {
@@ -209,6 +210,7 @@ namespace Microsoft.UI.Xaml.Media.Imaging
     [CodeGen(partial: true)]
     [Guids(ClassGuid = "f9c9e87b-9ff5-47b3-b83d-f4248628a819")]
     [NativeName("CBitmapImage")]
+    [ClassFlags(GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     public sealed class BitmapImage
      : Microsoft.UI.Xaml.Media.Imaging.BitmapSource
     {
@@ -302,6 +304,7 @@ namespace Microsoft.UI.Xaml.Media.Imaging
     [Guids(ClassGuid = "ac4f05ec-fcf4-4f11-8b65-60bd35b59e5f")]
     [NativeName("CSvgImageSource")]
     [DXamlIdlGroup("coretypes2")]
+    [ClassFlags(GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     public class SvgImageSource
      : Microsoft.UI.Xaml.Media.ImageSource
     {
@@ -356,6 +359,7 @@ namespace Microsoft.UI.Xaml.Media.Imaging
     [DXamlIdlGroup("coretypes2")]
     [Implements(typeof(Windows.Foundation.IClosable))]
     [Guids(ClassGuid = "3454c48e-a9fc-4b16-af63-c7068b6990c9")]
+    [ClassFlags(GenerateUnifiedNativeAllocator = true, UsesUnifiedFrameworkObject = true)]
     public sealed class SoftwareBitmapSource
      : Microsoft.UI.Xaml.Media.ImageSource
     {

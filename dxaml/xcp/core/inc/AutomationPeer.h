@@ -40,6 +40,8 @@ public:
 class CAutomationPeer : public CDependencyObject
 {
 public:
+    DECLARE_UNIFIED_AUTOMATION_ALLOCATOR(CAutomationPeer);
+
     // Destructor
     ~CAutomationPeer() override;
 
@@ -53,7 +55,7 @@ public:
 
         IFCEXPECT(pCreate);
 
-        pObject = new CAutomationPeer(pCreate->m_pCore, pCreate->m_value);
+        pObject = CAutomationPeer::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_value, pCreate->m_outer);
         IFC(ValidateAndInit(pObject, ppObject));
 
         // On success we've transferred ownership

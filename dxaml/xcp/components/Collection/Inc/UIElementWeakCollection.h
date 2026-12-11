@@ -7,8 +7,12 @@
 #include <DependencyObjectTraits.h>
 #include <DependencyObjectTraits.g.h>
 
-class CUIElementWeakCollection final : public CCollection
+class CUIElementWeakCollection : public CCollection
 {
+public:
+    DECLARE_UNIFIED_ALLOCATOR(CUIElementWeakCollection);
+
+private:
 private:
     explicit CUIElementWeakCollection(_In_ CCoreServices* core) : CCollection(core) { }
 

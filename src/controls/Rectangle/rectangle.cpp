@@ -199,7 +199,7 @@ CRectangle::Create(
     _In_ CREATEPARAMETERS *pCreate
     )
 {
-   *ppObject = (CDependencyObject *) new CRectangle(pCreate->m_pCore);
+   *ppObject = (CDependencyObject *) CRectangle::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer);
    return S_OK; //RRETURN_REMOVAL
 }
 

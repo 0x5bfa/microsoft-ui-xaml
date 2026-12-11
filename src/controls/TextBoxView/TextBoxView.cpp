@@ -199,7 +199,7 @@ _Check_return_ HRESULT CTextBoxView::Create(
     )
 {
     HRESULT hr = S_OK;
-    CTextBoxView *pTextBoxView = new CTextBoxView(pCreate->m_pCore);
+    CTextBoxView *pTextBoxView = CTextBoxView::AllocateRuntimeObject(pCreate->m_pCore, pCreate->m_outer);
 
 
     *ppObject = pTextBoxView;

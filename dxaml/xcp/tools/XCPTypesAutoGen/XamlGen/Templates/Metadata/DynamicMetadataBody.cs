@@ -67,6 +67,16 @@ namespace XamlGen.Templates.Metadata
                 this.Write($"    IFC_RETURN(Object::{createMethod}(object, parameters));\r\n");
                 this.Write("    return S_OK;\r\n}\r\n\r\n");
             }
+            foreach (var type in Model.GetAllTypeTableTypes().OfType<ClassDefinition>().Where(c => c.XamlClassFlags.GenerateUnifiedNativeAllocator))
+            {
+                var ownerParameter = type.IsAnAutomationPeer ? "_In_ CValue& owner, " : "";
+                var ownerArgument = type.IsAnAutomationPeer ? ", owner" : "";
+                this.Write($"{type.CoreName}* {type.CoreName}::AllocateRuntimeObject(_In_ CCoreServices* core, {ownerParameter}_In_opt_ IInspectable* outer)\r\n");
+                this.Write("{\r\n");
+                this.Write($"    using Object = UnifiedFrameworkObject<{type.CoreName}, {type.AbiImplementationFullName.Replace(".", "::")}, false /* ConstructFrameworkEagerly */>;\r\n");
+                this.Write($"    return Object::Allocate(outer, core{ownerArgument});\r\n");
+                this.Write("}\r\n\r\n");
+            }
             this.Write("// Type activation information.\r\nextern const MetaDataTypeActivation c_aTypeAct" +
                     "ivations[KnownTypeCount] =\r\n{\r\n    ");
             this.Write(this.ToStringHelper.ToStringWithCulture(IncludeActivationEntry(ClassDefinition.UnknownType)));

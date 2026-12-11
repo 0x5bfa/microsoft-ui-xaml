@@ -19,6 +19,10 @@
 
 class CInputScopeName : public CDependencyObject
 {
+public:
+    DECLARE_UNIFIED_ALLOCATOR(CInputScopeName);
+
+private:
 private:
     CInputScopeName(_In_ CCoreServices *pCore)
         : CDependencyObject(pCore)
@@ -55,6 +59,10 @@ public:
 
 class CInputScopeNameCollection : public CDOCollection
 {
+public:
+    DECLARE_UNIFIED_ALLOCATOR(CInputScopeNameCollection);
+
+private:
 private:
     CInputScopeNameCollection(_In_ CCoreServices *pCore)
         : CDOCollection(pCore)
@@ -92,6 +100,10 @@ public:
 
 class CInputScope : public CDependencyObject
 {
+public:
+    DECLARE_UNIFIED_ALLOCATOR(CInputScope);
+
+private:
 private:
     CInputScope(_In_ CCoreServices *pCore)
         : CDependencyObject(pCore)
