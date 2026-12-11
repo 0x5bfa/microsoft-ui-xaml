@@ -2274,26 +2274,6 @@ _Check_return_ HRESULT ContentControl_SetContentIsTemplateBoundManaged(
 
 //------------------------------------------------------------------------
 //
-//  Function:   SetFrameworkContext
-//
-//  Synopsis:
-//      Hold an opaque context value from the framework in the core context.
-//
-//------------------------------------------------------------------------
-
-_Check_return_ HRESULT SetFrameworkContext(
-    _In_ CCoreServices* pCore,
-    _In_ XHANDLE context )
-{
-    IFCEXPECT_RETURN(pCore);
-
-    pCore->SetFrameworkContext(context);
-
-    return S_OK;
-}
-
-//------------------------------------------------------------------------
-//
 //  Function:   GetDefaultValue
 //
 //  Synopsis:

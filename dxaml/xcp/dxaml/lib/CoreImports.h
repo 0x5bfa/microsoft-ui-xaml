@@ -598,10 +598,6 @@ namespace CoreImports
         _In_ CContentControl* pContentControl,
         _In_ bool bIsTemplateBoundByManaged);
 
-    _Check_return_ HRESULT SetFrameworkContext(
-        _In_ CCoreServices* pCore,
-        _In_ XHANDLE context);
-
     _Check_return_ HRESULT Property_GetDefaultValue(
         _In_ CCoreServices* pCore,
         _In_ CDependencyObject* pObject,

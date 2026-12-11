@@ -516,8 +516,7 @@ _Check_return_ HRESULT DXamlCore::InitializeInstance(_In_ InitializationType ini
 
     IFC(pCore->SetCurrentApplication(NULL));
 
-    // Keep a reference from the core context to the DXamlCore
-    IFC(CoreImports::SetFrameworkContext(pCore, this));
+    pCore->SetRuntimeContext(this);
     ReplaceInterface(m_hCore, pCore);
     pCore = NULL;
 
@@ -678,8 +677,7 @@ _Check_return_ HRESULT DXamlCore::InitializeInstanceForXbf()
     IFC(pCore->CreateErrorServiceForXbfGenerator());
     IFC(pCore->SetCurrentApplication(NULL));
 
-    // Keep a reference from the core context to the DXamlCore
-    IFC(CoreImports::SetFrameworkContext(pCore, this));
+    pCore->SetRuntimeContext(this);
     m_hCore = pCore;
 
     m_staticStoreGuard = StaticStore::GetInstance();
@@ -1052,7 +1050,7 @@ _Check_return_ HRESULT DXamlCore::DeinitializeInstance()
 
     if (m_hCore)
     {
-        RECORDFAILURE(CoreImports::SetFrameworkContext(m_hCore, NULL));
+        m_hCore->SetRuntimeContext(nullptr);
         ReleaseInterface(m_hCore);
     }
 
@@ -3031,18 +3029,8 @@ DXamlCore* DXamlCore::GetCurrentNoCreate()
 // Given a DependencyObject, get back the DXamlCore
 DXamlCore* DXamlCore::GetFromDependencyObject( DependencyObject *pDO )
 {
-    // If this DO doesn't have a core peer, we can't get the DXamlCore.
-    // We should have a core peer, though, so that there's an entry in the peer table.
-    // Resolve this as part of bug #101268.
-    if( pDO->GetHandle() == NULL)
-        return NULL;
-
-    XHANDLE context = pDO->GetHandle()->GetContext()->GetFrameworkContext();
-
-    // Note that it's valid for context to be NULL. When DXamlCore is deinitialized
-    // it sets the framework context associated CCoreServices to NULL.
-
-    return reinterpret_cast<DXamlCore*>(context);
+    const auto* native = pDO->GetHandle();
+    return native ? native->GetContext()->GetRuntimeContext() : nullptr;
 }
 
 ElementSoundPlayerService* DXamlCore::TryGetElementSoundPlayerServiceNoRef() const

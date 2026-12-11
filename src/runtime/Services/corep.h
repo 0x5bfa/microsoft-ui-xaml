@@ -41,6 +41,8 @@
 
 #define  E_FOCUS_CHANGE_NOT_ALLOWED_DURING_FOCUS_CHANGING 32L
 
+namespace DirectUI { class DXamlCore; }
+
 struct DeviceListener;
 struct DisplayListener;
 struct RenderStateListener;
@@ -1960,7 +1962,7 @@ private:
     IPALResourceManager        *m_pResourceManager;
 
     // Opaque context stored here for the framework
-    XHANDLE                     m_frameworkContext;
+    DirectUI::DXamlCore*        m_runtimeContext = nullptr;
 
     IPALMemory                 *m_pAppVerificationId;
 
@@ -2147,8 +2149,8 @@ private:
     InitializationType m_initializationType = InitializationType::Normal;
 
 public:
-    void SetFrameworkContext( XHANDLE context ) { m_frameworkContext = context; }
-    XHANDLE GetFrameworkContext() { return m_frameworkContext; }
+    void SetRuntimeContext(_In_opt_ DirectUI::DXamlCore* context) { m_runtimeContext = context; }
+    DirectUI::DXamlCore* GetRuntimeContext() const { return m_runtimeContext; }
 
     static bool GetIsCoreServicesReady();
     static void SetIsCoreServicesReady(bool value);

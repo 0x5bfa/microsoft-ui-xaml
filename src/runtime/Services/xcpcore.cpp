@@ -849,7 +849,6 @@ CCoreServices::CCoreServices()
     m_fPrinting = FALSE;
     m_isHolographicOverrideSet = false;
 
-    m_frameworkContext = NULL;
     m_bIsDestroyingCoreServices = FALSE;
     m_pCustomResourceLoader = NULL;
 
