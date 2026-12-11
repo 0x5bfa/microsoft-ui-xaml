@@ -371,7 +371,14 @@ DependencyObject::Initialize(CDependencyObject* pDO)
 
     // Can only be called once.
     ASSERT(m_bIsDisconnectedFromCore);
-    m_pDO = pDO;
+    if (pDO->UsesUnifiedFrameworkObject())
+    {
+        ASSERT(GetUnifiedCoreObject() == pDO);
+    }
+    else
+    {
+        m_pDO = pDO;
+    }
     m_bIsDisconnectedFromCore = FALSE;
 
     // Call standard initializer.
@@ -557,7 +564,7 @@ DependencyObject::GetHandle() const
     {
         return nullptr;
     }
-    return m_pDO;
+    return m_pDO ? m_pDO : GetUnifiedCoreObject();
 }
 
 CDependencyObject*

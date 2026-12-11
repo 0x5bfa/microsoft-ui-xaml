@@ -29,6 +29,10 @@ public:
         TEST_METHOD_PROPERTY(L"Description", L"Validates final release and weak references for controls released off the UI thread.")
     END_TEST_METHOD()
 
+    BEGIN_TEST_METHOD(XamlButtonKeepsIdentityWhileParented)
+        TEST_METHOD_PROPERTY(L"Description", L"Checks COM identity and weak references across native tree ownership.")
+    END_TEST_METHOD()
+
     BEGIN_TEST_METHOD(CanEnterAndLeaveLiveTree)
         TEST_METHOD_PROPERTY(L"Description", L"Validates that we can successfully add/remove a Button from the live tree.")
     END_TEST_METHOD()

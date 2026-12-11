@@ -1720,6 +1720,8 @@ DXamlCore::GetPeerPrivate(
             {
                 AutoReentrantReferenceLock peerTableLock(this);
 
+                // Track the framework reference graph and shutdown for both
+                // independently allocated interfaces and unified objects.
                 m_Peers.insert(pDO);
                 pCoreDO->SetDXamlPeer(pDO);
 

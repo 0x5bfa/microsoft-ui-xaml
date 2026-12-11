@@ -35,5 +35,7 @@ public:
     }
     CValue m_value;
     CCoreServices *m_pCore;
+    // The controlling object, when creation originates from a composable WinRT factory.
+    IInspectable* m_outer = nullptr;
     std::shared_ptr<XamlServiceProviderContext> m_spServiceProviderContext;
 };

@@ -21,6 +21,7 @@ _Check_return_ HRESULT ActivationAPI::ActivateInstance(_In_ const CClassInfo* pT
     HRESULT hr = S_OK;
     DXamlCore* pCore = DXamlCore::GetCurrent();
     CREATEPARAMETERS cp(pCore->GetHandle());
+    cp.m_outer = pOuter;
     CDependencyObject* pCoreObject = nullptr;
     ctl::ComPtr<DependencyObject> spDO;
 

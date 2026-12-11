@@ -152,6 +152,49 @@ namespace Microsoft { namespace UI { namespace Xaml { namespace Tests { namespac
         Generic::FrameworkElementTests<xaml_controls::Button>::CanEnterAndLeaveLiveTree();
     }
 
+    void ButtonIntegrationTests::XamlButtonKeepsIdentityWhileParented()
+    {
+        TestCleanupWrapper cleanup;
+        xaml_controls::StackPanel^ panel = nullptr;
+        Platform::WeakReference weakButton;
+        uintptr_t identityAddress = 0;
+
+        RunOnUIThread([&]()
+        {
+            panel = safe_cast<xaml_controls::StackPanel^>(xaml_markup::XamlReader::Load(
+                L"<StackPanel xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation'>"
+                L"<Button />"
+                L"</StackPanel>"));
+            TestServices::WindowHelper->WindowContent = panel;
+
+            auto button = safe_cast<xaml_controls::Button^>(panel->Children->GetAt(0));
+            weakButton = Platform::WeakReference(button);
+            wrl::ComPtr<IUnknown> identity;
+            VERIFY_SUCCEEDED(reinterpret_cast<IUnknown*>(button)->QueryInterface(IID_PPV_ARGS(&identity)));
+            identityAddress = reinterpret_cast<uintptr_t>(identity.Get());
+        });
+        TestServices::WindowHelper->WaitForIdle();
+
+        RunOnUIThread([&]()
+        {
+            auto button = safe_cast<xaml_controls::Button^>(panel->Children->GetAt(0));
+            wrl::ComPtr<IUnknown> identity;
+            VERIFY_SUCCEEDED(reinterpret_cast<IUnknown*>(button)->QueryInterface(IID_PPV_ARGS(&identity)));
+            VERIFY_ARE_EQUAL(identityAddress, reinterpret_cast<uintptr_t>(identity.Get()));
+            VERIFY_IS_NOT_NULL(weakButton.Resolve<xaml_controls::Button>());
+
+            panel->Children->Clear();
+            TestServices::WindowHelper->WindowContent = nullptr;
+            panel = nullptr;
+        });
+        TestServices::WindowHelper->WaitForIdle();
+
+        RunOnUIThread([&]()
+        {
+            VERIFY_IS_NULL(weakButton.Resolve<xaml_controls::Button>());
+        });
+    }
+
     void ButtonIntegrationTests::CanClickUsingTap()
     {
         Generic::ButtonBaseTests<xaml_controls::Button>::CanClickUsingTap();

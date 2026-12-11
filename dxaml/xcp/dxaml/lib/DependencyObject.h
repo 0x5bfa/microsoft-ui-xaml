@@ -119,6 +119,7 @@ namespace DirectUI
         ~DependencyObject() override;
 
         _Check_return_ HRESULT Initialize(CDependencyObject* pDO);
+        virtual CDependencyObject* GetUnifiedCoreObject() const { return nullptr; }
 
         // Prepares DO's state.
         // TODO: This method needs to be made non-virtual. Derived DOs should override PrepareState() instead to avoid
@@ -140,7 +141,7 @@ namespace DirectUI
             IFCPTR(ppNewInstance);
 
             pDO = pCoreDO->UsesInlineFrameworkObject()
-                ? pCoreDO->ConstructInlineFrameworkObject(pOuter)
+                ? pCoreDO->AcquireInlineFrameworkObject(pOuter)
                 : (*creatorfunc)(pOuter);
             if (!pDO)
             {

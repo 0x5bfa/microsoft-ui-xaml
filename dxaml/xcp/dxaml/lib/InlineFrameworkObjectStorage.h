@@ -26,13 +26,13 @@ namespace DirectUI
                 this->SetUsesInlineFrameworkObject();
             }
 
-            DependencyObject* ConstructInlineFrameworkObject(_In_opt_ IInspectable* outer) override
+            DependencyObject* AcquireInlineFrameworkObject(_In_opt_ IInspectable* outer) override
             {
                 return m_storage.ConstructProjection(outer);
             }
 
         private:
-            void DestroyOnFinalRelease() override
+            void DestroyOnFinalNativeRelease() override
             {
                 m_storage.DestroyNative();
             }

@@ -404,7 +404,7 @@ void CDependencyObject::ReleaseImpl(UINT32 cRef)
         }
         else
         {
-            DestroyOnFinalRelease();
+            DestroyOnFinalNativeRelease();
         }
     }
 }
@@ -2577,6 +2577,12 @@ void CDependencyObject::SetHasEverHadManagedPeer(
 void CDependencyObject::SetDXamlPeer(
     _In_opt_ DirectUI::DependencyObject* pDXamlPeer)
 {
+    if (m_usesUnifiedFrameworkObject)
+    {
+        SetUnifiedFrameworkObjectConnected(pDXamlPeer != nullptr);
+        return;
+    }
+
     bool hasEverHadManagedPeer = HasEverHadManagedPeer();
 
     auto address = reinterpret_cast<uintptr_t>(pDXamlPeer);

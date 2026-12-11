@@ -34,6 +34,12 @@ namespace ctl
 
     public:
         template <typename... Args>
+        static ComObject* Allocate(_In_opt_ IInspectable* pOuter, Args&&... args)
+        {
+            return new ComObject(pOuter, std::forward<Args>(args)...);
+        }
+
+        template <typename... Args>
         static ComObject* ConstructInPlace(void* storage, _In_opt_ IInspectable* pOuter, Args&&... args)
         {
             return ::new (storage) ComObject(pOuter, std::forward<Args>(args)...);

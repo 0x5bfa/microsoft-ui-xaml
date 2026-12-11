@@ -424,9 +424,14 @@ protected:
 
     virtual  ~CDependencyObject();
 
-    virtual void DestroyOnFinalRelease() { delete this; }
+    virtual void DestroyOnFinalNativeRelease() { delete this; }
 
     void SetUsesInlineFrameworkObject() { m_usesInlineFrameworkObject = true; }
+    void SetUsesUnifiedFrameworkObject()
+    {
+        m_usesInlineFrameworkObject = true;
+        m_usesUnifiedFrameworkObject = true;
+    }
 
     // TODO: Task 40510398: Remove Special DependencyObject AddRef/Release implementation methods
     UINT32 ThreadSafeAddRef();
@@ -1486,6 +1491,10 @@ public:
 
     DirectUI::DependencyObject* GetDXamlPeer() const
     {
+        if (m_usesUnifiedFrameworkObject)
+        {
+            return GetUnifiedFrameworkObject();
+        }
         auto address = reinterpret_cast<uintptr_t>(m_pDXAMLPeer) & ~c_hasEverHadManagedPeer;
         if (address != 0 && UsesInlineFrameworkObject())
         {
@@ -1496,8 +1505,14 @@ public:
     void SetDXamlPeer(_In_opt_ DirectUI::DependencyObject* pDXamlPeer);
 
     bool UsesInlineFrameworkObject() const { return m_usesInlineFrameworkObject; }
-    virtual DirectUI::DependencyObject* ConstructInlineFrameworkObject(_In_opt_ IInspectable*) { return nullptr; }
+    bool UsesUnifiedFrameworkObject() const { return m_usesUnifiedFrameworkObject; }
+    virtual DirectUI::DependencyObject* AcquireInlineFrameworkObject(_In_opt_ IInspectable*) { return nullptr; }
 
+protected:
+    virtual DirectUI::DependencyObject* GetUnifiedFrameworkObject() const { return nullptr; }
+    virtual void SetUnifiedFrameworkObjectConnected(bool) {}
+
+public:
     _Check_return_ HRESULT ValidateStrictnessOnProperty(_In_ const CPropertyBase* prop);
     _Check_return_ HRESULT DefaultStrictApiCheck();
     _Check_return_ HRESULT StrictOnlyApiCheck(const WCHAR* apiName);
@@ -1817,7 +1832,7 @@ private:
     bool m_isUIElement                                      : 1;    // 13- Cached: is this a UIElement?
     bool m_isFrameworkElement                               : 1;    // 14- Cached: is this a FrameworkElement?
     bool m_usesInlineFrameworkObject                        : 1;    // 15
-    bool                                                    : 1;    // 16- Unused
+    bool m_usesUnifiedFrameworkObject                       : 1;    // 16
 
 #if DBG
     bool                                m_fCalledOnManagedPeerCreated     = false;
