@@ -1723,7 +1723,7 @@ CDependencyObject::OnParentChange(
         // Even if there is no peer, descendants with bindings need to be notified of the DataContext
         // change, when the parent has changed and element is entering the live tree. If there
         // is a peer, FrameworkCallbacks_OnParentUpdated will notify.
-        IFC_RETURN(FxCallbacks::FrameworkCallbacks_PropagateDataContextChange(static_cast<CFrameworkElement*>(this)));
+        IFC_RETURN(PropagateRuntimeDataContextChange());
     }
 
     // If this DO has a parent, it need not be pegged anymore because the parent will protect it.
@@ -2634,10 +2634,7 @@ _Check_return_ HRESULT CDependencyObject::NotifyInheritanceContextChanged(_In_ I
 
         if (HasManagedPeer())
         {
-            IFC_RETURN(FxCallbacks::JoltHelper_RaiseEvent(
-                this,
-                ManagedEvent::ManagedEventInheritanceContextChanged,
-                /* pArgs */ nullptr));
+            IFC_RETURN(RaiseRuntimeInheritanceContextChanged());
         }
 
         // Enumerate all the sparse properties with values and notify each about the change of inheritance context.
@@ -2660,142 +2657,7 @@ _Check_return_ HRESULT CDependencyObject::NotifyInheritanceContextChanged(_In_ I
     return S_OK;
 }
 
-// Notifies the managed layer that this dependency property value has
-// been changed from the core
-//
-// Note:
-// This is only operational in FEs and above, this is done with the
-// assumption that the only non-abstract classes start with FrameworkElement
-// DO is also non-abstract but it has no core properties aside from
-// attached properties and the only way of changing those is with animations.
-_Check_return_ HRESULT CDependencyObject::NotifyPropertyChanged(const PropertyChangedParams& args)
-{
-    // Here the call to ParserOwnsParent ensure that change notifications are not set while the
-    // parser is setting properties to the object, that way the parse time is not affected
-    // by the notification mechanism. Once the element enters the tree and the binding/listener is set
-    // the notifications will flow.
-    //if (!ParserOwnsParent())
-    {
-        IFC_RETURN(OnPropertyChanged(args));
-
-        if (HasManagedPeer())
-        {
-            IFC_RETURN(FxCallbacks::DependencyObject_NotifyPropertyChanged(this, args));
-        }
-
-        if (EventEnabledPropertyChangedInfo())
-        {
-            TracePropertyChanged(args.m_pDP, args.m_pNewValue);
-        }
-    }
-
-    return S_OK;
-}
-
-//------------------------------------------------------------------------
-//
-//  Method: SetPeerReferenceToProperty
-//
-//  Synopsis:
-//      Adds a reference to the property value's managed peer to keep it alive
-//      as part of the tree.
-//  Note:
-//      This method should mainly be used for shareable properties, for
-//      non-shareable properties SetParent is used. There might be special cases where
-//      it's used for non-shareable properties (See: CInlineUIContainer::SetValue)
-//
-//------------------------------------------------------------------------
-
-_Check_return_ HRESULT
-CDependencyObject::SetPeerReferenceToProperty(
-    _In_ const CDependencyProperty* pDP,
-    _In_ const CValue& value,
-    _In_ bool bPreservePegNoRef,
-    _In_opt_ IInspectable* pNewValueOuter,
-    _Outptr_opt_result_maybenull_ IInspectable** ppOldValueOuter)
-{
-    // If this object isn't yet participating in the managed tree, we need to start
-    // doing so now.
-    IFC_RETURN(SetParticipatesInManagedTreeDefault());
-
-    // Store the reference from 'this' to the value.
-    IFC_RETURN(FxCallbacks::DependencyObject_SetPeerReferenceToProperty(this, pDP, value, bPreservePegNoRef, pNewValueOuter, ppOldValueOuter));
-
-    return S_OK;
-}
-
-//------------------------------------------------------------------------
-//
-//  Method: AddPeerReferenceToItem
-//
-//  Synopsis:
-//      Adds a reference to the child's managed peer to keep it alive
-//      as part of the tree.
-//------------------------------------------------------------------------
-
-
-_Check_return_
-HRESULT
-CDependencyObject::AddPeerReferenceToItem(_In_ CDependencyObject *pChild)
-{
-    IFCEXPECT_RETURN(pChild);
-
-    // Only add the owner if we have state in our
-    // managed peer
-    if (pChild->ParticipatesInManagedTree())
-    {
-        // If this object isn't yet participating in the managed tree, we need to start
-        // doing so now.
-
-        IFC_RETURN(SetParticipatesInManagedTreeDefault());
-
-        // Store the reference from 'this' to the child (this is stored in DO.m_pItemReferences).
-
-        IFC_RETURN(FxCallbacks::DependencyObject_AddPeerReferenceToItem(this, pChild));
-    }
-
-    return S_OK;
-}
-
-//------------------------------------------------------------------------
-//
-//  Method: RemovePeerReferenceToItem
-//
-//  Synopsis:
-//      Removes a reference to the child's managed peer, no need for this
-//      object to keep it alive anymore.
-//------------------------------------------------------------------------
-_Check_return_
-HRESULT
-CDependencyObject::RemovePeerReferenceToItem(_In_ CDependencyObject *pChild)
-{
-    IFCEXPECT_RETURN(pChild);
-
-    // If we don't have a managed peer then we can return early
-    // as we won't have the managed reference for sure
-    // Note: This might happen during shutdown so we don't want to
-    // create managed peers unnecessarily.
-    if (!HasManagedPeer() && !pChild->HasManagedPeer())
-    {
-        return S_OK;
-    }
-
-    // Only add the owner if we have state in our
-    // managed peer
-    if (pChild->ParticipatesInManagedTree())
-    {
-        IFC_RETURN(FxCallbacks::DependencyObject_RemovePeerReferenceToItem(this, pChild));
-    }
-
-    return S_OK;
-}
-
-
-//------------------------------------------------------------------------
-//
-//  Set expected reference on peer, to protect it from GC
-//
-//------------------------------------------------------------------------
+// Protect the published interfaces while the object is reachable from its parent.
 
 _Check_return_ HRESULT
 CDependencyObject::SetExpectedReferenceOnPeer()
@@ -3022,39 +2884,6 @@ void CDependencyObject::UnsetRequiresComposition(
 //  Synopsis:  Creates an CAutomationPeer by checking each override
 //
 //------------------------------------------------------------------------
-CAutomationPeer*
-CDependencyObject::OnCreateAutomationPeerInternal()
-{
-    HRESULT hr = S_OK; // WARNING_IGNORES_FAILURES
-    CAutomationPeer* pAP = NULL;
-    bool isPeerAvailable = false;
-
-    // Start participating because peer is becoming stateful by
-    // keeping a reference to the created automation peer.
-    IFC(SetParticipatesInManagedTreeDefault());
-
-    // Ensure that peer exists, for automation peer usage.
-    // This can be called during tear-down of a DO, when stateful peer has already
-    // been released and cannot be re-created, so use TryEnsureManagedPeer.
-    IFC(TryEnsureManagedPeer(
-               &isPeerAvailable,
-               FALSE /* fPegNoRef */,
-               FALSE /* fPegRef */,
-               FALSE /* isShutdownException */,
-               NULL  /*pfPegged */ ));
-
-    // we need to have HasManagedPeer checking for the UIElements which never
-    // be exists on the Managed side. Ex. CPopupRoot
-    if (HasManagedPeer())
-    {
-        IFC(FxCallbacks::UIElement_OnCreateAutomationPeer(this, &pAP));
-    }
-
-    AddRefInterface(pAP);
-
-Cleanup:
-    return pAP;
-}
 
 
 //------------------------------------------------------------------------

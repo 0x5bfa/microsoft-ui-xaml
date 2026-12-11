@@ -1328,6 +1328,8 @@ private:
         _In_opt_ CDependencyObject* oldParent, _In_opt_ CDependencyObject* newParent, bool newParentIsAlive);
     _Check_return_ HRESULT WalkRuntimeInterfaceReferences(
         DirectUI::EReferenceTrackerWalkType walk, bool isRoot, _Out_ bool* isInterfaceAlive, _Out_ bool* walked);
+    _Check_return_ HRESULT PropagateRuntimeDataContextChange();
+    _Check_return_ HRESULT RaiseRuntimeInheritanceContextChanged();
     _Check_return_ HRESULT SetRuntimeExpectedReference();
     _Check_return_ HRESULT ClearRuntimeExpectedReference();
 

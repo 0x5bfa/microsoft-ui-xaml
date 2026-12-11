@@ -27,6 +27,7 @@
 #include <DeferredElementStateChange.h>
 
 #include "Control_Partial.h"
+#include "AutomationPeer.h"
 #include "XamlTelemetry.h"
 #include <XamlProfilerTracing.h>
 
@@ -366,6 +367,144 @@ void CDependencyObject::UnpegManagedPeer( bool isShutdownException )
             instance->UpdatePegWithPossibleShutdownException(false, isShutdownException);
         }
     }
+}
+
+_Check_return_ HRESULT CDependencyObject::NotifyPropertyChanged(const PropertyChangedParams& args)
+{
+    // Here the call to ParserOwnsParent ensure that change notifications are not set while the
+    // parser is setting properties to the object, that way the parse time is not affected
+    // by the notification mechanism. Once the element enters the tree and the binding/listener is set
+    // the notifications will flow.
+    //if (!ParserOwnsParent())
+    {
+        IFC_RETURN(OnPropertyChanged(args));
+
+        if (HasManagedPeer())
+        {
+            IFC_RETURN(DependencyObject::NotifyPropertyChanged(this, args));
+        }
+
+        if (EventEnabledPropertyChangedInfo())
+        {
+            TracePropertyChanged(args.m_pDP, args.m_pNewValue);
+        }
+    }
+
+    return S_OK;
+}
+
+_Check_return_ HRESULT
+CDependencyObject::SetPeerReferenceToProperty(
+    _In_ const CDependencyProperty* pDP,
+    _In_ const CValue& value,
+    _In_ bool bPreservePegNoRef,
+    _In_opt_ IInspectable* pNewValueOuter,
+    _Outptr_opt_result_maybenull_ IInspectable** ppOldValueOuter)
+{
+    // If this object isn't yet participating in the managed tree, we need to start
+    // doing so now.
+    IFC_RETURN(SetParticipatesInManagedTreeDefault());
+
+    // Store the reference from 'this' to the value.
+    IFC_RETURN(DependencyObject::SetPeerReferenceToPropertyCallback(this, pDP, value, bPreservePegNoRef, pNewValueOuter, ppOldValueOuter));
+
+    return S_OK;
+}
+
+_Check_return_
+HRESULT
+CDependencyObject::AddPeerReferenceToItem(_In_ CDependencyObject *pChild)
+{
+    IFCEXPECT_RETURN(pChild);
+
+    // Only add the owner if we have state in our
+    // managed peer
+    if (pChild->ParticipatesInManagedTree())
+    {
+        // If this object isn't yet participating in the managed tree, we need to start
+        // doing so now.
+
+        IFC_RETURN(SetParticipatesInManagedTreeDefault());
+
+        // Store the reference from 'this' to the child (this is stored in DO.m_pItemReferences).
+
+        IFC_RETURN(DependencyObject::AddPeerReferenceToItemCallback(this, pChild));
+    }
+
+    return S_OK;
+}
+
+_Check_return_
+HRESULT
+CDependencyObject::RemovePeerReferenceToItem(_In_ CDependencyObject *pChild)
+{
+    IFCEXPECT_RETURN(pChild);
+
+    // If we don't have a managed peer then we can return early
+    // as we won't have the managed reference for sure
+    // Note: This might happen during shutdown so we don't want to
+    // create managed peers unnecessarily.
+    if (!HasManagedPeer() && !pChild->HasManagedPeer())
+    {
+        return S_OK;
+    }
+
+    // Only add the owner if we have state in our
+    // managed peer
+    if (pChild->ParticipatesInManagedTree())
+    {
+        IFC_RETURN(DependencyObject::RemovePeerReferenceToItemCallback(this, pChild));
+    }
+
+    return S_OK;
+}
+
+CAutomationPeer*
+CDependencyObject::OnCreateAutomationPeerInternal()
+{
+    HRESULT hr = S_OK; // WARNING_IGNORES_FAILURES
+    CAutomationPeer* pAP = NULL;
+    bool isPeerAvailable = false;
+
+    // Start participating because peer is becoming stateful by
+    // keeping a reference to the created automation peer.
+    IFC(SetParticipatesInManagedTreeDefault());
+
+    // Ensure that peer exists, for automation peer usage.
+    // This can be called during tear-down of a DO, when stateful peer has already
+    // been released and cannot be re-created, so use TryEnsureManagedPeer.
+    IFC(TryEnsureManagedPeer(
+               &isPeerAvailable,
+               FALSE /* fPegNoRef */,
+               FALSE /* fPegRef */,
+               FALSE /* isShutdownException */,
+               NULL  /*pfPegged */ ));
+
+    // we need to have HasManagedPeer checking for the UIElements which never
+    // be exists on the Managed side. Ex. CPopupRoot
+    if (HasManagedPeer())
+    {
+        IFC(UIElement::OnCreateAutomationPeer(this, &pAP));
+    }
+
+    AddRefInterface(pAP);
+
+Cleanup:
+    return pAP;
+}
+
+_Check_return_ HRESULT CDependencyObject::PropagateRuntimeDataContextChange()
+{
+    IFC_RETURN(FrameworkElement::PropagateDataContextChange(static_cast<CFrameworkElement*>(this)));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CDependencyObject::RaiseRuntimeInheritanceContextChanged()
+{
+    auto runtime = GetContext()->GetRuntimeContext();
+    IFCEXPECT_RETURN(runtime);
+    IFC_RETURN(runtime->RaiseEvent(this, nullptr, ManagedEvent::ManagedEventInheritanceContextChanged));
+    return S_OK;
 }
 
 class TearoffSourceInfoPrivate final :

@@ -590,9 +590,6 @@ public:
 
 namespace FxCallbacks
 {
-    _Check_return_ HRESULT DependencyObject_NotifyPropertyChanged(_In_ CDependencyObject* pDO, _In_ const PropertyChangedParams& args)
-        { return DirectUI::DependencyObject::NotifyPropertyChanged(pDO, args); }
-
     _Check_return_ HRESULT DependencyObject_EnterImpl(_In_ CDependencyObject* nativeDO, _In_ CDependencyObject* nativeNamescopeOwner, _In_ bool bLive, _In_ bool bSkipNameRegistration, _In_ bool bCoercedIsEnabled, _In_ bool bUseLayoutRounding)
         { return DirectUI::DependencyObject::EnterImpl(nativeDO, nativeNamescopeOwner, bLive, bSkipNameRegistration, bCoercedIsEnabled, bUseLayoutRounding); }
 
@@ -601,15 +598,6 @@ namespace FxCallbacks
 
     _Check_return_ HRESULT DependencyObject_SetBinding(_In_ CDependencyObject* nativeTarget, _In_ KnownPropertyIndex propertyId, _In_ CDependencyObject* pBinding)
         { return DirectUI::DependencyObject::SetBindingCallback(nativeTarget, propertyId, pBinding); }
-
-    _Check_return_ HRESULT DependencyObject_SetPeerReferenceToProperty(_In_ CDependencyObject* nativeTarget, _In_ const CDependencyProperty* pDP, _In_ const CValue& value, _In_ bool bPreservePegNoRef, _In_opt_ IInspectable* pNewValueOuter, _Outptr_opt_result_maybenull_ IInspectable** ppOldValueOuter)
-        { return DependencyObject::SetPeerReferenceToPropertyCallback(nativeTarget, pDP, value, bPreservePegNoRef, pNewValueOuter, ppOldValueOuter); }
-
-    _Check_return_ HRESULT DependencyObject_AddPeerReferenceToItem(_In_ CDependencyObject* nativeOwner, _In_ CDependencyObject* nativeTarget)
-        { return DependencyObject::AddPeerReferenceToItemCallback(nativeOwner, nativeTarget); }
-
-    _Check_return_ HRESULT DependencyObject_RemovePeerReferenceToItem(_In_ CDependencyObject* nativeOwner, _In_ CDependencyObject* nativeTarget)
-        { return DependencyObject::RemovePeerReferenceToItemCallback(nativeOwner, nativeTarget); }
 
     _Check_return_ HRESULT DependencyObject_OnCollectionChanged(_In_ CDependencyObject* nativeOwner, _In_ XUINT32 nChangeType, _In_ XUINT32 nIndex)
         { return DependencyObject::OnCollectionChangedCallback(nativeOwner, nChangeType, nIndex); }
@@ -625,9 +613,6 @@ namespace FxCallbacks
 
     _Check_return_ HRESULT FlyoutPresenter_GetParentMenuFlyoutSubItem(_In_ CDependencyObject* nativeDO, _Outptr_ CDependencyObject** ppMenuFlyoutSubItem)
         { return DirectUI::MenuFlyoutPresenter::GetParentMenuFlyoutSubItem(nativeDO, ppMenuFlyoutSubItem); }
-
-    _Check_return_ HRESULT UIElement_OnCreateAutomationPeer(_In_ CDependencyObject* nativeTarget, _Out_ CAutomationPeer** returnAP)
-        { return DirectUI::UIElement::OnCreateAutomationPeer(nativeTarget, returnAP); }
 
     _Check_return_ HRESULT UIElement_GetCanManipulateElements(_In_ CUIElement* nativeTarget, _Out_ bool* fCanManipulateElementsByTouch, _Out_ bool* fCanManipulateElementsNonTouch, _Out_ bool* fCanManipulateElementsWithBringIntoViewport)
         { return DirectUI::UIElement::GetCanManipulateElements(nativeTarget, fCanManipulateElementsByTouch, fCanManipulateElementsNonTouch, fCanManipulateElementsWithBringIntoViewport); }
@@ -933,9 +918,6 @@ namespace FxCallbacks
 
     _Check_return_ HRESULT FrameworkCallbacks_CheckPeerType(_In_ CDependencyObject* nativeRoot, _In_ const xstring_ptr& strPeerType, _In_ XINT32 bCheckExact)
         { return DirectUI::XamlParserCallbacks::FrameworkCallbacks_CheckPeerType(nativeRoot, strPeerType, bCheckExact); }
-
-    _Check_return_ HRESULT FrameworkCallbacks_PropagateDataContextChange(_In_ CFrameworkElement* element)
-        { return DirectUI::FrameworkElement::PropagateDataContextChange(element); }
 
     _Check_return_ HRESULT FrameworkCallbacks_Hyperlink_OnClick(_In_ CDependencyObject* nativeHost)
         { return AgCoreCallbacks::FrameworkCallbacks_Hyperlink_OnClick(nativeHost); }
