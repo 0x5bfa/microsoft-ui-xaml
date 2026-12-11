@@ -1081,6 +1081,7 @@ namespace Microsoft.UI.Xaml.Controls
 
     [CodeGen(partial: true)]
     [NativeName("CButton")]
+    [ClassFlags(UsesUnifiedFrameworkObject = true)]
     [VersionPostfix(2, "WithFlyout")]
     [Guids(ClassGuid = "17182bd4-1444-4239-bca2-8b91ee62e565")]
     public class Button
@@ -1098,7 +1099,7 @@ namespace Microsoft.UI.Xaml.Controls
 
     [CodeGen(partial: true)]
     [InstanceCountTelemetry]
-    [ClassFlags(HasCustomCoreCreate = true)]
+    [ClassFlags(HasCustomCoreCreate = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "3ffc61bb-63e7-4f0c-9153-2650261e4bd8")]
     public class CheckBox
      : Microsoft.UI.Xaml.Controls.Primitives.ToggleButton
@@ -1537,7 +1538,7 @@ namespace Microsoft.UI.Xaml.Controls
 
     [CodeGen(partial: true)]
     [InstanceCountTelemetry]
-    [ClassFlags(HasCustomCoreCreate = true)]
+    [ClassFlags(HasCustomCoreCreate = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "773ee7eb-b2f9-4e42-bcac-42d7ec8b92d2")]
     public class HyperlinkButton
      : Microsoft.UI.Xaml.Controls.Primitives.ButtonBase
@@ -1596,7 +1597,7 @@ namespace Microsoft.UI.Xaml.Controls
 
     [CodeGen(partial: true)]
     [InstanceCountTelemetry]
-    [ClassFlags(HasCustomCoreCreate = true)]
+    [ClassFlags(HasCustomCoreCreate = true, UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "55b2e7ce-5da4-49af-86e7-d8bd98ef0748")]
     public class RadioButton
      : Microsoft.UI.Xaml.Controls.Primitives.ToggleButton
@@ -2985,6 +2986,7 @@ namespace Microsoft.UI.Xaml.Controls
     [DXamlIdlGroup("Main")]
     [ControlPattern]
     [NativeName("CControl")]
+    [ClassFlags(UsesUnifiedFrameworkObject = true)]
     [Guids(ClassGuid = "7ef20697-b515-4ddc-903d-5605d6dfae81")]
     public abstract class Control
      : Microsoft.UI.Xaml.FrameworkElement
@@ -5762,6 +5764,7 @@ namespace Microsoft.UI.Xaml.Controls
 
     [CodeGen(partial: true)]
     [NativeName("CContentControl")]
+    [ClassFlags(UsesUnifiedFrameworkObject = true)]
     [ContentProperty("Content")]
     [Implements(typeof(Microsoft.UI.Xaml.Controls.IContentControlPrivate))]
     [Guids(ClassGuid = "5a0b869f-3144-4ee6-bea5-9fa5f4ba5009")]

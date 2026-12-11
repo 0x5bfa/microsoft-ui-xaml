@@ -46,6 +46,11 @@ namespace XamlOM
         public bool HasCustomCoreCreate { get; set; }
 
         /// <summary>
+        /// The native constructor creates the WinRT subobject, so no separate framework constructor is needed.
+        /// </summary>
+        public bool UsesUnifiedFrameworkObject { get; set; }
+
+        /// <summary>
         /// Gets or sets a value indicating whether the type is observable (now it is applicable to Collections only).
         /// Example: INDEX_ITEM_COLLECTION
         /// </summary>

@@ -4091,7 +4091,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.Control
     {
         &OnCoreCreateControl, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::Control>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.DatePickerAutomationPeer
     {
@@ -4861,7 +4861,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.ContentControl
     {
         &OnCoreCreateContentControl, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ContentControl>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.DatePicker
     {
@@ -5216,7 +5216,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.Primitives.ButtonBase
     {
         &OnCoreCreateButtonBase, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ButtonBase>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.CalendarPanel
     {
@@ -5441,7 +5441,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.Button
     {
         &OnCoreCreateButton, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::Button>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ComboBox
     {
@@ -5481,7 +5481,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.HyperlinkButton
     {
         &OnCoreCreateHyperlinkButton, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::HyperlinkButton>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ListBox
     {
@@ -5516,7 +5516,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.Primitives.RepeatButton
     {
         &OnCoreCreateRepeatButton, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::RepeatButton>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ScrollViewer
     {
@@ -5531,7 +5531,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.Primitives.ToggleButton
     {
         &OnCoreCreateToggleButton, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ToggleButton>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ToggleMenuFlyoutItem
     {
@@ -5551,17 +5551,17 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.AppBarButton
     {
         &OnCoreCreateAppBarButton, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::AppBarButton>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.AppBarToggleButton
     {
         &OnCoreCreateAppBarToggleButton, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::AppBarToggleButton>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.CheckBox
     {
         &OnCoreCreateCheckBox, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::CheckBox>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.GridView
     {
@@ -5586,7 +5586,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.RadioButton
     {
         &OnCoreCreateRadioButton, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::RadioButton>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.RootScrollViewer
     {
