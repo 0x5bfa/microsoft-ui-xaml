@@ -88,7 +88,7 @@ ExternalObjectReference::GetTarget(_In_ CDependencyObject* pNativeDO, _Outptr_ I
     ctl::ComPtr<DependencyObject> peer;
     ctl::ComPtr<IInspectable> target;
 
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(pNativeDO, &peer));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pNativeDO, &peer));
     peer.Cast<ExternalObjectReference>()->get_Target(&target);
 
     *ppTarget = target.Detach();

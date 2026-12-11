@@ -208,7 +208,7 @@ _Check_return_ HRESULT PointerDownThemeAnimation::CreateTimelines(_In_ BOOLEAN b
 
         if (spCoreDO)
         {
-            IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(spCoreDO, &spDO));
+            IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(spCoreDO, &spDO));
         }
         else if (!strName.IsNullOrEmpty())
         {
@@ -431,7 +431,7 @@ _Check_return_ HRESULT PointerUpThemeAnimation::OnTimelineCompleted(_In_ IInspec
         {
             // Even if we got a core object, the peer might not exist (might be GC'd but
             // not finalized).  So *Try* to get it, we do a null check later.
-            IFC(DXamlCore::GetCurrent()->TryGetPeer(spCoreDO, &spDO));
+            IFC(DirectUI::DependencyObject::FindRuntimeInterface(spCoreDO, &spDO));
         }
     }
 
@@ -501,7 +501,7 @@ _Check_return_ HRESULT PointerUpThemeAnimation::CreateTimelines(_In_ BOOLEAN bOn
 
         if (auto spCoreDO = CoreImports::Timeline_ResolveName(checked_cast<CTimeline>(GetHandle()), strName))
         {
-            IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(spCoreDO, &spDO));
+            IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(spCoreDO, &spDO));
         }
         else if (!strName.IsNullOrEmpty())
         {

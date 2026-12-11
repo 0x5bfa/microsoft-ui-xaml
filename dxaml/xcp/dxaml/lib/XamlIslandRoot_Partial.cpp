@@ -56,7 +56,7 @@ _Check_return_ HRESULT DirectUI::XamlIslandRoot::get_ContentImpl(_Outptr_result_
 void DirectUI::XamlIslandRoot::OnSizeChangedStatic(_In_ CXamlIslandRoot* xamlIslandRoot)
 {
     ctl::ComPtr<DirectUI::DependencyObject> directuiDo;
-    IFCFAILFAST(DXamlCore::GetCurrent()->GetPeer(xamlIslandRoot, &directuiDo));
+    IFCFAILFAST(DirectUI::DependencyObject::GetRuntimeInterface(xamlIslandRoot, &directuiDo));
     DirectUI::XamlIslandRoot* pThis = static_cast<DirectUI::XamlIslandRoot*>(directuiDo.Get());
 
     IFCFAILFAST(pThis->m_contentManager.OnWindowSizeChanged());
@@ -75,7 +75,7 @@ _Check_return_ HRESULT DirectUI::XamlIslandRoot::RebuildContentIslandStatic(_In_
 _Check_return_ HRESULT DirectUI::XamlIslandRoot::UpdateContentIslandStatic(_In_ CXamlIslandRoot* xamlIslandRoot, bool initialize)
 {
     ctl::ComPtr<DirectUI::XamlIslandRoot> peer;
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer<DirectUI::XamlIslandRoot>(xamlIslandRoot, &peer));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface<DirectUI::XamlIslandRoot>(xamlIslandRoot, &peer));
 
     ctl::ComPtr<IInspectable> owner;
     if (peer->TryGetOwner(&owner) && owner)
@@ -148,7 +148,7 @@ _Check_return_ HRESULT DirectUI::XamlIslandRootFactory::GetIslandFromElementImpl
     if (coreXamlIsland)
     {
         ctl::ComPtr<XamlIslandRoot> xamlIslandRoot;
-        dxamlCore->GetPeer<XamlIslandRoot>(coreXamlIsland, &xamlIslandRoot);
+        DirectUI::DependencyObject::GetRuntimeInterface<XamlIslandRoot>(coreXamlIsland, &xamlIslandRoot);
 
         *result = xamlIslandRoot.Detach();
     }

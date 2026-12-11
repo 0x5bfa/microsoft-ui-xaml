@@ -63,10 +63,9 @@ _Check_return_ HRESULT Transition::ParticipateInTransition(
     BOOLEAN isUnsetValue = FALSE;
     ctl::ComPtr<ITransitionPrivate> spTransitionAsITransitionPrivate;
 
-    DXamlCore* pCore = DXamlCore::GetCurrent();
-    IFC(pCore->GetPeer(nativeTransition, &spTransitionDO));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTransition, &spTransitionDO));
     IFC(spTransitionDO.As(&spTransitionAsITransitionPrivate));
-    IFC(pCore->GetPeer(nativeUIElement, &spElementDO));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeUIElement, &spElementDO));
     IFC(spElementDO.As(&spElementAsI));
 
     // check if this container is actually already placed in the recycle queue
@@ -126,8 +125,7 @@ _Check_return_ HRESULT Transition::CreateStoryboardsForTransition(
     {
         ctl::ComPtr<DependencyObject> spTransitionDO;
         ctl::ComPtr<DependencyObject> spElementDO;
-        DXamlCore* pCore = DXamlCore::GetCurrent();
-        HRESULT getPeerHR = pCore->GetPeer(nativeTransition, &spTransitionDO);
+        HRESULT getPeerHR = DirectUI::DependencyObject::GetRuntimeInterface(nativeTransition, &spTransitionDO);
         if (getPeerHR == E_FAIL)
         {
             // We're seeing crashes in Todo and Sticky Notes caused by a failure to get the managed peer for the
@@ -142,7 +140,7 @@ _Check_return_ HRESULT Transition::CreateStoryboardsForTransition(
             IFC(getPeerHR);
         }
         IFC(spTransitionDO.As(&spTransitionAsITransitionPrivate));
-        IFC(pCore->TryGetPeer(nativeUIElement, &spElementDO));
+        IFC(DirectUI::DependencyObject::FindRuntimeInterface(nativeUIElement, &spElementDO));
         if (!spElementDO)
         {
             // Peer may not be reachable if element has been removed from the visual tree
@@ -191,9 +189,8 @@ _Check_return_ HRESULT Transition::NotifyLayoutTransitionStart(
     ctl::ComPtr<IUIElement> spElementAsI;
     ctl::ComPtr<DependencyObject> spElementDO;
 
-    DXamlCore* pCore = DXamlCore::GetCurrent();
 
-    IFC_RETURN(pCore->GetPeer(nativeUIElement, &spElementDO));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeUIElement, &spElementDO));
     IFC_RETURN(spElementDO.As(&spElementAsI));
 
     auto spNotification = spElementAsI.AsOrNull<ILayoutTransitionStoryboardNotification>();
@@ -212,9 +209,8 @@ _Check_return_ HRESULT Transition::NotifyLayoutTransitionEnd(
     ctl::ComPtr<IUIElement> spElementAsI;
     ctl::ComPtr<DependencyObject> spElementDO;
 
-    DXamlCore* pCore = DXamlCore::GetCurrent();
 
-    IFC_RETURN(pCore->GetPeer(nativeUIElement, &spElementDO));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeUIElement, &spElementDO));
     IFC_RETURN(spElementDO.As(&spElementAsI));
 
     auto spNotification = spElementAsI.AsOrNull<ILayoutTransitionStoryboardNotification>();

@@ -423,10 +423,10 @@ RadioButton::UpdateRadioButtonGroup()
     {
         ctl::ComPtr<DependencyObject> dxamlPeer;
 
-        IFC_RETURN(DXamlCore::GetCurrent()->TryGetPeer(spParent, dxamlPeer.ReleaseAndGetAddressOf()));
+        IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(spParent, dxamlPeer.ReleaseAndGetAddressOf()));
         if (!dxamlPeer)
         {
-            IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(spParent, dxamlPeer.ReleaseAndGetAddressOf()));
+            IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(spParent, dxamlPeer.ReleaseAndGetAddressOf()));
             IFC_RETURN(GetGroupName(&groupNameExists, &groupName));
             IFC_RETURN(GetParentForGroup(groupNameExists, this, spParent.ReleaseAndGetAddressOf()));
         }
@@ -621,7 +621,7 @@ RadioButton::FocusNextElementInGroup(
     IFC_RETURN(GetParentForGroup(currentGroupNameExists, this, currentParentDO.ReleaseAndGetAddressOf()));
     if (currentParentDO)
     {
-        IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(currentParentDO, &currentParent));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(currentParentDO, &currentParent));
     }
 
     auto pFocusManager = VisualTree::GetFocusManagerForElement(GetHandle());
@@ -658,7 +658,7 @@ RadioButton::FocusNextElementInGroup(
             {
                 BOOLEAN haveCommonAncestor = FALSE;
                 ctl::ComPtr<DependencyObject> nextFocusCandidatePeer;
-                IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(nextFocusCandidate, &nextFocusCandidatePeer));
+                IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nextFocusCandidate, &nextFocusCandidatePeer));
                 if (currentParent)
                 {
                     IFC_RETURN(static_cast<DependencyObject*>(currentParent.Get())->IsAncestorOf(nextFocusCandidatePeer.Get(), &haveCommonAncestor));

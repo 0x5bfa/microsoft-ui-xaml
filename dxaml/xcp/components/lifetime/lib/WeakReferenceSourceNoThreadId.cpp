@@ -1233,7 +1233,7 @@ void WeakReferenceSourceNoThreadId::ClearWeakReference()
 
     // The weak reference target pointer gets cleared when we become unreachable, so we should
     // clear the "reachable" flag.  Otherwise we're in an inconsistent state, specifically the resurrection logic
-    // in GetPeerPrivate gets confused thinking that the peer is reachable and therefore the weak reference
+    // can get confused thinking that the peer is reachable and therefore the weak reference
     // target pointer doesn't need to be reset.
 
     m_referenceTrackerBitFields.bReachable = false;

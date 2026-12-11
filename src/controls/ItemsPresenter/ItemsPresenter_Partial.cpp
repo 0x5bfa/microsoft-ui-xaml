@@ -1835,7 +1835,7 @@ ItemsPresenter::Dispose(
 {
     ctl::ComPtr<DependencyObject> spPeer = nullptr;
     // ItemPresenter peer may already have been released when the ControlTemplate was replaced.
-    IFC_RETURN(DXamlCore::GetCurrent()->TryGetPeer(pNativeItemsPresenter, &spPeer));
+    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(pNativeItemsPresenter, &spPeer));
 
     if (spPeer)
     {

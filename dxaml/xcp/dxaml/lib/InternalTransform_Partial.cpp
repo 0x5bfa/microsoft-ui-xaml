@@ -19,7 +19,7 @@ InternalTransform::get_InverseCore(_Outptr_ IGeneralTransform** ppValue)
 
     IFC(CoreImports::InternalTransform_Inverse(static_cast<CInternalTransform*>(GetHandle()), &pGeneralTransform));
 
-    IFC(pCore->GetPeer(pGeneralTransform, KnownTypeIndex::InternalTransform, &pDO));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pGeneralTransform, &pDO));
     IFC(ctl::do_query_interface(*ppValue, ctl::as_iinspectable(pDO)));
 
 Cleanup:

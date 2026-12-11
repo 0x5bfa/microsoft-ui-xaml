@@ -398,9 +398,8 @@ _Check_return_ HRESULT TemplateBindingExpression::SetTemplateBinding(
     const CDependencyProperty* targetDP = nullptr;
 
     // Get the managed peers.
-    DXamlCore* pCore = DXamlCore::GetCurrent();
-    IFC(pCore->GetPeer(source, &sourcePeer));
-    IFC(pCore->GetPeer(target, &targetPeer));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(source, &sourcePeer));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(target, &targetPeer));
 
     // Try to get the underlying DP so we can attach a binding.
     IFC(MetadataAPI::TryGetUnderlyingDependencyProperty(sourceProperty, &sourceDP));

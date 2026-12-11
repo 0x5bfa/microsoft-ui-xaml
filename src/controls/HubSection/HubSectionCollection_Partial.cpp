@@ -180,7 +180,7 @@ HubSectionCollection::ValidateItem(_In_ CDependencyObject* pItem)
     HRESULT hr = S_OK;
     ctl::ComPtr<DependencyObject> spItemManagedPeer;
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(pItem, &spItemManagedPeer));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pItem, &spItemManagedPeer));
     if (!ctl::is<IHubSection>(spItemManagedPeer))
     {
         IFC(E_INVALIDARG);

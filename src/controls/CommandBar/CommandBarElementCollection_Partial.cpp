@@ -119,7 +119,7 @@ CommandBarElementCollection::RaiseVectorChanging(
         CDependencyObject* const pOwnerNoRef = static_cast<CCollection*>(GetHandle())->GetOwner();
         ctl::ComPtr<DependencyObject> spOwnerAsDO;
         ctl::ComPtr<xaml_controls::ICommandBar> spOwnerAsICommandBar;
-        IFC(DXamlCore::GetCurrent()->GetPeer(pOwnerNoRef, &spOwnerAsDO));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pOwnerNoRef, &spOwnerAsDO));
         spOwnerAsICommandBar = spOwnerAsDO.AsOrNull<ICommandBar>();
 
         if (spOwnerAsICommandBar)
@@ -162,7 +162,7 @@ CommandBarElementCollection::ValidateItem(_In_ CDependencyObject* pItem)
     HRESULT hr = S_OK;
     ctl::ComPtr<DependencyObject> spItemManagedPeer;
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(pItem, &spItemManagedPeer));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pItem, &spItemManagedPeer));
     if (!ctl::is<ICommandBarElement>(spItemManagedPeer))
     {
         IFC(E_INVALIDARG);

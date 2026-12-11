@@ -45,7 +45,7 @@ _Check_return_ HRESULT VisualStateGroup::get_CurrentStateImpl(
     {
         ctl::ComPtr<DependencyObject> spCurrentStateAsDO;
 
-        IFC(DXamlCore::GetCurrent()->GetPeer(
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(
             currentState,
             &spCurrentStateAsDO));
         IFC(spCurrentStateAsDO.CopyTo(pValue));

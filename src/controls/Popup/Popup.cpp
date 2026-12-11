@@ -260,7 +260,7 @@ _Check_return_ HRESULT CPopup::SetValue(_In_ const SetValueParams& args)
         // back-to-back on the same SystemBackdrop.
         if (m_systemBackdrop.get() != newBackdropNoRef)
         {
-            DirectUI::Popup* popupPeerNoRef = static_cast<DirectUI::Popup*>(GetDXamlPeer());
+            DirectUI::Popup* popupPeerNoRef = static_cast<DirectUI::Popup*>(GetRuntimeInterfaceNoRef());
 
             if (m_systemBackdrop && m_fIsOpen && IsWindowed())
             {
@@ -643,7 +643,7 @@ _Check_return_ HRESULT CPopup::Open()
         EnsureRootCanvasCompNode();
     }
 
-    DirectUI::Popup* popupPeerNoRef = static_cast<DirectUI::Popup*>(GetDXamlPeer());
+    DirectUI::Popup* popupPeerNoRef = static_cast<DirectUI::Popup*>(GetRuntimeInterfaceNoRef());
     if (m_systemBackdrop && popupPeerNoRef && IsWindowed())
     {
         ctl::ComPtr<xaml::IXamlRoot> xamlRoot = XamlRoot::GetForElementStatic(popupPeerNoRef);
@@ -752,7 +752,7 @@ _Check_return_ HRESULT CPopup::Close(bool forceCloseforTreeReset)
 
     if (m_systemBackdrop && IsWindowed())
     {
-        DirectUI::Popup* popupPeerNoRef = static_cast<DirectUI::Popup*>(GetDXamlPeer());
+        DirectUI::Popup* popupPeerNoRef = static_cast<DirectUI::Popup*>(GetRuntimeInterfaceNoRef());
         IFC_RETURN(SystemBackdrop::InvokeOnTargetDisconnectedFromCore(m_systemBackdrop.get(), popupPeerNoRef));
 
         // Clean up the existing backdrop link and placement visual immediately. Normally this is done
@@ -2956,7 +2956,7 @@ CPopup::UpdateTranslationFromContentRoot(const wf::Point& offset, bool forceUpda
         generalTransform = std::move(matrixTransform);
 
         ctl::ComPtr<DirectUI::DependencyObject> spTransformPeer;
-        IFC_RETURN(dxamlCore->GetPeer(generalTransform.get(), &spTransformPeer));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(generalTransform.get(), &spTransformPeer));
         ctl::ComPtr<xaml_media::IGeneralTransform> spTransform;
         IFC_RETURN(spTransformPeer.As(&spTransform));
 

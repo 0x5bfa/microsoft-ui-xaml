@@ -1396,7 +1396,7 @@ _Check_return_ HRESULT ListViewBaseItem::CreateHoldingVisual()
         pHoldingVisualContainer.ReleaseAndGetAddressOf()));
 
     ctl::ComPtr<DependencyObject> spLTEAsDO;
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(pHoldingVisualContainer.get(), &spLTEAsDO));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pHoldingVisualContainer.get(), &spLTEAsDO));
 
     ctl::ComPtr<IUIElement> spLTEAsIUIE;
     IFC_RETURN(spLTEAsDO.CopyTo(spLTEAsIUIE.ReleaseAndGetAddressOf()));
@@ -2366,7 +2366,7 @@ _Check_return_ HRESULT ListViewBaseItem::GetItemChrome(
 
         if (pFirstChild)
         {
-            IFC(CoreImports::DependencyObject_GetTypeIndex(pFirstChild, &typeIndex));
+            typeIndex = pFirstChild->GetTypeIndex();
 
             if ((typeIndex == DependencyObjectTraits<CListViewItemChrome>::Index) ||
                 (typeIndex == DependencyObjectTraits<CGridViewItemChrome>::Index))

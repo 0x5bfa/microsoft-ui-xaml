@@ -100,7 +100,7 @@ DefaultFocusChildrenIterator::GetAt(_In_ unsigned index, _Outptr_ xaml::IDepende
     auto children = FocusProperties::GetFocusChildren<CDOCollection>(parent);
 
     DependencyObject* peer = nullptr;
-    IFC_RETURN(DXamlServices::GetPeer(children->GetItemImpl(index), &peer));
+    IFC_RETURN(DXamlServices::GetRuntimeInterface(children->GetItemImpl(index), &peer));
     *value = DependencyObjectAbstractionHelpers::DOtoIDO(peer);
 
     return S_OK;

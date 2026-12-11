@@ -198,7 +198,7 @@ HubSection::TakeFocus(
             {
                 ctl::ComPtr<DependencyObject> spLastFocusableElement;
 
-                IFC(DXamlCore::GetCurrent()->TryGetPeer(pLastFocusableElement, &spLastFocusableElement));
+                IFC(DirectUI::DependencyObject::FindRuntimeInterface(pLastFocusableElement, &spLastFocusableElement));
                 if (spLastFocusableElement)
                 {
                     IFC(DependencyObject::SetFocusedElement(spLastFocusableElement.Get(), focusState, FALSE /*animateIfBringIntoView*/, &wasFocused));

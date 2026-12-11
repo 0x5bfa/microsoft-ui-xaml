@@ -171,7 +171,6 @@ _Check_return_ HRESULT DirectUI::RichTextBlock::GetPositionFromPointImpl(
     pointValue.x = point.X;
     pointValue.y = point.Y;
 
-    DXamlCore* pCore = DXamlCore::GetCurrent();
 
     IFC_RETURN(CoreImports::CRichTextBlock_GetTextPositionFromPoint(
         static_cast<CFrameworkElement*>(GetHandle()),
@@ -183,7 +182,7 @@ _Check_return_ HRESULT DirectUI::RichTextBlock::GetPositionFromPointImpl(
     {
         ctl::ComPtr<DependencyObject> spInternalPointer;
 
-        IFC_RETURN(pCore->GetPeer(pDO, &spInternalPointer));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pDO, &spInternalPointer));
         IFC_RETURN(DirectUI::TextPointer::CreateInstanceWithInternalPointer(
             spInternalPointer.Cast<TextPointerWrapper>(),
             &spPointer));
@@ -225,7 +224,7 @@ _Check_return_ HRESULT DirectUI::RichTextBlock::GetContentEdge(
     {
         ctl::ComPtr<DependencyObject> spInternalPointer;
 
-        IFC(pCore->GetPeer(pDO, &spInternalPointer));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pDO, &spInternalPointer));
         IFC(DirectUI::TextPointer::CreateInstanceWithInternalPointer(
             spInternalPointer.Cast<TextPointerWrapper>(),
             &spPointer));
@@ -263,7 +262,7 @@ _Check_return_ HRESULT DirectUI::RichTextBlock::GetSelectionEdge(
     {
         ctl::ComPtr<DependencyObject> spInternalPointer;
 
-        IFC(pCore->GetPeer(pDO, &spInternalPointer));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pDO, &spInternalPointer));
         IFC(DirectUI::TextPointer::CreateInstanceWithInternalPointer(
             spInternalPointer.Cast<TextPointerWrapper>(),
             &spPointer));

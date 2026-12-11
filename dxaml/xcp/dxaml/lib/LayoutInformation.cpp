@@ -46,7 +46,7 @@ LayoutInformation::GetLayoutExceptionElement(
     pCoreDO = value.AsObject();
     if (pCoreDO != NULL)
     {
-        IFC(pCore->GetPeer(pCoreDO, &pDO));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pCoreDO, &pDO));
         IFC(ctl::do_query_interface(*ppElement, pDO));
     }
     else

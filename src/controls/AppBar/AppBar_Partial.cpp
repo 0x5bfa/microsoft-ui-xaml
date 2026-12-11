@@ -771,7 +771,7 @@ AppBar::ProcessTabStopOverride(
             // Check to see if we overrode the tab stop candidate.
             if (newTabStop)
             {
-                IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(newTabStop, ppNewTabStop));
+                IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(newTabStop, ppNewTabStop));
                 *pIsTabStopOverridden = TRUE;
             }
         }
@@ -1481,7 +1481,7 @@ AppBar::SetFocusOnAppBar()
         if (firstFocusableElement)
         {
             ctl::ComPtr<DependencyObject> firstFocusableElementPeer;
-            IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(firstFocusableElement, &firstFocusableElementPeer));
+            IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(firstFocusableElement, &firstFocusableElementPeer));
 
             BOOLEAN wasFocused = FALSE;
             IFC_RETURN(DependencyObject::SetFocusedElement(firstFocusableElementPeer.Get(), m_savedFocusState, FALSE /*animateIfBringIntoView*/, &wasFocused));
@@ -1730,7 +1730,7 @@ AppBar::CreateLTEs()
         // Configure the overlay LTE.
         {
             ctl::ComPtr<DependencyObject> overlayLTEPeer;
-            IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(m_overlayLayoutTransitionElement.get(), &overlayLTEPeer));
+            IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(m_overlayLayoutTransitionElement.get(), &overlayLTEPeer));
 
             wf::Rect windowBounds = {};
             IFC_RETURN(DXamlCore::GetCurrent()->GetContentBoundsForElement(GetHandle(), &windowBounds));

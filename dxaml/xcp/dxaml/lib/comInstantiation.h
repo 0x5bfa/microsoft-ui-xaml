@@ -33,7 +33,7 @@ namespace ctl
     {
         ctl::ComPtr<::DirectUI::DependencyObject> spInstance;
         IFC_RETURN(::DirectUI::DXamlServices::IsDXamlCoreInitialized() ? S_OK : RPC_E_WRONG_THREAD);
-        IFC_RETURN(::DirectUI::DXamlServices::ActivatePeer(tobject::GetTypeIndexStatic(), &spInstance));
+        IFC_RETURN(::DirectUI::DXamlServices::ActivateRuntimeObject(tobject::GetTypeIndexStatic(), &spInstance));
         auto ptr = ppNewInstance.ReleaseAndGetAddressOf();
         *ptr = static_cast<tobject*>(spInstance.Detach());
         return S_OK;

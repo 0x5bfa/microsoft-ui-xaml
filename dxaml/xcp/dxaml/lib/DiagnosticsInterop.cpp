@@ -597,7 +597,7 @@ DiagnosticsInterop::ClearDependencyProperty(
         }
         // If the peer has state, then there could be an EffectiveValueEntry for a Binding, we'll want
         // to detach that before. Otherwise, there's no need to create a peer if it doesn't exist.
-        auto peer = obj->GetDXamlPeer();
+        auto peer = obj->GetRuntimeInterfaceNoRef();
         if (peer)
         {
             auto valueEntry = peer->TryGetEffectiveValueEntry(prop->GetIndex());
@@ -1391,7 +1391,7 @@ DiagnosticsInterop::GetChildren(
             collection->push_back(ConvertToCore(root.Get()));
         }
 
-        IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(collection.get(), children));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(collection.get(), children));
         return S_OK;
     }
     else if (auto island = TryGetXamlIsland(parent.Get()))
@@ -1408,7 +1408,7 @@ DiagnosticsInterop::GetChildren(
                 collection->push_back(xref_ptr<CDependencyObject>(rsv));
             }
         }
-        IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(collection.get(), children));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(collection.get(), children));
     }
     else if (auto parentDO = parent.AsOrNull<xaml::IDependencyObject>())
     {
@@ -1496,7 +1496,7 @@ bool DiagnosticsInterop::TryGetVisualTreeParent(
                 do_pointer_cast<CRootScrollViewer>(coreChild))
             {
                 wrl::ComPtr<xaml_hosting::IXamlIslandRoot> islandPeer;
-                if (SUCCEEDED(DXamlCore::GetCurrent()->TryGetPeer<xaml_hosting::IXamlIslandRoot>(xamlIslandRoot, islandPeer.ReleaseAndGetAddressOf())) && islandPeer)
+                if (SUCCEEDED(DirectUI::DependencyObject::FindRuntimeInterface<xaml_hosting::IXamlIslandRoot>(xamlIslandRoot, islandPeer.ReleaseAndGetAddressOf())) && islandPeer)
                 {
                     ctl::ComPtr<IInspectable> islandOwner;
                     *parent = TryGetOwnerFromIsland(islandPeer.Get(), &islandOwner) ? islandOwner.Detach() : islandPeer.Detach();
@@ -1638,7 +1638,7 @@ DiagnosticsInterop::GetPopupRoot(
         IFC_RETURN(E_FAIL);
     }
 
-    IFC_RETURN(DXamlCore::GetCurrent()->TryGetPeer(pPopupRoot, &spDO));
+    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(pPopupRoot, &spDO));
     if (spDO)
     {
         *ppPopupRoot = static_cast<xaml::IDependencyObject*>(spDO.Detach());
@@ -1723,7 +1723,7 @@ _Check_return_ HRESULT DiagnosticsInterop::GetXamlIslandRoots(std::vector<wrl::C
         for (CDependencyObject* child : *rootCollection)
         {
             wrl::ComPtr<xaml_hosting::IXamlIslandRoot> xamlIslandRoot;
-            if (SUCCEEDED(DXamlCore::GetCurrent()->TryGetPeer(child, xamlIslandRoot.ReleaseAndGetAddressOf())) && xamlIslandRoot)
+            if (SUCCEEDED(DirectUI::DependencyObject::FindRuntimeInterface(child, xamlIslandRoot.ReleaseAndGetAddressOf())) && xamlIslandRoot)
             {
                 wrl::ComPtr<IInspectable> islandOwner;
                 if (TryGetOwnerFromIsland(xamlIslandRoot.Get(), &islandOwner))
@@ -1749,7 +1749,7 @@ _Check_return_ HRESULT DiagnosticsInterop::GetVisualTreeRoots(std::vector<wrl::C
     if (pPopupRoot)
     {
         wrl::ComPtr<xaml::IUIElement> root;
-        IFC_RETURN(DXamlCore::GetCurrent()->TryGetPeer(pPopupRoot, root.ReleaseAndGetAddressOf()));
+        IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(pPopupRoot, root.ReleaseAndGetAddressOf()));
 
         if (root)
         {
@@ -1761,7 +1761,7 @@ _Check_return_ HRESULT DiagnosticsInterop::GetVisualTreeRoots(std::vector<wrl::C
     if (pFullWindowMediaRoot)
     {
         wrl::ComPtr<xaml::IUIElement> root;
-        IFC_RETURN(DXamlCore::GetCurrent()->TryGetPeer(pFullWindowMediaRoot, root.ReleaseAndGetAddressOf()));
+        IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(pFullWindowMediaRoot, root.ReleaseAndGetAddressOf()));
 
         if (root)
         {
@@ -1777,7 +1777,7 @@ _Check_return_ HRESULT DiagnosticsInterop::GetVisualTreeRoots(std::vector<wrl::C
     if (pRenderTargetBitmapRoot)
     {
         wrl::ComPtr<xaml::IUIElement> root;
-        IFC_RETURN(DXamlCore::GetCurrent()->TryGetPeer(pRenderTargetBitmapRoot, root.ReleaseAndGetAddressOf()));
+        IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(pRenderTargetBitmapRoot, root.ReleaseAndGetAddressOf()));
 
         if (root)
         {
@@ -1815,7 +1815,7 @@ DiagnosticsInterop::GetVisualRoot(
         }
     }
 
-    IFC_RETURN(DirectUI::DXamlCore::GetCurrent()->GetPeer(pVisualRoot, pVisualRoot->GetTypeIndex(), &spDO));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pVisualRoot, &spDO));
 
     IFC_RETURN(spDO.As(&spDOAsI));
     *ppRoot = spDOAsI.Detach();
@@ -1853,7 +1853,7 @@ DiagnosticsInterop::GetVisualDiagnosticRoot(
         IFC_RETURN(E_FAIL);
     }
 
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(pGrid, &spDO));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pGrid, &spDO));
     if (spDO)
     {
         *ppRoot = static_cast<xaml::IDependencyObject*>(spDO.Detach());
@@ -2549,7 +2549,7 @@ _Check_return_ HRESULT DiagnosticsInterop::UpdateToolbarOffsetCallback(
     // Check if the UIElement we're looking at has a name of "InAppMenuRoot", indicating it's Visual Studio's in-app toolbar
     ctl::ComPtr<DirectUI::DependencyObject> spDO;
 
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(potentialToolbar, &spDO));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(potentialToolbar, &spDO));
     IFC_RETURN(spDO->GetValueByKnownIndex(KnownPropertyIndex::DependencyObject_Name, &elementName));
 
     LPCWSTR nameStr = ::WindowsGetStringRawBuffer(elementName, nullptr);

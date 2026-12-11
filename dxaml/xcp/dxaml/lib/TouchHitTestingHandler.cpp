@@ -399,7 +399,7 @@ TouchHitTestingHandler::TouchHitTestingInternal(
         wf::Rect elementTouchBounds;
 
         pCurrentElement = static_cast<CUIElement*>(pElements[i]);
-        IFC(pCore->TryGetPeer(pCurrentElement, &pDO));
+        IFC(DirectUI::DependencyObject::FindRuntimeInterface(pCurrentElement, &pDO));
 
         if (pDO)
         {

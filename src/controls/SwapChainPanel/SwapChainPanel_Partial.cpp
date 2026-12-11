@@ -142,7 +142,7 @@ TryGetPeer(_In_ CDependencyObject* pDO, _Out_ ctl::ComPtr<T>& spElement)
     HRESULT hr = S_OK;
 
     ctl::ComPtr<DependencyObject> spPeer;
-    IFC(DXamlCore::GetCurrent()->TryGetPeer(pDO, &spPeer));
+    IFC(DirectUI::DependencyObject::FindRuntimeInterface(pDO, &spPeer));
 
     spElement = spPeer.Cast<T>();
 

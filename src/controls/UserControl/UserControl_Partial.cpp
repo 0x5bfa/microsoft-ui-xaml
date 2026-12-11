@@ -49,7 +49,7 @@ _Check_return_ HRESULT UserControl::RegisterAppBarsCallback(_In_ CDependencyObje
     HRESULT hr = S_OK;
 
     ctl::ComPtr<DependencyObject> spTargetDO;
-    IFC(DXamlCore::GetCurrent()->TryGetPeer(nativeDO, &spTargetDO));
+    IFC(DirectUI::DependencyObject::FindRuntimeInterface(nativeDO, &spTargetDO));
     if (spTargetDO)
     {
         IFC(spTargetDO.Cast<UserControl>()->RegisterAppBars());
@@ -64,7 +64,7 @@ _Check_return_ HRESULT UserControl::UnregisterAppBarsCallback(_In_ CDependencyOb
     HRESULT hr = S_OK;
 
     ctl::ComPtr<DependencyObject> spTargetDO;
-    IFC(DXamlCore::GetCurrent()->TryGetPeer(nativeDO, &spTargetDO));
+    IFC(DirectUI::DependencyObject::FindRuntimeInterface(nativeDO, &spTargetDO));
     if (spTargetDO)
     {
         IFC(spTargetDO.Cast<UserControl>()->UnregisterAppBars());

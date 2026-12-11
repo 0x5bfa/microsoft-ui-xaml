@@ -75,7 +75,7 @@ _Check_return_ HRESULT XamlRoot::get_ContentImpl(_Outptr_ xaml::IUIElement** con
         ctl::ComPtr<DependencyObject> peer;
         ctl::ComPtr<xaml::IUIElement> peerAsElement;
 
-        IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(publicRootVisual, &peer));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(publicRootVisual, &peer));
         auto windowChrome = peer.AsOrNull<WindowChrome>();
         // if window chrome the is top most element on a visual tree, return its content as
         // the real root element of the visual tree
@@ -369,7 +369,7 @@ void XamlRoot::SetSimulatedInputPaneOccludedRect(const wf::Rect& rect)
 
     ctl::ComPtr<DirectUI::DependencyObject> rootScrollViewerAsDO;
     ctl::ComPtr<xaml_controls::IScrollViewer> rootScrollViewer;
-    IFCFAILFAST(DXamlCore::GetCurrent()->GetPeer(scrollContentControl, &rootScrollViewerAsDO));
+    IFCFAILFAST(DirectUI::DependencyObject::GetRuntimeInterface(scrollContentControl, &rootScrollViewerAsDO));
     IFCFAILFAST(rootScrollViewerAsDO.As(&rootScrollViewer));
 
     if (rootScrollViewer)

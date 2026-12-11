@@ -249,7 +249,7 @@ _Check_return_ HRESULT DragDrop::CheckIfCustomVisualShouldBeCleared(
 {
     ctl::ComPtr<DependencyObject> spDragLeaveUIElementAsDO;
 
-    if (SUCCEEDED(DXamlCore::GetCurrent()->GetPeer(source, &spDragLeaveUIElementAsDO)))
+    if (SUCCEEDED(DirectUI::DependencyObject::GetRuntimeInterface(source, &spDragLeaveUIElementAsDO)))
     {
         // Some DO such as RootVisual doesn't have a framework peer, in that case, we will skip the check
         DXamlCore::GetCurrent()->GetDragDrop()->CheckIfCustomVisualShouldBeCleared(ctl::as_iinspectable(spDragLeaveUIElementAsDO.Get()));

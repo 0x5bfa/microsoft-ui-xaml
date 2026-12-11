@@ -88,7 +88,7 @@ uint64_t XamlProfilerGetPeerHandle(_In_opt_ const CDependencyObject* obj) noexce
         return 0;
     }
 
-    DirectUI::DependencyObject* peer = obj->GetDXamlPeer();
+    DirectUI::DependencyObject* peer = obj->GetRuntimeInterfaceNoRef();
     if (peer == nullptr)
     {
         return 0;
@@ -1001,10 +1001,10 @@ _Check_return_ HRESULT CUIElement::UpdateAnchorCandidateOnParentScrollProvider(b
         // requirement that they need to be a scrollport.
         if (IsScrollAnchorProvider(parent))
         {
-            auto parentPeer = parent->GetDXamlPeer();
+            auto parentPeer = parent->GetRuntimeInterfaceNoRef();
             if (parentPeer != nullptr && SUCCEEDED(reinterpret_cast<IUnknown*>(parentPeer)->QueryInterface<xaml_controls::IScrollAnchorProvider>(anchorProvider.GetAddressOf())))
             {
-                auto peer = GetDXamlPeer();
+                auto peer = GetRuntimeInterfaceNoRef();
                 if (peer != nullptr)
                 {
                     auto thisAsIUI = static_cast<xaml::IUIElement*>(static_cast<DirectUI::UIElement*>(peer));
@@ -15381,7 +15381,7 @@ bool CUIElement::IsPointerPositionOver(_In_ XPOINTF pointPosition)
 
 bool CUIElement::HasShownHiddenHandlers() const
 {
-    DirectUI::UIElement* dxamlUIE = static_cast<DirectUI::UIElement*>(GetDXamlPeer());
+    DirectUI::UIElement* dxamlUIE = static_cast<DirectUI::UIElement*>(GetRuntimeInterfaceNoRef());
 
     return dxamlUIE != nullptr
         && dxamlUIE->HasShownHiddenHandlers();
@@ -15389,7 +15389,7 @@ bool CUIElement::HasShownHiddenHandlers() const
 
 bool CUIElement::HasHiddenHandlers() const
 {
-    DirectUI::UIElement* dxamlUIE = static_cast<DirectUI::UIElement*>(GetDXamlPeer());
+    DirectUI::UIElement* dxamlUIE = static_cast<DirectUI::UIElement*>(GetRuntimeInterfaceNoRef());
 
     return dxamlUIE != nullptr
         && dxamlUIE->HasHiddenHandlers();

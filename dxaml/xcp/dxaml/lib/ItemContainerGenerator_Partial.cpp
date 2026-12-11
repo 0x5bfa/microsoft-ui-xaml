@@ -2738,7 +2738,7 @@ ItemContainerGenerator::ExecuteDeferredUnlinkAction(_In_ CUIElement* nativeTarge
     const CDependencyProperty* pDeferredUnlinkingPayloadProperty = MetadataAPI::GetDependencyPropertyByIndex(KnownPropertyIndex::ItemContainerGenerator_DeferredUnlinkingPayload);
 
     ctl::ComPtr<DependencyObject> spContainer;
-    IFC(DXamlCore::GetCurrent()->GetPeer(nativeTarget, &spContainer));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spContainer));
 
     IFC(spContainer->GetValue(pDeferredUnlinkingPayloadProperty, &spPayload));
 

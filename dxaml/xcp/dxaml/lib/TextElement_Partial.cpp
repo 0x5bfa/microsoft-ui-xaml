@@ -45,7 +45,7 @@ _Check_return_ HRESULT TextElement::get_ContentStartImpl(
     pDO = result.AsObject();
     if (pDO != NULL)
     {
-        IFC(pCore->GetPeer(pDO, &spContentStartInternalPointer));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pDO, &spContentStartInternalPointer));
         IFC(DirectUI::TextPointer::CreateInstanceWithInternalPointer(
             spContentStartInternalPointer.Cast<TextPointerWrapper>(),
             &pContentStart));
@@ -83,7 +83,7 @@ _Check_return_ HRESULT TextElement::get_ContentEndImpl(
     pDO = result.AsObject();
     if (pDO != NULL)
     {
-        IFC(pCore->GetPeer(pDO, &spContentEndInternalPointer));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pDO, &spContentEndInternalPointer));
         IFC(DirectUI::TextPointer::CreateInstanceWithInternalPointer(
             spContentEndInternalPointer.Cast<TextPointerWrapper>(),
             &pContentEnd));
@@ -121,7 +121,7 @@ _Check_return_ HRESULT TextElement::get_ElementStartImpl(
     pDO = result.AsObject();
     if (pDO != NULL)
     {
-        IFC(pCore->GetPeer(pDO, &spElementStartInternalPointer));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pDO, &spElementStartInternalPointer));
         IFC(DirectUI::TextPointer::CreateInstanceWithInternalPointer(
             spElementStartInternalPointer.Cast<TextPointerWrapper>(),
             &pElementStart));
@@ -159,7 +159,7 @@ _Check_return_ HRESULT TextElement::get_ElementEndImpl(
     pDO = result.AsObject();
     if (pDO != NULL)
     {
-        IFC(pCore->GetPeer(pDO, &spElementEndInternalPointer));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pDO, &spElementEndInternalPointer));
         IFC(DirectUI::TextPointer::CreateInstanceWithInternalPointer(
             spElementEndInternalPointer.Cast<TextPointerWrapper>(),
             &pElementEnd));
@@ -185,7 +185,7 @@ _Check_return_ HRESULT TextElement::FindNameImpl(
     if (!namedObject) return S_OK;
 
     ctl::ComPtr<DependencyObject> dxamlLayerObject;
-    IFC_RETURN(pCore->GetPeer(namedObject.get(), &dxamlLayerObject));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(namedObject.get(), &dxamlLayerObject));
     CValueBoxer::UnwrapExternalObjectReferenceIfPresent(ctl::as_iinspectable(dxamlLayerObject.Get()), ppReturnValue);
     return S_OK;
 }
@@ -242,7 +242,7 @@ _Check_return_ HRESULT TextElement::OnCreateAutomationPeer(
 
     *returnAP = NULL;
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(nativeTarget, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
     IFC(spTarget.Cast<TextElement>()->GetOrCreateAutomationPeer(&spAP));
     if (hr == S_OK)
     {

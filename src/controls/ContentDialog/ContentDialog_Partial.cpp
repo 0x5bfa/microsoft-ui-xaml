@@ -1058,7 +1058,7 @@ ContentDialog::UpdateCanDragStatusWindowChrome(bool dragEnabled)
     {
         CUIElement* publicRootVisual = xamlRoot.Cast<XamlRoot>()->GetVisualTreeNoRef()->GetPublicRootVisual();
         ctl::ComPtr<DependencyObject> peer;
-        IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(publicRootVisual, &peer));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(publicRootVisual, &peer));
         auto windowChrome = peer.AsOrNull<WindowChrome>();
 
         if (windowChrome && windowChrome->IsChromeActive())
@@ -1330,7 +1330,7 @@ _Out_ wf::Point* focusedPosition)
                 {
                     ctl::ComPtr<DependencyObject> containingDO;
 
-                    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(containingFE, &containingDO));
+                    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(containingFE, &containingDO));
                     IFC_RETURN(containingDO.As<IUIElement>(&focusedElement));
                 }
             }
@@ -2026,7 +2026,7 @@ _Check_return_ HRESULT ContentDialog::SetInitialFocusElement()
         if (firstFocusableDO)
         {
             ctl::ComPtr<DependencyObject> firstFocusableDOPeer;
-            IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(firstFocusableDO, &firstFocusableDOPeer));
+            IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(firstFocusableDO, &firstFocusableDOPeer));
             CFocusManager *pFocusManager = VisualTree::GetFocusManagerForElement(GetHandle());
 
             InitialFocusSIPSuspender setInitalFocusTrue(pFocusManager);
@@ -2061,7 +2061,7 @@ _Check_return_ HRESULT ContentDialog::SetInitialFocusElement()
         if (firstFocusableDO)
         {
             ctl::ComPtr<DependencyObject> firstFocusableDOPeer;
-            IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(firstFocusableDO, &firstFocusableDOPeer));
+            IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(firstFocusableDO, &firstFocusableDOPeer));
 
             IFC_RETURN(DependencyObject::SetFocusedElement(firstFocusableDOPeer.Get(),
                 xaml::FocusState_Programmatic, FALSE /*animateIfBringIntoView*/, &wasFocusSet));

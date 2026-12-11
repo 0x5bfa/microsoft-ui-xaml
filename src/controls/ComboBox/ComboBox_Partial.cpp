@@ -2228,7 +2228,7 @@ _Check_return_ HRESULT ComboBox::HasFocus(
         if (auto spFocused = focusManager->GetFocusedElementNoRef())
         {
             ctl::ComPtr<DependencyObject> spFocusedAsDO;
-            IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(spFocused, &spFocusedAsDO));
+            IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(spFocused, &spFocusedAsDO));
             ctl::ComPtr<IDependencyObject> spFocusedAsI;
             spFocusedAsDO.As<IDependencyObject>(&spFocusedAsI);
             IFC_RETURN(IsChildOfTarget(spFocusedAsI.Get(), true, false, pbHasFocus));
@@ -2304,7 +2304,7 @@ _Check_return_ HRESULT ComboBox::ProcessTabStopOverride(
             if (newTabStop)
             {
                 ctl::ComPtr<DependencyObject> spNewTabStop;
-                IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(newTabStop, &spNewTabStop));
+                IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(newTabStop, &spNewTabStop));
                 IFC_RETURN(spNewTabStop.MoveTo(ppNewTabStop));
                 *pIsTabStopOverridden = TRUE;
             }
@@ -3888,7 +3888,7 @@ _Check_return_ HRESULT ComboBox::FindParentComboBoxFromDO(_In_ CDependencyObject
     ctl::ComPtr<IFrameworkElement> current = nullptr;
 
     ctl::ComPtr<DependencyObject> spItemManagedPeer;
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(pSender, &spItemManagedPeer));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pSender, &spItemManagedPeer));
 
     current = spItemManagedPeer.AsOrNull<IFrameworkElement>();
 

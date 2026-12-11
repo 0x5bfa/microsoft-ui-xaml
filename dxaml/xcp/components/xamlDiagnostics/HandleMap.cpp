@@ -31,7 +31,7 @@ HandleMap::GetHandle(
     ctl::ComPtr<DirectUI::DependencyObject> peer;
 
     // If obj is a CApplication, it won't have a peer and we need to handle it specially
-    HRESULT hr = DirectUI::DXamlServices::GetPeer(obj, &peer);
+    HRESULT hr = DirectUI::DXamlServices::GetRuntimeInterface(obj, &peer);
     if (FAILED(hr) || peer.Get() == nullptr)
     {
         if (obj->OfTypeByIndex<KnownTypeIndex::Application>())

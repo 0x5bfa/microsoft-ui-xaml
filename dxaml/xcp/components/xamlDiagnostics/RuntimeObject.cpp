@@ -411,7 +411,7 @@ namespace Diagnostics
     {
         std::shared_ptr<RuntimeObject> object;
         wrl::ComPtr<IInspectable> peer;
-        if(SUCCEEDED(DirectUI::DXamlServices::TryGetPeer(backingObject, IID_PPV_ARGS(&peer))) && peer != nullptr)
+        if(SUCCEEDED(DirectUI::DXamlServices::FindRuntimeInterface(backingObject, IID_PPV_ARGS(&peer))) && peer != nullptr)
         {
             object = GetRuntimeObject(peer.Get());
         }

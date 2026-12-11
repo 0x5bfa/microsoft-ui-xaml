@@ -479,7 +479,7 @@ VisualTreeHelper::GetParentStaticPrivate(
         pDO = result.AsObject();
         if (pDO != nullptr)
         {
-            IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(pDO, &spLinkHost));
+            IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pDO, &spLinkHost));
             IFC_RETURN(spLinkHost.CopyTo(ppDO));
         }
     }
@@ -590,14 +590,13 @@ VisualTreeHelper::GetVisualRelative(
             *pHasNativeRelative = TRUE;
         }
 
-        KnownTypeIndex hClass = pDO->GetTypeIndex();
         if (createPeer)
         {
-            IFC(DXamlCore::GetCurrent()->GetPeer(pDO, hClass, &spRelative));
+            IFC(DirectUI::DependencyObject::GetRuntimeInterface(pDO, &spRelative));
         }
         else
         {
-            IFC(DXamlCore::GetCurrent()->TryGetPeer(pDO, hClass, &spRelative));
+            IFC(DirectUI::DependencyObject::FindRuntimeInterface(pDO, &spRelative));
         }
 
         IFC(spRelative.CopyTo(ppDO));
@@ -618,7 +617,6 @@ VisualTreeHelper::MakeUIElementList(
     _Out_ wfc::IIterable<xaml::UIElement*>** ppElements)
 {
     HRESULT hr = S_OK;
-    DXamlCore* pCore = DXamlCore::GetCurrent();
     ctl::ComPtr<TrackerCollection<xaml::UIElement*>> spUIEC;
 
     IFC(ctl::make(&spUIEC));
@@ -626,7 +624,7 @@ VisualTreeHelper::MakeUIElementList(
     for (XUINT32 i = 0; i < nCount; i++)
     {
         ctl::ComPtr<DependencyObject> spDO;
-        if (SUCCEEDED(pCore->GetPeer(pElements[i], &spDO)))
+        if (SUCCEEDED(DirectUI::DependencyObject::GetRuntimeInterface(pElements[i], &spDO)))
         {
             ctl::ComPtr<IUIElement> spDOAsUIE;
             IFC(spDO.As(&spDOAsUIE));
@@ -686,7 +684,7 @@ VisualTreeHelper::GetOpenPopupsStatic(
             {
                 ctl::ComPtr<DependencyObject> spDO;
 
-                IFC(pCore->TryGetPeer(ppOpenedPopups[i], &spDO));
+                IFC(DirectUI::DependencyObject::FindRuntimeInterface(ppOpenedPopups[i], &spDO));
                 if (spDO != nullptr)
                 {
                     ctl::ComPtr<xaml_primitives::IPopup> spDOAsPopup;
@@ -737,7 +735,7 @@ VisualTreeHelper::GetFullWindowMediaRootStatic(
     if (pFullWindowMediaRootNoRef)
     {
         // Get FullWindowMediaRoot framework peer, creating if necessary
-        IFC(pCore->GetPeer(pFullWindowMediaRootNoRef, &spFullWindowMediaRootAsDO));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pFullWindowMediaRootNoRef, &spFullWindowMediaRootAsDO));
         IFC(spFullWindowMediaRootAsDO.CopyTo(ppFullWindowMediaRoot));
     }
 

@@ -945,7 +945,7 @@ CommandBar::HandleTabKeyPressedInOverflow(bool isShiftKeyPressed, _Out_ bool* wa
         if (focusCandidate)
         {
             ctl::ComPtr<DependencyObject> focusCandidatePeer;
-            IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(focusCandidate, &focusCandidatePeer));
+            IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(focusCandidate, &focusCandidatePeer));
 
             BOOLEAN ignored = FALSE;
             IFC_RETURN(DependencyObject::SetFocusedElement(
@@ -1006,7 +1006,7 @@ _Check_return_ HRESULT CommandBar::SetFocusedElementInOverflow(bool focusFirstEl
     if (focusableElement)
     {
         ctl::ComPtr<DependencyObject> focusableElementPeer;
-        IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(focusableElement, &focusableElementPeer));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(focusableElement, &focusableElementPeer));
 
         BOOLEAN wasFocusUpdated = FALSE;
         IFC_RETURN(DependencyObject::SetFocusedElement(
@@ -1077,7 +1077,7 @@ CommandBar::ProcessTabStopOverride(
                     ctl::release_interface(*ppNewTabStop);
                 }
 
-                IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(newTabStop, ppNewTabStop));
+                IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(newTabStop, ppNewTabStop));
                 *pIsTabStopOverridden = TRUE;
             }
         }
@@ -1145,7 +1145,7 @@ CommandBar::ProcessCandidateTabStopOverride(
             // If we found a candidate, then query its corresponding peer.
             if (newTabStop)
             {
-                IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(newTabStop, ppNewTabStop));
+                IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(newTabStop, ppNewTabStop));
                 *pIsCandidateTabStopOverridden = TRUE;
             }
         }
@@ -2704,7 +2704,7 @@ static _Check_return_ HRESULT DoCollectionOperation(
 {
     ctl::ComPtr<xaml_controls::ICommandBarElement> realizedElementAsICBE;
     ctl::ComPtr<DependencyObject> realizedElementDO;
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(realizedElement, &realizedElementDO));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(realizedElement, &realizedElementDO));
     IFC_RETURN(realizedElementDO.As(&realizedElementAsICBE));
 
     switch (state)
@@ -2834,7 +2834,7 @@ CommandBar::FindParentCommandBarForElement(
             {
                 ctl::ComPtr<DependencyObject> peer;
 
-                IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(currentElement, &peer));
+                IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(currentElement, &peer));
                 IFC_RETURN(peer.As(&parentCommandBar));
                 break;
             }

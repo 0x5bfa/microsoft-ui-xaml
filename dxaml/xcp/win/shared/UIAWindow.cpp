@@ -2958,9 +2958,9 @@ HRESULT CUIAWindow::GetAPForHwnd(HWND hwnd, CAutomationPeer* pAPRoot, CAutomatio
     {
         ctl::ComPtr<IAutomationPeerHwndInterop> interopPeer;
         HRESULT result = S_OK;
-        if (pAPRoot->GetDXamlPeer())
+        if (pAPRoot->GetRuntimeInterfaceNoRef())
         {
-            result = ctl::iinspectable_cast(pAPRoot->GetDXamlPeer())->QueryInterface<IAutomationPeerHwndInterop>(&interopPeer);
+            result = ctl::iinspectable_cast(pAPRoot->GetRuntimeInterfaceNoRef())->QueryInterface<IAutomationPeerHwndInterop>(&interopPeer);
         }
         if (result == S_OK && interopPeer != nullptr)
         {

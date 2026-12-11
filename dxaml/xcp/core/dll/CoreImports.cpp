@@ -1201,69 +1201,6 @@ _Check_return_ HRESULT DependencyObject_IsPropertyDefault(
 }
 
 
-//------------------------------------------------------------------------
-//
-//  Method:   DependencyObject_ShouldCreatePeerWithStrongRef
-//
-//  Synopsis:
-//      Tells the managed peer if it should create a strong reference
-//      to itself in the ManagedPeerTable.
-//
-//------------------------------------------------------------------------
-_Check_return_ HRESULT DependencyObject_ShouldCreatePeerWithStrongRef(
-    _In_ CDependencyObject* pObject,
-    _Out_ bool* pbShouldCreate)
-{
-    HRESULT hr = S_OK;
-
-    // NOTE: This function should always return S_OK.  We've made the return
-    // type HRESULT for future versioning opportunity.  The managed pinvoke call
-    // does not currently need to check the HRESULT, so that needs to be updated
-    // if any new errors are returned.
-
-    *pbShouldCreate = false;
-
-    if(
-        // Types that have managed state but don't participate in the
-        // peer tree require a strong ref
-        pObject->ControlsManagedPeerLifetime()
-
-        ||
-        // If an object is being parsed (and it needs protection in the managed tree),
-        // it requires a strong ref
-        (pObject->IsParsing() || pObject->ParserOwnsParent())
-        && pObject->ParticipatesInManagedTree() )
-    {
-        *pbShouldCreate = true;
-    }
-
-//Cleanup:
-    RRETURN(hr);
-}
-
-//-------------------------------------------------------------------------
-//
-//  Function: DependencyObject_GetTypeIndex
-//
-//  Return the GetTypeIndex() of a DO.
-//
-//-------------------------------------------------------------------------
-_Check_return_ HRESULT DependencyObject_GetTypeIndex(
-    _In_ CDependencyObject* pObject,
-    _Out_ KnownTypeIndex* piTypeIndex)
-{
-    HRESULT hr = S_OK;
-
-    // NOTE: This function should always return S_OK.  We've made the return
-    // type HRESULT for future versioning opportunity.  The managed pinvoke call
-    // does not currently need to check the HRESULT, so that needs to be updated
-    // if any new errors are returned.
-
-    *piTypeIndex = pObject->GetTypeIndex();
-
-//Cleanup:
-    RRETURN(hr);
-}
 
 //---------------------------------------------------------------------------
 //
@@ -2010,50 +1947,6 @@ _Check_return_ HRESULT CreateObjectByTypeIndex(
 }
 
 
-//------------------------------------------------------------------------
-//
-//  Method:   NotifyHasManagedPeer
-//
-//  Synopsis:
-//      Called by the framework to indicate that a managed peer
-//      has been created for a CDependencyObject.
-//
-//------------------------------------------------------------------------
-_Check_return_ HRESULT NotifyHasManagedPeer(
-    _In_ XHANDLE hObject,
-    _In_ ValueType nType,
-    _In_ bool bIsCustomType,
-    _In_ bool bIsGCRoot)
-{
-    switch (nType)
-    {
-    case valueObject :
-        {
-            CDependencyObject *pIO = NULL;
-
-            pIO = (CDependencyObject *) hObject;
-            IFCEXPECT_RETURN(pIO);
-
-            #if DBG
-            // Set a flag that OnManagedPeerCreated is being called
-            pIO->PreOnManagedPeerCreated();
-            #endif
-
-            IFC_RETURN(pIO->OnManagedPeerCreated(bIsCustomType, bIsGCRoot));
-
-            #if DBG
-            // Assert that OnManagedPeerCreated was called on the base (not completely overridden)
-            pIO->PostOnManagedPeerCreated();
-            #endif
-        }
-        break;
-    default :
-        ASSERT(0);
-        break;
-    }
-
-    return S_OK;
-}
 
 //------------------------------------------------------------------------
 //

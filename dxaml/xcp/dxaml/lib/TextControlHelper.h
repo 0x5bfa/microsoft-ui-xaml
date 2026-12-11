@@ -12,7 +12,7 @@ namespace TextControlHelper
     {
         handled = false;
         ctl::ComPtr<DependencyObject> peer;
-        IFC_RETURN(DXamlCore::GetCurrent()->TryGetPeer(pNativeObject, &peer));
+        IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(pNativeObject, &peer));
 
         if (peer)
         {
@@ -60,7 +60,7 @@ namespace TextControlHelper
     _Check_return_ HRESULT QueueUpdateSelectionFlyoutVisibility(_In_ CDependencyObject *pNativeObject)
     {
         ctl::ComPtr<DependencyObject> peer;
-        IFC_RETURN(DXamlCore::GetCurrent()->TryGetPeer(pNativeObject, &peer));
+        IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(pNativeObject, &peer));
 
         if (peer)
         {

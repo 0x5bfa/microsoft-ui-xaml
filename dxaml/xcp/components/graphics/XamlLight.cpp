@@ -86,7 +86,7 @@ const xstring_ptr& CXamlLight::GetLightId()
 {
     if (m_lightId.IsNull())
     {
-        DirectUI::XamlLight* dxamlLight = static_cast<DirectUI::XamlLight*>(GetDXamlPeer());
+        DirectUI::XamlLight* dxamlLight = static_cast<DirectUI::XamlLight*>(GetRuntimeInterfaceNoRef());
 
         wrl::Wrappers::HString idHstring;
         IFCFAILFAST(dxamlLight->GetIdProtected(idHstring.GetAddressOf()));
@@ -127,9 +127,9 @@ _Check_return_ HRESULT CXamlLight::EnterImpl(_In_ CDependencyObject *pNamescopeO
     {
         m_needsSubtreeRewalk = true;
 
-        DirectUI::XamlLight* dxamlLight = static_cast<DirectUI::XamlLight*>(GetDXamlPeer());
+        DirectUI::XamlLight* dxamlLight = static_cast<DirectUI::XamlLight*>(GetRuntimeInterfaceNoRef());
         CDependencyObject* parent = GetParentInternal(false);
-        DirectUI::UIElement* parentUIE = static_cast<DirectUI::UIElement*>(parent->GetDXamlPeer());
+        DirectUI::UIElement* parentUIE = static_cast<DirectUI::UIElement*>(parent->GetRuntimeInterfaceNoRef());
         IFCFAILFAST(dxamlLight->OnConnectedProtected(parentUIE));
     }
 
@@ -148,9 +148,9 @@ _Check_return_ HRESULT CXamlLight::LeaveImpl(_In_ CDependencyObject *pNamescopeO
             SetCoordinateSpace(nullptr);
         }
 
-        DirectUI::XamlLight* dxamlLight = static_cast<DirectUI::XamlLight*>(GetDXamlPeer());
+        DirectUI::XamlLight* dxamlLight = static_cast<DirectUI::XamlLight*>(GetRuntimeInterfaceNoRef());
         CDependencyObject* parent = GetParentInternal(false);
-        DirectUI::UIElement* parentUIE = static_cast<DirectUI::UIElement*>(parent->GetDXamlPeer());
+        DirectUI::UIElement* parentUIE = static_cast<DirectUI::UIElement*>(parent->GetRuntimeInterfaceNoRef());
         IFCFAILFAST(dxamlLight->OnDisconnectedProtected(parentUIE));
     }
 

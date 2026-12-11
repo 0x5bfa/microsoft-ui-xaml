@@ -93,7 +93,7 @@ Popup::OnClosed(_In_ CDependencyObject* pNativePopup)
     ctl::ComPtr<DependencyObject> spPopupAsDO;
 
     ASSERT(pNativePopup != NULL);
-    IFC_RETURN(DXamlCore::GetCurrent()->TryGetPeer(pNativePopup, &spPopupAsDO));
+    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(pNativePopup, &spPopupAsDO));
 
     if (spPopupAsDO)
     {
@@ -580,11 +580,11 @@ Popup::GetTabStop(
 
     if (pTabStopNativeDO)
     {
-        IFC(DXamlCore::GetCurrent()->GetPeer(pTabStopNativeDO, ppTabStop));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pTabStopNativeDO, ppTabStop));
     }
     else
     {
-        IFC(DXamlCore::GetCurrent()->GetPeer(GetHandle(), ppTabStop));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(GetHandle(), ppTabStop));
     }
 
 Cleanup:
@@ -645,7 +645,7 @@ Popup::OnXamlRootChanged(
 /*static*/ void Popup::OnIslandLostFocus(_In_ CDependencyObject* nativePopup)
 {
     ctl::ComPtr<DependencyObject> popupAsDO;
-    if (SUCCEEDED(DXamlCore::GetCurrent()->GetPeer(nativePopup, &popupAsDO)))
+    if (SUCCEEDED(DirectUI::DependencyObject::GetRuntimeInterface(nativePopup, &popupAsDO)))
     {
         ctl::ComPtr<DirectUI::Popup> popup;
         IFCFAILFAST(popupAsDO.As(&popup));
@@ -1173,7 +1173,7 @@ _Check_return_ HRESULT Popup::SetPositionFromPlacement(float xPlacementTargetAdj
                 if (placementTargetPopupCore)
                 {
                     ctl::ComPtr<DependencyObject> placementTargetPopupAsDO;
-                    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(placementTargetPopupCore, &placementTargetPopupAsDO));
+                    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(placementTargetPopupCore, &placementTargetPopupAsDO));
 
                     ctl::ComPtr<Popup> placementTargetPopup;
                     IFC_RETURN(placementTargetPopupAsDO.As(&placementTargetPopup));

@@ -507,7 +507,7 @@ _Check_return_ HRESULT
 
         if (spFirstFocusableElementCDO != nullptr)
         {
-            IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(spFirstFocusableElementCDO, &spFirstFocusableElementDO));
+            IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(spFirstFocusableElementCDO, &spFirstFocusableElementDO));
             CFocusManager *pFocusManager = VisualTree::GetFocusManagerForElement(GetHandle());
 
             InitialFocusSIPSuspender setInitalFocusTrue(pFocusManager);

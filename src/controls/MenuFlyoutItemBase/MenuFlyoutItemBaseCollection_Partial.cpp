@@ -130,7 +130,7 @@ MenuFlyoutItemBaseCollection::ValidateItem(_In_ CDependencyObject* pItem)
 {
     ctl::ComPtr<DependencyObject> spItemManagedPeer;
 
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(pItem, &spItemManagedPeer));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pItem, &spItemManagedPeer));
     if (!ctl::is<IMenuFlyoutItemBase>(spItemManagedPeer))
     {
         IFC_RETURN(E_INVALIDARG);
@@ -143,7 +143,7 @@ _Check_return_ HRESULT
 MenuFlyoutItemBaseCollection::NotifyMenuFlyoutOfCollectionChange()
 {
     ctl::ComPtr<DependencyObject> ownerAsDO;
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(static_cast<CCollection*>(GetHandle())->GetOwner(), &ownerAsDO));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(static_cast<CCollection*>(GetHandle())->GetOwner(), &ownerAsDO));
 
     auto ownerAsMenuFlyout = ownerAsDO.AsOrNull<IMenuFlyout>();
 

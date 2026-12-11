@@ -79,7 +79,7 @@ _Check_return_ HRESULT CMediaPlayerElement::MeasureOverride(_In_ XSIZEF availabl
 
 void CMediaPlayerElement::CleanupDeviceRelatedResourcesRecursive(_In_ bool cleanupDComp)
 {
-    DirectUI::MediaPlayerElement* mediaPlayerElement = static_cast<DirectUI::MediaPlayerElement*>(GetDXamlPeer());
+    DirectUI::MediaPlayerElement* mediaPlayerElement = static_cast<DirectUI::MediaPlayerElement*>(GetRuntimeInterfaceNoRef());
     if (mediaPlayerElement)
     {
         mediaPlayerElement->CleanupDeviceRelatedResources(cleanupDComp);

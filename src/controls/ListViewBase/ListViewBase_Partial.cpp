@@ -1443,7 +1443,7 @@ _Check_return_ HRESULT ListViewBase::ProcessCandidateTabStopOverride(
                 {
                     ctl::ComPtr<DependencyObject> tabStop;
 
-                    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(tabStopNative, &tabStop));
+                    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(tabStopNative, &tabStop));
 
                     *ppNewTabStop = static_cast<DependencyObject*>(tabStop.Detach());
                 }
@@ -1898,7 +1898,7 @@ _Check_return_ HRESULT ListViewBase::GetNextTabStop(
         {
             ctl::ComPtr<DependencyObject> spNextElementFromBack;
 
-            IFC(DXamlCore::GetCurrent()->GetPeer(pNextElementFromBack, &spNextElementFromBack));
+            IFC(DirectUI::DependencyObject::GetRuntimeInterface(pNextElementFromBack, &spNextElementFromBack));
             IFC(spNextElementFromBack.As(&spNextElement));
         }
     }
@@ -2439,7 +2439,7 @@ _Check_return_ HRESULT ListViewBase::GetNextFocusablePeer(
     if (nextFocusableElement)
     {
         ctl::ComPtr<DependencyObject> spOutsidePeer;
-        IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(nextFocusableElement, &spOutsidePeer));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nextFocusableElement, &spOutsidePeer));
         IFC_RETURN(spOutsidePeer.MoveTo(ppOutsidePeer));
     }
 

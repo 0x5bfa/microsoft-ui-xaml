@@ -95,7 +95,7 @@ _Check_return_ HRESULT ActivationAPI::ActivateInstance(_In_ const CClassInfo* pT
         IFC(pfnCreate(&pCoreObject, &cp));
 
         // Make the WinRT object available through the activation factory.
-        IFC(pCore->GetPeer(pOuter, pCoreObject, &spDO));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pOuter, pCoreObject, &spDO));
         *ppInstance = ctl::iinspectable_cast(spDO.Detach());
     }
     else
@@ -244,7 +244,7 @@ _Check_return_ HRESULT ActivationAPI::ActivateAutomationInstance(_In_ const CCla
     IFC(pfnCreate(&pCoreObject, &cp));
 
     // And then create the framework object.
-    IFC(pCore->GetPeer(pOuter, pCoreObject, &spDO));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pOuter, pCoreObject, &spDO));
     *ppInstance = ctl::iinspectable_cast(spDO.Detach());
 
 Cleanup:

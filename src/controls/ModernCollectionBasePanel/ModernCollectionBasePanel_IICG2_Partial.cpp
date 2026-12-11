@@ -120,7 +120,7 @@ _Check_return_ HRESULT ModernCollectionBasePanel::GetRootOfItemTemplateAsContain
                     if (expandedTemplateCoreNoRef)
                     {
                         ctl::ComPtr<xaml::IDependencyObject> expandedTemplate;
-                        IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(expandedTemplateCoreNoRef, expandedTemplate.GetAddressOf()));
+                        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(expandedTemplateCoreNoRef, expandedTemplate.GetAddressOf()));
                         BOOLEAN isOwnContainer = FALSE;
                         IFC_RETURN(host->IsItemItsOwnContainer(expandedTemplate.Cast<IInspectable>(), &isOwnContainer));
                         if (isOwnContainer)

@@ -229,7 +229,7 @@ PointerPointTransform::CreatePointerPointTransform(
         transformNative.ReleaseAndGetAddressOf()));
 
     ctl::ComPtr<DependencyObject> transformPeer;
-    IFC_RETURN(dxamlCore->GetPeer(transformNative.get(), &transformPeer));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(transformNative.get(), &transformPeer));
     ctl::ComPtr<IGeneralTransform> transform;
     IFC_RETURN(transformPeer.As(&transform));
 

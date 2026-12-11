@@ -746,7 +746,7 @@ _Check_return_ HRESULT CXamlIslandRoot::OnIslandLostFocus()
             if (focusedObject && focusedObject->GetTypeIndex() == KnownTypeIndex::Panel)
             {
                 ctl::ComPtr<DirectUI::DependencyObject> peer;
-                IFC_RETURN(DirectUI::DXamlCore::GetCurrent()->TryGetPeer(focusedObject, &peer));
+                IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(focusedObject, &peer));
                 if (peer)
                 {
                     ctl::ComPtr<IHwndComponentHost> host;

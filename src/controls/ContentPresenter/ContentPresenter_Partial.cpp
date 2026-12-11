@@ -50,7 +50,7 @@ ContentPresenter::OnContentTemplateChangedCallback(
     ctl::ComPtr<IDataTemplate> spOldContentTemplate;
     ctl::ComPtr<IDataTemplate> spNewContentTemplate;
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(pTarget, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pTarget, &spTarget));
     IFC(spTarget.As(&spContentPresenter));
 
     IFC(PropertyChangedParamsHelper::GetObjects(args, &spOldValue, &spNewValue));
@@ -99,7 +99,7 @@ ContentPresenter::OnContentTemplateSelectorChangedCallback(
     ctl::ComPtr<IDataTemplateSelector> spOldContentTemplateSelector;
     ctl::ComPtr<IDataTemplateSelector> spNewContentTemplateSelector;
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(pTarget, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pTarget, &spTarget));
     IFC(spTarget.As(&spContentPresenter));
 
     IFC(PropertyChangedParamsHelper::GetObjects(args, &spOldValue, &spNewValue));
@@ -123,7 +123,7 @@ ContentPresenter::OnChildrenCleared(
 
     IFCPTR(nativeTarget);
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(nativeTarget, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
     IFC(spTarget.As(&spContentPresenter));
 
     IFC(spContentPresenter.Cast<ContentPresenter>()->OnChildrenCleared());
@@ -166,7 +166,7 @@ ContentPresenter::BindDefaultTextBlock(
     ctl::ComPtr<Binding> spTextBinding;
 
     ASSERT(pTextBlock != NULL);
-    IFC(DXamlCore::GetCurrent()->GetPeer(pTextBlock, &spTextBlockAsDO));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pTextBlock, &spTextBlockAsDO));
     IFC(spTextBlockAsDO.As(&spTextBlock));
 
 #if DBG

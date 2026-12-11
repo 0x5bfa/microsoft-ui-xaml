@@ -132,7 +132,7 @@ _Check_return_ HRESULT TextControlFlyoutHelper::AddProofingFlyout(_In_ CFlyoutBa
     if (!activeFlyout)
     {
         ctl::ComPtr<FlyoutBase> flyoutBase;
-        IFC_RETURN(core->GetPeer<FlyoutBase>(flyout, &flyoutBase));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface<FlyoutBase>(flyout, &flyoutBase));
 
         activeFlyout = new TextControlFlyout(flyout, true /* isProofingFlyout */);
         core->SetTextControlFlyout(flyoutBase.Get(), activeFlyout);
@@ -187,7 +187,7 @@ _Check_return_ HRESULT TextControlFlyoutHelper::ShowAt(_In_ CFlyoutBase* flyout,
     if (!activeFlyout)
     {
         ctl::ComPtr<FlyoutBase> flyoutBase;
-        IFC_RETURN(core->GetPeer<FlyoutBase>(flyout, &flyoutBase));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface<FlyoutBase>(flyout, &flyoutBase));
 
         activeFlyout = new TextControlFlyout(flyout, false /* isProofingFlyout */);
         core->SetTextControlFlyout(flyoutBase.Get(), activeFlyout);
@@ -214,7 +214,7 @@ TextControlFlyout::TextControlFlyout(_In_ CFlyoutBase* flyout, bool isProofingFl
     m_flyoutWeakRef = xref::get_weakref(flyout);
 
     ctl::ComPtr<FlyoutBase> flyoutBase;
-    VERIFYHR(DXamlCore::GetCurrent()->GetPeer<FlyoutBase>(flyout, &flyoutBase));
+    VERIFYHR(DirectUI::DependencyObject::GetRuntimeInterface<FlyoutBase>(flyout, &flyoutBase));
 
     xaml_primitives::FlyoutShowMode showMode;
     VERIFYHR(flyoutBase->get_ShowMode(&showMode));
@@ -331,7 +331,7 @@ void TextControlFlyout::SetActiveOwner(_In_ CFrameworkElement* owner)
     m_activeOwnerWeakRef = xref::get_weakref(owner);
 
     ctl::ComPtr<UIElement> ownerAsUI;
-    VERIFYHR(DXamlCore::GetCurrent()->GetPeer<UIElement>(owner, &ownerAsUI));
+    VERIFYHR(DirectUI::DependencyObject::GetRuntimeInterface<UIElement>(owner, &ownerAsUI));
 
     VERIFYHR(m_activeOwnerLosingFocusEventHandler.AttachEventHandler(
         ownerAsUI.Get(),
@@ -383,7 +383,7 @@ _Check_return_ HRESULT TextControlFlyout::ClearActiveOwnerEventHandlers()
     if (activeOwner)
     {
         ctl::ComPtr<IInspectable> ownerAsI;
-        IFC_RETURN(DXamlCore::GetCurrent()->GetPeer<IInspectable>(activeOwner, &ownerAsI));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface<IInspectable>(activeOwner, &ownerAsI));
 
         IFC_RETURN(m_activeOwnerLosingFocusEventHandler.DetachEventHandler(ownerAsI.Get()));
     }

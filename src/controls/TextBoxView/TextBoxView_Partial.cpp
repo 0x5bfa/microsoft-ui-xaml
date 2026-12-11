@@ -690,7 +690,7 @@ _Check_return_ HRESULT TextBoxView::NotifyOffsetsChanging(
         ctl::ComPtr<DependencyObject> textBoxViewPeer;
         ctl::ComPtr<IInspectable> scrollOwnerAsInspectable;
 
-        IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(textBoxView, &textBoxViewPeer));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(textBoxView, &textBoxViewPeer));
         IFC_RETURN(static_cast<TextBoxView*>(textBoxViewPeer.Get())->get_ScrollOwner(&scrollOwnerAsInspectable));
 
         if (scrollOwnerAsInspectable)
@@ -732,7 +732,7 @@ _Check_return_ HRESULT TextBoxView::InvalidateScrollInfo(_In_ CDependencyObject*
     ASSERT(pTextBoxView != NULL);
 
     // Get the framework peer.
-    IFC(DXamlCore::GetCurrent()->GetPeer(pTextBoxView, &pPeer));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pTextBoxView, &pPeer));
     pTextBoxViewPeer = static_cast<TextBoxView*>(pPeer);
 
     // Do the work.
@@ -905,7 +905,7 @@ _Check_return_ HRESULT TextBoxView::PostDispatcherCallback(
     ctl::WeakRefPtr spWeakRef;
 
     ASSERT(pNativeTextBoxView);
-    IFC(DXamlCore::GetCurrent()->GetPeer(pNativeTextBoxView, spTarget.GetAddressOf()));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pNativeTextBoxView, spTarget.GetAddressOf()));
 
     IFC(spTarget.AsWeak(&spWeakRef));
 

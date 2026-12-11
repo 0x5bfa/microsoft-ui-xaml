@@ -232,7 +232,7 @@ _Check_return_ HRESULT MenuFlyoutItem::AddProofingItemHandlerStatic(_In_ CDepend
 {
     ctl::ComPtr<DependencyObject> peer;
 
-    IFC_RETURN(DXamlCore::GetCurrent()->TryGetPeer(pMenuFlyoutItem, &peer));
+    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(pMenuFlyoutItem, &peer));
 
     if (!peer)
     {

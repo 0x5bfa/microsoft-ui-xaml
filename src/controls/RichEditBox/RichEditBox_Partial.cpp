@@ -492,7 +492,7 @@ _Check_return_ HRESULT RichEditBox::OnApplyTemplateHandler(_In_ CDependencyObjec
     // Get the framework peer.
     //
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(pNativeRichEditBox, &spPeer));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pNativeRichEditBox, &spPeer));
     pRichEditBoxNoRef = spPeer.Cast<RichEditBox>();
 
     //
@@ -527,7 +527,7 @@ Cleanup:
 _Check_return_ HRESULT RichEditBox::OnTextChangingHandler(_In_ CDependencyObject *pNativeRichEditBox, _In_ bool fTextChanged)
 {
     ctl::ComPtr<DependencyObject> peer;
-    IFC_RETURN(DXamlCore::GetCurrent()->TryGetPeer(pNativeRichEditBox, &peer));
+    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(pNativeRichEditBox, &peer));
 
     if (!peer)
     {
@@ -564,7 +564,7 @@ _Check_return_ HRESULT RichEditBox::OnSelectionChangingHandler(
     *wasCanceled = FALSE;
 
     ctl::ComPtr<DependencyObject> peer;
-    IFC_RETURN(DXamlCore::GetCurrent()->TryGetPeer(nativeRichEditBox, &peer));
+    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(nativeRichEditBox, &peer));
 
     if (!peer)
     {
@@ -803,7 +803,7 @@ _Check_return_ HRESULT RichEditBox::ShowPlaceholderTextHandler(_In_ CDependencyO
     // Get the framework peer.
     //
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(pNativeRichEditBox, &spPeer));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pNativeRichEditBox, &spPeer));
     pRichEditBoxNoRef = spPeer.Cast<RichEditBox>();
 
     IFC(pRichEditBoxNoRef->UpdatePlaceholderTextPresenterVisibility(isEnabled));

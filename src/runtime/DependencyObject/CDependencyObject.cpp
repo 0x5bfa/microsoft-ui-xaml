@@ -1745,7 +1745,7 @@ CDependencyObject::OnParentChange(
 // Ensure that given parent/association owner or an ancestor is pegged as GC root, so that its
 // subtree can be marked as reachable during GC walk.
 //
-// Peers are pegged at creation, (see DXamlCore::GetPeerPrivate's call to SetReferenceTrackerPeg,)
+// Initializing the COM interfaces gives the object a reference tracker peg.
 // because they will be walked for GC by the reference tracker. However, a core object without a peer
 // need not be pegged at creation, because it cannot be be walked for GC until it is added
 // to m_PegNoRefCoreObjectsWithoutPeers or to a subtree. When a core object is added
@@ -1759,7 +1759,7 @@ void CDependencyObject::EnsureGCRootPegOnAncestor(
     bool pegParent = false;
 
     // If this parent/association owner has a peer, it is either reachable from a pegged
-    // ancestor or pegged as a GC root because of parsing (see DependencyObject_ShouldCreatePeerWithStrongRef)
+    // ancestor or pegged as a GC root because of parsing
     // or GetPeer's SetReferenceTrackerPeg(). So there is nothing more to do.
     if (!pParentOrAssociationOwner->HasManagedPeer())
     {
@@ -2487,7 +2487,7 @@ _Check_return_ HRESULT CDependencyObject::OnManagedPeerCreated(XUINT32 fIsCustom
         ASSERT(!HasEverHadManagedPeer());
     }
 
-    m_pLastDXAMLPeerNoRef = GetDXamlPeer();
+    m_pLastDXAMLPeerNoRef = GetRuntimeInterfaceNoRef();
     #endif
 
     SetHasEverHadManagedPeer(true);
@@ -3735,7 +3735,7 @@ bool CDependencyObject::TryGetSourceInfoFromPeer(
     // to cast the peer to an IUnknown since because the compiler doesn't think the object can be casted due to the forward declaration
     // of DependencyObject.
     ctl::ComPtr<xaml::ISourceInfoPrivate> spSourceInfo;
-    if (FAILED(reinterpret_cast<IUnknown*>(GetDXamlPeer())->QueryInterface<xaml::ISourceInfoPrivate>(spSourceInfo.GetAddressOf())))
+    if (FAILED(reinterpret_cast<IUnknown*>(GetRuntimeInterfaceNoRef())->QueryInterface<xaml::ISourceInfoPrivate>(spSourceInfo.GetAddressOf())))
     {
         return false;
     }

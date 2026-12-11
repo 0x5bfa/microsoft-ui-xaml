@@ -94,7 +94,7 @@ _Check_return_ HRESULT TextPointer::get_ParentImpl(
     pDO = result.AsObject();
     if (pDO != NULL)
     {
-        IFC(pCore->GetPeer(pDO, &pParent));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pDO, &pParent));
         *pValue = pParent;
         pParent = NULL;
     }
@@ -130,7 +130,7 @@ _Check_return_ HRESULT TextPointer::get_VisualParentImpl(
     pDO = result.AsObject();
     if (pDO != NULL)
     {
-        IFC(pCore->GetPeer(pDO, &pParent));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pDO, &pParent));
         IFC(ctl::do_query_interface(*pValue, pParent));
     }
 
@@ -220,7 +220,7 @@ _Check_return_ HRESULT TextPointer::GetPositionAtOffsetImpl(
     pDO = result.AsObject();
     if (pDO != NULL)
     {
-        IFC(pCore->GetPeer(pDO, &spPositionAtOffsetInternalPointer));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pDO, &spPositionAtOffsetInternalPointer));
         IFC(DirectUI::TextPointer::CreateInstanceWithInternalPointer(
             spPositionAtOffsetInternalPointer.Cast<TextPointerWrapper>(),
             &pPositionAtOffset));

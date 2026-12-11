@@ -543,7 +543,7 @@ _Check_return_ HRESULT PasswordBox::OnApplyTemplateHandler(_In_ CPasswordBox *pN
     // Get the framework peer.
     //
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(pNativePasswordBox, &spPeer));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pNativePasswordBox, &spPeer));
     pPasswordBoxNoRef = spPeer.Cast<PasswordBox>();
 
     //
@@ -760,7 +760,7 @@ _Check_return_ HRESULT PasswordBox::ShowPlaceholderTextHandler(_In_ CDependencyO
     // Get the framework peer.
     //
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(pNativePasswordBox, &spPeer));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pNativePasswordBox, &spPeer));
     pPasswordBoxNoRef = spPeer.Cast<PasswordBox>();
 
     IFC(pPasswordBoxNoRef->UpdatePlaceholderTextPresenterVisibility(isEnabled));
@@ -1173,7 +1173,7 @@ _Check_return_ HRESULT PasswordBox::PasteFromClipboardImpl()
 _Check_return_ HRESULT PasswordBox::OnPasswordChangingHandler(_In_ CPasswordBox* const nativePasswordBox, _In_ bool passwordChanged)
 {
     ctl::ComPtr<DependencyObject> peer;
-    IFC_RETURN(DXamlCore::GetCurrent()->TryGetPeer(nativePasswordBox, &peer));
+    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(nativePasswordBox, &peer));
 
     if (!peer)
     {

@@ -186,7 +186,7 @@ _Check_return_ HRESULT DirectUI::TextBlock::GetContentEdge(
     if (pDO != NULL)
     {
         ctl::ComPtr<DependencyObject> spInternalPointer;
-        IFC(pCore->GetPeer(pDO, &spInternalPointer));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pDO, &spInternalPointer));
         IFC(DirectUI::TextPointer::CreateInstanceWithInternalPointer(
             spInternalPointer.Cast<TextPointerWrapper>(),
             &spPointer));
@@ -224,7 +224,7 @@ _Check_return_ HRESULT DirectUI::TextBlock::GetSelectionEdge(
     {
         ctl::ComPtr<DependencyObject> spInternalPointer;
 
-        IFC(pCore->GetPeer(pDO, &spInternalPointer));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pDO, &spInternalPointer));
         IFC(DirectUI::TextPointer::CreateInstanceWithInternalPointer(
             spInternalPointer.Cast<TextPointerWrapper>(),
             &spPointer));
@@ -263,7 +263,7 @@ bool TextBlock::HasDataboundText(_In_ CTextBlock* nativeTextBlock)
 {
     ctl::ComPtr<DependencyObject> textBlockAsDO;
 
-    IFCFAILFAST(DXamlCore::GetCurrent()->GetPeer(nativeTextBlock, &textBlockAsDO));
+    IFCFAILFAST(DirectUI::DependencyObject::GetRuntimeInterface(nativeTextBlock, &textBlockAsDO));
 
     if (textBlockAsDO)
     {

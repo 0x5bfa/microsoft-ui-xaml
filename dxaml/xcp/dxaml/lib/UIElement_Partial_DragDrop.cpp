@@ -147,7 +147,7 @@ _Check_return_ HRESULT UIElement::NotifyCanDragChanged(
 
     IFCPTR_RETURN(nativeTarget);
 
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(nativeTarget, &spTarget));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
     IFC_RETURN(spTarget.Cast<UIElement>()->ConfigureAutomaticDragHelper(!!fCanDrag));
 
     return S_OK;
@@ -282,7 +282,7 @@ UIElement::OnDirectManipulationDraggingStarted(
 
     ASSERT(nativeTarget);
 
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(nativeTarget, &spTarget));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
     IFC_RETURN(spTarget.As(&spUIElement));
 
     // This handler is attached/detached when CanDrag changes. It is possible that we have 

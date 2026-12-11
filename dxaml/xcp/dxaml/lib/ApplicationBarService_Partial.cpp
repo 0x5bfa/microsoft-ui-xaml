@@ -560,7 +560,7 @@ ApplicationBarService::FocusApplicationBar(
         IFC(GetFirstFocusableElementFromAppBars(spTopAppBar.Get(), spBottomAppBar.Get(), m_shouldTopGetFocus ? AppBarTabPriority_Top : AppBarTabPriority_Bottom, FALSE /* Is backward */, &pNewTabStopCDO));
 
         if (pNewTabStopCDO) {
-            IFC(DXamlCore::GetCurrent()->GetPeer(pNewTabStopCDO, &spNewTabStopDO));
+            IFC(DirectUI::DependencyObject::GetRuntimeInterface(pNewTabStopCDO, &spNewTabStopDO));
             if (spNewTabStopDO)
             {
                 IFC(DependencyObject::SetFocusedElement(spNewTabStopDO.Get(), focusState, FALSE /*animateIfBringIntoView*/, &focusUpdated));
@@ -1756,7 +1756,7 @@ ApplicationBarService::ProcessTabStopOverride(
     }
     if (pNewTabStop)
     {
-        IFC(DXamlCore::GetCurrent()->GetPeer(pNewTabStop, ppNewTabStop));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pNewTabStop, ppNewTabStop));
         *pIsTabStopOverridden = TRUE;
     }
 
@@ -2352,7 +2352,7 @@ ApplicationBarServiceStatics::GetAppBarStatus(
     *pBottomWidth = 0;
     *pBottomHeight = 0;
 
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(object, &objectDo));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(object, &objectDo));
     if (objectDo)
     {
         if (const auto xamlRoot = XamlRoot::GetImplementationForElementStatic(objectDo.Get()))

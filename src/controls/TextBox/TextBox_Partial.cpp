@@ -846,7 +846,7 @@ _Check_return_ HRESULT TextBox::OnApplyTemplateHandler(_In_ CDependencyObject* p
     // Get the framework peer.
     //
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(pNativeTextBox, &spPeer));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pNativeTextBox, &spPeer));
     pTextBoxNoRef = spPeer.Cast<TextBox>();
 
     //
@@ -921,7 +921,7 @@ Cleanup:
 _Check_return_ HRESULT TextBox::OnTextChangingHandler(_In_ CTextBox* const pNativeTextBox, _In_ bool fTextChanged)
 {
     ctl::ComPtr<DependencyObject> peer;
-    IFC_RETURN(DXamlCore::GetCurrent()->TryGetPeer(pNativeTextBox, &peer));
+    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(pNativeTextBox, &peer));
 
     ctl::ComPtr<ITextBox> control;
     IFC_RETURN(peer.As(&control));
@@ -976,7 +976,7 @@ _Check_return_ HRESULT TextBox::ShowPlaceholderTextHandler(_In_ CDependencyObjec
     // Get the framework peer.
     //
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(pNativeTextBox, &spPeer));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pNativeTextBox, &spPeer));
     pTextBoxNoRef = spPeer.Cast<TextBox>();
 
     IFC(pTextBoxNoRef->UpdatePlaceholderTextPresenterVisibility(isEnabled));
@@ -1004,7 +1004,7 @@ _Check_return_ HRESULT TextBox::GetBringIntoViewOnFocusChange(_In_ CDependencyOb
     // Get the framework peer.
     //
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(pNativeTextBox, &spPeer));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pNativeTextBox, &spPeer));
     IFC(ScrollViewerFactory::GetBringIntoViewOnFocusChangeStatic(spPeer.Get(), &bringIntoViewOnFocusChange));
 
     *pBringIntoViewOnFocusChange = !!bringIntoViewOnFocusChange;
@@ -1297,7 +1297,7 @@ _Check_return_ HRESULT TextBox::OnBeforeTextChangingHandler(_In_ CTextBox* const
 {
     ctl::ComPtr<DependencyObject> peer;
 
-    IFC_RETURN(DXamlCore::GetCurrent()->TryGetPeer(nativeTextBox, &peer));
+    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(nativeTextBox, &peer));
 
     if (!peer)
     {
@@ -1342,7 +1342,7 @@ _Check_return_ HRESULT TextBox::OnSelectionChangingHandler(
     *wasCanceled = FALSE;
     ctl::ComPtr<DependencyObject> peer;
 
-    IFC_RETURN(DXamlCore::GetCurrent()->TryGetPeer(nativeTextBox, &peer));
+    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(nativeTextBox, &peer));
 
     if (!peer)
     {

@@ -30,7 +30,7 @@ namespace DirectUI
             false,
             &pLayoutTransitionElement));
 
-        IFC(DXamlCore::GetCurrent()->GetPeer(pLayoutTransitionElement, &spLteAsDO));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pLayoutTransitionElement, &spLteAsDO));
         IFC(spLteAsDO.CopyTo(ppTransitionElement));
 
     Cleanup:

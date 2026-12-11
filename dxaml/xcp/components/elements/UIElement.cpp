@@ -3709,10 +3709,10 @@ bool CUIElement::HasActiveBrushTransitions() const
 
         CManagedObjectReference* resultMOR = do_pointer_cast<CManagedObjectReference>(resultObject);
         if (resultMOR != nullptr
-            && resultMOR->GetDXamlPeer() != nullptr
-            && resultMOR->GetDXamlPeer()->GetTypeIndex() == KnownTypeIndex::ExternalObjectReference)
+            && resultMOR->GetRuntimeInterfaceNoRef() != nullptr
+            && resultMOR->GetRuntimeInterfaceNoRef()->GetTypeIndex() == KnownTypeIndex::ExternalObjectReference)
         {
-            auto resultEOR = static_cast<DirectUI::ExternalObjectReference*>(resultMOR->GetDXamlPeer());
+            auto resultEOR = static_cast<DirectUI::ExternalObjectReference*>(resultMOR->GetRuntimeInterfaceNoRef());
 
             wrl::ComPtr<IInspectable> transitionII;
             resultEOR->get_Target(transitionII.ReleaseAndGetAddressOf());

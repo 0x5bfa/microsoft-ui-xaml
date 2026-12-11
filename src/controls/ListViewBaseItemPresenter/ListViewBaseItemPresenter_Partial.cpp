@@ -77,7 +77,7 @@ ListViewBaseItemPresenter::VisitAnimationCommand(_In_ ListViewBaseItemAnimationC
                     IFC(ctl::make<Storyboard>(&spStoryboard));
                     IFC(spStoryboard->get_Children(&spTimelineCollection));
 
-                    IFC(DXamlCore::GetCurrent()->GetPeer(pAnimationTarget, &spTarget));
+                    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pAnimationTarget, &spTarget));
 
                     if (pCommand->m_pressed)
                     {
@@ -162,7 +162,7 @@ ListViewBaseItemPresenter::VisitAnimationCommand(_In_ ListViewBaseItemAnimationC
                     ctl::ComPtr<Storyboard> spStoryboard;
                     ctl::ComPtr<DependencyObject> spTarget;
 
-                    IFC(DXamlCore::GetCurrent()->GetPeer(pAnimationTarget, &spTarget));
+                    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pAnimationTarget, &spTarget));
 
                     IFC(ctl::make<Storyboard>(&spStoryboard));
                     IFC(spStoryboard->get_Children(&spTimelineCollection));
@@ -220,7 +220,7 @@ ListViewBaseItemPresenter::VisitAnimationCommand(_In_ ListViewBaseItemAnimationC
                         ctl::ComPtr<Storyboard> spStoryboard;
                         ctl::ComPtr<DependencyObject> spTarget;
 
-                        IFC(DXamlCore::GetCurrent()->GetPeer(pAnimationTarget, &spTarget));
+                        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pAnimationTarget, &spTarget));
 
                         IFC(ctl::make<Storyboard>(&spStoryboard));
                         IFC(spStoryboard->get_Children(&spTimelineCollection));
@@ -315,8 +315,8 @@ ListViewBaseItemPresenter::VisitAnimationCommand(_In_ ListViewBaseItemAnimationC
                     ctl::ComPtr<DependencyObject> spBaseTarget;
                     ctl::ComPtr<DependencyObject> spFadeTarget;
 
-                    IFC(DXamlCore::GetCurrent()->GetPeer(pBaseAnimationTarget, &spBaseTarget));
-                    IFC(DXamlCore::GetCurrent()->GetPeer(pFadeOutAnimationTarget, &spFadeTarget));
+                    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pBaseAnimationTarget, &spBaseTarget));
+                    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pFadeOutAnimationTarget, &spFadeTarget));
 
                     IFC(ctl::make<Storyboard>(&spStoryboard));
                     IFC(spStoryboard->get_Children(&spTimelineCollection));
@@ -555,7 +555,7 @@ ListViewBaseItemPresenter::VisitAnimationCommand(_In_ ListViewBaseItemAnimationC
 
                     if (pAnimationTarget)
                     {
-                        IFC(DXamlCore::GetCurrent()->GetPeer(pAnimationTarget, &spTarget));
+                        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pAnimationTarget, &spTarget));
 
                         IFC(ctl::make<Storyboard>(&spStoryboard));
 
@@ -610,7 +610,7 @@ ListViewBaseItemPresenter::VisitAnimationCommand(_In_ ListViewBaseItemAnimationC
 
                     if (pAnimationTarget)
                     {
-                        IFC(DXamlCore::GetCurrent()->GetPeer(pAnimationTarget, &spTarget));
+                        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pAnimationTarget, &spTarget));
 
                         if (!spStoryboard)
                         {
@@ -765,7 +765,7 @@ ListViewBaseItemPresenter::VisitAnimationCommand(_In_ ListViewBaseItemAnimationC
 
                     if (animationTarget)
                     {
-                        IFC(DXamlCore::GetCurrent()->GetPeer(animationTarget, &target));
+                        IFC(DirectUI::DependencyObject::GetRuntimeInterface(animationTarget, &target));
 
                         IFC(ctl::make<Storyboard>(&storyboard));
 
@@ -805,7 +805,7 @@ ListViewBaseItemPresenter::VisitAnimationCommand(_In_ ListViewBaseItemAnimationC
 
                     if (animationTarget)
                     {
-                        IFC(DXamlCore::GetCurrent()->GetPeer(animationTarget, &target));
+                        IFC(DirectUI::DependencyObject::GetRuntimeInterface(animationTarget, &target));
 
                         if (!storyboard)
                         {
@@ -943,7 +943,7 @@ ListViewBaseItemPresenter::VisitAnimationCommand(_In_ ListViewBaseItemAnimationC
                 {
                     ctl::ComPtr<DependencyObject> target;
 
-                    IFC(DXamlCore::GetCurrent()->GetPeer(animationTarget, &target));
+                    IFC(DirectUI::DependencyObject::GetRuntimeInterface(animationTarget, &target));
                     IFC(ctl::make<Storyboard>(&storyboard));
 
                     ctl::ComPtr<wf::Collections::IVector<xaml_animation::Timeline*>> timelineCollection;

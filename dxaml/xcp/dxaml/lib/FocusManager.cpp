@@ -124,7 +124,7 @@ static void ConvertOptionsRectsToPhysical(
     if (candidate)
     {
         ctl::ComPtr<DependencyObject> peer;
-        IFC_RETURN(pCore->GetPeer(candidate, &peer));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(candidate, &peer));
         *ppCandidate = peer.AsOrNull<IInspectable>().Detach();
     }
 
@@ -158,7 +158,7 @@ FocusManagerFactory::GetFocusedElementImpl(
     if (pDO != nullptr)
     {
         ctl::ComPtr<DependencyObject> pFocusedElement;
-        IFC_RETURN(pCore->GetPeer(pDO, &pFocusedElement));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pDO, &pFocusedElement));
         IFC_RETURN(ctl::do_query_interface<IInspectable>(*ppFocusedObject, pFocusedElement.Get()));
     }
 
@@ -250,7 +250,7 @@ static _Check_return_ HRESULT TryMoveFocusStatic(
             && ctl::are_equal(GetAppVisibleXamlRootContent(contentRoot).Get(), searchRootAsDO.Get());
         if (shouldOverrideSearchRoot)
         {
-            IFC_RETURN(pCore->TryGetPeer(contentRoot->GetVisualTreeNoRef()->GetRootElementNoRef(), &searchRootAsDO));
+            IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(contentRoot->GetVisualTreeNoRef()->GetRootElementNoRef(), &searchRootAsDO));
         }
         else
         {
@@ -614,7 +614,7 @@ FocusManagerFactory::FindFirstFocusableElementImpl(_In_opt_ xaml::IDependencyObj
     if (element != nullptr)
     {
         ctl::ComPtr<DependencyObject> spPeer;
-        IFC_RETURN(pCore->GetPeer(element, &spPeer));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(element, &spPeer));
         *ppReturnValue = static_cast<xaml::IDependencyObject*>(spPeer.Detach());
     }
 
@@ -658,7 +658,7 @@ DirectUI::FocusManagerFactory::FindLastFocusableElementImpl(_In_opt_ xaml::IDepe
     if (element != nullptr)
     {
         ctl::ComPtr<DependencyObject> spPeer;
-        IFC_RETURN(pCore->GetPeer(element, &spPeer));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(element, &spPeer));
         *ppReturnValue = static_cast<xaml::IDependencyObject*>(spPeer.Detach());
     }
 
@@ -1036,7 +1036,7 @@ FocusManagerFactory::FindNextElementWithOptionsImpl(
         && ctl::are_equal(GetAppVisibleXamlRootContent(contentRoot).Get(), searchRootAsDO.Get());
     if (shouldOverrideSearchRoot)
     {
-        IFC_RETURN(DXamlCore::GetCurrent()->TryGetPeer(contentRoot->GetVisualTreeNoRef()->GetRootElementNoRef(), &searchRootAsDO));
+        IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(contentRoot->GetVisualTreeNoRef()->GetRootElementNoRef(), &searchRootAsDO));
     }
     else
     {
@@ -1090,7 +1090,7 @@ FocusManagerFactory::GetFocusedElementWithRootImpl(_In_ xaml::IXamlRoot* pXamlRo
     if (pDO != nullptr)
     {
         ctl::ComPtr<DependencyObject> pFocusedElement;
-        IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(pDO, &pFocusedElement));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pDO, &pFocusedElement));
         IFC_RETURN(pFocusedElement.CopyTo(ppReturnValue));
     }
 

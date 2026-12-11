@@ -117,6 +117,6 @@ namespace DirectUI
 {
     namespace DXamlServices
     {
-        HRESULT TryGetPeer(_In_ CDependencyObject* dobj, _Outptr_result_maybenull_ DependencyObject** peer) { *peer = nullptr;  return E_NOTIMPL; }
+        HRESULT FindRuntimeInterface(_In_ CDependencyObject* dobj, _Outptr_result_maybenull_ DependencyObject** peer) { *peer = nullptr;  return E_NOTIMPL; }
     }
 }

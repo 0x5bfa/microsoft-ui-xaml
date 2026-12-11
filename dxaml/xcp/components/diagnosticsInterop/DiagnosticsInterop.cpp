@@ -121,7 +121,7 @@ namespace Diagnostics
             else
             {
                 ctl::ComPtr<IInspectable> dependencyPeer;
-                IFC_RETURN(DirectUI::DXamlServices::GetPeer(dependency.get(), IID_PPV_ARGS(&dependencyPeer)));
+                IFC_RETURN(DirectUI::DXamlServices::GetRuntimeInterface(dependency.get(), IID_PPV_ARGS(&dependencyPeer)));
                 IFC_RETURN(DiagnosticsInterop::SetPropertyValue(
                     dependencyPeer.Get(),
                     static_cast<uint32_t>(resourceDependency->GetPropertyIndex()),
@@ -133,7 +133,7 @@ namespace Diagnostics
         {
             // If invalid, clear the locally set value
             ctl::ComPtr<IInspectable> dependencyPeer;
-            IFC_RETURN(DirectUI::DXamlServices::GetPeer(dependency.get(), IID_PPV_ARGS(&dependencyPeer)));
+            IFC_RETURN(DirectUI::DXamlServices::GetRuntimeInterface(dependency.get(), IID_PPV_ARGS(&dependencyPeer)));
             IFC_RETURN(DiagnosticsInterop::ClearPropertyValue(dependencyPeer.Get(), static_cast<uint32_t>(resourceDependency->GetPropertyIndex())));
         }
 
@@ -244,7 +244,7 @@ namespace Diagnostics
             if (targetDO && targetDP)
             {
                 ctl::ComPtr<DependencyObject> targetPeer;
-                IFC_RETURN(DirectUI::DXamlServices::GetPeer(targetDO.get(), &targetPeer));
+                IFC_RETURN(DirectUI::DXamlServices::GetRuntimeInterface(targetDO.get(), &targetPeer));
                 IFC_RETURN(targetPeer->RefreshExpression(targetDP));
             }
         }

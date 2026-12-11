@@ -18,7 +18,7 @@ using namespace Microsoft::WRL::Wrappers;
 /* static */ _Check_return_ HRESULT SystemBackdrop::InvokeOnTargetConnectedFromCore(_In_ CDependencyObject* object, _In_ ixp::ICompositionSupportsSystemBackdrop* connectedTarget, _In_opt_ xaml::IXamlRoot* xamlRoot)
 {
     ctl::ComPtr<SystemBackdrop> thisPeer;
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer<SystemBackdrop>(object, &thisPeer));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface<SystemBackdrop>(object, &thisPeer));
     IFC_RETURN(thisPeer->InvokeOnTargetConnected(connectedTarget, xamlRoot));
     return S_OK;
 }
@@ -47,7 +47,7 @@ _Check_return_ HRESULT SystemBackdrop::OnTargetConnectedImpl(_In_ ixp::IComposit
 /* static */ _Check_return_ HRESULT SystemBackdrop::InvokeOnTargetDisconnectedFromCore(_In_ CDependencyObject* object, _In_ ixp::ICompositionSupportsSystemBackdrop* disconnectedTarget)
 {
     ctl::ComPtr<SystemBackdrop> thisPeer;
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer<SystemBackdrop>(object, &thisPeer));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface<SystemBackdrop>(object, &thisPeer));
     IFC_RETURN(thisPeer->InvokeOnTargetDisconnected(disconnectedTarget));
 
     return S_OK;

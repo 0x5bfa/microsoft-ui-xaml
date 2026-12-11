@@ -64,7 +64,6 @@ namespace DirectUI
             : TNative(std::forward<Args>(args)...)
             , m_outer(outer)
         {
-            this->SetUsesUnifiedFrameworkObject();
             if constexpr (ConstructFrameworkEagerly)
             {
                 Projection::ConstructInPlace(&m_projection, m_outer, *this);
@@ -126,7 +125,7 @@ namespace DirectUI
             return &m_projection;
         }
 
-        DependencyObject* GetUnifiedFrameworkObject() const override
+        DependencyObject* GetRuntimeInterfaceNoRef() const override
         {
             return m_frameworkState.load(std::memory_order_acquire) == FrameworkState::Connected
                 ? const_cast<Projection*>(&m_projection)

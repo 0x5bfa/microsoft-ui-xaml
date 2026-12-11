@@ -29,7 +29,7 @@ XUINT32 GetResourceStringIdFromVirtualKey(_In_ wsy::VirtualKey key);
     _Out_ BOOLEAN *pIsHandled)
 {
     ctl::ComPtr<DependencyObject> spPeerDO;
-    IFC_RETURN(DXamlCore::GetCurrent()->TryGetPeer(pNativeAccelerator, &spPeerDO));
+    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(pNativeAccelerator, &spPeerDO));
 
     if (!spPeerDO)
     {
@@ -38,7 +38,7 @@ XUINT32 GetResourceStringIdFromVirtualKey(_In_ wsy::VirtualKey key);
     }
 
     ctl::ComPtr<DependencyObject> spElementPeerDO;
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(pElement, &spElementPeerDO));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pElement, &spElementPeerDO));
 
     ctl::ComPtr<IKeyboardAccelerator> spIKA;
     IFC_RETURN(spPeerDO.As(&spIKA));
@@ -386,7 +386,7 @@ XUINT32 GetResourceStringIdFromVirtualKey(_In_ wsy::VirtualKey key)
     //Retrive the string representing accelerator defined on element.
     HSTRING stringRepresentation;
     ctl::ComPtr<DependencyObject> spAcceleratorDO;
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(pNativeAccelerator, &spAcceleratorDO));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pNativeAccelerator, &spAcceleratorDO));
     IFC_RETURN(spAcceleratorDO.Cast<KeyboardAccelerator>()->GetStringRepresentation(&stringRepresentation));
 
     ctl::ComPtr<IInspectable> textValue;
@@ -407,7 +407,7 @@ XUINT32 GetResourceStringIdFromVirtualKey(_In_ wsy::VirtualKey key)
         pParentElement = pToolTipTargetDO;
     }
     ctl::ComPtr<DependencyObject> spParentDO;
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(pParentElement, &spParentDO));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pParentElement, &spParentDO));
 
     IFC_RETURN(ToolTipServiceFactory::SetKeyboardAcceleratorToolTipStatic(spParentDO.Get(), textValue.Get()));
 

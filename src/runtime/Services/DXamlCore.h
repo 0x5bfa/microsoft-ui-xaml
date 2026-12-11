@@ -142,45 +142,6 @@ namespace DirectUI
         void PauseDispatchAtControl();
         void ResumeDispatchAtControl();
 
-        _Check_return_ HRESULT ActivatePeer(_In_ KnownTypeIndex nTypeIndex, _COM_Outptr_ DependencyObject** ppObject);
-
-        _Check_return_ HRESULT GetPeer(_In_ CDependencyObject* pDO, _COM_Outptr_ DependencyObject** ppObject);
-
-        template <typename PeerType>
-        _Check_return_ HRESULT GetPeer(_In_ CDependencyObject* pDO, _COM_Outptr_ PeerType** ppObject)
-        {
-            ctl::ComPtr<DependencyObject> peer;
-            IFC_RETURN(GetPeer(pDO, peer.ReleaseAndGetAddressOf()));
-            return peer.CopyTo(ppObject);
-        }
-
-        _Check_return_ HRESULT GetPeerWithInternalRef(_In_ CDependencyObject* pDO, _COM_Outptr_ DependencyObject** ppObject);
-        _Check_return_ HRESULT GetPeer(_In_ CDependencyObject* pDO, _In_ KnownTypeIndex hClass, _COM_Outptr_ DependencyObject** ppObject);
-        _Check_return_ HRESULT GetPeer(_In_opt_ IInspectable* pOuter, _In_ CDependencyObject* pDO, _COM_Outptr_ DependencyObject** ppObject);
-        _Check_return_ HRESULT GetPeer(_In_opt_ IInspectable* pOuter, _In_ CDependencyObject* pDO, _In_ KnownTypeIndex hClass, _COM_Outptr_ DependencyObject** ppObject);
-        _Check_return_ HRESULT GetPeer(_In_opt_ IInspectable* pOuter, _In_ CDependencyObject* pDO, _In_ KnownTypeIndex hClass, _In_ bool fCreatePegged, _COM_Outptr_ DependencyObject** ppObject);
-
-        template <typename PeerType>
-        _Check_return_ HRESULT TryGetPeer(_In_ CDependencyObject* pDO, _COM_Outptr_ PeerType** ppObject)
-        {
-            *ppObject = nullptr;
-            ctl::ComPtr<DependencyObject> peer;
-            IFC_RETURN(TryGetPeer(pDO, peer.ReleaseAndGetAddressOf()));
-            if (peer)
-            {
-                IFC_RETURN(peer.CopyTo(ppObject));
-            }
-            return S_OK;
-        }
-
-        _Check_return_ HRESULT TryGetPeer(_In_ CDependencyObject* pDO, _COM_Outptr_ DependencyObject** ppObject);
-        _Check_return_ HRESULT TryGetPeerWithInternalRef(_In_ CDependencyObject* pDO, _COM_Outptr_ DependencyObject** ppObject);
-        _Check_return_ HRESULT TryGetPeer(_In_ CDependencyObject* pDO, _In_ KnownTypeIndex hClass, _COM_Outptr_ DependencyObject** ppObject);
-        _Check_return_ HRESULT TryGetPeer(_In_opt_ IInspectable* pOuter, _In_ CDependencyObject* pDO, _COM_Outptr_ DependencyObject** ppObject);
-        _Check_return_ HRESULT TryGetPeer(_In_opt_ IInspectable* pOuter, _In_ CDependencyObject* pDO, _In_ KnownTypeIndex hClass, _COM_Outptr_ DependencyObject** ppObject);
-        _Check_return_ HRESULT TryGetPeer(_In_ CDependencyObject* pDO, _Out_ bool *pIsPendingDelete, _COM_Outptr_ DependencyObject** ppObject);
-        _Check_return_ HRESULT TryGetOrCreatePeer(_In_ CDependencyObject* pDO, _COM_Outptr_ DependencyObject** ppObject);
-
         void RemovePeer(_In_ DependencyObject* pDO);
 
         // Begin IDXamlCore
@@ -706,23 +667,6 @@ namespace DirectUI
 
         void EnsureDragDrop();
         void DeleteDragDrop();
-
-        // This is used as a parameter to GetPeerPrivate
-        enum class GetPeerPrivateCreateMode
-        {
-            // Return the peer only if it already exists
-            GetOnly,
-
-            // Return an existing peer, or create a new one
-            CreateIfNecessary,
-
-            // Return an existing peer, or if possible create a new one
-            TryCreateIfNecessary
-        };
-
-        _Check_return_ HRESULT GetPeerPrivate(_In_opt_ IInspectable* pOuter, _In_ CDependencyObject* pDO, _In_ GetPeerPrivateCreateMode bCreateIfNecessary, _In_ bool bInternalRef, _Out_opt_ bool *pIsPendingDelete, _Out_ DependencyObject** ppObject);
-        _Check_return_ HRESULT GetPeerPrivate(_In_opt_ IInspectable* pOuter, _In_ CDependencyObject* pDO, _In_ GetPeerPrivateCreateMode bCreateIfNecessary, _In_ KnownTypeIndex hClass, _In_ bool bInternalRef, _Out_opt_ bool *pIsPendingDelete, _Out_ DependencyObject** ppObject);
-        _Check_return_ HRESULT GetPeerPrivate(_In_opt_ IInspectable* pOuter, _In_ CDependencyObject* pDO, _In_ GetPeerPrivateCreateMode bCreateIfNecessary, _In_ KnownTypeIndex hClass, _In_ bool bInternalRef, _In_ bool bCreatePegged, _Out_opt_ bool *pIsPendingDelete, _Out_ DependencyObject** ppObject);
 
         _Check_return_ HRESULT RegisterEventSource(_In_ IUntypedEventSource* pEventSource, _In_ bool bUseEventManager);
         _Check_return_ HRESULT UnregisterEventSource(_In_ IUntypedEventSource* pEventSource, _In_ bool bUseEventManager);

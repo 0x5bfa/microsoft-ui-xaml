@@ -44,7 +44,7 @@ DirectUI::RoutedEventArgs::get_OriginalSourceImpl(_Outptr_ IInspectable** ppValu
     IFC(static_cast<CRoutedEventArgs*>(pCorePeer)->get_Source(&pSource));
     if (pSource != nullptr)
     {
-        IFC(DXamlCore::GetCurrent()->GetPeer(static_cast<CDependencyObject*>(pSource), &spDO));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(static_cast<CDependencyObject*>(pSource), &spDO));
         *ppValue = ctl::as_iinspectable(spDO.Detach());
     }
 

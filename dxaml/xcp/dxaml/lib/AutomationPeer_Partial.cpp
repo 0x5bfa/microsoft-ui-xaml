@@ -750,7 +750,7 @@ _Check_return_ HRESULT AutomationPeer::GetParentImpl(_Outptr_ xaml_automation_pe
 
     if (pAutomationPeerCore)
     {
-        IFC_RETURN(DXamlCore::GetCurrent()->TryGetPeer(pAutomationPeerCore, &spTarget));
+        IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(pAutomationPeerCore, &spTarget));
         if (spTarget)
         {
             IFC_RETURN(spTarget.As(&spTargetAsAutomationPeer));
@@ -1181,7 +1181,7 @@ _Check_return_ HRESULT AutomationPeer::GetAutomationPeerStringValue(
     IFCPTR(psText);
     *psText = 0;
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(nativeTarget, &pTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &pTarget));
     IFC(ctl::do_query_interface(pTargetAsAutomationPeer, pTarget));
 
     switch (static_cast<AutomationPropertiesEnum>(eProperty))
@@ -1263,7 +1263,7 @@ _Check_return_ HRESULT AutomationPeer::GetAutomationPeerIntValue(
 
     IFCPTR(nativeTarget);
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(nativeTarget, &pTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &pTarget));
     IFC(ctl::do_query_interface(pTargetAsAutomationPeer, pTarget));
 
     switch (static_cast<AutomationPropertiesEnum>(eProperty))
@@ -1370,7 +1370,7 @@ _Check_return_ HRESULT AutomationPeer::GetAutomationPeerPointValue(
 
     IFCPTR(nativeTarget);
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(nativeTarget, &pTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &pTarget));
     IFC(ctl::do_query_interface(pTargetAsAutomationPeer, pTarget));
 
     IFC(pTargetAsAutomationPeer->GetClickablePoint(&pointValue));
@@ -1397,7 +1397,7 @@ _Check_return_ HRESULT AutomationPeer::GetAutomationPeerRectValue(
 
     IFCPTR(nativeTarget);
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(nativeTarget, &pTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &pTarget));
     IFC(ctl::do_query_interface(pTargetAsAutomationPeer, pTarget));
 
     IFC(pTargetAsAutomationPeer->GetBoundingRectangle(&rectValue));
@@ -1426,7 +1426,7 @@ _Check_return_ HRESULT AutomationPeer::GetAutomationPeerAPValue(
 
     IFCPTR(nativeTarget);
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(nativeTarget, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
     IFC(spTarget.As(&spTargetAsAutomationPeer));
 
     switch (eProperty)
@@ -1464,7 +1464,7 @@ _Check_return_ HRESULT AutomationPeer::GetAutomationPeerDOValue(
     IFCPTR_RETURN(ppReturnDO);
     *ppReturnDO = NULL;
 
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(nativeTarget, &spTarget));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
     spTarget.As(&spTargetAsAutomationPeer);
 
     switch (eProperty)
@@ -1550,7 +1550,7 @@ _Check_return_ HRESULT AutomationPeer::CallAutomationPeerMethod(
 
     IFCPTR(nativeTarget);
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(nativeTarget, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
 
     if (CallAutomationPeerMethod == 0 /* SetFocus */)
     {
@@ -1584,7 +1584,7 @@ _Check_return_ HRESULT AutomationPeer::Navigate(
     *ppReturnAPAsDO = nullptr;
     *ppReturnIREPFAsUnk = nullptr;
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(nativeTarget, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
     IFC(spTarget.As(&spTargetAsAutomationPeer));
 
     IFC(spTargetAsAutomationPeer->Navigate((xaml_automation_peers::AutomationNavigationDirection)(direction), &spResult));
@@ -1615,7 +1615,7 @@ _Check_return_ HRESULT AutomationPeer::GetAutomationPeerChildren(
     IFCPTR(pcReturnAPChildren);
     IFCPTR(pppReturnAPChildren);
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(nativeTarget, &pTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &pTarget));
     IFC(ctl::do_query_interface(pTargetAsAutomationPeer, pTarget));
 
     if (CallAutomationPeerMethod == 0 /* Count */ || CallAutomationPeerMethod == 1 /* Children */)
@@ -1683,7 +1683,7 @@ _Check_return_ HRESULT AutomationPeer::GetPattern(
     IFCPTR_RETURN(nativeInterface);
     *nativeInterface = nullptr;
 
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(nativeTarget, &spTarget));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
     IFC_RETURN(spTarget.As(&spTargetAsAutomationPeer));
 
     IFC_RETURN(spTargetAsAutomationPeer->GetPattern((xaml_automation_peers::PatternInterface)eInterface, &spObject));
@@ -1725,7 +1725,7 @@ _Check_return_ HRESULT AutomationPeer::GetElementFromPoint(
     *ppReturnAPAsDO = nullptr;
     *ppReturnIREPFAsUnk = nullptr;
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(nativeTarget, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
     IFC(spTarget.As(&spTargetAsAutomationPeer));
 
     // No need to type-cast, float is expected.
@@ -1758,7 +1758,7 @@ _Check_return_ HRESULT AutomationPeer::GetFocusedElement(
     *ppReturnAPAsDO = nullptr;
     *ppReturnIREPFAsUnk = nullptr;
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(nativeTarget, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
     IFC(spTarget.As(&spTargetAsAutomationPeer));
 
     IFC(spTargetAsAutomationPeer->GetFocusedElement(&spResult));
@@ -1813,7 +1813,6 @@ _Check_return_ HRESULT AutomationPeer::UIATextRangeInvoke(
     BOOLEAN isIgnoreCase = FALSE;
     BOOLEAN alignToTop = FALSE;
     BOOLEAN bIsUnsetValue = FALSE;
-    DXamlCore* pCore = DXamlCore::GetCurrent();
     INT enumValue = 0;
     CValue tempValue;
     CSolidColorBrush *pBrush = NULL;
@@ -1821,7 +1820,7 @@ _Check_return_ HRESULT AutomationPeer::UIATextRangeInvoke(
     IFCPTR(nativeTarget);
 
     // Get the target AutomationPeer
-    IFC(pCore->GetPeer(nativeTarget, &pMOROrTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &pMOROrTarget));
     IFC(ctl::do_query_interface(pMOROrTargetAsIInspectable, pMOROrTarget));
     CValueBoxer::UnwrapExternalObjectReferenceIfPresent(pMOROrTargetAsIInspectable, &pTargetAsIInspectable);
     IFCPTR(pTargetAsIInspectable);
@@ -1860,7 +1859,7 @@ _Check_return_ HRESULT AutomationPeer::UIATextRangeInvoke(
             case 2: // Compare
                 IFCPTR(pReturnVal);
                 IFCPTR(pValueParams);
-                IFC(pCore->GetPeer((&pValueParams[0])->m_pdoValue, &pMOROrTarget));
+                IFC(DirectUI::DependencyObject::GetRuntimeInterface((&pValueParams[0])->m_pdoValue, &pMOROrTarget));
                 IFC(ctl::do_query_interface(pMOROrTargetAsIInspectable, pMOROrTarget));
                 CValueBoxer::UnwrapExternalObjectReferenceIfPresent(pMOROrTargetAsIInspectable, &pTargetAsIInspectable);
                 IFCPTR(pTargetAsIInspectable);
@@ -1872,7 +1871,7 @@ _Check_return_ HRESULT AutomationPeer::UIATextRangeInvoke(
                 IFCPTR(pReturnVal);
                 IFCPTR(pValueParams);
                 rangeEndpoint = (xaml_automation::Text::TextPatternRangeEndpoint)(&pValueParams[0])->m_nValue;
-                IFC(pCore->GetPeer((&pValueParams[1])->m_pdoValue, &pMOROrTarget));
+                IFC(DirectUI::DependencyObject::GetRuntimeInterface((&pValueParams[1])->m_pdoValue, &pMOROrTarget));
                 IFC(ctl::do_query_interface(pMOROrTargetAsIInspectable, pMOROrTarget));
                 CValueBoxer::UnwrapExternalObjectReferenceIfPresent(pMOROrTargetAsIInspectable, &pTargetAsIInspectable);
                 IFCPTR(pTargetAsIInspectable);
@@ -2215,7 +2214,7 @@ _Check_return_ HRESULT AutomationPeer::UIATextRangeInvoke(
             case 16: // MoveEndpointByRange
                 IFCPTR(pValueParams);
                 rangeEndpoint = (xaml_automation::Text::TextPatternRangeEndpoint)(&pValueParams[0])->m_nValue;
-                IFC(pCore->GetPeer((&pValueParams[1])->m_pdoValue, &pMOROrTarget));
+                IFC(DirectUI::DependencyObject::GetRuntimeInterface((&pValueParams[1])->m_pdoValue, &pMOROrTarget));
                 IFC(ctl::do_query_interface(pMOROrTargetAsIInspectable, pMOROrTarget));
                 CValueBoxer::UnwrapExternalObjectReferenceIfPresent(pMOROrTargetAsIInspectable, &pTargetAsIInspectable);
                 IFCPTR(pTargetAsIInspectable);
@@ -2381,10 +2380,9 @@ _Check_return_ HRESULT AutomationPeer::UIAPatternInvoke(
     wf::Point screenPoint;
     xaml_automation::SupportedTextSelection supportedTextSelection;
     xaml_automation_peers::AutomationNavigationDirection navigationDirection;
-    DXamlCore* pCore = DXamlCore::GetCurrent();
 
     // Get the target AutomationPeer
-    IFC(pCore->GetPeer(nativeTarget, &pMOROrTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &pMOROrTarget));
     IFC(ctl::do_query_interface(pMOROrTargetAsIInspectable, pMOROrTarget));
     CValueBoxer::UnwrapExternalObjectReferenceIfPresent(pMOROrTargetAsIInspectable, &pTargetAsIInspectable);
     IFCPTR(pTargetAsIInspectable);
@@ -2955,7 +2953,7 @@ _Check_return_ HRESULT AutomationPeer::UIAPatternInvoke(
                     case 0:
                         if(pValueParams[0].m_pdoValue)
                         {
-                            IFC(pCore->GetPeer(pValueParams[0].m_pdoValue, &pStartAfter));
+                            IFC(DirectUI::DependencyObject::GetRuntimeInterface(pValueParams[0].m_pdoValue, &pStartAfter));
                             IFC(ctl::do_query_interface(pStartAfterAsAutomationPeer, pStartAfter));
                             IFC(static_cast<AutomationPeer*>(pStartAfterAsAutomationPeer)->ProviderFromPeer(pStartAfterAsAutomationPeer, &pStartAfterAsRaw));
                         }
@@ -3085,7 +3083,7 @@ _Check_return_ HRESULT AutomationPeer::UIAPatternInvoke(
                         break;
 
                     case 4:
-                        IFC(pCore->GetPeer((&pValueParams[0])->m_pdoValue, &pChildDO));
+                        IFC(DirectUI::DependencyObject::GetRuntimeInterface((&pValueParams[0])->m_pdoValue, &pChildDO));
                         IFC(ctl::do_query_interface(pAP, pChildDO));
                         IFC(static_cast<AutomationPeer*>(pAP)->ProviderFromPeer(pAP, &pRawElementProvider));
                         IFC(pTextProvider->RangeFromChild(pRawElementProvider, &pTextRangeProvider));
@@ -3150,7 +3148,7 @@ _Check_return_ HRESULT AutomationPeer::UIAPatternInvoke(
                 switch (eFunction)
                 {
                     case 0:
-                        IFC(pCore->GetPeer((&pValueParams[0])->m_pdoValue, &pAnnotationDO));
+                        IFC(DirectUI::DependencyObject::GetRuntimeInterface((&pValueParams[0])->m_pdoValue, &pAnnotationDO));
                         IFC(ctl::do_query_interface(pAP, pAnnotationDO));
                         IFC(static_cast<AutomationPeer*>(pAP)->ProviderFromPeer(pAP, &pRawElementProvider));
                         IFC(pTextProvider2->RangeFromAnnotation(pRawElementProvider, &pTextRangeProvider));
@@ -3694,7 +3692,7 @@ _Check_return_ HRESULT AutomationPeer::NotifyNoUIAClientObjectForAP(_In_ CDepend
     xaml_automation_peers::IAutomationPeer* pAP = NULL;
 
     IFCPTR(nativeTarget);
-    IFC(DXamlCore::GetCurrent()->TryGetPeer(nativeTarget, &pTarget));
+    IFC(DirectUI::DependencyObject::FindRuntimeInterface(nativeTarget, &pTarget));
     if(pTarget)
     {
         IFC(ctl::do_query_interface(pAP, pTarget));
@@ -3716,13 +3714,12 @@ _Check_return_ HRESULT AutomationPeer::GenerateAutomationPeerEventsSource(_In_ C
     DependencyObject* pTargetParent = NULL;
     xaml_automation_peers::IAutomationPeer* pAP = NULL;
     xaml_automation_peers::IAutomationPeer* pAPParent = NULL;
-    DXamlCore* pCore = DXamlCore::GetCurrent();
 
     IFCPTR(nativeTarget);
     IFCPTR(nativeTargetParent);
 
-    IFC(pCore->TryGetPeer(nativeTarget, &pTarget));
-    IFC(pCore->TryGetPeer(nativeTargetParent, &pTargetParent));
+    IFC(DirectUI::DependencyObject::FindRuntimeInterface(nativeTarget, &pTarget));
+    IFC(DirectUI::DependencyObject::FindRuntimeInterface(nativeTargetParent, &pTargetParent));
     if(pTarget && pTargetParent)
     {
         IFC(ctl::do_query_interface(pAP, pTarget));
@@ -4062,7 +4059,7 @@ _Check_return_ HRESULT AutomationPeer::GetAutomationPeerDOValueFromIterable(
     *ppReturnDO = nullptr;
 
     ctl::ComPtr<DependencyObject> spTarget;
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(nativeTarget, &spTarget));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
 
     ctl::ComPtr<wfc::IIterable<xaml_automation_peers::AutomationPeer*>> spAutomationPeerIterable;
 

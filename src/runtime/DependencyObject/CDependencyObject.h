@@ -425,7 +425,6 @@ protected:
 
     virtual void DestroyOnFinalNativeRelease() { delete this; }
 
-    void SetUsesUnifiedFrameworkObject() { m_usesUnifiedFrameworkObject = true; }
 
     // TODO: Task 40510398: Remove Special DependencyObject AddRef/Release implementation methods
     UINT32 ThreadSafeAddRef();
@@ -1480,12 +1479,7 @@ public:
 
     void SetWantsInheritanceContextChanged(bool fWantsInheritanceContextChanged) { m_bitFields.fWantsInheritanceContextChanged = fWantsInheritanceContextChanged; }
 
-    DirectUI::DependencyObject* GetDXamlPeer() const
-    {
-        return m_usesUnifiedFrameworkObject ? GetUnifiedFrameworkObject() : nullptr;
-    }
-
-    bool UsesUnifiedFrameworkObject() const { return m_usesUnifiedFrameworkObject; }
+    virtual DirectUI::DependencyObject* GetRuntimeInterfaceNoRef() const { return nullptr; }
     virtual DirectUI::DependencyObject* AcquireUnifiedFrameworkObject(_In_opt_ IInspectable*) { return nullptr; }
     virtual bool IsUnifiedFrameworkObjectDisconnected() const { return false; }
     virtual void SetUnifiedFrameworkObjectConnected(bool) {}
@@ -1496,7 +1490,6 @@ protected:
         return !HasEverHadManagedPeer() || !ParticipatesInManagedTree();
     }
 
-    virtual DirectUI::DependencyObject* GetUnifiedFrameworkObject() const { return nullptr; }
 
 public:
     _Check_return_ HRESULT ValidateStrictnessOnProperty(_In_ const CPropertyBase* prop);
@@ -1805,7 +1798,6 @@ private:
     bool m_canParserOverwriteBaseUri                                 : 1;    // 12
     bool m_isUIElement                                      : 1;    // 13- Cached: is this a UIElement?
     bool m_isFrameworkElement                               : 1;    // 14- Cached: is this a FrameworkElement?
-    bool m_usesUnifiedFrameworkObject                       : 1;    // 15
     bool m_hasEverHadManagedPeer                            : 1;    // 16
 
 #if DBG

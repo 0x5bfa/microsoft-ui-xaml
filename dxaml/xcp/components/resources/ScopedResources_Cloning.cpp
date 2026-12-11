@@ -201,8 +201,8 @@ namespace Resources { namespace ScopedResources
                 auto xamlProperty = customProperty->GetXamlPropertyNoRef();
                 ctl::ComPtr<IInspectable> value;
 
-                IFC_RETURN(xamlProperty->GetValue(ctl::iinspectable_cast(from->GetDXamlPeer()), &value));
-                IFC_RETURN(xamlProperty->SetValue(ctl::iinspectable_cast(to->GetDXamlPeer()), value.Get()));
+                IFC_RETURN(xamlProperty->GetValue(ctl::iinspectable_cast(from->GetRuntimeInterfaceNoRef()), &value));
+                IFC_RETURN(xamlProperty->SetValue(ctl::iinspectable_cast(to->GetRuntimeInterfaceNoRef()), value.Get()));
             }
             else
             {
@@ -250,7 +250,7 @@ namespace Resources { namespace ScopedResources
         {
             ctl::ComPtr<IInspectable> spValue;
             IFC_RETURN(DirectUI::CValueBoxer::UnboxObjectValue(&propertyValue, property->GetPropertyType(), &spValue));
-            IFC_RETURN(customProperty->GetXamlPropertyNoRef()->SetValue(ctl::iinspectable_cast(coreObj->GetDXamlPeer()), spValue.Get()));
+            IFC_RETURN(customProperty->GetXamlPropertyNoRef()->SetValue(ctl::iinspectable_cast(coreObj->GetRuntimeInterfaceNoRef()), spValue.Get()));
         }
         else
         {

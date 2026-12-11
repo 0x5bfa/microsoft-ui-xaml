@@ -752,7 +752,7 @@ InternalDebugInterop::GetPopupRoot(
         IFC_RETURN(E_FAIL);
     }
 
-    IFC_RETURN(DXamlCore::GetCurrent()->TryGetPeer(pPopupRoot, &spDO));
+    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(pPopupRoot, &spDO));
     if (spDO)
     {
         *ppPopupRoot = static_cast<xaml::IDependencyObject*>(spDO.Detach());
@@ -781,7 +781,7 @@ InternalDebugInterop::GetVisualRoot(
         }
     }
 
-    IFC_RETURN(DirectUI::DXamlCore::GetCurrent()->GetPeer(pVisualRoot, pVisualRoot->GetTypeIndex(), &spDO));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pVisualRoot, &spDO));
 
     IFC_RETURN(spDO.As(&spDOAsI));
     *ppRoot = spDOAsI.Detach();

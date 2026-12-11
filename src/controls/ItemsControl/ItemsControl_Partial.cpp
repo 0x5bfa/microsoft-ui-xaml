@@ -347,13 +347,12 @@ _Check_return_
     IFCEXPECT_RETURN(pNativeItemsControl);
 
     // Get the peers
-    DXamlCore* pCore = DXamlCore::GetCurrent();
-    IFC_RETURN(pCore->GetPeer(pNativeItemCollection, &spTemp));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pNativeItemCollection, &spTemp));
     spItemCollection = spTemp.Cast<ItemCollection>();
     IFCEXPECT_RETURN(spItemCollection);
     spTemp.Reset();
 
-    IFC_RETURN(pCore->GetPeer(pNativeItemsControl, &spTemp));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pNativeItemsControl, &spTemp));
     spItemsControl = spTemp.Cast<ItemsControl>();
     IFCEXPECT_RETURN(spItemsControl);
     IFC_RETURN(spItemCollection->Init(spItemsControl.Get()));
@@ -504,7 +503,7 @@ _Check_return_
     IFCEXPECT(pNativeItemsControl);
 
     // Get the peer
-    IFC(DXamlCore::GetCurrent()->GetPeer(pNativeItemsControl, &spTemp));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pNativeItemsControl, &spTemp));
     spItemsControl = spTemp.Cast<ItemsControl>();
     IFCEXPECT(spItemsControl);
     spTemp.Reset();
@@ -528,7 +527,7 @@ _Check_return_
     IFCEXPECT(pNativeItemsControl);
 
     // Get the peer
-    IFC(DXamlCore::GetCurrent()->GetPeer(pNativeItemsControl, &spTemp));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pNativeItemsControl, &spTemp));
     spItemsControl = spTemp.Cast<ItemsControl>();
     IFCEXPECT(spItemsControl);
     spTemp.Reset();
@@ -552,7 +551,7 @@ _Check_return_
     IFCEXPECT(pNativeItemsControl);
 
     // Get the peer
-    IFC(DXamlCore::GetCurrent()->GetPeer(pNativeItemsControl, &spTemp));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pNativeItemsControl, &spTemp));
     spItemsControl = spTemp.Cast<ItemsControl>();
     IFCEXPECT(spItemsControl);
     spTemp.Reset();
@@ -577,7 +576,7 @@ _Check_return_
     IFCEXPECT(pNativeItemsControl);
 
     // Get the peer
-    IFC(DXamlCore::GetCurrent()->GetPeer(pNativeItemsControl, &spTemp));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pNativeItemsControl, &spTemp));
     spItemsControl = spTemp.Cast<ItemsControl>();
     IFCEXPECT(spItemsControl);
     spTemp.Reset();
@@ -3166,7 +3165,7 @@ _Check_return_ HRESULT ItemsControl::NotifyDeferredElementStateChanged(
     {
         ctl::ComPtr<IInspectable> realizedElementAsIInspectable;
         ctl::ComPtr<DependencyObject> realizedElementDO;
-        IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(realizedElement, &realizedElementDO));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(realizedElement, &realizedElementDO));
         IFC_RETURN(realizedElementDO.As(&realizedElementAsIInspectable));
 
         switch (state)
@@ -3348,7 +3347,7 @@ _Check_return_ HRESULT ItemsControl::GetFirstOrLastFocusableElement(
 
             if (focusableHeaderOrFooterElement)
             {
-                IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(focusableHeaderOrFooterElement, ppFocusable));
+                IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(focusableHeaderOrFooterElement, ppFocusable));
             }
 
             return S_OK;
@@ -3461,7 +3460,7 @@ _Check_return_ HRESULT ItemsControl::GetFirstOrLastFocusableElement(
 
             if (focusableItemOrGroupHeaderElement)
             {
-                IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(focusableItemOrGroupHeaderElement, ppFocusable));
+                IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(focusableItemOrGroupHeaderElement, ppFocusable));
             }
             return S_OK;
         }
@@ -3490,7 +3489,7 @@ _Check_return_ HRESULT ItemsControl::GetFirstOrLastFocusableElement(
 
             if (focusableHeaderOrFooterElement)
             {
-                IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(focusableHeaderOrFooterElement, ppFocusable));
+                IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(focusableHeaderOrFooterElement, ppFocusable));
             }
         }
     }

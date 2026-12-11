@@ -45,7 +45,7 @@ ParserServiceProvider::get_RootObjectImpl(_Outptr_result_maybenull_ IInspectable
 
     if (pRootObjectNative)
     {
-        IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(pRootObjectNative, &pRootObjectPeer));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pRootObjectNative, &pRootObjectPeer));
     }
 
     *ppValue = static_cast<IInspectable*>(static_cast<xaml::IDependencyObject*>(pRootObjectPeer));
@@ -64,7 +64,7 @@ ParserServiceProvider::get_TargetObjectImpl(_Outptr_result_maybenull_ IInspectab
 
     if (pTargetObjectNative)
     {
-        IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(pTargetObjectNative, &pTargetObjectPeer));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pTargetObjectNative, &pTargetObjectPeer));
     }
 
     *ppValue = static_cast<IInspectable*>(static_cast<xaml::IDependencyObject*>(pTargetObjectPeer));

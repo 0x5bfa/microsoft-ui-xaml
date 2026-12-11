@@ -334,7 +334,7 @@ namespace Diagnostics {
     {
         auto depProp = MetadataAPI::GetDependencyPropertyByIndex(propertyIndex);
 
-        auto peer = depObj->GetDXamlPeer();
+        auto peer = depObj->GetRuntimeInterfaceNoRef();
         auto pValueEntry = peer ? peer->TryGetEffectiveValueEntry(propertyIndex) : nullptr;
 
         auto baseValueSource = BaseValueSource::BaseValueSourceUnknown;
@@ -392,7 +392,7 @@ namespace Diagnostics {
         ASSERT(!prop->Is<CCustomProperty>());
         bool isValid = false;
         ctl::ComPtr<DependencyObject> peer;
-        if (SUCCEEDED(DXamlServices::GetPeer(obj, &peer)) &&
+        if (SUCCEEDED(DXamlServices::GetRuntimeInterface(obj, &peer)) &&
             SUCCEEDED(MetadataAPI::GetClassInfoFromObject_SkipWinRTPropertyOtherType(peer.Cast<xaml::IDependencyObject>(), &objType)))
         {
             isValid = MetadataAPI::IsAssignableFrom(prop->GetTargetType()->GetIndex(), objType->GetIndex());

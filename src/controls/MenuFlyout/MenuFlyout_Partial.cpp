@@ -430,11 +430,11 @@ _Check_return_ HRESULT MenuFlyout::ShowAtStatic(
     ASSERT(pCoreTarget);
 
     ctl::ComPtr<DependencyObject> menuFlyout;
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(reinterpret_cast<CDependencyObject*>(pCoreMenuFlyout), &menuFlyout));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(reinterpret_cast<CDependencyObject*>(pCoreMenuFlyout), &menuFlyout));
     ASSERT(ctl::is<IMenuFlyout>(menuFlyout));
 
     ctl::ComPtr<DependencyObject> target;
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(pCoreTarget, &target));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pCoreTarget, &target));
     ASSERT(ctl::is<IFrameworkElement>(target));
 
     IFC_RETURN(menuFlyout.Cast<MenuFlyout>()->ShowAtImpl(target.Cast<FrameworkElement>(), point));

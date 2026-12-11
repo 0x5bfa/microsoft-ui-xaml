@@ -342,7 +342,6 @@ _Check_return_ HRESULT TextRangeAdapter::GetChildrenImpl(
     xaml_automation_peers::IAutomationPeer *pAP = nullptr;
     xaml_automation::Provider::IIRawElementProviderSimple* pREPS = nullptr;
     xaml_automation::Provider::IIRawElementProviderSimple** pREPSChildren = nullptr;
-    DXamlCore* pCore = DXamlCore::GetCurrent();
 
     IFCPTR(pppReturnValue);
     IFCPTR(pReturnValueCount);
@@ -361,7 +360,7 @@ _Check_return_ HRESULT TextRangeAdapter::GetChildrenImpl(
         }
         for (int nCurrent = 0; nCurrent < nChildCount; nCurrent++)
         {
-            IFC(pCore->GetPeer(ppChildren[nCurrent], &pChild));
+            IFC(DirectUI::DependencyObject::GetRuntimeInterface(ppChildren[nCurrent], &pChild));
     
             pAP = ctl::query_interface<xaml_automation_peers::IAutomationPeer>(pChild);
             if (pAP)

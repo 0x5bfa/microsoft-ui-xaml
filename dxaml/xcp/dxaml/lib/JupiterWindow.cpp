@@ -680,7 +680,7 @@ _Check_return_ HRESULT CJupiterWindow::AcceleratorKeyActivated(
     if (focusedObject && focusedObject->GetTypeIndex() == KnownTypeIndex::Panel)
     {
         ctl::ComPtr<DirectUI::DependencyObject> peer;
-        IFC(DirectUI::DXamlCore::GetCurrent()->TryGetPeer(focusedObject, &peer));
+        IFC(DirectUI::DependencyObject::FindRuntimeInterface(focusedObject, &peer));
         if (peer)
         {
             ctl::ComPtr<IUnknown> host;

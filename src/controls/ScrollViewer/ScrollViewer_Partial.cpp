@@ -2576,7 +2576,7 @@ IFACEMETHODIMP ScrollViewer::OnPointerReleased(
                     {
                         ctl::ComPtr<DependencyObject> currentFocusedElement;
 
-                        IFC(DXamlCore::GetCurrent()->GetPeer(coreCurrentFocusedElementNoRef, &currentFocusedElement));
+                        IFC(DirectUI::DependencyObject::GetRuntimeInterface(coreCurrentFocusedElementNoRef, &currentFocusedElement));
 
                         if (currentFocusedElement)
                         {
@@ -9755,7 +9755,7 @@ _Check_return_ HRESULT ScrollViewer::ProcessGamepadNavigation(
             CFocusManager* focusManager = VisualTree::GetFocusManagerForElement(GetHandle());
             if (CDependencyObject* coreFocusedElement = focusManager->GetFocusedElementNoRef())
             {
-                IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(coreFocusedElement, &spOldFocusedElement));
+                IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(coreFocusedElement, &spOldFocusedElement));
             }
 
             IFC_RETURN(SetFocusedElementWithDirection(spCandidateAsDO.Get(),
@@ -10518,7 +10518,7 @@ _Check_return_ HRESULT ScrollViewer::ReflowAroundCoreInputViewOcclusions()
         BOOLEAN focusedElementIsTextEditableAndDescendant = FALSE;
         const CFocusManager* const focusManager = VisualTree::GetFocusManagerForElement(GetHandle());
         const CDependencyObject* const pFocusedElement = focusManager ? focusManager->GetFocusedElementNoRef() : nullptr;
-        ctl::ComPtr<IDependencyObject> spFocusedElement = pFocusedElement ? pFocusedElement->GetDXamlPeer() : nullptr;
+        ctl::ComPtr<IDependencyObject> spFocusedElement = pFocusedElement ? pFocusedElement->GetRuntimeInterfaceNoRef() : nullptr;
 
         // Verify that the focused element is a text-editable control and that
         // it is also a descendant of this ScrollViewer.

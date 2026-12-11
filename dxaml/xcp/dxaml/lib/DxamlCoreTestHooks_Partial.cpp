@@ -485,7 +485,7 @@ IFACEMETHODIMP
         {
             ctl::ComPtr<DependencyObject> spStoryboardAsDO;
             ctl::ComPtr<xaml_animation::IStoryboard> spStoryboard;
-            IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(pStoryboardAsDO, &spStoryboardAsDO));
+            IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pStoryboardAsDO, &spStoryboardAsDO));
             IFC_RETURN(spStoryboardAsDO.As(&spStoryboard));
 
             ctl::ComPtr<DependencyObject> spTargetAsDO;
@@ -494,7 +494,7 @@ IFACEMETHODIMP
             // serving as a container for children Storyboards that atually target elements.
             if (pTargetAsDO)
             {
-                IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(pTargetAsDO, &spTargetAsDO));
+                IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pTargetAsDO, &spTargetAsDO));
                 IFC_RETURN(spTargetAsDO.As(&spTarget));
             }
 
@@ -1140,7 +1140,7 @@ IFACEMETHODIMP DxamlCoreTestHooks::GetLightsTargetingElement(
     {
         for (const auto& light : pair->second)
         {
-            DirectUI::XamlLight* dxamlLight = static_cast<DirectUI::XamlLight*>(light->GetDXamlPeer());
+            DirectUI::XamlLight* dxamlLight = static_cast<DirectUI::XamlLight*>(light->GetRuntimeInterfaceNoRef());
             lights->Append(static_cast<xaml_media::IXamlLight*>(dxamlLight));
         }
     }
@@ -1156,7 +1156,7 @@ IFACEMETHODIMP DxamlCoreTestHooks::GetElementsTargetedByLight(
 
     for (const auto& elementPair : xamlLight->m_targetedVisuals)
     {
-        DirectUI::UIElement* target = static_cast<DirectUI::UIElement*>(elementPair.first->GetDXamlPeer());
+        DirectUI::UIElement* target = static_cast<DirectUI::UIElement*>(elementPair.first->GetRuntimeInterfaceNoRef());
         targets->Append(static_cast<xaml::IUIElement*>(target));
     }
 
@@ -1173,7 +1173,7 @@ IFACEMETHODIMP DxamlCoreTestHooks::GetCountOfVisualsTargeted(
 
     for (const auto& elementPair : xamlLight->m_targetedVisuals)
     {
-        DirectUI::UIElement* target = static_cast<DirectUI::UIElement*>(elementPair.first->GetDXamlPeer());
+        DirectUI::UIElement* target = static_cast<DirectUI::UIElement*>(elementPair.first->GetRuntimeInterfaceNoRef());
         if (target == element)
         {
             *count = elementPair.second.size();
@@ -1250,7 +1250,7 @@ IFACEMETHODIMP DxamlCoreTestHooks::AddTestLTE(
 
     xref_ptr<CLayoutTransitionElement> coreLTE = coreServices->AddTestLTE(lteTargetCUIE, lteParentCUIE, parentIsRootVisual, parentIsPopupRoot, isAbsolutelyPositioned);
     ctl::ComPtr<DependencyObject> ltePeer;
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(coreLTE, &ltePeer));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(coreLTE, &ltePeer));
     *lte = static_cast<DirectUI::UIElement*>(ltePeer.Detach());
 
     return S_OK;

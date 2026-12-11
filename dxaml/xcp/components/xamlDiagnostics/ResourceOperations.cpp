@@ -70,7 +70,7 @@ namespace Diagnostics { namespace ResourceOperations {
         const xref_ptr<CResourceDictionary>& dictionaryForResolution)
     {
         wrl::ComPtr<IInspectable> peer;
-        IFC_RETURN(DirectUI::DXamlServices::GetPeer(dependency->GetDependency().get(), IID_PPV_ARGS(&peer)));
+        IFC_RETURN(DirectUI::DXamlServices::GetRuntimeInterface(dependency->GetDependency().get(), IID_PPV_ARGS(&peer)));
 
         wrl::ComPtr<xaml::IUIElement> resolutionContext;
 

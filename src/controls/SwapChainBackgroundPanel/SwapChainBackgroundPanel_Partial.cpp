@@ -114,7 +114,7 @@ SwapChainBackgroundPanel::OnTreeParentUpdated(
     if (pNewParentCore)
     {
         ctl::ComPtr<DependencyObject> spNewParent;
-        IFC(DXamlCore::GetCurrent()->GetPeer(pNewParentCore, &spNewParent));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pNewParentCore, &spNewParent));
 
         CDependencyObject *pVisualRoot = pNewParentCore->GetPublicRootVisual();
 

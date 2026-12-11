@@ -485,7 +485,7 @@ _Check_return_ HRESULT UIElement::GetCanManipulateElements(
 
     // During Window deactivate, the target may already be partially destructed (its controlling unknown may be
     // gone already).  So get the peer "WithInternalRef".
-    IFC(DXamlCore::GetCurrent()->GetPeerWithInternalRef(nativeTarget, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterfaceWithInnerReference(nativeTarget, &spTarget));
 
     IFC(spTarget.Cast<UIElement>()->get_CanManipulateElements(&canManipulateElementsByTouch, &canManipulateElementsNonTouch, &canManipulateElementsWithBringIntoViewport));
     *pfCanManipulateElementsByTouch = static_cast<bool>(canManipulateElementsByTouch);
@@ -524,7 +524,7 @@ _Check_return_ HRESULT UIElement::SetManipulationHandler(
 
     IFCPTR(nativeTarget);
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(nativeTarget, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
 
     IFC(spTarget.Cast<UIElement>()->put_ManipulationHandler(static_cast<HANDLE>(nativeManipulationHandler)));
 
@@ -552,10 +552,9 @@ _Check_return_ HRESULT UIElement::SetManipulationHandlerWantsNotifications(
     IFCPTR_RETURN(nativeTarget);
     IFCPTR_RETURN(nativeManipulatedElement);
 
-    DXamlCore* pCore = DXamlCore::GetCurrent();
-    IFC_RETURN(pCore->GetPeer(nativeTarget, &spTarget));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
 
-    IFC_RETURN(pCore->GetPeer(nativeManipulatedElement, &spManipulatedElement));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeManipulatedElement, &spManipulatedElement));
 
     IFC_RETURN(spTarget.Cast<UIElement>()->SetManipulationHandlerWantsNotifications(
         spManipulatedElement.Cast<UIElement>(),
@@ -583,9 +582,8 @@ _Check_return_ HRESULT UIElement::SetPointedElement(
     IFCPTR_RETURN(nativeTarget);
     IFCPTR_RETURN(nativePointedElement);
 
-    DXamlCore* pCore = DXamlCore::GetCurrent();
-    IFC_RETURN(pCore->GetPeer(nativeTarget, &spTarget));
-    IFC_RETURN(pCore->GetPeer(nativePointedElement, &spPointedElement));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativePointedElement, &spPointedElement));
 
     IFC_RETURN(spTarget.Cast<UIElement>()->SetPointedElement(
         spPointedElement.Get()));
@@ -618,15 +616,14 @@ _Check_return_ HRESULT UIElement::GetManipulatedElement(
 
     *nativeManipulatedElement = nullptr;
 
-    DXamlCore* pCore = DXamlCore::GetCurrent();
-    IFC_RETURN(pCore->GetPeer(nativeTarget, &spTarget));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
 
-    IFC_RETURN(pCore->GetPeer(nativePointedElement, &spPointedElement));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativePointedElement, &spPointedElement));
 
     // TODO: This is dead code, and needs to be updated. See https://task.ms/win8/993954
     if (nativeChildElement)
     {
-        IFC_RETURN(pCore->GetPeer(nativeChildElement, &spChildElement));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeChildElement, &spChildElement));
     }
 
     IFC_RETURN(spTarget.Cast<UIElement>()->GetManipulatedElement(
@@ -697,9 +694,8 @@ _Check_return_ HRESULT UIElement::GetManipulationViewport(
         *pChainedMotionTypes = 0;
     }
 
-    DXamlCore* pCore = DXamlCore::GetCurrent();
-    IFC_RETURN(pCore->GetPeer(nativeTarget, &spTarget));
-    IFC_RETURN(pCore->GetPeer(nativeManipulatedElement, &spManipulatedElement));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeManipulatedElement, &spManipulatedElement));
 
     IFC_RETURN(spTarget.Cast<UIElement>()->GetManipulationViewport(
         spManipulatedElement.Cast<UIElement>(),
@@ -793,9 +789,8 @@ _Check_return_ HRESULT UIElement::GetManipulationPrimaryContent(
         *pfIsLayoutRefreshed = FALSE;
     }
 
-    DXamlCore* pCore = DXamlCore::GetCurrent();
-    IFC_RETURN(pCore->GetPeer(nativeTarget, &spTarget));
-    IFC_RETURN(pCore->GetPeer(nativeManipulatedElement, &spManipulatedElement));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeManipulatedElement, &spManipulatedElement));
 
     IFC_RETURN(spTarget.Cast<UIElement>()->GetManipulationPrimaryContent(
         spManipulatedElement.Cast<UIElement>(),
@@ -857,9 +852,8 @@ _Check_return_ HRESULT UIElement::GetManipulationSecondaryContent(
 
     pOffsets->width = pOffsets->height = 0.0f;
 
-    DXamlCore* pCore = DXamlCore::GetCurrent();
-    IFC_RETURN(pCore->GetPeer(nativeTarget, &spTarget));
-    IFC_RETURN(pCore->GetPeer(nativeContentElement, &spContentElement));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeContentElement, &spContentElement));
 
     IFC_RETURN(spTarget.Cast<UIElement>()->GetManipulationSecondaryContent(
         spContentElement.Cast<UIElement>(),
@@ -905,10 +899,9 @@ _Check_return_ HRESULT UIElement::GetManipulationPrimaryContentTransform(
         *pZoomFactor = 0;
     }
 
-    DXamlCore* pCore = DXamlCore::GetCurrent();
-    IFC_RETURN(pCore->GetPeer(nativeTarget, &spTarget));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
 
-    IFC_RETURN(pCore->GetPeer(nativeManipulatedElement, &spManipulatedElement));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeManipulatedElement, &spManipulatedElement));
 
     IFC_RETURN(spTarget.Cast<UIElement>()->GetManipulationPrimaryContentTransform(
         spManipulatedElement.Cast<UIElement>(),
@@ -954,9 +947,8 @@ _Check_return_ HRESULT UIElement::GetManipulationSecondaryContentTransform(
     IFCPTR_RETURN(pZoomFactor);
     *pZoomFactor = 1.0f;
 
-    DXamlCore* pCore = DXamlCore::GetCurrent();
-    IFC_RETURN(pCore->GetPeer(nativeTarget, &spTarget));
-    IFC_RETURN(pCore->GetPeer(nativeContentElement, &spContentElement));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeContentElement, &spContentElement));
 
     IFC_RETURN(spTarget.Cast<UIElement>()->GetManipulationSecondaryContentTransform(
         spContentElement.Cast<UIElement>(),
@@ -1017,9 +1009,8 @@ _Check_return_ HRESULT UIElement::GetManipulationSnapPoints(
     *ppIrregularSnapPoints = nullptr;
     *pSnapCoordinate = (motionType == DMMotionTypeZoom) ? DMSnapCoordinateOrigin : DMSnapCoordinateBoundary;
 
-    DXamlCore* pCore = DXamlCore::GetCurrent();
-    IFC_RETURN(pCore->GetPeer(nativeTarget, &spTarget));
-    IFC_RETURN(pCore->GetPeer(nativeManipulatedElement, &spManipulatedElement));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeManipulatedElement, &spManipulatedElement));
 
     IFC_RETURN(spTarget.Cast<UIElement>()->GetManipulationSnapPoints(
         spManipulatedElement.Cast<UIElement>(),
@@ -1067,7 +1058,7 @@ _Check_return_ HRESULT UIElement::NotifyManipulatabilityAffectingPropertyChanged
 
     IFCPTR(nativeTarget);
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(nativeTarget, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
 
     IFC(spTarget.Cast<UIElement>()->NotifyManipulatabilityAffectingPropertyChanged(static_cast<BOOLEAN>(fIsInLiveTree)));
 
@@ -1096,9 +1087,8 @@ _Check_return_ HRESULT UIElement::NotifyContentAlignmentAffectingPropertyChanged
     IFCPTR_RETURN(nativeTarget);
     IFCPTR_RETURN(nativeManipulatedElement);
 
-    DXamlCore* pCore = DXamlCore::GetCurrent();
-    IFC_RETURN(pCore->GetPeer(nativeTarget, &spTarget));
-    IFC_RETURN(pCore->GetPeer(nativeManipulatedElement, &spManipulatedElement));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeManipulatedElement, &spManipulatedElement));
 
     IFC_RETURN(spTarget.Cast<UIElement>()->NotifyContentAlignmentAffectingPropertyChanged(
         spManipulatedElement.Cast<UIElement>(),
@@ -1142,10 +1132,9 @@ _Check_return_ HRESULT UIElement::NotifyManipulationProgress(
     IFCPTR_RETURN(nativeTarget);
     IFCPTR_RETURN(nativeManipulatedElement);
 
-    DXamlCore* pCore = DXamlCore::GetCurrent();
-    IFC_RETURN(pCore->GetPeer(nativeTarget, &spTarget));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
 
-    IFC_RETURN(pCore->GetPeer(nativeManipulatedElement, &spManipulatedElement));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeManipulatedElement, &spManipulatedElement));
 
     IFC_RETURN(spTarget.Cast<UIElement>()->NotifyManipulationProgress(
         spManipulatedElement.Cast<UIElement>(),
@@ -1194,8 +1183,7 @@ _Check_return_ HRESULT UIElement::NotifyManipulationStateChanged(
 
     IFCPTR_RETURN(nativeTarget);
 
-    DXamlCore* pCore = DXamlCore::GetCurrent();
-    IFC_RETURN(pCore->GetPeer(nativeTarget, &spTarget));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
 
     IFC_RETURN(spTarget.Cast<UIElement>()->NotifyManipulationStateChanged(
         static_cast<DMManipulationState>(state)));
@@ -1222,8 +1210,7 @@ _Check_return_ HRESULT UIElement::IsBringIntoViewportNeeded(
     {
         ctl::ComPtr<DependencyObject> spTarget;
 
-        DXamlCore* pCore = DXamlCore::GetCurrent();
-        IFC_RETURN(pCore->GetPeer(nativeTarget, &spTarget));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
 
         IFC_RETURN(spTarget.Cast<ScrollViewer>()->IsBringIntoViewportNeeded(bringIntoViewportNeeded));
     }
@@ -1249,10 +1236,9 @@ _Check_return_ HRESULT UIElement::NotifyBringIntoViewportNeeded(
     IFCPTR_RETURN(nativeTarget);
     IFCPTR_RETURN(nativeManipulatedElement);
 
-    DXamlCore* pCore = DXamlCore::GetCurrent();
-    IFC_RETURN(pCore->GetPeer(nativeTarget, &spTarget));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
 
-    IFC_RETURN(pCore->GetPeer(nativeManipulatedElement, &spManipulatedElement));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeManipulatedElement, &spManipulatedElement));
 
     IFC_RETURN(spTarget.Cast<UIElement>()->NotifyBringIntoViewportNeeded(
         spManipulatedElement.Cast<UIElement>(),
@@ -1320,7 +1306,7 @@ _Check_return_ HRESULT UIElement::NotifySnapPointsChanged(
 
     IFCPTR(nativeTarget);
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(nativeTarget, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
 
     spStackPanel = spTarget.AsOrNull<xaml_controls::IStackPanel>();
     if (spStackPanel)
@@ -1350,7 +1336,7 @@ _Check_return_ HRESULT UIElement::GetDManipElementAndProperty(
     *ppDManipElement = NULL;
     *pDManipProperty = static_cast<XUINT32>(XcpDMPropertyNone);
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(nativeTarget, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
 
     IFC(spTarget.Cast<UIElement>()->GetDManipElementAndProperty(
         targetProperty,
@@ -1389,7 +1375,7 @@ _Check_return_ HRESULT UIElement::GetDManipElement(
     IFCPTR(nativeTarget);
     IFCPTR(ppDManipElement);
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(nativeTarget, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
 
     IFC(spTarget.Cast<UIElement>()->GetDManipElement(
         &pDManipElement));
@@ -1415,7 +1401,7 @@ bool UIElement::ShouldPlayImplicitShowHideAnimation(_In_ CUIElement* nativeTarge
 {
     ctl::ComPtr<DependencyObject> target;
 
-    IFCFAILFAST(DXamlCore::GetCurrent()->GetPeer(nativeTarget, &target));
+    IFCFAILFAST(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &target));
     return target.Cast<UIElement>()->ShouldPlayImplicitShowHideAnimation();
 }
 
@@ -1462,7 +1448,7 @@ _Check_return_ HRESULT UIElement::OnCreateAutomationPeer(
 
     *returnAP = NULL;
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(nativeTarget, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
     IFC(spTarget.Cast<UIElement>()->GetOrCreateAutomationPeer(&spAP));
     if (hr == S_OK)
     {
@@ -1533,7 +1519,7 @@ _Check_return_ HRESULT UIElement::RaiseKeyboardAcceleratorInvokedStatic(
     _Out_ BOOLEAN *pIsHandled)
 {
     ctl::ComPtr<DependencyObject> peer;
-    IFC_RETURN(DXamlCore::GetCurrent()->TryGetPeer(pElement, &peer));
+    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(pElement, &peer));
     if (!peer)
     {
         return S_OK;
@@ -1558,7 +1544,7 @@ _Check_return_ HRESULT UIElement::RaiseProcessKeyboardAcceleratorsStatic(
     _Out_ BOOLEAN *pHandledShouldNotImpedeTextInput)
 {
     ctl::ComPtr<DependencyObject> peer;
-    IFC_RETURN(DXamlCore::GetCurrent()->TryGetPeer(pUIElement, &peer));
+    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(pUIElement, &peer));
     if (!peer)
     {
         return S_OK;
@@ -1650,7 +1636,7 @@ _Check_return_ HRESULT UIElement::OnBringIntoViewRequestedFromCore(_In_ CUIEleme
     ctl::ComPtr<IInspectable> argsPeer;
 
     IFC_RETURN(args->GetFrameworkPeer(&argsPeer));
-    IFC_RETURN(DXamlCore::GetCurrent()->TryGetPeer(pUIElement, &peer));
+    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(pUIElement, &peer));
 
     if (peer)
     {
@@ -1803,7 +1789,7 @@ _Check_return_ HRESULT UIElement::NotifyInputPaneStateChange(
 
     IFCPTR(nativeTarget);
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(nativeTarget, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
     IFC(spTarget.Cast<RootScrollViewer>()->NotifyInputPaneStateChange(inputPaneState, inputPaneBounds));
 
 Cleanup:
@@ -1820,7 +1806,7 @@ _Check_return_ HRESULT UIElement::ApplyInputPaneTransition(
 
     IFCPTR(nativeTarget);
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(nativeTarget, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
 
     IFC(spTarget.Cast<RootScrollViewer>()->ApplyInputPaneTransition(!!fEnableThemeTransition));
 
@@ -1839,7 +1825,7 @@ _Check_return_ HRESULT UIElement::ApplyElevationEffectProxy(
         ctl::ComPtr<DependencyObject> spTarget;
         ctl::ComPtr<IUIElement> spRuntimeTarget;
         IFCPTR(pNative);
-        IFC(DXamlCore::GetCurrent()->GetPeer(pNative, &spTarget));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pNative, &spTarget));
         spRuntimeTarget = spTarget.AsOrNull<xaml::IUIElement>();
         IFCPTR(spRuntimeTarget);
         IFC(spRuntimeTarget.CopyTo(ppResult));
@@ -1871,8 +1857,8 @@ _Check_return_ HRESULT UIElement::GetScrollContentPresenterViewportRatios(
 
     ctl::ComPtr<DependencyObject> target;
     ctl::ComPtr<DependencyObject> child;
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(nativeTarget, &target));
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(nativeChild, &child));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &target));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeChild, &child));
 
     const auto scp = target.AsOrNull<xaml_controls::IScrollContentPresenter>();
 
@@ -1901,7 +1887,7 @@ _Check_return_ HRESULT UIElement::IsScrollViewerContentScrollable(
     *isContentVerticallyScrollable = false;
 
     ctl::ComPtr<DependencyObject> target;
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(nativeTarget, &target));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &target));
 
     const auto scp = target.AsOrNull<xaml_controls::IScrollContentPresenter>();
 
@@ -2675,7 +2661,7 @@ UIElement::ProcessTabStop(
 
     if (pFocusedElement)
     {
-        IFC(DXamlCore::GetCurrent()->GetPeer(pFocusedElement, &spFocusedTarget));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pFocusedElement, &spFocusedTarget));
         spFocusedTargetAsUIE = spFocusedTarget.AsOrNull<IUIElement>();
         // Get the parent if it is not a UIElement. (E.g. Hyperlink)
         if (!spFocusedTargetAsUIE.Get())
@@ -2687,7 +2673,7 @@ UIElement::ProcessTabStop(
 
     if (pCandidateTabStopElement)
     {
-        IFC(DXamlCore::GetCurrent()->GetPeer(pCandidateTabStopElement, &spCandidateTarget));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pCandidateTabStopElement, &spCandidateTarget));
         spCandidateTargetAsUIE = spCandidateTarget.AsOrNull<IUIElement>();
         // Get the parent if it is not a UIElement. (E.g. Hyperlink)
         if (!spCandidateTargetAsUIE.Get())
@@ -2855,7 +2841,7 @@ UIElement::GetNextTabStop(
 
     *ppNextTabStop = NULL;
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(pFocusedElement, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pFocusedElement, &spTarget));
     spTargetAsUIE = spTarget.AsOrNull<IUIElement>();
     if (spTargetAsUIE)
     {
@@ -2886,7 +2872,7 @@ UIElement::GetPreviousTabStop(
 
     *ppPreviousTabStop = NULL;
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(pFocusedElement, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pFocusedElement, &spTarget));
     spTargetAsUIE = spTarget.AsOrNull<IUIElement>();
     if (spTargetAsUIE)
     {
@@ -2993,7 +2979,7 @@ UIElement::GetFirstFocusableElement(
 
     *ppFirstFocusable = NULL;
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(pSearchStart, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pSearchStart, &spTarget));
     spTargetAsUIE = spTarget.AsOrNull<IUIElement>();
     if (spTargetAsUIE)
     {
@@ -3024,7 +3010,7 @@ UIElement::GetLastFocusableElement(
 
     *ppLastFocusable = NULL;
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(pSearchStart, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pSearchStart, &spTarget));
     spTargetAsUIE = spTarget.AsOrNull<IUIElement>();
     if (spTargetAsUIE)
     {
@@ -3052,7 +3038,7 @@ UIElement::IsDraggableOrPannable(
     while (current != nullptr)
     {
         ctl::ComPtr<DependencyObject> peer;
-        IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(current, &peer));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(current, &peer));
         ASSERT(ctl::is<IUIElement>(peer));
 
         if (peer.Cast<UIElement>()->IsDraggableOrPannableImpl())

@@ -85,7 +85,7 @@ namespace Diagnostics {
         }
         const auto reportedProperty = MetadataAPI::GetPropertyBaseByIndex(reportedIndex);
 
-        auto bindingExpr = DiagnosticsInterop::TryGetBindingExpression(m_do->GetDXamlPeer(), data.Source, data.Index);
+        auto bindingExpr = DiagnosticsInterop::TryGetBindingExpression(m_do->GetRuntimeInterfaceNoRef(), data.Source, data.Index);
 
         // Get the reported value, certain types we can convert automatically to strings.
         // For others, we may want to report a different object (such as GridLength or Bindings)
@@ -112,7 +112,7 @@ namespace Diagnostics {
 
         auto property = MetadataAPI::GetPropertyBaseByIndex(data.Index);
 
-        ASSERT(DiagnosticsInterop::TryGetBindingExpression(m_do->GetDXamlPeer(), data.Source, data.Index));
+        ASSERT(DiagnosticsInterop::TryGetBindingExpression(m_do->GetRuntimeInterfaceNoRef(), data.Source, data.Index));
 
         // Pass nullptr for the binding expression so we use the evaluated value
         ReportedValue reportedValue;
@@ -145,7 +145,7 @@ namespace Diagnostics {
         RuntimeProperty isValidProperty(FakePropertyIndex::IsBindingValid);
         isValid.Index = isValidProperty.GetIndex();
 
-        auto bindExpr = DiagnosticsInterop::TryGetBindingExpression(m_do->GetDXamlPeer(), data.Source, data.Index);
+        auto bindExpr = DiagnosticsInterop::TryGetBindingExpression(m_do->GetRuntimeInterfaceNoRef(), data.Source, data.Index);
 
         isValid.Value = SysAllocString(bindExpr->IsBindingValid() ? L"True" : L"False");
 
@@ -223,7 +223,7 @@ namespace Diagnostics {
         ctl::ComPtr<DirectUI::DependencyObject> sourceDOPeer;
         if (sourceDO)
         {
-            IFC_RETURN(DXamlServices::GetPeer(sourceDO, &sourceDOPeer));
+            IFC_RETURN(DXamlServices::GetRuntimeInterface(sourceDO, &sourceDOPeer));
         }
 
         valAndSource = std::make_pair(evaluatedValue, sourceDOPeer);
@@ -403,7 +403,7 @@ namespace Diagnostics {
         ctl::ComPtr<DirectUI::DependencyObject> peer;
         if (sourceDO)
         {
-            IFC_RETURN(DirectUI::DXamlServices::GetPeer(sourceDO.get(), &peer));
+            IFC_RETURN(DirectUI::DXamlServices::GetRuntimeInterface(sourceDO.get(), &peer));
         }
         wil::unique_propertychainsource sourceData;
         IFC_RETURN(GetSourceData(peer, source, sourceData));
@@ -573,7 +573,7 @@ namespace Diagnostics {
         }
         else if (SUCCEEDED(MetadataAPI::GetUnderlyingDependencyProperty(depProp, &pUnderlyingDP)))
         {
-            IFC_RETURN(depObj->GetDXamlPeer()->GetDefaultValueInternal(pUnderlyingDP, &value));
+            IFC_RETURN(depObj->GetRuntimeInterfaceNoRef()->GetDefaultValueInternal(pUnderlyingDP, &value));
         }
 
         return S_OK;
@@ -588,14 +588,14 @@ namespace Diagnostics {
         {
             if (auto customProperty = depProp->AsOrNull<CCustomProperty>())
             {
-                IFC_RETURN(customProperty->GetXamlPropertyNoRef()->GetValue(ctl::iinspectable_cast(depObj->GetDXamlPeer()), &value));
+                IFC_RETURN(customProperty->GetXamlPropertyNoRef()->GetValue(ctl::iinspectable_cast(depObj->GetRuntimeInterfaceNoRef()), &value));
             }
             else
             {
-                // If depObj is a CApplication object, GetDXamlPeer() returns null since the CApplication peer doesn't inherit from DependencyObject
+                // If depObj is a CApplication object, GetRuntimeInterfaceNoRef() returns null since the CApplication peer doesn't inherit from DependencyObject
                 // (even though CApplication inherits from CDependencyObject).  In that case we'll just call the GetValue on the CDependencyObject directly.
 
-                DirectUI::DependencyObject* pPeer = depObj->GetDXamlPeer();
+                DirectUI::DependencyObject* pPeer = depObj->GetRuntimeInterfaceNoRef();
 
                 if (pPeer != nullptr)
                 {
@@ -635,7 +635,7 @@ namespace Diagnostics {
  
         if (auto customProperty = depProp->AsOrNull<CCustomProperty>())
         {
-            IFC_RETURN(customProperty->GetXamlPropertyNoRef()->GetValue(ctl::iinspectable_cast(depObj->GetDXamlPeer()), &value));
+            IFC_RETURN(customProperty->GetXamlPropertyNoRef()->GetValue(ctl::iinspectable_cast(depObj->GetRuntimeInterfaceNoRef()), &value));
         }
         else
         {

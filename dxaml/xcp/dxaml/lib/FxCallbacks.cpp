@@ -104,14 +104,13 @@ public:
     // Create a framework peer for a native object.
     static _Check_return_ HRESULT CreateManagedPeer(
         _In_ CDependencyObject* element,
-        _In_ KnownTypeIndex typeIndex,
+        _In_ KnownTypeIndex /*typeIndex*/,
         _In_ bool fPeggedNoRef,
         _In_ bool fPeggedRef,
         _In_ bool isShutdownException)
     {
         HRESULT hr = S_OK;
         DependencyObject* pObject = NULL;
-        KnownTypeIndex hClass = typeIndex;
 
         // Validate element since we're ignoring failures (and hence validation) in
         // the GetPeer call below
@@ -120,7 +119,7 @@ public:
         // We're not checking the GetPeer call with IFC because there are
         // still a few types we don't wrap and can't create peers for (and
         // failing in this method would tear everything down)
-        if (SUCCEEDED(DXamlCore::GetCurrent()->GetPeer(element, hClass, &pObject)))
+        if (SUCCEEDED(DirectUI::DependencyObject::GetRuntimeInterface(element, &pObject)))
         {
             if (fPeggedNoRef)
             {
@@ -143,7 +142,7 @@ public:
     {
         DependencyObject* pDO = NULL;
 
-        if (SUCCEEDED(DXamlCore::GetCurrent()->TryGetPeer(element, &pDO)))
+        if (SUCCEEDED(DirectUI::DependencyObject::FindRuntimeInterface(element, &pDO)))
         {
             if (pDO)
             {
@@ -159,7 +158,7 @@ public:
     {
         DependencyObject* pDO = NULL;
 
-        if (SUCCEEDED(DXamlCore::GetCurrent()->TryGetPeer(element, &pDO)))
+        if (SUCCEEDED(DirectUI::DependencyObject::FindRuntimeInterface(element, &pDO)))
         {
             if (pDO)
             {
@@ -180,7 +179,7 @@ public:
         *pPegged = false;
         *pIsPendingDelete = false;
 
-        if (SUCCEEDED(DXamlCore::GetCurrent()->TryGetPeer(element, pIsPendingDelete, &pDO)))
+        if (SUCCEEDED(DirectUI::DependencyObject::FindRuntimeInterface(element, pIsPendingDelete, &pDO)))
         {
             if (pDO)
             {
@@ -207,9 +206,8 @@ public:
         const CClassInfo* pType1 = NULL;
         const CClassInfo* pType2 = NULL;
 
-        DXamlCore* pCore = DXamlCore::GetCurrent();
-        IFC(pCore->GetPeer(nativeObject1, &pDO1));
-        IFC(pCore->GetPeer(nativeObject2, &pDO2));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeObject1, &pDO1));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeObject2, &pDO2));
 
         CValueBoxer::UnwrapExternalObjectReferenceIfPresent(ctl::as_iinspectable(pDO1), &pValue1);
         CValueBoxer::UnwrapExternalObjectReferenceIfPresent(ctl::as_iinspectable(pDO2), &pValue2);
@@ -255,7 +253,7 @@ public:
 
         // Get the framework peer
         DXamlCore* pCore = DXamlCore::GetCurrent();
-        if (SUCCEEDED(pCore->GetPeer(nativeTarget, &dobj)))
+        if (SUCCEEDED(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &dobj)))
         {
             IFC_RETURN(pCore->m_pDefaultStyles->GetDefaultStyleByKey(dobj.Get(), &style));
 
@@ -281,7 +279,7 @@ public:
 
         IFC(CValueBoxer::UnboxObjectValue(pValue, NULL, &pUnboxedValue));
 
-        IFC(DXamlCore::GetCurrent()->GetPeer(pElement, &pDO));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pElement, &pDO));
 
         IFC(ctl::do_query_interface(pFE, pDO));
 
@@ -301,7 +299,7 @@ public:
         HRESULT hr = S_OK;
         DependencyObject *pDO = NULL;
 
-        IFC(DXamlCore::GetCurrent()->GetPeer(pElement, &pDO));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pElement, &pDO));
         IFC(pDO->ClearValue(
             MetadataAPI::GetDependencyPropertyByIndex(KnownPropertyIndex::FrameworkElement_DataContext)));
 
@@ -315,7 +313,7 @@ public:
         _In_ const std::shared_ptr<::XamlServiceProviderContext>& context)
     {
         ctl::ComPtr<DependencyObject> spDO;
-        IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(nativeTarget, &spDO));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spDO));
 
         ctl::ComPtr<IInspectable> spObject;
         CValueBoxer::UnwrapExternalObjectReferenceIfPresent(ctl::as_iinspectable(spDO.Get()), &spObject);
@@ -337,7 +335,7 @@ public:
         ctl::ComPtr<DependencyObject> spDO;
         const CClassInfo* pType = nullptr;
 
-        IFC(DXamlCore::GetCurrent()->GetPeer(target, &spDO));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(target, &spDO));
 
         IFC(MetadataAPI::GetClassInfoFromObject_SkipWinRTPropertyOtherType(ctl::as_iinspectable(spDO.Get()), &pType));
         IFCPTR(pType);
@@ -360,7 +358,7 @@ public:
 
         IFCPTR(target);
 
-        IFC(DXamlCore::GetCurrent()->GetPeer(target, &spDO));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(target, &spDO));
 
         // Only retrieve the type name for custom types.
         if (spDO->IsComposed())
@@ -384,7 +382,7 @@ public:
         ctl::ComPtr<DependencyObject> spMOR;
         BoxerBuffer buffer;
 
-        IFC(DXamlCore::GetCurrent()->GetPeer(pNativeTarget, &spDO));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pNativeTarget, &spDO));
 
         IFC(spDO->GetValue(pDP, &spValue));
         IFC(CValueBoxer::BoxObjectValue(pPropertyValue, pDP->GetPropertyType(), spValue.Get(), &buffer, &spMOR));
@@ -411,7 +409,7 @@ public:
         ctl::ComPtr<DependencyObject> spDO;
         ctl::ComPtr<IInspectable > spValue;
 
-        IFC(DXamlCore::GetCurrent()->GetPeer(pNativeTarget, &spDO));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pNativeTarget, &spDO));
 
         IFC(CValueBoxer::UnboxObjectValue(pPropertyValue, pDP->GetPropertyType(), &spValue));
         if (fAnimatedValue)
@@ -450,7 +448,7 @@ public:
         IHyperlink *pHyperlink = nullptr;
         Hyperlink *pHyperlinkPrivate = nullptr;
 
-        IFC(DXamlCore::GetCurrent()->GetPeer(nativeHost, &pDO));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeHost, &pDO));
         IFC(ctl::do_query_interface(pHyperlink, pDO));
         pHyperlinkPrivate = static_cast<Hyperlink*>(pHyperlink);
 
@@ -551,7 +549,7 @@ public:
         wfc::IVector<xaml_animation::Timeline*>* pTimelines = NULL;
 
         // peer
-        IFC(DXamlCore::GetCurrent()->GetPeer(pNativeDynamicTimeline, &pPeer));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pNativeDynamicTimeline, &pPeer));
         pThemeAnimation = static_cast<Timeline*>(pPeer);
 
         // children collection

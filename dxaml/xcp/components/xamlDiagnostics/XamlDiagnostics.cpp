@@ -253,7 +253,7 @@ void XamlDiagnostics::OnElementStateChanged(
             // We weren't able to find a parent trying to walk up the tree. Register this
             // instance with the RuntimeObjectCache
             wrl::ComPtr<IInspectable> lastParent;
-            if (SUCCEEDED(DirectUI::DXamlServices::GetPeer(child, IID_PPV_ARGS(&lastParent))))
+            if (SUCCEEDED(DirectUI::DXamlServices::GetRuntimeInterface(child, IID_PPV_ARGS(&lastParent))))
             {
                 IFC(RegisterInstance(lastParent.Get(), &finalContext.RootHandle));
             }

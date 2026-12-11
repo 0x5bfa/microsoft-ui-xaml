@@ -111,7 +111,6 @@
 #include "TextControlFlyoutHelper.h"
 #include "XamlTelemetry.h"
 #include "RuntimeProfiler.h"
-#include <XamlProfilerTracing.h>
 #include "XamlOptionalChanges.g.h"
 
 #include "DXamlCoreTipTests.h"
@@ -141,7 +140,7 @@ bool TryPegManagedPeer(_In_ CDependencyObject* element, _In_ bool isShutdownExce
 {
     ctl::ComPtr<DependencyObject> spDO;
 
-    if (SUCCEEDED(DXamlCore::GetCurrent()->TryGetPeer(element, &spDO)))
+    if (SUCCEEDED(DirectUI::DependencyObject::FindRuntimeInterface(element, &spDO)))
     {
         if (spDO)
         {
@@ -157,7 +156,7 @@ void TryUnpegManagedPeer(_In_ CDependencyObject* element, _In_ bool isShutdownEx
 {
     ctl::ComPtr<DependencyObject> spDO;
 
-    if (SUCCEEDED(DXamlCore::GetCurrent()->TryGetPeer(element, &spDO)))
+    if (SUCCEEDED(DirectUI::DependencyObject::FindRuntimeInterface(element, &spDO)))
     {
         if (spDO)
         {
@@ -1420,361 +1419,6 @@ DXamlCore::SetDebugInterop(_In_ DebugTool::IInternalDebugInterop* pDebugInterop)
     return wrl::AsWeak(pDebugInterop, &m_wpDebugInterop);
 }
 
-_Check_return_ HRESULT
-DXamlCore::ActivatePeer(_In_ KnownTypeIndex nTypeIndex, _COM_Outptr_ DependencyObject** ppObject)
-{
-    HRESULT hr = S_OK;
-    CDependencyObject* pCoreDO = NULL;
-
-    // Activate core peer first.
-    IFC(CoreImports::CreateObjectByTypeIndex(
-        GetHandle(),
-        nTypeIndex,
-        &pCoreDO));
-
-    // Activate framework peer next.
-    IFC(GetPeer(pCoreDO, ppObject));
-
-Cleanup:
-    ReleaseInterface(pCoreDO);
-    return hr;
-}
-
-_Check_return_ HRESULT
-DXamlCore::GetPeer(_In_ CDependencyObject* pDO, _COM_Outptr_ DependencyObject** ppObject)
-{
-    return GetPeerPrivate(NULL, pDO, GetPeerPrivateCreateMode::CreateIfNecessary, FALSE, NULL, ppObject);
-}
-
-_Check_return_ HRESULT
-DXamlCore::GetPeerWithInternalRef(_In_ CDependencyObject* pDO, _COM_Outptr_ DependencyObject** ppObject)
-{
-    return GetPeerPrivate(NULL, pDO, GetPeerPrivateCreateMode::CreateIfNecessary, /*bInternalRef*/ TRUE, NULL, ppObject);
-}
-
-_Check_return_ HRESULT
-DXamlCore::GetPeer(_In_ CDependencyObject* pDO, _In_ KnownTypeIndex hClass, _COM_Outptr_ DependencyObject** ppObject)
-{
-    return GetPeerPrivate(NULL, pDO, GetPeerPrivateCreateMode::CreateIfNecessary, hClass, FALSE, NULL, ppObject);
-}
-
-
-_Check_return_ HRESULT
-DXamlCore::TryGetPeer(_In_ CDependencyObject* pDO, _COM_Outptr_ DependencyObject** ppObject)
-{
-    return GetPeerPrivate(NULL, pDO, GetPeerPrivateCreateMode::GetOnly, FALSE, NULL, ppObject);
-}
-
-_Check_return_ HRESULT
-DXamlCore::TryGetPeerWithInternalRef(_In_ CDependencyObject* pDO, _COM_Outptr_ DependencyObject** ppObject)
-{
-    return GetPeerPrivate(NULL, pDO, GetPeerPrivateCreateMode::GetOnly, /*bInternalRef*/ TRUE, NULL, ppObject);
-}
-
-_Check_return_ HRESULT
-DXamlCore::TryGetPeer(_In_ CDependencyObject* pDO, _In_ KnownTypeIndex hClass, _COM_Outptr_ DependencyObject** ppObject)
-{
-    return GetPeerPrivate(NULL, pDO, GetPeerPrivateCreateMode::GetOnly, hClass, FALSE, NULL, ppObject);
-}
-
-_Check_return_ HRESULT
-DXamlCore::TryGetPeer(_In_ CDependencyObject* pDO, _Out_ bool *pIsPendingDelete, _COM_Outptr_ DependencyObject** ppObject)
-{
-    return GetPeerPrivate(NULL, pDO, GetPeerPrivateCreateMode::GetOnly, FALSE, pIsPendingDelete, ppObject);
-}
-
-_Check_return_ HRESULT
-DXamlCore::GetPeer(_In_opt_ IInspectable* pOuter, _In_ CDependencyObject* pDO, _COM_Outptr_ DependencyObject** ppObject)
-{
-    return GetPeerPrivate(pOuter, pDO, GetPeerPrivateCreateMode::CreateIfNecessary, FALSE, NULL, ppObject);
-}
-
-_Check_return_ HRESULT
-DXamlCore::GetPeer(_In_opt_ IInspectable* pOuter, _In_ CDependencyObject* pDO, _In_ KnownTypeIndex hClass, _COM_Outptr_ DependencyObject** ppObject)
-{
-    return GetPeerPrivate(pOuter, pDO, GetPeerPrivateCreateMode::CreateIfNecessary, hClass, FALSE, NULL, ppObject);
-}
-
-_Check_return_ HRESULT
-DXamlCore::GetPeer(_In_opt_ IInspectable* pOuter, _In_ CDependencyObject* pDO, _In_ KnownTypeIndex hClass, _In_ bool fCreatePegged, _COM_Outptr_ DependencyObject** ppObject)
-{
-    return GetPeerPrivate(pOuter, pDO, GetPeerPrivateCreateMode::CreateIfNecessary, hClass, FALSE, /* fCreatePegged */ fCreatePegged, NULL, ppObject);
-}
-
-_Check_return_ HRESULT
-DXamlCore::TryGetPeer(_In_opt_ IInspectable* pOuter, _In_ CDependencyObject* pDO, _COM_Outptr_ DependencyObject** ppObject)
-{
-    return GetPeerPrivate(pOuter, pDO, GetPeerPrivateCreateMode::GetOnly, FALSE, NULL, ppObject);
-}
-
-_Check_return_ HRESULT
-DXamlCore::TryGetPeer(_In_opt_ IInspectable* pOuter, _In_ CDependencyObject* pDO, _In_ KnownTypeIndex hClass, _COM_Outptr_ DependencyObject** ppObject)
-{
-    return GetPeerPrivate(pOuter, pDO, GetPeerPrivateCreateMode::GetOnly, hClass, FALSE, NULL, ppObject);
-}
-
-// Get a peer if it already exists.  Otherwise, if possible, create one.  It's possible if this object's peer has never been created
-// before, or if it's resurrectable.
-_Check_return_ HRESULT
-DXamlCore::TryGetOrCreatePeer(_In_ CDependencyObject* pDO, _COM_Outptr_ DependencyObject** ppObject)
-{
-    return GetPeerPrivate(/*pOuter*/ NULL, pDO, GetPeerPrivateCreateMode::TryCreateIfNecessary, /*bInternalRef*/ FALSE, /*pbIsPendingDelete*/ NULL, ppObject);
-}
-
-
-
-_Check_return_ HRESULT
-DXamlCore::GetPeerPrivate(
-    _In_opt_ IInspectable* pOuter,
-    _In_ CDependencyObject* pDO,
-    _In_ GetPeerPrivateCreateMode createMode,
-    _In_ bool bInternalRef,
-    _Out_opt_ bool *pIsPendingDelete,
-    _Out_ DependencyObject** ppObject)
-{
-    HRESULT hr = S_OK;
-    KnownTypeIndex hClass = KnownTypeIndex::Object;
-
-    IFCPTR(pDO);
-    IFCPTR(ppObject);
-
-    IFC(CoreImports::DependencyObject_GetTypeIndex(pDO, &hClass));
-
-    // Don't use IFC; failing this call is an expected case and no need to create debug output.
-    hr = GetPeerPrivate(pOuter, pDO, createMode, hClass, bInternalRef, pIsPendingDelete, ppObject);
-    if( FAILED(hr) ) goto Cleanup;
-
-Cleanup:
-
-    return hr;
-}
-
-_Check_return_ HRESULT
-DXamlCore::GetPeerPrivate(
-    _In_opt_ IInspectable* pOuter,
-    _In_ CDependencyObject* pCoreDO,
-    _In_ GetPeerPrivateCreateMode createMode,
-    _In_ KnownTypeIndex hClass,
-    _In_ bool bInternalRef,
-    _Out_opt_ bool *pIsPendingDelete,
-    _Out_ DependencyObject** ppObject)
-{
-    return GetPeerPrivate(pOuter, pCoreDO, createMode, hClass, bInternalRef, /* fCreatePegged */ FALSE, pIsPendingDelete, ppObject);
-}
-
-
-_Check_return_ HRESULT
-DXamlCore::GetPeerPrivate(
-    _In_opt_ IInspectable* pOuter,
-    _In_ CDependencyObject* pCoreDO,
-    _In_ GetPeerPrivateCreateMode createMode,
-    _In_ KnownTypeIndex hClass,
-    _In_ bool bInternalRef,
-    _In_ bool fCreatePegged,
-    _Out_opt_ bool *pIsPendingDelete,
-    _Out_ DependencyObject** ppObject)
-{
-    HRESULT hr = S_OK;
-    DependencyObject* pDO = NULL;
-    bool fForceStrong = false;
-    ctl::ComPtr<IInspectable> spNewInstance;
-
-#if DBG
-    bool fFailedResurrection = false;
-#endif
-
-#if XCP_MONITOR
-    if (ReferenceTrackerManager::IsPeerStressEnabled())
-    {
-        IFC(ReferenceTrackerManager::TriggerCollection());
-    }
-#endif
-
-    {
-        IFCPTR(pCoreDO);
-        IFCPTR(ppObject);
-
-        *ppObject = NULL;
-        if (pIsPendingDelete)
-        {
-            *pIsPendingDelete = FALSE;
-        }
-
-        // Check if we already have a peer for this object.
-        if (DependencyObject* pDONoRef = pCoreDO->GetDXamlPeer())
-        {
-            // It exists, so we just return that.
-            *ppObject = pDONoRef;
-
-            // Get a ref-count on the target, possibly going directly to the inner object
-            if (bInternalRef)
-            {
-                // We take a reference directly on the inner object, rather than going to any
-                // outer/controlling object, because the controlling object might have been garbage collected
-                // already.
-                ctl::addref_interface_inner(pDONoRef);
-            }
-            else
-            {
-                AutoReentrantReferenceLock lock(this);
-
-                // Don't allow peers to be resolved that are no longer reachable. If you really need to resolve
-                // such a peer, pass in bInternalRef=true to get a reference to the inner object.
-                // We don't allow this because the GC will collect this object soon. We cannot rely on proactive
-                // ReleaseQueuedObjects calls, because the GC may not have queued the final release yet (because it
-                // will happen on a different thread).
-                if (pDONoRef->IsReachable())
-                {
-                    ctl::addref_interface(pDONoRef);
-                }
-                // The exception to this rule are resurrectable objects (such as SolidColorBrush and
-                // UIElementCollection). If the object is marked as not-reachable, we may get a release from the GC
-                // soon. However, because of the following add-ref, that release will simply be a regular release,
-                // rather than a final release.
-                else if (pDONoRef->AllowResurrection())
-                {
-                    pDONoRef->Resurrect();
-                    ctl::addref_interface(pDONoRef);
-                }
-                else
-                {
-                    *ppObject = NULL;
-
-                    if (pIsPendingDelete)
-                    {
-                        // Peer is not reachable and is not resurrectable
-                        *pIsPendingDelete = TRUE;
-                    }
-
-                    // Don't assert or Fail if this is a TryGetPeer call.
-                    if (createMode == GetPeerPrivateCreateMode::CreateIfNecessary)
-                    {
-                        #if DBG
-                        // We should never get here. Either pDONoRef needs to be marked as "AllowResurrectable", or
-                        // we should make sure we keep it alive proper (so that it's reachable).
-                        // (Don't assert here, because we're holding the AutoReentrantReferenceLock, and asserting can trigger the CLR,
-                        // and cause it to block waiting for GC, which then hangs waiting on this lock.)
-                        fFailedResurrection = TRUE;
-                        #endif
-
-                        IFC(E_FAIL);
-                    }
-                }
-            }
-        }
-
-        else if (pCoreDO->IsUnifiedFrameworkObjectDisconnected())
-        {
-            if (pIsPendingDelete)
-            {
-                *pIsPendingDelete = TRUE;
-            }
-            if (createMode == GetPeerPrivateCreateMode::CreateIfNecessary)
-            {
-                IFC(E_FAIL);
-            }
-        }
-        // If it doesn't exist, can we create one?  We can create one if the caller specified CreateIfNecessary, or if the
-        // caller specified TryCreateIfNecessary and it's OK to create.  It's OK to create in that case if the peer is resurrectable
-        // (which generally means its currently stateless).
-        else if (createMode == GetPeerPrivateCreateMode::CreateIfNecessary
-                 || (createMode == GetPeerPrivateCreateMode::TryCreateIfNecessary && pCoreDO->AllowPeerResurrection()))
-        {
-            IFCEXPECT(pCoreDO->GetTypeIndex() != KnownTypeIndex::UnknownType);
-
-            IFC_NOTRACE(DependencyObject::InitializeFrameworkObject(pCoreDO, pOuter, &spNewInstance));
-
-            // This event is only enabled when the user turns on the Diagnostics provider. Generally this isn't
-            // done during perf profiling as there are VERY verbose events that get enabled. However, it is used for AppAnalysis
-            // so that we can pass information back to VS allowing them to link AppAnalysis to the LVT. XamlDiagnostics uses
-            // InstanceHandle representations of the IInspectable and AppAnalysis uses CDependencyObject. App Analysis should
-            // still work without peers, since they won't always be around if XamlDiag isn't in use and that's why we use this event to
-            // relate the CDepenencyObject to the IInspectable. This has the added benefit of updating AppAnalysis if any stateless
-            // peers get cleaned up while xaml diag isn't connected (i.e. attach scenarios)
-            if (EventEnabledPeerCreatedInfo())
-            {
-                TracePeerCreatedInfo(reinterpret_cast<UINT64>(pCoreDO), reinterpret_cast<UINT64>(spNewInstance.Get()));
-            }
-
-            pDO = static_cast<DependencyObject*>(static_cast<ctl::ComBase*>(spNewInstance.Detach()));
-
-            #if DBG
-            ReferenceTrackerLogCreate::Log( pDO, pCoreDO );
-            #endif
-
-
-            // Don't update tracked references while the ReferenceTrackerManager is running
-            {
-                AutoReentrantReferenceLock peerTableLock(this);
-
-                // Track the framework reference graph and shutdown for both
-                // independently allocated interfaces and unified objects.
-                m_ReferenceTrackers.emplace(ctl::interface_cast<xaml_hosting::IReferenceTrackerInternal>(pDO), pDO);
-                pCoreDO->SetUnifiedFrameworkObjectConnected(true);
-
-                IFC(CoreImports::DependencyObject_ShouldCreatePeerWithStrongRef(pCoreDO, &fForceStrong));
-
-                if (fForceStrong)
-                {
-                    pDO->PegNoRef();
-                }
-
-                // Set the create-time peg used by ReferenceTrackerManager, which protects the object
-                // from removal until it's protected either by a reference tracker source, or by another object.
-                pDO->SetReferenceTrackerPeg();
-
-                if (fCreatePegged)
-                {
-                    // For cases where neither the Visual Tree nor an RCW is holding a reference and we
-                    // need it to be temporarily reachable until it gets parented, Peg to make it a Root.
-                    // Eg. RootScrollViewer
-                    pDO->UpdatePeg(true);
-                }
-            }
-
-            // Identity lookup can enter managed code. Keep it outside peerTableLock,
-            // after the creation pegs protect the newly associated peer.
-            if (XamlProfilerTracing::IsProfilerEnabled())
-            {
-                const uint64_t peerHandle = XamlProfilerGetPeerHandle(pCoreDO);
-                if (peerHandle != 0)
-                {
-                    XamlProfilerTracing::PeerAssociated(reinterpret_cast<uint64_t>(pCoreDO), peerHandle);
-                }
-            }
-
-            // For core types which are extended by composition we should report that such controls are custom types
-            // thus RPInvokes for overrides (MeasureOverride, ArrangeOverride, etc.) will be invoked for such types.
-            IFC(CoreImports::NotifyHasManagedPeer(
-                pCoreDO,
-                valueObject,
-                /* bIsCustomType */ pDO->IsComposed() || pDO->GetHasState() || pDO->IsExternalObjectReference(),
-                fForceStrong));
-
-            // Do not include PrepareState in the reference lock because it can call into Managed (eg. GetOtherMetadataProviders)
-            // and cause a deadlock with a background GC.
-
-            // allow constructed managed peers to setup state
-            IFC(pDO->PrepareState());
-
-            *ppObject = pDO;
-            pDO = NULL;
-
-        }
-    }
-
-Cleanup:
-
-    #if DBG
-    // Bug 39525050: [WinUI3]NavigationView hits an assert that crashes CHK builds after WinUI 2.8 port
-    //ASSERT( !fFailedResurrection );
-    #endif
-
-    // A failure after construction still owns the initial non-delegating reference.
-    ctl::release_interface_inner(pDO);
-    return hr;
-}
-
 void
 DXamlCore::RemovePeer(_In_ DependencyObject* pDO)
 {
@@ -2051,7 +1695,7 @@ DXamlCore::FireEvent(
 
     IFCPTR(pCoreSender);
 
-    IFC(TryGetPeer(pCoreSender, &spSender));
+    IFC(DependencyObject::FindRuntimeInterface(pCoreSender, &spSender));
     if (spSender == nullptr
         // We should always have a peer. The exception is if a test just reset the visual tree. We can have outstanding
         // events like Unloaded that are still queued up to fire. They can be ignored.
@@ -2076,7 +1720,7 @@ DXamlCore::FireEvent(
 
         if (pCoreListener)
         {
-            IFC(GetPeer(pCoreListener, &spListener));
+            IFC(DependencyObject::GetRuntimeInterface(pCoreListener, &spListener));
             IFC(spListener->FireEvent(eventId, ctl::as_iinspectable(spSender.Get()), spArgs.Get()));
         }
         else
@@ -2136,7 +1780,7 @@ DXamlCore::RaiseEvent(_In_ CDependencyObject* target, _In_opt_ CEventArgs* pCore
 
     if (target)
     {
-        IFC(GetPeer(target, &spSender));
+        IFC(DependencyObject::GetRuntimeInterface(target, &spSender));
     }
     if (pCoreArgs)
     {
@@ -3864,7 +3508,7 @@ DXamlCore::GetInputPaneOccludeRect(
     _Out_ wf::Rect* inputPaneOccludeRectInDips)
 {
     ctl::ComPtr<DependencyObject> elementAsDO;
-    IFC_RETURN(GetPeer(static_cast<CDependencyObject*>(element), &elementAsDO));
+    IFC_RETURN(DependencyObject::GetRuntimeInterface(static_cast<CDependencyObject*>(element), &elementAsDO));
     auto xamlRoot = XamlRoot::GetImplementationForElementStatic(elementAsDO.Get());
     return GetInputPaneOccludeRect(element, xamlRoot.Get(), inputPaneOccludeRectInDips);
 }
@@ -3959,7 +3603,7 @@ TextControlFlyout* DXamlCore::GetTextControlFlyout(_In_opt_ CFlyoutBase* flyout)
     if (!flyout) { return nullptr; }
 
     ctl::ComPtr<FlyoutBase> flyoutBase;
-    VERIFYHR(DXamlCore::GetCurrent()->GetPeer<FlyoutBase>(flyout, &flyoutBase));
+    VERIFYHR(DirectUI::DependencyObject::GetRuntimeInterface<FlyoutBase>(flyout, &flyoutBase));
 
     auto it = m_textControlFlyoutHelperMap.find(flyoutBase.Get());
 
@@ -4651,8 +4295,8 @@ bool DXamlCore::TryGetXamlIslandBoundsForElement(_In_opt_ CDependencyObject* dep
     ctl::ComPtr<DependencyObject> sourceDO;
     ctl::ComPtr<DependencyObject> targetDO;
 
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(source, &sourceDO));
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(target, &targetDO));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(source, &sourceDO));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(target, &targetDO));
 
     IFC_RETURN(SetBinding(ctl::as_iinspectable(sourceDO.Get()), path, targetDO.Get(), targetPropertyIndex));
     return S_OK;

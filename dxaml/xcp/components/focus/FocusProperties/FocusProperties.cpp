@@ -336,7 +336,7 @@ GetFocusChildrenInTabOrderIterator(_In_ CDependencyObject* const parent)
     wrl::ComPtr<wfc::IIterator<xaml::DependencyObject*>> customIterator;
 
     DirectUI::DependencyObject* peerDO = nullptr;
-    if (SUCCEEDED(DirectUI::DXamlServices::TryGetPeer(parent, &peerDO)) && peerDO)
+    if (SUCCEEDED(DirectUI::DXamlServices::FindRuntimeInterface(parent, &peerDO)) && peerDO)
     {
         wrl::ComPtr<xaml::IDependencyObject> peer;
         peer.Attach(DirectUI::DependencyObjectAbstractionHelpers::DOtoIDO(peerDO));

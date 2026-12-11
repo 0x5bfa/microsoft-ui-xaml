@@ -178,7 +178,7 @@ _Check_return_ HRESULT DragDropVisual::Show()
                 true /* isAbsolutelyPositioned */,
                 &pDragVisualContainer));
 
-            IFC(pCore->GetPeer(pDragVisualContainer, KnownTypeIndex::UIElement, &pDragIconContainerAsDO));
+            IFC(DirectUI::DependencyObject::GetRuntimeInterface(pDragVisualContainer, &pDragIconContainerAsDO));
             IFC(SetPtrValueWithQI(m_tpDragVisualContainer, pDragIconContainerAsDO));
 
             // get the transform from the core

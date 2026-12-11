@@ -46,7 +46,7 @@ CWindowChrome::~CWindowChrome()
 ctl::ComPtr<WindowChrome> CWindowChrome::GetPeer()
 {
     ctl::ComPtr<DirectUI::DependencyObject> spPeer;
-    IFCFAILFAST(DirectUI::DXamlServices::TryGetPeer(this, &spPeer));
+    IFCFAILFAST(DirectUI::DXamlServices::FindRuntimeInterface(this, &spPeer));
     return spPeer.Cast<WindowChrome>();
 }
 
@@ -488,7 +488,7 @@ HRESULT CWindowChrome::RefreshToolbarOffset()
 
         if (userTitlebar && userTitlebar->IsActive())
         {
-            IFC_RETURN(DirectUI::DXamlServices::TryGetPeer(userTitlebar, &peer));
+            IFC_RETURN(DirectUI::DXamlServices::FindRuntimeInterface(userTitlebar, &peer));
             IFC_RETURN(peer.As(&titlebarPeer));
             // If the titlebar is active, update the toolbar offset to account for it
             IFC_RETURN(Diagnostics::DiagnosticsInterop::UpdateToolbarOffset(titlebarPeer.Get()));

@@ -93,44 +93,45 @@ namespace DirectUI
             return nullptr;
         }
 
-        _Check_return_ HRESULT ActivatePeer(
+        _Check_return_ HRESULT ActivateRuntimeObject(
             _In_ KnownTypeIndex nTypeIndex,
             _Outptr_ DependencyObject** ppObject)
         {
-            return DXamlCore::GetCurrent()->ActivatePeer(nTypeIndex, ppObject);
+            IFC_RETURN(DependencyObject::ActivateRuntimeObject(nTypeIndex, ppObject));
+            return S_OK;
         }
 
-        _Check_return_ HRESULT GetPeer(
+        _Check_return_ HRESULT GetRuntimeInterface(
             _In_ CDependencyObject* pDO,
             _Outptr_ DependencyObject** ppObject)
         {
-            return DXamlCore::GetCurrent()->GetPeer(pDO, ppObject);
+            return DirectUI::DependencyObject::GetRuntimeInterface(pDO, ppObject);
         }
 
-        _Check_return_ HRESULT GetPeer(
+        _Check_return_ HRESULT GetRuntimeInterface(
             _In_ CDependencyObject* pDO,
             _In_ REFIID iid,
             _Outptr_ void** ppObject)
         {
             ctl::ComPtr<DependencyObject> peer;
-            IFC_RETURN(GetPeer(pDO, peer.ReleaseAndGetAddressOf()));
+            IFC_RETURN(GetRuntimeInterface(pDO, peer.ReleaseAndGetAddressOf()));
             return peer.CopyTo(iid, ppObject);
         }
 
-        _Check_return_ HRESULT TryGetPeer(
+        _Check_return_ HRESULT FindRuntimeInterface(
             _In_ CDependencyObject* dobj,
             _Outptr_result_maybenull_ DependencyObject** object)
         {
-            return DXamlCore::GetCurrent()->TryGetPeer(dobj, object);
+            return DirectUI::DependencyObject::FindRuntimeInterface(dobj, object);
         }
 
-        _Check_return_ HRESULT TryGetPeer(
+        _Check_return_ HRESULT FindRuntimeInterface(
             _In_ CDependencyObject* pDO,
             _In_ REFIID iid,
             _Outptr_result_maybenull_ void** ppObject)
         {
             ctl::ComPtr<DependencyObject> peer;
-            IFC_RETURN(TryGetPeer(pDO, peer.ReleaseAndGetAddressOf()));
+            IFC_RETURN(FindRuntimeInterface(pDO, peer.ReleaseAndGetAddressOf()));
             if (peer)
             {
                 IFC_RETURN(peer.CopyTo(iid, ppObject));
@@ -220,7 +221,7 @@ namespace DirectUI
         HWND GetComponentHwndForPeer(_In_ CDependencyObject* pDO)
         {
             ctl::ComPtr<DirectUI::DependencyObject> peer;
-            DXamlCore::GetCurrent()->TryGetPeer(pDO, &peer);
+            DirectUI::DependencyObject::FindRuntimeInterface(pDO, &peer);
             if (peer)
             {
                 ctl::ComPtr<IHwndComponentHost> host;

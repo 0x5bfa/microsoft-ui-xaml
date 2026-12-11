@@ -886,9 +886,8 @@ MenuFlyoutPresenter::GetParentMenuFlyoutSubItem(
     _In_ CDependencyObject* nativeDO,
     _Outptr_ CDependencyObject** ppMenuFlyoutSubItem)
 {
-    DXamlCore* pCore = DXamlCore::GetCurrent();
     ctl::ComPtr<DependencyObject> spTarget;
-    IFC_RETURN(pCore->GetPeer(nativeDO, &spTarget));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeDO, &spTarget));
 
     ctl::ComPtr<MenuFlyoutPresenter> spThis(spTarget.Cast<MenuFlyoutPresenter>());
     ctl::ComPtr<ISubMenuOwner> spResult;
@@ -1029,7 +1028,7 @@ MenuFlyoutPresenter::SetInitialFocus()
 
         if (CDependencyObject* coreFocusedElement = focusManager->GetFocusedElementNoRef())
         {
-            IFC_RETURN(DXamlCore::GetCurrent()->TryGetPeer(coreFocusedElement, &focusedElement));
+            IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(coreFocusedElement, &focusedElement));
         }
 
         // Since GotFocus is an async event, the focused element could be null if we got it

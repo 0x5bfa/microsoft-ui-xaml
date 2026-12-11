@@ -152,7 +152,7 @@ _Check_return_ HRESULT InteractionCollection::HasInteractionForEvent(KnownEventI
     hasInteraction = false;
 
     ctl::ComPtr<DependencyObject> senderDO;
-    IFC_RETURN(DXamlCore::GetCurrent()->TryGetPeer(coreSender, &senderDO));
+    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(coreSender, &senderDO));
     if (senderDO)
     {
         ctl::ComPtr<UIElement> sender;
@@ -183,7 +183,7 @@ _Check_return_ HRESULT InteractionCollection::DispatchInteraction(KnownEventInde
     ASSERT(static_cast<unsigned int>(eventId) <= static_cast<unsigned int>(LastControlEvent));
 
     ctl::ComPtr<DependencyObject> senderDO;
-    IFC_RETURN(DXamlCore::GetCurrent()->TryGetPeer(coreSender, &senderDO));
+    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(coreSender, &senderDO));
     if (senderDO)
     {
         ctl::ComPtr<UIElement> sender;

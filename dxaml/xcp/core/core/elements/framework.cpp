@@ -1067,7 +1067,7 @@ _Check_return_ HRESULT CFrameworkElement::ValidateTargetType(_In_opt_ const CCla
         if (HasManagedPeer() && IsCustomType())
         {
             wrl::ComPtr<IInspectable> peer;
-            IFC_RETURN(DirectUI::DXamlServices::GetPeer(this, IID_PPV_ARGS(&peer)));
+            IFC_RETURN(DirectUI::DXamlServices::GetRuntimeInterface(this, IID_PPV_ARGS(&peer)));
             IFC_RETURN(DirectUI::MetadataAPI::IsInstanceOfType(peer.Get(), targetType, &isTypeValid));
         }
         else

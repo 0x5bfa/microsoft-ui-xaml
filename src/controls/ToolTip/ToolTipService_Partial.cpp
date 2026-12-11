@@ -231,9 +231,9 @@ ToolTipService::RegisterToolTipFromCore(
     CValue toolTipValue;
     ctl::ComPtr<IInspectable> toolTip;
 
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(owner, &ownerPeer));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(owner, &ownerPeer));
 
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(container, &containerPeer));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(container, &containerPeer));
     IFC_RETURN(owner->GetValue(owner->GetPropertyByIndexInline(KnownPropertyIndex::ToolTipService_ToolTip), &toolTipValue));
     IFC_RETURN(CValueBoxer::UnboxObjectValue(&toolTipValue, /* pTargetType */ nullptr, &toolTip));
 
@@ -328,8 +328,8 @@ ToolTipService::UnregisterToolTipFromCore(
     ctl::ComPtr<DependencyObject> ownerPeer;
     ctl::ComPtr<DependencyObject> containerPeer;
 
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(owner, &ownerPeer));
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(container, &containerPeer));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(owner, &ownerPeer));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(container, &containerPeer));
 
     if (ownerPeer && containerPeer)
     {
@@ -747,7 +747,7 @@ Cleanup:
 
     CUIElement* coreRootElement = visualTree->GetPublicRootVisual();
 
-    DependencyObject* rootElementDO = coreRootElement->GetDXamlPeer();
+    DependencyObject* rootElementDO = coreRootElement->GetRuntimeInterfaceNoRef();
     ASSERT(ctl::is<IUIElement>(rootElementDO));
     IUIElement* rootElement = static_cast<DirectUI::UIElement*>(rootElementDO);
 
@@ -802,7 +802,7 @@ Cleanup:
 
     if (toolTipServiceMetadataNoRef)
     {
-        IUIElement* rootElement = static_cast<DirectUI::UIElement*>(publicRoot->GetDXamlPeer());
+        IUIElement* rootElement = static_cast<DirectUI::UIElement*>(publicRoot->GetRuntimeInterfaceNoRef());
 
         if (rootElement != nullptr)
         {
@@ -1454,7 +1454,7 @@ ToolTipService::OnOwnerPointerEnteredFromCore(
     ctl::ComPtr<DependencyObject> senderPeer;
     ctl::ComPtr<IInspectable> argsPeer;
 
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(sender, &senderPeer));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(sender, &senderPeer));
     IFC_RETURN(args->GetFrameworkPeer(&argsPeer));
 
     if (senderPeer && argsPeer)
@@ -1516,7 +1516,7 @@ ToolTipService::OnOwnerPointerExitedOrLostOrCanceledFromCore(
     ctl::ComPtr<DependencyObject> senderPeer;
     ctl::ComPtr<IInspectable> argsPeer;
 
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(sender, &senderPeer));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(sender, &senderPeer));
     IFC_RETURN(args->GetFrameworkPeer(&argsPeer));
 
     if (senderPeer && argsPeer)
@@ -1727,7 +1727,7 @@ ToolTipService::OnOwnerGotFocusFromCore(
     ctl::ComPtr<DependencyObject> senderPeer;
     ctl::ComPtr<IInspectable> argsPeer;
 
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(sender, &senderPeer));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(sender, &senderPeer));
     IFC_RETURN(args->GetFrameworkPeer(&argsPeer));
 
     if (senderPeer && argsPeer)
@@ -1765,7 +1765,7 @@ ToolTipService::OnOwnerLostFocusFromCore(
     ctl::ComPtr<DependencyObject> senderPeer;
     ctl::ComPtr<IInspectable> argsPeer;
 
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(sender, &senderPeer));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(sender, &senderPeer));
     IFC_RETURN(args->GetFrameworkPeer(&argsPeer));
 
     if (senderPeer && argsPeer)

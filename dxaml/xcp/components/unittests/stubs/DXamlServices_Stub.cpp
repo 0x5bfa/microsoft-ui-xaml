@@ -20,7 +20,7 @@ namespace DirectUI
             return false;
         }
 
-        _Check_return_ HRESULT GetPeer(_In_ CDependencyObject*, _Outptr_ DependencyObject**)
+        _Check_return_ HRESULT GetRuntimeInterface(_In_ CDependencyObject*, _Outptr_ DependencyObject**)
         {
             return E_NOTIMPL;
         }
@@ -35,7 +35,7 @@ namespace DirectUI
             return nullptr;
         }
 
-        _Check_return_ HRESULT TryGetPeer(_In_ CDependencyObject* pDO, _In_ REFIID iid, _Outptr_result_maybenull_ void** ppObject)
+        _Check_return_ HRESULT FindRuntimeInterface(_In_ CDependencyObject* pDO, _In_ REFIID iid, _Outptr_result_maybenull_ void** ppObject)
         {
             return E_NOTIMPL;
         }

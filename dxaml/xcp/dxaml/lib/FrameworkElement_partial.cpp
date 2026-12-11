@@ -58,7 +58,7 @@ FrameworkElement::FindNameImpl(
     }
 
     ctl::ComPtr<DependencyObject> dxamlLayerObject;
-    IFC_RETURN(pCore->GetPeer(namedObject.get(), &dxamlLayerObject));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(namedObject.get(), &dxamlLayerObject));
     CValueBoxer::UnwrapExternalObjectReferenceIfPresent(ctl::as_iinspectable(dxamlLayerObject.Get()), ppReturnValue);
     return S_OK;
 }
@@ -286,7 +286,7 @@ _Check_return_ HRESULT FrameworkElement::OnApplyTemplateFromCore(
     IFCPTR(nativeTarget);
 
     // Get the framework peer
-    IFC(DXamlCore::GetCurrent()->GetPeer(nativeTarget, &pPeer));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &pPeer));
 
     // Call OnApplyTemplate
     IFC(ctl::do_query_interface(pPeerAsFE, pPeer));
@@ -345,7 +345,7 @@ FrameworkElement::MeasureOverrideFromCore(
     *outHeight = 0.0;
 
     // Get the framework peer
-    IFC(DXamlCore::GetCurrent()->GetPeer(nativeTarget, &pPeer));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &pPeer));
 
     availableSize.Width = inWidth;
     availableSize.Height = inHeight;
@@ -419,7 +419,7 @@ FrameworkElement::ArrangeOverrideFromCore(
     *outHeight = 0.0;
 
     // Get the framework peer
-    IFC(DXamlCore::GetCurrent()->GetPeer(nativeTarget, &pPeer));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &pPeer));
 
     finalSize.Width = inWidth;
     finalSize.Height = inHeight;
@@ -460,7 +460,7 @@ FrameworkElement::GetLogicalParentForAPCore(
     IFCPTR(ppLogicalParentForAP);
     *ppLogicalParentForAP = nullptr;
 
-    if (SUCCEEDED(DXamlCore::GetCurrent()->TryGetPeer(nativeTarget, &spPeer)) && spPeer)
+    if (SUCCEEDED(DirectUI::DependencyObject::FindRuntimeInterface(nativeTarget, &spPeer)) && spPeer)
     {
         ctl::ComPtr<IFrameworkElement> spPeerAsFE = spPeer.AsOrNull<IFrameworkElement>();
         if (spPeerAsFE)
@@ -732,7 +732,7 @@ _Check_return_ HRESULT FrameworkElement::TryGetParent(_Outptr_ xaml::IDependency
 
     if (returnValueNative)
     {
-        IFC(DXamlCore::GetCurrent()->TryGetPeer(returnValueNative, &pReturnValuePeer));
+        IFC(DirectUI::DependencyObject::FindRuntimeInterface(returnValueNative, &pReturnValuePeer));
         *pValue = pReturnValuePeer;
     }
 
@@ -810,7 +810,6 @@ FrameworkElement::PropagateDataContextChangedInCoreTree(
     CCollection* pChildrenCoreNoRef = NULL;
     CUIElement* pChildCore = NULL;
     DependencyObject* pChild = NULL;
-    DXamlCore* pCore = DXamlCore::GetCurrent();
 
     pChildrenCoreNoRef = pElementCore->GetChildren();
     if (pChildrenCoreNoRef)
@@ -822,7 +821,7 @@ FrameworkElement::PropagateDataContextChangedInCoreTree(
             pChildCore = static_cast<CUIElement*>(pChildrenCoreNoRef->GetItemWithAddRef(i));
             if (do_pointer_cast<CFrameworkElement>(pChildCore))
             {
-                IFC(pCore->TryGetPeer(pChildCore, &pChild));
+                IFC(DirectUI::DependencyObject::FindRuntimeInterface(pChildCore, &pChild));
                 if (pChild)
                 {
                     // Peer is available, so use peer to propagate
@@ -858,7 +857,6 @@ FrameworkElement::PropagateDataContextChanged(_In_ const DataContextChangedParam
     DependencyObject* pChild = NULL;
     IFrameworkElement* pFE = NULL;
 
-    DXamlCore* pCore = DXamlCore::GetCurrent();
 
     pFECoreNoRef = static_cast<CFrameworkElement*>(GetHandle());
     pChildrenCoreNoRef = pFECoreNoRef->GetChildren();
@@ -870,7 +868,7 @@ FrameworkElement::PropagateDataContextChanged(_In_ const DataContextChangedParam
             pChildCore = static_cast<CUIElement*>(pChildrenCoreNoRef->GetItemWithAddRef(nCurrent));
 
             // If the child doesn't already have a peer, it doesn't have a {Binding} anyway, so skip.
-            IFC(pCore->TryGetPeer(pChildCore, &pChild));
+            IFC(DirectUI::DependencyObject::FindRuntimeInterface(pChildCore, &pChild));
             if (pChild)
             {
                 // See if this is a framework element
@@ -1012,7 +1010,7 @@ _Check_return_ HRESULT FrameworkElement::get_TemplatedParent(
 
     if (parent)
     {
-        IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(
             parent,
             ppTemplatedParent));
     }
@@ -1249,7 +1247,7 @@ _Check_return_ HRESULT FrameworkElement::GetInheritanceParent(_Outptr_ Dependenc
 
     if (pInheritanceParent)
     {
-        IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(pInheritanceParent, ppParent));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pInheritanceParent, ppParent));
     }
 
     return S_OK;

@@ -485,7 +485,6 @@ _Check_return_ HRESULT XamlParserCallbacks::FrameworkCallbacks_CheckPeerType(
 {
     HRESULT hr = S_OK;
     ctl::ComPtr<DependencyObject> spPeer;
-    DXamlCore* pCore = DXamlCore::GetCurrent();
 
     if (nativeRoot && DependencyObjectTraits<CApplication>::Index == nativeRoot->GetTypeIndex())
     {
@@ -493,7 +492,7 @@ _Check_return_ HRESULT XamlParserCallbacks::FrameworkCallbacks_CheckPeerType(
         goto Cleanup;
     }
 
-    IFC(pCore->GetPeer(nativeRoot, &spPeer));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeRoot, &spPeer));
     if (spPeer == nullptr)
     {
         // No peer found.

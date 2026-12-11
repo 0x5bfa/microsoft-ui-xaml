@@ -32,7 +32,7 @@ _Check_return_ HRESULT DirectUI::DataTemplate::LoadContentImpl(_Outptr_ xaml::ID
     if (returnValueNative)
     {
         ctl::ComPtr<DependencyObject> returnValuePeer;
-        IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(returnValueNative.get(), &returnValuePeer));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(returnValueNative.get(), &returnValuePeer));
 
         // Template loading leaves the root pegged until an owning reference exists
         // outside the parser. The returned interface (or this peer during failure
@@ -61,7 +61,7 @@ _Check_return_ HRESULT DirectUI::DataTemplate::CreateElementFromFactory(
     *ppResult = nullptr;
 
     ctl::ComPtr<DependencyObject> peer;
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(nativeTemplate, &peer));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTemplate, &peer));
 
     DataTemplate* dataTemplate = peer.Cast<DataTemplate>();
     ASSERT(dataTemplate->m_elementFactory);

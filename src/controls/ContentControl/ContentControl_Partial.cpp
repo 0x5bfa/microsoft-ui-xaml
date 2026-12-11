@@ -122,7 +122,7 @@ _Check_return_ HRESULT ContentControl::OnContentChangedCallback(
     ctl::ComPtr<IInspectable> spNewContentValueUnwrapped;
     bool areEqual = false;
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(nativeTarget, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
     IFC(spTarget.As(&spContentControl));
 
     if (pValueOuter)
@@ -355,7 +355,6 @@ ContentControl::get_ContentTemplateRootImpl(_Outptr_ IUIElement** pValue)
 {
     HRESULT hr = S_OK;
 
-    DXamlCore* pCore = DXamlCore::GetCurrent();
     CUIElement* pContentTemplateRoot = NULL;
 
     *pValue = NULL;
@@ -371,7 +370,7 @@ ContentControl::get_ContentTemplateRootImpl(_Outptr_ IUIElement** pValue)
         // aren't updated as part of the reference tracker walking.)
 
         ctl::ComPtr<DependencyObject> peer = NULL;
-        IFC(pCore->TryGetOrCreatePeer(pContentTemplateRoot, &peer));
+        IFC(DirectUI::DependencyObject::TryGetRuntimeInterface(pContentTemplateRoot, &peer));
 
         if (peer)
         {

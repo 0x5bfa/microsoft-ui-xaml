@@ -113,7 +113,7 @@ _Check_return_ HRESULT Control::GetTemplateChildImpl(
     {
         if (child->GetTypeIndex() != KnownTypeIndex::String)
         {
-            IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(child.get(), returnValue));
+            IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(child.get(), returnValue));
         }
     }
 
@@ -129,7 +129,7 @@ Control::UpdateVisualState(
     ctl::ComPtr<DependencyObject> spPeer;
     ctl::ComPtr<IControl> spControl;
 
-    IFC(DXamlCore::GetCurrent()->TryGetPeer(pDO, &spPeer));
+    IFC(DirectUI::DependencyObject::FindRuntimeInterface(pDO, &spPeer));
     if (spPeer)
     {
         spControl = spPeer.AsOrNull<IControl>();
@@ -160,7 +160,7 @@ Control::UpdateEngagementState(
     ctl::ComPtr<DependencyObject> spPeer;
     ctl::ComPtr<IControl> spControl;
 
-    IFC_RETURN(DXamlCore::GetCurrent()->TryGetPeer(pDO, &spPeer));
+    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(pDO, &spPeer));
     if (spPeer)
     {
         spControl = spPeer.AsOrNull<IControl>();

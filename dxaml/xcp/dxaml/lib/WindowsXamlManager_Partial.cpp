@@ -463,7 +463,7 @@ _Check_return_ HRESULT WindowsXamlManager::XamlCore::Close()
                     CXamlIslandRoot* cXamlIslandRoot = do_pointer_cast<CXamlIslandRoot>(child);
 
                     ctl::ComPtr<DirectUI::XamlIslandRoot> xamlIslandRoot;
-                    IFCFAILFAST(pCore->GetPeer<DirectUI::XamlIslandRoot>(cXamlIslandRoot, &xamlIslandRoot));
+                    IFCFAILFAST(DirectUI::DependencyObject::GetRuntimeInterface<DirectUI::XamlIslandRoot>(cXamlIslandRoot, &xamlIslandRoot));
 
                     ctl::ComPtr<IInspectable> islandOwner;
                     if (xamlIslandRoot->TryGetOwner(&islandOwner) && islandOwner)

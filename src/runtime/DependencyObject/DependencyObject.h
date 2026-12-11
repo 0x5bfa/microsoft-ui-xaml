@@ -113,6 +113,12 @@ namespace DirectUI
         // m_bCastedAsControl and m_pThisAsControlNoRef
         friend class Control;
 
+    private:
+        enum class InterfaceLookup { Find, Require, TryRequire };
+        static _Check_return_ HRESULT ResolveRuntimeInterface(
+            _In_ CDependencyObject* object, _In_opt_ IInspectable* outer, InterfaceLookup lookup,
+            bool innerReference, _Out_opt_ bool* pendingDelete, _Outptr_result_maybenull_ DependencyObject** result);
+
     protected:
         // Constructors/destructors.
         DependencyObject();
@@ -127,6 +133,42 @@ namespace DirectUI
         _Check_return_ HRESULT Initialize() override;
 
     public:
+
+        static _Check_return_ HRESULT ActivateRuntimeObject(_In_ KnownTypeIndex type, _COM_Outptr_ DependencyObject** result);
+
+        static _Check_return_ HRESULT GetRuntimeInterface(_In_ CDependencyObject* pDO, _COM_Outptr_ DependencyObject** ppObject);
+
+        template <typename TInterface>
+        static _Check_return_ HRESULT GetRuntimeInterface(_In_ CDependencyObject* pDO, _COM_Outptr_ TInterface** ppObject)
+        {
+            ctl::ComPtr<DependencyObject> peer;
+            IFC_RETURN(GetRuntimeInterface(pDO, peer.ReleaseAndGetAddressOf()));
+            IFC_RETURN(peer.CopyTo(ppObject));
+            return S_OK;
+        }
+
+        static _Check_return_ HRESULT GetRuntimeInterfaceWithInnerReference(_In_ CDependencyObject* pDO, _COM_Outptr_ DependencyObject** ppObject);
+
+        static _Check_return_ HRESULT GetRuntimeInterface(_In_opt_ IInspectable* pOuter, _In_ CDependencyObject* pDO, _COM_Outptr_ DependencyObject** ppObject);
+
+        template <typename TInterface>
+        static _Check_return_ HRESULT FindRuntimeInterface(_In_ CDependencyObject* pDO, _COM_Outptr_ TInterface** ppObject)
+        {
+            *ppObject = nullptr;
+            ctl::ComPtr<DependencyObject> peer;
+            IFC_RETURN(FindRuntimeInterface(pDO, peer.ReleaseAndGetAddressOf()));
+            if (peer)
+            {
+                IFC_RETURN(peer.CopyTo(ppObject));
+            }
+            return S_OK;
+        }
+
+        static _Check_return_ HRESULT FindRuntimeInterface(_In_ CDependencyObject* pDO, _COM_Outptr_ DependencyObject** ppObject);
+        static _Check_return_ HRESULT FindRuntimeInterfaceWithInnerReference(_In_ CDependencyObject* pDO, _COM_Outptr_ DependencyObject** ppObject);
+
+        static _Check_return_ HRESULT FindRuntimeInterface(_In_ CDependencyObject* pDO, _Out_ bool *pIsPendingDelete, _COM_Outptr_ DependencyObject** ppObject);
+        static _Check_return_ HRESULT TryGetRuntimeInterface(_In_ CDependencyObject* pDO, _COM_Outptr_ DependencyObject** ppObject);
 
         static _Check_return_ HRESULT InitializeFrameworkObject(
             _In_ CDependencyObject* pCoreDO,
@@ -721,7 +763,7 @@ namespace DirectUI
             _In_opt_ IInspectable* args)
         {
             CDependencyObject* coreObj = SimpleProperty::MapObjIdToInstance<CDependencyObject>(obj);
-            DependencyObject* fxDO = coreObj->GetDXamlPeer();
+            DependencyObject* fxDO = coreObj->GetRuntimeInterfaceNoRef();
 
             if (fxDO)
             {

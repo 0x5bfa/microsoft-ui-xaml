@@ -1246,7 +1246,7 @@ _Check_return_ HRESULT FlyoutBase::Open()
     if (auto publicRootVisualCore = m_tpPlacementTarget.Cast<FrameworkElement>()->GetHandle()->GetPublicRootVisual())
     {
         ctl::ComPtr<DependencyObject> publicRootVisual;
-        IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(publicRootVisualCore, &publicRootVisual));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(publicRootVisualCore, &publicRootVisual));
 
         IFC_RETURN(publicRootVisual.AsWeak(&m_wrRootVisual));
     }
@@ -2787,7 +2787,7 @@ _Check_return_ HRESULT FlyoutBase::CloseOpenFlyout(_In_opt_ CFlyoutBase* parentF
     else
     {
         ctl::ComPtr<DependencyObject> parentFlyout;
-        IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(parentFlyoutCore, &parentFlyout));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(parentFlyoutCore, &parentFlyout));
         ASSERT(ctl::is<IFlyoutBase>(parentFlyout));
 
         flyoutMetadata = parentFlyout.Cast<FlyoutBase>()->m_childFlyoutMetadata;
@@ -2817,7 +2817,7 @@ _Check_return_ HRESULT FlyoutBase::HideFlyout(_In_ CFlyoutBase* flyout)
 
     ctl::ComPtr<DependencyObject> peer;
     ctl::ComPtr<IFlyoutBase> flyouBaseObject;
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(flyout, &peer));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(flyout, &peer));
     IFC_RETURN(peer.As(&flyouBaseObject));
     if (flyouBaseObject)
     {
@@ -3042,7 +3042,7 @@ FlyoutBase::SetPlacementTarget(_In_opt_ IFrameworkElement* pPlacementTarget)
     _Outptr_ CFrameworkElement** placementTarget)
 {
     ctl::ComPtr<DependencyObject> flyoutPeer;
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(flyout, &flyoutPeer));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(flyout, &flyoutPeer));
     ASSERT(ctl::is<IFlyoutBase>(flyoutPeer));
 
     *placementTarget = static_cast<CFrameworkElement*>(flyoutPeer.Cast<FlyoutBase>()->m_tpPlacementTarget.Cast<FrameworkElement>()->GetHandle());
@@ -3792,11 +3792,11 @@ _Check_return_ HRESULT FlyoutBase::ShowAtStatic(
     ASSERT(pCoreTarget);
 
     ctl::ComPtr<DependencyObject> flyout;
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(pCoreFlyoutBase, &flyout));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pCoreFlyoutBase, &flyout));
     ASSERT(ctl::is<IFlyoutBase>(flyout));
 
     ctl::ComPtr<DependencyObject> target;
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(pCoreTarget, &target));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pCoreTarget, &target));
     ASSERT(ctl::is<IFrameworkElement>(target));
 
     IFC_RETURN(flyout.Cast<FlyoutBase>()->ShowAt(target.Cast<FrameworkElement>()));
@@ -3816,11 +3816,11 @@ _Check_return_ HRESULT FlyoutBase::ShowAtStatic(
     ASSERT(pTarget);
 
     ctl::ComPtr<DependencyObject> flyout;
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(pFlyoutBase, &flyout));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pFlyoutBase, &flyout));
     ASSERT(ctl::is<IFlyoutBase>(flyout));
 
     ctl::ComPtr<DependencyObject> target;
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(pTarget, &target));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pTarget, &target));
 
     ctl::ComPtr<FlyoutShowOptions> showOptions;
     IFC_RETURN(ctl::make(&showOptions));
@@ -3866,7 +3866,7 @@ _Check_return_ HRESULT
 FlyoutBase::OnClosingStatic(_In_ CFlyoutBase* object, _Out_ bool* cancel)
 {
     ctl::ComPtr<DependencyObject> peer;
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(object, &peer));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(object, &peer));
     if (peer)
     {
         ASSERT(ctl::is<IFlyoutBase>(peer));
@@ -4047,7 +4047,7 @@ _Check_return_ HRESULT FlyoutBase::HasComboBoxLightDismiss(_In_ CPopup* popup, _
 
     ctl::ComPtr<DependencyObject> popupPeer;
 
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(popup, &popupPeer));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(popup, &popupPeer));
 
     if (!popupPeer)
     {
@@ -4123,7 +4123,7 @@ _Check_return_ HRESULT FlyoutBase::IsOpen(_In_ CFlyoutBase* flyoutBase, _Out_ bo
     ASSERT(flyoutBase);
 
     ctl::ComPtr<DependencyObject> flyoutDO;
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(flyoutBase, &flyoutDO));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(flyoutBase, &flyoutDO));
 
     BOOLEAN isOpenImpl = false;
     IFC_RETURN(flyoutDO.Cast<FlyoutBase>()->get_IsOpenImpl(&isOpenImpl));

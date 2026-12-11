@@ -4106,7 +4106,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessTabStopOverride(
                     if (pTabStopDO)
                     {
                         // Figure out if the next tab stop belongs to one of the four potential direct ScrollContentPresenter children.
-                        IFC(DXamlCore::GetCurrent()->GetPeer(pTabStopDO, &spTabStopDO));
+                        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pTabStopDO, &spTabStopDO));
                         IFC(GetHeaderOwnership(
                             spTabStopDO.Get(),
                             &isElementDirectChild,
@@ -4126,7 +4126,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessTabStopOverride(
                                     &pLastFocusableDO));
                                 if (pLastFocusableDO)
                                 {
-                                    IFC(DXamlCore::GetCurrent()->GetPeer(pLastFocusableDO, &spLastFocusableDO));
+                                    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pLastFocusableDO, &spLastFocusableDO));
                                     IFC(spLastFocusableDO.MoveTo(ppNewTabStop));
                                 }
                             }
@@ -4151,7 +4151,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessTabStopOverride(
                                     &pLastFocusableDO));
                                 if (pLastFocusableDO)
                                 {
-                                    IFC(DXamlCore::GetCurrent()->GetPeer(pLastFocusableDO, &spLastFocusableDO));
+                                    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pLastFocusableDO, &spLastFocusableDO));
                                     IFC(spLastFocusableDO.MoveTo(ppNewTabStop));
                                 }
                             }
@@ -4163,7 +4163,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessTabStopOverride(
 
                                 if (pTabStopDO)
                                 {
-                                    IFC(DXamlCore::GetCurrent()->GetPeer(pTabStopDO, &spTabStopDO));
+                                    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pTabStopDO, &spTabStopDO));
                                     IFC(spTabStopDO.MoveTo(ppNewTabStop));
                                 }
                                 else
@@ -4181,7 +4181,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessTabStopOverride(
 
                                                 if (pTabStopDO)
                                                 {
-                                                    IFC(DXamlCore::GetCurrent()->GetPeer(pTabStopDO, &spTabStopDO));
+                                                    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pTabStopDO, &spTabStopDO));
                                                     IFC(spTabStopDO.MoveTo(ppNewTabStop));
                                                 }
                                             }
@@ -4197,7 +4197,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessTabStopOverride(
 
                         if (pTabStopDO)
                         {
-                            IFC(DXamlCore::GetCurrent()->GetPeer(pTabStopDO, &spTabStopDO));
+                            IFC(DirectUI::DependencyObject::GetRuntimeInterface(pTabStopDO, &spTabStopDO));
                             IFC(spTabStopDO.MoveTo(ppNewTabStop));
                         }
                     }
@@ -4211,7 +4211,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessTabStopOverride(
                     if (pTabStopDO)
                     {
                         // Figure out if the previous tab stop belongs to one of the four potential direct ScrollContentPresenter children.
-                        IFC(DXamlCore::GetCurrent()->GetPeer(pTabStopDO, &spTabStopDO));
+                        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pTabStopDO, &spTabStopDO));
                         IFC(GetHeaderOwnership(
                             spTabStopDO.Get(),
                             &isElementDirectChild,
@@ -4239,7 +4239,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessTabStopOverride(
                                     &pFirstFocusableDO));
                                 if (pFirstFocusableDO)
                                 {
-                                    IFC(DXamlCore::GetCurrent()->GetPeer(pFirstFocusableDO, &spFirstFocusableDO));
+                                    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pFirstFocusableDO, &spFirstFocusableDO));
                                     IFC(spFirstFocusableDO.MoveTo(ppNewTabStop));
                                 }
                             }
@@ -4251,7 +4251,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessTabStopOverride(
 
                                 if (pTabStopDO)
                                 {
-                                    IFC(DXamlCore::GetCurrent()->GetPeer(pTabStopDO, &spTabStopDO));
+                                    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pTabStopDO, &spTabStopDO));
                                     IFC(spTabStopDO.MoveTo(ppNewTabStop));
                                 }
                                 else
@@ -4269,7 +4269,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessTabStopOverride(
 
                                                 if (pTabStopDO)
                                                 {
-                                                    IFC(DXamlCore::GetCurrent()->GetPeer(pTabStopDO, &spTabStopDO));
+                                                    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pTabStopDO, &spTabStopDO));
                                                     IFC(spTabStopDO.MoveTo(ppNewTabStop));
                                                 }
                                             }
@@ -4285,7 +4285,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessTabStopOverride(
 
                         if (pTabStopDO)
                         {
-                            IFC(DXamlCore::GetCurrent()->GetPeer(pTabStopDO, &spTabStopDO));
+                            IFC(DirectUI::DependencyObject::GetRuntimeInterface(pTabStopDO, &spTabStopDO));
                             IFC(spTabStopDO.MoveTo(ppNewTabStop));
                         }
                     }
@@ -4335,7 +4335,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessTabStopOverride(
                     if (pTabStopDO)
                     {
                         // Figure out if the previous tab stop belongs to one of the four potential direct ScrollContentPresenter children.
-                        IFC(DXamlCore::GetCurrent()->GetPeer(pTabStopDO, &spTabStopDO));
+                        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pTabStopDO, &spTabStopDO));
                         IFC(GetHeaderOwnership(
                             spTabStopDO.Get(),
                             &isElementDirectChild,
@@ -4355,7 +4355,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessTabStopOverride(
                                     &pLastFocusableDO));
                                 if (pLastFocusableDO)
                                 {
-                                    IFC(DXamlCore::GetCurrent()->GetPeer(pLastFocusableDO, &spLastFocusableDO));
+                                    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pLastFocusableDO, &spLastFocusableDO));
                                     IFC(spLastFocusableDO.MoveTo(ppNewTabStop));
                                 }
                             }
@@ -4380,7 +4380,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessTabStopOverride(
                                     &pLastFocusableDO));
                                 if (pLastFocusableDO)
                                 {
-                                    IFC(DXamlCore::GetCurrent()->GetPeer(pLastFocusableDO, &spLastFocusableDO));
+                                    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pLastFocusableDO, &spLastFocusableDO));
                                     IFC(spLastFocusableDO.MoveTo(ppNewTabStop));
                                 }
                             }
@@ -4396,7 +4396,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessTabStopOverride(
                     if (pTabStopDO)
                     {
                         // Figure out if the previous tab stop belongs to one of the four potential direct ScrollContentPresenter children.
-                        IFC(DXamlCore::GetCurrent()->GetPeer(pTabStopDO, &spTabStopDO));
+                        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pTabStopDO, &spTabStopDO));
                         IFC(GetHeaderOwnership(
                             spTabStopDO.Get(),
                             &isElementDirectChild,
@@ -4424,7 +4424,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessTabStopOverride(
                                     &pFirstFocusableDO));
                                 if (pFirstFocusableDO)
                                 {
-                                    IFC(DXamlCore::GetCurrent()->GetPeer(pFirstFocusableDO, &spFirstFocusableDO));
+                                    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pFirstFocusableDO, &spFirstFocusableDO));
                                     IFC(spFirstFocusableDO.MoveTo(ppNewTabStop));
                                 }
                             }
@@ -4556,7 +4556,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessCandidateTabStopOverride(
             m_isTabIndexSet = FALSE;
             if (pFirstFocusableDO)
             {
-                IFC(DXamlCore::GetCurrent()->GetPeer(pFirstFocusableDO, &spFirstFocusableDO));
+                IFC(DirectUI::DependencyObject::GetRuntimeInterface(pFirstFocusableDO, &spFirstFocusableDO));
                 IFC(GetHeaderOwnership(
                     spFirstFocusableDO.Get(),
                     &isElementDirectChild,
@@ -4576,7 +4576,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessCandidateTabStopOverride(
                             &pLastFocusableDO));
                         if (pLastFocusableDO)
                         {
-                            IFC(DXamlCore::GetCurrent()->GetPeer(pLastFocusableDO, &spLastFocusableDO));
+                            IFC(DirectUI::DependencyObject::GetRuntimeInterface(pLastFocusableDO, &spLastFocusableDO));
                             IFC(spLastFocusableDO.MoveTo(ppNewTabStop));
                         }
                     }
@@ -4601,7 +4601,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessCandidateTabStopOverride(
                             &pLastFocusableDO));
                         if (pLastFocusableDO)
                         {
-                            IFC(DXamlCore::GetCurrent()->GetPeer(pLastFocusableDO, &spLastFocusableDO));
+                            IFC(DirectUI::DependencyObject::GetRuntimeInterface(pLastFocusableDO, &spLastFocusableDO));
                             IFC(spLastFocusableDO.MoveTo(ppNewTabStop));
                         }
                     }
@@ -4619,7 +4619,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessCandidateTabStopOverride(
             m_isTabIndexSet = FALSE;
             if (pLastFocusableDO)
             {
-                IFC(DXamlCore::GetCurrent()->GetPeer(pLastFocusableDO, &spLastFocusableDO));
+                IFC(DirectUI::DependencyObject::GetRuntimeInterface(pLastFocusableDO, &spLastFocusableDO));
                 IFC(GetHeaderOwnership(
                     spLastFocusableDO.Get(),
                     &isElementDirectChild,
@@ -4647,7 +4647,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessCandidateTabStopOverride(
                             &pFirstFocusableDO));
                         if (pFirstFocusableDO)
                         {
-                            IFC(DXamlCore::GetCurrent()->GetPeer(pFirstFocusableDO, &spFirstFocusableDO));
+                            IFC(DirectUI::DependencyObject::GetRuntimeInterface(pFirstFocusableDO, &spFirstFocusableDO));
                             IFC(spFirstFocusableDO.MoveTo(ppNewTabStop));
                         }
                     }
@@ -5115,7 +5115,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessTabStopPrivate(
 
             if (pTabStopDO)
             {
-                IFC(DXamlCore::GetCurrent()->GetPeer(pTabStopDO, &spTabStopDO));
+                IFC(DirectUI::DependencyObject::GetRuntimeInterface(pTabStopDO, &spTabStopDO));
                 IFC(spTabStopDO.MoveTo(ppNewTabStop));
                 *pIsTabStopOverridden = TRUE;
             }
@@ -5141,7 +5141,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessTabStopPrivate(
                     &pLastFocusableDO));
                 if (pLastFocusableDO)
                 {
-                    IFC(DXamlCore::GetCurrent()->GetPeer(pLastFocusableDO, &spLastFocusableDO));
+                    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pLastFocusableDO, &spLastFocusableDO));
                     IFC(spLastFocusableDO.MoveTo(ppNewTabStop));
                 }
                 else
@@ -5171,7 +5171,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessTabStopPrivate(
 
             if (pTabStopDO)
             {
-                IFC(DXamlCore::GetCurrent()->GetPeer(pTabStopDO, &spTabStopDO));
+                IFC(DirectUI::DependencyObject::GetRuntimeInterface(pTabStopDO, &spTabStopDO));
                 IFC(spTabStopDO.MoveTo(ppNewTabStop));
                 *pIsTabStopOverridden = TRUE;
             }
@@ -5197,7 +5197,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessTabStopPrivate(
                     &pFirstFocusableDO));
                 if (pFirstFocusableDO)
                 {
-                    IFC(DXamlCore::GetCurrent()->GetPeer(pFirstFocusableDO, &spFirstFocusableDO));
+                    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pFirstFocusableDO, &spFirstFocusableDO));
                     IFC(spFirstFocusableDO.MoveTo(ppNewTabStop));
                 }
                 else

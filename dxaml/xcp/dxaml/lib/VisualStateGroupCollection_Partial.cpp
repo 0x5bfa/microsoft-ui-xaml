@@ -71,7 +71,7 @@ Microsoft::WRL::ComPtr<IInspectable> VisualStateGroupCollection::CreateStoryboar
     IFCFAILFAST(creator.CreateInstance(deferredToken, &createdCoreObject, &unused));
 
     ctl::ComPtr<DependencyObject> createdObject;
-    VERIFYHR(DXamlCore::GetCurrent()->GetPeer(static_cast<CDependencyObject*>(createdCoreObject.get()), &createdObject));
+    VERIFYHR(DirectUI::DependencyObject::GetRuntimeInterface(static_cast<CDependencyObject*>(createdCoreObject.get()), &createdObject));
 
     Microsoft::WRL::ComPtr<IInspectable> createdIObject;
 

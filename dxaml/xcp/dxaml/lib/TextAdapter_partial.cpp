@@ -95,7 +95,6 @@ _Check_return_ HRESULT TextAdapter::GetSelectionImpl(
     DependencyObject *pChild = nullptr;
     xaml_automation::Provider::ITextRangeProvider *pTextRangeProvider = nullptr;
     xaml_automation::Provider::ITextRangeProvider** ppReturnValue = nullptr;
-    DXamlCore* pCore = DXamlCore::GetCurrent();
 
     IFCPTR(pppReturnValue);
     IFCPTR(pReturnValueCount);
@@ -113,7 +112,7 @@ _Check_return_ HRESULT TextAdapter::GetSelectionImpl(
         }
         for (INT nCurrent = 0; nCurrent < nChildCount; nCurrent++)
         {
-            IFC(pCore->GetPeer(ppChildren[nCurrent], &pChild));
+            IFC(DirectUI::DependencyObject::GetRuntimeInterface(ppChildren[nCurrent], &pChild));
     
             // See if this is a framework element
             // TODO: Check the type internally perhaps? 
@@ -158,7 +157,6 @@ _Check_return_ HRESULT TextAdapter::GetVisibleRangesImpl(
     DependencyObject *pChild = nullptr;
     xaml_automation::Provider::ITextRangeProvider *pTextRangeProvider = nullptr;
     xaml_automation::Provider::ITextRangeProvider** ppReturnValue = nullptr;
-    DXamlCore* pCore = DXamlCore::GetCurrent();
 
     IFCPTR(pppReturnValue);
     IFCPTR(pReturnValueCount);
@@ -176,7 +174,7 @@ _Check_return_ HRESULT TextAdapter::GetVisibleRangesImpl(
         }
         for (INT nCurrent = 0; nCurrent < nChildCount; nCurrent++)
         {
-            IFC(pCore->GetPeer(ppChildren[nCurrent], &pChild));
+            IFC(DirectUI::DependencyObject::GetRuntimeInterface(ppChildren[nCurrent], &pChild));
     
             // See if this is a framework element
             // TODO: Check the type internally perhaps? 

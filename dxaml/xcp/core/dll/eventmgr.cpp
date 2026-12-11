@@ -319,7 +319,7 @@ _Check_return_ HRESULT CEventManager::RaiseLoadedEventForObject(_In_ CDependency
         if (pLoadedEventObject->GetTypeIndex() == KnownTypeIndex::Panel)
         {
             ctl::ComPtr<DirectUI::DependencyObject> peer;
-            IFC_RETURN(DirectUI::DXamlServices::TryGetPeer(pLoadedEventObject, &peer));
+            IFC_RETURN(DirectUI::DXamlServices::FindRuntimeInterface(pLoadedEventObject, &peer));
             if (peer)
             {
                 ctl::ComPtr<IHwndComponentHost> host = peer.AsOrNull<IHwndComponentHost>();

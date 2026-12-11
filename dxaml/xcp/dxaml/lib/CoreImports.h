@@ -404,14 +404,6 @@ namespace CoreImports
         _In_ const CDependencyProperty* pDP,
         _Out_ bool* pbIsPropertyDefault);
 
-    _Check_return_ HRESULT DependencyObject_ShouldCreatePeerWithStrongRef(
-        _In_ CDependencyObject* pObject,
-        _Out_ bool* pbShouldCreate);
-
-    _Check_return_ HRESULT DependencyObject_GetTypeIndex(
-        _In_ CDependencyObject* pObject,
-        _Out_ KnownTypeIndex* piTypeIndex);
-
     _Check_return_ HRESULT Collection_Add(
         _In_ CCollection* pCollection,
         _In_ CValue* pItem);
@@ -557,12 +549,6 @@ namespace CoreImports
         _In_ CCoreServices* pCore,
         _In_ KnownTypeIndex iTypeIndex,
         _Out_ CDependencyObject** ppObject);
-
-    _Check_return_ HRESULT NotifyHasManagedPeer(
-        _In_ XHANDLE hObject,
-        _In_ ValueType nType,
-        _In_ bool bIsCustomType,
-        _In_ bool bIsGCRoot);
 
     _Check_return_ HRESULT GetClassFullName(
         _In_ CCoreServices* pCore,

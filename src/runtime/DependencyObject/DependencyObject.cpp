@@ -28,10 +28,207 @@
 
 #include "Control_Partial.h"
 #include "XamlTelemetry.h"
+#include <XamlProfilerTracing.h>
 
 using namespace DirectUI;
 using namespace DirectUISynonyms;
 using namespace xaml_hosting;
+
+_Check_return_ HRESULT DependencyObject::ActivateRuntimeObject(_In_ KnownTypeIndex type, _COM_Outptr_ DependencyObject** result)
+{
+    auto runtime = DXamlCore::GetCurrent();
+    IFCEXPECT_RETURN(runtime && runtime->GetHandle());
+
+    xref_ptr<CDependencyObject> native;
+    IFC_RETURN(runtime->CreateObject(MetadataAPI::GetClassInfoByIndex(type), xstring_ptr::NullString(), native.ReleaseAndGetAddressOf()));
+    IFC_RETURN(GetRuntimeInterface(native.get(), result));
+    return S_OK;
+}
+
+_Check_return_ HRESULT DependencyObject::GetRuntimeInterface(_In_ CDependencyObject* object, _COM_Outptr_ DependencyObject** result)
+{
+    IFC_RETURN(ResolveRuntimeInterface(object, nullptr, InterfaceLookup::Require, false, nullptr, result));
+    return S_OK;
+}
+
+_Check_return_ HRESULT DependencyObject::GetRuntimeInterface(_In_opt_ IInspectable* outer, _In_ CDependencyObject* object, _COM_Outptr_ DependencyObject** result)
+{
+    IFC_RETURN(ResolveRuntimeInterface(object, outer, InterfaceLookup::Require, false, nullptr, result));
+    return S_OK;
+}
+
+_Check_return_ HRESULT DependencyObject::GetRuntimeInterfaceWithInnerReference(_In_ CDependencyObject* object, _COM_Outptr_ DependencyObject** result)
+{
+    IFC_RETURN(ResolveRuntimeInterface(object, nullptr, InterfaceLookup::Require, true, nullptr, result));
+    return S_OK;
+}
+
+_Check_return_ HRESULT DependencyObject::FindRuntimeInterface(_In_ CDependencyObject* object, _COM_Outptr_ DependencyObject** result)
+{
+    IFC_RETURN(ResolveRuntimeInterface(object, nullptr, InterfaceLookup::Find, false, nullptr, result));
+    return S_OK;
+}
+
+_Check_return_ HRESULT DependencyObject::FindRuntimeInterface(_In_ CDependencyObject* object, _Out_ bool* pendingDelete, _COM_Outptr_ DependencyObject** result)
+{
+    IFC_RETURN(ResolveRuntimeInterface(object, nullptr, InterfaceLookup::Find, false, pendingDelete, result));
+    return S_OK;
+}
+
+_Check_return_ HRESULT DependencyObject::FindRuntimeInterfaceWithInnerReference(_In_ CDependencyObject* object, _COM_Outptr_ DependencyObject** result)
+{
+    IFC_RETURN(ResolveRuntimeInterface(object, nullptr, InterfaceLookup::Find, true, nullptr, result));
+    return S_OK;
+}
+
+_Check_return_ HRESULT DependencyObject::TryGetRuntimeInterface(_In_ CDependencyObject* object, _COM_Outptr_ DependencyObject** result)
+{
+    IFC_RETURN(ResolveRuntimeInterface(object, nullptr, InterfaceLookup::TryRequire, false, nullptr, result));
+    return S_OK;
+}
+
+_Check_return_ HRESULT DependencyObject::ResolveRuntimeInterface(
+    _In_ CDependencyObject* object,
+    _In_opt_ IInspectable* outer,
+    InterfaceLookup lookup,
+    bool innerReference,
+    _Out_opt_ bool* pendingDelete,
+    _Outptr_result_maybenull_ DependencyObject** result)
+{
+    IFCPTR_RETURN(object);
+    IFCPTR_RETURN(result);
+    *result = nullptr;
+    if (pendingDelete)
+    {
+        *pendingDelete = false;
+    }
+
+#if XCP_MONITOR
+    if (ReferenceTrackerManager::IsPeerStressEnabled())
+    {
+        IFC_RETURN(ReferenceTrackerManager::TriggerCollection());
+    }
+#endif
+
+    auto services = object->GetContext();
+    auto runtime = services ? services->GetRuntimeContext() : nullptr;
+    if (!runtime)
+    {
+        // Register interfaces against a runtime that is still starting up when
+        // the host exposes an object before publication has finished.
+        auto current = DXamlCore::GetCurrent();
+        if (current && current->IsInitializing() && static_cast<CCoreServices*>(current) == services)
+        {
+            runtime = current;
+        }
+        else
+        {
+            IFC_RETURN(lookup == InterfaceLookup::Find ? S_OK : RO_E_CLOSED);
+            return S_OK;
+        }
+    }
+
+    if (auto instance = object->GetRuntimeInterfaceNoRef())
+    {
+        if (innerReference)
+        {
+            // The controlling unknown can already be unreachable.
+            ctl::addref_interface_inner(instance);
+            *result = instance;
+            return S_OK;
+        }
+
+        {
+            AutoReentrantReferenceLock lock(runtime);
+            if (instance->IsReachable())
+            {
+                ctl::addref_interface(instance);
+                *result = instance;
+                return S_OK;
+            }
+            if (instance->AllowResurrection())
+            {
+                instance->Resurrect();
+                ctl::addref_interface(instance);
+                *result = instance;
+                return S_OK;
+            }
+        }
+        if (pendingDelete)
+        {
+            *pendingDelete = true;
+        }
+        IFC_RETURN(lookup == InterfaceLookup::Require ? E_FAIL : S_OK);
+        return S_OK;
+    }
+
+    if (object->IsUnifiedFrameworkObjectDisconnected())
+    {
+        if (pendingDelete)
+        {
+            *pendingDelete = true;
+        }
+        IFC_RETURN(lookup == InterfaceLookup::Require ? E_FAIL : S_OK);
+        return S_OK;
+    }
+
+    if (lookup == InterfaceLookup::Find ||
+        (lookup == InterfaceLookup::TryRequire && !object->AllowPeerResurrection()))
+    {
+        return S_OK;
+    }
+
+    IFCEXPECT_RETURN(object->GetTypeIndex() != KnownTypeIndex::UnknownType);
+    ctl::ComPtr<IInspectable> inspectable;
+    IFC_NOTRACE_RETURN(InitializeFrameworkObject(object, outer, &inspectable));
+
+    if (EventEnabledPeerCreatedInfo())
+    {
+        TracePeerCreatedInfo(reinterpret_cast<UINT64>(object), reinterpret_cast<UINT64>(inspectable.Get()));
+    }
+
+    auto instance = static_cast<DependencyObject*>(static_cast<ctl::ComBase*>(inspectable.Detach()));
+    auto releaseOnFailure = wil::scope_exit([&instance] { ctl::release_interface_inner(instance); });
+#if DBG
+    ReferenceTrackerLogCreate::Log(instance, object);
+#endif
+
+    const bool rootReference = object->ControlsManagedPeerLifetime() ||
+        ((object->IsParsing() || object->ParserOwnsParent()) && object->ParticipatesInManagedTree());
+    {
+        AutoReentrantReferenceLock lock(runtime);
+        runtime->m_ReferenceTrackers.emplace(ctl::interface_cast<xaml_hosting::IReferenceTrackerInternal>(instance), instance);
+        object->SetUnifiedFrameworkObjectConnected(true);
+        if (rootReference)
+        {
+            instance->PegNoRef();
+        }
+        instance->SetReferenceTrackerPeg();
+    }
+
+    // Identity resolution and state initialization can enter managed code.
+    if (XamlProfilerTracing::IsProfilerEnabled())
+    {
+        if (const auto handle = XamlProfilerGetPeerHandle(object))
+        {
+            XamlProfilerTracing::PeerAssociated(reinterpret_cast<uint64_t>(object), handle);
+        }
+    }
+
+#if DBG
+    object->PreOnManagedPeerCreated();
+#endif
+    IFC_RETURN(object->OnManagedPeerCreated(
+        instance->IsComposed() || instance->GetHasState() || instance->IsExternalObjectReference(), rootReference));
+#if DBG
+    object->PostOnManagedPeerCreated();
+#endif
+    IFC_RETURN(instance->PrepareState());
+
+    releaseOnFailure.release();
+    *result = instance;
+    return S_OK;
+}
 
 class TearoffSourceInfoPrivate final :
     public xaml::ISourceInfoPrivate
@@ -920,7 +1117,7 @@ DependencyObject::OnParentUpdated(
     // Get a direct ref-count on the inner object (the controlling object could already be deleted)
     if (pNewParentCore)
     {
-        IGNOREHR(DXamlCore::GetCurrent()->TryGetPeerWithInternalRef(
+        IGNOREHR(DirectUI::DependencyObject::FindRuntimeInterfaceWithInnerReference(
                     pNewParentCore,
                     &pNewParentPeer));
     }
@@ -930,7 +1127,7 @@ DependencyObject::OnParentUpdated(
     }
     if (pOldParentCore)
     {
-        IGNOREHR(DXamlCore::GetCurrent()->TryGetPeerWithInternalRef(
+        IGNOREHR(DirectUI::DependencyObject::FindRuntimeInterfaceWithInnerReference(
                     pOldParentCore,
                     &pOldParentPeer));
     }
@@ -1970,7 +2167,7 @@ Cleanup:
 /*static */ _Check_return_ HRESULT
 DependencyObject::RefreshExpressionsOnThemeChange(_In_ CDependencyObject* pCoreDO, _In_ Theming::Theme theme, _In_ bool forceRefresh)
 {
-    auto peer = pCoreDO->GetDXamlPeer();
+    auto peer = pCoreDO->GetRuntimeInterfaceNoRef();
     if (peer && peer->m_pMapValueTable)
     {
         // MSFT:15687216: Refreshing expressions can cause the contents of m_pMapValueTable to change if
@@ -2474,9 +2671,7 @@ _Check_return_ HRESULT DependencyObject::MarkHasState()
 
             // Since this DependencyObject became stateful, check if
             // this is being parsed, in which case, we should add the
-            // PegNoRef that wasn't added when GetPeerPrivate() on this
-            // framework object was initially called. Note that GetPeerPrivate's
-            // call into CoreImports::DependencyObject_ShouldCreatePeerWithStrongRef
+            // The original interface initialization only added the root peg
             // causes PegNoRef to be called only if the object participates.
             if (pCoreDO->IsParsing() || pCoreDO->ParserOwnsParent())
             {
@@ -2773,7 +2968,7 @@ DependencyObject::NotifyPropertyChanged(
     ctl::ComPtr<DependencyObject> spDO;
 
     // Only invoke NotifyPropertyChanged if we already have a peer.
-    IFC(DXamlCore::GetCurrent()->TryGetPeer(pDO, &spDO));
+    IFC(DirectUI::DependencyObject::FindRuntimeInterface(pDO, &spDO));
     if (spDO != nullptr)
     {
         IFC(spDO->NotifyPropertyChanged(args));
@@ -2791,7 +2986,7 @@ _Check_return_ HRESULT DependencyObject::GetDefaultValueCallback(
     HRESULT hr = S_OK;
     ctl::ComPtr<DependencyObject> spReferenceObjectDO;
 
-    IFC(DXamlCore::GetCurrent()->GetPeer(pReferenceObject, &spReferenceObjectDO));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pReferenceObject, &spReferenceObjectDO));
     IFCFAILFAST(spReferenceObjectDO->GetDefaultValue2(pDP, pValue));
 
 Cleanup:
@@ -2811,9 +3006,8 @@ DependencyObject::SetBindingCallback(
     ctl::ComPtr<DependencyObject> spBindingAsDO;
 
     // Get the peers.
-    DXamlCore* pCore = DXamlCore::GetCurrent();
-    IFC_RETURN(pCore->GetPeer(pTarget, &spTargetDO));
-    IFC_RETURN(pCore->GetPeer(pBinding, &spBindingAsDO));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pTarget, &spTargetDO));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pBinding, &spBindingAsDO));
 
     // PegNoRef the target. We assume that this callback only ever gets called during parse.
     spTargetDO->PegNoRef();
@@ -2885,11 +3079,10 @@ DependencyObject::AddPeerReferenceToItemCallback(
     DependencyObject *pTarget = NULL;
 
     // Get the target's peer
-    DXamlCore* pCore = DXamlCore::GetCurrent();
-    IFC(pCore->GetPeer(nativeTarget, &pTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &pTarget));
 
     // Get the source's peer
-    hr = pCore->GetPeer(nativeSource, &pSource);
+    hr = DirectUI::DependencyObject::GetRuntimeInterface(nativeSource, &pSource);
     if (hr == E_FAIL)
     {
         // TODO: Silverlight#101268: Remove this case after all types are added at the end of M3:
@@ -2934,15 +3127,14 @@ DependencyObject::RemovePeerReferenceToItemCallback(
     DependencyObject *pSource = NULL;
     DependencyObject *pTarget = NULL;
 
-    DXamlCore* pCore = DXamlCore::GetCurrent();
 
     // Get the target's peer
     // Get a direct ref-count on the inner object (the controlling object already be deleted).
-    IFC(pCore->TryGetPeerWithInternalRef(nativeTarget, &pTarget));
+    IFC(DirectUI::DependencyObject::FindRuntimeInterfaceWithInnerReference(nativeTarget, &pTarget));
     if (pTarget)
     {
         // Similarly get the source's peer
-        hr = pCore->TryGetPeerWithInternalRef(nativeSource, &pSource);
+        hr = DirectUI::DependencyObject::FindRuntimeInterfaceWithInnerReference(nativeSource, &pSource);
         VERIFYHR(hr);
         if (!pSource)
         {
@@ -2975,7 +3167,6 @@ DependencyObject::SetPeerReferenceToPropertyCallback(
     _Outptr_opt_result_maybenull_ IInspectable** ppOldValueOuter)
 {
     HRESULT hr = S_OK;
-    DXamlCore* pCore = DXamlCore::GetCurrent();
     ctl::ComPtr<DependencyObject> spTarget;
     ctl::ComPtr<IInspectable> spValue;
     ctl::ComPtr<DependencyObject> spValueDO;
@@ -2997,7 +3188,7 @@ DependencyObject::SetPeerReferenceToPropertyCallback(
             // There are still some objects that we do not create in the DirectUI
             // TODO: Ensure that we can create everything
             // For now ignore those objects for which we can't create peers
-            if (FAILED(pCore->GetPeer(value.AsObject(), &spValueDO)))
+            if (FAILED(DirectUI::DependencyObject::GetRuntimeInterface(value.AsObject(), &spValueDO)))
             {
                 goto Cleanup;
             }
@@ -3012,7 +3203,7 @@ DependencyObject::SetPeerReferenceToPropertyCallback(
 
     // If we can't create a peer for the target then we ignore this call
     // TODO: Ensure that we can create peers for everything
-    if (FAILED(pCore->GetPeer(nativeTarget, &spTarget)))
+    if (FAILED(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget)))
     {
         goto Cleanup;
     }
@@ -3093,7 +3284,7 @@ DependencyObject::GetMentor(_Outptr_ FrameworkElement **ppMentor)
     ctl::ComPtr<DependencyObject> spMentor;
     if (pCoreMentor)
     {
-        IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(pCoreMentor, &spMentor));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pCoreMentor, &spMentor));
     }
 
     // The mentor is by definition a FrameworkElement
@@ -3487,7 +3678,7 @@ _Check_return_ HRESULT DependencyObject::EnterImpl(
 
     // We're trying to get rid of the live-enter-walk.
     // BUG 252678: However, due to ordering issues with Loaded and Unloaded events, we're reinstating it for now.
-    IFC(DXamlCore::GetCurrent()->TryGetPeer(nativeDO, &pTargetDO));
+    IFC(DirectUI::DependencyObject::FindRuntimeInterface(nativeDO, &pTargetDO));
 
     if (pTargetDO)
     {
@@ -3526,7 +3717,7 @@ _Check_return_ HRESULT DependencyObject::LeaveImpl(
     // garbage collected but not finalized, so we use TryGetPeerWithInternalRef rather
     // than TryGetPeer
 
-    IFC(DXamlCore::GetCurrent()->TryGetPeerWithInternalRef(nativeDO, &pTargetDO));
+    IFC(DirectUI::DependencyObject::FindRuntimeInterfaceWithInnerReference(nativeDO, &pTargetDO));
     if (pTargetDO)
     {
         static auto runtimeEnabledFeatureDetector = RuntimeFeatureBehavior::GetRuntimeEnabledFeatureDetector();
@@ -3844,17 +4035,16 @@ DependencyObject::OnCollectionChangedCallback(
     DependencyObject *pPeer = NULL;
 
     // Get the native object's peer
-    DXamlCore* pCore = DXamlCore::GetCurrent();
 
     if (nCollectionChangeType == wfc::CollectionChange_Reset)
     {
         // when the collection is being reset it is possible
         // the peer has been finalized
-        IFC(pCore->TryGetPeer(nativeObject, &pPeer));
+        IFC(DirectUI::DependencyObject::FindRuntimeInterface(nativeObject, &pPeer));
     }
     else
     {
-        IFC(pCore->GetPeer(nativeObject, &pPeer));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeObject, &pPeer));
     }
 
     if (pPeer)
@@ -3986,7 +4176,7 @@ DependencyObject::GetFocusedElement(
 
     if (pDO != nullptr)
     {
-        IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(pDO, &spFocusedElement));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pDO, &spFocusedElement));
         *ppFocusedElement = spFocusedElement.Detach();
     }
 
@@ -4004,7 +4194,7 @@ _Check_return_ HRESULT DependencyObject::OnParentUpdated(
 
     ctl::ComPtr<DependencyObject> spPeer;
 
-    IFC(DXamlCore::GetCurrent()->TryGetPeer(pChildCore, &spPeer));
+    IFC(DirectUI::DependencyObject::FindRuntimeInterface(pChildCore, &spPeer));
 
     if (spPeer)
     {
@@ -4033,7 +4223,7 @@ _Check_return_ HRESULT DependencyObject::ReferenceTrackerWalk(
     // deadlock, because it isn't aware that ReferenceTrackingStarted has taken the lock.
     //$TODO: Investigate this more
 
-    DependencyObject *pPeer = pCoreDO->GetDXamlPeer();
+    DependencyObject *pPeer = pCoreDO->GetRuntimeInterfaceNoRef();
     if (pPeer)
     {
         // During the peg walks, if we're pegged because of m_PegNoRefCoreObjectsWithoutPeers,
@@ -4059,7 +4249,7 @@ _Check_return_ HRESULT DependencyObject::SetExpectedReferenceOnPeer(
 
     // AddRefForPeerReferenceHelper calls addref_interface_inner.
     // Get an internal ref so that this won't fail for unreachable (GC'd) peers.
-    IFC_RETURN(DXamlCore::GetCurrent()->TryGetPeerWithInternalRef(
+    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterfaceWithInnerReference(
                     pCoreDO,
                     &pDO));
     if (pDO)
@@ -4082,7 +4272,7 @@ _Check_return_ HRESULT DependencyObject::ClearExpectedReferenceOnPeer(
     // ReleaseForPeerReferenceHelper calls release_interface_inner, so
     // ensure that inner unknown is kept alive until peer is released in
     // this method.
-    IFC_RETURN(DXamlCore::GetCurrent()->TryGetPeerWithInternalRef(
+    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterfaceWithInnerReference(
                     pCoreDO,
                     &pDO));
     if (pDO)
@@ -4105,7 +4295,7 @@ _Check_return_ HRESULT DependencyObject::NotifyDeferredElementStateChangedStatic
 {
     ctl::ComPtr<DependencyObject> parentDO;
 
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(parent, &parentDO));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(parent, &parentDO));
 
     IFC_RETURN(parentDO->NotifyDeferredElementStateChanged(
         propertyIndex,

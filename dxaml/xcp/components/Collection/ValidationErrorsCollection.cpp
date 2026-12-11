@@ -74,7 +74,7 @@ bool CValidationErrorsCollection::TryGetValidationError(_In_ CDependencyObject* 
     if (auto eor = do_pointer_cast<CManagedObjectReference>(obj))
     {
         wrl::ComPtr<IInspectable> peer;
-        IFCFAILFAST(DXamlServices::GetPeer(eor, IID_PPV_ARGS(&peer)));
+        IFCFAILFAST(DXamlServices::GetRuntimeInterface(eor, IID_PPV_ARGS(&peer)));
 
         wrl::ComPtr<IInspectable> unwrappedValue;
         CValueBoxer::UnwrapExternalObjectReferenceIfPresent(peer.Get(), &unwrappedValue);

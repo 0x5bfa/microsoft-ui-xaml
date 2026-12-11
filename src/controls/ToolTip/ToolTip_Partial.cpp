@@ -2496,7 +2496,7 @@ _Check_return_ HRESULT ToolTip::GetXamlIslandRootElement(_Outptr_ UIElement** ro
             if (rootNoRef)
             {
                 ctl::ComPtr<DependencyObject> peer;
-                IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(rootNoRef, &peer));
+                IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(rootNoRef, &peer));
 
                 ctl::ComPtr<UIElement> peerAsUIE = peer.AsOrNull<UIElement>();
 
@@ -2544,7 +2544,7 @@ _Check_return_ HRESULT ToolTip::ForwardOwnerThemePropertyToToolTip()
                 if (parent)
                 {
                     ctl::ComPtr<DependencyObject> containingDO;
-                    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(parent, &containingDO));
+                    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(parent, &containingDO));
                     spCurrent = containingDO;
                     continue;
                 }

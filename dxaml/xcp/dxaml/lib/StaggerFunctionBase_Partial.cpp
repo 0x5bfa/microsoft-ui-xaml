@@ -26,15 +26,14 @@ _Check_return_ HRESULT StaggerFunctionBase::GetTransitionDelayValues(
     ctl::ComPtr<LayoutTransitionStaggerItem> spStaggerItem;
     wfc::IVector<xaml::DependencyObject*>* pItems = NULL;
 
-    DXamlCore* pCore = DXamlCore::GetCurrent();
-    IFC(pCore->GetPeer(pStaggerFunction, &pDO));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pStaggerFunction, &pDO));
 
     IFC(ctl::ComObject<TrackerCollection<xaml::DependencyObject*>>::CreateInstance(&pItems));
 
     for (INT32 index = 0; index < cElements; index++)
     {
         // getting target element
-        IFC(pCore->GetPeer(ppElements[index], &pTarget));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(ppElements[index], &pTarget));
         VERIFYHR(ctl::do_query_interface(pIUIElement, ctl::as_iinspectable(pTarget)));
 
         // getting bounds

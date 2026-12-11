@@ -2984,7 +2984,7 @@ AutoSuggestBox::CreateLTEs()
 
         // Configure the overlay LTE with a rendertransform that we'll use to position/size it.
         {
-            IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(spNativeLTE, KnownTypeIndex::UIElement, &spNativeLTEAsDO));
+            IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(spNativeLTE, &spNativeLTEAsDO));
             IFC_RETURN(SetPtrValueWithQI(m_overlayLayoutTransition, spNativeLTEAsDO.Get()));
 
             ctl::ComPtr<CompositeTransform> compositeTransform;
@@ -3001,7 +3001,7 @@ AutoSuggestBox::CreateLTEs()
         false /*isAbsolutelyPositioned*/,
         spNativeLTE.ReleaseAndGetAddressOf()
     ));
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(spNativeLTE, KnownTypeIndex::UIElement, &spNativeLTEAsDO));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(spNativeLTE, &spNativeLTEAsDO));
     IFC_RETURN(SetPtrValueWithQI(m_layoutTransition, spNativeLTEAsDO.Get()));
 
     IFC_RETURN(PositionLTEs());
@@ -3167,7 +3167,7 @@ _Check_return_ HRESULT AutoSuggestBox::OnInkingFunctionButtonClicked(
 {
     ctl::ComPtr<DependencyObject> spAbsPeer;
     ctl::ComPtr<AutoSuggestBox> spAbs;
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(pAutoSuggestBox, &spAbsPeer));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pAutoSuggestBox, &spAbsPeer));
     IFC_RETURN(spAbsPeer.As(&spAbs));
     IFC_RETURN(spAbs->ProgrammaticSubmitQuery());
 

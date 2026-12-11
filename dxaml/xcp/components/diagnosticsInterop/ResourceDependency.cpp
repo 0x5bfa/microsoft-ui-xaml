@@ -246,7 +246,7 @@ namespace Diagnostics
         {
             ASSERT(m_resourceType == ResourceTypeStatic);
             ctl::ComPtr<IInspectable> dependencyPeer;
-            if (SUCCEEDED(DXamlServices::GetPeer(dependentItem.get(), IID_PPV_ARGS(&dependencyPeer))) && dependencyPeer)
+            if (SUCCEEDED(DXamlServices::GetRuntimeInterface(dependentItem.get(), IID_PPV_ARGS(&dependencyPeer))) && dependencyPeer)
             {
                 succeeded = SUCCEEDED(Diagnostics::DiagnosticsInterop::SetPropertyValue(
                     dependencyPeer.Get(),

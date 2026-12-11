@@ -81,7 +81,7 @@ _Check_return_ HRESULT DirectUI::RichTextBlockOverflow::get_ContentSourceImpl(
 
     if (pCoreMaster)
     {
-        IFC(DXamlCore::GetCurrent()->GetPeer(pCoreMaster, &pMaster));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pCoreMaster, &pMaster));
     }
 
     IFC(ctl::do_query_interface(*pValue, pMaster));
@@ -146,7 +146,6 @@ _Check_return_ HRESULT DirectUI::RichTextBlockOverflow::GetPositionFromPointImpl
     pointValue.x = point.X;
     pointValue.y = point.Y;
 
-    DXamlCore* pCore = DXamlCore::GetCurrent();
 
     IFC_RETURN(CoreImports::CRichTextBlock_GetTextPositionFromPoint(
         static_cast<CFrameworkElement*>(GetHandle()),
@@ -156,7 +155,7 @@ _Check_return_ HRESULT DirectUI::RichTextBlockOverflow::GetPositionFromPointImpl
     pDO = result.AsObject();
     if (pDO != nullptr)
     {
-        IFC_RETURN(pCore->GetPeer(pDO, &spInternalPointer));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pDO, &spInternalPointer));
         IFC_RETURN(DirectUI::TextPointer::CreateInstanceWithInternalPointer(
             spInternalPointer.Cast<TextPointerWrapper>(),
             &pointer));
@@ -191,7 +190,7 @@ _Check_return_ HRESULT DirectUI::RichTextBlockOverflow::GetContentEdge(
     pDO = result.AsObject();
     if (pDO != NULL)
     {
-        IFC(pCore->GetPeer(pDO, &spInternalPointer));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pDO, &spInternalPointer));
         IFC(DirectUI::TextPointer::CreateInstanceWithInternalPointer(
             spInternalPointer.Cast<TextPointerWrapper>(),
             &pPointer));

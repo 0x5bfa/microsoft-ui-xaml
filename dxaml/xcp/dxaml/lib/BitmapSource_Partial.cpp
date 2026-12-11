@@ -297,7 +297,7 @@ _Check_return_ HRESULT BitmapSource::SetSourceAsync(_In_ CBitmapSource* pNative,
                                                      _Outptr_ wf::IAsyncAction** ppReturnValue)
 {
     ctl::ComPtr<DependencyObject> target;
-    IFCFAILFAST(DXamlCore::GetCurrent()->GetPeer(pNative, &target));
+    IFCFAILFAST(DirectUI::DependencyObject::GetRuntimeInterface(pNative, &target));
     return target.Cast<BitmapSource>()->SetSourceAsyncImpl(pStreamSource, ppReturnValue);
 }
 

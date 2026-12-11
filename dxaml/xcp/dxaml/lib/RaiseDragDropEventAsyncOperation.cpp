@@ -176,7 +176,7 @@ RaiseDragDropEventAsyncOperation::CheckIfAcceptedOperationShouldBeCleared(_In_ I
     RaiseDragDropEventAsyncOperation* pRaiseDragDropEventAsyncOperationNoRef = reinterpret_cast<RaiseDragDropEventAsyncOperation*>(pOperation);
     ctl::ComPtr<DependencyObject> spUIElementAsDO;
 
-    if (SUCCEEDED(DXamlCore::GetCurrent()->GetPeer(pSource, &spUIElementAsDO)))
+    if (SUCCEEDED(DirectUI::DependencyObject::GetRuntimeInterface(pSource, &spUIElementAsDO)))
     {
         // Some DO such as RootVisual doesn't have a framework peer, in that case, we will skip the check
         pRaiseDragDropEventAsyncOperationNoRef->m_spDropTarget->CheckIfAcceptedOperationShouldBeReset(ctl::as_iinspectable(spUIElementAsDO.Get()));
@@ -192,7 +192,7 @@ RaiseDragDropEventAsyncOperation::SetAcceptedOperationSetterUIElement(_In_ IInsp
     RaiseDragDropEventAsyncOperation* pRaiseDragDropEventAsyncOperationNoRef = reinterpret_cast<RaiseDragDropEventAsyncOperation*>(pOperation);
     ctl::ComPtr<DependencyObject> spUIElementAsDO;
 
-    if (SUCCEEDED(DXamlCore::GetCurrent()->GetPeer(pSource, &spUIElementAsDO)))
+    if (SUCCEEDED(DirectUI::DependencyObject::GetRuntimeInterface(pSource, &spUIElementAsDO)))
     {
         // Some DO such as RootVisual doesn't have a framework peer, in that case, we will skip the check
         pRaiseDragDropEventAsyncOperationNoRef->m_spDropTarget->SetAcceptedOperationSetterUIElement(ctl::as_iinspectable(spUIElementAsDO.Get()));

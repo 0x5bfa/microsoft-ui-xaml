@@ -111,7 +111,7 @@ _Check_return_ HRESULT FacadeAnimationHelper::StartSingleAnimation(_In_ WUComp::
         DeferReferenceGuard guard(m_storage, m_object);
 
         wrl::ComPtr<WUComp::IAnimationObject> animationObject;
-        VERIFYHR(reinterpret_cast<IUnknown*>(m_object->GetDXamlPeer())->QueryInterface(IID_PPV_ARGS(&animationObject)));
+        VERIFYHR(reinterpret_cast<IUnknown*>(m_object->GetRuntimeInterfaceNoRef())->QueryInterface(IID_PPV_ARGS(&animationObject)));
 
         wrl::ComPtr<WUComp::ICompositionObjectStatics> compFactory;
         IFCFAILFAST(wf::GetActivationFactory(wrl_wrappers::HStringReference(

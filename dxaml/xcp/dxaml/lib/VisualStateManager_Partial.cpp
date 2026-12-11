@@ -255,12 +255,12 @@ VisualStateManager::TryGetState(
                                &found));
         if (ppGroup && found && pGroup)
         {
-            IFC(pCore->GetPeer(pGroup, KnownTypeIndex::VisualStateGroup, &spGroupDO));
+            IFC(DirectUI::DependencyObject::GetRuntimeInterface(pGroup, &spGroupDO));
             IFC(ctl::do_query_interface(*ppGroup, spGroupDO.Get()));
         }
         if (ppState && found && pState)
         {
-            IFC(pCore->GetPeer(pState, KnownTypeIndex::VisualState, &spStateDO));
+            IFC(DirectUI::DependencyObject::GetRuntimeInterface(pState, &spStateDO));
             IFC(ctl::do_query_interface(*ppState, spStateDO.Get()));
         }
     }
@@ -331,7 +331,7 @@ _Check_return_ HRESULT VisualStateManager::CustomVSMGoToState(
 {
     ctl::ComPtr<DependencyObject> spPeer;
     IControl* pIControlNoRef = NULL;
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(pControl, &spPeer));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pControl, &spPeer));
     pIControlNoRef = spPeer.Cast<Control>();
 
     BOOLEAN succeeded;
@@ -416,7 +416,7 @@ _Check_return_ HRESULT VisualStateManager::GoToStateImpl(
             visualState = CVisualStateManager2::GetVisualState(static_cast<CControl*>(static_cast<Control*>(pControl)->GetHandle()), visualStateToken);
             if(visualState)
             {
-                IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(visualState.get(), &spVisualStatePeer));
+                IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(visualState.get(), &spVisualStatePeer));
                 spState = spVisualStatePeer.Cast<VisualState>();
                 IFC_RETURN(spState->get_Name(stateName.ReleaseAndGetAddressOf()));
             }

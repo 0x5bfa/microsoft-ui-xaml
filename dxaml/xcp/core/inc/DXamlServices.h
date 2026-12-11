@@ -38,13 +38,13 @@ namespace DirectUI
         bool IsDXamlCoreShuttingDown();
         CCoreServices* GetHandle();
         CCoreServices* GetSafeHandle();
-        _Check_return_ HRESULT ActivatePeer(_In_ KnownTypeIndex nTypeIndex, _Outptr_ DependencyObject** ppObject);
-        _Check_return_ HRESULT GetPeer(_In_ CDependencyObject* pDO, _Outptr_ DependencyObject** ppObject);
+        _Check_return_ HRESULT ActivateRuntimeObject(_In_ KnownTypeIndex nTypeIndex, _Outptr_ DependencyObject** ppObject);
+        _Check_return_ HRESULT GetRuntimeInterface(_In_ CDependencyObject* pDO, _Outptr_ DependencyObject** ppObject);
         
-        _Check_return_ HRESULT GetPeer(_In_ CDependencyObject* pDO, _In_ REFIID iid, _Outptr_ void** ppObject);
+        _Check_return_ HRESULT GetRuntimeInterface(_In_ CDependencyObject* pDO, _In_ REFIID iid, _Outptr_ void** ppObject);
 
-        _Check_return_ HRESULT TryGetPeer(_In_ CDependencyObject* dobj, _Outptr_result_maybenull_ DependencyObject** peer);
-        _Check_return_ HRESULT TryGetPeer(_In_ CDependencyObject* pDO, _In_ REFIID iid, _Outptr_result_maybenull_ void** ppObject);
+        _Check_return_ HRESULT FindRuntimeInterface(_In_ CDependencyObject* dobj, _Outptr_result_maybenull_ DependencyObject** peer);
+        _Check_return_ HRESULT FindRuntimeInterface(_In_ CDependencyObject* pDO, _In_ REFIID iid, _Outptr_result_maybenull_ void** ppObject);
         
         bool ShouldStoreSourceInformation();
         CJupiterWindow* GetCurrentJupiterWindow();

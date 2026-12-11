@@ -167,7 +167,7 @@ _Check_return_ HRESULT ThemeResourceExpression::SetThemeResourceBinding2(
     // Use TryGetPeer, in case peer is shutting down, which can occur, for example,
     // if an animated value is set during the DO's shutdown. Core calls EnsurePeer
     // before calling this, so peer will be created when needed.
-    IFC(DXamlCore::GetCurrent()->TryGetPeer(pdo, &spTarget));        
+    IFC(DirectUI::DependencyObject::FindRuntimeInterface(pdo, &spTarget));
     if (!spTarget)
     {
         goto Cleanup;
@@ -213,7 +213,7 @@ ThemeResourceExpression::GetThemeResourceNoRef(
     *ppThemeResourceNoRef = nullptr;
 
     // Get the managed peer.
-    IFC_RETURN(DXamlCore::GetCurrent()->TryGetPeer(pdo, &spTarget));
+    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(pdo, &spTarget));
 
     // If we don't have a peer, we don't have an expression to work with.
     if (spTarget)

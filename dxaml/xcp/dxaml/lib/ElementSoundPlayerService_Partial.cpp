@@ -70,7 +70,7 @@ ElementSoundPlayerService::RequestInteractionSoundForElementStatic(DirectUI::Ele
     {
         ctl::ComPtr<DependencyObject> target;
 
-        IFC_RETURN(core->GetPeer(element, &target));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(element, &target));
 
         if (target)
         {

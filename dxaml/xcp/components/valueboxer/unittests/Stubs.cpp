@@ -118,12 +118,6 @@ _Check_return_ HRESULT CoreServices_GetBaseUri(
     return S_OK;
 }
 
-_Check_return_ HRESULT DependencyObject_GetTypeIndex(
-    _In_ CDependencyObject* pObject,
-    _Out_ KnownTypeIndex* piTypeIndex)
-{
-    return S_OK;
-}
 }
 
 using namespace DirectUI;
@@ -242,12 +236,12 @@ namespace DirectUI
             return nullptr;
         }
 
-        HRESULT ActivatePeer(_In_ KnownTypeIndex nTypeIndex, _Out_ DirectUI::DependencyObject** ppObject)
+        HRESULT ActivateRuntimeObject(_In_ KnownTypeIndex nTypeIndex, _Out_ DirectUI::DependencyObject** ppObject)
         {
             return S_OK;
         }
 
-        HRESULT GetPeer(_In_ CDependencyObject* pDO, _Out_ DirectUI::DependencyObject** ppObject)
+        HRESULT GetRuntimeInterface(_In_ CDependencyObject* pDO, _Out_ DirectUI::DependencyObject** ppObject)
         {
             return S_OK;
         }

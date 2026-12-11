@@ -31,9 +31,9 @@ CUIAWrapper::CUIAWrapper(
     m_pAP->SetUIAWrapper(this);
 
     ctl::ComPtr<IAutomationPeerHwndInterop> interopPeer;
-    if (m_pAP->GetDXamlPeer())
+    if (m_pAP->GetRuntimeInterfaceNoRef())
     {
-        HRESULT result = ctl::iinspectable_cast(m_pAP->GetDXamlPeer())->QueryInterface<IAutomationPeerHwndInterop>(&interopPeer);
+        HRESULT result = ctl::iinspectable_cast(m_pAP->GetRuntimeInterfaceNoRef())->QueryInterface<IAutomationPeerHwndInterop>(&interopPeer);
         if (result == S_OK && interopPeer != nullptr)
         {
             result = interopPeer->GetRawElementProviderSimple(&m_providerSimpleOverrider);

@@ -97,7 +97,7 @@ StickyHeaderWrapper::Initialize(
         &pNativeLTE));
     {
         ctl::ComPtr<DependencyObject> spLTEAsDO;
-        IFC(DXamlCore::GetCurrent()->GetPeer(pNativeLTE, KnownTypeIndex::UIElement, &spLTEAsDO));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pNativeLTE, &spLTEAsDO));
         m_spLayoutTransitionElement.Attach(static_cast<UIElement*>(spLTEAsDO.Detach()));
     }
 

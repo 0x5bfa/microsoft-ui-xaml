@@ -189,7 +189,7 @@ _Check_return_ HRESULT FlyoutPresenter::GetTargetIfOpenedAsTransientStatic(_In_ 
     ctl::ComPtr<FlyoutPresenter> flyoutPresenter;
     ctl::ComPtr<DependencyObject> target;
 
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(nativeControl, &flyoutPresenterAsDO));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeControl, &flyoutPresenterAsDO));
     IFC_RETURN(flyoutPresenterAsDO.As(&flyoutPresenter));
 
     IFC_RETURN(flyoutPresenter->GetTargetIfOpenedAsTransient(&target));

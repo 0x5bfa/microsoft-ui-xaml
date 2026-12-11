@@ -431,7 +431,7 @@ Microsoft::WRL::ComPtr<WUComp::ICompositionSurfaceBrush> RevealFocusSource::Crea
 
     IFCFAILFAST(imageSurface->InitFromMemory(wil::make_unique_failfast<RawData>(std::move(rawImageData))));
     wrl::ComPtr<WUComp::ICompositionSurface> surfacePeerAsSurface;
-    IFCFAILFAST(DXamlServices::GetPeer(imageSurface, IID_PPV_ARGS(&surfacePeerAsSurface)));
+    IFCFAILFAST(DXamlServices::GetRuntimeInterface(imageSurface, IID_PPV_ARGS(&surfacePeerAsSurface)));
 
     wrl::ComPtr<WUComp::ICompositionSurfaceBrush> surfaceBrush;
 

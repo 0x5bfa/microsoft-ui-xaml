@@ -25,7 +25,7 @@ DirectUI::ConnectedAnimationServiceFactory::GetForCurrentViewImpl(_Outptr_ xaml_
     IFCEXPECT_RETURN(coreAnimationService);
 
     ctl::ComPtr<DependencyObject> dependencyObject;
-    IFC_RETURN(pCore->GetPeer(coreAnimationService, &dependencyObject));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(coreAnimationService, &dependencyObject));
     IFC_RETURN(ctl::do_query_interface<xaml_animation::IConnectedAnimationService>(*ppReturnValue, dependencyObject.Get()));
     return S_OK;
 }
@@ -47,7 +47,7 @@ DirectUI::ConnectedAnimationService::PrepareToAnimateImpl(_In_ HSTRING key, _In_
     IFC_RETURN(coreAnimation->Prepare(coreElement));
 
     ctl::ComPtr<DependencyObject> dependencyObject;
-    IFC_RETURN(pCore->GetPeer(coreAnimation.get(), &dependencyObject));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(coreAnimation.get(), &dependencyObject));
     IFC_RETURN(ctl::do_query_interface<xaml_animation::IConnectedAnimation>(*ppReturnValue, dependencyObject.Get()));
     return S_OK;
 }
@@ -68,7 +68,7 @@ DirectUI::ConnectedAnimationService::GetAnimationImpl(_In_ HSTRING key, _Outptr_
     if (coreAnimation != nullptr)
     {
         ctl::ComPtr<DependencyObject> dependencyObject;
-        IFC_RETURN(pCore->GetPeer(coreAnimation.get(), &dependencyObject));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(coreAnimation.get(), &dependencyObject));
         IFC_RETURN(ctl::do_query_interface<xaml_animation::IConnectedAnimation>(*ppReturnValue, dependencyObject.Get()));
     }
     return S_OK;

@@ -164,7 +164,7 @@ SplitView::OnKeyDown(
                     BOOLEAN contentHasFocus = FALSE;
                     ctl::ComPtr<DependencyObject> spCandidateDO = NULL;
 
-                    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(pCandidate, &spCandidateDO));
+                    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pCandidate, &spCandidateDO));
                     // if pane has focus and candidate is from content (or)
                     // content has focus and candidate is from the pane
                     // Then handle the key and move focus. If not, do not handle and let it bubble up to auto-focus
@@ -347,7 +347,7 @@ SplitView::ProcessTabStopInternal(
     // Check to see if we overrode the tab stop candidate.
     if (spNewTabStop)
     {
-        IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(spNewTabStop, ppNewTabStop));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(spNewTabStop, ppNewTabStop));
     }
 
     return S_OK;
@@ -366,7 +366,7 @@ SplitView::GetFirstFocusableElementOverride(_Outptr_result_maybenull_ Dependency
         splitViewCore->GetFirstFocusableElementFromPane(element.ReleaseAndGetAddressOf());
         if (element)
         {
-            IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(element, firstFocusable));
+            IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(element, firstFocusable));
         }
     }
     else
@@ -391,7 +391,7 @@ SplitView::GetLastFocusableElementOverride(_Outptr_result_maybenull_ DependencyO
         splitViewCore->GetLastFocusableElementFromPane(element.ReleaseAndGetAddressOf());
         if (element)
         {
-            IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(element, lastFocusable));
+            IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(element, lastFocusable));
         }
     }
     else

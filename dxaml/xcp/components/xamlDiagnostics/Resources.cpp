@@ -212,7 +212,7 @@ XamlDiagnostics::UpdateDependentItem(
     const xref_ptr<CResourceDictionary>& dictionaryForResolution)
 {
     ctl::ComPtr<DirectUI::DependencyObject> peer;
-    IFC_RETURN(DirectUI::DXamlServices::GetPeer(dependency->GetDependency().get(), &peer));
+    IFC_RETURN(DirectUI::DXamlServices::GetRuntimeInterface(dependency->GetDependency().get(), &peer));
     auto peerHandle = HandleMap::GetHandle(peer.Cast<xaml::IDependencyObject>());
 
     wrl::ComPtr<xaml::IUIElement> resolutionContext;

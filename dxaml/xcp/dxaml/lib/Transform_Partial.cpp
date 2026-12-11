@@ -39,7 +39,7 @@ Transform::get_InverseCore(_Outptr_ IGeneralTransform** ppValue)
 
     IFC(CoreImports::Transform_Inverse(static_cast<CTransform*>(GetHandle()), &pGeneralTransform));
 
-    IFC(pCore->GetPeer(pGeneralTransform, KnownTypeIndex::MatrixTransform, &spDO));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pGeneralTransform, &spDO));
     IFC(spDO.CopyTo(ppValue));
 
 Cleanup:

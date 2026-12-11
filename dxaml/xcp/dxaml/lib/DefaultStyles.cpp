@@ -787,9 +787,8 @@ _Check_return_ HRESULT DefaultStyles::ResolveStyle(
     IFCEXPECT_RETURN(KnownTypeIndex::Style == valueTypeIndex);
 
     ctl::ComPtr<DependencyObject> styleAsDO;
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(
         valueFromCore.AsObject(),
-        valueTypeIndex,
         &styleAsDO));
 
     *ppStyle = static_cast<Style*>(styleAsDO.Detach());

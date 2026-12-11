@@ -42,7 +42,7 @@ XamlCompositionBrushBase::OnConnectedFromCore(_In_ CDependencyObject* object)
     ctl::ComPtr<DependencyObject> peerAsDO;
     ctl::ComPtr<XamlCompositionBrushBase> peer;
 
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(object, &peerAsDO));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(object, &peerAsDO));
     IFC_RETURN(peerAsDO.As(&peer));
 
     IFC_RETURN(peer->OnConnectedHelper());
@@ -74,7 +74,7 @@ XamlCompositionBrushBase::OnDisconnectedFromCore(_In_ CDependencyObject* object)
     ctl::ComPtr<DependencyObject> peerAsDO;
     ctl::ComPtr<XamlCompositionBrushBase> peer;
 
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer(object, &peerAsDO));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(object, &peerAsDO));
     IFC_RETURN(peerAsDO.As(&peer));
 
     IFC_RETURN(peer->OnDisconnectedHelper());
@@ -94,12 +94,12 @@ _Check_return_ HRESULT
 XamlCompositionBrushBase::OnElementConnectedFromCore(_In_ CDependencyObject* object, _In_ CDependencyObject* connectedElement)
 {
     ctl::ComPtr<XamlCompositionBrushBase> thisPeer;
-    IFC_RETURN(DXamlCore::GetCurrent()->GetPeer<XamlCompositionBrushBase>(object, &thisPeer));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface<XamlCompositionBrushBase>(object, &thisPeer));
 
     if (thisPeer->GetPrivateOverridesNoRef())
     {
         ctl::ComPtr<UIElement> elementPeer;
-        IFC_RETURN(DXamlCore::GetCurrent()->GetPeer<UIElement>(connectedElement, &elementPeer));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface<UIElement>(connectedElement, &elementPeer));
 
         IFC_RETURN(thisPeer->GetPrivateOverridesNoRef()->OnElementConnected(elementPeer.Get()));
     }
@@ -110,7 +110,7 @@ XamlCompositionBrushBase::OnElementConnectedFromCore(_In_ CDependencyObject* obj
 bool XamlCompositionBrushBase::HasPrivateOverrides(_In_ CDependencyObject* object)
 {
     ctl::ComPtr<XamlCompositionBrushBase> thisPeer;
-    IFCFAILFAST(DXamlCore::GetCurrent()->GetPeer<XamlCompositionBrushBase>(object, &thisPeer));
+    IFCFAILFAST(DirectUI::DependencyObject::GetRuntimeInterface<XamlCompositionBrushBase>(object, &thisPeer));
     return thisPeer->GetPrivateOverridesNoRef() != nullptr;
 }
 

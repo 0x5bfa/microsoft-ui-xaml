@@ -15,7 +15,7 @@ namespace Resources { namespace ScopedResources
     {
         *runtimeClassName = xstring_ptr::NullString();
 
-        DirectUI::DependencyObject* dxPeer = coreObject->GetDXamlPeer();
+        DirectUI::DependencyObject* dxPeer = coreObject->GetRuntimeInterfaceNoRef();
         wrl_wrappers::HString str;
         IFC_RETURN(ctl::iinspectable_cast(dxPeer)->GetRuntimeClassName(str.ReleaseAndGetAddressOf()));
         IFC_RETURN(xstring_ptr::CloneRuntimeStringHandle(str.Get(), runtimeClassName));

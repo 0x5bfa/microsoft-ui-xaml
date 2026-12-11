@@ -195,7 +195,7 @@ _Check_return_ HRESULT PopupRootAutomationPeer::GetLightDismissingPopupAP(_Outpt
     IFC(static_cast<CPopupRoot*>(spOwner.Cast<PopupRoot>()->GetHandle())->GetTopmostPopupInLightDismissChain(&pLightDismissingPopupDO));
     if (pLightDismissingPopupDO)
     {
-        IFC(DXamlCore::GetCurrent()->GetPeer(pLightDismissingPopupDO, &spLightDismissingPopup));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pLightDismissingPopupDO, &spLightDismissingPopup));
     }
 
     if (spLightDismissingPopup)

@@ -103,7 +103,7 @@ _Check_return_ HRESULT CValueBoxer::ConvertToFramework(
     if (pCoreObject)
     {
         ctl::ComPtr<DependencyObject> spPeer;
-        IFC_RETURN(DXamlServices::GetPeer(pCoreObject, &spPeer));
+        IFC_RETURN(DXamlServices::GetRuntimeInterface(pCoreObject, &spPeer));
         IFC_RETURN(ctl::iinspectable_cast(spPeer.Get())->QueryInterface(iid, ppObject));
     }
     else
@@ -1874,7 +1874,7 @@ _Check_return_ HRESULT CValueBoxer::UnboxValue(
                 break;
 
             case valueObject:
-                IFC_RETURN(DXamlServices::GetPeer(box->AsObject(), &spPeer));
+                IFC_RETURN(DXamlServices::GetRuntimeInterface(box->AsObject(), &spPeer));
                 IFC_RETURN(spPeer.As(&spPropertyPath));
                 break;
 
@@ -1944,7 +1944,7 @@ _Check_return_ HRESULT CValueBoxer::UnboxValue(
             case valueObject:
                 {
                     ctl::ComPtr<DependencyObject> spPeer;
-                    IFC_RETURN(DXamlServices::GetPeer(box->AsObject(), &spPeer));
+                    IFC_RETURN(DXamlServices::GetRuntimeInterface(box->AsObject(), &spPeer));
                     IFC_RETURN(spPeer.As(&spFontFamily));
                 }
                 break;
@@ -2333,7 +2333,7 @@ _Check_return_ HRESULT CValueBoxer::UnboxObjectValue(
             if (pDO != nullptr)
             {
                 // If this is a MOR, then try to unwrap instead of doing a conversion.
-                IFC_RETURN(CoreImports::DependencyObject_GetTypeIndex(pDO, &hActualClass));
+                hActualClass = pDO->GetTypeIndex();
             }
 
             if (hActualClass == KnownTypeIndex::ExternalObjectReference || hActualClass == KnownTypeIndex::ThemeResource)
@@ -2657,7 +2657,7 @@ _Check_return_ HRESULT CValueBoxer::UnboxObjectValue(
                             {
                                 // Marshal as generic object.
                                 ctl::ComPtr<DependencyObject> spWrapper;
-                                IFC_RETURN(DXamlServices::GetPeer(pDO, &spWrapper));
+                                IFC_RETURN(DXamlServices::GetRuntimeInterface(pDO, &spWrapper));
                                 UnwrapExternalObjectReferenceIfPresent(ctl::iinspectable_cast(spWrapper.Get()), &spInspectable);
                             }
                         }

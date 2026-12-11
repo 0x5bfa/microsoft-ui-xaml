@@ -308,7 +308,7 @@ _Check_return_ HRESULT CControlTemplate::ConnectTemplate(const std::shared_ptr<X
         wrl::ComPtr<xaml_markup::IComponentConnector> connector;
         IFC_RETURN(connectorIInspectable.As(&connector));
         wrl::ComPtr<IInspectable> templatePeer;
-        IFC_RETURN(DirectUI::DXamlServices::TryGetPeer(this, IID_PPV_ARGS(&templatePeer)));
+        IFC_RETURN(DirectUI::DXamlServices::FindRuntimeInterface(this, IID_PPV_ARGS(&templatePeer)));
         if (templatePeer)
         {
             IFC_RETURN(connector->Connect(m_connectionId, templatePeer.Get()));
@@ -383,13 +383,13 @@ std::shared_ptr<XamlQualifiedObject> CControlTemplate::CreateXBindConnector(_In_
             // instead of the event root. We pass in the templated parent to the root so that we can then get the
             // IComponentConnector for this specific template instantiation.
             wrl::ComPtr<IInspectable> templatedParentPeer;
-            if (SUCCEEDED(DirectUI::DXamlServices::TryGetPeer(templatedParent, IID_PPV_ARGS(&templatedParentPeer))) && templatedParentPeer)
+            if (SUCCEEDED(DirectUI::DXamlServices::FindRuntimeInterface(templatedParent, IID_PPV_ARGS(&templatedParentPeer))) && templatedParentPeer)
             {
                 VERIFYHR(connectorGetter->GetBindingConnector(m_connectionId, templatedParentPeer.Get(), &connector));
             }
         }
 
-        if (!connector && (SUCCEEDED(DirectUI::DXamlServices::TryGetPeer(m_pTemplateContent->GetSavedEventRoot().get(), IID_PPV_ARGS(&connectorGetter))) && connectorGetter))
+        if (!connector && (SUCCEEDED(DirectUI::DXamlServices::FindRuntimeInterface(m_pTemplateContent->GetSavedEventRoot().get(), IID_PPV_ARGS(&connectorGetter))) && connectorGetter))
         {
             // In this case, our x:Bind doesn't need to resolve any named elements outside of its namescope, so the ancestor connector would return null when trying to create it.
             // If we couldn't create our x:Bind connector by calling GetBindingConnector on its ancestor connector, fall back to retrieving it from the event root (the root Page/UserControl/etc.).
@@ -397,7 +397,7 @@ std::shared_ptr<XamlQualifiedObject> CControlTemplate::CreateXBindConnector(_In_
 
             // If there was no IComponentConnector on the parent connector, fall back to retrieving it from the event root.
             wrl::ComPtr<IInspectable> templatedParentPeer;
-            if (SUCCEEDED(DirectUI::DXamlServices::TryGetPeer(templatedParent, IID_PPV_ARGS(&templatedParentPeer))) && templatedParentPeer)
+            if (SUCCEEDED(DirectUI::DXamlServices::FindRuntimeInterface(templatedParent, IID_PPV_ARGS(&templatedParentPeer))) && templatedParentPeer)
             {
                 VERIFYHR(connectorGetter->GetBindingConnector(m_connectionId, templatedParentPeer.Get(), &connector));
             }
