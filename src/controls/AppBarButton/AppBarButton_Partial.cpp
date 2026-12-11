@@ -3,7 +3,7 @@
 
 #include "precomp.h"
 #include "CAppBarButton.g.h"
-#include "InlineFrameworkObjectStorage.h"
+#include "UnifiedFrameworkObject.h"
 #include "AppBarButton.g.h"
 #include "AppBarButtonAutomationPeer.g.h"
 #include "AppBarButtonTemplateSettings.g.h"
@@ -33,7 +33,7 @@ using namespace ::Windows::Internal;
 
 _Check_return_ HRESULT CAppBarButton::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
 {
-    return DirectUI::InlineFrameworkObjectStorage<CAppBarButton, DirectUI::AppBarButton>::Create(object, parameters);
+    return DirectUI::UnifiedFrameworkObject<CAppBarButton, DirectUI::AppBarButton>::Create(object, parameters);
 }
 
 template<>
