@@ -631,13 +631,20 @@ namespace OM
         {
             get
             {
-                if (IsActivatable && !IsAEventArgs && !XamlClassFlags.UsesUnifiedFrameworkObject)
+                if (IsActivatable && !IsAEventArgs && !XamlClassFlags.UsesUnifiedFrameworkObject && !GenerateUnifiedNativeConstructor)
                 {
                     return "&" + FrameworkDefaultConstructor;
                 }
                 return string.Empty;
             }
         }
+
+        // Generated native classes with the standard Create contract can use
+        // the same allocation for their native state and WinRT interfaces.
+        public bool GenerateUnifiedNativeConstructor =>
+            XamlClassFlags.GenerateUnifiedNativeConstructor ||
+            (GenerateInCore && IsADependencyObject && IsActivatableInCore && IsActivatable &&
+                !XamlClassFlags.HasCustomCoreCreate && CoreCreationMethodName == "Create");
 
         public string GeneratedClassName
         {

@@ -28,7 +28,7 @@ protected:
     ~CAutoSuggestBoxQuerySubmittedEventArgs() override = default;
 
 public:
-    DECLARE_CREATE(CAutoSuggestBoxQuerySubmittedEventArgs);
+    static _Check_return_ HRESULT Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters);
 
     KnownTypeIndex GetTypeIndex() const override
     {

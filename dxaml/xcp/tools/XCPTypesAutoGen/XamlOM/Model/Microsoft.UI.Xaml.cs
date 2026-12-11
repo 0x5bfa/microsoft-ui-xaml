@@ -299,7 +299,7 @@ namespace Microsoft.UI.Xaml
 
     [CodeGen(CodeGenLevel.Idl)]
     [NativeName("CDependencyObject")]
-    [ClassFlags(IsTypeConverter = true)]
+    [ClassFlags(IsTypeConverter = true, GenerateUnifiedNativeConstructor = true)]
     [Implements(typeof(Microsoft.UI.Xaml.ISourceInfoPrivate))]
     [Implements(typeof(Microsoft.UI.Xaml.IMemoryInfoPrivate))]
     [HandWritten]
@@ -1495,6 +1495,7 @@ namespace Microsoft.UI.Xaml
 
     [CodeGen(partial: true)]
     [NativeName("CFrameworkElement")]
+    [ClassFlags(GenerateUnifiedNativeConstructor = true)]
     [Guids(ClassGuid = "ca0bea2c-b556-4b05-8650-b9d1af48b953")]
     [Platform("Feature_ExperimentalApi", typeof(Microsoft.UI.Xaml.WinUIContract), Microsoft.UI.Xaml.WinUIContract.Experimental)]
     public abstract partial class FrameworkElement

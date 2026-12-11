@@ -50,6 +50,9 @@ namespace XamlOM
         /// </summary>
         public bool UsesUnifiedFrameworkObject { get; set; }
 
+        /// <summary>Generate an out-of-line native Create that also allocates the WinRT interfaces.</summary>
+        public bool GenerateUnifiedNativeConstructor { get; set; }
+
         /// <summary>
         /// Gets or sets a value indicating whether the type is observable (now it is applicable to Collections only).
         /// Example: INDEX_ITEM_COLLECTION

@@ -64,7 +64,7 @@ namespace XamlGen.Templates.Code.Core.Headers
             this.Write(this.ToStringHelper.ToStringWithCulture(Model.CoreName));
             this.Write("() override = default;\r\n\r\npublic:\r\n");
  if (Model.IsActivatableInCore) {
-       if (Model.XamlClassFlags.HasCustomCoreCreate) {
+       if (Model.XamlClassFlags.HasCustomCoreCreate || Model.GenerateUnifiedNativeConstructor) {
             this.Write("    static _Check_return_ HRESULT Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters);\r\n");
      } else if (Model.IsAnAutomationPeer) {
             this.Write("    DECLARE_CREATE_AP(");

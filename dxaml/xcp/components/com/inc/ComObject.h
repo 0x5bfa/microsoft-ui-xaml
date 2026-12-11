@@ -4,6 +4,7 @@
 #pragma once
 
 #include "ComObjectBase.h"
+#include <new>
 #include <utility>
 
 namespace DirectUI { class DependencyObject; }
@@ -33,9 +34,9 @@ namespace ctl
 
     public:
         template <typename... Args>
-        static ComObject* Allocate(_In_opt_ IInspectable* pOuter, Args&&... args)
+        static ComObject* ConstructInPlace(void* storage, _In_opt_ IInspectable* pOuter, Args&&... args)
         {
-            return new ComObject(pOuter, std::forward<Args>(args)...);
+            return ::new (storage) ComObject(pOuter, std::forward<Args>(args)...);
         }
 
         // IInspectable (non-delegating) implementation

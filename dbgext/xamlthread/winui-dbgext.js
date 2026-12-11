@@ -369,7 +369,7 @@ function __GetPeerDOForCDO(cdo)
             var unifiedObject = cdo.dereference().runtimeTypedObject;
             var peerType = host.getModuleType(module, "DirectUI::DependencyObject");
             var peerOffset = peerType.fields.m_pDO.offset;
-            var unifiedPeerAddress = unifiedObject.m_pDO.targetLocation.address.subtract(peerOffset);
+            var unifiedPeerAddress = unifiedObject.m_projection.m_pDO.targetLocation.address.subtract(peerOffset);
             return host.createPointerObject(unifiedPeerAddress, peerType.createPointerTo());
         }
 

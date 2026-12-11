@@ -31,7 +31,7 @@ namespace XamlGen.Templates.Metadata
             this.Write(this.ToStringHelper.ToStringWithCulture(IncludeTemplate<Copyright>()));
             this.Write("\r\n\r\n// Contains method pointers, offsets and other machine-dependent metadata.\r\n\r" +
                     "\n#include \"precomp.h\"\r\n#include \"Indexes.g.h\"\r\n#include \"Activators.g.h\"\r\n#inclu" +
-                    "de \"TypeTable.g.h\"\r\n#include \"EnumValueTable.h\"\r\n\r\nusing namespace DirectUI;\r\n\r\n" +
+                    "de \"TypeTable.g.h\"\r\n#include \"EnumValueTable.h\"\r\n#include \"UnifiedFrameworkObject.h\"\r\n\r\nusing namespace DirectUI;\r\n\r\n" +
                     "");
  foreach (var property in Model.GetAllTypeTableObjectFieldBackedProperties()) { 
             this.Write("static_assert(sizeof(");
@@ -57,7 +57,17 @@ namespace XamlGen.Templates.Metadata
      }
      } 
    } 
-            this.Write("\r\n// Type activation information.\r\nextern const MetaDataTypeActivation c_aTypeAct" +
+            this.Write("\r\n");
+            foreach (var type in Model.GetAllTypeTableTypes().OfType<ClassDefinition>().Where(c => c.GenerateUnifiedNativeConstructor))
+            {
+                this.Write($"_Check_return_ HRESULT {type.CoreName}::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)\r\n");
+                this.Write("{\r\n");
+                this.Write($"    using Object = UnifiedFrameworkObject<{type.CoreName}, {type.AbiImplementationFullName.Replace(".", "::")}, false /* ConstructFrameworkEagerly */>;\r\n");
+                var createMethod = type.IsAnAutomationPeer ? "CreateAutomationPeer" : "Create";
+                this.Write($"    IFC_RETURN(Object::{createMethod}(object, parameters));\r\n");
+                this.Write("    return S_OK;\r\n}\r\n\r\n");
+            }
+            this.Write("// Type activation information.\r\nextern const MetaDataTypeActivation c_aTypeAct" +
                     "ivations[KnownTypeCount] =\r\n{\r\n    ");
             this.Write(this.ToStringHelper.ToStringWithCulture(IncludeActivationEntry(ClassDefinition.UnknownType)));
             this.Write(",\r\n");

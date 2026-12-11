@@ -373,7 +373,7 @@ public:
     // a virtual method except we're using it to create the object that will have
     // the vtable on it. C'est la vie.
 
-    DECLARE_CREATE(CDependencyObject);
+    static _Check_return_ HRESULT Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters);
 
     // AddRef and Release are intentionally not virtual since they are very hot and we're instead implementing
     // IUnknown and IInspectable via interface forwarding.  This is good because it avoids a bunch of costs
@@ -654,11 +654,7 @@ public:
     // Others, once created, should never be deleted unless the CDO is being deleted too.
     bool AllowPeerResurrection()
     {
-        // If it hasn't ever had a managed peer, it's certainly OK to create one.
-        // If it has, but it doesn't "participate in the managed tree", that means that the
-        // peer is stateless and OK to re-create.
-        return !IsUnifiedFrameworkObjectDisconnected() &&
-            (!HasEverHadManagedPeer() || !ParticipatesInManagedTree());
+        return !IsUnifiedFrameworkObjectDisconnected() && CanRecreateFrameworkObject();
     }
 
     virtual XUINT32 ParticipatesInManagedTreeInternal();
@@ -1501,6 +1497,11 @@ public:
     virtual bool IsUnifiedFrameworkObjectDisconnected() const { return false; }
 
 protected:
+    bool CanRecreateFrameworkObject()
+    {
+        return !HasEverHadManagedPeer() || !ParticipatesInManagedTree();
+    }
+
     virtual DirectUI::DependencyObject* GetUnifiedFrameworkObject() const { return nullptr; }
     virtual void SetUnifiedFrameworkObjectConnected(bool) {}
 

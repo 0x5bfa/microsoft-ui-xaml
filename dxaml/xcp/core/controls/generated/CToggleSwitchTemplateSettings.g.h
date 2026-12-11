@@ -28,7 +28,7 @@ protected:
     ~CToggleSwitchTemplateSettings() override = default;
 
 public:
-    DECLARE_CREATE(CToggleSwitchTemplateSettings);
+    static _Check_return_ HRESULT Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters);
 
     KnownTypeIndex GetTypeIndex() const override
     {

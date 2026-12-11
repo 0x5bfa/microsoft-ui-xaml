@@ -12,17 +12,24 @@
 
 namespace DirectUI
 {
-    template <typename TNative, typename TFramework>
-    class UnifiedFrameworkObject : public TFramework, public TNative
+    template <typename TNative, typename TFramework, bool ConstructFrameworkEagerly = true>
+    class UnifiedFrameworkObject final : public TNative
     {
-    public:
-        explicit UnifiedFrameworkObject(_In_ CCoreServices* core, _In_opt_ IInspectable* outer)
-            : TNative(core)
-            , m_outer(outer)
+        class Framework : public TFramework
         {
-            this->SetUsesUnifiedFrameworkObject();
-        }
+        public:
+            explicit Framework(UnifiedFrameworkObject& owner) : m_owner(owner) {}
 
+        private:
+            CDependencyObject* GetUnifiedCoreObject() const override { return &m_owner; }
+            void DestroyOnFinalRelease() override { m_owner.DestroyFramework(); }
+
+            UnifiedFrameworkObject& m_owner;
+        };
+
+        using Projection = ctl::ComObject<Framework>;
+
+    public:
         static _Check_return_ HRESULT Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
         {
             if (parameters->m_value.GetType() == valueString)
@@ -30,8 +37,54 @@ namespace DirectUI
                 IFC_RETURN(E_NOTIMPL);
             }
 
-            auto instance = ctl::ComObject<UnifiedFrameworkObject>::Allocate(
-                parameters->m_outer, parameters->m_pCore, parameters->m_outer);
+            IFC_RETURN(CreateWithNativeArgs(object, parameters->m_outer, parameters->m_pCore));
+            return S_OK;
+        }
+
+        static _Check_return_ HRESULT CreateAutomationPeer(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+        {
+            if (parameters->m_value.GetType() != valueObject)
+            {
+                IFC_RETURN(E_NOTIMPL);
+            }
+
+            IFC_RETURN(CreateWithNativeArgs(object, parameters->m_outer, parameters->m_pCore, parameters->m_value));
+            return S_OK;
+        }
+
+        template <typename... Args>
+        static UnifiedFrameworkObject* Allocate(_In_opt_ IInspectable* outer, Args&&... args)
+        {
+            return new UnifiedFrameworkObject(outer, std::forward<Args>(args)...);
+        }
+
+    private:
+        template <typename... Args>
+        explicit UnifiedFrameworkObject(_In_opt_ IInspectable* outer, Args&&... args)
+            : TNative(std::forward<Args>(args)...)
+            , m_outer(outer)
+        {
+            this->SetUsesUnifiedFrameworkObject();
+            if constexpr (ConstructFrameworkEagerly)
+            {
+                Projection::ConstructInPlace(&m_projection, m_outer, *this);
+            }
+        }
+
+        ~UnifiedFrameworkObject() override
+        {
+            auto state = m_frameworkState.load(std::memory_order_relaxed);
+            if (state == FrameworkState::Available || state == FrameworkState::Closed)
+            {
+                m_projection.~Projection();
+            }
+        }
+
+        template <typename... Args>
+        static _Check_return_ HRESULT CreateWithNativeArgs(
+            _Outptr_ CDependencyObject** object, _In_opt_ IInspectable* outer, Args&&... args)
+        {
+            auto instance = Allocate(outer, std::forward<Args>(args)...);
             const auto hr = CDependencyObject::ValidateAndInit(instance, object);
             if (FAILED(hr))
             {
@@ -41,29 +94,22 @@ namespace DirectUI
             return S_OK;
         }
 
-    protected:
-        // ctl::ComObject implements COM counting through these members.
-        using TFramework::AddRefImpl;
-        using TFramework::ReleaseImpl;
-
-    private:
         enum class FrameworkState
         {
-            Unclaimed,
+            Available,
             Initializing,
             Connected,
-            Disconnected,
+            Disconnecting,
+            Vacant,
+            Closed,
         };
-
-        KnownTypeIndex GetTypeIndex() const override
-        {
-            return TNative::GetTypeIndex();
-        }
 
         DependencyObject* AcquireUnifiedFrameworkObject(_In_opt_ IInspectable* outer) override
         {
-            auto expected = FrameworkState::Unclaimed;
-            if (outer != m_outer || !m_frameworkState.compare_exchange_strong(expected, FrameworkState::Initializing))
+            auto previous = m_frameworkState.load(std::memory_order_acquire);
+            if (outer != m_outer ||
+                (previous != FrameworkState::Available && previous != FrameworkState::Vacant) ||
+                !m_frameworkState.compare_exchange_strong(previous, FrameworkState::Initializing))
             {
                 return nullptr;
             }
@@ -71,30 +117,32 @@ namespace DirectUI
             // The caller holds a native reference while taking ownership of the
             // WinRT subobject's initial COM reference.
             m_liveParts.fetch_add(1, std::memory_order_relaxed);
-            return this;
+            if (previous == FrameworkState::Vacant)
+            {
+                // Each activation constructs its own weak reference source in
+                // the storage the native object already owns.
+                return Projection::ConstructInPlace(&m_projection, m_outer, *this);
+            }
+            return &m_projection;
         }
 
         DependencyObject* GetUnifiedFrameworkObject() const override
         {
             return m_frameworkState.load(std::memory_order_acquire) == FrameworkState::Connected
-                ? const_cast<UnifiedFrameworkObject*>(this)
+                ? const_cast<Projection*>(&m_projection)
                 : nullptr;
         }
 
         bool IsUnifiedFrameworkObjectDisconnected() const override
         {
-            return m_frameworkState.load(std::memory_order_acquire) == FrameworkState::Disconnected;
-        }
-
-        CDependencyObject* GetUnifiedCoreObject() const override
-        {
-            return const_cast<UnifiedFrameworkObject*>(this);
+            auto state = m_frameworkState.load(std::memory_order_acquire);
+            return state == FrameworkState::Disconnecting || state == FrameworkState::Closed;
         }
 
         void SetUnifiedFrameworkObjectConnected(bool connected) override
         {
             ASSERT(!connected || m_frameworkState.load(std::memory_order_relaxed) == FrameworkState::Initializing);
-            m_frameworkState.store(connected ? FrameworkState::Connected : FrameworkState::Disconnected, std::memory_order_release);
+            m_frameworkState.store(connected ? FrameworkState::Connected : FrameworkState::Disconnecting, std::memory_order_release);
         }
 
         void DestroyOnFinalNativeRelease() override
@@ -102,24 +150,35 @@ namespace DirectUI
             ReleasePart();
         }
 
-        void DestroyOnFinalRelease() override
+        void DestroyFramework()
         {
             SetUnifiedFrameworkObjectConnected(false);
+
+            // Preserve the existing rule for stateless objects. An aggregated
+            // instance can never be reopened with its former controlling unknown.
+            const bool canReuse = !m_outer && this->CanRecreateFrameworkObject();
+            if (canReuse)
+            {
+                m_projection.~Projection();
+            }
+            m_frameworkState.store(canReuse ? FrameworkState::Vacant : FrameworkState::Closed, std::memory_order_release);
             ReleasePart();
         }
 
         void ReleasePart()
         {
-            // Both subobjects stay constructed through their respective final-release
-            // callbacks. Only the last callback destroys the complete object.
+            // The complete object stays alive until the native references and
+            // any active WinRT projection have finished their release callbacks.
             if (m_liveParts.fetch_sub(1, std::memory_order_acq_rel) == 1)
             {
                 delete this;
             }
         }
 
-        std::atomic<FrameworkState> m_frameworkState{ FrameworkState::Unclaimed };
+        std::atomic<FrameworkState> m_frameworkState{
+            ConstructFrameworkEagerly ? FrameworkState::Available : FrameworkState::Vacant };
         std::atomic<unsigned int> m_liveParts{ 1 };
         IInspectable* const m_outer;
+        union { Projection m_projection; };
     };
 }

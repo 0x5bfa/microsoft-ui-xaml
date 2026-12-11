@@ -13,6 +13,7 @@
 #include "Activators.g.h"
 #include "TypeTable.g.h"
 #include "EnumValueTable.h"
+#include "UnifiedFrameworkObject.h"
 
 using namespace DirectUI;
 
@@ -31,6 +32,15 @@ static_assert(sizeof(<#=Model.GetFieldBackedPropertyMemberName(property)#>) == s
      } 
    } #>
 
+<# foreach (var type in Model.GetAllTypeTableTypes().OfType<ClassDefinition>().Where(c => c.GenerateUnifiedNativeConstructor)) { #>
+_Check_return_ HRESULT <#= type.CoreName #>::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<<#= type.CoreName #>, <#= type.AbiImplementationFullName.Replace(".", "::") #>, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::<#= type.IsAnAutomationPeer ? "CreateAutomationPeer" : "Create" #>(object, parameters));
+    return S_OK;
+}
+
+<# } #>
 // Type activation information.
 extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
 {

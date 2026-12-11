@@ -16,6 +16,7 @@
 #include "Activators.g.h"
 #include "TypeTable.g.h"
 #include "EnumValueTable.h"
+#include "UnifiedFrameworkObject.h"
 
 using namespace DirectUI;
 
@@ -1490,6 +1491,1371 @@ static_assert(sizeof(CXamlCompositionBrush::m_fallbackColor) == sizeof(uint32_t)
 #include "RadioButton_Partial.h"
 #include "RootScrollViewer_Partial.h"
 
+_Check_return_ HRESULT CDependencyObject::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CDependencyObject, DirectUI::DependencyObject, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CAppBarButtonTemplateSettings::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CAppBarButtonTemplateSettings, DirectUI::AppBarButtonTemplateSettings, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CAppBarTemplateSettings::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CAppBarTemplateSettings, DirectUI::AppBarTemplateSettings, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CAppBarToggleButtonTemplateSettings::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CAppBarToggleButtonTemplateSettings, DirectUI::AppBarToggleButtonTemplateSettings, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CApplicationBarService::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CApplicationBarService, DirectUI::ApplicationBarService, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CAutomationAnnotation::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CAutomationAnnotation, DirectUI::AutomationAnnotation, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CAutomationPeerAnnotation::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CAutomationPeerAnnotation, DirectUI::AutomationPeerAnnotation, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CAutoSuggestBoxQuerySubmittedEventArgs::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CAutoSuggestBoxQuerySubmittedEventArgs, DirectUI::AutoSuggestBoxQuerySubmittedEventArgs, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CAutoSuggestBoxSuggestionChosenEventArgs::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CAutoSuggestBoxSuggestionChosenEventArgs, DirectUI::AutoSuggestBoxSuggestionChosenEventArgs, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CAutoSuggestBoxTextChangedEventArgs::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CAutoSuggestBoxTextChangedEventArgs, DirectUI::AutoSuggestBoxTextChangedEventArgs, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CCalendarViewTemplateSettings::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CCalendarViewTemplateSettings, DirectUI::CalendarViewTemplateSettings, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CCollectionViewGroup::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CCollectionViewGroup, DirectUI::CollectionViewGroup, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CComboBoxTemplateSettings::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CComboBoxTemplateSettings, DirectUI::ComboBoxTemplateSettings, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CCommandBarTemplateSettings::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CCommandBarTemplateSettings, DirectUI::CommandBarTemplateSettings, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CDebugSettings::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CDebugSettings, DirectUI::DebugSettings, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CGroupDescription::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CGroupDescription, DirectUI::GroupDescription, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CGroupStyle::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CGroupStyle, DirectUI::GroupStyle, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CLayoutTransitionStaggerItem::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CLayoutTransitionStaggerItem, DirectUI::LayoutTransitionStaggerItem, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CMediaPlaybackItemConverter::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CMediaPlaybackItemConverter, DirectUI::MediaPlaybackItemConverter, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CMenuFlyoutItemTemplateSettings::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CMenuFlyoutItemTemplateSettings, DirectUI::MenuFlyoutItemTemplateSettings, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CMenuFlyoutPresenterTemplateSettings::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CMenuFlyoutPresenterTemplateSettings, DirectUI::MenuFlyoutPresenterTemplateSettings, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CNavigationTransitionInfo::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CNavigationTransitionInfo, DirectUI::NavigationTransitionInfo, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CPageStackEntry::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CPageStackEntry, DirectUI::PageStackEntry, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CSortDescription::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CSortDescription, DirectUI::SortDescription, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CTextHighlighterBase::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CTextHighlighterBase, DirectUI::TextHighlighterBase, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CToggleSwitchTemplateSettings::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CToggleSwitchTemplateSettings, DirectUI::ToggleSwitchTemplateSettings, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CToolTipTemplateSettings::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CToolTipTemplateSettings, DirectUI::ToolTipTemplateSettings, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CXamlUICommand::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CXamlUICommand, DirectUI::XamlUICommand, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CAddDeleteThemeTransition::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CAddDeleteThemeTransition, DirectUI::AddDeleteThemeTransition, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CBitmapIconSource::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CBitmapIconSource, DirectUI::BitmapIconSource, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CCalendarViewHeaderAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CCalendarViewHeaderAutomationPeer, DirectUI::CalendarViewHeaderAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CContentDialogOpenCloseThemeTransition::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CContentDialogOpenCloseThemeTransition, DirectUI::ContentDialogOpenCloseThemeTransition, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CContentThemeTransition::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CContentThemeTransition, DirectUI::ContentThemeTransition, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CEdgeUIThemeTransition::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CEdgeUIThemeTransition, DirectUI::EdgeUIThemeTransition, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CEntranceThemeTransition::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CEntranceThemeTransition, DirectUI::EntranceThemeTransition, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CFontIconSource::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CFontIconSource, DirectUI::FontIconSource, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CFrameworkElement::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CFrameworkElement, DirectUI::FrameworkElement, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CGridViewItemTemplateSettings::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CGridViewItemTemplateSettings, DirectUI::GridViewItemTemplateSettings, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CGroupedDataCollectionView::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CGroupedDataCollectionView, DirectUI::GroupedDataCollectionView, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CInputPaneThemeTransition::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CInputPaneThemeTransition, DirectUI::InputPaneThemeTransition, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CItemAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CItemAutomationPeer, DirectUI::ItemAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CListViewItemTemplateSettings::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CListViewItemTemplateSettings, DirectUI::ListViewItemTemplateSettings, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CMenuPopupThemeTransition::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CMenuPopupThemeTransition, DirectUI::MenuPopupThemeTransition, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CPaneThemeTransition::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CPaneThemeTransition, DirectUI::PaneThemeTransition, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CPathIconSource::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CPathIconSource, DirectUI::PathIconSource, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CPickerFlyoutThemeTransition::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CPickerFlyoutThemeTransition, DirectUI::PickerFlyoutThemeTransition, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CPopupThemeTransition::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CPopupThemeTransition, DirectUI::PopupThemeTransition, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CPropertyGroupDescription::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CPropertyGroupDescription, DirectUI::PropertyGroupDescription, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CPVLStaggerFunction::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CPVLStaggerFunction, DirectUI::PVLStaggerFunction, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CReorderThemeTransition::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CReorderThemeTransition, DirectUI::ReorderThemeTransition, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CRepositionThemeTransition::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CRepositionThemeTransition, DirectUI::RepositionThemeTransition, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CStandardUICommand::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CStandardUICommand, DirectUI::StandardUICommand, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CSymbolIconSource::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CSymbolIconSource, DirectUI::SymbolIconSource, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CVectorCollectionView::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CVectorCollectionView, DirectUI::VectorCollectionView, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CVectorViewCollectionView::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CVectorViewCollectionView, DirectUI::VectorViewCollectionView, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CAppBarAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CAppBarAutomationPeer, DirectUI::AppBarAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CAppBarLightDismissAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CAppBarLightDismissAutomationPeer, DirectUI::AppBarLightDismissAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CAutoSuggestBoxAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CAutoSuggestBoxAutomationPeer, DirectUI::AutoSuggestBoxAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CButtonBaseAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CButtonBaseAutomationPeer, DirectUI::ButtonBaseAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CCalendarDatePickerAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CCalendarDatePickerAutomationPeer, DirectUI::CalendarDatePickerAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CCalendarViewAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CCalendarViewAutomationPeer, DirectUI::CalendarViewAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CComboBoxItemAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CComboBoxItemAutomationPeer, DirectUI::ComboBoxItemAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CComboBoxLightDismissAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CComboBoxLightDismissAutomationPeer, DirectUI::ComboBoxLightDismissAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CDatePickerAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CDatePickerAutomationPeer, DirectUI::DatePickerAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CDragItemThemeAnimation::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CDragItemThemeAnimation, DirectUI::DragItemThemeAnimation, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CDragOverThemeAnimation::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CDragOverThemeAnimation, DirectUI::DragOverThemeAnimation, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CDrillInThemeAnimation::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CDrillInThemeAnimation, DirectUI::DrillInThemeAnimation, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CDrillOutThemeAnimation::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CDrillOutThemeAnimation, DirectUI::DrillOutThemeAnimation, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CDropTargetItemThemeAnimation::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CDropTargetItemThemeAnimation, DirectUI::DropTargetItemThemeAnimation, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CFaceplateContentPresenterAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CFaceplateContentPresenterAutomationPeer, DirectUI::FaceplateContentPresenterAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CFadeInThemeAnimation::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CFadeInThemeAnimation, DirectUI::FadeInThemeAnimation, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CFadeOutThemeAnimation::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CFadeOutThemeAnimation, DirectUI::FadeOutThemeAnimation, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CFlipViewItemAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CFlipViewItemAutomationPeer, DirectUI::FlipViewItemAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CFlyoutPresenterAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CFlyoutPresenterAutomationPeer, DirectUI::FlyoutPresenterAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CFullWindowMediaRootAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CFullWindowMediaRootAutomationPeer, DirectUI::FullWindowMediaRootAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CGroupItemAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CGroupItemAutomationPeer, DirectUI::GroupItemAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CHubAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CHubAutomationPeer, DirectUI::HubAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CHubSectionAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CHubSectionAutomationPeer, DirectUI::HubSectionAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CItemsControlAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CItemsControlAutomationPeer, DirectUI::ItemsControlAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CIterableCollectionView::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CIterableCollectionView, DirectUI::IterableCollectionView, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CLandmarkTargetAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CLandmarkTargetAutomationPeer, DirectUI::LandmarkTargetAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CListBoxItemAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CListBoxItemAutomationPeer, DirectUI::ListBoxItemAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CListViewBaseHeaderItemAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CListViewBaseHeaderItemAutomationPeer, DirectUI::ListViewBaseHeaderItemAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CMediaPlayerElementAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CMediaPlayerElementAutomationPeer, DirectUI::MediaPlayerElementAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CMediaTransportControlsAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CMediaTransportControlsAutomationPeer, DirectUI::MediaTransportControlsAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CMenuFlyoutItemAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CMenuFlyoutItemAutomationPeer, DirectUI::MenuFlyoutItemAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CMenuFlyoutSubItemAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CMenuFlyoutSubItemAutomationPeer, DirectUI::MenuFlyoutSubItemAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CNamedContainerAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CNamedContainerAutomationPeer, DirectUI::NamedContainerAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CPointerDownThemeAnimation::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CPointerDownThemeAnimation, DirectUI::PointerDownThemeAnimation, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CPointerUpThemeAnimation::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CPointerUpThemeAnimation, DirectUI::PointerUpThemeAnimation, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CPopInThemeAnimation::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CPopInThemeAnimation, DirectUI::PopInThemeAnimation, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CPopOutThemeAnimation::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CPopOutThemeAnimation, DirectUI::PopOutThemeAnimation, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CPopupAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CPopupAutomationPeer, DirectUI::PopupAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CPopupRootAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CPopupRootAutomationPeer, DirectUI::PopupRootAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CRangeBaseAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CRangeBaseAutomationPeer, DirectUI::RangeBaseAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CRepositionThemeAnimation::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CRepositionThemeAnimation, DirectUI::RepositionThemeAnimation, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CScrollViewerAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CScrollViewerAutomationPeer, DirectUI::ScrollViewerAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CSelectorItemAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CSelectorItemAutomationPeer, DirectUI::SelectorItemAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CSemanticZoomAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CSemanticZoomAutomationPeer, DirectUI::SemanticZoomAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CSplitCloseThemeAnimation::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CSplitCloseThemeAnimation, DirectUI::SplitCloseThemeAnimation, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CSplitMenuFlyoutItemAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CSplitMenuFlyoutItemAutomationPeer, DirectUI::SplitMenuFlyoutItemAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CSplitOpenThemeAnimation::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CSplitOpenThemeAnimation, DirectUI::SplitOpenThemeAnimation, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CSplitViewLightDismissAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CSplitViewLightDismissAutomationPeer, DirectUI::SplitViewLightDismissAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CSplitViewPaneAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CSplitViewPaneAutomationPeer, DirectUI::SplitViewPaneAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CSwipeBackThemeAnimation::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CSwipeBackThemeAnimation, DirectUI::SwipeBackThemeAnimation, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CSwipeHintThemeAnimation::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CSwipeHintThemeAnimation, DirectUI::SwipeHintThemeAnimation, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CThemeAnimationBase::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CThemeAnimationBase, DirectUI::ThemeAnimationBase, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CThumbAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CThumbAutomationPeer, DirectUI::ThumbAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CTimePickerAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CTimePickerAutomationPeer, DirectUI::TimePickerAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CToggleMenuFlyoutItemAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CToggleMenuFlyoutItemAutomationPeer, DirectUI::ToggleMenuFlyoutItemAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CToggleSwitchAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CToggleSwitchAutomationPeer, DirectUI::ToggleSwitchAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CToolTipAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CToolTipAutomationPeer, DirectUI::ToolTipAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CAppBarSeparator::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CAppBarSeparator, DirectUI::AppBarSeparator, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CButtonAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CButtonAutomationPeer, DirectUI::ButtonAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CCalendarDatePicker::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CCalendarDatePicker, DirectUI::CalendarDatePicker, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CCalendarScrollViewerAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CCalendarScrollViewerAutomationPeer, DirectUI::CalendarScrollViewerAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CCalendarViewDayItemAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CCalendarViewDayItemAutomationPeer, DirectUI::CalendarViewDayItemAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CCalendarViewItemAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CCalendarViewItemAutomationPeer, DirectUI::CalendarViewItemAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CComboBoxItemDataAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CComboBoxItemDataAutomationPeer, DirectUI::ComboBoxItemDataAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CCommandingContainer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CCommandingContainer, DirectUI::CommandingContainer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CDatePicker::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CDatePicker, DirectUI::DatePicker, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CFlipViewItemDataAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CFlipViewItemDataAutomationPeer, DirectUI::FlipViewItemDataAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CGridViewHeaderItemAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CGridViewHeaderItemAutomationPeer, DirectUI::GridViewHeaderItemAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CGridViewItemAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CGridViewItemAutomationPeer, DirectUI::GridViewItemAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CHub::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CHub, DirectUI::Hub, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CHubSection::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CHubSection, DirectUI::HubSection, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CHyperlinkButtonAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CHyperlinkButtonAutomationPeer, DirectUI::HyperlinkButtonAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CListBoxItemDataAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CListBoxItemDataAutomationPeer, DirectUI::ListBoxItemDataAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CListViewHeaderItemAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CListViewHeaderItemAutomationPeer, DirectUI::ListViewHeaderItemAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CListViewItemAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CListViewItemAutomationPeer, DirectUI::ListViewItemAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CMediaTransportControls::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CMediaTransportControls, DirectUI::MediaTransportControls, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CMenuFlyoutItemBase::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CMenuFlyoutItemBase, DirectUI::MenuFlyoutItemBase, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CMenuFlyoutPresenterAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CMenuFlyoutPresenterAutomationPeer, DirectUI::MenuFlyoutPresenterAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CModernCollectionBasePanel::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CModernCollectionBasePanel, DirectUI::ModernCollectionBasePanel, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CRepeatButtonAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CRepeatButtonAutomationPeer, DirectUI::RepeatButtonAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CScrollBarAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CScrollBarAutomationPeer, DirectUI::ScrollBarAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CScrollContentPresenter::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CScrollContentPresenter, DirectUI::ScrollContentPresenter, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CSelectorAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CSelectorAutomationPeer, DirectUI::SelectorAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CSliderAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CSliderAutomationPeer, DirectUI::SliderAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CThumb::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CThumb, DirectUI::Thumb, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CTickBar::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CTickBar, DirectUI::TickBar, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CTimePicker::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CTimePicker, DirectUI::TimePicker, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CToggleButtonAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CToggleButtonAutomationPeer, DirectUI::ToggleButtonAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CToggleSwitch::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CToggleSwitch, DirectUI::ToggleSwitch, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CVariableSizedWrapGrid::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CVariableSizedWrapGrid, DirectUI::VariableSizedWrapGrid, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CAppBar::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CAppBar, DirectUI::AppBar, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CAppBarButtonAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CAppBarButtonAutomationPeer, DirectUI::AppBarButtonAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CAppBarElementContainer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CAppBarElementContainer, DirectUI::AppBarElementContainer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CAppBarLightDismiss::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CAppBarLightDismiss, DirectUI::AppBarLightDismiss, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CAppBarToggleButtonAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CAppBarToggleButtonAutomationPeer, DirectUI::AppBarToggleButtonAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CAutoSuggestBox::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CAutoSuggestBox, DirectUI::AutoSuggestBox, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CCalendarPanel::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CCalendarPanel, DirectUI::CalendarPanel, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CCarouselPanel::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CCarouselPanel, DirectUI::CarouselPanel, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CCheckBoxAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CCheckBoxAutomationPeer, DirectUI::CheckBoxAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CComboBoxAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CComboBoxAutomationPeer, DirectUI::ComboBoxAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CComboBoxLightDismiss::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CComboBoxLightDismiss, DirectUI::ComboBoxLightDismiss, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CCommandBarOverflowPresenter::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CCommandBarOverflowPresenter, DirectUI::CommandBarOverflowPresenter, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CContentDialog::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CContentDialog, DirectUI::ContentDialog, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CFlipViewAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CFlipViewAutomationPeer, DirectUI::FlipViewAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CFlyoutPresenter::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CFlyoutPresenter, DirectUI::FlyoutPresenter, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CFrame::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CFrame, DirectUI::Frame, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CGridViewItemDataAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CGridViewItemDataAutomationPeer, DirectUI::GridViewItemDataAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CGroupItem::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CGroupItem, DirectUI::GroupItem, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CItemsWrapGrid::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CItemsWrapGrid, DirectUI::ItemsWrapGrid, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CListBoxAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CListBoxAutomationPeer, DirectUI::ListBoxAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CListViewBaseAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CListViewBaseAutomationPeer, DirectUI::ListViewBaseAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CListViewItemDataAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CListViewItemDataAutomationPeer, DirectUI::ListViewItemDataAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CMenuFlyoutItem::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CMenuFlyoutItem, DirectUI::MenuFlyoutItem, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CMenuFlyoutSeparator::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CMenuFlyoutSeparator, DirectUI::MenuFlyoutSeparator, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CPage::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CPage, DirectUI::Page, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CRadioButtonAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CRadioButtonAutomationPeer, DirectUI::RadioButtonAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CScrollBar::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CScrollBar, DirectUI::ScrollBar, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CSeekSliderAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CSeekSliderAutomationPeer, DirectUI::SeekSliderAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CSelectorItem::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CSelectorItem, DirectUI::SelectorItem, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CSlider::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CSlider, DirectUI::Slider, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CToolTip::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CToolTip, DirectUI::ToolTip, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CComboBox::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CComboBox, DirectUI::ComboBox, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CComboBoxItem::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CComboBoxItem, DirectUI::ComboBoxItem, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CFlipView::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CFlipView, DirectUI::FlipView, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CFlipViewItem::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CFlipViewItem, DirectUI::FlipViewItem, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CGridViewAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CGridViewAutomationPeer, DirectUI::GridViewAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CGridViewHeaderItem::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CGridViewHeaderItem, DirectUI::GridViewHeaderItem, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CListBox::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CListBox, DirectUI::ListBox, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CListBoxItem::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CListBoxItem, DirectUI::ListBoxItem, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CListViewAutomationPeer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CListViewAutomationPeer, DirectUI::ListViewAutomationPeer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::CreateAutomationPeer(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CListViewBase::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CListViewBase, DirectUI::ListViewBase, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CListViewHeaderItem::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CListViewHeaderItem, DirectUI::ListViewHeaderItem, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CToggleMenuFlyoutItem::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CToggleMenuFlyoutItem, DirectUI::ToggleMenuFlyoutItem, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CVirtualizingStackPanel::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CVirtualizingStackPanel, DirectUI::VirtualizingStackPanel, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CWrapGrid::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CWrapGrid, DirectUI::WrapGrid, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CGridView::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CGridView, DirectUI::GridView, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CGridViewItem::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CGridViewItem, DirectUI::GridViewItem, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CListView::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CListView, DirectUI::ListView, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CListViewItem::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CListViewItem, DirectUI::ListViewItem, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CRootScrollViewer::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+{
+    using Object = UnifiedFrameworkObject<CRootScrollViewer, DirectUI::RootScrollViewer, false /* ConstructFrameworkEagerly */>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
+}
+
 // Type activation information.
 extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
 {
@@ -1756,7 +3122,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.DependencyObject
     {
         &OnCoreCreateDependencyObject, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::DependencyObject>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Hosting.ElementCompositionPreview
     {
@@ -1896,17 +3262,17 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.Primitives.AppBarButtonTemplateSettings
     {
         &OnCoreCreateAppBarButtonTemplateSettings, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::AppBarButtonTemplateSettings>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.AppBarTemplateSettings
     {
         &OnCoreCreateAppBarTemplateSettings, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::AppBarTemplateSettings>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.AppBarToggleButtonTemplateSettings
     {
         &OnCoreCreateAppBarToggleButtonTemplateSettings, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::AppBarToggleButtonTemplateSettings>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Application
     {
@@ -1916,12 +3282,12 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.ApplicationBarService
     {
         &OnCoreCreateApplicationBarService, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ApplicationBarService>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.AutomationAnnotation
     {
         &OnCoreCreateAutomationAnnotation, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::AutomationAnnotation>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.AutomationPeer
     {
@@ -1931,7 +3297,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.AutomationPeerAnnotation
     {
         &OnCoreCreateAutomationPeerAnnotation, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::AutomationPeerAnnotation>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.AutomationPeerEventArgs
     {
@@ -1941,17 +3307,17 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.AutoSuggestBoxQuerySubmittedEventArgs
     {
         &OnCoreCreateAutoSuggestBoxQuerySubmittedEventArgs, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::AutoSuggestBoxQuerySubmittedEventArgs>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.AutoSuggestBoxSuggestionChosenEventArgs
     {
         &OnCoreCreateAutoSuggestBoxSuggestionChosenEventArgs, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::AutoSuggestBoxSuggestionChosenEventArgs>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.AutoSuggestBoxTextChangedEventArgs
     {
         &OnCoreCreateAutoSuggestBoxTextChangedEventArgs, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::AutoSuggestBoxTextChangedEventArgs>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Printing.BeginPrintEventArgs
     {
@@ -2001,7 +3367,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.Primitives.CalendarViewTemplateSettings
     {
         &OnCoreCreateCalendarViewTemplateSettings, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::CalendarViewTemplateSettings>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.CandidateWindowBoundsChangedEventArgs
     {
@@ -2021,7 +3387,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Data.CollectionViewGroup
     {
         &OnCoreCreateCollectionViewGroup, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::CollectionViewGroup>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Data.CollectionViewSource
     {
@@ -2046,7 +3412,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.Primitives.ComboBoxTemplateSettings
     {
         &OnCoreCreateComboBoxTemplateSettings, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ComboBoxTemplateSettings>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ComboBoxTextSubmittedEventArgs
     {
@@ -2056,7 +3422,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.Primitives.CommandBarTemplateSettings
     {
         &OnCoreCreateCommandBarTemplateSettings, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::CommandBarTemplateSettings>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.CommandingContextChangedEventArgs
     {
@@ -2116,7 +3482,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.DebugSettings
     {
         &OnCoreCreateDebugSettings, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::DebugSettings>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.DeferredElement
     {
@@ -2281,12 +3647,12 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Data.GroupDescription
     {
         &OnCoreCreateGroupDescription, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::GroupDescription>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.GroupStyle
     {
         &OnCoreCreateGroupStyle, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::GroupStyle>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.HasValidationErrorsChangedEventArgs
     {
@@ -2416,7 +3782,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.LayoutTransitionStaggerItem
     {
         &OnCoreCreateLayoutTransitionStaggerItem, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::LayoutTransitionStaggerItem>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.LengthConverter
     {
@@ -2471,7 +3837,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Internal.MediaPlaybackItemConverter
     {
         &OnCoreCreateMediaPlaybackItemConverter, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::MediaPlaybackItemConverter>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.MediaTransportControlsThumbnailRequestedEventArgs
     {
@@ -2481,12 +3847,12 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.Primitives.MenuFlyoutItemTemplateSettings
     {
         &OnCoreCreateMenuFlyoutItemTemplateSettings, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::MenuFlyoutItemTemplateSettings>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.MenuFlyoutPresenterTemplateSettings
     {
         &OnCoreCreateMenuFlyoutPresenterTemplateSettings, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::MenuFlyoutPresenterTemplateSettings>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Navigation.NavigatingCancelEventArgs
     {
@@ -2506,7 +3872,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Media.Animation.NavigationTransitionInfo
     {
         &OnCoreCreateNavigationTransitionInfo, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::NavigationTransitionInfo>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.NullKeyedResource
     {
@@ -2521,7 +3887,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Navigation.PageStackEntry
     {
         &OnCoreCreatePageStackEntry, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::PageStackEntry>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Printing.PaginateEventArgs
     {
@@ -2686,7 +4052,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Data.SortDescription
     {
         &OnCoreCreateSortDescription, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::SortDescription>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.SplitViewPaneClosingEventArgs
     {
@@ -2806,7 +4172,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Documents.TextHighlighterBase
     {
         &OnCoreCreateTextHighlighterBase, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::TextHighlighterBase>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.TextPointerWrapper
     {
@@ -2861,12 +4227,12 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.Primitives.ToggleSwitchTemplateSettings
     {
         &OnCoreCreateToggleSwitchTemplateSettings, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ToggleSwitchTemplateSettings>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.ToolTipTemplateSettings
     {
         &OnCoreCreateToolTipTemplateSettings, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ToolTipTemplateSettings>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Media3D.Transform3D
     {
@@ -2961,7 +4327,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Input.XamlUICommand
     {
         &OnCoreCreateXamlUICommand, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::XamlUICommand>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Collections.PresentationFrameworkCollection`1[Microsoft.UI.Xaml.UIElement]
     {
@@ -3186,7 +4552,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Media.Animation.AddDeleteThemeTransition
     {
         &OnCoreCreateAddDeleteThemeTransition, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::AddDeleteThemeTransition>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.ArcSegment
     {
@@ -3221,7 +4587,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.BitmapIconSource
     {
         &OnCoreCreateBitmapIconSource, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::BitmapIconSource>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Imaging.BitmapSource
     {
@@ -3246,7 +4612,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.CalendarViewHeaderAutomationPeer
     {
         &OnCoreCreateCalendarViewHeaderAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::CalendarViewHeaderAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.CharacterReceivedRoutedEventArgs
     {
@@ -3281,12 +4647,12 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Media.Animation.ContentDialogOpenCloseThemeTransition
     {
         &OnCoreCreateContentDialogOpenCloseThemeTransition, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ContentDialogOpenCloseThemeTransition>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.ContentThemeTransition
     {
         &OnCoreCreateContentThemeTransition, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ContentThemeTransition>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ContextMenuEventArgs
     {
@@ -3416,7 +4782,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Media.Animation.EdgeUIThemeTransition
     {
         &OnCoreCreateEdgeUIThemeTransition, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::EdgeUIThemeTransition>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.ElasticEase
     {
@@ -3431,7 +4797,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Media.Animation.EntranceThemeTransition
     {
         &OnCoreCreateEntranceThemeTransition, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::EntranceThemeTransition>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.EventTrigger
     {
@@ -3466,12 +4832,12 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.FontIconSource
     {
         &OnCoreCreateFontIconSource, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::FontIconSource>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.FrameworkElement
     {
         &OnCoreCreateFrameworkElement, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::FrameworkElement>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer
     {
@@ -3501,12 +4867,12 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.Primitives.GridViewItemTemplateSettings
     {
         &OnCoreCreateGridViewItemTemplateSettings, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::GridViewItemTemplateSettings>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Data.GroupedDataCollectionView
     {
         &OnCoreCreateGroupedDataCollectionView, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::GroupedDataCollectionView>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.HoldingRoutedEventArgs
     {
@@ -3541,7 +4907,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Media.Animation.InputPaneThemeTransition
     {
         &OnCoreCreateInputPaneThemeTransition, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::InputPaneThemeTransition>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.InternalTransform
     {
@@ -3551,7 +4917,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.ItemAutomationPeer
     {
         &OnCoreCreateItemAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ItemAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ItemClickEventArgs
     {
@@ -3606,7 +4972,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.Primitives.ListViewItemTemplateSettings
     {
         &OnCoreCreateListViewItemTemplateSettings, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ListViewItemTemplateSettings>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.LosingFocusEventArgs
     {
@@ -3656,7 +5022,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Media.Animation.MenuPopupThemeTransition
     {
         &OnCoreCreateMenuPopupThemeTransition, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::MenuPopupThemeTransition>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.NoFocusCandidateFoundEventArgs
     {
@@ -3681,7 +5047,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Media.Animation.PaneThemeTransition
     {
         &OnCoreCreatePaneThemeTransition, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::PaneThemeTransition>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.ParallelTimeline
     {
@@ -3696,7 +5062,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.PathIconSource
     {
         &OnCoreCreatePathIconSource, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::PathIconSource>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Media3D.PerspectiveTransform3D
     {
@@ -3706,7 +5072,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Media.Animation.PickerFlyoutThemeTransition
     {
         &OnCoreCreatePickerFlyoutThemeTransition, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::PickerFlyoutThemeTransition>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.PlaneProjection
     {
@@ -3751,7 +5117,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Media.Animation.PopupThemeTransition
     {
         &OnCoreCreatePopupThemeTransition, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::PopupThemeTransition>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.PowerEase
     {
@@ -3761,12 +5127,12 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Data.PropertyGroupDescription
     {
         &OnCoreCreatePropertyGroupDescription, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::PropertyGroupDescription>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.PVLStaggerFunction
     {
         &OnCoreCreatePVLStaggerFunction, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::PVLStaggerFunction>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.QuadraticBezierSegment
     {
@@ -3811,12 +5177,12 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Media.Animation.ReorderThemeTransition
     {
         &OnCoreCreateReorderThemeTransition, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ReorderThemeTransition>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.RepositionThemeTransition
     {
         &OnCoreCreateRepositionThemeTransition, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::RepositionThemeTransition>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.RightTappedRoutedEventArgs
     {
@@ -3876,7 +5242,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Input.StandardUICommand
     {
         &OnCoreCreateStandardUICommand, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::StandardUICommand>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.StateTrigger
     {
@@ -3906,7 +5272,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.SymbolIconSource
     {
         &OnCoreCreateSymbolIconSource, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::SymbolIconSource>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.TappedRoutedEventArgs
     {
@@ -3951,12 +5317,12 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Data.VectorCollectionView
     {
         &OnCoreCreateVectorCollectionView, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::VectorCollectionView>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Data.VectorViewCollectionView
     {
         &OnCoreCreateVectorViewCollectionView, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::VectorViewCollectionView>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.XamlCompositionBrushBase
     {
@@ -3986,12 +5352,12 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.AppBarAutomationPeer
     {
         &OnCoreCreateAppBarAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::AppBarAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.AppBarLightDismissAutomationPeer
     {
         &OnCoreCreateAppBarLightDismissAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::AppBarLightDismissAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.AutomationAnnotationCollection
     {
@@ -4011,7 +5377,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.AutoSuggestBoxAutomationPeer
     {
         &OnCoreCreateAutoSuggestBoxAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::AutoSuggestBoxAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Data.Binding
     {
@@ -4036,17 +5402,17 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.ButtonBaseAutomationPeer
     {
         &OnCoreCreateButtonBaseAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ButtonBaseAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.CalendarDatePickerAutomationPeer
     {
         &OnCoreCreateCalendarDatePickerAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::CalendarDatePickerAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.CalendarViewAutomationPeer
     {
         &OnCoreCreateCalendarViewAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::CalendarViewAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.CalendarViewBaseItemAutomationPeer
     {
@@ -4066,12 +5432,12 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.ComboBoxItemAutomationPeer
     {
         &OnCoreCreateComboBoxItemAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ComboBoxItemAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ComboBoxLightDismissAutomationPeer
     {
         &OnCoreCreateComboBoxLightDismissAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ComboBoxLightDismissAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.CompositeTransform
     {
@@ -4096,7 +5462,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.DatePickerAutomationPeer
     {
         &OnCoreCreateDatePickerAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::DatePickerAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.DisplayMemberTemplate
     {
@@ -4116,47 +5482,47 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Media.Animation.DragItemThemeAnimation
     {
         &OnCoreCreateDragItemThemeAnimation, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::DragItemThemeAnimation>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.DragOverThemeAnimation
     {
         &OnCoreCreateDragOverThemeAnimation, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::DragOverThemeAnimation>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.DrillInThemeAnimation
     {
         &OnCoreCreateDrillInThemeAnimation, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::DrillInThemeAnimation>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.DrillOutThemeAnimation
     {
         &OnCoreCreateDrillOutThemeAnimation, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::DrillOutThemeAnimation>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.DropTargetItemThemeAnimation
     {
         &OnCoreCreateDropTargetItemThemeAnimation, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::DropTargetItemThemeAnimation>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.FaceplateContentPresenterAutomationPeer
     {
         &OnCoreCreateFaceplateContentPresenterAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::FaceplateContentPresenterAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.FadeInThemeAnimation
     {
         &OnCoreCreateFadeInThemeAnimation, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::FadeInThemeAnimation>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.FadeOutThemeAnimation
     {
         &OnCoreCreateFadeOutThemeAnimation, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::FadeOutThemeAnimation>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.FlipViewItemAutomationPeer
     {
         &OnCoreCreateFlipViewItemAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::FlipViewItemAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.FloatCollection
     {
@@ -4166,12 +5532,12 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.FlyoutPresenterAutomationPeer
     {
         &OnCoreCreateFlyoutPresenterAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::FlyoutPresenterAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.FullWindowMediaRootAutomationPeer
     {
         &OnCoreCreateFullWindowMediaRootAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::FullWindowMediaRootAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.GeometryCollection
     {
@@ -4191,17 +5557,17 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.GroupItemAutomationPeer
     {
         &OnCoreCreateGroupItemAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::GroupItemAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.HubAutomationPeer
     {
         &OnCoreCreateHubAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::HubAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.HubSectionAutomationPeer
     {
         &OnCoreCreateHubSectionAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::HubSectionAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.HubSectionCollection
     {
@@ -4261,7 +5627,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.ItemsControlAutomationPeer
     {
         &OnCoreCreateItemsControlAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ItemsControlAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ItemsPresenter
     {
@@ -4271,7 +5637,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Data.IterableCollectionView
     {
         &OnCoreCreateIterableCollectionView, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::IterableCollectionView>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Input.KeyboardAcceleratorCollection
     {
@@ -4281,7 +5647,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.LandmarkTargetAutomationPeer
     {
         &OnCoreCreateLandmarkTargetAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::LandmarkTargetAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.LinearGradientBrush
     {
@@ -4296,12 +5662,12 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.ListBoxItemAutomationPeer
     {
         &OnCoreCreateListBoxItemAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ListBoxItemAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ListViewBaseHeaderItemAutomationPeer
     {
         &OnCoreCreateListViewBaseHeaderItemAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ListViewBaseHeaderItemAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ListViewBaseItemAutomationPeer
     {
@@ -4331,7 +5697,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.MediaPlayerElementAutomationPeer
     {
         &OnCoreCreateMediaPlayerElementAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::MediaPlayerElementAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.MediaPlayerPresenter
     {
@@ -4341,12 +5707,12 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.MediaTransportControlsAutomationPeer
     {
         &OnCoreCreateMediaTransportControlsAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::MediaTransportControlsAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.MenuFlyoutItemAutomationPeer
     {
         &OnCoreCreateMenuFlyoutItemAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::MenuFlyoutItemAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.MenuFlyoutItemBaseCollection
     {
@@ -4356,12 +5722,12 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.MenuFlyoutSubItemAutomationPeer
     {
         &OnCoreCreateMenuFlyoutSubItemAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::MenuFlyoutSubItemAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.NamedContainerAutomationPeer
     {
         &OnCoreCreateNamedContainerAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::NamedContainerAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.ObjectKeyFrameCollection
     {
@@ -4416,7 +5782,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Media.Animation.PointerDownThemeAnimation
     {
         &OnCoreCreatePointerDownThemeAnimation, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::PointerDownThemeAnimation>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.PointerKeyFrameCollection
     {
@@ -4426,7 +5792,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Media.Animation.PointerUpThemeAnimation
     {
         &OnCoreCreatePointerUpThemeAnimation, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::PointerUpThemeAnimation>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.PointKeyFrameCollection
     {
@@ -4436,12 +5802,12 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Media.Animation.PopInThemeAnimation
     {
         &OnCoreCreatePopInThemeAnimation, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::PopInThemeAnimation>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.PopOutThemeAnimation
     {
         &OnCoreCreatePopOutThemeAnimation, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::PopOutThemeAnimation>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.Popup
     {
@@ -4451,17 +5817,17 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.PopupAutomationPeer
     {
         &OnCoreCreatePopupAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::PopupAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.PopupRootAutomationPeer
     {
         &OnCoreCreatePopupRootAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::PopupRootAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.RangeBaseAutomationPeer
     {
         &OnCoreCreateRangeBaseAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::RangeBaseAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.RepeatBehavior
     {
@@ -4471,7 +5837,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Media.Animation.RepositionThemeAnimation
     {
         &OnCoreCreateRepositionThemeAnimation, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::RepositionThemeAnimation>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.ResourceDictionary
     {
@@ -4531,17 +5897,17 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.ScrollViewerAutomationPeer
     {
         &OnCoreCreateScrollViewerAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ScrollViewerAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.SelectorItemAutomationPeer
     {
         &OnCoreCreateSelectorItemAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::SelectorItemAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.SemanticZoomAutomationPeer
     {
         &OnCoreCreateSemanticZoomAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::SemanticZoomAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.SetterBaseCollection
     {
@@ -4566,27 +5932,27 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Media.Animation.SplitCloseThemeAnimation
     {
         &OnCoreCreateSplitCloseThemeAnimation, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::SplitCloseThemeAnimation>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.SplitMenuFlyoutItemAutomationPeer
     {
         &OnCoreCreateSplitMenuFlyoutItemAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::SplitMenuFlyoutItemAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.SplitOpenThemeAnimation
     {
         &OnCoreCreateSplitOpenThemeAnimation, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::SplitOpenThemeAnimation>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.SplitViewLightDismissAutomationPeer
     {
         &OnCoreCreateSplitViewLightDismissAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::SplitViewLightDismissAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.SplitViewPaneAutomationPeer
     {
         &OnCoreCreateSplitViewPaneAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::SplitViewPaneAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.StateTriggerCollection
     {
@@ -4606,12 +5972,12 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Media.Animation.SwipeBackThemeAnimation
     {
         &OnCoreCreateSwipeBackThemeAnimation, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::SwipeBackThemeAnimation>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.SwipeHintThemeAnimation
     {
         &OnCoreCreateSwipeHintThemeAnimation, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::SwipeHintThemeAnimation>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.TextBlock
     {
@@ -4656,12 +6022,12 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Media.Animation.ThemeAnimationBase
     {
         &OnCoreCreateThemeAnimationBase, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ThemeAnimationBase>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ThumbAutomationPeer
     {
         &OnCoreCreateThumbAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ThumbAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.Animation.TimelineCollection
     {
@@ -4671,22 +6037,22 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.TimePickerAutomationPeer
     {
         &OnCoreCreateTimePickerAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::TimePickerAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ToggleMenuFlyoutItemAutomationPeer
     {
         &OnCoreCreateToggleMenuFlyoutItemAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ToggleMenuFlyoutItemAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ToggleSwitchAutomationPeer
     {
         &OnCoreCreateToggleSwitchAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ToggleSwitchAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ToolTipAutomationPeer
     {
         &OnCoreCreateToolTipAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ToolTipAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Media.TransformCollection
     {
@@ -4776,7 +6142,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.AppBarSeparator
     {
         &OnCoreCreateAppBarSeparator, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::AppBarSeparator>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.BasedOnSetterCollection
     {
@@ -4796,17 +6162,17 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.ButtonAutomationPeer
     {
         &OnCoreCreateButtonAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ButtonAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.CalendarDatePicker
     {
         &OnCoreCreateCalendarDatePicker, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::CalendarDatePicker>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.CalendarScrollViewerAutomationPeer
     {
         &OnCoreCreateCalendarScrollViewerAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::CalendarScrollViewerAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.CalendarView
     {
@@ -4821,12 +6187,12 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.CalendarViewDayItemAutomationPeer
     {
         &OnCoreCreateCalendarViewDayItemAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::CalendarViewDayItemAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.CalendarViewItemAutomationPeer
     {
         &OnCoreCreateCalendarViewItemAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::CalendarViewItemAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Canvas
     {
@@ -4846,7 +6212,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.ComboBoxItemDataAutomationPeer
     {
         &OnCoreCreateComboBoxItemDataAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ComboBoxItemDataAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.CommandBarElementCollection
     {
@@ -4856,7 +6222,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.CommandingContainer
     {
         &OnCoreCreateCommandingContainer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::CommandingContainer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ContentControl
     {
@@ -4866,7 +6232,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.DatePicker
     {
         &OnCoreCreateDatePicker, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::DatePicker>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.DependencyObjectCollection
     {
@@ -4881,7 +6247,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.FlipViewItemDataAutomationPeer
     {
         &OnCoreCreateFlipViewItemDataAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::FlipViewItemDataAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.FontIcon
     {
@@ -4901,22 +6267,22 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.GridViewHeaderItemAutomationPeer
     {
         &OnCoreCreateGridViewHeaderItemAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::GridViewHeaderItemAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.GridViewItemAutomationPeer
     {
         &OnCoreCreateGridViewItemAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::GridViewItemAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Hub
     {
         &OnCoreCreateHub, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::Hub>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.HubSection
     {
         &OnCoreCreateHubSection, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::HubSection>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Internal.HWWindowedPopupCompTreeNodeWinRT
     {
@@ -4931,7 +6297,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.HyperlinkButtonAutomationPeer
     {
         &OnCoreCreateHyperlinkButtonAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::HyperlinkButtonAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.IconSourceElement
     {
@@ -4961,7 +6327,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.ListBoxItemDataAutomationPeer
     {
         &OnCoreCreateListBoxItemDataAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ListBoxItemDataAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ListViewBaseItemDataAutomationPeer
     {
@@ -4976,12 +6342,12 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.ListViewHeaderItemAutomationPeer
     {
         &OnCoreCreateListViewHeaderItemAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ListViewHeaderItemAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ListViewItemAutomationPeer
     {
         &OnCoreCreateListViewItemAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ListViewItemAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.MediaPlayerElement
     {
@@ -4991,22 +6357,22 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.MediaTransportControls
     {
         &OnCoreCreateMediaTransportControls, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::MediaTransportControls>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.MenuFlyoutItemBase
     {
         &OnCoreCreateMenuFlyoutItemBase, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::MenuFlyoutItemBase>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.MenuFlyoutPresenterAutomationPeer
     {
         &OnCoreCreateMenuFlyoutPresenterAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::MenuFlyoutPresenterAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ModernCollectionBasePanel
     {
         &OnCoreCreateModernCollectionBasePanel, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ModernCollectionBasePanel>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.PasswordBox
     {
@@ -5056,7 +6422,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.RepeatButtonAutomationPeer
     {
         &OnCoreCreateRepeatButtonAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::RepeatButtonAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.RichEditBox
     {
@@ -5071,17 +6437,17 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.ScrollBarAutomationPeer
     {
         &OnCoreCreateScrollBarAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ScrollBarAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ScrollContentPresenter
     {
         &OnCoreCreateScrollContentPresenter, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ScrollContentPresenter>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.SelectorAutomationPeer
     {
         &OnCoreCreateSelectorAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::SelectorAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.SemanticZoom
     {
@@ -5091,7 +6457,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.SliderAutomationPeer
     {
         &OnCoreCreateSliderAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::SliderAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.SplitView
     {
@@ -5121,27 +6487,27 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.Primitives.Thumb
     {
         &OnCoreCreateThumb, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::Thumb>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.TickBar
     {
         &OnCoreCreateTickBar, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::TickBar>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.TimePicker
     {
         &OnCoreCreateTimePicker, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::TimePicker>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ToggleButtonAutomationPeer
     {
         &OnCoreCreateToggleButtonAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ToggleButtonAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ToggleSwitch
     {
         &OnCoreCreateToggleSwitch, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ToggleSwitch>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Documents.Underline
     {
@@ -5161,7 +6527,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.VariableSizedWrapGrid
     {
         &OnCoreCreateVariableSizedWrapGrid, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::VariableSizedWrapGrid>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.VirtualizingPanel
     {
@@ -5181,32 +6547,32 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.AppBar
     {
         &OnCoreCreateAppBar, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::AppBar>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.AppBarButtonAutomationPeer
     {
         &OnCoreCreateAppBarButtonAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::AppBarButtonAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.AppBarElementContainer
     {
         &OnCoreCreateAppBarElementContainer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::AppBarElementContainer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.AppBarLightDismiss
     {
         &OnCoreCreateAppBarLightDismiss, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::AppBarLightDismiss>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.AppBarToggleButtonAutomationPeer
     {
         &OnCoreCreateAppBarToggleButtonAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::AppBarToggleButtonAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.AutoSuggestBox
     {
         &OnCoreCreateAutoSuggestBox, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::AutoSuggestBox>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Documents.BlockCollection
     {
@@ -5221,7 +6587,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.Primitives.CalendarPanel
     {
         &OnCoreCreateCalendarPanel, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::CalendarPanel>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.CalendarViewDayItem
     {
@@ -5236,52 +6602,52 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.Primitives.CarouselPanel
     {
         &OnCoreCreateCarouselPanel, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::CarouselPanel>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.CheckBoxAutomationPeer
     {
         &OnCoreCreateCheckBoxAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::CheckBoxAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ComboBoxAutomationPeer
     {
         &OnCoreCreateComboBoxAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ComboBoxAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ComboBoxLightDismiss
     {
         &OnCoreCreateComboBoxLightDismiss, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ComboBoxLightDismiss>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.CommandBarOverflowPresenter
     {
         &OnCoreCreateCommandBarOverflowPresenter, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::CommandBarOverflowPresenter>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ContentDialog
     {
         &OnCoreCreateContentDialog, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ContentDialog>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.FlipViewAutomationPeer
     {
         &OnCoreCreateFlipViewAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::FlipViewAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.FlyoutPresenter
     {
         &OnCoreCreateFlyoutPresenter, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::FlyoutPresenter>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Frame
     {
         &OnCoreCreateFrame, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::Frame>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.GridViewItemDataAutomationPeer
     {
         &OnCoreCreateGridViewItemDataAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::GridViewItemDataAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.GridViewItemPresenter
     {
@@ -5291,7 +6657,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.GroupItem
     {
         &OnCoreCreateGroupItem, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::GroupItem>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Documents.InlineCollection
     {
@@ -5306,17 +6672,17 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.ItemsWrapGrid
     {
         &OnCoreCreateItemsWrapGrid, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ItemsWrapGrid>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ListBoxAutomationPeer
     {
         &OnCoreCreateListBoxAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ListBoxAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ListViewBaseAutomationPeer
     {
         &OnCoreCreateListViewBaseAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ListViewBaseAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ListViewBaseHeaderItem
     {
@@ -5326,7 +6692,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.ListViewItemDataAutomationPeer
     {
         &OnCoreCreateListViewItemDataAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ListViewItemDataAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.ListViewItemPresenter
     {
@@ -5336,7 +6702,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.MenuFlyoutItem
     {
         &OnCoreCreateMenuFlyoutItem, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::MenuFlyoutItem>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.MenuFlyoutPresenter
     {
@@ -5346,7 +6712,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.MenuFlyoutSeparator
     {
         &OnCoreCreateMenuFlyoutSeparator, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::MenuFlyoutSeparator>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.MenuFlyoutSubItem
     {
@@ -5361,7 +6727,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.Page
     {
         &OnCoreCreatePage, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::Page>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.PopupRoot
     {
@@ -5376,12 +6742,12 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.RadioButtonAutomationPeer
     {
         &OnCoreCreateRadioButtonAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::RadioButtonAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.ScrollBar
     {
         &OnCoreCreateScrollBar, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ScrollBar>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ScrollContentControl
     {
@@ -5391,7 +6757,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Automation.Peers.SeekSliderAutomationPeer
     {
         &OnCoreCreateSeekSliderAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::SeekSliderAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.Selector
     {
@@ -5401,12 +6767,12 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.Primitives.SelectorItem
     {
         &OnCoreCreateSelectorItem, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::SelectorItem>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Slider
     {
         &OnCoreCreateSlider, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::Slider>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.SwapChainBackgroundPanel
     {
@@ -5426,7 +6792,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.ToolTip
     {
         &OnCoreCreateToolTip, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ToolTip>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.TransitionRoot
     {
@@ -5446,12 +6812,12 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.ComboBox
     {
         &OnCoreCreateComboBox, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ComboBox>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ComboBoxItem
     {
         &OnCoreCreateComboBoxItem, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ComboBoxItem>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.CommandBar
     {
@@ -5461,22 +6827,22 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.FlipView
     {
         &OnCoreCreateFlipView, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::FlipView>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.FlipViewItem
     {
         &OnCoreCreateFlipViewItem, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::FlipViewItem>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.GridViewAutomationPeer
     {
         &OnCoreCreateGridViewAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::GridViewAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.GridViewHeaderItem
     {
         &OnCoreCreateGridViewHeaderItem, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::GridViewHeaderItem>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.HyperlinkButton
     {
@@ -5486,22 +6852,22 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.ListBox
     {
         &OnCoreCreateListBox, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ListBox>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ListBoxItem
     {
         &OnCoreCreateListBoxItem, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ListBoxItem>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.ListViewAutomationPeer
     {
         &OnCoreCreateListViewAutomationPeer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ListViewAutomationPeer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ListViewBase
     {
         &OnCoreCreateListViewBase, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ListViewBase>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ListViewBaseItem
     {
@@ -5511,7 +6877,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.ListViewHeaderItem
     {
         &OnCoreCreateListViewHeaderItem, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ListViewHeaderItem>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.Primitives.RepeatButton
     {
@@ -5536,17 +6902,17 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.ToggleMenuFlyoutItem
     {
         &OnCoreCreateToggleMenuFlyoutItem, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ToggleMenuFlyoutItem>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.VirtualizingStackPanel
     {
         &OnCoreCreateVirtualizingStackPanel, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::VirtualizingStackPanel>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.WrapGrid
     {
         &OnCoreCreateWrapGrid, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::WrapGrid>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.AppBarButton
     {
@@ -5566,22 +6932,22 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Controls.GridView
     {
         &OnCoreCreateGridView, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::GridView>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.GridViewItem
     {
         &OnCoreCreateGridViewItem, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::GridViewItem>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ListView
     {
         &OnCoreCreateListView, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ListView>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.ListViewItem
     {
         &OnCoreCreateListViewItem, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::ListViewItem>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Controls.RadioButton
     {
@@ -5591,7 +6957,7 @@ extern const MetaDataTypeActivation c_aTypeActivations[KnownTypeCount] =
     // Microsoft.UI.Xaml.Internal.RootScrollViewer
     {
         &OnCoreCreateRootScrollViewer, // Core constructor
-        &ctl::CreateComObjectInstanceNoInit<DirectUI::RootScrollViewer>, // Framework constructor
+        nullptr, // Framework constructor
     },
     // Microsoft.UI.Xaml.Automation.Peers.AccessibilityView
     {
