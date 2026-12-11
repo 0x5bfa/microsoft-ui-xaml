@@ -66,7 +66,7 @@ $projectPackages = @(
     # Also restored above, but that honours NUGET_PACKAGES; this pass is what lands the
     # components under $(NugetPackageDirectory), where the raw-path Imports look for them.
     'eng\RestoreComponentDependencies.csproj',
-    'controls\dev\dll\packages.config',
+    'src\controls\dll\packages.config',
     'XamlCompilerPrerequisites.sln',
     'dxaml\Microsoft.UI.Xaml.sln',
     'dxaml\xcp\tools\XbfParser\XbfParser.sln',

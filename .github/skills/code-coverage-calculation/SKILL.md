@@ -20,7 +20,7 @@ All commands run from the repo root. `<skill>` = `.github\skills\code-coverage-c
 
 | Check | How | If missing |
 |---|---|---|
-| Local build of the flavor (default `amd64chk`), from the current branch | The module DLL exists under `BuildOutput\bin\amd64chk\Product\`, and for MUXC/Tabular the link log `BuildOutput\obj\amd64chk\controls\dev\dll` (or `dll-tabular`) `\**\link.command.1.tlog` exists | Ask before building (10+ min), then run `.\initrun.ps1 .\build.cmd /q` from the repo root. |
+| Local build of the flavor (default `amd64chk`), from the current branch | The module DLL exists under `BuildOutput\bin\amd64chk\Product\`, and for MUXC/Tabular the link log `BuildOutput\obj\amd64chk\src\controls\dll` (or `dll-tabular`) `\**\link.command.1.tlog` exists | Ask before building (10+ min), then run `.\initrun.ps1 .\build.cmd /q` from the repo root. |
 | VS Enterprise code coverage | `Microsoft.CodeCoverage.Console.exe` under `%ProgramFiles%\Microsoft Visual Studio` | Stop; the user must install it. |
 | `dotnet-coverage` | `Get-Command dotnet-coverage` | Tell the user: `dotnet tool install --global dotnet-coverage` |
 | Hyper-V rights | `Get-VM` succeeds | Stop. Ask the user to add their account (from `whoami`) to **Hyper-V Administrators** in an elevated PowerShell window, then sign out and back in. Never elevate or add group members yourself. |
@@ -61,28 +61,28 @@ username or password from memory, an earlier session, or an earlier run without 
 
 ### Gate 2 - Resolve the component and its tests
 
-**A. `controls\dev` (`Microsoft.UI.Xaml.Controls.dll` or `Microsoft.UI.Xaml.Controls.Tabular.dll`)**
+**A. `src\controls` (`Microsoft.UI.Xaml.Controls.dll` or `Microsoft.UI.Xaml.Controls.Tabular.dll`)**
 
-1. Folder: match the name case-insensitively against `controls\dev\*` folders. If there's no match,
-   search `controls\dev\*\*.idl` for `runtimeclass <Name>` and use that folder (for example
+1. Folder: match the name case-insensitively against `src\controls\*` folders. If there's no match,
+   search `src\controls\*\*.idl` for `runtimeclass <Name>` and use that folder (for example
    `ItemsRepeater` resolves to `Repeater`). If there are zero or several candidates, ask the user and offer the candidates.
    **Module:** if `controls\Tabular.ProjectImports.targets` imports `dev\<F>\<F>.vcxitems` (today: TableView,
    TabularShaping, SortIndicator,
    ResizeGripper), the code is in `Microsoft.UI.Xaml.Controls.Tabular.dll`: pass
    `-Module Microsoft.UI.Xaml.Controls.Tabular.dll`. Otherwise it's `Microsoft.UI.Xaml.Controls.dll` (the default).
-2. Tests: list the `[TestClass]` classes (with their namespaces) in `controls\dev\<F>\APITests\**\*.cs`
-   and `controls\dev\<F>\InteractionTests\**\*.cs`. TAEF test names are `<namespace>.<class>.<method>`,
+2. Tests: list the `[TestClass]` classes (with their namespaces) in `src\controls\<F>\APITests\**\*.cs`
+   and `src\controls\<F>\InteractionTests\**\*.cs`. TAEF test names are `<namespace>.<class>.<method>`,
    and `runtests` selects `@Name='*<filter>'`.
    - Prefer one wildcard that covers every class, usually `*.<F>Tests.*`. It covers both the `ApiTests`
      and `InteractionTests` classes, and namespaces such as `...ApiTests.RepeaterTests.*`.
    - If no single wildcard covers them all, pass several filters (`-TestFilter 'a','b'`). Each runs
      with its own collector, and the results are merged and deduplicated in the report.
    - If the folder has no tests, tell the user and ask which tests to run.
-3. `-ComponentPathRegex`: take every `runtimeclass` `<RC>` declared in `controls\dev\<F>\*.idl` and match
+3. `-ComponentPathRegex`: take every `runtimeclass` `<RC>` declared in `src\controls\<F>\*.idl` and match
    the folder plus both kinds of generated sources:
    `\\controls\\dev\\<F>\\|\\controls\\dev\\Generated\\(<RC1>|<RC2>|...)\.|\\dll(-tabular)?\\generated\\(.+\\)?(<RC1>|<RC2>|...)\.g\.`
-   The second part covers `controls\dev\Generated\<RC>.properties.*` and the third covers the build-generated
-   `BuildOutput\obj\<flavor>\controls\dev\dll\generated\...\<RC>.g.cpp/.h` (or `dll-tabular\generated`) files.
+   The second part covers `src\controls\Generated\<RC>.properties.*` and the third covers the build-generated
+   `BuildOutput\obj\<flavor>\src\controls\dll\generated\...\<RC>.g.cpp/.h` (or `dll-tabular\generated`) files.
 4. Show the resolved plan (folder, module, test classes, filter(s), regex), then proceed. Ask only if
    something is ambiguous.
 5. The build must contain those tests. Before instrumenting, the orchestrator lists the matching tests in
@@ -90,7 +90,7 @@ username or password from memory, an earlier session, or an earlier run without 
    filter matches none. That usually means `BuildOutput` was built from an older commit or another branch.
    Tell the user, ask before rebuilding (`.\initrun.ps1 .\build.cmd /q`), then rerun with `-RefreshPayload`.
 
-**B. Not in `controls\dev`: investigate `dxaml` (MUX, `Microsoft.ui.xaml.dll`) and get approval**
+**B. Not in `src\controls`: investigate `dxaml` (MUX, `Microsoft.ui.xaml.dll`) and get approval**
 
 1. Sources: search `dxaml\xcp` for the type, for example `core\core\elements\<Name>.cpp`, `core\inc\<Name>.h`,
    `dxaml\lib\<Name>_Partial.*`, `dxaml\lib\winrtgeneratedclasses\<Name>.g.*`, `components\**`, and
@@ -210,7 +210,7 @@ Open `<OutputDir>\report-<timestamp>\coverage-summary.md`. Other outputs in that
 
 | Step | Script | Notes |
 |---|---|---|
-| 1 | `Step1-New-InstrumentableDll.ps1` | **MUXC and Tabular** (`Microsoft.UI.Xaml.Controls.Tabular.dll`, relinked from `controls\dev\dll-tabular`). chk MUXC is not instrumentable: the tool prints "*Unable to obtain debug information. Link with the /PROFILE linker switch.*" and then **exits 0** with the image untouched. It needs `/DEBUGTYPE:CV,FIXUP` with `/INCREMENTAL:NO` at link time, and this skill never edits repo files, so the script re-runs the **exact link command MSBuild recorded** (`link.command.1.tlog`) with `/DEBUGTYPE:CV,FIXUP` added and `/INCREMENTAL:NO`. `/OUT`, `/PDB`, `/IMPLIB` and `/MAP` are redirected to `work\relink`, and `/WINMD:NO` is set. It takes about 15 s, and BuildOutput is never touched. MUX (`Microsoft.ui.xaml.dll`) already links with `/debugtype:cv,fixup,pdata` and skips this step. |
+| 1 | `Step1-New-InstrumentableDll.ps1` | **MUXC and Tabular** (`Microsoft.UI.Xaml.Controls.Tabular.dll`, relinked from `src\controls\dll-tabular`). chk MUXC is not instrumentable: the tool prints "*Unable to obtain debug information. Link with the /PROFILE linker switch.*" and then **exits 0** with the image untouched. It needs `/DEBUGTYPE:CV,FIXUP` with `/INCREMENTAL:NO` at link time, and this skill never edits repo files, so the script re-runs the **exact link command MSBuild recorded** (`link.command.1.tlog`) with `/DEBUGTYPE:CV,FIXUP` added and `/INCREMENTAL:NO`. `/OUT`, `/PDB`, `/IMPLIB` and `/MAP` are redirected to `work\relink`, and `/WINMD:NO` is set. It takes about 15 s, and BuildOutput is never touched. MUX (`Microsoft.ui.xaml.dll`) already links with `/debugtype:cv,fixup,pdata` and skips this step. |
 | 2 | `Step2-Instrument-Payload.ps1` | Static native instrumentation with a fresh 16-hex session id. **This is slow for a 38 MB chk DLL (about 20-50 min)**, so the result is cached in `work\instrumented`, keyed by the input DLL's SHA256, and reused on later runs together with its baked-in session id. The cache is reused only while the tool that instrumented it still exists at the same version. The script catches the "exit 0 but not instrumented" case. It backs up every payload copy and writes `instrument-state.json` **before** overwriting anything (so an interrupted run can always be restored), then overwrites **every** payload copy of the DLL, plus `static_covrun64.dll`, because each test app loads its own co-located copy (`Test\UnpackagedApps\MUXControlsTestApp\`). Backups are refreshed from the payload whenever a copy isn't instrumented, so a rebuilt payload is never restored to an older DLL. |
 | 3 | `Step3-Invoke-VmCoverageRun.ps1` | Stages the collector on the VM once. It starts `collect --server-mode --session-id <sid>` as the VM user through an interactive scheduled task, waits for `\\.\pipe\CodeCoverage.pipe.<sid>`, and sets a NULL DACL on it. It then runs `initrun.ps1 .\tools\run-tests-on-vm.ps1 -SkipPayload <filter>`. `-SkipPayload` only stops the runner from regenerating `TestPayload` from BuildOutput (which would overwrite the instrumented DLLs); the runner still copies the changed payload files to the VM and runs the tests on the desktop. In `finally` it calls `shutdown <sid>` so the collector writes the `.coverage` file, downloads it and the collector log (also when the run failed), and closes the VM session. |
 | 4 | `Step4-Restore-Payload.ps1` | Always runs, from `finally`, and again at the start of the next run if a previous run was killed before restoring. It restores every original DLL (copies that were never overwritten are skipped), hash-verified, removes `static_covrun*.dll`, and does the same in the VM's deployed payload. Each distinct original is restored to its own copies. If any VM copy doesn't match afterwards, it fails and keeps `instrument-state.json`, so you can simply run it again. A restore failure makes the whole command fail. |
@@ -231,9 +231,9 @@ You can run the steps one at a time. Each writes its state or results under `<Ou
 
 | File | TitleBar tests only (this skill) | CI coverage run (all tests) |
 |---|---|---|
-| `controls\dev\TitleBar\TitleBar.cpp` | **98.07 %** (507/517) | 10.64 % (55/517) |
-| `controls\dev\TitleBar\TitleBarAutomationPeer.cpp` | **100 %** (17/17) | 0 % (0/17) |
-| `controls\dev\Generated\TitleBar.properties.cpp` | **90.23 %** (157/174) | 28.74 % (50/174) |
+| `src\controls\TitleBar\TitleBar.cpp` | **98.07 %** (507/517) | 10.64 % (55/517) |
+| `src\controls\TitleBar\TitleBarAutomationPeer.cpp` | **100 %** (17/17) | 0 % (0/17) |
+| `src\controls\Generated\TitleBar.properties.cpp` | **90.23 %** (157/174) | 28.74 % (50/174) |
 | All 15 TitleBar source files | **81.03 %** (773/954) | 23.69 % (226/954) |
 
 Of 45 functions in the TitleBar `.cpp` files, 40 are fully covered, 4 partially, and 1 not at all (`OnWindowRectChanged`). Afterwards, the payload, the VM and BuildOutput were all verified back at their original hashes.

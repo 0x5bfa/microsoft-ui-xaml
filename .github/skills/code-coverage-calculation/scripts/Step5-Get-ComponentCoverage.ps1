@@ -22,7 +22,7 @@ param(
     [Parameter(Mandatory)][string]$OutputDir,
     [string]$Module = 'Microsoft.UI.Xaml.Controls',
     # Regex on the source file path selecting the component's files.
-    [string]$ComponentPathRegex = '\\controls\\dev\\TitleBar\\|\\Generated\\TitleBar|\\generated\\Controls\\TitleBar',
+    [string]$ComponentPathRegex = '\\src\\controls\\TitleBar\\|\\Generated\\TitleBar|\\generated\\Controls\\TitleBar',
     [string]$ComponentName = 'TitleBar',
     [string]$BaselinePerFileCsv = '',
     [string]$BaselineLabel = 'Baseline',
@@ -156,7 +156,7 @@ foreach ($c in $comp) {
     [void]$md.AppendLine("| ``$($c.File)`` | $($c.CoveredLines) / $($c.TotalLines) | **$($c.LineCoverage) %** | $bp |")
 }
 if ($funcRows) {
-    # Hand-written .cpp files of the component (works for controls\dev and dxaml components alike).
+    # Hand-written .cpp files of the component (works for src\controls and dxaml components alike).
     $hand = $funcRows | Where-Object { $_.File -match '\.cpp$' -and $_.File -notmatch '\\generated\\|\\winrtgeneratedclasses\\|\.g\.cpp$' }
     $unc = @($hand | Where-Object { [int]$_.CoveredLines -eq 0 })
     $part = @($hand | Where-Object { [int]$_.CoveredLines -gt 0 -and [int]$_.CoveredLines -lt [int]$_.TotalLines })

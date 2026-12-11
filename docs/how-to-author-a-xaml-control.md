@@ -96,7 +96,7 @@ these docs for more information:
 
 Note: In the Microsoft.UI.Xaml.Controls project, we use some custom code generation to automatically generate the boiler-plate 
 code required for DependencyProperties. See [DependencyPropertyCodeGen.cs](controls\tools\CustomTasks\DependencyPropertyCodeGen.cs)
-for more information and see the files under [controls\dev\Generated](controls\dev\Generated) for example output. This 
+for more information and see the files under [src/controls/Generated](../src/controls/Generated) for example output. This
 only applies to control development in the Microsoft.UI.Xaml.Controls project in this repo. For authoring controls in other
 projects, this code will need to be hand-written.
 
@@ -202,7 +202,7 @@ ThemeResource to point to an appropriate Color or Brush value in a ThemeDictiona
 ControlFillColorDefaultBrush is a Brush resource that is built is defined in `common_themeresources_any.xaml` and resolves to a 
 SolidColorBrush of #0FFFFFFF in dark theme, #B3FFFFFF in light theme and SystemColorButtonFaceColor in High Contrast theme.
 
-You can view [common_themeresources_any.xaml](..\controls\dev\CommonStyles\Common_themeresources_any.xaml) to see the resources available to you. 
+You can view [common_themeresources_any.xaml](..\src\controls\CommonStyles\Common_themeresources_any.xaml) to see the resources available to you.
 All new controls are to use brushes from this file. See [Xaml Style Guide](.\design-notes\xaml-styling-guide.md) for more info.
 
 There are also resources with `System*` names that are built into the xaml platform. These are old resources from before the windows 11 rejuvenation.

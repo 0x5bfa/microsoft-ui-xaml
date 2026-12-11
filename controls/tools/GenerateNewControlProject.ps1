@@ -31,7 +31,8 @@ function AddAttribute
 
 $toolsDir = Split-Path -Path $MyInvocation.MyCommand.Path;
 $muxControlsDir = Split-Path $toolsDir -Parent
-$controlDir = $muxControlsDir + "\dev\$controlName"
+$controlsSourceDir = Join-Path (Split-Path $muxControlsDir -Parent) "src\controls"
+$controlDir = $controlsSourceDir + "\$controlName"
 
 $newDir = New-Item $controlDir -ItemType Directory
 if (!$newDir)
@@ -50,7 +51,7 @@ Get-ChildItem -Path $controlDir -Filter "*NEWCONTROL*" -Recurse | Rename-Item -N
 $files = Get-ChildItem -Path $controlDir -Recurse -File
 foreach ($file in $files)
 {
-    (Get-Content $file.PSPath) | Foreach-Object { 
+    (Get-Content $file.PSPath) | Foreach-Object {
         $_ -replace "NEWCONTROLUPPERCASE", $controlName.ToUpper() `
            -replace "NEWCONTROL", $controlName
     } | Set-Content $file.PSPath
@@ -100,11 +101,11 @@ $muxProject = $muxControlsDir + "\ProjectImports.targets";
 foreach ($group in $xml.Project.ImportGroup)
 {
         $import = $xml.CreateElement("Import", $xml.Project.NamespaceURI);
-        AddAttribute $xml $import "Project" "`$(MSBuildThisFileDirectory)dev\$controlName\$controlName.vcxitems"
+        AddAttribute $xml $import "Project" "`$(ControlsSourcePath)\$controlName\$controlName.vcxitems"
         AddAttribute $xml $import "Label" "Shared"
         AddAttribute $xml $import "Condition" "`$($($featureEnabledName)) == 'true' Or `$($($featureEnabledName)) == 'productOnly'"
         $group.AppendChild($import);
-    
+
 }
 $xml.Save($muxProject)
 
@@ -112,7 +113,7 @@ $xml.Save($muxProject)
 $testProject = $muxControlsDir + "\test\MUXControls.Test\MUXControls.Test.csproj";
 [xml]$xml = Get-Content $testProject
 $import = $xml.CreateElement("Import", $xml.Project.NamespaceURI);
-AddAttribute $xml $import "Project" "..\..\dev\$controlName\InteractionTests\$($controlName)_InteractionTests.projitems" 
+AddAttribute $xml $import "Project" "`$(ControlsSourcePath)\$controlName\InteractionTests\$($controlName)_InteractionTests.projitems"
 AddAttribute $xml $import "Label" "Shared"
 AddAttribute $xml $import "Condition" "`$($($featureEnabledName)) == 'true'"
 $xml.Project.AppendChild($import);
@@ -122,7 +123,7 @@ $xml.Save($testProject)
 $testAppProject = $muxControlsDir + "\test\MUXControlsTestApp\MUXControlsTestApp.csproj";
 [xml]$xml = Get-Content $testAppProject
 $import = $xml.CreateElement("Import", $xml.Project.NamespaceURI);
-AddAttribute $xml $import "Project" "`$(MSBuildThisFileDirectory)\..\..\dev\$controlName\TestUI\$($controlName)_TestUI.projitems"
+AddAttribute $xml $import "Project" "`$(ControlsSourcePath)\$controlName\TestUI\$($controlName)_TestUI.projitems"
 AddAttribute $xml $import "Label" "Shared"
 AddAttribute $xml $import "Condition" "`$($($featureEnabledName)) == 'true'"
 $xml.Project.AppendChild($import);
@@ -132,14 +133,14 @@ $xml.Save($testAppProject)
 $testAppProject = $muxControlsDir + "\test\MUXControlsTestApp\MUXControlsTestApp.csproj";
 [xml]$xml = Get-Content $testAppProject
 $import = $xml.CreateElement("Import", $xml.Project.NamespaceURI);
-AddAttribute $xml $import "Project" "`$(MSBuildThisFileDirectory)\..\..\dev\$controlName\APITests\$($controlName)_APITests.projitems"
+AddAttribute $xml $import "Project" "`$(ControlsSourcePath)\$controlName\APITests\$($controlName)_APITests.projitems"
 AddAttribute $xml $import "Label" "Shared"
 AddAttribute $xml $import "Condition" "`$($($featureEnabledName)) == 'true'"
 $xml.Project.AppendChild($import);
 $xml.Save($testAppProject)
 
 # Add new profiler id to RuntimeProfiler.h
-FindAndReplaceInFile ($muxControlsDir + "\dev\Telemetry\RuntimeProfiler.h") "(\s*ProfId_Size.*\s*})" @"
+FindAndReplaceInFile ($controlsSourceDir + "\Telemetry\RuntimeProfiler.h") "(\s*ProfId_Size.*\s*})" @"
 
         ProfId_$controlName,`$1
 "@
@@ -148,6 +149,7 @@ $id = get-random
 
 # We need double backslash for C# strings below
 $cleanMuxControlsDir = $muxControlsDir.Replace("\","\\") + "\\"
+$cleanControlsSourceDir = $controlsSourceDir.Replace("\","\\") + "\\"
 
 Write-Output "$cleanMuxControlsDir"
 
@@ -183,7 +185,7 @@ namespace SolutionHelper
                 solution.Open("$cleanMuxControlsDir" + solutionName);
                 Console.WriteLine("Opened solution");
                 var devFolder = solution.Projects.Item(1);
-    
+
                 // Get correct reference here:
                 Console.WriteLine("Get dev folder");
                 var devSolutionFolder = (SolutionFolder)devFolder.Object;
@@ -192,13 +194,13 @@ namespace SolutionHelper
 
                 Console.WriteLine("Adding projects:");
                 Console.WriteLine(" -Adding source");
-                newControlFolder.AddFromFile("$($cleanMuxControlsDir)dev\\$($controlName)\\$($controlName).vcxitems");
+                newControlFolder.AddFromFile("$($cleanControlsSourceDir)$($controlName)\\$($controlName).vcxitems");
                 Console.WriteLine(" -Adding API test");
-                newControlFolder.AddFromFile("$($cleanMuxControlsDir)dev\\$($controlName)\\APITests\\$($controlName)_APITests.shproj");
+                newControlFolder.AddFromFile("$($cleanControlsSourceDir)$($controlName)\\APITests\\$($controlName)_APITests.shproj");
                 Console.WriteLine(" -Adding test UI");
-                newControlFolder.AddFromFile("$($cleanMuxControlsDir)dev\\$($controlName)\\TestUI\\$($controlName)_TestUI.shproj");
+                newControlFolder.AddFromFile("$($cleanControlsSourceDir)$($controlName)\\TestUI\\$($controlName)_TestUI.shproj");
                 Console.WriteLine(" -Adding interactions test");
-                newControlFolder.AddFromFile("$($cleanMuxControlsDir)dev\\$($controlName)\\InteractionTests\\$($controlName)_InteractionTests.shproj");
+                newControlFolder.AddFromFile("$($cleanControlsSourceDir)$($controlName)\\InteractionTests\\$($controlName)_InteractionTests.shproj");
                 Console.WriteLine("Finished adding projects, saving solution");
 
                 solution.Close(true);

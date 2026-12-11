@@ -29,7 +29,7 @@
             $(XcpPath)\components\comptree\inc;
             $(XcpPath)\components\transforms\inc;
             $(XcpPath)\components\KeyboardAccelerator\inc;
-            $(XcpPath)\components\WindowChrome\inc;
+            $(ControlsSourcePath)\WindowChrome;
             $(FrameworkUdkIncPath);
             $(LiftedIXPGeneratedIncludePath);
         </ProjectIncludeDirectories>
@@ -67,7 +67,7 @@
         <ClCompile Include="..\DependencyObject.cpp"/>
         <ClCompile Include="..\DependencyObjectAbstractionHelpers.cpp"/>
         <ClCompile Include="..\DependencyPropertyHandle.cpp"/>
-        <ClCompile Include="..\FrameworkEventArgs.cpp"/>
+        <ClCompile Include="$(ControlsSourcePath)\Frame\FrameworkEventArgs.cpp"/>
         <ClCompile Include="..\PropertyPathStep.cpp"/>
         <ClCompile Include="..\PropertyPath.cpp"/>
         <ClCompile Include="..\DependencyObjectPropertyAccess.cpp"/>
@@ -103,7 +103,7 @@
         <ClCompile Include="..\VisualStateGroup_Partial.cpp"/>
         <ClCompile Include="..\StateTriggerBase_Partial.cpp"/>
         <ClCompile Include="..\Window_Partial.cpp"/>
-        <ClCompile Include="..\WindowChrome_Partial.cpp"/>
+        <ClCompile Include="$(ControlsSourcePath)\WindowChrome\WindowChrome_Partial.cpp"/>
         <ClCompile Include="..\UWPWindowImpl.cpp"/>
         <ClCompile Include="..\DesktopWindowImpl.cpp"/>
         <ClCompile Include="..\WindowPlacement.cpp"/>

@@ -11,7 +11,7 @@
   <ItemDefinitionGroup>
     <ClCompile>
       <!-- Common/Generated/inc carry shared headers TableView + peers include directly. -->
-      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories);$(MUXCProjectRoot)dev\Common;$(MUXCProjectRoot)dev\Generated;$(MUXCProjectRoot)dev\inc</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories);$(ControlsSourcePath)\Common;$(ControlsSourcePath)\Generated;$(ControlsSourcePath)\inc</AdditionalIncludeDirectories>
     </ClCompile>
   </ItemDefinitionGroup>
   <!--
@@ -23,26 +23,26 @@
     after it. -->
   <ItemGroup>
     <Midl Remove="$(MUXCProjectRoot)idl\Microsoft.UI.Xaml.Controls.idl" />
-    <Midl Include="$(MSBuildThisFileDirectory)dev\dll-tabular\Microsoft.UI.Xaml.Controls.Tabular.idl" />
-    <Reference Include="$(XamlBuildOutputRoot)\controls\dev\dll\Unmerged\Microsoft.UI.Xaml.Controls.g.winmd" />
+    <Midl Include="$(ControlsSourcePath)\dll-tabular\Microsoft.UI.Xaml.Controls.Tabular.idl" />
+    <Reference Include="$(XamlBuildOutputRoot)\src\controls\dll\Unmerged\Microsoft.UI.Xaml.Controls.g.winmd" />
   </ItemGroup>
   <ImportGroup>
     <!-- Shared helper infra (no Midl/runtimeclasses; safe to compile into the Tabular DLL as well as MUXC) -->
-    <Import Project="$(MSBuildThisFileDirectory)dev\DllHost\DllHost.vcxitems" Label="Shared" />
-    <Import Project="$(MSBuildThisFileDirectory)dev\Telemetry\Telemetry.vcxitems" Label="Shared" />
-    <Import Project="$(MSBuildThisFileDirectory)dev\ResourceHelper\ResourceHelper.vcxitems" Label="Shared" />
-    <Import Project="$(MSBuildThisFileDirectory)dev\ResizeGripper\ResizeGripper.vcxitems" Label="Shared" />
-    <Import Project="$(MSBuildThisFileDirectory)dev\TabularShaping\TabularShaping.vcxitems" Label="Shared" />
-    <Import Project="$(MSBuildThisFileDirectory)dev\SortIndicator\SortIndicator.vcxitems" Label="Shared" />
+    <Import Project="$(ControlsSourcePath)\DllHost\DllHost.vcxitems" Label="Shared" />
+    <Import Project="$(ControlsSourcePath)\Telemetry\Telemetry.vcxitems" Label="Shared" />
+    <Import Project="$(ControlsSourcePath)\ResourceHelper\ResourceHelper.vcxitems" Label="Shared" />
+    <Import Project="$(ControlsSourcePath)\ResizeGripper\ResizeGripper.vcxitems" Label="Shared" />
+    <Import Project="$(ControlsSourcePath)\TabularShaping\TabularShaping.vcxitems" Label="Shared" />
+    <Import Project="$(ControlsSourcePath)\SortIndicator\SortIndicator.vcxitems" Label="Shared" />
     <!-- TableView control (hosted only in the Tabular binary) -->
-    <Import Project="$(MSBuildThisFileDirectory)dev\TableView\TableView.vcxitems" Label="Shared" Condition="$(FeatureTableViewEnabled) == 'true' Or $(FeatureTableViewEnabled) == 'productOnly'" />
+    <Import Project="$(ControlsSourcePath)\TableView\TableView.vcxitems" Label="Shared" Condition="$(FeatureTableViewEnabled) == 'true' Or $(FeatureTableViewEnabled) == 'productOnly'" />
   </ImportGroup>
   <!--
     GridCoordinateHelper: an internal C++ helper (used only by TableView's row keyboard
     navigation). Compiled directly here; not projected into the winmd.
   -->
   <ItemGroup>
-    <ClInclude Include="$(MSBuildThisFileDirectory)dev\Common\GridCoordinateHelper.h" />
-    <ClCompile Include="$(MSBuildThisFileDirectory)dev\Common\GridCoordinateHelper.cpp" />
+    <ClInclude Include="$(ControlsSourcePath)\Common\GridCoordinateHelper.h" />
+    <ClCompile Include="$(ControlsSourcePath)\Common\GridCoordinateHelper.cpp" />
   </ItemGroup>
 </Project>

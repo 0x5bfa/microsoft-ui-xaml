@@ -2,7 +2,7 @@
 <!-- Copyright (c) Microsoft Corporation. All rights reserved. Licensed under the MIT License. See LICENSE in the project root for license information. -->
 <!--
   Metadata-only counterpart to Microsoft.UI.Xaml.Controls.Tabular.vcxproj, mirroring how MUXC splits
-  controls\idl from controls\dev\dll. Runs MIDL only and produces Tabular's unmerged winmd, which
+  controls\idl from src\controls\dll. Runs MIDL only and produces Tabular's unmerged winmd, which
   MergedWinMD consumes; the DLL project then runs XamlCompile against MergedWinMD's output. Splitting
   them breaks the cycle a single project would have.
 
@@ -65,10 +65,10 @@
   <ItemGroup>
     <ProjectReference Include="$(MUXProjectRoot)dxaml\xcp\dxaml\idl\winrt\controls\Microsoft.ui.xaml.controls.controls.vcxproj" />
     <ProjectReference Include="$(MUXProjectRoot)dxaml\xcp\dxaml\idl\winrt\core\Microsoft.ui.xaml.coretypes.vcxproj" />
-    <!-- Ordering only: MIDL references MUXC's unmerged winmd from dev\dll (see
+    <!-- Ordering only: MIDL references MUXC's unmerged winmd from src\controls\dll (see
          Tabular.ProjectImports.targets) for the CustomAttributes types this IDL no longer redeclares.
          MUXC's DLL project emits it and references only Lightup, so this is not a cycle. -->
-    <ProjectReference Include="$(MuxControlsPath)\dev\dll\Microsoft.UI.Xaml.Controls.vcxproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="$(ControlsSourcePath)\dll\Microsoft.UI.Xaml.Controls.vcxproj" ReferenceOutputAssembly="false" />
   </ItemGroup>
 
   <PropertyGroup>
@@ -113,7 +113,7 @@
   </ImportGroup>
   <ItemDefinitionGroup>
     <Midl>
-      <AdditionalIncludeDirectories>$(MSBuildProjectDirectory);$(MUXCProjectRoot)dev;$(LiftedIXPIncludePaths)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(MSBuildProjectDirectory);$(ControlsSourcePath);$(LiftedIXPIncludePaths)</AdditionalIncludeDirectories>
       <NoWarn>$(NoWarn);5135</NoWarn>
     </Midl>
   </ItemDefinitionGroup>

@@ -94,6 +94,6 @@
          this the package ships registrations with no binary and every consuming .wapproj fails with
          APPX0703. Excluded from MUXFinalRelease for the same reason as the metadata entry in
          eng\productmetadata.props. Revisit when TableView leaves [MUX_PREVIEW]. -->
-    <ProjectReference Include="$(MuxControlsPath)\dev\dll-tabular\Microsoft.UI.Xaml.Controls.Tabular.vcxproj" ReferenceOutputAssembly="false" LinkLibraryDependencies="false" Condition="'$(MUXFinalRelease)' != 'true'" />
+    <ProjectReference Include="$(ControlsSourcePath)\dll-tabular\Microsoft.UI.Xaml.Controls.Tabular.vcxproj" ReferenceOutputAssembly="false" LinkLibraryDependencies="false" Condition="'$(MUXFinalRelease)' != 'true'" />
   </ItemGroup>
 </Project>

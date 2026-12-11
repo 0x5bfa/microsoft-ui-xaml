@@ -66,7 +66,7 @@
                 <TextBlock Grid.Row="3" Grid.Column="0" Text="Control source" VerticalAlignment="Top"
                            Style="{ThemeResource BodyStrongTextBlockStyle}"/>
                 <StackPanel Grid.Row="3" Grid.Column="1" Spacing="2">
-                    <TextBlock Text="controls\dev\TableView\ (C++/WinRT)" Style="{ThemeResource BodyTextBlockStyle}"/>
+                    <TextBlock Text="src\controls\TableView\ (C++/WinRT)" Style="{ThemeResource BodyTextBlockStyle}"/>
                     <TextBlock Text="Namespace: Microsoft.UI.Xaml.Controls.Tabular"
                                Style="{ThemeResource CaptionTextBlockStyle}"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>

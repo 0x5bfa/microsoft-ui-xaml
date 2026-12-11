@@ -101,7 +101,7 @@
                         </StackPanel>
                         <HyperlinkButton
                             Content="TableView"
-                            Tag="https://github.com/microsoft/microsoft-ui-xaml/tree/main/controls/dev/TableView"
+                            Tag="https://github.com/microsoft/microsoft-ui-xaml/tree/main/src/controls/TableView"
                             AutomationProperties.AutomationId="SampleControlSourceLink"
                             AutomationProperties.HelpText="The TableView control's implementation and its API spec on GitHub."
                             Click="OnSourceLinkClick"/>

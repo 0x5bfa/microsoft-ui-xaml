@@ -17,11 +17,10 @@ need to edit for most changes.
 In particular: /build/NuSpecs enables .nupkg generation
 
 ## /controls
-This folder contains all the source code for the Microsoft.UI.Xaml.Controls.dll 
+This folder contains the build configuration, IDL entry points, and test infrastructure for Microsoft.UI.Xaml.Controls.dll
 (formerly all WinUI2.x code).
 
-See the [source code structure doc](../controls/docs/source_code_structure.md) for more 
-information about the controls section of the repo. 
+The control implementation is under [src/controls](../src/controls).
 
 ## /docs
 This is where the repo documentation lives, including this document.

@@ -28,7 +28,8 @@ function AddAttribute
 
 $toolsDir = Split-Path -Path $MyInvocation.MyCommand.Path;
 $muxControlsDir = Split-Path $toolsDir -Parent
-$controlDir = $muxControlsDir + "\dev\$projectName"
+$controlsSourceDir = Join-Path (Split-Path $muxControlsDir -Parent) "src\controls"
+$controlDir = $controlsSourceDir + "\$projectName"
 
 # TODO: check if project directory exists
 
@@ -56,29 +57,29 @@ foreach ($group in $xml.Project.ItemGroup)
     {
         $include = $xml.CreateElement("ClInclude", $xml.Project.NamespaceURI);
         AddAttribute $xml $include "Include" "`$(MSBuildThisFileDirectory)$controlName.h"
-        $group.AppendChild($include);        
+        $group.AppendChild($include);
     }
     elseif ($group.ChildNodes.item(0).Name.Equals("ClCompile"))
     {
         $include = $xml.CreateElement("ClCompile", $xml.Project.NamespaceURI);
         AddAttribute $xml $include "Include" "`$(MSBuildThisFileDirectory)$controlName.cpp"
-        $group.AppendChild($include);    
-        
+        $group.AppendChild($include);
+
         $include = $xml.CreateElement("ClCompile", $xml.Project.NamespaceURI);
         AddAttribute $xml $include "Include" "`$(MSBuildThisFileDirectory)..\Generated\$controlName.properties.cpp"
-        $group.AppendChild($include);        
+        $group.AppendChild($include);
     }
 }
 $xml.Save($controlProject)
 
 # Add header file to XamlMetadataProviderGenerated.tt
-FindAndReplaceInFile ($muxControlsDir + "\dev\dll\XamlMetadataProviderGenerated.tt") "#endif" @"
+FindAndReplaceInFile ($controlsSourceDir + "\dll\XamlMetadataProviderGenerated.tt") "#endif" @"
 #include "$controlName.h"
 #endif
 "@
 
 # Add new profiler id to RuntimeProfiler.h
-FindAndReplaceInFile ($muxControlsDir + "\dev\Telemetry\RuntimeProfiler.h") "(\s*ProfId_Size, .*\s*})" @"
+FindAndReplaceInFile ($controlsSourceDir + "\Telemetry\RuntimeProfiler.h") "(\s*ProfId_Size, .*\s*})" @"
 
         ProfId_$controlName,`$1
 "@

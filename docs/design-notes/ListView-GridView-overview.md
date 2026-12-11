@@ -259,20 +259,20 @@ Inside the ListView / GridView control templates, we have four key nested elemen
 This list is not exhaustive.
 
 Core control code:
-- dxaml/xcp/core/inc/GridViewItemChrome.h
-- dxaml/xcp/core/inc/ItemsControl.h
-- dxaml/xcp/core/inc/ItemsPresenter.h
-- dxaml/xcp/core/inc/ItemsStackPanel.h
-- dxaml/xcp/core/inc/ListViewBaseItem.h
-- dxaml/xcp/core/inc/ListViewBaseItemChrome.h
-- dxaml/xcp/core/inc/ListViewBaseItemSecondaryChrome.h
-- dxaml/xcp/core/inc/ListViewItemChrome.h
-- dxaml/xcp/core/core/elements/ItemsControl.cpp
-- dxaml/xcp/core/core/elements/ItemsPresenter.cpp
-- dxaml/xcp/core/core/elements/ItemsStackPanel.cpp
-- dxaml/xcp/core/core/elements/ListViewBaseItem.cpp
-- dxaml/xcp/core/core/elements/ListViewBaseItemChrome.cpp
-- dxaml/xcp/core/core/elements/ListViewBaseItemSecondaryChrome.cpp
+- src/controls/GridViewItem/GridViewItemChrome.h
+- src/controls/ItemsControl/ItemsControl.h
+- src/controls/ItemsPresenter/ItemsPresenter.h
+- src/controls/ItemsStackPanel/ItemsStackPanel.h
+- src/controls/ListViewBaseItem/ListViewBaseItem.h
+- src/controls/ListViewBaseItemChrome/ListViewBaseItemChrome.h
+- src/controls/ListViewBaseItem/ListViewBaseItemSecondaryChrome.h
+- src/controls/ListViewItem/ListViewItemChrome.h
+- src/controls/ItemsControl/ItemsControl.cpp
+- src/controls/ItemsPresenter/ItemsPresenter.cpp
+- src/controls/ItemsStackPanel/ItemsStackPanel.cpp
+- src/controls/ListViewBaseItem/ListViewBaseItem.cpp
+- src/controls/ListViewBaseItemChrome/ListViewBaseItemChrome.cpp
+- src/controls/ListViewBaseItem/ListViewBaseItemSecondaryChrome.cpp
 
 DirectUI code:
 - dxaml/xcp/dxaml/lib/ListView*.h / .cpp
@@ -283,8 +283,8 @@ DirectUI code:
 - dxaml/xcp/dxaml/lib/*CollectionView*.h / .cpp
 - dxaml/xcp/dxaml/lib/ItemContainerGenerator_Partial.h / .cpp
 - dxaml/xcp/dxaml/lib/ItemCollection_Partial.h / .cpp
-- dxaml/xcp/dxaml/lib/ItemsStackPanel_Partial.h / .cpp
-- dxaml/xcp/dxaml/lib/ItemsWrapGrid_Partial.h / .cpp
+- src/controls/ItemsStackPanel/ItemsStackPanel_Partial.h / .cpp
+- src/controls/ItemsWrapGrid/ItemsWrapGrid_Partial.h / .cpp
 - dxaml/xcp/dxaml/lib/ModernCollectionBasePanel_*.h / .cpp
 - dxaml/xcp/dxaml/lib/*VirtualizingPanel*.h / .cpp
 - dxaml/xcp/dxaml/lib/StackingLayoutStrategy_Partial.h / .cpp
@@ -295,27 +295,27 @@ DirectUI code:
 - dxaml/xcp/dxaml/lib/Group*.h / *.cpp
 - dxaml/xcp/dxaml/lib/Item*.h / *.cpp
 - dxaml/xcp/dxaml/lib/StickyHeaderWrapper.h / .cpp
-- dxaml/xcp/dxaml/lib/WrapGrid_Partial.h / .cpp
+- src/controls/WrapGrid/WrapGrid_Partial.h / .cpp
 - dxaml/xcp/dxaml/lib/BudgetManager_Partial.h / .cpp
 - UI Automation:
   * dxaml/xcp/dxaml/lib/ItemAutomationPeer_partial.h / .cpp
-  * dxaml/xcp/dxaml/lib/ItemsControlAutomationPeer_Partial.h / .cpp
+  * src/controls/ItemsControl/ItemsControlAutomationPeer_Partial.h / .cpp
   * dxaml/xcp/dxaml/lib/FaceplateContentPresenterAutomationPeer_partial.h / .cpp
-  * dxaml/xcp/dxaml/lib/GridViewAutomationPeer_Partial.h / .cpp
-  * dxaml/xcp/dxaml/lib/GridViewHeaderItemAutomationPeer_Partial.h / .cpp
-  * dxaml/xcp/dxaml/lib/GridViewItemAutomationPeer_partial.h / .cpp
-  * dxaml/xcp/dxaml/lib/GridViewItemDataAutomationPeer_partial.h / .cpp
-  * dxaml/xcp/dxaml/lib/GroupItemAutomationPeer_Partial.h / .cpp
-  * dxaml/xcp/dxaml/lib/ListViewAutomationPeer_Partial.h / .cpp
-  * dxaml/xcp/dxaml/lib/ListViewBaseAutomationPeer_Partial.h / .cpp
-  * dxaml/xcp/dxaml/lib/ListViewBaseHeaderItemAutomationPeer_Partial.h / .cpp
-  * dxaml/xcp/dxaml/lib/ListViewBaseItemAutomationPeer_partial.h / .cpp
-  * dxaml/xcp/dxaml/lib/ListViewBaseItemDataAutomationPeer_partial.h / .cpp
-  * dxaml/xcp/dxaml/lib/ListViewHeaderItemAutomationPeer_Partial.h / .cpp
-  * dxaml/xcp/dxaml/lib/ListViewItemAutomationPeer_partial.h / .cpp
-  * dxaml/xcp/dxaml/lib/ListViewItemDataAutomationPeer_partial.h / .cpp
-  * dxaml/xcp/dxaml/lib/SelectorAutomationPeer_Partial.h / .cpp
-  * dxaml/xcp/dxaml/lib/SelectorItemAutomationPeer_partial.h / .cpp
+  * src/controls/GridView/GridViewAutomationPeer_Partial.h / .cpp
+  * src/controls/GridViewHeaderItem/GridViewHeaderItemAutomationPeer_Partial.h / .cpp
+  * src/controls/GridViewItem/GridViewItemAutomationPeer_partial.h / .cpp
+  * src/controls/GridViewItem/GridViewItemDataAutomationPeer_partial.h / .cpp
+  * src/controls/GroupItem/GroupItemAutomationPeer_Partial.h / .cpp
+  * src/controls/ListView/ListViewAutomationPeer_Partial.h / .cpp
+  * src/controls/ListViewBase/ListViewBaseAutomationPeer_Partial.h / .cpp
+  * src/controls/ListViewBaseHeaderItem/ListViewBaseHeaderItemAutomationPeer_Partial.h / .cpp
+  * src/controls/ListViewBaseItem/ListViewBaseItemAutomationPeer_partial.h / .cpp
+  * src/controls/ListViewBaseItem/ListViewBaseItemDataAutomationPeer_partial.h / .cpp
+  * src/controls/ListViewHeaderItem/ListViewHeaderItemAutomationPeer_Partial.h / .cpp
+  * src/controls/ListViewItem/ListViewItemAutomationPeer_partial.h / .cpp
+  * src/controls/ListViewItem/ListViewItemDataAutomationPeer_partial.h / .cpp
+  * src/controls/Selector/SelectorAutomationPeer_Partial.h / .cpp
+  * src/controls/SelectorItem/SelectorItemAutomationPeer_partial.h / .cpp
 
 Test code:
 - dxaml/test/native/external/controls/itemscontrol
@@ -337,26 +337,26 @@ Test code:
 
 A few files in MUXC as well:
 - Resources:
-  * \controls\dev\CommonStyles\GridViewItem_themeresources.xaml
-  * \controls\dev\CommonStyles\ListViewItem_themeresources
+  * \src\controls\GridViewItem\GridViewItem_themeresources.xaml
+  * \src\controls\CommonStyles\ListViewItem_themeresources
 
 - MuxControlsTestApp test pages:
-  * \controls\dev\CommonStyles\TestUI\GridViewPage.*
-  * \controls\dev\CommonStyles\TestUI\GroupedItemsControlPage.*
-  * \controls\dev\CommonStyles\TestUI\GroupedListViewBasePage.*
-  * \controls\dev\CommonStyles\TestUI\ItemsControlPage.*
-  * \controls\dev\CommonStyles\TestUI\ListViewAnchoringPage.*
-  * \controls\dev\CommonStyles\TestUI\ListViewBasePage.*
-  * \controls\dev\CommonStyles\TestUI\ListViewElementNameBindingPage.*
-  * \controls\dev\CommonStyles\TestUI\ListViewPage.*
-  * \controls\dev\CommonStyles\TestUI\NestedGridViewsPage.*
-  * \controls\dev\CommonStyles\TestUI\NestedItemsControlsPage.*
-  * \controls\dev\CommonStyles\TestUI\NestedListViewsPage.*
+  * \src\controls\CommonStyles\TestUI\GridViewPage.*
+  * \src\controls\CommonStyles\TestUI\GroupedItemsControlPage.*
+  * \src\controls\CommonStyles\TestUI\GroupedListViewBasePage.*
+  * \src\controls\CommonStyles\TestUI\ItemsControlPage.*
+  * \src\controls\CommonStyles\TestUI\ListViewAnchoringPage.*
+  * \src\controls\CommonStyles\TestUI\ListViewBasePage.*
+  * \src\controls\CommonStyles\TestUI\ListViewElementNameBindingPage.*
+  * \src\controls\CommonStyles\TestUI\ListViewPage.*
+  * \src\controls\CommonStyles\TestUI\NestedGridViewsPage.*
+  * \src\controls\CommonStyles\TestUI\NestedItemsControlsPage.*
+  * \src\controls\CommonStyles\TestUI\NestedListViewsPage.*
 
 
 # XAML markup resources
 
-Control templates are defined in `dxaml/xcp/dxaml/themes/generic.xaml`, while item styles are in `controls/dev/CommonStyles` for WinUI 3.
+Control templates are defined in `dxaml/xcp/dxaml/themes/generic.xaml`, while item styles are in `src/controls/CommonStyles` for WinUI 3.
 
 
 # Key methods when debugging
@@ -411,8 +411,8 @@ You may want to set breakpoints in these methods:
   * optional and mandatory scrolling snap points,
   * connected animations
 
-- The items use a 'hard-coded' visuals called chrome defined in `dxaml/xcp/core/inc/ListViewBaseItemChrome.h` &
-`dxaml/xcp/core/core/elements/ListViewBaseItemChrome.cpp`. 
+- The items use a 'hard-coded' visuals called chrome defined in `src/controls/ListViewBaseItemChrome/ListViewBaseItemChrome.h` &
+`src/controls/ListViewBaseItemChrome/ListViewBaseItemChrome.cpp`.
 This was done to minimize the visuals/weight of the GridView and ListView items, for better performance.
 A CListViewBaseItemChrome is a light-weight CContentPresenter sub-class with a pre-defined fixed number of children. This limits items' customizability
 but improves perf.
@@ -421,7 +421,7 @@ but improves perf.
 panels, based on the UI thread busyness. This allows the right amount of items to be realized in between two consecutive UI thread ticks, and not
 over/underwhelm the thread when scrolling the list for example.
 
-- You can turn on debug outputs by defining LVBIC_DBG and LVBIC_DEBUG in `dxaml/xcp/core/core/elements/ListViewBaseItemChrome.cpp`:
+- You can turn on debug outputs by defining LVBIC_DBG and LVBIC_DEBUG in `src/controls/ListViewBaseItemChrome/ListViewBaseItemChrome.cpp`:
 
   // Define as 1 (i.e. XCP_TRACE_OUTPUT_MSG) to get ListViewBaseItemChrome debug outputs, and 0 otherwise
   #define LVBIC_DBG 1

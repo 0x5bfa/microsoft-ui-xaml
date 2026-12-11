@@ -33,13 +33,13 @@
         <ClCompile Include="..\SurfaceImageSource_Partial.cpp"/>
         <ClCompile Include="..\VirtualSurfaceImageSource_Partial.cpp"/>
         <ClCompile Include="..\RenderTargetBitmap_Partial.cpp"/>
-        <ClCompile Include="..\SwapChainBackgroundPanel_Partial.cpp"/>
-        <ClCompile Include="..\SwapChainPanel_Partial.cpp"/>
+        <ClCompile Include="$(ControlsSourcePath)\SwapChainBackgroundPanel\SwapChainBackgroundPanel_Partial.cpp"/>
+        <ClCompile Include="$(ControlsSourcePath)\SwapChainPanel\SwapChainPanel_Partial.cpp"/>
         <ClCompile Include="..\CustomXamlResourceLoaderWrapper.cpp"/>
         <ClCompile Include="..\CustomXamlResourceLoader_Partial.cpp"/>
         <ClCompile Include="..\Timeline_Partial.cpp"/>
-        <ClCompile Include="..\Page_Partial.cpp"/>
-        <ClCompile Include="..\Frame_Partial.cpp"/>
+        <ClCompile Include="$(ControlsSourcePath)\Page\Page_Partial.cpp"/>
+        <ClCompile Include="$(ControlsSourcePath)\Frame\Frame_Partial.cpp"/>
         <ClCompile Include="..\NavigationHelpers.cpp"/>
         <ClCompile Include="..\NavigationCache.cpp"/>
         <ClCompile Include="..\PageStackEntry_Partial.cpp"/>
@@ -87,7 +87,7 @@
         <ClCompile Include="..\ErrorHelper.cpp"/>
         <ClCompile Include="..\InternalDebugInterop.cpp"/>
         <ClCompile Include="..\DependencyObjectCollection_Partial.cpp"/>
-        <ClCompile Include="..\CommandBarElementCollection_Partial.cpp"/>
+        <ClCompile Include="$(ControlsSourcePath)\CommandBar\CommandBarElementCollection_Partial.cpp"/>
         <ClCompile Include="..\ErrorInfo.cpp"/>
         <ClCompile Include="..\DataTemplate_Partial.cpp"/>
         <ClCompile Include="..\DataTemplateSelector_Partial.cpp"/>

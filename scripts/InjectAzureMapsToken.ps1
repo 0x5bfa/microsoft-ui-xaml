@@ -15,7 +15,7 @@ param (
 $repoRoot = Split-Path -Parent $PSScriptRoot
 
 # Read the content of the test page
-$file_path = "$repoRoot\controls\dev\MapControl\TestUI\MapControlApiKey.cs"
+$file_path = "$repoRoot\src\controls\MapControl\TestUI\MapControlApiKey.cs"
 $content = Get-Content -Path $file_path
 
 # Replace the tag "<AzureMapsToken>" with the provided token

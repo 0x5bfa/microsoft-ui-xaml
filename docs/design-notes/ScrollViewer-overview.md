@@ -105,9 +105,9 @@ Input Manager code:
 - dxaml/xcp/core/optional/elements/touch/UIDMContainerHandler.cpp
 
 Core control code:
-- dxaml/xcp/core/inc/ScrollViewer.h
-- dxaml/xcp/core/core/elements/ScrollViewer.cpp
-- dxaml/xcp/core/core/elements/ScrollContentControl.cpp
+- src/controls/ScrollViewer/ScrollViewer.h
+- src/controls/ScrollViewer/ScrollViewer.cpp
+- src/controls/ScrollContentControl/ScrollContentControl.cpp
 
 Compositor code:
 - dxaml/xcp/core/input/DirectManipulationServiceSharedState.cpp 
@@ -118,9 +118,9 @@ Compositor code:
 - dxaml/xcp/core/hw/ManipulationTransform.cpp
 
 DirectUI code:
-- dxaml/xcp/dxaml/lib/ScrollContentPresenter_Partial.h / .cpp
-- dxaml/xcp/dxaml/lib/ScrollViewer_Partial.h / .cpp
-- dxaml/xcp/dxaml/lib/ScrollViewerAutomationPeer_Partial.h / .cpp
+- src/controls/ScrollContentPresenter/ScrollContentPresenter_Partial.h / .cpp
+- src/controls/ScrollViewer/ScrollViewer_Partial.h / .cpp
+- src/controls/ScrollViewer/ScrollViewerAutomationPeer_Partial.h / .cpp
 - dxaml/xcp/dxaml/lib/ScrollData.h / .cpp
 - dxaml/xcp/dxaml/lib/SecondaryContentRelationship_Partial.h / .cpp
 - dxaml/xcp/dxaml/lib/UIElement_Partial.cpp
@@ -133,13 +133,13 @@ Test code:
 - dxaml/test/native/external/foundation/input/DManip
 - dxaml/test/native/external/enterprise/CalendarView  GridView  ListView  SemanticZoom  StickyHeaders
 
-- controls/dev/CommonStyles/TestUI/ScrollViewerPage.xaml
-- controls/dev/CommonStyles/TestUI/ScrollViewerPage.xaml.cs
+- src/controls/CommonStyles/TestUI/ScrollViewerPage.xaml
+- src/controls/CommonStyles/TestUI/ScrollViewerPage.xaml.cs
 
 
 # ScrollViewer XAML markup resources
 
-Style resources, including the control template, are located under controls/dev/CommonStyles/ScrollViewer_themeresources.xaml for WinUI 3.
+Style resources, including the control template, are located under src/controls/ScrollViewer/ScrollViewer_themeresources.xaml for WinUI 3.
 
 
 # Key methods when debugging

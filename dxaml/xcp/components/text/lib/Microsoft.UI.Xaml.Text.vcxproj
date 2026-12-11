@@ -35,7 +35,7 @@
         <ClCompile Include="..\TextHighlightRenderer.cpp"/>
         <ClCompile Include="..\TextHighlighterCollection.cpp"/>
         <ClCompile Include="..\TextRangeCollection.cpp"/>
-        <ClCompile Include="..\TextBlockViewHelpers.cpp"/>
+        <ClCompile Include="$(ControlsSourcePath)\TextBlock\TextBlockViewHelpers.cpp"/>
         <ClCompile Include="..\FocusableHelper.cpp"/>
     </ItemGroup>
 

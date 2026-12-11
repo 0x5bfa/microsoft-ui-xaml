@@ -91,7 +91,7 @@
         <ClCompile Include="networking\NetworkingUtilities.cpp"/>
 
         <ClCompile Include="native\elements\printdocument.cpp"/>
-        <ClCompile Include="native\elements\Image.cpp"/>
+        <ClCompile Include="$(ControlsSourcePath)\Image\image.cpp"/>
 
         <ClCompile Include="optional\elements\printing\printpageeventargs.cpp"/>
         <ClCompile Include="optional\elements\printing\printroot.cpp"/>

@@ -18,7 +18,7 @@ namespace HwndInteropMocks
 {
     // The contract between XAML and automation peers that host a native window: XAML queries every peer for it, asks it
     // for a provider that answers for the peer's element, and asks it which peer owns a native window that UIA reaches.
-    // WebView2AutomationPeer implements it (controls\dev\WebView2\WebView2-Accessibility.md). Declared here with the name,
+    // WebView2AutomationPeer implements it (src\controls\WebView2\WebView2-Accessibility.md). Declared here with the name,
     // IID and methods of the declaration XAML uses (dxaml\xcp\core\inc\AutomationPeer.h).
     MIDL_INTERFACE("865F5B88-6506-4E64-A4C5-4B7723650731")
     IAutomationPeerHwndInterop : public IUnknown

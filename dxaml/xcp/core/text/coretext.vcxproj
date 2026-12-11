@@ -91,8 +91,8 @@
       <ClCompile Include="textblock\inline.cpp"/>
       <ClCompile Include="textblock\inlinecollection.cpp"/>
       <ClCompile Include="textblock\linebreak.cpp"/>
-      <ClCompile Include="textblock\textblock.cpp"/>
-      <ClCompile Include="textblock\textblockview.cpp"/>
+      <ClCompile Include="$(ControlsSourcePath)\TextBlock\TextBlock.cpp"/>
+      <ClCompile Include="$(ControlsSourcePath)\TextBlock\TextBlockView.cpp"/>
       <ClCompile Include="textblock\hyperlink.cpp"/>
       <ClCompile Include="textblock\crun.cpp"/>
       <ClCompile Include="textblock\dwritetextrenderer.cpp"/>
@@ -129,7 +129,7 @@
 
       <ClCompile Include="textbox\textselection.cpp"/>
       <ClCompile Include="textbox\plaintextposition.cpp"/>
-      <ClCompile Include="textbox\TextBoxHelpers.cpp"/>
+      <ClCompile Include="$(ControlsSourcePath)\TextBox\TextBoxHelpers.cpp"/>
 
       <ClCompile Include="richtextarea\textelementcollection.cpp"/>
       <ClCompile Include="richtextarea\textelement.cpp"/>
@@ -139,11 +139,11 @@
       <ClCompile Include="richtextarea\TextPointerWrapper.cpp"/>
       <ClCompile Include="richtextarea\textschema.cpp"/>
 
-      <ClCompile Include="richtextblock\RichTextBlock.cpp"/>
-      <ClCompile Include="richtextblock\RichTextBlockOverflow.cpp"/>
-      <ClCompile Include="richtextblock\RichTextBlockBreak.cpp"/>
-      <ClCompile Include="richtextblock\RichTextBlockView.cpp"/>
-      <ClCompile Include="richtextblock\LinkedRichTextBlockView.cpp"/>
+      <ClCompile Include="$(ControlsSourcePath)\RichTextBlock\RichTextBlock.cpp"/>
+      <ClCompile Include="$(ControlsSourcePath)\RichTextBlockOverflow\RichTextBlockOverflow.cpp"/>
+      <ClCompile Include="$(ControlsSourcePath)\RichTextBlock\RichTextBlockBreak.cpp"/>
+      <ClCompile Include="$(ControlsSourcePath)\RichTextBlock\RichTextBlockView.cpp"/>
+      <ClCompile Include="$(ControlsSourcePath)\RichTextBlock\LinkedRichTextBlockView.cpp"/>
     </ItemGroup>
 
     <PropertyGroup>

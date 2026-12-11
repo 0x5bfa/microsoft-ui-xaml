@@ -1,0 +1,294 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <MSBuildAllProjects>$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <HasSharedItems>true</HasSharedItems>
+    <ItemsProjectGuid>{3A07FA59-C5C1-4B46-8B31-043F9CA91226}</ItemsProjectGuid>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories);$(MSBuildThisFileDirectory)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ProjectCapability Include="SourceItemsFromImports" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="$(MSBuildThisFileDirectory)Common_themeresources.xaml">
+      <Type>ThemeResources</Type>
+      <Priority>1</Priority>
+    </Page>
+    <Page Include="$(MSBuildThisFileDirectory)Common_themeresources_any.xaml">
+      <Type>ThemeResources</Type>
+      <Priority>1</Priority>
+    </Page>
+    <Page Include="$(MSBuildThisFileDirectory)Deprecated_themeresources.xaml">
+      <Type>ThemeResources</Type>
+    </Page>
+    <Page Include="$(MSBuildThisFileDirectory)Deprecated_themeresources_any.xaml">
+      <Type>ThemeResources</Type>
+      <Priority>1</Priority>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\Hyperlink\Hyperlink_themeresources.xaml">
+      <Type>ThemeResources</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\HyperlinkButton\HyperlinkButton_themeresources.xaml">
+      <Type>ThemeResources</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\RadioButton\RadioButton_themeresources.xaml">
+      <Type>ThemeResources</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\AppBarButton\AppBarButton_themeresources.xaml">
+      <Type>ThemeResources</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\AppBarSeparator\AppBarSeparator_themeresources.xaml">
+      <Type>ThemeResources</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\AppBarToggleButton\AppBarToggleButton_themeresources.xaml">
+      <Type>ThemeResources</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\ListBox\ListBox_themeresources.xaml">
+      <Type>ThemeResources</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\RichEditBox\RichEditBox_themeresources.xaml">
+      <Type>ThemeResources</Type>
+      <Priority>2</Priority>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\ToggleSwitch\ToggleSwitch_themeresources.xaml">
+      <Type>ThemeResources</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\CommandBar\CommandBar_themeresources.xaml">
+      <Type>ThemeResources</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\PasswordBox\PasswordBox_themeresources.xaml">
+      <Type>ThemeResources</Type>
+      <Priority>2</Priority>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\GridViewItem\GridViewItem_themeresources.xaml">
+      <Type>ThemeResources</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\ListViewItem\ListViewItem_themeresources.xaml">
+      <Type>ThemeResources</Type>
+    </Page>
+    <Page Condition="$(MUXFinalRelease) != 'true'" Include="$(ControlsSourcePath)\TextBox\TextBox_themeresources.xaml">
+      <Type>ThemeResources</Type>
+      <Priority>2</Priority>
+    </Page>
+    <Page Condition="$(MUXFinalRelease) == 'true'" Include="$(MUXProjectRoot)BuildOutput\Temp\ThemeResources\TextBox_themeresources.xaml">
+      <Type>ThemeResources</Type>
+      <Priority>2</Priority>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\TextBlock\TextBlock_themeresources.xaml">
+      <UseVisualStyle>Latest</UseVisualStyle>
+      <Type>ThemeResources</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\TextBlock\TextBlock_themeresources_v2.5.xaml">
+      <UseVisualStyle>V2dot5</UseVisualStyle>
+      <Type>ThemeResources</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\FlyoutPresenter\FlyoutPresenter_themeresources.xaml">
+      <Type>ThemeResources</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\Button\Button_themeresources.xaml">
+      <Type>ThemeResources</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\ToggleButton\ToggleButton_themeresources.xaml">
+      <Type>ThemeResources</Type>
+    </Page>
+    <Page Include="$(MSBuildThisFileDirectory)CornerRadius_themeresources.xaml">
+      <Type>ThemeResources</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\MediaTransportControls\MediaTransportControls_themeresources.xaml">
+      <Type>ThemeResources</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\RepeatButton\RepeatButton_themeresources.xaml">
+      <Type>ThemeResources</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\CalendarDatePicker\CalendarDatePicker_themeresources.xaml">
+      <Type>ThemeResources</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\CalendarView\CalendarView_themeresources.xaml">
+      <Type>ThemeResources</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\CheckBox\CheckBox_themeresources.xaml">
+      <Type>ThemeResources</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\ContentDialog\ContentDialog_themeresources.xaml">
+      <Type>ThemeResources</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\DatePicker\DatePicker_themeresources.xaml">
+      <Type>ThemeResources</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\PickerFlyout\DateTimePickerFlyout_themeresources.xaml">
+      <Type>ThemeResources</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\FlipView\FlipView_themeresources.xaml">
+      <Type>ThemeResources</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\FlipViewItem\FlipViewItem_themeresources.xaml">
+      <Type>ThemeResources</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\MenuFlyout\MenuFlyout_themeresources.xaml">
+      <Type>ThemeResources</Type>
+      <Priority>2</Priority>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\Pivot\Pivot_themeresources.xaml">
+      <Type>ThemeResources</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\ScrollBar\ScrollBar_themeresources.xaml">
+      <Type>ThemeResources</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\ScrollViewer\ScrollViewer_themeresources.xaml">
+      <Type>ThemeResources</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\Slider\Slider_themeresources.xaml">
+      <Type>ThemeResources</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\TimePicker\TimePicker_themeresources.xaml">
+      <Type>ThemeResources</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\ToolTip\ToolTip_themeresources.xaml">
+      <Type>ThemeResources</Type>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="$(MSBuildThisFileDirectory)Common_themeresources.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+      <Priority>1</Priority>
+    </Page>
+    <Page Include="$(MSBuildThisFileDirectory)Common_themeresources_any.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+      <Priority>1</Priority>
+    </Page>
+    <Page Include="$(MSBuildThisFileDirectory)Deprecated_themeresources.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+    </Page>
+    <Page Include="$(MSBuildThisFileDirectory)Deprecated_themeresources_any.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+      <Priority>1</Priority>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\Hyperlink\Hyperlink_themeresources.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\HyperlinkButton\HyperlinkButton_themeresources_perf2026.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\RadioButton\RadioButton_themeresources_perf2026.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\AppBarButton\AppBarButton_themeresources_perf2026.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\AppBarSeparator\AppBarSeparator_themeresources.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\AppBarToggleButton\AppBarToggleButton_themeresources_perf2026.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\ListBox\ListBox_themeresources_perf2026.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\RichEditBox\RichEditBox_themeresources_perf2026.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+      <Priority>2</Priority>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\ToggleSwitch\ToggleSwitch_themeresources_perf2026.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\CommandBar\CommandBar_themeresources_perf2026.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\PasswordBox\PasswordBox_themeresources_perf2026.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+      <Priority>2</Priority>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\GridViewItem\GridViewItem_themeresources.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\ListViewItem\ListViewItem_themeresources_perf2026.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+    </Page>
+    <Page Condition="$(MUXFinalRelease) != 'true'" Include="$(ControlsSourcePath)\TextBox\TextBox_themeresources_perf2026.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+      <Priority>2</Priority>
+    </Page>
+    <Page Condition="$(MUXFinalRelease) == 'true'" Include="$(MUXProjectRoot)BuildOutput\Temp\ThemeResources\TextBox_themeresources_perf2026.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+      <Priority>2</Priority>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\TextBlock\TextBlock_themeresources.xaml">
+      <UseVisualStyle>Latest</UseVisualStyle>
+      <Type>ThemeResourcesPerf2026</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\TextBlock\TextBlock_themeresources_v2.5.xaml">
+      <UseVisualStyle>V2dot5</UseVisualStyle>
+      <Type>ThemeResourcesPerf2026</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\FlyoutPresenter\FlyoutPresenter_themeresources.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\Button\Button_themeresources_perf2026.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\ToggleButton\ToggleButton_themeresources_perf2026.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+    </Page>
+    <Page Include="$(MSBuildThisFileDirectory)CornerRadius_themeresources.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\MediaTransportControls\MediaTransportControls_themeresources_perf2026.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\RepeatButton\RepeatButton_themeresources_perf2026.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\CalendarDatePicker\CalendarDatePicker_themeresources_perf2026.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\CalendarView\CalendarView_themeresources_perf2026.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\CheckBox\CheckBox_themeresources_perf2026.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\ContentDialog\ContentDialog_themeresources.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\DatePicker\DatePicker_themeresources_perf2026.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\PickerFlyout\DateTimePickerFlyout_themeresources_perf2026.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\FlipView\FlipView_themeresources_perf2026.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\FlipViewItem\FlipViewItem_themeresources.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\MenuFlyout\MenuFlyout_themeresources_perf2026.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+      <Priority>2</Priority>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\Pivot\Pivot_themeresources_perf2026.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\ScrollBar\ScrollBar_themeresources_perf2026.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\ScrollViewer\ScrollViewer_themeresources_perf2026.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\Slider\Slider_themeresources_perf2026.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\TimePicker\TimePicker_themeresources_perf2026.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+    </Page>
+    <Page Include="$(ControlsSourcePath)\ToolTip\ToolTip_themeresources.xaml">
+      <Type>ThemeResourcesPerf2026</Type>
+    </Page>
+  </ItemGroup>
+</Project>

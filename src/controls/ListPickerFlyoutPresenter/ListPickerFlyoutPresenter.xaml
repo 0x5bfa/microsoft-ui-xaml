@@ -1,0 +1,329 @@
+<!-- Copyright (c) Microsoft Corporation. All rights reserved. Licensed under the MIT License. See LICENSE in the project root for license information. -->
+
+<ResourceDictionary xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+
+    <!-- Style: Default -->
+    <Style TargetType="ListPickerFlyoutPresenter">
+        <Setter Property="Background" Value="{ThemeResource FlyoutBackgroundThemeBrush}" />
+        <Setter Property="AutomationProperties.AutomationId" Value="ListPickerFlyoutPresenter" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListPickerFlyoutPresenter">
+                    <Border x:Name="Background"
+              Background="{TemplateBinding Background}"
+              BorderBrush="{TemplateBinding BorderBrush}"
+              BorderThickness="{TemplateBinding BorderThickness}"
+              FlowDirection="LeftToRight">
+
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="OrientationStates">
+                                <VisualState x:Name="Portrait" />
+                                <VisualState x:Name="Landscape">
+
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPanel" Storyboard.TargetProperty="Margin">
+                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource PickerFlyoutContentPanelLandscapeThemeMargin}" />
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+
+                            </VisualStateGroup>
+
+                        </VisualStateManager.VisualStateGroups>
+                        <Grid x:Name="ContentPanel" Margin="{ThemeResource PickerFlyoutContentPanelPortraitThemeMargin}" FlowDirection="{TemplateBinding FlowDirection}">
+                            <Grid.RenderTransform>
+                                <TranslateTransform x:Name="ContentPanelTransform" />
+                            </Grid.RenderTransform>
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <TextBlock x:Name="TitlePresenter"
+                  Grid.Row="0"
+                  Margin="{ThemeResource PickerFlyoutTitleThemeMargin}"
+                  Style="{StaticResource FlyoutPickerTitleTextBlockStyle}"
+                  AutomationProperties.AccessibilityView="Raw" />
+                            <Grid x:Name="ItemsHostPanel"
+                  Grid.Row="1"
+                  Margin="{ThemeResource FlyoutContentThemeMargin}"
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="Top" />
+
+                        </Grid>
+                    </Border>
+
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Style: FlyoutPickerListViewItemContentPresenterStyle -->
+    <Style x:Key="FlyoutPickerListViewItemContentPresenterStyle" TargetType="ContentPresenter">
+        <Setter Property="FontSize" Value="{ThemeResource TextStyleExtraLargeFontSize}" />
+        <Setter Property="FontFamily" Value="{ThemeResource PhoneFontFamilySemiLight}" />
+    </Style>
+
+    <!-- Style: FlyoutPickerTitleTextBlockStyle -->
+    <Style x:Key="FlyoutPickerTitleTextBlockStyle" TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}">
+        <Setter Property="FontSize" Value="{StaticResource TextStyleLargeFontSize}" />
+        <Setter Property="FontFamily" Value="{ThemeResource PhoneFontFamilyNormal}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="TextWrapping" Value="NoWrap" />
+        <Setter Property="CharacterSpacing" Value="15" />
+    </Style>
+
+    <!-- Style: ListPickerFlyoutPresenterItemStyle -->
+    <Style x:Key="ListPickerFlyoutPresenterItemStyle" TargetType="ListViewItem">
+        <Setter Property="FontFamily" Value="{ThemeResource ContentControlThemeFontFamily}" />
+        <Setter Property="FontSize" Value="{ThemeResource ControlContentThemeFontSize}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="TabNavigation" Value="Local" />
+        <Setter Property="IsHoldingEnabled" Value="False" />
+        <Setter Property="Margin" Value="{ThemeResource ListPickerFlyoutPresenterItemMargin}" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="VerticalContentAlignment" Value="Top" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListViewItem">
+                    <Border x:Name="OuterContainer" RenderTransformOrigin="0.5,0.5">
+
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal">
+
+                                    <Storyboard>
+                                        <PointerUpThemeAnimation Storyboard.TargetName="TiltContainer" />
+                                    </Storyboard>
+                                </VisualState>
+
+                                <VisualState x:Name="Pressed">
+
+                                    <Storyboard>
+                                        <PointerDownThemeAnimation Storyboard.TargetName="TiltContainer" />
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="CheckboxPressed">
+
+                                    <Storyboard>
+                                        <PointerDownThemeAnimation Storyboard.TargetName="CheckboxTiltContainer" />
+                                    </Storyboard>
+                                </VisualState>
+
+                                <VisualState x:Name="Disabled">
+
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="contentPresenter"
+                                            Storyboard.TargetProperty="Opacity"
+                                            Duration="0"
+                                            To="{ThemeResource ListViewItemDisabledThemeOpacity}" />
+                                    </Storyboard>
+                                </VisualState>
+
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="SelectionStates">
+                                <VisualState x:Name="Unselected" />
+
+                                <VisualState x:Name="Selected">
+
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="CheckGlyph"
+                                            Storyboard.TargetProperty="Opacity"
+                                            Duration="0"
+                                            To="1" />
+                                        <DoubleAnimation Storyboard.TargetName="SelectedCheckMark"
+                                            Storyboard.TargetProperty="Opacity"
+                                            Duration="0"
+                                            To="1" />
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="contentPresenter" Storyboard.TargetProperty="Foreground" Duration="0">
+                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ListPickerFlyoutPresenterSelectedItemForegroundThemeBrush}" />
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentBorder" Storyboard.TargetProperty="Background">
+                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ListPickerFlyoutPresenterSelectedItemBackgroundThemeBrush}" />
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="SelectedUnfocused">
+
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="CheckGlyph"
+                                            Storyboard.TargetProperty="Opacity"
+                                            Duration="0"
+                                            To="1" />
+                                        <DoubleAnimation Storyboard.TargetName="SelectedCheckMark"
+                                            Storyboard.TargetProperty="Opacity"
+                                            Duration="0"
+                                            To="1" />
+                                    </Storyboard>
+                                </VisualState>
+
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="DataVirtualizationStates">
+                                <VisualState x:Name="DataAvailable" />
+
+                                <VisualState x:Name="DataPlaceholder">
+
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="PlaceholderTextBlock" Storyboard.TargetProperty="Visibility" Duration="0">
+                                            <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="PlaceholderRect" Storyboard.TargetProperty="Visibility" Duration="0">
+                                            <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="MultiSelectStates">
+                                <VisualState x:Name="NoMultiSelect" />
+                                <VisualState x:Name="ListMultiSelect">
+
+                                    <Storyboard>
+                                        <DoubleAnimation To="0"
+                                            Duration="0"
+                                            Storyboard.TargetName="CheckboxContainerTranslateTransform"
+                                            Storyboard.TargetProperty="X" />
+                                        <DoubleAnimation To="25.5"
+                                            Duration="0"
+                                            Storyboard.TargetName="ContentBorderTranslateTransform"
+                                            Storyboard.TargetProperty="X" />
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="GridMultiSelect" />
+
+                                <VisualStateGroup.Transitions>
+                                    <VisualTransition From="ListMultiSelect" To="NoMultiSelect" GeneratedDuration="0:0:0.15" />
+                                    <VisualTransition From="NoMultiSelect" To="ListMultiSelect" GeneratedDuration="0:0:0.15" />
+                                </VisualStateGroup.Transitions>
+
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="HighlightStates">
+                                <VisualState x:Name="NoHighlight" />
+                                <VisualState x:Name="Highlighted">
+
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="contentPresenter" Storyboard.TargetProperty="Foreground" Duration="0">
+                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ListPickerFlyoutPresenterSelectedItemForegroundThemeBrush}" />
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentBorder" Storyboard.TargetProperty="Background">
+                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ListPickerFlyoutPresenterSelectedItemBackgroundThemeBrush}" />
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+
+                            </VisualStateGroup>
+
+                        </VisualStateManager.VisualStateGroups>
+                        <Border.RenderTransform>
+                            <ScaleTransform x:Name="ContentScaleTransform" />
+                        </Border.RenderTransform>
+                        <Grid x:Name="ReorderHintContent" Background="Transparent">
+                            <Border x:Name="CheckboxTiltContainer"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Top"
+                                Margin="{ThemeResource ListPickerFlyoutPresenterMultiselectCheckBoxMargin}">
+                                <Border x:Name="CheckboxOuterContainer">
+                                    <Border.Clip>
+                                        <RectangleGeometry Rect="0,0,25.5,25.5" />
+                                    </Border.Clip>
+                                    <Grid x:Name="CheckboxContainer">
+                                        <Grid.RenderTransform>
+                                            <TranslateTransform x:Name="CheckboxContainerTranslateTransform" X="{ThemeResource ListViewItemContentOffsetX}" />
+                                        </Grid.RenderTransform>
+                                        <Rectangle x:Name="NormalRectangle"
+                                            Fill="{ThemeResource CheckBoxBackgroundThemeBrush}"
+                                            Stroke="{ThemeResource CheckBoxBorderThemeBrush}"
+                                            StrokeThickness="{ThemeResource CheckBoxBorderThemeThickness}"
+                                            Height="25.5"
+                                            Width="25.5" />
+                                        <Path x:Name="CheckGlyph"
+                                            IsHitTestVisible="False"
+                                            Width="18.5"
+                                            Height="17"
+                                            Stretch="Fill"
+                                            Opacity="0"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            Fill="{ThemeResource CheckBoxForegroundThemeBrush}"
+                                            Data="M0,123 L39,93 L124,164 L256,18 L295,49 L124,240 z"
+                                            StrokeLineJoin="Round"
+                                            StrokeThickness="2.5"
+                                            FlowDirection="LeftToRight" />
+                                    </Grid>
+                                </Border>
+                            </Border>
+                            <Border x:Name="ContentContainer">
+                                <Border x:Name="TiltContainer">
+                                    <Border x:Name="ContentBorder"
+                                        Background="{TemplateBinding Background}"
+                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                        BorderThickness="{TemplateBinding BorderThickness}">
+                                        <Border.RenderTransform>
+                                            <TranslateTransform x:Name="ContentBorderTranslateTransform" />
+                                        </Border.RenderTransform>
+                                        <Grid>
+                                            <ContentPresenter x:Name="contentPresenter"
+                                                ContentTransitions="{TemplateBinding ContentTransitions}"
+                                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                Content="{TemplateBinding Content}"
+                                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                Margin="{TemplateBinding Padding}"
+                                                Style="{ThemeResource FlyoutPickerListViewItemContentPresenterStyle}" />
+                                            <!-- The 'Xg' text simulates the amount of space one line of text will occupy.
+                                                 In the DataPlaceholder state, the Content is not loaded yet so we
+                                                 approximate the size of the item using placeholder text. -->
+                                            <TextBlock x:Name="PlaceholderTextBlock"
+                            Opacity="0"
+                            Text="Xg"
+                            Foreground="{x:Null}"
+                            Margin="{TemplateBinding Padding}"
+                            IsHitTestVisible="False"
+                            AutomationProperties.AccessibilityView="Raw" />
+                                            <Rectangle x:Name="PlaceholderRect"
+                                                Visibility="Collapsed"
+                                                Fill="{ThemeResource FlyoutBackgroundThemeBrush}"
+                                                IsHitTestVisible="False" />
+                                        </Grid>
+                                    </Border>
+                                </Border>
+                            </Border>
+                            <Border x:Name="SelectedBorder"
+                                IsHitTestVisible="False"
+                                Opacity="0"
+                                BorderBrush="{ThemeResource ListViewItemSelectedBackgroundThemeBrush}"
+                                BorderThickness="{ThemeResource GridViewItemMultiselectBorderThickness}">
+                                <Grid x:Name="SelectedCheckMark"
+                                    Opacity="0"
+                                    Height="34"
+                                    Width="34"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Top">
+                                    <Path x:Name="SelectedEarmark"
+                                        Data="M0,0 L40,0 L40,40 z"
+                                        Fill="{ThemeResource ListViewItemSelectedBackgroundThemeBrush}"
+                                        Stretch="Fill" />
+                                    <Path x:Name="SelectedGlyph"
+                                        Data="M0,123 L39,93 L124,164 L256,18 L295,49 L124,240 z"
+                                        Fill="{ThemeResource ListViewItemCheckThemeBrush}"
+                                        Height="14.5"
+                                        Stretch="Fill"
+                                        Width="17"
+                                        HorizontalAlignment="Right"
+                                        Margin="0,1,1,0"
+                                        VerticalAlignment="Top"
+                                        FlowDirection="LeftToRight" />
+
+                                </Grid>
+                            </Border>
+
+                        </Grid>
+                    </Border>
+
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

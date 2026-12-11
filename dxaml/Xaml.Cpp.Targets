@@ -39,6 +39,8 @@
     </TargetPlatformDefinitions>
   </PropertyGroup>
 
+  <Import Project="$(ControlsSourcePath)\RuntimeControls.props" />
+
   <!-- Since we aren't using the standard include mechanism for the sdks (INCLUDE environment variable) -->
   <!-- We need to add our sdk to the end of the AdditionalIncludes-->
   <ItemDefinitionGroup>
@@ -50,6 +52,7 @@
         .;
         %(AdditionalIncludeDirectories);
         $(ProjectIncludeDirectories);
+        $(RuntimeControlIncludePaths);
         $(OutDir.TrimEnd('\\'));  <!-- Bit of a hack to remove the trailing slash from OutDir.  It really doesn't affect anything except our validation code -->
         $(XamlPlatformSdkPaths);
         $(XamlCrtPaths);

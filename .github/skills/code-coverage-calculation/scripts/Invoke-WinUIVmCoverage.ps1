@@ -16,14 +16,14 @@
     # TitleBar coverage from the TitleBar tests only (output: BuildOutput\Coverage\amd64chk\TitleBar)
     .\Invoke-WinUIVmCoverage.ps1 -RepoRoot C:\src\microsoft-ui-xaml -VMName MyTestVM `
         -TestFilter '*.TitleBarTests.*' -ComponentName TitleBar `
-        -ComponentPathRegex '\\controls\\dev\\TitleBar\\|\\Generated\\TitleBar|\\generated\\Controls\\TitleBar' `
+        -ComponentPathRegex '\\src\\controls\\TitleBar\\|\\Generated\\TitleBar|\\generated\\Controls\\TitleBar' `
         -MoveSessionToConsole
 
 .EXAMPLE
     # TableView lives in Microsoft.UI.Xaml.Controls.Tabular.dll
     .\Invoke-WinUIVmCoverage.ps1 -RepoRoot C:\src\microsoft-ui-xaml -VMName MyTestVM `
         -TestFilter '*.TableViewSortingTests.*' -ComponentName TableView -Module Microsoft.UI.Xaml.Controls.Tabular.dll `
-        -ComponentPathRegex '\\controls\\dev\\TableView\\'
+        -ComponentPathRegex '\\src\\controls\\TableView\\'
 #>
 [CmdletBinding()]
 param(
@@ -34,7 +34,7 @@ param(
     # Work + report folder. Default: <RepoRoot>\BuildOutput\Coverage\<Flavor>\<ComponentName> (git-ignored).
     [string]$OutputDir = '',
     [string]$ComponentName = 'TitleBar',
-    [string]$ComponentPathRegex = '\\controls\\dev\\TitleBar\\|\\Generated\\TitleBar|\\generated\\Controls\\TitleBar',
+    [string]$ComponentPathRegex = '\\src\\controls\\TitleBar\\|\\Generated\\TitleBar|\\generated\\Controls\\TitleBar',
     [ValidateSet('Microsoft.UI.Xaml.Controls.dll', 'Microsoft.UI.Xaml.Controls.Tabular.dll', 'Microsoft.ui.xaml.dll')]
     [string]$Module = 'Microsoft.UI.Xaml.Controls.dll',
     [string]$Flavor = 'amd64chk',
@@ -62,7 +62,7 @@ $cfg = if ($Flavor -match 'fre$') { 'fre' } else { 'chk' }
 $payloadFlavor = "$plat$cfg"
 $payloadDir = Join-Path $RepoRoot "TestPayload\$payloadFlavor"
 # Native link project of each module that needs the Step 1 relink (MUX already links with CV/FIXUP).
-$relinkProject = @{ 'Microsoft.UI.Xaml.Controls.dll' = 'controls\dev\dll'; 'Microsoft.UI.Xaml.Controls.Tabular.dll' = 'controls\dev\dll-tabular' }
+$relinkProject = @{ 'Microsoft.UI.Xaml.Controls.dll' = 'src\controls\dll'; 'Microsoft.UI.Xaml.Controls.Tabular.dll' = 'src\controls\dll-tabular' }
 $runLabel = Get-Date -Format 'yyyyMMdd-HHmmss'
 $transcript = Join-Path $OutputDir "coverage-run-$runLabel.log"
 Start-Transcript $transcript | Out-Null

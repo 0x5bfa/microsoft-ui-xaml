@@ -21,7 +21,7 @@
             $(XcpPath)\components\lifetime\inc;
             $(XcpPath)\dxaml\lib\;
             $(XcpPath)\dxaml\lib\winrtgeneratedclasses;
-            $(XcpPath)\components\WindowChrome\inc\;
+            $(ControlsSourcePath)\WindowChrome\;
             $(XcpPath)\components\DesktopUtility\inc;
             $(XcpPath)\components\ContentRoot\inc;
             $(XcpPath)\components\valueboxer\inc;
@@ -29,8 +29,8 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <ClCompile Include="WindowHelpers.cpp"/>
-        <ClCompile Include="CWindowChrome.cpp"/>
+        <ClCompile Include="$(ControlsSourcePath)\WindowChrome\WindowHelpers.cpp"/>
+        <ClCompile Include="$(ControlsSourcePath)\WindowChrome\CWindowChrome.cpp"/>
     </ItemGroup>
 
     <ItemGroup>

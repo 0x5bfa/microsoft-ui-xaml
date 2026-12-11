@@ -28,6 +28,7 @@
     <TestPath>$(XamlSourcePath)\test</TestPath>
 
     <MuxControlsPath>$(ProjectRoot)controls</MuxControlsPath>
+    <ControlsSourcePath>$(ProjectRoot)src\controls</ControlsSourcePath>
   </PropertyGroup>
 
  <!-- Build artifacts related paths -->

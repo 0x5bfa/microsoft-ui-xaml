@@ -51,7 +51,7 @@ foreach ($propGroup in $xmldoc.Project.PropertyGroup)
 $xmldoc.Save($filename)
 write-host "Updated $filename"
 
-$filename = "$rootPath\controls\dev\dll\packages.config"
+$filename = "$rootPath\src\controls\dll\packages.config"
 CheckFile $filename
 $xmldoc = [System.Xml.XmlDocument](Get-Content $filename)
 $($xmldoc.packages.package | ? {$_.id.EndsWith("WebView2")}).version = $sdkVersion
@@ -114,7 +114,7 @@ $installerUrl = "https://go.microsoft.com/fwlink/?linkid=2124701"
 $installerPath = "$x64Path\MicrosoftEdgeWebView2RuntimeInstallerX64.exe"
 write-host "Next steps:"
 write-host "1. Download the official x64 Evergreen Standalone Installer from $installerUrl to $installerPath"
-write-host "2. Verify its Microsoft signature, SHA-256, and size as documented in controls\dev\WebView2\WebView2-update.md"
+write-host "2. Verify its Microsoft signature, SHA-256, and size as documented in src\controls\WebView2\WebView2-update.md"
 write-host "3. Run `"nuget pack $nuspecPath -OutputDirectory $rootPath\packages`""
 write-host "4. Set `$packagePath to the exact .nupkg path printed by nuget pack; NuGet may normalize a trailing .0 from the filename"
 write-host "5. Review docs\publishing\internal-pipeline-resources.md in the internal WinUI source repository for the current feed locations and commands"

@@ -21,9 +21,9 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <ClCompile Include="..\PivotCurveGenerator.cpp"/>
-        <ClCompile Include="..\PivotStateMachine.cpp"/>
-        <ClCompile Include="..\PivotStaticContentCurve.cpp"/>
+        <ClCompile Include="$(ControlsSourcePath)\Pivot\PivotCurveGenerator.cpp"/>
+        <ClCompile Include="$(ControlsSourcePath)\Pivot\PivotStateMachine.cpp"/>
+        <ClCompile Include="$(ControlsSourcePath)\Pivot\PivotStaticContentCurve.cpp"/>
     </ItemGroup>
 
     <ItemGroup>

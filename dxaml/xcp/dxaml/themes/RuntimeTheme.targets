@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (c) Microsoft Corporation. All rights reserved. Licensed under the MIT License. See LICENSE in the project root for license information. -->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <_RuntimeThemeDirectory>$(MSBuildThisFileDirectory)</_RuntimeThemeDirectory>
+    <_RuntimeThemeOutputDirectory>$(IntermediateOutputPath)\RuntimeThemes\</_RuntimeThemeOutputDirectory>
+    <_RuntimeThemeExpander>$(_RuntimeThemeDirectory)ExpandRuntimeTheme.ps1</_RuntimeThemeExpander>
+    <RuntimeGenericXamlPath>$(_RuntimeThemeOutputDirectory)generic.xaml</RuntimeGenericXamlPath>
+    <RuntimeGenericPerf2026XamlPath>$(_RuntimeThemeOutputDirectory)generic_perf2026.xaml</RuntimeGenericPerf2026XamlPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <_RuntimeControlStyle Include="$(ControlsSourcePath)\*\*.xaml" />
+    <_RuntimeThemeTemplate Include="$(_RuntimeThemeDirectory)generic.xaml" />
+    <_RuntimeThemeTemplate Include="$(_RuntimeThemeDirectory)generic_perf2026.xaml"
+                           Condition="'$(GenerateRuntimePerf2026Theme)' == 'true' and Exists('$(_RuntimeThemeDirectory)generic_perf2026.xaml')" />
+  </ItemGroup>
+
+  <!-- Insert the style in its original dictionary so lookup order and resource URIs are preserved. -->
+  <Target Name="GenerateRuntimeThemes"
+          Inputs="$(MSBuildThisFileFullPath);$(_RuntimeThemeExpander);@(_RuntimeControlStyle);%(_RuntimeThemeTemplate.FullPath)"
+          Outputs="$(_RuntimeThemeOutputDirectory)%(_RuntimeThemeTemplate.Filename)%(_RuntimeThemeTemplate.Extension)">
+    <MakeDir Directories="$(_RuntimeThemeOutputDirectory)" />
+    <Exec Command="powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File &quot;$(_RuntimeThemeExpander)&quot; -TemplatePath &quot;%(_RuntimeThemeTemplate.FullPath)&quot; -ControlsSourcePath &quot;$(ControlsSourcePath)&quot; -OutputPath &quot;$(_RuntimeThemeOutputDirectory)%(_RuntimeThemeTemplate.Filename)%(_RuntimeThemeTemplate.Extension)&quot;" />
+    <ItemGroup>
+      <FileWrites Include="$(_RuntimeThemeOutputDirectory)%(_RuntimeThemeTemplate.Filename)%(_RuntimeThemeTemplate.Extension)" />
+    </ItemGroup>
+  </Target>
+</Project>

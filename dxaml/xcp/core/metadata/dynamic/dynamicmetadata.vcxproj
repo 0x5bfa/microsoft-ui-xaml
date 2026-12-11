@@ -61,7 +61,7 @@
             $(XcpPath)\components\Telemetry\inc;
             $(XcpPath)\components\experimental\inc;
             $(XcpPath)\components\inputValidation\inc;
-            $(XcpPath)\components\WindowChrome\inc;
+            $(ControlsSourcePath)\WindowChrome;
             $(XcpPath)\core\compositor;
             $(XcpPath)\core\hw;
             $(XcpPath)\core\native\text\Controls;

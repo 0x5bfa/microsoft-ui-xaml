@@ -30,9 +30,9 @@ param(
     [Parameter(Mandatory)][string]$OutputDir,
     [string]$Flavor = 'amd64chk',
     # Project-relative obj dir that holds the link .tlog for the module.
-    [string]$ObjSubDir = 'controls\dev\dll',
+    [string]$ObjSubDir = 'src\controls\dll',
     # Directory the original link ran in (relative paths such as /DEF are resolved from here).
-    [string]$ProjectSubDir = 'controls\dev\dll',
+    [string]$ProjectSubDir = 'src\controls\dll',
     [string]$ModuleName = 'Microsoft.UI.Xaml.Controls.dll'
 )
 $ErrorActionPreference = 'Stop'

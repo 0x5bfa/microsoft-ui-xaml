@@ -49,8 +49,8 @@
         <ClCompile Include="..\UIElementHitTesting.cpp"/>
         <ClCompile Include="..\TransitionTarget.cpp"/>
         <ClCompile Include="..\LayoutTransitionElement.cpp"/>
-        <ClCompile Include="..\PopupRoot.cpp"/>
-        <ClCompile Include="..\Popup.cpp"/>
+        <ClCompile Include="$(ControlsSourcePath)\Popup\PopupRoot.cpp"/>
+        <ClCompile Include="$(ControlsSourcePath)\Popup\PopupElement.cpp"/>
         <ClCompile Include="..\UIElementSimplePropertiesCallbacks.g.cpp"/>
     </ItemGroup>
 

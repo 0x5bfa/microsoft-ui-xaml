@@ -11,7 +11,7 @@
     <DebugSymbols>False</DebugSymbols>
     <DebugType>None</DebugType>
     <GenerateLibraryLayout>true</GenerateLibraryLayout>
-    <GenericXamlPath>..\</GenericXamlPath>
+    <GenerateRuntimePerf2026Theme>true</GenerateRuntimePerf2026Theme>
     <TargetPlatformIdentifier>UAP</TargetPlatformIdentifier>
     <TargetPlatformVersion>$(WindowsSdkTargetPlatformVersion)</TargetPlatformVersion>
     <TargetPlatformMinVersion>$(WindowsAppSdkTargetPlatformVersion)</TargetPlatformMinVersion>
@@ -76,22 +76,25 @@
     <SplitGenericXamlOutputs Include="Styles.xaml"/>
     <SplitGenericXamlOutputs Include="ThemeResources.xaml"/>
   </ItemGroup>
+  <Import Project="..\RuntimeTheme.targets" />
   <Target Name="SplitGenericXaml" BeforeTargets="BeforeBuild"
-    Inputs="$(GenericXamlPath)generic.xaml"
+    DependsOnTargets="GenerateRuntimeThemes"
+    Inputs="$(RuntimeGenericXamlPath)"
     Outputs="@(SplitGenericXamlOutputs->'$(XamlBuildPath)\split\%(Identity)')">
     <!-- Create temp directory for split files. -->
     <MakeDir Directories="$(XamlBuildPath)\split"/>
 
-    <Exec Command="$(SplitGenericXamlExe) $(GenericXamlPath)generic.xaml $(XamlBuildPath)\split" />
+    <Exec Command="&quot;$(SplitGenericXamlExe)&quot; &quot;$(RuntimeGenericXamlPath)&quot; &quot;$(XamlBuildPath)\split&quot;" />
   </Target>
 
   <!-- Also split the perf2026 generic.xaml into Styles_perf2026.xaml + ThemeResources_perf2026.xaml -->
   <Target Name="SplitGenericXamlPerf2026" AfterTargets="SplitGenericXaml" BeforeTargets="GatherXamlPages"
-    Inputs="$(GenericXamlPath)generic_perf2026.xaml"
+    DependsOnTargets="GenerateRuntimeThemes"
+    Inputs="$(RuntimeGenericPerf2026XamlPath)"
     Outputs="$(XamlBuildPath)\split\ThemeResources_perf2026.xaml;$(XamlBuildPath)\split\Styles_perf2026.xaml"
-    Condition="Exists('$(GenericXamlPath)generic_perf2026.xaml')">
+    Condition="Exists('$(_RuntimeThemeDirectory)generic_perf2026.xaml')">
     <MakeDir Directories="$(XamlBuildPath)\split_perf2026"/>
-    <Exec Command="$(SplitGenericXamlExe) $(GenericXamlPath)generic_perf2026.xaml $(XamlBuildPath)\split_perf2026" />
+    <Exec Command="&quot;$(SplitGenericXamlExe)&quot; &quot;$(RuntimeGenericPerf2026XamlPath)&quot; &quot;$(XamlBuildPath)\split_perf2026&quot;" />
     <Copy SourceFiles="$(XamlBuildPath)\split_perf2026\ThemeResources_perf2026.xaml" DestinationFiles="$(XamlBuildPath)\split\ThemeResources_perf2026.xaml" />
     <Copy SourceFiles="$(XamlBuildPath)\split_perf2026\Styles_perf2026.xaml" DestinationFiles="$(XamlBuildPath)\split\Styles_perf2026.xaml" />
   </Target>
@@ -117,12 +120,12 @@
     <Compile Include="Empty.cs" />
   </ItemGroup>
 
-  <Target Name="GatherBinplaceItems" AfterTargets="SplitGenericXaml" BeforeTargets="AddBinplaceItem">
+  <Target Name="GatherBinplaceItems" AfterTargets="SplitGenericXaml" BeforeTargets="AddBinplaceItems" DependsOnTargets="GenerateRuntimeThemes">
     <ItemGroup>
-      <BinplaceItem Include="$(GenericXamlPath)generic.xaml">
+      <BinplaceItem Include="$(RuntimeGenericXamlPath)">
         <Destination>$(TestBinplaceDestinationPath)\GenericXaml</Destination>
       </BinplaceItem>
-       <BinplaceItem Include="$(GenericXamlPath)generic.xaml">
+      <BinplaceItem Include="$(RuntimeGenericXamlPath)">
         <Destination>$(ProductBinplaceDestinationPath)\GenericXaml</Destination>
       </BinplaceItem>
       <BinplaceItem Include="$(XamlBuildPath)\split\*.xaml" Exclude="$(XamlBuildPath)\generic.xaml">

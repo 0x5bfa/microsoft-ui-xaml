@@ -27,8 +27,8 @@
     <ItemGroup>
         <ClInclude Include="precomp.h"/>
 
-        <ClCompile Include="MediaPlayerPresenter.cpp"/>
-        <ClCompile Include="MediaPlayerElement.cpp"/>
+        <ClCompile Include="$(ControlsSourcePath)\MediaPlayerPresenter\MediaPlayerPresenter.cpp"/>
+        <ClCompile Include="$(ControlsSourcePath)\MediaPlayerElement\MediaPlayerElement.cpp"/>
         <ClCompile Include="PowerModeRequestor.cpp"/>
         <ClCompile Include="MediaPlayerExtensions.cpp"/>
     </ItemGroup>
