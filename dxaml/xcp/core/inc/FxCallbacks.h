@@ -74,40 +74,6 @@ namespace FxCallbacks
 
     _Check_return_ HRESULT FlyoutPresenter_GetParentMenuFlyoutSubItem(_In_ CDependencyObject* nativeDO, _Outptr_ CDependencyObject** ppMenuFlyoutSubItem);
 
-    _Check_return_ HRESULT UIElement_GetCanManipulateElements(_In_ CUIElement* nativeTarget, _Out_ bool* fCanManipulateElementsByTouch, _Out_ bool* fCanManipulateElementsNonTouch, _Out_ bool* fCanManipulateElementsWithBringIntoViewport);
-
-    _Check_return_ HRESULT UIElement_SetManipulationHandlerWantsNotifications(_In_ CUIElement* nativeTarget, _In_ CUIElement* nativeManipulatedElement, _In_ bool fWantsNotifications);
-
-    _Check_return_ HRESULT UIElement_SetPointedElement(_In_ CUIElement* nativeTarget, _In_ CDependencyObject* nativePointedElement);
-
-    _Check_return_ HRESULT UIElement_GetManipulatedElement(_In_ CUIElement* nativeTarget, _In_ CDependencyObject* nativePointedElement, _In_opt_ CUIElement* nativeChildElement, _Out_ CUIElement** nativeManipulatedElement);
-
-    _Check_return_ HRESULT UIElement_GetManipulationViewport(_In_ CUIElement* nativeTarget, _In_ CUIElement* nativeManipulatedElement, _Out_opt_ XRECTF* pBounds, _Out_opt_ CMILMatrix* pInputTransform, _Out_opt_ XUINT32* pTouchConfiguration, _Out_opt_ XUINT32* pNonTouchConfiguration, _Out_opt_ XUINT32* pBringIntoViewportConfiguration, _Out_opt_ XUINT32* pHorizontalOverpanMode, _Out_opt_ XUINT32* pVerticalOverpanMode, _Out_opt_ XUINT8* pcConfigurations, _Outptr_result_buffer_maybenull_(* pcConfigurations) XUINT32** ppConfigurations, _Out_opt_ XUINT32* pChainedMotionTypes);
-
-    _Check_return_ HRESULT UIElement_GetManipulationPrimaryContent(_In_ CUIElement* nativeTarget, _In_ CUIElement* nativeManipulatedElement, _Out_opt_ XSIZEF* pOffsets, _Out_opt_ XRECTF* pBounds, _Out_opt_ XUINT32* pHorizontalAlignment, _Out_opt_ XUINT32* pVerticalAlignment, _Out_opt_ XFLOAT* pMinZoomFactor, _Out_opt_ XFLOAT* pMaxZoomFactor, _Out_opt_ bool* pfIsHorizontalStretchAlignmentTreatedAsNear, _Out_opt_ bool* pfIsVerticalStretchAlignmentTreatedAsNear, _Out_opt_ bool* pfIsLayoutRefreshed);
-
-    _Check_return_ HRESULT UIElement_GetManipulationSecondaryContent(_In_ CUIElement* nativeTarget, _In_ CUIElement* nativeContentElement, _Out_ XSIZEF* pOffsets);
-
-    _Check_return_ HRESULT UIElement_GetManipulationPrimaryContentTransform(_In_ CUIElement* nativeTarget, _In_ CUIElement* nativeManipulatedElement, _In_ bool fInManipulation, _In_ bool fForInitialTransformationAdjustment, _In_ bool fForMargins, _Out_opt_ XFLOAT* pTranslationX, _Out_opt_ XFLOAT* pTranslationY, _Out_opt_ XFLOAT* pZoomFactor);
-
-    _Check_return_ HRESULT UIElement_GetManipulationSecondaryContentTransform(_In_ CUIElement* nativeTarget, _In_ CUIElement* nativeContentElement, _Out_ XFLOAT* pTranslationX, _Out_ XFLOAT* pTranslationY, _Out_ XFLOAT* pZoomFactor);
-
-    _Check_return_ HRESULT UIElement_GetManipulationSnapPoints(_In_ CUIElement* nativeTarget, _In_ CUIElement* nativeManipulatedElement, _In_ XUINT32 motionType, _Out_ bool* pfAreSnapPointsOptional, _Out_ bool* pfAreSnapPointsSingle, _Out_ bool* pfAreSnapPointsRegular, _Out_ XFLOAT* pRegularOffset, _Out_ XFLOAT* pRegularInterval, _Out_ XUINT32* pcIrregularSnapPoints, _Outptr_result_buffer_(* pcIrregularSnapPoints) XFLOAT** ppIrregularSnapPoints, _Out_ XUINT32* pSnapCoordinate);
-
-    _Check_return_ HRESULT UIElement_NotifyManipulatabilityAffectingPropertyChanged(_In_ CUIElement* nativeTarget, _In_ bool fIsInLiveTree);
-
-    _Check_return_ HRESULT UIElement_NotifyContentAlignmentAffectingPropertyChanged(_In_ CUIElement* nativeTarget, _In_ CUIElement* nativeManipulatedElement, _In_ bool fIsForHorizontalAlignment, _In_ bool fIsForStretchAlignment, _In_ bool fIsStretchAlignmentTreatedAsNear);
-
-    _Check_return_ HRESULT UIElement_NotifyManipulationProgress(_In_ CUIElement* nativeTarget, _In_ CUIElement* nativeManipulatedElement, _In_ XUINT32 state, _In_ XFLOAT xCumulativeTranslation, _In_ XFLOAT yCumulativeTranslation, _In_ XFLOAT zCumulativeFactor, _In_ XFLOAT xInertiaEndTranslation, _In_ XFLOAT yInertiaEndTranslation, _In_ XFLOAT zInertiaEndFactor, _In_ XFLOAT xCenter, _In_ XFLOAT yCenter, _In_ bool fIsInertiaEndTransformValid, _In_ bool fIsInertial, _In_ bool fIsTouchConfigurationActivated, _In_ bool fIsBringIntoViewportConfigurationActivated);
-
-    _Check_return_ HRESULT UIElement_NotifyManipulationStateChanged(_In_ CUIElement* nativeTarget, _In_ XUINT32 state);
-
-    _Check_return_ HRESULT UIElement_IsBringIntoViewportNeeded(_In_ CUIElement* nativeTarget, _Out_ bool* bringIntoViewportNeeded);
-
-    _Check_return_ HRESULT UIElement_NotifyBringIntoViewportNeeded(_In_ CUIElement* nativeTarget, _In_ CUIElement* nativeManipulatedElement, _In_ XFLOAT translationX, _In_ XFLOAT translationY, _In_ XFLOAT zoomFactor, _In_ bool fTransformIsValid, _In_ bool fTransformIsInertiaEnd);
-
-    _Check_return_ HRESULT UIElement_NotifySnapPointsChanged(_In_ CUIElement* nativeTarget, _In_ bool fHorizontalSnapPoints);
-
     _Check_return_ HRESULT UIElement_NotifyCanDragChanged(_In_ CUIElement* nativeTarget, _In_ bool fCanDrag);
 
     _Check_return_ HRESULT UIElement_OnDirectManipulationDraggingStarted(_In_ CUIElement* nativeTarget);

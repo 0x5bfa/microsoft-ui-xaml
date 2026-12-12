@@ -533,7 +533,7 @@ CStackPanel::NotifySnapPointsChanges(_In_ bool bIsForHorizontalSnapPoints)
     if ((bIsForHorizontalSnapPoints && m_bNotifyHorizontalSnapPointsChanges && !m_bNotifiedHorizontalSnapPointsChanges) ||
         (!bIsForHorizontalSnapPoints && m_bNotifyVerticalSnapPointsChanges && !m_bNotifiedVerticalSnapPointsChanges))
     {
-        IFC_RETURN(FxCallbacks::UIElement_NotifySnapPointsChanged(this, bIsForHorizontalSnapPoints));
+        IFC_RETURN(NotifySnapPointsChanged(bIsForHorizontalSnapPoints));
 
         if (bIsForHorizontalSnapPoints)
         {

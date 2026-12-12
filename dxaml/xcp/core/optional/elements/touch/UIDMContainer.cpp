@@ -108,8 +108,7 @@ CUIDMContainer::SetManipulationHandlerWantsNotifications(
 
     if (const auto pUIElement = m_pUIElementWeakRef.lock())
     {
-        IFC_RETURN(FxCallbacks::UIElement_SetManipulationHandlerWantsNotifications(
-            pUIElement,
+        IFC_RETURN(pUIElement->SetManipulationHandlerWantsNotifications(
             pManipulatedElement,
             fWantsNotifications));
     }
@@ -144,8 +143,7 @@ CUIDMContainer::GetCanManipulateElements(
 
     if (const auto pUIElement = m_pUIElementWeakRef.lock())
     {
-        IFC_RETURN(FxCallbacks::UIElement_GetCanManipulateElements(
-            pUIElement,
+        IFC_RETURN(pUIElement->GetCanManipulateElements(
             pfCanManipulateElementsByTouch,
             pfCanManipulateElementsNonTouch,
             pfCanManipulateElementsWithBringIntoViewport));
@@ -171,8 +169,7 @@ CUIDMContainer::SetPointedElement(
 
     if (const auto pUIElement = m_pUIElementWeakRef.lock())
     {
-        IFC_RETURN(FxCallbacks::UIElement_SetPointedElement(
-            pUIElement,
+        IFC_RETURN(pUIElement->SetPointedElement(
             pPointedElement));
     }
 
@@ -204,8 +201,7 @@ CUIDMContainer::GetManipulatedElement(
 
     if (const auto pUIElement = m_pUIElementWeakRef.lock())
     {
-        IFC(FxCallbacks::UIElement_GetManipulatedElement(
-            pUIElement,
+        IFC(pUIElement->GetManipulatedElement(
             pPointedElement,
             pChildElement,
             &pManipulatedElement));
@@ -287,8 +283,7 @@ CUIDMContainer::GetManipulationViewport(
 
     if (const auto pUIElement = m_pUIElementWeakRef.lock())
     {
-        IFC_RETURN(FxCallbacks::UIElement_GetManipulationViewport(
-            pUIElement,
+        IFC_RETURN(pUIElement->GetManipulationViewport(
             pManipulatedElement,
             pBounds,
             pInputTransform,
@@ -367,8 +362,7 @@ CUIDMContainer::GetManipulationPrimaryContent(
 
     if (const auto pUIElement = m_pUIElementWeakRef.lock())
     {
-        IFC_RETURN(FxCallbacks::UIElement_GetManipulationPrimaryContent(
-            pUIElement,
+        IFC_RETURN(pUIElement->GetManipulationPrimaryContent(
             pManipulatedElement,
             pOffsets,
             pBounds,
@@ -404,8 +398,7 @@ CUIDMContainer::GetManipulationSecondaryContent(
 
     if (const auto pUIElement = m_pUIElementWeakRef.lock())
     {
-        IFC_RETURN(FxCallbacks::UIElement_GetManipulationSecondaryContent(
-            pUIElement,
+        IFC_RETURN(pUIElement->GetManipulationSecondaryContent(
             pContentElement,
             pOffsets));
     }
@@ -449,8 +442,7 @@ CUIDMContainer::GetManipulationPrimaryContentTransform(
 
     if (const auto pUIElement = m_pUIElementWeakRef.lock())
     {
-        IFC_RETURN(FxCallbacks::UIElement_GetManipulationPrimaryContentTransform(
-            pUIElement,
+        IFC_RETURN(pUIElement->GetManipulationPrimaryContentTransform(
             pManipulatedElement,
             fInManipulation,
             fForInitialTransformationAdjustment,
@@ -488,8 +480,7 @@ CUIDMContainer::GetManipulationSecondaryContentTransform(
 
     if (const auto pUIElement = m_pUIElementWeakRef.lock())
     {
-        IFC_RETURN(FxCallbacks::UIElement_GetManipulationSecondaryContentTransform(
-            pUIElement,
+        IFC_RETURN(pUIElement->GetManipulationSecondaryContentTransform(
             pContentElement,
             pTranslationX,
             pTranslationY,
@@ -558,8 +549,7 @@ CUIDMContainer::GetManipulationSnapPoints(
 
     if (const auto pUIElement = m_pUIElementWeakRef.lock())
     {
-        IFC_RETURN(FxCallbacks::UIElement_GetManipulationSnapPoints(
-            pUIElement,
+        IFC_RETURN(pUIElement->GetManipulationSnapPoints(
             pManipulatedElement,
             motionType,
             pfAreSnapPointsOptional,
@@ -593,8 +583,7 @@ CUIDMContainer::NotifyManipulatabilityAffectingPropertyChanged(
 
     if (const auto pUIElement = m_pUIElementWeakRef.lock())
     {
-        IFC_RETURN(FxCallbacks::UIElement_NotifyManipulatabilityAffectingPropertyChanged(
-            pUIElement,
+        IFC_RETURN(pUIElement->NotifyManipulatabilityAffectingPropertyChanged(
             fIsInLiveTree));
     }
 
@@ -624,8 +613,7 @@ CUIDMContainer::NotifyContentAlignmentAffectingPropertyChanged(
 
     if (const auto pUIElement = m_pUIElementWeakRef.lock())
     {
-        IFC_RETURN(FxCallbacks::UIElement_NotifyContentAlignmentAffectingPropertyChanged(
-            pUIElement,
+        IFC_RETURN(pUIElement->NotifyContentAlignmentAffectingPropertyChanged(
             pManipulatedElement,
             fIsForHorizontalAlignment,
             fIsForStretchAlignment,
@@ -667,8 +655,7 @@ CUIDMContainer::NotifyManipulationProgress(
 
     if (const auto pUIElement = m_pUIElementWeakRef.lock())
     {
-        IFC_RETURN(FxCallbacks::UIElement_NotifyManipulationProgress(
-            pUIElement,
+        IFC_RETURN(pUIElement->NotifyManipulationProgress(
             pManipulatedElement,
             static_cast<XUINT32>(state),
             xCumulativeTranslation,
@@ -696,8 +683,7 @@ CUIDMContainer::NotifyManipulationStateChanged(
 
     if (const auto pUIElement = m_pUIElementWeakRef.lock())
     {
-        IFC_RETURN(FxCallbacks::UIElement_NotifyManipulationStateChanged(
-            pUIElement,
+        IFC_RETURN(pUIElement->NotifyManipulationStateChanged(
             static_cast<XUINT32>(state)));
     }
 
@@ -733,8 +719,7 @@ CUIDMContainer::NotifyBringIntoViewportNeeded(
 
     if (const auto pUIElement = m_pUIElementWeakRef.lock())
     {
-        IFC_RETURN(FxCallbacks::UIElement_NotifyBringIntoViewportNeeded(
-            pUIElement,
+        IFC_RETURN(pUIElement->NotifyBringIntoViewportNeeded(
             pManipulatedElement,
             translationX,
             translationY,

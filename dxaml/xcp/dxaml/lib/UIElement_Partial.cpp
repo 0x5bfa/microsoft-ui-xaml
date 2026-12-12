@@ -450,8 +450,7 @@ _Check_return_ HRESULT UIElement::DirectManipulationCrossSlideContainerCompleted
 }
 
 // Used to determine if an inner element can be manipulated.
-_Check_return_ HRESULT UIElement::GetCanManipulateElements(
-    _In_ CUIElement* nativeTarget,
+_Check_return_ HRESULT CUIElement::GetCanManipulateElements(
     _Out_ bool* pfCanManipulateElementsByTouch,
     _Out_ bool* pfCanManipulateElementsNonTouch,
     _Out_ bool* pfCanManipulateElementsWithBringIntoViewport)
@@ -462,7 +461,6 @@ _Check_return_ HRESULT UIElement::GetCanManipulateElements(
     BOOLEAN canManipulateElementsWithBringIntoViewport;
     ctl::ComPtr<DependencyObject> spTarget;
 
-    IFCPTR(nativeTarget);
     IFCPTR(pfCanManipulateElementsByTouch);
     *pfCanManipulateElementsByTouch = FALSE;
     IFCPTR(pfCanManipulateElementsNonTouch);
@@ -472,7 +470,7 @@ _Check_return_ HRESULT UIElement::GetCanManipulateElements(
 
     // During Window deactivate, the target may already be partially destructed (its controlling unknown may be
     // gone already).  So get the peer "WithInternalRef".
-    IFC(DirectUI::DependencyObject::GetRuntimeInterfaceWithInnerReference(nativeTarget, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterfaceWithInnerReference(this, &spTarget));
 
     IFC(spTarget.Cast<UIElement>()->get_CanManipulateElements(&canManipulateElementsByTouch, &canManipulateElementsNonTouch, &canManipulateElementsWithBringIntoViewport));
     *pfCanManipulateElementsByTouch = static_cast<bool>(canManipulateElementsByTouch);
@@ -504,18 +502,16 @@ Cleanup:
 // Used to tell the container if the manipulation handler wants to be
 // aware of manipulation characteristic changes even though no manipulation
 // is in progress.
-_Check_return_ HRESULT UIElement::SetManipulationHandlerWantsNotifications(
-    _In_ CUIElement* nativeTarget,
+_Check_return_ HRESULT CUIElement::SetManipulationHandlerWantsNotifications(
     _In_ CUIElement* nativeManipulatedElement,
     _In_ bool fWantsNotifications)
 {
     ctl::ComPtr<DependencyObject> spTarget;
     ctl::ComPtr<DependencyObject> spManipulatedElement;
 
-    IFCPTR_RETURN(nativeTarget);
     IFCPTR_RETURN(nativeManipulatedElement);
 
-    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(this, &spTarget));
 
     IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeManipulatedElement, &spManipulatedElement));
 
@@ -535,17 +531,15 @@ _Check_return_ HRESULT UIElement::SetManipulationHandlerWantsNotifications(
 
 // Used to set the pointed dependency object representing the touched element
 // triggering a touch-based manipulation.
-_Check_return_ HRESULT UIElement::SetPointedElement(
-    _In_ CUIElement* nativeTarget,
+_Check_return_ HRESULT CUIElement::SetPointedElement(
     _In_ CDependencyObject* nativePointedElement)
 {
     ctl::ComPtr<DependencyObject> spTarget;
     ctl::ComPtr<DependencyObject> spPointedElement;
 
-    IFCPTR_RETURN(nativeTarget);
     IFCPTR_RETURN(nativePointedElement);
 
-    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(this, &spTarget));
     IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativePointedElement, &spPointedElement));
 
     IFC_RETURN(spTarget.Cast<UIElement>()->SetPointedElement(
@@ -561,8 +555,7 @@ _Check_return_ HRESULT UIElement::SetPointedElement(
 }
 
 // Used to access a manipulated element.
-_Check_return_ HRESULT UIElement::GetManipulatedElement(
-    _In_ CUIElement* nativeTarget,
+_Check_return_ HRESULT CUIElement::GetManipulatedElement(
     _In_opt_ CDependencyObject* nativePointedElement,
     _In_opt_ CUIElement* nativeChildElement,
     _Out_ CUIElement** nativeManipulatedElement)
@@ -574,12 +567,11 @@ _Check_return_ HRESULT UIElement::GetManipulatedElement(
     ctl::ComPtr<UIElement> spManipulatedUIElement;
 
     IFCPTR_RETURN(nativePointedElement);
-    IFCPTR_RETURN(nativeTarget);
     IFCPTR_RETURN(nativeManipulatedElement);
 
     *nativeManipulatedElement = nullptr;
 
-    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(this, &spTarget));
 
     IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativePointedElement, &spPointedElement));
 
@@ -608,8 +600,7 @@ _Check_return_ HRESULT UIElement::GetManipulatedElement(
 }
 
 // Used to access information about a manipulation viewport.
-_Check_return_ HRESULT UIElement::GetManipulationViewport(
-    _In_ CUIElement* nativeTarget,
+_Check_return_ HRESULT CUIElement::GetManipulationViewport(
     _In_ CUIElement* nativeManipulatedElement,
     _Out_opt_ XRECTF* pBounds,
     _Out_opt_ CMILMatrix* pInputTransform,
@@ -625,7 +616,6 @@ _Check_return_ HRESULT UIElement::GetManipulationViewport(
     ctl::ComPtr<DependencyObject> spTarget;
     ctl::ComPtr<DependencyObject> spManipulatedElement;
 
-    IFCPTR_RETURN(nativeTarget);
     IFCPTR_RETURN(nativeManipulatedElement);
 
     if (pBounds)
@@ -657,7 +647,7 @@ _Check_return_ HRESULT UIElement::GetManipulationViewport(
         *pChainedMotionTypes = 0;
     }
 
-    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(this, &spTarget));
     IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeManipulatedElement, &spManipulatedElement));
 
     IFC_RETURN(spTarget.Cast<UIElement>()->GetManipulationViewport(
@@ -693,8 +683,7 @@ _Check_return_ HRESULT UIElement::GetManipulationViewport(
 }
 
 // Used to access information about a manipulation primary content.
-_Check_return_ HRESULT UIElement::GetManipulationPrimaryContent(
-    _In_ CUIElement* nativeTarget,
+_Check_return_ HRESULT CUIElement::GetManipulationPrimaryContent(
     _In_ CUIElement* nativeManipulatedElement,
     _Out_opt_ XSIZEF* pOffsets,
     _Out_opt_ XRECTF* pBounds,
@@ -712,7 +701,6 @@ _Check_return_ HRESULT UIElement::GetManipulationPrimaryContent(
     ctl::ComPtr<DependencyObject> spTarget;
     ctl::ComPtr<DependencyObject> spManipulatedElement;
 
-    IFCPTR_RETURN(nativeTarget);
     IFCPTR_RETURN(nativeManipulatedElement);
 
     if (pOffsets)
@@ -752,7 +740,7 @@ _Check_return_ HRESULT UIElement::GetManipulationPrimaryContent(
         *pfIsLayoutRefreshed = FALSE;
     }
 
-    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(this, &spTarget));
     IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeManipulatedElement, &spManipulatedElement));
 
     IFC_RETURN(spTarget.Cast<UIElement>()->GetManipulationPrimaryContent(
@@ -801,21 +789,19 @@ _Check_return_ HRESULT UIElement::GetManipulationPrimaryContent(
 }
 
 // Used to access information about a manipulation secondary content.
-_Check_return_ HRESULT UIElement::GetManipulationSecondaryContent(
-    _In_ CUIElement* nativeTarget,
+_Check_return_ HRESULT CUIElement::GetManipulationSecondaryContent(
     _In_ CUIElement* nativeContentElement,
     _Out_ XSIZEF* pOffsets)
 {
     ctl::ComPtr<DependencyObject> spTarget;
     ctl::ComPtr<DependencyObject> spContentElement;
 
-    IFCPTR_RETURN(nativeTarget);
     IFCPTR_RETURN(nativeContentElement);
     IFCPTR_RETURN(pOffsets);
 
     pOffsets->width = pOffsets->height = 0.0f;
 
-    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(this, &spTarget));
     IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeContentElement, &spContentElement));
 
     IFC_RETURN(spTarget.Cast<UIElement>()->GetManipulationSecondaryContent(
@@ -833,8 +819,7 @@ _Check_return_ HRESULT UIElement::GetManipulationSecondaryContent(
 }
 
 // Used to access information about a manipulation primary content transform.
-_Check_return_ HRESULT UIElement::GetManipulationPrimaryContentTransform(
-    _In_ CUIElement* nativeTarget,
+_Check_return_ HRESULT CUIElement::GetManipulationPrimaryContentTransform(
     _In_ CUIElement* nativeManipulatedElement,
     _In_ bool fInManipulation,
     _In_ bool fForInitialTransformationAdjustment,
@@ -846,7 +831,6 @@ _Check_return_ HRESULT UIElement::GetManipulationPrimaryContentTransform(
     ctl::ComPtr<DependencyObject> spTarget;
     ctl::ComPtr<DependencyObject> spManipulatedElement;
 
-    IFCPTR_RETURN(nativeTarget);
     IFCPTR_RETURN(nativeManipulatedElement);
 
     if (pTranslationX)
@@ -862,7 +846,7 @@ _Check_return_ HRESULT UIElement::GetManipulationPrimaryContentTransform(
         *pZoomFactor = 0;
     }
 
-    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(this, &spTarget));
 
     IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeManipulatedElement, &spManipulatedElement));
 
@@ -891,8 +875,7 @@ _Check_return_ HRESULT UIElement::GetManipulationPrimaryContentTransform(
 }
 
 // Used to access information about a secondary content's transform.
-_Check_return_ HRESULT UIElement::GetManipulationSecondaryContentTransform(
-    _In_ CUIElement* nativeTarget,
+_Check_return_ HRESULT CUIElement::GetManipulationSecondaryContentTransform(
     _In_ CUIElement* nativeContentElement,
     _Out_ XFLOAT* pTranslationX,
     _Out_ XFLOAT* pTranslationY,
@@ -901,7 +884,6 @@ _Check_return_ HRESULT UIElement::GetManipulationSecondaryContentTransform(
     ctl::ComPtr<DependencyObject> spTarget;
     ctl::ComPtr<DependencyObject> spContentElement;
 
-    IFCPTR_RETURN(nativeTarget);
     IFCPTR_RETURN(nativeContentElement);
     IFCPTR_RETURN(pTranslationX);
     *pTranslationX = 0.0f;
@@ -910,7 +892,7 @@ _Check_return_ HRESULT UIElement::GetManipulationSecondaryContentTransform(
     IFCPTR_RETURN(pZoomFactor);
     *pZoomFactor = 1.0f;
 
-    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(this, &spTarget));
     IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeContentElement, &spContentElement));
 
     IFC_RETURN(spTarget.Cast<UIElement>()->GetManipulationSecondaryContentTransform(
@@ -932,8 +914,7 @@ _Check_return_ HRESULT UIElement::GetManipulationSecondaryContentTransform(
 }
 
 // Used to access information about a manipulation primary content.
-_Check_return_ HRESULT UIElement::GetManipulationSnapPoints(
-    _In_ CUIElement* nativeTarget,
+_Check_return_ HRESULT CUIElement::GetManipulationSnapPoints(
     _In_ CUIElement* nativeManipulatedElement,
     _In_ XUINT32 motionType,
     _Out_ bool* pfAreSnapPointsOptional,
@@ -951,7 +932,6 @@ _Check_return_ HRESULT UIElement::GetManipulationSnapPoints(
     BOOLEAN bAreSnapPointsSingle = FALSE;
     BOOLEAN bAreSnapPointsRegular = FALSE;
 
-    IFCPTR_RETURN(nativeTarget);
     IFCPTR_RETURN(nativeManipulatedElement);
 
     IFCPTR_RETURN(pfAreSnapPointsOptional);
@@ -972,7 +952,7 @@ _Check_return_ HRESULT UIElement::GetManipulationSnapPoints(
     *ppIrregularSnapPoints = nullptr;
     *pSnapCoordinate = (motionType == DMMotionTypeZoom) ? DMSnapCoordinateOrigin : DMSnapCoordinateBoundary;
 
-    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(this, &spTarget));
     IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeManipulatedElement, &spManipulatedElement));
 
     IFC_RETURN(spTarget.Cast<UIElement>()->GetManipulationSnapPoints(
@@ -1012,16 +992,14 @@ _Check_return_ HRESULT UIElement::GetManipulationSnapPoints(
 // Used when the container needs to reevaluate the value returned by
 // GetCanManipulateElements because a characteristic affecting the
 // manipulability of its children has changed.
-_Check_return_ HRESULT UIElement::NotifyManipulatabilityAffectingPropertyChanged(
-    _In_ CUIElement* nativeTarget,
+_Check_return_ HRESULT CUIElement::NotifyManipulatabilityAffectingPropertyChanged(
     _In_ bool fIsInLiveTree)
 {
     HRESULT hr = S_OK;
     ctl::ComPtr<DependencyObject> spTarget;
 
-    IFCPTR(nativeTarget);
 
-    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(this, &spTarget));
 
     IFC(spTarget.Cast<UIElement>()->NotifyManipulatabilityAffectingPropertyChanged(static_cast<BOOLEAN>(fIsInLiveTree)));
 
@@ -1037,8 +1015,7 @@ _Check_return_ HRESULT UIElement::NotifyManipulatabilityAffectingPropertyChanged
 
 // Used when the container needs to reevaluate the alignment of the
 // provided manipulated element because an alignemnt characteristic has changed.
-_Check_return_ HRESULT UIElement::NotifyContentAlignmentAffectingPropertyChanged(
-    _In_ CUIElement* nativeTarget,
+_Check_return_ HRESULT CUIElement::NotifyContentAlignmentAffectingPropertyChanged(
     _In_ CUIElement* nativeManipulatedElement,
     _In_ bool fIsForHorizontalAlignment,
     _In_ bool fIsForStretchAlignment,
@@ -1047,10 +1024,9 @@ _Check_return_ HRESULT UIElement::NotifyContentAlignmentAffectingPropertyChanged
     ctl::ComPtr<DependencyObject> spTarget;
     ctl::ComPtr<DependencyObject> spManipulatedElement;
 
-    IFCPTR_RETURN(nativeTarget);
     IFCPTR_RETURN(nativeManipulatedElement);
 
-    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(this, &spTarget));
     IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeManipulatedElement, &spManipulatedElement));
 
     IFC_RETURN(spTarget.Cast<UIElement>()->NotifyContentAlignmentAffectingPropertyChanged(
@@ -1072,8 +1048,7 @@ _Check_return_ HRESULT UIElement::NotifyContentAlignmentAffectingPropertyChanged
 }
 
 // Used to notify an IDirectManipulationContainer implementation of a manipulation's progress
-_Check_return_ HRESULT UIElement::NotifyManipulationProgress(
-    _In_ CUIElement* nativeTarget,
+_Check_return_ HRESULT CUIElement::NotifyManipulationProgress(
     _In_ CUIElement* nativeManipulatedElement,
     _In_ XUINT32 state,
     _In_ XFLOAT xCumulativeTranslation,
@@ -1092,10 +1067,9 @@ _Check_return_ HRESULT UIElement::NotifyManipulationProgress(
     ctl::ComPtr<DependencyObject> spTarget;
     ctl::ComPtr<DependencyObject> spManipulatedElement;
 
-    IFCPTR_RETURN(nativeTarget);
     IFCPTR_RETURN(nativeManipulatedElement);
 
-    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(this, &spTarget));
 
     IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeManipulatedElement, &spManipulatedElement));
 
@@ -1138,15 +1112,13 @@ _Check_return_ HRESULT UIElement::NotifyManipulationProgress(
 }
 
 // Called to raise the DirectManipulationStarted/Completed events
-_Check_return_ HRESULT UIElement::NotifyManipulationStateChanged(
-    _In_ CUIElement* nativeTarget,
+_Check_return_ HRESULT CUIElement::NotifyManipulationStateChanged(
     _In_ XUINT32 state)
 {
     ctl::ComPtr<DependencyObject> spTarget;
 
-    IFCPTR_RETURN(nativeTarget);
 
-    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(this, &spTarget));
 
     IFC_RETURN(spTarget.Cast<UIElement>()->NotifyManipulationStateChanged(
         static_cast<DMManipulationState>(state)));
@@ -1162,18 +1134,17 @@ _Check_return_ HRESULT UIElement::NotifyManipulationStateChanged(
 
 // Used to determine whether transform data is stale and a BringIntoViewportNeeded
 // is pending.
-_Check_return_ HRESULT UIElement::IsBringIntoViewportNeeded(
-    _In_ CUIElement* nativeTarget,
+_Check_return_ HRESULT CUIElement::IsBringIntoViewportNeeded(
     _Out_ bool * bringIntoViewportNeeded)
 {
     *bringIntoViewportNeeded = false;
 
     // Currently only ScrollViewers support this function
-    if (nativeTarget->OfTypeByIndex<KnownTypeIndex::ScrollViewer>())
+    if (this->OfTypeByIndex<KnownTypeIndex::ScrollViewer>())
     {
         ctl::ComPtr<DependencyObject> spTarget;
 
-        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(this, &spTarget));
 
         IFC_RETURN(spTarget.Cast<ScrollViewer>()->IsBringIntoViewportNeeded(bringIntoViewportNeeded));
     }
@@ -1184,8 +1155,7 @@ _Check_return_ HRESULT UIElement::IsBringIntoViewportNeeded(
 // call IDirectManipulationContainerHandler::BringIntoViewport either to synchronize
 // the DManip primary content transform with XAML when transformIsValid==False,
 // or to jump to the provided transform when transformIsValid==True.
-_Check_return_ HRESULT UIElement::NotifyBringIntoViewportNeeded(
-    _In_ CUIElement* nativeTarget,
+_Check_return_ HRESULT CUIElement::NotifyBringIntoViewportNeeded(
     _In_ CUIElement* nativeManipulatedElement,
     _In_ XFLOAT translationX,
     _In_ XFLOAT translationY,
@@ -1196,10 +1166,9 @@ _Check_return_ HRESULT UIElement::NotifyBringIntoViewportNeeded(
     ctl::ComPtr<DependencyObject> spTarget;
     ctl::ComPtr<DependencyObject> spManipulatedElement;
 
-    IFCPTR_RETURN(nativeTarget);
     IFCPTR_RETURN(nativeManipulatedElement);
 
-    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(this, &spTarget));
 
     IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeManipulatedElement, &spManipulatedElement));
 
@@ -1259,17 +1228,15 @@ Cleanup:
 }
 
 // Called when snap points were updated.
-_Check_return_ HRESULT UIElement::NotifySnapPointsChanged(
-    _In_ CUIElement* nativeTarget,
+_Check_return_ HRESULT CUIElement::NotifySnapPointsChanged(
     _In_ bool fHorizontalSnapPoints)
 {
     HRESULT hr = S_OK;
     ctl::ComPtr<DependencyObject> spTarget;
     ctl::ComPtr<xaml_controls::IStackPanel> spStackPanel;
 
-    IFCPTR(nativeTarget);
 
-    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(this, &spTarget));
 
     spStackPanel = spTarget.AsOrNull<xaml_controls::IStackPanel>();
     if (spStackPanel)
