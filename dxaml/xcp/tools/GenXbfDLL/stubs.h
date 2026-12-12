@@ -4,6 +4,7 @@
 #pragma once
 
 #include "XamlParserCallbacks.h"
+#include "VisualTree.h"
 
 class XbfCoreServices;
 extern XbfCoreServices *g_pCore;
@@ -75,9 +76,10 @@ _Check_return_ HRESULT DirectUI::XamlParserCallbacks::FrameworkCallbacks_CheckPe
     return E_NOTIMPL;
 }
 
-namespace FxCallbacks
-{
-    void XamlRoot_RaiseChanged(_In_ IInspectable* xamlRootInsp) {}
+void VisualTree::RaiseXamlRootChanged() {}
+void VisualTree::RaiseXamlRootInputActivationChanged() {}
 
-    void XamlRoot_RaiseInputActivationChanged(_In_ IInspectable* xamlRootInsp) {}
+void VisualTree::ReleaseXamlRoot()
+{
+    m_xamlRoot = nullptr;
 }

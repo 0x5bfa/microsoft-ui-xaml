@@ -379,10 +379,7 @@ void CContentRoot::RaisePendingXamlRootChangedEventIfNeeded(bool shouldRaiseWind
     {
         m_hasPendingChangedEvent = false;
 
-        if (auto xamlRoot = GetXamlRootNoRef())
-        {
-            FxCallbacks::XamlRoot_RaiseChanged(xamlRoot);
-        }
+        m_visualTree.RaiseXamlRootChanged();
 
         if (shouldRaiseWindowChangedEvent)
         {
@@ -396,10 +393,7 @@ void CContentRoot::RaisePendingXamlRootChangedEventIfNeeded(bool shouldRaiseWind
 
 void CContentRoot::RaiseXamlRootInputActivationChanged()
 {
-    if (auto xamlRoot = GetXamlRootNoRef())
-    {
-        FxCallbacks::XamlRoot_RaiseInputActivationChanged(xamlRoot);
-    }
+    m_visualTree.RaiseXamlRootInputActivationChanged();
 }
 
 HWND CContentRoot::GetHostingHWND() const

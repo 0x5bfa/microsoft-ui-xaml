@@ -114,6 +114,9 @@ public:
 
     IInspectable* GetOrCreateXamlRootNoRef();
     IInspectable* GetXamlRootNoRef() const;
+    void ReleaseXamlRoot();
+    void RaiseXamlRootChanged();
+    void RaiseXamlRootInputActivationChanged();
 
     // Utility functions for understanding the context in which the VisualTree is running
     // Nany interact pretty closely with the XamlRoot public API

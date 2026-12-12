@@ -4,6 +4,7 @@
 #include "precomp.h"
 
 #include "framework.h"
+#include "XamlCompositionBrush.h"
 #include "focusmgr.h"
 #include "DOCollection.h"
 
@@ -45,12 +46,12 @@ _Check_return_ HRESULT FxCallbacks::FrameworkCallbacks_LoadThemeResources()
     return E_NOTIMPL;
 }
 
-_Check_return_ HRESULT FxCallbacks::XamlCompositionBrushBase_OnConnected(_In_ CDependencyObject* object)
+_Check_return_ HRESULT CXamlCompositionBrush::NotifyConnected()
 {
     return E_NOTIMPL;
 }
 
-_Check_return_ HRESULT FxCallbacks::XamlCompositionBrushBase_OnDisconnected(_In_ CDependencyObject* object)
+_Check_return_ HRESULT CXamlCompositionBrush::NotifyDisconnected()
 {
     return E_NOTIMPL;
 }
@@ -77,12 +78,12 @@ _Check_return_ HRESULT FxCallbacks::DxamlCore_OnCompositionContentStateChangedFo
     return E_NOTIMPL;
 }
 
-_Check_return_ HRESULT FxCallbacks::XamlCompositionBrushBase_OnElementConnected(_In_ CDependencyObject* object, _In_ CDependencyObject* connectedElement)
+_Check_return_ HRESULT CXamlCompositionBrush::NotifyElementConnected(_In_ CDependencyObject* connectedElement)
 {
     return E_NOTIMPL;
 }
 
-bool FxCallbacks::XamlCompositionBrushBase_HasPrivateOverrides(_In_ CDependencyObject* object)
+bool CXamlCompositionBrush::HasConnectionOverrides()
 {
     return false;
 }

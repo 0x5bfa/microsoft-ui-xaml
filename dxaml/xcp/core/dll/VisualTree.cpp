@@ -57,11 +57,7 @@ _Check_return_ HRESULT VisualTree::Shutdown()
     // called during PutPublicRootVisual() where LTEs should survive root replacement.
     ClearTestLTEs();
 
-    if (m_xamlRoot)
-    {
-        FxCallbacks::XamlRoot_UpdatePeg(m_xamlRoot.Get(), false);
-        m_xamlRoot = nullptr;
-    }
+    ReleaseXamlRoot();
 
     if (m_rootVisual)
     {
@@ -1631,18 +1627,6 @@ void VisualTree::CloseAllPopupsForTreeReset()
     {
         m_popupRoot->CloseAllPopupsForTreeReset();
     }
-}
-
-IInspectable* VisualTree::GetOrCreateXamlRootNoRef()
-{
-    if (m_xamlRoot == nullptr)
-    {
-        m_xamlRoot.Attach(FxCallbacks::XamlRoot_Create(this));
-        // Although we hold a reference to the xamlroot here, the object is not being pegged like we expect
-        // and we must peg it explicitly here.
-        FxCallbacks::XamlRoot_UpdatePeg(m_xamlRoot.Get(), true);
-    }
-    return GetXamlRootNoRef();
 }
 
 IInspectable* VisualTree::GetXamlRootNoRef() const

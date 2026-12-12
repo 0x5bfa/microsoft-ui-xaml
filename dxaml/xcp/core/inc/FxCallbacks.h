@@ -376,9 +376,7 @@ namespace FxCallbacks
 
     _Check_return_ HRESULT ToolTipService_OnOwnerLostFocus(_In_ CDependencyObject* sender, _In_ CRoutedEventArgs* args);
 
-    _Check_return_ HRESULT XamlCompositionBrushBase_OnConnected(_In_ CDependencyObject* object);
 
-    _Check_return_ HRESULT XamlCompositionBrushBase_OnDisconnected(_In_ CDependencyObject* object);
 
     _Check_return_ HRESULT AutoSuggestBox_OnInkingStarted(_In_ CDependencyObject* autoSuggestBox, _In_ CDependencyObject* inkingBox);
 
@@ -386,9 +384,7 @@ namespace FxCallbacks
 
     _Check_return_ HRESULT AutoSuggestBox_OnInkingFunctionButtonClicked(_In_ CDependencyObject* autoSuggestBox);
 
-    _Check_return_ HRESULT XamlCompositionBrushBase_OnElementConnected(_In_ CDependencyObject* object, _In_ CDependencyObject* connectedElement);
 
-    bool XamlCompositionBrushBase_HasPrivateOverrides(_In_ CDependencyObject* object);
 
     _Check_return_ HRESULT PasswordBox_OnPasswordChangingHandler(_In_ CPasswordBox* const nativePasswordBox, _In_ bool passwordChanged);
 
@@ -490,10 +486,6 @@ namespace FxCallbacks
 
     _Check_return_ HRESULT PasswordBox_QueueUpdateSelectionFlyoutVisibility(_In_ CDependencyObject* nativeControl);
 
-    IInspectable* XamlRoot_Create(_In_ VisualTree* visualTree);
-    void XamlRoot_RaiseChanged(_In_ IInspectable* xamlRootInsp);
-    void XamlRoot_RaiseInputActivationChanged(_In_ IInspectable* xamlRootInsp);
-    void XamlRoot_UpdatePeg(_In_ IInspectable* xamlRootInsp, bool peg);
 
     _Check_return_ HRESULT FrameworkApplication_GetRequiresPointerMode(_Out_ xaml::ApplicationRequiresPointerMode* value);
 

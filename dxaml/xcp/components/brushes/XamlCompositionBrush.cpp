@@ -6,7 +6,6 @@
 #include "XamlCompositionBrush.h"
 #include <vector>
 #include <algorithm>
-#include <FxCallbacks.h>
 
 CXamlCompositionBrush::CXamlCompositionBrush(_In_ CCoreServices *pCore)
     : CBrush(pCore)
@@ -137,7 +136,7 @@ _Check_return_ HRESULT CXamlCompositionBrush::OnSkippedLiveLeave()
 _Check_return_ HRESULT CXamlCompositionBrush::FireOnConnected()
 {
 
-    if (FxCallbacks::XamlCompositionBrushBase_HasPrivateOverrides(this))
+    if (HasConnectionOverrides())
     {
         // Prune the live parents list by removing the expired weak pointers
         auto it = /*[nodiscard] forcing to assign return value*/
@@ -163,7 +162,7 @@ _Check_return_ HRESULT CXamlCompositionBrush::FireOnConnected()
                     // tree in FireOnDisconnected, so if a parent is added, removed, and re-added we will not fire
                     // another OnElementConnected.
                     m_liveParents.emplace(parentWeakRef);
-                    const HRESULT hr = FxCallbacks::XamlCompositionBrushBase_OnElementConnected(this, parent);
+                    const HRESULT hr = NotifyElementConnected(parent);
                     if (FAILED(hr))
                     {
                         hrFromApp = hr;
@@ -179,7 +178,7 @@ _Check_return_ HRESULT CXamlCompositionBrush::FireOnConnected()
     if (!m_isParentedToUIElement && CheckUIElementParent())
     {
         // Note: We trigger OnConnected() here in core EnterImpl since the DXaml peer may not exist yet
-        IFC_RETURN(FxCallbacks::XamlCompositionBrushBase_OnConnected(static_cast<CDependencyObject*>(this)));
+        IFC_RETURN(NotifyConnected());
         m_isParentedToUIElement = true;
     }
 
@@ -200,7 +199,7 @@ _Check_return_ HRESULT CXamlCompositionBrush::FireOnDisconnected()
     if (m_isParentedToUIElement &&
         (!CheckUIElementParent() || !IsActive()))
     {
-        IFC_RETURN(FxCallbacks::XamlCompositionBrushBase_OnDisconnected(static_cast<CDependencyObject*>(this)));
+        IFC_RETURN(NotifyDisconnected());
         m_isParentedToUIElement = false;
 
         // After disconnection, we'll fire new OnElementConnected events for each new element again

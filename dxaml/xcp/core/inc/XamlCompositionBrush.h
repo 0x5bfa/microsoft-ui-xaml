@@ -17,6 +17,10 @@ private:
         _Outptr_ IPALAcceleratedBrush **ppBrush);
 
     bool CheckUIElementParent();
+    bool HasConnectionOverrides();
+    _Check_return_ HRESULT NotifyConnected();
+    _Check_return_ HRESULT NotifyDisconnected();
+    _Check_return_ HRESULT NotifyElementConnected(_In_ CDependencyObject* element);
     _Check_return_ HRESULT FireOnConnected();
     _Check_return_ HRESULT FireOnDisconnected();
 

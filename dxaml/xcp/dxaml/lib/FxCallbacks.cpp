@@ -972,18 +972,6 @@ namespace FxCallbacks
     _Check_return_ HRESULT ToolTipService_OnOwnerLostFocus(_In_ CDependencyObject* sender, _In_ CRoutedEventArgs* args)
         { return ToolTipService::OnOwnerLostFocusFromCore(sender, args); }
 
-    _Check_return_ HRESULT XamlCompositionBrushBase_OnConnected(_In_ CDependencyObject* object)
-        { return DirectUI::XamlCompositionBrushBase::OnConnectedFromCore(object); }
-
-    _Check_return_ HRESULT XamlCompositionBrushBase_OnDisconnected(_In_ CDependencyObject* object)
-        { return DirectUI::XamlCompositionBrushBase::OnDisconnectedFromCore(object); }
-
-    _Check_return_ HRESULT XamlCompositionBrushBase_OnElementConnected(_In_ CDependencyObject* object, _In_ CDependencyObject* connectedElement)
-        { return DirectUI::XamlCompositionBrushBase::OnElementConnectedFromCore(object, connectedElement); }
-
-    bool XamlCompositionBrushBase_HasPrivateOverrides(_In_ CDependencyObject* object)
-        { return DirectUI::XamlCompositionBrushBase::HasPrivateOverrides(object); }
-
     _Check_return_ HRESULT UIElement_OnBringIntoViewRequested(_In_ CUIElement* pUIElement, _In_ CRoutedEventArgs* args)
         { return DirectUI::UIElement::OnBringIntoViewRequestedFromCore(pUIElement, args); }
 
@@ -1134,30 +1122,6 @@ namespace FxCallbacks
 
     _Check_return_ HRESULT PasswordBox_QueueUpdateSelectionFlyoutVisibility(_In_ CDependencyObject* nativeControl)
         { return DirectUI::PasswordBox::QueueUpdateSelectionFlyoutVisibility(nativeControl); }
-
-    IInspectable* XamlRoot_Create(_In_ VisualTree* visualTree)
-        { return DirectUI::XamlRoot::Create(visualTree); }
-
-    void XamlRoot_RaiseChanged(_In_ IInspectable* xamlRootInsp)
-    {
-        ctl::ComPtr<DirectUI::XamlRoot> xamlRoot;
-        IGNOREHR(ctl::do_query_interface(xamlRoot, xamlRootInsp));
-        VERIFYHR(xamlRoot->RaiseChangedEvent());
-    }
-
-    void XamlRoot_RaiseInputActivationChanged(_In_ IInspectable* xamlRootInsp)
-    {
-        ctl::ComPtr<DirectUI::XamlRoot> xamlRoot;
-        IGNOREHR(ctl::do_query_interface(xamlRoot, xamlRootInsp));
-        IGNOREHR(xamlRoot->RaiseInputActivationChangedEvent());
-    }
-
-    void XamlRoot_UpdatePeg(_In_ IInspectable* xamlRootInsp, bool peg)
-    {
-        ctl::ComPtr<DirectUI::XamlRoot> xamlRoot;
-        IGNOREHR(ctl::do_query_interface(xamlRoot, xamlRootInsp));
-        xamlRoot->UpdatePeg(peg);
-    }
 
     _Check_return_ HRESULT FrameworkApplication_GetRequiresPointerMode(_Out_ xaml::ApplicationRequiresPointerMode* value)
     {

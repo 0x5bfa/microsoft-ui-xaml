@@ -35,28 +35,13 @@ XamlCompositionBrushBase::OnConnectedImpl()
     return S_OK;
 }
 
-// Triggers call to app's OnDisconnected()
-_Check_return_ HRESULT
-XamlCompositionBrushBase::OnConnectedFromCore(_In_ CDependencyObject* object)
+_Check_return_ HRESULT CXamlCompositionBrush::NotifyConnected()
 {
-    ctl::ComPtr<DependencyObject> peerAsDO;
-    ctl::ComPtr<XamlCompositionBrushBase> peer;
-
-    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(object, &peerAsDO));
-    IFC_RETURN(peerAsDO.As(&peer));
-
-    IFC_RETURN(peer->OnConnectedHelper());
-
-    return S_OK;
-}
-
-// Call app's OnConnected override. Typically, an app would construct the WUC brush
-// in this function and assign XCBB.CompositionBrush property, however the brush could also
-// have been assigned earlier.
-_Check_return_ HRESULT
-XamlCompositionBrushBase::OnConnectedHelper()
-{
-    IFC_RETURN(OnConnectedProtected());
+    ctl::ComPtr<DependencyObject> instance;
+    ctl::ComPtr<XamlCompositionBrushBase> brush;
+    IFC_RETURN(DependencyObject::GetRuntimeInterface(this, &instance));
+    IFC_RETURN(instance.As(&brush));
+    IFC_RETURN(brush->OnConnectedProtected());
     return S_OK;
 }
 
@@ -67,34 +52,21 @@ XamlCompositionBrushBase::OnDisconnectedImpl()
     return S_OK;
 }
 
-// Triggers call to app's OnDisconnected()
-_Check_return_ HRESULT
-XamlCompositionBrushBase::OnDisconnectedFromCore(_In_ CDependencyObject* object)
+_Check_return_ HRESULT CXamlCompositionBrush::NotifyDisconnected()
 {
-    ctl::ComPtr<DependencyObject> peerAsDO;
-    ctl::ComPtr<XamlCompositionBrushBase> peer;
-
-    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(object, &peerAsDO));
-    IFC_RETURN(peerAsDO.As(&peer));
-
-    IFC_RETURN(peer->OnDisconnectedHelper());
-
-    return S_OK;
-}
-
-// Invoke user provided OnDisconnected function. Note we do not dispose the WUC brush here.
-_Check_return_ HRESULT
-XamlCompositionBrushBase::OnDisconnectedHelper()
-{
-    IFC_RETURN(OnDisconnectedProtected());
+    ctl::ComPtr<DependencyObject> instance;
+    ctl::ComPtr<XamlCompositionBrushBase> brush;
+    IFC_RETURN(DependencyObject::GetRuntimeInterface(this, &instance));
+    IFC_RETURN(instance.As(&brush));
+    IFC_RETURN(brush->OnDisconnectedProtected());
     return S_OK;
 }
 
 _Check_return_ HRESULT
-XamlCompositionBrushBase::OnElementConnectedFromCore(_In_ CDependencyObject* object, _In_ CDependencyObject* connectedElement)
+CXamlCompositionBrush::NotifyElementConnected(_In_ CDependencyObject* connectedElement)
 {
     ctl::ComPtr<XamlCompositionBrushBase> thisPeer;
-    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface<XamlCompositionBrushBase>(object, &thisPeer));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface<XamlCompositionBrushBase>(this, &thisPeer));
 
     if (thisPeer->GetPrivateOverridesNoRef())
     {
@@ -107,10 +79,10 @@ XamlCompositionBrushBase::OnElementConnectedFromCore(_In_ CDependencyObject* obj
     return S_OK;
 }
 
-bool XamlCompositionBrushBase::HasPrivateOverrides(_In_ CDependencyObject* object)
+bool CXamlCompositionBrush::HasConnectionOverrides()
 {
     ctl::ComPtr<XamlCompositionBrushBase> thisPeer;
-    IFCFAILFAST(DirectUI::DependencyObject::GetRuntimeInterface<XamlCompositionBrushBase>(object, &thisPeer));
+    IFCFAILFAST(DirectUI::DependencyObject::GetRuntimeInterface<XamlCompositionBrushBase>(this, &thisPeer));
     return thisPeer->GetPrivateOverridesNoRef() != nullptr;
 }
 

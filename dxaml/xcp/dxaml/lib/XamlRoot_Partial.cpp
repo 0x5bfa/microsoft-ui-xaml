@@ -25,6 +25,49 @@ using namespace DirectUI;
     return iinsp;
 }
 
+IInspectable* VisualTree::GetOrCreateXamlRootNoRef()
+{
+    if (!m_xamlRoot)
+    {
+        m_xamlRoot.Attach(XamlRoot::Create(this));
+        ctl::ComPtr<XamlRoot> root;
+        IFCFAILFAST(ctl::do_query_interface(root, m_xamlRoot.Get()));
+        root->UpdatePeg(true);
+    }
+    return m_xamlRoot.Get();
+}
+
+void VisualTree::ReleaseXamlRoot()
+{
+    if (m_xamlRoot)
+    {
+        ctl::ComPtr<XamlRoot> root;
+        IFCFAILFAST(ctl::do_query_interface(root, m_xamlRoot.Get()));
+        root->UpdatePeg(false);
+        m_xamlRoot = nullptr;
+    }
+}
+
+void VisualTree::RaiseXamlRootChanged()
+{
+    if (m_xamlRoot)
+    {
+        ctl::ComPtr<XamlRoot> root;
+        IFCFAILFAST(ctl::do_query_interface(root, m_xamlRoot.Get()));
+        VERIFYHR(root->RaiseChangedEvent());
+    }
+}
+
+void VisualTree::RaiseXamlRootInputActivationChanged()
+{
+    if (m_xamlRoot)
+    {
+        ctl::ComPtr<XamlRoot> root;
+        IFCFAILFAST(ctl::do_query_interface(root, m_xamlRoot.Get()));
+        IGNOREHR(root->RaiseInputActivationChangedEvent());
+    }
+}
+
 XamlRoot::~XamlRoot()
 {
     if (m_contentDialogMetadata)
