@@ -76,8 +76,6 @@ namespace FxCallbacks
 
     _Check_return_ HRESULT UIElement_GetCanManipulateElements(_In_ CUIElement* nativeTarget, _Out_ bool* fCanManipulateElementsByTouch, _Out_ bool* fCanManipulateElementsNonTouch, _Out_ bool* fCanManipulateElementsWithBringIntoViewport);
 
-    _Check_return_ HRESULT UIElement_SetManipulationHandler(_In_ CUIElement* nativeTarget, _In_opt_ void* nativeManipulationHandler);
-
     _Check_return_ HRESULT UIElement_SetManipulationHandlerWantsNotifications(_In_ CUIElement* nativeTarget, _In_ CUIElement* nativeManipulatedElement, _In_ bool fWantsNotifications);
 
     _Check_return_ HRESULT UIElement_SetPointedElement(_In_ CUIElement* nativeTarget, _In_ CDependencyObject* nativePointedElement);

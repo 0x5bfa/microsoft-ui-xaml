@@ -3,6 +3,7 @@
 
 #include "precomp.h"
 #include "ScrollViewer.g.h"
+#include "ScrollViewer.h"
 #include "PropertyMetadata.g.h"
 #include "ScrollBar.g.h"
 #include "ScrollContentPresenter.g.h"
@@ -152,7 +153,6 @@ ScrollViewer::ScrollViewer()
     , m_currentIsScrollInertiaEnabled(FALSE)
     , m_currentIsZoomInertiaEnabled(FALSE)
     , m_pDMStateChangeHandler(NULL)
-    , m_hManipulationHandler(NULL)
     , m_canManipulateElementsByTouch(FALSE)
     , m_canManipulateElementsNonTouch(FALSE)
     , m_canManipulateElementsWithBringIntoViewport(FALSE)
@@ -587,7 +587,7 @@ _Check_return_ HRESULT ScrollViewer::OnTreeParentUpdated(
 
     IFC(ScrollViewerGenerated::OnTreeParentUpdated(pNewParent, isParentAlive));
 
-    if (!m_hManipulationHandler)
+    if (!GetManipulationHandler())
     {
         // Register this ScrollViewer as a DM container when there is a parent, or pNewParent == NULL because
         // the ScrollViewer enters the tree as a RootVisual child.
@@ -7290,7 +7290,7 @@ _Check_return_ HRESULT ScrollViewer::OnPrimaryContentTransformChanged(
     FLOAT zoomFactor = 1.0f;
     UIElement* pManipulatedElementNoRef = NULL;
 
-    if (m_hManipulationHandler || zoomFactorChanged)
+    if (GetManipulationHandler() || zoomFactorChanged)
     {
         IFC(GetContentUIElement(&spContentUIElement));
         pManipulatedElementNoRef = spContentUIElement.Cast<UIElement>();
@@ -7299,10 +7299,10 @@ _Check_return_ HRESULT ScrollViewer::OnPrimaryContentTransformChanged(
     if (pManipulatedElementNoRef)
     {
         BOOLEAN isInUnstoppedManipulation = IsInUnstoppedManipulation();
-        if (m_hManipulationHandler && !(isInUnstoppedManipulation && !m_trManipulatableElement))
+        if (GetManipulationHandler() && !(isInUnstoppedManipulation && !m_trManipulatableElement))
         {
-            IFC(CoreImports::ManipulationHandler_NotifyPrimaryContentTransformChanged(
-                m_hManipulationHandler,
+            IFCEXPECT(GetManipulationHandler());
+            IFC(GetManipulationHandler()->NotifyPrimaryContentTransformChanged(
                 static_cast<CUIElement*>(pManipulatedElementNoRef->GetHandle()),
                 static_cast<bool>(isInUnstoppedManipulation),
                 static_cast<bool>(translationXChanged),
@@ -8023,7 +8023,7 @@ _Check_return_ HRESULT ScrollViewer::GetManipulationConfigurations(
         *ppConfigurations = NULL;
     }
 
-    if (!m_hManipulationHandler)
+    if (!GetManipulationHandler())
     {
         // No manipulation is feasible without a manipulation handler.
         goto Cleanup;
@@ -8767,7 +8767,7 @@ _Check_return_ HRESULT ScrollViewer::BringIntoViewport(
 
     *pHandled = FALSE;
 
-    if (m_hManipulationHandler)
+    if (GetManipulationHandler())
     {
         // Make sure the ScrollViewer can manipulate its content with bring-into-viewport calls.
         BOOLEAN canManipulateElementsByTouch = FALSE;
@@ -8830,15 +8830,15 @@ _Check_return_ HRESULT ScrollViewer::BringIntoViewportInternal(
     ASSERT(pHandled);
     *pHandled = FALSE;
 
-    if (m_hManipulationHandler)
+    if (GetManipulationHandler())
     {
         ctl::ComPtr<xaml::IUIElement> spContentUIElement;
 
         IFC(GetContentUIElement(&spContentUIElement));
         if (spContentUIElement)
         {
-            IFC(CoreImports::ManipulationHandler_BringIntoViewport(
-                m_hManipulationHandler,
+            IFCEXPECT(GetManipulationHandler());
+            IFC(GetManipulationHandler()->BringIntoViewport(
                 static_cast<CUIElement*>(spContentUIElement.Cast<UIElement>()->GetHandle()),
                 bounds,
                 translateX,
@@ -8872,15 +8872,15 @@ _Check_return_ HRESULT ScrollViewer::SetDirectManipulationOverridingZoomBoundari
     FLOAT minZoomFactor = 1.0f;
     FLOAT maxZoomFactor = 1.0f;
 
-    if (m_hManipulationHandler)
+    if (GetManipulationHandler())
     {
         ctl::ComPtr<xaml::IUIElement> spContentUIElement;
 
         IFC(GetContentUIElement(&spContentUIElement));
         if (spContentUIElement)
         {
-            IFC(CoreImports::ManipulationHandler_GetPrimaryContentTransform(
-                m_hManipulationHandler,
+            IFCEXPECT(GetManipulationHandler());
+            IFC(GetManipulationHandler()->GetPrimaryContentTransform(
                 static_cast<CUIElement*>(spContentUIElement.Cast<UIElement>()->GetHandle()),
                 FALSE /*fForBringIntoViewport*/,
                 translationX,
@@ -9043,15 +9043,15 @@ _Check_return_ HRESULT ScrollViewer::SetConstantVelocities(
 {
     HRESULT hr = S_OK;
 
-    if (m_hManipulationHandler)
+    if (GetManipulationHandler())
     {
         ctl::ComPtr<xaml::IUIElement> spContentUIElement;
 
         IFC(GetContentUIElement(&spContentUIElement));
         if (spContentUIElement)
         {
-            IFC(CoreImports::ManipulationHandler_SetConstantVelocities(
-                m_hManipulationHandler,
+            IFCEXPECT(GetManipulationHandler());
+            IFC(GetManipulationHandler()->SetConstantVelocities(
                 static_cast<CUIElement*>(spContentUIElement.Cast<UIElement>()->GetHandle()),
                 dx,
                 dy));
@@ -9080,15 +9080,15 @@ _Check_return_ HRESULT ScrollViewer::ProcessInputMessage(
     bool fHandled = false;
 
     isHandled = FALSE;
-    if (m_hManipulationHandler)
+    if (GetManipulationHandler())
     {
         ctl::ComPtr<xaml::IUIElement> spContentUIElement;
 
         IFC(GetContentUIElement(&spContentUIElement));
         if (spContentUIElement)
         {
-            IFC(CoreImports::ManipulationHandler_ProcessInputMessage(
-                m_hManipulationHandler,
+            IFCEXPECT(GetManipulationHandler());
+            IFC(GetManipulationHandler()->ProcessInputMessage(
                 static_cast<CUIElement*>(spContentUIElement.Cast<UIElement>()->GetHandle()),
                 ignoreFlowDirection,
                 fHandled));
@@ -9940,7 +9940,7 @@ _Check_return_ HRESULT ScrollViewer::OnSnapPointsChanged(
 {
     HRESULT hr = S_OK;
 
-    if (m_hManipulationHandler)
+    if (GetManipulationHandler())
     {
         ctl::ComPtr<xaml::IUIElement> spContentUIElement;
 
@@ -9948,10 +9948,10 @@ _Check_return_ HRESULT ScrollViewer::OnSnapPointsChanged(
         if (spContentUIElement)
         {
             // Let the ManipulationHandler know about these snap point changes
-            IFC(CoreImports::ManipulationHandler_NotifySnapPointsChanged(
-                m_hManipulationHandler,
+            IFCEXPECT(GetManipulationHandler());
+            IFC(GetManipulationHandler()->NotifySnapPointsChanged(
                 static_cast<CUIElement*>(spContentUIElement.Cast<UIElement>()->GetHandle()),
-                static_cast<XUINT8>(motionType)));
+                static_cast<XDMMotionTypes>(motionType)));
         }
     }
 
@@ -10095,7 +10095,7 @@ _Check_return_ HRESULT ScrollViewer::OnManipulatabilityAffectingPropertyChanged(
     }
 #endif // DM_DEBUG
 
-    if (m_hManipulationHandler)
+    if (GetManipulationHandler())
     {
         IFC(GetManipulationConfigurations(
             pIsInLiveTree,
@@ -10151,8 +10151,8 @@ _Check_return_ HRESULT ScrollViewer::OnManipulatabilityAffectingPropertyChanged(
                 }
 
                 m_canManipulateElementsWithAsyncBringIntoViewport = canManipulateElementsWithAsyncBringIntoViewport;
-                IFC(CoreImports::ManipulationHandler_NotifyCanManipulateElements(
-                    m_hManipulationHandler,
+                IFCEXPECT(GetManipulationHandler());
+                IFC(GetManipulationHandler()->NotifyCanManipulateElements(
                     m_canManipulateElementsByTouch = canManipulateElementsByTouch,
                     m_canManipulateElementsNonTouch = canManipulateElementsNonTouch,
                     m_canManipulateElementsWithBringIntoViewport = canManipulateElementsWithBringIntoViewport));
@@ -10185,8 +10185,8 @@ _Check_return_ HRESULT ScrollViewer::OnManipulatabilityAffectingPropertyChanged(
                 {
                     m_isCanManipulateElementsInvalid = FALSE;
                     m_canManipulateElementsWithAsyncBringIntoViewport = canManipulateElementsWithAsyncBringIntoViewport;
-                    IFC(CoreImports::ManipulationHandler_NotifyCanManipulateElements(
-                        m_hManipulationHandler,
+                    IFCEXPECT(GetManipulationHandler());
+                    IFC(GetManipulationHandler()->NotifyCanManipulateElements(
                         m_canManipulateElementsByTouch = canManipulateElementsByTouch,
                         m_canManipulateElementsNonTouch = canManipulateElementsNonTouch,
                         m_canManipulateElementsWithBringIntoViewport));
@@ -10308,7 +10308,7 @@ _Check_return_ HRESULT ScrollViewer::OnViewportConfigurationsAffectingPropertyCh
     }
 #endif // DM_DEBUG
 
-    if (m_hManipulationHandler)
+    if (GetManipulationHandler())
     {
         if (IsInDirectManipulation())
         {
@@ -10389,7 +10389,7 @@ _Check_return_ HRESULT ScrollViewer::OnViewportAffectingPropertyChanged(
 
     // When DManip-on-DComp is turned on, DManip needs to be aware of the latest viewport sizes so that its content can be properly aligned based on
     // the current alignments, even outside a manipulation.
-    if (m_hManipulationHandler &&
+    if (GetManipulationHandler() &&
         (m_isManipulationHandlerInterestedInNotifications || IsInManipulation() || (configurationsChanged && m_trManipulatableElement) ||
          (boundsChanged && m_trManipulatableElement)))
     {
@@ -10398,8 +10398,8 @@ _Check_return_ HRESULT ScrollViewer::OnViewportAffectingPropertyChanged(
         IFC(GetContentUIElement(&spContentUIElement));
         if (spContentUIElement)
         {
-            IFC(CoreImports::ManipulationHandler_NotifyViewportChanged(
-                m_hManipulationHandler,
+            IFCEXPECT(GetManipulationHandler());
+            IFC(GetManipulationHandler()->NotifyViewportChanged(
                 static_cast<CUIElement*>(spContentUIElement.Cast<UIElement>()->GetHandle()),
                 static_cast<bool>(IsInManipulation()),
                 static_cast<bool>(boundsChanged),
@@ -10736,7 +10736,7 @@ _Check_return_ HRESULT ScrollViewer::OnPrimaryContentChanged(
 
     // When DManip-on-DComp is turned on, DManip needs to be aware of the latest content sizes so that the content can be properly aligned based on
     // the current alignments, even outside a manipulation.
-    if (m_hManipulationHandler &&
+    if (GetManipulationHandler() &&
         (m_isManipulationHandlerInterestedInNotifications ||
          IsInManipulation() ||
          (layoutRefreshed && m_trManipulatableElement) ||
@@ -10747,8 +10747,8 @@ _Check_return_ HRESULT ScrollViewer::OnPrimaryContentChanged(
         IFC(GetContentUIElement(&spContentUIElement));
         if (spContentUIElement)
         {
-            IFC(CoreImports::ManipulationHandler_NotifyPrimaryContentChanged(
-                m_hManipulationHandler,
+            IFCEXPECT(GetManipulationHandler());
+            IFC(GetManipulationHandler()->NotifyPrimaryContentChanged(
                 static_cast<CUIElement*>(spContentUIElement.Cast<UIElement>()->GetHandle()),
                 static_cast<bool>(IsInManipulation()),
                 static_cast<bool>(layoutRefreshed),
@@ -10970,43 +10970,46 @@ Cleanup:
     RRETURN(hr);
 }
 
-//-------------------------------------------------------------------------
-//
-//  Function:   ScrollViewer::put_ManipulationHandler
-//
-//  Synopsis:
-//    Called to set a manipulation handler used in control-to-InputManager notifications.
-//
-//-------------------------------------------------------------------------
-_Check_return_ HRESULT ScrollViewer::put_ManipulationHandler(
-    _In_opt_ HANDLE hManipulationHandler)
+IDirectManipulationContainerHandler* ScrollViewer::GetManipulationHandler() const
 {
-    HRESULT hr = S_OK;
+    const auto owner = static_cast<CScrollViewer*>(GetUnifiedCoreObject());
+    ASSERT(owner);
+    return owner->GetManipulationHandler();
+}
 
-#ifdef DM_DEBUG
-    if (DMSV_TraceDbg())
+_Check_return_ HRESULT CScrollViewer::SetManipulationContainerHandler(_In_opt_ IDirectManipulationContainerHandler* handler)
+{
+    m_manipulationHandler = handler;
+    if (handler)
     {
-        IGNOREHR(gps->DebugTrace(static_cast<XDebugTraceType>(XCP_TRACE_DM_SCROLLVIEWER | DMSV_DBG) /*traceType*/,
-            L"DMSV[0x%p]:  put_ManipulationHandler - setting hManipulationHandler=0x%p.", this, hManipulationHandler));
+        ctl::ComPtr<DependencyObject> instance;
+        IFC_RETURN(DependencyObject::GetRuntimeInterface(this, &instance));
+        IFC_RETURN(instance.Cast<ScrollViewer>()->OnManipulationHandlerAttached());
     }
-#endif // DM_DEBUG
+    return S_OK;
+}
 
-    m_hManipulationHandler = hManipulationHandler;
-    if (m_hManipulationHandler)
+void CScrollViewer::ClearManipulationContainerHandler(_In_ IDirectManipulationContainerHandler* handler)
+{
+    if (m_manipulationHandler == handler)
     {
-        IFC(OnManipulatabilityAffectingPropertyChanged(
-            NULL  /*pIsInLiveTree*/,
-            FALSE /*isCachedPropertyChanged*/,
-            FALSE /*isContentChanged*/,
-            FALSE /*isAffectingConfigurations*/,
-            FALSE /*isAffectingTouchConfiguration*/));
-        // make sure any changes that were set while the handler was not
-        // available are reflected.
-        IFC(OnPrimaryContentTransformChanged(TRUE /*translationXChanged*/, TRUE /*translationYChanged*/, TRUE /*zoomFactorChanged*/));
+        m_manipulationHandler = nullptr;
+        SetIsDirectManipulationContainer(false);
     }
+}
 
-Cleanup:
-    RRETURN(hr);
+_Check_return_ HRESULT ScrollViewer::OnManipulationHandlerAttached()
+{
+    IFC_RETURN(OnManipulatabilityAffectingPropertyChanged(
+        nullptr /*pIsInLiveTree*/,
+        false /*isCachedPropertyChanged*/,
+        false /*isContentChanged*/,
+        false /*isAffectingConfigurations*/,
+        false /*isAffectingTouchConfiguration*/));
+
+    // Publish changes made before the manipulation handler was attached.
+    IFC_RETURN(OnPrimaryContentTransformChanged(true /*translationXChanged*/, true /*translationYChanged*/, true /*zoomFactorChanged*/));
+    return S_OK;
 }
 
 //-------------------------------------------------------------------------
@@ -11022,7 +11025,7 @@ _Check_return_ HRESULT ScrollViewer::NotifyManipulatableElementChanged()
 {
     HRESULT hr = S_OK;
 
-    if (m_hManipulationHandler)
+    if (GetManipulationHandler())
     {
         ctl::ComPtr<xaml::IUIElement> spContentUIElement;
         UIElement* pManipulatableElementNoRef = NULL;
@@ -11056,8 +11059,8 @@ _Check_return_ HRESULT ScrollViewer::NotifyManipulatableElementChanged()
             }
 
             // Let the ManipulationHandler know about this manipulatable element change
-            IFC(CoreImports::ManipulationHandler_NotifyManipulatableElementChanged(
-                m_hManipulationHandler,
+            IFCEXPECT(GetManipulationHandler());
+            IFC(GetManipulationHandler()->NotifyManipulatableElementChanged(
                 static_cast<CUIElement*>(m_trManipulatableElement ? m_trManipulatableElement.Cast<UIElement>()->GetHandle() : NULL /*pOldManipulatableElement*/),
                 static_cast<CUIElement*>(pManipulatableElementNoRef ? pManipulatableElementNoRef->GetHandle() : NULL /*pNewManipulatableElement*/)));
 
@@ -13153,7 +13156,7 @@ _Check_return_ HRESULT ScrollViewer::IsBringIntoViewportNeeded(_Out_ bool * brin
     *bringIntoViewportNeeded = false;
 
     // We might not have a manipulation handler yet.  If not, assume we need a bring into view.
-    if (!m_hManipulationHandler)
+    if (!GetManipulationHandler())
     {
         *bringIntoViewportNeeded = true;
         return S_OK;
@@ -13177,8 +13180,8 @@ _Check_return_ HRESULT ScrollViewer::IsBringIntoViewportNeeded(_Out_ bool * brin
     XFLOAT manipulationHandlerUncompressedZoomFactor = 1.0f;
     FLOAT manipulationHandlerZoomFactorX = 1.0f;
     FLOAT manipulationHandlerZoomFactorY = 1.0f;
-    IFC_RETURN(CoreImports::ManipulationHandler_GetPrimaryContentTransform(
-        m_hManipulationHandler,
+    IFCEXPECT_RETURN(GetManipulationHandler());
+    IFC_RETURN(GetManipulationHandler()->GetPrimaryContentTransform(
         static_cast<CUIElement*>(pManipulatedElementNoRef->GetHandle()),
         TRUE /*fForBringIntoViewport*/,
         manipulationHandlerTranslationX,
@@ -13247,7 +13250,7 @@ _Check_return_ HRESULT ScrollViewer::NotifyBringIntoViewportNeeded(
 
     IFCPTR(pManipulatedElement);
 
-    if (m_hManipulationHandler && !m_isInDirectManipulationSync)
+    if (GetManipulationHandler() && !m_isInDirectManipulationSync)
     {
         XFLOAT manipulationHandlerTranslationX = 0.0f;
         XFLOAT manipulationHandlerTranslationY = 0.0f;
@@ -13263,8 +13266,8 @@ _Check_return_ HRESULT ScrollViewer::NotifyBringIntoViewportNeeded(
         // This allows the DManip ZoomToRect method to be called instead of SetContentRect to preserve a (0, 0)
         // content offset if possible.
         // Access the current DManip transform and check if it's different from the ScrollViewer's current one.
-        IFC(CoreImports::ManipulationHandler_GetPrimaryContentTransform(
-            m_hManipulationHandler,
+        IFCEXPECT(GetManipulationHandler());
+        IFC(GetManipulationHandler()->GetPrimaryContentTransform(
             static_cast<CUIElement*>(pManipulatedElement->GetHandle()),
             TRUE /*fForBringIntoViewport*/,
             manipulationHandlerTranslationX,
@@ -13543,11 +13546,11 @@ _Check_return_ HRESULT ScrollViewer::HandleManipulationDelta(
     ASSERT(m_isInertial || xInertiaEndTranslation == 0.0f);
     ASSERT(m_isInertial || yInertiaEndTranslation == 0.0f);
     ASSERT(m_isInertial || zInertiaEndFactor == 1.0f);
-    ASSERT(m_hManipulationHandler);
+    ASSERT(GetManipulationHandler());
     ASSERT(IsInManipulation());
 
-    IFC(CoreImports::ManipulationHandler_GetPrimaryContentTransform(
-        m_hManipulationHandler,
+    IFCEXPECT(GetManipulationHandler());
+    IFC(GetManipulationHandler()->GetPrimaryContentTransform(
         static_cast<CUIElement*>(pManipulatedElement->GetHandle()),
         FALSE /*fForBringIntoViewport*/,
         translationX,
@@ -13930,7 +13933,7 @@ _Check_return_ HRESULT ScrollViewer::HandleManipulationLastDelta(
 
     IFCPTR(pManipulatedElement);
 
-    ASSERT(m_hManipulationHandler);
+    ASSERT(GetManipulationHandler());
     ASSERT(IsInManipulation());
 
     // Determine whether the ScrollContentPresenter is the IScrollInfo implementer or not
@@ -14310,7 +14313,7 @@ _Check_return_ HRESULT ScrollViewer::GetDManipView(
     *pVerticalOffset = 0.0;
     *pZoomFactor = 1.0f;
 
-    if (m_hManipulationHandler)
+    if (GetManipulationHandler())
     {
         ctl::ComPtr<xaml::IUIElement> spContentUIElement;
 
@@ -14326,8 +14329,8 @@ _Check_return_ HRESULT ScrollViewer::GetDManipView(
             FLOAT zoomFactorY = 1.0f;
 
             // Retrieve the DManip current transform from the DManip Service.
-            IFC_RETURN(CoreImports::ManipulationHandler_GetPrimaryContentTransform(
-                m_hManipulationHandler,
+            IFCEXPECT_RETURN(GetManipulationHandler());
+            IFC_RETURN(GetManipulationHandler()->GetPrimaryContentTransform(
                 static_cast<CUIElement*>(spContentUIElement.Cast<UIElement>()->GetHandle()),
                 TRUE /*fForBringIntoViewport*/,
                 translationX,
@@ -14436,15 +14439,14 @@ _Check_return_ HRESULT ScrollViewer::StopInertialManipulation()
 
     ASSERT(IsInManipulation());
 
-    if (m_isInertial && m_hManipulationHandler)
+    if (m_isInertial && GetManipulationHandler())
     {
         ctl::ComPtr<xaml::IUIElement> spContentUIElement;
         IFC_RETURN(GetContentUIElement(&spContentUIElement));
         if (spContentUIElement)
         {
             bool isHandled = false;
-            CUIDMContainerHandler* pUIDMContainerHandler = static_cast<CUIDMContainerHandler*>(m_hManipulationHandler);
-            IFC_RETURN(pUIDMContainerHandler->StopInertialViewport(static_cast<CUIElement*>(spContentUIElement.Cast<UIElement>()->GetHandle()), &isHandled));
+            IFC_RETURN(GetManipulationHandler()->StopInertialViewport(static_cast<CUIElement*>(spContentUIElement.Cast<UIElement>()->GetHandle()), &isHandled));
             if (isHandled)
             {
                 // Even though DManip stopped the current inertial manipulation, this ScrollViewer is still in an active manipulation state, ManipulationDelta.
@@ -15474,7 +15476,7 @@ _Check_return_ HRESULT ScrollViewer::NotifyHeadersParented()
     }
 #endif // DM_DEBUG
 
-    if (m_hManipulationHandler && m_trElementScrollContentPresenter)
+    if (GetManipulationHandler() && m_trElementScrollContentPresenter)
     {
         pScrollContentPresenter = m_trElementScrollContentPresenter.Cast<ScrollContentPresenter>();
 
@@ -15487,8 +15489,8 @@ _Check_return_ HRESULT ScrollViewer::NotifyHeadersParented()
             ASSERT(spHeader);
             pContentElementNoRef = static_cast<UIElement*>(spHeader.Get());
 
-            IFC(CoreImports::ManipulationHandler_NotifySecondaryContentAdded(
-                m_hManipulationHandler,
+            IFCEXPECT(GetManipulationHandler());
+            IFC(GetManipulationHandler()->NotifySecondaryContentAdded(
                 pManipulatableElementNoRef ? static_cast<CUIElement*>(pManipulatableElementNoRef->GetHandle()) : NULL,
                 static_cast<CUIElement*>(pContentElementNoRef->GetHandle()),
                 XcpDMContentTypeTopLeftHeader));
@@ -15500,8 +15502,8 @@ _Check_return_ HRESULT ScrollViewer::NotifyHeadersParented()
             ASSERT(spHeader);
             pContentElementNoRef = static_cast<UIElement*>(spHeader.Get());
 
-            IFC(CoreImports::ManipulationHandler_NotifySecondaryContentAdded(
-                m_hManipulationHandler,
+            IFCEXPECT(GetManipulationHandler());
+            IFC(GetManipulationHandler()->NotifySecondaryContentAdded(
                 pManipulatableElementNoRef ? static_cast<CUIElement*>(pManipulatableElementNoRef->GetHandle()) : NULL,
                 static_cast<CUIElement*>(pContentElementNoRef->GetHandle()),
                 XcpDMContentTypeTopHeader));
@@ -15513,8 +15515,8 @@ _Check_return_ HRESULT ScrollViewer::NotifyHeadersParented()
             ASSERT(spHeader);
             pContentElementNoRef = static_cast<UIElement*>(spHeader.Get());
 
-            IFC(CoreImports::ManipulationHandler_NotifySecondaryContentAdded(
-                m_hManipulationHandler,
+            IFCEXPECT(GetManipulationHandler());
+            IFC(GetManipulationHandler()->NotifySecondaryContentAdded(
                 pManipulatableElementNoRef ? static_cast<CUIElement*>(pManipulatableElementNoRef->GetHandle()) : NULL,
                 static_cast<CUIElement*>(pContentElementNoRef->GetHandle()),
                 XcpDMContentTypeLeftHeader));
@@ -15547,7 +15549,7 @@ _Check_return_ HRESULT ScrollViewer::NotifyHeaderParented(
 
     ASSERT(pHeader);
 
-    if (m_hManipulationHandler)
+    if (GetManipulationHandler())
     {
         IFC(GetContentUIElement(&spManipulatableElement));
         pManipulatableElementNoRef = spManipulatableElement.Cast<UIElement>();
@@ -15557,8 +15559,8 @@ _Check_return_ HRESULT ScrollViewer::NotifyHeaderParented(
             contentType = (isLeftHeader) ? XcpDMContentTypeTopLeftHeader : XcpDMContentTypeTopHeader;
         }
 
-        IFC(CoreImports::ManipulationHandler_NotifySecondaryContentAdded(
-            m_hManipulationHandler,
+        IFCEXPECT(GetManipulationHandler());
+        IFC(GetManipulationHandler()->NotifySecondaryContentAdded(
             pManipulatableElementNoRef ? static_cast<CUIElement*>(pManipulatableElementNoRef->GetHandle()) : NULL,
             static_cast<CUIElement*>(pContentElementNoRef->GetHandle()),
             contentType));
@@ -15595,12 +15597,12 @@ _Check_return_ HRESULT ScrollViewer::NotifyHeaderUnparented(
         isLeftHeader,
         TRUE /*associate*/));
 
-    if (m_hManipulationHandler)
+    if (GetManipulationHandler())
     {
         pManipulatableElementNoRef = m_trManipulatableElement.Cast<UIElement>();
 
-        IFC(CoreImports::ManipulationHandler_NotifySecondaryContentRemoved(
-            m_hManipulationHandler,
+        IFCEXPECT(GetManipulationHandler());
+        IFC(GetManipulationHandler()->NotifySecondaryContentRemoved(
             pManipulatableElementNoRef ? static_cast<CUIElement*>(pManipulatableElementNoRef->GetHandle()) : NULL,
             static_cast<CUIElement*>(pContentElementNoRef->GetHandle())));
     }

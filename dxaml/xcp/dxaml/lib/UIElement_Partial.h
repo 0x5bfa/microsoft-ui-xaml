@@ -180,9 +180,6 @@ namespace DirectUI
                 _Out_ BOOLEAN* pCanManipulateElementsWithBringIntoViewport);
 
             // Called to set a manipulation handler used in control-to-InputManager notifications
-            virtual _Check_return_ HRESULT put_ManipulationHandler(
-                _In_opt_ HANDLE hManipulationHandler);
-
             // Used to tell the container if the manipulation handler wants to be
             // aware of manipulation characteristic changes even though no manipulation
             // is in progress.
@@ -517,10 +514,6 @@ namespace DirectUI
                 _Out_ bool* pfCanManipulateElementsByTouch,
                 _Out_ bool* pfCanManipulateElementsNonTouch,
                 _Out_ bool* pfCanManipulateElementsWithBringIntoViewport);
-
-            static _Check_return_ HRESULT SetManipulationHandler(
-                _In_ CUIElement* nativeTarget,
-                _In_opt_ void* nativeManipulationHandler);
 
             static _Check_return_ HRESULT SetManipulationHandlerWantsNotifications(
                 _In_ CUIElement* nativeTarget,

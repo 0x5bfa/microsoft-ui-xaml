@@ -185,24 +185,7 @@ private:
 
 protected:
     // Destructor
-    ~CUIDMContainer() override
-    {
-#ifdef DMCNTNR_DBG
-        IGNOREHR(gps->DebugOutputSzNoEndl(L"DMC[0x%p]:   ~CUIDMContainer - destructor.\r\n", this));
-#endif // DMCNTNR_DBG
-
-        if (m_pCoreServices)
-        {
-            m_pCoreServices->Release();
-            m_pCoreServices = nullptr;
-        }
-
-        if (m_pDMContainerHandler)
-        {
-            m_pDMContainerHandler->Release();
-            m_pDMContainerHandler = nullptr;
-        }
-    }
+    ~CUIDMContainer() override;
 
 private:    
     CCoreServices* m_pCoreServices;

@@ -162,6 +162,7 @@ CUIDMContainerHandler::NotifySecondaryContentAdded(
     _In_ CUIElement* pContentElement,
     _In_ XDMContentType contentType)
 {
+    IFCEXPECT_RETURN(pContentElement);
     IFCEXPECT_ASSERT_RETURN(m_inputServices);
 
     const auto pUIElement = m_pUIElementWeakRef.lock();
@@ -188,6 +189,7 @@ CUIDMContainerHandler::NotifySecondaryContentRemoved(
     _In_opt_ CUIElement* pManipulatableElement,
     _In_ CUIElement* pContentElement)
 {
+    IFCEXPECT_RETURN(pContentElement);
     IFCEXPECT_ASSERT_RETURN(m_inputServices);
 
     const auto pUIElement = m_pUIElementWeakRef.lock();
@@ -221,6 +223,8 @@ CUIDMContainerHandler::NotifyViewportChanged(
     _In_ bool fVerticalOverpanModeChanged,
     _Out_ bool* pfConfigurationsUpdated)
 {
+    IFCEXPECT_RETURN(pManipulatedElement);
+    IFCEXPECT_RETURN(pfConfigurationsUpdated);
     IFCEXPECT_ASSERT_RETURN(m_inputServices);
 
     const auto pUIElement = m_pUIElementWeakRef.lock();
@@ -264,6 +268,7 @@ CUIDMContainerHandler::NotifyPrimaryContentChanged(
     _In_ bool fVerticalChanged,
     _In_ bool fZoomFactorBoundaryChanged)
 {
+    IFCEXPECT_RETURN(pManipulatedElement);
     IFCEXPECT_ASSERT_RETURN(m_inputServices);
 
     const auto pUIElement = m_pUIElementWeakRef.lock();
@@ -300,6 +305,7 @@ CUIDMContainerHandler::NotifyPrimaryContentTransformChanged(
     _In_ bool fTranslationYChanged,
     _In_ bool fZoomFactorChanged)
 {
+    IFCEXPECT_RETURN(pManipulatedElement);
     IFCEXPECT_ASSERT_RETURN(m_inputServices);
 
     const auto pUIElement = m_pUIElementWeakRef.lock();
@@ -325,6 +331,7 @@ CUIDMContainerHandler::NotifySnapPointsChanged(
     _In_ CUIElement* pManipulatedElement,
     _In_ XDMMotionTypes motionType)
 {
+    IFCEXPECT_RETURN(pManipulatedElement);
     IFCEXPECT_ASSERT_RETURN(m_inputServices);
 
     const auto pUIElement = m_pUIElementWeakRef.lock();
@@ -356,6 +363,7 @@ CUIDMContainerHandler::GetPrimaryContentTransform(
     _Out_ XFLOAT& zoomFactorX,
     _Out_ XFLOAT& zoomFactorY)
 {
+    IFCEXPECT_RETURN(pManipulatedElement);
     IFCEXPECT_ASSERT_RETURN(m_inputServices);
 
     const auto pUIElement = m_pUIElementWeakRef.lock();
@@ -402,6 +410,8 @@ CUIDMContainerHandler::BringIntoViewport(
     _In_ bool fIsForMakeVisible,
     _Out_ bool* pfHandled)
 {
+    IFCEXPECT_RETURN(pManipulatedElement);
+    IFCEXPECT_RETURN(pfHandled);
     IFCEXPECT_ASSERT_RETURN(m_inputServices);
 
     const auto pUIElement = m_pUIElementWeakRef.lock();
@@ -428,6 +438,7 @@ CUIDMContainerHandler::SetConstantVelocities(
     _In_ XFLOAT panXVelocity,
     _In_ XFLOAT panYVelocity)
 {
+    IFCEXPECT_RETURN(pManipulatedElement);
     IFCEXPECT_ASSERT_RETURN(m_inputServices);
 
     const auto pUIElement = m_pUIElementWeakRef.lock();
@@ -456,6 +467,8 @@ CUIDMContainerHandler::ProcessInputMessage(
     _In_ bool ignoreFlowDirection,
     _Out_ bool& fHandled)
 {
+    IFCEXPECT_RETURN(pManipulatedElement);
+    fHandled = false;
     IFCEXPECT_ASSERT_RETURN(m_inputServices);
 
     const auto pUIElement = m_pUIElementWeakRef.lock();

@@ -2080,6 +2080,13 @@ public:
         return m_fIsDirectManipulationCrossSlideContainer;
     }
 
+    virtual _Check_return_ HRESULT SetManipulationContainerHandler(_In_opt_ IDirectManipulationContainerHandler* handler)
+    {
+        return E_NOTIMPL;
+    }
+
+    virtual void ClearManipulationContainerHandler(_In_ IDirectManipulationContainerHandler* handler) {}
+
     void SetIsDirectManipulationContainer(bool isDMContainer)
     {
         m_fIsDirectManipulationContainer = isDMContainer;

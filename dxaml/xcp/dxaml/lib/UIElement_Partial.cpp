@@ -501,30 +501,6 @@ Cleanup:
     RRETURN(hr);
 }
 
-// Used to provide a manipulation handler for the control-to-InputManager notifications
-_Check_return_ HRESULT UIElement::SetManipulationHandler(
-    _In_ CUIElement* nativeTarget,
-    _In_opt_ void* nativeManipulationHandler)
-{
-    HRESULT hr = S_OK;
-    ctl::ComPtr<DependencyObject> spTarget;
-
-    IFCPTR(nativeTarget);
-
-    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
-
-    IFC(spTarget.Cast<UIElement>()->put_ManipulationHandler(static_cast<HANDLE>(nativeManipulationHandler)));
-
-Cleanup:
-    RRETURN(hr);
-}
-
-_Check_return_ HRESULT UIElement::put_ManipulationHandler(
-    _In_opt_ HANDLE hManipulationHandler)
-{
-    RRETURN(E_NOTIMPL);
-}
-
 // Used to tell the container if the manipulation handler wants to be
 // aware of manipulation characteristic changes even though no manipulation
 // is in progress.

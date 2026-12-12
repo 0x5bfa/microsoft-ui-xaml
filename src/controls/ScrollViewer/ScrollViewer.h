@@ -5,6 +5,8 @@
 #include "ScrollContentControl.h"
 #include <ComPtr.h>
 
+struct IDirectManipulationContainerHandler;
+
 class CScrollViewer: public CScrollContentControl
 {
 protected:
@@ -13,6 +15,10 @@ protected:
 
 public:
     DECLARE_UNIFIED_CREATE();
+
+    _Check_return_ HRESULT SetManipulationContainerHandler(_In_opt_ IDirectManipulationContainerHandler* handler) override;
+    void ClearManipulationContainerHandler(_In_ IDirectManipulationContainerHandler* handler) override;
+    IDirectManipulationContainerHandler* GetManipulationHandler() const { return m_manipulationHandler; }
 
     _Check_return_ HRESULT EnsureManipulationTransformPropertySet(
         _Outptr_result_nullonfailure_ WUComp::ICompositionPropertySet **result);
@@ -44,4 +50,6 @@ private:
     ctl::ComPtr<WUComp::ICompositionPropertySet> m_manipulationTransformPropertySet;
     ctl::ComPtr<WUComp::ICompositionObject> m_manipulationTransformCO;
     CUIElement* m_sharedPrimaryContentTransformOwner;
+    // The manipulation container owns this reference and clears it on detach.
+    IDirectManipulationContainerHandler* m_manipulationHandler{ nullptr };
 };

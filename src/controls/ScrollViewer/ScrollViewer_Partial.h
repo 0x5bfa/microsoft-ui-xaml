@@ -23,6 +23,9 @@
 #include "IScrollOwner.h"
 #include <DoubleUtil.h>
 
+class CScrollViewer;
+struct IDirectManipulationContainerHandler;
+
 // Default physical amount to scroll with Up/Down/Left/Right key
 #define ScrollViewerLineDelta (16.0f)
 
@@ -300,8 +303,6 @@ namespace DirectUI
 
         // Callback object used by a single listener that wants to be aware of DM state changes
         DirectManipulationStateChangeHandler* m_pDMStateChangeHandler;
-
-        HANDLE m_hManipulationHandler;
 
         // Last values returned by ScrollViewer::get_CanManipulateElements.
         // Used to determine if IDirectManipulationContainerHandler.NotifyCanManipulateElements
@@ -945,9 +946,9 @@ namespace DirectUI
             _Out_ BOOLEAN* pCanManipulateElementsNonTouch,
             _Out_ BOOLEAN* pCanManipulateElementsWithBringIntoViewport) override;
 
-        // Called to set a manipulation handler used in control-to-InputManager notifications
-        _Check_return_ HRESULT put_ManipulationHandler(
-            _In_opt_ HANDLE hManipulationHandler) override;
+        friend class ::CScrollViewer;
+        _Check_return_ HRESULT OnManipulationHandlerAttached();
+        IDirectManipulationContainerHandler* GetManipulationHandler() const;
 
         // Used to tell the container if the manipulation handler wants to be
         // aware of manipulation characteristic changes even though no manipulation
@@ -1180,7 +1181,7 @@ namespace DirectUI
 
         BOOLEAN IsManipulationHandlerReady() const
         {
-            return m_hManipulationHandler != NULL;
+            return GetManipulationHandler() != nullptr;
         }
 
         BOOLEAN IsInDirectManipulation() const

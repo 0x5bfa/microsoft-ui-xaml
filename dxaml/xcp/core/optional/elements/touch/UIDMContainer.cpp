@@ -10,6 +10,23 @@
 
 #include "precomp.h"
 
+CUIDMContainer::~CUIDMContainer()
+{
+#ifdef DMCNTNR_DBG
+    IGNOREHR(gps->DebugOutputSzNoEndl(L"DMC[0x%p]:   ~CUIDMContainer - destructor.\r\n", this));
+#endif
+
+    if (m_pDMContainerHandler)
+    {
+        if (const auto element = m_pUIElementWeakRef.lock())
+        {
+            element->ClearManipulationContainerHandler(m_pDMContainerHandler);
+        }
+        ReleaseInterface(m_pDMContainerHandler);
+    }
+    ReleaseInterface(m_pCoreServices);
+}
+
 //------------------------------------------------------------------------
 //
 //  Method:   CUIDMContainer::Create
@@ -55,23 +72,14 @@ CUIDMContainer::SetManipulationHandler(
 {
     IFCEXPECT_ASSERT_RETURN(m_pCoreServices);
 
-    if (m_pDMContainerHandler)
-    {
-        m_pDMContainerHandler->Release();
-        m_pDMContainerHandler = nullptr;
-    }
-
-    if (pHandler)
-    {
-        pHandler->AddRef();
-        m_pDMContainerHandler = pHandler;
-    }
+    xref_ptr<IDirectManipulationContainerHandler> previous;
+    previous.attach(m_pDMContainerHandler);
+    AddRefInterface(pHandler);
+    m_pDMContainerHandler = pHandler;
 
     if (const auto pUIElement = m_pUIElementWeakRef.lock())
     {
-        IFC_RETURN(FxCallbacks::UIElement_SetManipulationHandler(
-            pUIElement,
-            m_pDMContainerHandler));
+        IFC_RETURN(pUIElement->SetManipulationContainerHandler(m_pDMContainerHandler));
 
         pUIElement->SetIsDirectManipulationContainer(m_pDMContainerHandler != nullptr);
     }
