@@ -59,7 +59,7 @@ Hub::PrepareState()
 
     IFC(ctl::make(&spSections));
     // like ItemsControl and ItemCollection, the owner of HubSectionCollection should be Hub.
-    IFC(CoreImports::Collection_SetOwner(static_cast<CCollection*>(spSections->GetHandle()), GetHandle()));
+    IFC(static_cast<CCollection*>(spSections->GetHandle())->SetOwner(GetHandle()));
 
     SetPtrValue(m_tpSections, spSections);
     IFC(put_Sections(spSections.Get()));
@@ -118,7 +118,7 @@ _Check_return_ HRESULT Hub::DisconnectFrameworkPeerCore()
     if (m_tpSections.GetAsCoreDO() != nullptr)
     {
         IFC(CoreImports::Collection_Clear(static_cast<CCollection*>(m_tpSections.GetAsCoreDO())));
-        IFC(CoreImports::Collection_SetOwner(static_cast<CCollection*>(m_tpSections.GetAsCoreDO()), nullptr));
+        IFC(static_cast<CCollection*>(m_tpSections.GetAsCoreDO())->SetOwner(nullptr));
     }
 
     IFC(HubGenerated::DisconnectFrameworkPeerCore());

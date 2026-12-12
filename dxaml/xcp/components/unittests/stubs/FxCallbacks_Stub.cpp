@@ -7,6 +7,7 @@
 #include "focusmgr.h"
 
 #include "FxCallbacks.h"
+#include "XamlParserCallbacks.h"
 
 _Check_return_ HRESULT CDependencyObject::SetRuntimeExpectedReference()
 {
@@ -18,7 +19,7 @@ _Check_return_ HRESULT CDependencyObject::ClearRuntimeExpectedReference()
     return E_NOTIMPL;
 }
 
-_Check_return_ HRESULT FxCallbacks::FrameworkCallbacks_CheckPeerType(_In_ CDependencyObject*, _In_ const xstring_ptr&, _In_ XINT32)
+_Check_return_ HRESULT DirectUI::XamlParserCallbacks::FrameworkCallbacks_CheckPeerType(_In_ CDependencyObject*, _In_ const xstring_ptr&, _In_ XINT32)
 {
     return E_NOTIMPL;
 }

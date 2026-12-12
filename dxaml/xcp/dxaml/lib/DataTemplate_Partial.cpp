@@ -3,6 +3,7 @@
 
 #include "precomp.h"
 #include "DataTemplate.g.h"
+#include "Template.h"
 #include "UIElementCollection.g.h"
 #include "UIElement.g.h"
 
@@ -19,7 +20,7 @@ _Check_return_ HRESULT DirectUI::DataTemplate::LoadContentImpl(_Outptr_ xaml::ID
     // directly, so we can't just look for an app callback here and call it. Instead we have to route
     // everything through the core. Controls that call IElementFactory directly like ItemsRepeater go
     // through the DXaml peer here.
-    HRESULT hr = CoreImports::CDataTemplate_LoadContent(static_cast<CDataTemplate*>(GetHandle()), returnValueNative.ReleaseAndGetAddressOf());
+    HRESULT hr = static_cast<CDataTemplate*>(GetHandle())->LoadContent(returnValueNative.ReleaseAndGetAddressOf());
     if (FAILED(hr) && !m_elementFactory)
     {
         // Markup case only: translate a parse failure to XamlParseFailed. The CLR knows how to

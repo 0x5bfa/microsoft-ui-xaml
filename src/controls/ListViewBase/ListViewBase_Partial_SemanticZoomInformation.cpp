@@ -440,7 +440,7 @@ _Check_return_ HRESULT ListViewBase::StartViewChangeFromImpl(
                                             // fallback to a naive and slow (full iteration) implementation of all the
                                             // arranged children
                                             XPOINTF p = {zoomPointToNestedPanel.X, zoomPointToNestedPanel.Y};
-                                            IFC(CoreImports::CPanel_PanelGetClosestIndexSlow(static_cast<CPanel*>(spItemsHost.Cast<Panel>()->GetHandle()), p, &innerElementInfo.m_childIndex));
+                                            IFC((static_cast<CPanel*>(spItemsHost.Cast<Panel>()->GetHandle()))->PanelGetClosestIndexSlow(p, &innerElementInfo.m_childIndex));
                                         }
 
                                         // nice, now we have a sourceindex that belongs to another itemscontrol
@@ -513,7 +513,7 @@ _Check_return_ HRESULT ListViewBase::StartViewChangeFromImpl(
                     // fallback to a naieve and slow (full iteration) implementation of all the
                     // arranged children
                     XPOINTF p = {zoomPoint.X, zoomPoint.Y};
-                    IFC(CoreImports::CPanel_PanelGetClosestIndexSlow(static_cast<CPanel*>(spItemsHost.Cast<Panel>()->GetHandle()), p, &sourceIndex));
+                    IFC((static_cast<CPanel*>(spItemsHost.Cast<Panel>()->GetHandle()))->PanelGetClosestIndexSlow(p, &sourceIndex));
                 }
             }
             else

@@ -81,12 +81,12 @@ CommandBar::PrepareState()
     // Create our primary & secondary command collections
     IFC_RETURN(ctl::make(&spCollection));
     spCollection->Init(false /*notifyCollectionChanging*/);
-    IFC_RETURN(CoreImports::Collection_SetOwner(static_cast<CCollection*>(spCollection->GetHandle()), this->GetHandle()));
+    IFC_RETURN(static_cast<CCollection*>(spCollection->GetHandle())->SetOwner(this->GetHandle()));
     SetPtrValue(m_tpPrimaryCommands, spCollection.Get());
 
     IFC_RETURN(ctl::make(&spCollection));
     spCollection->Init(true /*notifyCollectionChanging*/);
-    IFC_RETURN(CoreImports::Collection_SetOwner(static_cast<CCollection*>(spCollection->GetHandle()), this->GetHandle()));
+    IFC_RETURN(static_cast<CCollection*>(spCollection->GetHandle())->SetOwner(this->GetHandle()));
     SetPtrValue(m_tpSecondaryCommands, spCollection.Get());
 
     // Set the value for our collection properties so that they are in the
@@ -110,12 +110,12 @@ CommandBar::PrepareState()
     // Create the dynamic primary and secondary collections
     IFC_RETURN(ctl::make(&spCollection));
     spCollection->Init(false /*notifyCollectionChanging*/);
-    IFC_RETURN(CoreImports::Collection_SetOwner(static_cast<CCollection*>(spCollection->GetHandle()), this->GetHandle()));
+    IFC_RETURN(static_cast<CCollection*>(spCollection->GetHandle())->SetOwner(this->GetHandle()));
     SetPtrValue(m_tpDynamicPrimaryCommands, spCollection.Get());
 
     IFC_RETURN(ctl::make(&spCollection));
     spCollection->Init(false /*notifyCollectionChanging*/);
-    IFC_RETURN(CoreImports::Collection_SetOwner(static_cast<CCollection*>(spCollection->GetHandle()), this->GetHandle()));
+    IFC_RETURN(static_cast<CCollection*>(spCollection->GetHandle())->SetOwner(this->GetHandle()));
     SetPtrValue(m_tpDynamicSecondaryCommands, spCollection.Get());
 
     // Create the previous and current transition collections
@@ -169,28 +169,28 @@ CommandBar::DisconnectFrameworkPeerCore()
     if (m_tpPrimaryCommands.GetAsCoreDO() != nullptr)
     {
         IFC_RETURN(CoreImports::Collection_Clear(static_cast<CCollection*>(m_tpPrimaryCommands.GetAsCoreDO())));
-        IFC_RETURN(CoreImports::Collection_SetOwner(static_cast<CCollection*>(m_tpPrimaryCommands.GetAsCoreDO()), nullptr));
+        IFC_RETURN(static_cast<CCollection*>(m_tpPrimaryCommands.GetAsCoreDO())->SetOwner(nullptr));
     }
 
     // clear the children in the m_tpSecondaryCommands
     if (m_tpSecondaryCommands.GetAsCoreDO() != nullptr)
     {
         IFC_RETURN(CoreImports::Collection_Clear(static_cast<CCollection*>(m_tpSecondaryCommands.GetAsCoreDO())));
-        IFC_RETURN(CoreImports::Collection_SetOwner(static_cast<CCollection*>(m_tpSecondaryCommands.GetAsCoreDO()), nullptr));
+        IFC_RETURN(static_cast<CCollection*>(m_tpSecondaryCommands.GetAsCoreDO())->SetOwner(nullptr));
     }
 
     // Clear the children in the m_tpDynamicPrimaryCommands
     if (m_tpDynamicPrimaryCommands.GetAsCoreDO() != nullptr)
     {
         IFC_RETURN(CoreImports::Collection_Clear(static_cast<CCollection*>(m_tpDynamicPrimaryCommands.GetAsCoreDO())));
-        IFC_RETURN(CoreImports::Collection_SetOwner(static_cast<CCollection*>(m_tpDynamicPrimaryCommands.GetAsCoreDO()), nullptr));
+        IFC_RETURN(static_cast<CCollection*>(m_tpDynamicPrimaryCommands.GetAsCoreDO())->SetOwner(nullptr));
     }
 
     // Clear the children in the m_tpDynamicSecondaryCommands
     if (m_tpDynamicSecondaryCommands.GetAsCoreDO() != nullptr)
     {
         IFC_RETURN(CoreImports::Collection_Clear(static_cast<CCollection*>(m_tpDynamicSecondaryCommands.GetAsCoreDO())));
-        IFC_RETURN(CoreImports::Collection_SetOwner(static_cast<CCollection*>(m_tpDynamicSecondaryCommands.GetAsCoreDO()), nullptr));
+        IFC_RETURN(static_cast<CCollection*>(m_tpDynamicSecondaryCommands.GetAsCoreDO())->SetOwner(nullptr));
     }
 
     IFC_RETURN(__super::DisconnectFrameworkPeerCore());

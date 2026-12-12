@@ -290,8 +290,6 @@ namespace FxCallbacks
 
     _Check_return_ HRESULT FrameworkCallbacks_SupportInitializeEndInit(_In_ CDependencyObject* nativeTarget, _In_ const std::shared_ptr<XamlServiceProviderContext>& context);
 
-    _Check_return_ HRESULT FrameworkCallbacks_CheckPeerType(_In_ CDependencyObject* nativeRoot, _In_ const xstring_ptr& strPeerType, _In_ XINT32 bCheckExact);
-
     _Check_return_ HRESULT FrameworkCallbacks_Hyperlink_OnClick(_In_ CDependencyObject* nativeHost);
 
     _Check_return_ HRESULT FrameworkCallbacks_LoadThemeResources();
@@ -351,26 +349,6 @@ namespace FxCallbacks
     _Check_return_ HRESULT AutomationPeer_GenerateAutomationPeerEventsSource(_In_ CDependencyObject* nativeTarget, _In_ CDependencyObject* nativeTargetParent);
 
     _Check_return_ HRESULT Virtualization_ExecuteDeferredUnlinkAction(_In_ CUIElement* nativeTarget);
-
-    _Check_return_ HRESULT XamlManagedRuntimeRPInvokes_CreateInstance(_In_ XamlTypeToken inXamlType, _Out_ XamlQualifiedObject* newObject);
-
-    _Check_return_ HRESULT XamlManagedRuntimeRPInvokes_CreateFromValue(_In_ void* inServiceContext, _In_ XamlTypeToken inTs, _In_ XamlQualifiedObject* qoValue, _In_ XamlPropertyToken inProperty, _In_ XamlQualifiedObject* qoRootInstance, _Out_ XamlQualifiedObject* qo);
-
-    _Check_return_ HRESULT XamlManagedRuntimeRPInvokes_GetValue(_In_ const XamlQualifiedObject* qoObj, _In_ XamlPropertyToken inProperty, _Out_ XamlQualifiedObject* outValue);
-
-    _Check_return_ HRESULT XamlManagedRuntimeRPInvokes_GetAmbientValue(_In_ const XamlQualifiedObject* qoObj, _In_ XamlPropertyToken inProperty, _Out_ XamlQualifiedObject* outValue);
-
-    _Check_return_ HRESULT XamlManagedRuntimeRPInvokes_SetValue(_In_ XamlQualifiedObject* inObj, _In_ XamlPropertyToken inProperty, _In_ XamlQualifiedObject* inValue);
-
-    _Check_return_ HRESULT XamlManagedRuntimeRPInvokes_Add(_In_ XamlQualifiedObject* qoCollection, _In_ XamlQualifiedObject* inValue);
-
-    _Check_return_ HRESULT XamlManagedRuntimeRPInvokes_AddToDictionary(_In_ XamlQualifiedObject* dictionary, _In_ XamlQualifiedObject* inKey, _In_ XamlQualifiedObject* inValue);
-
-    _Check_return_ HRESULT XamlManagedRuntimeRPInvokes_CallProvideValue(_In_ XamlQualifiedObject* markupExtension, _In_ const std::shared_ptr<XamlServiceProviderContext>& spServiceProviderContext, _Out_ XamlQualifiedObject* outValue);
-
-    _Check_return_ HRESULT XamlManagedRuntimeRPInvokes_SetConnectionId(_In_ XamlQualifiedObject* qoComponentConnector, _In_ XamlQualifiedObject* qoConnectionId, _In_ XamlQualifiedObject* qoTarget);
-
-    _Check_return_ HRESULT XamlManagedRuntimeRPInvokes_GetXBindConnector(_In_ XamlQualifiedObject* qoComponentConnector, _In_ XamlQualifiedObject* qoConnectionId, _In_ XamlQualifiedObject* qoTarget, _In_ XamlQualifiedObject* qoReturnConnector);
 
     _Check_return_ HRESULT ApplicationBarService_GetAppBarStatus(_In_ CDependencyObject* object, _Out_ bool* pbIsOpenTop, _Out_ bool* pbIsStickyTop, _Out_ XFLOAT* pWidthTop, _Out_ XFLOAT* pHeightTop, _Out_ bool* pbIsOpenBottom, _Out_ bool* pbIsStickyBottom, _Out_ XFLOAT* pWidthBottom, _Out_ XFLOAT* pHeightBottom);
 

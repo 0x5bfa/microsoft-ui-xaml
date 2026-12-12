@@ -2753,7 +2753,7 @@ _Check_return_ HRESULT ListViewBase::GetClosestIndexToItemInGroupPanel(
                     // fallback to a naive and slow (full iteration) implementation of all the
                     // arranged children
                     XPOINTF p = {sourcePointRelativeToTargetPanel.X, sourcePointRelativeToTargetPanel.Y};
-                    IFC(CoreImports::CPanel_PanelGetClosestIndexSlow(static_cast<CPanel*>(spTargetGroupPanel.Cast<Panel>()->GetHandle()), p, &targetElementInfoInTargetPanel.m_childIndex));
+                    IFC((static_cast<CPanel*>(spTargetGroupPanel.Cast<Panel>()->GetHandle()))->PanelGetClosestIndexSlow(p, &targetElementInfoInTargetPanel.m_childIndex));
                 }
 
                 // We have a target index in the new group's panel. Convert it to an index in the full collection.

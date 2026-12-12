@@ -68,7 +68,7 @@ PresentationFrameworkCollection<FLOAT>::GetAt(
     XINT32 nIndex = static_cast<XINT32>(index);
     
     IFC(CheckThread());
-    IFC(CoreImports::Collection_GetItem(static_cast<CCollection*>(GetHandle()), nIndex, &value));
+    IFC(CCollection::GetItem(static_cast<CCollection*>(GetHandle()), nIndex, &value));
     IFC(CValueBoxer::UnboxValue(&value, item));
 
 Cleanup:
@@ -85,10 +85,7 @@ PresentationFrameworkCollection<FLOAT>::IndexOf(_In_ FLOAT value, _Out_ UINT *in
     IFC(CheckThread());
     IFC(CValueBoxer::BoxValue(&boxedValue, value));
 
-    if (SUCCEEDED(CoreImports::Collection_IndexOf(
-        static_cast<CCollection*>(GetHandle()),
-        &boxedValue,
-        &coreIndex)))
+    if (SUCCEEDED(static_cast<CCollection*>(GetHandle())->IndexOf(boxedValue, &coreIndex)))
     {
         *index = static_cast<UINT>(coreIndex);
     }
@@ -148,7 +145,7 @@ PresentationFrameworkCollection<DOUBLE>::GetAt(
     XINT32 nIndex = static_cast<XINT32>(index);
            
     IFC(CheckThread());
-    IFC(CoreImports::Collection_GetItem(static_cast<CCollection*>(GetHandle()), nIndex, &value));
+    IFC(CCollection::GetItem(static_cast<CCollection*>(GetHandle()), nIndex, &value));
     IFC(CValueBoxer::UnboxValue(&value, item));
 
 Cleanup:
@@ -165,10 +162,7 @@ PresentationFrameworkCollection<DOUBLE>::IndexOf(_In_ DOUBLE value, _Out_ UINT *
     IFC(CheckThread());
     IFC(CValueBoxer::BoxValue(&boxedValue, value));
                 
-    if (SUCCEEDED(CoreImports::Collection_IndexOf(
-        static_cast<CCollection*>(GetHandle()),
-        &boxedValue,
-        &coreIndex)))
+    if (SUCCEEDED(static_cast<CCollection*>(GetHandle())->IndexOf(boxedValue, &coreIndex)))
     {
         *index = static_cast<UINT>(coreIndex);
     }
@@ -229,7 +223,7 @@ PresentationFrameworkCollection<wf::Point>::GetAt(
     XINT32 nIndex = static_cast<XINT32>(index);
 
     IFC(CheckThread());
-    IFC(CoreImports::Collection_GetItem(static_cast<CCollection*>(GetHandle()), nIndex, &value));
+    IFC(CCollection::GetItem(static_cast<CCollection*>(GetHandle()), nIndex, &value));
     IFC(CValueBoxer::UnboxValue(&value, item));
 
 Cleanup:
@@ -247,10 +241,7 @@ PresentationFrameworkCollection<wf::Point>::IndexOf(_In_ wf::Point value, _Out_ 
     IFC(CheckThread());
     IFC(CValueBoxer::BoxValue(&boxedValue, value, &buffer));
 
-    if (SUCCEEDED(CoreImports::Collection_IndexOf(
-        static_cast<CCollection*>(GetHandle()),
-        &boxedValue,
-        &coreIndex)))
+    if (SUCCEEDED(static_cast<CCollection*>(GetHandle())->IndexOf(boxedValue, &coreIndex)))
     {
         *index = static_cast<UINT>(coreIndex);
     }
@@ -312,7 +303,7 @@ PresentationFrameworkCollection<xaml_docs::TextRange>::GetAt(
     XINT32 nIndex = static_cast<XINT32>(index);
 
     IFC(CheckThread());
-    IFC(CoreImports::Collection_GetItem(static_cast<CCollection*>(GetHandle()), nIndex, &value));
+    IFC(CCollection::GetItem(static_cast<CCollection*>(GetHandle()), nIndex, &value));
     IFC(CValueBoxer::UnboxValue(&value, item));
 
 Cleanup:
@@ -330,10 +321,7 @@ PresentationFrameworkCollection<xaml_docs::TextRange>::IndexOf(_In_ xaml_docs::T
     IFC(CheckThread());
     IFC(CValueBoxer::BoxValue(&boxedValue, value, &buffer));
 
-    if (SUCCEEDED(CoreImports::Collection_IndexOf(
-        static_cast<CCollection*>(GetHandle()),
-        &boxedValue,
-        &coreIndex)))
+    if (SUCCEEDED(static_cast<CCollection*>(GetHandle())->IndexOf(boxedValue, &coreIndex)))
     {
         *index = static_cast<UINT>(coreIndex);
     }

@@ -147,7 +147,6 @@ typedef void* TrackerHandle;
 #include "LifetimeUtils.h"
 #include "ComEventHandlerTraits.h"
 #include "stubs.h"
-#include "XamlParserCallbacks.h"
 #include "DependencyPropertyHandle.h"
 #include "OleAuto.h"
 #include "XbfParserErrorService.h"

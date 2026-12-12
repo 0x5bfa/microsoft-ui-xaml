@@ -262,11 +262,6 @@ namespace CoreImports
     _Check_return_ HRESULT UIElement_SetDeferUnlinkContainer(
         _In_ CUIElement* pTarget);
 
-    _Check_return_ HRESULT CPanel_PanelGetClosestIndexSlow(
-        _In_ CPanel* pNativeInstance,
-        _In_ XPOINTF location,
-        _Out_ XINT32* returnValue);
-
 
     _Check_return_ HRESULT DispatcherTimer_Start(
         _In_ CDispatcherTimer* pDispatcherTimer);
@@ -362,11 +357,6 @@ namespace CoreImports
         _In_ CCollection* pCollection,
         _In_ CValue* pItem);
 
-    _Check_return_ HRESULT Collection_GetItem(
-        _In_ CCollection* pCollection,
-        _In_ XUINT32 nIndex,
-        _Out_ CValue* pItem);
-
     _Check_return_ HRESULT Collection_Insert(
         _In_ CCollection* pCollection,
         _In_ XUINT32 nIndex,
@@ -381,11 +371,6 @@ namespace CoreImports
         _In_ CCollection* pCollection,
         _In_ XUINT32 nIndex);
 
-    _Check_return_ HRESULT Collection_IndexOf(
-        _In_ CCollection* pCollection,
-        _In_ CValue* pItem,
-        _Out_ XINT32* piIndex);
-
     _Check_return_ HRESULT Collection_Clear(
         _In_ CCollection* pCollection);
 
@@ -393,10 +378,6 @@ namespace CoreImports
         _In_ CCollection *pCollection,
         _In_ XINT32 nIndex,
         _In_ XINT32 nPosition);
-
-    _Check_return_ HRESULT Collection_SetOwner(
-        _In_ CCollection* pCollection,
-        _In_ CDependencyObject* pOwner);
 
     void TextBoxView_GetScrollData(
         _In_ CTextBoxView *pTextBoxView,
@@ -774,27 +755,8 @@ namespace CoreImports
         _In_ CInline* pLink,
         _Out_ CValue* pHostElement);
 
-    _Check_return_ HRESULT PrintDocument_MakeDocument(
-        CPrintDocument* pPrintDocument,
-        void* pDocPackageTarget,
-        void* pDocSettings);
-
-    _Check_return_ HRESULT PrintDocument_BeginPreview(
-        CPrintDocument* pPrintDocument,
-        void* pPreviewPackageTarget);
-
     _Check_return_ HRESULT PrintDocument_EndPreview(
         CPrintDocument* pPrintDocument);
-
-    _Check_return_ HRESULT PrintDocument_Paginate(
-        CPrintDocument* pPrintDocument,
-        void* pDocumentSettings);
-
-    _Check_return_ HRESULT PrintDocument_GetPreviewPage(
-        CPrintDocument* pPrintDocument,
-        XUINT32 desiredJobPage,
-        XFLOAT width,
-        XFLOAT height);
 
     _Check_return_ HRESULT ManipulationHandler_NotifyCanManipulateElements(
         _In_ XHANDLE hManipulationHandler,
@@ -943,9 +905,6 @@ namespace CoreImports
     // Checks whether or not the given visual has an active associated drag visual.
     // pVisual: A pointer to the visual (previously passed to DragDrop_CreateDragVisual as pVisual).
     // Returns: TRUE if the visual has an active associated drag visual.
-    bool DragDrop_IsVisualActive(
-        _In_ CUIElement* pVisual);
-
     _Check_return_ HRESULT CoreServices_SetCustomResourceLoader(
         _In_ CCoreServices *pCore,
         _In_opt_ ICustomResourceLoader *pLoader);
@@ -987,14 +946,6 @@ namespace CoreImports
         _In_ CCoreServices* pCore,
         _In_ bool bInvisibleHitTestMode);
 
-    _Check_return_ HRESULT CStoryboard_SeekPublic(
-        _In_ CStoryboard* pNativeInstance,
-        _In_ const CValue& seekTime);
-
-    _Check_return_ HRESULT CStoryboard_SeekAlignedToLastTickPublic(
-        _In_ CStoryboard* pNativeInstance,
-        _In_ const CValue& seekTime);
-
     _Check_return_ HRESULT CStoryboard_SetStoryboardStartedCallback(
         _In_ std::function<HRESULT(CDependencyObject* /* storyboard */, CDependencyObject* /* target */)>* callback);
 
@@ -1010,15 +961,6 @@ namespace CoreImports
     _Check_return_ HRESULT Page_ValidatePropertiesIfSwapChainBackgroundPanelChild(
         _In_ CCoreServices* pCore,
         _In_ CUIElement *pUIElement);
-
-    _Check_return_ HRESULT CUIElement_CapturePointer(
-        _In_ CUIElement* pNativeInstance,
-        _In_ CPointer* pValue,
-        _Out_ bool* pReturnValue);
-
-    _Check_return_ HRESULT CDataTemplate_LoadContent(
-        _In_ CDataTemplate* pNativeInstance,
-        _Outptr_ CDependencyObject** returnValue);
 
     _Check_return_ HRESULT CDataTemplate_SetHasElementFactory(
         _In_ CDataTemplate* pNativeInstance,

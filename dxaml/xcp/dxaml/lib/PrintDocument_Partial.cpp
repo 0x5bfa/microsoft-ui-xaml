@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "PrintDocument.h"
 #include "PrintDocument.g.h"
 #include "PaginateEventArgs.g.h"
 #include "AddPagesEventArgs.g.h"
@@ -66,9 +67,7 @@ HRESULT PrintDocument::GetPreviewPageCollectionImpl(
     IFC(hr = spPreviewPackageTarget.Get() ? S_OK : E_NOINTERFACE);
 
     // This callback marks the beginning of the preview phase.
-    IFC(CoreImports::PrintDocument_BeginPreview(
-        static_cast<CPrintDocument*>(GetHandle()),
-        spPreviewPackageTarget.Get()));
+    IFC(static_cast<CPrintDocument*>(GetHandle())->BeginPreview(spPreviewPackageTarget.Get()));
 
 Cleanup:
     RRETURN(hr);
@@ -90,9 +89,7 @@ HRESULT PrintDocument::PaginateImpl(
 
     IFCPTR(spContext);
 
-    IFC(CoreImports::PrintDocument_Paginate(
-        static_cast<CPrintDocument*>(GetHandle()),
-        spContext->m_pPrintTaskOptions));
+    IFC(static_cast<CPrintDocument*>(GetHandle())->Paginate(spContext->m_pPrintTaskOptions));
 
     // Create and initialize PaginateEventArgs
     IFC(DirectUI::MakeRuntimeFrameworkEventArgs(&spPaginateEventArgs));
@@ -132,11 +129,8 @@ HRESULT PrintDocument::MakePageImpl(
     {
         spContext->m_makePageDesiredJobPage = 1;
     }
-    IFC(CoreImports::PrintDocument_GetPreviewPage(
-        static_cast<CPrintDocument*>(GetHandle()),
-        spContext->m_makePageDesiredJobPage,
-        spContext->m_makePageWidth,
-        spContext->m_makePageHeight));
+    IFC(static_cast<CPrintDocument*>(GetHandle())->GetPreviewPage(
+        spContext->m_makePageDesiredJobPage, spContext->m_makePageWidth, spContext->m_makePageHeight));
 
     IFC(DirectUI::MakeRuntimeFrameworkEventArgs(&spGetPreviewPageEventArgs));
     IFC(spGetPreviewPageEventArgs->put_PageNumber(spContext->m_makePageDesiredJobPage));
@@ -164,10 +158,7 @@ HRESULT PrintDocument::MakeDocumentImpl(
 
     IFCPTR(spContext);
 
-    IFC(CoreImports::PrintDocument_MakeDocument(
-        static_cast<CPrintDocument*>(GetHandle()),
-        spContext->m_pPrintPackageTarget,
-        spContext->m_pPrintTaskOptions));
+    IFC(static_cast<CPrintDocument*>(GetHandle())->MakeDocument(spContext->m_pPrintPackageTarget, spContext->m_pPrintTaskOptions));
 
     IFC(DirectUI::MakeRuntimeFrameworkEventArgs(&spAddPagesEventArgs));
     IFC(spAddPagesEventArgs->put_PrintTaskOptions(spContext->m_pPrintTaskOptions));

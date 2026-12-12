@@ -3,6 +3,7 @@
 
 #include "precomp.h"
 #include "MetadataAPI.h"
+#include "XamlParserCallbacks.h"
 #include "ThemeResource.h"
 #include "DeferredMapping.h"
 //------------------------------------------------------------------------
@@ -21,7 +22,7 @@ _Check_return_ HRESULT XamlManagedRuntime::CreateInstance(
             _Out_ std::shared_ptr<XamlQualifiedObject>& returnQo)
 {
     auto qo = std::make_shared<XamlQualifiedObject>();
-    IFC_RETURN(FxCallbacks::XamlManagedRuntimeRPInvokes_CreateInstance(inXamlType, qo.get()));
+    IFC_RETURN(DirectUI::XamlParserCallbacks::XamlManagedRuntimeRPInvokes_CreateInstance(inXamlType, qo.get()));
     returnQo = std::move(qo);
     return S_OK;
 }
@@ -55,7 +56,7 @@ _Check_return_ HRESULT XamlManagedRuntime::CreateFromValue(
         IFC_RETURN(qoRootInstance->ConvertForManaged(qoLocalRootInstance));
     }
 
-    IFC_RETURN(FxCallbacks::XamlManagedRuntimeRPInvokes_CreateFromValue(NULL, inTextSyntaxToken, &qoStackValue, inProperty, &qoLocalRootInstance, qo.get()));
+    IFC_RETURN(DirectUI::XamlParserCallbacks::XamlManagedRuntimeRPInvokes_CreateFromValue(NULL, inTextSyntaxToken, &qoStackValue, inProperty, &qoLocalRootInstance, qo.get()));
 
     return S_OK;
 }
@@ -96,7 +97,7 @@ _Check_return_ HRESULT XamlManagedRuntime::GetValue(
     outValue.Clear();
 
     XamlQualifiedObject qo;
-    IFC_RETURN(FxCallbacks::XamlManagedRuntimeRPInvokes_GetValue(&qoObj, inProperty, &qo));
+    IFC_RETURN(DirectUI::XamlParserCallbacks::XamlManagedRuntimeRPInvokes_GetValue(&qoObj, inProperty, &qo));
 
     outValue = std::move(qo);
     return S_OK;
@@ -120,7 +121,7 @@ _Check_return_ HRESULT XamlManagedRuntime::GetAmbientValue(
     outValue.Clear();
 
     XamlQualifiedObject qo;
-    IFC_RETURN(FxCallbacks::XamlManagedRuntimeRPInvokes_GetAmbientValue(&qoObj, inProperty, &qo));
+    IFC_RETURN(DirectUI::XamlParserCallbacks::XamlManagedRuntimeRPInvokes_GetAmbientValue(&qoObj, inProperty, &qo));
 
     outValue = std::move(qo);
     return S_OK;
@@ -238,7 +239,7 @@ _Check_return_ HRESULT XamlManagedRuntime::SetValue(
     {
         XamlQualifiedObject qoValue;
         IFC(inValue->ConvertForManaged(qoValue));
-        IFC(FxCallbacks::XamlManagedRuntimeRPInvokes_SetValue(inObj.get(), inProperty, &qoValue));
+        IFC(DirectUI::XamlParserCallbacks::XamlManagedRuntimeRPInvokes_SetValue(inObj.get(), inProperty, &qoValue));
     }
 
 Cleanup:
@@ -264,7 +265,7 @@ _Check_return_ HRESULT XamlManagedRuntime::Add(
 
     XamlQualifiedObject qoValue;
     IFC_RETURN(inValue->ConvertForManaged(qoValue));
-    IFC_RETURN(FxCallbacks::XamlManagedRuntimeRPInvokes_Add(&qoLocalCollection, &qoValue));
+    IFC_RETURN(DirectUI::XamlParserCallbacks::XamlManagedRuntimeRPInvokes_Add(&qoLocalCollection, &qoValue));
 
     return S_OK;
 }
@@ -340,7 +341,7 @@ _Check_return_ HRESULT XamlManagedRuntime::AddToDictionary(
 
     XamlQualifiedObject qoKey;
     IFC_RETURN(key->ConvertForManaged(qoKey));
-    IFC_RETURN(FxCallbacks::XamlManagedRuntimeRPInvokes_AddToDictionary(&qoLocalDictionary, &qoKey, &qoValue));
+    IFC_RETURN(DirectUI::XamlParserCallbacks::XamlManagedRuntimeRPInvokes_AddToDictionary(&qoLocalDictionary, &qoKey, &qoValue));
 
     return S_OK;
 }
@@ -354,7 +355,7 @@ _Check_return_ HRESULT XamlManagedRuntime::CallProvideValue(
     IFC_RETURN(qoMarkupExtension->ConvertForManaged(qoLocalMarkupExtension));
 
     auto qo = std::make_shared<XamlQualifiedObject>();
-    IFC_RETURN(FxCallbacks::XamlManagedRuntimeRPInvokes_CallProvideValue(
+    IFC_RETURN(DirectUI::XamlParserCallbacks::XamlManagedRuntimeRPInvokes_CallProvideValue(
         &qoLocalMarkupExtension,
         spServiceProviderContext,
         qo.get()));
@@ -416,7 +417,7 @@ _Check_return_ HRESULT XamlManagedRuntime::SetConnectionId(
     XamlQualifiedObject qoLocalComponentConnector;
     IFC_RETURN(qoComponentConnector->ConvertForManaged(qoLocalComponentConnector));
 
-    IFC_RETURN(FxCallbacks::XamlManagedRuntimeRPInvokes_SetConnectionId(&qoLocalComponentConnector, &qoManagedConnectionId, &qoManagedTarget));
+    IFC_RETURN(DirectUI::XamlParserCallbacks::XamlManagedRuntimeRPInvokes_SetConnectionId(&qoLocalComponentConnector, &qoManagedConnectionId, &qoManagedTarget));
 
     return S_OK;
 }
@@ -445,7 +446,7 @@ _Check_return_ HRESULT XamlManagedRuntime::GetXBindConnector(
 
     XamlQualifiedObject qoLocalComponentConnector;
     IFC_RETURN(qoComponentConnector->ConvertForManaged(qoLocalComponentConnector));
-    IFC_RETURN(FxCallbacks::XamlManagedRuntimeRPInvokes_GetXBindConnector(&qoLocalComponentConnector, &qoManagedConnectionId, &qoManagedTarget, qoReturnConnector.get()));
+    IFC_RETURN(DirectUI::XamlParserCallbacks::XamlManagedRuntimeRPInvokes_GetXBindConnector(&qoLocalComponentConnector, &qoManagedConnectionId, &qoManagedTarget, qoReturnConnector.get()));
 
     return S_OK;
 }

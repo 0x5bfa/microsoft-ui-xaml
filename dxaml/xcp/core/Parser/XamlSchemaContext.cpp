@@ -13,6 +13,7 @@
 #include "NodeStreamCache.h"
 #include "XbfMetadataApi.h"
 #include "MetadataAPI.h"
+#include "XamlParserCallbacks.h"
 #include <XStringUtils.h>
 #include <XStringBuilder.h>
 
@@ -1254,7 +1255,7 @@ _Check_return_ HRESULT XamlSchemaContext::CheckPeerType(
 {
     CDependencyObject* pDO = inQO->GetDependencyObject();
     IFCPTR_RETURN(pDO);
-    IFC_RETURN(FxCallbacks::FrameworkCallbacks_CheckPeerType(pDO, inssClassName, bIsExactMatchRequired));
+    IFC_RETURN(DirectUI::XamlParserCallbacks::FrameworkCallbacks_CheckPeerType(pDO, inssClassName, bIsExactMatchRequired));
 
     return S_OK;
 }

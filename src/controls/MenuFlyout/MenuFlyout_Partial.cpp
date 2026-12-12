@@ -44,7 +44,7 @@ _Check_return_ HRESULT MenuFlyout::PrepareState()
     IFC_RETURN(MenuFlyoutGenerated::PrepareState());
 
     IFC_RETURN(ctl::make(&spItems));
-    IFC_RETURN(CoreImports::Collection_SetOwner(static_cast<CCollection*>(spItems->GetHandle()), GetHandle()));
+    IFC_RETURN(static_cast<CCollection*>(spItems->GetHandle())->SetOwner(GetHandle()));
     SetPtrValue(m_tpItems, spItems);
 
     IFC_RETURN(put_Items(spItems.Get()));
@@ -84,7 +84,7 @@ _Check_return_ HRESULT MenuFlyout::DisconnectFrameworkPeerCore()
     if (m_tpItems.GetAsCoreDO() != nullptr)
     {
        IFC(CoreImports::Collection_Clear(static_cast<CCollection*>(m_tpItems.GetAsCoreDO())));
-       IFC(CoreImports::Collection_SetOwner(static_cast<CCollection*>(m_tpItems.GetAsCoreDO()), nullptr));
+       IFC(static_cast<CCollection*>(m_tpItems.GetAsCoreDO())->SetOwner(nullptr));
     }
 
     IFC(MenuFlyoutGenerated::DisconnectFrameworkPeerCore());

@@ -731,7 +731,7 @@ namespace DirectUI
             XINT32 nIndex = static_cast<XINT32>(index);
 
             IFC(this->CheckThread());
-            IFC(CoreImports::Collection_GetItem(static_cast<CCollection*>(this->GetHandle()), nIndex, &value));
+            IFC(CCollection::GetItem(static_cast<CCollection*>(this->GetHandle()), nIndex, &value));
             IFC(CValueBoxer::UnboxObjectValue(&value, MetadataAPI::GetClassInfoByIndex(KnownTypeIndex::DependencyObject), __uuidof(T_abi), reinterpret_cast<void**>(item)));
 
         Cleanup:
@@ -753,10 +753,7 @@ namespace DirectUI
             {
                 IFC(CValueBoxer::BoxObjectValue(&boxedValue, MetadataAPI::GetClassInfoByIndex(KnownTypeIndex::DependencyObject), value, &buffer, &pMOR));
 
-                if (SUCCEEDED(CoreImports::Collection_IndexOf(
-                    static_cast<CCollection*>(this->GetHandle()),
-                    &boxedValue,
-                    &coreIndex)))
+                if (SUCCEEDED(static_cast<CCollection*>(this->GetHandle())->IndexOf(boxedValue, &coreIndex)))
                 {
                     *index = static_cast<UINT>(coreIndex);
                 }
@@ -1014,7 +1011,7 @@ namespace DirectUI
             XINT32 nIndex = static_cast<XINT32>(index);
 
             IFC(this->CheckThread());
-            IFC(CoreImports::Collection_GetItem(static_cast<CCollection*>(this->GetHandle()), nIndex, &value));
+            IFC(CCollection::GetItem(static_cast<CCollection*>(this->GetHandle()), nIndex, &value));
             IFC(CValueBoxer::UnboxObjectValue(&value, NULL, __uuidof(T_abi), reinterpret_cast<void**>(item)));
 
         Cleanup:
@@ -1046,10 +1043,7 @@ namespace DirectUI
                 {
                     IFC(CValueBoxer::BoxObjectValue(&boxedValue, MetadataAPI::GetClassInfoByIndex(KnownTypeIndex::DependencyObject), value, &buffer, &pMOR));
 
-                    if (SUCCEEDED(CoreImports::Collection_IndexOf(
-                        static_cast<CCollection*>(this->GetHandle()),
-                        &boxedValue,
-                        &coreIndex)))
+                    if (SUCCEEDED(static_cast<CCollection*>(this->GetHandle())->IndexOf(boxedValue, &coreIndex)))
                     {
                         *index = static_cast<unsigned>(coreIndex);
                     }

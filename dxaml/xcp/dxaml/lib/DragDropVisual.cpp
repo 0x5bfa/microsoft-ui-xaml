@@ -146,7 +146,7 @@ bool DragDropVisual::IsShowingCore(
 bool DragDropVisual::IsRendererActive(_In_ xaml::IUIElement *pDragVisual)
 {
     CUIElement* pDragVisualCore = static_cast<CUIElement*>(static_cast<UIElement *>(pDragVisual)->GetHandle());
-    return pDragVisualCore ? CoreImports::DragDrop_IsVisualActive(pDragVisualCore) : FALSE;
+    return pDragVisualCore ? pDragVisualCore->HasAbsolutelyPositionedLayoutTransitionRenderers() : FALSE;
 }
 
 // Start drawing the drag visual on the TransitionRoot.

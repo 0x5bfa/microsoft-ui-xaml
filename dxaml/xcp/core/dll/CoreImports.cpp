@@ -667,14 +667,6 @@ _Check_return_ HRESULT LayoutManager_GetLayoutTickForTransition(_In_ CUIElement*
     return S_OK;
 }
 
-_Check_return_ HRESULT CPanel_PanelGetClosestIndexSlow(
-    _In_ CPanel* pNativeInstance,
-    _In_ XPOINTF location,
-    _Out_ XINT32* pReturnValue)
-{
-    RRETURN(pNativeInstance->PanelGetClosestIndexSlow(location, pReturnValue));
-}
-
 
 _Check_return_ HRESULT DispatcherTimer_Start(
     _In_ CDispatcherTimer *pDispatcherTimer)
@@ -1084,14 +1076,6 @@ _Check_return_ HRESULT Collection_Add(
 //      Gets an element by index
 //
 //------------------------------------------------------------------------
-_Check_return_ HRESULT Collection_GetItem(
-    _In_ CCollection* pCollection,
-    _In_ XUINT32 nIndex,
-    _Out_ CValue* pItem)
-{
-    RRETURN(CCollection::GetItem(pCollection, nIndex, pItem));
-}
-
 
 //------------------------------------------------------------------------
 //
@@ -1194,14 +1178,6 @@ _Check_return_ HRESULT Collection_RemoveAt(_In_ CCollection* collection, XUINT32
 //      Gets the index of an element
 //
 //------------------------------------------------------------------------
-_Check_return_ HRESULT Collection_IndexOf(
-    _In_ CCollection* pCollection,
-    _In_ CValue *pItem,
-    _Out_ XINT32 *piIndex)
-{
-    return pCollection->IndexOf(*pItem, piIndex);
-}
-
 
 //------------------------------------------------------------------------
 //
@@ -1251,13 +1227,6 @@ _Check_return_ HRESULT Collection_Move(
 //      Sets the owner of the collection
 //
 //------------------------------------------------------------------------
-_Check_return_ HRESULT Collection_SetOwner(
-    _In_ CCollection* pCollection,
-    _In_ CDependencyObject* pOwner)
-{
-    RRETURN(pCollection->SetOwner(pOwner));
-}
-
 //------------------------------------------------------------------------
 //
 //  Function:   ConvertStringToTypedCValue
@@ -1433,43 +1402,11 @@ _Check_return_ HRESULT ConvertStringToTypedCValue(
     return S_OK;
 }
 
-_Check_return_ HRESULT PrintDocument_BeginPreview(
-    _In_ CPrintDocument* pPrintDocument,
-    _In_ void* pPreviewPackageTarget)
-{
-    RRETURN(pPrintDocument->BeginPreview(pPreviewPackageTarget));
-}
-
 _Check_return_ HRESULT PrintDocument_EndPreview(
     _In_ CPrintDocument* pPrintDocument)
 {
     pPrintDocument->EndPreview();
     RRETURN(S_OK);
-}
-
-_Check_return_ HRESULT PrintDocument_Paginate(
-    _In_ CPrintDocument* pPrintDocument,
-    _In_opt_ void* pDocumentSettings)
-{
-    RRETURN(pPrintDocument->Paginate(pDocumentSettings));
-}
-
-_Check_return_ HRESULT PrintDocument_GetPreviewPage(
-    _In_ CPrintDocument* pPrintDocument,
-    XUINT32 desiredJobPage,
-    XFLOAT width,
-    XFLOAT height
-    )
-{
-    RRETURN(pPrintDocument->GetPreviewPage(desiredJobPage, width, height));
-}
-
-_Check_return_ HRESULT PrintDocument_MakeDocument(
-    _In_ CPrintDocument* pPrintDocument,
-    _In_ void* pDocPackageTarget,
-    _In_opt_ void* pDocSettings)
-{
-    RRETURN(pPrintDocument->MakeDocument(pDocPackageTarget, pDocSettings));
 }
 
 //------------------------------------------------------------------------
@@ -3397,12 +3334,6 @@ _Check_return_ HRESULT DragDrop_RaiseEvent(
 // Checks whether or not the given visual has an active associated drag visual.
 // pVisual: A pointer to the visual (previously passed to DragDrop_CreateDragVisual as pVisual).
 // Returns: true if the visual has an active associated drag visual.
-bool DragDrop_IsVisualActive(
-    _In_ CUIElement* pVisual)
-{
-    return pVisual->HasAbsolutelyPositionedLayoutTransitionRenderers();
-}
-
 _Check_return_ HRESULT Timeline_SetAllowDependentAnimations(_In_ bool allowDependentAnimations)
 {
     CTimeline::s_allowDependentAnimations = allowDependentAnimations;
@@ -3420,20 +3351,6 @@ _Check_return_ HRESULT Timeline_GetAllowDependentAnimations(_Out_ bool *pAllowDe
 
 Cleanup:
     RRETURN(S_OK);
-}
-
-_Check_return_ HRESULT CStoryboard_SeekPublic(
-    _In_ CStoryboard* pNativeInstance,
-    _In_ const CValue& seekTime)
-{
-    RRETURN(pNativeInstance->Seek(seekTime));
-}
-
-_Check_return_ HRESULT CStoryboard_SeekAlignedToLastTickPublic(
-    _In_ CStoryboard* pNativeInstance,
-    _In_ const CValue& seekTime)
-{
-    RRETURN(pNativeInstance->SeekAlignedToLastTickPublic(seekTime));
 }
 
 _Check_return_ HRESULT CStoryboard_SetStoryboardStartedCallback(
@@ -3599,21 +3516,6 @@ _Check_return_ HRESULT Page_EnsureIsRootVisualIfSwapChainBackgroundPanelChild(
     }
 
     return S_OK;
-}
-
-_Check_return_ HRESULT CUIElement_CapturePointer(
-    _In_ CUIElement* pNativeInstance,
-    _In_ CPointer* pValue,
-    _Out_ bool* pReturnValue)
-{
-    RRETURN(pNativeInstance->CapturePointer(pValue, pReturnValue));
-}
-
-_Check_return_ HRESULT CDataTemplate_LoadContent(
-    _In_ CDataTemplate* pNativeInstance,
-    _Outptr_ CDependencyObject** returnValue)
-{
-    RRETURN(pNativeInstance->LoadContent(returnValue));
 }
 
 _Check_return_ HRESULT CDataTemplate_SetHasElementFactory(

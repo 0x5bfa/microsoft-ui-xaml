@@ -51,7 +51,6 @@
 #include "UserControl.g.h"
 #include "Window.g.h"
 #include "XamlCompositionBrushBase.g.h"
-#include "XamlParserCallbacks.h"
 #include "KeyboardAccelerator.g.h"
 #include "KeyboardAcceleratorCollection.g.h"
 #include "KeyboardAcceleratorInvokedEventArgs.g.h"
@@ -916,9 +915,6 @@ namespace FxCallbacks
     _Check_return_ HRESULT FrameworkCallbacks_SupportInitializeEndInit(_In_ CDependencyObject* nativeTarget, _In_ const std::shared_ptr< ::XamlServiceProviderContext>& context)
         { return AgCoreCallbacks::FrameworkCallbacks_SupportInitializeEndInit(nativeTarget, context); }
 
-    _Check_return_ HRESULT FrameworkCallbacks_CheckPeerType(_In_ CDependencyObject* nativeRoot, _In_ const xstring_ptr& strPeerType, _In_ XINT32 bCheckExact)
-        { return DirectUI::XamlParserCallbacks::FrameworkCallbacks_CheckPeerType(nativeRoot, strPeerType, bCheckExact); }
-
     _Check_return_ HRESULT FrameworkCallbacks_Hyperlink_OnClick(_In_ CDependencyObject* nativeHost)
         { return AgCoreCallbacks::FrameworkCallbacks_Hyperlink_OnClick(nativeHost); }
 
@@ -1008,36 +1004,6 @@ namespace FxCallbacks
 
     _Check_return_ HRESULT Virtualization_ExecuteDeferredUnlinkAction(_In_ CUIElement* nativeTarget)
         { return DirectUI::ItemContainerGenerator::ExecuteDeferredUnlinkAction(nativeTarget); }
-
-    _Check_return_ HRESULT XamlManagedRuntimeRPInvokes_CreateInstance(_In_ XamlTypeToken inXamlType, _Out_ ::XamlQualifiedObject* newObject)
-        { return DirectUI::XamlParserCallbacks::XamlManagedRuntimeRPInvokes_CreateInstance(inXamlType, newObject); }
-
-    _Check_return_ HRESULT XamlManagedRuntimeRPInvokes_CreateFromValue(_In_ void* inServiceContext, _In_ XamlTypeToken inTs, _In_ ::XamlQualifiedObject* qoValue, _In_ XamlPropertyToken inProperty, _In_ ::XamlQualifiedObject* qoRootInstance, _Out_ ::XamlQualifiedObject* qo)
-        { return DirectUI::XamlParserCallbacks::XamlManagedRuntimeRPInvokes_CreateFromValue(inServiceContext, inTs, qoValue, inProperty, qoRootInstance, qo); }
-
-    _Check_return_ HRESULT XamlManagedRuntimeRPInvokes_GetValue(_In_ const ::XamlQualifiedObject* qoObj, _In_ XamlPropertyToken inProperty, _Out_ ::XamlQualifiedObject* outValue)
-        { return DirectUI::XamlParserCallbacks::XamlManagedRuntimeRPInvokes_GetValue(qoObj, inProperty, outValue); }
-
-    _Check_return_ HRESULT XamlManagedRuntimeRPInvokes_GetAmbientValue(_In_ const ::XamlQualifiedObject* qoObj, _In_ XamlPropertyToken inProperty, _Out_ ::XamlQualifiedObject* outValue)
-        { return DirectUI::XamlParserCallbacks::XamlManagedRuntimeRPInvokes_GetAmbientValue(qoObj, inProperty, outValue); }
-
-    _Check_return_ HRESULT XamlManagedRuntimeRPInvokes_SetValue(_In_ ::XamlQualifiedObject* inObj, _In_ XamlPropertyToken inProperty, _In_ ::XamlQualifiedObject* inValue)
-        { return DirectUI::XamlParserCallbacks::XamlManagedRuntimeRPInvokes_SetValue(inObj, inProperty, inValue); }
-
-    _Check_return_ HRESULT XamlManagedRuntimeRPInvokes_Add(_In_ ::XamlQualifiedObject* qoCollection, _In_ ::XamlQualifiedObject* inValue)
-        { return DirectUI::XamlParserCallbacks::XamlManagedRuntimeRPInvokes_Add(qoCollection, inValue); }
-
-    _Check_return_ HRESULT XamlManagedRuntimeRPInvokes_AddToDictionary(_In_ ::XamlQualifiedObject* dictionary, _In_ ::XamlQualifiedObject* inKey, _In_ ::XamlQualifiedObject* inValue)
-        { return DirectUI::XamlParserCallbacks::XamlManagedRuntimeRPInvokes_AddToDictionary(dictionary, inKey, inValue); }
-
-    _Check_return_ HRESULT XamlManagedRuntimeRPInvokes_CallProvideValue(_In_ ::XamlQualifiedObject* markupExtension, _In_ const std::shared_ptr<XamlServiceProviderContext>& spServiceProviderContext, _Out_ ::XamlQualifiedObject* outValue)
-        { return DirectUI::XamlParserCallbacks::XamlManagedRuntimeRPInvokes_CallProvideValue(markupExtension, spServiceProviderContext, outValue); }
-
-    _Check_return_ HRESULT XamlManagedRuntimeRPInvokes_SetConnectionId(_In_ ::XamlQualifiedObject* qoComponentConnector, _In_ ::XamlQualifiedObject* qoConnectionId, _In_ ::XamlQualifiedObject* qoTarget)
-        { return DirectUI::XamlParserCallbacks::XamlManagedRuntimeRPInvokes_SetConnectionId(qoComponentConnector, qoConnectionId, qoTarget); }
-
-    _Check_return_ HRESULT XamlManagedRuntimeRPInvokes_GetXBindConnector(_In_ ::XamlQualifiedObject* qoComponentConnector, _In_ ::XamlQualifiedObject* qoConnectionId, _In_ ::XamlQualifiedObject* qoTarget, _In_ ::XamlQualifiedObject* qoReturnConnector)
-        { return DirectUI::XamlParserCallbacks::XamlManagedRuntimeRPInvokes_GetXBindConnector(qoComponentConnector, qoConnectionId, qoTarget, qoReturnConnector); }
 
     _Check_return_ HRESULT ApplicationBarService_GetAppBarStatus(_In_ CDependencyObject* object, _Out_ bool* pbIsOpenTop, _Out_ bool* pbIsStickyTop, _Out_ XFLOAT* pWidthTop, _Out_ XFLOAT* pHeightTop, _Out_ bool* pbIsOpenBottom, _Out_ bool* pbIsStickyBottom, _Out_ XFLOAT* pWidthBottom, _Out_ XFLOAT* pHeightBottom)
         { return DirectUI::ApplicationBarServiceStatics::GetAppBarStatus(object, pbIsOpenTop, pbIsStickyTop, pWidthTop, pHeightTop, pbIsOpenBottom, pbIsStickyBottom, pWidthBottom, pHeightBottom); }

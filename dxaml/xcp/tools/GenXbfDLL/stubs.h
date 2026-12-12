@@ -2,6 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #pragma once
+
+#include "XamlParserCallbacks.h"
+
 class XbfCoreServices;
 extern XbfCoreServices *g_pCore;
 
@@ -77,13 +80,13 @@ namespace ctl
     }
 }
 
+_Check_return_ HRESULT DirectUI::XamlParserCallbacks::FrameworkCallbacks_CheckPeerType(_In_ CDependencyObject* nativeRoot, _In_ const xstring_ptr& strPeerType, _In_ XINT32 bCheckExact)
+{
+    return E_NOTIMPL;
+}
+
 namespace FxCallbacks
 {
-    _Check_return_ HRESULT FrameworkCallbacks_CheckPeerType(_In_ CDependencyObject* nativeRoot, _In_ const xstring_ptr& strPeerType, _In_ XINT32 bCheckExact)
-    {
-        return E_NOTIMPL;
-    }
-
     void XamlRoot_RaiseChanged(_In_ IInspectable* xamlRootInsp) {}
 
     void XamlRoot_RaiseInputActivationChanged(_In_ IInspectable* xamlRootInsp) {}

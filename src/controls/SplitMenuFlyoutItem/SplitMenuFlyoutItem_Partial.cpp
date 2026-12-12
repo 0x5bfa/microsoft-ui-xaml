@@ -41,7 +41,7 @@ SplitMenuFlyoutItem::PrepareState()
 
     // Create the sub menu items collection and set the owner
     IFC_RETURN(ctl::make(&spItems));
-    IFC_RETURN(CoreImports::Collection_SetOwner(static_cast<CCollection*>(spItems->GetHandle()), GetHandle()));
+    IFC_RETURN(static_cast<CCollection*>(spItems->GetHandle())->SetOwner(GetHandle()));
     SetPtrValue(m_tpItems, spItems);
     IFC_RETURN(put_Items(spItems.Get()));
 
@@ -58,7 +58,7 @@ SplitMenuFlyoutItem::DisconnectFrameworkPeerCore()
     if (m_tpItems.GetAsCoreDO() != nullptr)
     {
         IFC_RETURN(CoreImports::Collection_Clear(static_cast<CCollection*>(m_tpItems.GetAsCoreDO())));
-        IFC_RETURN(CoreImports::Collection_SetOwner(static_cast<CCollection*>(m_tpItems.GetAsCoreDO()), nullptr));
+        IFC_RETURN(static_cast<CCollection*>(m_tpItems.GetAsCoreDO())->SetOwner(nullptr));
     }
 
     IFC_RETURN(SplitMenuFlyoutItemGenerated::DisconnectFrameworkPeerCore());

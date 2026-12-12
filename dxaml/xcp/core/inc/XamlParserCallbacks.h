@@ -3,6 +3,16 @@
 
 #pragma once
 
+#include <memory>
+
+class CDependencyObject;
+class XamlServiceProviderContext;
+class xstring_ptr;
+struct XamlPropertyToken;
+struct XamlQualifiedObject;
+struct XamlTypeToken;
+enum class KnownNamespaceIndex : UINT16;
+
 namespace DirectUI
 {
     // RPInvoke callbacks for the XAML parser and a few helpers to implement

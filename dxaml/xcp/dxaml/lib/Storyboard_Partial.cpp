@@ -23,7 +23,7 @@ _Check_return_ HRESULT DirectUI::Storyboard::SeekImpl(_In_ wf::TimeSpan offset)
 
     IFC(CValueBoxer::BoxValue(&box, offset));
 
-    IFC(CoreImports::CStoryboard_SeekPublic(static_cast<CStoryboard*>(GetHandle()), box));
+    IFC(static_cast<CStoryboard*>(GetHandle())->Seek(box));
 
 Cleanup:
     RRETURN(hr);
@@ -54,7 +54,7 @@ _Check_return_ HRESULT DirectUI::Storyboard::SeekAlignedToLastTickImpl(_In_ wf::
 
     IFC(CValueBoxer::BoxValue(&box, offset));
 
-    IFC(CoreImports::CStoryboard_SeekAlignedToLastTickPublic(static_cast<CStoryboard*>(GetHandle()), box));
+    IFC(static_cast<CStoryboard*>(GetHandle())->SeekAlignedToLastTickPublic(box));
 
 Cleanup:
     RRETURN(hr);

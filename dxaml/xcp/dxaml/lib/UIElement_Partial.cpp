@@ -384,7 +384,7 @@ _Check_return_ HRESULT UIElement::CapturePointerImpl(
     bool returnValueNative;
     CPointer* pValueNative = static_cast<CPointer*>(value ? static_cast<Pointer*>(value)->GetHandle() : NULL);
 
-    IFC(CoreImports::CUIElement_CapturePointer(static_cast<CUIElement*>(GetHandle()), pValueNative, &returnValueNative));
+    IFC(static_cast<CUIElement*>(GetHandle())->CapturePointer(pValueNative, &returnValueNative));
 
     *returnValue = static_cast<BOOLEAN>(returnValueNative);
 
