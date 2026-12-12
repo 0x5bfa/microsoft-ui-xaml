@@ -22,7 +22,6 @@
 #include "HubSectionCollection.g.h"
 #include "Hyperlink.g.h"
 #include "Image.g.h"
-#include "ISupportInitialize.g.h"
 #include "ItemContainerGenerator.g.h"
 #include "ItemsPresenter.g.h"
 #include "JupiterControl.h"
@@ -195,25 +194,6 @@ public:
     Cleanup:
         ctl::release_interface(pDO);
         RRETURN(hr);
-    }
-
-    static _Check_return_ HRESULT FrameworkCallbacks_SupportInitializeEndInit(
-        _In_ CDependencyObject* nativeTarget,
-        _In_ const std::shared_ptr<::XamlServiceProviderContext>& context)
-    {
-        ctl::ComPtr<DependencyObject> spDO;
-        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spDO));
-
-        ctl::ComPtr<IInspectable> spObject;
-        CValueBoxer::UnwrapExternalObjectReferenceIfPresent(ctl::as_iinspectable(spDO.Get()), &spObject);
-
-        auto spInitialize = spObject.AsOrNull<ISupportInitialize>();
-        if (spInitialize)
-        {
-            IFC_RETURN(spInitialize->EndInit(context.get()));
-        }
-
-        return S_OK;
     }
 
     static _Check_return_ HRESULT FrameworkCallbacks_GetCustomTypeIDFromObject(
@@ -850,9 +830,6 @@ namespace FxCallbacks
 
     _Check_return_ HRESULT FrameworkCallbacks_ClearDataContext(_In_ CFrameworkElement* pElement)
         { return AgCoreCallbacks::FrameworkCallbacks_ClearDataContext(pElement); }
-
-    _Check_return_ HRESULT FrameworkCallbacks_SupportInitializeEndInit(_In_ CDependencyObject* nativeTarget, _In_ const std::shared_ptr< ::XamlServiceProviderContext>& context)
-        { return AgCoreCallbacks::FrameworkCallbacks_SupportInitializeEndInit(nativeTarget, context); }
 
     _Check_return_ HRESULT FrameworkCallbacks_Hyperlink_OnClick(_In_ CDependencyObject* nativeHost)
         { return AgCoreCallbacks::FrameworkCallbacks_Hyperlink_OnClick(nativeHost); }

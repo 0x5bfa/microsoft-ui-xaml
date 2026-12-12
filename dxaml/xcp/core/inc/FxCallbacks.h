@@ -280,8 +280,6 @@ namespace FxCallbacks
 
     _Check_return_ HRESULT FrameworkCallbacks_ClearDataContext(_In_ CFrameworkElement* pElement);
 
-    _Check_return_ HRESULT FrameworkCallbacks_SupportInitializeEndInit(_In_ CDependencyObject* nativeTarget, _In_ const std::shared_ptr<XamlServiceProviderContext>& context);
-
     _Check_return_ HRESULT FrameworkCallbacks_Hyperlink_OnClick(_In_ CDependencyObject* nativeHost);
 
     _Check_return_ HRESULT FrameworkCallbacks_LoadThemeResources();

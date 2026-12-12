@@ -8,6 +8,8 @@
 #include "CustomDependencyProperty.h"
 #include "PropertyPath.g.h"
 #include "XamlParserCallbacks.h"
+#include "ISupportInitialize.g.h"
+#include "XamlSchemaContext.h"
 // Pull in Framework DirectUI::XamlQualifiedObject
 #include "DirectUIXamlQualifiedObject.h"
 // Pull in Core XamlQualifiedObject
@@ -478,6 +480,23 @@ _Check_return_ HRESULT XamlParserCallbacks::XamlManagedRuntimeRPInvokes_GetXBind
 }
 
 // Validate that the type loaded from XAML matches the object type.
+_Check_return_ HRESULT XamlParserCallbacks::CompleteInitialization(
+    _In_ CDependencyObject* object,
+    _In_ const std::shared_ptr<XamlServiceProviderContext>& context)
+{
+    ctl::ComPtr<DependencyObject> instance;
+    IFC_RETURN(DependencyObject::GetRuntimeInterface(object, &instance));
+
+    ctl::ComPtr<IInspectable> target;
+    CValueBoxer::UnwrapExternalObjectReferenceIfPresent(ctl::as_iinspectable(instance.Get()), &target);
+    if (auto initialize = target.AsOrNull<ISupportInitialize>())
+    {
+        IFC_RETURN(initialize->EndInit(context.get()));
+    }
+
+    return S_OK;
+}
+
 _Check_return_ HRESULT XamlParserCallbacks::FrameworkCallbacks_CheckPeerType(
     _In_ CDependencyObject* nativeRoot,
     _In_ const xstring_ptr& strPeerType,
@@ -573,12 +592,11 @@ XamlParserCallbacks::AddXmlnsDefinition(
     _In_ const xstring_ptr& strXmlNamespace,
     _In_ const xstring_ptr& strNamespace)
 {
-    HRESULT hr = S_OK;
     const CNamespaceInfo* pNamespace = nullptr;
     XamlTypeNamespaceToken tkNamespace;
 
     // Find the namespace.
-    IFC(MetadataAPI::GetNamespaceByName(strNamespace, &pNamespace));
+    IFC_RETURN(MetadataAPI::GetNamespaceByName(strNamespace, &pNamespace));
 
     // Register the mapping.
     tkNamespace.SetProviderKind(tpkManaged);
@@ -588,14 +606,11 @@ XamlParserCallbacks::AddXmlnsDefinition(
     tkNamespace.AssemblyToken.SetProviderKind(tpkNative);
     tkNamespace.AssemblyToken.SetHandle(1);
 
-    IFC(CoreImports::XamlSchemaContext_AddAssemblyXmlnsDefinition(
-        static_cast<CCoreServices *>(DXamlCore::GetCurrent()->GetHandle()),
-        tkNamespace.AssemblyToken,
-        strXmlNamespace,
-        tkNamespace,
-        strNamespace));
-
-Cleanup:
-    RRETURN(hr);
+    const auto runtime = DXamlCore::GetCurrent()->GetHandle();
+    IFCEXPECT_RETURN(runtime);
+    const auto schema = runtime->GetSchemaContext();
+    IFCEXPECT_RETURN(schema);
+    IFC_RETURN(schema->AddAssemblyXmlnsDefinition(tkNamespace.AssemblyToken, strXmlNamespace, tkNamespace, strNamespace));
+    return S_OK;
 }
 

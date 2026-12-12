@@ -1556,33 +1556,6 @@ _Check_return_ HRESULT VisualStateGroup_GetCurrentState(
     return S_OK;
 }
 
-//------------------------------------------------------------------------
-//
-//  Method:   XamlSchemaContext_AddAssemblyXmlnsDefinition
-//
-//  Synopsis:
-//      Adds a TypeNamespace reference that can be associated with
-//      the supplied xmlns uri.
-//
-//------------------------------------------------------------------------
-_Check_return_ HRESULT XamlSchemaContext_AddAssemblyXmlnsDefinition(
-    _In_ CCoreServices* pCore,
-    _In_ XamlAssemblyToken tAssembly,
-    _In_ const xstring_ptr& strXmlNamespace,
-    _In_ XamlTypeNamespaceToken tTypeNamespace,
-    _In_ const xstring_ptr& strTypeNamespace)
-{
-    std::shared_ptr<XamlSchemaContext> spXamlSchemaContext;
-
-    IFCEXPECT_RETURN(pCore);
-    spXamlSchemaContext = pCore->GetSchemaContext();
-    IFCEXPECT_RETURN(spXamlSchemaContext);
-
-    IFC_RETURN(spXamlSchemaContext->AddAssemblyXmlnsDefinition(tAssembly, strXmlNamespace, tTypeNamespace, strTypeNamespace));
-
-    return S_OK;
-}
-
 
 //------------------------------------------------------------------------
 //

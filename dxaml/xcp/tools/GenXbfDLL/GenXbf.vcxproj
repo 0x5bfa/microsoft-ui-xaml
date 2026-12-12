@@ -38,7 +38,6 @@
     <ClInclude Include="XbfParserErrorService.h" />
     <ResourceCompile Include="GenXbf.rc" />
     <ClCompile Include="Main.cpp" />
-    <ClCompile Include="PInvokesStub.cpp" />
     <ClCompile Include="MetadataAPIStub.cpp" />
     <ClCompile Include="comTemplateLibraryStub.cpp" />
     <ClCompile Include="XbfCoreServices.cpp" />

@@ -307,7 +307,7 @@ _Check_return_ HRESULT XamlManagedRuntime::InitializationGuard(
 
             if (bIsISupportInitialize)
             {
-                IFC_RETURN(FxCallbacks::FrameworkCallbacks_SupportInitializeEndInit(pDependencyObject, context));
+                IFC_RETURN(DirectUI::XamlParserCallbacks::CompleteInitialization(pDependencyObject, context));
             }
 
             pDependencyObject->ResetParserParentLock();

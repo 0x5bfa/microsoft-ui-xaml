@@ -95,6 +95,10 @@ namespace DirectUI
             _In_ ::XamlQualifiedObject* qoTarget,
             _In_ ::XamlQualifiedObject* qoReturnConnector);
 
+        static _Check_return_ HRESULT CompleteInitialization(
+            _In_ CDependencyObject* object,
+            _In_ const std::shared_ptr<XamlServiceProviderContext>& context);
+
         static _Check_return_ HRESULT FrameworkCallbacks_CheckPeerType(
             _In_ CDependencyObject* nativeRoot, 
             _In_ const xstring_ptr& strPeerType, 

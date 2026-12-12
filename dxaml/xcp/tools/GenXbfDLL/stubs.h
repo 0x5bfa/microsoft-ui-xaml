@@ -31,16 +31,6 @@ public:
 class CDeferredMapping
 {};
 
-namespace CoreImports
-{
-_Check_return_ HRESULT XamlSchemaContext_AddAssemblyXmlnsDefinition(
-    _In_ CCoreServices* pCore,
-    _In_ XamlAssemblyToken tAssembly,
-    _In_ const xstring_ptr& strXmlNamespace,
-    _In_ XamlTypeNamespaceToken tTypeNamespace,
-    _In_ const xstring_ptr& strTypeNamespace);
-}
-
 class CWinUriFactory final
 {
 public:
