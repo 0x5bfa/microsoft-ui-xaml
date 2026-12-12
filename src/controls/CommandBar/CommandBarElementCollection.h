@@ -5,7 +5,7 @@
 
 #pragma once
 
-#include <FxCallbacks.h>
+#include <XamlItemPresentation.h>
 
 // This class is the native peer of CommandBar.PrimaryCommands & SecondaryCommands
 class CCommandBarElementCollection : public CDependencyObjectCollection
@@ -33,7 +33,7 @@ protected:
     {
         IFC_RETURN(CDependencyObjectCollection::ValidateItem(pObject));
 
-        IFC_RETURN(FxCallbacks::CommandBarElementCollection_ValidateItem(pObject));
+        IFC_RETURN(XamlItemPresentation::ValidateCommandBarElement(pObject));
 
         return S_OK;
     }

@@ -15,7 +15,7 @@
 
 #include "DoPointerCast.h"
 
-#include <FxCallbacks.h>
+#include <XamlDragDrop.h>
 
 using namespace ContentRootInput;
 
@@ -80,7 +80,7 @@ _Check_return_ HRESULT ContextMenuProcessor::ProcessContextRequestOnHoldingGestu
 {
     // check if element is draggable/pannable
     bool isDraggableOrPannable = false;
-    IFC_RETURN(FxCallbacks::UIElement_IsDraggableOrPannable(static_cast<CUIElement*>(pElement), &isDraggableOrPannable));
+    IFC_RETURN(XamlDragDrop::IsDraggableOrPannable(static_cast<CUIElement*>(pElement), &isDraggableOrPannable));
 
     if (isDraggableOrPannable)
     {

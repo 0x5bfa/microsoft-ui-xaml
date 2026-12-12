@@ -51,7 +51,7 @@
 #include <Microsoft.UI.Content.h>
 #include "D2DAcceleratedPrimitives.h"
 #include "DropShadowRecipe.h"
-#include <FxCallbacks.h>
+#include <XamlControlAppearance.h>
 #include <CompHelper/CompositionImplicitAnimationHelper.h>
 #include <DirectManipulationHelper.h>
 
@@ -1910,7 +1910,7 @@ void HWCompTreeNodeWinRT::UpdateDropShadowVisualForThemeTransitionClip(_In_ DCom
         // If animations are disabled, then the TransitionClip animation is disabled as well, so we can skip all of this.
         //
         bool isAnimationEnabled = true;
-        IGNOREHR(FxCallbacks::FrameworkCallbacks_IsAnimationEnabled(&isAnimationEnabled));
+        IGNOREHR(XamlControlAppearance::IsAnimationEnabled(&isAnimationEnabled));
         if (isAnimationEnabled && !m_isPlayingDropShadowOpacityAnimation)
         {
             auto compositor = dcompTreeHost->GetCompositor();

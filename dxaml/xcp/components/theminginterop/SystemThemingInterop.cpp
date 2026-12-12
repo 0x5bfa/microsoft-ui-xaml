@@ -8,7 +8,7 @@
 #include <xamlbehaviormode.h>
 
 #include <colorutil.h>
-#include <FxCallbacks.h>
+#include <XamlWindowing.h>
 #include "theming\inc\Theme.h"
 
 bool SystemThemingInterop::s_hasSystemThemeOverride = false;
@@ -248,7 +248,7 @@ unsigned int SystemThemingInterop::GetSystemVariantAccentColor(VariantAccentColo
     {
         ctl::ComPtr<wuv::IUISettings> spUISettings;
 
-        if (SUCCEEDED(FxCallbacks::DXamlCore_GetUISettings(spUISettings)))
+        if (SUCCEEDED(XamlWindowing::GetUISettings(spUISettings)))
         {
             IGNOREHR(spUISettings.As(&m_spUISettings3));
         }

@@ -33,7 +33,7 @@
 #include "RootScale.h"
 #include <WRLHelper.h>
 #include <XamlIslandRootScale.h>
-#include <FxCallbacks.h>
+#include <XamlWindowing.h>
 
 CContentRoot::CContentRoot(_In_ CContentRoot::Type type, _In_ XUINT32 backgroundColor, _In_opt_ CUIElement* rootElement, _In_ CCoreServices& coreServices)
     : m_coreServices(coreServices)
@@ -108,7 +108,7 @@ _Check_return_ HRESULT CContentRoot::OnStateChanged()
         m_xamlIslandRoot->OnStateChanged();
         break;
     case Type::CoreWindow:
-        IFC_RETURN(FxCallbacks::DxamlCore_OnCompositionContentStateChangedForUWP());
+        IFC_RETURN(XamlWindowing::OnCompositionContentStateChangedForUWP());
         break;
     }
 

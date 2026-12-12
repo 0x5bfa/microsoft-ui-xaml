@@ -30,7 +30,7 @@
 #include <OfferTracker.h>
 #include "RefreshRateInfo.h"
 
-#include <FxCallbacks.h>
+#include <XamlTransitions.h>
 
 // XamlIslandRoots
 #include <framework.h>
@@ -2218,7 +2218,7 @@ void DCompTreeHost::UpdateImplicitShowHideAnimations()
                     ASSERT(parentPanel != nullptr);
                     auto effectiveVisTracker = GetEffectiveVisibilityTracker(parentPanel);
                     bool parentEffectiveVisChanged = effectiveVisTracker.previous.vis != effectiveVisTracker.current.vis;
-                    shouldPlay = parentEffectiveVisChanged || FxCallbacks::UIElement_ShouldPlayImplicitShowHideAnimation(uiElement);
+                    shouldPlay = parentEffectiveVisChanged || XamlTransitions::ShouldPlayImplicitShowHideAnimation(uiElement);
                 }
 
                 if (shouldPlay)

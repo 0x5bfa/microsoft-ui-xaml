@@ -2,6 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+
+#include <XamlFlyouts.h>
+#include <XamlTextEditing.h>
 #include "NativeEventArgsFactory.h"
 #include <functional>
 
@@ -2397,7 +2400,7 @@ _Check_return_ HRESULT CTextBlock::OnSelectionEnabledChanged(bool oldValue)
 
             if (m_pSelectionManager != nullptr)
             {
-                IFC_RETURN(FxCallbacks::TextControlFlyout_CloseIfOpen(GetSelectionFlyoutNoRef()));
+                IFC_RETURN(XamlFlyouts::TextControlFlyout_CloseIfOpen(GetSelectionFlyoutNoRef()));
 
                 // Selection went from enabled to disabled. Delete selection manager if BackPlate doesn't need it.
                 if (!IsHighContrastAdjustmentEnabled())
@@ -4120,7 +4123,7 @@ _Check_return_ HRESULT CTextBlock::FireContextMenuOpeningEventSynchronously(_Out
     pointerPosition /= zoomScale;
 
     // We cannot use EventManager here due to reentrancy so raising through the peer directly
-    IFC_RETURN(FxCallbacks::TextBlock_OnContextMenuOpeningHandler(static_cast<CDependencyObject*>(this), pointerPosition.x, pointerPosition.y, handled));
+    IFC_RETURN(XamlTextEditing::TextBlock_OnContextMenuOpeningHandler(static_cast<CDependencyObject*>(this), pointerPosition.x, pointerPosition.y, handled));
 
     return S_OK;
 }

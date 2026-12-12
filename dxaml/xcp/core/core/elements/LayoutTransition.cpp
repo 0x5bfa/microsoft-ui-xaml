@@ -2,6 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+
+#include <XamlControlAppearance.h>
+#include <XamlTransitions.h>
 #include "XamlTelemetry.h"
 
 #include "Storyboard.h"
@@ -228,7 +231,7 @@ void LayoutTransitionStorage::RegisterElementForTransitions(_In_ CUIElement* pTa
 
     bool isAnimationEnabled = true;
     // Check animations are disabled across the system
-    IGNOREHR(FxCallbacks::FrameworkCallbacks_IsAnimationEnabled(&isAnimationEnabled));
+    IGNOREHR(XamlControlAppearance::IsAnimationEnabled(&isAnimationEnabled));
 
     LayoutTransitionStorage* pStorage = pTarget->GetLayoutTransitionStorage();
     // take refs of the new transitions
@@ -1184,7 +1187,7 @@ CTransition::SetupTransition(
     {
         // todo: in final implementation, CTransition should be abstract and thus we
         // should IFC on the fact that we are a custom type
-        IFC(FxCallbacks::XcpImports_NotifyLayoutTransitionStart(pTarget));
+        IFC(XamlTransitions::NotifyLayoutTransitionStart(pTarget));
     }
 
 
@@ -1264,7 +1267,7 @@ _Check_return_ HRESULT CTransition::CreateStoryboards(_In_ CUIElement* pTarget, 
         DirectUI::TransitionTrigger trigger = DirectUI::TransitionTrigger::Layout;
         IFC_RETURN(GetPublicTransitionTrigger(pStorage->GetTrigger(), trigger));
 
-        IFC_RETURN(FxCallbacks::XcpImports_CreateStoryboardsForTransition(
+        IFC_RETURN(XamlTransitions::CreateStoryboardsForTransition(
             this,
             pTarget,
             start,
@@ -1295,7 +1298,7 @@ _Check_return_ HRESULT CTransition::ParticipateInTransitions(_In_ CUIElement* pT
         // should IFC on the fact that we are a custom type
         DirectUI::TransitionTrigger publicTrigger = DirectUI::TransitionTrigger::Layout;
         IFC_RETURN(GetPublicTransitionTrigger(trigger, publicTrigger));
-        IFC_RETURN(FxCallbacks::XcpImports_ParticipateInTransition(
+        IFC_RETURN(XamlTransitions::ParticipateInTransition(
             this,
             pTarget,
             static_cast<XUINT32>(publicTrigger),
@@ -1442,7 +1445,7 @@ _Check_return_ HRESULT CTransition::CancelTransitions(_In_ CUIElement* pTarget)
     {
         // todo: in final implementation, CTransition should be abstract and thus we
         // should IFC on the fact that we are a custom type
-        IFC(FxCallbacks::XcpImports_NotifyLayoutTransitionEnd(pTarget));
+        IFC(XamlTransitions::NotifyLayoutTransitionEnd(pTarget));
     }
 
     IFC(pStorage->CleanupBrushRepresentations(pTarget));   // cleans up all the brushes

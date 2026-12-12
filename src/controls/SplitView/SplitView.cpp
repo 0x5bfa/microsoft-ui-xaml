@@ -2,6 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+
+#include <XamlControlAppearance.h>
 #include "NativeEventArgsFactory.h"
 #include "SplitView.h"
 
@@ -75,14 +77,14 @@ CSplitView::OnPropertyChanged(_In_ const PropertyChangedParams& args)
     case KnownPropertyIndex::SplitView_DisplayMode:
         {
             IFC_RETURN(RestoreSavedFocusElement());
-            IFC_RETURN(FxCallbacks::Control_UpdateVisualState(this, true /*useTransitions*/));
+            IFC_RETURN(XamlControlAppearance::Control_UpdateVisualState(this, true /*useTransitions*/));
         }
         break;
 
     case KnownPropertyIndex::SplitView_PanePlacement:
     case KnownPropertyIndex::SplitView_LightDismissOverlayMode:
         {
-            IFC_RETURN(FxCallbacks::Control_UpdateVisualState(this, true /*useTransitions*/));
+            IFC_RETURN(XamlControlAppearance::Control_UpdateVisualState(this, true /*useTransitions*/));
         }
         break;
 
@@ -93,7 +95,7 @@ CSplitView::OnPropertyChanged(_In_ const PropertyChangedParams& args)
 
             // Force the bindings in our VisualState animations to refresh by intentionally
             // passing in false for 'useTransitions.'
-            IFC_RETURN(FxCallbacks::Control_UpdateVisualState(this, false /*useTransitions*/));
+            IFC_RETURN(XamlControlAppearance::Control_UpdateVisualState(this, false /*useTransitions*/));
         }
         break;
     }
@@ -128,7 +130,7 @@ CSplitView::OnApplyTemplate()
 
     IFC_RETURN(RegisterEventHandlers());
     IFC_RETURN(UpdateTemplateSettings());
-    IFC_RETURN(FxCallbacks::Control_UpdateVisualState(this, true /*useTransitions*/));
+    IFC_RETURN(XamlControlAppearance::Control_UpdateVisualState(this, true /*useTransitions*/));
 
     return S_OK;
 }

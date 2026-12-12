@@ -2,6 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+
+#include <XamlControlAppearance.h>
 #include "ConnectedAnimationConfiguration_partial.h"
 #include "GravityConnectedAnimationConfiguration_partial.h"
 #include "Corep.h"
@@ -26,7 +28,7 @@ _Check_return_ HRESULT DirectUI::ConnectedAnimationConfiguration::GetEffectiveEa
 _Check_return_ HRESULT DirectUI::ConnectedAnimationConfiguration::GetEffectiveDuration(_Out_ wf::TimeSpan* value)
 {
     bool isAnimationEnabled = true;
-    IFC_RETURN(FxCallbacks::FrameworkCallbacks_IsAnimationEnabled(&isAnimationEnabled));
+    IFC_RETURN(XamlControlAppearance::IsAnimationEnabled(&isAnimationEnabled));
     if (!isAnimationEnabled)
     {
         value->Duration = 10000;  // If animations are disabled in Settings, we still need to fire Completed event with no delay, so use a 1ms animation.

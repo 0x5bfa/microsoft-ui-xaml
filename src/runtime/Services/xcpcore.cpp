@@ -2,6 +2,11 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+
+#include <XamlControlAppearance.h>
+#include <XamlPropertyProjection.h>
+#include <XamlRuntimeLifetime.h>
+#include <XamlWindowing.h>
 #include "NativeEventArgsFactory.h"
 
 #include "xcptypes.h"
@@ -1239,7 +1244,6 @@ _Check_return_ HRESULT CCoreServices::InitializeServices()
     // function is called occurs as part of the UWP initialization of the FrameworkView.
     // At this point, the App object hasn't been created yet
     // (see FrameworkApplication::MainASTAInitialize), which means that
-    // CFxCallBacks::FrameworkApplication_GetApplicationRequestedTheme
     // will return the default value of Theming::None. Once the App object gets
     // created, it might or might not set the RequestedTheme. If it does, the
     // associated call to SetRequestedTheme will override the default value and take
@@ -1247,11 +1251,11 @@ _Check_return_ HRESULT CCoreServices::InitializeServices()
     // FrameworkView is not used to initialize DXamlCore in that environment
     // (see FrameworkApplication::StartDesktop).
     IFC_RETURN(m_spTheming->SetRequestedTheme(
-        FxCallbacks::FrameworkApplication_GetApplicationRequestedTheme(),
+        XamlControlAppearance::GetApplicationRequestedTheme(),
         false /* doNotifyThemeChange */));
 
     // Like RequestedTheme, FocusVisualKind may have been set on the Application before this core existed.
-    m_isApplicationFocusVisualKindReveal = FxCallbacks::FrameworkApplication_GetFocusVisualKind() == DirectUI::FocusVisualKind::Reveal;
+    m_isApplicationFocusVisualKindReveal = XamlControlAppearance::GetFocusVisualKind() == DirectUI::FocusVisualKind::Reveal;
 
     m_themeWalkResourceCache.reset(new ThemeWalkResourceCache());
 
@@ -2353,7 +2357,7 @@ CCoreServices::LookupThemeResource(
     // Load Theme Resources if needed
     if (!m_pThemeResources)
     {
-        IFC(FxCallbacks::FrameworkCallbacks_LoadThemeResources());
+        IFC(XamlControlAppearance::LoadThemeResources());
     }
 
     // Get Resource from theme resources.
@@ -2925,7 +2929,7 @@ CCoreServices::GetPropertyIndexForPropertyPath(
 
         if (attempts == 1)
         {
-            IFC_RETURN(FxCallbacks::FrameworkCallbacks_GetCustomTypeIDFromObject(pTarget, &nClassID));
+            IFC_RETURN(XamlPropertyProjection::GetCustomTypeIndex(pTarget, &nClassID));
 
             if (nClassID == KnownTypeIndex::UnknownType)
             {
@@ -4376,7 +4380,7 @@ CDependencyObject* CCoreServices::getRootScrollViewer()
     }
     else
     {
-        IGNOREHR(FxCallbacks::Window_GetRootScrollViewer(&pRootScrollViewerFromWindow));
+        IGNOREHR(XamlWindowing::Window_GetRootScrollViewer(&pRootScrollViewerFromWindow));
         if (pRootScrollViewerFromWindow)
         {
             pRootScrollViewer = static_cast<CDependencyObject*>(pRootScrollViewerFromWindow);
@@ -4435,7 +4439,7 @@ CCoreServices::GetParserErrorService(_Out_ IErrorService **ppErrorService)
 _Check_return_ HRESULT
 CCoreServices::ReportUnhandledError(HRESULT errorXR)
 {
-    IGNORERESULT(FxCallbacks::Error_ReportUnhandledError(errorXR));
+    IGNORERESULT(XamlRuntimeLifetime::ReportUnhandledError(errorXR));
 
     return S_OK;
 }
@@ -4503,7 +4507,7 @@ _Check_return_ HRESULT CCoreServices::Tick(
     // This is a place code that needs to run on the UI thread once per frame but lives up in DXaml can be called.
     // It was designed for XAML to clean up COM objects that need to have their final Release happen on the UI thread,
     // but is also more general.  Not to be confused with the CompositionTarget callback event.
-    FxCallbacks::XcpImports_PerFrameCallback();
+    XamlRuntimeLifetime::ProcessFrame();
 
     IGNOREHR(ProcessMediaEvents());
 
@@ -4573,7 +4577,7 @@ void CCoreServices::TrackMemory()
     {
         StartMemoryTracking();
 
-        IGNORERESULT(FxCallbacks::JoltHelper_TriggerGCCollect());
+        IGNORERESULT(XamlRuntimeLifetime::CollectGarbage());
         return;
     }
 
@@ -4588,7 +4592,7 @@ void CCoreServices::TrackMemory()
         {
             if ((cMemCount - m_lPrvMemCount) > m_cMaxAllowedMemoryincrease)
             {
-                IGNORERESULT(FxCallbacks::JoltHelper_TriggerGCCollect());
+                IGNORERESULT(XamlRuntimeLifetime::CollectGarbage());
                 m_lPrvMemCount = cMemCount;
             }
         }
@@ -4637,7 +4641,7 @@ CCoreServices::CallPerFrameCallback(XFLOAT time)
         TracePerFrameCallbackEnd();
 
         // If we're still registered for CT.R after the callback, schedule a subsequent frame.
-        if (FxCallbacks::CompositionTarget_HasHandlers())
+        if (XamlWindowing::HasCompositionTargetHandlers())
         {
             ITickableFrameScheduler *pScheduler = GetBrowserHost()->GetFrameScheduler();
             ASSERT(pScheduler != NULL && pScheduler->IsInTick());
@@ -8445,7 +8449,7 @@ MaxTextureSizeProvider& CCoreServices::GetMaxTextureSizeProvider()
 
 bool CCoreServices::AtlasRequest(uint32_t width, uint32_t height, PixelFormat pixelFormat)
 {
-    return FxCallbacks::Window_AtlasRequest(width, height, pixelFormat);
+    return XamlWindowing::Window_AtlasRequest(width, height, pixelFormat);
 }
 
 AtlasRequestProvider& CCoreServices::GetAtlasRequestProvider()
@@ -11896,7 +11900,7 @@ CResourceDictionary* CCoreServices::GetThemeResources()
 {
     if (!m_pThemeResources)
     {
-        IFCFAILFAST(FxCallbacks::FrameworkCallbacks_LoadThemeResources());
+        IFCFAILFAST(XamlControlAppearance::LoadThemeResources());
     }
 
     return m_pThemeResources;

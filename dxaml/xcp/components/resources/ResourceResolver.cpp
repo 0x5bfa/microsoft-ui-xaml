@@ -37,7 +37,7 @@
 #include <DiagnosticsInterop.h>
 #include <DependencyObject.h>
 #include "deferral\inc\CustomWriterRuntimeContext.h"
-#include <FxCallbacks.h>
+#include <XamlControlAppearance.h>
 #include <FlyoutBase.h>
 #include <Popup.h>
 #include <algorithm>
@@ -124,7 +124,7 @@ namespace Resources {
         if (!pCore->GetThemeResources() && !s_isLoadingThemeResources)
         {
             s_isLoadingThemeResources = true;
-            HRESULT hr = FxCallbacks::FrameworkCallbacks_LoadThemeResources();
+            HRESULT hr = XamlControlAppearance::LoadThemeResources();
             s_isLoadingThemeResources = false;
             IFC_RETURN(hr);
         }

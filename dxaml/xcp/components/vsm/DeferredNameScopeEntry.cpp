@@ -6,7 +6,7 @@
 #include <DeferredNameScopeEntry.h>
 #include <VisualStateGroupCollection.h>
 #include <corep.h>
-#include <FxCallbacks.h>
+#include <XamlRuntimeLifetime.h>
 
 namespace Jupiter {
     namespace VisualStateManager {
@@ -21,7 +21,7 @@ namespace Jupiter {
             if (collection && collection->IsOptimizedGroupCollection())
             {
                 bool isDXamlCoreShuttingDown = false;
-                IFCFAILFAST(FxCallbacks::FrameworkCallbacks_IsDXamlCoreShuttingDown(&isDXamlCoreShuttingDown));
+                IFCFAILFAST(XamlRuntimeLifetime::IsShuttingDown(&isDXamlCoreShuttingDown));
 
                 // If the Xaml view is being closed and DXamlCore is being shutdown,
                 // do not create the entire VisualStateCollection so DeferredElement 

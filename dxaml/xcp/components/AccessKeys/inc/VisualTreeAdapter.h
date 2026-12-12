@@ -9,7 +9,7 @@
 #include "AKCommon.h"
 #include <CValueBoxer.h>
 #include <MetadataAPI.h>
-#include <FxCallbacks.h>
+#include <XamlFlyouts.h>
 
 class CUIElementCollection;
 
@@ -157,7 +157,7 @@ namespace AccessKeys
                 else
                 {
                     CDependencyObject* pParent = nullptr;
-                    VERIFYHR(FxCallbacks::FlyoutPresenter_GetParentMenuFlyoutSubItem(pFrameworkElement, &pParent));
+                    VERIFYHR(XamlFlyouts::GetParentMenuFlyoutSubItem(pFrameworkElement, &pParent));
                     return pParent;
                 }
             }

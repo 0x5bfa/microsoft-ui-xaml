@@ -2,6 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+
+#include <XamlDragDrop.h>
 #include "NativeEventArgsFactory.h"
 #include "DragEventArgs.h"
 #include "Activators.g.h"
@@ -18,7 +20,7 @@ _Check_return_ HRESULT CDragEventArgs::Create(_In_ CCoreServices* pCore, _Outptr
         return ::new (storage) CDragEventArgs(pCore);
     }));
 
-    IFC_RETURN(FxCallbacks::DragDrop_PopulateDragEventArgs(spArgs.get()));
+    IFC_RETURN(XamlDragDrop::PopulateDragEventArgs(spArgs.get()));
 
     if(pWinRtDragInfo)
     {
@@ -119,9 +121,9 @@ _Check_return_ HRESULT CDragEventArgs::put_AcceptedOperation(_In_ DirectUI::Data
 {
     m_acceptedOperation = operation;
     // Memorize the source responsible of setting AcceptedOperation to reset it on DragLeave
-    if (m_spDragDropAsyncOperation && FxCallbacks::HasRaiseDragDropEventAsyncOperation_SetAcceptedOperationSetterUIElement())
+    if (m_spDragDropAsyncOperation)
     {
-        IFC_RETURN(FxCallbacks::RaiseDragDropEventAsyncOperation_SetAcceptedOperationSetterUIElement(m_spDragDropAsyncOperation.get(), m_pSource));
+        IFC_RETURN(XamlDragDrop::SetAcceptedOperationOwner(m_spDragDropAsyncOperation.get(), m_pSource));
     }
     return S_OK;
 }
@@ -142,10 +144,7 @@ _Check_return_ HRESULT CDragEventArgs::GetIsDeferred(_In_ CCoreServices* core, _
 {
     *isDeferred = false;
 
-    if (FxCallbacks::HasDragEventArgs_GetIsDeferred())
-    {
-        IFC_RETURN(FxCallbacks::DragEventArgs_GetIsDeferred(this, isDeferred));
-    }
+    IFC_RETURN(XamlDragDrop::DragEventArgs_GetIsDeferred(this, isDeferred));
 
     return S_OK;
 }

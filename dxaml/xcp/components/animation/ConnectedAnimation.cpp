@@ -40,7 +40,7 @@
 #include <ThemeShadow.h>
 #include <ErrorHelper.h>
 #include "RootScale.h"
-#include <FxCallbacks.h>
+#include <XamlControlAppearance.h>
 
 using namespace xaml_animation;
 
@@ -154,7 +154,7 @@ _Check_return_ HRESULT CConnectedAnimation::TryStart(_In_ CUIElement* destinatio
     bool isAnimationEnabled = true;
 
     // if the call to IsAnimationEnabled fails, it will not set any value, so we will default to TRUE
-    IGNOREHR(FxCallbacks::FrameworkCallbacks_IsAnimationEnabled(&isAnimationEnabled));
+    IGNOREHR(XamlControlAppearance::IsAnimationEnabled(&isAnimationEnabled));
 
     // Log "ConnectedAnimation_TryStart" Event
     TraceLoggingWrite(g_hTraceProvider,

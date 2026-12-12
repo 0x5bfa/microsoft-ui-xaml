@@ -2,6 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+
+#include <XamlKeyboardInput.h>
 #include "Activators.g.h"
 #include "CKeyboardAccelerator.h"
 #include "CKeyboardAcceleratorCollection.h"
@@ -60,7 +62,7 @@ _Check_return_ HRESULT CKeyboardAccelerator::EnterImpl(
             {
                 if (accelerator == this)
                 {
-                    IFC_RETURN(FxCallbacks::KeyboardAccelerator_SetToolTip(this, pParentElement));
+                    IFC_RETURN(XamlKeyboardInput::KeyboardAccelerator_SetToolTip(this, pParentElement));
                 }
                 break;
             }

@@ -2,6 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+
+#include <XamlTextEditing.h>
 #include "NativeEventArgsFactory.h"
 #include "RichEditBox.h"
 #include "Indexes.g.h"
@@ -232,7 +234,7 @@ _Check_return_ HRESULT CRichEditBox::OnContentChanged(_In_ const bool fTextChang
         if (eventManager)
         {
             // We cannot use EventManager here due to MSFT:1993154 so raising through the peer directly as a workaround
-            IFC_RETURN(FxCallbacks::RichEditBox_OnTextChangingHandler(this, fTextChanged));
+            IFC_RETURN(XamlTextEditing::RichEditBox_OnTextChangingHandler(this, fTextChanged));
 
             xref_ptr<CRoutedEventArgs> args;
             args.attach(DirectUI::MakeRuntimeEventArgs<CRoutedEventArgs>());
@@ -255,7 +257,7 @@ _Check_return_ HRESULT CRichEditBox::OnContentChanged(_In_ const bool fTextChang
 
     // TextBox in the XAML layer needs to be notified when pText is changed so it can
     // update Placeholder Text visiblity.
-    IFC_RETURN(FxCallbacks::RichEditBox_ShowPlaceholderTextHandler(this, IsEmpty()));
+    IFC_RETURN(XamlTextEditing::RichEditBox_ShowPlaceholderTextHandler(this, IsEmpty()));
 
     return S_OK;
 }
@@ -489,7 +491,7 @@ _Check_return_ HRESULT CRichEditBox::HandleLinkNavigation(_In_ UINT32 linkType, 
 
             wil::unique_bstr spLinkText;
             IFC_RETURN(spTextRange->GetText(&spLinkText));
-            IFC_RETURN(FxCallbacks::RichEditBox_HandleHyperlinkNavigation(spLinkText.get(), SysStringLen(spLinkText.get())));
+            IFC_RETURN(XamlTextEditing::RichEditBox_HandleHyperlinkNavigation(spLinkText.get(), SysStringLen(spLinkText.get())));
         }
         else
         {
@@ -657,7 +659,7 @@ _Check_return_ HRESULT CRichEditBox::OnApplyTemplate()
     IFC_RETURN(OnFormattingAcceleratorsChanged());
     IFC_RETURN(CTextBoxBase::OnApplyTemplate());
 
-    IFC_RETURN(FxCallbacks::RichEditBox_OnApplyTemplateHandler(this));
+    IFC_RETURN(XamlTextEditing::RichEditBox_OnApplyTemplateHandler(this));
 
     return S_OK;
 }
@@ -674,7 +676,7 @@ _Check_return_ HRESULT CRichEditBox::OnCharacterReceived(_In_ CEventArgs* pEvent
 
     // TextBox in the XAML layer needs to be notified when pText is changed so it can
     // update Placeholder Text visiblity.
-    IFC_RETURN(FxCallbacks::RichEditBox_ShowPlaceholderTextHandler(this, IsEmpty()));
+    IFC_RETURN(XamlTextEditing::RichEditBox_ShowPlaceholderTextHandler(this, IsEmpty()));
 
     return S_OK;
 }
@@ -699,7 +701,7 @@ _Check_return_ HRESULT CRichEditBox::SetTextServicesBuffer(
 
     // TextBox in the XAML layer needs to be notified when pText is changed so it can
     // update Placeholder Text visiblity.
-    IFC_RETURN(FxCallbacks::RichEditBox_ShowPlaceholderTextHandler(this, strText.IsNull()));
+    IFC_RETURN(XamlTextEditing::RichEditBox_ShowPlaceholderTextHandler(this, strText.IsNull()));
 
     return S_OK;
 }

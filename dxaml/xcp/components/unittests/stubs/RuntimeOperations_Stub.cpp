@@ -8,7 +8,10 @@
 #include "focusmgr.h"
 #include "DOCollection.h"
 
-#include "FxCallbacks.h"
+#include <XamlControlAppearance.h>
+#include <XamlPropertyProjection.h>
+#include <XamlTransitions.h>
+#include <XamlWindowing.h>
 #include "XamlParserCallbacks.h"
 
 _Check_return_ HRESULT CDependencyObject::SetRuntimeExpectedReference()
@@ -26,22 +29,22 @@ _Check_return_ HRESULT DirectUI::XamlParserCallbacks::FrameworkCallbacks_CheckPe
     return E_NOTIMPL;
 }
 
-_Check_return_ HRESULT FxCallbacks::ExternalObjectReference_GetTarget(_In_ CDependencyObject*, _Outptr_opt_result_maybenull_ IInspectable**)
+_Check_return_ HRESULT XamlPropertyProjection::ExternalObjectReference_GetTarget(_In_ CDependencyObject*, _Outptr_opt_result_maybenull_ IInspectable**)
 {
     return E_NOTIMPL;
 }
 
-bool FxCallbacks::UIElement_ShouldPlayImplicitShowHideAnimation(_In_ CUIElement* nativeTarget)
+bool XamlTransitions::ShouldPlayImplicitShowHideAnimation(_In_ CUIElement* nativeTarget)
 {
     return false;
 }
 
-_Check_return_ HRESULT FxCallbacks::FrameworkCallbacks_IsAnimationEnabled(_Out_ bool* pIsAnimationEnabled)
+_Check_return_ HRESULT XamlControlAppearance::IsAnimationEnabled(_Out_ bool* pIsAnimationEnabled)
 {
     return E_NOTIMPL;
 }
 
-_Check_return_ HRESULT FxCallbacks::FrameworkCallbacks_LoadThemeResources()
+_Check_return_ HRESULT XamlControlAppearance::LoadThemeResources()
 {
     return E_NOTIMPL;
 }
@@ -56,7 +59,7 @@ _Check_return_ HRESULT CXamlCompositionBrush::NotifyDisconnected()
     return E_NOTIMPL;
 }
 
-_Check_return_ HRESULT FxCallbacks::FrameworkCallbacks_GetCustomTypeFullName(
+_Check_return_ HRESULT XamlPropertyProjection::GetCustomTypeFullName(
         _In_ CDependencyObject* ,
         _Out_ xstring_ptr* )
 {
@@ -73,7 +76,7 @@ _Check_return_ HRESULT CDependencyObject::RefreshExpressionsOnThemeChange(_In_ T
     return S_OK;
 }
 
-_Check_return_ HRESULT FxCallbacks::DxamlCore_OnCompositionContentStateChangedForUWP()
+_Check_return_ HRESULT XamlWindowing::OnCompositionContentStateChangedForUWP()
 {
     return E_NOTIMPL;
 }

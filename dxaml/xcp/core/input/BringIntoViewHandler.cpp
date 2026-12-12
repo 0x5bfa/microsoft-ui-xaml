@@ -2,6 +2,11 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+
+#include <XamlAppBars.h>
+#include <XamlInputPane.h>
+#include <XamlManipulation.h>
+#include <XamlWindowing.h>
 #include <XamlBehaviorMode.h>
 #include <FocusProperties.h>
 #include <FocusRectManager.h>
@@ -79,7 +84,7 @@ CBringIntoViewHandler::GetInnermostScrollableScrollerWidthAndHeight(
                 // Third party scrollers are expected to do that when the BringIntoViewRequested event is bubbling up.
                 if (current->OfTypeByIndex<KnownTypeIndex::ScrollContentPresenter>())
                 {
-                    IFC_RETURN(FxCallbacks::UIElement_GetScrollContentPresenterViewportRatios(current, static_cast<CDependencyObject*>(focusedElement), &sizeViewportRatios));
+                    IFC_RETURN(XamlManipulation::GetScrollContentPresenterViewportRatios(current, static_cast<CDependencyObject*>(focusedElement), &sizeViewportRatios));
                 }
 
                 if (!horizontalFound && horizontalContentScrollable)
@@ -141,7 +146,7 @@ CBringIntoViewHandler::EnsureFocusedElementBringIntoView(
         // Apply the input pane transition to start scrolling animation
         if (isIHMShowing)
         {
-            IFC_RETURN(FxCallbacks::UIElement_ApplyInputPaneTransition(focusedUIElement, TRUE));
+            IFC_RETURN(XamlInputPane::ApplyInputPaneTransition(focusedUIElement, TRUE));
         }
 
         CUIElement* innerScroller = GetInnerScroller(focusedUIElement);
@@ -238,7 +243,7 @@ CBringIntoViewHandler::GetFocusedElementBoundingRect(
     }
 
     // Determine how large the scroller's viewport is compared to the scroller's entire size.
-    IFC(FxCallbacks::UIElement_GetScrollContentPresenterViewportRatios(innerScroller, static_cast<CDependencyObject*>(focusedElement), &sizeViewportRatios));
+    IFC(XamlManipulation::GetScrollContentPresenterViewportRatios(innerScroller, static_cast<CDependencyObject*>(focusedElement), &sizeViewportRatios));
 
     // Set the real width and height on the inner scroller's viewport.
     innerScrollerWidth = (rectInnerScrollerGlobal.right - rectInnerScrollerGlobal.left) * sizeViewportRatios.width;
@@ -455,7 +460,7 @@ CBringIntoViewHandler::BringFocusedElementIntoView(
         (rectFocusedElementGlobal.bottom < DipsToPhysicalPixels(rootElement, inputPaneState != DirectUI::InputPaneState::InputPaneHidden ? ihmTopInDips : rootHeightInDips)) &&
         (rectFocusedElementGlobal.right < rootElement->GetActualWidth()))
     {
-        IFC(FxCallbacks::UIElement_ApplyInputPaneTransition(rootElement, FALSE/*isTransitionEnabled*/));
+        IFC(XamlInputPane::ApplyInputPaneTransition(rootElement, FALSE/*isTransitionEnabled*/));
     }
 
 Cleanup:
@@ -480,7 +485,7 @@ void CBringIntoViewHandler::AdjustBringIntoViewRecHeight(
     XFLOAT widthOfBottomAppBarInDips = 0.0f;
     XFLOAT heightOfBottomAppBarInDips = 0.0f;
 
-    if SUCCEEDED(FxCallbacks::ApplicationBarService_GetAppBarStatus(
+    if SUCCEEDED(XamlAppBars::GetStatus(
         rootElement->GetPublicRootVisual(),
         &isTopAppBarOpen,
         &isTopAppBarSticky,
@@ -870,12 +875,12 @@ CBringIntoViewHandler::GetVisibleBoundsAdjustment(
     rectVisibleBoundsAdjustment->left = rectVisibleBoundsAdjustment->top = rectVisibleBoundsAdjustment->right = rectVisibleBoundsAdjustment->bottom = 0.0f;
 
     wf::Rect visibleContentBounds = {};
-    IFC_RETURN(FxCallbacks::DXamlCore_GetVisibleContentBoundsForElement(rootElement, &visibleContentBounds));
+    IFC_RETURN(XamlWindowing::GetVisibleContentBoundsForElement(rootElement, &visibleContentBounds));
 
     // Account for the delta between the CoreWindow bounds and the ApplicationView visible bounds, so that the rectangle brought
     // into view remains within the visible bounds.
     XRECTF contentRootBounds = { 0.0f, 0.0f, 0.0f, 0.0f };
-    IFC_RETURN(FxCallbacks::Window_GetContentRootBounds(rootElement, &contentRootBounds));
+    IFC_RETURN(XamlWindowing::Window_GetContentRootBounds(rootElement, &contentRootBounds));
 
     // visibleContentBounds and contentRootBounds are expressed in logical pixels. Convert rectInnerScrollViewerViewportBounds
     // into logical pixels as well.

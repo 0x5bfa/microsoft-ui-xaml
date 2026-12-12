@@ -2,6 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+
+#include <XamlFlyouts.h>
+#include <XamlKeyboardInput.h>
 #include "NativeEventArgsFactory.h"
 #include <UIThreadScheduler.h>
 #include "ReentrancyGuard.h"
@@ -519,10 +522,10 @@ CEventManager::Raise(
         pUIElement && pUIElement->HasAttachedInteractions())
     {
         bool hasInteractionForEvent = false;
-        IFC(FxCallbacks::InteractionCollection_HasInteractionForEvent(hEvent.index, pUIElement, hasInteractionForEvent));
+        IFC(XamlKeyboardInput::InteractionCollection_HasInteractionForEvent(hEvent.index, pUIElement, hasInteractionForEvent));
         if (hasInteractionForEvent)
         {
-            IFC(FxCallbacks::InteractionCollection_DispatchInteraction(hEvent.index, pUIElement, pArgs));
+            IFC(XamlKeyboardInput::InteractionCollection_DispatchInteraction(hEvent.index, pUIElement, pArgs));
             skipRaiseEvent = true;
         }
     }
@@ -1747,7 +1750,7 @@ _Check_return_ HRESULT CEventManager::GetParentForRoutedEventBubbling(EventHandl
     }
     else if ((isKeyEvent || hEvent == KnownEventIndex::UIElement_CharacterReceived) && currentObject->OfTypeByIndex<KnownTypeIndex::FlyoutPresenter>())
     {
-        IFC_RETURN(FxCallbacks::FlyoutPresenter_GetTargetIfOpenedAsTransient(currentObject, &parentObjectLocal));
+        IFC_RETURN(XamlFlyouts::GetTransientTarget(currentObject, &parentObjectLocal));
     }
 
     if (!parentObjectLocal)

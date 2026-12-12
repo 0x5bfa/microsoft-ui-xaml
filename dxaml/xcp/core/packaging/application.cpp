@@ -2,6 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+
+#include <XamlControlAppearance.h>
 #include "NativeEventArgsFactory.h"
 #include <limits.h>
 #include "NodeStreamCache.h"
@@ -467,7 +469,7 @@ _Check_return_ HRESULT CApplication::LoadComponent(
 DirectUI::FocusVisualKind
 CApplication::GetFocusVisualKind()
 {
-    return FxCallbacks::FrameworkApplication_GetFocusVisualKind();
+    return XamlControlAppearance::GetFocusVisualKind();
 }
 
 // Accesses the xaml::Application::ApplicationHighContrastAdjustment property value.
@@ -475,7 +477,7 @@ _Check_return_ HRESULT
 CApplication::GetApplicationHighContrastAdjustment(
     _Out_ DirectUI::ApplicationHighContrastAdjustment* pApplicationHighContrastAdjustment)
 {
-    IFC_RETURN(FxCallbacks::FrameworkApplication_GetApplicationHighContrastAdjustment(pApplicationHighContrastAdjustment));
+    IFC_RETURN(XamlControlAppearance::GetApplicationHighContrastAdjustment(pApplicationHighContrastAdjustment));
     return S_OK;
 }
 

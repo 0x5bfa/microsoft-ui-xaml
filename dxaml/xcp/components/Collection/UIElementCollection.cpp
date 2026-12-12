@@ -40,7 +40,7 @@
 #include <ConnectedAnimationService.h>
 #include <ImplicitAnimations.h>
 #include <DCompTreeHost.h>
-#include <FxCallbacks.h>
+#include <XamlItemPresentation.h>
 
 #pragma warning(disable:4267) //'var' : conversion from 'size_t' to 'type', possible loss of data
 
@@ -754,7 +754,7 @@ CUIElementCollection::RemoveUnloadedElement(_In_ CUIElement* pTarget, UINT unloa
 
         if (*removeLogic & UC_UnlinkContainer)
         {
-            IFC(FxCallbacks::Virtualization_ExecuteDeferredUnlinkAction(pTarget));
+            IFC(XamlItemPresentation::ExecuteDeferredUnlinkAction(pTarget));
 
             ASSERT(fPeggedTarget);
             pTarget->UnpegManagedPeer();

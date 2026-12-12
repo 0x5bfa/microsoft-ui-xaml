@@ -3,7 +3,6 @@
 
 #pragma once
 
-class AgCoreCallbacks;
 
 #include "DiagnosticsInteropModel.h"
 #include "AccessKeyEvents.h"
@@ -70,7 +69,6 @@ namespace DirectUI
     {
         friend class ::CCoreServices;
         friend class ::CDependencyObject;
-        friend class ::AgCoreCallbacks;
         friend class FrameworkElement;
         friend class ctl::WeakReferenceSource;
         friend class DependencyObject;

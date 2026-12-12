@@ -2,6 +2,10 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+
+#include <XamlControlAppearance.h>
+#include <XamlFocusNavigation.h>
+#include <XamlInteractionSound.h>
 #include "NativeEventArgsFactory.h"
 #include "XamlTelemetry.h"
 #include <RuntimeEnabledFeatures.h>
@@ -272,7 +276,7 @@ CFocusManager::GetFirstFocusableElementInternal(
     bool useFirstFocusableFromCallback = false;
 
     // Ask UIElement for a first focusable suggestion(this is to solve ListViewBase focus issues).
-    IGNOREHR(FxCallbacks::UIElement_GetFirstFocusableElement(static_cast<CDependencyObject *>(pSearchStart), &pFirstFocusableFromCallback));
+    IGNOREHR(XamlFocusNavigation::GetFirstFocusableElement(static_cast<CDependencyObject *>(pSearchStart), &pFirstFocusableFromCallback));
     if (pFirstFocusableFromCallback != NULL)
     {
         useFirstFocusableFromCallback = IsFocusable(pFirstFocusableFromCallback) || CanHaveFocusableChildren(pFirstFocusableFromCallback);
@@ -368,7 +372,7 @@ CFocusManager::GetLastFocusableElementInternal(
     bool useLastFocusableFromCallback = false;
 
     // Ask UIElement for a first focusable suggestion(this is to solve ListViewBase focus issues).
-    IGNOREHR(FxCallbacks::UIElement_GetLastFocusableElement(static_cast<CDependencyObject *>(pSearchStart), &pLastFocusableFromCallback));
+    IGNOREHR(XamlFocusNavigation::GetLastFocusableElement(static_cast<CDependencyObject *>(pSearchStart), &pLastFocusableFromCallback));
     if (pLastFocusableFromCallback != NULL)
     {
         useLastFocusableFromCallback = IsFocusable(pLastFocusableFromCallback) || CanHaveFocusableChildren(pLastFocusableFromCallback);
@@ -619,7 +623,7 @@ CFocusManager::ProcessTabStopInternal(
     pDefaultCandidateTabStop = GetTabStopCandidateElement(!!bPressedShift, queryOnly, didCycleFocusAtRootVisualScope);
 
     // Ask UIElement for a new tab stop suggestion (this is to solve appbar focus issues)
-    IFC(FxCallbacks::UIElement_ProcessTabStop(
+    IFC(XamlFocusNavigation::ProcessTabStop(
         &m_contentRoot,
         static_cast<CDependencyObject *>(m_pFocusedElement),
         static_cast<CDependencyObject *>(pDefaultCandidateTabStop),
@@ -818,7 +822,7 @@ CFocusManager::GetNextTabStop(
 
     // #0. Ask UIElement for the next tab stop suggestion.
     // For example, LightDismiss enabled Popup will process GetNextTabStop callbacks.
-    IGNOREHR(FxCallbacks::UIElement_GetNextTabStop(static_cast<CDependencyObject *>(pFocused), &pNewTabStopFromCallback));
+    IGNOREHR(XamlFocusNavigation::GetNextTabStop(static_cast<CDependencyObject *>(pFocused), &pNewTabStopFromCallback));
     pNewTabStop = static_cast<CDependencyObject *>(pNewTabStopFromCallback);
 
     // #1. Search TabStop from the children
@@ -1096,7 +1100,7 @@ CFocusManager::GetPreviousTabStop(_In_opt_ CDependencyObject* pCurrentTabStop)
 
     // #0. Ask UIElement for the previous tab stop suggestion.
     // For example, LightDismiss enabled Popup will process GetPreviousTabStop callbacks.
-    IGNOREHR(FxCallbacks::UIElement_GetPreviousTabStop(static_cast<CDependencyObject *>(pFocused), &pNewTabStopFromCallback));
+    IGNOREHR(XamlFocusNavigation::GetPreviousTabStop(static_cast<CDependencyObject *>(pFocused), &pNewTabStopFromCallback));
     pNewTabStop = static_cast<CDependencyObject *>(pNewTabStopFromCallback);
 
     // Search the previous TabStop from the sibling of parent
@@ -2130,7 +2134,7 @@ CFocusManager::UpdateFocus(_In_ const FocusMovement& movement)
     else if (pOldFocusedElement)
     {
         // Update the visual state of the old focused element even when IsPluginFocused() returns false so it no longer displays focus cues.
-        IFC(FxCallbacks::Control_UpdateVisualState(static_cast<CDependencyObject*>(pOldFocusedElement), TRUE /*fUseTransitions*/));
+        IFC(XamlControlAppearance::Control_UpdateVisualState(static_cast<CDependencyObject*>(pOldFocusedElement), TRUE /*fUseTransitions*/));
     }
 
     // Notify the focus changing on InputManager to ensure the focused element visible with
@@ -2143,7 +2147,7 @@ CFocusManager::UpdateFocus(_In_ const FocusMovement& movement)
     if ((coercedFocusState == DirectUI::FocusState::Keyboard && m_contentRoot.GetInputManager().ShouldRequestFocusSound()) &&
         (lastInputDeviceType == DirectUI::InputDeviceType::Keyboard || lastInputDeviceType == DirectUI::InputDeviceType::GamepadOrRemote))
     {
-        IFC(FxCallbacks::ElementSoundPlayerService_RequestInteractionSoundForElement(DirectUI::ElementSoundKind::Focus, pNewFocus));
+        IFC(XamlInteractionSound::RequestInteractionSoundForElement(DirectUI::ElementSoundKind::Focus, pNewFocus));
     }
 
 Cleanup:
@@ -3436,7 +3440,7 @@ _Check_return_ HRESULT CFocusManager::SetWindowFocus(
                 DirectUI::FocusState focusedState = focusedElementAsControl->GetFocusState();
                 focusedElementAsControl->UpdateFocusState(DirectUI::FocusState::Unfocused);
 
-                IFC_RETURN(FxCallbacks::Control_UpdateVisualState(focusedElement, true /*fUseTransitions*/));
+                IFC_RETURN(XamlControlAppearance::Control_UpdateVisualState(focusedElement, true /*fUseTransitions*/));
 
                 //Restore the original focus state. We lie and say that the focused state is unfocused, although that isn't
                 //the case. This is done so that if this element is being inspected before a window activated has been received,

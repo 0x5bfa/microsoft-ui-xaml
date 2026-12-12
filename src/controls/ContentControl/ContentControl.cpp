@@ -2,6 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+
+#include <XamlContentPresentation.h>
 #include <ParserAPI.h>
 
 CContentControl::~CContentControl()
@@ -320,7 +322,7 @@ CContentControl::Content(
         }
 
         // Notify the managed code layer of this change.
-        IFC(FxCallbacks::ContentControl_OnContentChanged(pThis, &oldForManaged, &newForManaged, pValueOuter));
+        IFC(XamlContentPresentation::ContentControl_OnContentChanged(pThis, &oldForManaged, &newForManaged, pValueOuter));
 
         if (XamlProfilerTracing::IsProfilerEnabled())
         {

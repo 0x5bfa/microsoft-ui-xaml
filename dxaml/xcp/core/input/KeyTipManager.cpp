@@ -2,6 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+
+#include <XamlWindowing.h>
 #include <MUX-ETWEvents.h>
 #include "KeytipAutomaticPlacementAlgorithm.h"
 #include "FocusProperties.h"
@@ -168,7 +170,7 @@ namespace BoundsHelper {
         else
         {
             wf::Rect visibleBoundsAsRect;
-            IFC_RETURN(FxCallbacks::DXamlCore_GetVisibleContentBoundsForElement(object, &visibleBoundsAsRect));
+            IFC_RETURN(XamlWindowing::GetVisibleContentBoundsForElement(object, &visibleBoundsAsRect));
             visibleBounds = { visibleBoundsAsRect.X,
                 visibleBoundsAsRect.Y,
                 visibleBoundsAsRect.X + visibleBoundsAsRect.Width,

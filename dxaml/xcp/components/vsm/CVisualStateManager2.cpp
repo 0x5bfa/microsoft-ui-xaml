@@ -28,7 +28,7 @@
 #include <QualifierFactory.h>
 #include <corep.h>
 #include <VisualStateManagerDataSource.h>
-#include <FxCallbacks.h>
+#include <XamlControlAppearance.h>
 
 #include "MUX-ETWEvents.h"
 #include "XamlTelemetry.h"
@@ -767,7 +767,7 @@ void CVisualStateManager2::AssignStateTriggerChangedCallback(_In_ CControl* pCon
                 auto groupIndex = CVisualStateManager2::GetGroupIndexFromVisualState(pControl, token);
 
                 // Reverse p-invoke into CustomVisualStateManager.GoToStateCore then return
-                auto hr = FxCallbacks::VisualStateManager_CustomVSMGoToState(pControl, selection, groupIndex, !isInitialEvaluation, &succeeded);
+                auto hr = XamlControlAppearance::VisualStateManager_CustomVSMGoToState(pControl, selection, groupIndex, !isInitialEvaluation, &succeeded);
                 if (!succeeded)
                 {
                     VSMLOG(L"[VSM]: StateTrigger-initiated GoToState on CustomVisualStateManager failed to transition: %d", hr);

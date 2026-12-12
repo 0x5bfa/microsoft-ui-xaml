@@ -21,7 +21,7 @@
 #include "HWCompNodeWinRT.h"
 #include <UIElementStructs.h>
 #include <RuntimeEnabledFeatures.h>
-#include <FxCallbacks.h>
+#include <XamlControlAppearance.h>
 
 static const INT64 s_DefaultDuration = 3000000; // 300ms
 static const wfn::Vector2 s_ControlPoint1 = { 0.8f, 0.0f }; // Default control points for easing function
@@ -317,7 +317,7 @@ const wf::TimeSpan CConnectedAnimationService::GetAnimationDuration()
     wf::TimeSpan duration = GetDefaultDuration();
 
     bool isAnimationEnabled = true;
-    IGNOREHR(FxCallbacks::FrameworkCallbacks_IsAnimationEnabled(&isAnimationEnabled));
+    IGNOREHR(XamlControlAppearance::IsAnimationEnabled(&isAnimationEnabled));
 
     if (!isAnimationEnabled)
     {

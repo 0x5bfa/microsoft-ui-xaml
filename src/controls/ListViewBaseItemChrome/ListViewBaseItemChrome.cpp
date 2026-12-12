@@ -2,6 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+
+#include <XamlControlAppearance.h>
 #include "string.h"
 #include "MetadataAPI.h"
 #include <ContentRenderer.h>
@@ -3412,7 +3414,7 @@ _Check_return_ HRESULT CListViewBaseItemChrome::DrawUnderContentLayerNewStyle(
                 if (m_previousBackgroundBrush.get() != backgroundBrush)
                 {
                     bool isAnimationEnabled = true;
-                    IGNOREHR(FxCallbacks::FrameworkCallbacks_IsAnimationEnabled(&isAnimationEnabled));
+                    IGNOREHR(XamlControlAppearance::IsAnimationEnabled(&isAnimationEnabled));
 
                     DCompTreeHost* dcompTreeHost = GetDCompTreeHost();
 

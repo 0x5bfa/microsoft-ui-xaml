@@ -18,7 +18,7 @@
 
 #include "corep.h"
 #include "InputServices.h"
-#include <FxCallbacks.h>
+#include <XamlWindowing.h>
 
 using namespace ContentRootInput;
 
@@ -163,7 +163,7 @@ void InputPaneProcessor::AdjustBringIntoViewRecHeight(_In_ float topGlobal, _In_
 
             wf::Rect contentBounds{};
 
-            IFCFAILFAST(FxCallbacks::DXamlCore_GetContentBoundsForElement(canvasNoRef, &contentBounds));
+            IFCFAILFAST(XamlWindowing::GetContentBoundsForElement(canvasNoRef, &contentBounds));
 
             CBringIntoViewHandler::AdjustBringIntoViewRecHeight(
                 canvasNoRef /* rootElement */,
@@ -255,7 +255,7 @@ _Check_return_ HRESULT InputPaneProcessor::NotifyFocusChanged(_In_opt_ CDependen
 
                     wf::Rect contentBounds{};
 
-                    IFC_RETURN(FxCallbacks::DXamlCore_GetContentBoundsForElement(canvasNoRef, &contentBounds));
+                    IFC_RETURN(XamlWindowing::GetContentBoundsForElement(canvasNoRef, &contentBounds));
 
                     IFC_RETURN(CBringIntoViewHandler::EnsureFocusedElementBringIntoView(
                         pFocusedElement,

@@ -11,7 +11,7 @@
 #include "resources\inc\ResourceResolver.h"
 #include "TemplateBindingData.h"
 #include "RuntimeEnabledFeatures.h"
-#include <FxCallbacks.h>
+#include <XamlPropertyProjection.h>
 
 using namespace DirectUI;
 
@@ -192,7 +192,7 @@ CFrameworkElement::EnsureClassName()
         //$TODO type name
         if (HasManagedPeer() && IsCustomType())
         {
-            IFC_RETURN(FxCallbacks::FrameworkCallbacks_GetCustomTypeFullName(this, &m_strClassName));
+            IFC_RETURN(XamlPropertyProjection::GetCustomTypeFullName(this, &m_strClassName));
         }
 
         // If class name could not be obtained from managed, this is a

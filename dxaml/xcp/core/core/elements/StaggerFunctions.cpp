@@ -3,6 +3,8 @@
 
 #include "precomp.h"
 
+#include <XamlTransitions.h>
+
 _Check_return_ HRESULT CStaggerFunctionBase::GetTransitionDelayValues(
     _In_ CDependencyObject* pStaggerFunction,
     _In_ XUINT32 cElements,
@@ -37,7 +39,7 @@ _Check_return_ HRESULT CStaggerFunctionBase::GetTransitionDelayValues(
             //NOTE: For a user managed stagger function or a custom class we need to call it with reverse PInvoke.
             //      This call is made synchronously and could cause reentrancy issues. Stagger functions are meant
             //      to be stateless so should ideally not change any state.
-            IFC_RETURN(FxCallbacks::XcpImports_StaggerManaged(
+            IFC_RETURN(XamlTransitions::StaggerManaged(
                 pStaggerFunction,
                 cElements,
                 ppElements,

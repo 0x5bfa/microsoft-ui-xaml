@@ -2,6 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+
+#include <XamlFlyouts.h>
+#include <XamlTextEditing.h>
 #include "NativeEventArgsFactory.h"
 #include "InputServices.h"
 #include "TextBoxBase.h"
@@ -673,7 +676,7 @@ _Check_return_ HRESULT CTextBoxBase::TxNotify(
 
         if ((changeNotify->dwChangeType & CN_TEXTCHANGED))
         {
-            IFC_RETURN(FxCallbacks::TextControlFlyout_CloseIfOpen(GetSelectionFlyoutNoRef()));
+            IFC_RETURN(XamlFlyouts::TextControlFlyout_CloseIfOpen(GetSelectionFlyoutNoRef()));
         }
 
         if (ShouldGenerateLinguisticAlternatives())
@@ -2046,7 +2049,7 @@ _Check_return_ HRESULT CTextBoxBase::OnPointerReleased(_In_ CEventArgs* pEventAr
 
     if (FocusOnPointerReleased(pPointerEventArgs) &&
         !IsFocused() &&
-        !FxCallbacks::TextControlFlyout_IsOpen(GetContextFlyout().get()))
+        !XamlFlyouts::TextControlFlyout_IsOpen(GetContextFlyout().get()))
     {
         IFC_RETURN(SetFocusFromPointer(pPointerEventArgs, sendPointerUp));
     }
@@ -2419,7 +2422,7 @@ _Check_return_ HRESULT CTextBoxBase::OnKeyDown(_In_ CEventArgs* pEventArgs)
             }
         });
 
-        IFC_RETURN(FxCallbacks::TextControlFlyout_CloseIfOpen(GetSelectionFlyoutNoRef()));
+        IFC_RETURN(XamlFlyouts::TextControlFlyout_CloseIfOpen(GetSelectionFlyoutNoRef()));
 
         if (XboxUtility::IsGamepadNavigationAccept(pKeyEventArgs->m_originalKeyCode))
         {
@@ -2563,9 +2566,9 @@ _Check_return_ HRESULT CTextBoxBase::DismissAllFlyouts()
     CFocusManager *pFocusManager = VisualTree::GetFocusManagerForElement(this);
     const DirectUI::FocusState focusState = pFocusManager->GetRealFocusStateForFocusedElement();
     IFC_RETURN(Focus(focusState, false /*animateIfBringIntoView*/, &focusUpdated));
-    IFC_RETURN(FxCallbacks::TextControlFlyout_CloseIfOpen(do_pointer_cast<CFlyoutBase>(m_proofingMenu.get())));
-    IFC_RETURN(FxCallbacks::TextControlFlyout_CloseIfOpen(GetSelectionFlyoutNoRef()));
-    IFC_RETURN(FxCallbacks::TextControlFlyout_CloseIfOpen(GetContextFlyout().get()));
+    IFC_RETURN(XamlFlyouts::TextControlFlyout_CloseIfOpen(do_pointer_cast<CFlyoutBase>(m_proofingMenu.get())));
+    IFC_RETURN(XamlFlyouts::TextControlFlyout_CloseIfOpen(GetSelectionFlyoutNoRef()));
+    IFC_RETURN(XamlFlyouts::TextControlFlyout_CloseIfOpen(GetContextFlyout().get()));
 
     return S_OK;
 }
@@ -2677,7 +2680,7 @@ _Check_return_ HRESULT CTextBoxBase::OnLostFocus(_In_ CEventArgs* pEventArgs)
     if (!m_forceFocusedVisualState)
     {
         IFC_RETURN(GetView()->OnLostFocus());
-        IFC_RETURN(FxCallbacks::TextControlFlyout_CloseIfOpen(GetSelectionFlyoutNoRef()));
+        IFC_RETURN(XamlFlyouts::TextControlFlyout_CloseIfOpen(GetSelectionFlyoutNoRef()));
     }
 
     IFC_RETURN(UpdateVisualState());
@@ -3078,11 +3081,11 @@ _Check_return_ HRESULT CTextBoxBase::ProcessSelectionChangingEvent(_Inout_ long&
     selectionChangingCanceled = FALSE;
     if (GetTypeIndex() == KnownTypeIndex::TextBox)
     {
-        IFC_RETURN(FxCallbacks::TextBox_OnSelectionChangingHandler(this, selectionStart, selectionLength, &selectionChangingCanceled));
+        IFC_RETURN(XamlTextEditing::TextBox_OnSelectionChangingHandler(this, selectionStart, selectionLength, &selectionChangingCanceled));
     }
     else if (GetTypeIndex() == KnownTypeIndex::RichEditBox)
     {
-        IFC_RETURN(FxCallbacks::RichEditBox_OnSelectionChangingHandler(this, selectionStart, selectionLength, &selectionChangingCanceled));
+        IFC_RETURN(XamlTextEditing::RichEditBox_OnSelectionChangingHandler(this, selectionStart, selectionLength, &selectionChangingCanceled));
     }
     else
     {
@@ -5278,13 +5281,13 @@ _Check_return_ HRESULT CTextBoxBase::HideSelection(_In_ bool hideSelection)
 
 bool CTextBoxBase::ShouldHideGrippersOnFlyoutOpening()
 {
-    return FxCallbacks::TextControlFlyout_IsGettingFocus(GetContextFlyout().get(), this);
+    return XamlFlyouts::TextControlFlyout_IsGettingFocus(GetContextFlyout().get(), this);
 }
 
 bool CTextBoxBase::ShouldForceFocusedVisualState()
 {
-    return FxCallbacks::TextControlFlyout_IsGettingFocus(GetSelectionFlyoutNoRef(), this)
-        || FxCallbacks::TextControlFlyout_IsGettingFocus(GetContextFlyout().get(), this);
+    return XamlFlyouts::TextControlFlyout_IsGettingFocus(GetSelectionFlyoutNoRef(), this)
+        || XamlFlyouts::TextControlFlyout_IsGettingFocus(GetContextFlyout().get(), this);
 }
 
 bool CTextBoxBase::HasSelectionFlyout() const
@@ -5317,15 +5320,15 @@ _Check_return_ HRESULT CTextBoxBase::FireContextMenuOpeningEventSynchronously(_O
     KnownTypeIndex index = GetTypeIndex();
     if (index == KnownTypeIndex::TextBox)
     {
-        IFC_RETURN(FxCallbacks::TextBox_OnContextMenuOpeningHandler(static_cast<CDependencyObject*>(this), pointerPosition.x, pointerPosition.y, handled));
+        IFC_RETURN(XamlTextEditing::TextBox_OnContextMenuOpeningHandler(static_cast<CDependencyObject*>(this), pointerPosition.x, pointerPosition.y, handled));
     }
     else if (index == KnownTypeIndex::RichEditBox)
     {
-        IFC_RETURN(FxCallbacks::RichEditBox_OnContextMenuOpeningHandler(static_cast<CDependencyObject*>(this), pointerPosition.x, pointerPosition.y, handled));
+        IFC_RETURN(XamlTextEditing::RichEditBox_OnContextMenuOpeningHandler(static_cast<CDependencyObject*>(this), pointerPosition.x, pointerPosition.y, handled));
     }
     else if (index == KnownTypeIndex::PasswordBox)
     {
-        IFC_RETURN(FxCallbacks::PasswordBox_OnContextMenuOpeningHandler(static_cast<CDependencyObject*>(this), pointerPosition.x, pointerPosition.y, handled));
+        IFC_RETURN(XamlTextEditing::PasswordBox_OnContextMenuOpeningHandler(static_cast<CDependencyObject*>(this), pointerPosition.x, pointerPosition.y, handled));
     }
 
     return S_OK;
@@ -5359,15 +5362,15 @@ _Check_return_ HRESULT CTextBoxBase::QueueUpdateSelectionFlyoutVisibility()
 
         if (GetTypeIndex() == KnownTypeIndex::TextBox)
         {
-            IFC_RETURN(FxCallbacks::TextBox_QueueUpdateSelectionFlyoutVisibility(this));
+            IFC_RETURN(XamlTextEditing::TextBox_QueueUpdateSelectionFlyoutVisibility(this));
         }
         else if (GetTypeIndex() == KnownTypeIndex::RichEditBox)
         {
-            IFC_RETURN(FxCallbacks::RichEditBox_QueueUpdateSelectionFlyoutVisibility(this));
+            IFC_RETURN(XamlTextEditing::RichEditBox_QueueUpdateSelectionFlyoutVisibility(this));
         }
         else if (GetTypeIndex() == KnownTypeIndex::PasswordBox)
         {
-            IFC_RETURN(FxCallbacks::PasswordBox_QueueUpdateSelectionFlyoutVisibility(this));
+            IFC_RETURN(XamlTextEditing::PasswordBox_QueueUpdateSelectionFlyoutVisibility(this));
         }
     }
 
@@ -5378,7 +5381,7 @@ _Check_return_ HRESULT CTextBoxBase::UpdateSelectionFlyoutVisibility()
 {
     m_isSelectionFlyoutUpdateQueued = false;
 
-    if (HasSelectionFlyout() && !FxCallbacks::TextControlFlyout_IsOpen(GetContextFlyout().get()))
+    if (HasSelectionFlyout() && !XamlFlyouts::TextControlFlyout_IsOpen(GetContextFlyout().get()))
     {
         bool showSelectionFlyout = false;
         xaml_primitives::FlyoutShowMode showMode = xaml_primitives::FlyoutShowMode_Transient;
@@ -5436,12 +5439,12 @@ _Check_return_ HRESULT CTextBoxBase::UpdateSelectionFlyoutVisibility()
                 // so we'll set its vertical position to be the top of the exclusion rectangle.
                 point.Y = exclusionRect.Y;
 
-                IFC_RETURN(FxCallbacks::TextControlFlyout_ShowAt(selectionFlyout, this, point, exclusionRect, showMode));
+                IFC_RETURN(XamlFlyouts::TextControlFlyout_ShowAt(selectionFlyout, this, point, exclusionRect, showMode));
             }
         }
         else
         {
-            IFC_RETURN(FxCallbacks::TextControlFlyout_CloseIfOpen(GetSelectionFlyoutNoRef()));
+            IFC_RETURN(XamlFlyouts::TextControlFlyout_CloseIfOpen(GetSelectionFlyoutNoRef()));
         }
     }
 
@@ -5498,7 +5501,7 @@ _Check_return_ HRESULT CTextBoxBase::GetProofingMenuFlyout(
     CFlyoutBase* proofingMenu = nullptr;
     IFC_RETURN(textBoxBase->GetProofingMenuFlyoutNoRef(proofingMenu));
     pResult->SetObjectAddRef(proofingMenu);
-    IFC_RETURN(FxCallbacks::TextControlFlyout_AddProofingFlyout(proofingMenu, textBoxBase));
+    IFC_RETURN(XamlFlyouts::TextControlFlyout_AddProofingFlyout(proofingMenu, textBoxBase));
     return S_OK;
 }
 
@@ -5665,7 +5668,7 @@ _Check_return_ HRESULT CTextBoxBase::CreateProofingMenuItem(_In_ INTERNAL_EVENT_
     IFC_RETURN(menuItem->SetValueByIndex(KnownPropertyIndex::MenuFlyoutItem_Text, value));
 
     // Attach click event handler
-    IFC_RETURN(FxCallbacks::TextBox_AddMenuFlyoutItemClickHandler(menuItem.get(), eventHandler));
+    IFC_RETURN(XamlTextEditing::AddProofingMenuItemHandler(menuItem.get(), eventHandler));
 
     // Set item and append to list
     value.SetObjectAddRef(menuItem);

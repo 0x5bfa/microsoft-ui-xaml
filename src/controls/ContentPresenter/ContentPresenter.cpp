@@ -2,6 +2,11 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+
+#include <XamlContentPresentation.h>
+#include <XamlControlAppearance.h>
+#include <XamlPropertyProjection.h>
+#include <XamlTextEditing.h>
 #include "MetadataAPI.h"
 #include "DeferredMapping.h"
 
@@ -147,7 +152,7 @@ CContentPresenter::SetValue(_In_ const SetValueParams& args)
     case KnownPropertyIndex::ContentPresenter_Background:
     {
         bool isAnimationEnabled = true;
-        IGNOREHR(FxCallbacks::FrameworkCallbacks_IsAnimationEnabled(&isAnimationEnabled));
+        IGNOREHR(XamlControlAppearance::IsAnimationEnabled(&isAnimationEnabled));
 
         DCompTreeHost* dcompTreeHost = GetDCompTreeHost();
 
@@ -242,12 +247,12 @@ _Check_return_ HRESULT CContentPresenter::OnPropertyChanged(_In_ const PropertyC
 
 _Check_return_ HRESULT CContentPresenter::OnContentTemplateChanged(_In_ const PropertyChangedParams& args)
 {
-    return FxCallbacks::ContentPresenter_OnContentTemplateChanged(this, args);
+    return XamlContentPresentation::ContentPresenter_OnContentTemplateChanged(this, args);
 }
 
 _Check_return_ HRESULT CContentPresenter::OnContentTemplateSelectorChanged(_In_ const PropertyChangedParams& args)
 {
-    return FxCallbacks::ContentPresenter_OnContentTemplateSelectorChanged(this, args);
+    return XamlContentPresentation::ContentPresenter_OnContentTemplateSelectorChanged(this, args);
 }
 
 bool CContentPresenter::ParticipatesInUnloadingContentTransition()
@@ -396,7 +401,7 @@ CContentPresenter::Content(
                         if (fInvalidationWorthwhile && pArgs->AsObject()->GetTypeIndex() == KnownTypeIndex::ExternalObjectReference)
                         {
                             bool fAreEqual = false;
-                            IFC(FxCallbacks::FrameworkCallbacks_AreObjectsOfSameType(pArgs->AsObject(), pThis->m_cachedContent.AsObject(), &fAreEqual));
+                            IFC(XamlPropertyProjection::HaveSameType(pArgs->AsObject(), pThis->m_cachedContent.AsObject(), &fAreEqual));
                             fInvalidationNeeded = !fAreEqual;
                         }
                     }
@@ -421,7 +426,7 @@ CContentPresenter::Content(
                         // ManagedObjectReference on the native side and, therefore, we have to reverse pinvoke to
                         // compare the types.
                         bool fAreEqual = false;
-                        IFC(FxCallbacks::FrameworkCallbacks_AreObjectsOfSameType(pArgs->AsObject(), pThis->m_content.AsObject(), &fAreEqual));
+                        IFC(XamlPropertyProjection::HaveSameType(pArgs->AsObject(), pThis->m_content.AsObject(), &fAreEqual));
                         fInvalidationNeeded = !fAreEqual;
                     }
                 }
@@ -546,7 +551,7 @@ CContentPresenter::SetDataContext()
     {
         // Need to clear the data context on this object to allow the content
         // to inherit from the parent
-        IFC_RETURN(FxCallbacks::FrameworkCallbacks_ClearDataContext(this));
+        IFC_RETURN(XamlPropertyProjection::ClearDataContext(this));
     }
     else
     {
@@ -557,7 +562,7 @@ CContentPresenter::SetDataContext()
             IFC_RETURN(pObject->EnsurePeer());
         }
 
-        IFC_RETURN(FxCallbacks::FrameworkCallbacks_SetDataContext(this, &m_content));
+        IFC_RETURN(XamlPropertyProjection::SetDataContext(this, &m_content));
     }
 
     return S_OK;
@@ -1159,7 +1164,7 @@ CContentPresenter::RemoveTemplateChild()
 
         if (!peerIsPendingDelete)
         {
-            IFC(FxCallbacks::ContentPresenter_OnChildrenCleared(this));
+            IFC(XamlContentPresentation::ContentPresenter_OnChildrenCleared(this));
         }
     }
 
@@ -1218,7 +1223,7 @@ _Check_return_ HRESULT CContentPresenter::CreateDefaultContent(
 
     if (pCore)
     {
-        IFC(FxCallbacks::ContentPresenter_BindDefaultTextBlock(pTextBlock, pDisplayMemberPath));
+        IFC(XamlContentPresentation::ContentPresenter_BindDefaultTextBlock(pTextBlock, pDisplayMemberPath));
     }
 
     m_contentPresenterUsingDefaultTemplate = true;
@@ -1349,7 +1354,7 @@ bool CContentPresenter::HasDataBoundTextBlockText()
 
     if (textBlock)
     {
-        return FxCallbacks::TextBlock_HasDataboundText(textBlock);
+        return XamlTextEditing::HasDataboundText(textBlock);
     }
 
     return false;

@@ -11,7 +11,7 @@
 #include <KeyboardAcceleratorUtility.h>
 #include <AutomationPeer.h>
 #include <KeyboardAutomationInvoker.h>
-#include "FxCallbacks.h"
+#include <XamlKeyboardInput.h>
 #include <dopointercast.h>
 #include "CValueBoxer.h"
 #include <MetadataAPI.h>
@@ -73,7 +73,7 @@ bool RaiseKeyboardAcceleratorInvoked(
     BOOLEAN isHandled = FALSE;
     HRESULT hr = 0;
 
-    VERIFYHR(hr = FxCallbacks::KeyboardAccelerator_RaiseKeyboardAcceleratorInvoked(pKAccelerator, pKAcceleratorParentElement, &isHandled));
+    VERIFYHR(hr = XamlKeyboardInput::KeyboardAccelerator_RaiseKeyboardAcceleratorInvoked(pKAccelerator, pKAcceleratorParentElement, &isHandled));
     if (FAILED(hr))
     {
         return false;
@@ -200,7 +200,7 @@ _Check_return_ HRESULT KeyboardAcceleratorUtility::ProcessKeyboardAccelerators(
         {
             // Here, we try calling the OnProcessKeyboardAccelerators protected virtual,
             // after which we raise the public ProcessKeyboardAccelerators event
-            IFC_RETURN(FxCallbacks::UIElement_RaiseProcessKeyboardAccelerators(
+            IFC_RETURN(XamlKeyboardInput::RaiseProcessKeyboardAccelerators(
                 pElementAsUIE,
                 originalKey,
                 keyModifiers,

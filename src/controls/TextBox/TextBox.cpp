@@ -2,6 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+
+#include <XamlTextEditing.h>
 #include "NativeEventArgsFactory.h"
 #include "TextBox.h"
 #include "Indexes.g.h"
@@ -263,7 +265,7 @@ _Check_return_ HRESULT CTextBox::OnApplyTemplate()
 
     IFC_RETURN(CTextBoxBase::OnApplyTemplate());
 
-    IFC_RETURN(FxCallbacks::TextBox_OnApplyTemplateHandler(this));
+    IFC_RETURN(XamlTextEditing::TextBox_OnApplyTemplateHandler(this));
 
     return S_OK;
 }
@@ -381,7 +383,7 @@ _Check_return_ HRESULT CTextBox::UpdateTextProperty(_In_ const bool notifyProper
     if (shouldRaiseBeforeTextChanging)
     {
         BOOLEAN beforeTextChangingCanceled = FALSE;
-        IFC_RETURN(FxCallbacks::TextBox_OnBeforeTextChangingHandler(this, &strText, &beforeTextChangingCanceled));
+        IFC_RETURN(XamlTextEditing::TextBox_OnBeforeTextChangingHandler(this, &strText, &beforeTextChangingCanceled));
 
         if(beforeTextChangingCanceled)
         {
@@ -419,7 +421,7 @@ _Check_return_ HRESULT CTextBox::UpdateTextProperty(_In_ const bool notifyProper
         {
             m_isTextChangingFiring = true;
             // We cannot use EventManager here due to possibility of reentrancy so raising through the peer directly
-            IFC_RETURN(FxCallbacks::TextBox_OnTextChangingHandler(this, fTextChanged));
+            IFC_RETURN(XamlTextEditing::TextBox_OnTextChangingHandler(this, fTextChanged));
             m_isTextChangingFiring = false;
 
             xref_ptr<CTextChangedEventArgs> asyncArgs;
@@ -463,7 +465,7 @@ _Check_return_ HRESULT CTextBox::UpdateTextProperty(_In_ const bool notifyProper
     if (!notifyPropertyChangeOnly)
     {
         // Notify the change in content to the dxaml layer.
-        IFC_RETURN(FxCallbacks::TextBox_ShowPlaceholderTextHandler(this, IsEmpty()));
+        IFC_RETURN(XamlTextEditing::TextBox_ShowPlaceholderTextHandler(this, IsEmpty()));
 
         // Update the visual state of the control.
         if (contentPreviouslyEmpty || m_strText.IsNullOrEmpty())
@@ -874,7 +876,7 @@ _Check_return_ HRESULT CTextBox::OnCharacterReceived(_In_ CEventArgs* pEventArgs
 
     // TextBox in the XAML layer needs to be notified when pText is changed so it can
     // update Placeholder Text visiblity.
-    IFC_RETURN(FxCallbacks::TextBox_ShowPlaceholderTextHandler(this, IsEmpty()));
+    IFC_RETURN(XamlTextEditing::TextBox_ShowPlaceholderTextHandler(this, IsEmpty()));
 
     return S_OK;
 }
@@ -899,7 +901,7 @@ _Check_return_ HRESULT CTextBox::SetTextServicesBuffer(
 
     // TextBox in the XAML layer needs to be notified when pText is changed so it can
     // update Placeholder Text visiblity.
-    IFC_RETURN(FxCallbacks::TextBox_ShowPlaceholderTextHandler(this, strText.IsNull()));
+    IFC_RETURN(XamlTextEditing::TextBox_ShowPlaceholderTextHandler(this, strText.IsNull()));
 
     return S_OK;
 }

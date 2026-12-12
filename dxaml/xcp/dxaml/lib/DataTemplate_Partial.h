@@ -19,7 +19,7 @@ namespace DirectUI
         // Called once at construction with a non-null factory (see CreateInstanceFromCallbackImpl).
         _Check_return_ HRESULT SetElementFactory(_In_ xaml::IDataTemplateElementFactory* value);
 
-        // Invoked (via FxCallbacks) from CDataTemplate::LoadContent to build the element tree by
+        // Invoked from CDataTemplate::LoadContent to build the element tree by
         // calling the app-provided callback. Returns a context-addref'd core element (caller releases),
         // matching the parsed-content LoadContent behavior.
         static _Check_return_ HRESULT CreateElementFromFactory(

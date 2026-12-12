@@ -17,7 +17,7 @@ used by the runtime services and event dispatch code.
   - [Core layer to Dxaml layer communication](#core-layer-to-dxaml-layer-communication)
     - [GetPeer in DxamlCore](#getpeer-in-dxamlcore)
     - [GetPeer using DxamlServices](#getpeer-using-dxamlservices)
-    - [FxCallbacks](#fxcallbacks)
+    - [Runtime operations](#runtime-operations)
 
 The WinUI codebase is largely split into Dxaml layer and Core layer parts. The Dxaml layer is public facing and 
 includes a lot of types implementation. The Core layer is more isolated and deals with internal implementation like 
@@ -153,11 +153,6 @@ auto DxamlLayerObject = static_cast<barType*>(DO);
 `GetPeer()` takes a `CDependencyObject` and returns a `DependencyObject`, which then gets casted. One can use `ComPtr` 
 with it effortlessly ([WinUI Pointers](./pointers.md))
 
-#### FxCallbacks
+#### Runtime operations
 
-`FxCallbacks` is yet another abstraction file which is used for certain common actions where a function needs to talk 
-from Core to Dxaml layer. 
-`dxaml/xcp/dxaml/lib/FxCallbacks.cpp`
-
-Like the `pinvokes.cpp` file, FxCallbacks is a port of code in Silverlight that called
-from Core to `System.Windows`, meaning it was a file full of reverse pinvokes.
+FxCallbacks was a forwarding layer for calls into WinRT implementations. Shared XAML objects now dispatch lifecycle, layout, and event work from the object that owns it. Feature operations such as focus navigation and text editing live in their respective runtime modules. Some operations still dispatch to the WinRT interface to preserve COM aggregation and virtual overrides.

@@ -2,6 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+
+#include <XamlManipulation.h>
 #include "InputServices.h"
 
 //------------------------------------------------------------------------
@@ -294,7 +296,7 @@ CParametricCurve::GetParametricCurveDefinition(
     CDependencyObject *pDManipElement = nullptr;
     XDMProperty primaryDMProperty = XcpDMPropertyNone;
 
-    IFC(FxCallbacks::UIElement_GetDManipElementAndProperty(
+    IFC(XamlManipulation::GetDManipElementAndProperty(
         pPrimaryContent,
         m_pPrimaryContentProperty->GetIndex(),
         &pDManipElement,

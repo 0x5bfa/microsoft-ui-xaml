@@ -14,7 +14,7 @@
 #include <BasePALResource.h>
 #include <corep.h>
 #include <CommonResourceProvider.h>
-#include <FxCallbacks.h>
+#include <XamlResourceManagement.h>
 #include <MsResourceHelpers.h>
 #include <theming\inc\FrameworkTheming.h>
 #include <theming\inc\Theme.h>
@@ -157,7 +157,7 @@ HRESULT ModernResourceProvider::Create(
         &resourceManagerFactory));
 
     // Give the app a chance to provide its own ResourceManager to handle app resources
-    HRESULT xr = FxCallbacks::FrameworkApplication_GetResourceManagerOverrideFromApp(resourceProvider->m_appResourceManager);
+    HRESULT xr = XamlResourceManagement::GetResourceManagerOverrideFromApp(resourceProvider->m_appResourceManager);
     if (FAILED(xr) || resourceProvider->m_appResourceManager == nullptr)
     {
         IFC_RETURN(wf::ActivateInstance(

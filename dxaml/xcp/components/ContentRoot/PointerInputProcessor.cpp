@@ -13,7 +13,8 @@
 
 #include "MUX-ETWEvents.h"
 
-#include "FxCallbacks.h"
+#include <XamlFlyouts.h>
+#include <XamlWindowing.h>
 
 #include "PointerAnimationUsingKeyFrames.h"
 #include "RuntimeEnabledFeatures.h"
@@ -1124,7 +1125,7 @@ _Check_return_ HRESULT PointerInputProcessor::HitTestWithLightDismissAwareness(
 
                                 if (auto associatedFlyoutNoRef = popup->GetAssociatedFlyoutNoRef())
                                 {
-                                    IFC_RETURN(FxCallbacks::FlyoutBase_GetPlacementTargetNoRef(associatedFlyoutNoRef, &placementTargetNoRef));
+                                    IFC_RETURN(XamlFlyouts::FlyoutBase_GetPlacementTargetNoRef(associatedFlyoutNoRef, &placementTargetNoRef));
                                 }
 
                                 if (placementTargetNoRef->IsAncestorOf(subtreeHitTestDO))
@@ -1165,7 +1166,7 @@ _Check_return_ HRESULT PointerInputProcessor::HitTestWithLightDismissAwareness(
                                 associatedFlyout = contactPopup->GetAssociatedFlyoutNoRef();
                             }
 
-                            IFC_RETURN(FxCallbacks::FlyoutBase_CloseOpenFlyout(associatedFlyout));
+                            IFC_RETURN(XamlFlyouts::FlyoutBase_CloseOpenFlyout(associatedFlyout));
                         }
                         else if (popupRoot)
                         {
@@ -1525,7 +1526,7 @@ _Check_return_ HRESULT PointerInputProcessor::ReleasePointerCapture(_In_ CDepend
             }
             else if (pBrowserHost)
             {
-                FxCallbacks::JupiterWindow_ReleasePointerCapture();
+                XamlWindowing::JupiterWindow_ReleasePointerCapture();
             }
         }
     }
@@ -1751,7 +1752,7 @@ _Check_return_ HRESULT PointerInputProcessor::SetPointerCapture(
                     // Non-island / legacy HWND case:
                     // - If this element is inside a windowed popup, we'll need to pass the HWND for
                     //   that window to SetCapture.
-                    FxCallbacks::JupiterWindow_SetPointerCapture();
+                    XamlWindowing::JupiterWindow_SetPointerCapture();
                 }
             }
         }
@@ -1853,9 +1854,9 @@ bool PointerInputProcessor::EnsureIslandMouseCaptureReleased()
 
     if (XamlOneCoreTransforms::IsEnabled())
     {
-        if (FxCallbacks::JupiterWindow_HasPointerCapture())
+        if (XamlWindowing::JupiterWindow_HasPointerCapture())
         {
-            FxCallbacks::JupiterWindow_ReleasePointerCapture();
+            XamlWindowing::JupiterWindow_ReleasePointerCapture();
             return true; // had capture
         }
 

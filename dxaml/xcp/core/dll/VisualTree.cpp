@@ -9,7 +9,7 @@
 #include <CoreWindowRootScale.h>
 #include "DCompTreeHost.h"
 #include "ErrorHelper.h"
-#include "FxCallbacks.h"
+#include <XamlWindowing.h>
 #include <QualifierContext.h>
 #include "ToolTipService_Partial.h"
 #include "XamlIslandRoot.h"
@@ -1699,7 +1699,7 @@ wf::Rect VisualTree::GetVisibleBounds() const
     wf::Rect visibleBounds = {};
     if (m_rootElement)
     {
-        IFCFAILFAST(FxCallbacks::DXamlCore_GetVisibleContentBoundsForElement(m_rootElement, &visibleBounds));
+        IFCFAILFAST(XamlWindowing::GetVisibleContentBoundsForElement(m_rootElement, &visibleBounds));
     }
     return visibleBounds;
 }

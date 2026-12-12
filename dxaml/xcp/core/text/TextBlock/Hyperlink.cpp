@@ -2,6 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+
+#include <XamlTextEditing.h>
+#include <XamlToolTips.h>
 #include "NativeEventArgsFactory.h"
 
 #include "Theme.h"
@@ -198,7 +201,7 @@ _Check_return_ HRESULT CHyperlink::GotFocusEventListener(
 
     if (hasToolTip)
     {
-        IFC_RETURN(FxCallbacks::ToolTipService_OnOwnerGotFocus(pThis, static_cast<CRoutedEventArgs*>(pEventArgs)));
+        IFC_RETURN(XamlToolTips::OnOwnerGotFocus(pThis, static_cast<CRoutedEventArgs*>(pEventArgs)));
     }
 
     return S_OK;
@@ -223,7 +226,7 @@ _Check_return_ HRESULT CHyperlink::LostFocusEventListener(
 
     if (hasToolTip)
     {
-        IFC_RETURN(FxCallbacks::ToolTipService_OnOwnerLostFocus(pThis, static_cast<CRoutedEventArgs*>(pEventArgs)));
+        IFC_RETURN(XamlToolTips::OnOwnerLostFocus(pThis, static_cast<CRoutedEventArgs*>(pEventArgs)));
     }
 
     return S_OK;
@@ -393,7 +396,7 @@ _Check_return_ HRESULT CHyperlink::OnPointerEntered(_In_ CPointerEventArgs* pEve
 
     if (hasToolTip)
     {
-        IFC_RETURN(FxCallbacks::ToolTipService_OnOwnerPointerEntered(this, static_cast<CPointerEventArgs*>(pEventArgs)));
+        IFC_RETURN(XamlToolTips::OnOwnerPointerEntered(this, static_cast<CPointerEventArgs*>(pEventArgs)));
     }
 
     return S_OK;
@@ -408,7 +411,7 @@ _Check_return_ HRESULT CHyperlink::OnPointerExited(_In_ CPointerEventArgs* pEven
 
     if (hasToolTip)
     {
-        IFC_RETURN(FxCallbacks::ToolTipService_OnOwnerPointerExitedOrLostOrCanceled(this, static_cast<CPointerEventArgs*>(pEventArgs)));
+        IFC_RETURN(XamlToolTips::OnOwnerPointerExitedOrLostOrCanceled(this, static_cast<CPointerEventArgs*>(pEventArgs)));
     }
 
     return S_OK;
@@ -562,7 +565,7 @@ _Check_return_ HRESULT CHyperlink::Navigate()
             TRUE);//Raise Sync
     }
 
-    IFC(FxCallbacks::FrameworkCallbacks_Hyperlink_OnClick(this));
+    IFC(XamlTextEditing::Hyperlink_OnClick(this));
 
 Cleanup:
     // Ignore navigation failure, as it is not crucial to continue execution.
@@ -813,7 +816,7 @@ _Check_return_ HRESULT CHyperlink::RegisterToolTip()
         IFC_RETURN(containingFrameworkElementNoRef->SetParticipatesInManagedTreeDefault());
         IFC_RETURN(containingFrameworkElementNoRef->EnsurePeer());
 
-        IFC_RETURN(FxCallbacks::ToolTipService_RegisterToolTip(this, containingFrameworkElementNoRef));
+        IFC_RETURN(XamlToolTips::RegisterToolTip(this, containingFrameworkElementNoRef));
     }
 
     return S_OK;
@@ -825,7 +828,7 @@ _Check_return_ HRESULT CHyperlink::UnregisterToolTip()
 
     if (containingFrameworkElementNoRef != nullptr)
     {
-        IFC_RETURN(FxCallbacks::ToolTipService_UnregisterToolTip(this, containingFrameworkElementNoRef));
+        IFC_RETURN(XamlToolTips::UnregisterToolTip(this, containingFrameworkElementNoRef));
     }
 
     return S_OK;

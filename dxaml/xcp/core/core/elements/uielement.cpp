@@ -2,6 +2,10 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+
+#include <XamlDragDrop.h>
+#include <XamlFlyouts.h>
+#include <XamlManipulation.h>
 #include "XamlInputOperations.h"
 #include "NativeEventArgsFactory.h"
 #include "GripperPopup.h"
@@ -841,7 +845,7 @@ CUIElement::SetValue(_In_ const SetValueParams& args)
             }
         case KnownPropertyIndex::UIElement_CanDrag:
             {
-                IFC(FxCallbacks::UIElement_NotifyCanDragChanged(this, args.m_value.AsBool()));
+                IFC(XamlDragDrop::NotifyCanDragChanged(this, args.m_value.AsBool()));
                 break;
             }
         case KnownPropertyIndex::UIElement_Visibility:
@@ -12467,7 +12471,7 @@ _Check_return_ HRESULT CUIElement::OnBringIntoViewRequested(
     CRoutedEventArgs* const pBringIntoViewRequestedArgs = static_cast<CRoutedEventArgs*>(pEventArgs);
 
     IFC_RETURN(DoPointerCast(pUIElement, pSender));
-    IFC_RETURN(FxCallbacks::UIElement_OnBringIntoViewRequested(pUIElement, pBringIntoViewRequestedArgs));
+    IFC_RETURN(XamlManipulation::OnBringIntoViewRequested(pUIElement, pBringIntoViewRequestedArgs));
 
     return S_OK;
 }
@@ -12763,16 +12767,16 @@ _Check_return_ HRESULT CUIElement::OnContextRequestedCore(
                     {
                         if (!CTextCore::IsTextSelectionEnabled(sender)) { return S_OK; }
                     }
-                    IFC_RETURN(FxCallbacks::TextControlFlyout_ShowAt(flyout.get(), frameworkElementNoRef, point, RectUtil::CreateEmptyRect(), xaml_primitives::FlyoutShowMode_Standard));
+                    IFC_RETURN(XamlFlyouts::TextControlFlyout_ShowAt(flyout.get(), frameworkElementNoRef, point, RectUtil::CreateEmptyRect(), xaml_primitives::FlyoutShowMode_Standard));
                 }
                 else
                 {
-                    IFC_RETURN(FxCallbacks::FlyoutBase_ShowAt(flyout.get(), frameworkElementNoRef, point, RectUtil::CreateEmptyRect(), xaml_primitives::FlyoutShowMode_Standard));
+                    IFC_RETURN(XamlFlyouts::FlyoutBase_ShowAt(flyout.get(), frameworkElementNoRef, point, RectUtil::CreateEmptyRect(), xaml_primitives::FlyoutShowMode_Standard));
                 }
             }
             else if (flyout->GetTypeIndex() == KnownTypeIndex::MenuFlyout && gotPoint)
             {
-                IFC_RETURN(FxCallbacks::MenuFlyout_ShowAt(static_cast<CMenuFlyout*>(flyout.get()), uiElementNoRef, point));
+                IFC_RETURN(XamlFlyouts::MenuFlyout_ShowAt(static_cast<CMenuFlyout*>(flyout.get()), uiElementNoRef, point));
             }
             else
             {
@@ -12782,11 +12786,11 @@ _Check_return_ HRESULT CUIElement::OnContextRequestedCore(
                     {
                         if (!CTextCore::IsTextSelectionEnabled(sender)) { return S_OK; }
                     }
-                    IFC_RETURN(FxCallbacks::TextControlFlyout_ShowAt(flyout.get(), frameworkElementNoRef, point, RectUtil::CreateEmptyRect(), xaml_primitives::FlyoutShowMode_Standard));
+                    IFC_RETURN(XamlFlyouts::TextControlFlyout_ShowAt(flyout.get(), frameworkElementNoRef, point, RectUtil::CreateEmptyRect(), xaml_primitives::FlyoutShowMode_Standard));
                 }
                 else
                 {
-                    IFC_RETURN(FxCallbacks::FlyoutBase_ShowAt(flyout.get(), frameworkElementNoRef));
+                    IFC_RETURN(XamlFlyouts::FlyoutBase_ShowAt(flyout.get(), frameworkElementNoRef));
                 }
             }
 

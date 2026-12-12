@@ -5,6 +5,8 @@
 //  applicable) while MediaElement is in Full Window Mode.
 
 #include "precomp.h"
+
+#include <XamlWindowing.h>
 #include "XboxUtility.h"
 
 CFullWindowMediaRoot::~CFullWindowMediaRoot()
@@ -75,7 +77,7 @@ CFullWindowMediaRoot::MeasureOverride(_In_ XSIZEF availableSize, _Out_ XSIZEF& d
 
 #if false
     XRECTF contentRootBounds = {};
-    IFC_RETURN(FxCallbacks::Window_GetContentRootLayoutBounds(this, &contentRootBounds));
+    IFC_RETURN(XamlWindowing::Window_GetContentRootLayoutBounds(this, &contentRootBounds));
 
     auto children = GetUnsortedChildren();
     UINT32 count = children.GetCount();
@@ -99,7 +101,7 @@ CFullWindowMediaRoot::ArrangeOverride(_In_ XSIZEF finalSize, _Out_ XSIZEF& newFi
     
 #if false
     XRECTF contentRootBounds = {};
-    IFC_RETURN(FxCallbacks::Window_GetContentRootLayoutBounds(this, &contentRootBounds));
+    IFC_RETURN(XamlWindowing::Window_GetContentRootLayoutBounds(this, &contentRootBounds));
 
     auto children = GetUnsortedChildren();
     UINT32 count = children.GetCount();

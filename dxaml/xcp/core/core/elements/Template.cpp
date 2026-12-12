@@ -2,6 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+
+#include <XamlContentPresentation.h>
 #include "MetadataAPI.h"
 
 #include <ObjectWriterCallbacksTemplateParentSetter.h>
@@ -472,7 +474,7 @@ CDataTemplate::LoadContent(_Outptr_result_maybenull_ CDependencyObject** result,
     ASSERT(!(m_pTemplateContent != nullptr && m_hasElementFactory));
     if (m_hasElementFactory)
     {
-        IFC_RETURN(FxCallbacks::DataTemplate_CreateElementFromFactory(this, result));
+        IFC_RETURN(XamlContentPresentation::DataTemplate_CreateElementFromFactory(this, result));
     }
     else
     {

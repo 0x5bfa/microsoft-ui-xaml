@@ -42,7 +42,7 @@
 #include <VisualStateGroupCollection.h>
 #include "VisualTransitionCollection.h"
 #include <wil\result.h>
-#include <FxCallbacks.h>
+#include <XamlControlAppearance.h>
 
 #include <VisualStateGroupCollectionCustomRuntimeData.h>
 #include <CustomWriterRuntimeContext.h>
@@ -276,7 +276,7 @@ bool CVisualStateGroupCollection::AreAnimationsEnabled() const
     // This API will sometimes return bad HRs if we're not running as a CoreApplication.
     // That's fine and the correct behavior is to return false here (assume we're running
     // under designer maybe?)
-    IGNOREHR(FxCallbacks::FrameworkCallbacks_IsAnimationEnabled(&isAnimationsEnabled));
+    IGNOREHR(XamlControlAppearance::IsAnimationEnabled(&isAnimationsEnabled));
     return isAnimationsEnabled;
 }
 

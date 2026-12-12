@@ -2,6 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+
+#include <XamlTextEditing.h>
 #include "NativeEventArgsFactory.h"
 #include "XamlTelemetry.h"
 #include "PasswordBox.h"
@@ -215,7 +217,7 @@ _Check_return_ HRESULT CPasswordBox::OnApplyTemplate()
     // ensure the password text is hidden
     IFC_RETURN(RevealPassword(FALSE));
 
-    IFC_RETURN(FxCallbacks::PasswordBox_OnApplyTemplateHandler(this));
+    IFC_RETURN(XamlTextEditing::PasswordBox_OnApplyTemplateHandler(this));
 
     return S_OK;
 }
@@ -407,7 +409,7 @@ _Check_return_ HRESULT CPasswordBox::OnContentChanged(_In_ const bool fTextChang
         CEventManager *pEventManager = GetContext()->GetEventManager();
         if (pEventManager)
         {
-            IFC_RETURN(FxCallbacks::PasswordBox_OnPasswordChangingHandler(this, fTextChanged));
+            IFC_RETURN(XamlTextEditing::PasswordBox_OnPasswordChangingHandler(this, fTextChanged));
 
             xref_ptr<CRoutedEventArgs> spArgs;
             spArgs.init(DirectUI::MakeRuntimeEventArgs<CRoutedEventArgs>());
@@ -427,7 +429,7 @@ _Check_return_ HRESULT CPasswordBox::OnContentChanged(_In_ const bool fTextChang
 
     // TextBox in the XAML layer needs to be notified when pText is changed so it can
     // update Placeholder Text visiblity.
-    IFC_RETURN(FxCallbacks::PasswordBox_ShowPlaceholderTextHandler(this, IsEmpty()));
+    IFC_RETURN(XamlTextEditing::PasswordBox_ShowPlaceholderTextHandler(this, IsEmpty()));
 
     // Update the visual state of the control.
     if (IsEmpty())
@@ -639,7 +641,7 @@ _Check_return_ HRESULT CPasswordBox::OnCharacterReceived(_In_ CEventArgs* pEvent
 
     // TextBox in the XAML layer needs to be notified when pText is changed so it can
     // update Placeholder Text visiblity.
-    IFC_RETURN(FxCallbacks::PasswordBox_ShowPlaceholderTextHandler(this, IsEmpty()));
+    IFC_RETURN(XamlTextEditing::PasswordBox_ShowPlaceholderTextHandler(this, IsEmpty()));
 
     return S_OK;
 }
@@ -660,7 +662,7 @@ _Check_return_ HRESULT CPasswordBox::SetTextServicesBuffer(_In_ const xstring_pt
 
     // TextBox in the XAML layer needs to be notified when pText is changed so it can
     // update Placeholder Text visiblity.
-    IFC_RETURN(FxCallbacks::PasswordBox_ShowPlaceholderTextHandler(this, strText.IsNullOrEmpty()));
+    IFC_RETURN(XamlTextEditing::PasswordBox_ShowPlaceholderTextHandler(this, strText.IsNullOrEmpty()));
 
     return S_OK;
 }

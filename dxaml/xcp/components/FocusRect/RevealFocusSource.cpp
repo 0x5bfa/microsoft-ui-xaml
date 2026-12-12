@@ -27,7 +27,7 @@
 #include "DoubleUtil.h"
 #include "RevealFocusDefaultValue.h"
 #include "RootScale.h"
-#include <FxCallbacks.h>
+#include <XamlControlAppearance.h>
 
 using namespace DirectUI;
 using namespace RevealFocus;
@@ -328,7 +328,7 @@ bool RevealFocusSource::IsAnimationEnabled() const
     auto target = GetTarget();
     if (target)
     {
-        IFCFAILFAST(FxCallbacks::FrameworkCallbacks_IsAnimationEnabled(&shouldAnimate));
+        IFCFAILFAST(XamlControlAppearance::IsAnimationEnabled(&shouldAnimate));
     }
 
     return !!shouldAnimate;

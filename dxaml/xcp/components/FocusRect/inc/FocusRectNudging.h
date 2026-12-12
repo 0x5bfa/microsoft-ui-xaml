@@ -4,7 +4,7 @@
 #pragma once
 
 #include <FocusProperties.h>
-#include <FxCallbacks.h>
+#include <XamlWindowing.h>
 
 namespace FocusRect {
 
@@ -397,7 +397,7 @@ _Check_return_ HRESULT GetFocusRectWithNudging(
 
     {
         wf::Rect visibleBounds = {};
-        HRESULT hr = FxCallbacks::DXamlCore_GetVisibleContentBoundsForElement(element, &visibleBounds);
+        HRESULT hr = XamlWindowing::GetVisibleContentBoundsForElement(element, &visibleBounds);
         if (SUCCEEDED(hr) && visibleBounds.Width > 0.0f && visibleBounds.Height > 0.0f)
         {
             const bool nudgeHorizontalSides = !isBorderlessRevealFocus;

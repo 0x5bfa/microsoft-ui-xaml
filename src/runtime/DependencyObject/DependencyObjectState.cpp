@@ -29,7 +29,6 @@
 #include "theming\inc\Theme.h"
 #include "CDOAssociativeImpl.h"
 #include "Framework.h"
-#include <FxCallbacks.h>
 
 using namespace DirectUI;
 

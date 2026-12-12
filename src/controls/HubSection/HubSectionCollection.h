@@ -5,7 +5,7 @@
 
 #pragma once
 
-#include <FxCallbacks.h>
+#include <XamlItemPresentation.h>
 
 // This class is the native peer of Hub.Sections
 class CHubSectionCollection : public CDependencyObjectCollection
@@ -31,7 +31,7 @@ protected:
     _Check_return_ HRESULT ValidateItem(_In_ CDependencyObject *pObject) override
     {
         IFC_RETURN(CDependencyObjectCollection::ValidateItem(pObject));
-        IFC_RETURN(FxCallbacks::HubSectionCollection_ValidateItem(pObject));
+        IFC_RETURN(XamlItemPresentation::ValidateHubSection(pObject));
 
         return S_OK;
     }

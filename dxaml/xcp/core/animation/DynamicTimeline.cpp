@@ -2,6 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+
+#include <XamlTransitions.h>
 #include "DynamicTimeline.h"
 #include "TimelineCollection.h"
 #include "Storyboard.h"
@@ -42,7 +44,7 @@ _Check_return_ HRESULT CDynamicTimeline::GenerateChildrenInternal(DynamicTimelin
         IFC_RETURN(SetValueByKnownIndex(KnownPropertyIndex::DynamicTimeline_Children, childrenCollectionCValue));
     }
 
-    IFC_RETURN(FxCallbacks::XcpImports_GetDynamicTimelines(this,
+    IFC_RETURN(XamlTransitions::GetDynamicTimelines(this,
         mode == DynamicTimelineGenerationMode::SteadyState,
         &childrenCollectionCValue));
 

@@ -3,6 +3,8 @@
 
 #include "precomp.h"
 
+#include <XamlAccessibility.h>
+
 #include "AutomationPeerAnnotationCollection.h"
 #include <FocusMgr.h>
 
@@ -283,7 +285,7 @@ CAutomationPeer* CAutomationPeer::GetLogicalAPParent()
         if (!pAP)
         {
             CDependencyObject *pLogicalParent = nullptr;
-            IGNOREHR(FxCallbacks::FrameworkElement_GetLogicalParentForAP(static_cast<CDependencyObject *>(pParent), &pLogicalParent));
+            IGNOREHR(XamlAccessibility::GetLogicalParentForAutomation(static_cast<CDependencyObject *>(pParent), &pLogicalParent));
             if (pLogicalParent)
             {
                 pParent = pLogicalParent;

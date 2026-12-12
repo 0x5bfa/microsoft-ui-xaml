@@ -2,6 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+
+#include <XamlFlyouts.h>
+#include <XamlTextEditing.h>
 #include "TextSelectionManager.h"
 #include "Gripper.h"
 #include "LinkedRichTextBlockView.h"
@@ -861,7 +864,7 @@ _Check_return_ HRESULT TextSelectionManager::OnHolding(
         return S_OK;
     }
 
-    if (!pSender->IsFocused() && !FxCallbacks::TextControlFlyout_IsOpen(pSender->GetContextFlyout().get()))
+    if (!pSender->IsFocused() && !XamlFlyouts::TextControlFlyout_IsOpen(pSender->GetContextFlyout().get()))
     {
         bool focusUpdated = false;
         IFC_RETURN(pSender->Focus(DirectUI::FocusState::Pointer, false /*animateIfBringIntoView*/, &focusUpdated))
@@ -911,7 +914,7 @@ _Check_return_ HRESULT TextSelectionManager::OnRightTapped(
         return S_OK;
     }
 
-    if (!pSender->IsFocused() && !FxCallbacks::TextControlFlyout_IsOpen(pSender->GetContextFlyout().get()))
+    if (!pSender->IsFocused() && !XamlFlyouts::TextControlFlyout_IsOpen(pSender->GetContextFlyout().get()))
     {
         bool focusUpdated = false;
         IFC_RETURN(pSender->Focus(DirectUI::FocusState::Pointer, false /*animateIfBringIntoView*/, &focusUpdated))
@@ -1472,7 +1475,7 @@ _Check_return_ HRESULT TextSelectionManager::OnKeyDown(
         return S_OK;
     }
 
-    IFC_RETURN(FxCallbacks::TextControlFlyout_CloseIfOpen(GetSelectionFlyoutNoRef()));
+    IFC_RETURN(XamlFlyouts::TextControlFlyout_CloseIfOpen(GetSelectionFlyoutNoRef()));
 
     if (pKeyEventArgs->m_platformKeyCode == wsy::VirtualKey::VirtualKey_F10 && pKeyEventArgs->IsShiftPressed())
     {
@@ -3367,11 +3370,11 @@ _Check_return_ HRESULT TextSelectionManager::QueueUpdateSelectionFlyoutVisibilit
 
         if (owner->GetTypeIndex() == KnownTypeIndex::TextBlock)
         {
-            IFC_RETURN(FxCallbacks::TextBlock_QueueUpdateSelectionFlyoutVisibility(owner));
+            IFC_RETURN(XamlTextEditing::TextBlock_QueueUpdateSelectionFlyoutVisibility(owner));
         }
         else if (owner->GetTypeIndex() == KnownTypeIndex::RichTextBlock)
         {
-            IFC_RETURN(FxCallbacks::RichTextBlock_QueueUpdateSelectionFlyoutVisibility(owner));
+            IFC_RETURN(XamlTextEditing::RichTextBlock_QueueUpdateSelectionFlyoutVisibility(owner));
         }
     }
 
@@ -3413,7 +3416,7 @@ _Check_return_ HRESULT TextSelectionManager::UpdateSelectionFlyoutVisibility()
         // so we'll set its vertical position to be the top of the exclusion rectangle.
         point.Y = exclusionRect.Y;
 
-        IFC_RETURN(FxCallbacks::TextControlFlyout_ShowAt(selectionFlyout, static_cast<CFrameworkElement*>(ownerUIElement), point, exclusionRect, xaml_primitives::FlyoutShowMode_Transient));
+        IFC_RETURN(XamlFlyouts::TextControlFlyout_ShowAt(selectionFlyout, static_cast<CFrameworkElement*>(ownerUIElement), point, exclusionRect, xaml_primitives::FlyoutShowMode_Transient));
     }
 
     return S_OK;
@@ -3423,8 +3426,8 @@ bool TextSelectionManager::ShouldForceFocusedVisualState()
 {
     auto owner = static_cast<CFrameworkElement*>(m_pContainer->GetOwnerUIElement());
 
-    return FxCallbacks::TextControlFlyout_IsGettingFocus(GetSelectionFlyoutNoRef(), owner)
-        || FxCallbacks::TextControlFlyout_IsGettingFocus(owner->GetContextFlyout().get(), owner);
+    return XamlFlyouts::TextControlFlyout_IsGettingFocus(GetSelectionFlyoutNoRef(), owner)
+        || XamlFlyouts::TextControlFlyout_IsGettingFocus(owner->GetContextFlyout().get(), owner);
 }
 
 _Check_return_ HRESULT TextSelectionManager::ForceFocusLoss()
@@ -3449,8 +3452,8 @@ _Check_return_ HRESULT TextSelectionManager::DismissAllFlyouts()
     CFocusManager *pFocusManager = VisualTree::GetFocusManagerForElement(m_pOwnerUIElement);
     const DirectUI::FocusState focusState = pFocusManager->GetRealFocusStateForFocusedElement();
     IFC_RETURN(m_pOwnerUIElement->Focus(focusState, false /*animateIfBringIntoView*/, &focusUpdated));
-    IFC_RETURN(FxCallbacks::TextControlFlyout_CloseIfOpen(GetSelectionFlyoutNoRef()));
-    IFC_RETURN(FxCallbacks::TextControlFlyout_CloseIfOpen(m_pOwnerUIElement->GetContextFlyout().get()));
+    IFC_RETURN(XamlFlyouts::TextControlFlyout_CloseIfOpen(GetSelectionFlyoutNoRef()));
+    IFC_RETURN(XamlFlyouts::TextControlFlyout_CloseIfOpen(m_pOwnerUIElement->GetContextFlyout().get()));
 
     return S_OK;
 }

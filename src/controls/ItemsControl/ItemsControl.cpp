@@ -2,6 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+
+#include <XamlItemPresentation.h>
 #include "Popup.h"
 
 CItemsControl::~CItemsControl()
@@ -146,7 +148,7 @@ _Check_return_ HRESULT CItemsControl::SetValue(_In_ const SetValueParams& args)
             {
                 // The managed side caches a shared instance of DisplayMemberTemplate.  A change in the path
                 // means that this cached object is invalid.
-                IFC(FxCallbacks::ItemsControl_DisplayMemberPathChanged(this));
+                IFC(XamlItemPresentation::ItemsControl_DisplayMemberPathChanged(this));
                 break;
             }
             case KnownPropertyIndex::ItemsControl_ItemsHost:
@@ -189,7 +191,7 @@ _Check_return_ HRESULT CItemsControl::SetValue(_In_ const SetValueParams& args)
                     IFC(SetValueByKnownIndex(KnownPropertyIndex::ItemsControl_ItemsHost, nullptr));
                     if (m_pItemsPresenter != nullptr)
                     {
-                        IFC(FxCallbacks::ItemsPresenter_Dispose(m_pItemsPresenter));
+                        IFC(XamlItemPresentation::ItemsPresenter_Dispose(m_pItemsPresenter));
                     }
                     ReleaseInterface(m_pItemsPresenter);
                 }
@@ -335,7 +337,7 @@ CItemsControl::InvalidateItemsHost(_In_ bool bHostIsReplaced)
         {
             AddRef(); // Ensure that any actions on the managed side don't delete this object from underneath us.
             current = this;
-            IFC(FxCallbacks::ItemsControl_ClearVisualChildren(this, bHostIsReplaced) );
+            IFC(XamlItemPresentation::ItemsControl_ClearVisualChildren(this, bHostIsReplaced) );
         }
     }
 
@@ -361,7 +363,7 @@ CItemsControl::ValidateItemsHost(  )
     m_bItemsHostInvalid = false;
 
     // Recreate all the visual children
-    IFC(FxCallbacks::ItemsControl_RecreateVisualChildren(this) );
+    IFC(XamlItemPresentation::ItemsControl_RecreateVisualChildren(this) );
 
 Cleanup:
     Release();
@@ -460,7 +462,7 @@ CItemsControl::CreationComplete()
     // we don't need to do reverse PInvoke if we have no items
     if (m_pItemCollection != NULL && m_pItemCollection->GetCount() > 0)
     {
-        IFC_RETURN(FxCallbacks::ItemsControl_NotifyAllItemsAdded(this));
+        IFC_RETURN(XamlItemPresentation::ItemsControl_NotifyAllItemsAdded(this));
     }
 
     return S_OK;

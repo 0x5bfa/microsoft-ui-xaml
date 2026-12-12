@@ -18,7 +18,6 @@
 #include "FocusMovement.h"
 
 #include "CaretBrowsingGlobal.h"
-#include "FxCallbacks.h"
 
 #include "RootVisual.h"
 #include "CharacterReceivedEventArgs.h"

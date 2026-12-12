@@ -7,7 +7,7 @@
 #include "ContentRoot.h"
 
 #include "corep.h"
-#include "FxCallbacks.h"
+#include <XamlAppBars.h>
 
 #include "TextContextMenu.h"
 #include "cvalue.h"
@@ -217,7 +217,7 @@ _Check_return_ HRESULT ContentRootEventListener::RightTappedEventListener(_In_ C
 
     auto contentRoot = VisualTree::GetContentRootForElement(pSender);
     auto xamlRootInspectable = contentRoot->GetOrCreateXamlRootNoRef();
-    IFC_RETURN(FxCallbacks::ApplicationBarService_ProcessToggleApplicationBarsFromMouseRightTapped(xamlRootInspectable));
+    IFC_RETURN(XamlAppBars::ToggleOnMouseRightTapped(xamlRootInspectable));
     pRightTappedEventArgs->m_bHandled = true;
 
     return S_OK;

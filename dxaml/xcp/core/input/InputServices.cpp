@@ -15,6 +15,10 @@
 // re-validated after these callouts return.
 
 #include "precomp.h"
+
+#include <XamlDragDrop.h>
+#include <XamlInteractionSound.h>
+#include <XamlManipulation.h>
 #include "NativeEventArgsFactory.h"
 #include "InputServices.h"
 #include "PointerAnimationUsingKeyFrames.h"
@@ -902,7 +906,7 @@ HRESULT CInputServices::ProcessInput(_In_ InputMessage *pMsg, _In_ CContentRoot*
     if (shouldPlayInteractionSound)
     {
         // Play the interaction sound if there is a requested sound during processing input
-        IFC_RETURN(FxCallbacks::ElementSoundPlayerService_PlayInteractionSound());
+        IFC_RETURN(XamlInteractionSound::PlayInteractionSound());
     }
 
     return S_OK;
@@ -7710,7 +7714,7 @@ CInputServices::ProcessDirectManipulationViewportDraggingStatusChange(
         && pCrossSlideViewport->GetDMContainerNoRef()->IsEnabled())
     {
         ASSERT(previous == DIRECTMANIPULATION_DRAG_DROP_READY);
-        return FxCallbacks::UIElement_OnDirectManipulationDraggingStarted(
+        return XamlManipulation::OnDirectManipulationDraggingStarted(
             pCrossSlideViewport->GetDMContainerNoRef());
     }
     else
@@ -10724,7 +10728,7 @@ CInputServices::PrepareSecondaryContentRelationshipForCurveUpdate(
         xref_ptr<IDCompositionDevice2> spDCompDevice;
         DMDeferredRelease deferredRelease;
 
-        IFC_RETURN(FxCallbacks::UIElement_GetDManipElement(spDMContainer, spDManipElement.ReleaseAndGetAddressOf()));
+        IFC_RETURN(XamlManipulation::GetDManipElement(spDMContainer, spDManipElement.ReleaseAndGetAddressOf()));
         pManipulatableElementNoRef = do_pointer_cast<CUIElement>(spDManipElement);
         ASSERT(pManipulatableElementNoRef != nullptr);
 
@@ -10877,7 +10881,7 @@ CInputServices::ApplySecondaryContentRelationship(
         CUIElement *pManipulatableElement = nullptr;
         xref_ptr<CDMViewport> pViewport;
         xref_ptr<CDependencyObject> pDManipElement;
-        IFC(FxCallbacks::UIElement_GetDManipElement(pPrimaryContent, pDManipElement.ReleaseAndGetAddressOf()));
+        IFC(XamlManipulation::GetDManipElement(pPrimaryContent, pDManipElement.ReleaseAndGetAddressOf()));
 
         pManipulatableElement = do_pointer_cast<CUIElement>(pDManipElement);
 
@@ -14482,7 +14486,7 @@ _Check_return_ HRESULT CInputServices::UpdateSecondaryContentRelationshipOffsets
             xref_ptr<CUIElement> spDMContainer = pSecondaryContentRelationshipNoRef->GetPrimaryContent();
             xref_ptr<CDependencyObject> spDManipDO;
             xref_ptr<CUIElement> spManipulatableElement;
-            IFC(FxCallbacks::UIElement_GetDManipElement(spDMContainer, spDManipDO.ReleaseAndGetAddressOf()));
+            IFC(XamlManipulation::GetDManipElement(spDMContainer, spDManipDO.ReleaseAndGetAddressOf()));
             spManipulatableElement = do_pointer_cast<CUIElement>(spDManipDO);
 
             // Now that we've surgically transferred the old content/transform to our deferral object,
@@ -14905,16 +14909,10 @@ CDragDropState::RaiseDragLeaveEvents()
         if (m_dragDropAsyncOperation.get())
         {
             // If we are Leaving the UIElement which has set the custom visual, we'll have to clear the visual
-            if (FxCallbacks::HasDragDrop_CheckIfCustomVisualShouldBeCleared())
-            {
-                IFC_RETURN(FxCallbacks::DragDrop_CheckIfCustomVisualShouldBeCleared(m_nextDragDO.get()));
-            }
+            IFC_RETURN(XamlDragDrop::CheckIfCustomVisualShouldBeCleared(m_nextDragDO.get()));
 
             // If we are Leaving the UIElement which has set AcceptedOperation, we'll have to reset it before returning to core
-            if (FxCallbacks::HasRaiseDragDropEventAsyncOperation_CheckIfAcceptedOperationShouldBeReset())
-            {
-                IFC_RETURN(FxCallbacks::RaiseDragDropEventAsyncOperation_CheckIfAcceptedOperationShouldBeReset(m_dragDropAsyncOperation.get(), m_nextDragDO.get()));
-            }
+            IFC_RETURN(XamlDragDrop::ResetAcceptedOperationOnLeave(m_dragDropAsyncOperation.get(), m_nextDragDO.get()));
         }
 
         if (static_sp_cast<CUIElement>(m_nextDragDO)->IsHitTestVisible() && !m_handled)

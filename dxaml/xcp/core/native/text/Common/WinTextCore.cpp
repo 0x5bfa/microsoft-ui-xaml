@@ -11,7 +11,6 @@
 #include "DWriteTypes.h"
 #include "DWriteFontAndScriptServices.h"
 #include "RootScale.h"
-#include <FxCallbacks.h>
 
 // Static table, lock and WinTextCore count variables, provide shared read-only access to
 // mapped DWrite font faces for multiple cores of the same process

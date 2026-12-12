@@ -16,7 +16,6 @@
 #include <dopointercast.h>
 #include <corep.h>
 #include "theming\inc\Theme.h"
-#include <FxCallbacks.h>
 
 using namespace DirectUI;
 

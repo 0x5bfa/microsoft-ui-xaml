@@ -2,6 +2,10 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+
+#include <XamlDragDrop.h>
+#include <XamlFlyouts.h>
+#include <XamlWindowing.h>
 #include <RenderingResourceDiagnostics.h>
 #include <XamlProfilerTracing.h>
 #include <DependencyLocator.h>
@@ -844,7 +848,7 @@ _Check_return_ HRESULT CPopup::Close(bool forceCloseforTreeReset)
         CCoreServices *pCore = GetContext();
         if (pCore)
         {
-            IFC_RETURN(FxCallbacks::Popup_OnClosed(this));
+            IFC_RETURN(XamlFlyouts::Popup_OnClosed(this));
         }
     }
 
@@ -898,7 +902,7 @@ _Check_return_ HRESULT CPopup::Close(bool forceCloseforTreeReset)
                     {
                         // Scenario where proofing menu is light-dismissed and focus is going back to floatie: change focusState to keyboard since the previously focused floatie
                         // child element has AllowFocusOnInteraction set to false
-                        if (focusState == DirectUI::FocusState::Pointer && FxCallbacks::TextControlFlyout_IsElementChildOfOpenedFlyout(do_pointer_cast<CUIElement>(pPreviousFocus)))
+                        if (focusState == DirectUI::FocusState::Pointer && XamlFlyouts::TextControlFlyout_IsElementChildOfOpenedFlyout(do_pointer_cast<CUIElement>(pPreviousFocus)))
                         {
                             focusState = DirectUI::FocusState::Keyboard;
                         }
@@ -3780,7 +3784,7 @@ CPopup::OnClosing(_Out_ bool* cancel)
     // If this popup is associated with a flyout, then give it a chance to cancel closing.
     if (IsFlyout())
     {
-        IFC_RETURN(FxCallbacks::FlyoutBase_OnClosing(m_associatedFlyoutWeakRef.lock_noref(), cancel));
+        IFC_RETURN(XamlFlyouts::FlyoutBase_OnClosing(m_associatedFlyoutWeakRef.lock_noref(), cancel));
     }
 
     return S_OK;
@@ -4223,7 +4227,7 @@ void CPopupRoot::OnIslandLostFocus()
 {
     for (CPopup* popup : GetPopupsInSafeClosingOrder())
     {
-        FxCallbacks::Popup_OnIslandLostFocus(popup);
+        XamlFlyouts::Popup_OnIslandLostFocus(popup);
     }
 }
 
@@ -4331,7 +4335,7 @@ _Check_return_ HRESULT CPopupRoot::ArrangeOverride(_In_ XSIZEF finalSize, _Out_ 
             if (pPopup->m_overlayElement != nullptr)
             {
                 wf::Rect contentBounds = {};
-                IFC(FxCallbacks::DXamlCore_GetContentBoundsForElement(this, &contentBounds));
+                IFC(XamlWindowing::GetContentBoundsForElement(this, &contentBounds));
                 IFC(pPopup->m_overlayElement->Arrange({ 0, 0, contentBounds.Width, contentBounds.Height }));
             }
 
@@ -4767,7 +4771,7 @@ CPopupRoot::BoundsTestChildrenImpl(
                     // If a drag and drop operation is in progress, we allow it to hit test through the light dismiss layer.
                     if (pPopup->m_fIsLightDismiss &&
                         flags_enum::is_set(childHitResult, BoundsWalkHitResult::Continue) &&
-                        !FxCallbacks::DXamlCore_IsWinRTDndOperationInProgress())
+                        !XamlDragDrop::IsOperationInProgress())
                     {
                         IFC_RETURN(pCallback->OnElementHit(this, target, FALSE /*hitPostChildren*/, &childHitResult));
                     }

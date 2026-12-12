@@ -2,6 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+
+#include <XamlControlAppearance.h>
 #include "ElevationHelper.h"
 #include "ThemeShadow.g.h"
 #include "CompositeTransform3D.g.h"
@@ -70,7 +72,7 @@ _Check_return_ HRESULT ApplyElevationEffect(_In_ xaml::IUIElement* target, unsig
 
     // Animate the translation offset
     bool isAnimationEnabled = true;
-    IFC_RETURN(FxCallbacks::FrameworkCallbacks_IsAnimationEnabled(&isAnimationEnabled));
+    IFC_RETURN(XamlControlAppearance::IsAnimationEnabled(&isAnimationEnabled));
     if (!CThemeShadow::IsDropShadowMode()   // If we're in drop shadows mode, then we don't support animating Z translation.
         && isAnimationEnabled)
     {

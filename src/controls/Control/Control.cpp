@@ -2,6 +2,11 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+
+#include <XamlAppBars.h>
+#include <XamlControlAppearance.h>
+#include <XamlFlyouts.h>
+#include <XamlPropertyProjection.h>
 #include "NativeEventArgsFactory.h"
 
 #include "ThemeResource.h"
@@ -426,7 +431,7 @@ CControl::LeaveImpl(_In_ CDependencyObject *pNamescopeOwner, _In_ LeaveParams pa
         if(pFocusManager)
         {
             // Don't move focus to next focusable element when proofing menu is dismissed, CPopup::Close will restore the focus back to the original floatie element
-            if (!FxCallbacks::TextControlFlyout_IsElementChildOfProofingFlyout(this))
+            if (!XamlFlyouts::TextControlFlyout_IsElementChildOfProofingFlyout(this))
             {
                 // Set the focus on the next focusable element.
                 // If we remove the currently focused element from the live tree, inside a GettingFocus or LosingFocus handler,
@@ -524,7 +529,7 @@ CControl::SubscribeToPropertyChanges(
         // If the target object does not have a managed peer it is time to create one.
         IFC(target->EnsurePeer());
 
-        IFC(FxCallbacks::FrameworkCallbacks_SetTemplateBinding(this, sourceProperty, target, targetProperty));
+        IFC(XamlPropertyProjection::SetTemplateBinding(this, sourceProperty, target, targetProperty));
     }
     else
     {
@@ -587,7 +592,7 @@ void CControl::RemoveTemplateBinding(
 
 _Check_return_ HRESULT CControl::UpdateEngagementState(bool engaging)
 {
-    IFC_RETURN(FxCallbacks::Control_UpdateEngagementState(this, engaging));
+    IFC_RETURN(XamlControlAppearance::Control_UpdateEngagementState(this, engaging));
     return S_OK;
 }
 
@@ -1164,7 +1169,7 @@ _Check_return_ HRESULT CControl::GetBuiltInStyle(_Outptr_ CStyle** ppStyle)
     // built-in styles
     IFC(EnsurePeer());
 
-    IFC(FxCallbacks::Control_GetBuiltInStyle(this, &pStyle));
+    IFC(XamlControlAppearance::Control_GetBuiltInStyle(this, &pStyle));
 
     if (XamlTelemetry::IsEnabled(WINEVENT_LEVEL_INFO, XamlTelemetry::ParserKeyword))
     {
@@ -1380,7 +1385,7 @@ CUserControl::EnterImpl(_In_ CDependencyObject *pNamescopeOwner, _In_ EnterParam
     // the Page peer has an opportunity to register the appbars now.
     if (params.fIsLive && HasManagedPeer())
     {
-        IFC_RETURN(FxCallbacks::UserControl_RegisterAppBars(this));
+        IFC_RETURN(XamlAppBars::Register(this));
     }
 
     return S_OK;
@@ -1395,7 +1400,7 @@ CUserControl::LeaveImpl(_In_ CDependencyObject *pNamescopeOwner, _In_ LeaveParam
     // the Page peer has an opportunity to unregister the appbars now.
     if (params.fIsLive && HasManagedPeer())
     {
-        IFC_RETURN(FxCallbacks::UserControl_UnregisterAppBars(this));
+        IFC_RETURN(XamlAppBars::Unregister(this));
     }
 
     return S_OK;

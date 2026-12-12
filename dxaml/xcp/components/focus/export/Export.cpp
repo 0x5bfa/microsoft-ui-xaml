@@ -8,7 +8,7 @@
 #include "Focusability.h"
 #include "FocusProperties.h"
 
-#include <FxCallbacks.h>
+#include <XamlManipulation.h>
 
 // This file represents a convinient place to explicitly declare template specializations that should be linked
 // outside the focus directory. The base templates in this file have been marked extern, meaning that they will not
@@ -28,7 +28,7 @@ void FocusProperties::IsScrollable(
 
     if (element->OfTypeByIndex<KnownTypeIndex::ScrollContentPresenter>())
     {
-        VERIFYHR(FxCallbacks::UIElement_IsScrollViewerContentScrollable(
+        VERIFYHR(XamlManipulation::IsScrollViewerContentScrollable(
             static_cast<CUIElement*>(element),
             horizontally,
             vertically));

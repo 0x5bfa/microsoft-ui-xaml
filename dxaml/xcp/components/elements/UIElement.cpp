@@ -52,7 +52,7 @@
 #include "ManagedObjectReference.h"
 #include "ExternalObjectReference.g.h"
 #include "PropertyTransitions.h"
-#include <FxCallbacks.h>
+#include <XamlControlAppearance.h>
 
 using namespace DirectUI;
 
@@ -1536,7 +1536,7 @@ void CUIElement::PlayImplicitAnimation(ImplicitAnimationInfo& info, ImplicitAnim
         VERIFYHR(handOffVisual.As(&co));
 
         bool isAnimationEnabled = true;
-        IGNOREHR(FxCallbacks::FrameworkCallbacks_IsAnimationEnabled(&isAnimationEnabled));
+        IGNOREHR(XamlControlAppearance::IsAnimationEnabled(&isAnimationEnabled));
 
         // Play the animation!
         if (isAnimationEnabled)
@@ -2143,7 +2143,7 @@ void CUIElement::SetTranslation(const wfn::Vector3& translation)
         WUComp::ICompositionAnimationBase* implicitAnimation = nullptr;
 
         bool isAnimationEnabled = true;
-        IGNOREHR(FxCallbacks::FrameworkCallbacks_IsAnimationEnabled(&isAnimationEnabled));
+        IGNOREHR(XamlControlAppearance::IsAnimationEnabled(&isAnimationEnabled));
         DCompTreeHost* dcompTreeHost = GetDCompTreeHost();
         CVector3Transition* transition = GetVector3TransitionNoRef(*this, KnownPropertyIndex::UIElement_TranslationTransition);
         if (dcompTreeHost != nullptr && isAnimationEnabled && transition != nullptr)
@@ -2236,7 +2236,7 @@ void CUIElement::SetRotation(FLOAT rotation)
     if (hadExplicitAnimation || rotation != oldRotation)
     {
         bool isAnimationEnabled = true;
-        IGNOREHR(FxCallbacks::FrameworkCallbacks_IsAnimationEnabled(&isAnimationEnabled));
+        IGNOREHR(XamlControlAppearance::IsAnimationEnabled(&isAnimationEnabled));
         DCompTreeHost* dcompTreeHost = GetDCompTreeHost();
         CScalarTransition* transition = GetScalarTransitionNoRef(*this, KnownPropertyIndex::UIElement_RotationTransition);
         if (dcompTreeHost != nullptr && isAnimationEnabled && transition != nullptr)
@@ -2316,7 +2316,7 @@ void CUIElement::SetScale(const wfn::Vector3& scale)
         WUComp::ICompositionAnimationBase* implicitAnimation = nullptr;
 
         bool isAnimationEnabled = true;
-        IGNOREHR(FxCallbacks::FrameworkCallbacks_IsAnimationEnabled(&isAnimationEnabled));
+        IGNOREHR(XamlControlAppearance::IsAnimationEnabled(&isAnimationEnabled));
         DCompTreeHost* dcompTreeHost = GetDCompTreeHost();
         CVector3Transition* transition = GetVector3TransitionNoRef(*this, KnownPropertyIndex::UIElement_ScaleTransition);
         if (dcompTreeHost != nullptr && isAnimationEnabled && transition != nullptr)
@@ -2586,7 +2586,7 @@ bool CUIElement::BeforeSetLocalOpacity(float newOpacity)
     if (hadExplicitAnimation || newOpacity != m_eOpacityPrivate)
     {
         bool isAnimationEnabled = true;
-        IGNOREHR(FxCallbacks::FrameworkCallbacks_IsAnimationEnabled(&isAnimationEnabled));
+        IGNOREHR(XamlControlAppearance::IsAnimationEnabled(&isAnimationEnabled));
         DCompTreeHost* dcompTreeHost = GetDCompTreeHost();
         CScalarTransition* transition = GetScalarTransitionNoRef(*this, KnownPropertyIndex::UIElement_OpacityTransition);
         if (dcompTreeHost != nullptr && isAnimationEnabled && transition != nullptr)

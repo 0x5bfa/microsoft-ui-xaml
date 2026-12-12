@@ -127,7 +127,7 @@
         <ClCompile Include="Control_Stub.cpp"/>
         <ClCompile Include="WindowRenderTarget_Stub.cpp"/>
         <ClCompile Include="Geometry_Stub.cpp"/>
-        <ClCompile Include="FxCallbacks_Stub.cpp"/>
+        <ClCompile Include="RuntimeOperations_Stub.cpp"/>
         <ClCompile Include="XamlLight_Stub.cpp"/>
         <ClCompile Include="DiagnosticsInterop_Stub.cpp"/>
         <ClCompile Include="Parser_Stub.cpp"/>

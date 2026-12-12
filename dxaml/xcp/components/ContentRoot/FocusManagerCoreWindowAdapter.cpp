@@ -12,7 +12,7 @@
 
 #include "host.h"
 
-#include <FxCallbacks.h>
+#include <XamlWindowing.h>
 
 using namespace ContentRootAdapters;
 
@@ -42,6 +42,6 @@ void FocusManagerCoreWindowAdapter::SetFocus()
 
     if (shouldRestoreCoreWindowFocus)
     {
-        FxCallbacks::JupiterWindow_SetFocus();
+        XamlWindowing::JupiterWindow_SetFocus();
     }
 }

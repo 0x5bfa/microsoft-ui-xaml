@@ -17,7 +17,8 @@
 #include "FocusMovement.h"
 
 #include "CaretBrowsingGlobal.h"
-#include "FxCallbacks.h"
+#include <XamlFlyouts.h>
+#include <XamlTextEditing.h>
 
 #include "RootVisual.h"
 #include "CharacterReceivedEventArgs.h"
@@ -447,7 +448,7 @@ _Check_return_ HRESULT KeyboardInputProcessor::ProcessXCPKeydown(
         else
         {
             //pop the dialog if the not popagain checkbox was not checked
-            FxCallbacks::PopCaretBrowsingDialog(VisualTree::GetForElementNoRef(source)->GetOrCreateXamlRootNoRef());
+            XamlTextEditing::PopCaretBrowsingDialog(VisualTree::GetForElementNoRef(source)->GetOrCreateXamlRootNoRef());
         }
     }
 
@@ -544,9 +545,9 @@ _Check_return_ HRESULT KeyboardInputProcessor::ProcessXCPKeydown(
     {
         // if the keydown is not handled by child element of text floatie, it will be used to dismiss floatie
         CUIElement *element = do_pointer_cast<CUIElement>(pFocusedElement);
-        if (element && FxCallbacks::TextControlFlyout_IsElementChildOfTransientOpenedFlyout(element))
+        if (element && XamlFlyouts::TextControlFlyout_IsElementChildOfTransientOpenedFlyout(element))
         {
-            IFC_RETURN(FxCallbacks::TextControlFlyout_DismissAllFlyoutsForOwner(element));
+            IFC_RETURN(XamlFlyouts::TextControlFlyout_DismissAllFlyoutsForOwner(element));
             // setting handled to true to suppress text input
             keyEventArgs->m_bHandled = TRUE;
         }

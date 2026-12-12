@@ -2,6 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+
+#include <XamlAccessibility.h>
 #include "NativeEventArgsFactory.h"
 
 #include <AccessKeyInvokedEventArgs.h>
@@ -474,7 +476,7 @@ CTextElement::OnCreateAutomationPeerInternal()
 
     if (HasManagedPeer())
     {
-        IFC(FxCallbacks::TextElement_OnCreateAutomationPeer(this, &pAP));
+        IFC(XamlAccessibility::CreateTextElementAutomationPeer(this, &pAP));
     }
 
     AddRefInterface(pAP);

@@ -2,6 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+
+#include <XamlControlAppearance.h>
 #include <FrameworkTheming.h>
 #define SWAP(Type, a, b) {Type temp = a; a = b; b = temp;}
 
@@ -42,7 +44,7 @@ _Check_return_ HRESULT CBorder::SetValue(_In_ const SetValueParams& args)
         case KnownPropertyIndex::Border_Background:
         {
             bool isAnimationEnabled = true;
-            IGNOREHR(FxCallbacks::FrameworkCallbacks_IsAnimationEnabled(&isAnimationEnabled));
+            IGNOREHR(XamlControlAppearance::IsAnimationEnabled(&isAnimationEnabled));
 
             DCompTreeHost* dcompTreeHost = GetDCompTreeHost();
 
