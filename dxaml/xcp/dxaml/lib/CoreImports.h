@@ -271,55 +271,6 @@ namespace CoreImports
         _Out_ bool* pfIsAssociated,
         _Out_ bool* pfAllowsMultipleAssociations);
 
-    void TextBoxView_GetScrollData(
-        _In_ CTextBoxView *pTextBoxView,
-        _Outptr_ const CTextBoxView_ScrollData **ppScrollData);
-
-    void TextBoxView_SetScrollEnabled(
-        _In_ CTextBoxView *pTextBoxView,
-        _In_ bool canHorizontallScroll,
-        _In_ bool canVerticallyScroll);
-
-    _Check_return_ HRESULT TextBoxView_Scroll(
-        _In_ CTextBoxView *pTextBoxView,
-        _In_ CTextBoxView_ScrollCommand command,
-        _In_ XUINT32 mouseWheelDelta,
-        _Out_opt_ bool *pScrolled);
-
-    _Check_return_ HRESULT TextBoxView_SetScrollOffsets(
-        _In_ CTextBoxView *pTextBoxView,
-        _In_ double horizontalOffset,
-        _In_ double verticalOffset);
-
-    void TextBoxView_DirectManipulationStarted(
-        _In_ CTextBoxView *pTextBoxView);
-
-    void TextBoxView_DirectManipulationCompleted(
-        _In_ CTextBoxView *pTextBoxView);
-
-    void TextBoxView_DirectManipulationDelta(
-        _In_ CTextBoxView *pTextBoxView,
-        FLOAT xCumulativeTranslation,
-        FLOAT yCumulativeTranslation,
-        FLOAT zCumulativeFactor);
-
-    void TextBoxView_CaretChanged(
-        _In_ CTextBoxView *pTextBoxView);
-
-    void TextBoxView_CaretVisibilityChanged(
-        _In_ CTextBoxView *pTextBoxView);
-
-    void TextBoxView_InvalidateView(
-        _In_ CTextBoxView *pTextBoxView);
-
-    _Check_return_ HRESULT TextBox_OnDeleteButtonClick(
-        _In_ CTextBox *pTextBox);
-
-    _Check_return_ HRESULT RichEditBox_GetDocument(
-        _In_ void *pRichEditBox,
-        _In_ REFIID iid,
-        _Outptr_ IUnknown **ppInterface);
-
     _Check_return_ HRESULT ConvertStringToTypedCValue(
         _In_ CCoreServices* pCore,
         _In_ const xstring_ptr& strClrTypeName,

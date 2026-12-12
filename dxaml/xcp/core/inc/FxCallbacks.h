@@ -166,25 +166,13 @@ namespace FxCallbacks
 
     _Check_return_ HRESULT MediaElement_OnReadyToLaunchMediaEngine(_In_ CDependencyObject* nativeDO);
 
-    _Check_return_ HRESULT TextBox_NotifyOffsetsChanging(_In_ CDependencyObject* nativeTextBoxView, XDOUBLE oldHorizontalOffset, XDOUBLE newHorizontalOffset, XDOUBLE oldVerticalOffset, XDOUBLE newVerticalOffset);
-
-    _Check_return_ HRESULT TextBox_InvalidateScrollInfo(_In_ CDependencyObject* nativeTextBoxView);
-
     _Check_return_ HRESULT TextBox_OnApplyTemplateHandler(_In_ CDependencyObject* nativeTextBox);
 
     _Check_return_ HRESULT TextBox_ShowPlaceholderTextHandler(_In_ CDependencyObject* nativeTextBox, _In_ bool isEnabled);
 
-    _Check_return_ HRESULT TextBox_GetBringIntoViewOnFocusChange(_In_ CDependencyObject* nativeTextBox, _Out_ bool* pBringIntoViewOnFocusChange);
-
     _Check_return_ HRESULT TextBox_OnTextChangingHandler(_In_ CTextBox* const nativeTextBox, _In_ bool fTextChanged);
 
     _Check_return_ HRESULT TextBox_AddMenuFlyoutItemClickHandler(_In_ CDependencyObject* pMenuFlyoutItem, _In_ INTERNAL_EVENT_HANDLER eventHandler);
-
-    _Check_return_ HRESULT TextBoxView_CaretChanged(_In_ CDependencyObject* pNativeTextBoxView);
-
-    _Check_return_ HRESULT TextBoxView_CaretVisibilityChanged(_In_ CDependencyObject* pNativeTextBoxView);
-
-    _Check_return_ HRESULT TextBoxView_InvalidateView(_In_ CDependencyObject* pNativeTextBoxView);
 
     _Check_return_ HRESULT TextBox_OnContextMenuOpeningHandler(_In_ CDependencyObject* nativeTextBox, _In_ XFLOAT cursorLeft, _In_ XFLOAT cursorTop, _Out_ bool& handled);
 

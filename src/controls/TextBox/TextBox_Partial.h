@@ -58,7 +58,6 @@ namespace DirectUI
         // Callback from core, adds a Click event listener on the template's DeleteButton.
         static _Check_return_ HRESULT OnApplyTemplateHandler(_In_ CDependencyObject *pNativeTextBox);
         static _Check_return_ HRESULT ShowPlaceholderTextHandler(_In_ CDependencyObject *pNativeTextBox, _In_ bool isEnabled);
-        static _Check_return_ HRESULT GetBringIntoViewOnFocusChange(_In_ CDependencyObject *pNativeTextBox, _Out_ bool *pBringIntoViewOnFocusChange);
         static _Check_return_ HRESULT OnTextChangingHandler(_In_ CTextBox* const pNativeTextBox, _In_ bool fTextChanged);
         static _Check_return_ HRESULT OnContextMenuOpeningHandler(_In_ CDependencyObject* const pNativeTextBox, _In_ XFLOAT cursorLeft, _In_ XFLOAT cursorTop, _Out_ bool& handled);
         static _Check_return_ HRESULT QueueUpdateSelectionFlyoutVisibility(_In_ CDependencyObject *pNativeTextBox);

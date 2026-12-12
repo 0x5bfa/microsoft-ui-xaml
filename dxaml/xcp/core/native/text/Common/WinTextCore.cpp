@@ -4,6 +4,7 @@
 #include "precomp.h"
 #include <algorithm>
 #include "WinTextCore.h"
+#include "TextBoxView.h"
 #include "TextHelpers.h"
 #include "SharedWicBitmap.h"
 #include "PALFontAndScriptServices.h"
@@ -535,7 +536,7 @@ _Check_return_ HRESULT WinTextCore::DelayInvalidation(_In_ CUIElement *pTextBoxV
     {
         // protect against this elements being deleted.
         AddRefInterface(pTextBoxView);
-        IFC_RETURN(FxCallbacks::TextBoxView_InvalidateView(pTextBoxView));
+        IFC_RETURN(static_cast<CTextBoxView*>(pTextBoxView)->QueueInvalidateView());
     }
 
     m_invalidTextBoxViews.emplace_back(pTextBoxView);

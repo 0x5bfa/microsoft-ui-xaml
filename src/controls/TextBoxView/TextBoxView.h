@@ -4,6 +4,9 @@
 #pragma once
 
 #include "RichEditPal.h"
+#include "ComPtr.h"
+
+namespace DirectUI { class TextBoxView; }
 
 struct D2DRenderContext;
 class CTextBoxBase;
@@ -65,6 +68,9 @@ struct CTextBoxView_ScrollData
 //---------------------------------------------------------------------------
 class CTextBoxView : public CFrameworkElement, public IGripper
 {
+    friend class DirectUI::TextBoxView;
+
+    ctl::ComPtr<IWeakReference> m_scrollOwner;
 public:
     DECLARE_UNIFIED_ALLOCATOR(CTextBoxView);
 
@@ -119,6 +125,16 @@ public:
         );
 
     // DXaml framework pinvokes.
+    _Check_return_ HRESULT NotifyOffsetsChanging(
+        XDOUBLE oldHorizontalOffset,
+        XDOUBLE newHorizontalOffset,
+        XDOUBLE oldVerticalOffset,
+        XDOUBLE newVerticalOffset);
+    _Check_return_ HRESULT InvalidateScrollInfo();
+    _Check_return_ HRESULT QueueCaretChanged();
+    _Check_return_ HRESULT QueueCaretVisibilityChanged();
+    _Check_return_ HRESULT QueueInvalidateView();
+
     const CTextBoxView_ScrollData *GetScrollData() const;
 
     void SetScrollEnabled(

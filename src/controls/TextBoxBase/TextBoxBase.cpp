@@ -1143,7 +1143,9 @@ _Check_return_ HRESULT CTextBoxBase::RaisePendingBringLastVisibleRectIntoView(_I
     {
         if (focusChanged && forceIntoView)
         {
-            IFC_RETURN(FxCallbacks::TextBox_GetBringIntoViewOnFocusChange(this, &forceIntoView));
+            CValue bringIntoView;
+            IFC_RETURN(GetValueByIndex(KnownPropertyIndex::ScrollViewer_BringIntoViewOnFocusChange, &bringIntoView));
+            forceIntoView = bringIntoView.AsBool();
         }
 
         IFC_RETURN(BringLastVisibleRectIntoView(forceIntoView /* scrollTextBoxIntoView */));

@@ -428,7 +428,7 @@ _Check_return_ HRESULT RichEditBox::get_DocumentImpl(_COM_Outptr_ mut::ITextDocu
     *returnValue = nullptr;
 
     ctl::ComPtr<IUnknown> spDocument;
-    IFC_RETURN(CoreImports::RichEditBox_GetDocument(GetHandle(), __uuidof(mut::ITextDocument), &spDocument));
+    IFC_RETURN(static_cast<CRichEditBox*>(GetHandle())->GetDocument(__uuidof(mut::ITextDocument), &spDocument));
 
     IFC_RETURN(spDocument.CopyTo(returnValue));
 

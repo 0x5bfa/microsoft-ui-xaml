@@ -660,20 +660,11 @@ namespace FxCallbacks
     _Check_return_ HRESULT Control_GetBuiltInStyle(_In_ CDependencyObject* nativeTarget, _Out_ CStyle** nativeStyle)
         { return AgCoreCallbacks::GetBuiltInStyle(nativeTarget, nativeStyle); }
 
-    _Check_return_ HRESULT TextBox_NotifyOffsetsChanging(_In_ CDependencyObject* nativeTextBoxView, XDOUBLE oldHorizontalOffset, XDOUBLE newHorizontalOffset, XDOUBLE oldVerticalOffset, XDOUBLE newVerticalOffset)
-        { return DirectUI::TextBoxView::NotifyOffsetsChanging(nativeTextBoxView, oldHorizontalOffset, newHorizontalOffset, oldVerticalOffset, newVerticalOffset); }
-
-    _Check_return_ HRESULT TextBox_InvalidateScrollInfo(_In_ CDependencyObject* nativeTextBoxView)
-        { return DirectUI::TextBoxView::InvalidateScrollInfo(nativeTextBoxView); }
-
     _Check_return_ HRESULT TextBox_OnApplyTemplateHandler(_In_ CDependencyObject* nativeTextBox)
         { return DirectUI::TextBox::OnApplyTemplateHandler(nativeTextBox); }
 
     _Check_return_ HRESULT TextBox_ShowPlaceholderTextHandler(_In_ CDependencyObject* nativeTextBox, _In_ bool isEnabled)
         { return DirectUI::TextBox::ShowPlaceholderTextHandler(nativeTextBox, isEnabled); }
-
-    _Check_return_ HRESULT TextBox_GetBringIntoViewOnFocusChange(_In_ CDependencyObject* nativeTextBox, _Out_ bool* pBringIntoViewOnFocusChange)
-        { return DirectUI::TextBox::GetBringIntoViewOnFocusChange(nativeTextBox, pBringIntoViewOnFocusChange); }
 
     _Check_return_ HRESULT TextBox_OnTextChangingHandler(_In_ CTextBox* const nativeTextBox, _In_ bool fTextChanged)
         { return DirectUI::TextBox::OnTextChangingHandler(nativeTextBox, fTextChanged); }
@@ -683,15 +674,6 @@ namespace FxCallbacks
 
     _Check_return_ HRESULT RichEditBox_HandleHyperlinkNavigation(_In_reads_( cLinkText) WCHAR* pLinkText, XUINT32 cLinkText)
         { return DirectUI::RichEditBox::HandleHyperlinkNavigation(pLinkText, cLinkText); }
-
-    _Check_return_ HRESULT TextBoxView_CaretChanged(_In_ CDependencyObject* pNativeTextBoxView)
-        { return DirectUI::TextBoxView::CaretChanged(pNativeTextBoxView); }
-
-    _Check_return_ HRESULT TextBoxView_CaretVisibilityChanged(_In_ CDependencyObject* pNativeTextBoxView)
-        { return DirectUI::TextBoxView::CaretVisibilityChanged(pNativeTextBoxView); }
-
-    _Check_return_ HRESULT TextBoxView_InvalidateView(_In_ CDependencyObject* pNativeTextBoxView)
-        { return DirectUI::TextBoxView::InvalidateView(pNativeTextBoxView); }
 
     _Check_return_ HRESULT TextBox_OnContextMenuOpeningHandler(_In_ CDependencyObject* nativeTextBox, _In_ XFLOAT cursorLeft, _In_ XFLOAT cursorTop,  _Out_ bool& handled)
         { return DirectUI::TextBox::OnContextMenuOpeningHandler(nativeTextBox, cursorLeft, cursorTop, handled); }

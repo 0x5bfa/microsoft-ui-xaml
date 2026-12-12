@@ -64,7 +64,6 @@
         <ClCompile Include="$(ControlsSourcePath)\TextBox\TextBox.cpp"/>
         <ClCompile Include="$(ControlsSourcePath)\TextBoxBase\TextBoxBase.cpp"/>
         <ClCompile Include="$(ControlsSourcePath)\TextBox\TextBoxCommandHandler.cpp"/>
-        <ClCompile Include="TextControlsPinvokes.cpp"/>
         <ClCompile Include="$(ControlsSourcePath)\TextBoxView\TextBoxView.cpp"/>
         <ClCompile Include="TextServicesHost.cpp"/>
         <ClCompile Include="$(ControlsSourcePath)\TextBoxBase\TextContextMenu.cpp"/>

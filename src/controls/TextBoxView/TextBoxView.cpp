@@ -335,7 +335,7 @@ _Check_return_ HRESULT CTextBoxView::PullInheritedTextFormatting()
             paraFormatMask |= (PFM_RTLPARA | PFM_ALIGNMENT);
 
             // Invalidate ScrollInfo to keep the scrollbars in sync with text content.
-            IFC_RETURN(FxCallbacks::TextBox_InvalidateScrollInfo(this));
+            IFC_RETURN(InvalidateScrollInfo());
         }
 
         if (m_pTextFormatting->m_isTextScaleFactorEnabled != pParentTextFormatting->m_isTextScaleFactorEnabled)
@@ -847,7 +847,7 @@ bool CTextBoxView::TxCreateCaret(
     {
         // If in the middle of rendering, post a dispatcher callback to change caret visibility.
         // We should not modify the tree in middle of render.
-        FxCallbacks::TextBoxView_CaretVisibilityChanged(this);
+        IGNOREHR(QueueCaretVisibilityChanged());
         return true;
     }
 
@@ -2546,7 +2546,7 @@ _Check_return_ HRESULT CTextBoxView::UpdateCaretElement()
     {
         // If in the middle of rendering, post a dispatcher callback to change caret visibility.
         // We should not modify the tree in middle of render.
-        IFC(FxCallbacks::TextBoxView_CaretChanged(this));
+        IFC(QueueCaretChanged());
         goto Cleanup;
     }
 
@@ -3430,7 +3430,7 @@ CTextBoxView::SetScrollDataOffsets(XDOUBLE horizontalOffset, XDOUBLE verticalOff
 
     if (offsetChanging)
     {
-        IFC_RETURN(FxCallbacks::TextBox_NotifyOffsetsChanging(this, m_scrollData.HorizontalOffset, horizontalOffset, m_scrollData.VerticalOffset, verticalOffset));
+        IFC_RETURN(NotifyOffsetsChanging(m_scrollData.HorizontalOffset, horizontalOffset, m_scrollData.VerticalOffset, verticalOffset));
 
         m_scrollData.HorizontalOffset = horizontalOffset;
         m_scrollData.VerticalOffset = verticalOffset;
@@ -3438,7 +3438,7 @@ CTextBoxView::SetScrollDataOffsets(XDOUBLE horizontalOffset, XDOUBLE verticalOff
 
     if (offsetChanging || forceInvalidScrollInfo)
     {
-        IFC_RETURN(FxCallbacks::TextBox_InvalidateScrollInfo(this));
+        IFC_RETURN(InvalidateScrollInfo());
     }
 
     return S_OK;
@@ -3462,7 +3462,7 @@ _Check_return_ HRESULT CTextBoxView::ShowOrHideCaret()
     {
         // If in the middle of rendering, post a dispatcher callback to change caret visibility.
         // We should not modify the tree in middle of render.
-        IFC_RETURN(FxCallbacks::TextBoxView_CaretVisibilityChanged(this));
+        IFC_RETURN(QueueCaretVisibilityChanged());
     }
     else
     {

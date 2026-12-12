@@ -19,30 +19,18 @@ using namespace xaml_controls;
 //      Initializes a new instance.
 //
 //---------------------------------------------------------------------------
-TextBoxView::TextBoxView() :
-    m_pScrollOwnerWeakRef(NULL)
+TextBoxView::TextBoxView() = default;
+
+CTextBoxView* TextBoxView::GetViewObject() const
 {
+    return static_cast<CTextBoxView*>(GetUnifiedCoreObject());
 }
 
-//---------------------------------------------------------------------------
-//
-//  Synopsis:
-//      Releases resources held by an instance.
-//
-//---------------------------------------------------------------------------
-TextBoxView::~TextBoxView()
+_Check_return_ HRESULT TextBoxView::DisconnectFrameworkPeerCore()
 {
-    if (m_pScrollOwnerWeakRef != NULL)
-    {
-        IScrollViewer* pScrollViewer = NULL;
-        VERIFYHR(ctl::resolve_weakref(m_pScrollOwnerWeakRef, pScrollViewer));
-        if (pScrollViewer != NULL)
-        {
-            VERIFYHR(static_cast<ScrollViewer*>(pScrollViewer)->SetDirectManipulationStateChangeHandler(NULL));
-        }
-        ReleaseInterface(pScrollViewer);
-        ReleaseInterface(m_pScrollOwnerWeakRef);
-    }
+    VERIFYHR(put_ScrollOwnerImpl(nullptr));
+    IFC_RETURN(__super::DisconnectFrameworkPeerCore());
+    return S_OK;
 }
 
 //---------------------------------------------------------------------------
@@ -56,7 +44,7 @@ _Check_return_ HRESULT TextBoxView::get_CanVerticallyScrollImpl(_Out_ BOOLEAN* p
     HRESULT hr = S_OK;
     const CTextBoxView_ScrollData* pScrollData = NULL;
 
-    CoreImports::TextBoxView_GetScrollData(static_cast<CTextBoxView*>(GetHandle()), &pScrollData);
+    pScrollData = static_cast<CTextBoxView*>(GetHandle())->GetScrollData();
 
     *pCanVerticallyScroll = pScrollData->CanVerticallyScroll;
 
@@ -75,8 +63,8 @@ _Check_return_ HRESULT TextBoxView::put_CanVerticallyScrollImpl(_In_ BOOLEAN can
     const CTextBoxView_ScrollData* pScrollData = NULL;
     CTextBoxView* pTextBoxView = static_cast<CTextBoxView*>(GetHandle());
 
-    CoreImports::TextBoxView_GetScrollData(pTextBoxView, &pScrollData);
-    CoreImports::TextBoxView_SetScrollEnabled(pTextBoxView, pScrollData->CanHorizontallyScroll, !!canVerticallyScroll);
+    pScrollData = pTextBoxView->GetScrollData();
+    pTextBoxView->SetScrollEnabled(pScrollData->CanHorizontallyScroll, !!canVerticallyScroll);
 
     RRETURN(hr);
 }
@@ -92,7 +80,7 @@ _Check_return_ HRESULT TextBoxView::get_CanHorizontallyScrollImpl(_Out_ BOOLEAN*
     HRESULT hr = S_OK;
     const CTextBoxView_ScrollData* pScrollData = NULL;
 
-    CoreImports::TextBoxView_GetScrollData(static_cast<CTextBoxView*>(GetHandle()), &pScrollData);
+    pScrollData = static_cast<CTextBoxView*>(GetHandle())->GetScrollData();
 
     *pCanHorizontallyScroll = pScrollData->CanHorizontallyScroll;
 
@@ -111,8 +99,8 @@ _Check_return_ HRESULT TextBoxView::put_CanHorizontallyScrollImpl(_In_ BOOLEAN c
     const CTextBoxView_ScrollData* pScrollData = NULL;
     CTextBoxView* pTextBoxView = static_cast<CTextBoxView*>(GetHandle());
 
-    CoreImports::TextBoxView_GetScrollData(pTextBoxView, &pScrollData);
-    CoreImports::TextBoxView_SetScrollEnabled(pTextBoxView, !!canHorizontallyScroll, pScrollData->CanVerticallyScroll);
+    pScrollData = pTextBoxView->GetScrollData();
+    pTextBoxView->SetScrollEnabled(!!canHorizontallyScroll, pScrollData->CanVerticallyScroll);
 
     RRETURN(hr);
 }
@@ -128,7 +116,7 @@ _Check_return_ HRESULT TextBoxView::get_ExtentWidthImpl(_Out_ DOUBLE* pExtentWid
     HRESULT hr = S_OK;
     const CTextBoxView_ScrollData* pScrollData = NULL;
 
-    CoreImports::TextBoxView_GetScrollData(static_cast<CTextBoxView* >(GetHandle()), &pScrollData);
+    pScrollData = static_cast<CTextBoxView* >(GetHandle())->GetScrollData();
 
     *pExtentWidth = pScrollData->ExtentWidth;
 
@@ -146,7 +134,7 @@ _Check_return_ HRESULT TextBoxView::get_ExtentHeightImpl(_Out_ DOUBLE* pExtentHe
     HRESULT hr = S_OK;
     const CTextBoxView_ScrollData* pScrollData = NULL;
 
-    CoreImports::TextBoxView_GetScrollData(static_cast<CTextBoxView*>(GetHandle()), &pScrollData);
+    pScrollData = static_cast<CTextBoxView*>(GetHandle())->GetScrollData();
 
     *pExtentHeight = pScrollData->ExtentHeight;
 
@@ -164,7 +152,7 @@ _Check_return_ HRESULT TextBoxView::get_ViewportWidthImpl(_Out_ DOUBLE* pViewpor
     HRESULT hr = S_OK;
     const CTextBoxView_ScrollData* pScrollData = NULL;
 
-    CoreImports::TextBoxView_GetScrollData(static_cast<CTextBoxView*>(GetHandle()), &pScrollData);
+    pScrollData = static_cast<CTextBoxView*>(GetHandle())->GetScrollData();
 
     *pViewportWidth = pScrollData->ViewportWidth;
 
@@ -182,7 +170,7 @@ _Check_return_ HRESULT TextBoxView::get_ViewportHeightImpl(_Out_ DOUBLE* pViewpo
     HRESULT hr = S_OK;
     const CTextBoxView_ScrollData* pScrollData = NULL;
 
-    CoreImports::TextBoxView_GetScrollData(static_cast<CTextBoxView*>(GetHandle()), &pScrollData);
+    pScrollData = static_cast<CTextBoxView*>(GetHandle())->GetScrollData();
 
     *pViewportHeight = pScrollData->ViewportHeight;
 
@@ -203,7 +191,7 @@ _Check_return_ HRESULT TextBoxView::get_HorizontalOffsetImpl(_Out_ DOUBLE* pHori
 
     IFC(GetScrollOwnerFlowDirection(&scrollOwnerFlowDirection));
 
-    CoreImports::TextBoxView_GetScrollData(static_cast<CTextBoxView*>(GetHandle()), &pScrollData);
+    pScrollData = static_cast<CTextBoxView*>(GetHandle())->GetScrollData();
     // TextBoxView always stays in LTR mode since the hosted RichEdit control does not support
     // the same FlowDirection construct as Jupiter. However, ScrollViewer is in RTL mode. Do
     // the conversion between LTR and RTL in this IScrollInfo interop layer.
@@ -231,7 +219,7 @@ _Check_return_ HRESULT TextBoxView::get_VerticalOffsetImpl(_Out_ DOUBLE* pVertic
     HRESULT hr = S_OK;
     const CTextBoxView_ScrollData* pScrollData = NULL;
 
-    CoreImports::TextBoxView_GetScrollData(static_cast<CTextBoxView*>(GetHandle()), &pScrollData);
+    pScrollData = static_cast<CTextBoxView*>(GetHandle())->GetScrollData();
 
     *pVerticalOffset = pScrollData->VerticalOffset;
 
@@ -276,11 +264,9 @@ _Check_return_ HRESULT TextBoxView::get_MinVerticalOffsetImpl(_Out_ DOUBLE* pMin
 //---------------------------------------------------------------------------
 _Check_return_ HRESULT TextBoxView::get_ScrollOwnerImpl(_Outptr_ IInspectable** ppScrollOwner)
 {
-    HRESULT hr = S_OK;
-    IFC(ctl::resolve_weakref(m_pScrollOwnerWeakRef, *ppScrollOwner));
-
-Cleanup:
-    RRETURN(hr);
+    *ppScrollOwner = nullptr;
+    IFC_RETURN(ctl::resolve_weakref(GetViewObject()->m_scrollOwner.Get(), ppScrollOwner));
+    return S_OK;
 }
 
 //---------------------------------------------------------------------------
@@ -291,31 +277,34 @@ Cleanup:
 //---------------------------------------------------------------------------
 _Check_return_ HRESULT TextBoxView::put_ScrollOwnerImpl(_In_opt_ IInspectable* pScrollOwner)
 {
-    HRESULT hr = S_OK;
-    IScrollViewer* pScrollViewer = NULL;
-    IWeakReference* pOldOwnerRef = m_pScrollOwnerWeakRef;
-
-    if (pOldOwnerRef != NULL)
+    const auto view = GetViewObject();
+    if (!view)
     {
-        IFC(ctl::resolve_weakref(pOldOwnerRef, pScrollViewer));
-        if (pScrollViewer != NULL)
-        {
-            IFC(static_cast<ScrollViewer*>(pScrollViewer)->SetDirectManipulationStateChangeHandler(NULL));
-        }
-        ReleaseInterface(pScrollViewer);
+        IFCEXPECT_RETURN(!pScrollOwner);
+        return S_OK;
     }
 
+    auto& currentOwner = view->m_scrollOwner;
+    ctl::ComPtr<IScrollViewer> newViewer;
+    ctl::ComPtr<IWeakReference> newOwner;
     if (pScrollOwner)
     {
-        IFC(ctl::as_weakref(m_pScrollOwnerWeakRef, pScrollOwner));
-        IFC(ctl::do_query_interface(pScrollViewer, pScrollOwner));
-        IFC(static_cast<ScrollViewer*>(pScrollViewer)->SetDirectManipulationStateChangeHandler(static_cast<DirectManipulationStateChangeHandler*>(this)));
+        IFC_RETURN(ctl::do_query_interface(newViewer, pScrollOwner));
+        IFC_RETURN(ctl::as_weakref(*newOwner.GetAddressOf(), pScrollOwner));
     }
 
-Cleanup:
-    ReleaseInterface(pOldOwnerRef);
-    ReleaseInterface(pScrollViewer);
-    RRETURN(hr);
+    ctl::ComPtr<IScrollViewer> previous;
+    IFC_RETURN(ctl::resolve_weakref(currentOwner.Get(), *previous.GetAddressOf()));
+    if (previous)
+    {
+        IFC_RETURN(previous.Cast<ScrollViewer>()->SetDirectManipulationStateChangeHandler(nullptr));
+    }
+    if (newViewer)
+    {
+        IFC_RETURN(newViewer.Cast<ScrollViewer>()->SetDirectManipulationStateChangeHandler(this));
+    }
+    currentOwner = std::move(newOwner);
+    return S_OK;
 }
 
 //---------------------------------------------------------------------------
@@ -479,7 +468,7 @@ TextBoxView::MouseWheelUp(_In_ UINT mouseWheelDelta)
         IFC(TextBoxViewScroll(CTextBoxView_ScrollCommand::MouseWheelUp, mouseWheelDelta, &scrolled));
         if (!scrolled)
         {
-            IFC(ctl::resolve_weakref(m_pScrollOwnerWeakRef, pViewer));
+            IFC(ctl::resolve_weakref(GetViewObject()->m_scrollOwner.Get(), pViewer));
             ScrollViewer* pScrollViewer = static_cast<ScrollViewer*>(pViewer);
 
             if (pScrollViewer)
@@ -518,7 +507,7 @@ TextBoxView::MouseWheelDown(_In_ UINT mouseWheelDelta)
         IFC(TextBoxViewScroll(CTextBoxView_ScrollCommand::MouseWheelDown, mouseWheelDelta, &scrolled));
         if (!scrolled)
         {
-            IFC(ctl::resolve_weakref(m_pScrollOwnerWeakRef, pViewer));
+            IFC(ctl::resolve_weakref(GetViewObject()->m_scrollOwner.Get(), pViewer));
             ScrollViewer* pScrollViewer = static_cast<ScrollViewer*>(pViewer);
             if (pScrollViewer)
             {
@@ -592,7 +581,7 @@ _Check_return_ HRESULT TextBoxView::SetHorizontalOffsetImpl(_In_ DOUBLE offset)
     const CTextBoxView_ScrollData* pScrollData = NULL;
     xaml::FlowDirection scrollOwnerFlowDirection = xaml::FlowDirection_LeftToRight;
 
-    CoreImports::TextBoxView_GetScrollData(pTextBoxView, &pScrollData);
+    pScrollData = pTextBoxView->GetScrollData();
     IFC(GetScrollOwnerFlowDirection(&scrollOwnerFlowDirection));
     // TextBoxView always stays in LTR mode since the hosted RichEdit control does not support
     // the same FlowDirection construct as Jupiter. However, ScrollViewer is in RTL mode. Do
@@ -602,7 +591,7 @@ _Check_return_ HRESULT TextBoxView::SetHorizontalOffsetImpl(_In_ DOUBLE offset)
         offset = pScrollData->ExtentWidth - offset - pScrollData->ViewportWidth;
     }
 
-    IFC(CoreImports::TextBoxView_SetScrollOffsets(pTextBoxView, offset, pScrollData->VerticalOffset));
+    IFC(pTextBoxView->SetScrollOffsets(static_cast<XFLOAT>(offset), static_cast<XFLOAT>(pScrollData->VerticalOffset)));
 
 Cleanup:
     RRETURN(hr);
@@ -619,9 +608,9 @@ _Check_return_ HRESULT TextBoxView::SetVerticalOffsetImpl(_In_ DOUBLE offset)
     CTextBoxView* pTextBoxView = static_cast<CTextBoxView*>(GetHandle());
     const CTextBoxView_ScrollData* pScrollData = NULL;
 
-    CoreImports::TextBoxView_GetScrollData(pTextBoxView, &pScrollData);
+    pScrollData = pTextBoxView->GetScrollData();
 
-    RRETURN(CoreImports::TextBoxView_SetScrollOffsets(pTextBoxView, pScrollData->HorizontalOffset, offset));
+    RRETURN(pTextBoxView->SetScrollOffsets(static_cast<XFLOAT>(pScrollData->HorizontalOffset), static_cast<XFLOAT>(offset)));
 }
 
 //---------------------------------------------------------------------------
@@ -675,8 +664,7 @@ _Check_return_ HRESULT TextBoxView::MakeVisibleImpl(
 }
 
 // Invokes the IScrollOwner::NotifyHorizontalOffsetChanging and IScrollOwner::NotifyVerticalOffsetChanging callbacks for whichever offset is changing.
-_Check_return_ HRESULT TextBoxView::NotifyOffsetsChanging(
-    _In_ CDependencyObject* textBoxView,
+_Check_return_ HRESULT CTextBoxView::NotifyOffsetsChanging(
     XDOUBLE oldHorizontalOffset,
     XDOUBLE newHorizontalOffset,
     XDOUBLE oldVerticalOffset,
@@ -687,11 +675,9 @@ _Check_return_ HRESULT TextBoxView::NotifyOffsetsChanging(
 
     if (isHorizontalOffsetChanging || isVerticalOffsetChanging)
     {
-        ctl::ComPtr<DependencyObject> textBoxViewPeer;
         ctl::ComPtr<IInspectable> scrollOwnerAsInspectable;
 
-        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(textBoxView, &textBoxViewPeer));
-        IFC_RETURN(static_cast<TextBoxView*>(textBoxViewPeer.Get())->get_ScrollOwner(&scrollOwnerAsInspectable));
+        IFC_RETURN(ctl::resolve_weakref(m_scrollOwner.Get(), *scrollOwnerAsInspectable.GetAddressOf()));
 
         if (scrollOwnerAsInspectable)
         {
@@ -714,40 +700,20 @@ _Check_return_ HRESULT TextBoxView::NotifyOffsetsChanging(
     return S_OK;
 }
 
-//---------------------------------------------------------------------------
-//
-//  Synopsis:
-//      Reverse pinvoke handler, notifies the containing scroll owner (if
-//      any) that the viewport, extent, or scroll offsets have changed.
-//
-//---------------------------------------------------------------------------
-_Check_return_ HRESULT TextBoxView::InvalidateScrollInfo(_In_ CDependencyObject* pTextBoxView)
+// Notify the scroll owner of viewport, extent, or offset changes.
+_Check_return_ HRESULT CTextBoxView::InvalidateScrollInfo()
 {
-    HRESULT hr = S_OK;
-    DependencyObject* pPeer = NULL;
-    TextBoxView* pTextBoxViewPeer = NULL;
-    IInspectable* pScrollInspectable = NULL;
-    IScrollOwner* pScrollOwner = NULL;
+    ctl::ComPtr<IInspectable> owner;
+    IFC_RETURN(ctl::resolve_weakref(m_scrollOwner.Get(), *owner.GetAddressOf()));
 
-    ASSERT(pTextBoxView != NULL);
-
-    // Get the framework peer.
-    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pTextBoxView, &pPeer));
-    pTextBoxViewPeer = static_cast<TextBoxView*>(pPeer);
-
-    // Do the work.
-    IFC(pTextBoxViewPeer->get_ScrollOwner(&pScrollInspectable));
-    IFC(ctl::do_query_interface(pScrollOwner, pScrollInspectable));
-    if (pScrollOwner)
+    ctl::ComPtr<IScrollOwner> scrollOwner;
+    IFC_RETURN(ctl::do_query_interface(scrollOwner, owner.Get()));
+    if (scrollOwner)
     {
-        IFC(pScrollOwner->InvalidateScrollInfoImpl());
+        IFC_RETURN(scrollOwner->InvalidateScrollInfoImpl());
     }
 
-Cleanup:
-    ReleaseInterface(pScrollInspectable);
-    ReleaseInterface(pScrollOwner);
-    ctl::release_interface(pPeer);
-    RRETURN(hr);
+    return S_OK;
 }
 
 //---------------------------------------------------------------------------
@@ -772,11 +738,11 @@ _Check_return_ HRESULT TextBoxView::NotifyStateChange(
 
     if (state == DMManipulationStarted)
     {
-        CoreImports::TextBoxView_DirectManipulationStarted(pTextBoxView);
+        pTextBoxView->OnDirectManipulationStarted();
     }
     else if (state == DMManipulationCompleted)
     {
-        CoreImports::TextBoxView_DirectManipulationCompleted(pTextBoxView);
+        pTextBoxView->OnDirectManipulationCompleted();
     }
     else if (state == DMManipulationDelta)
     {
@@ -788,7 +754,7 @@ _Check_return_ HRESULT TextBoxView::NotifyStateChange(
         // the conversion between LTR and RTL in this IScrollInfo interop layer.
         IFC(GetScrollOwnerFlowDirection(&scrollOwnerFlowDirection));
         xDelta = scrollOwnerFlowDirection == xaml::FlowDirection_LeftToRight ? xCumulativeTranslation : -xCumulativeTranslation;
-        CoreImports::TextBoxView_DirectManipulationDelta(pTextBoxView, xDelta, yCumulativeTranslation, zCumulativeFactor);
+        pTextBoxView->OnDirectManipulationDelta(xDelta, yCumulativeTranslation, zCumulativeFactor);
     }
 
 Cleanup:
@@ -806,7 +772,7 @@ _Check_return_ HRESULT TextBoxView::GetScrollOwnerFlowDirection(xaml::FlowDirect
     HRESULT hr = S_OK;
     IFrameworkElement* pScrollOwner = NULL;
 
-    IFC(ctl::resolve_weakref(m_pScrollOwnerWeakRef, pScrollOwner));
+    IFC(ctl::resolve_weakref(GetViewObject()->m_scrollOwner.Get(), pScrollOwner));
     if (pScrollOwner)
     {
         IFC(pScrollOwner->get_FlowDirection(pValue));
@@ -823,9 +789,10 @@ Cleanup:
 //      Called by CTextBoxView to post a dispatcher callback for async update of caret element.
 //
 //---------------------------------------------------------------------------
-_Check_return_ HRESULT TextBoxView::CaretChanged(_In_ CDependencyObject* pNativeTextBoxView)
+_Check_return_ HRESULT CTextBoxView::QueueCaretChanged()
 {
-    RRETURN(PostDispatcherCallback(pNativeTextBoxView, &TextBoxView::CaretChangedImpl));
+    IFC_RETURN(DirectUI::TextBoxView::PostDispatcherCallback(this, &DirectUI::TextBoxView::CaretChangedImpl));
+    return S_OK;
 }
 
 //---------------------------------------------------------------------------
@@ -836,9 +803,8 @@ _Check_return_ HRESULT TextBoxView::CaretChanged(_In_ CDependencyObject* pNative
 //---------------------------------------------------------------------------
 _Check_return_ HRESULT TextBoxView::CaretChangedImpl()
 {
-    HRESULT hr = S_OK;
-    CoreImports::TextBoxView_CaretChanged(static_cast<CTextBoxView*>(GetHandle()));
-    RRETURN(hr);
+    static_cast<CTextBoxView*>(GetHandle())->CaretChanged();
+    return S_OK;
 }
 
 //---------------------------------------------------------------------------
@@ -847,9 +813,10 @@ _Check_return_ HRESULT TextBoxView::CaretChangedImpl()
 //      Called by CTextBoxView to post a dispatcher callback for async update of caret visibility
 //
 //---------------------------------------------------------------------------
-_Check_return_ HRESULT TextBoxView::CaretVisibilityChanged(_In_ CDependencyObject* pNativeTextBoxView)
+_Check_return_ HRESULT CTextBoxView::QueueCaretVisibilityChanged()
 {
-    RRETURN(PostDispatcherCallback(pNativeTextBoxView, &TextBoxView::CaretVisibilityChangedImpl));
+    IFC_RETURN(DirectUI::TextBoxView::PostDispatcherCallback(this, &DirectUI::TextBoxView::CaretVisibilityChangedImpl));
+    return S_OK;
 }
 
 //---------------------------------------------------------------------------
@@ -860,9 +827,8 @@ _Check_return_ HRESULT TextBoxView::CaretVisibilityChanged(_In_ CDependencyObjec
 //---------------------------------------------------------------------------
 _Check_return_ HRESULT TextBoxView::CaretVisibilityChangedImpl()
 {
-    HRESULT hr = S_OK;
-    CoreImports::TextBoxView_CaretVisibilityChanged(static_cast<CTextBoxView*>(GetHandle()));
-    RRETURN(hr);
+    static_cast<CTextBoxView*>(GetHandle())->CaretVisibilityChanged();
+    return S_OK;
 }
 
 //---------------------------------------------------------------------------
@@ -872,9 +838,10 @@ _Check_return_ HRESULT TextBoxView::CaretVisibilityChangedImpl()
 //      view invalidation.
 //
 //---------------------------------------------------------------------------
-_Check_return_ HRESULT TextBoxView::InvalidateView(_In_ CDependencyObject* pNativeTextBoxView)
+_Check_return_ HRESULT CTextBoxView::QueueInvalidateView()
 {
-    RRETURN(PostDispatcherCallback(pNativeTextBoxView, &TextBoxView::InvalidateViewImpl));
+    IFC_RETURN(DirectUI::TextBoxView::PostDispatcherCallback(this, &DirectUI::TextBoxView::InvalidateViewImpl));
+    return S_OK;
 }
 
 //---------------------------------------------------------------------------
@@ -885,9 +852,8 @@ _Check_return_ HRESULT TextBoxView::InvalidateView(_In_ CDependencyObject* pNati
 //---------------------------------------------------------------------------
 _Check_return_ HRESULT TextBoxView::InvalidateViewImpl()
 {
-    HRESULT hr = S_OK;
-    CoreImports::TextBoxView_InvalidateView(static_cast<CTextBoxView*>(GetHandle()));
-    RRETURN(hr);
+    static_cast<CTextBoxView*>(GetHandle())->InvalidateViewDispatcherCallback();
+    return S_OK;
 }
 
 //---------------------------------------------------------------------------
@@ -947,7 +913,7 @@ _Check_return_ HRESULT TextBoxView::PassWheelMessageToScrollOwner(_In_ ZoomDirec
     HRESULT hr = S_OK;
     IScrollOwner* pScrollOwner = NULL;
 
-    IFC(ctl::resolve_weakref(m_pScrollOwnerWeakRef, pScrollOwner));
+    IFC(ctl::resolve_weakref(GetViewObject()->m_scrollOwner.Get(), pScrollOwner));
     if (pScrollOwner)
     {
         IFC(pScrollOwner->ProcessPureInertiaInputMessage(zoomDirection));
@@ -969,5 +935,5 @@ _Check_return_ HRESULT TextBoxView::TextBoxViewScroll(
     _In_ XUINT32 mouseWheelDelta,
     _Out_opt_ bool *pScrolled)
 {
-    RRETURN(CoreImports::TextBoxView_Scroll(static_cast<CTextBoxView*>(GetHandle()), command, mouseWheelDelta, pScrolled));
+    RRETURN(static_cast<CTextBoxView*>(GetHandle())->Scroll(command, false /*moveCaret*/, false /*expandSelection*/, mouseWheelDelta, pScrolled));
 }

@@ -8,6 +8,8 @@
 #include "IScrollOwner.h"
 #include "Callback.h"
 
+class CTextBoxView;
+
 namespace DirectUI
 {
     //---------------------------------------------------------------------------
@@ -77,25 +79,13 @@ namespace DirectUI
             _In_ BOOLEAN isBringIntoViewportConfigurationActivated
             ) override;
 
-        static _Check_return_ HRESULT NotifyOffsetsChanging(
-            _In_ CDependencyObject* textBoxView,
-            XDOUBLE oldHorizontalOffset,
-            XDOUBLE newHorizontalOffset,
-            XDOUBLE oldVerticalOffset,
-            XDOUBLE newVerticalOffset);
-        // Callback from core requesting an InvalidateScrollInfo call on m_pScrollOwnerWeakRef.
-        static _Check_return_ HRESULT InvalidateScrollInfo(_In_ CDependencyObject *pTextBoxView);
-        static _Check_return_ HRESULT CaretChanged(_In_ CDependencyObject* pNativeTextBoxView);
         _Check_return_ HRESULT CaretChangedImpl();
-
-        static _Check_return_ HRESULT CaretVisibilityChanged(_In_ CDependencyObject* pNativeTextBoxView);
         _Check_return_ HRESULT CaretVisibilityChangedImpl();
-
-        static _Check_return_ HRESULT InvalidateView(_In_ CDependencyObject* pNativeTextBoxView);
         _Check_return_ HRESULT InvalidateViewImpl();
 
     protected:
-        ~TextBoxView() override;
+        ~TextBoxView() override = default;
+        _Check_return_ HRESULT DisconnectFrameworkPeerCore() override;
 
     private:
         _Check_return_ HRESULT GetScrollOwnerFlowDirection(xaml::FlowDirection* pValue);
@@ -116,8 +106,8 @@ namespace DirectUI
             _In_ CDependencyObject* pNativeTextBoxView,
             _In_ CoreDispatcherTextBoxViewCallbackHandler pfnEventHandler);
 
-        // The containing scroll owner, or NULL if there is none.
-        IWeakReference* m_pScrollOwnerWeakRef;
+        friend class ::CTextBoxView;
+        CTextBoxView* GetViewObject() const;
     };
 
     template <>

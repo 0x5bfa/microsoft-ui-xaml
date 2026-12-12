@@ -987,34 +987,6 @@ Cleanup:
 //---------------------------------------------------------------------------
 //
 //  Synopsis:
-//      Callback from core, retrieves the value of ScrollViewer.BringIntoViewOnFocusChange.
-//
-//---------------------------------------------------------------------------
-_Check_return_ HRESULT TextBox::GetBringIntoViewOnFocusChange(_In_ CDependencyObject *pNativeTextBox, _Out_ bool *pBringIntoViewOnFocusChange)
-{
-    HRESULT hr = S_OK;
-    ctl::ComPtr<DependencyObject> spPeer;
-    BOOLEAN bringIntoViewOnFocusChange = FALSE;
-
-    IFCPTR(pBringIntoViewOnFocusChange);
-    *pBringIntoViewOnFocusChange = FALSE;
-
-    //
-    // Get the framework peer.
-    //
-
-    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pNativeTextBox, &spPeer));
-    IFC(ScrollViewerFactory::GetBringIntoViewOnFocusChangeStatic(spPeer.Get(), &bringIntoViewOnFocusChange));
-
-    *pBringIntoViewOnFocusChange = !!bringIntoViewOnFocusChange;
-
-Cleanup:
-    RRETURN(hr);
-}
-
-//---------------------------------------------------------------------------
-//
-//  Synopsis:
 //      Creates a TextBoxAutomationPeer to represent the TextBox.
 //
 //---------------------------------------------------------------------------
@@ -1089,7 +1061,7 @@ _Check_return_ HRESULT TextBox::OnDeleteButtonClick(
 
     // Just pass along the news to the core CTextBox.
     CTextBox* pTextBox = static_cast<CTextBox* >(GetHandle());
-    RRETURN(CoreImports::TextBox_OnDeleteButtonClick(pTextBox));
+    RRETURN(pTextBox->OnDeleteButtonClick());
 }
 
 //---------------------------------------------------------------------------
