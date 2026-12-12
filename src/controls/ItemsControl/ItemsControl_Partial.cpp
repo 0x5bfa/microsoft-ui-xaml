@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "focusmgr.h"
 #include "XamlTelemetry.h"
 #include "ItemsControl.g.h"
 #include "ItemsControlAutomationPeer.g.h"
@@ -3337,12 +3338,12 @@ _Check_return_ HRESULT ItemsControl::GetFirstOrLastFocusableElement(
             if (isBackward)
             {
                 // Get the last focusable element within the header/footer, or the header/footer itself.
-                IFC_RETURN(CoreImports::FocusManager_GetLastFocusableElement(focusableHeaderOrFooterContainer->GetHandle(), focusableHeaderOrFooterElement.ReleaseAndGetAddressOf()));
+                IFC_RETURN(CFocusManager::FindLastFocusableElement(focusableHeaderOrFooterContainer->GetHandle(), focusableHeaderOrFooterElement.ReleaseAndGetAddressOf()));
             }
             else
             {
                 // Get the first focusable element within the header/footer, or the header/footer itself.
-                IFC_RETURN(CoreImports::FocusManager_GetFirstFocusableElement(focusableHeaderOrFooterContainer->GetHandle(), focusableHeaderOrFooterElement.ReleaseAndGetAddressOf()));
+                IFC_RETURN(CFocusManager::FindFirstFocusableElement(focusableHeaderOrFooterContainer->GetHandle(), focusableHeaderOrFooterElement.ReleaseAndGetAddressOf()));
             }
 
             if (focusableHeaderOrFooterElement)
@@ -3450,12 +3451,12 @@ _Check_return_ HRESULT ItemsControl::GetFirstOrLastFocusableElement(
             if (isBackward)
             {
                 // Get the last focusable element within the item/group header, or the item/group header itself.
-                IFC_RETURN(CoreImports::FocusManager_GetLastFocusableElement(focusableResult.Cast<DependencyObject>()->GetHandle(), focusableItemOrGroupHeaderElement.ReleaseAndGetAddressOf()));
+                IFC_RETURN(CFocusManager::FindLastFocusableElement(focusableResult.Cast<DependencyObject>()->GetHandle(), focusableItemOrGroupHeaderElement.ReleaseAndGetAddressOf()));
             }
             else
             {
                 // Get the first focusable element within the item/group header, or the item/group header itself.
-                IFC_RETURN(CoreImports::FocusManager_GetFirstFocusableElement(focusableResult.Cast<DependencyObject>()->GetHandle(), focusableItemOrGroupHeaderElement.ReleaseAndGetAddressOf()));
+                IFC_RETURN(CFocusManager::FindFirstFocusableElement(focusableResult.Cast<DependencyObject>()->GetHandle(), focusableItemOrGroupHeaderElement.ReleaseAndGetAddressOf()));
             }
 
             if (focusableItemOrGroupHeaderElement)
@@ -3479,12 +3480,12 @@ _Check_return_ HRESULT ItemsControl::GetFirstOrLastFocusableElement(
             if (isBackward)
             {
                 // Get the last focusable element within the header/footer, or the header/footer itself.
-                IFC_RETURN(CoreImports::FocusManager_GetLastFocusableElement(focusableHeaderOrFooterContainer->GetHandle(), focusableHeaderOrFooterElement.ReleaseAndGetAddressOf()));
+                IFC_RETURN(CFocusManager::FindLastFocusableElement(focusableHeaderOrFooterContainer->GetHandle(), focusableHeaderOrFooterElement.ReleaseAndGetAddressOf()));
             }
             else
             {
                 // Get the first focusable element within the header/footer, or the header/footer itself.
-                IFC_RETURN(CoreImports::FocusManager_GetFirstFocusableElement(focusableHeaderOrFooterContainer->GetHandle(), focusableHeaderOrFooterElement.ReleaseAndGetAddressOf()));
+                IFC_RETURN(CFocusManager::FindFirstFocusableElement(focusableHeaderOrFooterContainer->GetHandle(), focusableHeaderOrFooterElement.ReleaseAndGetAddressOf()));
             }
 
             if (focusableHeaderOrFooterElement)

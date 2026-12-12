@@ -552,11 +552,11 @@ Popup::GetTabStop(
                 {
                     if (isForward)
                     {
-                        IFC(CoreImports::FocusManager_GetFirstFocusableElement(pChildAsNativeDONoRef, &pTabStopNativeDO));
+                        IFC(CFocusManager::FindFirstFocusableElement(pChildAsNativeDONoRef, &pTabStopNativeDO));
                     }
                     else
                     {
-                        IFC(CoreImports::FocusManager_GetLastFocusableElement(pChildAsNativeDONoRef, &pTabStopNativeDO));
+                        IFC(CFocusManager::FindLastFocusableElement(pChildAsNativeDONoRef, &pTabStopNativeDO));
                     }
                 }
                 else

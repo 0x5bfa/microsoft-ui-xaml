@@ -111,53 +111,6 @@ _Check_return_ HRESULT Popup_GetSavedFocusState(
 
 
 
-_Check_return_ HRESULT FocusManager_GetFirstFocusableElement(
-    _In_ CDependencyObject* pSearchStart,
-    _Outptr_ CDependencyObject** ppFirstFocusableElement)
-{
-    CFocusManager* pFocusManager = NULL;
-    CDependencyObject* pFirstFocusableElementIDO = NULL;
-
-    IFCCATASTROPHIC_RETURN(ppFirstFocusableElement);
-
-    *ppFirstFocusableElement = NULL;
-    pFocusManager = VisualTree::GetFocusManagerForElement(pSearchStart);
-    IFCPTR_RETURN(pFocusManager);
-    pFirstFocusableElementIDO = pFocusManager->GetFirstFocusableElement(pSearchStart);
-    *ppFirstFocusableElement = static_cast<CDependencyObject *>(pFirstFocusableElementIDO);
-    AddRefInterface(*ppFirstFocusableElement);
-
-    return S_OK;
-}
-
-_Check_return_ HRESULT FocusManager_GetLastFocusableElement(
-    _In_ CDependencyObject* pSearchStart,
-    _Outptr_ CDependencyObject** ppLastFocusableElement)
-{
-    CFocusManager* pFocusManager = NULL;
-    CDependencyObject* pLastFocusableElementIDO = NULL;
-
-    IFCCATASTROPHIC_RETURN(ppLastFocusableElement);
-
-    *ppLastFocusableElement = NULL;
-    pFocusManager = VisualTree::GetFocusManagerForElement(pSearchStart);
-    IFCPTR_RETURN(pFocusManager);
-    pLastFocusableElementIDO = pFocusManager->GetLastFocusableElement(pSearchStart);
-    if (pLastFocusableElementIDO == NULL && pFocusManager->IsFocusable(pSearchStart))
-    {
-        // Focus Manager will return null for GetLastFocusableElement if the element itself is focusable but there
-        // are no focusable elements under it. So in this case we return the element itself.
-        *ppLastFocusableElement = pSearchStart;
-    }
-    else
-    {
-        *ppLastFocusableElement = static_cast<CDependencyObject *>(pLastFocusableElementIDO);
-    }
-    AddRefInterface(*ppLastFocusableElement);
-
-    return S_OK;
-}
-
 _Check_return_ HRESULT FocusManager_CanHaveFocusableChildren(
     _In_ CDependencyObject* pElement,
     _Out_ bool *pCanHaveFocusableChildren)
@@ -182,21 +135,6 @@ _Check_return_ HRESULT FocusManager_CanHaveFocusableChildren(
 //  occurred.
 //
 //------------------------------------------------------------------------
-_Check_return_ HRESULT LayoutInformation_GetLayoutExceptionElement(
-    _In_ CCoreServices* pCore,
-    _Out_ CValue* pObject)
-{
-    CDependencyObject *pDO_out = NULL;
-
-    IFCEXPECT_RETURN(pCore);
-
-    pDO_out = pCore->GetLastLayoutExceptionElement();
-    pObject->SetObjectAddRef(static_cast<CDependencyObject*>(pDO_out));
-
-    return S_OK;
-}
-
-
 // Export to call DependencyObject.Leave
 _Check_return_ HRESULT DependencyObject_Leave(
     _In_ CDependencyObject* pObject,
@@ -1157,16 +1095,6 @@ _Check_return_ HRESULT VisualStateGroup_GetCurrentState(
 //      Sets the invisible hit test mode flag.
 //
 //------------------------------------------------------------------------
-_Check_return_ HRESULT HostProperties_SetInvisibleHitTestMode(
-    _In_ CCoreServices* pCore,
-    _In_ bool bInvisibleHitTestMode)
-{
-    IFCEXPECT_RETURN(pCore);
-    pCore->SetInvisibleHitTestMode(bInvisibleHitTestMode);
-
-    return S_OK;
-}
-
 //------------------------------------------------------------------------
 //
 //  Method:   ClearErrorOccurredDuringLayout
@@ -1175,23 +1103,6 @@ _Check_return_ HRESULT HostProperties_SetInvisibleHitTestMode(
 //      Sets a flag indicating whether an error ocurred during layout.
 //
 //------------------------------------------------------------------------
-_Check_return_ HRESULT LayoutManager_ClearErrorOccurredDuringLayout(
-    _In_ CCoreServices* pCore)
-{
-    CLayoutManager *layoutManager;
-
-    // Verify parameters
-    IFCEXPECT_RETURN(pCore);
-
-    layoutManager = pCore->GetMainLayoutManager();
-    if (layoutManager)
-    {
-        layoutManager->ClearErrorOccurredDuringLayout();
-    }
-    return S_OK;
-}
-
-
 //------------------------------------------------------------------------
 //
 //  Method:   DidErrorOccurDuringLayout
@@ -1200,24 +1111,6 @@ _Check_return_ HRESULT LayoutManager_ClearErrorOccurredDuringLayout(
 //      Gets a flag indicating whether an error ocurred during layout.
 //
 //------------------------------------------------------------------------
-_Check_return_ HRESULT LayoutManager_DidErrorOccurDuringLayout(
-    _In_ CCoreServices* pCore,
-    _Out_ bool* bErrorOccurred)
-{
-    CLayoutManager *layoutManager = NULL;
-
-    // Verify parameters
-    IFCEXPECT_RETURN(pCore);
-
-    layoutManager = pCore->GetMainLayoutManager();
-
-    if (layoutManager)
-    {
-        *bErrorOccurred = layoutManager->DidErrorOccurDuringLayout();
-    }
-    return S_OK;
-}
-
 //------------------------------------------------------------------------
 //  Summary:
 //      Gets the baseline offset property of passed text control.

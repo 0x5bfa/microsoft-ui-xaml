@@ -3486,3 +3486,36 @@ _Check_return_ HRESULT CFocusManager::SetWindowFocus(
 
     return S_OK;
 }
+
+_Check_return_ HRESULT CFocusManager::FindFirstFocusableElement(
+    _In_ CDependencyObject* start,
+    _Outptr_ CDependencyObject** result)
+{
+    IFCCATASTROPHIC_RETURN(result);
+    *result = nullptr;
+
+    const auto manager = VisualTree::GetFocusManagerForElement(start);
+    IFCPTR_RETURN(manager);
+    *result = manager->GetFirstFocusableElement(start);
+    AddRefInterface(*result);
+    return S_OK;
+}
+
+_Check_return_ HRESULT CFocusManager::FindLastFocusableElement(
+    _In_ CDependencyObject* start,
+    _Outptr_ CDependencyObject** result)
+{
+    IFCCATASTROPHIC_RETURN(result);
+    *result = nullptr;
+
+    const auto manager = VisualTree::GetFocusManagerForElement(start);
+    IFCPTR_RETURN(manager);
+
+    *result = manager->GetLastFocusableElement(start);
+    if (!*result && manager->IsFocusable(start))
+    {
+        *result = start;
+    }
+    AddRefInterface(*result);
+    return S_OK;
+}

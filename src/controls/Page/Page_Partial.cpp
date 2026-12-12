@@ -501,7 +501,7 @@ _Check_return_ HRESULT
     if (setDefaultFocus && !spCurrentFocusedElement)
     {
         // Set the focus on the first focusable control
-        IFC_RETURN(CoreImports::FocusManager_GetFirstFocusableElement(
+        IFC_RETURN(CFocusManager::FindFirstFocusableElement(
             this->GetHandle(),
             spFirstFocusableElementCDO.ReleaseAndGetAddressOf()));
 

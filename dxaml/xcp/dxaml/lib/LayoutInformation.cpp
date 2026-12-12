@@ -32,21 +32,17 @@ LayoutInformation::GetLayoutExceptionElement(
     _Outptr_ xaml::IUIElement** ppElement)
 {
     HRESULT hr = S_OK;
-    CValue value;
-    CDependencyObject* pCoreDO = NULL;
+    xref_ptr<CDependencyObject> coreElement;
     DependencyObject* pDO = NULL;
 
     DXamlCore* pCore = DXamlCore::GetCurrent();
     IFCEXPECT(pCore);
 
-    IFC(CoreImports::LayoutInformation_GetLayoutExceptionElement(
-        pCore->GetHandle(),
-        &value));
-
-    pCoreDO = value.AsObject();
-    if (pCoreDO != NULL)
+    IFCEXPECT(pCore->GetHandle());
+    coreElement = pCore->GetLastLayoutExceptionElement();
+    if (coreElement)
     {
-        IFC(DirectUI::DependencyObject::GetRuntimeInterface(pCoreDO, &pDO));
+        IFC(DirectUI::DependencyObject::GetRuntimeInterface(coreElement.get(), &pDO));
         IFC(ctl::do_query_interface(*ppElement, pDO));
     }
     else

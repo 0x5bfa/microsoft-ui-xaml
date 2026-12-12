@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "focusmgr.h"
 #include "AppBar.g.h"
 #include "AppBarAutomationPeer.g.h"
 #include "AppBarTemplateSettings.g.h"
@@ -764,8 +765,8 @@ AppBar::ProcessTabStopOverride(
             xref_ptr<CDependencyObject> newTabStop;
 
             IFC_RETURN(isBackward ?
-                CoreImports::FocusManager_GetLastFocusableElement(GetHandle(), newTabStop.ReleaseAndGetAddressOf()) :
-                CoreImports::FocusManager_GetFirstFocusableElement(GetHandle(), newTabStop.ReleaseAndGetAddressOf())
+                CFocusManager::FindLastFocusableElement(GetHandle(), newTabStop.ReleaseAndGetAddressOf()) :
+                CFocusManager::FindFirstFocusableElement(GetHandle(), newTabStop.ReleaseAndGetAddressOf())
                 );
 
             // Check to see if we overrode the tab stop candidate.
@@ -1477,7 +1478,7 @@ AppBar::SetFocusOnAppBar()
 
         // Now focus the first-focusable element in the appbar.
         xref_ptr<CDependencyObject> firstFocusableElement;
-        IFC_RETURN(CoreImports::FocusManager_GetFirstFocusableElement(GetHandle(), firstFocusableElement.ReleaseAndGetAddressOf()));
+        IFC_RETURN(CFocusManager::FindFirstFocusableElement(GetHandle(), firstFocusableElement.ReleaseAndGetAddressOf()));
         if (firstFocusableElement)
         {
             ctl::ComPtr<DependencyObject> firstFocusableElementPeer;

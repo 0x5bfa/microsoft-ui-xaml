@@ -1794,12 +1794,12 @@ ApplicationBarService::GetFirstFocusableElementFromAppBars(
             if (!startFromEnd)
             {
                 // FIRST focusable element from BOTTOM Appbar
-                IFC(CoreImports::FocusManager_GetFirstFocusableElement(pBottomAppBar->GetHandle(), &pNewTabStop));
+                IFC(CFocusManager::FindFirstFocusableElement(pBottomAppBar->GetHandle(), &pNewTabStop));
             }
             else
             {
                 // LAST focusable element from BOTTOM Appbar
-                IFC(CoreImports::FocusManager_GetLastFocusableElement(pBottomAppBar->GetHandle(), &pNewTabStop));
+                IFC(CFocusManager::FindLastFocusableElement(pBottomAppBar->GetHandle(), &pNewTabStop));
             }
         }
         if (pTopAppBar != NULL && pNewTabStop == NULL)
@@ -1807,12 +1807,12 @@ ApplicationBarService::GetFirstFocusableElementFromAppBars(
             if (!startFromEnd)
             {
                 // FIRST focusable element from TOP Appbar
-                IFC(CoreImports::FocusManager_GetFirstFocusableElement(pTopAppBar->GetHandle(), &pNewTabStop));
+                IFC(CFocusManager::FindFirstFocusableElement(pTopAppBar->GetHandle(), &pNewTabStop));
             }
             else
             {
                 // LAST focusable element from TOP Appbar
-                IFC(CoreImports::FocusManager_GetLastFocusableElement(pTopAppBar->GetHandle(), &pNewTabStop));
+                IFC(CFocusManager::FindLastFocusableElement(pTopAppBar->GetHandle(), &pNewTabStop));
             }
         }
     }
@@ -1825,12 +1825,12 @@ ApplicationBarService::GetFirstFocusableElementFromAppBars(
             if (!startFromEnd)
             {
                 // FIRST focusable element from TOP Appbar
-                IFC(CoreImports::FocusManager_GetFirstFocusableElement(pTopAppBar->GetHandle(), &pNewTabStop));
+                IFC(CFocusManager::FindFirstFocusableElement(pTopAppBar->GetHandle(), &pNewTabStop));
             }
             else
             {
                 // LAST focusable element from TOP Appbar
-                IFC(CoreImports::FocusManager_GetLastFocusableElement(pTopAppBar->GetHandle(), &pNewTabStop));
+                IFC(CFocusManager::FindLastFocusableElement(pTopAppBar->GetHandle(), &pNewTabStop));
             }
         }
         if (pBottomAppBar != NULL && pNewTabStop == NULL)
@@ -1838,12 +1838,12 @@ ApplicationBarService::GetFirstFocusableElementFromAppBars(
             if (!startFromEnd)
             {
                 // FIRST focusable element from BOTTOM Appbar
-                IFC(CoreImports::FocusManager_GetFirstFocusableElement(pBottomAppBar->GetHandle(), &pNewTabStop));
+                IFC(CFocusManager::FindFirstFocusableElement(pBottomAppBar->GetHandle(), &pNewTabStop));
             }
             else
             {
                 // LAST focusable element from BOTTOM Appbar
-                IFC(CoreImports::FocusManager_GetLastFocusableElement(pBottomAppBar->GetHandle(), &pNewTabStop));
+                IFC(CFocusManager::FindLastFocusableElement(pBottomAppBar->GetHandle(), &pNewTabStop));
             }
         }
     }
@@ -1889,7 +1889,7 @@ ApplicationBarService::GetShouldExitAppBar (
     pAppBarCDO = pAppBar->GetHandle();
     if (shiftPressed)
     {
-        IFC(CoreImports::FocusManager_GetFirstFocusableElement(pAppBarCDO, &pFocusableElement));
+        IFC(CFocusManager::FindFirstFocusableElement(pAppBarCDO, &pFocusableElement));
         if (pFocusedElement == pFocusableElement)
         {
             shouldExit = TRUE;
@@ -1897,7 +1897,7 @@ ApplicationBarService::GetShouldExitAppBar (
     }
     else
     {
-        IFC(CoreImports::FocusManager_GetLastFocusableElement(pAppBarCDO, &pFocusableElement));
+        IFC(CFocusManager::FindLastFocusableElement(pAppBarCDO, &pFocusableElement));
         if (pFocusedElement == pFocusableElement)
         {
             shouldExit = TRUE;

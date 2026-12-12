@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "focusmgr.h"
 #include "HubSection.g.h"
 #include "Hub.g.h"
 #include "Button.g.h"
@@ -193,7 +194,7 @@ HubSection::TakeFocus(
 
         if (focusLastElement)
         {
-            IFC(CoreImports::FocusManager_GetLastFocusableElement(GetHandle(), &pLastFocusableElement));
+            IFC(CFocusManager::FindLastFocusableElement(GetHandle(), &pLastFocusableElement));
             if (pLastFocusableElement)
             {
                 ctl::ComPtr<DependencyObject> spLastFocusableElement;

@@ -2019,7 +2019,7 @@ _Check_return_ HRESULT ContentDialog::SetInitialFocusElement()
         IFC_RETURN(m_tpContentPart.As(&searchRoot));
 
         xref_ptr<CDependencyObject> firstFocusableDO;
-        IFC_RETURN(CoreImports::FocusManager_GetFirstFocusableElement(
+        IFC_RETURN(CFocusManager::FindFirstFocusableElement(
             static_cast<CDependencyObject*>(searchRoot.Cast<DependencyObject>()->GetHandle()),
             firstFocusableDO.ReleaseAndGetAddressOf()));
 
@@ -2054,7 +2054,7 @@ _Check_return_ HRESULT ContentDialog::SetInitialFocusElement()
         IFC_RETURN(m_tpCommandSpacePart.As(&searchRoot));
 
         xref_ptr<CDependencyObject> firstFocusableDO;
-        IFC_RETURN(CoreImports::FocusManager_GetFirstFocusableElement(
+        IFC_RETURN(CFocusManager::FindFirstFocusableElement(
             static_cast<CDependencyObject*>(searchRoot.Cast<DependencyObject>()->GetHandle()),
             firstFocusableDO.ReleaseAndGetAddressOf()));
 

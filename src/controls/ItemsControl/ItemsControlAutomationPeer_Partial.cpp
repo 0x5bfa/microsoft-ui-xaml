@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "focusmgr.h"
 #include "AutomationPeer.h"
 #include "ItemsControlAutomationPeer.g.h"
 #include "ItemsControl.g.h"
@@ -1152,7 +1153,7 @@ _Check_return_ HRESULT ItemsControlAutomationPeer::RemoveItemAutomationPeerFromS
                     if (ownerElement)
                     {
                         xref_ptr<CDependencyObject> focusableItemChildStop;
-                        IFC(CoreImports::FocusManager_GetFirstFocusableElement((ownerElement.Cast<UIElement>())->GetHandle(), focusableItemChildStop.ReleaseAndGetAddressOf()));
+                        IFC(CFocusManager::FindFirstFocusableElement((ownerElement.Cast<UIElement>())->GetHandle(), focusableItemChildStop.ReleaseAndGetAddressOf()));
                         if (focusableItemChildStop != nullptr)
                         {
                             IFC(listViewItemAutomationPeer.AsOrNull<ListViewItemAutomationPeer>()->SetRemovableItemAutomationPeer(pItemPeer));

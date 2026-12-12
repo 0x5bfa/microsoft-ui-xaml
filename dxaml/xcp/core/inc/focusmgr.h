@@ -60,6 +60,13 @@ public:
     void SetFocusObserver(_In_ std::unique_ptr<FocusObserver> focusObserver);
 
     CDependencyObject* GetFocusedElementNoRef() const;
+    static _Check_return_ HRESULT FindFirstFocusableElement(
+        _In_ CDependencyObject* start,
+        _Outptr_ CDependencyObject** result);
+    static _Check_return_ HRESULT FindLastFocusableElement(
+        _In_ CDependencyObject* start,
+        _Outptr_ CDependencyObject** result);
+
     CDependencyObject* GetFirstFocusableElement(_In_ CDependencyObject *pStartElement)
     {
         return GetFirstFocusableElement(pStartElement, NULL /* focusCandidate */);

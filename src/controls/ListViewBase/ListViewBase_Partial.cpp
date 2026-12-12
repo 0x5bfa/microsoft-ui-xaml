@@ -1430,13 +1430,13 @@ _Check_return_ HRESULT ListViewBase::ProcessCandidateTabStopOverride(
 
                 if (isBackward)
                 {
-                    IFC_RETURN(CoreImports::FocusManager_GetLastFocusableElement(
+                    IFC_RETURN(CFocusManager::FindLastFocusableElement(
                         nextElement.Cast<DependencyObject>()->GetHandle(),
                         tabStopNative.ReleaseAndGetAddressOf()));
                 }
                 else
                 {
-                    IFC_RETURN(CoreImports::FocusManager_GetFirstFocusableElement(
+                    IFC_RETURN(CFocusManager::FindFirstFocusableElement(
                         nextElement.Cast<DependencyObject>()->GetHandle(),
                         tabStopNative.ReleaseAndGetAddressOf()));
                 }
@@ -1892,7 +1892,7 @@ _Check_return_ HRESULT ListViewBase::GetNextTabStop(
     if (isBackward &&
         spNextElement)
     {
-        IFC(CoreImports::FocusManager_GetLastFocusableElement(
+        IFC(CFocusManager::FindLastFocusableElement(
             spNextElement.Cast<DependencyObject>()->GetHandle(),
             &pNextElementFromBack));
 

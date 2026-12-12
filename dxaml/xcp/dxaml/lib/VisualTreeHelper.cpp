@@ -304,7 +304,10 @@ VisualTreeHelper::FindAllElementsInHostCoordinatesPointStatic(
     // enable invisible hit testing
     if (includeAllElements)
     {
-        CoreImports::HostProperties_SetInvisibleHitTestMode(pCore->GetHandle(), true);
+        if (auto runtime = pCore->GetHandle())
+        {
+            runtime->SetInvisibleHitTestMode(true);
+        }
         bHistTestModeSet = TRUE;
     }
 
@@ -314,7 +317,10 @@ VisualTreeHelper::FindAllElementsInHostCoordinatesPointStatic(
 Cleanup:
     if (bHistTestModeSet)
     {
-        CoreImports::HostProperties_SetInvisibleHitTestMode(pCore->GetHandle(), false);
+        if (auto runtime = pCore->GetHandle())
+        {
+            runtime->SetInvisibleHitTestMode(false);
+        }
     }
     RRETURN(hr);
 }
@@ -333,7 +339,10 @@ VisualTreeHelper::FindAllElementsInHostCoordinatesRectStatic(
     // enable invisible hit testing
     if (includeAllElements)
     {
-        CoreImports::HostProperties_SetInvisibleHitTestMode(pCore->GetHandle(), true);
+        if (auto runtime = pCore->GetHandle())
+        {
+            runtime->SetInvisibleHitTestMode(true);
+        }
         bHistTestModeSet = TRUE;
     }
 
@@ -343,7 +352,10 @@ VisualTreeHelper::FindAllElementsInHostCoordinatesRectStatic(
 Cleanup:
     if (bHistTestModeSet)
     {
-        CoreImports::HostProperties_SetInvisibleHitTestMode(pCore->GetHandle(), false);
+        if (auto runtime = pCore->GetHandle())
+        {
+            runtime->SetInvisibleHitTestMode(false);
+        }
     }
     RRETURN(hr);
 }

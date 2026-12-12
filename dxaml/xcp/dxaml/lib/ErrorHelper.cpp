@@ -3,6 +3,7 @@
 
 #include "precomp.h"
 #include "ErrorHelper.h"
+#include "LayoutManager.h"
 #include "FrameworkApplication.g.h"
 #include "host.h"
 #include <DesignMode.h>
@@ -79,7 +80,10 @@ _Check_return_ HRESULT ErrorHelper::CleanupCoreErrorState()
     }
 
     // reset the "error occurred during layout" flag
-    IFC_NOTRACE_RETURN(CoreImports::LayoutManager_ClearErrorOccurredDuringLayout(pCoreServices));
+    if (auto layout = pCoreServices->GetMainLayoutManager())
+    {
+        layout->ClearErrorOccurredDuringLayout();
+    }
 
     return S_OK;
 }
@@ -370,9 +374,9 @@ bool ErrorHelper::ShouldForceFailFast()
         return false;
     }
 
-    if (FAILED(CoreImports::LayoutManager_DidErrorOccurDuringLayout(pCoreServices, &fLayoutError)))
+    if (auto layout = pCoreServices->GetMainLayoutManager())
     {
-        return false;
+        fLayoutError = layout->DidErrorOccurDuringLayout();
     }
 
     // We force fail-fast when there was an error during layout.

@@ -4121,7 +4121,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessTabStopOverride(
                                 &hasFocusableChild));
                             if (hasFocusableChild)
                             {
-                                IFC(CoreImports::FocusManager_GetLastFocusableElement(
+                                IFC(CFocusManager::FindLastFocusableElement(
                                     static_cast<CDependencyObject*>(spTabStopDO.Cast<DependencyObject>()->GetHandle()),
                                     &pLastFocusableDO));
                                 if (pLastFocusableDO)
@@ -4146,7 +4146,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessTabStopOverride(
                             if (spChildAsDO)
                             {
                                 ASSERT(!pLastFocusableDO);
-                                IFC(CoreImports::FocusManager_GetLastFocusableElement(
+                                IFC(CFocusManager::FindLastFocusableElement(
                                     static_cast<CDependencyObject*>(spChildAsDO.Cast<DependencyObject>()->GetHandle()),
                                     &pLastFocusableDO));
                                 if (pLastFocusableDO)
@@ -4234,7 +4234,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessTabStopOverride(
                             if (spChildAsDO)
                             {
                                 ASSERT(!pFirstFocusableDO);
-                                IFC(CoreImports::FocusManager_GetFirstFocusableElement(
+                                IFC(CFocusManager::FindFirstFocusableElement(
                                     static_cast<CDependencyObject*>(spChildAsDO.Cast<DependencyObject>()->GetHandle()),
                                     &pFirstFocusableDO));
                                 if (pFirstFocusableDO)
@@ -4350,7 +4350,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessTabStopOverride(
                                 &hasFocusableChild));
                             if (hasFocusableChild)
                             {
-                                IFC(CoreImports::FocusManager_GetLastFocusableElement(
+                                IFC(CFocusManager::FindLastFocusableElement(
                                     static_cast<CDependencyObject*>(spTabStopDO.Cast<DependencyObject>()->GetHandle()),
                                     &pLastFocusableDO));
                                 if (pLastFocusableDO)
@@ -4375,7 +4375,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessTabStopOverride(
                             if (spChildAsDO)
                             {
                                 ASSERT(!pLastFocusableDO);
-                                IFC(CoreImports::FocusManager_GetLastFocusableElement(
+                                IFC(CFocusManager::FindLastFocusableElement(
                                     static_cast<CDependencyObject*>(spChildAsDO.Cast<DependencyObject>()->GetHandle()),
                                     &pLastFocusableDO));
                                 if (pLastFocusableDO)
@@ -4419,7 +4419,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessTabStopOverride(
                             if (spChildAsDO)
                             {
                                 ASSERT(!pFirstFocusableDO);
-                                IFC(CoreImports::FocusManager_GetFirstFocusableElement(
+                                IFC(CFocusManager::FindFirstFocusableElement(
                                     static_cast<CDependencyObject*>(spChildAsDO.Cast<DependencyObject>()->GetHandle()),
                                     &pFirstFocusableDO));
                                 if (pFirstFocusableDO)
@@ -4550,7 +4550,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessCandidateTabStopOverride(
             // Temporarily setting m_isTabIndexSet for the synchronous GetFirstFocusableElementOverride callback.
             m_isTabIndexSet = TRUE;
             ASSERT(!pFirstFocusableDO);
-            IFC(CoreImports::FocusManager_GetFirstFocusableElement(
+            IFC(CFocusManager::FindFirstFocusableElement(
                 static_cast<CDependencyObject*>(GetHandle()),
                 &pFirstFocusableDO));
             m_isTabIndexSet = FALSE;
@@ -4571,7 +4571,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessCandidateTabStopOverride(
                         &hasFocusableChild));
                     if (hasFocusableChild)
                     {
-                        IFC(CoreImports::FocusManager_GetLastFocusableElement(
+                        IFC(CFocusManager::FindLastFocusableElement(
                             static_cast<CDependencyObject*>(spFirstFocusableDO.Cast<DependencyObject>()->GetHandle()),
                             &pLastFocusableDO));
                         if (pLastFocusableDO)
@@ -4596,7 +4596,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessCandidateTabStopOverride(
                     if (spChildAsDO)
                     {
                         ASSERT(!pLastFocusableDO);
-                        IFC(CoreImports::FocusManager_GetLastFocusableElement(
+                        IFC(CFocusManager::FindLastFocusableElement(
                             static_cast<CDependencyObject*>(spChildAsDO.Cast<DependencyObject>()->GetHandle()),
                             &pLastFocusableDO));
                         if (pLastFocusableDO)
@@ -4613,7 +4613,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessCandidateTabStopOverride(
             // Temporarily setting m_isTabIndexSet for the synchronous GetLastFocusableElementOverride callback.
             m_isTabIndexSet = TRUE;
             ASSERT(!pLastFocusableDO);
-            IFC(CoreImports::FocusManager_GetLastFocusableElement(
+            IFC(CFocusManager::FindLastFocusableElement(
                 static_cast<CDependencyObject*>(GetHandle()),
                 &pLastFocusableDO));
             m_isTabIndexSet = FALSE;
@@ -4642,7 +4642,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessCandidateTabStopOverride(
                     if (spChildAsDO)
                     {
                         ASSERT(!pFirstFocusableDO);
-                        IFC(CoreImports::FocusManager_GetFirstFocusableElement(
+                        IFC(CFocusManager::FindFirstFocusableElement(
                             static_cast<CDependencyObject*>(spChildAsDO.Cast<DependencyObject>()->GetHandle()),
                             &pFirstFocusableDO));
                         if (pFirstFocusableDO)
@@ -5136,7 +5136,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessTabStopPrivate(
             if (spChildAsDO)
             {
                 ASSERT(!pLastFocusableDO);
-                IFC(CoreImports::FocusManager_GetLastFocusableElement(
+                IFC(CFocusManager::FindLastFocusableElement(
                     static_cast<CDependencyObject*>(spChildAsDO.Cast<DependencyObject>()->GetHandle()),
                     &pLastFocusableDO));
                 if (pLastFocusableDO)
@@ -5192,7 +5192,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessTabStopPrivate(
             if (spChildAsDO)
             {
                 ASSERT(!pFirstFocusableDO);
-                IFC(CoreImports::FocusManager_GetFirstFocusableElement(
+                IFC(CFocusManager::FindFirstFocusableElement(
                     static_cast<CDependencyObject*>(spChildAsDO.Cast<DependencyObject>()->GetHandle()),
                     &pFirstFocusableDO));
                 if (pFirstFocusableDO)
@@ -5996,7 +5996,7 @@ _Check_return_ HRESULT ScrollContentPresenter::GetTabIndex(
         else if (pIsTabStop)
         {
             // The provided element is not a Control with a IsTabStop property but may have a child with one set to True.
-            IFC(CoreImports::FocusManager_GetFirstFocusableElement(
+            IFC(CFocusManager::FindFirstFocusableElement(
                 static_cast<CDependencyObject*>(spElement.Cast<DependencyObject>()->GetHandle()),
                 &pFirstFocusableDO));
             *pIsTabStop = (pFirstFocusableDO != NULL);

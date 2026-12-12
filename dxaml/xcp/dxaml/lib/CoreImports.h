@@ -115,18 +115,6 @@ namespace CoreImports
         _In_ CDependencyObject* pPopupCDO,
         _Out_ DirectUI::FocusState *pFocusState);
 
-    _Check_return_ HRESULT FocusManager_GetFirstFocusableElement(
-        _In_ CDependencyObject* pSearchStart,
-        _Outptr_ CDependencyObject** ppFirstFocusableElement);
-
-    _Check_return_ HRESULT FocusManager_GetLastFocusableElement(
-        _In_ CDependencyObject* pSearchStart,
-        _Outptr_ CDependencyObject** ppLastFocusableElement);
-
-    _Check_return_ HRESULT LayoutInformation_GetLayoutExceptionElement(
-        _In_ CCoreServices* pCore,
-        _Out_ CValue* pObject);
-
     _Check_return_ HRESULT DependencyObject_GetBaseUri(
         _In_ CDependencyObject *pObject,
         _Out_ CValue *pValue);
@@ -264,13 +252,6 @@ namespace CoreImports
         _In_ CVisualStateGroup* pVisualStateGroup,
         _Out_ CValue* pCurrentState);
 
-    _Check_return_ HRESULT LayoutManager_ClearErrorOccurredDuringLayout(
-        _In_ CCoreServices* pCore);
-
-    _Check_return_ HRESULT LayoutManager_DidErrorOccurDuringLayout(
-        _In_ CCoreServices* pCore,
-        _Out_ bool* bErrorOccurred);
-
     _Check_return_ HRESULT Text_GetBaselineOffset(
         _In_ CDependencyObject* pObject,
         _Out_ XFLOAT* pfBaselineOffset);
@@ -403,10 +384,6 @@ namespace CoreImports
         _In_                                        XUINT32         cXamlTextBufferSize,
         _Outptr_result_bytebuffer_(*pcXamlBinaryBufferSize) XBYTE         **ppXamlBinaryBuffer,
         _Out_                                       XUINT32        *pcXamlBinaryBufferSize);
-
-    _Check_return_ HRESULT HostProperties_SetInvisibleHitTestMode(
-        _In_ CCoreServices* pCore,
-        _In_ bool bInvisibleHitTestMode);
 
     _Check_return_ HRESULT Page_ValidatePropertyIfSwapChainBackgroundPanelChild(
         _In_ CCoreServices* pCore,

@@ -824,14 +824,14 @@ CommandBar::ShiftFocusVerticallyInOverflow(bool topToBottom, bool allowFocusWrap
     xref_ptr<CDependencyObject> referenceElement;
     if (topToBottom)
     {
-        IFC_RETURN(CoreImports::FocusManager_GetLastFocusableElement(
+        IFC_RETURN(CFocusManager::FindLastFocusableElement(
             m_tpOverflowPresenterItemsPresenter.Cast<ItemsPresenter>()->GetHandle(),
             referenceElement.ReleaseAndGetAddressOf())
             );
     }
     else
     {
-        IFC_RETURN(CoreImports::FocusManager_GetFirstFocusableElement(
+        IFC_RETURN(CFocusManager::FindFirstFocusableElement(
             m_tpOverflowPresenterItemsPresenter.Cast<ItemsPresenter>()->GetHandle(),
             referenceElement.ReleaseAndGetAddressOf())
             );
@@ -895,14 +895,14 @@ CommandBar::HandleTabKeyPressedInOverflow(bool isShiftKeyPressed, _Out_ bool* wa
         xref_ptr<CDependencyObject> referenceElement;
         if (isShiftKeyPressed)
         {
-            IFC_RETURN(CoreImports::FocusManager_GetFirstFocusableElement(
+            IFC_RETURN(CFocusManager::FindFirstFocusableElement(
                 m_tpOverflowPresenterItemsPresenter.Cast<ItemsPresenter>()->GetHandle(),
                 referenceElement.ReleaseAndGetAddressOf())
                 );
         }
         else
         {
-            IFC_RETURN(CoreImports::FocusManager_GetLastFocusableElement(
+            IFC_RETURN(CFocusManager::FindLastFocusableElement(
                 m_tpOverflowPresenterItemsPresenter.Cast<ItemsPresenter>()->GetHandle(),
                 referenceElement.ReleaseAndGetAddressOf())
                 );
@@ -922,7 +922,7 @@ CommandBar::HandleTabKeyPressedInOverflow(bool isShiftKeyPressed, _Out_ bool* wa
         {
             // Backwards navigation out of the overflow menu always focuses the last focusable element
             // in the bar.
-            IFC_RETURN(CoreImports::FocusManager_GetLastFocusableElement(GetHandle(), focusCandidate.ReleaseAndGetAddressOf()));
+            IFC_RETURN(CFocusManager::FindLastFocusableElement(GetHandle(), focusCandidate.ReleaseAndGetAddressOf()));
         }
         else
         {
@@ -937,8 +937,8 @@ CommandBar::HandleTabKeyPressedInOverflow(bool isShiftKeyPressed, _Out_ bool* wa
             // we can later move focus again to focus the next element outside of the CommandBar.
             // Otherwise, we'll cycle focus back to the first item in the CommandBar.
             IFC_RETURN(shouldMoveFocusOutsideOfCommandBar ?
-                CoreImports::FocusManager_GetLastFocusableElement(GetHandle(), focusCandidate.ReleaseAndGetAddressOf()) :
-                CoreImports::FocusManager_GetFirstFocusableElement(GetHandle(), focusCandidate.ReleaseAndGetAddressOf())
+                CFocusManager::FindLastFocusableElement(GetHandle(), focusCandidate.ReleaseAndGetAddressOf()) :
+                CFocusManager::FindFirstFocusableElement(GetHandle(), focusCandidate.ReleaseAndGetAddressOf())
                 );
         }
 
@@ -990,14 +990,14 @@ _Check_return_ HRESULT CommandBar::SetFocusedElementInOverflow(bool focusFirstEl
     xref_ptr<CDependencyObject> focusableElement;
     if (focusFirstElement)
     {
-        IFC_RETURN(CoreImports::FocusManager_GetFirstFocusableElement(
+        IFC_RETURN(CFocusManager::FindFirstFocusableElement(
             m_tpOverflowPresenterItemsPresenter.Cast<ItemsPresenter>()->GetHandle(),
             focusableElement.ReleaseAndGetAddressOf())
         );
     }
     else
     {
-        IFC_RETURN(CoreImports::FocusManager_GetLastFocusableElement(
+        IFC_RETURN(CFocusManager::FindLastFocusableElement(
             m_tpOverflowPresenterItemsPresenter.Cast<ItemsPresenter>()->GetHandle(),
             focusableElement.ReleaseAndGetAddressOf())
         );
@@ -1056,7 +1056,7 @@ CommandBar::ProcessTabStopOverride(
     if (isOpen && m_tpOverflowPresenterItemsPresenter)
     {
         xref_ptr<CDependencyObject> lastFocusableElement;
-        IFC_RETURN(CoreImports::FocusManager_GetLastFocusableElement(GetHandle(), lastFocusableElement.ReleaseAndGetAddressOf()));
+        IFC_RETURN(CFocusManager::FindLastFocusableElement(GetHandle(), lastFocusableElement.ReleaseAndGetAddressOf()));
 
         // Move focus to the overflow menu when tabbing forwards and we're moving off
         // of the last focusable element in the bar.
@@ -1064,7 +1064,7 @@ CommandBar::ProcessTabStopOverride(
         {
             xref_ptr<CDependencyObject> newTabStop;
 
-            IFC_RETURN(CoreImports::FocusManager_GetFirstFocusableElement(m_tpOverflowPresenterItemsPresenter.Cast<ItemsPresenter>()->GetHandle(), newTabStop.ReleaseAndGetAddressOf()));
+            IFC_RETURN(CFocusManager::FindFirstFocusableElement(m_tpOverflowPresenterItemsPresenter.Cast<ItemsPresenter>()->GetHandle(), newTabStop.ReleaseAndGetAddressOf()));
 
             // If we found a candidate, then query its corresponding peer.
             if (newTabStop)
@@ -1113,7 +1113,7 @@ CommandBar::ProcessCandidateTabStopOverride(
     if (isOpen && m_tpOverflowPresenterItemsPresenter)
     {
         xref_ptr<CDependencyObject> lastFocusableElement;
-        IFC_RETURN(CoreImports::FocusManager_GetLastFocusableElement(GetHandle(), lastFocusableElement.ReleaseAndGetAddressOf()));
+        IFC_RETURN(CFocusManager::FindLastFocusableElement(GetHandle(), lastFocusableElement.ReleaseAndGetAddressOf()));
 
         // Move focus to the overflow menu when tabbing backwards and we're moving onto
         // the last focusable element in the bar.
@@ -1134,11 +1134,11 @@ CommandBar::ProcessCandidateTabStopOverride(
 
                 if (overflowNavigationMode == xaml_input::KeyboardNavigationMode_Once)
                 {
-                    IFC_RETURN(CoreImports::FocusManager_GetFirstFocusableElement(m_tpOverflowPresenterItemsPresenter.Cast<ItemsPresenter>()->GetHandle(), newTabStop.ReleaseAndGetAddressOf()));
+                    IFC_RETURN(CFocusManager::FindFirstFocusableElement(m_tpOverflowPresenterItemsPresenter.Cast<ItemsPresenter>()->GetHandle(), newTabStop.ReleaseAndGetAddressOf()));
                 }
                 else
                 {
-                    IFC_RETURN(CoreImports::FocusManager_GetLastFocusableElement(m_tpOverflowPresenterItemsPresenter.Cast<ItemsPresenter>()->GetHandle(), newTabStop.ReleaseAndGetAddressOf()));
+                    IFC_RETURN(CFocusManager::FindLastFocusableElement(m_tpOverflowPresenterItemsPresenter.Cast<ItemsPresenter>()->GetHandle(), newTabStop.ReleaseAndGetAddressOf()));
                 }
             }
 
@@ -1184,7 +1184,7 @@ CommandBar::ShiftFocusHorizontally(bool moveToRight)
 
             if (!referenceElement && m_tpPrimaryItemsControlPart)
             {
-                IFC_RETURN(CoreImports::FocusManager_GetLastFocusableElement(
+                IFC_RETURN(CFocusManager::FindLastFocusableElement(
                     m_tpPrimaryItemsControlPart.Cast<ItemsControl>()->GetHandle(),
                     referenceElement.ReleaseAndGetAddressOf())
                     );
@@ -1194,7 +1194,7 @@ CommandBar::ShiftFocusHorizontally(bool moveToRight)
         {
             if (m_tpPrimaryItemsControlPart)
             {
-                IFC_RETURN(CoreImports::FocusManager_GetFirstFocusableElement(
+                IFC_RETURN(CFocusManager::FindFirstFocusableElement(
                     m_tpPrimaryItemsControlPart.Cast<ItemsControl>()->GetHandle(),
                     referenceElement.ReleaseAndGetAddressOf())
                     );
