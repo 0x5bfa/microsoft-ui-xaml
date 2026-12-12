@@ -282,38 +282,6 @@ namespace FxCallbacks
 
     void XcpImports_PerFrameCallback();
 
-    _Check_return_ HRESULT AutomationPeer_GetAutomationPeerStringValue(_In_ CDependencyObject* nativeTarget, _In_ UIAXcp::APAutomationProperties eProperty, _Out_writes_z_(*cString) WCHAR* pString, _Inout_ XINT32* cString);
-
-    _Check_return_ HRESULT AutomationPeer_GetAutomationPeerIntValue(_In_ CDependencyObject* nativeTarget, _In_ UIAXcp::APAutomationProperties eProperty, _Inout_ XINT32* nRetVal);
-
-    _Check_return_ HRESULT AutomationPeer_GetAutomationPeerPointValue(_In_ CDependencyObject* nativeTarget, _In_ UIAXcp::APAutomationProperties eProperty, _Out_ XPOINTF* pPointF);
-
-    _Check_return_ HRESULT AutomationPeer_GetAutomationPeerRectValue(_In_ CDependencyObject* nativeTarget, _In_ UIAXcp::APAutomationProperties eProperty, _Inout_ XRECTF* pRectF);
-
-    _Check_return_ HRESULT AutomationPeer_GetAutomationPeerAPValue(_In_ CDependencyObject* nativeTarget, _In_ UIAXcp::APAutomationProperties eProperty, _Inout_ CDependencyObject** returnAP);
-
-    _Check_return_ HRESULT AutomationPeer_GetAutomationPeerDOValue(_In_ CDependencyObject* nativeTarget, _In_ UIAXcp::APAutomationProperties eProperty, _Inout_ CDependencyObject** returnDO);
-
-    _Check_return_ HRESULT AutomationPeer_CallAutomationPeerMethod(_In_ CDependencyObject* nativeTarget, _In_ XINT32 methodIndex);
-
-    _Check_return_ HRESULT AutomationPeer_GetAutomationPeerChildren(_In_ CDependencyObject* nativeTarget, _In_ XUINT32 methodIndex, _Inout_ XINT32* returnCount, __deref_inout_ecount(* returnCount) CDependencyObject*** returnAP);
-
-    _Check_return_ HRESULT AutomationPeer_Navigate(_In_ CDependencyObject* nativeTarget, _In_ UIAXcp::AutomationNavigationDirection direction, _Outptr_result_maybenull_ CDependencyObject** ppReturnAPAsDO, _Outptr_result_maybenull_ IUnknown** ppReturnIREPFAsUnk);
-
-    _Check_return_ HRESULT AutomationPeer_GetElementFromPoint(_In_ CDependencyObject* nativeTarget, _In_ CValue param, _Outptr_result_maybenull_ CDependencyObject** ppReturnAPAsDO, _Outptr_result_maybenull_ IUnknown** ppReturnIREPFAsUnk);
-
-    _Check_return_ HRESULT AutomationPeer_GetFocusedElement(_In_ CDependencyObject* nativeTarget, _Outptr_result_maybenull_ CDependencyObject** ppReturnAPAsDO, _Outptr_result_maybenull_ IUnknown** ppReturnIREPFAsUnk);
-
-    _Check_return_ HRESULT AutomationPeer_GetPattern(_In_ CDependencyObject* nativeTarget, _In_ CDependencyObject** nativeInterface, _In_ UIAXcp::APPatternInterface eInterface);
-
-    _Check_return_ HRESULT AutomationPeer_UIATextRangeInvoke(_In_ CDependencyObject* nativeTarget, _In_ XINT32 eFunction, _In_ XINT32 cParams, _In_opt_ void* pvParams, _In_opt_ Automation::CValue* pRetVal);
-
-    _Check_return_ HRESULT AutomationPeer_UIAPatternInvoke(_In_ CDependencyObject* nativeTarget, _In_ UIAXcp::APPatternInterface eInterface, _In_ XINT32 eFunction, _In_ XINT32 cParams, _In_opt_ void* pvParams, _In_opt_ Automation::CValue* pRetVal);
-
-    _Check_return_ HRESULT AutomationPeer_NotifyNoUIAClientObjectForAP(_In_ CDependencyObject* nativeTarget);
-
-    _Check_return_ HRESULT AutomationPeer_GenerateAutomationPeerEventsSource(_In_ CDependencyObject* nativeTarget, _In_ CDependencyObject* nativeTargetParent);
-
     _Check_return_ HRESULT Virtualization_ExecuteDeferredUnlinkAction(_In_ CUIElement* nativeTarget);
 
     _Check_return_ HRESULT ApplicationBarService_GetAppBarStatus(_In_ CDependencyObject* object, _Out_ bool* pbIsOpenTop, _Out_ bool* pbIsStickyTop, _Out_ XFLOAT* pWidthTop, _Out_ XFLOAT* pHeightTop, _Out_ bool* pbIsOpenBottom, _Out_ bool* pbIsStickyBottom, _Out_ XFLOAT* pWidthBottom, _Out_ XFLOAT* pHeightBottom);

@@ -67,6 +67,64 @@ public:
         return hr;
     }
 
+private:
+    _Check_return_ HRESULT ReadStringFromOverride(
+        _In_ UIAXcp::APAutomationProperties eProperty,
+        _Out_writes_z_(*pcText) WCHAR* psText,
+        _Inout_ XINT32* pcText);
+
+    _Check_return_ HRESULT ReadIntegerFromOverride(
+        _In_ UIAXcp::APAutomationProperties eProperty,
+        _Inout_ XINT32* pcReturnValue);
+
+    _Check_return_ HRESULT ReadPointFromOverride(
+        _In_ UIAXcp::APAutomationProperties eProperty,
+        _Out_ XPOINTF* pReturnPoint);
+
+    _Check_return_ HRESULT ReadRectFromOverride(
+        _In_ UIAXcp::APAutomationProperties eProperty,
+        _Out_ XRECTF* pReturnRect);
+
+    _Check_return_ HRESULT ReadPeerFromOverride(
+        _In_ UIAXcp::APAutomationProperties eProperty,
+        _Inout_ ::CDependencyObject** ppReturnAP);
+
+    _Check_return_ HRESULT ReadObjectFromOverride(
+        _In_ UIAXcp::APAutomationProperties eProperty,
+        _Outptr_ ::CDependencyObject** ppReturnDO);
+
+    _Check_return_ HRESULT InvokeAutomationOverride(
+        _In_ XINT32 CallAutomationPeerMethod);
+
+    _Check_return_ HRESULT NavigateWithOverride(
+        _In_ UIAXcp::AutomationNavigationDirection direction,
+        _Outptr_result_maybenull_ ::CDependencyObject** ppReturnAPAsDO,
+        _Outptr_result_maybenull_ IUnknown** ppReturnIREPFAsUnk);
+
+    _Check_return_ HRESULT GetChildrenFromOverride(
+        _In_ XUINT32 CallAutomationPeerMethod,
+        _Inout_ XINT32* pcReturnAPChildren,
+        __deref_inout_ecount(*pcReturnAPChildren) ::CDependencyObject*** pppReturnAPChildren);
+
+    _Check_return_ HRESULT GetPatternFromOverride(
+        _Outptr_ CDependencyObject** nativeInterface,
+        _In_ UIAXcp::APPatternInterface eInterface);
+
+    _Check_return_ HRESULT GetElementFromPointWithOverride(
+        _In_ const CValue& param,
+        _Outptr_result_maybenull_ ::CDependencyObject** ppReturnAPAsDO,
+        _Outptr_result_maybenull_ IUnknown** ppReturnIREPFAsUnk);
+
+    _Check_return_ HRESULT GetFocusedElementWithOverride(
+        _Outptr_result_maybenull_ ::CDependencyObject** ppReturnAPAsDO,
+        _Outptr_result_maybenull_ IUnknown** ppReturnIREPFAsUnk);
+
+    _Check_return_ HRESULT NotifyOwnerOfReleasedUIAClient();
+
+    _Check_return_ HRESULT SetEventsSourceFromParent(
+        _In_ CDependencyObject* nativeTargetParent);
+
+public:
     _Check_return_ HRESULT InitInstance() final;
 
     KnownTypeIndex GetTypeIndex() const override

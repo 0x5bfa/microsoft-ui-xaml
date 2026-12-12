@@ -58,7 +58,7 @@ _Check_return_ HRESULT CUIAPatternProvider::UnboxArrayOfStrings(_In_ const Autom
 
 HRESULT CManagedInvokeProvider::Invoke()
 {
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIInvoke, 0, 0, NULL, NULL));
+    IFC_RETURN(InvokePattern(UIAXcp::PIInvoke, 0, 0, NULL, NULL));
 
     return S_OK;
 }
@@ -67,7 +67,7 @@ HRESULT CManagedDockProvider::get_DockPosition(_Out_ UIAXcp::DockPosition *pRetV
 {
     Automation::CValue val;
 
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIDock, 0, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIDock, 0, 0, NULL, &val));
     *pRetVal = (UIAXcp::DockPosition)(val.m_nValue);
 
     return S_OK;
@@ -78,7 +78,7 @@ HRESULT CManagedDockProvider::SetDockPosition(_In_ UIAXcp::DockPosition dockPosi
     Automation::CValue val;
 
     val.SetEnum(dockPosition);
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIDock, 1, 1, &val, NULL));
+    IFC_RETURN(InvokePattern(UIAXcp::PIDock, 1, 1, &val, NULL));
 
     return S_OK;
 }
@@ -93,7 +93,7 @@ HRESULT CManagedDockProvider::SetDockPosition(_In_ UIAXcp::DockPosition dockPosi
 //------------------------------------------------------------------------
 HRESULT CManagedExpandCollapseProvider::Collapse()
 {
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIExpandCollapse, 0, 0, NULL, NULL));
+    IFC_RETURN(InvokePattern(UIAXcp::PIExpandCollapse, 0, 0, NULL, NULL));
 
     return S_OK;
 }
@@ -108,7 +108,7 @@ HRESULT CManagedExpandCollapseProvider::Collapse()
 //------------------------------------------------------------------------
 HRESULT CManagedExpandCollapseProvider::Expand()
 {
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIExpandCollapse, 1, 0, NULL, NULL));
+    IFC_RETURN(InvokePattern(UIAXcp::PIExpandCollapse, 1, 0, NULL, NULL));
 
     return S_OK;
 }
@@ -125,7 +125,7 @@ HRESULT CManagedExpandCollapseProvider::get_ExpandCollapseState(_Out_ UIAXcp::Ex
 {
     Automation::CValue val;
 
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIExpandCollapse, 2, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIExpandCollapse, 2, 0, NULL, &val));
     *pRetVal = (UIAXcp::ExpandCollapseState)(val.m_nValue);
 
     return S_OK;
@@ -135,7 +135,7 @@ HRESULT CManagedGridItemProvider::get_Column(_Out_ XINT32 *pRetVal)
 {
     Automation::CValue val;
 
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIGridItem, 0, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIGridItem, 0, 0, NULL, &val));
     *pRetVal = val.m_iValue;
 
     return S_OK;
@@ -145,7 +145,7 @@ HRESULT CManagedGridItemProvider::get_ColumnSpan(_Out_ XINT32 *pRetVal)
 {
     Automation::CValue val;
 
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIGridItem, 1, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIGridItem, 1, 0, NULL, &val));
     *pRetVal = val.m_iValue;
 
     return S_OK;
@@ -155,7 +155,7 @@ HRESULT CManagedGridItemProvider::get_ContainingGrid(_Out_ CAutomationPeer **pRe
 {
     Automation::CValue val;
 
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIGridItem, 2, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIGridItem, 2, 0, NULL, &val));
     *pRetVal = do_pointer_cast<CAutomationPeer>(val.m_pdoValue);
 
     return S_OK;
@@ -165,7 +165,7 @@ HRESULT CManagedGridItemProvider::get_Row(_Out_ XINT32 *pRetVal)
 {
     Automation::CValue val;
 
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIGridItem, 3, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIGridItem, 3, 0, NULL, &val));
     *pRetVal = val.m_iValue;
 
     return S_OK;
@@ -175,7 +175,7 @@ HRESULT CManagedGridItemProvider::get_RowSpan(_Out_ XINT32 *pRetVal)
 {
     Automation::CValue val;
 
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIGridItem, 4, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIGridItem, 4, 0, NULL, &val));
     *pRetVal = val.m_iValue;
 
     return S_OK;
@@ -185,7 +185,7 @@ HRESULT CManagedGridProvider::get_ColumnCount(_Out_ XINT32 *pRetVal)
 {
     Automation::CValue val;
 
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIGrid, 0, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIGrid, 0, 0, NULL, &val));
     *pRetVal = val.m_iValue;
 
     return S_OK;
@@ -198,7 +198,7 @@ HRESULT CManagedGridProvider::GetItem(_In_ XINT32 row, _In_ XINT32 column, _Out_
 
     params[0].SetSigned(row);
     params[1].SetSigned(column);
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIGrid, 1, 2, params, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIGrid, 1, 2, params, &val));
     *pRetVal = do_pointer_cast<CAutomationPeer>(val.m_pdoValue);
 
     return S_OK;
@@ -208,7 +208,7 @@ HRESULT CManagedGridProvider::get_RowCount(_Out_ XINT32 *pRetVal)
 {
     Automation::CValue val;
 
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIGrid, 2, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIGrid, 2, 0, NULL, &val));
     *pRetVal = val.m_iValue;
 
     return S_OK;
@@ -217,7 +217,7 @@ HRESULT CManagedGridProvider::get_RowCount(_Out_ XINT32 *pRetVal)
 HRESULT CManagedMultipleViewProvider::get_CurrentView(_Out_ XINT32 *pRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIMultipleView, 0, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIMultipleView, 0, 0, NULL, &val));
     *pRetVal = val.m_iValue;
 
     return S_OK;
@@ -228,7 +228,7 @@ HRESULT CManagedMultipleViewProvider::GetSupportedViews(_Out_ XUINT32 *cRetVal, 
     // First fetch the length
     Automation::CValue val;
     XINT32 length = 0;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIMultipleView, 1, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIMultipleView, 1, 0, NULL, &val));
     length = val.m_iValue;
 
     if ( length > 0 )
@@ -244,7 +244,7 @@ HRESULT CManagedMultipleViewProvider::GetSupportedViews(_Out_ XUINT32 *cRetVal, 
         val.m_pvValue = pIntArray;
         val.SetArrayElementCount(length);
 
-        IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIMultipleView, 2, 0, NULL, &val));
+        IFC_RETURN(InvokePattern(UIAXcp::PIMultipleView, 2, 0, NULL, &val));
 
         // Ensure the returned array count
         length = val.GetArrayElementCount();
@@ -268,7 +268,7 @@ HRESULT CManagedMultipleViewProvider::GetViewName(_In_ XINT32 viewId, _Out_ xstr
 
     param.SetSigned(viewId);
 
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIMultipleView, 4, 1, &param, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIMultipleView, 4, 1, &param, &val));
 
     *pstrRetVal = val.AsString();
 
@@ -280,7 +280,7 @@ HRESULT CManagedMultipleViewProvider::SetCurrentView(_In_ XINT32 viewId)
     Automation::CValue val;
 
     val.SetSigned(viewId);
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIMultipleView, 5, 1, &val, NULL));
+    IFC_RETURN(InvokePattern(UIAXcp::PIMultipleView, 5, 1, &val, NULL));
 
     return S_OK;
 }
@@ -297,7 +297,7 @@ HRESULT CManagedRangeValueProvider::get_IsReadOnly(_Out_ XINT32 *pRetVal)
 {
     Automation::CValue val;
 
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIRangeValue, 0, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIRangeValue, 0, 0, NULL, &val));
     *pRetVal = val.m_nValue;
 
     return S_OK;
@@ -315,7 +315,7 @@ HRESULT CManagedRangeValueProvider::get_LargeChange(_Out_ DOUBLE *pRetVal)
 {
     Automation::CValue val;
 
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIRangeValue, 1, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIRangeValue, 1, 0, NULL, &val));
     IFC_RETURN(val.GetDouble(*pRetVal));
 
     return S_OK;
@@ -333,7 +333,7 @@ HRESULT CManagedRangeValueProvider::get_Maximum(_Out_ DOUBLE *pRetVal)
 {
     Automation::CValue val;
 
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIRangeValue, 2, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIRangeValue, 2, 0, NULL, &val));
     IFC_RETURN(val.GetDouble(*pRetVal));
 
     return S_OK;
@@ -351,7 +351,7 @@ HRESULT CManagedRangeValueProvider::get_Minimum(_Out_ DOUBLE *pRetVal)
 {
     Automation::CValue val;
 
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIRangeValue, 3, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIRangeValue, 3, 0, NULL, &val));
     IFC_RETURN(val.GetDouble(*pRetVal));
 
     return S_OK;
@@ -370,7 +370,7 @@ HRESULT CManagedRangeValueProvider::SetValue(_In_ XFLOAT value)
     Automation::CValue param;
     
     param.SetFloat(value);
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIRangeValue, 4, 1, &param, NULL));
+    IFC_RETURN(InvokePattern(UIAXcp::PIRangeValue, 4, 1, &param, NULL));
 
     return S_OK;
 }
@@ -387,7 +387,7 @@ HRESULT CManagedRangeValueProvider::get_SmallChange(_Out_ DOUBLE *pRetVal)
 {
     Automation::CValue val;
 
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIRangeValue, 5, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIRangeValue, 5, 0, NULL, &val));
     IFC_RETURN(val.GetDouble(*pRetVal));
 
     return S_OK;
@@ -405,7 +405,7 @@ HRESULT CManagedRangeValueProvider::get_Value(_Out_ DOUBLE *pRetVal)
 {
     Automation::CValue val;
 
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIRangeValue, 6, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIRangeValue, 6, 0, NULL, &val));
     IFC_RETURN(val.GetDouble(*pRetVal));
 
     return S_OK;
@@ -413,7 +413,7 @@ HRESULT CManagedRangeValueProvider::get_Value(_Out_ DOUBLE *pRetVal)
 
 HRESULT CManagedScrollItemProvider::ScrollIntoView()
 {
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIScrollItem, 0, 0, NULL, NULL));
+    IFC_RETURN(InvokePattern(UIAXcp::PIScrollItem, 0, 0, NULL, NULL));
 
     return S_OK;
 }
@@ -422,7 +422,7 @@ HRESULT CManagedScrollProvider::get_HorizontallyScrollable(_Out_ XINT32 *pRetVal
 {
     Automation::CValue val;
 
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIScroll, 0, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIScroll, 0, 0, NULL, &val));
     *pRetVal = val.m_nValue;
 
     return S_OK;
@@ -432,7 +432,7 @@ HRESULT CManagedScrollProvider::get_HorizontalScrollPercent(_Out_ DOUBLE *pRetVa
 {
     Automation::CValue val;
 
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIScroll, 1, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIScroll, 1, 0, NULL, &val));
     IFC_RETURN(val.GetDouble(*pRetVal));
 
     return S_OK;
@@ -442,7 +442,7 @@ HRESULT CManagedScrollProvider::get_HorizontalViewSize(_Out_ DOUBLE *pRetVal)
 {
     Automation::CValue val;
 
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIScroll, 2, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIScroll, 2, 0, NULL, &val));
     IFC_RETURN(val.GetDouble(*pRetVal));
 
     return S_OK;
@@ -453,7 +453,7 @@ HRESULT CManagedScrollProvider::Scroll(_In_ UIAXcp::ScrollAmount horizontalAmoun
     Automation::CValue params[2];
     params[0].SetEnum(horizontalAmount);
     params[1].SetEnum(verticalAmount);
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIScroll, 3, 2, params, NULL));
+    IFC_RETURN(InvokePattern(UIAXcp::PIScroll, 3, 2, params, NULL));
 
     return S_OK;
 }
@@ -463,7 +463,7 @@ HRESULT CManagedScrollProvider::SetScrollPercent(_In_ XFLOAT horizontalPercent, 
     Automation::CValue params[2];
     params[0].SetFloat(horizontalPercent);
     params[1].SetFloat(verticalPercent);
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIScroll, 4, 2, params, NULL));
+    IFC_RETURN(InvokePattern(UIAXcp::PIScroll, 4, 2, params, NULL));
 
     return S_OK;
 }
@@ -471,7 +471,7 @@ HRESULT CManagedScrollProvider::SetScrollPercent(_In_ XFLOAT horizontalPercent, 
 HRESULT CManagedScrollProvider::get_VerticallyScrollable(_Out_ XINT32 *pRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIScroll, 5, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIScroll, 5, 0, NULL, &val));
     *pRetVal = val.m_nValue;
     return S_OK;
 }
@@ -479,7 +479,7 @@ HRESULT CManagedScrollProvider::get_VerticallyScrollable(_Out_ XINT32 *pRetVal)
 HRESULT CManagedScrollProvider::get_VerticalScrollPercent(_Out_ DOUBLE *pRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIScroll, 6, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIScroll, 6, 0, NULL, &val));
     IFC_RETURN(val.GetDouble(*pRetVal));
     return S_OK;
 }
@@ -487,41 +487,41 @@ HRESULT CManagedScrollProvider::get_VerticalScrollPercent(_Out_ DOUBLE *pRetVal)
 HRESULT CManagedScrollProvider::get_VerticalViewSize(_Out_ DOUBLE *pRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIScroll, 7, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIScroll, 7, 0, NULL, &val));
     IFC_RETURN(val.GetDouble(*pRetVal));
     return S_OK;
 }
 
 HRESULT CManagedSelectionItemProvider::AddToSelection()
 {
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PISelectionItem, 0, 0, NULL, NULL));
+    IFC_RETURN(InvokePattern(UIAXcp::PISelectionItem, 0, 0, NULL, NULL));
     return S_OK;
 }
 
 HRESULT CManagedSelectionItemProvider::get_IsSelected(_Out_ XINT32 *pRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PISelectionItem, 1, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PISelectionItem, 1, 0, NULL, &val));
     *pRetVal = val.m_nValue;
     return S_OK;
 }
 
 HRESULT CManagedSelectionItemProvider::RemoveFromSelection()
 {
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PISelectionItem, 2, 0, NULL, NULL));
+    IFC_RETURN(InvokePattern(UIAXcp::PISelectionItem, 2, 0, NULL, NULL));
     return S_OK;
 }
 
 HRESULT CManagedSelectionItemProvider::Select()
 {
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PISelectionItem, 3, 0, NULL, NULL));
+    IFC_RETURN(InvokePattern(UIAXcp::PISelectionItem, 3, 0, NULL, NULL));
     return S_OK;
 }
 
 HRESULT CManagedSelectionItemProvider::get_SelectionContainer(_Out_ CAutomationPeer **pRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PISelectionItem, 4, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PISelectionItem, 4, 0, NULL, &val));
     *pRetVal = do_pointer_cast<CAutomationPeer>(val.m_pdoValue);
     return S_OK;
 }
@@ -529,7 +529,7 @@ HRESULT CManagedSelectionItemProvider::get_SelectionContainer(_Out_ CAutomationP
 HRESULT CManagedSelectionProvider::get_CanSelectMultiple(_Out_ XINT32 *pRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PISelection, 0, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PISelection, 0, 0, NULL, &val));
     *pRetVal = val.m_nValue;
     return S_OK;
 }
@@ -543,7 +543,7 @@ HRESULT CManagedSelectionProvider::GetSelection(_Out_ XINT32 *cRetVal, _Out_writ
     // First fetch the length
     Automation::CValue val;
     XINT32 length = 0;
-    IFC(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PISelection, 1, 0, NULL, &val));
+    IFC(InvokePattern(UIAXcp::PISelection, 1, 0, NULL, &val));
     length = val.m_iValue;
 
     if ( length > 0 )
@@ -559,7 +559,7 @@ HRESULT CManagedSelectionProvider::GetSelection(_Out_ XINT32 *cRetVal, _Out_writ
         pAPArray = new CAutomationPeer*[length];
         val.m_pvValue = pDOArray;
         val.SetArrayElementCount(length);
-        IFC(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PISelection, 2, 0, NULL, &val));
+        IFC(InvokePattern(UIAXcp::PISelection, 2, 0, NULL, &val));
 
         // Ensure the returned array count
         length = val.GetArrayElementCount();
@@ -588,7 +588,7 @@ Cleanup:
 HRESULT CManagedSelectionProvider::get_IsSelectionRequired(_Out_ XINT32 *pRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PISelection, 3, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PISelection, 3, 0, NULL, &val));
     *pRetVal = val.m_nValue;
 
     return S_OK;
@@ -603,7 +603,7 @@ HRESULT CManagedTableItemProvider::GetColumnHeaderItems(_Out_ XINT32 *cRetVal, _
     // First fetch the length
     Automation::CValue val;
     XINT32 length = 0;
-    IFC(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PITableItem, 0, 0, NULL, &val));
+    IFC(InvokePattern(UIAXcp::PITableItem, 0, 0, NULL, &val));
     length = val.m_iValue;
 
     if ( length > 0 )
@@ -620,7 +620,7 @@ HRESULT CManagedTableItemProvider::GetColumnHeaderItems(_Out_ XINT32 *cRetVal, _
         val.m_pvValue = pDOArray;
         val.SetArrayElementCount(length);
 
-        IFC(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PITableItem, 1, 0, NULL, &val));
+        IFC(InvokePattern(UIAXcp::PITableItem, 1, 0, NULL, &val));
 
         // Ensure the returned array count
         length = val.GetArrayElementCount();
@@ -655,7 +655,7 @@ HRESULT CManagedTableItemProvider::GetRowHeaderItems(_Out_ XINT32 *cRetVal, _Out
     // First fetch the length
     Automation::CValue val;
     XINT32 length = 0;
-    IFC(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PITableItem, 2, 0, NULL, &val));
+    IFC(InvokePattern(UIAXcp::PITableItem, 2, 0, NULL, &val));
     length = val.m_iValue;
 
     if ( length > 0 )
@@ -672,7 +672,7 @@ HRESULT CManagedTableItemProvider::GetRowHeaderItems(_Out_ XINT32 *cRetVal, _Out
         val.m_pvValue = pDOArray;
         val.SetArrayElementCount(length);
 
-        IFC(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PITableItem, 3, 0, NULL, &val));
+        IFC(InvokePattern(UIAXcp::PITableItem, 3, 0, NULL, &val));
 
         // Ensure the returned array count
         length = val.GetArrayElementCount();
@@ -707,7 +707,7 @@ HRESULT CManagedTableProvider::GetColumnHeaders(_Out_ XINT32 *cRetVal, _Out_writ
     // First fetch the length
     Automation::CValue val;
     XINT32 length = 0;
-    IFC(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PITable, 0, 0, NULL, &val));
+    IFC(InvokePattern(UIAXcp::PITable, 0, 0, NULL, &val));
     length = val.m_iValue;
 
     if ( length > 0 )
@@ -724,7 +724,7 @@ HRESULT CManagedTableProvider::GetColumnHeaders(_Out_ XINT32 *cRetVal, _Out_writ
         val.m_pvValue = pDOArray;
         val.SetArrayElementCount(length);
 
-        IFC(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PITable, 1, 0, NULL, &val));
+        IFC(InvokePattern(UIAXcp::PITable, 1, 0, NULL, &val));
 
         // Ensure the returned array count
         length = val.GetArrayElementCount();
@@ -758,7 +758,7 @@ HRESULT CManagedTableProvider::GetRowHeaders(_Out_ XINT32 *cRetVal, _Out_writes_
     // First fetch the length
     Automation::CValue val;
     XINT32 length = 0;
-    IFC(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PITable, 2, 0, NULL, &val));
+    IFC(InvokePattern(UIAXcp::PITable, 2, 0, NULL, &val));
     length = val.m_iValue;
 
     if ( length > 0 )
@@ -775,7 +775,7 @@ HRESULT CManagedTableProvider::GetRowHeaders(_Out_ XINT32 *cRetVal, _Out_writes_
         val.m_pvValue = pDOArray;
         val.SetArrayElementCount(length);
 
-        IFC(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PITable, 3, 0, NULL, &val));
+        IFC(InvokePattern(UIAXcp::PITable, 3, 0, NULL, &val));
 
         // Ensure the returned array count
         length = val.GetArrayElementCount();
@@ -803,7 +803,7 @@ Cleanup:
 HRESULT CManagedTableProvider::get_RowOrColumnMajor(_Out_ UIAXcp::RowOrColumnMajor *pRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PITable, 4, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PITable, 4, 0, NULL, &val));
     *pRetVal = (UIAXcp::RowOrColumnMajor)(val.m_nValue);
 
     return S_OK;
@@ -811,7 +811,7 @@ HRESULT CManagedTableProvider::get_RowOrColumnMajor(_Out_ UIAXcp::RowOrColumnMaj
 
 HRESULT CManagedToggleProvider::Toggle()
 {
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIToggle, 0, 0, NULL, NULL));
+    IFC_RETURN(InvokePattern(UIAXcp::PIToggle, 0, 0, NULL, NULL));
 
     return S_OK;
 }
@@ -819,7 +819,7 @@ HRESULT CManagedToggleProvider::Toggle()
 HRESULT CManagedToggleProvider::get_ToggleState(_Out_ UIAXcp::ToggleState *pRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIToggle, 1, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIToggle, 1, 0, NULL, &val));
     *pRetVal = (UIAXcp::ToggleState)(val.m_nValue);
 
     return S_OK;
@@ -828,7 +828,7 @@ HRESULT CManagedToggleProvider::get_ToggleState(_Out_ UIAXcp::ToggleState *pRetV
 HRESULT CManagedTransformProvider::get_CanMove(_Out_ XINT32 *pRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PITransform, 0, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PITransform, 0, 0, NULL, &val));
     *pRetVal = val.m_nValue;
 
     return S_OK;
@@ -837,7 +837,7 @@ HRESULT CManagedTransformProvider::get_CanMove(_Out_ XINT32 *pRetVal)
 HRESULT CManagedTransformProvider::get_CanResize(_Out_ XINT32 *pRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PITransform, 1, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PITransform, 1, 0, NULL, &val));
     *pRetVal = val.m_nValue;
 
     return S_OK;
@@ -846,7 +846,7 @@ HRESULT CManagedTransformProvider::get_CanResize(_Out_ XINT32 *pRetVal)
 HRESULT CManagedTransformProvider::get_CanRotate(_Out_ XINT32 *pRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PITransform, 2, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PITransform, 2, 0, NULL, &val));
     *pRetVal = val.m_nValue;
 
     return S_OK;
@@ -857,7 +857,7 @@ HRESULT CManagedTransformProvider::Move(_In_ XFLOAT x, _In_ XFLOAT y)
     Automation::CValue params[2];
     params[0].SetFloat(x);
     params[1].SetFloat(y);
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PITransform, 3, 2, params, NULL));
+    IFC_RETURN(InvokePattern(UIAXcp::PITransform, 3, 2, params, NULL));
 
     return S_OK;
 }
@@ -867,7 +867,7 @@ HRESULT CManagedTransformProvider::Resize(_In_ XFLOAT width, _In_ XFLOAT height)
     Automation::CValue params[2];
     params[0].SetFloat(width);
     params[1].SetFloat(height);
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PITransform, 4, 2, params, NULL));
+    IFC_RETURN(InvokePattern(UIAXcp::PITransform, 4, 2, params, NULL));
 
     return S_OK;
 }
@@ -876,7 +876,7 @@ HRESULT CManagedTransformProvider::Rotate(_In_ XFLOAT degree)
 {
     Automation::CValue param;
     param.SetFloat(degree);
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PITransform, 5, 1, &param, NULL));
+    IFC_RETURN(InvokePattern(UIAXcp::PITransform, 5, 1, &param, NULL));
 
     return S_OK;
 }
@@ -885,7 +885,7 @@ HRESULT CManagedTransformProvider::Rotate(_In_ XFLOAT degree)
 HRESULT CManagedTransformProvider::get_CanZoom(_Out_ XINT32 *pRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PITransform2, 0, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PITransform2, 0, 0, NULL, &val));
     *pRetVal = val.m_nValue;
 
     return S_OK;
@@ -894,7 +894,7 @@ HRESULT CManagedTransformProvider::get_CanZoom(_Out_ XINT32 *pRetVal)
 HRESULT CManagedTransformProvider::get_ZoomLevel(_Out_ DOUBLE *pRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PITransform2, 1, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PITransform2, 1, 0, NULL, &val));
     IFC_RETURN(val.GetDouble(*pRetVal));
 
     return S_OK;
@@ -903,7 +903,7 @@ HRESULT CManagedTransformProvider::get_ZoomLevel(_Out_ DOUBLE *pRetVal)
 HRESULT CManagedTransformProvider::get_ZoomMaximum(_Out_ DOUBLE *pRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PITransform2, 2, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PITransform2, 2, 0, NULL, &val));
     IFC_RETURN(val.GetDouble(*pRetVal));
 
     return S_OK;
@@ -912,7 +912,7 @@ HRESULT CManagedTransformProvider::get_ZoomMaximum(_Out_ DOUBLE *pRetVal)
 HRESULT CManagedTransformProvider::get_ZoomMinimum(_Out_ DOUBLE *pRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PITransform2, 3, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PITransform2, 3, 0, NULL, &val));
     IFC_RETURN(val.GetDouble(*pRetVal));
 
     return S_OK;
@@ -922,7 +922,7 @@ HRESULT CManagedTransformProvider::Zoom(_In_ XFLOAT zoom)
 {
     Automation::CValue param;
     param.SetFloat(zoom);
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PITransform2, 4, 1, &param, NULL));
+    IFC_RETURN(InvokePattern(UIAXcp::PITransform2, 4, 1, &param, NULL));
 
     return S_OK;
 }
@@ -931,7 +931,7 @@ HRESULT CManagedTransformProvider::ZoomByUnit(_In_ UIAXcp::ZoomUnit zoomUnit)
 {
     Automation::CValue param;
     param.SetSigned((XINT32)zoomUnit);
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PITransform2, 5, 1, &param, NULL));
+    IFC_RETURN(InvokePattern(UIAXcp::PITransform2, 5, 1, &param, NULL));
 
     return S_OK;
 }
@@ -940,7 +940,7 @@ HRESULT CManagedTransformProvider::IsITransformProvider2(_Out_ XINT32 *pIsITrans
 {
     Automation::CValue val;
 
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PITransform2, 6/*IsITransformProvider2*/, 0/*countOfParam*/, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PITransform2, 6/*IsITransformProvider2*/, 0/*countOfParam*/, NULL, &val));
     *pIsITransformProvider2 = val.m_nValue;
 
     return S_OK;
@@ -950,7 +950,7 @@ HRESULT CManagedTransformProvider::IsITransformProvider2(_Out_ XINT32 *pIsITrans
 HRESULT CManagedValueProvider::get_IsReadOnly(_Out_ XINT32 *pRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIValue, 0, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIValue, 0, 0, NULL, &val));
     *pRetVal = val.m_nValue;
 
     return S_OK;
@@ -960,7 +960,7 @@ HRESULT CManagedValueProvider::SetValue(_In_ const xstring_ptr& strString)
 {
     Automation::CValue param;
     param.SetString(strString);
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIValue, 1, 1, &param, NULL));
+    IFC_RETURN(InvokePattern(UIAXcp::PIValue, 1, 1, &param, NULL));
 
     return S_OK;
 }
@@ -969,7 +969,7 @@ HRESULT CManagedValueProvider::get_Value(_Out_ xstring_ptr* pstrRetVal)
 {
     Automation::CValue val;
 
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIValue, 3, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIValue, 3, 0, NULL, &val));
 
     *pstrRetVal = val.AsString();
 
@@ -978,7 +978,7 @@ HRESULT CManagedValueProvider::get_Value(_Out_ xstring_ptr* pstrRetVal)
 
 HRESULT CManagedWindowProvider::Close()
 {
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIWindow, 0, 0, NULL, NULL));
+    IFC_RETURN(InvokePattern(UIAXcp::PIWindow, 0, 0, NULL, NULL));
 
     return S_OK;
 }
@@ -986,7 +986,7 @@ HRESULT CManagedWindowProvider::Close()
 HRESULT CManagedWindowProvider::get_IsModal(_Out_ XINT32 *pRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIWindow, 1, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIWindow, 1, 0, NULL, &val));
     *pRetVal = val.m_nValue;
 
     return S_OK;
@@ -995,7 +995,7 @@ HRESULT CManagedWindowProvider::get_IsModal(_Out_ XINT32 *pRetVal)
 HRESULT CManagedWindowProvider::get_IsTopmost(_Out_ XINT32 *pRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIWindow, 2, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIWindow, 2, 0, NULL, &val));
     *pRetVal = val.m_nValue;
 
     return S_OK;
@@ -1004,7 +1004,7 @@ HRESULT CManagedWindowProvider::get_IsTopmost(_Out_ XINT32 *pRetVal)
 HRESULT CManagedWindowProvider::get_Maximizable(_Out_ XINT32 *pRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIWindow, 3, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIWindow, 3, 0, NULL, &val));
     *pRetVal = val.m_nValue;
 
     return S_OK;
@@ -1013,7 +1013,7 @@ HRESULT CManagedWindowProvider::get_Maximizable(_Out_ XINT32 *pRetVal)
 HRESULT CManagedWindowProvider::get_Minimizable(_Out_ XINT32 *pRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIWindow, 4, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIWindow, 4, 0, NULL, &val));
     *pRetVal = val.m_nValue;
 
     return S_OK;
@@ -1023,7 +1023,7 @@ HRESULT CManagedWindowProvider::SetVisualState(_In_ UIAXcp::WindowVisualState st
 {
     Automation::CValue val;
     val.SetEnum(state);
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIWindow, 5, 1, &val, NULL));
+    IFC_RETURN(InvokePattern(UIAXcp::PIWindow, 5, 1, &val, NULL));
 
     return S_OK;
 }
@@ -1033,7 +1033,7 @@ HRESULT CManagedWindowProvider::WaitForInputIdle(_In_ XINT32 milliseconds, _Out_
     Automation::CValue param;
     Automation::CValue val;
     param.SetSigned(milliseconds);
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIWindow, 6, 1, &param, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIWindow, 6, 1, &param, &val));
 
     return S_OK;
 }
@@ -1041,7 +1041,7 @@ HRESULT CManagedWindowProvider::WaitForInputIdle(_In_ XINT32 milliseconds, _Out_
 HRESULT CManagedWindowProvider::get_WindowInteractionState(_Out_ UIAXcp::WindowInteractionState *pRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIWindow, 7, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIWindow, 7, 0, NULL, &val));
     *pRetVal = (UIAXcp::WindowInteractionState)val.m_nValue;
 
     return S_OK;
@@ -1050,7 +1050,7 @@ HRESULT CManagedWindowProvider::get_WindowInteractionState(_Out_ UIAXcp::WindowI
 HRESULT CManagedWindowProvider::get_WindowVisualState(_Out_ UIAXcp::WindowVisualState *pRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIWindow, 8, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIWindow, 8, 0, NULL, &val));
     *pRetVal = (UIAXcp::WindowVisualState)val.m_nValue;
 
     return S_OK;
@@ -1076,7 +1076,7 @@ HRESULT CManagedTextProvider::GetSelection(
     // First get the count of the array
     Automation::CValue val;
     XINT32 count = 0;
-    IFC(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIText, 0/*GetSelection*/, 0, NULL, &val));
+    IFC(InvokePattern(UIAXcp::PIText, 0/*GetSelection*/, 0, NULL, &val));
     count = val.m_iValue;
 
     if ( count > 0 )
@@ -1092,7 +1092,7 @@ HRESULT CManagedTextProvider::GetSelection(
         pTextRangeArray = new IUIATextRangeProvider*[count];
         val.m_pvValue = pDOArray;
         val.SetArrayElementCount(count);
-        IFC(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIText, 1/*GetSelection*/, 0, NULL, &val));
+        IFC(InvokePattern(UIAXcp::PIText, 1/*GetSelection*/, 0, NULL, &val));
 
         // Ensure the returned array count
         count = val.GetArrayElementCount();
@@ -1141,7 +1141,7 @@ HRESULT CManagedTextProvider::GetVisibleRanges(
     // First get the count of the array
     Automation::CValue val;
     XINT32 count = 0;
-    IFC(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIText, 2/*GetVisibleRanges*/, 0/*countOfParam*/, NULL/*param*/, &val));
+    IFC(InvokePattern(UIAXcp::PIText, 2/*GetVisibleRanges*/, 0/*countOfParam*/, NULL/*param*/, &val));
     count = val.m_iValue;
 
     if ( count > 0 )
@@ -1158,7 +1158,7 @@ HRESULT CManagedTextProvider::GetVisibleRanges(
         val.m_pvValue = pDOArray;
         val.SetArrayElementCount(count);
 
-        IFC(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIText, 3/*GetVisibleRanges*/, 0/*countOfParam*/, NULL/*param*/, &val));
+        IFC(InvokePattern(UIAXcp::PIText, 3/*GetVisibleRanges*/, 0/*countOfParam*/, NULL/*param*/, &val));
 
         // Ensure the returned array count
         count = val.GetArrayElementCount();
@@ -1203,7 +1203,7 @@ HRESULT CManagedTextProvider::RangeFromChild(
 
     params.WrapObjectNoRef((CAutomationPeer*)childElement);
 
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIText, 4/*RangeFromChild*/, 1/*countOfParam*/, &params, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIText, 4/*RangeFromChild*/, 1/*countOfParam*/, &params, &val));
     *pRetVal = m_pAP->GetTextRangePattern(val.m_pdoValue);
 
     return S_OK;
@@ -1224,7 +1224,7 @@ HRESULT CManagedTextProvider::RangeFromPoint(
     Automation::CValue val;
     Automation::CValue params;
     params.WrapPoint(pLocation);
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIText, 5/*RangeFromPoint*/, 1/*countOfParam*/, &params, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIText, 5/*RangeFromPoint*/, 1/*countOfParam*/, &params, &val));
     *pRetVal = m_pAP->GetTextRangePattern(val.m_pdoValue);
 
     return S_OK;
@@ -1242,7 +1242,7 @@ HRESULT CManagedTextProvider::get_DocumentRange(
     _Out_ IUIATextRangeProvider **pRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIText, 6/*get_DocumentRange*/, 0/*countOfParam*/, NULL/*params*/, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIText, 6/*get_DocumentRange*/, 0/*countOfParam*/, NULL/*params*/, &val));
     *pRetVal = m_pAP->GetTextRangePattern(val.m_pdoValue);
 
     return S_OK;
@@ -1260,7 +1260,7 @@ HRESULT CManagedTextProvider::get_SupportedTextSelection(
     _Out_ UIAXcp::SupportedTextSelection *pRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIText, 7/*get_SupportedTextSelection*/, 0/*countOfParam*/, NULL/*params*/, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIText, 7/*get_SupportedTextSelection*/, 0/*countOfParam*/, NULL/*params*/, &val));
     *pRetVal = (UIAXcp::SupportedTextSelection)(val.m_nValue);
 
     return S_OK;
@@ -1282,7 +1282,7 @@ HRESULT CManagedTextProvider::RangeFromAnnotation(
 
     params.WrapObjectNoRef((CAutomationPeer*)pAnnotationElement);
 
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIText2, 0/*RangeFromAnnotation*/, 1/*countOfParam*/, &params, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIText2, 0/*RangeFromAnnotation*/, 1/*countOfParam*/, &params, &val));
     *ppRetVal = m_pAP->GetTextRangePattern(val.m_pdoValue);
 
 
@@ -1302,7 +1302,7 @@ HRESULT CManagedTextProvider::GetCaretRange(
 {
     Automation::CValue val;
 
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIText2, 1/*GetCaretRange*/, 0/*countOfParam*/, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIText2, 1/*GetCaretRange*/, 0/*countOfParam*/, NULL, &val));
     *pIsActive = val.m_nValue;
     *ppRetVal = m_pAP->GetTextRangePattern(val.m_pdoValue);
 
@@ -1320,7 +1320,7 @@ HRESULT CManagedTextProvider::IsITextProvider2(_Out_ XINT32 *pIsITextProvider2)
 {
     Automation::CValue val;
 
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIText2, 2/*IsITextProvider2*/, 0/*countOfParam*/, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIText2, 2/*IsITextProvider2*/, 0/*countOfParam*/, NULL, &val));
     *pIsITextProvider2 = val.m_nValue;
 
     return S_OK;
@@ -1337,7 +1337,7 @@ HRESULT CManagedTextProvider::IsITextProvider2(_Out_ XINT32 *pIsITextProvider2)
 //------------------------------------------------------------------------
 HRESULT CManagedTextRangeProvider::AddToSelection()
 {
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIATextRangeInvoke(m_pInteropObject, 0/*AddToSelection*/, 0/*cParams*/, NULL/*params*/, NULL/*pRetVal*/));
+    IFC_RETURN(InvokeTextRange(0/*AddToSelection*/, 0/*cParams*/, NULL/*params*/, NULL/*pRetVal*/));
 
     return S_OK;
 }
@@ -1355,7 +1355,7 @@ HRESULT CManagedTextRangeProvider::Clone(
     _Out_ IUIATextRangeProvider **pRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIATextRangeInvoke(m_pInteropObject, 1/*Clone*/, 0/*cParams*/, NULL/*params*/, &val));
+    IFC_RETURN(InvokeTextRange(1/*Clone*/, 0/*cParams*/, NULL/*params*/, &val));
     *pRetVal = m_pAP->GetTextRangePattern(val.m_pdoValue);
 
     return S_OK;
@@ -1377,7 +1377,7 @@ HRESULT CManagedTextRangeProvider::Compare(
     Automation::CValue val;
     Automation::CValue params;
     params.WrapObjectNoRef((CDependencyObject*)(CDependencyObject*)pTextRange);
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIATextRangeInvoke(m_pInteropObject, 2/*Compare*/, 1/*cParams*/, &params, &val));
+    IFC_RETURN(InvokeTextRange(2/*Compare*/, 1/*cParams*/, &params, &val));
     *pRetVal = !!val.m_nValue;
 
     return S_OK;
@@ -1403,7 +1403,7 @@ HRESULT CManagedTextRangeProvider::CompareEndpoints(
     params[0].SetEnum(endpoint);
     params[1].WrapObjectNoRef((CDependencyObject*)(CDependencyObject*)targetRange);
     params[2].SetEnum(targetEndpoint);
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIATextRangeInvoke(m_pInteropObject, 3/*CompareEndpoints*/, 3/*cParams*/, params, &retVal));
+    IFC_RETURN(InvokeTextRange(3/*CompareEndpoints*/, 3/*cParams*/, params, &retVal));
     *pRetVal = retVal.m_nValue;
 
     return S_OK;
@@ -1423,7 +1423,7 @@ HRESULT CManagedTextRangeProvider::ExpandToEnclosingUnit(
 {
     Automation::CValue params;
     params.SetEnum(unit);
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIATextRangeInvoke(m_pInteropObject, 4/*ExpandToEnclosingUnit*/, 1, &params, NULL/*pRetVal*/));
+    IFC_RETURN(InvokeTextRange(4/*ExpandToEnclosingUnit*/, 1, &params, NULL/*pRetVal*/));
 
     return S_OK;
 }
@@ -1449,7 +1449,7 @@ HRESULT CManagedTextRangeProvider::FindAttribute(
     params[0].SetSigned(attributeId);
     IFC_RETURN(params[1].ConvertFrom(attributeValue));
     params[2].SetSigned(backward);
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIATextRangeInvoke(m_pInteropObject, 5/*FindAttribute*/, 3/*cParams*/, params, &retVal));
+    IFC_RETURN(InvokeTextRange(5/*FindAttribute*/, 3/*cParams*/, params, &retVal));
     *pRetVal = m_pAP->GetTextRangePattern(retVal.m_pdoValue);
         
     return S_OK;
@@ -1475,7 +1475,7 @@ HRESULT CManagedTextRangeProvider::FindText(
     params[0].SetString(strString);
     params[1].SetBool(backward);
     params[2].SetBool(ignoreCase);
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIATextRangeInvoke(m_pInteropObject, 6/*FindText*/, 3/*cParams*/, params, &retVal));
+    IFC_RETURN(InvokeTextRange(6/*FindText*/, 3/*cParams*/, params, &retVal));
     *pRetVal = m_pAP->GetTextRangePattern(retVal.m_pdoValue);
 
     return S_OK;
@@ -1500,14 +1500,14 @@ HRESULT CManagedTextRangeProvider::GetAttributeValue(
     {
         Automation::CValue retVal;
         IUIATextRangeProvider *pTextRangeNoRef = nullptr;
-        IFC_RETURN(FxCallbacks::AutomationPeer_UIATextRangeInvoke(m_pInteropObject, 7/*GetAttributeValue*/, 1/*cParams*/, &params, &retVal));
+        IFC_RETURN(InvokeTextRange(7/*GetAttributeValue*/, 1/*cParams*/, &params, &retVal));
         pTextRangeNoRef = m_pAP->GetTextRangePattern(retVal.m_pdoValue);
         pRetVal->SetPointer(pTextRangeNoRef);
     }
     else
     {
         Automation::CValue retVal;
-        IFC_RETURN(FxCallbacks::AutomationPeer_UIATextRangeInvoke(m_pInteropObject, 7/*GetAttributeValue*/, 1/*cParams*/, &params, &retVal));
+        IFC_RETURN(InvokeTextRange(7/*GetAttributeValue*/, 1/*cParams*/, &params, &retVal));
         IFC_RETURN(retVal.ConvertTo(*pRetVal));
     }
 
@@ -1534,7 +1534,7 @@ HRESULT CManagedTextRangeProvider::GetBoundingRectangles(
     // First fetch the length
     Automation::CValue val;
     XINT32 length = 0;
-    IFC(FxCallbacks::AutomationPeer_UIATextRangeInvoke(m_pInteropObject, 8/*GetBoundingRectangles*/, 0/*cParams*/, NULL/*pParams*/, &val));
+    IFC(InvokeTextRange(8/*GetBoundingRectangles*/, 0/*cParams*/, NULL/*pParams*/, &val));
     length = val.m_iValue;
 
     if ( length > 0 )
@@ -1550,7 +1550,7 @@ HRESULT CManagedTextRangeProvider::GetBoundingRectangles(
         val.m_pvValue = pDoubleArray;
         val.SetArrayElementCount(length);
 
-        IFC(FxCallbacks::AutomationPeer_UIATextRangeInvoke(m_pInteropObject, 9/*GetBoundingRectangles*/, 0/*cParams*/, NULL/*pParams*/, &val));
+        IFC(InvokeTextRange(9/*GetBoundingRectangles*/, 0/*cParams*/, NULL/*pParams*/, &val));
 
         // Ensure the returned array count
         length = val.GetArrayElementCount();
@@ -1592,7 +1592,7 @@ HRESULT CManagedTextRangeProvider::GetChildren(
     // First fetch the length
     Automation::CValue val;
     XINT32 length = 0;
-    IFC(FxCallbacks::AutomationPeer_UIATextRangeInvoke(m_pInteropObject, 10/*GetChildren*/, 0/*cParams*/, NULL/*pParams*/, &val));
+    IFC(InvokeTextRange(10/*GetChildren*/, 0/*cParams*/, NULL/*pParams*/, &val));
     length = val.m_iValue;
 
     if ( length > 0 )
@@ -1609,7 +1609,7 @@ HRESULT CManagedTextRangeProvider::GetChildren(
         val.m_pvValue = pDOArray;
         val.SetArrayElementCount(length);
 
-        IFC(FxCallbacks::AutomationPeer_UIATextRangeInvoke(m_pInteropObject, 11/*GetChildren*/, 0/*cParams*/, NULL/*pParams*/, &val));
+        IFC(InvokeTextRange(11/*GetChildren*/, 0/*cParams*/, NULL/*pParams*/, &val));
 
         // Ensure the returned array count
         length = val.GetArrayElementCount();
@@ -1649,7 +1649,7 @@ HRESULT CManagedTextRangeProvider::GetEnclosingElement(
     _Out_ CAutomationPeer **pRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIATextRangeInvoke(m_pInteropObject, 12/*GetEnclosingElement*/, 0/*cParams*/, NULL/*pParams*/, &val));
+    IFC_RETURN(InvokeTextRange(12/*GetEnclosingElement*/, 0/*cParams*/, NULL/*pParams*/, &val));
     *pRetVal = do_pointer_cast<CAutomationPeer>(val.m_pdoValue);
 
     return S_OK;
@@ -1673,7 +1673,7 @@ HRESULT CManagedTextRangeProvider::GetText(
 
     param.SetSigned(maxLength);
 
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIATextRangeInvoke(m_pInteropObject, 14/*GetText*/, 1, &param, &val));
+    IFC_RETURN(InvokeTextRange(14/*GetText*/, 1, &param, &val));
 
     *pstrRetVal = val.AsString();
 
@@ -1698,7 +1698,7 @@ HRESULT CManagedTextRangeProvider::Move(
     Automation::CValue params[2];
     params[0].SetEnum(unit);
     params[1].SetSigned(count);
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIATextRangeInvoke(m_pInteropObject, 15/*Move*/, 2, params, &val));
+    IFC_RETURN(InvokeTextRange(15/*Move*/, 2, params, &val));
     *pRetVal = val.m_iValue;
 
     return S_OK;
@@ -1722,7 +1722,7 @@ HRESULT CManagedTextRangeProvider::MoveEndpointByRange(
     params[0].SetEnum(endpoint);
     params[1].WrapObjectNoRef((CDependencyObject*)(CDependencyObject*)targetRange);
     params[2].SetEnum(targetEndpoint);
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIATextRangeInvoke(m_pInteropObject, 16/*MoveEndpointByRange*/, 3/*cParams*/, params, NULL/*pRetVal*/));
+    IFC_RETURN(InvokeTextRange(16/*MoveEndpointByRange*/, 3/*cParams*/, params, NULL/*pRetVal*/));
 
 
     return S_OK;
@@ -1748,7 +1748,7 @@ HRESULT CManagedTextRangeProvider::MoveEndpointByUnit(
     params[0].SetEnum(endpoint);
     params[1].SetEnum(unit);
     params[2].SetSigned(count);
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIATextRangeInvoke(m_pInteropObject, 17/*MoveEndpointByUnit*/, 3, params, &val));
+    IFC_RETURN(InvokeTextRange(17/*MoveEndpointByUnit*/, 3, params, &val));
     *pRetVal = val.m_iValue;
 
     return S_OK;
@@ -1765,7 +1765,7 @@ HRESULT CManagedTextRangeProvider::MoveEndpointByUnit(
 //------------------------------------------------------------------------
 HRESULT CManagedTextRangeProvider::RemoveFromSelection()
 {
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIATextRangeInvoke(m_pInteropObject, 18/*MoveEndpointByUnit*/, 0/*cParams*/, NULL/*params*/, NULL/*pRetVal*/));
+    IFC_RETURN(InvokeTextRange(18/*MoveEndpointByUnit*/, 0/*cParams*/, NULL/*params*/, NULL/*pRetVal*/));
 
     return S_OK;
 }
@@ -1784,7 +1784,7 @@ HRESULT CManagedTextRangeProvider::ScrollIntoView(
 {
     Automation::CValue params;
     params.SetBool(alignToTop);
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIATextRangeInvoke(m_pInteropObject, 19/*ScrollIntoView*/, 1, &params, NULL));
+    IFC_RETURN(InvokeTextRange(19/*ScrollIntoView*/, 1, &params, NULL));
 
     return S_OK;
 }
@@ -1800,7 +1800,7 @@ HRESULT CManagedTextRangeProvider::ScrollIntoView(
 //------------------------------------------------------------------------
 HRESULT CManagedTextRangeProvider::Select()
 {
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIATextRangeInvoke(m_pInteropObject, 20/*Select*/, 0/*cParams*/, NULL/*params*/, NULL/*pRetVal*/));
+    IFC_RETURN(InvokeTextRange(20/*Select*/, 0/*cParams*/, NULL/*params*/, NULL/*pRetVal*/));
 
     return S_OK;
 }
@@ -1816,7 +1816,7 @@ HRESULT CManagedTextRangeProvider::IsITextRangeProvider2(_Out_ XINT32 *pIsITextR
 {
     Automation::CValue val;
 
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIATextRangeInvoke(m_pInteropObject, 22/*IsITextRangeProvider2*/, 0/*countOfParam*/, NULL, &val));
+    IFC_RETURN(InvokeTextRange(22/*IsITextRangeProvider2*/, 0/*countOfParam*/, NULL, &val));
     *pIsITextRangeProvider2 = val.m_nValue;
 
     return S_OK;
@@ -1831,7 +1831,7 @@ HRESULT CManagedTextRangeProvider::IsITextRangeProvider2(_Out_ XINT32 *pIsITextR
 //------------------------------------------------------------------------
 HRESULT CManagedTextRangeProvider::ShowContextMenu()
 {
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIATextRangeInvoke(m_pInteropObject, 21/*ShowContextMenu*/, 0/*cParams*/, NULL/*params*/, NULL/*pRetVal*/));
+    IFC_RETURN(InvokeTextRange(21/*ShowContextMenu*/, 0/*cParams*/, NULL/*params*/, NULL/*pRetVal*/));
 
     return S_OK;
 }
@@ -1856,7 +1856,7 @@ HRESULT CManagedItemContainerProvider::FindItemByProperty(
     params[0].WrapObjectNoRef(static_cast<CAutomationPeer*>(pStartAfter));
     params[1].SetSigned(ePropertyType);
     IFC_RETURN(params[2].ConvertFrom(val));
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIItemContainer, 0, 3, params, &retVal));
+    IFC_RETURN(InvokePattern(UIAXcp::PIItemContainer, 0, 3, params, &retVal));
 
     *ppRetVal = do_pointer_cast<CAutomationPeer>(retVal.m_pdoValue);
 
@@ -1873,7 +1873,7 @@ HRESULT CManagedItemContainerProvider::FindItemByProperty(
 //------------------------------------------------------------------------
 HRESULT CManagedVirtualizedItemProvider::Realize()
 {
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIVirtualizedItem, 0, 0, NULL, NULL));
+    IFC_RETURN(InvokePattern(UIAXcp::PIVirtualizedItem, 0, 0, NULL, NULL));
 
     return S_OK;
 }
@@ -1889,7 +1889,7 @@ HRESULT CManagedTextChildProvider::get_TextContainer(_Outptr_result_maybenull_ C
 {
     Automation::CValue retVal;
 
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PITextChild, 0/*get_TextContainer*/, 0, NULL, &retVal));
+    IFC_RETURN(InvokePattern(UIAXcp::PITextChild, 0/*get_TextContainer*/, 0, NULL, &retVal));
 
     *ppRetVal = do_pointer_cast<CAutomationPeer>(retVal.m_pdoValue);
 
@@ -1906,7 +1906,7 @@ HRESULT CManagedTextChildProvider::get_TextContainer(_Outptr_result_maybenull_ C
 HRESULT CManagedTextChildProvider::get_TextRange(_Outptr_result_maybenull_ IUIATextRangeProvider **pRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PITextChild, 1/*get_TextRange*/, 0/*countOfParam*/, NULL/*params*/, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PITextChild, 1/*get_TextRange*/, 0/*countOfParam*/, NULL/*params*/, &val));
     *pRetVal = m_pAP->GetTextRangePattern(val.m_pdoValue);
 
     return S_OK;
@@ -1916,7 +1916,7 @@ HRESULT CManagedTextEditProvider::GetActiveComposition(_Outptr_result_maybenull_
 {
     Automation::CValue val;
 
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PITextEdit, 0/*GetActiveComposition*/, 0/*countOfParam*/, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PITextEdit, 0/*GetActiveComposition*/, 0/*countOfParam*/, NULL, &val));
     *ppRetVal = m_pAP->GetTextRangePattern(val.m_pdoValue);
 
     return S_OK;
@@ -1925,7 +1925,7 @@ HRESULT CManagedTextEditProvider::GetActiveComposition(_Outptr_result_maybenull_
 HRESULT CManagedTextEditProvider::GetConversionTarget(_Outptr_result_maybenull_ IUIATextRangeProvider **ppRetVal){
 
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PITextEdit, 1/*GetConversionTarget*/, 0/*countOfParam*/, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PITextEdit, 1/*GetConversionTarget*/, 0/*countOfParam*/, NULL, &val));
     *ppRetVal = m_pAP->GetTextRangePattern(val.m_pdoValue);
 
     RRETURN(S_OK);
@@ -1943,7 +1943,7 @@ HRESULT CManagedAnnotationProvider::get_AnnotationTypeId(_Out_ XINT32 *pRetVal)
     Automation::CValue val;
     IFCPTR_RETURN(pRetVal);
 
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIAnnotation, 0, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIAnnotation, 0, 0, NULL, &val));
     *pRetVal = val.m_iValue;
 
     return S_OK;
@@ -1960,7 +1960,7 @@ HRESULT CManagedAnnotationProvider::get_AnnotationTypeName(_Out_ xstring_ptr* ps
 {
     Automation::CValue val;
 
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIAnnotation, 2, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIAnnotation, 2, 0, NULL, &val));
 
     *pstrRetVal = val.AsString();
 
@@ -1978,7 +1978,7 @@ HRESULT CManagedAnnotationProvider::get_Author(_Out_ xstring_ptr* pstrRetVal)
 {
     Automation::CValue val;
 
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIAnnotation, 4, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIAnnotation, 4, 0, NULL, &val));
 
     *pstrRetVal = val.AsString();
     return S_OK;
@@ -1995,7 +1995,7 @@ HRESULT CManagedAnnotationProvider::get_DateTime(_Out_ xstring_ptr* pstrRetVal)
 {
     Automation::CValue val;
 
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIAnnotation, 6, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIAnnotation, 6, 0, NULL, &val));
 
     *pstrRetVal = val.AsString();
     return S_OK;
@@ -2017,7 +2017,7 @@ HRESULT CManagedAnnotationProvider::get_Target(_Outptr_result_maybenull_ CAutoma
         return S_OK;
     }
 
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIAnnotation, 7, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIAnnotation, 7, 0, NULL, &val));
     *pRetVal = (CAutomationPeer*)(do_pointer_cast<CAutomationPeer>(val.m_pdoValue));
     return S_OK;
 }
@@ -2032,7 +2032,7 @@ HRESULT CManagedAnnotationProvider::get_Target(_Outptr_result_maybenull_ CAutoma
 HRESULT CManagedDragProvider::get_IsGrabbed(_Out_ bool* pRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIDrag, 0, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIDrag, 0, 0, NULL, &val));
     *pRetVal = val.AsBool();
 
     return S_OK;
@@ -2048,7 +2048,7 @@ HRESULT CManagedDragProvider::get_IsGrabbed(_Out_ bool* pRetVal)
 HRESULT CManagedDragProvider::get_DropEffect(_Out_ xstring_ptr* pstrRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIDrag, 1, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIDrag, 1, 0, NULL, &val));
     *pstrRetVal = val.AsString();
 
     return S_OK;
@@ -2064,7 +2064,7 @@ HRESULT CManagedDragProvider::get_DropEffect(_Out_ xstring_ptr* pstrRetVal)
 HRESULT CManagedDragProvider::get_DropEffects(_Out_ XINT32 *cRetVal, _Out_writes_(*cRetVal) xstring_ptr** ppstrRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIDrag, 2, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIDrag, 2, 0, NULL, &val));
     IFC_RETURN(UnboxArrayOfStrings(val, cRetVal, ppstrRetVal));
 
     return S_OK;
@@ -2084,7 +2084,7 @@ HRESULT CManagedDragProvider::GetGrabbedItems(_Out_ XINT32 *cRetVal, _Out_writes
     XUINT32 count;
 
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIDrag, 3, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIDrag, 3, 0, NULL, &val));
 
     pDoArray = static_cast<CDependencyObject**>(val.m_pvValue);
     pApArray = static_cast<CAutomationPeer**>(val.m_pvValue);
@@ -2112,7 +2112,7 @@ HRESULT CManagedDragProvider::GetGrabbedItems(_Out_ XINT32 *cRetVal, _Out_writes
 HRESULT CManagedDropTargetProvider::get_DropTargetEffect(_Out_ xstring_ptr* pstrRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIDropTarget, 0, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIDropTarget, 0, 0, NULL, &val));
     *pstrRetVal = val.AsString();
 
     return S_OK;
@@ -2128,7 +2128,7 @@ HRESULT CManagedDropTargetProvider::get_DropTargetEffect(_Out_ xstring_ptr* pstr
 HRESULT CManagedDropTargetProvider::get_DropTargetEffects(_Out_ XINT32 *cRetVal, _Out_writes_(*cRetVal) xstring_ptr** ppstrRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIDropTarget, 1, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIDropTarget, 1, 0, NULL, &val));
     IFC_RETURN(UnboxArrayOfStrings(val, cRetVal, ppstrRetVal));
 
     return S_OK;
@@ -2145,7 +2145,7 @@ HRESULT CManagedDropTargetProvider::get_DropTargetEffects(_Out_ XINT32 *cRetVal,
 HRESULT CManagedObjectModelProvider::GetUnderlyingObjectModel(_Outptr_result_maybenull_ IUnknown ** pRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIObjectModel, 0/*GetUnderlyingObjectModel*/, 0/*countOfParam*/, NULL/*params*/, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIObjectModel, 0/*GetUnderlyingObjectModel*/, 0/*countOfParam*/, NULL/*params*/, &val));
     *pRetVal = (IUnknown*)(val.m_pvValue);
 
     return S_OK;
@@ -2163,7 +2163,7 @@ HRESULT CManagedSpreadsheetProvider::GetItemByName(_In_ const xstring_ptr& strNa
     Automation::CValue param;
     param.SetString(strName);
     Automation::CValue retVal;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PISpreadsheet, 0/*GetItemByName*/, 1, &param, &retVal));
+    IFC_RETURN(InvokePattern(UIAXcp::PISpreadsheet, 0/*GetItemByName*/, 1, &param, &retVal));
     *ppRetVal = (CAutomationPeer*)(do_pointer_cast<CAutomationPeer>(retVal.m_pdoValue));
 
     return S_OK;
@@ -2179,7 +2179,7 @@ HRESULT CManagedSpreadsheetProvider::GetItemByName(_In_ const xstring_ptr& strNa
 HRESULT CManagedSpreadsheetItemProvider::get_Formula(_Out_ xstring_ptr* pstrRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PISpreadsheetItem, 0, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PISpreadsheetItem, 0, 0, NULL, &val));
     *pstrRetVal = val.AsString();
     return S_OK;
 }
@@ -2201,7 +2201,7 @@ HRESULT CManagedSpreadsheetItemProvider::GetAnnotationObjects(_Out_ XINT32 *cRet
     // First fetch the length
     Automation::CValue val;
     XINT32 length = 0;
-    IFC(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PISpreadsheetItem, 1/*GetAnnotationObjects*/, 0, NULL, &val));
+    IFC(InvokePattern(UIAXcp::PISpreadsheetItem, 1/*GetAnnotationObjects*/, 0, NULL, &val));
     length = val.m_iValue;
 
     if ( length > 0 )
@@ -2218,7 +2218,7 @@ HRESULT CManagedSpreadsheetItemProvider::GetAnnotationObjects(_Out_ XINT32 *cRet
         val.m_pvValue = pDOArray;
         val.SetArrayElementCount(length);
 
-        IFC(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PISpreadsheetItem, 2/*GetAnnotationObjects*/, 0, NULL, &val));
+        IFC(InvokePattern(UIAXcp::PISpreadsheetItem, 2/*GetAnnotationObjects*/, 0, NULL, &val));
 
         // Ensure the returned array count
         IFCEXPECT(length == val.GetArrayElementCount());
@@ -2257,7 +2257,7 @@ HRESULT CManagedSpreadsheetItemProvider::GetAnnotationTypes(_Out_ XINT32 *cRetVa
     // First fetch the length
     Automation::CValue val;
     XINT32 length = 0;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PISpreadsheetItem, 3, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PISpreadsheetItem, 3, 0, NULL, &val));
     length = val.m_iValue;
 
     if ( length > 0 )
@@ -2273,7 +2273,7 @@ HRESULT CManagedSpreadsheetItemProvider::GetAnnotationTypes(_Out_ XINT32 *cRetVa
         val.m_pvValue = pTypeArray;
         val.SetArrayElementCount(length);
 
-        IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PISpreadsheetItem, 4, 0, NULL, &val));
+        IFC_RETURN(InvokePattern(UIAXcp::PISpreadsheetItem, 4, 0, NULL, &val));
 
         // Ensure the returned array count
         IFCEXPECT_RETURN(length == val.GetArrayElementCount());
@@ -2307,7 +2307,7 @@ HRESULT CManagedSpreadsheetItemProvider::GetAnnotationTypes(_Out_ XINT32 *cRetVa
 HRESULT CManagedStylesProvider::get_ExtendedProperties(_Out_ xstring_ptr* pstrRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIStyles, 0, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIStyles, 0, 0, NULL, &val));
     *pstrRetVal = val.AsString();
 
     return S_OK;
@@ -2324,7 +2324,7 @@ HRESULT CManagedStylesProvider::get_ExtendedProperties(_Out_ xstring_ptr* pstrRe
 HRESULT CManagedStylesProvider::get_FillColor(_Out_ XINT32 *pRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIStyles, 1, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIStyles, 1, 0, NULL, &val));
     *pRetVal = val.m_iValue;
 
     return S_OK;
@@ -2340,7 +2340,7 @@ HRESULT CManagedStylesProvider::get_FillColor(_Out_ XINT32 *pRetVal)
 HRESULT CManagedStylesProvider::get_FillPatternColor(_Out_ XINT32 *pRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIStyles, 2, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIStyles, 2, 0, NULL, &val));
     *pRetVal = val.m_iValue;
 
     return S_OK;
@@ -2356,7 +2356,7 @@ HRESULT CManagedStylesProvider::get_FillPatternColor(_Out_ XINT32 *pRetVal)
 HRESULT CManagedStylesProvider::get_FillPatternStyle(_Out_ xstring_ptr* pstrRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIStyles, 3, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIStyles, 3, 0, NULL, &val));
     *pstrRetVal = val.AsString();
 
     return S_OK;
@@ -2372,7 +2372,7 @@ HRESULT CManagedStylesProvider::get_FillPatternStyle(_Out_ xstring_ptr* pstrRetV
 HRESULT CManagedStylesProvider::get_Shape(_Out_ xstring_ptr* pstrRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIStyles, 4, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIStyles, 4, 0, NULL, &val));
     *pstrRetVal = val.AsString();
 
     return S_OK;
@@ -2388,7 +2388,7 @@ HRESULT CManagedStylesProvider::get_Shape(_Out_ xstring_ptr* pstrRetVal)
 HRESULT CManagedStylesProvider::get_StyleId(_Out_ XINT32 *pRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIStyles, 5, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIStyles, 5, 0, NULL, &val));
     *pRetVal = val.m_iValue;
 
     return S_OK;
@@ -2404,7 +2404,7 @@ HRESULT CManagedStylesProvider::get_StyleId(_Out_ XINT32 *pRetVal)
 HRESULT CManagedStylesProvider::get_StyleName(_Out_ xstring_ptr* pstrRetVal)
 {
     Automation::CValue val;
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PIStyles, 6, 0, NULL, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PIStyles, 6, 0, NULL, &val));
     *pstrRetVal = val.AsString();
 
     return S_OK;
@@ -2419,7 +2419,7 @@ HRESULT CManagedStylesProvider::get_StyleName(_Out_ xstring_ptr* pstrRetVal)
 //------------------------------------------------------------------------
 HRESULT CManagedSynchronizedInputProvider::Cancel()
 {
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PISynchronizedInput, 0, 0, NULL, NULL));
+    IFC_RETURN(InvokePattern(UIAXcp::PISynchronizedInput, 0, 0, NULL, NULL));
 
     return S_OK;
 }
@@ -2435,7 +2435,7 @@ HRESULT CManagedSynchronizedInputProvider::StartListening(_In_ UIAXcp::Synchroni
 {
     Automation::CValue val;
     val.SetEnum(inputType);
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PISynchronizedInput, 1, 1, &val, NULL));
+    IFC_RETURN(InvokePattern(UIAXcp::PISynchronizedInput, 1, 1, &val, NULL));
 
     return S_OK;
 }
@@ -2451,7 +2451,7 @@ HRESULT CManagedCustomNavigationProvider::NavigateCustom(_In_ UIAXcp::Automation
     void* pDataArray[2];
     val.m_pvValue = (void*)pDataArray;
     val.SetArrayElementCount(2);
-    IFC_RETURN(FxCallbacks::AutomationPeer_UIAPatternInvoke(m_pInteropObject, UIAXcp::PICustomNavigation, 0, 1, &param, &val));
+    IFC_RETURN(InvokePattern(UIAXcp::PICustomNavigation, 0, 1, &param, &val));
 
     ::CDependencyObject* pAutomationPeer = static_cast<::CDependencyObject*>(pDataArray[0]);
     if (pAutomationPeer)

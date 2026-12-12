@@ -130,7 +130,7 @@ void CAutomationPeer::InvalidateUIAWrapper()
     // clients are holding a reference to AutomationPeer objects. Hence, the extra check for GetIsCoreServicesReady().
     if (CCoreServices::GetIsCoreServicesReady())
     {
-        IGNOREHR(FxCallbacks::AutomationPeer_NotifyNoUIAClientObjectForAP(this));
+        IGNOREHR(NotifyOwnerOfReleasedUIAClient());
     }
 }
 
@@ -191,7 +191,7 @@ CAutomationPeer* CAutomationPeer::GetAPEventsSource()
 
             if (spAPParent)
             {
-                IFC(FxCallbacks::AutomationPeer_GenerateAutomationPeerEventsSource(this, static_cast<CAutomationPeer*>(spAPParent.get())));
+                IFC(SetEventsSourceFromParent(static_cast<CAutomationPeer*>(spAPParent.get())));
                 if (m_pAPEventsSource)
                 {
                     // This code path exists for one reason: for ListViewItems we need to make sure that
@@ -336,7 +336,7 @@ HRESULT CAutomationPeer::Navigate(
 
         ASSERT(HasManagedPeer());
 
-        IFC_RETURN(FxCallbacks::AutomationPeer_Navigate(this, direction, spResultAPAsDO.ReleaseAndGetAddressOf(), spUnkNativeNode.ReleaseAndGetAddressOf()));
+        IFC_RETURN(NavigateWithOverride(direction, spResultAPAsDO.ReleaseAndGetAddressOf(), spUnkNativeNode.ReleaseAndGetAddressOf()));
 
         // we are using two types of return values for APs or IREPS to make sure the whole contract is strongly typed instead of using void**,
         // that means the target is either AP or IREPS it can't be both.
@@ -356,7 +356,7 @@ HRESULT CAutomationPeer::Navigate(
             xref_ptr<CDependencyObject> spParentAPAsDO;
             xref_ptr<IUnknown> spUnkParentNativeNode;
 
-            IFC_RETURN(FxCallbacks::AutomationPeer_Navigate(this, UIAXcp::AutomationNavigationDirection_Parent, spParentAPAsDO.ReleaseAndGetAddressOf(), spUnkParentNativeNode.ReleaseAndGetAddressOf()));
+            IFC_RETURN(NavigateWithOverride(UIAXcp::AutomationNavigationDirection_Parent, spParentAPAsDO.ReleaseAndGetAddressOf(), spUnkParentNativeNode.ReleaseAndGetAddressOf()));
 
             // This is a second case where we look for accessible children of the root window and search that for current node.
             if (spParentAPAsDO == nullptr && spUnkParentNativeNode == nullptr)
@@ -436,7 +436,7 @@ XINT32 CAutomationPeer::GetChildren(CAutomationPeer*** pppReturnAP)
         ASSERT( HasManagedPeer() );
 
         // method#0 will return Children count only.
-        IFC(FxCallbacks::AutomationPeer_GetAutomationPeerChildren(this, GET_AUTOMATION_PEER_CHILDREN_COUNT, &iReturnCount, &pReturnDO));
+        IFC(GetChildrenFromOverride(GET_AUTOMATION_PEER_CHILDREN_COUNT, &iReturnCount, &pReturnDO));
         if (iReturnCount < 0)
         {
             // managed side return -1;
@@ -456,7 +456,7 @@ XINT32 CAutomationPeer::GetChildren(CAutomationPeer*** pppReturnAP)
 
         // method#1 should return the same amount of objects as method#0
         // it returns the real objects array instead of just count.
-        IFC(FxCallbacks::AutomationPeer_GetAutomationPeerChildren(this, GET_AUTOMATION_PEER_CHILDREN_CHILDREN, &iObjectsCount, &pReturnDO));
+        IFC(GetChildrenFromOverride(GET_AUTOMATION_PEER_CHILDREN_CHILDREN, &iObjectsCount, &pReturnDO));
         IFCEXPECT_ASSERT(iObjectsCount == iReturnCount);
         IFCPTR(pReturnDO);
 
@@ -522,7 +522,7 @@ IUIAProvider* CAutomationPeer::GetPattern(_In_ UIAXcp::APPatternInterface ePatte
     if( autoPeg )
     {
         ASSERT( HasManagedPeer() );
-        IFC(FxCallbacks::AutomationPeer_GetPattern(this, &pInteropObject, ePattern));
+        IFC(GetPatternFromOverride(&pInteropObject, ePattern));
     }
     else
     {
@@ -1204,7 +1204,7 @@ void CAutomationPeer::SetFocus()
     if( autoPeg )
     {
         ASSERT( HasManagedPeer() );
-        IFC(FxCallbacks::AutomationPeer_CallAutomationPeerMethod(this, 0 /* SetFocus */));
+        IFC(InvokeAutomationOverride(0 /* SetFocus */));
     }
     else
     {
@@ -1250,7 +1250,7 @@ HRESULT CAutomationPeer::ShowContextMenu()
     if( autoPeg )
     {
         ASSERT( HasManagedPeer() );
-        IFC_RETURN(FxCallbacks::AutomationPeer_CallAutomationPeerMethod(this, 1 /* ShowContextMenu*/));
+        IFC_RETURN(InvokeAutomationOverride(1 /* ShowContextMenu*/));
     }
     else
     {
@@ -1289,7 +1289,7 @@ HRESULT CAutomationPeer::GetElementFromPoint(
         param.WrapPoint(pLocation);
         ASSERT(HasManagedPeer());
 
-        IFC_RETURN(FxCallbacks::AutomationPeer_GetElementFromPoint(this, param, spResultAPAsDO.ReleaseAndGetAddressOf(), spUnkNativeNode.ReleaseAndGetAddressOf()));
+        IFC_RETURN(GetElementFromPointWithOverride(param, spResultAPAsDO.ReleaseAndGetAddressOf(), spUnkNativeNode.ReleaseAndGetAddressOf()));
 
         // we are using two types of return values for APs or IREPS to make sure the whole contract is strongly typed instead of using void**,
         // that means the target is either AP or IREPS it can't be both.
@@ -1327,7 +1327,7 @@ HRESULT CAutomationPeer::GetFocusedElement(_Outptr_result_maybenull_ CAutomation
     if (autoPeg)
     {
         ASSERT(HasManagedPeer());
-        IFC_RETURN(FxCallbacks::AutomationPeer_GetFocusedElement(this, spResultAPAsDO.ReleaseAndGetAddressOf(), spUnkNativeNode.ReleaseAndGetAddressOf()));
+        IFC_RETURN(GetFocusedElementWithOverride(spResultAPAsDO.ReleaseAndGetAddressOf(), spUnkNativeNode.ReleaseAndGetAddressOf()));
 
         // we are using two types of return values for APs or IREPS to make sure the whole contract is strongly typed instead of using void**,
         // that means the target is either AP or IREPS it can't be both.
@@ -1578,7 +1578,7 @@ HRESULT CAutomationPeer::GetAutomationPeerStringValueFromManaged(
     {
         ASSERT( HasManagedPeer() );
 
-        hr = FxCallbacks::AutomationPeer_GetAutomationPeerStringValue(this, app, pStringDefault, &cString);
+        hr = ReadStringFromOverride(app, pStringDefault, &cString);
 
         if ( FAILED(hr) )
         {
@@ -1586,7 +1586,7 @@ HRESULT CAutomationPeer::GetAutomationPeerStringValueFromManaged(
             if (cString >= DEFAULT_AP_STRING_SIZE)
             {
                 pString = new WCHAR[cString +1];
-                IFC(FxCallbacks::AutomationPeer_GetAutomationPeerStringValue(this, app, pString, &cString));
+                IFC(ReadStringFromOverride(app, pString, &cString));
             }
             else
             {
@@ -1632,7 +1632,7 @@ HRESULT CAutomationPeer::GetAutomationPeerIntValueFromManaged(
     {
         ASSERT( HasManagedPeer() );
 
-        IFC_RETURN(FxCallbacks::AutomationPeer_GetAutomationPeerIntValue(this, app, pRetVal));
+        IFC_RETURN(ReadIntegerFromOverride(app, pRetVal));
     }
     else
     {
@@ -1662,7 +1662,7 @@ HRESULT CAutomationPeer::GetAutomationPeerPointValueFromManaged(
     {
         ASSERT( HasManagedPeer() );
 
-        IFC_RETURN(FxCallbacks::AutomationPeer_GetAutomationPeerPointValue(this, app, pPointF));
+        IFC_RETURN(ReadPointFromOverride(app, pPointF));
     }
     else
     {
@@ -1692,7 +1692,7 @@ HRESULT CAutomationPeer::GetAutomationPeerRectValueFromManaged(
     {
         ASSERT( HasManagedPeer() );
 
-        IFC_RETURN(FxCallbacks::AutomationPeer_GetAutomationPeerRectValue(this, app, pRectF));
+        IFC_RETURN(ReadRectFromOverride(app, pRectF));
     }
     else
     {
@@ -1722,7 +1722,7 @@ HRESULT CAutomationPeer::GetAutomationPeerAPValueFromManaged(
     {
         ASSERT( HasManagedPeer() );
         CDependencyObject* pAP = nullptr;
-        IFC_RETURN(FxCallbacks::AutomationPeer_GetAutomationPeerAPValue(this, app, &pAP));
+        IFC_RETURN(ReadPeerFromOverride(app, &pAP));
         *ppAP = do_pointer_cast<CAutomationPeer>(pAP);
     }
     else
@@ -1753,7 +1753,7 @@ HRESULT CAutomationPeer::GetAutomationPeerDOValueFromManaged(
     if( autoPeg )
     {
         ASSERT( HasManagedPeer() );
-        IFC_RETURN(FxCallbacks::AutomationPeer_GetAutomationPeerDOValue(this, app, ppDO));
+        IFC_RETURN(ReadObjectFromOverride(app, ppDO));
     }
     else
     {

@@ -834,54 +834,6 @@ namespace FxCallbacks
     void XcpImports_PerFrameCallback()
         { AgCoreCallbacks::PerFrameCallback(); }
 
-    _Check_return_ HRESULT AutomationPeer_GetAutomationPeerStringValue(_In_ CDependencyObject* nativeTarget, _In_ UIAXcp::APAutomationProperties eProperty, _Out_writes_z_(*cString) WCHAR* pString, _Inout_ XINT32* cString)
-        { return DirectUI::AutomationPeer::GetAutomationPeerStringValue(nativeTarget, eProperty, pString, cString); }
-
-    _Check_return_ HRESULT AutomationPeer_GetAutomationPeerIntValue(_In_ CDependencyObject* nativeTarget, _In_ UIAXcp::APAutomationProperties eProperty, _Inout_ XINT32* nRetVal)
-        { return DirectUI::AutomationPeer::GetAutomationPeerIntValue(nativeTarget, eProperty, nRetVal); }
-
-    _Check_return_ HRESULT AutomationPeer_GetAutomationPeerPointValue(_In_ CDependencyObject* nativeTarget, _In_ UIAXcp::APAutomationProperties eProperty, _Out_ XPOINTF* pPointF)
-        { return DirectUI::AutomationPeer::GetAutomationPeerPointValue(nativeTarget, eProperty, pPointF); }
-
-    _Check_return_ HRESULT AutomationPeer_GetAutomationPeerRectValue(_In_ CDependencyObject* nativeTarget, _In_ UIAXcp::APAutomationProperties eProperty, _Inout_ XRECTF* pRectF)
-        { return DirectUI::AutomationPeer::GetAutomationPeerRectValue(nativeTarget, eProperty, pRectF); }
-
-    _Check_return_ HRESULT AutomationPeer_GetAutomationPeerAPValue(_In_ CDependencyObject* nativeTarget, _In_ UIAXcp::APAutomationProperties eProperty, _Inout_ CDependencyObject** returnAP)
-        { return DirectUI::AutomationPeer::GetAutomationPeerAPValue(nativeTarget, eProperty, returnAP); }
-
-    _Check_return_ HRESULT AutomationPeer_GetAutomationPeerDOValue(_In_ CDependencyObject* nativeTarget, _In_ UIAXcp::APAutomationProperties eProperty, _Inout_ CDependencyObject** returnDO)
-        { return DirectUI::AutomationPeer::GetAutomationPeerDOValue(nativeTarget, eProperty, returnDO); }
-
-    _Check_return_ HRESULT AutomationPeer_CallAutomationPeerMethod(_In_ CDependencyObject* nativeTarget, _In_ XINT32 methodIndex)
-        { return DirectUI::AutomationPeer::CallAutomationPeerMethod(nativeTarget, methodIndex); }
-
-    _Check_return_ HRESULT AutomationPeer_GetAutomationPeerChildren(_In_ CDependencyObject* nativeTarget, _In_ XUINT32 methodIndex, _Inout_ XINT32* returnCount, __deref_inout_ecount(* returnCount) CDependencyObject*** returnAP)
-        { return DirectUI::AutomationPeer::GetAutomationPeerChildren(nativeTarget, methodIndex, returnCount, returnAP); }
-
-    _Check_return_ HRESULT AutomationPeer_Navigate(_In_ CDependencyObject* nativeTarget, _In_ UIAXcp::AutomationNavigationDirection direction, _Outptr_result_maybenull_ CDependencyObject** ppReturnAPAsDO, _Outptr_result_maybenull_ IUnknown** ppReturnIREPFAsUnk)
-        { return DirectUI::AutomationPeer::Navigate(nativeTarget, direction, ppReturnAPAsDO, ppReturnIREPFAsUnk); }
-
-    _Check_return_ HRESULT AutomationPeer_GetElementFromPoint(_In_ CDependencyObject* nativeTarget, _In_ CValue param, _Outptr_result_maybenull_ CDependencyObject** ppReturnAPAsDO, _Outptr_result_maybenull_ IUnknown** ppReturnIREPFAsUnk)
-        { return DirectUI::AutomationPeer::GetElementFromPoint(nativeTarget, param, ppReturnAPAsDO, ppReturnIREPFAsUnk); }
-
-    _Check_return_ HRESULT AutomationPeer_GetFocusedElement(_In_ CDependencyObject* nativeTarget, _Outptr_result_maybenull_ CDependencyObject** ppReturnAPAsDO, _Outptr_result_maybenull_ IUnknown** ppReturnIREPFAsUnk)
-        { return DirectUI::AutomationPeer::GetFocusedElement(nativeTarget, ppReturnAPAsDO, ppReturnIREPFAsUnk); }
-
-    _Check_return_ HRESULT AutomationPeer_GetPattern(_In_ CDependencyObject* nativeTarget, _In_ CDependencyObject** nativeInterface, _In_ UIAXcp::APPatternInterface eInterface)
-        { return DirectUI::AutomationPeer::GetPattern(nativeTarget, nativeInterface, eInterface); }
-
-    _Check_return_ HRESULT AutomationPeer_UIATextRangeInvoke(_In_ CDependencyObject* nativeTarget, _In_ XINT32 eFunction, _In_ XINT32 cParams, _In_opt_ void* pvParams, _In_opt_ Automation::CValue* pRetVal)
-        { return DirectUI::AutomationPeer::UIATextRangeInvoke(nativeTarget, eFunction, cParams, pvParams, pRetVal); }
-
-    _Check_return_ HRESULT AutomationPeer_UIAPatternInvoke(_In_ CDependencyObject* nativeTarget, _In_ UIAXcp::APPatternInterface eInterface, _In_ XINT32 eFunction, _In_ XINT32 cParams, _In_opt_ void* pvParams, _In_opt_ Automation::CValue* pRetVal)
-        { return DirectUI::AutomationPeer::UIAPatternInvoke(nativeTarget, eInterface, eFunction, cParams, pvParams, pRetVal); }
-
-    _Check_return_ HRESULT AutomationPeer_NotifyNoUIAClientObjectForAP(_In_ CDependencyObject* nativeTarget)
-        { return DirectUI::AutomationPeer::NotifyNoUIAClientObjectForAP(nativeTarget); }
-
-    _Check_return_ HRESULT AutomationPeer_GenerateAutomationPeerEventsSource(_In_ CDependencyObject* nativeTarget, _In_ CDependencyObject* nativeTargetParent)
-        { return DirectUI::AutomationPeer::GenerateAutomationPeerEventsSource(nativeTarget, nativeTargetParent); }
-
     _Check_return_ HRESULT Virtualization_ExecuteDeferredUnlinkAction(_In_ CUIElement* nativeTarget)
         { return DirectUI::ItemContainerGenerator::ExecuteDeferredUnlinkAction(nativeTarget); }
 

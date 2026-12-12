@@ -3,6 +3,7 @@
 
 #include "precomp.h"
 #include "AutomationPeer.h"
+#include "UIAPatternProvider.h"
 #include "AutomationCValue.h"
 #include "UiaWrapper.h"
 #include "AutomationPeer.g.h"
@@ -1153,8 +1154,7 @@ _Check_return_ HRESULT AutomationPeer::RaisePropertyChangedEventById(_In_ UIAXcp
 }
 
 // Get the string value from the specified target AutomationPeer
-_Check_return_ HRESULT AutomationPeer::GetAutomationPeerStringValue(
-    _In_ CDependencyObject* nativeTarget,
+_Check_return_ HRESULT CAutomationPeer::ReadStringFromOverride(
     _In_ UIAXcp::APAutomationProperties eProperty,
     _Out_writes_z_(*pcText) WCHAR* psText,
     _Inout_ XINT32* pcText)
@@ -1166,11 +1166,10 @@ _Check_return_ HRESULT AutomationPeer::GetAutomationPeerStringValue(
     LPCWSTR psTextTemp = NULL;
     XUINT32 pcTextTemp = 0;
 
-    IFCPTR(nativeTarget);
     IFCPTR(psText);
     *psText = 0;
 
-    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &pTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(this, &pTarget));
     IFC(ctl::do_query_interface(pTargetAsAutomationPeer, pTarget));
 
     switch (static_cast<AutomationPropertiesEnum>(eProperty))
@@ -1240,8 +1239,7 @@ Cleanup:
 }
 
 // Get the int value from the specified target AutomationPeer
-_Check_return_ HRESULT AutomationPeer::GetAutomationPeerIntValue(
-    _In_ CDependencyObject* nativeTarget,
+_Check_return_ HRESULT CAutomationPeer::ReadIntegerFromOverride(
     _In_ UIAXcp::APAutomationProperties eProperty,
     _Inout_ XINT32* pcReturnValue)
 {
@@ -1250,9 +1248,7 @@ _Check_return_ HRESULT AutomationPeer::GetAutomationPeerIntValue(
     IAutomationPeer* pTargetAsAutomationPeer = NULL;
     BOOLEAN bReturnValue = FALSE;
 
-    IFCPTR(nativeTarget);
-
-    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &pTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(this, &pTarget));
     IFC(ctl::do_query_interface(pTargetAsAutomationPeer, pTarget));
 
     switch (static_cast<AutomationPropertiesEnum>(eProperty))
@@ -1347,8 +1343,7 @@ Cleanup:
 }
 
 // Get the point position of the specified AutomationPeer
-_Check_return_ HRESULT AutomationPeer::GetAutomationPeerPointValue(
-    _In_ CDependencyObject* nativeTarget,
+_Check_return_ HRESULT CAutomationPeer::ReadPointFromOverride(
     _In_ UIAXcp::APAutomationProperties eProperty,
     _Out_ XPOINTF* pReturnPoint)
 {
@@ -1357,9 +1352,7 @@ _Check_return_ HRESULT AutomationPeer::GetAutomationPeerPointValue(
     IAutomationPeer* pTargetAsAutomationPeer = NULL;
     wf::Point pointValue = {};
 
-    IFCPTR(nativeTarget);
-
-    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &pTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(this, &pTarget));
     IFC(ctl::do_query_interface(pTargetAsAutomationPeer, pTarget));
 
     IFC(pTargetAsAutomationPeer->GetClickablePoint(&pointValue));
@@ -1374,8 +1367,7 @@ Cleanup:
     RRETURN(hr);
 }
 
-_Check_return_ HRESULT AutomationPeer::GetAutomationPeerRectValue(
-    _In_ CDependencyObject* nativeTarget,
+_Check_return_ HRESULT CAutomationPeer::ReadRectFromOverride(
     _In_ UIAXcp::APAutomationProperties eProperty,
     _Out_ XRECTF* pReturnRect)
 {
@@ -1384,9 +1376,7 @@ _Check_return_ HRESULT AutomationPeer::GetAutomationPeerRectValue(
     IAutomationPeer* pTargetAsAutomationPeer = NULL;
     wf::Rect rectValue;
 
-    IFCPTR(nativeTarget);
-
-    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &pTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(this, &pTarget));
     IFC(ctl::do_query_interface(pTargetAsAutomationPeer, pTarget));
 
     IFC(pTargetAsAutomationPeer->GetBoundingRectangle(&rectValue));
@@ -1403,8 +1393,7 @@ Cleanup:
     RRETURN(hr);
 }
 
-_Check_return_ HRESULT AutomationPeer::GetAutomationPeerAPValue(
-    _In_ CDependencyObject* nativeTarget,
+_Check_return_ HRESULT CAutomationPeer::ReadPeerFromOverride(
     _In_ UIAXcp::APAutomationProperties eProperty,
     _Inout_ ::CDependencyObject** ppReturnAP)
 {
@@ -1413,9 +1402,8 @@ _Check_return_ HRESULT AutomationPeer::GetAutomationPeerAPValue(
     ctl::ComPtr<IAutomationPeer> spTargetAsAutomationPeer;
     ctl::ComPtr<IAutomationPeer> spReturnedAP;
 
-    IFCPTR(nativeTarget);
 
-    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(this, &spTarget));
     IFC(spTarget.As(&spTargetAsAutomationPeer));
 
     switch (eProperty)
@@ -1439,8 +1427,7 @@ Cleanup:
     RRETURN(hr);
 }
 
-_Check_return_ HRESULT AutomationPeer::GetAutomationPeerDOValue(
-    _In_ CDependencyObject* nativeTarget,
+_Check_return_ HRESULT CAutomationPeer::ReadObjectFromOverride(
     _In_ UIAXcp::APAutomationProperties eProperty,
     _Outptr_ ::CDependencyObject** ppReturnDO)
 {
@@ -1449,11 +1436,10 @@ _Check_return_ HRESULT AutomationPeer::GetAutomationPeerDOValue(
 
     unsigned size = 0;
 
-    IFCPTR_RETURN(nativeTarget);
     IFCPTR_RETURN(ppReturnDO);
     *ppReturnDO = NULL;
 
-    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(this, &spTarget));
     spTarget.As(&spTargetAsAutomationPeer);
 
     switch (eProperty)
@@ -1519,7 +1505,7 @@ _Check_return_ HRESULT AutomationPeer::GetAutomationPeerDOValue(
         case UIAXcp::APDescribedByProperty:
         case UIAXcp::APFlowsToProperty:
         case UIAXcp::APFlowsFromProperty:
-            GetAutomationPeerDOValueFromIterable(nativeTarget, eProperty, ppReturnDO);
+            AutomationPeer::GetAutomationPeerDOValueFromIterable(this, eProperty, ppReturnDO);
             break;
 
         default:
@@ -1530,16 +1516,14 @@ _Check_return_ HRESULT AutomationPeer::GetAutomationPeerDOValue(
     return S_OK;
 }
 
-_Check_return_ HRESULT AutomationPeer::CallAutomationPeerMethod(
-    _In_ CDependencyObject* nativeTarget,
+_Check_return_ HRESULT CAutomationPeer::InvokeAutomationOverride(
     _In_ XINT32 CallAutomationPeerMethod)
 {
     HRESULT hr = S_OK;
     ctl::ComPtr<DependencyObject> spTarget;
 
-    IFCPTR(nativeTarget);
 
-    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(this, &spTarget));
 
     if (CallAutomationPeerMethod == 0 /* SetFocus */)
     {
@@ -1558,8 +1542,7 @@ Cleanup:
     RRETURN(hr);
 }
 
-_Check_return_ HRESULT AutomationPeer::Navigate(
-    _In_ CDependencyObject* nativeTarget,
+_Check_return_ HRESULT CAutomationPeer::NavigateWithOverride(
     _In_ UIAXcp::AutomationNavigationDirection direction,
     _Outptr_result_maybenull_ ::CDependencyObject** ppReturnAPAsDO,
     _Outptr_result_maybenull_ IUnknown** ppReturnIREPFAsUnk)
@@ -1573,7 +1556,7 @@ _Check_return_ HRESULT AutomationPeer::Navigate(
     *ppReturnAPAsDO = nullptr;
     *ppReturnIREPFAsUnk = nullptr;
 
-    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(this, &spTarget));
     IFC(spTarget.As(&spTargetAsAutomationPeer));
 
     IFC(spTargetAsAutomationPeer->Navigate((xaml_automation_peers::AutomationNavigationDirection)(direction), &spResult));
@@ -1581,15 +1564,14 @@ _Check_return_ HRESULT AutomationPeer::Navigate(
     // handle and verify if returned object is an AP or a native UIA node
     if (spResult)
     {
-        RetrieveNativeNodeOrAPFromIInspectable(spResult.Get(), ppReturnAPAsDO, ppReturnIREPFAsUnk);
+        AutomationPeer::RetrieveNativeNodeOrAPFromIInspectable(spResult.Get(), ppReturnAPAsDO, ppReturnIREPFAsUnk);
     }
 
 Cleanup:
     RRETURN(hr);
 }
 
-_Check_return_ HRESULT AutomationPeer::GetAutomationPeerChildren(
-    _In_ CDependencyObject* nativeTarget,
+_Check_return_ HRESULT CAutomationPeer::GetChildrenFromOverride(
     _In_ XUINT32 CallAutomationPeerMethod,
     _Inout_ XINT32* pcReturnAPChildren,
     __deref_inout_ecount(*pcReturnAPChildren) ::CDependencyObject*** pppReturnAPChildren)
@@ -1600,11 +1582,10 @@ _Check_return_ HRESULT AutomationPeer::GetAutomationPeerChildren(
     IAutomationPeer* pTargetAsAutomationPeer = NULL;
     wfc::IVector<xaml_automation_peers::AutomationPeer*>* pChildren = NULL;
 
-    IFCPTR(nativeTarget);
     IFCPTR(pcReturnAPChildren);
     IFCPTR(pppReturnAPChildren);
 
-    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &pTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(this, &pTarget));
     IFC(ctl::do_query_interface(pTargetAsAutomationPeer, pTarget));
 
     if (CallAutomationPeerMethod == 0 /* Count */ || CallAutomationPeerMethod == 1 /* Children */)
@@ -1657,8 +1638,7 @@ Cleanup:
 }
 
 // Get the specified pattern on the target AutomationPeer
-_Check_return_ HRESULT AutomationPeer::GetPattern(
-    _In_ CDependencyObject* nativeTarget,
+_Check_return_ HRESULT CAutomationPeer::GetPatternFromOverride(
     _Outptr_ CDependencyObject** nativeInterface,
     _In_ UIAXcp::APPatternInterface eInterface)
 {
@@ -1672,7 +1652,7 @@ _Check_return_ HRESULT AutomationPeer::GetPattern(
     IFCPTR_RETURN(nativeInterface);
     *nativeInterface = nullptr;
 
-    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(this, &spTarget));
     IFC_RETURN(spTarget.As(&spTargetAsAutomationPeer));
 
     IFC_RETURN(spTargetAsAutomationPeer->GetPattern((xaml_automation_peers::PatternInterface)eInterface, &spObject));
@@ -1698,8 +1678,7 @@ _Check_return_ HRESULT AutomationPeer::GetPattern(
     return S_OK;
 }
 
-_Check_return_ HRESULT AutomationPeer::GetElementFromPoint(
-    _In_ CDependencyObject* nativeTarget,
+_Check_return_ HRESULT CAutomationPeer::GetElementFromPointWithOverride(
     _In_ const CValue& param,
     _Outptr_result_maybenull_ ::CDependencyObject** ppReturnAPAsDO,
     _Outptr_result_maybenull_ IUnknown** ppReturnIREPFAsUnk)
@@ -1714,7 +1693,7 @@ _Check_return_ HRESULT AutomationPeer::GetElementFromPoint(
     *ppReturnAPAsDO = nullptr;
     *ppReturnIREPFAsUnk = nullptr;
 
-    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(this, &spTarget));
     IFC(spTarget.As(&spTargetAsAutomationPeer));
 
     // No need to type-cast, float is expected.
@@ -1726,15 +1705,14 @@ _Check_return_ HRESULT AutomationPeer::GetElementFromPoint(
     // handle and verify if returned object is an AP or a native UIA node
     if (spResult)
     {
-        RetrieveNativeNodeOrAPFromIInspectable(spResult.Get(), ppReturnAPAsDO, ppReturnIREPFAsUnk);
+        AutomationPeer::RetrieveNativeNodeOrAPFromIInspectable(spResult.Get(), ppReturnAPAsDO, ppReturnIREPFAsUnk);
     }
 
 Cleanup:
     RRETURN(hr);
 }
 
-_Check_return_ HRESULT AutomationPeer::GetFocusedElement(
-    _In_ CDependencyObject* nativeTarget,
+_Check_return_ HRESULT CAutomationPeer::GetFocusedElementWithOverride(
     _Outptr_result_maybenull_ ::CDependencyObject** ppReturnAPAsDO,
     _Outptr_result_maybenull_ IUnknown** ppReturnIREPFAsUnk)
 {
@@ -1747,7 +1725,7 @@ _Check_return_ HRESULT AutomationPeer::GetFocusedElement(
     *ppReturnAPAsDO = nullptr;
     *ppReturnIREPFAsUnk = nullptr;
 
-    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(this, &spTarget));
     IFC(spTarget.As(&spTargetAsAutomationPeer));
 
     IFC(spTargetAsAutomationPeer->GetFocusedElement(&spResult));
@@ -1755,7 +1733,7 @@ _Check_return_ HRESULT AutomationPeer::GetFocusedElement(
     // handle and verify if returned object is an AP or a native UIA node
     if (spResult)
     {
-        RetrieveNativeNodeOrAPFromIInspectable(spResult.Get(), ppReturnAPAsDO, ppReturnIREPFAsUnk);
+        AutomationPeer::RetrieveNativeNodeOrAPFromIInspectable(spResult.Get(), ppReturnAPAsDO, ppReturnIREPFAsUnk);
     }
 
 Cleanup:
@@ -1763,13 +1741,13 @@ Cleanup:
 }
 
 // Invoke the specified pattern methods
-_Check_return_ HRESULT AutomationPeer::UIATextRangeInvoke(
-    _In_ CDependencyObject* nativeTarget,
+_Check_return_ HRESULT CUIAPatternProvider::InvokeTextRange(
     _In_ XINT32 eFunction,
     _In_ XINT32 cParams,
     _In_ void* pvParams,
     _Out_ Automation::CValue* pReturnVal) noexcept
 {
+    const auto nativeTarget = m_pInteropObject;
     HRESULT hr = S_OK;
     DependencyObject* pMOROrTarget = NULL;
     IInspectable* pMOROrTargetAsIInspectable = NULL;
@@ -2282,14 +2260,14 @@ Cleanup:
 }
 
 // Invoke the specified pattern methods
-_Check_return_ HRESULT AutomationPeer::UIAPatternInvoke(
-    _In_ CDependencyObject* nativeTarget,
+_Check_return_ HRESULT CUIAPatternProvider::InvokePattern(
     _In_ UIAXcp::APPatternInterface ePatternInterface,
     _In_ XINT32 eFunction,
     _In_ XINT32 cParams,
     _In_ void* pvParams,
     _Out_ Automation::CValue* pReturnVal) noexcept
 {
+    const auto nativeTarget = m_pInteropObject;
     HRESULT hr = S_OK;
     DependencyObject* pMOROrTarget = NULL;
     IInspectable* pMOROrTargetAsIInspectable = NULL;
@@ -3550,7 +3528,7 @@ _Check_return_ HRESULT AutomationPeer::UIAPatternInvoke(
                         IFC(spCustomNavigationProvider->NavigateCustom(navigationDirection, &spResult));
                         if (spResult)
                         {
-                            RetrieveNativeNodeOrAPFromIInspectable(spResult.Get(), spReturnAPAsDO.ReleaseAndGetAddressOf(), &spReturnIREPFAsUnk);
+                            AutomationPeer::RetrieveNativeNodeOrAPFromIInspectable(spResult.Get(), spReturnAPAsDO.ReleaseAndGetAddressOf(), &spReturnIREPFAsUnk);
                         }
                         IFCEXPECT(2 == pReturnVal->GetArrayElementCount());
                         ppCurrentItem = (void**)pReturnVal->m_pvValue;
@@ -3674,14 +3652,13 @@ Cleanup:
 }
 
 // Callback from Core to Notify Owner to realse AP as no UIA client is holding on to it.
-_Check_return_ HRESULT AutomationPeer::NotifyNoUIAClientObjectForAP(_In_ CDependencyObject* nativeTarget)
+_Check_return_ HRESULT CAutomationPeer::NotifyOwnerOfReleasedUIAClient()
 {
     HRESULT hr = S_OK;
     DependencyObject* pTarget = NULL;
     xaml_automation_peers::IAutomationPeer* pAP = NULL;
 
-    IFCPTR(nativeTarget);
-    IFC(DirectUI::DependencyObject::FindRuntimeInterface(nativeTarget, &pTarget));
+    IFC(DirectUI::DependencyObject::FindRuntimeInterface(this, &pTarget));
     if(pTarget)
     {
         IFC(ctl::do_query_interface(pAP, pTarget));
@@ -3696,7 +3673,8 @@ Cleanup:
 }
 
 // Callback from Core to generate EventsSource for this AP if one exist.
-_Check_return_ HRESULT AutomationPeer::GenerateAutomationPeerEventsSource(_In_ CDependencyObject* nativeTarget, _In_ CDependencyObject* nativeTargetParent)
+_Check_return_ HRESULT CAutomationPeer::SetEventsSourceFromParent(
+    _In_ CDependencyObject* nativeTargetParent)
 {
     HRESULT hr = S_OK;
     DependencyObject* pTarget = NULL;
@@ -3704,10 +3682,9 @@ _Check_return_ HRESULT AutomationPeer::GenerateAutomationPeerEventsSource(_In_ C
     xaml_automation_peers::IAutomationPeer* pAP = NULL;
     xaml_automation_peers::IAutomationPeer* pAPParent = NULL;
 
-    IFCPTR(nativeTarget);
     IFCPTR(nativeTargetParent);
 
-    IFC(DirectUI::DependencyObject::FindRuntimeInterface(nativeTarget, &pTarget));
+    IFC(DirectUI::DependencyObject::FindRuntimeInterface(this, &pTarget));
     IFC(DirectUI::DependencyObject::FindRuntimeInterface(nativeTargetParent, &pTargetParent));
     if(pTarget && pTargetParent)
     {

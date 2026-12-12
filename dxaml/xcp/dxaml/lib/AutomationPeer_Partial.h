@@ -9,6 +9,9 @@ namespace Automation
     class CValue;
 }
 
+class CAutomationPeer;
+class CUIAPatternProvider;
+
 namespace DirectUI
 {
     class UIElement;
@@ -125,88 +128,6 @@ namespace DirectUI
             _Check_return_ HRESULT RaisePropertyChangedEventById(_In_ UIAXcp::APAutomationProperties propertyId, _In_ BOOLEAN oldValue, _In_ BOOLEAN newValue);
 
             // UIA callback
-            static _Check_return_ HRESULT GetAutomationPeerStringValue(
-                _In_ CDependencyObject* nativeTarget,
-                _In_ UIAXcp::APAutomationProperties eProperty,
-                _Out_writes_z_(*pcText) WCHAR* psText,
-                _Inout_ XINT32* pcText);
-
-            static _Check_return_ HRESULT GetAutomationPeerIntValue(
-                _In_ CDependencyObject* nativeTarget,
-                _In_ UIAXcp::APAutomationProperties eProperty,
-                _Inout_ XINT32* pcReturnValue);
-
-            static _Check_return_ HRESULT GetAutomationPeerPointValue(
-                _In_ CDependencyObject* nativeTarget,
-                _In_ UIAXcp::APAutomationProperties eProperty,
-                _Out_ XPOINTF* pReturnPoint);
-
-            static _Check_return_ HRESULT GetAutomationPeerRectValue(
-                _In_ CDependencyObject* nativeTarget,
-                _In_ UIAXcp::APAutomationProperties eProperty,
-                _Out_ XRECTF* pReturnRect);
-
-            static _Check_return_ HRESULT GetAutomationPeerAPValue(
-                _In_ CDependencyObject* nativeTarget,
-                _In_ UIAXcp::APAutomationProperties eProperty,
-                _Inout_ ::CDependencyObject** ppReturnAP);
-
-            static _Check_return_ HRESULT GetAutomationPeerDOValue(
-                _In_ CDependencyObject* nativeTarget,
-                _In_ UIAXcp::APAutomationProperties eProperty,
-                _Outptr_ ::CDependencyObject** ppReturnDO);
-
-            static _Check_return_ HRESULT CallAutomationPeerMethod(
-                _In_ CDependencyObject* nativeTarget,
-                _In_ XINT32 CallAutomationPeerMethod);
-
-            static _Check_return_ HRESULT Navigate(
-                _In_ CDependencyObject* nativeTarget,
-                _In_ UIAXcp::AutomationNavigationDirection direction,
-                _Outptr_result_maybenull_ ::CDependencyObject** ppReturnAPAsDO,
-                _Outptr_result_maybenull_ IUnknown** ppReturnIREPFAsUnk);
-
-            static _Check_return_ HRESULT GetAutomationPeerChildren(
-                _In_ CDependencyObject* nativeTarget,
-                _In_ XUINT32 CallAutomationPeerMethod,
-                _Inout_ XINT32* pcReturnAPChildren,
-                __deref_inout_ecount(*pcReturnAPChildren) ::CDependencyObject*** pppReturnAPChildren);
-
-            static _Check_return_ HRESULT GetPattern(
-                _In_ CDependencyObject* nativeTarget,
-                _Outptr_ CDependencyObject** nativeInterface,
-                _In_ UIAXcp::APPatternInterface ePatternInterface);
-
-            static _Check_return_ HRESULT GetElementFromPoint(
-                _In_ CDependencyObject* nativeTarget,
-                _In_ const CValue& param,
-                _Outptr_result_maybenull_ ::CDependencyObject** ppReturnAPAsDO,
-                _Outptr_result_maybenull_ IUnknown** ppReturnIREPFAsUnk);
-
-            static _Check_return_ HRESULT GetFocusedElement(
-                _In_ CDependencyObject* nativeTarget,
-                _Outptr_result_maybenull_ ::CDependencyObject** ppReturnAPAsDO,
-                _Outptr_result_maybenull_ IUnknown** ppReturnIREPFAsUnk);
-
-            static _Check_return_ HRESULT UIATextRangeInvoke(
-                _In_ CDependencyObject* nativeTarget,
-                _In_ XINT32 eFunction,
-                _In_ XINT32 cParams,
-                _In_ void* pvParams,
-                _Out_ Automation::CValue* pReturnVal) noexcept;
-
-            static _Check_return_ HRESULT UIAPatternInvoke(
-                _In_ CDependencyObject* nativeTarget,
-                _In_ UIAXcp::APPatternInterface ePatternInterface,
-                _In_ XINT32 eFunction,
-                _In_ XINT32 cParams,
-                _In_ void* pvParams,
-                _Out_ Automation::CValue* pReturnVal) noexcept;
-
-            static _Check_return_ HRESULT NotifyNoUIAClientObjectForAP(_In_ CDependencyObject* nativeTarget);
-
-            static _Check_return_ HRESULT GenerateAutomationPeerEventsSource(_In_ CDependencyObject* nativeTarget, _In_ CDependencyObject* nativeTargetParent);
-
             // Internal static methods
             static _Check_return_ HRESULT ListenerExistsHelper(
                 _In_ xaml_automation_peers::AutomationEvents eventId,
@@ -245,6 +166,9 @@ namespace DirectUI
             static _Check_return_ HRESULT SetCValueFromString(_In_ Automation::CValue* pBox, _In_opt_ HSTRING value);
             static _Check_return_ HRESULT BoxArrayOfHStrings(Automation::CValue* pReturnVal, XINT32 nLength, HSTRING* phsArray);
             static _Check_return_ HRESULT BoxArrayOfRawElementProviderSimple(Automation::CValue* pReturnVal, XINT32 nLength, xaml_automation::Provider::IIRawElementProviderSimple** prepsArray);
+            friend class ::CAutomationPeer;
+            friend class ::CUIAPatternProvider;
+
             static _Check_return_ HRESULT GetAutomationPeerDOValueFromIterable(_In_ CDependencyObject* nativeTarget, _In_ UIAXcp::APAutomationProperties eProperty, _Outptr_::CDependencyObject** ppReturnDO);
     };
 }

@@ -78,6 +78,19 @@ public:
     }
 
 protected:
+    _Check_return_ HRESULT InvokeTextRange(
+        _In_ XINT32 eFunction,
+        _In_ XINT32 cParams,
+        _In_ void* pvParams,
+        _Out_ Automation::CValue* pReturnVal) noexcept;
+
+    _Check_return_ HRESULT InvokePattern(
+        _In_ UIAXcp::APPatternInterface ePatternInterface,
+        _In_ XINT32 eFunction,
+        _In_ XINT32 cParams,
+        _In_ void* pvParams,
+        _Out_ Automation::CValue* pReturnVal) noexcept;
+
     static _Check_return_ HRESULT UnboxArrayOfStrings(_In_ const Automation::CValue &source, _Out_ XINT32 *cRetVal, _Out_writes_(*cRetVal) xstring_ptr** ppstrRetVal);
 
 public:
