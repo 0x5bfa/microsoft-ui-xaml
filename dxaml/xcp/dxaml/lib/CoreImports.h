@@ -116,44 +116,8 @@ namespace CoreImports
         _In_reads_(nResults) void *pvUIElement,
         _In_ XINT32 nResults);
 
-    _Check_return_ HRESULT Host_GetActualHeight(
-        _In_ CCoreServices* pCore,
-        _Out_ XUINT32* pnActualHeight);
-
-    _Check_return_ HRESULT Host_GetActualWidth(
-        _In_ CCoreServices* pCore,
-        _Out_ XUINT32* pnActualWidth);
-
-    _Check_return_ HRESULT Host_GetEnableFrameRateCounter(
-        _In_ CCoreServices* pCore,
-        _Out_ bool* pbEnableFrameRateCounter);
-
-    _Check_return_ HRESULT Host_SetEnableFrameRateCounter(
-        _In_ CCoreServices* pCore,
-        _In_ bool bEnableFrameRateCounter);
-
     _Check_return_ HRESULT Input_GetKeyboardModifiers(
         _Out_ wsy::VirtualKeyModifiers* pnKeyboardModifiers);
-
-    _Check_return_ HRESULT Application_SetVisualRoot(
-        _In_ CCoreServices* pCore,
-        _In_ CUIElement* pRootVisual);
-
-    _Check_return_ HRESULT Application_SetRootScrollViewer(
-        _In_ CCoreServices* pCore,
-        _In_opt_ CScrollContentControl* pRootScrollViewer,
-        _In_opt_ CContentPresenter* pContentPresenter);
-
-    _Check_return_ HRESULT Application_GetInputPaneState(
-        _In_ CUIElement* pElement,
-        _Out_ DirectUI::InputPaneState* pInputPaneState,
-        _Out_ XRECTF* pInputPaneBounds);
-
-    _Check_return_ HRESULT Application_LoadComponent(
-        _In_ CCoreServices* pCore,
-        _In_ CDependencyObject* pComponent,
-        _In_ const xstring_ptr& strUri,
-        _In_ ::ComponentResourceLocation resourceLocation);
 
     _Check_return_ HRESULT FocusManager_CanHaveFocusableChildren(
         _In_ CDependencyObject* pElement,
@@ -310,11 +274,6 @@ namespace CoreImports
         _In_ CCoreServices* pCore,
         _In_ DirectUI::ManagedEvent nManagedEventIndex,
         _In_ bool bWantsToHandleEvent);
-
-    _Check_return_ HRESULT CreateObjectByTypeIndex(
-        _In_ CCoreServices* pCore,
-        _In_ KnownTypeIndex iTypeIndex,
-        _Out_ CDependencyObject** ppObject);
 
     _Check_return_ HRESULT GetClassFullName(
         _In_ CCoreServices* pCore,
@@ -489,8 +448,6 @@ namespace CoreImports
         _In_ bool bIsForHorizontalSnapPoints,
         _In_ bool bNotifyChanges);
 
-    _Check_return_ HRESULT Application_JupiterComplete(_In_ CDependencyObject* pDo);
-
     _Check_return_ HRESULT Storyboard_SetTarget(
         _In_ CTimeline* pTimeline,
         _In_ CDependencyObject* pTarget);
@@ -506,16 +463,6 @@ namespace CoreImports
         _In_opt_ IInspectable* pDragDropAsyncOperation = nullptr,
         _Inout_opt_ DirectUI::DataPackageOperation* pAcceptedOperation = nullptr,
         _In_opt_ CDependencyObject* hitTestRoot = nullptr);
-
-    _Check_return_ HRESULT CoreServices_GetCustomResourceLoader(
-        _In_ CCoreServices *pCore,
-        _Outptr_ ICustomResourceLoader **ppLoader);
-
-    _Check_return_ HRESULT CoreServices_TryGetApplicationResource(
-        _In_ CCoreServices *pCore,
-        _In_ const xstring_ptr& strUri,
-        _Outptr_result_maybenull_ IPALMemory **ppMemory,
-        _Out_ bool *pfIsBinaryXaml);
 
     _Check_return_ HRESULT CoreServices_CombineResourceUri(
         _In_ CCoreServices *pCore,

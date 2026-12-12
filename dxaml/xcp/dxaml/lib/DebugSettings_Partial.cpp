@@ -20,9 +20,9 @@ _Check_return_ HRESULT DebugSettings::get_EnableFrameRateCounterImpl(_Out_ BOOLE
 
     IFC_RETURN(DXamlServices::IsDXamlCoreInitialized() ? S_OK : RPC_E_WRONG_THREAD);
     DXamlCore* pCore = DXamlCore::GetCurrent();
-    IFCEXPECT_RETURN(pCore);
+    IFCEXPECT_RETURN(pCore && pCore->GetHandle());
 
-    IFC_RETURN(CoreImports::Host_GetEnableFrameRateCounter(pCore->GetHandle(), &value));
+    IFC_RETURN(pCore->GetFrameRateCounterEnabled(&value));
     *pValue = !!value;
 
     return S_OK;
@@ -32,9 +32,9 @@ _Check_return_ HRESULT DebugSettings::put_EnableFrameRateCounterImpl(_In_ BOOLEA
 {
     IFC_RETURN(DXamlServices::IsDXamlCoreInitialized() ? S_OK : RPC_E_WRONG_THREAD);
     DXamlCore* pCore = DXamlCore::GetCurrent();
-    IFCEXPECT_RETURN(pCore);
+    IFCEXPECT_RETURN(pCore && pCore->GetHandle());
 
-    IFC_RETURN(CoreImports::Host_SetEnableFrameRateCounter(pCore->GetHandle(), !!value));
+    IFC_RETURN(pCore->SetFrameRateCounterEnabled(!!value));
 
     return S_OK;
 }

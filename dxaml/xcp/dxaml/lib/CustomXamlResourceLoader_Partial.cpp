@@ -39,7 +39,8 @@ namespace DirectUI
         IFCPTR(ppValue);
         *ppValue = NULL;
 
-        IFC(CoreImports::CoreServices_GetCustomResourceLoader(DXamlCore::GetCurrent()->GetHandle(), &pInternalLoader));
+        pInternalLoader = DXamlCore::GetCurrent()->GetCustomResourceLoader();
+        AddRefInterface(pInternalLoader);
         if (pInternalLoader)
         {
             pLoaderWrapper = static_cast<CustomXamlResourceLoaderWrapper*>(pInternalLoader);

@@ -13,6 +13,10 @@
 #include "ImageProvider.h"
 #include "ImageTaskDispatcher.h"
 #include "InputPaneHandler.h"
+#include "InputServices.h"
+#include "InputManager.h"
+#include "ScrollContentControl.h"
+#include "ContentPresenter.h"
 #include "hwsurfacecache.h"
 #include "WinTextCore.h"
 #include "hwtexturemgr.h"
@@ -3219,6 +3223,19 @@ HRESULT CCoreServices::LoadXamlResource(
 }
 
 _Check_return_
+_Check_return_ HRESULT CCoreServices::TryGetApplicationResource(
+    _In_ const xstring_ptr& uri,
+    _Outptr_result_maybenull_ IPALMemory** memory,
+    _Out_ bool* isBinaryXaml)
+{
+    xref_ptr<IPALUri> resourceUri;
+    *memory = nullptr;
+    *isBinaryXaml = false;
+    IFC_RETURN(gps->UriCreate(uri.GetCount(), uri.GetBuffer(), resourceUri.ReleaseAndGetAddressOf()));
+    IFC_NOTRACE_RETURN(TryLoadXamlResource(resourceUri, isBinaryXaml, memory, nullptr));
+    return S_OK;
+}
+
 HRESULT CCoreServices::TryLoadXamlResource(
     _In_            IPALUri       *pUri,
     _Out_           bool          *pfHasBinaryFile,
@@ -3600,6 +3617,106 @@ CCoreServices::ApplicationStartupEventComplete(
 //
 //
 //------------------------------------------------------------------------
+
+_Check_return_ HRESULT CCoreServices::SetApplicationVisualRoot(_In_opt_ CUIElement* visual)
+{
+    const auto host = GetBrowserHost();
+    IFCEXPECT_RETURN(host);
+    if (const auto deployment = GetDeployment())
+    {
+        if (const auto application = deployment->m_pApplication)
+        {
+            ReplaceInterface(application->m_pRootVisual, visual);
+            application->m_fRootVisualSet = true;
+
+            if (visual)
+            {
+                // Associate the root immediately so the app can query it during startup.
+                const auto contentRoot = GetContentRootCoordinator()->Unsafe_IslandsIncompatible_CoreWindowContentRoot();
+                visual->SetVisualTree(contentRoot->GetVisualTreeNoRef());
+            }
+            host->FireApplicationStartupEventComplete();
+        }
+        else
+        {
+            // An application constructor can set the root before the deployment has an application.
+            ReplaceInterface(deployment->m_pTempRootVisual, visual);
+        }
+    }
+
+    TraceApplicationStartupInfo();
+    return S_OK;
+}
+
+_Check_return_ HRESULT CCoreServices::SetApplicationRootScrollViewer(
+    _In_opt_ CScrollContentControl* viewer,
+    _In_opt_ CContentPresenter* presenter)
+{
+    if (getVisualRoot())
+    {
+        const auto contentRoot = GetContentRootCoordinator()->Unsafe_IslandsIncompatible_CoreWindowContentRoot();
+        contentRoot->GetInputManager().DestroyInputPaneHandler();
+    }
+
+    if (const auto deployment = GetDeployment())
+    {
+        if (const auto application = deployment->m_pApplication)
+        {
+            ReplaceInterface(application->m_pRootScrollViewer, viewer);
+            ReplaceInterface(application->m_pRootContentPresenter, presenter);
+        }
+        else
+        {
+            ReplaceInterface(deployment->m_pTempRootScrollViewer, viewer);
+            ReplaceInterface(deployment->m_pTempRootContentPresenter, presenter);
+        }
+    }
+
+    if (viewer)
+    {
+        viewer->SetRootScrollViewer(true);
+    }
+    return S_OK;
+}
+
+_Check_return_ HRESULT CCoreServices::GetWindowWidth(_Out_ XUINT32* width)
+{
+    IFCEXPECT_RETURN(width);
+    *width = 0;
+    const auto host = GetBrowserHost();
+    IFCEXPECT_RETURN(host);
+    IFC_RETURN(host->GetActualWidth(width));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CCoreServices::GetWindowHeight(_Out_ XUINT32* height)
+{
+    IFCEXPECT_RETURN(height);
+    *height = 0;
+    const auto host = GetBrowserHost();
+    IFCEXPECT_RETURN(host);
+    IFC_RETURN(host->GetActualHeight(height));
+    return S_OK;
+}
+
+_Check_return_ HRESULT CCoreServices::GetFrameRateCounterEnabled(_Out_ bool* enabled)
+{
+    IFCEXPECT_RETURN(enabled);
+    const auto host = GetBrowserHost();
+    IFCEXPECT_RETURN(host);
+    bool value = false;
+    IFC_RETURN(host->get_EnableFrameRateCounter(&value));
+    *enabled = value;
+    return S_OK;
+}
+
+_Check_return_ HRESULT CCoreServices::SetFrameRateCounterEnabled(bool enabled)
+{
+    const auto host = GetBrowserHost();
+    IFCEXPECT_RETURN(host);
+    IFC_RETURN(host->set_EnableFrameRateCounter(enabled));
+    return S_OK;
+}
 
 _Check_return_ HRESULT
 CCoreServices::SetCurrentApplication(_In_opt_ CApplication *pApplication)

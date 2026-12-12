@@ -915,13 +915,14 @@ _Check_return_ HRESULT ToolTip::PerformMousePlacementWithPopup(
     wf::Rect intersectionRect = {};
 
     DXamlCore* pCore = DXamlCore::GetCurrent();
-    IFC_RETURN(CoreImports::Host_GetActualWidth(static_cast<CCoreServices*>(pCore->GetHandle()), &screenWidth));
+    IFCEXPECT_RETURN(pCore && pCore->GetHandle());
+    IFC_RETURN(pCore->GetWindowWidth(&screenWidth));
     // TODO: Fix this with HMON changes (#27504100)
     if (screenWidth == 0)
     {
         screenWidth = 65535;
     }
-    IFC_RETURN(CoreImports::Host_GetActualHeight(static_cast<CCoreServices*>(pCore->GetHandle()), &screenHeight));
+    IFC_RETURN(pCore->GetWindowHeight(&screenHeight));
     if (screenHeight == 0)
     {
         screenHeight = 65535;

@@ -550,11 +550,13 @@ _Check_return_ HRESULT FrameworkApplication::LoadComponent(
         IFCEXPECT_RETURN(pCoreDO);
     }
 
-    HRESULT hr = CoreImports::Application_LoadComponent(
-        pCore->GetHandle(),
-        pCoreDO,
-        strUri,
-        static_cast<::ComponentResourceLocation>(resourceLocation));
+    wrl::ComPtr<IPALUri> uri;
+    auto hr = gps->UriCreate(strUri.GetCount(), strUri.GetBuffer(), &uri);
+    if (SUCCEEDED(hr))
+    {
+        uri->SetComponentResourceLocation(static_cast<::ComponentResourceLocation>(resourceLocation));
+        hr = CApplication::LoadComponent(pCore, pCoreDO, uri.Get());
+    }
 
     if (FAILED(hr))
     {

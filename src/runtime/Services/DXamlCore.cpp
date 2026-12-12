@@ -99,6 +99,7 @@
 #include "DebugSettings_Partial.h"
 #include <windowscollections.h>
 #include "RootScale.h"
+#include "InputManager.h"
 #include "XamlRoot.g.h"
 #include <windows.graphics.display.h>
 #include <switcher.h>
@@ -680,12 +681,13 @@ _Check_return_ HRESULT DXamlCore::EnsureCoreApplicationInitialized()
     if (!m_pDOCoreApp)
     {
         FrameworkApplication* applicationNoRef = nullptr;
-        IFC(CoreImports::CreateObjectByTypeIndex(
-            GetHandle(),
-            KnownTypeIndex::Application,
-            &m_pDOCoreApp));
-
-        IFC(CoreImports::Application_JupiterComplete(m_pDOCoreApp));
+        IFC(CreateObject(MetadataAPI::GetClassInfoByIndex(KnownTypeIndex::Application), xstring_ptr::NullString(), &m_pDOCoreApp));
+        {
+            CApplication* application = nullptr;
+            IFC(DoPointerCast(application, m_pDOCoreApp));
+            IFC(SetCurrentApplication(nullptr));
+            IFC(GetDeployment()->JupiterComplete(application));
+        }
 
         // automatic loading of app.xaml
         applicationNoRef = FrameworkApplication::GetCurrentNoRef();
@@ -734,7 +736,7 @@ bool DXamlCore::ShouldTryLoadAppXaml(const xstring_ptr& appXamlLocation) const
     xref_ptr<IPALMemory> appXamlMemory;
     bool isBinaryXaml = false;
     // don't attempt to auto-load app.xaml if it doesn't exist
-    return SUCCEEDED(CoreImports::CoreServices_TryGetApplicationResource(GetHandle(), appXamlLocation, appXamlMemory.ReleaseAndGetAddressOf(), &isBinaryXaml));
+    return SUCCEEDED(TryGetApplicationResource(appXamlLocation, appXamlMemory.ReleaseAndGetAddressOf(), &isBinaryXaml));
 }
 
 template<class T>
@@ -3539,16 +3541,13 @@ DXamlCore::GetInputPaneOccludeRect(
         return S_OK;
     }
 
-    InputPaneState inputPaneState = InputPaneState::InputPaneHidden;
     const float zoomScale = RootScale::GetRasterizationScaleForElement(element);
     XRECTF inputPaneBounds = {};
 
     *inputPaneOccludeRectInDips = { 0 };
 
-    IFC_RETURN(CoreImports::Application_GetInputPaneState(
-        element,
-        &inputPaneState,
-        &inputPaneBounds));
+    const auto contentRoot = VisualTree::GetContentRootForElement(element);
+    IFC_RETURN(contentRoot->GetInputManager().GetInputPaneBounds(&inputPaneBounds));
 
     inputPaneOccludeRectInDips->X = inputPaneBounds.X / zoomScale;
     inputPaneOccludeRectInDips->Y = inputPaneBounds.Y / zoomScale;

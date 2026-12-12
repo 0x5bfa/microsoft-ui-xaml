@@ -90,7 +90,7 @@ _Check_return_ HRESULT ContentManager::SetContent(_In_opt_ xaml::IUIElement* pCo
     if (m_isUwpWindowContent)
     {
         IFC_RETURN((static_cast<CCoreServices*>(pCore->GetHandle()))->SetRootVisualResetEventSignaledStatus(FALSE));
-        IFC_RETURN(CoreImports::Application_SetVisualRoot(pCore->GetHandle(), pContentNativePeerNoRef));
+        IFC_RETURN(pCore->SetApplicationVisualRoot(pContentNativePeerNoRef));
     }
 
     m_owner->RemovePtrValue(m_Content);
@@ -128,7 +128,7 @@ _Check_return_ HRESULT ContentManager::ClearRootScrollViewer()
     if (m_isUwpWindowContent)
     {
         // clear core's reference to the current RSV
-        IFC(CoreImports::Application_SetRootScrollViewer(DXamlCore::GetCurrent()->GetHandle(), NULL /*pRootScrollViewer*/, NULL/*pRootScrollContentPresenter*/));
+        IFC(DXamlCore::GetCurrent()->SetApplicationRootScrollViewer(NULL /*pRootScrollViewer*/, NULL/*pRootScrollContentPresenter*/));
     }
 
     m_owner->RemovePtrValue(m_RootScrollViewer);
@@ -236,8 +236,7 @@ _Check_return_ HRESULT ContentManager::CreateRootScrollViewer(_In_ xaml::IUIElem
         // the initialization of the application.
 
         // Set the root ScrollViewer
-        IFC(CoreImports::Application_SetRootScrollViewer(
-            DXamlCore::GetCurrent()->GetHandle(),
+        IFC(DXamlCore::GetCurrent()->SetApplicationRootScrollViewer(
             static_cast<CScrollContentControl*>(pRootScrollViewerNativePeerNoRef),
             spRootSVContentPresenter ? static_cast<CContentPresenter*>(spRootSVContentPresenter->GetHandle()) : NULL));
     }

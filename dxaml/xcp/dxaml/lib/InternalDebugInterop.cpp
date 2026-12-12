@@ -955,7 +955,8 @@ InternalDebugInterop::GetShowingFrameCounter(
 
     *pbFrameCounterEnabled = false;
 
-    IFC_RETURN(CoreImports::Host_GetEnableFrameRateCounter(pCoreServices, &bEnabled));
+    IFCEXPECT_RETURN(pCoreServices);
+    IFC_RETURN(pCoreServices->GetFrameRateCounterEnabled(&bEnabled));
 
     *pbFrameCounterEnabled = !!bEnabled;
 
@@ -979,7 +980,8 @@ InternalDebugInterop::SetShowingFrameCounter(
     bool bEnabled = bFrameCounterEnabled;
     CCoreServices *pCoreServices = GetCore();
 
-    IFC_RETURN(CoreImports::Host_SetEnableFrameRateCounter(pCoreServices, bEnabled));
+    IFCEXPECT_RETURN(pCoreServices);
+    IFC_RETURN(pCoreServices->SetFrameRateCounterEnabled(bEnabled));
 
     return S_OK;
 }

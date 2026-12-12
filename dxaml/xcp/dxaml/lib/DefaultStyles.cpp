@@ -114,7 +114,7 @@ _Check_return_ HRESULT StyleCache::LoadStylesFromResourceUri(
 
     *pfResourceLocated = FALSE;
 
-    if (FAILED(CoreImports::CoreServices_TryGetApplicationResource(DXamlCore::GetCurrent()->GetHandle(), strResourceUri, spXamlMemory.ReleaseAndGetAddressOf(), &bIsBinaryXaml)))
+    if (FAILED(DXamlCore::GetCurrent()->TryGetApplicationResource(strResourceUri, spXamlMemory.ReleaseAndGetAddressOf(), &bIsBinaryXaml)))
     {
         return S_OK;
     }

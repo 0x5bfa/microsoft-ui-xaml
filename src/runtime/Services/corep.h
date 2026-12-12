@@ -77,6 +77,8 @@ class CTransform;
 class CBrush;
 class CSolidColorBrush;
 class CCoreServices;
+class CContentPresenter;
+class CScrollContentControl;
 class CMediaQueue;
 class CMediaQueueManager;
 class CDeployment;
@@ -1197,6 +1199,18 @@ public:
     XUINT32 GetIdentity(){ return m_objIdentity;}
 
     _Check_return_ HRESULT SetCurrentApplication(_In_opt_ CApplication *pApplication);
+    _Check_return_ HRESULT SetApplicationVisualRoot(_In_opt_ CUIElement* visual);
+    _Check_return_ HRESULT SetApplicationRootScrollViewer(
+        _In_opt_ CScrollContentControl* viewer,
+        _In_opt_ CContentPresenter* presenter);
+    _Check_return_ HRESULT GetWindowWidth(_Out_ XUINT32* width);
+    _Check_return_ HRESULT GetWindowHeight(_Out_ XUINT32* height);
+    _Check_return_ HRESULT GetFrameRateCounterEnabled(_Out_ bool* enabled);
+    _Check_return_ HRESULT SetFrameRateCounterEnabled(bool enabled);
+    _Check_return_ HRESULT TryGetApplicationResource(
+        _In_ const xstring_ptr& uri,
+        _Outptr_result_maybenull_ IPALMemory** memory,
+        _Out_ bool* isBinaryXaml);
 
     // Get/set the window render target currently attached to this object.
     void NWSetWindowRenderTarget(_In_opt_ CWindowRenderTarget *pWindowRenderTarget);
