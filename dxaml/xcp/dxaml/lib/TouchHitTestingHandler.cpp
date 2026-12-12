@@ -361,8 +361,8 @@ TouchHitTestingHandler::TouchHitTestingInternal(
     hitTestRect.Width = touchBoundsNoPlateau.Width;
     hitTestRect.Height = touchBoundsNoPlateau.Height;
 
-    // CoreImports::UIElement_HitTestRect is relative to the public root visual and will apply the inverse plateau scale as needed.
-    hr = CoreImports::UIElement_HitTestRect(
+    // VisualTree::HitTestRect is relative to the public root visual and will apply the inverse plateau scale as needed.
+    hr = VisualTree::HitTestRect(
         inputs.subtreeRootElement,
         pCore->GetHandle(),
         hitTestRect,
@@ -549,7 +549,7 @@ TouchHitTestingHandler::TouchHitTestingInternal(
     }
 
 Cleanup:
-    VERIFYHR(CoreImports::UIElement_DeleteList(pElements, nCount));
+    VERIFYHR(VisualTree::ReleaseHitTestElements(pElements, nCount));
     ReleaseInterface(pSubElementsIterable);
     ReleaseInterface(pSubElementsIterator);
     ReleaseInterface(pPointsIterable);

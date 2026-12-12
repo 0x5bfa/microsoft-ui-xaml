@@ -359,7 +359,8 @@ _Check_return_ HRESULT RepositionThemeTransition::PrepareState()
     IFC(put_GeneratedStaggerFunction(pStagger));
 
     // Force use of staggering.
-    IFC(CoreImports::Transition_SetIsStaggeringEnabled(static_cast<CTransition*>(GetHandle()), true));
+    IFCPTR(GetHandle());
+    static_cast<CTransition*>(GetHandle())->SetIsStaggeringEnabled(true);
 
 Cleanup:
     ctl::release_interface(pStagger);
@@ -374,7 +375,8 @@ _Check_return_ HRESULT RepositionThemeTransition::OnPropertyChanged2(
     switch (args.m_pDP->GetIndex())
     {
     case KnownPropertyIndex::RepositionThemeTransition_IsStaggeringEnabled:
-        IFC_RETURN(CoreImports::Transition_SetIsStaggeringEnabled(static_cast<CTransition*>(GetHandle()), args.m_pNewValue->AsBool()));
+        IFCPTR_RETURN(GetHandle());
+        static_cast<CTransition*>(GetHandle())->SetIsStaggeringEnabled(args.m_pNewValue->AsBool());
         break;
     }
 
@@ -1477,7 +1479,8 @@ _Check_return_ HRESULT EntranceThemeTransition::OnPropertyChanged2(
     switch (args.m_pDP->GetIndex())
     {
         case KnownPropertyIndex::EntranceThemeTransition_IsStaggeringEnabled:
-            IFC(CoreImports::Transition_SetIsStaggeringEnabled(static_cast<CTransition*>(GetHandle()), args.m_pNewValue->AsBool()));
+            IFCPTR(GetHandle());
+            static_cast<CTransition*>(GetHandle())->SetIsStaggeringEnabled(args.m_pNewValue->AsBool());
             break;
     }
 

@@ -93,29 +93,6 @@ template <typename T> class xref_ptr;
 
 namespace CoreImports
 {
-    _Check_return_ HRESULT UIElement_HitTestPoint(
-        _In_opt_ CUIElement *pvUIElement,
-        _In_ CCoreServices *pContext,
-        _In_ XPOINTF ptHit,
-        _In_ bool canHitDisabledElements,
-        _In_ bool canHitInvisibleElements,
-        _Out_ XINT32 *pnCount,
-        _Outptr_result_buffer_(*pnCount) CUIElement*** ppElements);
-
-    _Check_return_ HRESULT UIElement_HitTestRect(
-        _In_opt_ CUIElement *pvUIElement,
-        _In_ CCoreServices *pContext,
-        _In_ XRECTF rcHit,
-        _In_ bool canHitDisabledElements,
-        _In_ bool canHitInvisibleElements,
-        _Out_ XINT32 *pnCount,
-        _Outptr_result_buffer_(*pnCount) CUIElement*** ppElements,
-        _Out_ bool *isRootNull);
-
-    _Check_return_ HRESULT UIElement_DeleteList(
-        _In_reads_(nResults) void *pvUIElement,
-        _In_ XINT32 nResults);
-
     _Check_return_ HRESULT Input_GetKeyboardModifiers(
         _Out_ wsy::VirtualKeyModifiers* pnKeyboardModifiers);
 
@@ -195,10 +172,6 @@ namespace CoreImports
     _Check_return_ HRESULT LayoutManager_GetLayoutTickForTransition(
         _In_ CUIElement* pTarget,
         _Out_ XINT16* pTick);
-
-    _Check_return_ HRESULT Transition_SetIsStaggeringEnabled(
-        _In_ void* pTransition,
-        _In_ bool value);
 
     _Check_return_ HRESULT UIElement_SetDeferUnlinkContainer(
         _In_ CUIElement* pTarget);
@@ -283,24 +256,6 @@ namespace CoreImports
     _Check_return_ HRESULT ContentControl_TryGetContentTemplateRoot(
         _In_ CContentControl* pContentControl,
         _Outptr_ CUIElement** ppContentTemplateRoot);
-
-    _Check_return_ HRESULT ScrollContentControl_SetRootScrollViewerOriginalHeight(
-        _In_ CScrollContentControl* pScrollContentControl,
-        _In_ XFLOAT fOriginalHeight);
-
-    _Check_return_ HRESULT ScrollContentControl_SetRootScrollViewerSetting(
-        _In_ CScrollContentControl* pScrollContentControl,
-        _In_ XUINT8 setting,
-        _In_ bool bValue);
-
-    _Check_return_ HRESULT ScrollContentControl_GetRootScrollViewerSetting(
-        _In_ CScrollContentControl* pScrollContentControl,
-        _In_ XUINT8 setting,
-        _Out_ bool& bValue);
-
-    _Check_return_ HRESULT ScrollContentControl_SetFocusOnFlyoutLightDismissPopupByPointer(
-        _In_ CScrollContentControl* pScrollContentControl,
-        _Out_ bool* pfIsFocusedOnLightDismissPopupOfFlyout);
 
         _Check_return_ HRESULT RefreshXamlSchemaContext(
         _In_ CCoreServices* pCore);

@@ -227,8 +227,9 @@ _Check_return_ HRESULT ContentManager::CreateRootScrollViewer(_In_ xaml::IUIElem
 
     // Root SV will apply the template to bind the content with page content when the root SV is entered in the tree.
     // This is for firing the loaded event on the right time stead of delaying with Measure happening.
-    IFC(CoreImports::ScrollContentControl_SetRootScrollViewerSetting(static_cast<CScrollContentControl*>(pRootScrollViewerNativePeerNoRef), 0x01 /* RootScrollViewerSetting_ApplyTemplate */, TRUE /* fApplyTemplate */));
-    IFC(CoreImports::ScrollContentControl_SetRootScrollViewerOriginalHeight(static_cast<CScrollContentControl*>(pRootScrollViewerNativePeerNoRef), windowBounds.Height));
+    IFCEXPECT(pRootScrollViewerNativePeerNoRef);
+    static_cast<CScrollContentControl*>(pRootScrollViewerNativePeerNoRef)->SetRootScrollViewerSettingApplyTemplate(true);
+    static_cast<CScrollContentControl*>(pRootScrollViewerNativePeerNoRef)->SetRootScrollViewerOriginalHeight(windowBounds.Height);
 
     if (m_isUwpWindowContent)
     {
@@ -308,11 +309,9 @@ _Check_return_ HRESULT ContentManager::OnWindowSizeChanged()
     {
         CUIElement* pRootScrollViewerNativePeerNoRef = NULL;
         pRootScrollViewerNativePeerNoRef = static_cast<CUIElement*>(spRootScrollViewerAsUE.Cast<DirectUI::UIElement>()->GetHandle());
-        IFC(CoreImports::ScrollContentControl_SetRootScrollViewerSetting(
-            static_cast<CScrollContentControl*>(pRootScrollViewerNativePeerNoRef),
-            0x02 /* RootScrollViewerSetting_ProcessWindowSizeChanged */,
-            TRUE /* window size changed */));
-        IFC(CoreImports::ScrollContentControl_SetRootScrollViewerOriginalHeight(static_cast<CScrollContentControl*>(pRootScrollViewerNativePeerNoRef), windowBounds.Height));
+        IFCEXPECT(pRootScrollViewerNativePeerNoRef);
+        static_cast<CScrollContentControl*>(pRootScrollViewerNativePeerNoRef)->SetRootScrollViewerSettingWindowSizeChanged(true);
+        static_cast<CScrollContentControl*>(pRootScrollViewerNativePeerNoRef)->SetRootScrollViewerOriginalHeight(windowBounds.Height);
     }
 
 Cleanup:
@@ -328,21 +327,13 @@ _Check_return_ HRESULT ContentManager::OnRootScrollViewerSizeChanged(
 
     if (SUCCEEDED(ctl::do_query_interface(spRootScrollViewerAsUE, pSender)))
     {
-        bool bIsProcessWindowSizeChanged = false;
-
         CUIElement* pRootScrollViewerNativePeerNoRef = static_cast<CUIElement*>(spRootScrollViewerAsUE.Cast<DirectUI::UIElement>()->GetHandle());
 
-        IFC(CoreImports::ScrollContentControl_GetRootScrollViewerSetting(
-                static_cast<CScrollContentControl*>(pRootScrollViewerNativePeerNoRef),
-                0x02 /* RootScrollViewerSetting_ProcessWindowSizeChanged */,
-                bIsProcessWindowSizeChanged));
-
-        if (bIsProcessWindowSizeChanged)
+        IFCEXPECT(pRootScrollViewerNativePeerNoRef);
+        const auto viewer = static_cast<CScrollContentControl*>(pRootScrollViewerNativePeerNoRef);
+        if (viewer->HasRootScrollViewerProcessWindowSizeChanged())
         {
-            IFC(CoreImports::ScrollContentControl_SetRootScrollViewerSetting(
-                    static_cast<CScrollContentControl*>(pRootScrollViewerNativePeerNoRef),
-                    0x02 /* RootScrollViewerSetting_ProcessWindowSizeChanged */,
-                    FALSE /* window size changed */));
+            viewer->SetRootScrollViewerSettingWindowSizeChanged(false);
         }
     }
 

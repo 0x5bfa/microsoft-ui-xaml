@@ -565,24 +565,6 @@ CTransition::~CTransition()
     ReleaseInterface(m_pStaggerFunction);
 }
 
-namespace CoreImports
-{
-    _Check_return_ HRESULT Transition_SetIsStaggeringEnabled(
-        _In_ void *pTransition,
-        _In_ bool value)
-    {
-        CTransition *pElement = NULL;
-
-        // Do paramater validation
-        IFCPTR_RETURN(pTransition);
-        pElement = static_cast<CTransition*>(pTransition);
-
-        pElement->SetIsStaggeringEnabled(value);
-
-        return S_OK;
-    }
-}
-
 //------------------------------------------------------------------------
 //
 //  Synopsis: Allows the current transition to prepare snapshot data.

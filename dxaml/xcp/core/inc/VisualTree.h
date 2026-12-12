@@ -112,6 +112,29 @@ public:
 
     void CloseAllPopupsForTreeReset();
 
+    static _Check_return_ HRESULT HitTestPoint(
+        _In_opt_ CUIElement *pvUIElement,
+        _In_ CCoreServices *pContext,
+        _In_ XPOINTF ptHit,
+        _In_ bool canHitDisabledElements,
+        _In_ bool canHitInvisibleElements,
+        _Out_ XINT32 *pnCount,
+        _Outptr_result_buffer_(*pnCount) CUIElement*** ppElements);
+
+    static _Check_return_ HRESULT HitTestRect(
+        _In_opt_ CUIElement *pvUIElement,
+        _In_ CCoreServices *pContext,
+        _In_ XRECTF rcHit,
+        _In_ bool canHitDisabledElements,
+        _In_ bool canHitInvisibleElements,
+        _Out_ XINT32 *pnCount,
+        _Outptr_result_buffer_(*pnCount) CUIElement*** ppElements,
+        _Out_ bool *isRootNull);
+
+    static _Check_return_ HRESULT ReleaseHitTestElements(
+        _In_reads_(nResults) void *pvUIElement,
+        _In_ XINT32 nResults);
+
     IInspectable* GetOrCreateXamlRootNoRef();
     IInspectable* GetXamlRootNoRef() const;
     void ReleaseXamlRoot();

@@ -231,7 +231,7 @@ VisualTreeHelper::FindElementsInHostCoordinatesPointStatic(
         pCoreDONoRef = spSubTreeAsDO.Cast<DependencyObject>()->GetHandle();
     }
 
-    IFC(CoreImports::UIElement_HitTestPoint(
+    IFC(VisualTree::HitTestPoint(
         static_cast<CUIElement*>(pCoreDONoRef),
         static_cast<CCoreServices*>(pCore->GetHandle()),
         point,
@@ -274,7 +274,7 @@ VisualTreeHelper::FindElementsInHostCoordinatesRectStatic(
         pCoreDONoRef = spSubTreeAsDO.Cast<DependencyObject>()->GetHandle();
     }
 
-    IFC(CoreImports::UIElement_HitTestRect(
+    IFC(VisualTree::HitTestRect(
         static_cast<CUIElement*>(pCoreDONoRef),
         static_cast<CCoreServices*>(pCore->GetHandle()),
         rect,
@@ -635,7 +635,7 @@ VisualTreeHelper::MakeUIElementList(
     IFC(spUIEC.CopyTo(ppElements));
 
 Cleanup:
-    VERIFYRETURNHR(CoreImports::UIElement_DeleteList(pElements, nCount));
+    VERIFYRETURNHR(VisualTree::ReleaseHitTestElements(pElements, nCount));
     RRETURN(hr);
 }
 
@@ -698,7 +698,7 @@ VisualTreeHelper::GetOpenPopupsStatic(
     IFC(spPopupCollection->GetView(ppPopups));
 
 Cleanup:
-    VERIFYRETURNHR(CoreImports::UIElement_DeleteList(ppOpenedPopups, nCountOpenedPopups));
+    VERIFYRETURNHR(VisualTree::ReleaseHitTestElements(ppOpenedPopups, nCountOpenedPopups));
     RRETURN(hr);
 }
 

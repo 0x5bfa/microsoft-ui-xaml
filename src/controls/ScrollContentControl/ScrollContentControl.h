@@ -28,6 +28,8 @@ public:
 
     _Check_return_ HRESULT SetValue(_In_ const SetValueParams& args) override;
 
+    _Check_return_ HRESULT FocusFlyoutLightDismissPopup(_Out_ bool* hasFocus);
+
     bool HasRootScrollViewerApplyTemplate() const { return (m_rootScrollViewerSettings & RootScrollViewerSetting_ApplyTemplate) == RootScrollViewerSetting_ApplyTemplate; }
     bool HasRootScrollViewerProcessWindowSizeChanged() const { return (m_rootScrollViewerSettings & RootScrollViewerSetting_ProcessWindowSizeChanged) == RootScrollViewerSetting_ProcessWindowSizeChanged; }
     void SetRootScrollViewerSettingApplyTemplate(bool bValue) { bValue ? m_rootScrollViewerSettings |= RootScrollViewerSetting_ApplyTemplate : m_rootScrollViewerSettings &= (~RootScrollViewerSetting_ApplyTemplate); }

@@ -2557,7 +2557,7 @@ IFACEMETHODIMP ScrollViewer::OnPointerReleased(
             // Set focus on the Flyout inner ScrollViewer to dismiss IHM.
             if (m_isFocusableOnFlyoutScrollViewer)
             {
-                IFC(CoreImports::ScrollContentControl_SetFocusOnFlyoutLightDismissPopupByPointer(static_cast<CScrollContentControl*>(GetHandle()), &isFocusedOnLightDismissPopupOfFlyout));
+                IFC(static_cast<CScrollContentControl*>(GetHandle())->FocusFlyoutLightDismissPopup(&isFocusedOnLightDismissPopupOfFlyout));
             }
             if (isFocusedOnLightDismissPopupOfFlyout)
             {

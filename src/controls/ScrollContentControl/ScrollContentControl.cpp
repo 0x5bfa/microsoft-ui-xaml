@@ -2,6 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "FocusSelection.h"
+#include "Popup.h"
 
 CScrollContentControl::CScrollContentControl(_In_ CCoreServices *pCore) : CContentControl(pCore)
 {
@@ -88,6 +90,32 @@ CScrollContentControl::SetValue(_In_ const SetValueParams& args)
     }
 
     IFC_RETURN(CContentControl::SetValue(args));
+
+    return S_OK;
+}
+
+_Check_return_ HRESULT CScrollContentControl::FocusFlyoutLightDismissPopup(
+    _Out_ bool* pfIsFocusedOnLightDismissPopupOfFlyout)
+{
+    CPopupRoot* pPopupRoot = NULL;
+    CPopup* pPopup = NULL;
+
+    *pfIsFocusedOnLightDismissPopupOfFlyout = false;
+
+    if (GetRootOfPopupSubTree())
+    {
+        IFC_RETURN(VisualTree::GetPopupRootForElementNoRef(this, &pPopupRoot));
+        if (pPopupRoot)
+        {
+            pPopup = pPopupRoot->GetTopmostPopup(CPopupRoot::PopupFilter::LightDismissOnly);
+            if (pPopup && Focus::FocusSelection::ShouldUpdateFocus(pPopup->m_pChild, pPopup->GetSavedFocusState()) && pPopup->IsFlyout())
+            {
+                bool wasFocusUpdated = false;
+                IFC_RETURN(pPopup->Focus(DirectUI::FocusState::Pointer, false /*animateIfBringIntoView*/, &wasFocusUpdated));
+                *pfIsFocusedOnLightDismissPopupOfFlyout = wasFocusUpdated;
+            }
+        }
+    }
 
     return S_OK;
 }

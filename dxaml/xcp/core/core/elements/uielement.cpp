@@ -5647,294 +5647,291 @@ _Check_return_ HRESULT GetProgrammaticHitTestingParams(
     return S_OK;
 }
 
-namespace CoreImports
+//------------------------------------------------------------------------
+//
+//  Synopsis:
+//      Public export for the Point case
+//
+//  Notes:
+//      The coordinates for ptHit are absolute coordinates
+//      (relative to RootVisual) and not relative to pvUIElement.
+//
+//      When passing null as pvUIElement, will assume the visual
+//      root and not filter popups (so unrooted popups will
+//      be included).
+//
+//------------------------------------------------------------------------
+_Check_return_ HRESULT VisualTree::HitTestPoint(
+    _In_opt_ CUIElement* uiElement,
+    _In_ CCoreServices* coreServices,
+    _In_ XPOINTF ptHit,
+    _In_ bool canHitDisabledElements,
+    _In_ bool canHitInvisibleElements,
+    _Out_ XINT32* pnCount,
+    _Outptr_result_buffer_(*pnCount) CUIElement*** ppElements)
 {
-    //------------------------------------------------------------------------
-    //
-    //  Synopsis:
-    //      Public export for the Point case
-    //
-    //  Notes:
-    //      The coordinates for ptHit are absolute coordinates
-    //      (relative to RootVisual) and not relative to pvUIElement.
-    //
-    //      When passing null as pvUIElement, will assume the visual
-    //      root and not filter popups (so unrooted popups will
-    //      be included).
-    //
-    //------------------------------------------------------------------------
-    _Check_return_ HRESULT UIElement_HitTestPoint(
-        _In_opt_ CUIElement* uiElement,
-        _In_ CCoreServices* coreServices,
-        _In_ XPOINTF ptHit,
-        _In_ bool canHitDisabledElements,
-        _In_ bool canHitInvisibleElements,
-        _Out_ XINT32* pnCount,
-        _Outptr_result_buffer_(*pnCount) CUIElement*** ppElements)
+    CUIElement *pThisNoRef = nullptr;
+    CHitTestResults oResults;
+    XUINT32 nResults = 0;
+    bool hitTestConstrainedToPopup = false;
+    xref_ptr<ITransformer> transformer;
+    CPopupRoot* popupRootNoRef = nullptr;
+    CUIElement* popupHitTestSubtreeRootNoRef = nullptr;
+    bool isRootNull_dontCare;
+
+    IFCPTR_RETURN(pnCount);
+    IFCPTR_RETURN(ppElements);
+
+    IFC_RETURN(GetProgrammaticHitTestingParams(
+        coreServices,
+        uiElement,
+        transformer.ReleaseAndGetAddressOf(),
+        &pThisNoRef,
+        &popupRootNoRef,
+        &popupHitTestSubtreeRootNoRef,
+        &isRootNull_dontCare));
+
+    if (transformer != nullptr)
     {
-        CUIElement *pThisNoRef = nullptr;
-        CHitTestResults oResults;
-        XUINT32 nResults = 0;
-        bool hitTestConstrainedToPopup = false;
-        xref_ptr<ITransformer> transformer;
-        CPopupRoot* popupRootNoRef = nullptr;
-        CUIElement* popupHitTestSubtreeRootNoRef = nullptr;
-        bool isRootNull_dontCare;
-
-        IFCPTR_RETURN(pnCount);
-        IFCPTR_RETURN(ppElements);
-
-        IFC_RETURN(GetProgrammaticHitTestingParams(
-            coreServices,
-            uiElement,
-            transformer.ReleaseAndGetAddressOf(),
-            &pThisNoRef,
-            &popupRootNoRef,
-            &popupHitTestSubtreeRootNoRef,
-            &isRootNull_dontCare));
-
-        if (transformer != nullptr)
-        {
-            // Use the transform on the internal root visual to account for plateau scale.
-            IFC_RETURN(transformer->Transform(&ptHit, &ptHit, 1));
-        }
-
-        if (popupRootNoRef)
-        {
-            HitTestPerfData hitTestPerfData;
-            HitTestParams hitTestParams(&hitTestPerfData);
-
-            hitTestParams.SaveWorldSpaceHitTarget(ptHit);
-
-            IFC_RETURN(popupRootNoRef->HitTestPopups(
-                ptHit,
-                &hitTestParams,
-                true, /*canHitMultipleElements*/
-                popupHitTestSubtreeRootNoRef,
-                canHitDisabledElements,
-                canHitInvisibleElements,
-                &oResults));
-            hitTestConstrainedToPopup = (CPopup::GetClosestPopupAncestor(popupHitTestSubtreeRootNoRef) != nullptr);
-        }
-
-        // If we filtered to a subtree within a Popup, we skip the main hit test path
-        // to avoid getting duplicate entries. This is because while a normal hit test
-        // walk will stop at Popup boundaries, it will merrily proceed along if the
-        // walk starts from within a Popup's subtree, and we already did this hit test
-        // walk above.
-        if (!hitTestConstrainedToPopup)
-        {
-            bool transformedPoint = true;
-
-            HitTestPerfData hitTestPerfData;
-            HitTestParams hitTestParams(&hitTestPerfData);
-            hitTestParams.SaveWorldSpaceHitTarget(ptHit);
-
-            // Since the coordinates at this point are relative to the internal root visual,
-            // all transforms between the internal root visual and the subtree (pThis)
-            // must be pushed onto the transform stack before we start calling
-            // the public hit test API on pThis element.
-            CUIElement* pThisParent = do_pointer_cast<CUIElement>(pThisNoRef->GetParentInternal());
-            if (pThisParent)
-            {
-                // TODO: HWPC: Consider leaving bounds stale and only updating layout+bounds during Tick
-                // Bounds are dependent on layout, so layout must be updated first.
-                IFC_RETURN(pThisParent->UpdateLayout());
-
-                pThisNoRef->PrepareHitTestParamsStartingHere(hitTestParams, ptHit);
-            }
-
-            if (transformedPoint)
-            {
-                IFC_RETURN(pThisNoRef->HitTestEntry(hitTestParams, ptHit, true /*canHitMultipleElements*/, canHitDisabledElements, canHitInvisibleElements, &oResults));
-            }
-        }
-
-        // Get the results into a list
-        CUIElement **ppResults = nullptr;
-        auto guard = wil::scope_exit([&ppResults]()
-        {
-            delete [] ppResults;
-        });
-
-        IFC_RETURN(oResults.GetAnswer(&nResults, &ppResults));
-
-        *ppElements = ppResults;
-        *pnCount = nResults;
-        guard.release();
-
-        return S_OK;
+        // Use the transform on the internal root visual to account for plateau scale.
+        IFC_RETURN(transformer->Transform(&ptHit, &ptHit, 1));
     }
 
-    //------------------------------------------------------------------------
-    //
-    //  Synopsis:
-    //      Public export for the Rect case
-    //
-    //  Notes:
-    //      The coordinates for ptHit are absolute coordinates
-    //      (relative to RootVisual) and not relative to pvUIElement.
-    //
-    //      When passing null as pvUIElement, will assume the visual
-    //      root and not filter popups (so unrooted popups will
-    //      be included).
-    //
-    //------------------------------------------------------------------------
-    _Check_return_ HRESULT UIElement_HitTestRect(
-        _In_opt_ CUIElement* uiElement,
-        _In_ CCoreServices* coreServices,
-        _In_ XRECTF rcHit,
-        _In_ bool canHitDisabledElements,
-        _In_ bool canHitInvisibleElements,
-        _Out_ XINT32 *pnCount,
-        _Outptr_result_buffer_(*pnCount) CUIElement*** ppElements,
-        _Out_ bool *isRootNull)
+    if (popupRootNoRef)
     {
-        CUIElement *pThisNoRef = nullptr;
-        CHitTestResults oResults;
-        XUINT32 nResults = 0;
-        XPOINTF ptsHitRect[4];
-        bool hitTestConstrainedToPopup = false;
-        xref_ptr<ITransformer> transformer;
-        CPopupRoot* popupRootNoRef;
-        CUIElement* popupHitTestSubtreeRootNoRef = nullptr;
+        HitTestPerfData hitTestPerfData;
+        HitTestParams hitTestParams(&hitTestPerfData);
 
-        IFCPTR_RETURN(pnCount);
-        IFCPTR_RETURN(ppElements);
+        hitTestParams.SaveWorldSpaceHitTarget(ptHit);
 
-        IFC_RETURN(GetProgrammaticHitTestingParams(
-            coreServices,
-            uiElement,
-            transformer.ReleaseAndGetAddressOf(),
-            &pThisNoRef,
-            &popupRootNoRef,
-            &popupHitTestSubtreeRootNoRef,
-            isRootNull));
-
-        if (transformer != nullptr)
-        {
-            // Use the transform on the internal root visual to account for plateau scale.
-            FillPointsFromRectCCW(&ptsHitRect[0], rcHit);
-            IFC_RETURN(transformer->Transform(&ptsHitRect[0], &ptsHitRect[0], 4));
-            if (!FillRectFromPointsCCW(ptsHitRect, rcHit))
-            {
-                // We don't expect the transform to make us non-rectangular.
-                ASSERT(FALSE);
-                IFC_RETURN(E_FAIL);
-            }
-        }
-
-        if (popupRootNoRef)
-        {
-            HitTestPolygon polygonHit;
-            polygonHit.SetRect(rcHit);
-
-            HitTestPerfData hitTestPerfData;
-            HitTestParams hitTestParams(&hitTestPerfData);
-            hitTestParams.SaveWorldSpaceHitTarget(polygonHit);
-
-            IFC_RETURN(popupRootNoRef->HitTestPopups(
-                polygonHit,
-                &hitTestParams,
-                true, /*canHitMultipleElements*/
-                popupHitTestSubtreeRootNoRef,
-                canHitDisabledElements,
-                canHitInvisibleElements,
-                &oResults));
-            hitTestConstrainedToPopup = (CPopup::GetClosestPopupAncestor(popupHitTestSubtreeRootNoRef) != nullptr);
-        }
-
-        // If we filtered to a subtree within a Popup, we skip the main hit test path
-        // to avoid getting duplicate entries. This is because while a normal hit test
-        // walk will stop at Popup boundaries, it will merrily proceed along if the
-        // walk starts from within a Popup's subtree, and we already did this hit test
-        // walk above.
-        if (!hitTestConstrainedToPopup)
-        {
-            bool transformedRect = true;
-
-            HitTestPolygon hitPolygon;
-            hitPolygon.SetRect(rcHit);
-
-            HitTestPerfData hitTestPerfData;
-            HitTestParams hitTestParams(&hitTestPerfData);
-            hitTestParams.SaveWorldSpaceHitTarget(hitPolygon);
-
-            // Since the coordinates at this point are relative to the internal root visual,
-            // all transforms between the internal root visual and the subtree (pThis)
-            // must be pushed onto the transform stack before we start calling
-            // the public hit test API on pThis element.
-            CUIElement* pThisParent = do_pointer_cast<CUIElement>(pThisNoRef->GetParentInternal());
-            if (pThisParent)
-            {
-                // TODO: HWPC: Consider leaving bounds stale and only updating layout+bounds during Tick
-                // Bounds are dependent on layout, so layout must be updated first.
-                IFC_RETURN(pThisParent->UpdateLayout());
-
-                pThisNoRef->PrepareHitTestParamsStartingHere(hitTestParams, hitPolygon);
-            }
-
-            if (transformedRect)
-            {
-                IFC_RETURN(pThisNoRef->HitTestEntry(
-                    hitTestParams,
-                    hitPolygon,
-                    true, /*canHitMultipleElements*/
-                    canHitDisabledElements,
-                    canHitInvisibleElements,
-                    &oResults
-                    ));
-            }
-        }
-
-        // Get the results into a list
-        CUIElement **ppResults = nullptr;
-
-        auto guard = wil::scope_exit([&ppResults]()
-        {
-            delete [] ppResults;
-        });
-
-        IFC_RETURN(oResults.GetAnswer(&nResults, &ppResults));
-
-        *ppElements = ppResults;
-        *pnCount = nResults;
-        guard.release();
-
-        return S_OK;
+        IFC_RETURN(popupRootNoRef->HitTestPopups(
+            ptHit,
+            &hitTestParams,
+            true, /*canHitMultipleElements*/
+            popupHitTestSubtreeRootNoRef,
+            canHitDisabledElements,
+            canHitInvisibleElements,
+            &oResults));
+        hitTestConstrainedToPopup = (CPopup::GetClosestPopupAncestor(popupHitTestSubtreeRootNoRef) != nullptr);
     }
 
-    //------------------------------------------------------------------------
-    //
-    //  Method:   CoreImports::UIElement_DeleteList
-    //
-    //  Synopsis:
-    //      Public export for deleting an array of UIElements
-    //
-    //------------------------------------------------------------------------
-    _Check_return_
-    HRESULT
-    UIElement_DeleteList(
-        _In_reads_(nResults) void *pvUIElement,
-        _In_ XINT32 nResults )
+    // If we filtered to a subtree within a Popup, we skip the main hit test path
+    // to avoid getting duplicate entries. This is because while a normal hit test
+    // walk will stop at Popup boundaries, it will merrily proceed along if the
+    // walk starts from within a Popup's subtree, and we already did this hit test
+    // walk above.
+    if (!hitTestConstrainedToPopup)
     {
-        CDependencyObject **ppResults = static_cast<CDependencyObject **>(pvUIElement);
+        bool transformedPoint = true;
 
-        if( ppResults )
+        HitTestPerfData hitTestPerfData;
+        HitTestParams hitTestParams(&hitTestPerfData);
+        hitTestParams.SaveWorldSpaceHitTarget(ptHit);
+
+        // Since the coordinates at this point are relative to the internal root visual,
+        // all transforms between the internal root visual and the subtree (pThis)
+        // must be pushed onto the transform stack before we start calling
+        // the public hit test API on pThis element.
+        CUIElement* pThisParent = do_pointer_cast<CUIElement>(pThisNoRef->GetParentInternal());
+        if (pThisParent)
         {
-            // Release individual results
-            for ( XINT32 i=0; i<nResults; i++ )
-            {
-                CDependencyObject *pDO = ppResults[i];
-                ReleaseInterface(pDO);
-            }
+            // TODO: HWPC: Consider leaving bounds stale and only updating layout+bounds during Tick
+            // Bounds are dependent on layout, so layout must be updated first.
+            IFC_RETURN(pThisParent->UpdateLayout());
+
+            pThisNoRef->PrepareHitTestParamsStartingHere(hitTestParams, ptHit);
         }
 
-        // delete the array
+        if (transformedPoint)
+        {
+            IFC_RETURN(pThisNoRef->HitTestEntry(hitTestParams, ptHit, true /*canHitMultipleElements*/, canHitDisabledElements, canHitInvisibleElements, &oResults));
+        }
+    }
+
+    // Get the results into a list
+    CUIElement **ppResults = nullptr;
+    auto guard = wil::scope_exit([&ppResults]()
+    {
         delete [] ppResults;
+    });
 
-        RRETURN(S_OK);
+    IFC_RETURN(oResults.GetAnswer(&nResults, &ppResults));
+
+    *ppElements = ppResults;
+    *pnCount = nResults;
+    guard.release();
+
+    return S_OK;
+}
+
+//------------------------------------------------------------------------
+//
+//  Synopsis:
+//      Public export for the Rect case
+//
+//  Notes:
+//      The coordinates for ptHit are absolute coordinates
+//      (relative to RootVisual) and not relative to pvUIElement.
+//
+//      When passing null as pvUIElement, will assume the visual
+//      root and not filter popups (so unrooted popups will
+//      be included).
+//
+//------------------------------------------------------------------------
+_Check_return_ HRESULT VisualTree::HitTestRect(
+    _In_opt_ CUIElement* uiElement,
+    _In_ CCoreServices* coreServices,
+    _In_ XRECTF rcHit,
+    _In_ bool canHitDisabledElements,
+    _In_ bool canHitInvisibleElements,
+    _Out_ XINT32 *pnCount,
+    _Outptr_result_buffer_(*pnCount) CUIElement*** ppElements,
+    _Out_ bool *isRootNull)
+{
+    CUIElement *pThisNoRef = nullptr;
+    CHitTestResults oResults;
+    XUINT32 nResults = 0;
+    XPOINTF ptsHitRect[4];
+    bool hitTestConstrainedToPopup = false;
+    xref_ptr<ITransformer> transformer;
+    CPopupRoot* popupRootNoRef;
+    CUIElement* popupHitTestSubtreeRootNoRef = nullptr;
+
+    IFCPTR_RETURN(pnCount);
+    IFCPTR_RETURN(ppElements);
+
+    IFC_RETURN(GetProgrammaticHitTestingParams(
+        coreServices,
+        uiElement,
+        transformer.ReleaseAndGetAddressOf(),
+        &pThisNoRef,
+        &popupRootNoRef,
+        &popupHitTestSubtreeRootNoRef,
+        isRootNull));
+
+    if (transformer != nullptr)
+    {
+        // Use the transform on the internal root visual to account for plateau scale.
+        FillPointsFromRectCCW(&ptsHitRect[0], rcHit);
+        IFC_RETURN(transformer->Transform(&ptsHitRect[0], &ptsHitRect[0], 4));
+        if (!FillRectFromPointsCCW(ptsHitRect, rcHit))
+        {
+            // We don't expect the transform to make us non-rectangular.
+            ASSERT(FALSE);
+            IFC_RETURN(E_FAIL);
+        }
     }
+
+    if (popupRootNoRef)
+    {
+        HitTestPolygon polygonHit;
+        polygonHit.SetRect(rcHit);
+
+        HitTestPerfData hitTestPerfData;
+        HitTestParams hitTestParams(&hitTestPerfData);
+        hitTestParams.SaveWorldSpaceHitTarget(polygonHit);
+
+        IFC_RETURN(popupRootNoRef->HitTestPopups(
+            polygonHit,
+            &hitTestParams,
+            true, /*canHitMultipleElements*/
+            popupHitTestSubtreeRootNoRef,
+            canHitDisabledElements,
+            canHitInvisibleElements,
+            &oResults));
+        hitTestConstrainedToPopup = (CPopup::GetClosestPopupAncestor(popupHitTestSubtreeRootNoRef) != nullptr);
+    }
+
+    // If we filtered to a subtree within a Popup, we skip the main hit test path
+    // to avoid getting duplicate entries. This is because while a normal hit test
+    // walk will stop at Popup boundaries, it will merrily proceed along if the
+    // walk starts from within a Popup's subtree, and we already did this hit test
+    // walk above.
+    if (!hitTestConstrainedToPopup)
+    {
+        bool transformedRect = true;
+
+        HitTestPolygon hitPolygon;
+        hitPolygon.SetRect(rcHit);
+
+        HitTestPerfData hitTestPerfData;
+        HitTestParams hitTestParams(&hitTestPerfData);
+        hitTestParams.SaveWorldSpaceHitTarget(hitPolygon);
+
+        // Since the coordinates at this point are relative to the internal root visual,
+        // all transforms between the internal root visual and the subtree (pThis)
+        // must be pushed onto the transform stack before we start calling
+        // the public hit test API on pThis element.
+        CUIElement* pThisParent = do_pointer_cast<CUIElement>(pThisNoRef->GetParentInternal());
+        if (pThisParent)
+        {
+            // TODO: HWPC: Consider leaving bounds stale and only updating layout+bounds during Tick
+            // Bounds are dependent on layout, so layout must be updated first.
+            IFC_RETURN(pThisParent->UpdateLayout());
+
+            pThisNoRef->PrepareHitTestParamsStartingHere(hitTestParams, hitPolygon);
+        }
+
+        if (transformedRect)
+        {
+            IFC_RETURN(pThisNoRef->HitTestEntry(
+                hitTestParams,
+                hitPolygon,
+                true, /*canHitMultipleElements*/
+                canHitDisabledElements,
+                canHitInvisibleElements,
+                &oResults
+                ));
+        }
+    }
+
+    // Get the results into a list
+    CUIElement **ppResults = nullptr;
+
+    auto guard = wil::scope_exit([&ppResults]()
+    {
+        delete [] ppResults;
+    });
+
+    IFC_RETURN(oResults.GetAnswer(&nResults, &ppResults));
+
+    *ppElements = ppResults;
+    *pnCount = nResults;
+    guard.release();
+
+    return S_OK;
+}
+
+//------------------------------------------------------------------------
+//
+//  Method:   VisualTree::ReleaseHitTestElements
+//
+//  Synopsis:
+//      Release the references stored in an array of hit-test results.
+//
+//------------------------------------------------------------------------
+_Check_return_
+HRESULT
+VisualTree::ReleaseHitTestElements(
+    _In_reads_(nResults) void *pvUIElement,
+    _In_ XINT32 nResults )
+{
+    CDependencyObject **ppResults = static_cast<CDependencyObject **>(pvUIElement);
+
+    if( ppResults )
+    {
+        // Release individual results
+        for ( XINT32 i=0; i<nResults; i++ )
+        {
+            CDependencyObject *pDO = ppResults[i];
+            ReleaseInterface(pDO);
+        }
+    }
+
+    // delete the array
+    delete [] ppResults;
+
+    RRETURN(S_OK);
 }
 
 //------------------------------------------------------------------------
