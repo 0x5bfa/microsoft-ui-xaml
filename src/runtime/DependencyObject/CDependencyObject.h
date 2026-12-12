@@ -478,6 +478,7 @@ public:
         _In_ const CValue& value);
 
     virtual _Check_return_ HRESULT SetValue(_In_ const SetValueParams& args);
+    _Check_return_ HRESULT SetValueFromApplication(_In_ const SetValueParams& args);
 
     _Check_return_ HRESULT SetValueByIndex(
         _In_ KnownPropertyIndex nPropertyIndex,
@@ -1152,6 +1153,7 @@ protected:
 
 public:
     _Check_return_ HRESULT NotifyThemeChanged(_In_ Theming::Theme theme, bool forceRefresh = false);
+    _Check_return_ HRESULT RefreshExpressionsOnThemeChange(_In_ Theming::Theme theme, _In_ bool forceRefresh);
 
     // Notifies us that a DP's value is going to be set from a ThemeResourceExpression in the framework.
     // These methods will make sure that when the expression tries to update the effective value, we
@@ -1666,6 +1668,8 @@ protected:
     // stored here to defer creation of ThemeResourceExpression until
     // the first theme change, for better perf.
     ASSOCIATIVE_STORAGE_ACCESSORS_DECL(ThemeResourceMap, ThemeResources);
+
+    ASSOCIATIVE_STORAGE_ACCESSORS_DECL(std::shared_ptr<DirectUI::RuntimeEffectiveValues>, EffectiveValues);
 
     ASSOCIATIVE_STORAGE_ACCESSORS_DECL(xref_ptr<CDependencyObject>, AutomationAnnotations);
 

@@ -1442,7 +1442,7 @@ _Check_return_ HRESULT AutomationPeer::GetAutomationPeerAPValue(
     {
         CDependencyObject* pAutomationPeer = spReturnedAP.Cast<AutomationPeer>()->GetHandle();
         *ppReturnAP = static_cast<CAutomationPeer*>(pAutomationPeer);
-        IFC(CoreImports::DependencyObject_AddRef(pAutomationPeer));
+        AddRefInterface(pAutomationPeer);
     }
 
 Cleanup:
@@ -1494,7 +1494,7 @@ _Check_return_ HRESULT AutomationPeer::GetAutomationPeerDOValue(
                 IFC_RETURN(spColleciton->Append(spPeer.Get()));
             }
             *ppReturnDO = spColleciton->GetHandle();
-            IFC_RETURN(CoreImports::DependencyObject_AddRef(*ppReturnDO));
+            AddRefInterface(*ppReturnDO);
             break;
         }
 
@@ -1523,7 +1523,7 @@ _Check_return_ HRESULT AutomationPeer::GetAutomationPeerDOValue(
                 IFC_RETURN(spColleciton->Append(spAnnotation.Get()));
             }
             *ppReturnDO = spColleciton->GetHandle();
-            IFC_RETURN(CoreImports::DependencyObject_AddRef(*ppReturnDO));
+            AddRefInterface(*ppReturnDO);
             break;
         }
 
@@ -4118,7 +4118,7 @@ _Check_return_ HRESULT AutomationPeer::GetAutomationPeerDOValueFromIterable(
     }
 
     *ppReturnDO = spCollection->GetHandle();
-    IFC_RETURN(CoreImports::DependencyObject_AddRef(*ppReturnDO));
+    AddRefInterface(*ppReturnDO);
 
     return S_OK;
 }

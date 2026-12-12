@@ -348,12 +348,7 @@ namespace CoreImports
         _Out_ bool* pfAllowsMultipleAssociations);
 
 
-    _Check_return_ HRESULT DependencyObject_IsPropertyDefault(
-        _In_ CDependencyObject* pObject,
-        _In_ const CDependencyProperty* pDP,
-        _Out_ bool* pbIsPropertyDefault);
-
-    _Check_return_ HRESULT Collection_Add(
+        _Check_return_ HRESULT Collection_Add(
         _In_ CCollection* pCollection,
         _In_ CValue* pItem);
 
@@ -453,24 +448,12 @@ namespace CoreImports
         _Out_ CValue* pValue,
         _Out_ bool* pbFoundValue);
 
-    _Check_return_ HRESULT DependencyObject_GetValue(
+            _Check_return_ HRESULT GetAnimationBaseValue(
         _In_ CDependencyObject* pObject,
         _In_ const CDependencyProperty* pDP,
         _Out_ CValue* pValue);
 
-    _Check_return_ HRESULT DependencyObject_SetValue(
-        _In_ CDependencyObject* pObject,
-        _In_ const SetValueParams& args);
-
-    _Check_return_ HRESULT GetAnimationBaseValue(
-        _In_ CDependencyObject* pObject,
-        _In_ const CDependencyProperty* pDP,
-        _Out_ CValue* pValue);
-
-    _Check_return_ HRESULT DependencyObject_AddRef(
-        _In_ CDependencyObject* pObject);
-
-    _Check_return_ HRESULT WantsEvent(
+        _Check_return_ HRESULT WantsEvent(
         _In_ CDependencyObject* hElement,
         _In_ DirectUI::ManagedEvent nManagedEventIndex,
         _In_ bool bWantsToHandleEvent);
@@ -519,14 +502,7 @@ namespace CoreImports
         _In_ CContentControl* pContentControl,
         _In_ bool bIsTemplateBoundByManaged);
 
-    _Check_return_ HRESULT Property_GetDefaultValue(
-        _In_ CCoreServices* pCore,
-        _In_ CDependencyObject* pObject,
-        _In_ KnownTypeIndex nObjectCoreTypeIndex,
-        _In_ const CDependencyProperty* pDP,
-        _Out_ CValue* pDefaultValue);
-
-    _Check_return_ HRESULT RefreshXamlSchemaContext(
+        _Check_return_ HRESULT RefreshXamlSchemaContext(
         _In_ CCoreServices* pCore);
 
     _Check_return_ HRESULT VisualStateGroup_GetCurrentState(

@@ -1006,19 +1006,6 @@ _Check_return_ HRESULT DependencyObject_GetIsAssociated(
     return S_OK;
 }
 
-_Check_return_ HRESULT DependencyObject_IsPropertyDefault(
-    _In_ CDependencyObject* pObject,
-    _In_ const CDependencyProperty* pDP,
-    _Out_ bool* pbIsPropertyDefault)
-{
-    IFCEXPECT_RETURN(pbIsPropertyDefault);
-    *pbIsPropertyDefault = false;
-
-    IFCEXPECT_RETURN(pObject);
-    *pbIsPropertyDefault = pObject->IsPropertyDefault(pDP);
-    return S_OK;
-}
-
 
 //---------------------------------------------------------------------------
 //
@@ -1520,82 +1507,6 @@ _Check_return_ HRESULT GetManagedPropertyValueFromStyle(
     return S_OK;
 }
 
-//------------------------------------------------------------------------
-//
-//  Function:   DependencyObject_GetValue
-//
-//  Synopsis:
-//
-//
-//------------------------------------------------------------------------
-_Check_return_ HRESULT DependencyObject_GetValue(
-    _In_ CDependencyObject* pObject,
-    _In_ const CDependencyProperty* pDP,
-    _Out_ CValue* pValue)
-{
-    IFCEXPECT_RETURN(pObject);
-
-    ASSERT(valueAny == pValue->GetType());
-    IFC_RETURN(pObject->GetValue(pDP, pValue));
-
-    return S_OK;
-}
-
-//------------------------------------------------------------------------
-//
-//  Function:   DependencyObject_SetValue
-//
-//  Synopsis:
-//
-//
-//------------------------------------------------------------------------
-_Check_return_ HRESULT DependencyObject_SetValue(
-    _In_ CDependencyObject* pObject,
-    _In_ const SetValueParams& args)
-{
-    // First see if we can get the DP from the index given
-    IFCEXPECT_RETURN(pObject);
-
-    {
-    HRESULT xr = S_OK;
-
-    CDependencyObject* pPreviousCaller = nullptr;
-    pObject->GetContextInterface()->SetValueFromManaged(pObject, &pPreviousCaller);
-    xr = pObject->SetValue(args);
-
-    pObject->GetContextInterface()->SetValueFromManaged(pPreviousCaller);
-
-    IFC_RETURN(xr);
-    }
-
-    return S_OK;
-}
-
-//------------------------------------------------------------------------
-//
-//  Function:  DependencyObject_AddRef
-//
-//  Do an AddRef on a DO
-//
-//------------------------------------------------------------------------
-_Check_return_ HRESULT DependencyObject_AddRef(
-    _In_ CDependencyObject* pObject)
-{
-    HRESULT hr = S_OK;
-
-    // NOTE: This function should always return S_OK.  We've made the return
-    // type HRESULT for future versioning opportunity.  The managed pinvoke call
-    // does not currently need to check the HRESULT, so that needs to be updated
-    // if any new errors are returned.
-
-    if (pObject != NULL)
-    {
-        AddRefInterface(pObject);
-    }
-
-//Cleanup:
-    RRETURN(hr);
-}
 
 //------------------------------------------------------------------------
 //
@@ -1927,52 +1838,6 @@ _Check_return_ HRESULT ContentControl_SetContentIsTemplateBoundManaged(
     return S_OK;
 }
 
-//------------------------------------------------------------------------
-//
-//  Function:   GetDefaultValue
-//
-//  Synopsis:
-//      Get default value of property. Owner of property must be
-//  be passed either using pPropertyOwner or nPropertyId. Otherwise
-//  the correct owner of overridden properties (like Stretch) cannot
-//  be determined.
-//
-//------------------------------------------------------------------------
-_Check_return_ HRESULT Property_GetDefaultValue(
-    _In_ CCoreServices* pCore,
-    _In_ CDependencyObject* pObject,
-    _In_ KnownTypeIndex nObjectCoreTypeIndex,
-    _In_ const CDependencyProperty* pDP,
-    _Out_ CValue* pDefaultValue)
-{
-    IFCEXPECT_RETURN(pCore);
-
-    if (pObject != NULL)
-    {
-        // Get default value of property
-        IFC_RETURN(pObject->GetDefaultValue(pDP, pDefaultValue));
-    }
-    else if (nObjectCoreTypeIndex != KnownTypeIndex::UnknownType)
-    {
-        if (pDP->IsAttached())
-        {
-            nObjectCoreTypeIndex = pDP->GetDeclaringType()->m_nIndex;
-        }
-
-        // Get class that owns property
-        const CClassInfo* pClass = MetadataAPI::GetClassInfoByIndex(nObjectCoreTypeIndex);
-
-        // Get default value of property
-        IFC_RETURN(pDP->GetDefaultValue(pCore, /* pReferenceObject */ nullptr, pClass, pDefaultValue));
-    }
-    else
-    {
-        // Either owner DO or owner's type ID must be provided
-        IFC_RETURN(E_FAIL);
-    }
-
-    return S_OK;
-}
 
 _Check_return_ HRESULT RefreshXamlSchemaContext(
     _In_ CCoreServices* pCore)

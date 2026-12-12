@@ -66,7 +66,7 @@ _Check_return_ HRESULT FxCallbacks::DependencyObject_OnCollectionChanged(_In_ CD
     return S_OK;
 }
 
-/* static */ _Check_return_ HRESULT FxCallbacks::DependencyObject_RefreshExpressionsOnThemeChange(_In_ CDependencyObject* nativeDO, _In_ Theming::Theme theme, _In_ bool forceRefresh)
+_Check_return_ HRESULT CDependencyObject::RefreshExpressionsOnThemeChange(_In_ Theming::Theme theme, _In_ bool forceRefresh)
 {
     return S_OK;
 }

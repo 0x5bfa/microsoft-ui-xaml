@@ -170,7 +170,7 @@ public:
             if (style)
             {
                 *nativeStyle = static_cast<CStyle*>(style->GetHandle());
-                IFC_RETURN(CoreImports::DependencyObject_AddRef(*nativeStyle));
+                AddRefInterface(*nativeStyle);
             }
         }
 
@@ -606,9 +606,6 @@ namespace FxCallbacks
 
     _Check_return_ HRESULT DependencyObject_NotifyDeferredElementStateChanged(_In_ CDependencyObject* parent, _In_ KnownPropertyIndex propertyIndex, _In_ DeferredElementStateChange state, _In_ UINT32 collectionIndex, _In_ CDependencyObject* realizedElement)
         { return DirectUI::DependencyObject::NotifyDeferredElementStateChangedStatic(parent, propertyIndex, state, collectionIndex, realizedElement); }
-
-    _Check_return_ HRESULT DependencyObject_RefreshExpressionsOnThemeChange(_In_ CDependencyObject* nativeDO, _In_ Theming::Theme theme, _In_ bool forceRefresh)
-        { return DirectUI::DependencyObject::RefreshExpressionsOnThemeChange(nativeDO, theme, forceRefresh); }
 
     _Check_return_ HRESULT FlyoutPresenter_GetParentMenuFlyoutSubItem(_In_ CDependencyObject* nativeDO, _Outptr_ CDependencyObject** ppMenuFlyoutSubItem)
         { return DirectUI::MenuFlyoutPresenter::GetParentMenuFlyoutSubItem(nativeDO, ppMenuFlyoutSubItem); }

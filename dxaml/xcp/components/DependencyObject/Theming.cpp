@@ -297,7 +297,7 @@ _Check_return_ HRESULT CDependencyObject::NotifyThemeChangedCoreImpl(_In_ Theme 
 
     // Notify peer of theme change so expressions can be refreshed (e.g. Binding.TargetNullValue might be
     // a ThemeResource)
-    IFC_RETURN(FxCallbacks::DependencyObject_RefreshExpressionsOnThemeChange(this, theme, forceRefresh));
+    IFC_RETURN(RefreshExpressionsOnThemeChange(theme, forceRefresh));
 
     return S_OK;
 }

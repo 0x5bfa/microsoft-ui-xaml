@@ -16,6 +16,7 @@ namespace AssociativeStorage
             GenerateFieldRuntimeInfo<CDOFields, CDOFields::SetterValueChangedNoficationSubscribers>(),
             GenerateFieldRuntimeInfo<CDOFields, CDOFields::ModifiedValues>(),
             GenerateFieldRuntimeInfo<CDOFields, CDOFields::ThemeResources>(),
+            GenerateFieldRuntimeInfo<CDOFields, CDOFields::EffectiveValues>(),
             GenerateFieldRuntimeInfo<CDOFields, CDOFields::AutomationAnnotations>(),
             GenerateFieldRuntimeInfo<CDOFields, CDOFields::OverrideResourceKey>(),
         };

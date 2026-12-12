@@ -556,6 +556,7 @@ namespace AssociativeStorage
 
 ASSOCIATIVE_STORAGE_ACCESSORS_IMPL(CDependencyObject, ModifiedValuesList, CDOFields, ModifiedValues);
 ASSOCIATIVE_STORAGE_ACCESSORS_IMPL(CDependencyObject, ThemeResourceMap, CDOFields, ThemeResources);
+ASSOCIATIVE_STORAGE_ACCESSORS_IMPL(CDependencyObject, std::shared_ptr<RuntimeEffectiveValues>, CDOFields, EffectiveValues);
 ASSOCIATIVE_STORAGE_ACCESSORS_IMPL(CDependencyObject, xref_ptr<CDependencyObject>, CDOFields, AutomationAnnotations);
 ASSOCIATIVE_STORAGE_ACCESSORS_IMPL(CDependencyObject, SetterValueChangedNoficationSubscribersList, CDOFields, SetterValueChangedNoficationSubscribers);
 ASSOCIATIVE_STORAGE_ACCESSORS_IMPL(CDependencyObject, Resources::ScopedResources::OverrideInfo, CDOFields, OverrideResourceKey);

@@ -74,8 +74,6 @@ namespace FxCallbacks
 
     _Check_return_ HRESULT DependencyObject_NotifyDeferredElementStateChanged(_In_ CDependencyObject* parent, _In_ KnownPropertyIndex propertyIndex, _In_ DeferredElementStateChange state, _In_ UINT32 collectionIndex, _In_ CDependencyObject* realizedElement);
 
-    _Check_return_ HRESULT DependencyObject_RefreshExpressionsOnThemeChange(_In_ CDependencyObject* nativeDO, _In_ Theming::Theme theme, _In_ bool forceRefresh);
-
     _Check_return_ HRESULT FlyoutPresenter_GetParentMenuFlyoutSubItem(_In_ CDependencyObject* nativeDO, _Outptr_ CDependencyObject** ppMenuFlyoutSubItem);
 
     _Check_return_ HRESULT UIElement_GetCanManipulateElements(_In_ CUIElement* nativeTarget, _Out_ bool* fCanManipulateElementsByTouch, _Out_ bool* fCanManipulateElementsNonTouch, _Out_ bool* fCanManipulateElementsWithBringIntoViewport);

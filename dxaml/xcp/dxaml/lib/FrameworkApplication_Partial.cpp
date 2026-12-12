@@ -724,6 +724,7 @@ _Check_return_ HRESULT FrameworkApplication::get_ResourcesImpl(_Outptr_ xaml::IR
 {
     HRESULT hr = S_OK;
     CValue value;
+    CDependencyObject* application = nullptr;
 
     // get_Resources can only be called from a UI thread where we have initialized DXamlCore.
     IFC(DXamlServices::IsDXamlCoreInitialized() ? S_OK : RPC_E_WRONG_THREAD);
@@ -731,8 +732,9 @@ _Check_return_ HRESULT FrameworkApplication::get_ResourcesImpl(_Outptr_ xaml::IR
     // Note we're doing something a little unusual here.
     // Instead of getting a property tied to this object, we're using the internal CApplication handle
     // to get its resources. So this property ends up being a per-thread property, exposed on a global object.
-    IFC(CoreImports::DependencyObject_GetValue(
-        DXamlCore::GetCurrent()->GetCoreAppHandle(),
+    application = DXamlCore::GetCurrent()->GetCoreAppHandle();
+    IFCEXPECT(application);
+    IFC(application->GetValue(
         MetadataAPI::GetDependencyPropertyByIndex(KnownPropertyIndex::Application_Resources),
         &value));
 
@@ -746,6 +748,7 @@ _Check_return_ HRESULT FrameworkApplication::put_ResourcesImpl(_In_ xaml::IResou
 {
     HRESULT hr = S_OK;
     CValue value;
+    CDependencyObject* application = nullptr;
     BoxerBuffer buffer;
     DependencyObject* pMOR = NULL;
 
@@ -754,9 +757,10 @@ _Check_return_ HRESULT FrameworkApplication::put_ResourcesImpl(_In_ xaml::IResou
 
     IFC(CValueBoxer::BoxObjectValue(&value, /* pSourceType */ NULL, pResourceDictionary, &buffer, &pMOR));
 
-    // See the note in get_Resources to explain the use of DXamlCore::GetCurrent()->GetCoreAppHandle().
-    IFC(CoreImports::DependencyObject_SetValue(
-        DXamlCore::GetCurrent()->GetCoreAppHandle(),
+    // Use the per-thread application object, as in get_Resources.
+    application = DXamlCore::GetCurrent()->GetCoreAppHandle();
+    IFCEXPECT(application);
+    IFC(application->SetValueFromApplication(
         SetValueParams(MetadataAPI::GetDependencyPropertyByIndex(KnownPropertyIndex::Application_Resources), value)));
 
 Cleanup:

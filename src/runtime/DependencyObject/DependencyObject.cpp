@@ -35,6 +35,11 @@ using namespace DirectUI;
 using namespace DirectUISynonyms;
 using namespace xaml_hosting;
 
+struct DirectUI::RuntimeEffectiveValues
+{
+    containers::vector_map<KnownPropertyIndex, std::unique_ptr<EffectiveValueEntry>> entries;
+};
+
 _Check_return_ HRESULT DependencyObject::ActivateRuntimeObject(_In_ KnownTypeIndex type, _COM_Outptr_ DependencyObject** result)
 {
     auto runtime = DXamlCore::GetCurrent();
@@ -880,7 +885,7 @@ DependencyObject::Initialize()
     }
     else
     {
-        IFC_RETURN(CoreImports::DependencyObject_AddRef(GetHandle()));
+        AddRefInterface(GetHandle());
     }
 
     return S_OK;
@@ -1038,7 +1043,7 @@ CDependencyObject*
 DependencyObject::GetHandleAddRef()
 {
     auto pDO = GetHandle();
-    VERIFYHR(CoreImports::DependencyObject_AddRef(pDO));
+    AddRefInterface(pDO);
     return pDO;
 }
 
@@ -1313,11 +1318,10 @@ DependencyObject::Deinitialize()
 void
 DependencyObject::ClearPeerReferences()
 {
-    // Go through the effective storage cleanning up
-    // Release local property values
-    if (m_pMapValueTable != nullptr)
+    // Release local property values before disconnecting from the native object.
+    if (auto values = GetEffectiveValuesNoRef())
     {
-        m_pMapValueTable->clear();
+        values->entries.clear();
     }
 
     // Clear core peer references first, because they currently depend on protection in the framework.
@@ -1608,9 +1612,8 @@ _Check_return_ HRESULT DependencyObject::SetValueCore(_In_ const SetValueParams&
         IFC(MarkHasState());
     }
 
-    IFC(CoreImports::DependencyObject_SetValue(
-        GetHandle(),
-        args));
+    IFCEXPECT(GetHandle());
+    IFC(GetHandle()->SetValueFromApplication(args));
 
 Cleanup:
     RRETURN(hr);
@@ -1703,17 +1706,25 @@ BOOLEAN DependencyObject::IsCollection(KnownTypeIndex index)
     return MetadataAPI::GetClassInfoByIndex(index)->IsCollection();
 }
 
+RuntimeEffectiveValues* DependencyObject::GetEffectiveValuesNoRef() const
+{
+    if (auto object = GetHandle())
+    {
+        const auto values = object->GetEffectiveValuesStorage();
+        return values ? values->get() : nullptr;
+    }
+    return m_effectiveValuesWithoutBackingObject.get();
+}
+
 _Ret_maybenull_ EffectiveValueEntry* DependencyObject::TryGetEffectiveValueEntry(
     _In_ KnownPropertyIndex nPropertyIndex)
 {
-    if (m_pMapValueTable != nullptr)
+    if (auto values = GetEffectiveValuesNoRef())
     {
-        EffectiveValueStore::iterator cur = m_pMapValueTable->find(nPropertyIndex);
-
-        if (cur != m_pMapValueTable->end())
+        const auto entry = values->entries.find(nPropertyIndex);
+        if (entry != values->entries.end())
         {
-            // return the EffectiveValueEntry from the map table
-            return cur->second.get();
+            return entry->second.get();
         }
     }
 
@@ -1773,15 +1784,24 @@ DependencyObject::GetDefaultValueBase(_In_ const CDependencyProperty* pDP, _Out_
         IFC(StaticStore::GetDefaultValue(pDP->GetPropertyTypeIndex(), ppValue));
         break;
     default:
+    {
         CValue coreDefaultValue;
-        IFC(CoreImports::Property_GetDefaultValue(
-            DXamlCore::GetCurrent()->GetHandle(),
-            GetHandle(),
-            pDP->GetPropertyTypeIndex(),
-            pDP,
-            &coreDefaultValue));
+        auto runtime = DXamlCore::GetCurrent()->GetHandle();
+        IFCEXPECT(runtime);
+        if (auto object = GetHandle())
+        {
+            IFC(object->GetDefaultValue(pDP, &coreDefaultValue));
+        }
+        else
+        {
+            const auto type = pDP->GetPropertyTypeIndex();
+            IFC(type == KnownTypeIndex::UnknownType ? E_FAIL : S_OK);
+            const auto owner = pDP->IsAttached() ? pDP->GetDeclaringType() : MetadataAPI::GetClassInfoByIndex(type);
+            IFC(pDP->GetDefaultValue(runtime, nullptr, owner, &coreDefaultValue));
+        }
         IFC(CValueBoxer::UnboxObjectValue(&coreDefaultValue, pDP->GetPropertyType(), ppValue));
         break;
+    }
     }
 
 Cleanup:
@@ -1966,45 +1986,35 @@ _Check_return_ HRESULT DependencyObject::ClearCorePropertyThemeResourceExpressio
 _Ret_notnull_ EffectiveValueEntry* DependencyObject::CreateEffectiveValueEntry(
     _In_ KnownPropertyIndex propertyIndex)
 {
-    if (m_pMapValueTable == nullptr)
+    auto newEntry = std::make_unique<EffectiveValueEntry>();
+    auto result = newEntry.get();
+
+    // Synchronize publication and mutation with reference tracker walks.
+    AutoReentrantReferenceLock lock(DXamlCore::GetCurrent());
+    const auto object = GetHandle();
+    auto& values = object ? object->EnsureEffectiveValuesStorage() : m_effectiveValuesWithoutBackingObject;
+    if (!values)
     {
-        // Create map if it does not exist.
-        m_pMapValueTable.reset(new EffectiveValueStore());
+        values = std::make_shared<RuntimeEffectiveValues>();
     }
 
-    std::unique_ptr<EffectiveValueEntry> spNewValueEntry(new EffectiveValueEntry());
-    EffectiveValueEntry* result = spNewValueEntry.get();
-
-    {
-        // Don't update tracked references while the ReferenceTrackerManager is running
-        AutoReentrantReferenceLock lock(DXamlCore::GetCurrent());
-        ASSERT(m_pMapValueTable->find(propertyIndex) == m_pMapValueTable->end());
-        (*m_pMapValueTable)[propertyIndex] = std::move(spNewValueEntry);
-    }
-
+    ASSERT(values->entries.find(propertyIndex) == values->entries.end());
+    values->entries[propertyIndex] = std::move(newEntry);
     return result;
 }
 
-// Remove Effective Value Entry from Map Table.
-void DependencyObject::RemoveEffectiveValueEntryIfExists(
-    _In_ KnownPropertyIndex nPropertyIndex)
+void DependencyObject::RemoveEffectiveValueEntryIfExists(_In_ KnownPropertyIndex nPropertyIndex)
 {
-    if (m_pMapValueTable != nullptr)
+    // Release the entry outside the reference tracker lock, since destruction can call the CLR.
+    std::unique_ptr<EffectiveValueEntry> removed;
+    AutoReentrantReferenceLock lock(DXamlCore::GetCurrent());
+    if (auto values = GetEffectiveValuesNoRef())
     {
-        EffectiveValueStore::iterator cur = m_pMapValueTable->find(nPropertyIndex);
-
-        // Unique pointer will delete entry after leaving the lock, otherwise we could call up to CLR during destruction while
-        // still holding the lock.
-        std::unique_ptr<EffectiveValueEntry> entry;
-
-        // Don't update tracked references while the ReferenceTrackerManager is running
+        const auto entry = values->entries.find(nPropertyIndex);
+        if (entry != values->entries.end())
         {
-            AutoReentrantReferenceLock lock(DXamlCore::GetCurrent());
-
-            ASSERT(cur != m_pMapValueTable->end());
-            entry = std::move(cur->second);
-
-            m_pMapValueTable->erase(cur);
+            removed = std::move(entry->second);
+            values->entries.erase(entry);
         }
     }
 }
@@ -2437,20 +2447,21 @@ Cleanup:
     RRETURN(hr);
 }
 
-/*static */ _Check_return_ HRESULT
-DependencyObject::RefreshExpressionsOnThemeChange(_In_ CDependencyObject* pCoreDO, _In_ Theming::Theme theme, _In_ bool forceRefresh)
+_Check_return_ HRESULT CDependencyObject::RefreshExpressionsOnThemeChange(_In_ Theming::Theme theme, _In_ bool forceRefresh)
 {
-    auto peer = pCoreDO->GetRuntimeInterfaceNoRef();
-    if (peer && peer->m_pMapValueTable)
+    const auto peer = GetRuntimeInterfaceNoRef();
+    const auto storage = GetEffectiveValuesStorage();
+    if (peer && storage && *storage)
     {
-        // MSFT:15687216: Refreshing expressions can cause the contents of m_pMapValueTable to change if
+        const auto values = *storage;
+        // MSFT:15687216: Refreshing expressions can cause the contents of the table to change if
         // the property whose expression is being expressed causes another property which also has an associated
         // expression to update (ItemsControl.ItemsSource and Selector.SelectedIndex is an example of such a pair).
         // As a result, we'll copy the keys into a stack vector, and iterate over that. We'll also need to check
         // if the current key still exists in the real table, otherwise we might be playing with a zombie expression.
-        Jupiter::stack_vector<EffectiveValueStore::key_type, 24> tmp;
-        tmp.m_vector.reserve(peer->m_pMapValueTable->size()); // avoid reallocations
-        for (const auto& tableEntry : *(peer->m_pMapValueTable))
+        Jupiter::stack_vector<KnownPropertyIndex, 24> tmp;
+        tmp.m_vector.reserve(values->entries.size()); // avoid reallocations
+        for (const auto& tableEntry : values->entries)
         {
             tmp.m_vector.push_back(tableEntry.first);
         }
@@ -2458,8 +2469,8 @@ DependencyObject::RefreshExpressionsOnThemeChange(_In_ CDependencyObject* pCoreD
         for (const auto& key : tmp.m_vector)
         {
             // See comment above regarding MSFT:15687216
-            const auto& tableEntry = peer->m_pMapValueTable->find(key);
-            if (tableEntry != peer->m_pMapValueTable->end())
+            const auto& tableEntry = values->entries.find(key);
+            if (tableEntry != values->entries.end())
             {
                 // Notify expressions (i.e. BindingExpressions) about the theme change so that they can update any relevant usage of ThemeResource, e.g.
                 // on the FallbackValue or TargetNullValue properties.
@@ -2702,14 +2713,9 @@ _Check_return_ HRESULT DependencyObject::IsPropertyLocal(_In_ const CDependencyP
 
     if (!bIsLocalValue)
     {
-        bool bIsDefaultValue = false;
-
-        IFC_RETURN(CoreImports::DependencyObject_IsPropertyDefault(
-            GetHandle(),
-            pDP,
-            &bIsDefaultValue));
-
-        bIsLocalValue = (bIsDefaultValue == FALSE);
+        const auto object = GetHandle();
+        IFCEXPECT_RETURN(object);
+        bIsLocalValue = !object->IsPropertyDefault(pDP);
     }
 
     *pfIsLocal = !!bIsLocalValue;
@@ -3823,15 +3829,12 @@ bool DependencyObject::ReferenceTrackerWalk(EReferenceTrackerWalkType walkType, 
         }
 
 
-        // Look for tracker targets in local property values
-
-        if (m_pMapValueTable != nullptr)
+        // Look for tracker targets in local property values.
+        if (const auto values = GetEffectiveValuesNoRef())
         {
-            for (EffectiveValueStore::iterator iterValueEntry = m_pMapValueTable->begin();
-                 iterValueEntry != m_pMapValueTable->end();
-                 iterValueEntry++)
+            for (const auto& entry : values->entries)
             {
-                iterValueEntry->second->ReferenceTrackerWalk(walkType);
+                entry.second->ReferenceTrackerWalk(walkType);
             }
         }
 

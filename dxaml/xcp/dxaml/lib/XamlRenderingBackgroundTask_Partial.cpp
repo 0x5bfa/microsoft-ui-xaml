@@ -122,6 +122,7 @@ _Check_return_ HRESULT XamlRenderingBackgroundTaskFactory::get_ResourcesImpl(_Ou
 {
     *ppValue = nullptr;
     CValue value;
+    CDependencyObject* application = nullptr;
 
     // get_Resources can only be called from a UI thread where we have initialized DXamlCore.
     IFC_RETURN(DXamlServices::IsDXamlCoreInitialized() ? S_OK : RPC_E_WRONG_THREAD);
@@ -129,8 +130,9 @@ _Check_return_ HRESULT XamlRenderingBackgroundTaskFactory::get_ResourcesImpl(_Ou
     // Note we're doing something a little unusual here.
     // Instead of getting a property tied to this object, we're using the internal CApplication handle
     // to get its resources. So this property ends up being a per-thread property, exposed on a global object.
-    IFC_RETURN(CoreImports::DependencyObject_GetValue(
-        DXamlCore::GetCurrent()->GetCoreAppHandle(),
+    application = DXamlCore::GetCurrent()->GetCoreAppHandle();
+    IFCEXPECT_RETURN(application);
+    IFC_RETURN(application->GetValue(
         MetadataAPI::GetDependencyPropertyByIndex(KnownPropertyIndex::Application_Resources),
         &value));
 

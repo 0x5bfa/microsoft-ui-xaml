@@ -31,6 +31,7 @@ namespace DirectUI
     class Panel;
     class FrameworkElement;
     class EffectiveValueEntry;
+    struct RuntimeEffectiveValues;
     class IDispatcher;
     class DependencyObject;
     class Control;
@@ -536,6 +537,7 @@ namespace DirectUI
 
     private:
         void ClearPeerReferences();
+        RuntimeEffectiveValues* GetEffectiveValuesNoRef() const;
 
         _Ret_notnull_ EffectiveValueEntry* CreateEffectiveValueEntry(_In_ KnownPropertyIndex propertyIndex);
         void RemoveEffectiveValueEntryIfExists(_In_ KnownPropertyIndex nPropertyIndex);
@@ -546,6 +548,7 @@ namespace DirectUI
 
         _Check_return_ HRESULT RaiseDPChanged(_In_ const CDependencyProperty* pDP);
 
+        friend class ::CDependencyObject;
         _Check_return_ HRESULT RefreshExpression_Helper(_In_ const CDependencyProperty* pDP, _In_ EffectiveValueEntry* pValueEntry);
 
     public:
@@ -637,7 +640,6 @@ namespace DirectUI
         static _Check_return_ HRESULT ClearExpectedReferenceOnPeer(
             _In_ CDependencyObject* pCoreDO);
 
-        static _Check_return_ HRESULT RefreshExpressionsOnThemeChange(_In_ CDependencyObject* pCoreDO, _In_ Theming::Theme theme, _In_ bool forceRefresh);
 
     protected:
         bool ShouldRaiseEvent(KnownEventIndex eventID);
@@ -672,9 +674,7 @@ namespace DirectUI
 
         XUINT32 m_uThreadId;
 
-        // Mapping of dependency property to effective value
-        typedef containers::vector_map<KnownPropertyIndex, std::unique_ptr<EffectiveValueEntry>> EffectiveValueStore;
-        std::unique_ptr<EffectiveValueStore> m_pMapValueTable;
+        std::shared_ptr<RuntimeEffectiveValues> m_effectiveValuesWithoutBackingObject;
 
 #if DBG
         ULONG m_ulPegRefCountShutDownException;

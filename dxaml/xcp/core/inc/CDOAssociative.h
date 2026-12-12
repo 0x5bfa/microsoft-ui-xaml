@@ -13,6 +13,11 @@ class CModifiedValue;
 class CThemeResource;
 class CStyle;
 
+namespace DirectUI
+{
+    struct RuntimeEffectiveValues;
+}
+
 using ModifiedValuesList = std::forward_list<std::shared_ptr<CModifiedValue>>;
 using ThemeResourceMap = containers::vector_map<KnownPropertyIndex, xref_ptr<CThemeResource>>;
 using SetterValueChangedNoficationSubscribersList = containers::vector_set<xref::weakref_ptr<CStyle>>;
@@ -27,6 +32,7 @@ namespace AssociativeStorage
         SetterValueChangedNoficationSubscribers,
         ModifiedValues,
         ThemeResources,
+        EffectiveValues,
         AutomationAnnotations,
         OverrideResourceKey,
         Sentinel
@@ -42,6 +48,12 @@ namespace AssociativeStorage
     struct FieldInfo<CDOFields, CDOFields::ThemeResources>
     {
         using StorageType = ThemeResourceMap;
+    };
+
+    template <>
+    struct FieldInfo<CDOFields, CDOFields::EffectiveValues>
+    {
+        using StorageType = std::shared_ptr<DirectUI::RuntimeEffectiveValues>;
     };
 
     template <>

@@ -724,6 +724,16 @@ CDependencyObject::UnregisterName( _In_ CDependencyObject *pNamescopeOwner)
     return S_OK;
 }
 
+_Check_return_ HRESULT CDependencyObject::SetValueFromApplication(_In_ const SetValueParams& args)
+{
+    auto context = GetContextInterface();
+    CDependencyObject* previousCaller = nullptr;
+    context->SetValueFromManaged(this, &previousCaller);
+    auto restoreCaller = wil::scope_exit([&] { context->SetValueFromManaged(previousCaller); });
+    IFC_RETURN(SetValue(args));
+    return S_OK;
+}
+
 bool CDependencyObject::IsSettingValueFromManaged(_In_ CDependencyObject* obj) const
 {
     return !!GetContext()->IsSettingValueFromManaged(obj);
