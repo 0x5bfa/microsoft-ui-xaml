@@ -218,7 +218,6 @@
 #include "ErrorEventArgs.h"
 #include "ParserErrorEventArgs.h"
 #include "SizeChangedEventArgs.h"
-#include "RenderingEventArgs.h"
 #include "RenderedEventArgs.h"
 #include "ContextMenuEventArgs.h"
 #include "DMContent.h"

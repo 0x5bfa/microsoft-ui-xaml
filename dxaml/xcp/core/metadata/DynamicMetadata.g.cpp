@@ -948,7 +948,6 @@ static_assert(sizeof(CXamlCompositionBrush::m_fallbackColor) == sizeof(uint32_t)
 #include "Projection.g.h"
 #include "PropertyPath_Partial.h"
 #include "RenderedEventArgs.g.h"
-#include "RenderingEventArgs.g.h"
 #include "ResourceManagerRequestedEventArgs.g.h"
 #include "RichEditBoxSelectionChangingEventArgs.g.h"
 #include "RichEditBoxTextChangingEventArgs.g.h"

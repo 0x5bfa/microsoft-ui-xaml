@@ -45,6 +45,9 @@ namespace XamlOM
         /// </summary>
         public bool HasCustomCoreCreate { get; set; }
 
+        /// <summary>The runtime implementation uses C++/WinRT instead of the legacy generated class.</summary>
+        public bool UsesCppWinRTImplementation { get; set; }
+
         /// <summary>Generate an out-of-line native Create that also allocates the WinRT interfaces.</summary>
         public bool GenerateUnifiedNativeConstructor { get; set; }
 

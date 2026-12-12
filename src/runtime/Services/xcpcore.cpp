@@ -4618,24 +4618,14 @@ void CCoreServices::TrackMemory()
 _Check_return_ HRESULT
 CCoreServices::CallPerFrameCallback(XFLOAT time)
 {
-    wf::TimeSpan ts = {};
-
     if (m_fWantsRenderingEvent)
     {
         TracePerFrameCallbackBegin();
 
-        xref_ptr<CRenderingEventArgs> pArgs;
-        pArgs.attach(DirectUI::MakeRuntimeEventArgs<CRenderingEventArgs>());
-
-        // Convert seconds to ticks.
-        ts.Duration = static_cast<INT64>(time * /* MillisecondsPerSecond */ 1000 * /* TicksPerMillisecond */ 10000);
-        IFCFAILFAST(pArgs->put_RenderingTime(ts));
-
-        // AddRef for pArgs is called on the managed side
-        IGNOREHR(RaiseEvent(
-            /* target */ NULL,
-            DirectUI::ManagedEvent::ManagedEventRendering,
-            pArgs));
+        // RenderingTime is expressed in 100-nanosecond ticks.
+        wf::TimeSpan renderingTime{};
+        renderingTime.Duration = static_cast<INT64>(time * 1000 * 10000);
+        IGNOREHR(RaiseRenderingEvent(renderingTime));
 
         TracePerFrameCallbackEnd();
 

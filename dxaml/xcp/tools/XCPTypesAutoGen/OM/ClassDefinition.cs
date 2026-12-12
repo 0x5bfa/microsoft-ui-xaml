@@ -662,6 +662,7 @@ namespace OM
             get
             {
                 return GenerateInFramework &&
+                    !XamlClassFlags.UsesCppWinRTImplementation &&
                     (!IsValueType || HasStructHelperClass) &&
                     !IsImported &&
                     !IsGenericType &&
@@ -675,6 +676,7 @@ namespace OM
             get
             {
                 return GenerateInFramework &&
+                    !XamlClassFlags.UsesCppWinRTImplementation &&
                     !IsInterface &&
                     (!IsValueType || HasStructHelperClass) &&
                     !IsImported &&

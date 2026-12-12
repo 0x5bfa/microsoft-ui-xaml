@@ -28,7 +28,6 @@
 #include "IsEnabledChangedEventArgs.h"
 #include "ContextMenuEventArgs.h"
 #include "VisualStateChangedEventArgs.h"
-#include "RenderingEventArgs.h"
 #include "RenderedEventArgs.h"
 #include "SizeChangedEventArgs.h"
 #include "TextChangedEventArgs.h"

@@ -20,6 +20,8 @@
 
     <PropertyGroup>
         <TargetDestination>retail</TargetDestination>
+        <XamlRuntimeProjections>$(IntDir)RuntimeProjections\</XamlRuntimeProjections>
+        <XamlRuntimeCppWinRT>$(NuGetPackageRoot)\Microsoft.Windows.CppWinRT.$(CppWinRTVersion)\bin\cppwinrt.exe</XamlRuntimeCppWinRT>
 
         <XamlPrecompiledShared>..\winrtpch\precomp.h</XamlPrecompiledShared>
 
@@ -34,6 +36,23 @@
             $(LiftedIXPGeneratedIncludePath);
         </ProjectIncludeDirectories>
     </PropertyGroup>
+
+    <ItemGroup>
+        <XamlRuntimeProjectionMetadata Include="$(ProjectSDKMetadataPath)\Windows.winmd" />
+        <XamlRuntimeProjectionMetadata Include="$(PrivateMergedWinMDDir)\Microsoft.Foundation.winmd" />
+        <XamlRuntimeProjectionMetadata Include="$(PrivateMergedWinMDDir)\Microsoft.Graphics.winmd" />
+        <XamlRuntimeProjectionMetadata Include="$(PrivateMergedWinMDDir)\Microsoft.UI.winmd" />
+        <XamlRuntimeProjectionMetadata Include="$(PrivateMergedWinMDDir)\Microsoft.UI.Xaml.winmd" />
+        <XamlRuntimeProjectionMetadata Include="@(MRTWinMDs);@(WinUIEditWinMD);@(StorageWinMD)" />
+        <XamlRuntimeProjectionMetadata Include="$(NuGetPackageRoot)\Microsoft.Web.WebView2.$(WebView2Version)\lib\Microsoft.Web.WebView2.Core.winmd" />
+    </ItemGroup>
+
+    <Target Name="GenerateXamlRuntimeProjections" BeforeTargets="ClCompile" DependsOnTargets="ResolveProjectReferences"
+            Inputs="@(XamlRuntimeProjectionMetadata);$(XamlRuntimeCppWinRT);$(MSBuildProjectFullPath)"
+            Outputs="$(XamlRuntimeProjections)winrt\Microsoft.UI.Xaml.Media.h">
+        <MakeDir Directories="$(XamlRuntimeProjections)" />
+        <Exec Command="&quot;$(XamlRuntimeCppWinRT)&quot; @(XamlRuntimeProjectionMetadata->'-input &quot;%(FullPath)&quot;', ' ') -output &quot;$(XamlRuntimeProjections.TrimEnd('\'))&quot;" />
+    </Target>
 
     <!-- This will batch a separate CL task due to %PrecompiledHeader = NotUsing -->
     <Target Name="NonPreCompClCompile" AfterTargets="PreCompClCompileOptions">
@@ -69,6 +88,9 @@
         <ClCompile Include="..\DependencyPropertyHandle.cpp"/>
         <ClCompile Include="$(RuntimeSourcePath)\Events\FrameworkEventArgs.cpp"/>
         <ClCompile Include="$(RuntimeSourcePath)\Events\NativeEventArgsFactory.cpp"/>
+        <ClCompile Include="$(RuntimeSourcePath)\Events\RenderingEventArgs.cpp">
+            <AdditionalIncludeDirectories>$(XamlRuntimeProjections);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+        </ClCompile>
         <ClCompile Include="..\PropertyPathStep.cpp"/>
         <ClCompile Include="..\PropertyPath.cpp"/>
         <ClCompile Include="..\DependencyObjectPropertyAccess.cpp"/>

@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "RenderingEventArgs.h"
 #include <CoreWindow.h>
 #include "UserControl.g.h"
 #include "Control.g.h"
@@ -2059,6 +2060,20 @@ _Check_return_ HRESULT DXamlCore::GetFocusManagerLosingFocusEventSource(_Outptr_
     *ppEventSource = pEventSource;
     ctl::addref_interface(pEventSource);
 
+    return S_OK;
+}
+
+_Check_return_ HRESULT DXamlCore::RaiseRenderingEvent(wf::TimeSpan renderingTime)
+{
+    ctl::ComPtr<IInspectable> args;
+    IFC_RETURN(CreateRenderingEventArgs(renderingTime, args.ReleaseAndGetAddressOf()));
+
+    const auto hr = OnRenderingEvent(args.Get());
+    if (FAILED(hr))
+    {
+        ErrorHelper::ReportUnhandledError(hr);
+    }
+    IFC_RETURN(hr);
     return S_OK;
 }
 
