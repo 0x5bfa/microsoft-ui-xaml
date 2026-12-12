@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include <atomic>
 #include <wil\common.h>
 #include "ComTemplates.h"
 
@@ -24,58 +25,88 @@ namespace ctl
                 // WeakReferenceImpl from GetWeakReference method. One reference is hold by the object the second is hold
                 // by the caller of GetWeakReference method.
                 : implements(2 /* initialRefCount */)
-                , m_pSourceRef(pSourceRef)
-                , m_cSourceRef(1)
+                , m_source(pSourceRef)
             {
-                XCP_WEAK(&m_pSourceRef);
+                XCP_WEAK(&m_source);
             }
 
         public:
             // IWeakReference methods
             IFACEMETHODIMP Resolve(_In_ REFIID iid, _Outptr_opt_ IInspectable **objectReference) override;
 
-        public:
-
-            ULONG AddRefSource()
+            ULONG GetSourceRefCount() const noexcept
             {
-                return InterlockedIncrement(&m_cSourceRef);
+                return m_state.load(std::memory_order_relaxed) & RefCountMask;
             }
 
-            ULONG ReleaseSource()
+            void Clear() noexcept
             {
-                LONG cSourceRef = InterlockedDecrement(&m_cSourceRef);
-                if (cSourceRef == 0)
+                m_state.fetch_or(TrackerDisconnected, std::memory_order_release);
+            }
+
+        private:
+            static constexpr ULONG TrackerDisconnected = 1UL << 31;
+            static constexpr ULONG FinalRelease = 1UL << 30;
+            static constexpr ULONG RefCountMask = FinalRelease - 1;
+
+            bool TryAddStrongReference() noexcept
+            {
+                auto state = m_state.load(std::memory_order_relaxed);
+                while ((state & (TrackerDisconnected | FinalRelease)) == 0 && state != 0)
                 {
-                    Clear();
+                    if (state == RefCountMask)
+                    {
+                        IFCFAILFAST(E_UNEXPECTED);
+                    }
+                    if (m_state.compare_exchange_weak(state, state + 1, std::memory_order_acquire, std::memory_order_relaxed))
+                    {
+                        return true;
+                    }
                 }
-                return cSourceRef;
+                return false;
             }
 
-            ULONG GetSourceRefCount() const
+            unsigned long IncrementStrongReference() noexcept
             {
-                return m_cSourceRef;
+                const auto count = m_state.fetch_add(1, std::memory_order_relaxed) & RefCountMask;
+                if (count == RefCountMask)
+                {
+                    IFCFAILFAST(E_UNEXPECTED);
+                }
+                return count + 1;
             }
 
-            void Clear()
+            unsigned long DecrementStrongReference() noexcept
             {
-                m_pSourceRef = nullptr;
+                auto state = m_state.load(std::memory_order_relaxed);
+                for (;;)
+                {
+                    const auto count = state & RefCountMask;
+                    ASSERT(count != 0);
+                    // The UI-affinity queue can take an internal reference after this
+                    // transition. Weak references stay closed during the queued release.
+                    const auto next = count == 1 ? (state - 1) | FinalRelease : state - 1;
+                    if (m_state.compare_exchange_weak(state, next, std::memory_order_acq_rel, std::memory_order_relaxed))
+                    {
+                        return count - 1;
+                    }
+                }
             }
 
-            void Resurrect(_In_ ComBase* pSourceRef)
+            void Resurrect() noexcept
             {
-                m_pSourceRef = pSourceRef;
+                m_state.fetch_and(~TrackerDisconnected, std::memory_order_release);
             }
 
-        private:
-            // A bunch of helper methods to keep the WRL code we use for synchronisation as it is.
-            unsigned long IncrementStrongReference() WI_NOEXCEPT { return AddRefSource(); }
-            unsigned long DecrementStrongReference() WI_NOEXCEPT { return ReleaseSource(); }
-            unsigned long GetStrongReferenceCount() const WI_NOEXCEPT { return GetSourceRefCount(); }
-            void SetStrongReference(_In_ unsigned long value) WI_NOEXCEPT { m_cSourceRef = value; }
+            unsigned long GetStrongReferenceCount() const noexcept { return GetSourceRefCount(); }
+            void SetStrongReference(unsigned long value) noexcept
+            {
+                ASSERT(value <= RefCountMask);
+                m_state.store(value, std::memory_order_relaxed);
+            }
 
-        private:
-            ULONG m_cSourceRef;
-            ComBase *m_pSourceRef;    // This is the weak reference
+            std::atomic<ULONG> m_state{ 1 };
+            ComBase* m_source; // Assigned at construction and used only while a strong reference is held.
         };
 
         // To support storing, encoding and decoding reference-count/pointers regardless of the target platform.

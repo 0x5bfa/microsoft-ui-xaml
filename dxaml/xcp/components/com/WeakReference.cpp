@@ -3,39 +3,18 @@
 
 #include "precomp.h"
 #include "WeakReferenceImpl.h"
+#include <wil/resource.h>
 
-IFACEMETHODIMP
-ctl::Details::WeakReferenceImpl::Resolve(_In_ REFIID iid, _Outptr_opt_ IInspectable **objectReference)
+IFACEMETHODIMP ctl::Details::WeakReferenceImpl::Resolve(_In_ REFIID iid, _Outptr_opt_ IInspectable** objectReference)
 {
-    ComBase *pSourceRef = NULL;
-
-    *objectReference = NULL;
-    pSourceRef = m_pSourceRef;
-
-    // to perform a successful resolve, attempt to perform a thread safe ref count increment on the 
-    // source before performing a QueryInterface. 
-    for (;;)
+    IFCPTR_RETURN(objectReference);
+    *objectReference = nullptr;
+    if (TryAddStrongReference())
     {
-        ULONG cSourceRef = GetSourceRefCount();
-        if (m_pSourceRef == NULL || cSourceRef == 0)
-        {
-            return S_OK;
-        }
-
-        if (InterlockedCompareExchange(&m_cSourceRef, cSourceRef + 1, cSourceRef) == cSourceRef)
-        {
-            break;
-        }
+        // The temporary reference can become the last reference during QueryInterface.
+        // Release it through ComBase so final release still runs on the owning thread.
+        const auto releaseSource = wil::scope_exit([source = m_source] { source->ReleaseDirect(); });
+        IFC_RETURN(ctl::as_iunknown(m_source)->QueryInterface(iid, reinterpret_cast<void**>(objectReference)));
     }
-
-    if (m_pSourceRef)
-    {
-        // use the stack variable pointing to source reference to prevent a case
-        // where we AV because m_pSourceRef has been cleared out by GC
-        IFC_RETURN(ctl::as_iunknown(pSourceRef)->QueryInterface(iid, (void **)objectReference));
-    }
-
-    InterlockedDecrement(&m_cSourceRef);
-
     return S_OK;
 }

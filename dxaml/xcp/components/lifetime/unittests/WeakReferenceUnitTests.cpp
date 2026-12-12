@@ -108,6 +108,37 @@ namespace
         STDMETHOD(QueryInterface)(REFIID riid, void **ppvObject) { return static_cast<ComBase*>(this)->QueryInterface(riid, ppvObject); }
     };
 
+    class RCReleasingInQueryInterface : public RCWithWeakReference
+    {
+    public:
+        void SetDestructionObserver(bool& destroyed) { m_destroyed = &destroyed; }
+
+        ~RCReleasingInQueryInterface() override
+        {
+            if (m_destroyed)
+            {
+                *m_destroyed = true;
+            }
+        }
+
+    protected:
+        HRESULT QueryInterfaceImpl(REFIID iid, _Outptr_ void** value) override
+        {
+            if (iid == IID_IClassFactory)
+            {
+                *value = nullptr;
+                // The test transfers its last reference to this callback before resolving.
+                ReleaseDirect();
+                return E_NOINTERFACE;
+            }
+
+            return RCWithWeakReference::QueryInterfaceImpl(iid, value);
+        }
+
+    private:
+        bool* m_destroyed = nullptr;
+    };
+
     class RCWithWeakReferenceExposeRefMember
         : public RCWithWeakReference
     {
@@ -151,6 +182,48 @@ namespace Windows { namespace UI { namespace Xaml { namespace Tests { namespace 
         wrl::ComPtr<T> instance;
         THROW_IF_FAILED(ctl::ComObject<T>::CreateInstance<T>(&instance));
         return instance;
+    }
+
+    void WeakReferenceUnitTests::Test_WeakReferenceReleasesFailedQueryInterface()
+    {
+        auto instance = Make<RCWithWeakReference>();
+        ComPtr<IWeakReference> weak;
+        VERIFY_SUCCEEDED(instance->GetWeakReference(&weak));
+        ComPtr<IClassFactory> missing;
+
+        VERIFY_ARE_EQUAL(E_NOINTERFACE, weak->Resolve<IClassFactory>(&missing));
+        VERIFY_IS_NULL(missing.Get());
+        const auto remaining = instance->GetRefCount();
+        // Clean up the extra reference if the regression is present.
+        if (remaining > 1)
+        {
+            instance->ReleaseDirect();
+        }
+        VERIFY_ARE_EQUAL(1UL, remaining);
+    }
+
+    void WeakReferenceUnitTests::Test_WeakReferenceRunsFinalReleaseAfterReentrantQueryInterface()
+    {
+        bool destroyed = false;
+        auto instance = Make<RCReleasingInQueryInterface>();
+        instance->SetDestructionObserver(destroyed);
+        ComPtr<IWeakReference> weak;
+        VERIFY_SUCCEEDED(instance->GetWeakReference(&weak));
+        auto* source = instance.Detach();
+        const auto cleanup = wil::scope_exit([&]
+        {
+            if (!destroyed)
+            {
+                source->ReleaseDirect();
+            }
+        });
+        ComPtr<IClassFactory> missing;
+
+        VERIFY_ARE_EQUAL(E_NOINTERFACE, weak->Resolve<IClassFactory>(&missing));
+        VERIFY_IS_TRUE(destroyed);
+        ComPtr<IInspectable> resolved;
+        VERIFY_SUCCEEDED(weak->Resolve<IInspectable>(&resolved));
+        VERIFY_IS_NULL(resolved.Get());
     }
 
     void WeakReferenceUnitTests::Test_WeakReferenceOptimization()

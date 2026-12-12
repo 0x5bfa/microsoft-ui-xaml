@@ -438,7 +438,7 @@ namespace ctl
             if (Details::IsValueAPointerToWeakReference(currentValue.rawValue))
             {
                 Details::WeakReferenceImpl* weakRef = Details::DecodeWeakReferencePointer(currentValue.rawValue);
-                return weakRef->Resurrect(this);
+                weakRef->Resurrect();
             }
         }
 
