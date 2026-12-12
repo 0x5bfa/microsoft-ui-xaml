@@ -55,7 +55,8 @@ SurfaceImageSource::SetDevice(_In_ IDXGIDevice* pDevice)
 
     IFC(CheckThread());
 
-    IFC(CoreImports::SurfaceImageSource_SetDevice(static_cast<CSurfaceImageSource*>(GetHandle()), pDevice));
+    IFCPTR(static_cast<CSurfaceImageSource*>(GetHandle()));
+    IFC(static_cast<CSurfaceImageSource*>(GetHandle())->SetDevice(pDevice));
 
 Cleanup:
     RRETURN(hr);
@@ -83,8 +84,8 @@ SurfaceImageSource::BeginDraw(_In_ RECT updateRect, _Outptr_ IDXGISurface** ppSu
     xrect.Width = updateRect.right - updateRect.left;
     xrect.Height = updateRect.bottom - updateRect.top;
 
-    IFC(CoreImports::SurfaceImageSource_BeginDraw(
-        static_cast<CSurfaceImageSource*>(GetHandle()),
+    IFCPTR(static_cast<CSurfaceImageSource*>(GetHandle()));
+    IFC(static_cast<CSurfaceImageSource*>(GetHandle())->BeginDraw(
         &xrect,
         __uuidof(IDXGISurface),
         &pUnknown,
@@ -115,7 +116,8 @@ SurfaceImageSource::EndDraw()
 
     IFC(CheckThread());
 
-    IFC(CoreImports::SurfaceImageSource_EndDraw(static_cast<CSurfaceImageSource*>(GetHandle())));
+    IFCPTR(static_cast<CSurfaceImageSource*>(GetHandle()));
+    IFC(static_cast<CSurfaceImageSource*>(GetHandle())->EndDraw());
 
 Cleanup:
     RRETURN(hr);
@@ -136,7 +138,8 @@ SurfaceImageSource::SetDeviceWithD2D(
 
     IFC(CheckThread());
 
-    IFC(CoreImports::SurfaceImageSource_SetDeviceWithD2D(static_cast<CSurfaceImageSource*>(GetHandle()), pDevice));
+    IFCPTR(static_cast<CSurfaceImageSource*>(GetHandle()));
+    IFC(static_cast<CSurfaceImageSource*>(GetHandle())->SetDeviceWithD2D(pDevice));
 
 Cleanup:
     RRETURN(hr);
@@ -167,8 +170,8 @@ SurfaceImageSource::BeginDrawWithD2D(
     xrect.Width = updateRect.right - updateRect.left;
     xrect.Height = updateRect.bottom - updateRect.top;
 
-    IFC(CoreImports::SurfaceImageSource_BeginDrawWithD2D(
-        static_cast<CSurfaceImageSource*>(GetHandle()),
+    IFCPTR(static_cast<CSurfaceImageSource*>(GetHandle()));
+    IFC(static_cast<CSurfaceImageSource*>(GetHandle())->BeginDrawWithD2D(
         &xrect,
         iid,
         calledFromUIThread,
@@ -196,7 +199,8 @@ SurfaceImageSource::EndDrawWithD2D()
 
     IFC(CheckThread());
 
-    IFC(CoreImports::SurfaceImageSource_EndDrawWithD2D(static_cast<CSurfaceImageSource*>(GetHandle())));
+    IFCPTR(static_cast<CSurfaceImageSource*>(GetHandle()));
+    IFC(static_cast<CSurfaceImageSource*>(GetHandle())->EndDrawWithD2D());
 
 Cleanup:
     RRETURN(hr);
@@ -216,7 +220,8 @@ SurfaceImageSource::SuspendDraw()
 
     bool calledFromUIThread = SUCCEEDED(CheckThread());
 
-    IFC(CoreImports::SurfaceImageSource_SuspendDraw(static_cast<CSurfaceImageSource*>(GetHandle()), calledFromUIThread));
+    IFCPTR(static_cast<CSurfaceImageSource*>(GetHandle()));
+    IFC(static_cast<CSurfaceImageSource*>(GetHandle())->SuspendDraw(calledFromUIThread));
 
 Cleanup:
     RRETURN(hr);
@@ -235,7 +240,8 @@ SurfaceImageSource::ResumeDraw()
 
     bool calledFromUIThread = SUCCEEDED(CheckThread());
 
-    IFC(CoreImports::SurfaceImageSource_ResumeDraw(static_cast<CSurfaceImageSource*>(GetHandle()), calledFromUIThread));
+    IFCPTR(static_cast<CSurfaceImageSource*>(GetHandle()));
+    IFC(static_cast<CSurfaceImageSource*>(GetHandle())->ResumeDraw(calledFromUIThread));
 
 Cleanup:
     RRETURN(hr);

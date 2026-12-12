@@ -60,7 +60,8 @@ VirtualSurfaceImageSource::SetDevice(_In_ IDXGIDevice* pDevice)
 
     IFC(CheckThread());
 
-    IFC(CoreImports::SurfaceImageSource_SetDevice(static_cast<CSurfaceImageSource*>(GetHandle()), pDevice));
+    IFCPTR(static_cast<CSurfaceImageSource*>(GetHandle()));
+    IFC(static_cast<CSurfaceImageSource*>(GetHandle())->SetDevice(pDevice));
 
 Cleanup:
     RRETURN(hr);
@@ -89,9 +90,8 @@ VirtualSurfaceImageSource::BeginDraw(_In_ RECT updateRect, _Outptr_ IDXGISurface
     xrect.Width = updateRect.right - updateRect.left;
     xrect.Height = updateRect.bottom - updateRect.top;
 
-    // Calls the same C function as SurfaceImageSource.  The implementation at that side will handle the virtual pointer call
-    IFC(CoreImports::SurfaceImageSource_BeginDraw(
-        static_cast<CSurfaceImageSource*>(GetHandle()),
+    IFCPTR(static_cast<CSurfaceImageSource*>(GetHandle()));
+    IFC(static_cast<CSurfaceImageSource*>(GetHandle())->BeginDraw(
         &xrect,
         __uuidof(IDXGISurface),
         &pUnknown,
@@ -122,8 +122,8 @@ VirtualSurfaceImageSource::EndDraw()
 
     IFC(CheckThread());
 
-    // Calls the same C function as SurfaceImageSource.  The implementation at that side will handle the virtual pointer call
-    IFC(CoreImports::SurfaceImageSource_EndDraw(static_cast<CSurfaceImageSource*>(GetHandle())));
+    IFCPTR(static_cast<CSurfaceImageSource*>(GetHandle()));
+    IFC(static_cast<CSurfaceImageSource*>(GetHandle())->EndDraw());
 
 
 Cleanup:
@@ -150,7 +150,8 @@ VirtualSurfaceImageSource::Invalidate(_In_ RECT updateRect)
     xrect.Width = updateRect.right - updateRect.left;
     xrect.Height = updateRect.bottom - updateRect.top;
 
-    IFC(CoreImports::VirtualSurfaceImageSource_Invalidate(static_cast<CVirtualSurfaceImageSource*>(GetHandle()), xrect));
+    IFCPTR(static_cast<CVirtualSurfaceImageSource*>(GetHandle()));
+    IFC(static_cast<CVirtualSurfaceImageSource*>(GetHandle())->Invalidate(xrect));
 
 Cleanup:
     RRETURN(hr);
@@ -169,7 +170,8 @@ VirtualSurfaceImageSource::GetUpdateRectCount(_Out_ DWORD *pCount)
 
     IFC(CheckThread());
 
-    IFC(CoreImports::VirtualSurfaceImageSource_GetUpdateRectCount(static_cast<CVirtualSurfaceImageSource*>(GetHandle()), pCount));
+    IFCPTR(static_cast<CVirtualSurfaceImageSource*>(GetHandle()));
+    IFC(static_cast<CVirtualSurfaceImageSource*>(GetHandle())->GetUpdateRectCount(pCount));
 
 Cleanup:
 
@@ -195,7 +197,8 @@ VirtualSurfaceImageSource::GetUpdateRects(_Out_writes_(count) RECT *pRects,_In_ 
 
     // This call will fill in no more that count pXRects.  If fewer are available, the call
     // should return empty XRECTs.
-    IFC(CoreImports::VirtualSurfaceImageSource_GetUpdateRects(static_cast<CVirtualSurfaceImageSource*>(GetHandle()),pXRects, count));
+    IFCPTR(static_cast<CVirtualSurfaceImageSource*>(GetHandle()));
+    IFC(static_cast<CVirtualSurfaceImageSource*>(GetHandle())->GetUpdateRects(pXRects, count));
 
     // Copy the internal representation into the external representation
     for(DWORD i = 0; i < count; i++)
@@ -227,7 +230,8 @@ VirtualSurfaceImageSource::GetVisibleBounds(_Out_ RECT *pBounds)
 
     IFC(CheckThread());
 
-    IFC(CoreImports::VirtualSurfaceImageSource_GetVisibleBounds(static_cast<CVirtualSurfaceImageSource*>(GetHandle()), &xBounds));
+    IFCPTR(static_cast<CVirtualSurfaceImageSource*>(GetHandle()));
+    static_cast<CVirtualSurfaceImageSource*>(GetHandle())->GetVisibleBounds(&xBounds);
 
     pBounds->left = xBounds.left;
     pBounds->top = xBounds.top;
@@ -256,7 +260,8 @@ VirtualSurfaceImageSource::Resize(_In_ INT newWidth, _In_ INT newHeight)
         IFC(E_INVALIDARG);
     }
 
-    IFC(CoreImports::VirtualSurfaceImageSource_Resize(static_cast<CVirtualSurfaceImageSource*>(GetHandle()), newWidth, newHeight));
+    IFCPTR(static_cast<CVirtualSurfaceImageSource*>(GetHandle()));
+    IFC(static_cast<CVirtualSurfaceImageSource*>(GetHandle())->Resize(newWidth, newHeight));
 
 Cleanup:
     RRETURN(hr);
@@ -291,15 +296,8 @@ VirtualSurfaceImageSource::RegisterForUpdatesNeeded(_In_opt_ IVirtualSurfaceUpda
     AddRefInterface(pNewCallback);
     m_pUpdatesCallback = pNewCallback;
 
-    if (m_pUpdatesCallback != NULL)
-    {
-        // We pass "this" as the last parameter because we implement IVirtualSurfaceImageSourceCallbacks on ourselves
-        IFC(CoreImports::VirtualSurfaceImageSource_RegisterCallbacks(static_cast<CVirtualSurfaceImageSource*>(GetHandle()), this));
-    }
-    else
-    {
-        IFC(CoreImports::VirtualSurfaceImageSource_RegisterCallbacks(static_cast<CVirtualSurfaceImageSource*>(GetHandle()), NULL));
-    }
+    IFCPTR(GetHandle());
+    IFC(static_cast<CVirtualSurfaceImageSource*>(GetHandle())->RegisterCallbacks(m_pUpdatesCallback != nullptr ? this : nullptr));
 
 Cleanup:
     RRETURN(hr);
@@ -358,9 +356,8 @@ _Check_return_ HRESULT VirtualSurfaceImageSourceFactory::CreateInstanceWithDimen
     // Create the VirtualSurfaceImageSource.
     IFC(ctl::make(&spVirtualSurfaceImageSource));
 
-    // Call into core for initialization.
-    IFC(CoreImports::VirtualSurfaceImageSource_Initialize(
-        static_cast<CVirtualSurfaceImageSource*>(spVirtualSurfaceImageSource->GetHandle()),
+    IFCPTR(static_cast<CVirtualSurfaceImageSource*>(spVirtualSurfaceImageSource->GetHandle()));
+    IFC(static_cast<CVirtualSurfaceImageSource*>(spVirtualSurfaceImageSource->GetHandle())->Initialize(
         pixelWidth,
         pixelHeight,
         !!isOpaque));

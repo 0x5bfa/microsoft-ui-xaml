@@ -186,7 +186,6 @@ namespace CoreImports
         _In_ CCoreServices* pCore,
         _Out_ CValue* pObject);
 
-
     _Check_return_ HRESULT DependencyObject_GetBaseUri(
         _In_ CDependencyObject *pObject,
         _Out_ CValue *pValue);
@@ -240,7 +239,6 @@ namespace CoreImports
     _Check_return_ HRESULT UIElement_SetDeferUnlinkContainer(
         _In_ CUIElement* pTarget);
 
-
     _Check_return_ HRESULT GetTextProviderValue(
         _In_ CTextAdapter* ptextprovider,
         _In_ XUINT32 nAPIIndex,
@@ -272,7 +270,6 @@ namespace CoreImports
         _In_ CDependencyObject* pObject,
         _Out_ bool* pfIsAssociated,
         _Out_ bool* pfAllowsMultipleAssociations);
-
 
     void TextBoxView_GetScrollData(
         _In_ CTextBoxView *pTextBoxView,
@@ -401,85 +398,6 @@ namespace CoreImports
     _Check_return_ HRESULT VisualStateGroup_GetCurrentState(
         _In_ CVisualStateGroup* pVisualStateGroup,
         _Out_ CValue* pCurrentState);
-
-    _Check_return_ HRESULT SurfaceImageSource_Initialize(
-        _In_ CSurfaceImageSource* pSurfaceImageSource,
-        _In_ XINT32 iWidth,
-        _In_ XINT32 iHeight,
-        _In_ bool isOpaque);
-
-    _Check_return_ HRESULT SurfaceImageSource_SetDevice(
-        _In_ CSurfaceImageSource* pSurfaceImageSource,
-        _In_ IUnknown *pDevice);
-
-    _Check_return_ HRESULT SurfaceImageSource_BeginDraw(
-        _In_ CSurfaceImageSource* pSurfaceImageSource,
-        _In_ const XRECT *pUpdateRect,
-        _In_ REFIID iid,
-        _Out_ IUnknown **ppSurface,
-        _Out_ XPOINT *pPoint);
-
-    _Check_return_ HRESULT SurfaceImageSource_EndDraw(
-        _In_ CSurfaceImageSource* pSurfaceImageSource);
-
-    _Check_return_ HRESULT SurfaceImageSource_SetDeviceWithD2D(
-        _In_ CSurfaceImageSource* pSurfaceImageSource,
-        _In_ IUnknown *pDevice);
-
-    _Check_return_ HRESULT SurfaceImageSource_BeginDrawWithD2D(
-        _In_ CSurfaceImageSource* pSurfaceImageSource,
-        _In_ const XRECT *pUpdateRect,
-        _In_ REFIID iid,
-        _In_ bool calledFromUIThread,
-        _Outptr_ IUnknown **ppUpdateObject,
-        _Out_ XPOINT *pPoint);
-
-    _Check_return_ HRESULT SurfaceImageSource_EndDrawWithD2D(
-        _In_ CSurfaceImageSource* pSurfaceImageSource);
-
-    _Check_return_ HRESULT SurfaceImageSource_SuspendDraw(
-        _In_ CSurfaceImageSource* pSurfaceImageSource,
-        _In_ bool calledFromUIThread);
-
-    _Check_return_ HRESULT SurfaceImageSource_ResumeDraw(
-        _In_ CSurfaceImageSource* pSurfaceImageSource,
-        _In_ bool calledFromUIThread);
-
-    _Check_return_ HRESULT VirtualSurfaceImageSource_Initialize(
-        _In_ CVirtualSurfaceImageSource* pVirtualSurfaceImageSource,
-        _In_ XINT32 iWidth,
-        _In_ XINT32 iHeight,
-        _In_ bool isOpaque);
-
-    _Check_return_ HRESULT VirtualSurfaceImageSource_Invalidate(
-        _In_ CVirtualSurfaceImageSource* pVirtualSurfaceImageSource,
-        _In_ XRECT updateRect);
-
-    _Check_return_ HRESULT VirtualSurfaceImageSource_GetUpdateRects(
-        _In_ CVirtualSurfaceImageSource* pVirtualSurfaceImageSource,
-        _Out_writes_(count) XRECT *pUpdates,
-        _In_ XDWORD count);
-
-    _Check_return_ HRESULT VirtualSurfaceImageSource_GetUpdateRectCount(
-        _In_ CVirtualSurfaceImageSource* pVirtualSurfaceImageSource,
-        _Out_ DWORD* pNumOfUpdates);
-
-    _Check_return_ HRESULT VirtualSurfaceImageSource_GetVisibleBounds(
-        _In_ CVirtualSurfaceImageSource* pVirtualSurfaceImageSource,
-        _Out_ XRECT_RB* pBounds);
-
-    _Check_return_ HRESULT VirtualSurfaceImageSource_Resize(
-        _In_ CVirtualSurfaceImageSource* pVirtualSurfaceImageSource,
-        _In_ XINT32 newWidth,
-        _In_ XINT32 newHeight);
-
-    _Check_return_ HRESULT VirtualSurfaceImageSource_RegisterCallbacks(
-        _In_ CVirtualSurfaceImageSource* pVirtualSurfaceImageSource,
-        _In_ IVirtualSurfaceImageSourceCallbacks *pCallback);
-
-    _Check_return_ HRESULT SwapChainPanel_SetSwapChain(
-        _In_ CSwapChainPanel* pSwapChainElement,
-        _In_opt_ IUnknown* pSwapChain);
 
     _Check_return_ HRESULT Transform_Inverse(
         _In_ CTransform* pTransform,

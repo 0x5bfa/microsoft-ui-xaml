@@ -76,7 +76,7 @@ SwapChainBackgroundPanel::SetSwapChain(_In_opt_ IDXGISwapChain* pSwapChain)
         }
     }
 
-    IFC(CoreImports::SwapChainPanel_SetSwapChain(static_cast<CSwapChainPanel*>(GetHandle()), pSwapChainIUnknown));
+    IFC(static_cast<CSwapChainPanel*>(GetHandle())->SetSwapChain(pSwapChainIUnknown));
 
 Cleanup:
     ReleaseInterface(pSwapChainIUnknown);

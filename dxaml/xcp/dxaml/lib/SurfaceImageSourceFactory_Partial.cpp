@@ -91,9 +91,8 @@ _Check_return_ HRESULT SurfaceImageSourceFactoryGenerated::CreateInstanceWithDim
 
     pSurfaceImageSourceNoRef = static_cast<SurfaceImageSource*>(pInstance);
 
-    // Call into core for initialization.
-    IFC(CoreImports::SurfaceImageSource_Initialize(
-        static_cast<CSurfaceImageSource*>(pSurfaceImageSourceNoRef->GetHandle()),
+    IFCPTR(static_cast<CSurfaceImageSource*>(pSurfaceImageSourceNoRef->GetHandle()));
+    IFC(static_cast<CSurfaceImageSource*>(pSurfaceImageSourceNoRef->GetHandle())->Initialize(
         pixelWidth,
         pixelHeight,
         !!isOpaque));

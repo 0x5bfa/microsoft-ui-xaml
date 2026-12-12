@@ -222,22 +222,6 @@ _Check_return_ HRESULT CSwapChainPanel::EnsureSwapChainElement()
     return S_OK;
 }
 
-namespace CoreImports
-{
-    //------------------------------------------------------------------------
-    //
-    //  Synopsis:
-    //      Core export for setting the swapchain
-    //
-    //------------------------------------------------------------------------
-    _Check_return_ HRESULT SwapChainPanel_SetSwapChain(_In_ CSwapChainPanel *pSwapChainPanel, _In_opt_ IUnknown *pSwapChain)
-    {
-        IFC_RETURN(pSwapChainPanel->SetSwapChain(pSwapChain));
-
-        return S_OK;
-    }
-}
-
 //------------------------------------------------------------------------
 //
 //  Synopsis:
