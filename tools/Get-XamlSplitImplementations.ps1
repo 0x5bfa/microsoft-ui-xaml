@@ -1,0 +1,74 @@
+# Copyright (c) Microsoft Corporation. All rights reserved.
+# Licensed under the MIT License. See LICENSE in the project root for license information.
+
+<#
+.SYNOPSIS
+Lists native and projected XAML types that still use one of the split runtime object templates.
+
+.DESCRIPTION
+Reports explicit template instantiations in tracked C++ sources, including generated activation,
+manual allocators and clone paths. A projected type can have multiple native implementations.
+Types with independent state kept outside these templates require a separate audit.
+#>
+[CmdletBinding()]
+param()
+
+$ErrorActionPreference = 'Stop'
+$root = Split-Path -Parent $PSScriptRoot
+$allocationPattern = 'Unified(FrameworkObject|EventArgs)[[:space:]]*<'
+$allocationLines = git -C $root -c core.quotePath=false grep -n -E $allocationPattern -- '*.cpp' '*.h'
+if ($LASTEXITCODE -gt 1) {
+    throw "git grep failed with exit code $LASTEXITCODE."
+}
+
+$metadata = Get-Content -LiteralPath (Join-Path $root 'dxaml/xcp/components/metadata/StaticMetadata.g.cpp') -Raw
+$typePattern = '(?m)^    // (?<name>[\w.]+)\r?\n    \{\r?\n        KnownTypeIndex::(?<index>\w+), // Index name\r?\n        KnownTypeIndex::(?<base>\w+), // Base index name'
+$typesByIndex = @{}
+foreach ($type in [regex]::Matches($metadata, $typePattern)) {
+    $typesByIndex.Add($type.Groups['index'].Value, @{
+        Name = $type.Groups['name'].Value
+        Base = $type.Groups['base'].Value
+    })
+}
+
+$sitePattern = '^(?<file>.+?):(?<line>\d+):.*?\bUnified(?<mechanism>FrameworkObject|EventArgs)\s*<\s*(?<native>[\w:]+)\s*,\s*(?<projected>[\w:]+)\s*[,>]'
+$sites = foreach ($line in $allocationLines) {
+    if ($line -notmatch $sitePattern) {
+        throw "Cannot identify the native and projected types at $line"
+    }
+    $projected = $Matches.projected
+    if (!$projected.Contains('::')) {
+        $projected = "DirectUI::$projected"
+    }
+    [pscustomobject]@{
+        Mechanism = $Matches.mechanism
+        Native = $Matches.native
+        Projected = $projected
+        Source = "$($Matches.file):$($Matches.line)"
+    }
+}
+
+$sites |
+    Sort-Object Mechanism, Projected, Native, Source |
+    Group-Object Mechanism, Projected, Native |
+    ForEach-Object {
+        $site = $_.Group[0]
+        $index = ($site.Projected -split '::')[-1]
+        $type = $typesByIndex[$index]
+
+        $bases = [System.Collections.Generic.List[string]]::new()
+        $base = if ($type) { $type.Base }
+        while ($base -and $base -ne 'UnknownType' -and !$bases.Contains($base)) {
+            $bases.Add($base)
+            $base = if ($typesByIndex.ContainsKey($base)) { $typesByIndex[$base].Base }
+        }
+
+        [pscustomobject]@{
+            Mechanism = $site.Mechanism
+            NativeType = $site.Native
+            ProjectedType = $site.Projected
+            MetadataName = if ($type) { $type.Name }
+            BaseTypes = $bases.ToArray()
+            AllocationSites = [string[]]$_.Group.Source
+        }
+    }
