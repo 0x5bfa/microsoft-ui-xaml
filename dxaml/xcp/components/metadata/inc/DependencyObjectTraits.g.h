@@ -3431,12 +3431,6 @@ struct DependencyObjectTraits<CWrapGrid>
 {
     static const KnownTypeIndex Index = KnownTypeIndex::WrapGrid;
 };
-class CAppBarButton;
-template<>
-struct DependencyObjectTraits<CAppBarButton>
-{
-    static const KnownTypeIndex Index = KnownTypeIndex::AppBarButton;
-};
 class CAppBarToggleButton;
 template<>
 struct DependencyObjectTraits<CAppBarToggleButton>

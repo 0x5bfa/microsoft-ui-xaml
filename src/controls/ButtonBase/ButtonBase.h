@@ -40,8 +40,8 @@ public:
     InputState& GetInputState() { return m_inputState; }
 
     static _Check_return_ HRESULT Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters);
-
     static _Check_return_ HRESULT CreateButton(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters);
+    static _Check_return_ HRESULT CreateAppBarButton(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters);
 
     void SetFlyoutOpeningSuppressed(bool suppressed) { m_suppressFlyoutOpening = suppressed; }
     bool IsFlyoutOpeningSuppressed() const { return m_suppressFlyoutOpening; }

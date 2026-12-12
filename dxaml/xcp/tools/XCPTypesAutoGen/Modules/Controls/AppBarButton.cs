@@ -47,7 +47,8 @@ namespace Microsoft.UI.Xaml.Controls
     [Implements(typeof(Microsoft.UI.Xaml.Controls.ICommandBarOverflowElement), Version = 1, Order = 2)]
     [Implements(typeof(Microsoft.UI.Xaml.Controls.ICommandBarLabeledElement), Version = 1, Order = 3)]
     [Implements(typeof(Microsoft.UI.Xaml.Controls.ISubMenuOwner), Version = 1, Order = 6)]
-    [ClassFlags(HasCustomCoreCreate = true)]
+    [NativeName("CButtonBase")]
+    [NativeCreationMethodName("CreateAppBarButton")]
     [Guids(ClassGuid = "bb9dc4e8-e180-4474-bc99-027996196f5f")]
     public class AppBarButton
      : Microsoft.UI.Xaml.Controls.Button

@@ -49,7 +49,6 @@
 #include <CXamlUICommand.g.h>
 #include <CTextHighlighterBase.g.h>
 #include <CAppBar.g.h>
-#include <CAppBarButton.g.h>
 #include <CAppBarElementContainer.g.h>
 #include <CAppBarLightDismiss.g.h>
 #include <CAppBarSeparator.g.h>

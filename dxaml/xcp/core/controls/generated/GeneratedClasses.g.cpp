@@ -205,11 +205,6 @@ HRESULT OnCoreCreateAppBar(_Outptr_ CDependencyObject **ppObject, _In_ CREATEPAR
     RRETURN(CAppBar::Create(ppObject, pCreate));
 }
 
-HRESULT OnCoreCreateAppBarButton(_Outptr_ CDependencyObject **ppObject, _In_ CREATEPARAMETERS *pCreate)
-{
-    RRETURN(CAppBarButton::Create(ppObject, pCreate));
-}
-
 HRESULT OnCoreCreateAppBarElementContainer(_Outptr_ CDependencyObject **ppObject, _In_ CREATEPARAMETERS *pCreate)
 {
     RRETURN(CAppBarElementContainer::Create(ppObject, pCreate));

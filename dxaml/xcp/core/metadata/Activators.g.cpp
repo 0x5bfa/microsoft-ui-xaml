@@ -854,6 +854,10 @@ HRESULT OnCoreCreateBorder(_Outptr_ CDependencyObject **ppObject, _In_ CREATEPAR
 {
     RRETURN(CBorder::Create(ppObject, pCreate));
 }
+HRESULT OnCoreCreateAppBarButton(_Outptr_ CDependencyObject **ppObject, _In_ CREATEPARAMETERS *pCreate)
+{
+    RRETURN(CButtonBase::CreateAppBarButton(ppObject, pCreate));
+}
 HRESULT OnCoreCreateButton(_Outptr_ CDependencyObject **ppObject, _In_ CREATEPARAMETERS *pCreate)
 {
     RRETURN(CButtonBase::CreateButton(ppObject, pCreate));
