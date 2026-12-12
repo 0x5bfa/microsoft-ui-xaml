@@ -24,8 +24,6 @@ namespace DirectUI
 
 namespace DirectUI
 {
-    class DependencyObject;
-
     enum EReferenceTrackerWalkType
     {
         RTW_Unpeg,
@@ -48,15 +46,26 @@ namespace DirectUI
     //
     //------------------------------------------------------------------------
 
-    // A non-null value is a dependency object with native state attached.
-    // A null value is a standalone tracker whose registration holds an expected reference.
+    // Runtime objects participate in the two-phase XAML shutdown. Standalone COM trackers
+    // have no XAML shutdown hooks and are registered with a null value instead.
+    interface ITrackedRuntimeObject
+    {
+        // Called under the reference tracker lock to close access to the tracked interfaces.
+        virtual void DisconnectTracking() = 0;
+        virtual void BeginShutdown() = 0;
+        virtual _Check_return_ HRESULT EndShutdown() = 0;
+
+    protected:
+        ~ITrackedRuntimeObject() = default;
+    };
+
     using ReferenceTrackerKey = xaml_hosting::IReferenceTrackerInternal*;
 #if XCP_MONITOR
-    using ReferenceTrackerTable = std::unordered_map<ReferenceTrackerKey, DependencyObject*,
+    using ReferenceTrackerTable = std::unordered_map<ReferenceTrackerKey, ITrackedRuntimeObject*,
         std::hash<ReferenceTrackerKey>, std::equal_to<ReferenceTrackerKey>,
-        XcpAllocation::LeakIgnoringAllocator<std::pair<const ReferenceTrackerKey, DependencyObject*>>>;
+        XcpAllocation::LeakIgnoringAllocator<std::pair<const ReferenceTrackerKey, ITrackedRuntimeObject*>>>;
 #else
-    using ReferenceTrackerTable = std::unordered_map<ReferenceTrackerKey, DependencyObject*>;
+    using ReferenceTrackerTable = std::unordered_map<ReferenceTrackerKey, ITrackedRuntimeObject*>;
 #endif
 
     interface IPeerTableHost

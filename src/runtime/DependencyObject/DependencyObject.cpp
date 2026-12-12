@@ -203,7 +203,8 @@ _Check_return_ HRESULT DependencyObject::ResolveRuntimeInterface(
         ((object->IsParsing() || object->ParserOwnsParent()) && object->ParticipatesInManagedTree());
     {
         AutoReentrantReferenceLock lock(runtime);
-        runtime->m_ReferenceTrackers.emplace(ctl::interface_cast<xaml_hosting::IReferenceTrackerInternal>(instance), instance);
+        const auto tracker = ctl::interface_cast<xaml_hosting::IReferenceTrackerInternal>(instance);
+        IFC_RETURN(runtime->RegisterRuntimeObject(tracker, instance));
         object->SetUnifiedFrameworkObjectConnected(true);
         if (rootReference)
         {
@@ -974,12 +975,12 @@ DependencyObject::OnFinalRelease()
 
     if (pCore)
     {
-        // Do not move the RemovePeer() call inside DisconnectFrameworkPeer().
+        // Keep unregistering the object separate from DisconnectFrameworkPeer().
         //
         // DisconnectFrameworkPeer() is also called from DXamlCore::ShutdownAllPeers().
         // That function iterates over the peer mappings and isn't written to expect a peer mapping
         // to be removed during a call to DisconnectFrameworkPeer().
-        pCore->RemovePeer(this);
+        pCore->UnregisterRuntimeObject(ctl::interface_cast<xaml_hosting::IReferenceTrackerInternal>(this), this);
 
         // or it could be in the ReferenceTrackingTable
         pCore->RemoveFromReferenceTrackingList(ctl::interface_cast<IReferenceTrackerInternal>(this));
@@ -1247,6 +1248,14 @@ Cleanup:
     ctl::release_interface_inner(pThis);
 #endif
     RRETURN(hr);
+}
+
+void DependencyObject::DisconnectTracking()
+{
+    if (auto* native = GetHandle())
+    {
+        native->SetUnifiedFrameworkObjectConnected(false);
+    }
 }
 
 void

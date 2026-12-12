@@ -1402,24 +1402,29 @@ DXamlCore::SetDebugInterop(_In_ DebugTool::IInternalDebugInterop* pDebugInterop)
     return wrl::AsWeak(pDebugInterop, &m_wpDebugInterop);
 }
 
-void
-DXamlCore::RemovePeer(_In_ DependencyObject* pDO)
+_Check_return_ HRESULT DXamlCore::RegisterRuntimeObject(
+    ReferenceTrackerKey tracker,
+    _In_ ITrackedRuntimeObject* object)
+{
+    ASSERT(GetReferenceLockEnterCount() > 0);
+    IFCEXPECT_RETURN(m_ReferenceTrackers.emplace(tracker, object).second);
+    return S_OK;
+}
+
+void DXamlCore::UnregisterRuntimeObject(
+    ReferenceTrackerKey tracker,
+    _In_ ITrackedRuntimeObject* object)
 {
     if (m_state == Initialized || m_state == Deinitializing)
     {
         AutoReentrantReferenceLock lock(this);
-        const auto tracker = ctl::interface_cast<xaml_hosting::IReferenceTrackerInternal>(pDO);
         const auto entry = m_ReferenceTrackers.find(tracker);
-        if (entry != m_ReferenceTrackers.end() && entry->second == pDO)
+        if (entry != m_ReferenceTrackers.end() && entry->second == object)
         {
             m_ReferenceTrackers.erase(entry);
             CompactReferenceTrackerTable();
         }
-
-        if (auto* native = pDO->GetHandle())
-        {
-            native->SetUnifiedFrameworkObjectConnected(false);
-        }
+        object->DisconnectTracking();
     }
 }
 
@@ -1517,10 +1522,7 @@ _Check_return_ HRESULT DXamlCore::ShutdownAllPeers()
             if (entry != m_ReferenceTrackers.end() && entry->second)
             {
                 auto* object = entry->second;
-                if (auto* native = object->GetHandle())
-                {
-                    native->SetUnifiedFrameworkObjectConnected(false);
-                }
+                object->DisconnectTracking();
                 VERIFYRECORDFAILURE(object->EndShutdown());
                 m_ReferenceTrackers.erase(tracker);
             }

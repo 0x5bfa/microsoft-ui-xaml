@@ -95,7 +95,8 @@ namespace DirectUI
     class __declspec(uuid("0c881986-86e1-40b3-9642-9e5090a8a6b0")) DependencyObject:
         public xaml::IDependencyObject,
         public ctl::WeakReferenceSourceNoThreadId,
-        public ctl::forwarder_holder<::ITrackerOwner, DependencyObject>
+        public ctl::forwarder_holder<::ITrackerOwner, DependencyObject>,
+        public ITrackedRuntimeObject
     {
         INSPECTABLE_CLASS(L"Microsoft.UI.Xaml.DependencyObject");
 
@@ -250,7 +251,8 @@ namespace DirectUI
             return true;
         }
 
-        void BeginShutdown();
+        void DisconnectTracking() final;
+        void BeginShutdown() final;
         _Check_return_ HRESULT EndShutdown() final;
 
         KnownTypeIndex GetTypeIndex() const override;

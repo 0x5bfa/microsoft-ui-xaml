@@ -142,7 +142,9 @@ namespace DirectUI
         void PauseDispatchAtControl();
         void ResumeDispatchAtControl();
 
-        void RemovePeer(_In_ DependencyObject* pDO);
+        // The caller holds the reference tracker lock until the object is available to the tracker.
+        _Check_return_ HRESULT RegisterRuntimeObject(ReferenceTrackerKey tracker, _In_ ITrackedRuntimeObject* object);
+        void UnregisterRuntimeObject(ReferenceTrackerKey tracker, _In_ ITrackedRuntimeObject* object);
 
         // Begin IDXamlCore
 
