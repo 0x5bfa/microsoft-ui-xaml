@@ -2409,7 +2409,7 @@ CFocusManager::RaiseFocusElementRemovedEvent(
     xref_ptr<CFocusedElementRemovedEventArgs> eventArgs;
     eventArgs.attach(DirectUI::MakeRuntimeEventArgs<CFocusedElementRemovedEventArgs>(m_pFocusedElement, currentNextFocusableElement));
 
-    VERIFYHR(FxCallbacks::JoltHelper_RaiseEvent(
+    VERIFYHR(m_pCoreService->RaiseEvent(
         nullptr /* target */,
         ManagedEvent::ManagedEventFocusedElementRemoved /* Managed Event */,
         eventArgs /* Event Args */));
@@ -2942,7 +2942,7 @@ bool CFocusManager::RaiseChangingFocusEvent(
     }
 
     //Always raises FocusManagerGettingFocus/LosingFocus synchronous event.
-    VERIFYHR(FxCallbacks::JoltHelper_RaiseEvent(
+    VERIFYHR(m_pCoreService->RaiseEvent(
         nullptr, /*sender, passing null for focus manager*/
         index == KnownEventIndex::UIElement_GettingFocus ? DirectUI::ManagedEvent::ManagedEventGettingFocus : DirectUI::ManagedEvent::ManagedEventLosingFocus,
         pChangingFocusEventArgs));

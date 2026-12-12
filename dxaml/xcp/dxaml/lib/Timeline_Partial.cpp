@@ -90,10 +90,6 @@ TimelineFactory::get_AllowDependentAnimationsImpl(_Out_ BOOLEAN* pValue)
 _Check_return_ HRESULT
 TimelineFactory::put_AllowDependentAnimationsImpl(BOOLEAN value)
 {
-    HRESULT hr = S_OK;
-
-    IFC(CoreImports::Timeline_SetAllowDependentAnimations(!!value));
-
-Cleanup:
-    RRETURN(hr);
+    CTimeline::s_allowDependentAnimations = !!value;
+    return S_OK;
 }

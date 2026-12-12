@@ -248,10 +248,6 @@ namespace FxCallbacks
 
     bool TextBlock_HasDataboundText(_In_ CTextBlock* nativeTextBlock);
 
-    _Check_return_ HRESULT JoltHelper_FireEvent(_In_ CDependencyObject* pListener, _In_ KnownEventIndex eventId, _In_ CDependencyObject* pSender, _In_ CEventArgs* pArgs, _In_ XUINT32 flags);
-
-    _Check_return_ HRESULT JoltHelper_RaiseEvent(_In_ CDependencyObject* target, _In_ DirectUI::ManagedEvent eventId, _In_ CEventArgs* coreEventArgs);
-
     _Check_return_ HRESULT DragDrop_PopulateDragEventArgs(_In_ CDragEventArgs* pArgs);
 
     _Check_return_ HRESULT DragDrop_CheckIfCustomVisualShouldBeCleared(_In_ CDependencyObject* pSource);
@@ -290,11 +286,7 @@ namespace FxCallbacks
 
     _Check_return_ HRESULT FrameworkCallbacks_LoadThemeResources();
 
-    _Check_return_ HRESULT FrameworkCallbacks_BudgetService_StoreFrameTime(_In_ bool isBeginningOfTick);
-
     _Check_return_ HRESULT FrameworkCallbacks_IsAnimationEnabled(_Out_ bool* pIsAnimationEnabled);
-
-    _Check_return_ HRESULT FrameworkCallbacks_PhasedWorkDistributor_PerformWork(_Out_ bool* pWorkRemaining);
 
     _Check_return_ HRESULT FrameworkCallbacks_IsDXamlCoreShuttingDown(_Out_ bool* pIsDXamlCoreShuttingDown);
 

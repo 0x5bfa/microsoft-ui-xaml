@@ -31,7 +31,7 @@ _Check_return_ HRESULT CNoParentShareableDependencyObject::Enter(
                 // that points to a DO that would have Bindings on it.  Currently, it doesn't
                 // appear that that scenario exists so we don't need to propagate here.  If
                 // we do come accross that in the future, we would need to propagate this.
-                IFC_RETURN(FxCallbacks::JoltHelper_RaiseEvent(
+                IFC_RETURN(GetContext()->RaiseEvent(
                     this,
                     DirectUI::ManagedEvent::ManagedEventInheritanceContextChanged,
                     /* pArgs */ NULL));

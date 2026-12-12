@@ -1661,7 +1661,7 @@ DXamlCore::UnregisterEventSource(_In_ IUntypedEventSource* pEventSource, _In_ bo
 
 _Check_return_ HRESULT
 DXamlCore::FireEvent(
-    _In_ CDependencyObject* pCoreListener,
+    _In_opt_ CDependencyObject* pCoreListener,
     _In_ KnownEventIndex eventId,
     _In_ CDependencyObject* pCoreSender,
     _In_opt_ CEventArgs* pCoreArgs,
@@ -1728,7 +1728,7 @@ Cleanup:
 }
 
 _Check_return_ HRESULT
-DXamlCore::RaiseEvent(_In_ CDependencyObject* target, _In_opt_ CEventArgs* pCoreArgs, _In_ ManagedEvent eventId)
+DXamlCore::RaiseEvent(_In_opt_ CDependencyObject* target, _In_ ManagedEvent eventId, _In_opt_ CEventArgs* pCoreArgs)
 {
     HRESULT hr = S_OK;
     ctl::ComPtr<DependencyObject> spSender;
@@ -1855,6 +1855,24 @@ Cleanup:
         ErrorHelper::ReportUnhandledError(hr);
     }
     return hr;
+}
+
+_Check_return_ HRESULT DXamlCore::StoreFrameTime(_In_ bool isStartOfTick)
+{
+    ctl::ComPtr<BudgetManager> budgetManager;
+    IFC_RETURN(GetBudgetManager(budgetManager));
+    IFC_RETURN(budgetManager->StoreFrameTime(isStartOfTick));
+    return S_OK;
+}
+
+_Check_return_ HRESULT DXamlCore::BuildPendingTrees(_Out_ bool* workRemaining)
+{
+    ctl::ComPtr<BuildTreeService> buildTreeService;
+    IFC_RETURN(GetBuildTreeService(buildTreeService));
+    bool hasWork = false;
+    IFC_RETURN(buildTreeService->BuildTrees(&hasWork));
+    *workRemaining = hasWork;
+    return S_OK;
 }
 
 _Check_return_ HRESULT

@@ -443,7 +443,7 @@ CLayoutManager::UpdateLayout(XUINT32 controlWidth, XUINT32 controlHeight)
                     }
                 }
 
-                IGNOREHR(FxCallbacks::JoltHelper_RaiseEvent(
+                IGNOREHR(m_pCoreServices->RaiseEvent(
                     /* target */ NULL,
                     DirectUI::ManagedEvent::ManagedEventLayoutUpdated,
                     /* pArgs */ NULL));
@@ -627,7 +627,7 @@ void CLayoutManager::RaiseSizeChangedEvents()
                 xref_ptr<CSizeChangedEventArgs> args = DirectUI::MakeRuntimeEventArgsRef<CSizeChangedEventArgs>(item.m_oldSize, item.m_pElement->RenderSize);
                 // AddRef for args is done on the managed side
 
-                IGNOREHR(FxCallbacks::JoltHelper_RaiseEvent(
+                IGNOREHR(m_pCoreServices->RaiseEvent(
                     item.m_pElement,
                     DirectUI::ManagedEvent::ManagedEventSizeChanged,
                     args));

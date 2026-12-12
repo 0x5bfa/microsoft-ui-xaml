@@ -674,8 +674,10 @@ namespace DirectUI
         _Check_return_ HRESULT UnregisterEventSource(_In_ IUntypedEventSource* pEventSource, _In_ bool bUseEventManager);
         _Check_return_ HRESULT RegisterLayoutUpdatedEventSource(_In_ FrameworkElement *pFrameworkElement);
         void UnregisterLayoutUpdatedEventSource(_In_ FrameworkElement *pFrameworkElement);
-        _Check_return_ HRESULT FireEvent(_In_ CDependencyObject* pCoreListener, _In_ KnownEventIndex eventId, _In_ CDependencyObject* pCoreSender, _In_opt_ CEventArgs* pCoreArgs, _In_ XUINT32 flags);
-        _Check_return_ HRESULT RaiseEvent(_In_ CDependencyObject* target, _In_opt_ CEventArgs* pCoreArgs, _In_ ManagedEvent eventId);
+        _Check_return_ HRESULT FireEvent(_In_opt_ CDependencyObject* pCoreListener, _In_ KnownEventIndex eventId, _In_ CDependencyObject* pCoreSender, _In_opt_ CEventArgs* pCoreArgs, _In_ XUINT32 flags) override;
+        _Check_return_ HRESULT RaiseEvent(_In_opt_ CDependencyObject* target, _In_ ManagedEvent eventId, _In_opt_ CEventArgs* pCoreArgs) override;
+        _Check_return_ HRESULT StoreFrameTime(_In_ bool isStartOfTick) override;
+        _Check_return_ HRESULT BuildPendingTrees(_Out_ bool* workRemaining) override;
         _Check_return_ HRESULT OnLayoutUpdated(_In_ IInspectable* pArgs);
         _Check_return_ HRESULT OnFocusManagerGotFocusEvent(_In_ xaml_input::IFocusManagerGotFocusEventArgs* pArgs);
         _Check_return_ HRESULT OnFocusManagerLostFocusEvent(_In_ xaml_input::IFocusManagerLostFocusEventArgs* pArgs);

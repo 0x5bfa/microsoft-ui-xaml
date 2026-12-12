@@ -3496,7 +3496,7 @@ CCoreServices::CLR_FireEvent(
             }
         }
 
-        hr = FxCallbacks::JoltHelper_FireEvent(
+        hr = FireEvent(
             static_cast<CDependencyObject*>(pListener),
             hEvent.index,
             static_cast<CDependencyObject*>(pSender),
@@ -3519,7 +3519,7 @@ CCoreServices::CLR_FireEvent(
     //Invokes handler for FocusManagerGotFocus/LostFocus asynchronous event on focus manager
     if (hEvent.index == KnownEventIndex::FocusManager_LostFocus || hEvent.index == KnownEventIndex::FocusManager_GotFocus)
     {
-        VERIFYHR(FxCallbacks::JoltHelper_RaiseEvent(
+        VERIFYHR(RaiseEvent(
             nullptr,
             hEvent.index == KnownEventIndex::FocusManager_GotFocus ? DirectUI::ManagedEvent::ManagedEventGotFocus : DirectUI::ManagedEvent::ManagedEventLostFocus,
             pArgs));
@@ -4512,7 +4512,7 @@ CCoreServices::CallPerFrameCallback(XFLOAT time)
         IFCFAILFAST(pArgs->put_RenderingTime(ts));
 
         // AddRef for pArgs is called on the managed side
-        IGNOREHR(FxCallbacks::JoltHelper_RaiseEvent(
+        IGNOREHR(RaiseEvent(
             /* target */ NULL,
             DirectUI::ManagedEvent::ManagedEventRendering,
             pArgs));
@@ -4581,7 +4581,7 @@ CCoreServices::RaiseQueuedSurfaceContentsLostEvent()
         // If the flag is TRUE, set it to FALSE.  If it was TRUE, we raise the event
         if (InterlockedCompareExchange(&m_fSurfaceContentsLostEnqueued, FALSE, TRUE) == TRUE)
         {
-            IGNOREHR(FxCallbacks::JoltHelper_RaiseEvent(
+            IGNOREHR(RaiseEvent(
                 /* target */ NULL,
                 DirectUI::ManagedEvent::ManagedEventSurfaceContentsLost,
                 /* pArgs */ NULL));
@@ -6467,7 +6467,7 @@ CCoreServices::NWDrawTree(
         TraceLoggingLevel(WINEVENT_LEVEL_VERBOSE));
 
     // tell framework about this time
-    IFC(FxCallbacks::FrameworkCallbacks_BudgetService_StoreFrameTime(TRUE /* beginning of tick */));
+    IFC(StoreFrameTime(TRUE /* beginning of tick */));
 
     // Check for re-entrancy by forcing a XAML_FAIL_FAST() right here if we re-enter.
     // This is to prevent us from corrupting our state if something in the render
@@ -6652,7 +6652,7 @@ CCoreServices::NWDrawTree(
         // not trigger animations. Basically we see these as hopefully invisible quick fill-ins of data
         pLayoutManager->SetAllowTransitionsToRunUnderCurrentSubtree(FALSE);
 
-        IFC(FxCallbacks::FrameworkCallbacks_PhasedWorkDistributor_PerformWork(&shouldScheduleANewTick));
+        IFC(BuildPendingTrees(&shouldScheduleANewTick));
         if (shouldScheduleANewTick)
         {
             ITickableFrameScheduler *pFrameScheduler = GetBrowserHost()->GetFrameScheduler();
@@ -6947,7 +6947,7 @@ CCoreServices::NWDrawTree(
                     IFC(renderedEventArgs->put_FrameDuration(timeSpan));
 
                     // AddRef for renderedEventArgs is called on the managed side
-                    IGNOREHR(FxCallbacks::JoltHelper_RaiseEvent(
+                    IGNOREHR(RaiseEvent(
                         /* target */ NULL,
                         DirectUI::ManagedEvent::ManagedEventRendered,
                         renderedEventArgs));
@@ -7007,7 +7007,7 @@ CCoreServices::NWDrawTree(
     }
 
     // tell framework about this time
-    IFC(FxCallbacks::FrameworkCallbacks_BudgetService_StoreFrameTime(FALSE /* beginning of tick */));
+    IFC(StoreFrameTime(FALSE /* beginning of tick */));
 
     // Release device resources on ImageSurfaceWrappers that have left the tree for a fixed amount of time
     // This is intentionally put at the end of the render walk to give the render walk a chance to resurrect

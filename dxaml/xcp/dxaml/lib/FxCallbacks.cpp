@@ -79,27 +79,6 @@ class AgCoreCallbacks
 public:
     AgCoreCallbacks() = delete;
 
-    static _Check_return_ HRESULT FireEvent(
-        _In_ CDependencyObject* pListener,
-        _In_ KnownEventIndex eventId,
-        _In_ CDependencyObject* pSender,
-        _In_ CEventArgs* pArgs,
-        _In_ XUINT32 flags)
-    {
-        return DXamlCore::GetCurrent()->FireEvent(pListener, eventId, pSender, pArgs, flags);
-    }
-
-    static _Check_return_ HRESULT RaiseEvent(
-        _In_ CDependencyObject* target,
-        _In_ DirectUI::ManagedEvent eventId,
-        _In_ CEventArgs* coreEventArgs)
-    {
-        return DXamlCore::GetCurrent()->RaiseEvent(
-            target,
-            coreEventArgs,
-            eventId);
-    }
-
     // Create a framework peer for a native object.
     static _Check_return_ HRESULT AreObjectsOfSameType(
         _In_ CDependencyObject* nativeObject1,
@@ -371,19 +350,6 @@ public:
     }
 
     // redirect to instance
-    static _Check_return_ HRESULT FrameworkCallbacks_BudgetService_StoreFrameTime(_In_ bool isStartOfTick)
-    {
-        HRESULT hr = S_OK;
-
-        ctl::ComPtr<BudgetManager> spBudgetManager;
-        IFC(DXamlCore::GetCurrent()->GetBudgetManager(spBudgetManager));
-
-        IFC(spBudgetManager->StoreFrameTime(isStartOfTick));
-
-    Cleanup:
-        RRETURN(hr);
-    }
-
     static _Check_return_ HRESULT FrameworkCallbacks_IsAnimationEnabled(
         _Out_ bool* pIsAnimationEnabled)
     {
@@ -398,21 +364,6 @@ public:
     }
 
     // redirect to instance
-    static _Check_return_ HRESULT FrameworkCallbacks_PhasedWorkDistributor_PerformWork(_Out_ bool* pWorkleft)
-    {
-        HRESULT hr = S_OK;
-        bool workLeft = false;
-        ctl::ComPtr<BuildTreeService> spBuildTreeService;
-        IFC(DXamlCore::GetCurrent()->GetBuildTreeService(spBuildTreeService));
-
-        IFC(spBuildTreeService->BuildTrees(&workLeft));
-
-        *pWorkleft = workLeft; // The core will always call us, but it needs to schedule a new tick if we still have work to do
-
-    Cleanup:
-        RRETURN(hr);
-    }
-
     static _Check_return_ HRESULT FrameworkCallbacks_IsDXamlCoreShuttingDown(
         _Out_ bool* pIsDXamlCoreShuttingDown)
     {
@@ -852,12 +803,6 @@ namespace FxCallbacks
     bool TextBlock_HasDataboundText(_In_ CTextBlock* nativeTextBlock)
         { return DirectUI::TextBlock::HasDataboundText(nativeTextBlock); }
 
-    _Check_return_ HRESULT JoltHelper_FireEvent(_In_ CDependencyObject* pListener, _In_ KnownEventIndex eventId, _In_ CDependencyObject* pSender, _In_ CEventArgs* pArgs, _In_ XUINT32 flags)
-        { return AgCoreCallbacks::FireEvent(pListener, eventId, pSender, pArgs, flags); }
-
-    _Check_return_ HRESULT JoltHelper_RaiseEvent(_In_ CDependencyObject* target, _In_ DirectUI::ManagedEvent eventId, _In_ CEventArgs* coreEventArgs)
-        { return AgCoreCallbacks::RaiseEvent(target, eventId, coreEventArgs); }
-
     _Check_return_ HRESULT DragDrop_PopulateDragEventArgs(_In_ CDragEventArgs* pArgs)
         { return DirectUI::DragDrop::PopulateDragEventArgs(pArgs); }
 
@@ -915,14 +860,8 @@ namespace FxCallbacks
     _Check_return_ HRESULT FrameworkCallbacks_LoadThemeResources()
         { return AgCoreCallbacks::LoadThemeResources(); }
 
-    _Check_return_ HRESULT FrameworkCallbacks_BudgetService_StoreFrameTime(_In_ bool isBeginningOfTick)
-        { return AgCoreCallbacks::FrameworkCallbacks_BudgetService_StoreFrameTime(isBeginningOfTick); }
-
     _Check_return_ HRESULT FrameworkCallbacks_IsAnimationEnabled(_Out_ bool* pIsAnimationEnabled)
         { return AgCoreCallbacks::FrameworkCallbacks_IsAnimationEnabled(pIsAnimationEnabled); }
-
-    _Check_return_ HRESULT FrameworkCallbacks_PhasedWorkDistributor_PerformWork(_Out_ bool* pWorkRemaining)
-        { return AgCoreCallbacks::FrameworkCallbacks_PhasedWorkDistributor_PerformWork(pWorkRemaining); }
 
     _Check_return_ HRESULT FrameworkCallbacks_IsDXamlCoreShuttingDown(_Out_ bool* pIsDXamlCoreShuttingDown)
         { return AgCoreCallbacks::FrameworkCallbacks_IsDXamlCoreShuttingDown(pIsDXamlCoreShuttingDown); }

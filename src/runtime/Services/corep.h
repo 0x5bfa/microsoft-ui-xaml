@@ -41,7 +41,7 @@
 
 #define  E_FOCUS_CHANGE_NOT_ALLOWED_DURING_FOCUS_CHANGING 32L
 
-namespace DirectUI { class DXamlCore; }
+namespace DirectUI { class DXamlCore; enum class ManagedEvent : uint8_t; }
 
 struct DeviceListener;
 struct DisplayListener;
@@ -2151,6 +2151,26 @@ private:
 
 public:
     virtual DirectUI::DXamlCore* GetRuntimeContext() const { return nullptr; }
+
+    virtual _Check_return_ HRESULT FireEvent(
+        _In_opt_ CDependencyObject* listener,
+        _In_ KnownEventIndex eventId,
+        _In_ CDependencyObject* sender,
+        _In_opt_ CEventArgs* args,
+        _In_ XUINT32 flags) { return E_NOTIMPL; }
+
+    virtual _Check_return_ HRESULT RaiseEvent(
+        _In_opt_ CDependencyObject* target,
+        _In_ DirectUI::ManagedEvent eventId,
+        _In_opt_ CEventArgs* args) { return E_NOTIMPL; }
+
+    virtual _Check_return_ HRESULT StoreFrameTime(_In_ bool isStartOfTick) { return S_OK; }
+
+    virtual _Check_return_ HRESULT BuildPendingTrees(_Out_ bool* workRemaining)
+    {
+        *workRemaining = false;
+        return S_OK;
+    }
 
     static bool GetIsCoreServicesReady();
     static void SetIsCoreServicesReady(bool value);
