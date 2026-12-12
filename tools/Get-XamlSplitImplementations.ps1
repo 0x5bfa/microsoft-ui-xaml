@@ -3,11 +3,12 @@
 
 <#
 .SYNOPSIS
-Lists native and projected XAML types that still use one of the split runtime object templates.
+Lists native and projected XAML types and the runtime object template that joins them.
 
 .DESCRIPTION
 Reports explicit template instantiations in tracked C++ sources, including generated activation,
-manual allocators and clone paths. A projected type can have multiple native implementations.
+manual allocators and clone paths. RuntimeControlObject owns its native and COM bases until final release.
+The Unified templates retain separately managed subobject lifetimes.
 Types with independent state kept outside these templates require a separate audit.
 #>
 [CmdletBinding()]
@@ -15,7 +16,7 @@ param()
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-$allocationPattern = 'Unified(FrameworkObject|EventArgs)[[:space:]]*<'
+$allocationPattern = '(UnifiedFrameworkObject|UnifiedEventArgs|RuntimeControlObject)[[:space:]]*<'
 $allocationLines = git -C $root -c core.quotePath=false grep -n -E $allocationPattern -- '*.cpp' '*.h'
 if ($LASTEXITCODE -gt 1) {
     throw "git grep failed with exit code $LASTEXITCODE."
@@ -31,7 +32,7 @@ foreach ($type in [regex]::Matches($metadata, $typePattern)) {
     })
 }
 
-$sitePattern = '^(?<file>.+?):(?<line>\d+):.*?\bUnified(?<mechanism>FrameworkObject|EventArgs)\s*<\s*(?<native>[\w:]+)\s*,\s*(?<projected>[\w:]+(?:<[\w:]+>)?)\s*[,>]'
+$sitePattern = '^(?<file>.+?):(?<line>\d+):.*?\b(?<mechanism>UnifiedFrameworkObject|UnifiedEventArgs|RuntimeControlObject)\s*<\s*(?<native>[\w:]+)\s*,\s*(?<projected>[\w:]+(?:<[\w:]+>)?)\s*[,>]'
 $sites = foreach ($line in $allocationLines) {
     if ($line -notmatch $sitePattern) {
         throw "Cannot identify the native and projected types at $line"
@@ -42,7 +43,7 @@ $sites = foreach ($line in $allocationLines) {
         $projected = "DirectUI::$projected"
     }
     [pscustomobject]@{
-        Mechanism = $Matches.mechanism
+        Mechanism = $Matches.mechanism -replace '^Unified', ''
         Native = $Matches.native
         Projected = $projected
         Source = "$($Matches.file):$($Matches.line)"

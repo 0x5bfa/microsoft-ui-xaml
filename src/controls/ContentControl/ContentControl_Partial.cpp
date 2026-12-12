@@ -5,7 +5,7 @@
 #include "XamlVisualTreeOperations.h"
 #include "ContentControl.h"
 #include "ContentControl.g.h"
-#include "UnifiedFrameworkObject.h"
+#include "RuntimeControlObject.h"
 #include "ItemContainerGenerator.g.h"
 #include "RootScale.h"
 
@@ -14,7 +14,9 @@ using namespace DirectUISynonyms;
 
 _Check_return_ HRESULT CContentControl::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
 {
-    return UnifiedFrameworkObject<CContentControl, DirectUI::ContentControl>::Create(object, parameters);
+    using Object = RuntimeControlObject<CContentControl, DirectUI::ContentControl>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
 }
 
 // Provides the behavior for the Measure pass of layout. Classes can

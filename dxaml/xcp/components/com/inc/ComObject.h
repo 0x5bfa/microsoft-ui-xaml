@@ -10,11 +10,11 @@
 namespace ctl
 {
     template <class TBASE>
-    class ComObject final :
+    class ComObject :
         public ComObjectBase,
         public TBASE
     {
-    private:
+    protected:
         ComObject(_In_opt_ IInspectable* pOuter) : ComObjectBase(pOuter)
         {
         }

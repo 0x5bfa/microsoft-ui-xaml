@@ -4,7 +4,7 @@
 #include "precomp.h"
 #include "XamlVisualTreeOperations.h"
 #include "CRadioButton.g.h"
-#include "UnifiedFrameworkObject.h"
+#include "RuntimeControlObject.h"
 #include "RadioButton.g.h"
 #include "RadioButtonAutomationPeer.g.h"
 #include "KeyboardNavigation.h"
@@ -17,7 +17,9 @@ using namespace Focus;
 
 _Check_return_ HRESULT CRadioButton::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
 {
-    return DirectUI::UnifiedFrameworkObject<CRadioButton, DirectUI::RadioButton>::Create(object, parameters);
+    using Object = DirectUI::RuntimeControlObject<CRadioButton, DirectUI::RadioButton>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
 }
 
 // Initializes a new instance of the RadioButton class.

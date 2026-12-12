@@ -6,7 +6,7 @@
 #include "XamlPropertiesOperations.h"
 #include "CControl.h"
 #include "Control.g.h"
-#include "UnifiedFrameworkObject.h"
+#include "RuntimeControlObject.h"
 #include "ToolTipService.g.h"
 #include "Rectangle.g.h"
 #include "IsEnabledChangedEventArgs.g.h"
@@ -31,7 +31,9 @@ using namespace DirectUISynonyms;
 
 _Check_return_ HRESULT CControl::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
 {
-    return UnifiedFrameworkObject<CControl, DirectUI::Control>::Create(object, parameters);
+    using Object = RuntimeControlObject<CControl, DirectUI::Control>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
 }
 
 // Initializes a new instance of the Control class.

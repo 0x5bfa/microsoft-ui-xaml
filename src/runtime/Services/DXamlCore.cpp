@@ -1417,7 +1417,7 @@ void DXamlCore::UnregisterRuntimeObject(
     ReferenceTrackerKey tracker,
     _In_ ITrackedRuntimeObject* object)
 {
-    if (m_state == Initialized || m_state == Deinitializing)
+    if (m_state != Deinitialized)
     {
         AutoReentrantReferenceLock lock(this);
         const auto entry = m_ReferenceTrackers.find(tracker);

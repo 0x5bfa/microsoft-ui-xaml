@@ -7,7 +7,7 @@
 #include "AppBarButton.g.h"
 #include "ButtonAutomationPeer.g.h"
 #include "FlyoutBase.h"
-#include "UnifiedFrameworkObject.h"
+#include "RuntimeControlObject.h"
 
 #undef WINRT_LEAN_AND_MEAN
 #include <winrt/Microsoft.UI.Xaml.Controls.h>
@@ -121,14 +121,14 @@ namespace DirectUI
 
 _Check_return_ HRESULT CButtonBase::CreateButton(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
 {
-    using RuntimeButton = UnifiedFrameworkObject<CButtonBase, ButtonWithInterface<Button>>;
+    using RuntimeButton = RuntimeControlObject<CButtonBase, ButtonWithInterface<Button>>;
     IFC_RETURN(RuntimeButton::Create(object, parameters, KnownTypeIndex::Button));
     return S_OK;
 }
 
 _Check_return_ HRESULT CButtonBase::CreateAppBarButton(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
 {
-    using RuntimeAppBarButton = UnifiedFrameworkObject<CButtonBase, ButtonWithInterface<AppBarButton>>;
+    using RuntimeAppBarButton = RuntimeControlObject<CButtonBase, ButtonWithInterface<AppBarButton>>;
     IFC_RETURN(RuntimeAppBarButton::Create(object, parameters, KnownTypeIndex::AppBarButton));
     return S_OK;
 }

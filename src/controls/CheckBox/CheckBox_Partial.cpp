@@ -3,7 +3,7 @@
 
 #include "precomp.h"
 #include "CCheckBox.g.h"
-#include "UnifiedFrameworkObject.h"
+#include "RuntimeControlObject.h"
 #include "CheckBox.g.h"
 #include "CheckBoxAutomationPeer.g.h"
 #include "KeyboardNavigation.h"
@@ -12,7 +12,9 @@ using namespace DirectUI;
 
 _Check_return_ HRESULT CCheckBox::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
 {
-    return DirectUI::UnifiedFrameworkObject<CCheckBox, DirectUI::CheckBox>::Create(object, parameters);
+    using Object = DirectUI::RuntimeControlObject<CCheckBox, DirectUI::CheckBox>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
 }
 
 // Initializes a new instance of the CheckBox class.

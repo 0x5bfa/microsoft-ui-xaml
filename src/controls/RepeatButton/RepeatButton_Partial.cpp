@@ -3,7 +3,7 @@
 
 #include "precomp.h"
 #include "CRepeatButton.g.h"
-#include "UnifiedFrameworkObject.h"
+#include "RuntimeControlObject.h"
 #include "RepeatButton.g.h"
 #include "RepeatButtonAutomationPeer.g.h"
 
@@ -12,7 +12,9 @@ using namespace DirectUISynonyms;
 
 _Check_return_ HRESULT CRepeatButton::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
 {
-    return DirectUI::UnifiedFrameworkObject<CRepeatButton, DirectUI::RepeatButton>::Create(object, parameters);
+    using Object = DirectUI::RuntimeControlObject<CRepeatButton, DirectUI::RepeatButton>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
 }
 
 RepeatButton::RepeatButton()

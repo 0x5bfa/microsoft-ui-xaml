@@ -3,7 +3,7 @@
 
 #include "precomp.h"
 #include "CToggleButton.g.h"
-#include "UnifiedFrameworkObject.h"
+#include "RuntimeControlObject.h"
 #include "ToggleButton.g.h"
 #include "ToggleButtonAutomationPeer.g.h"
 #include "KeyboardNavigation.h"
@@ -12,7 +12,9 @@ using namespace DirectUI;
 
 _Check_return_ HRESULT CToggleButton::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
 {
-    return DirectUI::UnifiedFrameworkObject<CToggleButton, DirectUI::ToggleButton>::Create(object, parameters);
+    using Object = DirectUI::RuntimeControlObject<CToggleButton, DirectUI::ToggleButton>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
 }
 
 // Initializes a new instance of the RadioButton class.

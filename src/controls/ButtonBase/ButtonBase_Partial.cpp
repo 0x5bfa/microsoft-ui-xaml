@@ -2,7 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
-#include "UnifiedFrameworkObject.h"
+#include "RuntimeControlObject.h"
 #include "ButtonBase.g.h"
 #include "FlyoutBase.h"
 #include "PointerRoutedEventArgs.g.h"
@@ -16,7 +16,9 @@ using namespace DirectUISynonyms;
 
 _Check_return_ HRESULT CButtonBase::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
 {
-    return DirectUI::UnifiedFrameworkObject<CButtonBase, DirectUI::ButtonBase>::Create(object, parameters);
+    using Object = RuntimeControlObject<CButtonBase, DirectUI::ButtonBase>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
 }
 
 _Check_return_ HRESULT CButtonBase::EnterImpl(_In_ CDependencyObject* namescopeOwner, _In_ EnterParams params)

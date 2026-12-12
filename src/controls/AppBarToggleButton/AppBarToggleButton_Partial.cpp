@@ -3,7 +3,7 @@
 
 #include "precomp.h"
 #include "CAppBarToggleButton.g.h"
-#include "UnifiedFrameworkObject.h"
+#include "RuntimeControlObject.h"
 #include "AppBarToggleButton.g.h"
 #include "AppBarToggleButtonAutomationPeer.g.h"
 #include "AppBarToggleButtonTemplateSettings.g.h"
@@ -27,7 +27,9 @@ using namespace ::Windows::Internal;
 
 _Check_return_ HRESULT CAppBarToggleButton::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
 {
-    return DirectUI::UnifiedFrameworkObject<CAppBarToggleButton, DirectUI::AppBarToggleButton>::Create(object, parameters);
+    using Object = DirectUI::RuntimeControlObject<CAppBarToggleButton, DirectUI::AppBarToggleButton>;
+    IFC_RETURN(Object::Create(object, parameters));
+    return S_OK;
 }
 
 template<>
