@@ -140,22 +140,6 @@
       <Destination>xcp\dxaml\idl\winrt\main</Destination>
     </FileInfo>
 
-    <!-- xcp\dxaml\idl\winrt\core-->
-    <FileInfo Include="$(XamlGenOutputPath)core\microsoft.ui.xaml.coretypes.idl">
-      <Destination>xcp\dxaml\idl\winrt\core</Destination>
-    </FileInfo>
-    <FileInfo Include="$(XamlGenOutputPath)core\microsoft.ui.xaml.coretypes2.idl">
-      <Destination>xcp\dxaml\idl\winrt\core</Destination>
-    </FileInfo>
-
-    <!-- xcp\dxaml\idl\winrt\controls-->
-    <FileInfo Include="$(XamlGenOutputPath)core\microsoft.ui.xaml.controls.controls.idl">
-      <Destination>xcp\dxaml\idl\winrt\controls</Destination>
-    </FileInfo>
-    <FileInfo Include="$(XamlGenOutputPath)core\microsoft.ui.xaml.controls.controls2.idl">
-      <Destination>xcp\dxaml\idl\winrt\controls</Destination>
-    </FileInfo>
-
     <!-- xcp\dxaml\idl\winrt\lib-->
     <FileInfo Include="$(XamlGenOutputPath)core\Factories.g.cpp">
       <Destination>xcp\dxaml\lib</Destination>

@@ -37,12 +37,11 @@ class. We decided to use a code-generator to do all of that for us.
 
 ### What does the code-generator generate?
 
-It generates the following:
+The desktop public IDL in `dxaml/xcp/dxaml/idl/winrt/core` and `dxaml/xcp/dxaml/idl/winrt/controls` is maintained directly. When changing a type that still uses XamlGen runtime metadata, keep its C# model in sync with the IDL.
 
-* IDLs
-  * dxaml/phone/idl
-  * dxaml/xcp/components/maps/idl
-  * dxaml/xcp/dxaml/idl
+XamlGen generates the following:
+
+* Private desktop IDL and extension IDLs
 * Metadata:
   * dxaml/xcp/components/metadata
   * dxaml/xcp/core/metadata

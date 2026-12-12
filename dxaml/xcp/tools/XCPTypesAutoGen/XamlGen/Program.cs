@@ -14,14 +14,10 @@ namespace XamlGen
     {
         const string PublishedIdlFileName = "microsoft.ui.xaml.idl";
         const string MainIdlGroupName = "Main";
-        const string CoreIdlGroupFileName = "microsoft.ui.xaml.coretypes.idl";
         const string Core2IdlGroupName = "coretypes2";
-        const string Core2IdlGroupFileName = "microsoft.ui.xaml.coretypes2.idl";
         const string PrivateIdlGroupFileName = "microsoft.ui.xaml.private.idl";
         const string ControlsIdlGroupName = "Controls";
-        const string ControlsIdlGroupFileName = "microsoft.ui.xaml.controls.controls.idl";
         const string Controls2IdlGroupName = "Controls2";
-        const string Controls2IdlGroupFileName = "microsoft.ui.xaml.controls.controls2.idl";
         const string PhoneIdlGroupName = "Phone";
         const string ExtensionIdlGroupFileName = "microsoft.ui.xaml.{0}.idl";
         const string ExtensionPrivateIdlGroupFileName = "microsoft.ui.xaml.{0}-private.idl";
@@ -148,8 +144,7 @@ namespace XamlGen
 
         private static IEnumerable<T4CodeGenerator> GetGenerators(OMContext context)
         {
-            // We create multiple IDL groups to work around IDL size limitations. Only select types 
-            // to generate in each group.
+            // Retain the model grouping for generated C++ metadata and synonyms. The desktop public IDL is authored separately.
             Func<NamespaceDefinition, bool> includeNamespaceInCoreTypesIdlGroup = ns => (ns.IdlInfo.Group == null || ns.IdlInfo.Group.Equals(MainIdlGroupName, StringComparison.OrdinalIgnoreCase));
             Func<NamespaceDefinition, bool> includeNamespaceInCoreTypes2IdlGroup = ns => (ns.IdlInfo?.Group?.Equals(Core2IdlGroupName, StringComparison.OrdinalIgnoreCase) ?? false);
 
@@ -179,39 +174,6 @@ namespace XamlGen
             {
                 StableXbfIndexGenerator stableIndexes = new StableXbfIndexGenerator(defaultView, parameters.InputDirectory, parameters.OutputDirectory, parameters.PartialXbfGen);
                 stableIndexes.Run();
-
-                // microsoft.ui.xaml.coretypes.idl
-                yield return new Templates.ModernIDL.Group()
-                {
-                    UndefGetCurrentTime = true,
-                    Model = context.GetView(includeInCoreTypesIdlGroup),
-                    OutputPath = ResolveOutputPath(CoreIdlGroupFileName),
-                    StableIndexes = stableIndexes,
-                };
-
-                // microsoft.ui.xaml.coretypes2.idl
-                yield return new Templates.ModernIDL.Group()
-                {
-                    Model = context.GetView(includeInCoreTypes2IdlGroup).WithCustomIdlFileNameImport(CoreIdlGroupFileName),
-                    OutputPath = ResolveOutputPath(Core2IdlGroupFileName),
-                    StableIndexes = stableIndexes,
-                };
-
-                // microsoft.ui.xaml.controls.controls.idl
-                yield return new Templates.ModernIDL.Group()
-                {
-                    Model = context.GetView(includeInControlsIdlGroup).WithCustomIdlFileNameImport(Core2IdlGroupFileName),
-                    OutputPath = ResolveOutputPath(ControlsIdlGroupFileName),
-                    StableIndexes = stableIndexes,
-                };
-
-                // microsoft.ui.xaml.controls.controls2.idl
-                yield return new Templates.ModernIDL.Group()
-                {
-                    Model = context.GetView(includeInControls2IdlGroup).WithCustomIdlFileNameImport(ControlsIdlGroupFileName),
-                    OutputPath = ResolveOutputPath(Controls2IdlGroupFileName),
-                    StableIndexes = stableIndexes,
-                };
 
                 // microsoft.ui.xaml.private.idl
                 yield return new Templates.ModernIDL.Group()
