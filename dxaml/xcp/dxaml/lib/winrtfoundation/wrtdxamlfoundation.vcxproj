@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <!-- Copyright (c) Microsoft Corporation. All rights reserved. Licensed under the MIT License. See LICENSE in the project root for license information. -->
 
 <Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
@@ -17,12 +17,10 @@
 
     <Import Project="$([MSBuild]::GetPathOfFileAbove(Xaml.Cpp.props))"/>
     <Import Project="..\sources.props"/>
+    <Import Project="$(ProjectRoot)eng\RuntimeProjections.targets" />
 
     <PropertyGroup>
         <TargetDestination>retail</TargetDestination>
-        <XamlRuntimeProjections>$(IntDir)RuntimeProjections\</XamlRuntimeProjections>
-        <XamlRuntimeCppWinRT>$(NuGetPackageRoot)\Microsoft.Windows.CppWinRT.$(CppWinRTVersion)\bin\cppwinrt.exe</XamlRuntimeCppWinRT>
-
         <XamlPrecompiledShared>..\winrtpch\precomp.h</XamlPrecompiledShared>
 
         <ProjectIncludeDirectories>
@@ -36,23 +34,6 @@
             $(LiftedIXPGeneratedIncludePath);
         </ProjectIncludeDirectories>
     </PropertyGroup>
-
-    <ItemGroup>
-        <XamlRuntimeProjectionMetadata Include="$(ProjectSDKMetadataPath)\Windows.winmd" />
-        <XamlRuntimeProjectionMetadata Include="$(PrivateMergedWinMDDir)\Microsoft.Foundation.winmd" />
-        <XamlRuntimeProjectionMetadata Include="$(PrivateMergedWinMDDir)\Microsoft.Graphics.winmd" />
-        <XamlRuntimeProjectionMetadata Include="$(PrivateMergedWinMDDir)\Microsoft.UI.winmd" />
-        <XamlRuntimeProjectionMetadata Include="$(PrivateMergedWinMDDir)\Microsoft.UI.Xaml.winmd" />
-        <XamlRuntimeProjectionMetadata Include="@(MRTWinMDs);@(WinUIEditWinMD);@(StorageWinMD)" />
-        <XamlRuntimeProjectionMetadata Include="$(NuGetPackageRoot)\Microsoft.Web.WebView2.$(WebView2Version)\lib\Microsoft.Web.WebView2.Core.winmd" />
-    </ItemGroup>
-
-    <Target Name="GenerateXamlRuntimeProjections" BeforeTargets="ClCompile" DependsOnTargets="ResolveProjectReferences"
-            Inputs="@(XamlRuntimeProjectionMetadata);$(XamlRuntimeCppWinRT);$(MSBuildProjectFullPath)"
-            Outputs="$(XamlRuntimeProjections)winrt\Microsoft.UI.Xaml.Media.h">
-        <MakeDir Directories="$(XamlRuntimeProjections)" />
-        <Exec Command="&quot;$(XamlRuntimeCppWinRT)&quot; @(XamlRuntimeProjectionMetadata->'-input &quot;%(FullPath)&quot;', ' ') -output &quot;$(XamlRuntimeProjections.TrimEnd('\'))&quot;" />
-    </Target>
 
     <!-- This will batch a separate CL task due to %PrecompiledHeader = NotUsing -->
     <Target Name="NonPreCompClCompile" AfterTargets="PreCompClCompileOptions">

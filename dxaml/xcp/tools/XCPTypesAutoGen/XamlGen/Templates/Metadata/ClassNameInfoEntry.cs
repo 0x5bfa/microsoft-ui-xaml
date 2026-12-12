@@ -31,9 +31,9 @@ namespace XamlGen.Templates.Metadata
             this.Write("// ");
             this.Write(this.ToStringHelper.ToStringWithCulture(Model.GenericClrFullName));
             this.Write("\r\n{\r\n    ");
-            this.Write(this.ToStringHelper.ToStringWithCulture(AsStringStorage(Model.TypeTableName)));
+            this.Write(this.ToStringHelper.ToStringWithCulture(GetTypeNameStorage(Model, fullName: false)));
             this.Write(", // Name\r\n    ");
-            this.Write(this.ToStringHelper.ToStringWithCulture(AsStringStorage(Model.TypeTableFullName)));
+            this.Write(this.ToStringHelper.ToStringWithCulture(GetTypeNameStorage(Model, fullName: true)));
             this.Write(", // Full name\r\n    ");
             this.Write(this.ToStringHelper.ToStringWithCulture(Model.DeclaringNamespace.IndexName));
             this.Write(", // Declaring namespace index\r\n}");

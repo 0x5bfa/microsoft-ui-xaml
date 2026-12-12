@@ -17,6 +17,8 @@
 #include "Activators.g.h"
 #include "TypeTable.g.h"
 #include "EnumValueTable.h"
+#include "ProjectedTypeMetadata.h"
+#include <winrt/Microsoft.UI.Xaml.Media.h>
 
 // Namespaces.
 extern const MetaDataNamespace c_aNamespaces[KnownNamespaceCount] =
@@ -7501,14 +7503,14 @@ extern const MetaDataTypeNameInfo c_aTypeNameInfos[KnownTypeCount] =
     },
     // Microsoft.UI.Xaml.Media.RenderedEventArgs
     {
-        XSTRING_PTR_STORAGE(L"RenderedEventArgs"), // Name
-        XSTRING_PTR_STORAGE(L"Microsoft.UI.Xaml.Media.RenderedEventArgs"), // Full name
+        DirectUI::ProjectedTypeName<winrt::Microsoft::UI::Xaml::Media::RenderedEventArgs>(), // Name
+        DirectUI::ProjectedTypeFullName<winrt::Microsoft::UI::Xaml::Media::RenderedEventArgs>(), // Full name
         KnownNamespaceIndex::Microsoft_UI_Xaml_Media, // Declaring namespace index
     },
     // Microsoft.UI.Xaml.Media.RenderingEventArgs
     {
-        XSTRING_PTR_STORAGE(L"RenderingEventArgs"), // Name
-        XSTRING_PTR_STORAGE(L"Microsoft.UI.Xaml.Media.RenderingEventArgs"), // Full name
+        DirectUI::ProjectedTypeName<winrt::Microsoft::UI::Xaml::Media::RenderingEventArgs>(), // Name
+        DirectUI::ProjectedTypeFullName<winrt::Microsoft::UI::Xaml::Media::RenderingEventArgs>(), // Full name
         KnownNamespaceIndex::Microsoft_UI_Xaml_Media, // Declaring namespace index
     },
     // Microsoft.UI.Xaml.ResourceManagerRequestedEventArgs
@@ -21289,8 +21291,8 @@ extern constexpr IID c_aTypeUUIDs[KnownTypeCount] =
     __uuidof(ABI::Microsoft::UI::Xaml::Media::IProjection),
     __uuidof(ABI::Microsoft::UI::Xaml::IPropertyPath),
     __uuidof(ABI::Windows::Foundation::IReference<ABI::Windows::Foundation::Rect>),
-    __uuidof(ABI::Microsoft::UI::Xaml::Media::IRenderedEventArgs),
-    __uuidof(ABI::Microsoft::UI::Xaml::Media::IRenderingEventArgs),
+    DirectUI::ProjectedTypeId<winrt::Microsoft::UI::Xaml::Media::RenderedEventArgs>(),
+    DirectUI::ProjectedTypeId<winrt::Microsoft::UI::Xaml::Media::RenderingEventArgs>(),
     __uuidof(ABI::Microsoft::UI::Xaml::IResourceManagerRequestedEventArgs),
     __uuidof(ABI::Microsoft::UI::Xaml::Controls::IRichEditBoxSelectionChangingEventArgs),
     __uuidof(ABI::Microsoft::UI::Xaml::Controls::IRichEditBoxTextChangingEventArgs),

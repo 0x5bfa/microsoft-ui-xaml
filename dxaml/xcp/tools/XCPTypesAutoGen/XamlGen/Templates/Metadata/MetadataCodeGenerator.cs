@@ -184,10 +184,30 @@ namespace XamlGen.Templates.Metadata
             return "GUID{} /*GUID_NULL*/";
         }
 
+        private static string GetProjectedRuntimeClassName(ClassDefinition type)
+        {
+            return "winrt::" + type.IdlClassInfo.FullName.Replace(".", "::");
+        }
+
+        protected string GetTypeNameStorage(ClassDefinition type, bool fullName)
+        {
+            if (type.XamlClassFlags.UsesCppWinRTImplementation)
+            {
+                string functionName = fullName ? "ProjectedTypeFullName" : "ProjectedTypeName";
+                return $"DirectUI::{functionName}<{GetProjectedRuntimeClassName(type)}>()";
+            }
+
+            return AsStringStorage(fullName ? type.TypeTableFullName : type.TypeTableName);
+        }
+
         protected string GetDefaultInterfaceGuidString(ClassDefinition type)
         {
             if (!type.ExcludeGuidFromTypeTable)
             {
+                if (type.XamlClassFlags.UsesCppWinRTImplementation)
+                {
+                    return $"DirectUI::ProjectedTypeId<{GetProjectedRuntimeClassName(type)}>()";
+                }
                 if (type.IsValueType)
                 {
                     return string.Format("__uuidof({0}<{1}>)", PrefixAbi("Windows::Foundation::IReference"), AsCppType(type.IdlClassInfo.AbiReferenceFullName));

@@ -6,7 +6,7 @@
 <#@ import namespace="OM" #>
 // <#= Model.GenericClrFullName #>
 {
-    <#= AsStringStorage(Model.TypeTableName) #>, // Name
-    <#= AsStringStorage(Model.TypeTableFullName) #>, // Full name
+    <#= GetTypeNameStorage(Model, fullName: false) #>, // Name
+    <#= GetTypeNameStorage(Model, fullName: true) #>, // Full name
     <#= Model.DeclaringNamespace.IndexName #>, // Declaring namespace index
 }

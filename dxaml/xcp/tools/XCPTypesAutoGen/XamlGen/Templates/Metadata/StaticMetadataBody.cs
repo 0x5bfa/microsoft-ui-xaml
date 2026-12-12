@@ -39,7 +39,9 @@ namespace XamlGen.Templates.Metadata
 #include ""Activators.g.h""
 #include ""TypeTable.g.h""
 #include ""EnumValueTable.h""
-
+");
+            WriteProjectionHeaders();
+            this.Write(@"
 // Namespaces.
 extern const MetaDataNamespace c_aNamespaces[KnownNamespaceCount] =
 {
@@ -178,6 +180,25 @@ _Check_return_ HRESULT GetEnumValueTable(_In_ KnownTypeIndex nTypeIndex, _Out_ U
             this.Write("        default:\r\n            ASSERT(FALSE);\r\n            return E_FAIL;\r\n    }\r\n" +
                     "}\r\n");
             return this.GenerationEnvironment.ToString();
+        }
+
+        private void WriteProjectionHeaders()
+        {
+            var namespaces = Model.GetAllTypeTableTypes()
+                .OfType<ClassDefinition>()
+                .Where(type => type.XamlClassFlags.UsesCppWinRTImplementation)
+                .Select(type => type.IdlClassInfo.DeclaringNamespace)
+                .Distinct()
+                .OrderBy(name => name, StringComparer.Ordinal)
+                .ToArray();
+            if (namespaces.Length != 0)
+            {
+                Write("#include \"ProjectedTypeMetadata.h\"\r\n");
+                foreach (var name in namespaces)
+                {
+                    Write($"#include <winrt/{name}.h>\r\n");
+                }
+            }
         }
     }
 }
