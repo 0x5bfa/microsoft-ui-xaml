@@ -172,6 +172,25 @@ namespace
             return hr;
         }
     };
+
+    class RCWithDeferredFinalRelease : public RCWithWeakReference
+    {
+    protected:
+        void OnFinalRelease() override
+        {
+            if (!m_releaseDeferred)
+            {
+                // Leave the restored reference for the second release, like the UI queue.
+                m_releaseDeferred = true;
+                m_inFinalRelease = false;
+                return;
+            }
+            ComBase::OnFinalRelease();
+        }
+
+    private:
+        bool m_releaseDeferred = false;
+    };
 }
 
 namespace Windows { namespace UI { namespace Xaml { namespace Tests { namespace Lifetime {
@@ -221,6 +240,39 @@ namespace Windows { namespace UI { namespace Xaml { namespace Tests { namespace 
 
         VERIFY_ARE_EQUAL(E_NOINTERFACE, weak->Resolve<IClassFactory>(&missing));
         VERIFY_IS_TRUE(destroyed);
+        ComPtr<IInspectable> resolved;
+        VERIFY_SUCCEEDED(weak->Resolve<IInspectable>(&resolved));
+        VERIFY_IS_NULL(resolved.Get());
+    }
+
+    void WeakReferenceUnitTests::Test_DeferredFinalReleaseKeepsNewWeakReferenceClosed()
+    {
+        auto instance = Make<RCWithDeferredFinalRelease>();
+        const bool addedBeforeRelease = instance->TryAddRefDirect();
+        VERIFY_IS_TRUE(addedBeforeRelease);
+        if (addedBeforeRelease)
+        {
+            VERIFY_ARE_EQUAL(1UL, instance->ReleaseDirect());
+        }
+
+        // The stored pointer now represents the UI queue's reference.
+        VERIFY_ARE_EQUAL(0UL, instance->ReleaseDirect());
+        VERIFY_ARE_EQUAL(1UL, instance->GetRefCount());
+        const bool addedWhileDeferred = instance->TryAddRefDirect();
+        VERIFY_IS_FALSE(addedWhileDeferred);
+        if (addedWhileDeferred)
+        {
+            instance->ReleaseDirect();
+        }
+
+        ComPtr<IWeakReference> weak;
+        VERIFY_SUCCEEDED(instance->GetWeakReference(&weak));
+        const bool addedAfterCreatingWeakReference = instance->TryAddRefDirect();
+        VERIFY_IS_FALSE(addedAfterCreatingWeakReference);
+        if (addedAfterCreatingWeakReference)
+        {
+            instance->ReleaseDirect();
+        }
         ComPtr<IInspectable> resolved;
         VERIFY_SUCCEEDED(weak->Resolve<IInspectable>(&resolved));
         VERIFY_IS_NULL(resolved.Get());

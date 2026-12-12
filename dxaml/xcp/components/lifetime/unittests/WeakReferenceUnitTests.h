@@ -20,6 +20,7 @@ namespace Windows { namespace UI { namespace Xaml { namespace Tests { namespace 
 
         TEST_METHOD(Test_WeakReferenceReleasesFailedQueryInterface)
         TEST_METHOD(Test_WeakReferenceRunsFinalReleaseAfterReentrantQueryInterface)
+        TEST_METHOD(Test_DeferredFinalReleaseKeepsNewWeakReferenceClosed)
         TEST_METHOD(Test_WeakReferenceParallelAddReference)
         TEST_METHOD(Test_WeakReferenceParallelRelease)
         TEST_METHOD(Test_WeakReferenceParallelReleaseWithFinalRelease)

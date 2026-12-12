@@ -66,6 +66,10 @@ namespace ctl
     //
     class ComBase: public IInspectable
     {
+        // The sign bit tags a pointer. The next bit records final release in
+        // the inline count, including when the UI release queue restores a ref.
+        static constexpr UINT_PTR InlineFinalRelease = Details::EncodeWeakReferencePointerFlag >> 1;
+        static constexpr UINT_PTR InlineCountMask = InlineFinalRelease - 1;
     protected:
         friend class WeakReferenceSourceNoThreadId;
         friend class ComObjectBase;
@@ -106,6 +110,11 @@ namespace ctl
         {
             // Direct AddRef, even if this is an aggregated object
             return AddRefImpl();
+        }
+
+        bool TryAddRefDirect()
+        {
+            return AddRefImpl(/* onlyIfLive */ true) != 0;
         }
 
         ULONG ReleaseDirect()
@@ -183,7 +192,8 @@ namespace ctl
             {
                 INT_PTR previousValue = 0;
 
-                weakRef->SetStrongReference(static_cast<unsigned long>(currentValue.refCount));
+                weakRef->SetStrongReference(static_cast<unsigned long>(currentValue.refCount & InlineCountMask),
+                    (currentValue.refCount & InlineFinalRelease) != 0);
 
                 previousValue = reinterpret_cast<INT_PTR>(UnknownInterlockedCompareExchangePointer(reinterpret_cast<PVOID*>(&(this->refCount_.ifHighBitIsSetThenShiftLeftToYieldPointerToWeakReference)), reinterpret_cast<PVOID>(encodedWeakRef), currentValue.ifHighBitIsSetThenShiftLeftToYieldPointerToWeakReference));
                 if (previousValue == currentValue.rawValue)
@@ -225,7 +235,7 @@ namespace ctl
             delete this;
         }
 
-        ULONG AddRefImpl()
+        ULONG AddRefImpl(bool onlyIfLive = false)
         {
             auto currentValue = Microsoft::WRL::Details::ReadValueFromPointerNoFence<Details::ReferenceCountOrWeakReferencePointer>(&refCount_);
 
@@ -233,12 +243,16 @@ namespace ctl
             {
                 if (!Details::IsValueAPointerToWeakReference(currentValue.rawValue))
                 {
+                    if (onlyIfLive && ((currentValue.refCount & InlineFinalRelease) || currentValue.refCount == 0))
+                    {
+                        return 0;
+                    }
                     UINT_PTR updateValue = currentValue.refCount + 1;
 
                     INT_PTR previousValue = reinterpret_cast<INT_PTR>(UnknownInterlockedCompareExchangePointerForIncrement(reinterpret_cast<PVOID*>(&(refCount_.refCount)), reinterpret_cast<PVOID>(updateValue), reinterpret_cast<PVOID>(currentValue.refCount)));
                     if (previousValue == currentValue.rawValue)
                     {
-                        return static_cast<unsigned long>(updateValue);
+                        return static_cast<unsigned long>(updateValue & InlineCountMask);
                     }
 
                     currentValue.rawValue = previousValue;
@@ -246,6 +260,10 @@ namespace ctl
                 else
                 {
                     Details::WeakReferenceImpl* weakRef = Details::DecodeWeakReferencePointer(currentValue.rawValue);
+                    if (onlyIfLive)
+                    {
+                        return weakRef->TryAddStrongReference(/* allowTrackerDisconnected */ true);
+                    }
                     return weakRef->IncrementStrongReference();
                 }
             }
@@ -259,12 +277,14 @@ namespace ctl
             {
                 if (!Details::IsValueAPointerToWeakReference(currentValue.rawValue))
                 {
-                    UINT_PTR updateValue = currentValue.refCount - 1;
+                    const auto count = currentValue.refCount & InlineCountMask;
+                    ASSERT(count != 0);
+                    const auto updateValue = count == 1 ? InlineFinalRelease : currentValue.refCount - 1;
 
                     INT_PTR previousValue = reinterpret_cast<INT_PTR>(UnknownInterlockedCompareExchangePointerForIncrement(reinterpret_cast<PVOID*>(&(refCount_.refCount)), reinterpret_cast<PVOID>(updateValue), reinterpret_cast<PVOID>(currentValue.refCount)));
                     if (previousValue == currentValue.rawValue)
                     {
-                        refCount = static_cast<unsigned long>(updateValue);
+                        refCount = static_cast<unsigned long>(count - 1);
                         break;
                     }
 
@@ -323,7 +343,7 @@ namespace ctl
             }
             else
             {
-                return static_cast<unsigned long>(currentValue.refCount);
+                return static_cast<unsigned long>(currentValue.refCount & InlineCountMask);
             }
         }
 

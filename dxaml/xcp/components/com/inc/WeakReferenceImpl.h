@@ -49,21 +49,23 @@ namespace ctl
             static constexpr ULONG FinalRelease = 1UL << 30;
             static constexpr ULONG RefCountMask = FinalRelease - 1;
 
-            bool TryAddStrongReference() noexcept
+            ULONG TryAddStrongReference(bool allowTrackerDisconnected = false) noexcept
             {
+                const auto unavailable = allowTrackerDisconnected ? FinalRelease : FinalRelease | TrackerDisconnected;
                 auto state = m_state.load(std::memory_order_relaxed);
-                while ((state & (TrackerDisconnected | FinalRelease)) == 0 && state != 0)
+                while ((state & unavailable) == 0 && (state & RefCountMask) != 0)
                 {
-                    if (state == RefCountMask)
+                    const auto count = state & RefCountMask;
+                    if (count == RefCountMask)
                     {
                         IFCFAILFAST(E_UNEXPECTED);
                     }
                     if (m_state.compare_exchange_weak(state, state + 1, std::memory_order_acquire, std::memory_order_relaxed))
                     {
-                        return true;
+                        return count + 1;
                     }
                 }
-                return false;
+                return 0;
             }
 
             unsigned long IncrementStrongReference() noexcept
@@ -99,10 +101,10 @@ namespace ctl
             }
 
             unsigned long GetStrongReferenceCount() const noexcept { return GetSourceRefCount(); }
-            void SetStrongReference(unsigned long value) noexcept
+            void SetStrongReference(unsigned long value, bool finalRelease) noexcept
             {
                 ASSERT(value <= RefCountMask);
-                m_state.store(value, std::memory_order_relaxed);
+                m_state.store(finalRelease ? value | FinalRelease : value, std::memory_order_relaxed);
             }
 
             std::atomic<ULONG> m_state{ 1 };
