@@ -7,6 +7,8 @@
 #include "ItemsControl.g.h"
 #include "ContentControl.g.h"
 
+class CItemsControl;
+
 namespace DirectUI
 {
     // forward declarations
@@ -18,6 +20,8 @@ namespace DirectUI
     PARTIAL_CLASS(ItemsControl)
         , public IGeneratorHost
     {
+        friend class ::CItemsControl;
+
         friend class ListViewBaseItem;
         friend class ItemCollection;
 
@@ -26,8 +30,6 @@ namespace DirectUI
         static const INT32 loadCounterToken = INT32_MAX;
 
     public:
-        _Check_return_ HRESULT get_ItemsHost(_Outptr_ xaml_controls::IPanel** pValue) override;
-
         _Check_return_ HRESULT get_IsItemsHostInvalid(_Out_ BOOLEAN* pValue) override;
 
         // Returns the ItemsPresenter, if found, that is the templated parent of the ItemsHost.
@@ -143,22 +145,10 @@ namespace DirectUI
 
     //Callbacks
     public:
-        static _Check_return_ HRESULT SetItemCollectionStatic(
-            _In_ CItemCollection* pNativeItemCollection,
-            _In_ CItemsControl* pNativeItemsControl);
 
-        static _Check_return_ HRESULT ClearVisualChildren(
-            _In_ CItemsControl* pNativeItemsControl,
-            _In_ bool bHostIsReplaced);
 
-        static _Check_return_ HRESULT DisplayMemberPathChanged(
-            _In_ CItemsControl* pNativeItemsControl);
 
-        static _Check_return_ HRESULT RecreateVisualChildren(
-            _In_ CItemsControl* pNativeItemsControl);
 
-        static _Check_return_ HRESULT NotifyAllItemsAdded(
-            _In_ CItemsControl* pNativeItemsControl);
 
     public:
         #pragma region IGeneratorHost interface
@@ -573,7 +563,6 @@ namespace DirectUI
         TrackerPtr<DirectUI::IGroupHeaderMapping> m_tpGroupMapping;
         TrackerPtr<wfc::IObservableVector<xaml_controls::GroupStyle*>> m_tpGroupStyle;
         TrackerPtr<xaml::IDataTemplate> m_tpDisplayMemberTemplate;
-        TrackerPtr<xaml_controls::IPanel> m_tpItemsHost;
 
         // Used by ThemeTransitionContext to compute Added elements count
         UINT32 m_elementCountAddedThisLayoutTick;

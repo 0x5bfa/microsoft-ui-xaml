@@ -22,7 +22,6 @@ using namespace DirectUI;
 Popup::Popup()
     : m_previousXamlRootWidth(-1.0)
     , m_previousXamlRootHeight(-1.0)
-    , m_dismissalTriggerFlags(DismissalTriggerFlags::None)
 {
     m_defaultAutomationName = nullptr;
 }
@@ -88,14 +87,11 @@ Cleanup:
     RRETURN(hr);
 }
 
-// callback function that is called when the core popup class "Close" function is called
-_Check_return_ HRESULT
-Popup::OnClosed(_In_ CDependencyObject* pNativePopup)
+_Check_return_ HRESULT CPopup::NotifyClosed()
 {
     ctl::ComPtr<DependencyObject> spPopupAsDO;
 
-    ASSERT(pNativePopup != NULL);
-    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(pNativePopup, &spPopupAsDO));
+    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(this, &spPopupAsDO));
 
     if (spPopupAsDO)
     {
@@ -643,10 +639,10 @@ Popup::OnXamlRootChanged(
     return S_OK;
 }
 
-/*static*/ void Popup::OnIslandLostFocus(_In_ CDependencyObject* nativePopup)
+void CPopup::NotifyIslandLostFocus()
 {
     ctl::ComPtr<DependencyObject> popupAsDO;
-    if (SUCCEEDED(DirectUI::DependencyObject::GetRuntimeInterface(nativePopup, &popupAsDO)))
+    if (SUCCEEDED(DirectUI::DependencyObject::GetRuntimeInterface(this, &popupAsDO)))
     {
         ctl::ComPtr<DirectUI::Popup> popup;
         IFCFAILFAST(popupAsDO.As(&popup));
@@ -665,7 +661,8 @@ Popup::SetDismissalTriggerFlags(_In_ UINT32 flags)
 {
     HRESULT hr = S_OK;
 
-    if (flags != m_dismissalTriggerFlags)
+    auto& dismissalTriggers = static_cast<CPopup*>(GetHandle())->m_dismissalTriggerFlags;
+    if (flags != dismissalTriggers)
     {
         BOOLEAN isLightDismissEnabled = FALSE;
 
@@ -680,7 +677,7 @@ Popup::SetDismissalTriggerFlags(_In_ UINT32 flags)
             IFC(put_IsLightDismissEnabled(FALSE));
         }
 
-        m_dismissalTriggerFlags = flags;
+        dismissalTriggers = flags;
     }
 
 Cleanup:
@@ -714,13 +711,14 @@ _Check_return_ HRESULT Popup::ShouldDismiss(
     *returnValue = false;
 
     // No special flags have been set. Defer to IsLightDismissEnabled
-    if (m_dismissalTriggerFlags == DismissalTriggerFlags::None)
+    const auto dismissalTriggers = static_cast<CPopup*>(GetHandle())->m_dismissalTriggerFlags;
+    if (dismissalTriggers == DismissalTriggerFlags::None)
     {
         IFC_RETURN(get_IsLightDismissEnabled(returnValue));
     }
     else
     {
-        *returnValue = ((reason & m_dismissalTriggerFlags) != 0);
+        *returnValue = ((reason & dismissalTriggers) != 0);
     }
 
     // During a drag and drop operation, the current window might lose

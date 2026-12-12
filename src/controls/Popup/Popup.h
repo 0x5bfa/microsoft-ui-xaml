@@ -92,16 +92,24 @@ private:
 //
 //------------------------------------------------------------------------
 
+namespace DirectUI { class Popup; }
+
 class CPopup : public CFrameworkElement
 {
 protected:
     friend class CPopupRoot;
     friend class HWWalk;
     friend struct ImplicitCloseGuard;
+    friend class DirectUI::Popup;
 
     CPopup(_In_ CCoreServices *pCore);
 
 private:
+    _Check_return_ HRESULT NotifyClosed();
+    void NotifyIslandLostFocus();
+
+    UINT32 m_dismissalTriggerFlags = 0;
+
     void RaisePopupEvent(EventHandle hEvent);
 
     _Check_return_ HRESULT AddChildAsNamescopeOwner();

@@ -8,11 +8,15 @@
 #include "Popup.g.h"
 #include <FrameworkUdk/CoreWindowIntegrationInterface.h>
 
+class CPopup;
+
 namespace DirectUI
 {
     // Represents the Popup control
     PARTIAL_CLASS(Popup)
     {
+        friend class ::CPopup;
+
         public:
 
             enum class MajorPlacementMode
@@ -81,7 +85,6 @@ namespace DirectUI
             _Check_return_ HRESULT SetDismissalTriggerFlags(_In_ UINT32 flags);
 
             // callback function that is called when the core popup class "Close" function is called
-            static _Check_return_ HRESULT OnClosed(_In_ CDependencyObject* nativePopup);
 
             _Check_return_ HRESULT OnBackButtonPressedImpl(_Out_ BOOLEAN* pReturnValue);
 
@@ -100,7 +103,6 @@ namespace DirectUI
 
             _Check_return_ HRESULT GetShouldUIAPeerExposeWindowPattern(_Out_ bool *shouldExposeWindowPattern);
 
-            static void OnIslandLostFocus(_In_ CDependencyObject* nativePopup);
 
             _Check_return_ HRESULT SetOwner(_In_opt_ xaml::IDependencyObject* const owner);
 
@@ -209,9 +211,6 @@ namespace DirectUI
             // Previous size of the xaml root, used to detect orientation/size changes for light dismiss.
             FLOAT m_previousXamlRootWidth;
             FLOAT m_previousXamlRootHeight;
-
-            // Store the flags that determine what triggers dismissal of this popup
-            UINT32 m_dismissalTriggerFlags;
 
             HSTRING m_defaultAutomationName;
 

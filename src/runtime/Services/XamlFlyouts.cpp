@@ -7,7 +7,6 @@
 #include <FlyoutPresenter_Partial.h>
 #include <MenuFlyout.g.h>
 #include <MenuFlyoutPresenter.g.h>
-#include <Popup.g.h>
 #include <TextControlFlyoutHelper.h>
 
 using namespace DirectUI;
@@ -18,16 +17,6 @@ namespace XamlFlyouts
     _Check_return_ HRESULT GetParentMenuFlyoutSubItem(_In_ CDependencyObject* nativeDO, _Outptr_ CDependencyObject** ppMenuFlyoutSubItem)
     {
         return DirectUI::MenuFlyoutPresenter::GetParentMenuFlyoutSubItem(nativeDO, ppMenuFlyoutSubItem);
-    }
-
-    _Check_return_ HRESULT Popup_OnClosed(_In_ CDependencyObject* nativePopup)
-    {
-        return DirectUI::Popup::OnClosed(nativePopup);
-    }
-
-    void Popup_OnIslandLostFocus(_In_ CDependencyObject* nativePopup)
-    {
-        DirectUI::Popup::OnIslandLostFocus(nativePopup);
     }
 
     _Check_return_ HRESULT FlyoutBase_ShowAt(_In_ CFlyoutBase* pFlyoutBase, _In_ CFrameworkElement* pTarget)

@@ -848,7 +848,7 @@ _Check_return_ HRESULT CPopup::Close(bool forceCloseforTreeReset)
         CCoreServices *pCore = GetContext();
         if (pCore)
         {
-            IFC_RETURN(XamlFlyouts::Popup_OnClosed(this));
+            IFC_RETURN(NotifyClosed());
         }
     }
 
@@ -4227,7 +4227,7 @@ void CPopupRoot::OnIslandLostFocus()
 {
     for (CPopup* popup : GetPopupsInSafeClosingOrder())
     {
-        XamlFlyouts::Popup_OnIslandLostFocus(popup);
+        popup->NotifyIslandLostFocus();
     }
 }
 

@@ -25,7 +25,6 @@
 #include <Layouttransition.h>
 #include <TransitionCollection.h>
 #include <ItemsControl.h>
-#include <XamlItemPresentation.h>
 
 CItemCollection::~CItemCollection()
 {
@@ -62,7 +61,7 @@ CItemCollection::SetOwner(_In_opt_ CDependencyObject *pOwner, _In_opt_ RENDERCHA
             IFC_RETURN(E_UNEXPECTED);  // Owner must be an ItemsControl
         }
 
-        IFC_RETURN(XamlItemPresentation::ItemsControl_SetItemCollection(this, pItemsControl));
+        IFC_RETURN(pItemsControl->AttachItemCollection(this));
     }
     else
     {

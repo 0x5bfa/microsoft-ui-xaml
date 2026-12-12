@@ -3,6 +3,7 @@
 
 #include "precomp.h"
 #include "ItemsPresenter.g.h"
+#include "ItemsPresenter.h"
 #include "ContentControl.g.h"
 #include "ScrollContentPresenter.g.h"
 #include "ModernCollectionBasePanel.g.h"
@@ -1829,13 +1830,12 @@ Cleanup:
 // new template and new ItemsPresenter.
 // If Header is a UIElement, we must remove its association with m_tpHeader here.
 // Otherwise, applying the new template and measuring the new ItemsPresenter will throw.
-_Check_return_ HRESULT
-ItemsPresenter::Dispose(
-    _In_ CItemsPresenter* pNativeItemsPresenter)
+// Detach header and footer content before the replacement presenter reuses those elements.
+_Check_return_ HRESULT CItemsPresenter::ReleaseHeaderAndFooter()
 {
     ctl::ComPtr<DependencyObject> spPeer = nullptr;
     // ItemPresenter peer may already have been released when the ControlTemplate was replaced.
-    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(pNativeItemsPresenter, &spPeer));
+    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(this, &spPeer));
 
     if (spPeer)
     {

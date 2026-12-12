@@ -7,6 +7,9 @@
 #include <VisualStateManager.g.h>
 #include <FrameworkApplication_partial.h>
 #include <DefaultStyles.h>
+#include <Style.h>
+#include <Style.g.h>
+#include <VisualStateToken.h>
 
 using namespace DirectUI;
 using namespace DirectUISynonyms;

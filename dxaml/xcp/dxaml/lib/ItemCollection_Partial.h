@@ -24,6 +24,8 @@ XAML_ABI_NAMESPACE_BEGIN namespace Microsoft
     }
 } XAML_ABI_NAMESPACE_END
 
+class CItemsControl;
+
 namespace DirectUI
 {
 
@@ -33,6 +35,7 @@ namespace DirectUI
         , public xaml_controls::IItemCollection
     {
         friend class ItemsControl;
+        friend class ::CItemsControl;
 
     public:
         // IIterable

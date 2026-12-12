@@ -8,6 +8,8 @@ class CItemsPresenter : public CFrameworkElement
 public:
     DECLARE_UNIFIED_CREATE();
 
+    _Check_return_ HRESULT ReleaseHeaderAndFooter();
+
     KnownTypeIndex GetTypeIndex() const override
     {
         return DependencyObjectTraits<CItemsPresenter>::Index;

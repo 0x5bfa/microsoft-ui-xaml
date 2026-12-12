@@ -7,6 +7,7 @@
 #include "focusmgr.h"
 #include "XamlTelemetry.h"
 #include "ItemsControl.g.h"
+#include "ItemsControl.h"
 #include "ItemsControlAutomationPeer.g.h"
 #include "ItemCollection.g.h"
 #include "ModernCollectionBasePanel.g.h"
@@ -337,9 +338,7 @@ _Check_return_ HRESULT ItemsControl::OnCollectionViewPropertyChanged(_In_ xaml_d
 
 _Check_return_
     HRESULT
-    ItemsControl::SetItemCollectionStatic(
-    _In_ CItemCollection* pNativeItemCollection,
-    _In_ CItemsControl* pNativeItemsControl)
+    CItemsControl::AttachItemCollection(_In_ CItemCollection* pNativeItemCollection)
 {
     ctl::ComPtr<ItemCollection> spItemCollection;
     ctl::ComPtr<ItemsControl> spItemsControl;
@@ -347,15 +346,13 @@ _Check_return_
     ctl::ComPtr<DependencyObject> spTemp;
 
     IFCEXPECT_RETURN(pNativeItemCollection);
-    IFCEXPECT_RETURN(pNativeItemsControl);
-
     // Get the peers
     IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pNativeItemCollection, &spTemp));
     spItemCollection = spTemp.Cast<ItemCollection>();
     IFCEXPECT_RETURN(spItemCollection);
     spTemp.Reset();
 
-    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pNativeItemsControl, &spTemp));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(this, &spTemp));
     spItemsControl = spTemp.Cast<ItemsControl>();
     IFCEXPECT_RETURN(spItemsControl);
     IFC_RETURN(spItemCollection->Init(spItemsControl.Get()));
@@ -494,19 +491,15 @@ _Check_return_ HRESULT ItemsControl::GetGroupHeaderMapping(_Outptr_ DirectUI::IG
 
 _Check_return_
     HRESULT
-    ItemsControl::ClearVisualChildren(
-    _In_ CItemsControl* pNativeItemsControl,
-    _In_ bool bHostIsReplaced)
+    CItemsControl::ClearItemContainers(_In_ bool bHostIsReplaced)
 {
     HRESULT hr = S_OK;
     ctl::ComPtr<ItemsControl> spItemsControl;
 
     ctl::ComPtr<DependencyObject> spTemp;
 
-    IFCEXPECT(pNativeItemsControl);
-
     // Get the peer
-    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pNativeItemsControl, &spTemp));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(this, &spTemp));
     spItemsControl = spTemp.Cast<ItemsControl>();
     IFCEXPECT(spItemsControl);
     spTemp.Reset();
@@ -519,18 +512,15 @@ Cleanup:
 
 _Check_return_
     HRESULT
-    ItemsControl::DisplayMemberPathChanged(
-    _In_ CItemsControl* pNativeItemsControl)
+    CItemsControl::InvalidateDisplayMemberTemplate()
 {
     HRESULT hr = S_OK;
     ctl::ComPtr<ItemsControl> spItemsControl;
 
     ctl::ComPtr<DependencyObject> spTemp;
 
-    IFCEXPECT(pNativeItemsControl);
-
     // Get the peer
-    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pNativeItemsControl, &spTemp));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(this, &spTemp));
     spItemsControl = spTemp.Cast<ItemsControl>();
     IFCEXPECT(spItemsControl);
     spTemp.Reset();
@@ -543,23 +533,19 @@ Cleanup:
 
 _Check_return_
     HRESULT
-    ItemsControl::RecreateVisualChildren(
-    _In_ CItemsControl* pNativeItemsControl)
+    CItemsControl::RecreateItemContainers()
 {
     HRESULT hr = S_OK;
     ctl::ComPtr<ItemsControl> spItemsControl;
 
     ctl::ComPtr<DependencyObject> spTemp;
 
-    IFCEXPECT(pNativeItemsControl);
-
     // Get the peer
-    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pNativeItemsControl, &spTemp));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(this, &spTemp));
     spItemsControl = spTemp.Cast<ItemsControl>();
     IFCEXPECT(spItemsControl);
     spTemp.Reset();
 
-    spItemsControl->m_tpItemsHost.Clear();
     IFC(spItemsControl->AddContainers());
 
 Cleanup:
@@ -568,18 +554,15 @@ Cleanup:
 
 _Check_return_
     HRESULT
-    ItemsControl::NotifyAllItemsAdded(
-    _In_ CItemsControl* pNativeItemsControl)
+    CItemsControl::NotifyItemsReady()
 {
     HRESULT hr = S_OK;
     ctl::ComPtr<ItemsControl> spItemsControl;
 
     ctl::ComPtr<DependencyObject> spTemp;
 
-    IFCEXPECT(pNativeItemsControl);
-
     // Get the peer
-    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pNativeItemsControl, &spTemp));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(this, &spTemp));
     spItemsControl = spTemp.Cast<ItemsControl>();
     IFCEXPECT(spItemsControl);
     spTemp.Reset();
@@ -1662,28 +1645,6 @@ _Check_return_ HRESULT ItemsControl::get_ItemContainerGeneratorImpl(
     IFCEXPECT(m_tpItems);
     IFCEXPECT(m_tpMapping); // The ICG can be null if using a modern panel, but the mapping should be set as a minimum
     IFC(m_tpGenerator.CopyTo(pValue));
-
-Cleanup:
-    RRETURN(hr);
-}
-
-_Check_return_ HRESULT
-    ItemsControl::get_ItemsHost(_Outptr_ xaml_controls::IPanel** pValue)
-{
-    HRESULT hr = S_OK;
-
-    if (m_tpItemsHost && !static_cast<CItemsControl*>(GetHandle())->m_bItemsHostInvalid)
-    {
-        IFC(m_tpItemsHost.CopyTo(pValue));
-    }
-    else
-    {
-        IFC(ItemsControlGenerated::get_ItemsHost(pValue));
-        if (*pValue)
-        {
-            SetPtrValue(m_tpItemsHost, *pValue);
-        }
-    }
 
 Cleanup:
     RRETURN(hr);

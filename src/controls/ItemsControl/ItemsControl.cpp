@@ -3,7 +3,6 @@
 
 #include "precomp.h"
 
-#include <XamlItemPresentation.h>
 #include "Popup.h"
 
 CItemsControl::~CItemsControl()
@@ -148,7 +147,7 @@ _Check_return_ HRESULT CItemsControl::SetValue(_In_ const SetValueParams& args)
             {
                 // The managed side caches a shared instance of DisplayMemberTemplate.  A change in the path
                 // means that this cached object is invalid.
-                IFC(XamlItemPresentation::ItemsControl_DisplayMemberPathChanged(this));
+                IFC(InvalidateDisplayMemberTemplate());
                 break;
             }
             case KnownPropertyIndex::ItemsControl_ItemsHost:
@@ -191,7 +190,7 @@ _Check_return_ HRESULT CItemsControl::SetValue(_In_ const SetValueParams& args)
                     IFC(SetValueByKnownIndex(KnownPropertyIndex::ItemsControl_ItemsHost, nullptr));
                     if (m_pItemsPresenter != nullptr)
                     {
-                        IFC(XamlItemPresentation::ItemsPresenter_Dispose(m_pItemsPresenter));
+                        IFC(m_pItemsPresenter->ReleaseHeaderAndFooter());
                     }
                     ReleaseInterface(m_pItemsPresenter);
                 }
@@ -337,7 +336,7 @@ CItemsControl::InvalidateItemsHost(_In_ bool bHostIsReplaced)
         {
             AddRef(); // Ensure that any actions on the managed side don't delete this object from underneath us.
             current = this;
-            IFC(XamlItemPresentation::ItemsControl_ClearVisualChildren(this, bHostIsReplaced) );
+            IFC(ClearItemContainers(bHostIsReplaced));
         }
     }
 
@@ -363,7 +362,7 @@ CItemsControl::ValidateItemsHost(  )
     m_bItemsHostInvalid = false;
 
     // Recreate all the visual children
-    IFC(XamlItemPresentation::ItemsControl_RecreateVisualChildren(this) );
+    IFC(RecreateItemContainers());
 
 Cleanup:
     Release();
@@ -462,7 +461,7 @@ CItemsControl::CreationComplete()
     // we don't need to do reverse PInvoke if we have no items
     if (m_pItemCollection != NULL && m_pItemCollection->GetCount() > 0)
     {
-        IFC_RETURN(XamlItemPresentation::ItemsControl_NotifyAllItemsAdded(this));
+        IFC_RETURN(NotifyItemsReady());
     }
 
     return S_OK;

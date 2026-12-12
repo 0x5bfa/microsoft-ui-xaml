@@ -21,10 +21,6 @@ namespace XamlFlyouts
 {
     _Check_return_ HRESULT GetParentMenuFlyoutSubItem(_In_ CDependencyObject* nativeDO, _Outptr_ CDependencyObject** ppMenuFlyoutSubItem);
 
-    _Check_return_ HRESULT Popup_OnClosed(_In_ CDependencyObject* nativePopup);
-
-    void Popup_OnIslandLostFocus(_In_ CDependencyObject* nativePopup);
-
     _Check_return_ HRESULT FlyoutBase_ShowAt(_In_ CFlyoutBase* pFlyoutBase, _In_ CFrameworkElement* pTarget);
 
     _Check_return_ HRESULT FlyoutBase_ShowAt(_In_ CFlyoutBase* pFlyoutBase, _In_ CFrameworkElement* pTarget, _In_ wf::Point point, _In_ wf::Rect exclusionRect, _In_ xaml_primitives::FlyoutShowMode flyoutShowMode);

@@ -8,6 +8,8 @@
 #include "IScrollOwner.h"
 #include "ScrollData.h"
 
+class CItemsPresenter;
+
 namespace DirectUI
 {
     class ContentControl;
@@ -16,6 +18,7 @@ namespace DirectUI
         , public IManipulationDataProvider
         , public IScrollOwner
     {
+        friend class ::CItemsPresenter;
 
      public:
 
@@ -362,7 +365,6 @@ namespace DirectUI
         // new template and new ItemsPresenter.
         // If Header is a UIElement, we must remove its association with m_tpHeader here.
         // Otherwise, applying the new template and measuring the new ItemsPresenter will throw.
-        static _Check_return_ HRESULT Dispose(_In_ CItemsPresenter* pNativeItemsPresenter);
 
         // Scrollviewer looks at its scrollbarvisibility settings and will substitute infinite
         // if those are set to visible or auto. This is an archaic design that is hard to change

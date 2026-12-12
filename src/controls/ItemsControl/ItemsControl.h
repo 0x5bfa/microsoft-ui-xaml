@@ -56,6 +56,11 @@ public:
 
 private:
     friend class CItemCollection;
+    _Check_return_ HRESULT AttachItemCollection(_In_ CItemCollection* pNativeItemCollection);
+    _Check_return_ HRESULT ClearItemContainers(_In_ bool bHostIsReplaced);
+    _Check_return_ HRESULT InvalidateDisplayMemberTemplate();
+    _Check_return_ HRESULT RecreateItemContainers();
+    _Check_return_ HRESULT NotifyItemsReady();
     _Check_return_ HRESULT InvalidateItemsHost(_In_ bool bHostIsReplaced);
 
     friend class CItemsPresenter;

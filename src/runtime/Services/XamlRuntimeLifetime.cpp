@@ -3,6 +3,7 @@
 
 #include "precomp.h"
 #include "XamlRuntimeLifetime.h"
+#include <ReferenceTrackerManager.h>
 
 using namespace DirectUI;
 using namespace DirectUISynonyms;
