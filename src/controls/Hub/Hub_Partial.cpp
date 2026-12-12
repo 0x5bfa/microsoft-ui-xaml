@@ -117,7 +117,7 @@ _Check_return_ HRESULT Hub::DisconnectFrameworkPeerCore()
     // clear the children in the m_tpPrimaryCommands
     if (m_tpSections.GetAsCoreDO() != nullptr)
     {
-        IFC(CoreImports::Collection_Clear(static_cast<CCollection*>(m_tpSections.GetAsCoreDO())));
+        IFC(static_cast<CCollection*>(m_tpSections.GetAsCoreDO())->ClearItems());
         IFC(static_cast<CCollection*>(m_tpSections.GetAsCoreDO())->SetOwner(nullptr));
     }
 

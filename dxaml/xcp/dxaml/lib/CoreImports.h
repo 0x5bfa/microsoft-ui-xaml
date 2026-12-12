@@ -348,32 +348,6 @@ namespace CoreImports
         _Out_ bool* pfAllowsMultipleAssociations);
 
 
-        _Check_return_ HRESULT Collection_Add(
-        _In_ CCollection* pCollection,
-        _In_ CValue* pItem);
-
-    _Check_return_ HRESULT Collection_Insert(
-        _In_ CCollection* pCollection,
-        _In_ XUINT32 nIndex,
-        _In_ CValue* pItem);
-
-    _Check_return_ HRESULT DependencyObjectCollection_SetAt(
-        _In_ CDependencyObjectCollection* pCollection,
-        _In_ XUINT32 nIndex,
-        _In_ CValue* pItem);
-
-    _Check_return_ HRESULT Collection_RemoveAt(
-        _In_ CCollection* pCollection,
-        _In_ XUINT32 nIndex);
-
-    _Check_return_ HRESULT Collection_Clear(
-        _In_ CCollection* pCollection);
-
-    _Check_return_ HRESULT Collection_Move(
-        _In_ CCollection *pCollection,
-        _In_ XINT32 nIndex,
-        _In_ XINT32 nPosition);
-
     void TextBoxView_GetScrollData(
         _In_ CTextBoxView *pTextBoxView,
         _Outptr_ const CTextBoxView_ScrollData **ppScrollData);

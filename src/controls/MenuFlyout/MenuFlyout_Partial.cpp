@@ -83,7 +83,7 @@ _Check_return_ HRESULT MenuFlyout::DisconnectFrameworkPeerCore()
     // clear the children in the MenuFlyoutItemBaseCollection
     if (m_tpItems.GetAsCoreDO() != nullptr)
     {
-       IFC(CoreImports::Collection_Clear(static_cast<CCollection*>(m_tpItems.GetAsCoreDO())));
+       IFC(static_cast<CCollection*>(m_tpItems.GetAsCoreDO())->ClearItems());
        IFC(static_cast<CCollection*>(m_tpItems.GetAsCoreDO())->SetOwner(nullptr));
     }
 

@@ -5,6 +5,7 @@
 
 #include "framework.h"
 #include "focusmgr.h"
+#include "DOCollection.h"
 
 #include "FxCallbacks.h"
 #include "XamlParserCallbacks.h"
@@ -61,7 +62,7 @@ _Check_return_ HRESULT FxCallbacks::FrameworkCallbacks_GetCustomTypeFullName(
     return E_NOTIMPL;
 }
 
-_Check_return_ HRESULT FxCallbacks::DependencyObject_OnCollectionChanged(_In_ CDependencyObject*, _In_ XUINT32, _In_ XUINT32)
+_Check_return_ HRESULT CDependencyObjectCollection::NotifyCollectionChanged(_In_ DirectUI::CollectionChange, _In_ XUINT32)
 {
     return S_OK;
 }

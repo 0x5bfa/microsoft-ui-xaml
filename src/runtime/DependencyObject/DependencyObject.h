@@ -597,11 +597,6 @@ namespace DirectUI
             _In_ bool bCoercedIsEnabled,
             _In_ bool bVisualTreeBeingReset);
 
-        static _Check_return_ HRESULT OnCollectionChangedCallback(
-            _In_ CDependencyObject* nativeObject,
-            _In_ XUINT32 nCollectionChangeType,
-            _In_ XUINT32 nIndex);
-
         static _Check_return_ HRESULT SetFocusedElement(
             _In_ DependencyObject* pFocusedElement,
             _In_ xaml::FocusState focusState,

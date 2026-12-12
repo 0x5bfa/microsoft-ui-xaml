@@ -168,28 +168,28 @@ CommandBar::DisconnectFrameworkPeerCore()
     // clear the children in the m_tpPrimaryCommands
     if (m_tpPrimaryCommands.GetAsCoreDO() != nullptr)
     {
-        IFC_RETURN(CoreImports::Collection_Clear(static_cast<CCollection*>(m_tpPrimaryCommands.GetAsCoreDO())));
+        IFC_RETURN(static_cast<CCollection*>(m_tpPrimaryCommands.GetAsCoreDO())->ClearItems());
         IFC_RETURN(static_cast<CCollection*>(m_tpPrimaryCommands.GetAsCoreDO())->SetOwner(nullptr));
     }
 
     // clear the children in the m_tpSecondaryCommands
     if (m_tpSecondaryCommands.GetAsCoreDO() != nullptr)
     {
-        IFC_RETURN(CoreImports::Collection_Clear(static_cast<CCollection*>(m_tpSecondaryCommands.GetAsCoreDO())));
+        IFC_RETURN(static_cast<CCollection*>(m_tpSecondaryCommands.GetAsCoreDO())->ClearItems());
         IFC_RETURN(static_cast<CCollection*>(m_tpSecondaryCommands.GetAsCoreDO())->SetOwner(nullptr));
     }
 
     // Clear the children in the m_tpDynamicPrimaryCommands
     if (m_tpDynamicPrimaryCommands.GetAsCoreDO() != nullptr)
     {
-        IFC_RETURN(CoreImports::Collection_Clear(static_cast<CCollection*>(m_tpDynamicPrimaryCommands.GetAsCoreDO())));
+        IFC_RETURN(static_cast<CCollection*>(m_tpDynamicPrimaryCommands.GetAsCoreDO())->ClearItems());
         IFC_RETURN(static_cast<CCollection*>(m_tpDynamicPrimaryCommands.GetAsCoreDO())->SetOwner(nullptr));
     }
 
     // Clear the children in the m_tpDynamicSecondaryCommands
     if (m_tpDynamicSecondaryCommands.GetAsCoreDO() != nullptr)
     {
-        IFC_RETURN(CoreImports::Collection_Clear(static_cast<CCollection*>(m_tpDynamicSecondaryCommands.GetAsCoreDO())));
+        IFC_RETURN(static_cast<CCollection*>(m_tpDynamicSecondaryCommands.GetAsCoreDO())->ClearItems());
         IFC_RETURN(static_cast<CCollection*>(m_tpDynamicSecondaryCommands.GetAsCoreDO())->SetOwner(nullptr));
     }
 

@@ -4306,40 +4306,6 @@ Cleanup:
     RRETURN(hr);
 }
 
-_Check_return_ HRESULT
-DependencyObject::OnCollectionChangedCallback(
-    _In_ CDependencyObject* nativeObject,
-    _In_ XUINT32 nCollectionChangeType,
-    _In_ XUINT32 nIndex)
-{
-    HRESULT hr = S_OK;
-
-    DependencyObject *pPeer = NULL;
-
-    // Get the native object's peer
-
-    if (nCollectionChangeType == wfc::CollectionChange_Reset)
-    {
-        // when the collection is being reset it is possible
-        // the peer has been finalized
-        IFC(DirectUI::DependencyObject::FindRuntimeInterface(nativeObject, &pPeer));
-    }
-    else
-    {
-        IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeObject, &pPeer));
-    }
-
-    if (pPeer)
-    {
-        IFC(pPeer->OnCollectionChanged(nCollectionChangeType, nIndex));
-    }
-
-Cleanup:
-    ctl::release_interface(pPeer);
-
-    RRETURN(hr);
-}
-
 // Indicates if the given dependency object is a child of this object.
 _Check_return_ HRESULT
 DependencyObject::IsAncestorOf(

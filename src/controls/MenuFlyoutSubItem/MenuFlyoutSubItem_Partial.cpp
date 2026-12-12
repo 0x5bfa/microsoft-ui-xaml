@@ -68,7 +68,7 @@ MenuFlyoutSubItem::DisconnectFrameworkPeerCore()
     // Ensure the clean up the items whenever MenuFlyoutSubItem is disconnected
     if (m_tpItems.GetAsCoreDO() != nullptr)
     {
-        IFC_RETURN(CoreImports::Collection_Clear(static_cast<CCollection*>(m_tpItems.GetAsCoreDO())));
+        IFC_RETURN(static_cast<CCollection*>(m_tpItems.GetAsCoreDO())->ClearItems());
         IFC_RETURN(static_cast<CCollection*>(m_tpItems.GetAsCoreDO())->SetOwner(nullptr));
     }
 

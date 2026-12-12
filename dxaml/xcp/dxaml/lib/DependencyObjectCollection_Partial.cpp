@@ -3,6 +3,8 @@
 
 #include "precomp.h"
 #include "DependencyObjectCollection.g.h"
+#include "docollection.h"
+#include "EnumDefs.g.h"
 #include "VectorChangedEventArgs.g.h"
 
 using namespace DirectUI;
@@ -10,6 +12,28 @@ using namespace DirectUISynonyms;
 
 DependencyObjectCollection::DependencyObjectCollection()
 {
+}
+
+_Check_return_ HRESULT CDependencyObjectCollection::NotifyCollectionChanged(
+    _In_ DirectUI::CollectionChange change,
+    _In_ XUINT32 index)
+{
+    ctl::ComPtr<DirectUI::DependencyObject> owner;
+    if (change == DirectUI::CollectionChange::Reset)
+    {
+        // The owner may be finalized during a reset.
+        IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(GetParentForItems(), &owner));
+    }
+    else
+    {
+        IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(GetParentForItems(), &owner));
+    }
+
+    if (owner)
+    {
+        IFC_RETURN(owner->OnCollectionChanged(static_cast<XUINT32>(change), index));
+    }
+    return S_OK;
 }
 
 IFACEMETHODIMP
@@ -22,6 +46,7 @@ DependencyObjectCollection::SetAt(
     CValue boxedValue;
     BoxerBuffer buffer;
     DependencyObject* pMOR = NULL;
+    CDependencyObjectCollection* collection = nullptr;
 
     IFC(get_Size(&size));
     if (index >= size)
@@ -31,10 +56,10 @@ DependencyObjectCollection::SetAt(
 
     IFC(CValueBoxer::BoxObjectValue(&boxedValue, MetadataAPI::GetClassInfoByIndex(KnownTypeIndex::DependencyObject), pItem, &buffer, &pMOR));
 
-    IFC(CoreImports::DependencyObjectCollection_SetAt(
-        static_cast<CDependencyObjectCollection*>(GetHandle()),
-        index,
-        &boxedValue));
+    collection = static_cast<CDependencyObjectCollection*>(GetHandle());
+    IFCEXPECT(collection);
+    IFC(collection->FailIfLocked());
+    IFC(collection->SetAt(index, boxedValue));
 
 Cleanup:
     ctl::release_interface(pMOR);

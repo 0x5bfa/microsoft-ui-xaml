@@ -9,6 +9,11 @@
 
 struct ICollectionChangeCallback;
 
+namespace DirectUI
+{
+    enum class CollectionChange : uint8_t;
+}
+
 class CDOCollection
     : public CCollection
 {
@@ -404,6 +409,7 @@ private:
         RaiseCollectionChangedEvent = true
     };
 
+    _Check_return_ HRESULT NotifyCollectionChanged(_In_ DirectUI::CollectionChange change, _In_ XUINT32 index);
     _Check_return_ HRESULT InsertCore(_In_ UINT32 nIndex, _In_ const CValue& value, _In_ CollectionChangeBehavior behavior);
 
     std::weak_ptr<ICollectionChangeCallback> m_wrChangeCallback;

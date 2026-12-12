@@ -68,8 +68,6 @@ namespace FxCallbacks
 
     _Check_return_ HRESULT DependencyObject_SetBinding(_In_ CDependencyObject* nativeTarget, _In_ KnownPropertyIndex propertyId, _In_ CDependencyObject* pBinding);
 
-    _Check_return_ HRESULT DependencyObject_OnCollectionChanged(_In_ CDependencyObject* nativeOwner, _In_ XUINT32 nChangeType, _In_ XUINT32 nIndex);
-
     _Check_return_ HRESULT DependencyObject_GetDefaultValue(_In_ CDependencyObject* pReferenceObject, _In_ const CDependencyProperty* pDP, _Out_ CValue* pValue);
 
     _Check_return_ HRESULT DependencyObject_NotifyDeferredElementStateChanged(_In_ CDependencyObject* parent, _In_ KnownPropertyIndex propertyIndex, _In_ DeferredElementStateChange state, _In_ UINT32 collectionIndex, _In_ CDependencyObject* realizedElement);

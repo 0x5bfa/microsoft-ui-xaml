@@ -48,6 +48,9 @@ public:
     void Unlock() { ASSERT(m_cLock > 0); if (m_cLock > 0) --m_cLock; } // prevent underflow
     bool IsLocked() const { return m_cLock > 0; }
     _Check_return_ HRESULT FailIfLocked();
+    _Check_return_ HRESULT ClearItems();
+    _Check_return_ HRESULT InsertValue(_In_ XUINT32 index, _In_ CValue& value);
+    _Check_return_ HRESULT RemoveAtAndRelease(_In_ XUINT32 index);
 
 #pragma region Static Validation Methods
     // Common Validation code for Static members.  Individual functions may have additional

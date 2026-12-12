@@ -10,7 +10,6 @@
 #include "collectionbase.h" // uses CCollection
 #include "VectorChangedEventArgs_Partial.h"
 #include "BoxerBuffer.h"
-#include "CoreImports.h"
 
 #pragma warning(disable:4267) //'var' : conversion from 'size_t' to 'type', possible loss of data
 
@@ -641,7 +640,7 @@ namespace DirectUI
             IFC_RETURN(get_Size(&size));
             IFCEXPECTRC_RETURN(index < size, E_BOUNDS);
 
-            IFC_RETURN(CoreImports::Collection_RemoveAt(static_cast<CCollection*>(GetHandle()), index));
+            IFC_RETURN(static_cast<CCollection*>(GetHandle())->RemoveAtAndRelease(index));
             return S_OK;
         }
 
@@ -660,7 +659,8 @@ namespace DirectUI
         IFACEMETHODIMP Clear() override
         {
             IFC_RETURN(CheckThread());
-            IFC_RETURN(CoreImports::Collection_Clear(static_cast<CCollection*>(GetHandle())));
+            IFCEXPECT_RETURN(GetHandle());
+            IFC_RETURN(static_cast<CCollection*>(GetHandle())->ClearItems());
             return S_OK;
         }
 
@@ -677,7 +677,8 @@ namespace DirectUI
             IFCEXPECT_RETURN(index >= 0 && index < nCount && position >= 0 && position <= nCount);
             if (index != position && position - index != 1)
             {
-                IFC_RETURN(CoreImports::Collection_Move(static_cast<CCollection*>(GetHandle()), index, position));
+                IFCEXPECT_RETURN(GetHandle());
+                IFC_RETURN(static_cast<CCollection*>(GetHandle())->MoveInternal(index, position));
             }
             return S_OK;
         }
@@ -715,9 +716,8 @@ namespace DirectUI
             IFC(this->CheckThread());
             IFC(CValueBoxer::BoxObjectValue(&boxedValue, MetadataAPI::GetClassInfoByIndex(KnownTypeIndex::DependencyObject), item, &buffer, &pMOR));
 
-            IFC(CoreImports::Collection_Add(
-                static_cast<CCollection*>(this->GetHandle()),
-                &boxedValue));
+            IFCEXPECT(this->GetHandle());
+            IFC(CCollection::Add(static_cast<CCollection*>(this->GetHandle()), 1, &boxedValue, nullptr));
 
         Cleanup:
             ctl::release_interface(pMOR);
@@ -781,10 +781,8 @@ namespace DirectUI
 
             IFC(CValueBoxer::BoxObjectValue(&boxedValue, MetadataAPI::GetClassInfoByIndex(KnownTypeIndex::DependencyObject), item, &buffer, &pMOR));
 
-            IFC(CoreImports::Collection_Insert(
-                static_cast<CCollection*>(this->GetHandle()),
-                index,
-                &boxedValue));
+            IFCEXPECT(this->GetHandle());
+            IFC(static_cast<CCollection*>(this->GetHandle())->InsertValue(index, boxedValue));
 
         Cleanup:
             ctl::release_interface(pMOR);
@@ -995,9 +993,8 @@ namespace DirectUI
             IFC(this->CheckThread());
             IFC(CValueBoxer::BoxObjectValue(&boxedValue, MetadataAPI::GetClassInfoByIndex(KnownTypeIndex::DependencyObject), item, &buffer, &pMOR));
 
-            IFC(CoreImports::Collection_Add(
-                static_cast<CCollection*>(this->GetHandle()),
-                &boxedValue));
+            IFCEXPECT(this->GetHandle());
+            IFC(CCollection::Add(static_cast<CCollection*>(this->GetHandle()), 1, &boxedValue, nullptr));
 
         Cleanup:
             ctl::release_interface(pMOR);
@@ -1091,10 +1088,8 @@ namespace DirectUI
 
             IFC(CValueBoxer::BoxObjectValue(&boxedValue, MetadataAPI::GetClassInfoByIndex(KnownTypeIndex::DependencyObject), item, &buffer, &pMOR));
 
-            IFC(CoreImports::Collection_Insert(
-                static_cast<CCollection*>(this->GetHandle()),
-                index,
-                &boxedValue));
+            IFCEXPECT(this->GetHandle());
+            IFC(static_cast<CCollection*>(this->GetHandle())->InsertValue(index, boxedValue));
 
         Cleanup:
             ctl::release_interface(pMOR);

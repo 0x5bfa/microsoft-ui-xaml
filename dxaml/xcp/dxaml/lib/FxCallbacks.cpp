@@ -598,9 +598,6 @@ namespace FxCallbacks
     _Check_return_ HRESULT DependencyObject_SetBinding(_In_ CDependencyObject* nativeTarget, _In_ KnownPropertyIndex propertyId, _In_ CDependencyObject* pBinding)
         { return DirectUI::DependencyObject::SetBindingCallback(nativeTarget, propertyId, pBinding); }
 
-    _Check_return_ HRESULT DependencyObject_OnCollectionChanged(_In_ CDependencyObject* nativeOwner, _In_ XUINT32 nChangeType, _In_ XUINT32 nIndex)
-        { return DependencyObject::OnCollectionChangedCallback(nativeOwner, nChangeType, nIndex); }
-
     _Check_return_ HRESULT DependencyObject_GetDefaultValue(_In_ CDependencyObject* pReferenceObject, _In_ const CDependencyProperty* pDP, _Out_ CValue* pValue)
         { return DirectUI::DependencyObject::GetDefaultValueCallback(pReferenceObject, pDP, pValue); }
 

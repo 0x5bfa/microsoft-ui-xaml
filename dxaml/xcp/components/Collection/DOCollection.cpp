@@ -1434,7 +1434,7 @@ CDependencyObjectCollection::SetAt(
     removedDO.attach(static_cast<CDependencyObject *>(CDOCollection::RemoveAt(nIndex + 1)));
 
     // Notify the collection changed for item changed.
-    IFC_RETURN(FxCallbacks::DependencyObject_OnCollectionChanged(GetParentForItems(), static_cast<XUINT32>(DirectUI::CollectionChange::ItemChanged), nIndex));
+    IFC_RETURN(NotifyCollectionChanged(DirectUI::CollectionChange::ItemChanged, nIndex));
 
     return S_OK;
 }
@@ -1479,7 +1479,7 @@ CDependencyObjectCollection::InsertCore(
     // Notify the collection changed for item inserted.
     if (behavior == CollectionChangeBehavior::RaiseCollectionChangedEvent)
     {
-        IFC_RETURN(FxCallbacks::DependencyObject_OnCollectionChanged(GetParentForItems(), static_cast<XUINT32>(DirectUI::CollectionChange::ItemInserted), nIndex));
+        IFC_RETURN(NotifyCollectionChanged(DirectUI::CollectionChange::ItemInserted, nIndex));
     }
 
     return S_OK;
@@ -1493,7 +1493,7 @@ CDependencyObjectCollection::RemoveAt(
     void* pRemovedItem = CDOCollection::RemoveAt(nIndex);
 
     // Notify the collection changed for item removed.
-    IFC(FxCallbacks::DependencyObject_OnCollectionChanged(GetParentForItems(), static_cast<XUINT32>(DirectUI::CollectionChange::ItemRemoved), nIndex));
+    IFC(NotifyCollectionChanged(DirectUI::CollectionChange::ItemRemoved, nIndex));
 
     {
         auto callback = m_wrChangeCallback.lock();
@@ -1514,7 +1514,7 @@ CDependencyObjectCollection::OnClear()
     IFC_RETURN(CDOCollection::OnClear());
 
     // Notify the collection changed for item reset.
-    IFC_RETURN(FxCallbacks::DependencyObject_OnCollectionChanged(GetParentForItems(), static_cast<XUINT32>(DirectUI::CollectionChange::Reset), 0));
+    IFC_RETURN(NotifyCollectionChanged(DirectUI::CollectionChange::Reset, 0));
 
     {
         auto callback = m_wrChangeCallback.lock();
@@ -1537,7 +1537,7 @@ CDependencyObjectCollection::Append(
 
     // Notify the collection changed for item inserted.
     ASSERT(GetCount() > 0);
-    IFC_RETURN(FxCallbacks::DependencyObject_OnCollectionChanged(GetParentForItems(), static_cast<XUINT32>(DirectUI::CollectionChange::ItemInserted), pnIndex ? *pnIndex : GetCount() - 1));
+    IFC_RETURN(NotifyCollectionChanged(DirectUI::CollectionChange::ItemInserted, pnIndex ? *pnIndex : GetCount() - 1));
 
     return S_OK;
 }

@@ -50,9 +50,8 @@ PresentationFrameworkCollection<FLOAT>::Append(_In_ FLOAT item)
     IFC(CheckThread());
     IFC(CValueBoxer::BoxValue(&boxedValue, item));
 
-    IFC(CoreImports::Collection_Add(
-        static_cast<CCollection*>(GetHandle()),
-        &boxedValue));
+    IFCEXPECT(GetHandle());
+    IFC(CCollection::Add(static_cast<CCollection*>(GetHandle()), 1, &boxedValue, nullptr));
 
 Cleanup:
     RRETURN(hr);
@@ -109,10 +108,8 @@ PresentationFrameworkCollection<FLOAT>::InsertAt(UINT index, _In_ FLOAT item)
     IFC(CheckThread());
     IFC(CValueBoxer::BoxValue(&boxedValue, item));
 
-    IFC(CoreImports::Collection_Insert(
-        static_cast<CCollection*>(GetHandle()),
-        index,
-        &boxedValue));
+    IFCEXPECT(GetHandle());
+    IFC(static_cast<CCollection*>(GetHandle())->InsertValue(index, boxedValue));
             
 Cleanup:
     RRETURN(hr);
@@ -127,9 +124,8 @@ PresentationFrameworkCollection<DOUBLE>::Append(_In_ DOUBLE item)
     IFC(CheckThread());
     IFC(CValueBoxer::BoxValue(&boxedValue, item));
 
-    IFC(CoreImports::Collection_Add(
-        static_cast<CCollection*>(GetHandle()),
-        &boxedValue));
+    IFCEXPECT(GetHandle());
+    IFC(CCollection::Add(static_cast<CCollection*>(GetHandle()), 1, &boxedValue, nullptr));
 
 Cleanup:
     RRETURN(hr);
@@ -186,10 +182,8 @@ PresentationFrameworkCollection<DOUBLE>::InsertAt(UINT index, _In_ DOUBLE item)
     IFC(CheckThread());
     IFC(CValueBoxer::BoxValue(&boxedValue, item));
 
-    IFC(CoreImports::Collection_Insert(
-        static_cast<CCollection*>(GetHandle()),
-        index,
-        &boxedValue));
+    IFCEXPECT(GetHandle());
+    IFC(static_cast<CCollection*>(GetHandle())->InsertValue(index, boxedValue));
             
 Cleanup:
     RRETURN(hr);
@@ -205,9 +199,8 @@ PresentationFrameworkCollection<wf::Point>::Append(_In_ wf::Point item)
     IFC(CheckThread());
     IFC(CValueBoxer::BoxValue(&boxedValue, item, &buffer));
 
-    IFC(CoreImports::Collection_Add(
-        static_cast<CCollection*>(GetHandle()),
-        &boxedValue));
+    IFCEXPECT(GetHandle());
+    IFC(CCollection::Add(static_cast<CCollection*>(GetHandle()), 1, &boxedValue, nullptr));
 
 Cleanup:
     RRETURN(hr);
@@ -266,10 +259,8 @@ PresentationFrameworkCollection<wf::Point>::InsertAt(UINT index, _In_ wf::Point 
     IFC(CheckThread());
     IFC(CValueBoxer::BoxValue(&boxedValue, item, &buffer));
 
-    IFC(CoreImports::Collection_Insert(
-        static_cast<CCollection*>(GetHandle()),
-        index,
-        &boxedValue));
+    IFCEXPECT(GetHandle());
+    IFC(static_cast<CCollection*>(GetHandle())->InsertValue(index, boxedValue));
             
 Cleanup:
     RRETURN(hr);
@@ -285,9 +276,8 @@ PresentationFrameworkCollection<xaml_docs::TextRange>::Append(_In_ xaml_docs::Te
     IFC(CheckThread());
     IFC(CValueBoxer::BoxValue(&boxedValue, item, &buffer));
 
-    IFC(CoreImports::Collection_Add(
-        static_cast<CCollection*>(GetHandle()),
-        &boxedValue));
+    IFCEXPECT(GetHandle());
+    IFC(CCollection::Add(static_cast<CCollection*>(GetHandle()), 1, &boxedValue, nullptr));
 
 Cleanup:
     RRETURN(hr);
@@ -346,10 +336,8 @@ PresentationFrameworkCollection<xaml_docs::TextRange>::InsertAt(UINT index, _In_
     IFC(CheckThread());
     IFC(CValueBoxer::BoxValue(&boxedValue, item, &buffer));
 
-    IFC(CoreImports::Collection_Insert(
-        static_cast<CCollection*>(GetHandle()),
-        index,
-        &boxedValue));
+    IFCEXPECT(GetHandle());
+    IFC(static_cast<CCollection*>(GetHandle())->InsertValue(index, boxedValue));
 
 Cleanup:
     RRETURN(hr);

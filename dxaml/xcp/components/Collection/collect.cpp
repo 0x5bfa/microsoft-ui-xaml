@@ -244,16 +244,8 @@ CCollection::Clear(
     _Out_opt_ CValue *pResult
 )
 {
-    CCollection *pCollection = NULL;
-
     IFC_RETURN(ValidateParams(0 /* cArgsExpected */, pObject, cArgs, ppArgs));
-
-    IFC_RETURN(static_cast<CCollection *>(pObject)->FailIfLocked());
-
-    pCollection = static_cast<CCollection*>(pObject);
-
-    // Remove all from the collection....
-    IFC_RETURN(pCollection->Clear());
+    IFC_RETURN(static_cast<CCollection*>(pObject)->ClearItems());
 
     return S_OK;
 }
@@ -467,6 +459,45 @@ void CCollection::ItemToCValue(_In_ CValue *pResult, _In_ void *pItem, bool fDel
             pResult->SetObjectNoRef(static_cast<CDependencyObject *>(pItem));
             break;
     }
+}
+
+_Check_return_ HRESULT CCollection::ClearItems()
+{
+    IFC_RETURN(FailIfLocked());
+    IFC_RETURN(Clear());
+    return S_OK;
+}
+
+_Check_return_ HRESULT CCollection::InsertValue(_In_ XUINT32 index, _In_ CValue& value)
+{
+    IFC_RETURN(FailIfLocked());
+    if (value.GetType() == valueObject)
+    {
+        IFC_RETURN(InsertDO(this, index, value));
+    }
+    else
+    {
+        IFC_RETURN(Insert(index, value));
+    }
+    return S_OK;
+}
+
+_Check_return_ HRESULT CCollection::RemoveAtAndRelease(_In_ XUINT32 index)
+{
+    IFCEXPECTRC_RETURN(index < GetCount(), E_BOUNDS);
+
+    auto removed = RemoveAt(index);
+    if (IsDOCollection())
+    {
+        auto object = static_cast<CDependencyObject*>(removed);
+        ReleaseInterface(object);
+    }
+    else if (!ContainsNoRefItems())
+    {
+        // Point and double collections return an allocated copy of the value.
+        ::operator delete(removed);
+    }
+    return S_OK;
 }
 
 _Check_return_ HRESULT CCollection::FailIfLocked()
