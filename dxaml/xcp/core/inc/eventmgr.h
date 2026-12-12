@@ -70,6 +70,10 @@ public:
         _In_ bool bAllowErrorFallback = true,
         _In_opt_ CDependencyObject *pSenderOverride = NULL);
 
+    // Dispatches non-routed events whose arguments already expose their WinRT interface.
+    void RaiseRuntimeEvent(
+        EventHandle event, _In_ CDependencyObject* sender, _In_ IInspectable* args, bool raiseSync = false);
+
     bool RaiseRoutedEvent(
         _In_ EventHandle hEvent,
         _In_ CDependencyObject *pSource,
@@ -197,26 +201,30 @@ private:
        _In_ bool fRaiseSync,
        _In_ bool fInputEvent);
 
+    void RaiseImpl(
+        EventHandle event, XINT32 refire, _In_opt_ CDependencyObject* sender, EventDispatchArgs args,
+        bool raiseSync, bool inputEvent, bool allowErrorFallback, _In_opt_ CDependencyObject* senderOverride);
+
     inline void RaiseControlEvents(
         _In_ EventHandle hEvent,
         _In_opt_ CControl *pSender,
-        _In_opt_ CEventArgs *pArgs,
+        EventDispatchArgs args,
         _In_ EVENTPFN pfnScriptCallback);
 
     inline void RaiseUIElementEvents(
         _In_ EventHandle hEvent,
         _In_opt_ CUIElement *pSender,
-        _In_opt_ CEventArgs *pArgs,
+        EventDispatchArgs args,
         _In_ EVENTPFN pfnScriptCallback);
 
     inline void RaiseStaticEvents(
         _In_ EventHandle hEvent,
-        _In_opt_ CEventArgs *pArgs,
+        EventDispatchArgs args,
         _In_ EVENTPFN pfnScriptCallback);
 
     HRESULT RaiseHelper(const gsl::span<const REQUEST>& requests,
                         _In_ CDependencyObject *pSender,
-                        CEventArgs *pArgs,
+                        EventDispatchArgs args,
                         EVENTPFN pfnScriptCallback,
                         bool& bFired,
                         _In_opt_ CDependencyObject *pSenderOverride = nullptr);

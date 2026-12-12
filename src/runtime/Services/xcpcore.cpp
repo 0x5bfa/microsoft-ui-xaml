@@ -3476,8 +3476,9 @@ CCoreServices::CLR_FireEvent(
     _In_ CDependencyObject *pListener,
     _In_ EventHandle hEvent,
     _In_ CDependencyObject* pSender,
-    _In_ CEventArgs* pArgs,
-    _In_ XUINT32 flags
+    _In_opt_ CEventArgs* pArgs,
+    _In_ XUINT32 flags,
+    _In_opt_ IInspectable* runtimeArgs
     )
 {
     HRESULT hr = S_OK;
@@ -3520,7 +3521,7 @@ CCoreServices::CLR_FireEvent(
             static_cast<CDependencyObject*>(pListener),
             hEvent.index,
             static_cast<CDependencyObject*>(pSender),
-            pArgs,
+            runtimeArgs ? static_cast<IUnknown*>(runtimeArgs) : static_cast<IUnknown*>(pArgs),
             flags);
         IFC(hr);
 

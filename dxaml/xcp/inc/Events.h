@@ -6,6 +6,7 @@
 class CDependencyObject;
 interface IScriptObject;
 class CEventArgs;
+struct IInspectable;
 
 #include <Indexes.g.h>
 
@@ -29,7 +30,22 @@ struct EventHandle
     }
 };
 
-//TODO - Move to Host layer?
+// The dispatcher retains the argument while the event is queued.
+struct EventDispatchArgs
+{
+    EventDispatchArgs(CEventArgs* nativeArgs) noexcept : native(nativeArgs) {}
+
+    static EventDispatchArgs FromRuntime(IInspectable* args) noexcept
+    {
+        EventDispatchArgs result{ nullptr };
+        result.runtime = args;
+        return result;
+    }
+
+    CEventArgs* native;
+    IInspectable* runtime = nullptr;
+};
+
 // Prototype for event handler methods which are implementally internally instead of script or outside code.
 typedef HRESULT(__stdcall *INTERNAL_EVENT_HANDLER)(_In_ CDependencyObject* pSender, _In_ CEventArgs* pEventArgs);
 
@@ -39,7 +55,7 @@ typedef HRESULT(__stdcall *EVENTPFN)(_In_ void* pControl,
     _In_opt_ CDependencyObject *pListener,
     _In_ EventHandle hEvent,
     _In_opt_ CDependencyObject *pSender,
-    _In_opt_ CEventArgs *pArgs,
+    _In_ EventDispatchArgs args,
     _In_ XINT32 flags,
     _In_opt_ IScriptObject* pScriptObject,
     _In_opt_ INTERNAL_EVENT_HANDLER pInternalHandler);

@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "ClipboardEventArgs.h"
 #include "PasswordBox.h"
 #include "RichEditBox.h"
 #include "TextBox.h"
@@ -1323,72 +1324,17 @@ bool CTextBoxBase::CanRedo() const
 
 bool CTextBoxBase::RaiseCutEventAndCheckIfHandled()
 {
-    const KnownEventIndex cutEventIndex = GetCutPropertyID();
-    CEventManager *pEventManager = GetContext()->GetEventManager();
-
-    if (cutEventIndex != KnownEventIndex::UnknownType_UnknownEvent && pEventManager)
-    {
-        xref_ptr<CTextControlCuttingToClipboardEventArgs> spArgs;
-        spArgs.init(DirectUI::MakeRuntimeEventArgs<CTextControlCuttingToClipboardEventArgs>());
-
-        spArgs->m_bHandled = false;
-        pEventManager->Raise(
-            EventHandle(cutEventIndex),
-            true /*bRefire*/,
-            this,
-            spArgs.get(),
-            true /*fRaiseSync*/);
-
-        return !!spArgs->m_bHandled;
-    }
-
-    return false;
+    return DirectUI::RaiseClipboardCutEvent(*this, GetCutPropertyID());
 }
 
 bool CTextBoxBase::RaiseCopyEventAndCheckIfHandled()
 {
-    const KnownEventIndex copyEventIndex = GetCopyPropertyID();
-    CEventManager *pEventManager = GetContext()->GetEventManager();
-
-    if (copyEventIndex != KnownEventIndex::UnknownType_UnknownEvent && pEventManager)
-    {
-        xref_ptr<CTextControlCopyingToClipboardEventArgs> spArgs;
-        spArgs.init(DirectUI::MakeRuntimeEventArgs<CTextControlCopyingToClipboardEventArgs>());
-
-        spArgs->m_bHandled = false;
-        pEventManager->Raise(
-            EventHandle(copyEventIndex),
-            true /*bRefire*/,
-            this,
-            spArgs.get(),
-            true /*fRaiseSync*/);
-
-        return !!spArgs->m_bHandled;
-    }
-
-    return false;
+    return DirectUI::RaiseClipboardCopyEvent(*this, GetCopyPropertyID());
 }
 
 bool CTextBoxBase::RaisePasteEventAndCheckIfHandled()
 {
-    CEventManager *pEventManager = GetContext()->GetEventManager();
-    if (pEventManager)
-    {
-        xref_ptr<CTextControlPasteEventArgs> spArgs;
-        spArgs.init(DirectUI::MakeRuntimeEventArgs<CTextControlPasteEventArgs>());
-
-        spArgs->m_bHandled = false;
-        pEventManager->Raise(
-            EventHandle(GetPastePropertyID()),
-            true,
-            this,
-            spArgs.get(),
-            true); // Raise Sync
-
-        return !!spArgs->m_bHandled;
-    }
-
-    return false;
+    return DirectUI::RaiseClipboardPasteEvent(*this, GetPastePropertyID());
 }
 
 //---------------------------------------------------------------------------

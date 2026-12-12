@@ -1029,7 +1029,9 @@ CXcpDispatcher::OnScriptCallback(
                     eventInfoTemp.Listener,
                     eventInfoTemp.Event,
                     eventInfoTemp.Sender,
-                    eventInfoTemp.Args,
+                    eventInfoTemp.RuntimeArgs
+                        ? EventDispatchArgs::FromRuntime(eventInfoTemp.RuntimeArgs.get())
+                        : EventDispatchArgs(eventInfoTemp.Args.get()),
                     eventInfoTemp.Flags,
                     nullptr,
                     eventInfoTemp.Handler);

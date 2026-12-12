@@ -3751,7 +3751,7 @@ namespace Microsoft.UI.Xaml.Controls
     }
 
     [TypeFlags(IsCreateableFromXAML = false)]
-    [NativeName("CTextControlPasteEventArgs")]
+    [ClassFlags(UsesCppWinRTImplementation = true)]
     [Guids(ClassGuid = "90673785-8084-4490-bb6d-7379e6f2379a")]
     public sealed class TextControlPasteEventArgs
      : Microsoft.UI.Xaml.EventArgs
@@ -3768,7 +3768,7 @@ namespace Microsoft.UI.Xaml.Controls
     }
 
     [TypeFlags(IsCreateableFromXAML = false)]
-    [NativeName("CTextControlCopyingToClipboardEventArgs")]
+    [ClassFlags(UsesCppWinRTImplementation = true)]
     [Guids(ClassGuid = "9b2b32cd-09fb-4f55-92fa-dff26a685237")]
     public sealed class TextControlCopyingToClipboardEventArgs : Microsoft.UI.Xaml.EventArgs
     {
@@ -3784,7 +3784,7 @@ namespace Microsoft.UI.Xaml.Controls
     }
 
     [TypeFlags(IsCreateableFromXAML = false)]
-    [NativeName("CTextControlCuttingToClipboardEventArgs")]
+    [ClassFlags(UsesCppWinRTImplementation = true)]
     [Guids(ClassGuid = "e263c58b-288a-40cb-ae7f-957351e49d12")]
     public sealed class TextControlCuttingToClipboardEventArgs : Microsoft.UI.Xaml.EventArgs
     {

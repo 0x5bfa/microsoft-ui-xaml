@@ -54,9 +54,6 @@ class CTextChangedEventArgs;
 class CTextCompositionChangedEventArgs;
 class CTextCompositionEndedEventArgs;
 class CTextCompositionStartedEventArgs;
-class CTextControlCopyingToClipboardEventArgs;
-class CTextControlCuttingToClipboardEventArgs;
-class CTextControlPasteEventArgs;
 class CVisualStateChangedEventArgs;
 
 namespace DirectUI
@@ -110,9 +107,6 @@ namespace DirectUI
     CEventArgs* AllocateRuntimeEventArgs(CTextCompositionChangedEventArgs*, ConstructEventArgs construct, void* arguments);
     CEventArgs* AllocateRuntimeEventArgs(CTextCompositionEndedEventArgs*, ConstructEventArgs construct, void* arguments);
     CEventArgs* AllocateRuntimeEventArgs(CTextCompositionStartedEventArgs*, ConstructEventArgs construct, void* arguments);
-    CEventArgs* AllocateRuntimeEventArgs(CTextControlCopyingToClipboardEventArgs*, ConstructEventArgs construct, void* arguments);
-    CEventArgs* AllocateRuntimeEventArgs(CTextControlCuttingToClipboardEventArgs*, ConstructEventArgs construct, void* arguments);
-    CEventArgs* AllocateRuntimeEventArgs(CTextControlPasteEventArgs*, ConstructEventArgs construct, void* arguments);
     CEventArgs* AllocateRuntimeEventArgs(CVisualStateChangedEventArgs*, ConstructEventArgs construct, void* arguments);
 
     template <typename TNative>

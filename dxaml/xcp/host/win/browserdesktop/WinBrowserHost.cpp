@@ -623,7 +623,7 @@ HRESULT CALLBACK CXcpBrowserHost::PostAsyncScriptCallbackRequest(
     _In_opt_ CDependencyObject *pListener,
     _In_ EventHandle hEvent,
     _In_opt_ CDependencyObject *pSender,
-    _In_opt_ CEventArgs *pArgs,
+    _In_ EventDispatchArgs args,
     _In_ XINT32 flags,
     _In_opt_ IScriptObject *pScriptObject,
     _In_opt_ INTERNAL_EVENT_HANDLER pHandler)
@@ -641,7 +641,7 @@ HRESULT CALLBACK CXcpBrowserHost::PostAsyncScriptCallbackRequest(
             pListener,
             hEvent,
             pSender,
-            pArgs,
+            args,
             flags,
             pHandler));
 
@@ -672,7 +672,7 @@ HRESULT CALLBACK CXcpBrowserHost::SyncScriptCallbackRequest(
     _In_opt_ CDependencyObject *pListener,
     _In_ EventHandle hEvent,
     _In_opt_ CDependencyObject *pSender,
-    _In_opt_ CEventArgs *pArgs,
+    _In_ EventDispatchArgs args,
     _In_ XINT32 flags,
     _In_opt_ IScriptObject *pScriptObject,
     _In_opt_ INTERNAL_EVENT_HANDLER pHandler)
@@ -689,7 +689,7 @@ HRESULT CALLBACK CXcpBrowserHost::SyncScriptCallbackRequest(
         pListener,
         hEvent,
         pSender,
-        pArgs,
+        args,
         flags,
         pHandler);
 

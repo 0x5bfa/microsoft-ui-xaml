@@ -177,7 +177,7 @@ CControlBase::ScriptCallback(
     _In_ CDependencyObject *pListener,
     _In_ EventHandle hEvent,
     _In_opt_ CDependencyObject* pSender,
-    _In_opt_ CEventArgs* pArgs,
+    _In_ EventDispatchArgs args,
     _In_ XINT32 flags,
     _In_opt_ IScriptObject* pScriptObject,
     _In_opt_ INTERNAL_EVENT_HANDLER pInternalHandler)
@@ -187,6 +187,7 @@ CControlBase::ScriptCallback(
     HRESULT hr = S_OK;
     XINT32 pfShouldFire = FALSE;
     CControlBase* pControlInstance = NULL;
+    auto* pArgs = args.native;
 
     IFCPTR(pControl);
 
@@ -210,7 +211,16 @@ CControlBase::ScriptCallback(
         if (pControlInstance->m_pBH)
         {
             XCP_PERF_LOG(XCP_PMK_CLRCALLBACK_BEGIN);
-            IFC(pControlInstance->m_pBH->CLR_FireEvent(pListener, hEvent, pSender, pArgs, flags));
+            if (args.runtime)
+            {
+                auto* core = pControlInstance->m_pBH->GetContextInterface();
+                IFCEXPECT(core);
+                IFC(core->CLR_FireEvent(pListener, hEvent, pSender, nullptr, flags, args.runtime));
+            }
+            else
+            {
+                IFC(pControlInstance->m_pBH->CLR_FireEvent(pListener, hEvent, pSender, pArgs, flags));
+            }
             XCP_PERF_LOG(XCP_PMK_CLRCALLBACK_END);
         }
         // Always use the cleanup code path! - it frees memory and sets the security
@@ -222,6 +232,7 @@ CControlBase::ScriptCallback(
         if (pSender)
         {
             IFC(pControlInstance->IsDependencyObjectValid(pSender));
+            IFCEXPECT(!args.runtime);
             IFC(pInternalHandler(pSender, pArgs));
         }
     }

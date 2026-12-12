@@ -19,13 +19,14 @@ CEventInfo::CEventInfo(
         _In_opt_ CDependencyObject *pListener,
         _In_ EventHandle hEvent,
         _In_opt_ CDependencyObject *pSender,
-        _In_opt_ CEventArgs *pArgs,
+        EventDispatchArgs args,
         _In_ XINT32 flags,
         _In_opt_ INTERNAL_EVENT_HANDLER pInternalHandler)
     : Flags(flags)
     , Event(hEvent)
     , Sender(pSender)
-    , Args(pArgs)
+    , Args(args.native)
+    , RuntimeArgs(args.runtime)
 {
     // If there is script object, function name, or flags we want to keep
     // the event information.  Otherwise there is nothing worth sending.
@@ -53,6 +54,7 @@ CEventInfo::CEventInfo(const CEventInfo& rhs)
     Flags = rhs.Flags;
     Sender = rhs.Sender;
     Args = rhs.Args;
+    RuntimeArgs = rhs.RuntimeArgs;
     Handler = rhs.Handler;
 }
 

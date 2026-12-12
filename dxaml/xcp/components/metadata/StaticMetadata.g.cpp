@@ -7721,20 +7721,20 @@ extern const MetaDataTypeNameInfo c_aTypeNameInfos[KnownTypeCount] =
     },
     // Microsoft.UI.Xaml.Controls.TextControlCopyingToClipboardEventArgs
     {
-        XSTRING_PTR_STORAGE(L"TextControlCopyingToClipboardEventArgs"), // Name
-        XSTRING_PTR_STORAGE(L"Microsoft.UI.Xaml.Controls.TextControlCopyingToClipboardEventArgs"), // Full name
+        DirectUI::ProjectedTypeName<winrt::Microsoft::UI::Xaml::Controls::TextControlCopyingToClipboardEventArgs>(), // Name
+        DirectUI::ProjectedTypeFullName<winrt::Microsoft::UI::Xaml::Controls::TextControlCopyingToClipboardEventArgs>(), // Full name
         KnownNamespaceIndex::Microsoft_UI_Xaml_Controls, // Declaring namespace index
     },
     // Microsoft.UI.Xaml.Controls.TextControlCuttingToClipboardEventArgs
     {
-        XSTRING_PTR_STORAGE(L"TextControlCuttingToClipboardEventArgs"), // Name
-        XSTRING_PTR_STORAGE(L"Microsoft.UI.Xaml.Controls.TextControlCuttingToClipboardEventArgs"), // Full name
+        DirectUI::ProjectedTypeName<winrt::Microsoft::UI::Xaml::Controls::TextControlCuttingToClipboardEventArgs>(), // Name
+        DirectUI::ProjectedTypeFullName<winrt::Microsoft::UI::Xaml::Controls::TextControlCuttingToClipboardEventArgs>(), // Full name
         KnownNamespaceIndex::Microsoft_UI_Xaml_Controls, // Declaring namespace index
     },
     // Microsoft.UI.Xaml.Controls.TextControlPasteEventArgs
     {
-        XSTRING_PTR_STORAGE(L"TextControlPasteEventArgs"), // Name
-        XSTRING_PTR_STORAGE(L"Microsoft.UI.Xaml.Controls.TextControlPasteEventArgs"), // Full name
+        DirectUI::ProjectedTypeName<winrt::Microsoft::UI::Xaml::Controls::TextControlPasteEventArgs>(), // Name
+        DirectUI::ProjectedTypeFullName<winrt::Microsoft::UI::Xaml::Controls::TextControlPasteEventArgs>(), // Full name
         KnownNamespaceIndex::Microsoft_UI_Xaml_Controls, // Declaring namespace index
     },
     // Microsoft.UI.Xaml.Documents.TextElement
@@ -21329,9 +21329,9 @@ extern constexpr IID c_aTypeUUIDs[KnownTypeCount] =
     __uuidof(ABI::Microsoft::UI::Xaml::Controls::ITextCompositionChangedEventArgs),
     __uuidof(ABI::Microsoft::UI::Xaml::Controls::ITextCompositionEndedEventArgs),
     __uuidof(ABI::Microsoft::UI::Xaml::Controls::ITextCompositionStartedEventArgs),
-    __uuidof(ABI::Microsoft::UI::Xaml::Controls::ITextControlCopyingToClipboardEventArgs),
-    __uuidof(ABI::Microsoft::UI::Xaml::Controls::ITextControlCuttingToClipboardEventArgs),
-    __uuidof(ABI::Microsoft::UI::Xaml::Controls::ITextControlPasteEventArgs),
+    DirectUI::ProjectedTypeId<winrt::Microsoft::UI::Xaml::Controls::TextControlCopyingToClipboardEventArgs>(),
+    DirectUI::ProjectedTypeId<winrt::Microsoft::UI::Xaml::Controls::TextControlCuttingToClipboardEventArgs>(),
+    DirectUI::ProjectedTypeId<winrt::Microsoft::UI::Xaml::Controls::TextControlPasteEventArgs>(),
     __uuidof(ABI::Microsoft::UI::Xaml::Documents::ITextElement),
     __uuidof(ABI::Microsoft::UI::Xaml::Documents::ITextHighlighterBase),
     GUID{} /*GUID_NULL*/,

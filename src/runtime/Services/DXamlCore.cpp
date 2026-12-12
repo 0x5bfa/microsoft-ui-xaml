@@ -1670,7 +1670,7 @@ DXamlCore::FireEvent(
     _In_opt_ CDependencyObject* pCoreListener,
     _In_ KnownEventIndex eventId,
     _In_ CDependencyObject* pCoreSender,
-    _In_opt_ CEventArgs* pCoreArgs,
+    _In_opt_ IUnknown* pCoreArgs,
     _In_ XUINT32 flags)
 {
     HRESULT hr = S_OK;

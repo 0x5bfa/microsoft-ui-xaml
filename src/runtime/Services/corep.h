@@ -1177,9 +1177,10 @@ public:
         _In_ CDependencyObject *pListener,
         _In_ EventHandle hEvent,
         _In_ CDependencyObject* pSender,
-        _In_ CEventArgs* pArgs,
-        _In_ XUINT32 flags = 0
-        ) ;
+        _In_opt_ CEventArgs* pArgs,
+        _In_ XUINT32 flags = 0,
+        _In_opt_ IInspectable* runtimeArgs = nullptr
+        );
 
     _Check_return_ HRESULT ShouldFireEvent(
         _In_ CDependencyObject *pListener,
@@ -2170,7 +2171,7 @@ public:
         _In_opt_ CDependencyObject* listener,
         _In_ KnownEventIndex eventId,
         _In_ CDependencyObject* sender,
-        _In_opt_ CEventArgs* args,
+        _In_opt_ IUnknown* args,
         _In_ XUINT32 flags) { return E_NOTIMPL; }
 
     virtual _Check_return_ HRESULT RaiseSizeChangedEvent(

@@ -223,7 +223,7 @@ protected:
         _In_ CDependencyObject *pListener,
         _In_ EventHandle hEvent,
         _In_opt_ CDependencyObject* pSender,
-        _In_opt_ CEventArgs* pArgs,
+        _In_ EventDispatchArgs args,
         _In_ XINT32 flags,
         _In_opt_ IScriptObject* pScriptObject,
         _In_opt_ INTERNAL_EVENT_HANDLER pHandler

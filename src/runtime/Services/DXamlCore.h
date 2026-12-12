@@ -668,7 +668,7 @@ namespace DirectUI
         _Check_return_ HRESULT UnregisterEventSource(_In_ IUntypedEventSource* pEventSource, _In_ bool bUseEventManager);
         _Check_return_ HRESULT RegisterLayoutUpdatedEventSource(_In_ FrameworkElement *pFrameworkElement);
         void UnregisterLayoutUpdatedEventSource(_In_ FrameworkElement *pFrameworkElement);
-        _Check_return_ HRESULT FireEvent(_In_opt_ CDependencyObject* pCoreListener, _In_ KnownEventIndex eventId, _In_ CDependencyObject* pCoreSender, _In_opt_ CEventArgs* pCoreArgs, _In_ XUINT32 flags) override;
+        _Check_return_ HRESULT FireEvent(_In_opt_ CDependencyObject* pCoreListener, _In_ KnownEventIndex eventId, _In_ CDependencyObject* pCoreSender, _In_opt_ IUnknown* pCoreArgs, _In_ XUINT32 flags) override;
         _Check_return_ HRESULT RaiseSizeChangedEvent(
             _In_ CFrameworkElement* sender, const XSIZEF& previousSize, const XSIZEF& newSize) override;
         _Check_return_ HRESULT RaiseRenderingEvent(wf::TimeSpan renderingTime) override;

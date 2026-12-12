@@ -112,7 +112,7 @@ struct CEventInfo
         _In_opt_ CDependencyObject *pListener,
         _In_ EventHandle hEvent,
         _In_opt_ CDependencyObject *pSender,
-        _In_opt_ CEventArgs *pArgs,
+        EventDispatchArgs args,
         _In_ XINT32 flags,
         _In_opt_ INTERNAL_EVENT_HANDLER pInternalHandler);
 
@@ -126,6 +126,7 @@ struct CEventInfo
     XINT32                      Flags = 0;
     xref_ptr<CDependencyObject> Sender;
     xref_ptr<CEventArgs>        Args;
+    xref_ptr<IInspectable>     RuntimeArgs;
     INTERNAL_EVENT_HANDLER      Handler = nullptr;
 };
 

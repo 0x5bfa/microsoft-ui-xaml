@@ -19,6 +19,6 @@ public:
         RRETURN(S_OK);
     }
 
-    // CTextControlPasteEventArgs fields
+    // Fields.
     DirectUI::SvgImageSourceLoadStatus m_status = DirectUI::SvgImageSourceLoadStatus::Success;
 };

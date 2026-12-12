@@ -46,9 +46,6 @@
 #include "TappedEventArgs.h"
 #include "TextChangedEventArgs.h"
 #include "TextCompositionEventArgs.h"
-#include "TextControlCopyingToClipboardEventArgs.h"
-#include "TextControlCuttingToClipboardEventArgs.h"
-#include "TextControlPasteEventArgs.h"
 #include "ValidationErrorEventArgs.h"
 #include "VisualStateChangedEventArgs.h"
 #include "application.h"
@@ -98,9 +95,6 @@
 #include "TextCompositionChangedEventArgs.g.h"
 #include "TextCompositionEndedEventArgs.g.h"
 #include "TextCompositionStartedEventArgs.g.h"
-#include "TextControlCopyingToClipboardEventArgs.g.h"
-#include "TextControlCuttingToClipboardEventArgs.g.h"
-#include "TextControlPasteEventArgs.g.h"
 #include "VisualStateChangedEventArgs.g.h"
 
 namespace DirectUI
@@ -338,21 +332,6 @@ namespace DirectUI
     CEventArgs* AllocateRuntimeEventArgs(CTextCompositionStartedEventArgs*, ConstructEventArgs construct, void* arguments)
     {
         return UnifiedEventArgs<CTextCompositionStartedEventArgs, TextCompositionStartedEventArgs>::Allocate(construct, arguments);
-    }
-
-    CEventArgs* AllocateRuntimeEventArgs(CTextControlCopyingToClipboardEventArgs*, ConstructEventArgs construct, void* arguments)
-    {
-        return UnifiedEventArgs<CTextControlCopyingToClipboardEventArgs, TextControlCopyingToClipboardEventArgs>::Allocate(construct, arguments);
-    }
-
-    CEventArgs* AllocateRuntimeEventArgs(CTextControlCuttingToClipboardEventArgs*, ConstructEventArgs construct, void* arguments)
-    {
-        return UnifiedEventArgs<CTextControlCuttingToClipboardEventArgs, TextControlCuttingToClipboardEventArgs>::Allocate(construct, arguments);
-    }
-
-    CEventArgs* AllocateRuntimeEventArgs(CTextControlPasteEventArgs*, ConstructEventArgs construct, void* arguments)
-    {
-        return UnifiedEventArgs<CTextControlPasteEventArgs, TextControlPasteEventArgs>::Allocate(construct, arguments);
     }
 
     CEventArgs* AllocateRuntimeEventArgs(CVisualStateChangedEventArgs*, ConstructEventArgs construct, void* arguments)

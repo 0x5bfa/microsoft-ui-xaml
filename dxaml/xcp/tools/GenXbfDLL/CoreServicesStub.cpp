@@ -527,8 +527,9 @@ HRESULT CCoreServices::CLR_FireEvent(
     _In_ CDependencyObject *,
     _In_ EventHandle,
     _In_ CDependencyObject *,
-    _In_ CEventArgs *,
-    _In_ unsigned int)
+    _In_opt_ CEventArgs*,
+    _In_ unsigned int,
+    _In_opt_ IInspectable*)
 {
     ASSERT(FALSE);
     RRETURN(E_NOTIMPL);

@@ -290,9 +290,6 @@
 #include "ManipulationCompletedEventArgs.h"
 #include "ManipulationStartingEventArgs.h"
 #include "ManipulationInertiaStartingEventArgs.h"
-#include "TextControlPasteEventArgs.h"
-#include "TextControlCopyingToClipboardEventArgs.h"
-#include "TextControlCuttingToClipboardEventArgs.h"
 
 // Needed because of including xcptypes
 #include "hwwalk.h"

@@ -455,6 +455,19 @@ CEventManager::Raise(
     _In_ bool bAllowErrorFallback,
     _In_opt_ CDependencyObject *pSenderOverride)
 {
+    RaiseImpl(hEvent, bRefire, pSender, pArgs, fRaiseSync, fInputEvent, bAllowErrorFallback, pSenderOverride);
+}
+
+void CEventManager::RaiseRuntimeEvent(EventHandle event, _In_ CDependencyObject* sender, _In_ IInspectable* args, bool raiseSync)
+{
+    RaiseImpl(event, true, sender, EventDispatchArgs::FromRuntime(args), raiseSync, false, false, nullptr);
+}
+
+void CEventManager::RaiseImpl(
+    EventHandle hEvent, XINT32 bRefire, _In_opt_ CDependencyObject* pSender, EventDispatchArgs args,
+    bool fRaiseSync, bool fInputEvent, bool bAllowErrorFallback, _In_opt_ CDependencyObject* pSenderOverride)
+{
+    auto* pArgs = args.native;
     HRESULT hr = S_OK; // WARNING_IGNORES_FAILURES
     bool bFired = false;
     gsl::span<REQUEST> handlers;
@@ -536,15 +549,15 @@ CEventManager::Raise(
         // here pfnScriptCallback might be NULL. See scenario 1a.
         if (IsValidStaticEventDelegate(hEvent) && pSender == nullptr)
         {
-            RaiseStaticEvents(hEvent, pArgs, pfnScriptCallback);
+            RaiseStaticEvents(hEvent, args, pfnScriptCallback);
         }
         else if (pfnScriptCallback && SUCCEEDED(DoPointerCast(pSenderControl, pSender)))
         {
-            RaiseControlEvents(hEvent, pSenderControl, pArgs, pfnScriptCallback);
+            RaiseControlEvents(hEvent, pSenderControl, args, pfnScriptCallback);
         }
         else if (pUIElement)
         {
-            RaiseUIElementEvents(hEvent, pUIElement, pArgs, pfnScriptCallback);
+            RaiseUIElementEvents(hEvent, pUIElement, args, pfnScriptCallback);
         }
 
         // If sender didn't provide any handlers, then ostensibly we've handled it as a
@@ -559,7 +572,7 @@ CEventManager::Raise(
 
             if (!matches.empty())
             {
-                IFC(RaiseHelper(matches, pSender, pArgs, pfnScriptCallback, bFired, pSenderOverride));
+                IFC(RaiseHelper(matches, pSender, args, pfnScriptCallback, bFired, pSenderOverride));
             }
         }
     }
@@ -610,7 +623,7 @@ Cleanup:
 
 HRESULT CEventManager::RaiseHelper(const gsl::span<const REQUEST>& requests,
                                 _In_ CDependencyObject *pSender,
-                                CEventArgs *pArgs,
+                                EventDispatchArgs args,
                                 EVENTPFN pfnScriptCallback,
                                 bool& bFired,
                                 _In_opt_ CDependencyObject *pSenderOverride)
@@ -658,7 +671,7 @@ HRESULT CEventManager::RaiseHelper(const gsl::span<const REQUEST>& requests,
                     NULL,
                     request.m_hEvent,
                     pSender,
-                    pArgs,
+                    args,
                     flags,
                     NULL,
                     request.m_pfnInternalEventDelegate);
@@ -688,7 +701,7 @@ HRESULT CEventManager::RaiseHelper(const gsl::span<const REQUEST>& requests,
                         pSender,
                         request.m_hEvent,
                         pActualSender,
-                        pArgs,
+                        args,
                         flags,
                         nullptr,
                         nullptr)) &&
@@ -736,7 +749,7 @@ void CEventManager::FilterEligibleHandlers(
 inline void CEventManager::RaiseControlEvents(
     _In_ EventHandle hEvent,
     _In_opt_ CControl *pSender,
-    _In_opt_ CEventArgs *pArgs,
+    EventDispatchArgs args,
     _In_ EVENTPFN pfnScriptCallback)
 {
     if (!CControl::IsValidDelegate(hEvent.index))
@@ -767,7 +780,7 @@ inline void CEventManager::RaiseControlEvents(
                 nullptr,
                 hEvent,
                 pSender,
-                pArgs,
+                args,
                 flags,
                 nullptr,
                 nullptr)) &&
@@ -783,7 +796,7 @@ inline void CEventManager::RaiseControlEvents(
             nullptr,
             hEvent,
             pSender,
-            pArgs,
+            args,
             0,
             nullptr,
             CControl::Delegates[static_cast<XUINT32>(hEvent.index) - 1 /* UnknownEvent */]);
@@ -802,7 +815,7 @@ inline void CEventManager::RaiseControlEvents(
 inline void CEventManager::RaiseUIElementEvents(
     _In_ EventHandle hEvent,
     _In_opt_ CUIElement *pSender,
-    _In_opt_ CEventArgs *pArgs,
+    EventDispatchArgs args,
     _In_ EVENTPFN pfnScriptCallback
     )
 {
@@ -816,7 +829,7 @@ inline void CEventManager::RaiseUIElementEvents(
         NULL,
         hEvent,
         pSender,
-        pArgs,
+        args,
         IsSyncInputEvent(hEvent) ? EVENT_SYNC_INPUT : 0,
         NULL,
         CControl::Delegates[static_cast<XUINT32>(hEvent.index) - 1 /* UnknownEvent */]);
@@ -831,7 +844,7 @@ inline void CEventManager::RaiseUIElementEvents(
 //-------------------------------------------------------------------------------------
 inline void CEventManager::RaiseStaticEvents(
     _In_ EventHandle hEvent,
-    _In_opt_ CEventArgs *pArgs,
+    EventDispatchArgs args,
     _In_ EVENTPFN pfnScriptCallback
 )
 {
@@ -841,7 +854,7 @@ inline void CEventManager::RaiseStaticEvents(
         NULL,
         hEvent,
         nullptr, /*pSender, passing null because this is a static event*/
-        pArgs,
+        args,
         EVENT_ASYNC_STATIC,
         NULL,
         NULL /*handler*/);
