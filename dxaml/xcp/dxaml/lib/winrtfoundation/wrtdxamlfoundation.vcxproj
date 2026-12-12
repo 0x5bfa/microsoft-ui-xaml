@@ -187,12 +187,9 @@
         <ClCompile Include="$(RuntimeSourcePath)\Services\XamlControlAppearance.cpp"/>
         <ClCompile Include="$(RuntimeSourcePath)\Services\XamlDragDrop.cpp"/>
         <ClCompile Include="$(RuntimeSourcePath)\Services\XamlFlyouts.cpp"/>
-        <ClCompile Include="$(RuntimeSourcePath)\Services\XamlFocusNavigation.cpp"/>
-        <ClCompile Include="$(RuntimeSourcePath)\Services\XamlInputPane.cpp"/>
         <ClCompile Include="$(RuntimeSourcePath)\Services\XamlInteractionSound.cpp"/>
         <ClCompile Include="$(RuntimeSourcePath)\Services\XamlItemPresentation.cpp"/>
         <ClCompile Include="$(RuntimeSourcePath)\Services\XamlKeyboardInput.cpp"/>
-        <ClCompile Include="$(RuntimeSourcePath)\Services\XamlManipulation.cpp"/>
         <ClCompile Include="$(RuntimeSourcePath)\Services\XamlPropertyProjection.cpp"/>
         <ClCompile Include="$(RuntimeSourcePath)\Services\XamlResourceManagement.cpp"/>
         <ClCompile Include="$(RuntimeSourcePath)\Services\XamlRuntimeLifetime.cpp"/>

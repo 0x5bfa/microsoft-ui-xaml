@@ -3,7 +3,6 @@
 
 #include "precomp.h"
 
-#include <XamlManipulation.h>
 #include "InputServices.h"
 
 //------------------------------------------------------------------------
@@ -296,7 +295,7 @@ CParametricCurve::GetParametricCurveDefinition(
     CDependencyObject *pDManipElement = nullptr;
     XDMProperty primaryDMProperty = XcpDMPropertyNone;
 
-    IFC(XamlManipulation::GetDManipElementAndProperty(
+    IFC(CUIElement::GetDManipElementAndProperty(
         pPrimaryContent,
         m_pPrimaryContentProperty->GetIndex(),
         &pDManipElement,

@@ -273,8 +273,7 @@ UIElement::OnHolding(
 
 // Called when the InputManager wants to let the cross-slide viewport container know
 // dragging (after press and hold) has started.
-/*static*/_Check_return_ HRESULT
-UIElement::OnDirectManipulationDraggingStarted(
+_Check_return_ HRESULT CUIElement::OnDirectManipulationDraggingStarted(
     _In_ CUIElement* nativeTarget)
 {
     ctl::ComPtr<DependencyObject> spTarget;

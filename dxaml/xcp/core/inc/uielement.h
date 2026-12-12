@@ -63,6 +63,7 @@ class CBoundedHitTestVisitor;
 class CHitTestResults;
 
 class CTransform;
+class CContentRoot;
 class CUIElementCollection;
 class CUIElementCollectionWrapper;
 class CStyle;
@@ -143,6 +144,63 @@ public:
 
 public:
     DECLARE_CREATE(CUIElement);
+
+    static _Check_return_ HRESULT ProcessTabStop(
+        _In_ CContentRoot* contentRoot,
+        _In_opt_ CDependencyObject* pFocusedElement,
+        _In_opt_ CDependencyObject* pCandidateTabStopElement,
+        const bool isBackward,
+        const bool didCycleFocusAtRootVisualScope,
+        _Outptr_result_maybenull_ CDependencyObject** ppNewTabStop,
+        _Out_ bool* pIsTabStopOverridden);
+
+    static _Check_return_ HRESULT GetNextTabStop(
+        _In_ CDependencyObject* pFocusedElement,
+        _Outptr_result_maybenull_ CDependencyObject** ppNextTabStop);
+
+    static _Check_return_ HRESULT GetPreviousTabStop(
+        _In_ CDependencyObject* pFocusedElement,
+        _Outptr_result_maybenull_ CDependencyObject** ppPreviousTabStop);
+
+    static _Check_return_ HRESULT GetFirstFocusableElement(
+        _In_ CDependencyObject* pSearchStart,
+        _Outptr_result_maybenull_ CDependencyObject** ppFirstFocusable);
+
+    static _Check_return_ HRESULT GetLastFocusableElement(
+        _In_ CDependencyObject* pSearchStart,
+        _Outptr_result_maybenull_ CDependencyObject** ppLastFocusable);
+
+    _Check_return_ HRESULT NotifyInputPaneStateChange(
+        _In_ DirectUI::InputPaneState inputPaneState,
+        _In_ XRECTF inputPaneBounds);
+
+    _Check_return_ HRESULT ApplyInputPaneTransition(
+        _In_ bool fEnableThemeTransition);
+
+    static _Check_return_ HRESULT GetDManipElementAndProperty(
+        _In_ CUIElement* nativeTarget,
+        _In_ KnownPropertyIndex targetProperty,
+        _Outptr_ CDependencyObject** ppDManipElement,
+        _Out_ XUINT32 *pDManipProperty);
+
+    static _Check_return_ HRESULT GetDManipElement(
+        _In_ CUIElement* nativeTarget,
+        _Outptr_ CDependencyObject** ppDManipElement);
+
+    static _Check_return_ HRESULT GetScrollContentPresenterViewportRatios(
+        _In_ CUIElement* nativeTarget,
+        _In_ CDependencyObject* nativeChild,
+        _Out_ XSIZEF* ratios);
+
+    static _Check_return_ HRESULT IsScrollViewerContentScrollable(
+        _In_ CUIElement* nativeTarget,
+        _Out_ bool* isContentHorizontallyScrollable,
+        _Out_ bool* isContentVerticallyScrollable);
+
+    static _Check_return_ HRESULT OnBringIntoViewRequestedOverride(_In_ CUIElement* pUIElement, _In_ CRoutedEventArgs* args);
+
+    static _Check_return_ HRESULT OnDirectManipulationDraggingStarted(
+        _In_ CUIElement* nativeTarget);
 
     // CDependencyObject overrides
     _Check_return_ HRESULT OnPropertyChanged(_In_ const PropertyChangedParams& args) override;

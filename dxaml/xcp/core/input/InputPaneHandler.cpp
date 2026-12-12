@@ -3,7 +3,6 @@
 
 #include "precomp.h"
 
-#include <XamlInputPane.h>
 #include <XamlWindowing.h>
 #include <XamlBehaviorMode.h>
 #include <FocusProperties.h>
@@ -109,7 +108,7 @@ CInputPaneHandler::Showing(
         m_inputPaneState = DirectUI::InputPaneState::InputPaneShowing;
 
         // note: only notify of inputpane state change after the height has been set
-        IFC_RETURN(XamlInputPane::NotifyInputPaneStateChange(m_pRootScrollViewer, m_inputPaneState, m_rectInputPaneInPixels));
+        IFC_RETURN(m_pRootScrollViewer->NotifyInputPaneStateChange(m_inputPaneState, m_rectInputPaneInPixels));
 
         // Ensure the current focused element is into view
         IFC_RETURN(EnsureFocusedElementBringIntoView(true /*isIHMShowing*/, true /*forceIntoView*/));
@@ -168,9 +167,9 @@ CInputPaneHandler::Hiding(
         m_ihmTopInDips = 0;
 
         // note: only notify of pane state change after height has been set
-        IFC_RETURN(XamlInputPane::NotifyInputPaneStateChange(m_pRootScrollViewer, DirectUI::InputPaneState::InputPaneHidden, rectInputPane));
+        IFC_RETURN(m_pRootScrollViewer->NotifyInputPaneStateChange(DirectUI::InputPaneState::InputPaneHidden, rectInputPane));
 
-        IFC_RETURN(XamlInputPane::ApplyInputPaneTransition(m_pRootScrollViewer, true));
+        IFC_RETURN(m_pRootScrollViewer->ApplyInputPaneTransition(true));
 
         // Dirty the RootVisual as it may need to clear the "exposure rect" that is created when the input pane doesn't span all the way across.
         CUIElement::NWSetContentDirty(m_pRootScrollViewer->GetContext()->GetMainRootVisual(), DirtyFlags::Render);

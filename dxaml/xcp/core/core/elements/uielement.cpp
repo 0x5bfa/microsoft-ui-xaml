@@ -5,7 +5,6 @@
 
 #include <XamlDragDrop.h>
 #include <XamlFlyouts.h>
-#include <XamlManipulation.h>
 #include "XamlInputOperations.h"
 #include "NativeEventArgsFactory.h"
 #include "GripperPopup.h"
@@ -12471,7 +12470,7 @@ _Check_return_ HRESULT CUIElement::OnBringIntoViewRequested(
     CRoutedEventArgs* const pBringIntoViewRequestedArgs = static_cast<CRoutedEventArgs*>(pEventArgs);
 
     IFC_RETURN(DoPointerCast(pUIElement, pSender));
-    IFC_RETURN(XamlManipulation::OnBringIntoViewRequested(pUIElement, pBringIntoViewRequestedArgs));
+    IFC_RETURN(CUIElement::OnBringIntoViewRequestedOverride(pUIElement, pBringIntoViewRequestedArgs));
 
     return S_OK;
 }

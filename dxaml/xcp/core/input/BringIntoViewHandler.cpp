@@ -4,8 +4,6 @@
 #include "precomp.h"
 
 #include <XamlAppBars.h>
-#include <XamlInputPane.h>
-#include <XamlManipulation.h>
 #include <XamlWindowing.h>
 #include <XamlBehaviorMode.h>
 #include <FocusProperties.h>
@@ -84,7 +82,7 @@ CBringIntoViewHandler::GetInnermostScrollableScrollerWidthAndHeight(
                 // Third party scrollers are expected to do that when the BringIntoViewRequested event is bubbling up.
                 if (current->OfTypeByIndex<KnownTypeIndex::ScrollContentPresenter>())
                 {
-                    IFC_RETURN(XamlManipulation::GetScrollContentPresenterViewportRatios(current, static_cast<CDependencyObject*>(focusedElement), &sizeViewportRatios));
+                    IFC_RETURN(CUIElement::GetScrollContentPresenterViewportRatios(current, static_cast<CDependencyObject*>(focusedElement), &sizeViewportRatios));
                 }
 
                 if (!horizontalFound && horizontalContentScrollable)
@@ -146,7 +144,7 @@ CBringIntoViewHandler::EnsureFocusedElementBringIntoView(
         // Apply the input pane transition to start scrolling animation
         if (isIHMShowing)
         {
-            IFC_RETURN(XamlInputPane::ApplyInputPaneTransition(focusedUIElement, TRUE));
+            IFC_RETURN(focusedUIElement->ApplyInputPaneTransition(TRUE));
         }
 
         CUIElement* innerScroller = GetInnerScroller(focusedUIElement);
@@ -243,7 +241,7 @@ CBringIntoViewHandler::GetFocusedElementBoundingRect(
     }
 
     // Determine how large the scroller's viewport is compared to the scroller's entire size.
-    IFC(XamlManipulation::GetScrollContentPresenterViewportRatios(innerScroller, static_cast<CDependencyObject*>(focusedElement), &sizeViewportRatios));
+    IFC(CUIElement::GetScrollContentPresenterViewportRatios(innerScroller, static_cast<CDependencyObject*>(focusedElement), &sizeViewportRatios));
 
     // Set the real width and height on the inner scroller's viewport.
     innerScrollerWidth = (rectInnerScrollerGlobal.right - rectInnerScrollerGlobal.left) * sizeViewportRatios.width;
@@ -460,7 +458,7 @@ CBringIntoViewHandler::BringFocusedElementIntoView(
         (rectFocusedElementGlobal.bottom < DipsToPhysicalPixels(rootElement, inputPaneState != DirectUI::InputPaneState::InputPaneHidden ? ihmTopInDips : rootHeightInDips)) &&
         (rectFocusedElementGlobal.right < rootElement->GetActualWidth()))
     {
-        IFC(XamlInputPane::ApplyInputPaneTransition(rootElement, FALSE/*isTransitionEnabled*/));
+        IFC(rootElement->ApplyInputPaneTransition(FALSE/*isTransitionEnabled*/));
     }
 
 Cleanup:

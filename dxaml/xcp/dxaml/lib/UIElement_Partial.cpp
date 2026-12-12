@@ -1249,7 +1249,7 @@ Cleanup:
     RRETURN(hr);
 }
 
-_Check_return_ HRESULT UIElement::GetDManipElementAndProperty(
+_Check_return_ HRESULT CUIElement::GetDManipElementAndProperty(
     _In_ CUIElement* nativeTarget,
     _In_ KnownPropertyIndex targetProperty,
     _Outptr_ CDependencyObject** ppDManipElement,
@@ -1293,7 +1293,7 @@ _Check_return_ HRESULT UIElement::GetDManipElementAndProperty(
     RRETURN(S_OK); // RRETURN_REMOVAL
 }
 
-_Check_return_ HRESULT UIElement::GetDManipElement(
+_Check_return_ HRESULT CUIElement::GetDManipElement(
     _In_ CUIElement* nativeTarget,
     _Outptr_ CDependencyObject** ppDManipElement)
 {
@@ -1560,8 +1560,7 @@ _Check_return_ HRESULT UIElement::OnCreateAutomationPeerImpl(_Outptr_ xaml_autom
     RRETURN(S_FALSE);
 }
 
-/* static */
-_Check_return_ HRESULT UIElement::OnBringIntoViewRequestedFromCore(_In_ CUIElement* pUIElement, _In_ CRoutedEventArgs* args)
+_Check_return_ HRESULT CUIElement::OnBringIntoViewRequestedOverride(_In_ CUIElement* pUIElement, _In_ CRoutedEventArgs* args)
 {
     ctl::ComPtr<DependencyObject> peer;
     ctl::ComPtr<IInspectable> argsPeer;
@@ -1710,17 +1709,14 @@ Cleanup:
 }
 
 // Called when InputPane is showing or hiding.
-_Check_return_ HRESULT UIElement::NotifyInputPaneStateChange(
-    _In_ CUIElement* nativeTarget,
-    _In_ InputPaneState inputPaneState,
+_Check_return_ HRESULT CUIElement::NotifyInputPaneStateChange(
+    _In_ DirectUI::InputPaneState inputPaneState,
     _In_ XRECTF inputPaneBounds)
 {
     HRESULT hr = S_OK;
     ctl::ComPtr<DependencyObject> spTarget;
 
-    IFCPTR(nativeTarget);
-
-    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(this, &spTarget));
     IFC(spTarget.Cast<RootScrollViewer>()->NotifyInputPaneStateChange(inputPaneState, inputPaneBounds));
 
 Cleanup:
@@ -1728,16 +1724,13 @@ Cleanup:
 }
 
 // Called when InputPane is ready to transit.
-_Check_return_ HRESULT UIElement::ApplyInputPaneTransition(
-    _In_ CUIElement* nativeTarget,
+_Check_return_ HRESULT CUIElement::ApplyInputPaneTransition(
     _In_ bool fEnableThemeTransition)
 {
     HRESULT hr = S_OK;
     ctl::ComPtr<DependencyObject> spTarget;
 
-    IFCPTR(nativeTarget);
-
-    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(this, &spTarget));
 
     IFC(spTarget.Cast<RootScrollViewer>()->ApplyInputPaneTransition(!!fEnableThemeTransition));
 
@@ -1775,7 +1768,7 @@ Cleanup:
 
 // Returns the horizontal and vertical ratios between the ScrollViewer effective viewport
 // and its actual size. That viewport is potentially reduced by the presence of headers.
-_Check_return_ HRESULT UIElement::GetScrollContentPresenterViewportRatios(
+_Check_return_ HRESULT CUIElement::GetScrollContentPresenterViewportRatios(
     _In_ CUIElement* nativeTarget,
     _In_ CDependencyObject* nativeChild,
     _Out_ XSIZEF* ratios)
@@ -1807,7 +1800,7 @@ _Check_return_ HRESULT UIElement::GetScrollContentPresenterViewportRatios(
     return S_OK;
 }
 
-_Check_return_ HRESULT UIElement::IsScrollViewerContentScrollable(
+_Check_return_ HRESULT CUIElement::IsScrollViewerContentScrollable(
     _In_ CUIElement* nativeTarget,
     _Out_ bool* isContentHorizontallyScrollable,
     _Out_ bool* isContentVerticallyScrollable)
@@ -2553,8 +2546,7 @@ void UIElement::VirtualizationInformation::SetSelectedTemplate(_In_ xaml::IDataT
 }
 
 // Called when FocusManager process TabStop to interact with the focused control.
-_Check_return_ HRESULT
-UIElement::ProcessTabStop(
+_Check_return_ HRESULT CUIElement::ProcessTabStop(
     _In_ CContentRoot* contentRoot,
     _In_opt_ CDependencyObject* pFocusedElement,
     _In_opt_ CDependencyObject* pCandidateTabStopElement,
@@ -2757,8 +2749,7 @@ Cleanup:
 }
 
 // Called when FocusManager get the next TabStop to interact with the focused control.
-_Check_return_ HRESULT
-UIElement::GetNextTabStop(
+_Check_return_ HRESULT CUIElement::GetNextTabStop(
     _In_ CDependencyObject* pFocusedElement,
     _Outptr_result_maybenull_ CDependencyObject** ppNextTabStop)
 {
@@ -2788,8 +2779,7 @@ Cleanup:
 }
 
 // Called when FocusManager get the previous TabStop to interact with the focused control.
-_Check_return_ HRESULT
-UIElement::GetPreviousTabStop(
+_Check_return_ HRESULT CUIElement::GetPreviousTabStop(
     _In_ CDependencyObject* pFocusedElement,
     _Outptr_result_maybenull_ CDependencyObject** ppPreviousTabStop)
 {
@@ -2895,8 +2885,7 @@ HRESULT UIElement::ResumeNewDispatchIfAvailableImpl()
 }
 
 // Called when FocusManager is looking for the first focusable element from the specified search scope.
-_Check_return_ HRESULT
-UIElement::GetFirstFocusableElement(
+_Check_return_ HRESULT CUIElement::GetFirstFocusableElement(
     _In_ CDependencyObject* pSearchStart,
     _Outptr_result_maybenull_ CDependencyObject** ppFirstFocusable)
 {
@@ -2926,8 +2915,7 @@ Cleanup:
 }
 
 // Called when FocusManager is looking for the last focusable element from the specified search scope.
-_Check_return_ HRESULT
-UIElement::GetLastFocusableElement(
+_Check_return_ HRESULT CUIElement::GetLastFocusableElement(
     _In_ CDependencyObject* pSearchStart,
     _Outptr_result_maybenull_ CDependencyObject** ppLastFocusable)
 {

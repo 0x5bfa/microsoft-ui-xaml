@@ -18,7 +18,6 @@
 
 #include <XamlDragDrop.h>
 #include <XamlInteractionSound.h>
-#include <XamlManipulation.h>
 #include "NativeEventArgsFactory.h"
 #include "InputServices.h"
 #include "PointerAnimationUsingKeyFrames.h"
@@ -7714,7 +7713,7 @@ CInputServices::ProcessDirectManipulationViewportDraggingStatusChange(
         && pCrossSlideViewport->GetDMContainerNoRef()->IsEnabled())
     {
         ASSERT(previous == DIRECTMANIPULATION_DRAG_DROP_READY);
-        return XamlManipulation::OnDirectManipulationDraggingStarted(
+        return CUIElement::OnDirectManipulationDraggingStarted(
             pCrossSlideViewport->GetDMContainerNoRef());
     }
     else
@@ -10728,7 +10727,7 @@ CInputServices::PrepareSecondaryContentRelationshipForCurveUpdate(
         xref_ptr<IDCompositionDevice2> spDCompDevice;
         DMDeferredRelease deferredRelease;
 
-        IFC_RETURN(XamlManipulation::GetDManipElement(spDMContainer, spDManipElement.ReleaseAndGetAddressOf()));
+        IFC_RETURN(CUIElement::GetDManipElement(spDMContainer, spDManipElement.ReleaseAndGetAddressOf()));
         pManipulatableElementNoRef = do_pointer_cast<CUIElement>(spDManipElement);
         ASSERT(pManipulatableElementNoRef != nullptr);
 
@@ -10881,7 +10880,7 @@ CInputServices::ApplySecondaryContentRelationship(
         CUIElement *pManipulatableElement = nullptr;
         xref_ptr<CDMViewport> pViewport;
         xref_ptr<CDependencyObject> pDManipElement;
-        IFC(XamlManipulation::GetDManipElement(pPrimaryContent, pDManipElement.ReleaseAndGetAddressOf()));
+        IFC(CUIElement::GetDManipElement(pPrimaryContent, pDManipElement.ReleaseAndGetAddressOf()));
 
         pManipulatableElement = do_pointer_cast<CUIElement>(pDManipElement);
 
@@ -14486,7 +14485,7 @@ _Check_return_ HRESULT CInputServices::UpdateSecondaryContentRelationshipOffsets
             xref_ptr<CUIElement> spDMContainer = pSecondaryContentRelationshipNoRef->GetPrimaryContent();
             xref_ptr<CDependencyObject> spDManipDO;
             xref_ptr<CUIElement> spManipulatableElement;
-            IFC(XamlManipulation::GetDManipElement(spDMContainer, spDManipDO.ReleaseAndGetAddressOf()));
+            IFC(CUIElement::GetDManipElement(spDMContainer, spDManipDO.ReleaseAndGetAddressOf()));
             spManipulatableElement = do_pointer_cast<CUIElement>(spDManipDO);
 
             // Now that we've surgically transferred the old content/transform to our deferral object,

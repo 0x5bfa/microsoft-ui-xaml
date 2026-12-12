@@ -4,7 +4,6 @@
 #include "precomp.h"
 
 #include <XamlControlAppearance.h>
-#include <XamlFocusNavigation.h>
 #include <XamlInteractionSound.h>
 #include "NativeEventArgsFactory.h"
 #include "XamlTelemetry.h"
@@ -276,7 +275,7 @@ CFocusManager::GetFirstFocusableElementInternal(
     bool useFirstFocusableFromCallback = false;
 
     // Ask UIElement for a first focusable suggestion(this is to solve ListViewBase focus issues).
-    IGNOREHR(XamlFocusNavigation::GetFirstFocusableElement(static_cast<CDependencyObject *>(pSearchStart), &pFirstFocusableFromCallback));
+    IGNOREHR(CUIElement::GetFirstFocusableElement(static_cast<CDependencyObject *>(pSearchStart), &pFirstFocusableFromCallback));
     if (pFirstFocusableFromCallback != NULL)
     {
         useFirstFocusableFromCallback = IsFocusable(pFirstFocusableFromCallback) || CanHaveFocusableChildren(pFirstFocusableFromCallback);
@@ -372,7 +371,7 @@ CFocusManager::GetLastFocusableElementInternal(
     bool useLastFocusableFromCallback = false;
 
     // Ask UIElement for a first focusable suggestion(this is to solve ListViewBase focus issues).
-    IGNOREHR(XamlFocusNavigation::GetLastFocusableElement(static_cast<CDependencyObject *>(pSearchStart), &pLastFocusableFromCallback));
+    IGNOREHR(CUIElement::GetLastFocusableElement(static_cast<CDependencyObject *>(pSearchStart), &pLastFocusableFromCallback));
     if (pLastFocusableFromCallback != NULL)
     {
         useLastFocusableFromCallback = IsFocusable(pLastFocusableFromCallback) || CanHaveFocusableChildren(pLastFocusableFromCallback);
@@ -623,7 +622,7 @@ CFocusManager::ProcessTabStopInternal(
     pDefaultCandidateTabStop = GetTabStopCandidateElement(!!bPressedShift, queryOnly, didCycleFocusAtRootVisualScope);
 
     // Ask UIElement for a new tab stop suggestion (this is to solve appbar focus issues)
-    IFC(XamlFocusNavigation::ProcessTabStop(
+    IFC(CUIElement::ProcessTabStop(
         &m_contentRoot,
         static_cast<CDependencyObject *>(m_pFocusedElement),
         static_cast<CDependencyObject *>(pDefaultCandidateTabStop),
@@ -822,7 +821,7 @@ CFocusManager::GetNextTabStop(
 
     // #0. Ask UIElement for the next tab stop suggestion.
     // For example, LightDismiss enabled Popup will process GetNextTabStop callbacks.
-    IGNOREHR(XamlFocusNavigation::GetNextTabStop(static_cast<CDependencyObject *>(pFocused), &pNewTabStopFromCallback));
+    IGNOREHR(CUIElement::GetNextTabStop(static_cast<CDependencyObject *>(pFocused), &pNewTabStopFromCallback));
     pNewTabStop = static_cast<CDependencyObject *>(pNewTabStopFromCallback);
 
     // #1. Search TabStop from the children
@@ -1100,7 +1099,7 @@ CFocusManager::GetPreviousTabStop(_In_opt_ CDependencyObject* pCurrentTabStop)
 
     // #0. Ask UIElement for the previous tab stop suggestion.
     // For example, LightDismiss enabled Popup will process GetPreviousTabStop callbacks.
-    IGNOREHR(XamlFocusNavigation::GetPreviousTabStop(static_cast<CDependencyObject *>(pFocused), &pNewTabStopFromCallback));
+    IGNOREHR(CUIElement::GetPreviousTabStop(static_cast<CDependencyObject *>(pFocused), &pNewTabStopFromCallback));
     pNewTabStop = static_cast<CDependencyObject *>(pNewTabStopFromCallback);
 
     // Search the previous TabStop from the sibling of parent
