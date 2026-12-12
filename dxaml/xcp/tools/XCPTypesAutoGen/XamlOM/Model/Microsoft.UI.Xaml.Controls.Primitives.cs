@@ -293,6 +293,7 @@ namespace Microsoft.UI.Xaml.Controls.Primitives
 
     [CodeGen(partial: true)]
     [ClassFlags(HasCustomCoreCreate = true)]
+    [NativeName("CButtonBase")]
     [Guids(ClassGuid = "12abc41a-bba3-4a29-96a7-1be5ef3ff7a7")]
     public abstract class ButtonBase
      : Microsoft.UI.Xaml.Controls.ContentControl

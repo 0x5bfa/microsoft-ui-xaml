@@ -24,6 +24,7 @@ namespace KeyPress {
             BOOLEAN bIsEnabled = false;
             xaml_controls::ClickMode nClickMode = xaml_controls::ClickMode_Release;
 
+            auto& input = control->GetInputState();
             *pbHandled = FALSE;
 
             IFC_RETURN(control->get_IsEnabled(&bIsEnabled));
@@ -37,15 +38,15 @@ namespace KeyPress {
                 {
                     // Ignore the SPACE/ENTER/GAMEPAD_A key if we already have the pointer captured
                     // or if it had been pressed previously.
-                    if (!control->m_bIsPointerCaptured && !control->m_bIsSpaceOrEnterKeyDown && !control->m_bIsNavigationAcceptOrGamepadAKeyDown)
+                    if (!input.m_bIsPointerCaptured && !input.m_bIsSpaceOrEnterKeyDown && !input.m_bIsNavigationAcceptOrGamepadAKeyDown)
                     {
                         if (key == wsy::VirtualKey_Space || (key == wsy::VirtualKey_Enter && bAcceptsReturn))
                         {
-                            control->m_bIsSpaceOrEnterKeyDown = true;
+                            input.m_bIsSpaceOrEnterKeyDown = true;
                         }
                         else if (key == wsy::VirtualKey_GamepadA)
                         {
-                            control->m_bIsNavigationAcceptOrGamepadAKeyDown = true;
+                            input.m_bIsNavigationAcceptOrGamepadAKeyDown = true;
                         }
 
                         IFC_RETURN(control->put_IsPressed(TRUE))
@@ -61,12 +62,12 @@ namespace KeyPress {
                     }
                 }
                 // Any other keys pressed are irrelevant
-                else if (control->m_bIsSpaceOrEnterKeyDown || control->m_bIsNavigationAcceptOrGamepadAKeyDown)
+                else if (input.m_bIsSpaceOrEnterKeyDown || input.m_bIsNavigationAcceptOrGamepadAKeyDown)
                 {
                     IFC_RETURN(control->put_IsPressed(FALSE));
 
-                    control->m_bIsSpaceOrEnterKeyDown = false;
-                    control->m_bIsNavigationAcceptOrGamepadAKeyDown = false;
+                    input.m_bIsSpaceOrEnterKeyDown = false;
+                    input.m_bIsNavigationAcceptOrGamepadAKeyDown = false;
                 }
             }
 
@@ -79,6 +80,7 @@ namespace KeyPress {
             BOOLEAN bIsEnabled = false;
             xaml_controls::ClickMode nClickMode = xaml_controls::ClickMode_Release;
 
+            auto& input = control->GetInputState();
             *pbHandled = FALSE;
 
             IFC_RETURN(control->get_IsEnabled(&bIsEnabled));
@@ -92,16 +94,16 @@ namespace KeyPress {
             {
                 if (key == wsy::VirtualKey_Space || (key == wsy::VirtualKey_Enter && bAcceptsReturn))
                 {
-                    control->m_bIsSpaceOrEnterKeyDown = false;
+                    input.m_bIsSpaceOrEnterKeyDown = false;
                 }
                 else if (key == wsy::VirtualKey_GamepadA)
                 {
-                    control->m_bIsNavigationAcceptOrGamepadAKeyDown = false;
+                    input.m_bIsNavigationAcceptOrGamepadAKeyDown = false;
                 }
 
                 // If the pointer isn't in use, raise the Click event if we're in the
                 // correct click mode
-                if (!control->m_bIsPointerLeftButtonDown)
+                if (!input.m_bIsPointerLeftButtonDown)
                 {
                     BOOLEAN bIsPressed = false;
 

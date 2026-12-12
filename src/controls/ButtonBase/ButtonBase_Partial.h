@@ -4,6 +4,7 @@
 #pragma once
 
 #include "ButtonBase.g.h"
+#include "ButtonBase.h"
 #include "ButtonBaseKeyProcess.h"
 
 namespace DirectUI
@@ -13,41 +14,12 @@ namespace DirectUI
     // Represents the base class for all Button controls.
     PARTIAL_CLASS(ButtonBase)
     {
-        // Grant friend access to the KeyboardNavigation class so it can get and
-        // set the m_bKeyboardNavigationAcceptsReturn member.
-        friend class KeyboardNavigation;
-
         // Grant friend access to the KeyPress::Button class so it can access
         // the OnClick method.
         friend class KeyPress::ButtonBase;
 
-        protected:
-            // Last known position of the pointer with respect to this button.
-            // Declared as protected so the RepeatButton can access it.
-            wf::Point m_pointerPosition;
-
         private:
-            // True if the SPACE or ENTER key is currently pressed, false otherwise.
-            bool m_bIsSpaceOrEnterKeyDown : 1;
-
-            // True if the NAVIGATION_ACCEPT or GAMEPAD_A vkey is currently pressed, false otherwise.
-            bool m_bIsNavigationAcceptOrGamepadAKeyDown : 1;
-
-            // True if the pointer's left button is currently down, false otherwise.
-            bool m_bIsPointerLeftButtonDown : 1;
-
-            // True if ENTER key is equivalent to SPACE
-            bool m_bKeyboardNavigationAcceptsReturn : 1;
-
-            // On pointer released we perform some actions depending on control. We decide to whether to perform them
-            // depending on some parameters including but not limited to whether released is followed by a pressed, which
-            // mouse button is pressed, what type of pointer is it etc. This boolean keeps our decision.
-            bool m_shouldPerformActions : 1;
-
-            // Whether the button should handle keyboard ENTER and SPACE key input.
-            // HubSection's header button sets this to false for non-interactive headers so that they
-            // are still focusable tab stobs but so that they do not invoke.
-            bool m_handlesKeyboardInput : 1;
+            CButtonBase::InputState& GetInputState() const;
 
             // Event registration token corresponding to subscription for
             // ICommand.CanExecuteChanged event.
@@ -57,9 +29,6 @@ namespace DirectUI
             // does not carry pointer information. So if we defer the action that we previously did until we get onrighttappedunhandled, we need
             // to store the pointer to release its capture.
             TrackerPtr<xaml_input::IPointer> m_tpPointerForPendingRightTapped;
-
-            // True if the SPACE or ENTER key is currently pressed, false otherwise.
-            BOOLEAN m_bIsPointerCaptured;
 
         public:
             // Apply a template to the ButtonBase.
@@ -72,7 +41,7 @@ namespace DirectUI
 
             void put_HandlesKeyboardInput(_In_ bool handlesKeyboardInput)
             {
-                m_handlesKeyboardInput = handlesKeyboardInput;
+                GetInputState().handlesKeyboardInput = handlesKeyboardInput;
             }
 
         protected:

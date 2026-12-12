@@ -4,7 +4,7 @@
 #pragma once
 
 #include "ContentControl.h"
-#include "CButtonBase.g.h"
+#include "ButtonBase.h"
 
 class CButton : public CButtonBase
 {

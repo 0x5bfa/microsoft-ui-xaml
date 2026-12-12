@@ -542,11 +542,6 @@ HRESULT OnCoreCreateAppBarToggleButtonTemplateSettings(_Outptr_ CDependencyObjec
     RRETURN(CAppBarToggleButtonTemplateSettings::Create(ppObject, pCreate));
 }
 
-HRESULT OnCoreCreateButtonBase(_Outptr_ CDependencyObject **ppObject, _In_ CREATEPARAMETERS *pCreate)
-{
-    RRETURN(CButtonBase::Create(ppObject, pCreate));
-}
-
 HRESULT OnCoreCreateCalendarPanel(_Outptr_ CDependencyObject **ppObject, _In_ CREATEPARAMETERS *pCreate)
 {
     RRETURN(CCalendarPanel::Create(ppObject, pCreate));

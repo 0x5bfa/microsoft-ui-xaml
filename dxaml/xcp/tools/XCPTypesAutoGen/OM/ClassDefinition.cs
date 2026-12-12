@@ -322,6 +322,7 @@ namespace OM
         {
             { "CAutomationPeer",                    "AutomationPeer.h" },
             { "CButton",                            "Button.h" },
+            { "CButtonBase",                        "ButtonBase.h" },
             { "CCanvas",                            "Canvas.h" },
             { "CContentControl",                    "ContentControl.h" },
             { "CContentPresenter",                  "ContentPresenter.h" },

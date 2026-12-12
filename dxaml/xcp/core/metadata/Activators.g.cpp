@@ -858,6 +858,10 @@ HRESULT OnCoreCreateButton(_Outptr_ CDependencyObject **ppObject, _In_ CREATEPAR
 {
     RRETURN(CButton::Create(ppObject, pCreate));
 }
+HRESULT OnCoreCreateButtonBase(_Outptr_ CDependencyObject **ppObject, _In_ CREATEPARAMETERS *pCreate)
+{
+    RRETURN(CButtonBase::Create(ppObject, pCreate));
+}
 HRESULT OnCoreCreateCalendarView(_Outptr_ CDependencyObject **ppObject, _In_ CREATEPARAMETERS *pCreate)
 {
     __RP_Marker_ClassById(Parser::StableXbfTypeIndex::CalendarView);

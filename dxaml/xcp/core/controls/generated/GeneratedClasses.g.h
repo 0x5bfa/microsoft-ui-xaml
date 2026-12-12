@@ -115,7 +115,6 @@
 #include <CAppBarButtonTemplateSettings.g.h>
 #include <CAppBarTemplateSettings.g.h>
 #include <CAppBarToggleButtonTemplateSettings.g.h>
-#include <CButtonBase.g.h>
 #include <CCalendarPanel.g.h>
 #include <CCalendarViewTemplateSettings.g.h>
 #include <CCarouselPanel.g.h>

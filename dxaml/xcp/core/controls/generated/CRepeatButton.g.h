@@ -11,7 +11,7 @@
 
 #pragma once
 
-#include "CButtonBase.g.h"
+#include "ButtonBase.h"
 #include <DeclareMacros.h>
 #include <Indexes.g.h>
 #include <minxcptypes.h>

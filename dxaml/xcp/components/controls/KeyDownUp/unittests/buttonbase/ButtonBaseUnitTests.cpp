@@ -24,6 +24,8 @@ namespace Windows { namespace UI { namespace Xaml { namespace Tests {
                 m_iCounter(0),
                 hr(S_OK) {}
 
+            ButtonBaseTestObject& GetInputState() { return *this; }
+
             void SetIsEnabled(bool value) { m_bIsEnabled = value; }
             void SetClickMode(xaml_controls::ClickMode value) { m_bClickMode = value; }
             void SetIsPressed(bool value) { m_bIsPressed = value; }

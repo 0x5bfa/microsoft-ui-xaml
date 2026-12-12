@@ -2,7 +2,6 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
-#include "CButtonBase.g.h"
 #include "UnifiedFrameworkObject.h"
 #include "ButtonBase.g.h"
 #include "PointerRoutedEventArgs.g.h"
@@ -19,17 +18,13 @@ _Check_return_ HRESULT CButtonBase::Create(_Outptr_ CDependencyObject** object, 
     return DirectUI::UnifiedFrameworkObject<CButtonBase, DirectUI::ButtonBase>::Create(object, parameters);
 }
 
-// Initializes a new instance of the ButtonBase class.
-ButtonBase::ButtonBase()
-: m_bIsPointerCaptured(FALSE)
-, m_bIsSpaceOrEnterKeyDown(FALSE)
-, m_bIsPointerLeftButtonDown(FALSE)
-, m_bKeyboardNavigationAcceptsReturn(FALSE)
-, m_shouldPerformActions(FALSE)
-, m_handlesKeyboardInput(TRUE)
-, m_bIsNavigationAcceptOrGamepadAKeyDown(FALSE)
+ButtonBase::ButtonBase() = default;
+
+CButtonBase::InputState& ButtonBase::GetInputState() const
 {
-    m_pointerPosition.X = m_pointerPosition.Y = 0;
+    auto owner = static_cast<CButtonBase*>(GetUnifiedCoreObject());
+    ASSERT(owner);
+    return owner->GetInputState();
 }
 
 // Destroys an instance of the ButtonBase class.
@@ -47,6 +42,7 @@ ButtonBase::Initialize()
     ctl::ComPtr<xaml::IRoutedEventHandler> spLoadedEventHandler;
     EventRegistrationToken eventRegistration;
 
+    GetInputState() = {};
     IFC(ButtonBaseGenerated::Initialize());
 
     // Allow the button to respond to the ENTER key and be focused
@@ -223,16 +219,17 @@ ButtonBase::LeaveImpl(
 _Check_return_ HRESULT
 ButtonBase::ClearStateFlags()
 {
+    auto& input = GetInputState();
     HRESULT hr = S_OK;
 
     SUSPEND_STATE_CHANGES();
     {
         IFC(put_IsPressed(FALSE));
         IFC(put_IsPointerOver(FALSE));
-        m_bIsPointerCaptured = FALSE;
-        m_bIsSpaceOrEnterKeyDown = FALSE;
-        m_bIsPointerLeftButtonDown = FALSE;
-        m_bIsNavigationAcceptOrGamepadAKeyDown = FALSE;
+        input.m_bIsPointerCaptured = FALSE;
+        input.m_bIsSpaceOrEnterKeyDown = FALSE;
+        input.m_bIsPointerLeftButtonDown = FALSE;
+        input.m_bIsNavigationAcceptOrGamepadAKeyDown = FALSE;
     }
     RESUME_STATE_CHANGES();
 
@@ -405,6 +402,7 @@ Cleanup:
 _Check_return_ HRESULT ButtonBase::ReleasePointerCaptureInternal(
     _In_ xaml_input::IPointer* pointer)
 {
+    auto& input = GetInputState();
     HRESULT hr = S_OK;
     if (pointer == nullptr)
     {   //no pointer available so clear all captures.
@@ -415,8 +413,8 @@ _Check_return_ HRESULT ButtonBase::ReleasePointerCaptureInternal(
         IFC(ReleasePointerCapture(pointer));
     }
 
-    m_bIsPointerCaptured = FALSE;
-    m_bIsPointerLeftButtonDown = FALSE;
+    input.m_bIsPointerCaptured = FALSE;
+    input.m_bIsPointerLeftButtonDown = FALSE;
 
 Cleanup:
     RRETURN(hr);
@@ -426,6 +424,7 @@ Cleanup:
 IFACEMETHODIMP ButtonBase::OnLostFocus(
     _In_ IRoutedEventArgs* pArgs)
 {
+    auto& input = GetInputState();
     HRESULT hr = S_OK;
     xaml_controls::ClickMode nClickMode = xaml_controls::ClickMode_Release;
 
@@ -441,8 +440,8 @@ IFACEMETHODIMP ButtonBase::OnLostFocus(
             {
                 IFC(put_IsPressed(FALSE));
                 IFC(ReleasePointerCaptureInternal(NULL));
-                m_bIsSpaceOrEnterKeyDown = FALSE;
-                m_bIsNavigationAcceptOrGamepadAKeyDown = FALSE;
+                input.m_bIsSpaceOrEnterKeyDown = FALSE;
+                input.m_bIsNavigationAcceptOrGamepadAKeyDown = FALSE;
             }
         }
         RESUME_STATE_CHANGES();
@@ -462,7 +461,7 @@ IFACEMETHODIMP ButtonBase::OnKeyDown(
 
     IFCPTR(pArgs);
     IFC(pArgs->get_Handled(&bHandled));
-    if (bHandled || !m_handlesKeyboardInput)
+    if (bHandled || !GetInputState().handlesKeyboardInput)
     {
         goto Cleanup;
     }
@@ -497,7 +496,7 @@ _Check_return_ HRESULT ButtonBase::OnKeyDownInternal(
 
     IFCPTR(pbHandled);
 
-    IFC(KeyPress::ButtonBase::KeyDown<ButtonBase>(nKey, pbHandled, m_bKeyboardNavigationAcceptsReturn, this));
+    IFC(KeyPress::ButtonBase::KeyDown<ButtonBase>(nKey, pbHandled, GetInputState().acceptsReturn, this));
 
 Cleanup:
     RRETURN(hr);
@@ -513,7 +512,7 @@ IFACEMETHODIMP ButtonBase::OnKeyUp(
 
     IFCPTR(pArgs);
     IFC(pArgs->get_Handled(&bHandled));
-    if (bHandled || !m_handlesKeyboardInput)
+    if (bHandled || !GetInputState().handlesKeyboardInput)
     {
         goto Cleanup;
     }
@@ -534,7 +533,7 @@ void ButtonBase::OnKeyUpInternal(
     _In_ wsy::VirtualKey nKey,
     _Out_ BOOLEAN* pbHandled)
 {
-    KeyPress::ButtonBase::KeyUp<ButtonBase>(nKey, pbHandled, m_bKeyboardNavigationAcceptsReturn, this);
+    KeyPress::ButtonBase::KeyUp<ButtonBase>(nKey, pbHandled, GetInputState().acceptsReturn, this);
 }
 
 // PointerEnter event handler.
@@ -592,6 +591,7 @@ Cleanup:
 _Check_return_ HRESULT ButtonBase::IsValidPointerPosition(
     _Out_ BOOLEAN* pbIsValid)
 {
+    auto& input = GetInputState();
     HRESULT hr = S_OK;
     DOUBLE dActualWidth;
     DOUBLE dActualHeight;
@@ -603,15 +603,15 @@ _Check_return_ HRESULT ButtonBase::IsValidPointerPosition(
     IFC(get_ActualHeight(&dActualHeight));
 
     // This method is used to check mouse position after a mouse down and a drag. If the mouse moves outside the bounds
-    // of the button, then we treat it as not pressed anymore. The cached m_pointerPosition comes from ::Windows::UI::Input's
+    // of the button, then we treat it as not pressed anymore. The cached pointerPosition comes from ::Windows::UI::Input's
     // PointerPoint::get_Position, which uses a HimetricPoint that has subpixel precision, beyond even the plateau scale.
     // All other hit tests in Xaml use pixels or DIPs that have been rounded before Xaml receives the point. The HimetricPoint
     // can have precision issues after being converted to DIPs, so we allow a tolerance when doing the bounds comparison here.
     static const double tolerance = 0.05;
 
     *pbIsValid =
-        -tolerance <= m_pointerPosition.X && m_pointerPosition.X <= dActualWidth + tolerance &&
-        -tolerance <= m_pointerPosition.Y && m_pointerPosition.Y <= dActualHeight + tolerance;
+        -tolerance <= input.pointerPosition.X && input.pointerPosition.X <= dActualWidth + tolerance &&
+        -tolerance <= input.pointerPosition.Y && input.pointerPosition.Y <= dActualHeight + tolerance;
 
 Cleanup:
     RRETURN(hr);
@@ -621,6 +621,7 @@ Cleanup:
 IFACEMETHODIMP ButtonBase::OnPointerMoved(
     _In_ IPointerRoutedEventArgs* pArgs)
 {
+    auto& input = GetInputState();
     HRESULT hr = S_OK;
     BOOLEAN bIsEnabled = FALSE;
     xaml_controls::ClickMode nClickMode = xaml_controls::ClickMode_Release;
@@ -629,16 +630,16 @@ IFACEMETHODIMP ButtonBase::OnPointerMoved(
     // Cache the last pointer position
     IFCPTR(pArgs);
     IFC(pArgs->GetCurrentPoint(this, &spPointerPoint));
-    IFC(spPointerPoint->get_Position(&m_pointerPosition));
+    IFC(spPointerPoint->get_Position(&input.pointerPosition));
 
     // Determine if the button is still pressed near the pointer's position
     IFC(get_IsEnabled(&bIsEnabled));
     IFC(get_ClickMode(&nClickMode));
-    if (m_bIsPointerLeftButtonDown &&
+    if (input.m_bIsPointerLeftButtonDown &&
         bIsEnabled &&
         nClickMode != xaml_controls::ClickMode_Hover &&
-        m_bIsPointerCaptured &&
-        !m_bIsSpaceOrEnterKeyDown && !m_bIsNavigationAcceptOrGamepadAKeyDown)
+        input.m_bIsPointerCaptured &&
+        !input.m_bIsSpaceOrEnterKeyDown && !input.m_bIsNavigationAcceptOrGamepadAKeyDown)
     {
         BOOLEAN bIsValid = FALSE;
         IFC(IsValidPointerPosition(&bIsValid));
@@ -653,11 +654,12 @@ Cleanup:
 _Check_return_ HRESULT ButtonBase::CapturePointerInternal(
     _In_ xaml_input::IPointer* pPointer)
 {
+    auto& input = GetInputState();
     HRESULT hr = S_OK;
 
-    if (!m_bIsPointerCaptured)
+    if (!input.m_bIsPointerCaptured)
     {
-        IFC(CapturePointer(pPointer, &m_bIsPointerCaptured));
+        IFC(CapturePointer(pPointer, &input.m_bIsPointerCaptured));
     }
 
 Cleanup:
@@ -669,6 +671,7 @@ Cleanup:
 IFACEMETHODIMP ButtonBase::OnPointerPressed(
     _In_ xaml_input::IPointerRoutedEventArgs* pArgs)
 {
+    auto& input = GetInputState();
     HRESULT hr = S_OK;
     BOOLEAN bHandled = FALSE;
     BOOLEAN bIsEnabled = FALSE;
@@ -695,7 +698,7 @@ IFACEMETHODIMP ButtonBase::OnPointerPressed(
 
     if (bIsLeftButtonPressed)
     {
-        m_bIsPointerLeftButtonDown = TRUE;
+        input.m_bIsPointerLeftButtonDown = TRUE;
         IFC(get_IsEnabled(&bIsEnabled));
         IFC(get_ClickMode(&nClickMode));
         if (!bIsEnabled || nClickMode == xaml_controls::ClickMode_Hover)
@@ -711,7 +714,7 @@ IFACEMETHODIMP ButtonBase::OnPointerPressed(
 
             IFC(pArgs->get_Pointer(&spPointer));
             IFC(CapturePointerInternal(spPointer.Get()));
-            if (m_bIsPointerCaptured)
+            if (input.m_bIsPointerCaptured)
             {
                 IFC(put_IsPressed(TRUE));
             }
@@ -732,6 +735,7 @@ Cleanup:
 IFACEMETHODIMP ButtonBase::OnPointerReleased(
     _In_ IPointerRoutedEventArgs* pArgs)
 {
+    auto& input = GetInputState();
     HRESULT hr = S_OK;
     GestureModes gestureFollowing = GestureModes::None;
     BOOLEAN bHandled = FALSE;
@@ -748,7 +752,7 @@ IFACEMETHODIMP ButtonBase::OnPointerReleased(
     }
 
     //this should be changed to Pointer down and only occur when pointer is down or mouse left button is down.
-    m_bIsPointerLeftButtonDown = FALSE;
+    input.m_bIsPointerLeftButtonDown = FALSE;
 
     IFC(get_IsEnabled(&bIsEnabled));
     IFC(get_ClickMode(&nClickMode));
@@ -761,10 +765,10 @@ IFACEMETHODIMP ButtonBase::OnPointerReleased(
 
     // We can not put all our logic for this event inside an if block conditioning to this BOOLEAN, as we need to
     // release our pointer capture and set is pressed to false depending solely on m_bIsSpaceOrEnterKeyDown
-    m_shouldPerformActions = (bIsPressed && !m_bIsSpaceOrEnterKeyDown && !m_bIsNavigationAcceptOrGamepadAKeyDown);
+    input.shouldPerformActions = (bIsPressed && !input.m_bIsSpaceOrEnterKeyDown && !input.m_bIsNavigationAcceptOrGamepadAKeyDown);
 
     m_tpPointerForPendingRightTapped.Clear();
-    if (!m_bIsSpaceOrEnterKeyDown && !m_bIsNavigationAcceptOrGamepadAKeyDown)
+    if (!input.m_bIsSpaceOrEnterKeyDown && !input.m_bIsNavigationAcceptOrGamepadAKeyDown)
     {
         ctl::ComPtr<xaml_input::IPointer> spPointerTemp;
         IFC(put_IsPressed(FALSE));
@@ -782,7 +786,7 @@ IFACEMETHODIMP ButtonBase::OnPointerReleased(
     // if we do not fall through here because basically we are no_opting in that case.
     IFC(pArgs->put_Handled(TRUE));
     IFC(PerformPointerUpAction());
-    if (!m_bIsSpaceOrEnterKeyDown && !m_bIsNavigationAcceptOrGamepadAKeyDown)
+    if (!input.m_bIsSpaceOrEnterKeyDown && !input.m_bIsNavigationAcceptOrGamepadAKeyDown)
     {
         IFC(pArgs->get_Pointer(&spPointer));
         IFC(ReleasePointerCaptureInternal(spPointer.Get()));
@@ -799,13 +803,13 @@ _Check_return_ HRESULT ButtonBase::PerformPointerUpAction()
 
     IFC(get_ClickMode(&nClickMode));
     if (nClickMode == xaml_controls::ClickMode_Release &&
-        m_shouldPerformActions)
+        GetInputState().shouldPerformActions)
     {
         IFC(OnClick());
     }
 
 Cleanup:
-    m_shouldPerformActions = FALSE;
+    GetInputState().shouldPerformActions = FALSE;
     RRETURN(hr);
 }
 
@@ -912,5 +916,5 @@ _Check_return_ HRESULT ButtonBase::ProgrammaticClick()
 
  void ButtonBase::SetAcceptsReturn(bool value)
  {
-     m_bKeyboardNavigationAcceptsReturn = value;
+     GetInputState().acceptsReturn = value;
  }
