@@ -11,4 +11,5 @@ struct IInspectable;
 namespace DirectUI
 {
     _Check_return_ HRESULT CreateRenderingEventArgs(wf::TimeSpan renderingTime, _Outptr_ IInspectable** eventArgs);
+    _Check_return_ HRESULT CreateRenderedEventArgs(wf::TimeSpan frameDuration, _Outptr_ IInspectable** eventArgs);
 }

@@ -2174,6 +2174,7 @@ public:
         _In_ XUINT32 flags) { return E_NOTIMPL; }
 
     virtual _Check_return_ HRESULT RaiseRenderingEvent(wf::TimeSpan renderingTime) { return E_NOTIMPL; }
+    virtual _Check_return_ HRESULT RaiseRenderedEvent(wf::TimeSpan frameDuration) { return E_NOTIMPL; }
 
     virtual _Check_return_ HRESULT RaiseEvent(
         _In_opt_ CDependencyObject* target,

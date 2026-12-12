@@ -38,7 +38,6 @@
 #include "ManipulationStartedEventArgs.h"
 #include "ManipulationStartingEventArgs.h"
 #include "NoFocusCandidateFoundEventArgs.h"
-#include "RenderedEventArgs.h"
 #include "RightTappedEventArgs.h"
 #include "RoutedEventArgs.h"
 #include "SizeChangedEventArgs.h"
@@ -90,7 +89,6 @@
 #include "ManipulationStartingRoutedEventArgs.g.h"
 #include "NoFocusCandidateFoundEventArgs.g.h"
 #include "PointerRoutedEventArgs.g.h"
-#include "RenderedEventArgs.g.h"
 #include "RightTappedRoutedEventArgs.g.h"
 #include "RoutedEventArgs.g.h"
 #include "SizeChangedEventArgs.g.h"
@@ -287,11 +285,6 @@ namespace DirectUI
     CEventArgs* AllocateRuntimeEventArgs(CPointerEventArgs*, ConstructEventArgs construct, void* arguments)
     {
         return UnifiedEventArgs<CPointerEventArgs, PointerRoutedEventArgs>::Allocate(construct, arguments);
-    }
-
-    CEventArgs* AllocateRuntimeEventArgs(CRenderedEventArgs*, ConstructEventArgs construct, void* arguments)
-    {
-        return UnifiedEventArgs<CRenderedEventArgs, RenderedEventArgs>::Allocate(construct, arguments);
     }
 
     CEventArgs* AllocateRuntimeEventArgs(CRightTappedEventArgs*, ConstructEventArgs construct, void* arguments)

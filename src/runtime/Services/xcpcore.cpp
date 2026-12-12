@@ -7049,18 +7049,9 @@ CCoreServices::NWDrawTree(
                     // Calculate the total duration for this frame : total layout time + render time in milliseconds
                     XFLOAT frameDurationInMilliseconds = 1000.0f * (static_cast<XFLOAT>(m_pPALClock->GetAbsoluteTimeInSeconds()) - rFrameStartTime);
 
-                    // Set RenderedEventArgs frame render duration as a TimeSpan in ticks
-                    wf::TimeSpan timeSpan = {};
-                    xref_ptr<CRenderedEventArgs> renderedEventArgs;
-                    renderedEventArgs.attach(DirectUI::MakeRuntimeEventArgs<CRenderedEventArgs>());
-                    timeSpan.Duration = static_cast<INT64>(frameDurationInMilliseconds * CCORESERVICES_TICKS_PER_MILLISECOND);
-                    IFC(renderedEventArgs->put_FrameDuration(timeSpan));
-
-                    // AddRef for renderedEventArgs is called on the managed side
-                    IGNOREHR(RaiseEvent(
-                        /* target */ NULL,
-                        DirectUI::ManagedEvent::ManagedEventRendered,
-                        renderedEventArgs));
+                    wf::TimeSpan frameDuration{};
+                    frameDuration.Duration = static_cast<INT64>(frameDurationInMilliseconds * CCORESERVICES_TICKS_PER_MILLISECOND);
+                    IGNOREHR(RaiseRenderedEvent(frameDuration));
 
                     // Determine if there are still CompositionTarget.Rendered handlers present.
                     // Note that the handlers can only be removed without calling the API by the

@@ -88,7 +88,7 @@
         <ClCompile Include="..\DependencyPropertyHandle.cpp"/>
         <ClCompile Include="$(RuntimeSourcePath)\Events\FrameworkEventArgs.cpp"/>
         <ClCompile Include="$(RuntimeSourcePath)\Events\NativeEventArgsFactory.cpp"/>
-        <ClCompile Include="$(RuntimeSourcePath)\Events\RenderingEventArgs.cpp">
+        <ClCompile Include="$(RuntimeSourcePath)\Events\CompositionTargetEventArgs.cpp">
             <AdditionalIncludeDirectories>$(XamlRuntimeProjections);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
         </ClCompile>
         <ClCompile Include="..\PropertyPathStep.cpp"/>

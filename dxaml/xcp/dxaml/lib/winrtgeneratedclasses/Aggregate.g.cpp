@@ -164,7 +164,6 @@ using namespace DirectUI;
 #include "Projection.g.cpp"
 #include "QuadraticBezierSegment.g.cpp"
 #include "RectangleGeometry.g.cpp"
-#include "RenderedEventArgs.g.cpp"
 #include "RotateTransform.g.cpp"
 #include "ScaleTransform.g.cpp"
 #include "Shadow.g.cpp"

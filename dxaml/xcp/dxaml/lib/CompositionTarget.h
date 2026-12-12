@@ -4,7 +4,6 @@
 #pragma once
 
 #include "Microsoft.UI.Xaml.CompositionTarget-private.h"
-#include "RenderedEventArgs.g.h"
 
 namespace DirectUI
 {

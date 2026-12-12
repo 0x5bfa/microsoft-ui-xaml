@@ -2,7 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
-#include "RenderingEventArgs.h"
+#include "CompositionTargetEventArgs.h"
 #include <CoreWindow.h>
 #include "UserControl.g.h"
 #include "Control.g.h"
@@ -1796,18 +1796,6 @@ DXamlCore::RaiseEvent(_In_opt_ CDependencyObject* target, _In_ ManagedEvent even
             IGNOREHR(spSender->OnInheritanceContextChanged());
             break;
 
-        case ManagedEvent::ManagedEventRendering:
-            {
-                IFC(OnRenderingEvent(ctl::as_iinspectable(spArgs.Get())));
-            }
-            break;
-        case ManagedEvent::ManagedEventRendered:
-            {
-                ctl::ComPtr<xaml_media::IRenderedEventArgs> renderedEventArgs;
-                IFC(spArgs.As(&renderedEventArgs));
-                IFC(OnRenderedEvent(renderedEventArgs.Get()));
-            }
-            break;
         case ManagedEvent::ManagedEventSurfaceContentsLost:
             {
 
@@ -2118,6 +2106,22 @@ _Check_return_ HRESULT DXamlCore::GetRenderingEventSource(_Outptr_
 
 Cleanup:
     return hr;
+}
+
+_Check_return_ HRESULT DXamlCore::RaiseRenderedEvent(wf::TimeSpan frameDuration)
+{
+    ctl::ComPtr<IInspectable> args;
+    IFC_RETURN(CreateRenderedEventArgs(frameDuration, args.ReleaseAndGetAddressOf()));
+    ctl::ComPtr<xaml_media::IRenderedEventArgs> renderedArgs;
+    IFC_RETURN(args.As(&renderedArgs));
+
+    const auto hr = OnRenderedEvent(renderedArgs.Get());
+    if (FAILED(hr))
+    {
+        ErrorHelper::ReportUnhandledError(hr);
+    }
+    IFC_RETURN(hr);
+    return S_OK;
 }
 
 _Check_return_ HRESULT

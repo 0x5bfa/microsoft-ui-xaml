@@ -43,7 +43,6 @@ class CManipulationStartedEventArgs;
 class CManipulationStartingEventArgs;
 class CNoFocusCandidateFoundEventArgs;
 class CPointerEventArgs;
-class CRenderedEventArgs;
 class CRightTappedEventArgs;
 class CRoutedEventArgs;
 class CSizeChangedEventArgs;
@@ -101,7 +100,6 @@ namespace DirectUI
     CEventArgs* AllocateRuntimeEventArgs(CManipulationStartingEventArgs*, ConstructEventArgs construct, void* arguments);
     CEventArgs* AllocateRuntimeEventArgs(CNoFocusCandidateFoundEventArgs*, ConstructEventArgs construct, void* arguments);
     CEventArgs* AllocateRuntimeEventArgs(CPointerEventArgs*, ConstructEventArgs construct, void* arguments);
-    CEventArgs* AllocateRuntimeEventArgs(CRenderedEventArgs*, ConstructEventArgs construct, void* arguments);
     CEventArgs* AllocateRuntimeEventArgs(CRightTappedEventArgs*, ConstructEventArgs construct, void* arguments);
     CEventArgs* AllocateRuntimeEventArgs(CRoutedEventArgs*, ConstructEventArgs construct, void* arguments);
     CEventArgs* AllocateRuntimeEventArgs(CSizeChangedEventArgs*, ConstructEventArgs construct, void* arguments);

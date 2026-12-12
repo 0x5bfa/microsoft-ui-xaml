@@ -2236,7 +2236,7 @@ namespace Microsoft.UI.Xaml.Media
     }
 
     [TypeFlags(IsCreateableFromXAML = false)]
-    [NativeName("CRenderedEventArgs")]
+    [ClassFlags(UsesCppWinRTImplementation = true)]
     [Guids(ClassGuid = "ffd92a5f-a257-4bc3-a44e-bff36dfecc37")]
     public sealed class RenderedEventArgs
      : Microsoft.UI.Xaml.EventArgs
