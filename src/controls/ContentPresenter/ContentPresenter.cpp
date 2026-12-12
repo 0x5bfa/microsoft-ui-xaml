@@ -2,11 +2,11 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "TextBlock.h"
 
 #include <XamlContentPresentation.h>
 #include <XamlControlAppearance.h>
 #include <XamlPropertyProjection.h>
-#include <XamlTextEditing.h>
 #include "MetadataAPI.h"
 #include "DeferredMapping.h"
 
@@ -243,16 +243,6 @@ _Check_return_ HRESULT CContentPresenter::OnPropertyChanged(_In_ const PropertyC
         IFC_RETURN(PropagateInheritedProperty(this, args.m_pDP));
     }
     return S_OK;
-}
-
-_Check_return_ HRESULT CContentPresenter::OnContentTemplateChanged(_In_ const PropertyChangedParams& args)
-{
-    return XamlContentPresentation::ContentPresenter_OnContentTemplateChanged(this, args);
-}
-
-_Check_return_ HRESULT CContentPresenter::OnContentTemplateSelectorChanged(_In_ const PropertyChangedParams& args)
-{
-    return XamlContentPresentation::ContentPresenter_OnContentTemplateSelectorChanged(this, args);
 }
 
 bool CContentPresenter::ParticipatesInUnloadingContentTransition()
@@ -1164,7 +1154,7 @@ CContentPresenter::RemoveTemplateChild()
 
         if (!peerIsPendingDelete)
         {
-            IFC(XamlContentPresentation::ContentPresenter_OnChildrenCleared(this));
+            IFC(NotifyVisualChildrenCleared());
         }
     }
 
@@ -1354,7 +1344,7 @@ bool CContentPresenter::HasDataBoundTextBlockText()
 
     if (textBlock)
     {
-        return XamlTextEditing::HasDataboundText(textBlock);
+        return textBlock->HasDataBoundText();
     }
 
     return false;

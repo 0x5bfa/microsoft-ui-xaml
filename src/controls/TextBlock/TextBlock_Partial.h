@@ -6,11 +6,15 @@
 #include "TextBlock.g.h"
 #include "ContextMenuEventArgs.g.h"
 
+class CTextBlock;
+
 namespace DirectUI
 {
     // Represents the TextBlock
     PARTIAL_CLASS(TextBlock)
     {
+        friend class ::CTextBlock;
+
         public:
             // Initializes a new instance of the TextBlock class.
             TextBlock();
@@ -29,9 +33,6 @@ namespace DirectUI
             _Check_return_ HRESULT GetAlphaMaskImpl(_Outptr_ WUComp::ICompositionBrush** ppResult);
             _Check_return_ HRESULT CopySelectionToClipboardImpl();
 
-            static bool HasDataboundText(_In_ CTextBlock* nativeTextBlock);
-            static _Check_return_ HRESULT OnContextMenuOpeningHandler(_In_ CDependencyObject* const pNativeTextBlock, _In_ XFLOAT cursorLeft, _In_ XFLOAT cursorTop, _Out_ bool& handled);
-            static _Check_return_ HRESULT QueueUpdateSelectionFlyoutVisibility(_In_ CDependencyObject *pNativeTextBox);
 
             _Check_return_ HRESULT UpdateSelectionFlyoutVisibility();
 

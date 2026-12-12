@@ -6,11 +6,15 @@
 #include "RichTextBlock.g.h"
 #include "ContextMenuEventArgs.g.h"
 
+class CRichTextBlock;
+
 namespace DirectUI
 {
     // Represents the RichTextBlock
     PARTIAL_CLASS(RichTextBlock)
     {
+        friend class ::CRichTextBlock;
+
         public:
             // Initializes a new instance of the RichTextBlock class.
             RichTextBlock();
@@ -30,8 +34,6 @@ namespace DirectUI
             _Check_return_ HRESULT GetPositionFromPointImpl(_In_ wf::Point point, _Outptr_ xaml_docs::ITextPointer** returnValue);
             _Check_return_ HRESULT CopySelectionToClipboardImpl();
 
-            static _Check_return_ HRESULT OnContextMenuOpeningHandler(_In_ CDependencyObject* const pNativeRichTextBlock, _In_ XFLOAT cursorLeft, _In_ XFLOAT cursorTop, _Out_ bool& handled);
-            static _Check_return_ HRESULT QueueUpdateSelectionFlyoutVisibility(_In_ CDependencyObject *pNativeTextBox);
 
             _Check_return_ HRESULT UpdateSelectionFlyoutVisibility();
 

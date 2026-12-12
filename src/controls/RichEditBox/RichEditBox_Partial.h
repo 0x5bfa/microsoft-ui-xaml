@@ -10,6 +10,8 @@
 #include <RichEditBox.h>
 #include <ContextMenuEventArgs.g.h>
 
+class CRichEditBox;
+
 namespace DirectUI
 {
     class IsEnabledChangedEventArgs;
@@ -21,6 +23,8 @@ namespace DirectUI
     //---------------------------------------------------------------------------
     PARTIAL_CLASS(RichEditBox)
     {
+        friend class ::CRichEditBox;
+
     public:
         RichEditBox();
 
@@ -53,19 +57,8 @@ namespace DirectUI
         _Check_return_ HRESULT get_DocumentImpl(_COM_Outptr_ mut::ITextDocument** pValue);
         _Check_return_ HRESULT get_TextDocumentImpl(_COM_Outptr_ mut::ITextDocument** returnValue);
 
-        static _Check_return_ HRESULT HandleHyperlinkNavigation(_In_reads_(cLinkText) WCHAR* pLinkText, XUINT32 cLinkText);
 
-        static _Check_return_ HRESULT OnApplyTemplateHandler(_In_ CDependencyObject *pNativeRichEditBox);
-        static _Check_return_ HRESULT OnTextChangingHandler(_In_ CDependencyObject *pNativeRichEditBox, _In_ bool fTextChanged);
-        static _Check_return_ HRESULT OnSelectionChangingHandler(
-            _In_ CDependencyObject* const nativeRichEditBox,
-            _In_ long selectionStart,
-            _In_ long selectionLength,
-            _Out_ BOOLEAN* wasCanceled);
 
-        static _Check_return_ HRESULT ShowPlaceholderTextHandler(_In_ CDependencyObject *pNativeRichEditBox, _In_ bool isEnabled);
-        static _Check_return_ HRESULT OnContextMenuOpeningHandler(_In_ CDependencyObject* const pNativeRichEditBox, _In_ XFLOAT cursorLeft, _In_ XFLOAT cursorTop, _Out_ bool& handled);
-        static _Check_return_ HRESULT QueueUpdateSelectionFlyoutVisibility(_In_ CDependencyObject *pNativeRichEditBox);
 
         _Check_return_ HRESULT GetLinguisticAlternativesAsyncImpl(_Outptr_ wf::IAsyncOperation<wfc::IVectorView<HSTRING>*>** ppReturnValue);
 
@@ -93,7 +86,6 @@ namespace DirectUI
 
         // We dont want OnPropertyChanged to trigger UpdateHeaderPresenterVisibility while the template is being loaded
         // so we use this as a flag while initializing the object
-        BOOLEAN m_isInitializing;
 
         EventRegistrationToken m_storyboardCompletedToken{};
 

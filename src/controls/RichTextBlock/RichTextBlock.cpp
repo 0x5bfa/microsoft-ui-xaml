@@ -4,7 +4,6 @@
 #include "precomp.h"
 
 #include <XamlFlyouts.h>
-#include <XamlTextEditing.h>
 #include "NativeEventArgsFactory.h"
 #include <functional>
 
@@ -3623,7 +3622,7 @@ _Check_return_ HRESULT CRichTextBlock::FireContextMenuOpeningEventSynchronously(
     pointerPosition /= zoomScale;
 
     // We cannot use EventManager here due to reentrancy so raising through the peer directly
-    IFC_RETURN(XamlTextEditing::RichTextBlock_OnContextMenuOpeningHandler(static_cast<CDependencyObject*>(this), pointerPosition.x, pointerPosition.y, handled));
+    IFC_RETURN(RaiseContextMenuOpening(pointerPosition.x, pointerPosition.y, handled));
 
     return S_OK;
 }

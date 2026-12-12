@@ -8,6 +8,8 @@
 #include "ContextMenuEventArgs.g.h"
 #include <PasswordBox.h>
 
+class CPasswordBox;
+
 namespace DirectUI
 {
     class IsEnabledChangedEventArgs;
@@ -19,6 +21,8 @@ namespace DirectUI
     //---------------------------------------------------------------------------
     PARTIAL_CLASS(PasswordBox)
     {
+        friend class ::CPasswordBox;
+
     public:
         PasswordBox();
 
@@ -52,21 +56,12 @@ namespace DirectUI
         IFACEMETHOD(OnCreateAutomationPeer)(_Outptr_ xaml_automation_peers::IAutomationPeer** returnValue);
         _Check_return_ HRESULT GetPlainText(_Out_ HSTRING* strPlainText) override;
 
-        bool IsRevealButtonPressed() const { return m_revealButtonPressed;}
+        bool IsRevealButtonPressed() const;
         _Check_return_ HRESULT SetRevealButtonPressed( bool userPressed);
 
-        bool IsRevealButtonCheckbox() const { return m_revealButtonCheckBox; }
-        void SetRevealButtoneIsCheckBox() { m_revealButtonCheckBox = true; }
+        bool IsRevealButtonCheckbox() const;
 
         _Check_return_ HRESULT PasteFromClipboardImpl();
-
-        // Callback from core, adds an IsPressed property change listener on the template's RevealButton.
-        static _Check_return_ HRESULT OnApplyTemplateHandler(_In_ CPasswordBox* pNativePasswordBox);
-        static _Check_return_ HRESULT ShowPlaceholderTextHandler(_In_ CDependencyObject *pNativePasswordBox, _In_ bool isEnabled);
-
-        static _Check_return_ HRESULT OnPasswordChangingHandler(_In_ CPasswordBox* const passwordBox, _In_ bool textChanged);
-        static _Check_return_ HRESULT OnContextMenuOpeningHandler(_In_ CDependencyObject* const pNativePasswordBox, _In_ XFLOAT cursorLeft, _In_ XFLOAT cursorTop, _Out_ bool& handled);
-        static _Check_return_ HRESULT QueueUpdateSelectionFlyoutVisibility(_In_ CDependencyObject *pNativePasswordBox);
 
         ctl::ComPtr<PasswordBoxPasswordChangingEventArgs> m_passwordChangingEventArgs;
 
@@ -113,7 +108,6 @@ namespace DirectUI
 
         // We dont want OnPropertyChanged to trigger UpdateHeaderPresenterVisibility while the template is being loaded
         // so we use this as a flag while initializing the object
-        BOOLEAN m_isInitializing;
 
         _Check_return_ HRESULT OnPropertyChanged2(_In_ const PropertyChangedParams& args) override;
         _Check_return_ HRESULT UpdateHeaderPresenterVisibility();
@@ -150,7 +144,5 @@ namespace DirectUI
 
         _Check_return_ HRESULT ValidateEvent(_In_ xaml::IRoutedEventArgs* pEventArgs, _Out_ bool* pIsValidEvent);
 
-        bool m_revealButtonPressed;
-        bool m_revealButtonCheckBox;
     };
 }

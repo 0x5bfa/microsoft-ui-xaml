@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "TextBox.h"
 #include "TextBox.g.h"
 #include "TextBoxAutomationPeer.g.h"
 #include "TextBoxTextChangingEventArgs.g.h"
@@ -40,8 +41,7 @@ using namespace std::placeholders;
 //
 //---------------------------------------------------------------------------
 TextBox::TextBox()
-    : m_isInitializing(TRUE),
-      m_isAnimatingHeight(FALSE),
+    : m_isAnimatingHeight(FALSE),
       m_storyboardCompletedToken()
 {
 }
@@ -137,12 +137,12 @@ IFACEMETHODIMP TextBox::OnPointerPressed(_In_ xaml_input::IPointerRoutedEventArg
     if (isValidEvent)
     {
         // Keep track that we sent the down so we know we have to pair it with an up.
-        m_isPointerPressed = true;
+        static_cast<CTextBox*>(GetHandle())->m_textPointerPressed = true;
         IFC_RETURN(TextBox::RaiseNative(this, pArgs, KnownEventIndex::UIElement_PointerPressed));
     }
     else
     {
-        m_isPointerPressed = false;
+        static_cast<CTextBox*>(GetHandle())->m_textPointerPressed = false;
     }
 
     return S_OK;
@@ -183,12 +183,12 @@ IFACEMETHODIMP TextBox::OnPointerReleased(_In_ xaml_input::IPointerRoutedEventAr
     // it won't raise the native event.  However, if the pointer is down and we get a 
     // pointer up, then we need to pass that on because RichEdit needs the these events
     // to be paired.
-    bool isValidEvent = m_isPointerPressed;
-    if (!m_isPointerPressed)
+    bool isValidEvent = static_cast<CTextBox*>(GetHandle())->m_textPointerPressed;
+    if (!static_cast<CTextBox*>(GetHandle())->m_textPointerPressed)
     {
         IFC_RETURN(ValidateEvent(static_cast<PointerRoutedEventArgs*>(pArgs), &isValidEvent));
     }
-    m_isPointerPressed = false;
+    static_cast<CTextBox*>(GetHandle())->m_textPointerPressed = false;
 
     if (isValidEvent)
     {
@@ -215,7 +215,7 @@ IFACEMETHODIMP TextBox::OnPointerCaptureLost(_In_ xaml_input::IPointerRoutedEven
     {
         IFC_RETURN(TextBox::RaiseNative(this, pArgs, KnownEventIndex::UIElement_PointerCaptureLost));
     }
-    m_isPointerPressed = false;
+    static_cast<CTextBox*>(GetHandle())->m_textPointerPressed = false;
 
     return S_OK;
 }
@@ -237,7 +237,7 @@ IFACEMETHODIMP TextBox::OnPointerCanceled(_In_ xaml_input::IPointerRoutedEventAr
     {
         IFC_RETURN(TextBox::RaiseNative(this, pArgs, KnownEventIndex::UIElement_PointerCanceled));
     }
-    m_isPointerPressed = false;
+    static_cast<CTextBox*>(GetHandle())->m_textPointerPressed = false;
 
     return S_OK;
 }
@@ -830,7 +830,7 @@ _Check_return_ HRESULT TextBox::ForceEditFocusLossImpl()
 //      DeleteButton.
 //
 //---------------------------------------------------------------------------
-_Check_return_ HRESULT TextBox::OnApplyTemplateHandler(_In_ CDependencyObject* pNativeTextBox)
+_Check_return_ HRESULT CTextBox::ApplyTextTemplateParts()
 {
     HRESULT hr = S_OK;
     ctl::ComPtr<DependencyObject> spPeer;
@@ -845,7 +845,7 @@ _Check_return_ HRESULT TextBox::OnApplyTemplateHandler(_In_ CDependencyObject* p
     // Get the framework peer.
     //
 
-    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pNativeTextBox, &spPeer));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(this, &spPeer));
     pTextBoxNoRef = spPeer.Cast<TextBox>();
 
     //
@@ -910,17 +910,17 @@ _Check_return_ HRESULT TextBox::OnApplyTemplateHandler(_In_ CDependencyObject* p
 Cleanup:
     if (pTextBoxNoRef)
     {
-        pTextBoxNoRef->m_isInitializing = FALSE;
+        m_isApplyingInitialTemplate = false;
     }
     DELETE_STRING(pTextBoxText);
 
     RRETURN(hr);
 }
 
-_Check_return_ HRESULT TextBox::OnTextChangingHandler(_In_ CTextBox* const pNativeTextBox, _In_ bool fTextChanged)
+_Check_return_ HRESULT CTextBox::RaiseTextChanging(_In_ bool fTextChanged)
 {
     ctl::ComPtr<DependencyObject> peer;
-    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(pNativeTextBox, &peer));
+    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(this, &peer));
 
     ctl::ComPtr<ITextBox> control;
     IFC_RETURN(peer.As(&control));
@@ -943,14 +943,14 @@ _Check_return_ HRESULT TextBox::OnTextChangingHandler(_In_ CTextBox* const pNati
     return S_OK;
 }
 
-_Check_return_ HRESULT TextBox::OnContextMenuOpeningHandler(_In_ CDependencyObject* const pNativeTextBox, _In_ XFLOAT cursorLeft, _In_ XFLOAT cursorTop, _Out_ bool& handled)
+_Check_return_ HRESULT CTextBox::RaiseContextMenuOpening(_In_ XFLOAT cursorLeft, _In_ XFLOAT cursorTop, _Out_ bool& handled)
 {
-    return (TextControlHelper::OnContextMenuOpeningHandler<ITextBox, TextBox>(pNativeTextBox, cursorLeft, cursorTop, handled));
+    return (TextControlHelper::OnContextMenuOpeningHandler<ITextBox, TextBox>(this, cursorLeft, cursorTop, handled));
 }
 
-_Check_return_ HRESULT TextBox::QueueUpdateSelectionFlyoutVisibility(_In_ CDependencyObject *pNativeTextBox)
+_Check_return_ HRESULT CTextBox::EnqueueSelectionFlyoutUpdate()
 {
-    return TextControlHelper::QueueUpdateSelectionFlyoutVisibility<TextBox>(pNativeTextBox);
+    return TextControlHelper::QueueUpdateSelectionFlyoutVisibility<TextBox>(this);
 }
 
 _Check_return_ HRESULT TextBox::UpdateSelectionFlyoutVisibility()
@@ -965,7 +965,7 @@ _Check_return_ HRESULT TextBox::UpdateSelectionFlyoutVisibility()
 //      whenever text is changed.
 //
 //---------------------------------------------------------------------------
-_Check_return_ HRESULT TextBox::ShowPlaceholderTextHandler(_In_ CDependencyObject* pNativeTextBox, _In_ bool isEnabled)
+_Check_return_ HRESULT CTextBox::UpdatePlaceholderVisibility(_In_ bool isEnabled)
 {
     HRESULT hr = S_OK;
     ctl::ComPtr<DependencyObject> spPeer;
@@ -975,7 +975,7 @@ _Check_return_ HRESULT TextBox::ShowPlaceholderTextHandler(_In_ CDependencyObjec
     // Get the framework peer.
     //
 
-    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pNativeTextBox, &spPeer));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(this, &spPeer));
     pTextBoxNoRef = spPeer.Cast<TextBox>();
 
     IFC(pTextBoxNoRef->UpdatePlaceholderTextPresenterVisibility(isEnabled));
@@ -1219,7 +1219,7 @@ TextBox::OnPropertyChanged2(_In_ const PropertyChangedParams& args)
     IFC_RETURN(TextBoxGenerated::OnPropertyChanged2(args));
 
     // We will ignore property changes during initialization and take care of them when we have a template.
-    if (!m_isInitializing)
+    if (!static_cast<CTextBoxBase*>(GetHandle())->IsApplyingInitialTemplate())
     {
         switch(args.m_pDP->GetIndex())
         {
@@ -1263,12 +1263,11 @@ Cleanup:
     RRETURN(hr);
 }
 
-// static
-_Check_return_ HRESULT TextBox::OnBeforeTextChangingHandler(_In_ CTextBox* const nativeTextBox, _In_ xstring_ptr* newString, _Out_ BOOLEAN* wasCanceled)
+_Check_return_ HRESULT CTextBox::RaiseBeforeTextChanging(_In_ xstring_ptr* newString, _Out_ BOOLEAN* wasCanceled)
 {
     ctl::ComPtr<DependencyObject> peer;
 
-    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(nativeTextBox, &peer));
+    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(this, &peer));
 
     if (!peer)
     {
@@ -1304,16 +1303,12 @@ _Check_return_ HRESULT TextBox::OnBeforeTextChangingHandler(_In_ CTextBox* const
     return S_OK;
 }
 
-_Check_return_ HRESULT TextBox::OnSelectionChangingHandler(
-    _In_ CDependencyObject* const nativeTextBox,
-    _In_ long selectionStart,
-    _In_ long selectionLength,
-    _Out_ BOOLEAN* wasCanceled)
+_Check_return_ HRESULT CTextBox::RaiseSelectionChanging(_In_ long selectionStart, _In_ long selectionLength, _Out_ BOOLEAN* wasCanceled)
 {
     *wasCanceled = FALSE;
     ctl::ComPtr<DependencyObject> peer;
 
-    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(nativeTextBox, &peer));
+    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(this, &peer));
 
     if (!peer)
     {

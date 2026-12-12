@@ -13,7 +13,6 @@
 #include <winerror.h>
 
 class CDependencyObject;
-class CXamlIslandRoot;
 namespace ctl { template<class T> class ComPtr; }
 
 namespace XamlWindowing
@@ -43,10 +42,4 @@ namespace XamlWindowing
     _Check_return_ HRESULT GetContentBoundsForElement(_In_opt_ CDependencyObject* element, _Out_ wf::Rect* value);
 
     _Check_return_ HRESULT GetUISettings(_Out_ ctl::ComPtr<wuv::IUISettings>& spUISettings);
-
-    void XamlIslandRoot_OnSizeChanged(_In_ CXamlIslandRoot* xamlIslandRoot);
-
-    _Check_return_ HRESULT XamlIslandRoot_ReleaseContentIsland(_In_ CXamlIslandRoot* xamlIslandRoot);
-
-    _Check_return_ HRESULT XamlIslandRoot_RebuildContentIsland(_In_ CXamlIslandRoot* xamlIslandRoot);
 }

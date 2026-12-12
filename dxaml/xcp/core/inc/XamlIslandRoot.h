@@ -24,11 +24,19 @@ class VisualTree;
 class CXamlIslandRoot : public CPanel
 {
 private:
+    void NotifyContentSizeChanged();
+    _Check_return_ HRESULT UpdateHostedContentIsland(bool initialize);
+
+    wrl::WeakRef m_hostOwner;
+
     CXamlIslandRoot(_In_ CCoreServices *pCore);
 
 public:
     ~CXamlIslandRoot() override;
     void Dispose();
+
+    void SetHostOwner(_In_opt_ IInspectable* owner);
+    _Success_(return != false) bool TryGetHostOwner(_COM_Outptr_opt_result_maybenull_ IInspectable** owner);
 
     // Disconnects all UIA providers owned by this island and deinitializes the
     // UIA window, then clears the UIA window pointer. Safe to call multiple times.

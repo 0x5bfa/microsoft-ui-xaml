@@ -47,6 +47,12 @@ class CTextBoxBase : public CControl
     friend class CTextBoxBaseAutomationPeer;
 
 public:
+    bool IsApplyingInitialTemplate() const { return m_isApplyingInitialTemplate; }
+
+protected:
+    bool m_isApplyingInitialTemplate = true;
+
+public:
 
     enum class TextCompositionStage
     {

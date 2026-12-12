@@ -3,7 +3,6 @@
 
 #include "precomp.h"
 
-#include <XamlContentPresentation.h>
 #include <ParserAPI.h>
 
 CContentControl::~CContentControl()
@@ -224,8 +223,7 @@ CContentControl::Content(
     CContentControl* pThis;
     CDependencyObject* pOldContent = NULL;
     CDependencyObject* pNewContent = NULL;
-    CValue oldForManaged;
-    CValue newForManaged;
+    CValue contentForNotification;
     EnterParams enterParams;
 
     IFC(DoPointerCast(pThis, pObject));
@@ -242,9 +240,8 @@ CContentControl::Content(
         CUIElement* pOldContentAsElement = nullptr;
         IFCEXPECT(pArgs);
 
-        // Create a copy of the old and new value to be send up to managed
-        IFC(oldForManaged.CopyConverted(pThis->m_content));
-        IFC(newForManaged.CopyConverted(*pArgs));
+        // Copy the incoming value before updating the visual tree, which can reenter property code.
+        IFC(contentForNotification.CopyConverted(*pArgs));
 
         //update the logical parent for old and new content
         pOldContent = pThis->m_content.AsObject();
@@ -321,8 +318,7 @@ CContentControl::Content(
             }
         }
 
-        // Notify the managed code layer of this change.
-        IFC(XamlContentPresentation::ContentControl_OnContentChanged(pThis, &oldForManaged, &newForManaged, pValueOuter));
+        IFC(pThis->NotifyContentChanged(&contentForNotification, pValueOuter));
 
         if (XamlProfilerTracing::IsProfilerEnabled())
         {

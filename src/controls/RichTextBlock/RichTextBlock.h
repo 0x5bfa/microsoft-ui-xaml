@@ -36,6 +36,9 @@ private:
     ~CRichTextBlock() override;
 
 public:
+    _Check_return_ HRESULT RaiseContextMenuOpening(_In_ XFLOAT cursorLeft, _In_ XFLOAT cursorTop, _Out_ bool& handled);
+    _Check_return_ HRESULT EnqueueSelectionFlyoutUpdate();
+
     // Public properties
 
     CBlockCollection*                m_pBlocks;                     // unique to RichTextBlock

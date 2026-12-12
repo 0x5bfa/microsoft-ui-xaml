@@ -3,6 +3,7 @@
 
 #include "precomp.h"
 #include "ContentPresenter.g.h"
+#include "ContentPresenter.h"
 #include "FrameworkElementAutomationPeer.g.h"
 #include "FaceplateContentPresenterAutomationPeer.g.h"
 #include "TextBlock.g.h"
@@ -39,9 +40,7 @@ Cleanup:
 }
 
 _Check_return_ HRESULT
-ContentPresenter::OnContentTemplateChangedCallback(
-    _In_ CDependencyObject* pTarget,
-    _In_ const PropertyChangedParams& args)
+CContentPresenter::OnContentTemplateChanged(_In_ const PropertyChangedParams& args)
 {
     HRESULT hr = S_OK;
     ctl::ComPtr<DependencyObject> spTarget;
@@ -50,7 +49,7 @@ ContentPresenter::OnContentTemplateChangedCallback(
     ctl::ComPtr<IDataTemplate> spOldContentTemplate;
     ctl::ComPtr<IDataTemplate> spNewContentTemplate;
 
-    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pTarget, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(this, &spTarget));
     IFC(spTarget.As(&spContentPresenter));
 
     IFC(PropertyChangedParamsHelper::GetObjects(args, &spOldValue, &spNewValue));
@@ -88,9 +87,7 @@ Cleanup:
 }
 
 _Check_return_ HRESULT
-ContentPresenter::OnContentTemplateSelectorChangedCallback(
-    _In_ CDependencyObject* pTarget,
-    _In_ const PropertyChangedParams& args)
+CContentPresenter::OnContentTemplateSelectorChanged(_In_ const PropertyChangedParams& args)
 {
     HRESULT hr = S_OK;
     ctl::ComPtr<DependencyObject> spTarget;
@@ -99,7 +96,7 @@ ContentPresenter::OnContentTemplateSelectorChangedCallback(
     ctl::ComPtr<IDataTemplateSelector> spOldContentTemplateSelector;
     ctl::ComPtr<IDataTemplateSelector> spNewContentTemplateSelector;
 
-    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pTarget, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(this, &spTarget));
     IFC(spTarget.As(&spContentPresenter));
 
     IFC(PropertyChangedParamsHelper::GetObjects(args, &spOldValue, &spNewValue));
@@ -114,16 +111,13 @@ Cleanup:
 
 _Check_return_
 HRESULT
-ContentPresenter::OnChildrenCleared(
-    _In_ CDependencyObject* nativeTarget)
+CContentPresenter::NotifyVisualChildrenCleared()
 {
     HRESULT hr = S_OK;
     ctl::ComPtr<DependencyObject> spTarget;
     ctl::ComPtr<xaml_controls::IContentPresenter> spContentPresenter;
 
-    IFCPTR(nativeTarget);
-
-    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(this, &spTarget));
     IFC(spTarget.As(&spContentPresenter));
 
     IFC(spContentPresenter.Cast<ContentPresenter>()->OnChildrenCleared());
@@ -192,6 +186,11 @@ Cleanup:
     RRETURN(hr);
 }
 
+void ContentPresenter::SetFaceplateForComboBox()
+{
+    static_cast<CContentPresenter*>(GetHandle())->SetFaceplateForComboBox();
+}
+
 // Create FaceplateContentPresenterAutomationPeer to represent the ContentPresenter when used as Faceplate for ComboBox.
 IFACEMETHODIMP ContentPresenter::OnCreateAutomationPeer(_Outptr_ xaml_automation_peers::IAutomationPeer** ppAutomationPeer)
 {
@@ -200,7 +199,7 @@ IFACEMETHODIMP ContentPresenter::OnCreateAutomationPeer(_Outptr_ xaml_automation
    IFCPTR(ppAutomationPeer);
    *ppAutomationPeer = nullptr;
 
-   if (m_fIsFaceplateForComboBox)
+   if (static_cast<CContentPresenter*>(GetHandle())->IsFaceplateForComboBox())
    {
        ctl::ComPtr<FaceplateContentPresenterAutomationPeer> spAutomationPeer;
        IFC(ActivationAPI::ActivateAutomationInstance(KnownTypeIndex::FaceplateContentPresenterAutomationPeer, GetHandle(), spAutomationPeer.GetAddressOf()));

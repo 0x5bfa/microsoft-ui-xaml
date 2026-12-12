@@ -15,6 +15,9 @@ protected:
 public:
     DECLARE_UNIFIED_CREATE();
 
+    void SetFaceplateForComboBox() { m_isFaceplateForComboBox = true; }
+    bool IsFaceplateForComboBox() const { return m_isFaceplateForComboBox; }
+
     KnownTypeIndex GetTypeIndex() const override
     {
         return DependencyObjectTraits<CContentPresenter>::Index;
@@ -117,6 +120,8 @@ protected:
         ) override;
 
 private:
+    bool m_isFaceplateForComboBox = false;
+    _Check_return_ HRESULT NotifyVisualChildrenCleared();
     _Check_return_ HRESULT OnContentTemplateChanged(_In_ const PropertyChangedParams& args);
     _Check_return_ HRESULT OnContentTemplateSelectorChanged(_In_ const PropertyChangedParams& args);
     _Check_return_ HRESULT Invalidate(_In_ bool bClearChildren);

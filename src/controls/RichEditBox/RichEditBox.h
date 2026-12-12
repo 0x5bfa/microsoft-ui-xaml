@@ -16,6 +16,14 @@ class CInputScope;
 class CRichEditBox : public CTextBoxBase
 {
 public:
+    _Check_return_ HRESULT ApplyTextTemplateParts();
+    _Check_return_ HRESULT UpdatePlaceholderVisibility(_In_ bool isEnabled);
+    _Check_return_ HRESULT RaiseTextChanging(_In_ bool fTextChanged);
+    _Check_return_ HRESULT RaiseSelectionChanging(_In_ long selectionStart, _In_ long selectionLength, _Out_ BOOLEAN* wasCanceled);
+    _Check_return_ HRESULT RaiseContextMenuOpening(_In_ XFLOAT cursorLeft, _In_ XFLOAT cursorTop, _Out_ bool& handled);
+    _Check_return_ HRESULT EnqueueSelectionFlyoutUpdate();
+    static _Check_return_ HRESULT NavigateHyperlink(_In_reads_(cLinkText) WCHAR* pLinkText, XUINT32 cLinkText);
+
     DECLARE_UNIFIED_ALLOCATOR(CRichEditBox);
 
     // Public properties.

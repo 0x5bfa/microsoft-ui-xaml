@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "RichEditBox.h"
 #include "RichEditBox.g.h"
 #include "TextBox.g.h"
 #include "RichEditBoxAutomationPeer.g.h"
@@ -33,8 +34,7 @@ using namespace std::placeholders;
 //
 //---------------------------------------------------------------------------
 RichEditBox::RichEditBox()
-    : m_isInitializing(TRUE),
-      m_isAnimatingHeight(FALSE)
+    : m_isAnimatingHeight(FALSE)
 {
 }
 
@@ -456,7 +456,7 @@ IFACEMETHODIMP RichEditBox::add_CandidateWindowBoundsChanged(_In_ wf::ITypedEven
 //      Navigates a hyperlink by invoking the Launcher
 //
 //------------------------------------------------------------------------
-_Check_return_ HRESULT RichEditBox::HandleHyperlinkNavigation(
+_Check_return_ HRESULT CRichEditBox::NavigateHyperlink(
     _In_reads_(cLinkText) WCHAR* pLinkText,
     XUINT32 cLinkText)
 {
@@ -478,7 +478,7 @@ _Check_return_ HRESULT RichEditBox::HandleHyperlinkNavigation(
 //      OnApplyTemplate callback from core, keeps templated parts around
 //
 //---------------------------------------------------------------------------
-_Check_return_ HRESULT RichEditBox::OnApplyTemplateHandler(_In_ CDependencyObject *pNativeRichEditBox)
+_Check_return_ HRESULT CRichEditBox::ApplyTextTemplateParts()
 {
     HRESULT hr = S_OK;
     ctl::ComPtr<DependencyObject> spPeer;
@@ -492,7 +492,7 @@ _Check_return_ HRESULT RichEditBox::OnApplyTemplateHandler(_In_ CDependencyObjec
     // Get the framework peer.
     //
 
-    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pNativeRichEditBox, &spPeer));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(this, &spPeer));
     pRichEditBoxNoRef = spPeer.Cast<RichEditBox>();
 
     //
@@ -518,16 +518,15 @@ _Check_return_ HRESULT RichEditBox::OnApplyTemplateHandler(_In_ CDependencyObjec
 Cleanup:
     if (pRichEditBoxNoRef)
     {
-        pRichEditBoxNoRef->m_isInitializing = FALSE;
+        m_isApplyingInitialTemplate = false;
     }
     RRETURN(hr);
 }
 
-// static
-_Check_return_ HRESULT RichEditBox::OnTextChangingHandler(_In_ CDependencyObject *pNativeRichEditBox, _In_ bool fTextChanged)
+_Check_return_ HRESULT CRichEditBox::RaiseTextChanging(_In_ bool fTextChanged)
 {
     ctl::ComPtr<DependencyObject> peer;
-    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(pNativeRichEditBox, &peer));
+    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(this, &peer));
 
     if (!peer)
     {
@@ -555,16 +554,12 @@ _Check_return_ HRESULT RichEditBox::OnTextChangingHandler(_In_ CDependencyObject
     return S_OK;
 }
 
-_Check_return_ HRESULT RichEditBox::OnSelectionChangingHandler(
-    _In_ CDependencyObject* const nativeRichEditBox,
-    _In_ long selectionStart,
-    _In_ long selectionLength,
-    _Out_ BOOLEAN* wasCanceled)
+_Check_return_ HRESULT CRichEditBox::RaiseSelectionChanging(_In_ long selectionStart, _In_ long selectionLength, _Out_ BOOLEAN* wasCanceled)
 {
     *wasCanceled = FALSE;
 
     ctl::ComPtr<DependencyObject> peer;
-    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(nativeRichEditBox, &peer));
+    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(this, &peer));
 
     if (!peer)
     {
@@ -793,7 +788,7 @@ Cleanup:
 //      whenever text is changed.
 //
 //---------------------------------------------------------------------------
-_Check_return_ HRESULT RichEditBox::ShowPlaceholderTextHandler(_In_ CDependencyObject* pNativeRichEditBox, _In_ bool isEnabled)
+_Check_return_ HRESULT CRichEditBox::UpdatePlaceholderVisibility(_In_ bool isEnabled)
 {
     HRESULT hr = S_OK;
     ctl::ComPtr<DependencyObject> spPeer;
@@ -803,7 +798,7 @@ _Check_return_ HRESULT RichEditBox::ShowPlaceholderTextHandler(_In_ CDependencyO
     // Get the framework peer.
     //
 
-    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pNativeRichEditBox, &spPeer));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(this, &spPeer));
     pRichEditBoxNoRef = spPeer.Cast<RichEditBox>();
 
     IFC(pRichEditBoxNoRef->UpdatePlaceholderTextPresenterVisibility(isEnabled));
@@ -882,7 +877,7 @@ RichEditBox::OnPropertyChanged2(_In_ const PropertyChangedParams& args)
     IFC_RETURN(RichEditBoxGenerated::OnPropertyChanged2(args));
 
     // We will ignore property changes during initialization and take care of them when we have a template.
-    if (!m_isInitializing)
+    if (!static_cast<CTextBoxBase*>(GetHandle())->IsApplyingInitialTemplate())
     {
         switch(args.m_pDP->GetIndex())
         {
@@ -916,14 +911,14 @@ _Check_return_ HRESULT RichEditBox::GetLinguisticAlternativesAsyncImpl(_Outptr_ 
     return S_OK;
 }
 
-_Check_return_ HRESULT RichEditBox::OnContextMenuOpeningHandler(_In_ CDependencyObject* const pNativeRichEditBox, _In_ XFLOAT cursorLeft, _In_ XFLOAT cursorTop, _Out_ bool& handled)
+_Check_return_ HRESULT CRichEditBox::RaiseContextMenuOpening(_In_ XFLOAT cursorLeft, _In_ XFLOAT cursorTop, _Out_ bool& handled)
 {
-    return (TextControlHelper::OnContextMenuOpeningHandler<IRichEditBox, RichEditBox>(pNativeRichEditBox, cursorLeft, cursorTop, handled));
+    return (TextControlHelper::OnContextMenuOpeningHandler<IRichEditBox, RichEditBox>(this, cursorLeft, cursorTop, handled));
 }
 
-_Check_return_ HRESULT RichEditBox::QueueUpdateSelectionFlyoutVisibility(_In_ CDependencyObject *pNativeRichEditBox)
+_Check_return_ HRESULT CRichEditBox::EnqueueSelectionFlyoutUpdate()
 {
-    return TextControlHelper::QueueUpdateSelectionFlyoutVisibility<RichEditBox>(pNativeRichEditBox);
+    return TextControlHelper::QueueUpdateSelectionFlyoutVisibility<RichEditBox>(this);
 }
 
 _Check_return_ HRESULT RichEditBox::UpdateSelectionFlyoutVisibility()

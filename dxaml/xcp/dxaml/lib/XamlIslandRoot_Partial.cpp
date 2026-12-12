@@ -53,32 +53,19 @@ _Check_return_ HRESULT DirectUI::XamlIslandRoot::get_ContentImpl(_Outptr_result_
     return S_OK;
 }
 
-void DirectUI::XamlIslandRoot::OnSizeChangedStatic(_In_ CXamlIslandRoot* xamlIslandRoot)
+void CXamlIslandRoot::NotifyContentSizeChanged()
 {
     ctl::ComPtr<DirectUI::DependencyObject> directuiDo;
-    IFCFAILFAST(DirectUI::DependencyObject::GetRuntimeInterface(xamlIslandRoot, &directuiDo));
+    IFCFAILFAST(DirectUI::DependencyObject::GetRuntimeInterface(this, &directuiDo));
     DirectUI::XamlIslandRoot* pThis = static_cast<DirectUI::XamlIslandRoot*>(directuiDo.Get());
 
     IFCFAILFAST(pThis->m_contentManager.OnWindowSizeChanged());
 }
 
-_Check_return_ HRESULT DirectUI::XamlIslandRoot::ReleaseContentIslandStatic(_In_ CXamlIslandRoot* xamlIslandRoot)
+_Check_return_ HRESULT CXamlIslandRoot::UpdateHostedContentIsland(bool initialize)
 {
-    return UpdateContentIslandStatic(xamlIslandRoot, false);
-}
-
-_Check_return_ HRESULT DirectUI::XamlIslandRoot::RebuildContentIslandStatic(_In_ CXamlIslandRoot* xamlIslandRoot)
-{
-    return UpdateContentIslandStatic(xamlIslandRoot, true);
-}
-
-_Check_return_ HRESULT DirectUI::XamlIslandRoot::UpdateContentIslandStatic(_In_ CXamlIslandRoot* xamlIslandRoot, bool initialize)
-{
-    ctl::ComPtr<DirectUI::XamlIslandRoot> peer;
-    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface<DirectUI::XamlIslandRoot>(xamlIslandRoot, &peer));
-
     ctl::ComPtr<IInspectable> owner;
-    if (peer->TryGetOwner(&owner) && owner)
+    if (TryGetHostOwner(&owner) && owner)
     {
         ctl::ComPtr<DirectUI::DesktopWindowXamlSource> desktopSource;
         if (SUCCEEDED(owner.As(&desktopSource)))
@@ -169,21 +156,31 @@ _Check_return_ HRESULT DirectUI::XamlIslandRoot::get_FocusControllerImpl(_Outptr
 
 void DirectUI::XamlIslandRoot::SetOwner(_In_opt_ IInspectable* owner)
 {
+    static_cast<CXamlIslandRoot*>(GetHandle())->SetHostOwner(owner);
+}
+
+void CXamlIslandRoot::SetHostOwner(_In_opt_ IInspectable* owner)
+{
     if (owner != nullptr)
     {
-        IGNOREHR(wrl::AsWeak(owner, &m_owner));
+        IGNOREHR(wrl::AsWeak(owner, &m_hostOwner));
     }
     else
     {
-        m_owner = nullptr;
+        m_hostOwner = nullptr;
     }
 }
 
 _Success_(return != false) bool DirectUI::XamlIslandRoot::TryGetOwner(_COM_Outptr_opt_result_maybenull_ IInspectable** owner)
 {
+    return static_cast<CXamlIslandRoot*>(GetHandle())->TryGetHostOwner(owner);
+}
+
+_Success_(return != false) bool CXamlIslandRoot::TryGetHostOwner(_COM_Outptr_opt_result_maybenull_ IInspectable** owner)
+{
     *owner = nullptr;
     wrl::ComPtr<IInspectable> resolvedOwner;
-    if (m_owner && SUCCEEDED(m_owner.As(&resolvedOwner)))
+    if (m_hostOwner && SUCCEEDED(m_hostOwner.As(&resolvedOwner)))
     {
         *owner = resolvedOwner.Detach();
         return true;

@@ -18,7 +18,6 @@
 #include "JupiterWindow.h"
 #include <DXamlServices.h>
 #include <DXamlCore.h>
-#include <XamlWindowing.h>
 #include "PreTranslateHandler.h"
 
 #include "TouchHitTestingHandler.h"
@@ -165,7 +164,7 @@ _Check_return_ HRESULT CXamlIslandRoot::ReleaseContentIslandResources()
 // Used in tests when disposing of all Composition resources, including the ContentIsland, which is created with a visual
 _Check_return_ HRESULT CXamlIslandRoot::ReleaseContentIsland()
 {
-    IFC_RETURN(XamlWindowing::XamlIslandRoot_ReleaseContentIsland(this));
+    IFC_RETURN(UpdateHostedContentIsland(false));
     return ReleaseContentIslandResources();
 }
 
@@ -181,7 +180,7 @@ _Check_return_ HRESULT CXamlIslandRoot::RebuildContentIsland()
         SubscribeToInputNonClientPointerSourceEvents();
     }
 
-    return XamlWindowing::XamlIslandRoot_RebuildContentIsland(this);
+    return UpdateHostedContentIsland(true);
 }
 
 _Check_return_ HRESULT CXamlIslandRoot::Initialize(_In_ WUComp::Desktop::IDesktopWindowContentBridgeInterop* /*contentBridge*/)
@@ -1077,7 +1076,7 @@ void CXamlIslandRoot::OnIslandActualSizeChanged()
             parent->InvalidateMeasure();
         }
 
-        XamlWindowing::XamlIslandRoot_OnSizeChanged(this);
+        NotifyContentSizeChanged();
 
         if (m_contentRoot != nullptr)
         {

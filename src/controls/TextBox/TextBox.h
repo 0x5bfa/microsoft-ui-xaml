@@ -6,6 +6,7 @@
 #include "TextBoxBase.h"
 
 class CInputScope;
+namespace DirectUI { class TextBox; }
 
 //---------------------------------------------------------------------------
 //
@@ -14,7 +15,18 @@ class CInputScope;
 //---------------------------------------------------------------------------
 class CTextBox : public CTextBoxBase
 {
+    friend class DirectUI::TextBox;
+    bool m_textPointerPressed = false;
+
 public:
+    _Check_return_ HRESULT ApplyTextTemplateParts();
+    _Check_return_ HRESULT UpdatePlaceholderVisibility(_In_ bool isEnabled);
+    _Check_return_ HRESULT RaiseTextChanging(_In_ bool fTextChanged);
+    _Check_return_ HRESULT RaiseBeforeTextChanging(_In_ xstring_ptr* newString, _Out_ BOOLEAN* wasCanceled);
+    _Check_return_ HRESULT RaiseSelectionChanging(_In_ long selectionStart, _In_ long selectionLength, _Out_ BOOLEAN* wasCanceled);
+    _Check_return_ HRESULT RaiseContextMenuOpening(_In_ XFLOAT cursorLeft, _In_ XFLOAT cursorTop, _Out_ bool& handled);
+    _Check_return_ HRESULT EnqueueSelectionFlyoutUpdate();
+
     DECLARE_UNIFIED_ALLOCATOR(CTextBox);
 
     // Public properties.

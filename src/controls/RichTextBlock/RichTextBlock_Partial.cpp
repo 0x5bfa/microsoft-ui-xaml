@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "RichTextBlock.h"
 #include "XamlTextOperations.h"
 #include "RichTextBlock.g.h"
 #include "RichTextBlockAutomationPeer.g.h"
@@ -302,14 +303,14 @@ Cleanup:
     RRETURN(hr);
 }
 
-_Check_return_ HRESULT RichTextBlock::OnContextMenuOpeningHandler(_In_ CDependencyObject* const pNativeRichTextBlock, _In_ XFLOAT cursorLeft, _In_ XFLOAT cursorTop, _Out_ bool& handled)
+_Check_return_ HRESULT CRichTextBlock::RaiseContextMenuOpening(_In_ XFLOAT cursorLeft, _In_ XFLOAT cursorTop, _Out_ bool& handled)
 {
-    return (TextControlHelper::OnContextMenuOpeningHandler<IRichTextBlock, RichTextBlock>(pNativeRichTextBlock, cursorLeft, cursorTop, handled));
+    return (TextControlHelper::OnContextMenuOpeningHandler<IRichTextBlock, RichTextBlock>(this, cursorLeft, cursorTop, handled));
 }
 
-_Check_return_ HRESULT RichTextBlock::QueueUpdateSelectionFlyoutVisibility(_In_ CDependencyObject *pNativeRichTextBlock)
+_Check_return_ HRESULT CRichTextBlock::EnqueueSelectionFlyoutUpdate()
 {
-    return TextControlHelper::QueueUpdateSelectionFlyoutVisibility<RichTextBlock>(pNativeRichTextBlock);
+    return TextControlHelper::QueueUpdateSelectionFlyoutVisibility<RichTextBlock>(this);
 }
 
 _Check_return_ HRESULT RichTextBlock::UpdateSelectionFlyoutVisibility()

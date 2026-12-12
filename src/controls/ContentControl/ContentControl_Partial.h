@@ -5,6 +5,8 @@
 
 #include "ContentControl.g.h"
 
+class CContentControl;
+
 namespace DirectUI
 {
     /// <summary>
@@ -18,6 +20,8 @@ namespace DirectUI
     /// </remarks>
     PARTIAL_CLASS(ContentControl)
     {
+        friend class ::CContentControl;
+
     public:
         // Provides the behavior for the Measure pass of layout. Classes can
         // override this method to define their own Measure pass behavior.
@@ -56,12 +60,6 @@ namespace DirectUI
         _Check_return_ HRESULT GetPlainText(_Out_ HSTRING* strPlainText) override;
 
         using ContentControlGenerated::OnContentChanged;
-
-        static _Check_return_ HRESULT OnContentChangedCallback(
-            _In_ CDependencyObject* nativeTarget,
-            _In_ CValue* oldContentValue,
-            _In_ CValue* newContentValue,
-            _In_opt_ IInspectable* pValueOuter);
 
         _Check_return_ HRESULT get_ContentTemplateRootImpl(_Outptr_ xaml::IUIElement** pValue);
 

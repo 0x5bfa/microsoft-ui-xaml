@@ -11,6 +11,8 @@
 
 #include <TextBox.h>
 
+class CTextBox;
+
 namespace DirectUI
 {
     class IsEnabledChangedEventArgs;
@@ -22,6 +24,8 @@ namespace DirectUI
     //---------------------------------------------------------------------------
     PARTIAL_CLASS(TextBox)
     {
+        friend class ::CTextBox;
+
     public:
         TextBox();
 
@@ -55,13 +59,6 @@ namespace DirectUI
 
         _Check_return_ HRESULT GetPlainText(_Out_ HSTRING* strPlainText) override;
 
-        // Callback from core, adds a Click event listener on the template's DeleteButton.
-        static _Check_return_ HRESULT OnApplyTemplateHandler(_In_ CDependencyObject *pNativeTextBox);
-        static _Check_return_ HRESULT ShowPlaceholderTextHandler(_In_ CDependencyObject *pNativeTextBox, _In_ bool isEnabled);
-        static _Check_return_ HRESULT OnTextChangingHandler(_In_ CTextBox* const pNativeTextBox, _In_ bool fTextChanged);
-        static _Check_return_ HRESULT OnContextMenuOpeningHandler(_In_ CDependencyObject* const pNativeTextBox, _In_ XFLOAT cursorLeft, _In_ XFLOAT cursorTop, _Out_ bool& handled);
-        static _Check_return_ HRESULT QueueUpdateSelectionFlyoutVisibility(_In_ CDependencyObject *pNativeTextBox);
-
         static _Check_return_ HRESULT RaiseNative(
             _In_ ControlGenerated *pTextBoxBase,
             _In_ IInspectable* pArgs,
@@ -82,12 +79,6 @@ namespace DirectUI
 
         _Check_return_ HRESULT GetLinguisticAlternativesAsyncImpl(_Outptr_ wf::IAsyncOperation<wfc::IVectorView<HSTRING>*>** ppReturnValue);
 
-        static _Check_return_ HRESULT OnBeforeTextChangingHandler(_In_ CTextBox* const nativeTextBox, _In_ xstring_ptr* newString, _Out_ BOOLEAN* wasCanceled);
-        static _Check_return_ HRESULT OnSelectionChangingHandler(
-            _In_ CDependencyObject* const nativeTextBox,
-            _In_ long selectionStart,
-            _In_ long selectionLength,
-            _Out_ BOOLEAN* wasCanceled);
 
         ctl::ComPtr<TextBoxTextChangingEventArgs> m_textChangingEventArgs;
         ctl::ComPtr<TextBoxBeforeTextChangingEventArgs> m_beforeTextChangingEventArgs;
@@ -118,13 +109,11 @@ namespace DirectUI
 
         // We dont want OnPropertyChanged to trigger UpdateHeaderPresenterVisibility while the template is being loaded
         // so we use this as a flag while initializing the object
-        BOOLEAN m_isInitializing;
 
         EventRegistrationToken m_storyboardCompletedToken{};
 
         BOOLEAN m_isAnimatingHeight;
 
-        BOOLEAN m_isPointerPressed = false;
 
         _Check_return_ HRESULT OnHeightAnimationCompleted(IInspectable* pSender, IFrameworkElement* pSenderAsFE);
 

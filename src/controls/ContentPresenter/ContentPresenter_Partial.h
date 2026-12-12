@@ -5,6 +5,8 @@
 
 #include "ContentPresenter.g.h"
 
+class CContentPresenter;
+
 namespace DirectUI
 {
     // ContentPresenter is used within the template of a content control to denote the
@@ -12,6 +14,8 @@ namespace DirectUI
     // is to be added.
     PARTIAL_CLASS(ContentPresenter)
     {
+        friend class ::CContentPresenter;
+
     public:
        // Virtual methods.
         _Check_return_ HRESULT OnContentTemplateChangedImpl(
@@ -21,9 +25,6 @@ namespace DirectUI
         _Check_return_ HRESULT OnContentTemplateSelectorChangedImpl(
             _In_ xaml_controls::IDataTemplateSelector* oldContentTemplateSelector, 
             _In_ xaml_controls::IDataTemplateSelector* newContentTemplateSelector);
-
-        static _Check_return_ HRESULT OnChildrenCleared(
-            _In_ CDependencyObject* nativeTarget);
 
         //------------------------------------------------------------------------
         //
@@ -48,25 +49,10 @@ namespace DirectUI
         //------------------------------------------------------------------------
         static _Check_return_ HRESULT BindDefaultTextBlock(_In_ CTextBlock* pTextBlock, _In_opt_ const xstring_ptr *pstrBindingPath);
 
-        static _Check_return_ HRESULT OnContentTemplateChangedCallback(
-            _In_ CDependencyObject* pTarget,
-            _In_ const PropertyChangedParams& args);
-
-        static _Check_return_ HRESULT OnContentTemplateSelectorChangedCallback(
-            _In_ CDependencyObject* pTarget,
-            _In_ const PropertyChangedParams& args);
-
-        void SetFaceplateForComboBox()
-        {
-            m_fIsFaceplateForComboBox = TRUE;
-        }
+        void SetFaceplateForComboBox();
 
     protected:
-
-        // c~tor
-        ContentPresenter():
-            m_fIsFaceplateForComboBox(FALSE)
-        {}
+        ContentPresenter() = default;
 
         virtual _Check_return_ HRESULT OnChildrenCleared()
         {
@@ -76,7 +62,5 @@ namespace DirectUI
         // Override OnCreateAutomationPeer()
         IFACEMETHOD(OnCreateAutomationPeer)(_Outptr_ xaml_automation_peers::IAutomationPeer** returnValue);
 
-    private:
-        BOOLEAN m_fIsFaceplateForComboBox;
     };
 }

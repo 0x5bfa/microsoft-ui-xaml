@@ -2,6 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "PasswordBox.h"
+#include "RichEditBox.h"
+#include "TextBox.h"
 
 #include <XamlFlyouts.h>
 #include <XamlTextEditing.h>
@@ -3081,11 +3084,11 @@ _Check_return_ HRESULT CTextBoxBase::ProcessSelectionChangingEvent(_Inout_ long&
     selectionChangingCanceled = FALSE;
     if (GetTypeIndex() == KnownTypeIndex::TextBox)
     {
-        IFC_RETURN(XamlTextEditing::TextBox_OnSelectionChangingHandler(this, selectionStart, selectionLength, &selectionChangingCanceled));
+        IFC_RETURN(static_cast<CTextBox*>(this)->RaiseSelectionChanging(selectionStart, selectionLength, &selectionChangingCanceled));
     }
     else if (GetTypeIndex() == KnownTypeIndex::RichEditBox)
     {
-        IFC_RETURN(XamlTextEditing::RichEditBox_OnSelectionChangingHandler(this, selectionStart, selectionLength, &selectionChangingCanceled));
+        IFC_RETURN(static_cast<CRichEditBox*>(this)->RaiseSelectionChanging(selectionStart, selectionLength, &selectionChangingCanceled));
     }
     else
     {
@@ -5320,15 +5323,15 @@ _Check_return_ HRESULT CTextBoxBase::FireContextMenuOpeningEventSynchronously(_O
     KnownTypeIndex index = GetTypeIndex();
     if (index == KnownTypeIndex::TextBox)
     {
-        IFC_RETURN(XamlTextEditing::TextBox_OnContextMenuOpeningHandler(static_cast<CDependencyObject*>(this), pointerPosition.x, pointerPosition.y, handled));
+        IFC_RETURN(static_cast<CTextBox*>(this)->RaiseContextMenuOpening(pointerPosition.x, pointerPosition.y, handled));
     }
     else if (index == KnownTypeIndex::RichEditBox)
     {
-        IFC_RETURN(XamlTextEditing::RichEditBox_OnContextMenuOpeningHandler(static_cast<CDependencyObject*>(this), pointerPosition.x, pointerPosition.y, handled));
+        IFC_RETURN(static_cast<CRichEditBox*>(this)->RaiseContextMenuOpening(pointerPosition.x, pointerPosition.y, handled));
     }
     else if (index == KnownTypeIndex::PasswordBox)
     {
-        IFC_RETURN(XamlTextEditing::PasswordBox_OnContextMenuOpeningHandler(static_cast<CDependencyObject*>(this), pointerPosition.x, pointerPosition.y, handled));
+        IFC_RETURN(static_cast<CPasswordBox*>(this)->RaiseContextMenuOpening(pointerPosition.x, pointerPosition.y, handled));
     }
 
     return S_OK;
@@ -5362,15 +5365,15 @@ _Check_return_ HRESULT CTextBoxBase::QueueUpdateSelectionFlyoutVisibility()
 
         if (GetTypeIndex() == KnownTypeIndex::TextBox)
         {
-            IFC_RETURN(XamlTextEditing::TextBox_QueueUpdateSelectionFlyoutVisibility(this));
+            IFC_RETURN(static_cast<CTextBox*>(this)->EnqueueSelectionFlyoutUpdate());
         }
         else if (GetTypeIndex() == KnownTypeIndex::RichEditBox)
         {
-            IFC_RETURN(XamlTextEditing::RichEditBox_QueueUpdateSelectionFlyoutVisibility(this));
+            IFC_RETURN(static_cast<CRichEditBox*>(this)->EnqueueSelectionFlyoutUpdate());
         }
         else if (GetTypeIndex() == KnownTypeIndex::PasswordBox)
         {
-            IFC_RETURN(XamlTextEditing::PasswordBox_QueueUpdateSelectionFlyoutVisibility(this));
+            IFC_RETURN(static_cast<CPasswordBox*>(this)->EnqueueSelectionFlyoutUpdate());
         }
     }
 

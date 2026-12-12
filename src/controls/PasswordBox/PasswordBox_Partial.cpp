@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "PasswordBox.h"
 #include "CInputScope.h"
 #include "PasswordBox.g.h"
 #include "TextBox.g.h"
@@ -35,9 +36,6 @@ using namespace DirectUISynonyms;
 //
 //---------------------------------------------------------------------------
 PasswordBox::PasswordBox()
-    : m_isInitializing(TRUE)
-    , m_revealButtonPressed(false)
-    , m_revealButtonCheckBox(false)
 {
 }
 
@@ -528,7 +526,17 @@ Cleanup:
 //      the template's RevealButton (if present).
 //
 //---------------------------------------------------------------------------
-_Check_return_ HRESULT PasswordBox::OnApplyTemplateHandler(_In_ CPasswordBox *pNativePasswordBox)
+bool PasswordBox::IsRevealButtonPressed() const
+{
+    return static_cast<CPasswordBox*>(GetHandle())->m_revealButtonPressed;
+}
+
+bool PasswordBox::IsRevealButtonCheckbox() const
+{
+    return static_cast<CPasswordBox*>(GetHandle())->m_revealButtonIsCheckBox;
+}
+
+_Check_return_ HRESULT CPasswordBox::ApplyTextTemplateParts()
 {
     HRESULT hr = S_OK;
     ctl::ComPtr<DependencyObject> spPeer;
@@ -543,7 +551,7 @@ _Check_return_ HRESULT PasswordBox::OnApplyTemplateHandler(_In_ CPasswordBox *pN
     // Get the framework peer.
     //
 
-    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pNativePasswordBox, &spPeer));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(this, &spPeer));
     pPasswordBoxNoRef = spPeer.Cast<PasswordBox>();
 
     //
@@ -574,7 +582,7 @@ _Check_return_ HRESULT PasswordBox::OnApplyTemplateHandler(_In_ CPasswordBox *pN
         bool isRevealCheckBox = !!ctl::is<ICheckBox>(spButton);
         if (isRevealCheckBox)
         {
-            pPasswordBoxNoRef->SetRevealButtoneIsCheckBox();
+            m_revealButtonIsCheckBox = true;
         }
 
         // hook up Checked/UnChecked event handler if reveal button is a toggle button
@@ -658,12 +666,12 @@ _Check_return_ HRESULT PasswordBox::OnApplyTemplateHandler(_In_ CPasswordBox *pN
 
         if (!isRevealCheckBox)
         {
-            ctl::ComPtr<RevealButtonPropertyChangedHandler> spRevealButtonPropertyChangedHandler;
+            ctl::ComPtr<PasswordBox::RevealButtonPropertyChangedHandler> spRevealButtonPropertyChangedHandler;
 
             //
             // Attach an IsPressed change listener.
             //
-            spRevealButtonPropertyChangedHandler.Attach(new RevealButtonPropertyChangedHandler(pPasswordBoxNoRef));
+            spRevealButtonPropertyChangedHandler.Attach(new PasswordBox::RevealButtonPropertyChangedHandler(pPasswordBoxNoRef));
             pPasswordBoxNoRef->SetRevealButtonPropertyChangedHandler(spRevealButtonPropertyChangedHandler.Get());
 
             IFC(spButton.Cast<ButtonBase>()->GetDPChangedEventSource(&spDPChangedEventSource));
@@ -724,7 +732,7 @@ _Check_return_ HRESULT PasswordBox::OnApplyTemplateHandler(_In_ CPasswordBox *pN
                 IFC(spToggleButton.Cast<ToggleButton>()->put_Content(ctl::as_iinspectable(spContentAsPV.Get())));
             }
 
-            pNativePasswordBox->m_fAlwaysShowRevealButton = true;
+            m_fAlwaysShowRevealButton = true;
         }
     }
 
@@ -736,7 +744,7 @@ _Check_return_ HRESULT PasswordBox::OnApplyTemplateHandler(_In_ CPasswordBox *pN
 Cleanup:
     if (pPasswordBoxNoRef)
     {
-        pPasswordBoxNoRef->m_isInitializing = FALSE;
+        m_isApplyingInitialTemplate = false;
     }
     DELETE_STRING(pPasswordBoxText);
 
@@ -750,7 +758,7 @@ Cleanup:
 //      whenever text is changed.
 //
 //---------------------------------------------------------------------------
-_Check_return_ HRESULT PasswordBox::ShowPlaceholderTextHandler(_In_ CDependencyObject* pNativePasswordBox, _In_ bool isEnabled)
+_Check_return_ HRESULT CPasswordBox::UpdatePlaceholderVisibility(_In_ bool isEnabled)
 {
     HRESULT hr = S_OK;
     ctl::ComPtr<DependencyObject> spPeer;
@@ -760,7 +768,7 @@ _Check_return_ HRESULT PasswordBox::ShowPlaceholderTextHandler(_In_ CDependencyO
     // Get the framework peer.
     //
 
-    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pNativePasswordBox, &spPeer));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(this, &spPeer));
     pPasswordBoxNoRef = spPeer.Cast<PasswordBox>();
 
     IFC(pPasswordBoxNoRef->UpdatePlaceholderTextPresenterVisibility(isEnabled));
@@ -1065,7 +1073,7 @@ PasswordBox::OnPropertyChanged2(_In_ const PropertyChangedParams& args)
         case KnownPropertyIndex::PasswordBox_HeaderTemplate:
         {
             // We will ignore property changes during initialization and take care of them when we have a template.
-            if (!m_isInitializing)
+            if (!static_cast<CTextBoxBase*>(GetHandle())->IsApplyingInitialTemplate())
             {
                 IFC_RETURN(UpdateHeaderPresenterVisibility());
                 static_cast<CPasswordBox*>(GetHandle())->InvalidateView();
@@ -1082,7 +1090,7 @@ PasswordBox::OnPropertyChanged2(_In_ const PropertyChangedParams& args)
         }
         case KnownPropertyIndex::PasswordBox_Password:
         {
-            if (!m_isInitializing)
+            if (!static_cast<CTextBoxBase*>(GetHandle())->IsApplyingInitialTemplate())
             {
                 wrl_wrappers::HString password;
                 IFC_RETURN(get_Password(password.GetAddressOf()));
@@ -1152,7 +1160,7 @@ _Check_return_ HRESULT PasswordBox::ValidateEvent(_In_ xaml::IRoutedEventArgs* p
 
 _Check_return_ HRESULT PasswordBox::SetRevealButtonPressed(bool userPressed)
 {
-    m_revealButtonPressed = userPressed;
+    static_cast<CPasswordBox*>(GetHandle())->m_revealButtonPressed = userPressed;
 
     // Resetting reveal button pressed flag will also reset the toggle button to unchecked state
     if (!userPressed)
@@ -1169,11 +1177,10 @@ _Check_return_ HRESULT PasswordBox::PasteFromClipboardImpl()
     return S_OK;
 }
 
-// static
-_Check_return_ HRESULT PasswordBox::OnPasswordChangingHandler(_In_ CPasswordBox* const nativePasswordBox, _In_ bool passwordChanged)
+_Check_return_ HRESULT CPasswordBox::RaisePasswordChanging(_In_ bool passwordChanged)
 {
     ctl::ComPtr<DependencyObject> peer;
-    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(nativePasswordBox, &peer));
+    IFC_RETURN(DirectUI::DependencyObject::FindRuntimeInterface(this, &peer));
 
     if (!peer)
     {
@@ -1201,14 +1208,14 @@ _Check_return_ HRESULT PasswordBox::OnPasswordChangingHandler(_In_ CPasswordBox*
     return S_OK;
 }
 
-_Check_return_ HRESULT PasswordBox::OnContextMenuOpeningHandler(_In_ CDependencyObject* const pNativePasswordBox, _In_ XFLOAT cursorLeft, _In_ XFLOAT cursorTop, _Out_ bool& handled)
+_Check_return_ HRESULT CPasswordBox::RaiseContextMenuOpening(_In_ XFLOAT cursorLeft, _In_ XFLOAT cursorTop, _Out_ bool& handled)
 {
-    return (TextControlHelper::OnContextMenuOpeningHandler<IPasswordBox, PasswordBox>(pNativePasswordBox, cursorLeft, cursorTop, handled));
+    return (TextControlHelper::OnContextMenuOpeningHandler<IPasswordBox, PasswordBox>(this, cursorLeft, cursorTop, handled));
 }
 
-_Check_return_ HRESULT PasswordBox::QueueUpdateSelectionFlyoutVisibility(_In_ CDependencyObject *pNativePasswordBox)
+_Check_return_ HRESULT CPasswordBox::EnqueueSelectionFlyoutUpdate()
 {
-    return TextControlHelper::QueueUpdateSelectionFlyoutVisibility<PasswordBox>(pNativePasswordBox);
+    return TextControlHelper::QueueUpdateSelectionFlyoutVisibility<PasswordBox>(this);
 }
 
 _Check_return_ HRESULT PasswordBox::UpdateSelectionFlyoutVisibility()

@@ -6,7 +6,6 @@
 #include <JupiterControl.h>
 #include <JupiterWindow.h>
 #include <Window.g.h>
-#include <XamlIslandRoot.g.h>
 
 using namespace DirectUI;
 using namespace DirectUISynonyms;
@@ -76,20 +75,5 @@ namespace XamlWindowing
     _Check_return_ HRESULT GetUISettings(_Out_ ctl::ComPtr<wuv::IUISettings>& spUISettings)
     {
         return DirectUI::DXamlCore::GetCurrent()->GetUISettings(spUISettings);
-    }
-
-    void XamlIslandRoot_OnSizeChanged(_In_ CXamlIslandRoot* xamlIslandRoot)
-    {
-        DirectUI::XamlIslandRoot::OnSizeChangedStatic(xamlIslandRoot);
-    }
-
-    _Check_return_ HRESULT XamlIslandRoot_ReleaseContentIsland(_In_ CXamlIslandRoot* xamlIslandRoot)
-    {
-        return DirectUI::XamlIslandRoot::ReleaseContentIslandStatic(xamlIslandRoot);
-    }
-
-    _Check_return_ HRESULT XamlIslandRoot_RebuildContentIsland(_In_ CXamlIslandRoot* xamlIslandRoot)
-    {
-        return DirectUI::XamlIslandRoot::RebuildContentIslandStatic(xamlIslandRoot);
     }
 }

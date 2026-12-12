@@ -108,9 +108,7 @@ Cleanup:
     RRETURN(hr);
 }
 
-_Check_return_ HRESULT ContentControl::OnContentChangedCallback(
-    _In_ CDependencyObject* nativeTarget,
-    _In_ CValue* oldContentValue,
+_Check_return_ HRESULT CContentControl::NotifyContentChanged(
     _In_ CValue* newContentValue,
     _In_opt_ IInspectable* pValueOuter)
 {
@@ -123,7 +121,7 @@ _Check_return_ HRESULT ContentControl::OnContentChangedCallback(
     ctl::ComPtr<IInspectable> spNewContentValueUnwrapped;
     bool areEqual = false;
 
-    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &spTarget));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(this, &spTarget));
     IFC(spTarget.As(&spContentControl));
 
     if (pValueOuter)

@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "TextBlock.h"
 #include "XamlTextOperations.h"
 #include "BindingExpression.g.h"
 #include "TextBlock.g.h"
@@ -260,11 +261,11 @@ Cleanup:
     RRETURN(hr);
 }
 
-bool TextBlock::HasDataboundText(_In_ CTextBlock* nativeTextBlock)
+bool CTextBlock::HasDataBoundText()
 {
     ctl::ComPtr<DependencyObject> textBlockAsDO;
 
-    IFCFAILFAST(DirectUI::DependencyObject::GetRuntimeInterface(nativeTextBlock, &textBlockAsDO));
+    IFCFAILFAST(DirectUI::DependencyObject::GetRuntimeInterface(this, &textBlockAsDO));
 
     if (textBlockAsDO)
     {
@@ -280,14 +281,14 @@ bool TextBlock::HasDataboundText(_In_ CTextBlock* nativeTextBlock)
     return false;
 }
 
-_Check_return_ HRESULT TextBlock::OnContextMenuOpeningHandler(_In_ CDependencyObject* const pNativeTextBlock, _In_ XFLOAT cursorLeft, _In_ XFLOAT cursorTop, _Out_ bool& handled)
+_Check_return_ HRESULT CTextBlock::RaiseContextMenuOpening(_In_ XFLOAT cursorLeft, _In_ XFLOAT cursorTop, _Out_ bool& handled)
 {
-    return (TextControlHelper::OnContextMenuOpeningHandler<ITextBlock, TextBlock>(pNativeTextBlock, cursorLeft, cursorTop, handled));
+    return (TextControlHelper::OnContextMenuOpeningHandler<ITextBlock, TextBlock>(this, cursorLeft, cursorTop, handled));
 }
 
-_Check_return_ HRESULT TextBlock::QueueUpdateSelectionFlyoutVisibility(_In_ CDependencyObject *pNativeTextBlock)
+_Check_return_ HRESULT CTextBlock::EnqueueSelectionFlyoutUpdate()
 {
-    return TextControlHelper::QueueUpdateSelectionFlyoutVisibility<TextBlock>(pNativeTextBlock);
+    return TextControlHelper::QueueUpdateSelectionFlyoutVisibility<TextBlock>(this);
 }
 
 _Check_return_ HRESULT TextBlock::UpdateSelectionFlyoutVisibility()

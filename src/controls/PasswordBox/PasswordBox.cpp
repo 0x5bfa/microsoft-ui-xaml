@@ -217,7 +217,7 @@ _Check_return_ HRESULT CPasswordBox::OnApplyTemplate()
     // ensure the password text is hidden
     IFC_RETURN(RevealPassword(FALSE));
 
-    IFC_RETURN(XamlTextEditing::PasswordBox_OnApplyTemplateHandler(this));
+    IFC_RETURN(ApplyTextTemplateParts());
 
     return S_OK;
 }
@@ -409,7 +409,7 @@ _Check_return_ HRESULT CPasswordBox::OnContentChanged(_In_ const bool fTextChang
         CEventManager *pEventManager = GetContext()->GetEventManager();
         if (pEventManager)
         {
-            IFC_RETURN(XamlTextEditing::PasswordBox_OnPasswordChangingHandler(this, fTextChanged));
+            IFC_RETURN(RaisePasswordChanging(fTextChanged));
 
             xref_ptr<CRoutedEventArgs> spArgs;
             spArgs.init(DirectUI::MakeRuntimeEventArgs<CRoutedEventArgs>());
@@ -429,7 +429,7 @@ _Check_return_ HRESULT CPasswordBox::OnContentChanged(_In_ const bool fTextChang
 
     // TextBox in the XAML layer needs to be notified when pText is changed so it can
     // update Placeholder Text visiblity.
-    IFC_RETURN(XamlTextEditing::PasswordBox_ShowPlaceholderTextHandler(this, IsEmpty()));
+    IFC_RETURN(UpdatePlaceholderVisibility(IsEmpty()));
 
     // Update the visual state of the control.
     if (IsEmpty())

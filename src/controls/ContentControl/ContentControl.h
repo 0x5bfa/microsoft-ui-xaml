@@ -63,6 +63,7 @@ protected:
     bool CompareForCircularReference(_In_ CFrameworkElement *pTreeChild) final;
 
 private:
+    _Check_return_ HRESULT NotifyContentChanged(_In_ CValue* newContentValue, _In_opt_ IInspectable* pValueOuter);
     _Check_return_ HRESULT Invalidate(XUINT32 bClearChildren);
     // Fetches the child TextBlock of the default template if we are using the default template; null otherwise.
     xref_ptr<CTextBlock> GetTextBlockChildOfDefaultTemplate(_In_ bool fAllowNullContent);

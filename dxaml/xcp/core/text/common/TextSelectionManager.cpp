@@ -2,9 +2,10 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "RichTextBlock.h"
+#include "TextBlock.h"
 
 #include <XamlFlyouts.h>
-#include <XamlTextEditing.h>
 #include "TextSelectionManager.h"
 #include "Gripper.h"
 #include "LinkedRichTextBlockView.h"
@@ -3370,11 +3371,11 @@ _Check_return_ HRESULT TextSelectionManager::QueueUpdateSelectionFlyoutVisibilit
 
         if (owner->GetTypeIndex() == KnownTypeIndex::TextBlock)
         {
-            IFC_RETURN(XamlTextEditing::TextBlock_QueueUpdateSelectionFlyoutVisibility(owner));
+            IFC_RETURN(static_cast<CTextBlock*>(owner)->EnqueueSelectionFlyoutUpdate());
         }
         else if (owner->GetTypeIndex() == KnownTypeIndex::RichTextBlock)
         {
-            IFC_RETURN(XamlTextEditing::RichTextBlock_QueueUpdateSelectionFlyoutVisibility(owner));
+            IFC_RETURN(static_cast<CRichTextBlock*>(owner)->EnqueueSelectionFlyoutUpdate());
         }
     }
 

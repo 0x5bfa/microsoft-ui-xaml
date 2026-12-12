@@ -34,9 +34,21 @@ private:
     xstring_ptr& m_string;
 };
 
+namespace DirectUI { class PasswordBox; }
+
 class CPasswordBox : public CTextBoxBase
 {
+    friend class DirectUI::PasswordBox;
+    bool m_revealButtonPressed = false;
+    bool m_revealButtonIsCheckBox = false;
+
 public:
+    _Check_return_ HRESULT ApplyTextTemplateParts();
+    _Check_return_ HRESULT UpdatePlaceholderVisibility(_In_ bool isEnabled);
+    _Check_return_ HRESULT RaisePasswordChanging(_In_ bool passwordChanged);
+    _Check_return_ HRESULT RaiseContextMenuOpening(_In_ XFLOAT cursorLeft, _In_ XFLOAT cursorTop, _Out_ bool& handled);
+    _Check_return_ HRESULT EnqueueSelectionFlyoutUpdate();
+
     DECLARE_UNIFIED_ALLOCATOR(CPasswordBox);
 
     // Public properties.
