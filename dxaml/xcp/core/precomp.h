@@ -120,8 +120,6 @@
 #include "ManipulationCompletedEventArgs.h"
 #include "ManipulationStartingEventArgs.h"
 #include "ManipulationInertiaStartingEventArgs.h"
-#include "SvgImageSourceOpenedEventArgs.h"
-#include "SvgImageSourceFailedEventArgs.h"
 
 #include <perf.h>
 

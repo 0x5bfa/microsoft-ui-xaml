@@ -26,8 +26,7 @@
 #include <XamlServiceProviderContext.h>
 #include <XamlQualifiedObject.h>
 #include <SvgImageSource.h>
-#include <SvgImageSourceOpenedEventArgs.h>
-#include <SvgImageSourceFailedEventArgs.h>
+#include "ImageLoadEventArgs.h"
 #include <DXamlServices.h>
 #include <RootScale.h>
 #include <shlwapi.h>
@@ -1812,7 +1811,6 @@ CImageSource::FireImageFailed(_In_ XUINT32 iErrorCode)
             else
             {
                 ASSERT(OfTypeByIndex<KnownTypeIndex::SvgImageSource>());
-                auto svgImageSourceFailedEventArgs = DirectUI::MakeRuntimeEventArgsRef<CSvgImageSourceFailedEventArgs>();
                 DirectUI::SvgImageSourceLoadStatus status;
                 switch(iErrorCode)
                 {
@@ -1834,13 +1832,9 @@ CImageSource::FireImageFailed(_In_ XUINT32 iErrorCode)
                     }
                 }
 
-                IFC_RETURN(svgImageSourceFailedEventArgs->put_Status(status));
-                pEventManager->Raise(
-                    EventHandle(KnownEventIndex::SvgImageSource_OpenFailed),
-                    true,
-                    this,
-                    svgImageSourceFailedEventArgs
-                    );
+                ctl::ComPtr<IInspectable> args;
+                IFC_RETURN(CreateSvgImageSourceFailedEventArgs(status, args.ReleaseAndGetAddressOf()));
+                pEventManager->RaiseRuntimeEvent(EventHandle(KnownEventIndex::SvgImageSource_OpenFailed), this, args.Get());
             }
         }
     }
@@ -1950,13 +1944,9 @@ CImageSource::FireImageOpened()
         }
         else
         {
-            auto openedEventArgs = DirectUI::MakeRuntimeEventArgsRef<CSvgImageSourceOpenedEventArgs>();
-            pEventManager->Raise(
-                EventHandle(KnownEventIndex::SvgImageSource_Opened),
-                true,
-                this,
-                openedEventArgs
-                );
+            ctl::ComPtr<IInspectable> args;
+            IFC_RETURN(CreateSvgImageSourceOpenedEventArgs(args.ReleaseAndGetAddressOf()));
+            pEventManager->RaiseRuntimeEvent(EventHandle(KnownEventIndex::SvgImageSource_Opened), this, args.Get());
         }
     }
 

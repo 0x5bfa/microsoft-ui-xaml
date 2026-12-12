@@ -21,6 +21,7 @@
 #include <winrt/Microsoft.UI.Xaml.h>
 #include <winrt/Microsoft.UI.Xaml.Controls.h>
 #include <winrt/Microsoft.UI.Xaml.Media.h>
+#include <winrt/Microsoft.UI.Xaml.Media.Imaging.h>
 
 // Namespaces.
 extern const MetaDataNamespace c_aNamespaces[KnownNamespaceCount] =
@@ -7295,8 +7296,8 @@ extern const MetaDataTypeNameInfo c_aTypeNameInfos[KnownTypeCount] =
     },
     // Microsoft.UI.Xaml.Media.LoadedImageSourceLoadCompletedEventArgs
     {
-        XSTRING_PTR_STORAGE(L"LoadedImageSourceLoadCompletedEventArgs"), // Name
-        XSTRING_PTR_STORAGE(L"Microsoft.UI.Xaml.Media.LoadedImageSourceLoadCompletedEventArgs"), // Full name
+        DirectUI::ProjectedTypeName<winrt::Microsoft::UI::Xaml::Media::LoadedImageSourceLoadCompletedEventArgs>(), // Name
+        DirectUI::ProjectedTypeFullName<winrt::Microsoft::UI::Xaml::Media::LoadedImageSourceLoadCompletedEventArgs>(), // Full name
         KnownNamespaceIndex::Microsoft_UI_Xaml_Media, // Declaring namespace index
     },
     // Microsoft.UI.Xaml.Media.LoadedImageSurface
@@ -7649,14 +7650,14 @@ extern const MetaDataTypeNameInfo c_aTypeNameInfos[KnownTypeCount] =
     },
     // Microsoft.UI.Xaml.Media.Imaging.SvgImageSourceFailedEventArgs
     {
-        XSTRING_PTR_STORAGE(L"SvgImageSourceFailedEventArgs"), // Name
-        XSTRING_PTR_STORAGE(L"Microsoft.UI.Xaml.Media.Imaging.SvgImageSourceFailedEventArgs"), // Full name
+        DirectUI::ProjectedTypeName<winrt::Microsoft::UI::Xaml::Media::Imaging::SvgImageSourceFailedEventArgs>(), // Name
+        DirectUI::ProjectedTypeFullName<winrt::Microsoft::UI::Xaml::Media::Imaging::SvgImageSourceFailedEventArgs>(), // Full name
         KnownNamespaceIndex::Microsoft_UI_Xaml_Media_Imaging, // Declaring namespace index
     },
     // Microsoft.UI.Xaml.Media.Imaging.SvgImageSourceOpenedEventArgs
     {
-        XSTRING_PTR_STORAGE(L"SvgImageSourceOpenedEventArgs"), // Name
-        XSTRING_PTR_STORAGE(L"Microsoft.UI.Xaml.Media.Imaging.SvgImageSourceOpenedEventArgs"), // Full name
+        DirectUI::ProjectedTypeName<winrt::Microsoft::UI::Xaml::Media::Imaging::SvgImageSourceOpenedEventArgs>(), // Name
+        DirectUI::ProjectedTypeFullName<winrt::Microsoft::UI::Xaml::Media::Imaging::SvgImageSourceOpenedEventArgs>(), // Full name
         KnownNamespaceIndex::Microsoft_UI_Xaml_Media_Imaging, // Declaring namespace index
     },
     // Microsoft.UI.Xaml.Media.SystemBackdrop
@@ -21258,7 +21259,7 @@ extern constexpr IID c_aTypeUUIDs[KnownTypeCount] =
     GUID{} /*GUID_NULL*/,
     GUID{} /*GUID_NULL*/,
     GUID{} /*GUID_NULL*/,
-    __uuidof(ABI::Microsoft::UI::Xaml::Media::ILoadedImageSourceLoadCompletedEventArgs),
+    DirectUI::ProjectedTypeId<winrt::Microsoft::UI::Xaml::Media::LoadedImageSourceLoadCompletedEventArgs>(),
     __uuidof(ABI::Microsoft::UI::Xaml::Media::ILoadedImageSurface),
     GUID{} /*GUID_NULL*/,
     __uuidof(ABI::Microsoft::UI::Xaml::Input::IManipulationPivot),
@@ -21317,8 +21318,8 @@ extern constexpr IID c_aTypeUUIDs[KnownTypeCount] =
     __uuidof(ABI::Microsoft::UI::Xaml::IStateTriggerBase),
     __uuidof(ABI::Windows::Foundation::IReference<HSTRING>),
     __uuidof(ABI::Microsoft::UI::Xaml::IStyle),
-    __uuidof(ABI::Microsoft::UI::Xaml::Media::Imaging::ISvgImageSourceFailedEventArgs),
-    __uuidof(ABI::Microsoft::UI::Xaml::Media::Imaging::ISvgImageSourceOpenedEventArgs),
+    DirectUI::ProjectedTypeId<winrt::Microsoft::UI::Xaml::Media::Imaging::SvgImageSourceFailedEventArgs>(),
+    DirectUI::ProjectedTypeId<winrt::Microsoft::UI::Xaml::Media::Imaging::SvgImageSourceOpenedEventArgs>(),
     __uuidof(ABI::Microsoft::UI::Xaml::Media::ISystemBackdrop),
     __uuidof(ABI::Microsoft::UI::Xaml::ITargetPropertyPath),
     GUID{} /*GUID_NULL*/,

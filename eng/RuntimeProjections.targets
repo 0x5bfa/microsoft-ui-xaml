@@ -21,7 +21,7 @@
 
     <Target Name="GenerateXamlRuntimeProjections" BeforeTargets="ClCompile" DependsOnTargets="ResolveProjectReferences"
             Inputs="@(XamlRuntimeProjectionMetadata);$(XamlRuntimeCppWinRT);$(MSBuildAllProjects)"
-            Outputs="$(XamlRuntimeProjections)winrt\Microsoft.UI.Xaml.h;$(XamlRuntimeProjections)winrt\Microsoft.UI.Xaml.Media.h;$(XamlRuntimeProjections)winrt\Microsoft.UI.Xaml.Controls.h">
+            Outputs="$(XamlRuntimeProjections)winrt\Microsoft.UI.Xaml.h;$(XamlRuntimeProjections)winrt\Microsoft.UI.Xaml.Media.h;$(XamlRuntimeProjections)winrt\Microsoft.UI.Xaml.Controls.h;$(XamlRuntimeProjections)winrt\Microsoft.UI.Xaml.Media.Imaging.h">
         <MakeDir Directories="$(XamlRuntimeProjections)" />
         <Exec Command="&quot;$(XamlRuntimeCppWinRT)&quot; @(XamlRuntimeProjectionMetadata->'-input &quot;%(FullPath)&quot;', ' ') -output &quot;$(XamlRuntimeProjections.TrimEnd('\'))&quot;" />
     </Target>

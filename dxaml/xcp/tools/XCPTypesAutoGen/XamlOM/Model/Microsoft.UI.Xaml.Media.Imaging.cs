@@ -430,7 +430,7 @@ namespace Microsoft.UI.Xaml.Media.Imaging
     }
 
     [TypeFlags(IsCreateableFromXAML = false)]
-    [NativeName("CSvgImageSourceOpenedEventArgs")]
+    [ClassFlags(UsesCppWinRTImplementation = true)]
     [DXamlIdlGroup("coretypes2")]
     [Guids(ClassGuid = "c89fdb2d-7cd5-46c1-abbf-f989ab9f1ba1")]
     public sealed class SvgImageSourceOpenedEventArgs
@@ -440,7 +440,7 @@ namespace Microsoft.UI.Xaml.Media.Imaging
     }
 
     [TypeFlags(IsCreateableFromXAML = false)]
-    [NativeName("CSvgImageSourceFailedEventArgs")]
+    [ClassFlags(UsesCppWinRTImplementation = true)]
     [DXamlIdlGroup("coretypes2")]
     [Guids(ClassGuid = "4eb20bec-e6c4-41c6-b301-6a29da9092f8")]
     public sealed class SvgImageSourceFailedEventArgs

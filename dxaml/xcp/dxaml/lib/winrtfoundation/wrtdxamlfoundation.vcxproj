@@ -75,6 +75,9 @@
         <ClCompile Include="$(RuntimeSourcePath)\Events\CompositionTargetEventArgs.cpp">
             <AdditionalIncludeDirectories>$(XamlRuntimeProjections);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
         </ClCompile>
+        <ClCompile Include="$(RuntimeSourcePath)\Events\ImageLoadEventArgs.cpp">
+            <AdditionalIncludeDirectories>$(XamlRuntimeProjections);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+        </ClCompile>
         <ClCompile Include="$(RuntimeSourcePath)\Events\SizeChangedEventArgs.cpp">
             <AdditionalIncludeDirectories>$(XamlRuntimeProjections);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
         </ClCompile>

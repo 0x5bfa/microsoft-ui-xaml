@@ -2817,7 +2817,7 @@ namespace Microsoft.UI.Xaml.Media
 
     [DXamlIdlGroup("coretypes2")]
     [TypeFlags(IsCreateableFromXAML = false)]
-    [NativeName("CLoadedImageSourceLoadCompletedEventArgs")]
+    [ClassFlags(UsesCppWinRTImplementation = true)]
     [Guids(ClassGuid = "aa99f55f-dacc-4b3e-83ff-320212048875")]
     public sealed class LoadedImageSourceLoadCompletedEventArgs
         : Microsoft.UI.Xaml.EventArgs

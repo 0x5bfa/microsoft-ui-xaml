@@ -3,12 +3,11 @@
 
 #include "precomp.h"
 #include "ClipboardEventArgs.h"
-#include "WeakReferenceSource.h"
 #include "eventmgr.h"
 
 #undef WINRT_LEAN_AND_MEAN
 #include <winrt/Microsoft.UI.Xaml.Controls.h>
-#include "RuntimeEventInterface.h"
+#include "ProjectedEventArgs.h"
 
 namespace DirectUI
 {
@@ -16,69 +15,19 @@ namespace DirectUI
     {
         namespace controls = winrt::Microsoft::UI::Xaml::Controls;
 
-        template <typename RuntimeClass, typename AbiInterface>
-        class ClipboardEventArgs : public ctl::WeakReferenceSource
+        template <typename Event>
+        class ClipboardProperties final : public RuntimeEventInterface<ClipboardProperties<Event>, typename Event::Interface, Event>
         {
-            using Interface = winrt::default_interface<RuntimeClass>;
-            static_assert(winrt::guid_of<Interface>() == winrt::guid{ __uuidof(AbiInterface) });
-
-            class Abi final : public RuntimeEventInterface<Abi, Interface, ClipboardEventArgs>
-            {
-                using Base = RuntimeEventInterface<Abi, Interface, ClipboardEventArgs>;
-
-            public:
-                using Base::Base;
-
-                bool Handled() const noexcept { return this->m_owner.m_handled; }
-                void Handled(bool handled) noexcept { this->m_owner.m_handled = handled; }
-            };
-
-            BEGIN_INTERFACE_MAP(ClipboardEventArgs, ctl::WeakReferenceSource)
-                INTERFACE_ENTRY(ClipboardEventArgs, AbiInterface)
-            END_INTERFACE_MAP(ClipboardEventArgs, ctl::WeakReferenceSource)
+            using Base = RuntimeEventInterface<ClipboardProperties<Event>, typename Event::Interface, Event>;
 
         public:
-            void CheckReadable() const
-            {
-                winrt::check_hresult(CheckThread());
-                if (m_closed)
-                {
-                    winrt::throw_hresult(RO_E_CLOSED);
-                }
-            }
+            using Base::Base;
 
-            bool IsHandled() const noexcept { return m_handled; }
-
-            _Check_return_ HRESULT EndShutdown() override
-            {
-                m_closed = true;
-                return S_OK;
-            }
-
-        protected:
-            HRESULT QueryInterfaceImpl(REFIID iid, _Outptr_ void** value) override
-            {
-                if (InlineIsEqualGUID(iid, __uuidof(AbiInterface)))
-                {
-                    *value = winrt::to_abi<Interface>(&m_abi);
-                    AddRefOuter();
-                    return S_OK;
-                }
-
-                return ctl::WeakReferenceSource::QueryInterfaceImpl(iid, value);
-            }
-
-            HRESULT GetRuntimeClassNameImpl(_Out_ HSTRING* className) override
-            {
-                constexpr auto name = winrt::name_of<RuntimeClass>();
-                IFC_RETURN(WindowsCreateString(name.data(), static_cast<UINT32>(name.size()), className));
-                return S_OK;
-            }
+            bool Handled() const noexcept { return m_handled; }
+            void Handled(bool handled) noexcept { m_handled = handled; }
 
         private:
             bool m_handled = false;
-            bool m_closed = false;
-            Abi m_abi{ *this };
         };
 
         template <typename RuntimeClass, typename AbiInterface>
@@ -90,7 +39,7 @@ namespace DirectUI
                 return false;
             }
 
-            using Event = ClipboardEventArgs<RuntimeClass, AbiInterface>;
+            using Event = ProjectedEventArgs<RuntimeClass, AbiInterface, ClipboardProperties>;
             ctl::ComPtr<Event> args;
             if (FAILED(CreateRuntimeEventInstance(args.ReleaseAndGetAddressOf())))
             {
@@ -98,7 +47,7 @@ namespace DirectUI
             }
 
             eventManager->RaiseRuntimeEvent(EventHandle(event), &sender, ctl::as_iinspectable(args.Get()), true /* raiseSync */);
-            return args->IsHandled();
+            return args->GetProperties().Handled();
         }
     }
 

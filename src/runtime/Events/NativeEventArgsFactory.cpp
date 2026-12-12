@@ -30,7 +30,6 @@
 #include "IsEnabledChangedEventArgs.h"
 #include "IsTextTrimmedChangedEventArgs.h"
 #include "KeyboardEventArgs.h"
-#include "LoadedImageSourceLoadCompletedEventArgs.h"
 #include "LosingFocusEventArgs.h"
 #include "ManipulationCompletedEventArgs.h"
 #include "ManipulationDeltaEventArgs.h"
@@ -41,8 +40,6 @@
 #include "RightTappedEventArgs.h"
 #include "RoutedEventArgs.h"
 #include "SplitViewPaneClosingEventArgs.h"
-#include "SvgImageSourceFailedEventArgs.h"
-#include "SvgImageSourceOpenedEventArgs.h"
 #include "TappedEventArgs.h"
 #include "TextChangedEventArgs.h"
 #include "TextCompositionEventArgs.h"
@@ -76,7 +73,6 @@
 #include "IsEnabledChangedEventArgs.g.h"
 #include "IsTextTrimmedChangedEventArgs.g.h"
 #include "KeyRoutedEventArgs.g.h"
-#include "LoadedImageSourceLoadCompletedEventArgs.g.h"
 #include "LosingFocusEventArgs.g.h"
 #include "ManipulationCompletedRoutedEventArgs.g.h"
 #include "ManipulationDeltaRoutedEventArgs.g.h"
@@ -88,8 +84,6 @@
 #include "RightTappedRoutedEventArgs.g.h"
 #include "RoutedEventArgs.g.h"
 #include "SplitViewPaneClosingEventArgs.g.h"
-#include "SvgImageSourceFailedEventArgs.g.h"
-#include "SvgImageSourceOpenedEventArgs.g.h"
 #include "TappedRoutedEventArgs.g.h"
 #include "TextChangedEventArgs.g.h"
 #include "TextCompositionChangedEventArgs.g.h"
@@ -234,11 +228,6 @@ namespace DirectUI
         return UnifiedEventArgs<CKeyEventArgs, KeyRoutedEventArgs>::Allocate(construct, arguments);
     }
 
-    CEventArgs* AllocateRuntimeEventArgs(CLoadedImageSourceLoadCompletedEventArgs*, ConstructEventArgs construct, void* arguments)
-    {
-        return UnifiedEventArgs<CLoadedImageSourceLoadCompletedEventArgs, LoadedImageSourceLoadCompletedEventArgs>::Allocate(construct, arguments);
-    }
-
     CEventArgs* AllocateRuntimeEventArgs(CLosingFocusEventArgs*, ConstructEventArgs construct, void* arguments)
     {
         return UnifiedEventArgs<CLosingFocusEventArgs, LosingFocusEventArgs>::Allocate(construct, arguments);
@@ -297,16 +286,6 @@ namespace DirectUI
     CEventArgs* AllocateRuntimeEventArgs(CStartupEventArgs*, ConstructEventArgs construct, void* arguments)
     {
         return UnifiedEventArgs<CStartupEventArgs, EventArgs>::Allocate(construct, arguments);
-    }
-
-    CEventArgs* AllocateRuntimeEventArgs(CSvgImageSourceFailedEventArgs*, ConstructEventArgs construct, void* arguments)
-    {
-        return UnifiedEventArgs<CSvgImageSourceFailedEventArgs, SvgImageSourceFailedEventArgs>::Allocate(construct, arguments);
-    }
-
-    CEventArgs* AllocateRuntimeEventArgs(CSvgImageSourceOpenedEventArgs*, ConstructEventArgs construct, void* arguments)
-    {
-        return UnifiedEventArgs<CSvgImageSourceOpenedEventArgs, SvgImageSourceOpenedEventArgs>::Allocate(construct, arguments);
     }
 
     CEventArgs* AllocateRuntimeEventArgs(CTappedEventArgs*, ConstructEventArgs construct, void* arguments)

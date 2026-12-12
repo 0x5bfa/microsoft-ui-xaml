@@ -210,7 +210,6 @@
 #include "textchangedeventargs.h"
 #include "InputPointEventArgs.h"
 #include "DownloadProgressEventArgs.h"
-#include "SvgImageSourceFailedEventArgs.h"
 #include "keyboardeventargs.h"
 #include "CharacterReceivedeventargs.h"
 #include "ErrorService.h"
@@ -297,7 +296,6 @@
 #include "MsResourceHelpers.h"
 #include "CInputScope.h"
 
-#include "LoadedImageSourceLoadCompletedEventArgs.h"
 #include "LoadedImageSurface.h"
 #include "ImageReloadManager.h"
 #include "AutomationPeerCollection.h"
