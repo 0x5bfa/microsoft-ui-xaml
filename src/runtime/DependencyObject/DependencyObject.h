@@ -13,6 +13,7 @@
 #include <InputActivationBehavior.h>
 
 struct PropertyChangedParams;
+class CDependencyObject;
 enum class KnownPropertyIndex : UINT16;
 enum class KnownTypeIndex : UINT16;
 enum ValueOperation;
@@ -34,6 +35,8 @@ namespace DirectUI
     struct RuntimeEffectiveValues;
     class IDispatcher;
     class DependencyObject;
+    class DXamlCore;
+    class RuntimeControlLifetime;
     class Control;
     interface IDPChangedEventSource;
     interface IInheritanceContextChangedEventSource;
@@ -120,6 +123,11 @@ namespace DirectUI
         static _Check_return_ HRESULT ResolveRuntimeInterface(
             _In_ CDependencyObject* object, _In_opt_ IInspectable* outer, InterfaceLookup lookup,
             bool innerReference, _Out_opt_ bool* pendingDelete, _Outptr_result_maybenull_ DependencyObject** result);
+        static _Check_return_ HRESULT PublishRuntimeInterface(
+            _In_ DXamlCore* runtime, _In_ CDependencyObject* object, _In_ DependencyObject* instance,
+            _In_opt_ RuntimeControlLifetime* lifetime, _Outptr_ DependencyObject** result);
+
+        virtual RuntimeControlLifetime* GetRuntimeControlLifetime() const noexcept { return nullptr; }
 
     protected:
         // Constructors/destructors.
@@ -171,31 +179,6 @@ namespace DirectUI
 
         static _Check_return_ HRESULT FindRuntimeInterface(_In_ CDependencyObject* pDO, _Out_ bool *pIsPendingDelete, _COM_Outptr_ DependencyObject** ppObject);
         static _Check_return_ HRESULT TryGetRuntimeInterface(_In_ CDependencyObject* pDO, _COM_Outptr_ DependencyObject** ppObject);
-
-        static _Check_return_ HRESULT InitializeFrameworkObject(
-            _In_ CDependencyObject* pCoreDO,
-            _In_opt_ IInspectable* pOuter,
-            _Out_ IInspectable** ppNewInstance)
-        {
-            HRESULT hr = S_OK;
-            DependencyObject* pDO = nullptr;
-
-            IFCEXPECT(pCoreDO != nullptr);
-            IFCPTR(ppNewInstance);
-
-            pDO = pCoreDO->AcquireUnifiedFrameworkObject(pOuter);
-            if (!pDO)
-            {
-                IFC(E_FAIL);
-            }
-            IFC(pDO->Initialize(pCoreDO));
-            *ppNewInstance = ctl::as_iinspectable(pDO);
-            pDO = nullptr;
-
-        Cleanup:
-            ctl::release_interface_inner(pDO);
-            RRETURN(hr);
-        }
 
         // Verify that we're executing on the thread this DO belongs to.
         _Check_return_ HRESULT CheckThread() const final;
@@ -546,7 +529,7 @@ namespace DirectUI
 
         _Check_return_ HRESULT ClearEffectiveValueEntryExpression(_In_ EffectiveValueEntry* pValueEntry);
 
-        _Check_return_ HRESULT DisconnectFrameworkPeer(bool fFinalRelease);
+        _Check_return_ HRESULT CloseRuntimeObject(bool finalRelease);
 
         _Check_return_ HRESULT RaiseDPChanged(_In_ const CDependencyProperty* pDP);
 

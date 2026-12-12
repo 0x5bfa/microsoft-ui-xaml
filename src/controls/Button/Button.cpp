@@ -133,6 +133,17 @@ _Check_return_ HRESULT CButtonBase::CreateAppBarButton(_Outptr_ CDependencyObjec
     return S_OK;
 }
 
+void CButtonBase::SuppressFlyoutOpening()
+{
+    ASSERT(OfTypeByIndex<KnownTypeIndex::Button>());
+    // Input can reach a native-created button before its WinRT identity is published.
+    const auto lifetime = GetRuntimeControlLifetime();
+    if (lifetime)
+    {
+        static_cast<Button&>(lifetime->Object()).m_suppressFlyoutOpening = true;
+    }
+}
+
 HRESULT Button::QueryInterfaceImpl(REFIID iid, _Outptr_ void** value)
 {
     if (InlineIsEqualGUID(iid, __uuidof(Button)))
@@ -287,31 +298,23 @@ Cleanup:
 
 IFACEMETHODIMP Button::OnPointerCanceled(_In_ xaml_input::IPointerRoutedEventArgs* args)
 {
-    ClearFlyoutOpeningSuppression();
+    m_suppressFlyoutOpening = false;
     IFC_RETURN(ButtonBase::OnPointerCanceled(args));
     return S_OK;
 }
 
 IFACEMETHODIMP Button::OnPointerCaptureLost(_In_ xaml_input::IPointerRoutedEventArgs* args)
 {
-    ClearFlyoutOpeningSuppression();
+    m_suppressFlyoutOpening = false;
     IFC_RETURN(ButtonBase::OnPointerCaptureLost(args));
     return S_OK;
 }
 
 IFACEMETHODIMP Button::OnPointerExited(_In_ xaml_input::IPointerRoutedEventArgs* args)
 {
-    ClearFlyoutOpeningSuppression();
+    m_suppressFlyoutOpening = false;
     IFC_RETURN(ButtonBase::OnPointerExited(args));
     return S_OK;
-}
-
-void Button::ClearFlyoutOpeningSuppression()
-{
-    if (auto button = static_cast<CButtonBase*>(GetHandle()))
-    {
-        button->SetFlyoutOpeningSuppressed(false);
-    }
 }
 
 // Open the associated Flyout next to the Button.
@@ -319,11 +322,10 @@ _Check_return_ HRESULT Button::OpenAssociatedFlyout()
 {
     auto resetSuppressionOnExit = wil::scope_exit([this]()
     {
-        ClearFlyoutOpeningSuppression();
+        m_suppressFlyoutOpening = false;
     });
 
-    const auto button = static_cast<CButtonBase*>(GetHandle());
-    if (!button || !button->IsFlyoutOpeningSuppressed())
+    if (m_bIsDisconnectedFromCore || !m_suppressFlyoutOpening)
     {
         ctl::ComPtr<xaml_primitives::IFlyoutBase> spFlyoutBase;
         IFC_RETURN(get_Flyout(&spFlyoutBase));

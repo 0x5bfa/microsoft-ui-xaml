@@ -25,26 +25,11 @@ protected:
     _Check_return_ HRESULT LeaveImpl(_In_ CDependencyObject* namescopeOwner, _In_ LeaveParams params) override;
 
 public:
-    struct InputState
-    {
-        ABI::Windows::Foundation::Point pointerPosition{};
-        BOOLEAN m_bIsPointerCaptured{ FALSE };
-        bool m_bIsSpaceOrEnterKeyDown{ false };
-        bool m_bIsNavigationAcceptOrGamepadAKeyDown{ false };
-        bool m_bIsPointerLeftButtonDown{ false };
-        bool acceptsReturn{ false };
-        bool shouldPerformActions{ false };
-        bool handlesKeyboardInput{ true };
-    };
-
-    InputState& GetInputState() { return m_inputState; }
-
     static _Check_return_ HRESULT Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters);
     static _Check_return_ HRESULT CreateButton(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters);
     static _Check_return_ HRESULT CreateAppBarButton(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters);
 
-    void SetFlyoutOpeningSuppressed(bool suppressed) { m_suppressFlyoutOpening = suppressed; }
-    bool IsFlyoutOpeningSuppressed() const { return m_suppressFlyoutOpening; }
+    void SuppressFlyoutOpening();
 
     KnownTypeIndex GetTypeIndex() const override
     {
@@ -58,6 +43,4 @@ public:
 
 private:
     const KnownTypeIndex m_type;
-    InputState m_inputState;
-    bool m_suppressFlyoutOpening = false;
 };

@@ -3,6 +3,7 @@
 
 #include "precomp.h"
 #include "DependencyObject.h"
+#include "RuntimeControlObject.h"
 #include "BindingExpression.g.h"
 #include "DependencyPropertyChangedEventArgs.g.h"
 #include "ToolTip_Partial.h"
@@ -39,6 +40,18 @@ struct DirectUI::RuntimeEffectiveValues
 {
     containers::vector_map<KnownPropertyIndex, std::unique_ptr<EffectiveValueEntry>> entries;
 };
+
+DependencyObject* CDependencyObject::GetRuntimeInterfaceNoRef() const
+{
+    const auto lifetime = GetRuntimeControlLifetime();
+    return lifetime ? lifetime->GetPublishedObject() : GetLegacyRuntimeInterfaceNoRef();
+}
+
+bool CDependencyObject::IsRuntimeInterfaceClosing() const
+{
+    const auto lifetime = GetRuntimeControlLifetime();
+    return lifetime ? lifetime->IsClosing() : IsUnifiedFrameworkObjectDisconnected();
+}
 
 _Check_return_ HRESULT DependencyObject::ActivateRuntimeObject(_In_ KnownTypeIndex type, _COM_Outptr_ DependencyObject** result)
 {
@@ -134,29 +147,54 @@ _Check_return_ HRESULT DependencyObject::ResolveRuntimeInterface(
         }
     }
 
-    if (auto instance = object->GetRuntimeInterfaceNoRef())
+    const auto lifetime = object->GetRuntimeControlLifetime();
+    if (auto instance = lifetime ? lifetime->GetPublishedObject() : object->GetLegacyRuntimeInterfaceNoRef())
     {
         if (innerReference)
         {
             // The controlling unknown can already be unreachable.
-            ctl::addref_interface_inner(instance);
-            *result = instance;
-            return S_OK;
-        }
-
-        {
-            AutoReentrantReferenceLock lock(runtime);
-            if (instance->IsReachable())
+            if (!lifetime)
             {
-                ctl::addref_interface(instance);
+                ctl::addref_interface_inner(instance);
                 *result = instance;
                 return S_OK;
             }
-            if (instance->AllowResurrection())
+            if (instance->TryAddRefDirect())
             {
-                instance->Resurrect();
-                ctl::addref_interface(instance);
                 *result = instance;
+                return S_OK;
+            }
+        }
+        else
+        {
+            bool releaseInnerPin = false;
+            {
+                AutoReentrantReferenceLock lock(runtime);
+                if (!lifetime || lifetime->GetPublishedObject() == instance)
+                {
+                    const bool reachable = instance->IsReachable();
+                    if ((reachable || instance->AllowResurrection()) && (!lifetime || instance->TryAddRefDirect()))
+                    {
+                        if (!reachable)
+                        {
+                            instance->Resurrect();
+                        }
+                        if (!lifetime || instance->IsComposed())
+                        {
+                            ctl::addref_interface(instance);
+                            releaseInnerPin = lifetime != nullptr;
+                        }
+                        *result = instance;
+                    }
+                }
+            }
+            if (releaseInnerPin)
+            {
+                // Dropping the inner pin may run final-release callbacks.
+                ctl::release_interface_inner(instance);
+            }
+            if (*result)
+            {
                 return S_OK;
             }
         }
@@ -168,7 +206,7 @@ _Check_return_ HRESULT DependencyObject::ResolveRuntimeInterface(
         return S_OK;
     }
 
-    if (object->IsUnifiedFrameworkObjectDisconnected())
+    if (object->IsRuntimeInterfaceClosing())
     {
         if (pendingDelete)
         {
@@ -185,16 +223,36 @@ _Check_return_ HRESULT DependencyObject::ResolveRuntimeInterface(
     }
 
     IFCEXPECT_RETURN(object->GetTypeIndex() != KnownTypeIndex::UnknownType);
-    ctl::ComPtr<IInspectable> inspectable;
-    IFC_NOTRACE_RETURN(InitializeFrameworkObject(object, outer, &inspectable));
+    if (lifetime)
+    {
+        // WinRT activation and the parser take the initial COM reference from
+        // the object they already own. Native-only creation can stay unpublished.
+        IFC_NOTRACE_RETURN(lifetime->BeginPublication(outer) ? S_OK : E_FAIL);
+        IFC_RETURN(PublishRuntimeInterface(runtime, object, &lifetime->Object(), lifetime, result));
+        return S_OK;
+    }
+
+    const auto instance = object->AcquireUnifiedFrameworkObject(outer);
+    IFC_NOTRACE_RETURN(instance ? S_OK : E_FAIL);
+    IFC_RETURN(PublishRuntimeInterface(runtime, object, instance, nullptr, result));
+    return S_OK;
+}
+
+_Check_return_ HRESULT DependencyObject::PublishRuntimeInterface(
+    _In_ DXamlCore* runtime,
+    _In_ CDependencyObject* object,
+    _In_ DependencyObject* instance,
+    _In_opt_ RuntimeControlLifetime* lifetime,
+    _Outptr_ DependencyObject** result)
+{
+    auto releaseOnFailure = wil::scope_exit([instance] { ctl::release_interface_inner(instance); });
+    IFC_NOTRACE_RETURN(instance->Initialize(object));
 
     if (EventEnabledPeerCreatedInfo())
     {
-        TracePeerCreatedInfo(reinterpret_cast<UINT64>(object), reinterpret_cast<UINT64>(inspectable.Get()));
+        TracePeerCreatedInfo(reinterpret_cast<UINT64>(object), reinterpret_cast<UINT64>(ctl::as_iinspectable(instance)));
     }
 
-    auto instance = static_cast<DependencyObject*>(static_cast<ctl::ComBase*>(inspectable.Detach()));
-    auto releaseOnFailure = wil::scope_exit([&instance] { ctl::release_interface_inner(instance); });
 #if DBG
     ReferenceTrackerLogCreate::Log(instance, object);
 #endif
@@ -205,7 +263,14 @@ _Check_return_ HRESULT DependencyObject::ResolveRuntimeInterface(
         AutoReentrantReferenceLock lock(runtime);
         const auto tracker = ctl::interface_cast<xaml_hosting::IReferenceTrackerInternal>(instance);
         IFC_RETURN(runtime->RegisterRuntimeObject(tracker, instance));
-        object->SetUnifiedFrameworkObjectConnected(true);
+        if (lifetime)
+        {
+            IFC_RETURN(lifetime->CompletePublication() ? S_OK : RO_E_CLOSED);
+        }
+        else
+        {
+            object->SetUnifiedFrameworkObjectConnected(true);
+        }
         if (rootReference)
         {
             instance->PegNoRef();
@@ -222,6 +287,7 @@ _Check_return_ HRESULT DependencyObject::ResolveRuntimeInterface(
         }
     }
 
+    IFC_RETURN(!lifetime || lifetime->GetPublishedObject() == instance ? S_OK : RO_E_CLOSED);
 #if DBG
     object->PreOnManagedPeerCreated();
 #endif
@@ -230,7 +296,9 @@ _Check_return_ HRESULT DependencyObject::ResolveRuntimeInterface(
 #if DBG
     object->PostOnManagedPeerCreated();
 #endif
+    IFC_RETURN(!lifetime || lifetime->GetPublishedObject() == instance ? S_OK : RO_E_CLOSED);
     IFC_RETURN(instance->PrepareState());
+    IFC_RETURN(!lifetime || lifetime->GetPublishedObject() == instance ? S_OK : RO_E_CLOSED);
 
     releaseOnFailure.release();
     *result = instance;
@@ -847,18 +915,19 @@ DependencyObject::~DependencyObject()
 _Check_return_ HRESULT
 DependencyObject::Initialize(CDependencyObject* pDO)
 {
-    HRESULT hr = S_OK;
-
     // Can only be called once.
     ASSERT(m_bIsDisconnectedFromCore);
     IFCEXPECT_RETURN(GetUnifiedCoreObject() == pDO);
+    if (GetRuntimeControlLifetime())
+    {
+        // Hold native state through virtual initialization, including failure
+        // before a derived implementation reaches DependencyObject::Initialize.
+        AddRefInterface(pDO);
+    }
     m_bIsDisconnectedFromCore = FALSE;
 
-    // Call standard initializer.
-    IFC(Initialize());
-
-Cleanup:
-    RRETURN(hr);
+    IFC_RETURN(Initialize());
+    return S_OK;
 }
 
 // Prepares object's state
@@ -884,7 +953,7 @@ DependencyObject::Initialize()
             AddToReferenceTrackingList();
         }
     }
-    else
+    else if (!GetRuntimeControlLifetime())
     {
         AddRefInterface(GetHandle());
     }
@@ -956,6 +1025,13 @@ IDXamlCore* DependencyObject::GetCoreForObject()
 void
 DependencyObject::OnFinalRelease()
 {
+    if (auto lifetime = GetRuntimeControlLifetime())
+    {
+        // The UI release queue may temporarily hold an inner reference after
+        // final release starts. That reference must not reopen this object.
+        lifetime->StopPublication();
+    }
+
 #if DBG
     // The framework peer is entering final release. Announce the transition through the single
     // choke point (observability only; this does not alter the release path).
@@ -975,11 +1051,8 @@ DependencyObject::OnFinalRelease()
 
     if (pCore)
     {
-        // Keep unregistering the object separate from DisconnectFrameworkPeer().
-        //
-        // DisconnectFrameworkPeer() is also called from DXamlCore::ShutdownAllPeers().
-        // That function iterates over the peer mappings and isn't written to expect a peer mapping
-        // to be removed during a call to DisconnectFrameworkPeer().
+        // The shutdown loop manages its own tracker entries. Keep removal
+        // outside the resource cleanup shared with that loop.
         pCore->UnregisterRuntimeObject(ctl::interface_cast<xaml_hosting::IReferenceTrackerInternal>(this), this);
 
         // or it could be in the ReferenceTrackingTable
@@ -988,8 +1061,7 @@ DependencyObject::OnFinalRelease()
 
     if (GetHandle())
     {
-        // Release peer's reference to the core object.
-        VERIFYHR(DisconnectFrameworkPeer(/* bFinalRelease */ TRUE));
+        VERIFYHR(CloseRuntimeObject(/* finalRelease */ true));
     }
 
     ctl::WeakReferenceSourceNoThreadId::OnFinalRelease();
@@ -1116,43 +1188,38 @@ DependencyObject::DisconnectFrameworkPeerCore()
 
 _Check_return_
 HRESULT
-DependencyObject::DisconnectFrameworkPeer(bool bFinalRelease)
+DependencyObject::CloseRuntimeObject(bool finalRelease)
 {
-    HRESULT hr = S_OK;
-
-    // We shouldn't reenter
+    const auto lifetime = GetRuntimeControlLifetime();
+    if (lifetime && !lifetime->BeginResourceRelease())
+    {
+        return S_OK;
+    }
     ASSERT(!m_bIsDisconnected);
 
-    DependencyObject* pThis = this;
-
-    if (!bFinalRelease)
+    // Shutdown can drop self-references and reenter application code. Keep the
+    // inner identity alive through that cleanup without taking the tracker lock.
+    if (!finalRelease)
     {
-        // Take a reference to keep this object alive during the shutdown path. There are
-        // cases where re-entrancy happens (mainly because of our self-references in m_pM3Parents),
-        // so we need to make sure that we can safely de-reference things all the time. We guarantee
-        // safe access by doing this add-ref, and releasing at the very end of this method.
-        // The only exception to this is when we're destructing the object. In that case re-entrancy
-        // should not be possible. We don't want to do the add-ref in that case because we'll
-        // increase the ref count from 0->1, and when we call release at the end of this method,
-        // it'll go back from 1->0, invoking OnFinalRelease for a second time.
-        ctl::addref_interface_inner(pThis);
+        ctl::addref_interface_inner(this);
     }
-
-    // We don't need the AutoReentrantReferenceLock here; this object is already
-    // out of scope to the ReferenceTrackerManager, and taking it could lead to deadlock.
-    IFC(DisconnectFrameworkPeerCore());
-
-
-Cleanup:
-    if (!bFinalRelease)
+    const auto release = wil::scope_exit([this, finalRelease]
     {
-        // This call may end up releasing the last reference. There should be no re-entrances
-        // left at this point.
-        ctl::release_interface_inner(pThis);
+        if (!finalRelease)
+        {
+            ctl::release_interface_inner(this);
+        }
+    });
+
+    const auto hr = DisconnectFrameworkPeerCore();
+    if (FAILED(hr) && lifetime && GetHandle())
+    {
+        // A derived cleanup can fail before reaching the base. The native
+        // reference still has to be released before the COM lifetime ends.
+        VERIFYHR(DependencyObject::DisconnectFrameworkPeerCore());
     }
-
-    RRETURN(hr);
-
+    IFC_RETURN(hr);
+    return S_OK;
 }
 
 void DependencyObject::UpdatePegWithPossibleShutdownException(bool peg, BOOLEAN fShutdownException)
@@ -1232,7 +1299,7 @@ DependencyObject::EndShutdown()
     ctl::addref_interface_inner(pThis);
 #endif
 
-    IFC(DisconnectFrameworkPeer(/* bFinalRelease */ FALSE));
+    IFC(CloseRuntimeObject(/* finalRelease */ false));
 
 #if DBG
     if (m_ulPegRefCount > 0 && m_ulPegRefCount == m_ulPegRefCountShutDownException)
@@ -1252,7 +1319,11 @@ Cleanup:
 
 void DependencyObject::DisconnectTracking()
 {
-    if (auto* native = GetHandle())
+    if (auto lifetime = GetRuntimeControlLifetime())
+    {
+        lifetime->StopPublication();
+    }
+    else if (auto* native = GetHandle())
     {
         native->SetUnifiedFrameworkObjectConnected(false);
     }

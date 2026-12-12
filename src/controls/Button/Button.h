@@ -5,6 +5,8 @@
 
 #include "ButtonBase.g.h"
 
+class CButtonBase;
+
 namespace DirectUI
 {
     class __declspec(novtable) __declspec(uuid("17182bd4-1444-4239-bca2-8b91ee62e565")) Button : public ButtonBase
@@ -40,6 +42,7 @@ namespace DirectUI
         virtual _Check_return_ HRESULT OpenAssociatedFlyout();
 
     private:
-        void ClearFlyoutOpeningSuppression();
+        friend class ::CButtonBase;
+        bool m_suppressFlyoutOpening = false;
     };
 }

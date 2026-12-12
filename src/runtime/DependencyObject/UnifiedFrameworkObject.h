@@ -126,7 +126,7 @@ namespace DirectUI
             return &m_projection;
         }
 
-        DependencyObject* GetRuntimeInterfaceNoRef() const override
+        DependencyObject* GetLegacyRuntimeInterfaceNoRef() const override
         {
             return m_frameworkState.load(std::memory_order_acquire) == FrameworkState::Connected
                 ? const_cast<Projection*>(&m_projection)

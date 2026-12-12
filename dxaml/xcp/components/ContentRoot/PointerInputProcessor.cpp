@@ -1133,7 +1133,7 @@ _Check_return_ HRESULT PointerInputProcessor::HitTestWithLightDismissAwareness(
                                     placementTargetNoRef->OfTypeByIndex<KnownTypeIndex::Button>() &&
                                     placementTargetNoRef->IsAncestorOf(subtreeHitTestDO))
                                 {
-                                    static_cast<CButtonBase*>(placementTargetNoRef)->SetFlyoutOpeningSuppressed(true);
+                                    static_cast<CButtonBase*>(placementTargetNoRef)->SuppressFlyoutOpening();
                                 }
                                 contactDO = subtreeHitTestDO;
                                 shouldEventPassThroughLightDismissLayer = true;

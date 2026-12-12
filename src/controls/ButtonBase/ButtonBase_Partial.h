@@ -19,7 +19,20 @@ namespace DirectUI
         friend class KeyPress::ButtonBase;
 
         private:
-            CButtonBase::InputState& GetInputState() const;
+            struct InputState
+            {
+                ABI::Windows::Foundation::Point pointerPosition{};
+                BOOLEAN m_bIsPointerCaptured{ FALSE };
+                bool m_bIsSpaceOrEnterKeyDown{ false };
+                bool m_bIsNavigationAcceptOrGamepadAKeyDown{ false };
+                bool m_bIsPointerLeftButtonDown{ false };
+                bool acceptsReturn{ false };
+                bool shouldPerformActions{ false };
+                bool handlesKeyboardInput{ true };
+            };
+
+            InputState& GetInputState() { return m_inputState; }
+            InputState m_inputState;
 
             // Event registration token corresponding to subscription for
             // ICommand.CanExecuteChanged event.

@@ -114,6 +114,7 @@ class CPopup;
 namespace DirectUI
 {
     class DependencyObject;
+    class RuntimeControlLifetime;
 }
 
 namespace Microsoft { namespace UI { namespace Xaml { namespace Tests { namespace Framework { namespace DependencyObject {
@@ -654,7 +655,7 @@ public:
     // Others, once created, should never be deleted unless the CDO is being deleted too.
     bool AllowPeerResurrection()
     {
-        return !IsUnifiedFrameworkObjectDisconnected() && CanRecreateFrameworkObject();
+        return !IsRuntimeInterfaceClosing() && CanRecreateFrameworkObject();
     }
 
     virtual XUINT32 ParticipatesInManagedTreeInternal();
@@ -1501,7 +1502,15 @@ public:
 
     void SetWantsInheritanceContextChanged(bool fWantsInheritanceContextChanged) { m_bitFields.fWantsInheritanceContextChanged = fWantsInheritanceContextChanged; }
 
-    virtual DirectUI::DependencyObject* GetRuntimeInterfaceNoRef() const { return nullptr; }
+    DirectUI::DependencyObject* GetRuntimeInterfaceNoRef() const;
+    bool IsRuntimeInterfaceClosing() const;
+
+protected:
+    virtual DirectUI::RuntimeControlLifetime* GetRuntimeControlLifetime() const noexcept { return nullptr; }
+
+private:
+    friend class DirectUI::DependencyObject;
+    virtual DirectUI::DependencyObject* GetLegacyRuntimeInterfaceNoRef() const { return nullptr; }
     virtual DirectUI::DependencyObject* AcquireUnifiedFrameworkObject(_In_opt_ IInspectable*) { return nullptr; }
     virtual bool IsUnifiedFrameworkObjectDisconnected() const { return false; }
     virtual void SetUnifiedFrameworkObjectConnected(bool) {}

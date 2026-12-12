@@ -24,6 +24,8 @@ namespace ctl
     public:
         virtual HRESULT QueryInterfaceImplBase(_In_ REFIID iid, _Outptr_ void** ppObject) = 0;
 
+        IInspectable* GetControllingUnknown() const noexcept { return m_pControllingUnknown; }
+
         // Keep this non-inline to share runtime-class-name routing across ComObject instantiations and reduce DLL size.
         __declspec(noinline) HRESULT GetRuntimeClassNameBase(_Out_ HSTRING* pClassName);
 

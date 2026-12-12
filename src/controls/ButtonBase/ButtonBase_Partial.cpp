@@ -57,13 +57,6 @@ _Check_return_ HRESULT CButtonBase::LeaveImpl(_In_ CDependencyObject* namescopeO
 
 ButtonBase::ButtonBase() = default;
 
-CButtonBase::InputState& ButtonBase::GetInputState() const
-{
-    auto owner = static_cast<CButtonBase*>(GetUnifiedCoreObject());
-    ASSERT(owner);
-    return owner->GetInputState();
-}
-
 // Destroys an instance of the ButtonBase class.
 ButtonBase::~ButtonBase()
 {
@@ -79,7 +72,6 @@ ButtonBase::Initialize()
     ctl::ComPtr<xaml::IRoutedEventHandler> spLoadedEventHandler;
     EventRegistrationToken eventRegistration;
 
-    GetInputState() = {};
     IFC(ButtonBaseGenerated::Initialize());
 
     // Allow the button to respond to the ENTER key and be focused
