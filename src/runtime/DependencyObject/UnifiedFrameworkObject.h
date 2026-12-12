@@ -30,14 +30,15 @@ namespace DirectUI
         using Projection = ctl::ComObject<Framework>;
 
     public:
-        static _Check_return_ HRESULT Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+        template <typename... Args>
+        static _Check_return_ HRESULT Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters, Args&&... args)
         {
             if (parameters->m_value.GetType() == valueString)
             {
                 IFC_RETURN(E_NOTIMPL);
             }
 
-            IFC_RETURN(CreateWithNativeArgs(object, parameters->m_outer, parameters->m_pCore));
+            IFC_RETURN(CreateWithNativeArgs(object, parameters->m_outer, parameters->m_pCore, std::forward<Args>(args)...));
             return S_OK;
         }
 

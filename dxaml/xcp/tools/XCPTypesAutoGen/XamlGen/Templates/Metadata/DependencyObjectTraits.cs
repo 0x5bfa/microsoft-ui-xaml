@@ -30,7 +30,7 @@ namespace XamlGen.Templates.Metadata
         {
             this.Write(this.ToStringHelper.ToStringWithCulture(IncludeTemplate<Copyright>()));
             this.Write("\r\n\r\n#pragma once\r\n\r\n");
- foreach (var type in Model.GetAllTypeTableTypes().OfType<ClassDefinition>().Where(c => c.IsADependencyObject && !c.IsGenericType)) { 
+ foreach (var type in Model.GetAllTypeTableTypes().OfType<ClassDefinition>().Where(c => c.IsADependencyObject && !c.IsGenericType && c.CoreName != c.BaseClassInTypeTable.CoreName)) {
             this.Write("class ");
             this.Write(this.ToStringHelper.ToStringWithCulture(type.CoreName));
             this.Write(";\r\ntemplate<>\r\nstruct DependencyObjectTraits<");

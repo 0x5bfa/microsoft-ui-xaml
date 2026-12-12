@@ -64,7 +64,7 @@ if (pFlyoutBase)
 This Enter uses `visualTree = nullptr` because the flyout can be shared across
 ContentRoots. `CUIElement::LeaveImpl` had a matching `GetContextFlyout()` + `Leave`.
 
-Note: `CButton::EnterImpl` does the same thing for `Button.Flyout` but passes
+Note: `CButtonBase::EnterImpl` does the same thing for `Button.Flyout` but passes
 the **real** `EnterParams` with a valid `visualTree`.
 
 *For Microsoft contributors, see ADO PR 655767, ADO Bug 19548424*
@@ -98,7 +98,7 @@ The accelerator IS registered, but on the wrong ContentRoot.
 `contentRoot->GetAllLiveKeyboardAccelerators()` on the **island's** ContentRoot,
 which has an empty list.
 
-By contrast, `CButton::EnterImpl` passes a valid `visualTree`, so
+By contrast, `CButtonBase::EnterImpl` passes a valid `visualTree`, so
 `Button.Flyout` accelerators register on the correct ContentRoot and work.
 
 ### When accelerators appear to work

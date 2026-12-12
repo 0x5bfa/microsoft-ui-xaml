@@ -321,7 +321,6 @@ namespace OM
         private static Dictionary<string, string> ClassToHeaderMap = new Dictionary<string, string>()
         {
             { "CAutomationPeer",                    "AutomationPeer.h" },
-            { "CButton",                            "Button.h" },
             { "CButtonBase",                        "ButtonBase.h" },
             { "CCanvas",                            "Canvas.h" },
             { "CContentControl",                    "ContentControl.h" },

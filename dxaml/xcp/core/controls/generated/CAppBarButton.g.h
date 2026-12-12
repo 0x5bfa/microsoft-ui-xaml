@@ -11,16 +11,16 @@
 
 #pragma once
 
-#include "Button.h"
+#include "ButtonBase.h"
 #include <DeclareMacros.h>
 #include <Indexes.g.h>
 #include <minxcptypes.h>
 
-class CAppBarButton : public CButton
+class CAppBarButton : public CButtonBase
 {
 protected:
     CAppBarButton(_In_ CCoreServices *pCore)
-        : CButton(pCore)
+        : CButtonBase(pCore)
     {
         SetIsCustomType();
     }

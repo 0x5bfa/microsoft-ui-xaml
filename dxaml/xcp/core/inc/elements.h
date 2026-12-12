@@ -219,7 +219,7 @@ class CDependencyObject;
 #include "Flyout.h"
 #include "MenuFlyout.h"
 #include "CommandBar.h"
-#include "Button.h"
+#include "ButtonBase.h"
 
 #include "icon.h"
 

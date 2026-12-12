@@ -42,7 +42,7 @@
 
 #include "JupiterWindow.h"
 #include <DXamlServices.h>
-#include "Button.h"
+#include "ButtonBase.h"
 
 #include "PointerInputTelemetry.h"
 #include "WindowedPopupInputSiteAdapter.h"
@@ -1129,12 +1129,11 @@ _Check_return_ HRESULT PointerInputProcessor::HitTestWithLightDismissAwareness(
                                     IFC_RETURN(associatedFlyoutNoRef->GetPlacementTargetNoRef(&placementTargetNoRef));
                                 }
 
-                                if (placementTargetNoRef->IsAncestorOf(subtreeHitTestDO))
+                                if (placementTargetNoRef &&
+                                    placementTargetNoRef->OfTypeByIndex<KnownTypeIndex::Button>() &&
+                                    placementTargetNoRef->IsAncestorOf(subtreeHitTestDO))
                                 {
-                                    if (auto placementTargetAsButtonNoRef = do_pointer_cast<CButton>(placementTargetNoRef))
-                                    {
-                                        placementTargetAsButtonNoRef->SetFlyoutOpeningSuppressed(true);
-                                    }
+                                    static_cast<CButtonBase*>(placementTargetNoRef)->SetFlyoutOpeningSuppressed(true);
                                 }
                                 contactDO = subtreeHitTestDO;
                                 shouldEventPassThroughLightDismissLayer = true;

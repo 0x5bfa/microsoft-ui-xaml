@@ -25,7 +25,6 @@
 #include <windows.system.power.h>
 #include "RevealMotion.h"
 #include "focusmgr.h"
-#include "Button.h"
 #include "DXamlServices.h"
 
 using namespace DirectUI;

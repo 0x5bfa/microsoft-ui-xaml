@@ -12,13 +12,17 @@
 class CButtonBase : public CContentControl
 {
 protected:
-    CButtonBase(_In_ CCoreServices *pCore)
-        : CContentControl(pCore)
+    explicit CButtonBase(_In_ CCoreServices* core, KnownTypeIndex type = KnownTypeIndex::ButtonBase)
+        : CContentControl(core)
+        , m_type(type)
     {
         SetIsCustomType();
     }
 
     ~CButtonBase() override = default;
+
+    _Check_return_ HRESULT EnterImpl(_In_ CDependencyObject* namescopeOwner, _In_ EnterParams params) override;
+    _Check_return_ HRESULT LeaveImpl(_In_ CDependencyObject* namescopeOwner, _In_ LeaveParams params) override;
 
 public:
     struct InputState
@@ -37,9 +41,14 @@ public:
 
     static _Check_return_ HRESULT Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters);
 
+    static _Check_return_ HRESULT CreateButton(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters);
+
+    void SetFlyoutOpeningSuppressed(bool suppressed) { m_suppressFlyoutOpening = suppressed; }
+    bool IsFlyoutOpeningSuppressed() const { return m_suppressFlyoutOpening; }
+
     KnownTypeIndex GetTypeIndex() const override
     {
-        return KnownTypeIndex::ButtonBase;
+        return m_type;
     }
 
     XUINT32 ParticipatesInManagedTreeInternal() override
@@ -48,5 +57,7 @@ public:
     }
 
 private:
+    const KnownTypeIndex m_type;
     InputState m_inputState;
+    bool m_suppressFlyoutOpening = false;
 };

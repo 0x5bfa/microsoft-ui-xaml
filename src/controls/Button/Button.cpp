@@ -2,7 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
-#include "Button.h"
+#include "ButtonBase.h"
 #include "Button.g.h"
 #include "ButtonAutomationPeer.g.h"
 #include "FlyoutBase.h"
@@ -11,48 +11,10 @@
 using namespace DirectUI;
 using namespace DirectUISynonyms;
 
-_Check_return_ HRESULT CButton::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
+_Check_return_ HRESULT CButtonBase::CreateButton(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
 {
-    return UnifiedFrameworkObject<CButton, DirectUI::Button>::Create(object, parameters);
-}
-
-_Check_return_ HRESULT CButton::EnterImpl(_In_ CDependencyObject *pNamescopeOwner, _In_ EnterParams params)
-{
-    CValue value;
-
-    IFC_RETURN(__super::EnterImpl(pNamescopeOwner, params));
-
-    if (IsPropertyDefault(GetPropertyByIndexInline(KnownPropertyIndex::Button_Flyout)))
-    {
-        return S_OK;
-    }
-    IFC_RETURN(GetValueByIndex(KnownPropertyIndex::Button_Flyout, &value));
-    CFlyoutBase *pFlyoutBase = do_pointer_cast<CFlyoutBase>(value.AsObject());
-    if (pFlyoutBase)
-    {
-
-        IFC_RETURN(pFlyoutBase->Enter(pNamescopeOwner, params));
-    }
-    return S_OK;
-}
-
-_Check_return_ HRESULT CButton::LeaveImpl(_In_ CDependencyObject *pNamescopeOwner, _In_ LeaveParams params)
-{
-    CValue value;
-
-    IFC_RETURN(__super::LeaveImpl(pNamescopeOwner, params));
-
-    if (IsPropertyDefault(GetPropertyByIndexInline(KnownPropertyIndex::Button_Flyout)))
-    {
-        return S_OK;
-    }
-    IFC_RETURN(GetValueByIndex(KnownPropertyIndex::Button_Flyout, &value));
-    CFlyoutBase *pFlyoutBase = do_pointer_cast<CFlyoutBase>(value.AsObject());
-    if (pFlyoutBase)
-    {
-
-        IFC_RETURN(pFlyoutBase->Leave(pNamescopeOwner, params));
-    }
+    using RuntimeButton = UnifiedFrameworkObject<CButtonBase, DirectUI::Button>;
+    IFC_RETURN(RuntimeButton::Create(object, parameters, KnownTypeIndex::Button));
     return S_OK;
 }
 
@@ -182,7 +144,7 @@ IFACEMETHODIMP Button::OnPointerExited(_In_ xaml_input::IPointerRoutedEventArgs*
 
 void Button::ClearFlyoutOpeningSuppression()
 {
-    if (auto button = static_cast<CButton*>(GetHandle()))
+    if (auto button = static_cast<CButtonBase*>(GetHandle()))
     {
         button->SetFlyoutOpeningSuppressed(false);
     }
@@ -196,7 +158,7 @@ _Check_return_ HRESULT Button::OpenAssociatedFlyout()
         ClearFlyoutOpeningSuppression();
     });
 
-    const auto button = static_cast<CButton*>(GetHandle());
+    const auto button = static_cast<CButtonBase*>(GetHandle());
     if (!button || !button->IsFlyoutOpeningSuppressed())
     {
         ctl::ComPtr<xaml_primitives::IFlyoutBase> spFlyoutBase;

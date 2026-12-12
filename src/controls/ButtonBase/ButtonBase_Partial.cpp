@@ -4,6 +4,7 @@
 #include "precomp.h"
 #include "UnifiedFrameworkObject.h"
 #include "ButtonBase.g.h"
+#include "FlyoutBase.h"
 #include "PointerRoutedEventArgs.g.h"
 #include "ButtonBaseKeyProcess.h"
 #include "KeyboardNavigation.h"
@@ -16,6 +17,40 @@ using namespace DirectUISynonyms;
 _Check_return_ HRESULT CButtonBase::Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
 {
     return DirectUI::UnifiedFrameworkObject<CButtonBase, DirectUI::ButtonBase>::Create(object, parameters);
+}
+
+_Check_return_ HRESULT CButtonBase::EnterImpl(_In_ CDependencyObject* namescopeOwner, _In_ EnterParams params)
+{
+    IFC_RETURN(CContentControl::EnterImpl(namescopeOwner, params));
+
+    if (OfTypeByIndex<KnownTypeIndex::Button>() &&
+        !IsPropertyDefault(GetPropertyByIndexInline(KnownPropertyIndex::Button_Flyout)))
+    {
+        CValue value;
+        IFC_RETURN(GetValueByIndex(KnownPropertyIndex::Button_Flyout, &value));
+        if (auto flyout = do_pointer_cast<CFlyoutBase>(value.AsObject()))
+        {
+            IFC_RETURN(flyout->Enter(namescopeOwner, params));
+        }
+    }
+    return S_OK;
+}
+
+_Check_return_ HRESULT CButtonBase::LeaveImpl(_In_ CDependencyObject* namescopeOwner, _In_ LeaveParams params)
+{
+    IFC_RETURN(CContentControl::LeaveImpl(namescopeOwner, params));
+
+    if (OfTypeByIndex<KnownTypeIndex::Button>() &&
+        !IsPropertyDefault(GetPropertyByIndexInline(KnownPropertyIndex::Button_Flyout)))
+    {
+        CValue value;
+        IFC_RETURN(GetValueByIndex(KnownPropertyIndex::Button_Flyout, &value));
+        if (auto flyout = do_pointer_cast<CFlyoutBase>(value.AsObject()))
+        {
+            IFC_RETURN(flyout->Leave(namescopeOwner, params));
+        }
+    }
+    return S_OK;
 }
 
 ButtonBase::ButtonBase() = default;

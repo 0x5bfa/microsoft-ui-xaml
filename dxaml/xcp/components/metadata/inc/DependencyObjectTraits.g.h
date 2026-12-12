@@ -3305,12 +3305,6 @@ struct DependencyObjectTraits<CWindowChrome>
 {
     static const KnownTypeIndex Index = KnownTypeIndex::WindowChrome;
 };
-class CButton;
-template<>
-struct DependencyObjectTraits<CButton>
-{
-    static const KnownTypeIndex Index = KnownTypeIndex::Button;
-};
 class CComboBox;
 template<>
 struct DependencyObjectTraits<CComboBox>

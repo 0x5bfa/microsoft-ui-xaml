@@ -856,7 +856,7 @@ HRESULT OnCoreCreateBorder(_Outptr_ CDependencyObject **ppObject, _In_ CREATEPAR
 }
 HRESULT OnCoreCreateButton(_Outptr_ CDependencyObject **ppObject, _In_ CREATEPARAMETERS *pCreate)
 {
-    RRETURN(CButton::Create(ppObject, pCreate));
+    RRETURN(CButtonBase::CreateButton(ppObject, pCreate));
 }
 HRESULT OnCoreCreateButtonBase(_Outptr_ CDependencyObject **ppObject, _In_ CREATEPARAMETERS *pCreate)
 {

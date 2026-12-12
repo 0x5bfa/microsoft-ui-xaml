@@ -28,7 +28,7 @@ namespace Diagnostics
     // ResourceDependency is a class that encapsulates a dependency on a resource at runtime. It contains
     // the element with the dependency, the index of the property, and the resource type. In this trivial example,
     // <Button Background="{StaticResource Foo}"/>, the ResourceDependency would contain a weak reference to 
-    // the CButton, the PropertyIndex for Control_Background, and a resource type of ResourceTypeStatic.
+    // the Button instance, the PropertyIndex for Control_Background, and a resource type of ResourceTypeStatic.
     class ResourceDependency final : public std::enable_shared_from_this<ResourceDependency>
     {
     public:
