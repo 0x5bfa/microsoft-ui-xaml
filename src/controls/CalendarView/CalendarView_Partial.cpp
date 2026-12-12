@@ -14,7 +14,7 @@
 #include "CalendarViewBaseItem.g.h"
 #include "CalendarViewDayItem.g.h"
 #include "CalendarViewItem.g.h"
-#include "Button.g.h"
+#include "Button.h"
 #include "Grid.g.h"
 #include "ScrollViewer.g.h"
 #include "InternalStringCollection.h"
@@ -685,23 +685,23 @@ CalendarView::OnApplyTemplate()
 
     if (spPreviousButton)
     {
-        IFC(DirectUI::AutomationProperties::GetNameStatic(spPreviousButton.Cast<Button>(), strAutomationName.ReleaseAndGetAddressOf()))
+        IFC(DirectUI::AutomationProperties::GetNameStatic(Button::FromInterfaceNoRef(spPreviousButton.Get()), strAutomationName.ReleaseAndGetAddressOf()))
         if (strAutomationName.Get() == nullptr)
         {
             // USe the same resource string as for FlipView's Previous Button.
             IFC(DXamlCore::GetCurrentNoCreate()->GetLocalizedResourceString(UIA_FLIPVIEW_PREVIOUS, strAutomationName.ReleaseAndGetAddressOf()));
-            IFC(DirectUI::AutomationProperties::SetNameStatic(spPreviousButton.Cast<Button>(), strAutomationName.Get()))
+            IFC(DirectUI::AutomationProperties::SetNameStatic(Button::FromInterfaceNoRef(spPreviousButton.Get()), strAutomationName.Get()))
         }
     }
 
     if (spNextButton)
     {
-        IFC(DirectUI::AutomationProperties::GetNameStatic(spNextButton.Cast<Button>(), strAutomationName.ReleaseAndGetAddressOf()))
+        IFC(DirectUI::AutomationProperties::GetNameStatic(Button::FromInterfaceNoRef(spNextButton.Get()), strAutomationName.ReleaseAndGetAddressOf()))
         if (strAutomationName.Get() == nullptr)
         {
             // USe the same resource string as for FlipView's Next Button.
             IFC(DXamlCore::GetCurrentNoCreate()->GetLocalizedResourceString(UIA_FLIPVIEW_NEXT, strAutomationName.ReleaseAndGetAddressOf()));
-            IFC(DirectUI::AutomationProperties::SetNameStatic(spNextButton.Cast<Button>(), strAutomationName.Get()))
+            IFC(DirectUI::AutomationProperties::SetNameStatic(Button::FromInterfaceNoRef(spNextButton.Get()), strAutomationName.Get()))
         }
     }
 
@@ -1143,7 +1143,7 @@ _Check_return_ HRESULT CalendarView::AttachButtonClickedEvents()
 
     if (m_tpHeaderButton)
     {
-        IFC(m_epHeaderButtonClickHandler.AttachEventHandler(m_tpHeaderButton.Cast<Button>(),
+        IFC(m_epHeaderButtonClickHandler.AttachEventHandler(Button::FromInterfaceNoRef(m_tpHeaderButton.Get()),
             [this](IInspectable* pSender, IRoutedEventArgs* pArgs)
         {
             return OnHeaderButtonClicked();
@@ -1152,7 +1152,7 @@ _Check_return_ HRESULT CalendarView::AttachButtonClickedEvents()
 
     if (m_tpPreviousButton)
     {
-        IFC(m_epPreviousButtonClickHandler.AttachEventHandler(m_tpPreviousButton.Cast<Button>(),
+        IFC(m_epPreviousButtonClickHandler.AttachEventHandler(Button::FromInterfaceNoRef(m_tpPreviousButton.Get()),
             [this](IInspectable* pSender, IRoutedEventArgs* pArgs)
         {
             return OnNavigationButtonClicked(false /*forward*/);
@@ -1161,7 +1161,7 @@ _Check_return_ HRESULT CalendarView::AttachButtonClickedEvents()
 
     if (m_tpNextButton)
     {
-        IFC(m_epNextButtonClickHandler.AttachEventHandler(m_tpNextButton.Cast<Button>(),
+        IFC(m_epNextButtonClickHandler.AttachEventHandler(Button::FromInterfaceNoRef(m_tpNextButton.Get()),
             [this](IInspectable* pSender, IRoutedEventArgs* pArgs)
         {
             return OnNavigationButtonClicked(true /*forward*/);
@@ -1340,7 +1340,7 @@ _Check_return_ HRESULT CalendarView::RaiseAutomationNotificationAfterNavigationB
     if (m_tpHeaderButton)
     {
         wrl_wrappers::HString automationName;
-        IFC_RETURN(DirectUI::AutomationProperties::GetNameStatic(m_tpHeaderButton.Cast<Button>(), automationName.ReleaseAndGetAddressOf()))
+        IFC_RETURN(DirectUI::AutomationProperties::GetNameStatic(Button::FromInterfaceNoRef(m_tpHeaderButton.Get()), automationName.ReleaseAndGetAddressOf()))
         if (!automationName.Get())
         {
             IFC_RETURN(FrameworkElement::GetStringFromObject(m_tpHeaderButton.Get(), automationName.ReleaseAndGetAddressOf()));

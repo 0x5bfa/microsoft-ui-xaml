@@ -1084,6 +1084,7 @@ namespace Microsoft.UI.Xaml.Controls
     [CodeGen(partial: true)]
     [NativeName("CButtonBase")]
     [NativeCreationMethodName("CreateButton")]
+    [ClassFlags(UsesCppWinRTImplementation = true)]
     [VersionPostfix(2, "WithFlyout")]
     [Guids(ClassGuid = "17182bd4-1444-4239-bca2-8b91ee62e565")]
     public class Button

@@ -4,7 +4,7 @@
 #include "precomp.h"
 #include "HubSectionAutomationPeer.g.h"
 #include "HubSection.g.h"
-#include "Button.g.h"
+#include "Button.h"
 #include "ContentPresenter.g.h"
 #include "Hub.g.h"
 

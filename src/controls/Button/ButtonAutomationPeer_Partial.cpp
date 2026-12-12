@@ -3,7 +3,7 @@
 
 #include "precomp.h"
 #include "ButtonAutomationPeer.g.h"
-#include "Button.g.h"
+#include "Button.h"
 
 using namespace DirectUI;
 using namespace DirectUISynonyms;
@@ -25,7 +25,7 @@ _Check_return_ HRESULT ButtonAutomationPeerFactory::CreateInstanceWithOwnerImpl(
     IFC(ctl::do_query_interface(ownerAsUIE, owner));
     
     IFC(ActivateInstance(pOuter,
-            static_cast<Button*>(owner)->GetHandle(),
+            static_cast<UIElement*>(ownerAsUIE)->GetHandle(),
             &pInner));
     IFC(ctl::do_query_interface(pInstance, pInner));
     IFC(static_cast<ButtonAutomationPeer*>(pInstance)->put_Owner(ownerAsUIE));

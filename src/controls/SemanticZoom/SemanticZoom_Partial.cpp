@@ -11,7 +11,7 @@
 #include "SemanticZoom.g.h"
 #include "SemanticZoomAutomationPeer.g.h"
 #include "ScrollViewer.g.h"
-#include "Button.g.h"
+#include "Button.h"
 #include "VisualStateGroup.g.h"
 #include "Storyboard.g.h"
 #include "ListViewBase.g.h"
@@ -290,7 +290,7 @@ IFACEMETHODIMP SemanticZoom::OnApplyTemplate()
 
     if (m_elementZoomOutButtonClickToken.value != 0 && m_tpZoomOutButton)
     {
-        IFC(m_tpZoomOutButton.Cast<Button>()->remove_Click(m_elementZoomOutButtonClickToken));
+        IFC(Button::FromInterfaceNoRef(m_tpZoomOutButton.Get())->remove_Click(m_elementZoomOutButtonClickToken));
         ZeroMemory(&m_elementZoomOutButtonClickToken, sizeof(m_elementZoomOutButtonClickToken));
     }
 
@@ -389,7 +389,7 @@ IFACEMETHODIMP SemanticZoom::OnApplyTemplate()
                 xaml::IRoutedEventArgs>(
                     this,
                     &SemanticZoom::OnZoomOutButtonClick));
-        IFC(m_tpZoomOutButton.Cast<Button>()->add_Click(spZoomOutButtonClickHandler.Get(), &m_elementZoomOutButtonClickToken));
+        IFC(Button::FromInterfaceNoRef(m_tpZoomOutButton.Get())->add_Click(spZoomOutButtonClickHandler.Get(), &m_elementZoomOutButtonClickToken));
     }
 
     // and subscribe to size changed so that we can position our views once we have a size
@@ -2370,7 +2370,7 @@ SemanticZoom::HideZoomOutButton(
 
     if (m_tpZoomOutButton)
     {
-        IFC(m_tpZoomOutButton.Cast<Button>()->put_IsPointerOver(FALSE));
+        IFC(Button::FromInterfaceNoRef(m_tpZoomOutButton.Get())->put_IsPointerOver(FALSE));
     }
 
 Cleanup:

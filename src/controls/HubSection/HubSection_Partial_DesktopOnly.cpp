@@ -5,7 +5,7 @@
 #include "focusmgr.h"
 #include "HubSection.g.h"
 #include "Hub.g.h"
-#include "Button.g.h"
+#include "Button.h"
 #include "SemanticZoom.g.h"
 #include "KeyRoutedEventArgs.g.h"
 #include "XboxUtility.h"
@@ -59,22 +59,22 @@ HubSection::UpdateHeaderButtonStyle()
 
         if (semanticZoom)
         {
-            IFC(m_tpHeaderButtonPart.Cast<Button>()->put_IsHitTestVisible(true));
-            IFC(m_tpHeaderButtonPart.Cast<Button>()->put_IsTabStop(true));
-            IFC(VisualStateManager::GoToState(m_tpHeaderButtonPart.Cast<Button>(), wrl_wrappers::HStringReference(L"Normal").Get(), false, &bIgnored));
+            IFC(Button::FromInterfaceNoRef(m_tpHeaderButtonPart.Get())->put_IsHitTestVisible(true));
+            IFC(Button::FromInterfaceNoRef(m_tpHeaderButtonPart.Get())->put_IsTabStop(true));
+            IFC(VisualStateManager::GoToState(Button::FromInterfaceNoRef(m_tpHeaderButtonPart.Get()), wrl_wrappers::HStringReference(L"Normal").Get(), false, &bIgnored));
         }
         else
         {
-            IFC(m_tpHeaderButtonPart.Cast<Button>()->put_IsHitTestVisible(false));
-            IFC(m_tpHeaderButtonPart.Cast<Button>()->put_IsTabStop(false));
-            IFC(VisualStateManager::GoToState(m_tpHeaderButtonPart.Cast<Button>(), wrl_wrappers::HStringReference(L"ImitatedTextBlock").Get(), false, &bIgnored));
+            IFC(Button::FromInterfaceNoRef(m_tpHeaderButtonPart.Get())->put_IsHitTestVisible(false));
+            IFC(Button::FromInterfaceNoRef(m_tpHeaderButtonPart.Get())->put_IsTabStop(false));
+            IFC(VisualStateManager::GoToState(Button::FromInterfaceNoRef(m_tpHeaderButtonPart.Get()), wrl_wrappers::HStringReference(L"ImitatedTextBlock").Get(), false, &bIgnored));
         }
     }
 
     // Update the SeeMore button visibility according to IsHeaderInteractive state
     if (m_tpHeaderSeeMoreButtonPart)
     {
-        IFC(m_tpHeaderSeeMoreButtonPart.Cast<Button>()->put_Visibility(isHeaderInteractive ? xaml::Visibility_Visible : xaml::Visibility_Collapsed));
+        IFC(Button::FromInterfaceNoRef(m_tpHeaderSeeMoreButtonPart.Get())->put_Visibility(isHeaderInteractive ? xaml::Visibility_Visible : xaml::Visibility_Collapsed));
     }
 
 Cleanup:
@@ -289,7 +289,7 @@ HubSection::FocusHeaderButton(
 
         if (spHeader || spHeaderTemplate)
         {
-            IFC(m_tpHeaderButtonPart.Cast<Button>()->Focus(focusState, &wasFocused));
+            IFC(Button::FromInterfaceNoRef(m_tpHeaderButtonPart.Get())->Focus(focusState, &wasFocused));
         }
     }
 

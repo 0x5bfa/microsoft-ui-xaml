@@ -6,7 +6,7 @@
 #include <windows.ui.viewmanagement.h>
 #include <windows.graphics.display.h>
 #include "focusmgr.h"
-#include "Button.g.h"
+#include "Button.h"
 #include "Window.g.h"
 #include "Popup.g.h"
 #include "Rectangle.g.h"

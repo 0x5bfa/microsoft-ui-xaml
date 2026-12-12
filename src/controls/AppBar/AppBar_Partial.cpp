@@ -7,7 +7,7 @@
 #include "AppBar.g.h"
 #include "AppBarAutomationPeer.g.h"
 #include "AppBarTemplateSettings.g.h"
-#include "Button.g.h"
+#include "Button.h"
 #include "ButtonBase.g.h"
 #include "CompositeTransform.g.h"
 #include "FullWindowMediaRoot.g.h"

@@ -31,12 +31,13 @@ foreach ($type in [regex]::Matches($metadata, $typePattern)) {
     })
 }
 
-$sitePattern = '^(?<file>.+?):(?<line>\d+):.*?\bUnified(?<mechanism>FrameworkObject|EventArgs)\s*<\s*(?<native>[\w:]+)\s*,\s*(?<projected>[\w:]+)\s*[,>]'
+$sitePattern = '^(?<file>.+?):(?<line>\d+):.*?\bUnified(?<mechanism>FrameworkObject|EventArgs)\s*<\s*(?<native>[\w:]+)\s*,\s*(?<projected>[\w:]+(?:<[\w:]+>)?)\s*[,>]'
 $sites = foreach ($line in $allocationLines) {
     if ($line -notmatch $sitePattern) {
         throw "Cannot identify the native and projected types at $line"
     }
     $projected = $Matches.projected
+    $projected = $projected -replace '^ButtonWithInterface<(\w+)>$', '$1'
     if (!$projected.Contains('::')) {
         $projected = "DirectUI::$projected"
     }

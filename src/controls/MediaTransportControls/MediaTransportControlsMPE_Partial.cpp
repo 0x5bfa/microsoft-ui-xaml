@@ -6,7 +6,7 @@
 #include "MenuFlyout.g.h"
 #include "MenuFlyoutItem.g.h"
 #include "MenuFlyoutPresenter.g.h"
-#include "Button.g.h"
+#include "Button.h"
 #include "ToggleButton.g.h"
 #include "Slider.g.h"
 #include "Image.g.h"
@@ -2140,14 +2140,14 @@ MediaTransportControls::UpdateTrickModeFallbackUI()
                 {
                     if (m_tpFastForwardButton)
                     {
-                        IFC_RETURN(m_tpFastForwardButton.Cast<Button>()->put_IsEnabled(FALSE));
+                        IFC_RETURN(Button::FromInterfaceNoRef(m_tpFastForwardButton.Get())->put_IsEnabled(FALSE));
                     }
                 }
                 if (value == xaml_media::FastPlayFallbackBehaviour::FastPlayFallbackBehaviour_Hide)
                 {
                     if (m_tpFastForwardButton)
                     {
-                        IFC_RETURN(m_tpFastForwardButton.Cast<Button>()->put_Visibility(xaml::Visibility_Collapsed));
+                        IFC_RETURN(Button::FromInterfaceNoRef(m_tpFastForwardButton.Get())->put_Visibility(xaml::Visibility_Collapsed));
                     }
                 }
                 else
@@ -2155,7 +2155,7 @@ MediaTransportControls::UpdateTrickModeFallbackUI()
                     if (m_tpFastForwardButton)
                     {
                         // 1. FF API enable 2. MediaBreak is not playing.
-                        IFC_RETURN(m_tpFastForwardButton.Cast<Button>()->put_IsEnabled(ffenable && !m_isBreakPlaying));
+                        IFC_RETURN(Button::FromInterfaceNoRef(m_tpFastForwardButton.Get())->put_IsEnabled(ffenable && !m_isBreakPlaying));
                     }
                 }
             }
@@ -2163,12 +2163,12 @@ MediaTransportControls::UpdateTrickModeFallbackUI()
             {
                 if (m_tpFastForwardButton)
                 {
-                    IFC_RETURN(m_tpFastForwardButton.Cast<Button>()->put_Visibility(
+                    IFC_RETURN(Button::FromInterfaceNoRef(m_tpFastForwardButton.Get())->put_Visibility(
                         (ffVisible) ? xaml::Visibility_Visible : xaml::Visibility_Collapsed));
                     // Command Manager FastForward Behaviour always override the MTC developer API option.
                     // It should enable only all condition are true:
                     // 1. FF enable on Command Manager 2. FF API enable 3. MediaBreak is not playing.
-                    IFC_RETURN(m_tpFastForwardButton.Cast<Button>()->put_IsEnabled(isFFEnabled && ffenable && !m_isBreakPlaying));
+                    IFC_RETURN(Button::FromInterfaceNoRef(m_tpFastForwardButton.Get())->put_IsEnabled(isFFEnabled && ffenable && !m_isBreakPlaying));
                 }
             }
         }
@@ -2187,7 +2187,7 @@ MediaTransportControls::UpdateTrickModeFallbackUI()
                 {
                     if  (m_tpFastRewindButton)
                     {
-                        IFC_RETURN(m_tpFastRewindButton.Cast<Button>()->put_IsEnabled(FALSE));
+                        IFC_RETURN(Button::FromInterfaceNoRef(m_tpFastRewindButton.Get())->put_IsEnabled(FALSE));
                     }
 
                 }
@@ -2196,7 +2196,7 @@ MediaTransportControls::UpdateTrickModeFallbackUI()
                 {
                     if (m_tpFastRewindButton)
                     {
-                        IFC_RETURN(m_tpFastRewindButton.Cast<Button>()->put_Visibility(xaml::Visibility_Collapsed));
+                        IFC_RETURN(Button::FromInterfaceNoRef(m_tpFastRewindButton.Get())->put_Visibility(xaml::Visibility_Collapsed));
                     }
                 }
                 else
@@ -2204,7 +2204,7 @@ MediaTransportControls::UpdateTrickModeFallbackUI()
                     if (m_tpFastRewindButton)
                     {
                         // 1. Rewind API enable 2. MediaBreak is not playing.
-                        IFC_RETURN(m_tpFastRewindButton.Cast<Button>()->put_IsEnabled(rfenable && !m_isBreakPlaying));
+                        IFC_RETURN(Button::FromInterfaceNoRef(m_tpFastRewindButton.Get())->put_IsEnabled(rfenable && !m_isBreakPlaying));
                     }
                 }
             }
@@ -2212,11 +2212,11 @@ MediaTransportControls::UpdateTrickModeFallbackUI()
             {
                 if (m_tpFastRewindButton)
                 {
-                    IFC_RETURN(m_tpFastRewindButton.Cast<Button>()->put_Visibility(
+                    IFC_RETURN(Button::FromInterfaceNoRef(m_tpFastRewindButton.Get())->put_Visibility(
                         (frVisible) ? xaml::Visibility_Visible : xaml::Visibility_Collapsed));
                     // Command Manager Rewind Behaviour always override the MTC developer API option.
                     // 1. Rewind enable on Command Manager 2. Rewind API enable 3. MediaBreak is not playing.
-                    IFC_RETURN(m_tpFastRewindButton.Cast<Button>()->put_IsEnabled(isRewindEnabled && rfenable  && !m_isBreakPlaying));
+                    IFC_RETURN(Button::FromInterfaceNoRef(m_tpFastRewindButton.Get())->put_IsEnabled(isRewindEnabled && rfenable  && !m_isBreakPlaying));
                 }
             }
         }
@@ -2278,11 +2278,11 @@ MediaTransportControls::UpdateTracksUI()
 
         if (m_tpNextTrackButton && nextTrk)
         {
-            IFC_RETURN(m_tpNextTrackButton.Cast<Button>()->put_IsEnabled(nextTrk))
+            IFC_RETURN(Button::FromInterfaceNoRef(m_tpNextTrackButton.Get())->put_IsEnabled(nextTrk))
         }
         if (m_tpPreviousTrackButton && previousTrk)
         {
-            IFC_RETURN(m_tpPreviousTrackButton.Cast<Button>()->put_IsEnabled(previousTrk));
+            IFC_RETURN(Button::FromInterfaceNoRef(m_tpPreviousTrackButton.Get())->put_IsEnabled(previousTrk));
         }
     }
 
@@ -2319,7 +2319,7 @@ MediaTransportControls::UpdateSeekPositionsUI()
             // Command Manager Position Behaviour always override the MTC developer API option.
             // It should enable only all condition are true:
             // 1. Position enable on Command Manager 2. SkipBackward API enable 3. MediaBreak is not playing.
-            IFC_RETURN(m_tpSkipBackwardButton.Cast<Button>()->put_IsEnabled(isPositionEnabled && isSkipBackEnable && !m_isBreakPlaying));
+            IFC_RETURN(Button::FromInterfaceNoRef(m_tpSkipBackwardButton.Get())->put_IsEnabled(isPositionEnabled && isSkipBackEnable && !m_isBreakPlaying));
         }
     }
 
@@ -2332,7 +2332,7 @@ MediaTransportControls::UpdateSeekPositionsUI()
             // Command Manager Position Behaviour always override the MTC developer API option.
             // It should enable only all condition are true:
             // 1. Position enable on Command Manager 2. SkipForward API enable 3. MediaBreak is not playing.
-            IFC_RETURN(m_tpSkipForwardButton.Cast<Button>()->put_IsEnabled(isPositionEnabled && isSkipForwardEnable && !m_isBreakPlaying));
+            IFC_RETURN(Button::FromInterfaceNoRef(m_tpSkipForwardButton.Get())->put_IsEnabled(isPositionEnabled && isSkipForwardEnable && !m_isBreakPlaying));
         }
     }
     return S_OK;
@@ -2365,7 +2365,7 @@ MediaTransportControls::UpdatePlaybackRateUI()
             // Command Manager PlaybackRate Behaviour always override the MTC developer API option.
             // It should enable only all condition are true:
             // 1. rate enable on Command Manager 2. Playback Rate API enable and 3. MediaBreak is not playing.
-            IFC_RETURN(m_tpPlaybackRateButton.Cast<Button>()->put_IsEnabled(isRateEnabled && isPlaybackRateEnabled & !m_isBreakPlaying));
+            IFC_RETURN(Button::FromInterfaceNoRef(m_tpPlaybackRateButton.Get())->put_IsEnabled(isRateEnabled && isPlaybackRateEnabled & !m_isBreakPlaying));
         }
     }
 
@@ -2428,7 +2428,7 @@ MediaTransportControls::UpdateBreakUI()
             IFC_RETURN(spMidRollBreaks->get_Size(&size));
             IFC_RETURN(spMediaBreakSchedule->get_PostrollBreak(&spPostRollBreak));
             // Enable Cast button when there is no Break Exist in the Playback Item
-            IFC_RETURN(m_tpCastButton.Cast<Button>()->put_IsEnabled(spPreRollBreak == nullptr && size == 0  && spPostRollBreak == nullptr));
+            IFC_RETURN(Button::FromInterfaceNoRef(m_tpCastButton.Get())->put_IsEnabled(spPreRollBreak == nullptr && size == 0  && spPostRollBreak == nullptr));
         }
     }
     return S_OK;
@@ -2545,8 +2545,8 @@ MediaTransportControls::UpdateTrickModeButton(_In_ double playrate)
             resourceID = UIA_MEDIA_FASTFORWARD;
         }
         IFC_RETURN(DXamlCore::GetCurrentNoCreate()->GetLocalizedResourceString(resourceID, strAutomationName.ReleaseAndGetAddressOf()));
-        IFC_RETURN(DirectUI::AutomationProperties::SetNameStatic(m_tpFastForwardButton.Cast<Button>(), strAutomationName));
-        IFC_RETURN(AddTooltip(m_tpFastForwardButton.Cast<Button>(), strAutomationName));
+        IFC_RETURN(DirectUI::AutomationProperties::SetNameStatic(Button::FromInterfaceNoRef(m_tpFastForwardButton.Get()), strAutomationName));
+        IFC_RETURN(AddTooltip(Button::FromInterfaceNoRef(m_tpFastForwardButton.Get()), strAutomationName));
     }
     if (m_isTrickBackwardMode && m_tpFastRewindButton)
     {
@@ -2576,8 +2576,8 @@ MediaTransportControls::UpdateTrickModeButton(_In_ double playrate)
         }
 
         IFC_RETURN(DXamlCore::GetCurrentNoCreate()->GetLocalizedResourceString(resourceID, strAutomationName.ReleaseAndGetAddressOf()));
-        IFC_RETURN(DirectUI::AutomationProperties::SetNameStatic(m_tpFastRewindButton.Cast<Button>(), strAutomationName));
-        IFC_RETURN(AddTooltip(m_tpFastRewindButton.Cast<Button>(), strAutomationName));
+        IFC_RETURN(DirectUI::AutomationProperties::SetNameStatic(Button::FromInterfaceNoRef(m_tpFastRewindButton.Get()), strAutomationName));
+        IFC_RETURN(AddTooltip(Button::FromInterfaceNoRef(m_tpFastRewindButton.Get()), strAutomationName));
     }
 
     return S_OK;

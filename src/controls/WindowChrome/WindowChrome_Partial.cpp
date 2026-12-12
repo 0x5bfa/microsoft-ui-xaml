@@ -5,7 +5,7 @@
 #include "WindowChrome.g.h"
 #include "Window.g.h"
 #include "CWindowChrome.h"
-#include "Button.g.h"
+#include "Button.h"
 #include "DesktopWindowImpl.h"
 #include "XamlRoot.g.h"
 #include "DiagnosticsInterop.h"

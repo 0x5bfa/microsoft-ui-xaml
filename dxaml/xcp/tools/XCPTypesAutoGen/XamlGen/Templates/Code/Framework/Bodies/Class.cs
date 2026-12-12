@@ -30,9 +30,9 @@ namespace XamlGen.Templates.Code.Framework.Bodies
             this.Write("\r\n\r\n#include \"");
             this.Write(this.ToStringHelper.ToStringWithCulture(Model.CppFrameworkGeneratedHeaderFileName));
             this.Write("\"\r\n");
- foreach (var dependency in Model.Dependencies.OfType<ClassDefinition>().Where(d => d.GenerateFrameworkHFile && !d.IsValueType && !d.IsInterface && d != Model.BaseClass).OrderBy(d => d.CppFrameworkGeneratedHeaderFileName)) { 
+ foreach (var dependency in Model.Dependencies.OfType<ClassDefinition>().Where(d => d.HasFrameworkClassHeader && !d.IsValueType && !d.IsInterface && d != Model.BaseClass).OrderBy(d => d.FrameworkClassHeaderFileName)) {
             this.Write("#include \"");
-            this.Write(this.ToStringHelper.ToStringWithCulture(dependency.CppFrameworkGeneratedHeaderFileName));
+            this.Write(this.ToStringHelper.ToStringWithCulture(dependency.FrameworkClassHeaderFileName));
             this.Write("\"\r\n");
  } 
             this.Write("#include \"XamlTelemetry.h\"\r\n\r\n");

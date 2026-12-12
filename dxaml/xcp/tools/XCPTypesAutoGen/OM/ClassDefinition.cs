@@ -656,6 +656,14 @@ namespace OM
             }
         }
 
+        public bool HasHandwrittenFrameworkClass =>
+            IsADependencyObject && XamlClassFlags.UsesCppWinRTImplementation;
+
+        public bool HasFrameworkClassHeader => GenerateFrameworkHFile || HasHandwrittenFrameworkClass;
+
+        public string FrameworkClassHeaderFileName =>
+            HasHandwrittenFrameworkClass ? Name + ".h" : CppFrameworkGeneratedHeaderFileName;
+
         public bool GenerateFrameworkHFile
         {
             get

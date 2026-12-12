@@ -4,18 +4,17 @@
 #pragma once
 
 #include "ComObject.h"
-#include <winrt/base.h>
+#include "../WinRT/RuntimeInterface.h"
 
 namespace DirectUI
 {
-    // The generated interface methods use the lifetime and identity of their owning event object.
     template <typename Derived, typename Interface, typename Owner>
-    class RuntimeEventInterface : public winrt::impl::producer<Derived, Interface>
+    class RuntimeEventInterface : public RuntimeInterface<Derived, Interface, Owner>
     {
-    public:
-        using InterfaceType = Interface;
+        using Base = RuntimeInterface<Derived, Interface, Owner>;
 
-        explicit RuntimeEventInterface(Owner& owner) noexcept : m_owner(owner) {}
+    public:
+        using Base::Base;
 
         struct abi_guard
         {
@@ -24,39 +23,6 @@ namespace DirectUI
                 abi.m_owner.CheckReadable();
             }
         };
-
-        int32_t __stdcall QueryInterface(winrt::guid const& iid, void** value) noexcept
-        {
-            return m_owner.QueryInterface(iid, value);
-        }
-
-        uint32_t __stdcall AddRef() noexcept
-        {
-            return m_owner.AddRef();
-        }
-
-        uint32_t __stdcall Release() noexcept
-        {
-            return m_owner.Release();
-        }
-
-        int32_t __stdcall GetIids(winrt::impl::count_type* count, winrt::impl::guid_type** iids) noexcept
-        {
-            return m_owner.GetIids(count, iids);
-        }
-
-        int32_t abi_GetRuntimeClassName(void** name) noexcept
-        {
-            return m_owner.GetRuntimeClassName(reinterpret_cast<HSTRING*>(name));
-        }
-
-        int32_t abi_GetTrustLevel(winrt::Windows::Foundation::TrustLevel* level) noexcept
-        {
-            return m_owner.GetTrustLevel(reinterpret_cast<TrustLevel*>(level));
-        }
-
-    protected:
-        Owner& m_owner;
     };
 
     template <typename Event, typename... Args>

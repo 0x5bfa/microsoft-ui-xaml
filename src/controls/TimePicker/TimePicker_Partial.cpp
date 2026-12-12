@@ -7,7 +7,7 @@
 #include "TimePickerValueChangedEventArgs.g.h"
 #include "TimePickerSelectedValueChangedEventArgs.g.h"
 #include "ComboBox.g.h"
-#include "Button.g.h"
+#include "Button.h"
 #include "Selector.g.h"
 #include "ItemsControl.g.h"
 #include "Border.g.h"

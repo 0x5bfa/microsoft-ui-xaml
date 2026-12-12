@@ -2,8 +2,6 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
-#include "ButtonBase.h"
-#include "UnifiedFrameworkObject.h"
 #include "AppBarButton.g.h"
 #include "AppBarButtonAutomationPeer.g.h"
 #include "AppBarButtonTemplateSettings.g.h"
@@ -30,13 +28,6 @@
 using namespace DirectUI;
 using namespace DirectUISynonyms;
 using namespace ::Windows::Internal;
-
-_Check_return_ HRESULT CButtonBase::CreateAppBarButton(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters)
-{
-    using RuntimeAppBarButton = UnifiedFrameworkObject<CButtonBase, DirectUI::AppBarButton>;
-    IFC_RETURN(RuntimeAppBarButton::Create(object, parameters, KnownTypeIndex::AppBarButton));
-    return S_OK;
-}
 
 template<>
 KnownPropertyIndex AppBarButtonHelpers::GetIsCompactDependencyProperty<AppBarButton>()

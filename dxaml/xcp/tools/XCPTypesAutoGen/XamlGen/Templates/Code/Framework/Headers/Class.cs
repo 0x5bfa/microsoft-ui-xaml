@@ -28,9 +28,9 @@ namespace XamlGen.Templates.Code.Framework.Headers
         {
             this.Write(this.ToStringHelper.ToStringWithCulture(IncludeTemplate<Copyright>()));
             this.Write("\r\n\r\n#pragma once\r\n\r\n");
- if (Model.BaseClass.GenerateFrameworkHFile) { 
+ if (Model.BaseClass.HasFrameworkClassHeader) {
             this.Write("#include \"");
-            this.Write(this.ToStringHelper.ToStringWithCulture(Model.BaseClass.CppFrameworkGeneratedHeaderFileName));
+            this.Write(this.ToStringHelper.ToStringWithCulture(Model.BaseClass.FrameworkClassHeaderFileName));
             this.Write("\"\r\n");
  }
    foreach (var dependency in Model.Dependencies.OfType<ClassDefinition>().Where(d => d.GenerateFrameworkHFile && (d.IsValueType || d.IsInterface)).OrderBy(d => d.CppFrameworkGeneratedHeaderFileName)) { 

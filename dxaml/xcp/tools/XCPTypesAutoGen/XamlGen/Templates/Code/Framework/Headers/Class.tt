@@ -8,8 +8,8 @@
 
 #pragma once
 
-<# if (Model.BaseClass.GenerateFrameworkHFile) { #>
-#include "<#= Model.BaseClass.CppFrameworkGeneratedHeaderFileName #>"
+<# if (Model.BaseClass.HasFrameworkClassHeader) { #>
+#include "<#= Model.BaseClass.FrameworkClassHeaderFileName #>"
 <# }
    foreach (var dependency in Model.Dependencies.OfType<ClassDefinition>().Where(d => d.GenerateFrameworkHFile && (d.IsValueType || d.IsInterface)).OrderBy(d => d.CppFrameworkGeneratedHeaderFileName)) { #>
 #include "<#= dependency.CppFrameworkGeneratedHeaderFileName #>"

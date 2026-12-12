@@ -1456,7 +1456,6 @@ static_assert(sizeof(CXamlCompositionBrush::m_fallbackColor) == sizeof(uint32_t)
 #include "ToolTip_Partial.h"
 #include "TransitionRoot.g.h"
 #include "WindowChrome_Partial.h"
-#include "Button_Partial.h"
 #include "ComboBox_Partial.h"
 #include "ComboBoxItem_Partial.h"
 #include "CommandBar_Partial.h"

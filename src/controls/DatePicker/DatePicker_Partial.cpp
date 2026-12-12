@@ -16,7 +16,7 @@
 #include "ItemsControl.g.h"
 #include "DatePickerValueChangedEventArgs.g.h"
 #include "DatePickerSelectedValueChangedEventArgs.g.h"
-#include "Button.g.h"
+#include "Button.h"
 #include "Border.g.h"
 #include "TextBlock.g.h"
 #include "UIElement.g.h"

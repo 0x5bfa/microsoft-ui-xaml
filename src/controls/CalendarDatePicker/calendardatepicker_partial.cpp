@@ -3,7 +3,7 @@
 
 #include "precomp.h"
 #include "CalendarView.g.h"
-#include "Button.g.h"
+#include "Button.h"
 #include "FlyoutBase.g.h"
 #include "TextBlock.g.h"
 #include "Grid.g.h"

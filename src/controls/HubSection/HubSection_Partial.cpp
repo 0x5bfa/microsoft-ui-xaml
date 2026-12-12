@@ -5,7 +5,7 @@
 #include "HubSection.g.h"
 #include "HubSectionAutomationPeer.g.h"
 #include "Hub.g.h"
-#include "Button.g.h"
+#include "Button.h"
 #include "localizedResource.h"
 
 using namespace DirectUI;
@@ -96,19 +96,19 @@ IFACEMETHODIMP HubSection::OnApplyTemplate()
     SetPtrValueWithQIOrNull(m_tpHeaderButtonPart, spHeaderButtonPart.Get());
     if (m_tpHeaderButtonPart)
     {
-        IFC(m_epHeaderButtonClickHandler.AttachEventHandler(m_tpHeaderButtonPart.Cast<Button>(),
+        IFC(m_epHeaderButtonClickHandler.AttachEventHandler(Button::FromInterfaceNoRef(m_tpHeaderButtonPart.Get()),
             [this](IInspectable* pSender, IRoutedEventArgs* pArgs)
         {
             RRETURN(OnHeaderButtonClick());
         }));
 
-        IFC(m_epHeaderButtonKeyDownHandler.AttachEventHandler(m_tpHeaderButtonPart.Cast<Button>(),
+        IFC(m_epHeaderButtonKeyDownHandler.AttachEventHandler(Button::FromInterfaceNoRef(m_tpHeaderButtonPart.Get()),
             [this](IInspectable* pSender, IKeyRoutedEventArgs* pArgs)
         {
             RRETURN(OnHeaderButtonKeyDown(pArgs));
         }));
 
-        IFC(m_epHeaderButtonLoadedHandler.AttachEventHandler(m_tpHeaderButtonPart.Cast<Button>(),
+        IFC(m_epHeaderButtonLoadedHandler.AttachEventHandler(Button::FromInterfaceNoRef(m_tpHeaderButtonPart.Get()),
             [this](IInspectable* pSender, IRoutedEventArgs* pArgs)
         {
             RRETURN(UpdateHeaderButtonStyle());
@@ -126,9 +126,9 @@ IFACEMETHODIMP HubSection::OnApplyTemplate()
         // Update the SeeMore button content with the localized text string
         IFC(DXamlCore::GetCurrent()->GetLocalizedResourceString(TEXT_HUB_SEE_MORE, strSeeMoreButtonContentText.ReleaseAndGetAddressOf()));
         IFC(PropertyValue::CreateFromString(strSeeMoreButtonContentText.Get(), &spTextAsInspectable));
-        IFC(m_tpHeaderSeeMoreButtonPart.Cast<Button>()->put_Content(spTextAsInspectable.Get()));
+        IFC(Button::FromInterfaceNoRef(m_tpHeaderSeeMoreButtonPart.Get())->put_Content(spTextAsInspectable.Get()));
 
-        IFC(m_epHeaderSeeMoreButtonClickHandler.AttachEventHandler(m_tpHeaderSeeMoreButtonPart.Cast<Button>(),
+        IFC(m_epHeaderSeeMoreButtonClickHandler.AttachEventHandler(Button::FromInterfaceNoRef(m_tpHeaderSeeMoreButtonPart.Get()),
             [this](IInspectable* pSender, IRoutedEventArgs* pArgs)
         {
             RRETURN(OnHeaderSeeMoreButtonClick());
@@ -339,7 +339,7 @@ HubSection::UpdateHeaderPresenterVisibility()
         visibility = (spHeaderTemplateValue || spHeaderValue) ?
             xaml::Visibility_Visible : xaml::Visibility_Collapsed;
 
-        IFC(m_tpHeaderButtonPart.Cast<Button>()->put_Visibility(visibility));
+        IFC(Button::FromInterfaceNoRef(m_tpHeaderButtonPart.Get())->put_Visibility(visibility));
 
         if (visibility == xaml::Visibility_Visible)
         {

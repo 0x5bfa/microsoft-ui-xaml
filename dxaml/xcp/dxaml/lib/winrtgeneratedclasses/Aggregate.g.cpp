@@ -358,7 +358,6 @@ using namespace DirectUI;
 #include "Border.g.cpp"
 #include "BudgetManager.g.cpp"
 #include "BuildTreeService.g.cpp"
-#include "Button.g.cpp"
 #include "CalendarDatePicker.g.cpp"
 #include "CalendarDatePickerDateChangedEventArgs.g.cpp"
 #include "CalendarView.g.cpp"

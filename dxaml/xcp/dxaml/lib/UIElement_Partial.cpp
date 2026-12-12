@@ -29,7 +29,7 @@
 #include "ProcessKeyboardAcceleratorEventArgs.g.h"
 #include "KeyboardAcceleratorInvokedEventArgs.g.h"
 #include "focusmgr.h"
-#include "Button.g.h"
+#include "Button.h"
 #include "RoutedEventArgs.h"
 #include "InteractionCollection.h"
 #include "IApplicationBarService.h"

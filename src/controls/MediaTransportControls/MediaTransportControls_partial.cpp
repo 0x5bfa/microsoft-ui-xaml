@@ -5,7 +5,7 @@
 #include "MediaTransportControls.g.h"
 #include "MediaTransportControlsHelper.g.h"
 #include "Slider.g.h"
-#include "Button.g.h"
+#include "Button.h"
 #include "ToggleButton.g.h"
 #include "TextBlock.g.h"
 #include "Border.g.h"
@@ -1209,8 +1209,8 @@ MediaTransportControls::HookupVolumeAndProgressPartsAndHandlers()
     if (m_tpAudioSelectionButton)
     {
         IFC(DXamlCore::GetCurrentNoCreate()->GetLocalizedResourceString(UIA_MEDIA_AUDIO_SELECTION, strAutomationName.ReleaseAndGetAddressOf()));
-        IFC(DirectUI::AutomationProperties::SetNameStatic(m_tpAudioSelectionButton.Cast<Button>(), strAutomationName));
-        IFC(AddTooltip(m_tpAudioSelectionButton.Cast<Button>(), strAutomationName));
+        IFC(DirectUI::AutomationProperties::SetNameStatic(Button::FromInterfaceNoRef(m_tpAudioSelectionButton.Get()), strAutomationName));
+        IFC(AddTooltip(Button::FromInterfaceNoRef(m_tpAudioSelectionButton.Get()), strAutomationName));
     }
 
     // Audio Track Selection for Threshold and Flyout attached to it.
@@ -1219,8 +1219,8 @@ MediaTransportControls::HookupVolumeAndProgressPartsAndHandlers()
     if (m_tpTHAudioTrackSelectionButton)
     {
         IFC(DXamlCore::GetCurrentNoCreate()->GetLocalizedResourceString(UIA_MEDIA_AUDIO_SELECTION, strAutomationName.ReleaseAndGetAddressOf()));
-        IFC(DirectUI::AutomationProperties::SetNameStatic(m_tpTHAudioTrackSelectionButton.Cast<Button>(), strAutomationName));
-        IFC(AddTooltip(m_tpTHAudioTrackSelectionButton.Cast<Button>(), strAutomationName));
+        IFC(DirectUI::AutomationProperties::SetNameStatic(Button::FromInterfaceNoRef(m_tpTHAudioTrackSelectionButton.Get()), strAutomationName));
+        IFC(AddTooltip(Button::FromInterfaceNoRef(m_tpTHAudioTrackSelectionButton.Get()), strAutomationName));
     }
 
     IFC(GetTemplateChild(wrl_wrappers::HStringReference(L"AvailableAudioTracksMenuFlyout").Get(), &spComponentAsDO));
@@ -1239,8 +1239,8 @@ MediaTransportControls::HookupVolumeAndProgressPartsAndHandlers()
     if (m_tpCCSelectionButton)
     {
         IFC(DXamlCore::GetCurrentNoCreate()->GetLocalizedResourceString(UIA_MEDIA_CC_SELECTION, strAutomationName.ReleaseAndGetAddressOf()));
-        IFC(DirectUI::AutomationProperties::SetNameStatic(m_tpCCSelectionButton.Cast<Button>(), strAutomationName));
-        IFC(AddTooltip(m_tpCCSelectionButton.Cast<Button>(), strAutomationName));
+        IFC(DirectUI::AutomationProperties::SetNameStatic(Button::FromInterfaceNoRef(m_tpCCSelectionButton.Get()), strAutomationName));
+        IFC(AddTooltip(Button::FromInterfaceNoRef(m_tpCCSelectionButton.Get()), strAutomationName));
     }
 
     IFC(GetTemplateChild(wrl_wrappers::HStringReference(L"PlaybackRateButton").Get(), &spComponentAsDO));
@@ -1248,8 +1248,8 @@ MediaTransportControls::HookupVolumeAndProgressPartsAndHandlers()
     if (m_tpPlaybackRateButton)
     {
         IFC(DXamlCore::GetCurrentNoCreate()->GetLocalizedResourceString(UIA_MEDIA_PLAYBACKRATE, strAutomationName.ReleaseAndGetAddressOf()));
-        IFC(DirectUI::AutomationProperties::SetNameStatic(m_tpPlaybackRateButton.Cast<Button>(), strAutomationName));
-        IFC(AddTooltip(m_tpPlaybackRateButton.Cast<Button>(), strAutomationName));
+        IFC(DirectUI::AutomationProperties::SetNameStatic(Button::FromInterfaceNoRef(m_tpPlaybackRateButton.Get()), strAutomationName));
+        IFC(AddTooltip(Button::FromInterfaceNoRef(m_tpPlaybackRateButton.Get()), strAutomationName));
     }
 
     IFC(GetTemplateChild(wrl_wrappers::HStringReference(L"VolumeButton").Get(), &spComponentAsDO));
@@ -1292,8 +1292,8 @@ MediaTransportControls::HookupVolumeAndProgressPartsAndHandlers()
     if (m_tpFastForwardButton)
     {
         IFC(DXamlCore::GetCurrentNoCreate()->GetLocalizedResourceString(UIA_MEDIA_FASTFORWARD, strAutomationName.ReleaseAndGetAddressOf()));
-        IFC(DirectUI::AutomationProperties::SetNameStatic(m_tpFastForwardButton.Cast<Button>(), strAutomationName));
-        IFC(AddTooltip(m_tpFastForwardButton.Cast<Button>(), strAutomationName));
+        IFC(DirectUI::AutomationProperties::SetNameStatic(Button::FromInterfaceNoRef(m_tpFastForwardButton.Get()), strAutomationName));
+        IFC(AddTooltip(Button::FromInterfaceNoRef(m_tpFastForwardButton.Get()), strAutomationName));
     }
 
     IFC(GetTemplateChild(wrl_wrappers::HStringReference(L"RewindButton").Get(), &spComponentAsDO));
@@ -1301,8 +1301,8 @@ MediaTransportControls::HookupVolumeAndProgressPartsAndHandlers()
     if (m_tpFastRewindButton)
     {
         IFC(DXamlCore::GetCurrentNoCreate()->GetLocalizedResourceString(UIA_MEDIA_REWIND, strAutomationName.ReleaseAndGetAddressOf()));
-        IFC(DirectUI::AutomationProperties::SetNameStatic(m_tpFastRewindButton.Cast<Button>(), strAutomationName));
-        IFC(AddTooltip(m_tpFastRewindButton.Cast<Button>(), strAutomationName));
+        IFC(DirectUI::AutomationProperties::SetNameStatic(Button::FromInterfaceNoRef(m_tpFastRewindButton.Get()), strAutomationName));
+        IFC(AddTooltip(Button::FromInterfaceNoRef(m_tpFastRewindButton.Get()), strAutomationName));
     }
 
     IFC(GetTemplateChild(wrl_wrappers::HStringReference(L"StopButton").Get(), &spComponentAsDO));
@@ -1310,8 +1310,8 @@ MediaTransportControls::HookupVolumeAndProgressPartsAndHandlers()
     if (m_tpStopButton)
     {
         IFC(DXamlCore::GetCurrentNoCreate()->GetLocalizedResourceString(UIA_MEDIA_STOP, strAutomationName.ReleaseAndGetAddressOf()));
-        IFC(DirectUI::AutomationProperties::SetNameStatic(m_tpStopButton.Cast<Button>(), strAutomationName));
-        IFC(AddTooltip(m_tpStopButton.Cast<Button>(), strAutomationName));
+        IFC(DirectUI::AutomationProperties::SetNameStatic(Button::FromInterfaceNoRef(m_tpStopButton.Get()), strAutomationName));
+        IFC(AddTooltip(Button::FromInterfaceNoRef(m_tpStopButton.Get()), strAutomationName));
     }
 
     IFC(GetTemplateChild(wrl_wrappers::HStringReference(L"CastButton").Get(), &spComponentAsDO));
@@ -1319,13 +1319,13 @@ MediaTransportControls::HookupVolumeAndProgressPartsAndHandlers()
     if (m_tpCastButton)
     {
         IFC(DXamlCore::GetCurrentNoCreate()->GetLocalizedResourceString(UIA_MEDIA_CAST, strAutomationName.ReleaseAndGetAddressOf()));
-        IFC(DirectUI::AutomationProperties::SetNameStatic(m_tpCastButton.Cast<Button>(), strAutomationName));
-        IFC(AddTooltip(m_tpCastButton.Cast<Button>(), strAutomationName));
+        IFC(DirectUI::AutomationProperties::SetNameStatic(Button::FromInterfaceNoRef(m_tpCastButton.Get()), strAutomationName));
+        IFC(AddTooltip(Button::FromInterfaceNoRef(m_tpCastButton.Get()), strAutomationName));
     }
 
     if (m_tpAudioSelectionButton)
     {
-        IFC(m_epAudioSelectionButtonClickHandler.AttachEventHandler(m_tpAudioSelectionButton.Cast<Button>(),
+        IFC(m_epAudioSelectionButtonClickHandler.AttachEventHandler(Button::FromInterfaceNoRef(m_tpAudioSelectionButton.Get()),
             [this](IInspectable* pSender, IRoutedEventArgs* pArgs)
         {
             RRETURN(OnAudioSelectionButtonClick());
@@ -1334,7 +1334,7 @@ MediaTransportControls::HookupVolumeAndProgressPartsAndHandlers()
 
     if (m_tpTHAudioTrackSelectionButton)
     {
-        IFC(m_epAudioTrackSelectionButtonClickHandler.AttachEventHandler(m_tpTHAudioTrackSelectionButton.Cast<Button>(),
+        IFC(m_epAudioTrackSelectionButtonClickHandler.AttachEventHandler(Button::FromInterfaceNoRef(m_tpTHAudioTrackSelectionButton.Get()),
             [this](IInspectable* pSender, IRoutedEventArgs* pArgs)
         {
             RRETURN(OnTHAudioTrackSelectionButtonClick());
@@ -1343,7 +1343,7 @@ MediaTransportControls::HookupVolumeAndProgressPartsAndHandlers()
 
     if (m_tpCCSelectionButton)
     {
-        IFC(m_epCCSelectionButtonClickHandler.AttachEventHandler(m_tpCCSelectionButton.Cast<Button>(),
+        IFC(m_epCCSelectionButtonClickHandler.AttachEventHandler(Button::FromInterfaceNoRef(m_tpCCSelectionButton.Get()),
             [this](IInspectable* pSender, IRoutedEventArgs* pArgs)
         {
             RRETURN(OnCCSelectionButtonClick());
@@ -1352,7 +1352,7 @@ MediaTransportControls::HookupVolumeAndProgressPartsAndHandlers()
 
     if (m_tpPlaybackRateButton)
     {
-        IFC(m_epPlaybackRateButtonClickHandler.AttachEventHandler(m_tpPlaybackRateButton.Cast<Button>(),
+        IFC(m_epPlaybackRateButtonClickHandler.AttachEventHandler(Button::FromInterfaceNoRef(m_tpPlaybackRateButton.Get()),
             [this](IInspectable* pSender, IRoutedEventArgs* pArgs)
         {
             RRETURN(OnPlaybackRateButtonClick());
@@ -1421,7 +1421,7 @@ MediaTransportControls::HookupVolumeAndProgressPartsAndHandlers()
 
     if (m_tpFastForwardButton)
     {
-        IFC(m_epFastForwardButtonClickHandler.AttachEventHandler(m_tpFastForwardButton.Cast<Button>(),
+        IFC(m_epFastForwardButtonClickHandler.AttachEventHandler(Button::FromInterfaceNoRef(m_tpFastForwardButton.Get()),
             [this](IInspectable* pSender, IRoutedEventArgs* pArgs)
         {
             RRETURN(OnFastForwardButtonClicked());
@@ -1430,7 +1430,7 @@ MediaTransportControls::HookupVolumeAndProgressPartsAndHandlers()
 
     if (m_tpFastRewindButton)
     {
-        IFC(m_epFastRewindButtonClickHandler.AttachEventHandler(m_tpFastRewindButton.Cast<Button>(),
+        IFC(m_epFastRewindButtonClickHandler.AttachEventHandler(Button::FromInterfaceNoRef(m_tpFastRewindButton.Get()),
             [this](IInspectable* pSender, IRoutedEventArgs* pArgs)
         {
             RRETURN(OnFastRewindButtonClicked());
@@ -1439,7 +1439,7 @@ MediaTransportControls::HookupVolumeAndProgressPartsAndHandlers()
 
     if (m_tpStopButton)
     {
-        IFC(m_epStopButtonClickHandler.AttachEventHandler(m_tpStopButton.Cast<Button>(),
+        IFC(m_epStopButtonClickHandler.AttachEventHandler(Button::FromInterfaceNoRef(m_tpStopButton.Get()),
             [this](IInspectable* pSender, IRoutedEventArgs* pArgs)
         {
             RRETURN(OnStopButtonClicked());
@@ -1448,7 +1448,7 @@ MediaTransportControls::HookupVolumeAndProgressPartsAndHandlers()
 
     if (m_tpCastButton)
     {
-        IFC(m_epCastButtonClickHandler.AttachEventHandler(m_tpCastButton.Cast<Button>(),
+        IFC(m_epCastButtonClickHandler.AttachEventHandler(Button::FromInterfaceNoRef(m_tpCastButton.Get()),
             [this](IInspectable* pSender, IRoutedEventArgs* pArgs)
         {
             RRETURN(OnCastButtonClicked());
@@ -1479,10 +1479,10 @@ MediaTransportControls::MoreControls()
     if (m_tpSkipForwardButton)
     {
         IFC(DXamlCore::GetCurrentNoCreate()->GetLocalizedResourceString(UIA_MEDIA_SKIPFORWARD, strAutomationName.ReleaseAndGetAddressOf()));
-        IFC(DirectUI::AutomationProperties::SetNameStatic(m_tpSkipForwardButton.Cast<Button>(), strAutomationName));
-        IFC(AddTooltip(m_tpSkipForwardButton.Cast<Button>(), strAutomationName));
+        IFC(DirectUI::AutomationProperties::SetNameStatic(Button::FromInterfaceNoRef(m_tpSkipForwardButton.Get()), strAutomationName));
+        IFC(AddTooltip(Button::FromInterfaceNoRef(m_tpSkipForwardButton.Get()), strAutomationName));
 
-        IFC(m_epSkipForwardButtonClickHandler.AttachEventHandler(m_tpSkipForwardButton.Cast<Button>(),
+        IFC(m_epSkipForwardButtonClickHandler.AttachEventHandler(Button::FromInterfaceNoRef(m_tpSkipForwardButton.Get()),
             [this](IInspectable* pSender, IRoutedEventArgs* pArgs)
         {
             RRETURN(SkipForward());
@@ -1494,10 +1494,10 @@ MediaTransportControls::MoreControls()
     if (m_tpSkipBackwardButton)
     {
         IFC(DXamlCore::GetCurrentNoCreate()->GetLocalizedResourceString(UIA_MEDIA_SKIPBACKWARD, strAutomationName.ReleaseAndGetAddressOf()));
-        IFC(DirectUI::AutomationProperties::SetNameStatic(m_tpSkipBackwardButton.Cast<Button>(), strAutomationName));
-        IFC(AddTooltip(m_tpSkipBackwardButton.Cast<Button>(), strAutomationName));
+        IFC(DirectUI::AutomationProperties::SetNameStatic(Button::FromInterfaceNoRef(m_tpSkipBackwardButton.Get()), strAutomationName));
+        IFC(AddTooltip(Button::FromInterfaceNoRef(m_tpSkipBackwardButton.Get()), strAutomationName));
 
-        IFC(m_epSkipBackwardButtonClickHandler.AttachEventHandler(m_tpSkipBackwardButton.Cast<Button>(),
+        IFC(m_epSkipBackwardButtonClickHandler.AttachEventHandler(Button::FromInterfaceNoRef(m_tpSkipBackwardButton.Get()),
             [this](IInspectable* pSender, IRoutedEventArgs* pArgs)
         {
             RRETURN(SkipBackward());
@@ -1509,10 +1509,10 @@ MediaTransportControls::MoreControls()
     if (m_tpNextTrackButton)
     {
         IFC(DXamlCore::GetCurrentNoCreate()->GetLocalizedResourceString(UIA_MEDIA_NEXTRACK, strAutomationName.ReleaseAndGetAddressOf()));
-        IFC(DirectUI::AutomationProperties::SetNameStatic(m_tpNextTrackButton.Cast<Button>(), strAutomationName));
-        IFC(AddTooltip(m_tpNextTrackButton.Cast<Button>(), strAutomationName));
+        IFC(DirectUI::AutomationProperties::SetNameStatic(Button::FromInterfaceNoRef(m_tpNextTrackButton.Get()), strAutomationName));
+        IFC(AddTooltip(Button::FromInterfaceNoRef(m_tpNextTrackButton.Get()), strAutomationName));
 
-        IFC(m_epNextTrackButtonClickHandler.AttachEventHandler(m_tpNextTrackButton.Cast<Button>(),
+        IFC(m_epNextTrackButtonClickHandler.AttachEventHandler(Button::FromInterfaceNoRef(m_tpNextTrackButton.Get()),
             [this](IInspectable* pSender, IRoutedEventArgs* pArgs)
         {
             RRETURN(NextTrack());
@@ -1524,10 +1524,10 @@ MediaTransportControls::MoreControls()
     if (m_tpPreviousTrackButton)
     {
         IFC(DXamlCore::GetCurrentNoCreate()->GetLocalizedResourceString(UIA_MEDIA_PREVIOUSTRACK, strAutomationName.ReleaseAndGetAddressOf()));
-        IFC(DirectUI::AutomationProperties::SetNameStatic(m_tpPreviousTrackButton.Cast<Button>(), strAutomationName));
-        IFC(AddTooltip(m_tpPreviousTrackButton.Cast<Button>(), strAutomationName));
+        IFC(DirectUI::AutomationProperties::SetNameStatic(Button::FromInterfaceNoRef(m_tpPreviousTrackButton.Get()), strAutomationName));
+        IFC(AddTooltip(Button::FromInterfaceNoRef(m_tpPreviousTrackButton.Get()), strAutomationName));
 
-        IFC(m_epPreviousTrackButtonClickHandler.AttachEventHandler(m_tpPreviousTrackButton.Cast<Button>(),
+        IFC(m_epPreviousTrackButtonClickHandler.AttachEventHandler(Button::FromInterfaceNoRef(m_tpPreviousTrackButton.Get()),
             [this](IInspectable* pSender, IRoutedEventArgs* pArgs)
         {
             RRETURN(PreviousTrack());
@@ -1553,10 +1553,10 @@ MediaTransportControls::MoreControls()
     if (m_tpCompactOverlayButton)
     {
         IFC(DXamlCore::GetCurrentNoCreate()->GetLocalizedResourceString(UIA_MEDIA_MINIVIEW, strAutomationName.ReleaseAndGetAddressOf()));
-        IFC(DirectUI::AutomationProperties::SetNameStatic(m_tpCompactOverlayButton.Cast<Button>(), strAutomationName));
-        IFC(AddTooltip(m_tpCompactOverlayButton.Cast<Button>(), strAutomationName));
+        IFC(DirectUI::AutomationProperties::SetNameStatic(Button::FromInterfaceNoRef(m_tpCompactOverlayButton.Get()), strAutomationName));
+        IFC(AddTooltip(Button::FromInterfaceNoRef(m_tpCompactOverlayButton.Get()), strAutomationName));
 
-        IFC(m_epCompactOverlayButtonClickHandler.AttachEventHandler(m_tpCompactOverlayButton.Cast<Button>(),
+        IFC(m_epCompactOverlayButtonClickHandler.AttachEventHandler(Button::FromInterfaceNoRef(m_tpCompactOverlayButton.Get()),
             [this](IInspectable* pSender, IRoutedEventArgs* pArgs)
         {
             RRETURN(OnCompactOverlayButtonClicked());
@@ -2320,10 +2320,10 @@ MediaTransportControls::OnTHAudioTrackSelectionButtonClick()
             IFC(ctl::make<MenuFlyout>(&spNewMenuFlyout));
             IFC(spNewMenuFlyout->put_ShouldConstrainToRootBounds(TRUE));
             SetPtrValue(m_tpAvailableAudioTracksMenuFlyout, spNewMenuFlyout.Get());
-            IFC(m_tpTHAudioTrackSelectionButton.Cast<Button>()->put_Flyout(m_tpAvailableAudioTracksMenuFlyout.Cast<MenuFlyout>()));
+            IFC(Button::FromInterfaceNoRef(m_tpTHAudioTrackSelectionButton.Get())->put_Flyout(m_tpAvailableAudioTracksMenuFlyout.Cast<MenuFlyout>()));
         }
         IFC(UpdateAudioSelectionFlyout());
-        IFC(m_tpAvailableAudioTracksMenuFlyout.Cast<MenuFlyout>()->ShowAt(m_tpTHAudioTrackSelectionButton.Cast<Button>()));
+        IFC(m_tpAvailableAudioTracksMenuFlyout.Cast<MenuFlyout>()->ShowAt(Button::FromInterfaceNoRef(m_tpTHAudioTrackSelectionButton.Get())));
     }
 Cleanup:
     return hr;
@@ -2344,10 +2344,10 @@ MediaTransportControls::OnCCSelectionButtonClick()
             IFC(ctl::make<MenuFlyout>(&spNewMenuFlyout));
             IFC(spNewMenuFlyout->put_ShouldConstrainToRootBounds(FALSE));
             SetPtrValue(m_tpAvailableCCTracksMenuFlyout, spNewMenuFlyout.Get());
-            IFC(m_tpCCSelectionButton.Cast<Button>()->put_Flyout(m_tpAvailableCCTracksMenuFlyout.Cast<MenuFlyout>()));
+            IFC(Button::FromInterfaceNoRef(m_tpCCSelectionButton.Get())->put_Flyout(m_tpAvailableCCTracksMenuFlyout.Cast<MenuFlyout>()));
         }
         IFC(UpdateCCSelectionFlyout());
-        IFC(m_tpAvailableCCTracksMenuFlyout.Cast<MenuFlyout>()->ShowAt(m_tpCCSelectionButton.Cast<Button>()));
+        IFC(m_tpAvailableCCTracksMenuFlyout.Cast<MenuFlyout>()->ShowAt(Button::FromInterfaceNoRef(m_tpCCSelectionButton.Get())));
     }
 
 Cleanup:
@@ -2376,10 +2376,10 @@ MediaTransportControls::OnPlaybackRateButtonClick()
             IFC(ctl::make<MenuFlyout>(&spNewMenuFlyout));
             IFC(spNewMenuFlyout->put_ShouldConstrainToRootBounds(FALSE));
             SetPtrValue(m_tpAvailablePlaybackRateMenuFlyout, spNewMenuFlyout.Get());
-            IFC(m_tpPlaybackRateButton.Cast<Button>()->put_Flyout(m_tpAvailablePlaybackRateMenuFlyout.Cast<MenuFlyout>()));
+            IFC(Button::FromInterfaceNoRef(m_tpPlaybackRateButton.Get())->put_Flyout(m_tpAvailablePlaybackRateMenuFlyout.Cast<MenuFlyout>()));
         }
         IFC(UpdatePlaybackRateFlyout());
-        IFC(m_tpAvailablePlaybackRateMenuFlyout.Cast<MenuFlyout>()->ShowAt(m_tpPlaybackRateButton.Cast<Button>()));
+        IFC(m_tpAvailablePlaybackRateMenuFlyout.Cast<MenuFlyout>()->ShowAt(Button::FromInterfaceNoRef(m_tpPlaybackRateButton.Get())));
     }
 
 Cleanup:
@@ -4885,7 +4885,7 @@ MediaTransportControls::UpdateMediaControlState(_In_ KnownPropertyIndex property
             if (m_tpPlaybackRateButton)
             {
                 IFC(get_IsPlaybackRateButtonVisible(&value));
-                IFC(m_tpPlaybackRateButton.Cast<Button>()->put_Visibility(
+                IFC(Button::FromInterfaceNoRef(m_tpPlaybackRateButton.Get())->put_Visibility(
                     (value) ? xaml::Visibility_Visible : xaml::Visibility_Collapsed));
             }
             break;
@@ -4896,7 +4896,7 @@ MediaTransportControls::UpdateMediaControlState(_In_ KnownPropertyIndex property
             if (m_tpFastForwardButton)
             {
                 IFC(get_IsFastForwardButtonVisible(&value));
-                IFC(m_tpFastForwardButton.Cast<Button>()->put_Visibility(
+                IFC(Button::FromInterfaceNoRef(m_tpFastForwardButton.Get())->put_Visibility(
                     (value) ? xaml::Visibility_Visible : xaml::Visibility_Collapsed));
             }
             break;
@@ -4907,7 +4907,7 @@ MediaTransportControls::UpdateMediaControlState(_In_ KnownPropertyIndex property
             if (m_tpFastRewindButton)
             {
                 IFC(get_IsFastRewindButtonVisible(&value));
-                IFC(m_tpFastRewindButton.Cast<Button>()->put_Visibility(
+                IFC(Button::FromInterfaceNoRef(m_tpFastRewindButton.Get())->put_Visibility(
                     (value) ? xaml::Visibility_Visible : xaml::Visibility_Collapsed));
             }
             break;
@@ -4918,7 +4918,7 @@ MediaTransportControls::UpdateMediaControlState(_In_ KnownPropertyIndex property
             if (m_tpStopButton)
             {
                 IFC(get_IsStopButtonVisible(&value));
-                IFC(m_tpStopButton.Cast<Button>()->put_Visibility(
+                IFC(Button::FromInterfaceNoRef(m_tpStopButton.Get())->put_Visibility(
                     (value) ? xaml::Visibility_Visible : xaml::Visibility_Collapsed));
             }
             break;
@@ -4929,7 +4929,7 @@ MediaTransportControls::UpdateMediaControlState(_In_ KnownPropertyIndex property
             if (m_tpSkipForwardButton)
             {
                 IFC(get_IsSkipForwardButtonVisible(&value));
-                IFC(m_tpSkipForwardButton.Cast<Button>()->put_Visibility(
+                IFC(Button::FromInterfaceNoRef(m_tpSkipForwardButton.Get())->put_Visibility(
                     (value) ? xaml::Visibility_Visible : xaml::Visibility_Collapsed));
             }
             break;
@@ -4940,7 +4940,7 @@ MediaTransportControls::UpdateMediaControlState(_In_ KnownPropertyIndex property
             if (m_tpSkipBackwardButton)
             {
                 IFC(get_IsSkipBackwardButtonVisible(&value));
-                IFC(m_tpSkipBackwardButton.Cast<Button>()->put_Visibility(
+                IFC(Button::FromInterfaceNoRef(m_tpSkipBackwardButton.Get())->put_Visibility(
                     (value) ? xaml::Visibility_Visible : xaml::Visibility_Collapsed));
             }
             break;
@@ -4951,7 +4951,7 @@ MediaTransportControls::UpdateMediaControlState(_In_ KnownPropertyIndex property
             if (m_tpNextTrackButton)
             {
                 IFC(get_IsNextTrackButtonVisible(&value));
-                IFC(m_tpNextTrackButton.Cast<Button>()->put_Visibility(
+                IFC(Button::FromInterfaceNoRef(m_tpNextTrackButton.Get())->put_Visibility(
                     (value) ? xaml::Visibility_Visible : xaml::Visibility_Collapsed));
             }
             break;
@@ -4962,7 +4962,7 @@ MediaTransportControls::UpdateMediaControlState(_In_ KnownPropertyIndex property
             if (m_tpPreviousTrackButton)
             {
                 IFC(get_IsPreviousTrackButtonVisible(&value));
-                IFC(m_tpPreviousTrackButton.Cast<Button>()->put_Visibility(
+                IFC(Button::FromInterfaceNoRef(m_tpPreviousTrackButton.Get())->put_Visibility(
                     (value) ? xaml::Visibility_Visible : xaml::Visibility_Collapsed));
             }
             break;
@@ -4992,7 +4992,7 @@ MediaTransportControls::UpdateMediaControlState(_In_ KnownPropertyIndex property
                 }
                 IFC(get_IsCompactOverlayButtonVisible(&value));
 
-                IFC(m_tpCompactOverlayButton.Cast<Button>()->put_Visibility(
+                IFC(Button::FromInterfaceNoRef(m_tpCompactOverlayButton.Get())->put_Visibility(
                     (value && isSupport) ? xaml::Visibility_Visible : xaml::Visibility_Collapsed));
             }
             break;
@@ -5051,7 +5051,7 @@ MediaTransportControls::UpdateMediaControlState(_In_ KnownPropertyIndex property
             if (m_tpPlaybackRateButton)
             {
                 IFC(get_IsPlaybackRateEnabled(&value));
-                IFC(m_tpPlaybackRateButton.Cast<Button>()->put_IsEnabled(value));
+                IFC(Button::FromInterfaceNoRef(m_tpPlaybackRateButton.Get())->put_IsEnabled(value));
             }
             break;
         }
@@ -5060,7 +5060,7 @@ MediaTransportControls::UpdateMediaControlState(_In_ KnownPropertyIndex property
             if (m_tpFastForwardButton)
             {
                 IFC(get_IsFastForwardEnabled(&value));
-                IFC(m_tpFastForwardButton.Cast<Button>()->put_IsEnabled(value));
+                IFC(Button::FromInterfaceNoRef(m_tpFastForwardButton.Get())->put_IsEnabled(value));
             }
             break;
         }
@@ -5069,7 +5069,7 @@ MediaTransportControls::UpdateMediaControlState(_In_ KnownPropertyIndex property
             if (m_tpFastRewindButton)
             {
                 IFC(get_IsFastRewindEnabled(&value));
-                IFC(m_tpFastRewindButton.Cast<Button>()->put_IsEnabled(value));
+                IFC(Button::FromInterfaceNoRef(m_tpFastRewindButton.Get())->put_IsEnabled(value));
             }
             break;
         }
@@ -5078,7 +5078,7 @@ MediaTransportControls::UpdateMediaControlState(_In_ KnownPropertyIndex property
             if (m_tpSkipForwardButton)
             {
                 IFC(get_IsSkipForwardEnabled(&value));
-                IFC(m_tpSkipForwardButton.Cast<Button>()->put_IsEnabled(value));
+                IFC(Button::FromInterfaceNoRef(m_tpSkipForwardButton.Get())->put_IsEnabled(value));
             }
             break;
         }
@@ -5087,7 +5087,7 @@ MediaTransportControls::UpdateMediaControlState(_In_ KnownPropertyIndex property
             if (m_tpSkipBackwardButton)
             {
                 IFC(get_IsSkipBackwardEnabled(&value));
-                IFC(m_tpSkipBackwardButton.Cast<Button>()->put_IsEnabled(value));
+                IFC(Button::FromInterfaceNoRef(m_tpSkipBackwardButton.Get())->put_IsEnabled(value));
             }
             break;
         }
@@ -5096,7 +5096,7 @@ MediaTransportControls::UpdateMediaControlState(_In_ KnownPropertyIndex property
             if (m_tpStopButton)
             {
                 IFC(get_IsStopEnabled(&value));
-                IFC(m_tpStopButton.Cast<Button>()->put_IsEnabled(value));
+                IFC(Button::FromInterfaceNoRef(m_tpStopButton.Get())->put_IsEnabled(value));
             }
             break;
         }
@@ -5115,7 +5115,7 @@ MediaTransportControls::UpdateMediaControlState(_In_ KnownPropertyIndex property
             if (m_tpCompactOverlayButton)
             {
                 IFC(get_IsCompactOverlayEnabled(&value));
-                IFC(m_tpCompactOverlayButton.Cast<Button>()->put_IsEnabled(value));
+                IFC(Button::FromInterfaceNoRef(m_tpCompactOverlayButton.Get())->put_IsEnabled(value));
             }
             break;
         }
@@ -5844,10 +5844,10 @@ MediaTransportControls::OnCastButtonClicked()
         double buttonHeight = 0;
 
         // Convert the target point from the target element to the root
-        IFC(m_tpCastButton.Cast<Button>()->TransformToVisual(nullptr, &spTransformToRoot));
+        IFC(Button::FromInterfaceNoRef(m_tpCastButton.Get())->TransformToVisual(nullptr, &spTransformToRoot));
         IFC(spTransformToRoot->TransformPoint(targetPoint, &targetPoint));
-        IFC(m_tpCastButton.Cast<Button>()->get_ActualHeight(&buttonHeight));
-        IFC(m_tpCastButton.Cast<Button>()->get_ActualWidth(&buttonWidth));
+        IFC(Button::FromInterfaceNoRef(m_tpCastButton.Get())->get_ActualHeight(&buttonHeight));
+        IFC(Button::FromInterfaceNoRef(m_tpCastButton.Get())->get_ActualWidth(&buttonWidth));
         rectSelection.X = targetPoint.X;
         rectSelection.Y = targetPoint.Y;
         rectSelection.Width = static_cast<float>(buttonWidth);
@@ -6041,7 +6041,7 @@ MediaTransportControls::HideCastButtonIfNecessary()
                 {
                     if (deviceSelector.IsEmpty())
                     {
-                        IFC_RETURN(m_tpCastButton.Cast<Button>()->put_Visibility(xaml::Visibility_Collapsed));
+                        IFC_RETURN(Button::FromInterfaceNoRef(m_tpCastButton.Get())->put_Visibility(xaml::Visibility_Collapsed));
                         m_isCastSupports = FALSE;
                     }
                 }
@@ -7109,8 +7109,8 @@ MediaTransportControls::SetMiniView(_In_ bool bIsEnable)
         if (m_tpCompactOverlayButton)
         {
             IFC_RETURN(DXamlCore::GetCurrentNoCreate()->GetLocalizedResourceString(m_isMiniView ? UIA_MEDIA_EXIT_MINIVIEW : UIA_MEDIA_MINIVIEW, strAutomationName.ReleaseAndGetAddressOf()));
-            IFC_RETURN(DirectUI::AutomationProperties::SetNameStatic(m_tpCompactOverlayButton.Cast<Button>(), strAutomationName));
-            IFC_RETURN(AddTooltip(m_tpCompactOverlayButton.Cast<Button>(), strAutomationName));
+            IFC_RETURN(DirectUI::AutomationProperties::SetNameStatic(Button::FromInterfaceNoRef(m_tpCompactOverlayButton.Get()), strAutomationName));
+            IFC_RETURN(AddTooltip(Button::FromInterfaceNoRef(m_tpCompactOverlayButton.Get()), strAutomationName));
         }
     }
 #endif // DISABLE_COMPACT_OVERLAY

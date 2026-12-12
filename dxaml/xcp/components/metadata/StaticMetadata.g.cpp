@@ -19,6 +19,7 @@
 #include "EnumValueTable.h"
 #include "ProjectedTypeMetadata.h"
 #include <winrt/Microsoft.UI.Xaml.h>
+#include <winrt/Microsoft.UI.Xaml.Controls.h>
 #include <winrt/Microsoft.UI.Xaml.Media.h>
 
 // Namespaces.
@@ -10906,8 +10907,8 @@ extern const MetaDataTypeNameInfo c_aTypeNameInfos[KnownTypeCount] =
     },
     // Microsoft.UI.Xaml.Controls.Button
     {
-        XSTRING_PTR_STORAGE(L"Button"), // Name
-        XSTRING_PTR_STORAGE(L"Microsoft.UI.Xaml.Controls.Button"), // Full name
+        DirectUI::ProjectedTypeName<winrt::Microsoft::UI::Xaml::Controls::Button>(), // Name
+        DirectUI::ProjectedTypeFullName<winrt::Microsoft::UI::Xaml::Controls::Button>(), // Full name
         KnownNamespaceIndex::Microsoft_UI_Xaml_Controls, // Declaring namespace index
     },
     // Microsoft.UI.Xaml.Controls.ComboBox
@@ -21859,7 +21860,7 @@ extern constexpr IID c_aTypeUUIDs[KnownTypeCount] =
     __uuidof(ABI::Microsoft::UI::Xaml::Controls::IToolTip),
     GUID{} /*GUID_NULL*/,
     __uuidof(ABI::Microsoft::UI::Xaml::IWindowChrome),
-    __uuidof(ABI::Microsoft::UI::Xaml::Controls::IButton),
+    DirectUI::ProjectedTypeId<winrt::Microsoft::UI::Xaml::Controls::Button>(),
     __uuidof(ABI::Microsoft::UI::Xaml::Controls::IComboBox),
     __uuidof(ABI::Microsoft::UI::Xaml::Controls::IComboBoxItem),
     __uuidof(ABI::Microsoft::UI::Xaml::Controls::ICommandBar),

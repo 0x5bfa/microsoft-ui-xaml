@@ -7,8 +7,8 @@
 <#= IncludeTemplate<Copyright>() #>
 
 #include "<#= Model.CppFrameworkGeneratedHeaderFileName #>"
-<# foreach (var dependency in Model.Dependencies.OfType<ClassDefinition>().Where(d => d.GenerateFrameworkHFile && !d.IsValueType && !d.IsInterface && d != Model.BaseClass).OrderBy(d => d.CppFrameworkGeneratedHeaderFileName)) { #>
-#include "<#= dependency.CppFrameworkGeneratedHeaderFileName #>"
+<# foreach (var dependency in Model.Dependencies.OfType<ClassDefinition>().Where(d => d.HasFrameworkClassHeader && !d.IsValueType && !d.IsInterface && d != Model.BaseClass).OrderBy(d => d.FrameworkClassHeaderFileName)) { #>
+#include "<#= dependency.FrameworkClassHeaderFileName #>"
 <# } #>
 #include "XamlTelemetry.h"
 

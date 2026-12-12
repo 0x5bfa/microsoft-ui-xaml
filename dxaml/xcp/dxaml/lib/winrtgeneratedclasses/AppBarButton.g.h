@@ -11,7 +11,7 @@
 
 #pragma once
 
-#include "Button.g.h"
+#include "Button.h"
 
 #define __AppBarButton_GUID "bb9dc4e8-e180-4474-bc99-027996196f5f"
 
