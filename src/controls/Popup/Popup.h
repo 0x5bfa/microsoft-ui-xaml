@@ -194,6 +194,7 @@ public:
 
     // We'll treat a popup associated with a sub-menu as light-dismiss
     // because we know that the parent menu of a sub-menu is always light-dismiss.
+    bool IsLightDismiss() const { return m_fIsLightDismiss; }
     bool IsSelfOrAncestorLightDismiss() { return m_fIsLightDismiss || m_fIsSubMenu; }
 
     CFlyoutBase* GetAssociatedFlyoutNoRef() { return m_associatedFlyoutWeakRef.lock_noref(); }

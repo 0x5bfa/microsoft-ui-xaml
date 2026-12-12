@@ -461,7 +461,9 @@ Popup::OnXamlLostFocus()
         }
         else
         {
-            IFC_RETURN(CoreImports::Popup_Close(GetHandle()));
+            const auto popup = static_cast<CPopup*>(GetHandle());
+            IFCPTR_RETURN(popup);
+            IFC_RETURN(popup->SetValueByKnownIndex(KnownPropertyIndex::Popup_IsOpen, false));
         }
     }
 
@@ -495,15 +497,11 @@ Cleanup:
 _Check_return_ HRESULT Popup::GetSavedFocusState(
     _Out_ xaml::FocusState* pFocusState)
 {
-    HRESULT hr = S_OK;
-    FocusState focusStateNative = FocusState::Unfocused;
-
     *pFocusState = xaml::FocusState_Unfocused;
-    IFC(CoreImports::Popup_GetSavedFocusState(GetHandle(), &focusStateNative));
-    *pFocusState = static_cast<xaml::FocusState>(focusStateNative);
-
-Cleanup:
-    RRETURN(hr);
+    const auto popup = static_cast<CPopup*>(GetHandle());
+    IFCPTR_RETURN(popup);
+    *pFocusState = static_cast<xaml::FocusState>(popup->GetSavedFocusState());
+    return S_OK;
 }
 
 _Check_return_ HRESULT
@@ -526,7 +524,6 @@ Popup::GetTabStop(
     _Outptr_ DependencyObject** ppTabStop)
 {
     HRESULT hr = S_OK;
-    bool isLightDismiss = false;
     bool canHaveFocusableChildren = false;
     bool isFocusable = false;
     BOOLEAN isTabStop = FALSE;
@@ -535,8 +532,8 @@ Popup::GetTabStop(
     CDependencyObject* pChildAsNativeDONoRef = NULL;
     CDependencyObject* pTabStopNativeDO = NULL;
 
-    IFC(CoreImports::Popup_GetIsLightDismiss(GetHandle(), &isLightDismiss));
-    if (isLightDismiss)
+    IFCPTR(GetHandle());
+    if (static_cast<CPopup*>(GetHandle())->IsLightDismiss())
     {
         IFC(get_Child(&spChild));
         if (spChild.Get())

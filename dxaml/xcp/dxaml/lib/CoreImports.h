@@ -100,21 +100,6 @@ namespace CoreImports
         _In_ CDependencyObject* pElement,
         _Out_ bool *pCanHaveFocusableChildren);
 
-    _Check_return_ HRESULT PopupRoot_CloseTopmostPopup(
-        _In_ CDependencyObject *pPopupRootCDO,
-        _In_ bool bLightDismissOnly);
-
-    _Check_return_ HRESULT Popup_Close(
-        _In_ CDependencyObject *pPopupCDO);
-
-    _Check_return_ HRESULT Popup_GetIsLightDismiss(
-        _In_ CDependencyObject *pPopupCDO,
-        _Out_ bool *pIsLightDismiss);
-
-    _Check_return_ HRESULT Popup_GetSavedFocusState(
-        _In_ CDependencyObject* pPopupCDO,
-        _Out_ DirectUI::FocusState *pFocusState);
-
     _Check_return_ HRESULT DependencyObject_GetBaseUri(
         _In_ CDependencyObject *pObject,
         _Out_ CValue *pValue);
@@ -334,27 +319,6 @@ namespace CoreImports
     _Check_return_ HRESULT GetLinkHostFrameworkElement(
         _In_ CInline* pLink,
         _Out_ CValue* pHostElement);
-
-    _Check_return_ HRESULT StackPanel_GetIrregularSnapPoints(
-        _In_ CStackPanel* pStackPanel,
-        _In_ bool bHorizontalOrientation,
-        _In_ bool bNearAligned,
-        _In_ bool bFarAligned,
-        _Outptr_opt_result_buffer_(*pcSnapPoints) FLOAT** ppSnapPoints,
-        _Out_ uint32_t* pcSnapPoints);
-
-    _Check_return_ HRESULT StackPanel_GetRegularSnapPoints(
-        _In_ CStackPanel* pStackPanel,
-        _In_ bool bHorizontalOrientation,
-        _In_ bool bNearAligned,
-        _In_ bool bFarAligned,
-        _Out_ XFLOAT* pOffset,
-        _Out_ XFLOAT* pInterval);
-
-    _Check_return_ HRESULT StackPanel_SetSnapPointsChangeNotificationsRequirement(
-        _In_ CStackPanel* pStackPanel,
-        _In_ bool bIsForHorizontalSnapPoints,
-        _In_ bool bNotifyChanges);
 
     // Raises a drag and drop event of the specified type. See InputManager.ProcessDragDrop.
     _Check_return_ HRESULT DragDrop_RaiseEvent(

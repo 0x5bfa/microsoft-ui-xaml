@@ -58,59 +58,6 @@ _Check_return_ HRESULT Input_GetKeyboardModifiers(_Out_ wsy::VirtualKeyModifiers
     return S_OK;
 }
 
-_Check_return_ HRESULT PopupRoot_CloseTopmostPopup(
-    _In_ CDependencyObject *pPopupRootCDO, _In_ bool bLightDismissOnly)
-{
-    CPopupRoot* pPopupRoot = NULL;
-    IFCPTR_RETURN(pPopupRootCDO);
-
-    pPopupRoot = static_cast<CPopupRoot*>(pPopupRootCDO);
-    IFC_RETURN(pPopupRoot->CloseTopmostPopup(DirectUI::FocusState::Programmatic, bLightDismissOnly ? CPopupRoot::PopupFilter::LightDismissOnly : CPopupRoot::PopupFilter::All));
-
-    return S_OK;
-}
-
-_Check_return_ HRESULT Popup_Close(
-    _In_ CDependencyObject* pPopupCDO)
-{
-    CPopup* pPopup = NULL;
-
-    IFCPTR_RETURN(pPopupCDO);
-
-    pPopup = static_cast<CPopup*>(pPopupCDO);
-    IFC_RETURN(pPopup->SetValueByKnownIndex(KnownPropertyIndex::Popup_IsOpen, false));
-
-    return S_OK;
-}
-
-_Check_return_ HRESULT Popup_GetIsLightDismiss(
-    _In_ CDependencyObject* pPopupCDO,
-    _Out_ bool* pIsLightDismiss)
-{
-    HRESULT hr = S_OK;
-    CPopup* pPopup = NULL;
-
-    *pIsLightDismiss = false;
-    pPopup = static_cast<CPopup*>(pPopupCDO);
-    *pIsLightDismiss = pPopup->m_fIsLightDismiss;
-    RRETURN(hr);
-}
-
-_Check_return_ HRESULT Popup_GetSavedFocusState(
-    _In_ CDependencyObject* pPopupCDO,
-    _Out_ DirectUI::FocusState *pFocusState)
-{
-    HRESULT hr = S_OK;
-    CPopup* pPopup = NULL;
-
-    *pFocusState = DirectUI::FocusState::Unfocused;
-    pPopup = static_cast<CPopup*>(pPopupCDO);
-    *pFocusState = pPopup->GetSavedFocusState();
-    RRETURN(hr);
-}
-
-
-
 _Check_return_ HRESULT FocusManager_CanHaveFocusableChildren(
     _In_ CDependencyObject* pElement,
     _Out_ bool *pCanHaveFocusableChildren)
@@ -1726,23 +1673,6 @@ Cleanup:
 //      If no snap points are present, NULL is returned.
 //
 //------------------------------------------------------------------------
-_Check_return_ HRESULT StackPanel_GetIrregularSnapPoints(
-    _In_ CStackPanel* pStackPanel,
-    _In_ bool bHorizontalOrientation,
-    _In_ bool bNearAligned,
-    _In_ bool bFarAligned,
-    _Outptr_opt_result_buffer_(*pcSnapPoints) XFLOAT** ppSnapPoints,
-    _Out_ uint32_t* pcSnapPoints)
-{
-    IFCEXPECT_RETURN(pStackPanel);
-    IFCEXPECT_RETURN(ppSnapPoints);
-    IFCEXPECT_RETURN(pcSnapPoints);
-
-    IFC_RETURN(pStackPanel->GetIrregularSnapPoints(bHorizontalOrientation, bNearAligned, bFarAligned, ppSnapPoints, pcSnapPoints));
-
-    return S_OK;
-}
-
 //------------------------------------------------------------------------
 //
 //  Method:   StackPanel_GetRegularSnapPoints
@@ -1753,23 +1683,6 @@ _Check_return_ HRESULT StackPanel_GetIrregularSnapPoints(
 //      If no snap points are present, 0 is returned.
 //
 //------------------------------------------------------------------------
-_Check_return_ HRESULT StackPanel_GetRegularSnapPoints(
-    _In_ CStackPanel* pStackPanel,
-    _In_ bool bHorizontalOrientation,
-    _In_ bool bNearAligned,
-    _In_ bool bFarAligned,
-    _Out_ XFLOAT* pOffset,
-    _Out_ XFLOAT* pInterval)
-{
-    IFCEXPECT_RETURN(pStackPanel);
-    IFCEXPECT_RETURN(pOffset);
-    IFCEXPECT_RETURN(pInterval);
-
-    IFC_RETURN(pStackPanel->GetRegularSnapPoints(bHorizontalOrientation, bNearAligned, bFarAligned, pOffset, pInterval));
-
-    return S_OK;
-}
-
 //------------------------------------------------------------------------
 //
 //  Method:   StackPanel_SetSnapPointsChangeNotificationsRequirement
@@ -1779,18 +1692,6 @@ _Check_return_ HRESULT StackPanel_GetRegularSnapPoints(
 //      when snap points change or not.
 //
 //------------------------------------------------------------------------
-_Check_return_ HRESULT StackPanel_SetSnapPointsChangeNotificationsRequirement(
-    _In_ CStackPanel* pStackPanel,
-    _In_ bool bIsForHorizontalSnapPoints,
-    _In_ bool bNotifyChanges)
-{
-    IFCEXPECT_RETURN(pStackPanel);
-
-    IFC_RETURN(pStackPanel->SetSnapPointsChangeNotificationsRequirement(bIsForHorizontalSnapPoints, bNotifyChanges));
-
-    return S_OK;
-}
-
 _Check_return_ HRESULT DragDrop_RaiseEvent(
     _In_ CContentRoot* contentRoot,
     _In_ CCoreServices* pCore,

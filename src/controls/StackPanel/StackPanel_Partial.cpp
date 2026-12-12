@@ -108,8 +108,8 @@ _Check_return_ HRESULT StackPanel::GetIrregularSnapPointsImpl(
     IFCPTR(pValue);
     *pValue = NULL;
 
-    IFC(CoreImports::StackPanel_GetIrregularSnapPoints(
-        static_cast<CStackPanel*>(GetHandle()),
+    IFCEXPECT(GetHandle());
+    IFC(static_cast<CStackPanel*>(GetHandle())->GetIrregularSnapPoints(
         orientation == xaml_controls::Orientation_Horizontal,
         alignment == xaml_primitives::SnapPointsAlignment_Near,
         alignment == xaml_primitives::SnapPointsAlignment_Far,
@@ -154,8 +154,8 @@ _Check_return_ HRESULT StackPanel::GetRegularSnapPointsImpl(
     IFCPTR(pInterval);
     *pInterval = 0.0;
 
-    IFC(CoreImports::StackPanel_GetRegularSnapPoints(
-        static_cast<CStackPanel*>(GetHandle()),
+    IFCEXPECT(GetHandle());
+    IFC(static_cast<CStackPanel*>(GetHandle())->GetRegularSnapPoints(
         orientation == xaml_controls::Orientation_Horizontal,
         alignment == xaml_primitives::SnapPointsAlignment_Near,
         alignment == xaml_primitives::SnapPointsAlignment_Far,
@@ -186,8 +186,8 @@ StackPanel::add_HorizontalSnapPointsChanged(_In_ wf::IEventHandler<IInspectable*
     IFC(GetHorizontalSnapPointsChangedEventSourceNoRef(&pEventSource));
     if (!pEventSource->HasHandlers())
     {
-        IFC(CoreImports::StackPanel_SetSnapPointsChangeNotificationsRequirement(
-            static_cast<CStackPanel*>(GetHandle()),
+        IFCEXPECT(GetHandle());
+        IFC(static_cast<CStackPanel*>(GetHandle())->SetSnapPointsChangeNotificationsRequirement(
             true /*bIsForHorizontalSnapPoints*/,
             true /*bNotifyChanges*/));
     }
@@ -217,8 +217,8 @@ StackPanel::remove_HorizontalSnapPointsChanged(EventRegistrationToken tToken)
     IFC(GetHorizontalSnapPointsChangedEventSourceNoRef(&pEventSource));
     if (pEventSource->HasHandlers())
     {
-        IFC(CoreImports::StackPanel_SetSnapPointsChangeNotificationsRequirement(
-            static_cast<CStackPanel*>(GetHandle()),
+        IFCEXPECT(GetHandle());
+        IFC(static_cast<CStackPanel*>(GetHandle())->SetSnapPointsChangeNotificationsRequirement(
             true /*bIsForHorizontalSnapPoints*/,
             false /*bNotifyChanges*/));
     }
@@ -244,8 +244,8 @@ StackPanel::add_VerticalSnapPointsChanged(_In_ wf::IEventHandler<IInspectable*>*
     IFC(GetVerticalSnapPointsChangedEventSourceNoRef(&pEventSource));
     if (!pEventSource->HasHandlers())
     {
-        IFC(CoreImports::StackPanel_SetSnapPointsChangeNotificationsRequirement(
-            static_cast<CStackPanel*>(GetHandle()),
+        IFCEXPECT(GetHandle());
+        IFC(static_cast<CStackPanel*>(GetHandle())->SetSnapPointsChangeNotificationsRequirement(
             false /*bIsForHorizontalSnapPoints*/,
             true /*bNotifyChanges*/));
     }
@@ -275,8 +275,8 @@ StackPanel::remove_VerticalSnapPointsChanged(EventRegistrationToken tToken)
     IFC(GetVerticalSnapPointsChangedEventSourceNoRef(&pEventSource));
     if (pEventSource->HasHandlers())
     {
-        IFC(CoreImports::StackPanel_SetSnapPointsChangeNotificationsRequirement(
-            static_cast<CStackPanel*>(GetHandle()),
+        IFCEXPECT(GetHandle());
+        IFC(static_cast<CStackPanel*>(GetHandle())->SetSnapPointsChangeNotificationsRequirement(
             false /*bIsForHorizontalSnapPoints*/,
             false /*bNotifyChanges*/));
     }

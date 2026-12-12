@@ -35,7 +35,10 @@ Cleanup:
 
 _Check_return_ HRESULT PopupRoot::CloseTopmostPopup()
 {
-    return CoreImports::PopupRoot_CloseTopmostPopup(GetHandle(), TRUE);
+    const auto root = static_cast<CPopupRoot*>(GetHandle());
+    IFCPTR_RETURN(root);
+    IFC_RETURN(root->CloseTopmostPopup(FocusState::Programmatic, CPopupRoot::PopupFilter::LightDismissOnly));
+    return S_OK;
 }
 
 _Check_return_ HRESULT PopupRoot::IsTopmostPopupInLightDismissChain(_Out_ BOOLEAN* pbIsInLightDismissChain)
