@@ -96,6 +96,7 @@ namespace Microsoft {
 
 namespace DirectUI
 {
+    class UIElement;
     class ScalarTransition;
     class Vector3Transition;
     class BrushTransition;
@@ -132,6 +133,12 @@ class CUIElement : public CDependencyObject
     friend class HWWalk;
     friend class CPopup;
     friend class CPopupRoot;
+    friend class DirectUI::UIElement;
+
+    bool m_containerLocationValid = false;
+    bool m_isGeneratedItemContainer = false;
+    // Animate if the next focus operation scrolls the element into view.
+    bool m_animateNextBringIntoView = false;
 
 public:
 #if defined(__XAML_UNITTESTS__)

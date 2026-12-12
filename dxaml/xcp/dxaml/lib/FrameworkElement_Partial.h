@@ -28,7 +28,6 @@ namespace DirectUI
 
         FrameworkElement():
             m_pDataContextChangedSource(NULL),
-            m_fIsDataContextBound(FALSE),
             m_isStyleSetFromItemsControl(FALSE),
             m_bHasOpenToolTip(FALSE),
             m_bListenForUnloaded(FALSE),
@@ -137,16 +136,8 @@ namespace DirectUI
 
         _Check_return_ HRESULT SetHasOpenToolTip(_In_ bool bHasOpenToolTip);
 
-        XCP_FORCEINLINE void SetIsDataContextBound(_In_ BOOLEAN bIsDataContextBound)
-        {
-            VERIFYHR(MarkHasState());
-            m_fIsDataContextBound = bIsDataContextBound;
-        }
-
-        XCP_FORCEINLINE BOOLEAN IsDataContextBound()
-        {
-            return m_fIsDataContextBound;
-        }
+        void SetIsDataContextBound(_In_ BOOLEAN isDataContextBound);
+        BOOLEAN IsDataContextBound();
 
         // Used by VisualStateManager to allow the FrameworkElement to react to calls to
         // VisualStateManager.GoToState on its templated parent (or itself, if this is a UserControl).
@@ -246,7 +237,6 @@ namespace DirectUI
             _In_ const DataContextChangedParams& args);
 
         DataContextChangedEventSource *m_pDataContextChangedSource;
-        BOOLEAN m_fIsDataContextBound : 1;
         BOOLEAN m_isStyleSetFromItemsControl : 1;
         BOOLEAN m_bHasOpenToolTip : 1;              // Whether an automatic ToolTip is currently opened with this Control as its owner.
         BOOLEAN m_bListenForUnloaded : 1;

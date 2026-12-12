@@ -48,6 +48,8 @@ class CFrameworkElement : public CUIElement
     friend class DirectUI::DxamlCoreTestHooks;
     friend class DirectUI::FrameworkElement;
 
+    bool m_isDataContextBound = false;
+
 protected:
     _Check_return_ HRESULT SetProjectedDataContext(_In_ CValue* pValue);
     _Check_return_ HRESULT ClearProjectedDataContext();

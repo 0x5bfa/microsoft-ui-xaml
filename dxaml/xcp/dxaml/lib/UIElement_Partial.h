@@ -380,12 +380,8 @@ namespace DirectUI
             // We use this field to tell an ItemsControl to setup a transition or not. Needed to
             // know whether a container is _really_ new or just changed locations in the case
             // of virtualization.
-            bool GetIsLocationValid() { return m_IsLocationValid; }
-            void SetIsLocationValid(bool value)
-            {
-                VERIFYHR(MarkHasState());
-                m_IsLocationValid = value;
-            }
+            bool GetIsLocationValid();
+            void SetIsLocationValid(bool value);
 
             _Check_return_ HRESULT AddHandlerImpl(
                 _In_ xaml::IRoutedEvent* routedEvent,
@@ -452,11 +448,7 @@ namespace DirectUI
             HRESULT PauseNewDispatchIfAvailableImpl();
             HRESULT ResumeNewDispatchIfAvailableImpl();
 
-            void SetAnimateIfBringIntoView()
-            {
-                ASSERT(!m_animateIfBringIntoView);
-                m_animateIfBringIntoView = TRUE;
-            }
+            void SetAnimateIfBringIntoView();
 
 #pragma warning( suppress : 6101 ) // Out params don't get set, but this copy of the function should never be called.
             virtual _Check_return_ HRESULT GetFirstFocusableElementOverride(
@@ -514,6 +506,8 @@ namespace DirectUI
                 _In_ bool fCanDrag);
 
             static bool ShouldPlayImplicitShowHideAnimation(_In_ CUIElement* nativeTarget);
+
+            _Check_return_ HRESULT DisconnectFrameworkPeerCore() override;
 
             // UIA callback
             static _Check_return_ HRESULT OnCreateAutomationPeer(
@@ -585,12 +579,6 @@ namespace DirectUI
 
         private:
             TrackerPtr<xaml_automation_peers::IAutomationPeer> m_tpAP;
-
-            bool m_IsLocationValid;
-            bool m_isGeneratedContainer;
-            // Set to True when the imminent Focus(FocusState) call needs to use an animation if bringing the focused
-            // element into view.
-            bool m_animateIfBringIntoView;
 
         public:
             HRESULT get_AccessKeyScopeOwnerImpl(_Outptr_result_maybenull_ xaml::IDependencyObject** ppValue);

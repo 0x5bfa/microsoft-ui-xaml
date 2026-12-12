@@ -28,6 +28,17 @@
 using namespace DirectUI;
 using namespace DirectUISynonyms;
 
+void FrameworkElement::SetIsDataContextBound(_In_ BOOLEAN isDataContextBound)
+{
+    VERIFYHR(MarkHasState());
+    static_cast<CFrameworkElement*>(GetHandle())->m_isDataContextBound = !!isDataContextBound;
+}
+
+BOOLEAN FrameworkElement::IsDataContextBound()
+{
+    return static_cast<CFrameworkElement*>(GetHandle())->m_isDataContextBound;
+}
+
 _Check_return_ HRESULT CFrameworkElement::SetProjectedDataContext(_In_ CValue* pValue)
 {
     HRESULT hr = S_OK;
@@ -497,7 +508,7 @@ void FrameworkElement::NotifyOfDataContextChange(_In_ const DataContextChangedPa
     {
         // If the DataContext property has a {Binding}, pick up the new value of our DataContext, instead of
         // continuing to pass on the DataContext from our parent.
-        if (m_fIsDataContextBound && args.m_fResolvedNewDataContext && (args.m_pOriginalSourceNoRef != this))
+        if (IsDataContextBound() && args.m_fResolvedNewDataContext && (args.m_pOriginalSourceNoRef != this))
         {
             IFC(GetValueByKnownIndex(KnownPropertyIndex::FrameworkElement_DataContext, newDataContext));
             tempArgs.m_pNewDataContext = &newDataContext;
@@ -868,7 +879,7 @@ FrameworkElement::IsDataContextChangeRelevant(_In_ const DataContextChangedParam
     HRESULT hr = S_OK;
     BOOLEAN fIsPropertyLocal = FALSE;
 
-    if (m_fIsDataContextBound)
+    if (IsDataContextBound())
     {
         // If the data context is data bound then any changes to the
         // ancestor data context is relevant to us, the local one will be
