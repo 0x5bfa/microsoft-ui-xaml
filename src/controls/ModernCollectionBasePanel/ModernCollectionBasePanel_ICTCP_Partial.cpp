@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlLayoutOperations.h"
 #include "ModernCollectionBasePanel.g.h"
 
 using namespace DirectUI;
@@ -203,7 +204,7 @@ ModernCollectionBasePanel::TransitionContextManager::UpdateContextCounters(bool 
         }
     }
 
-    IFC(CoreImports::LayoutManager_GetLayoutTickForTransition(static_cast<CUIElement*>(m_owner->GetHandle()), &currentTickCounterId));
+    IFC(XamlLayout::GetTransitionLayoutTick(static_cast<CUIElement*>(m_owner->GetHandle()), &currentTickCounterId));
 
     // update timers
     if (isUpdateDueToMutation && currentTickCounterId != m_currentTickCounterId)

@@ -5,6 +5,7 @@
 //      CarouselPanel partial definition for interface methods and methods same as VitualizingStackPanel.
 
 #include "precomp.h"
+#include "XamlLayoutOperations.h"
 #include "layouttransition.h"
 #include "CarouselPanel.g.h"
 #include "ScrollViewer.g.h"
@@ -2219,7 +2220,7 @@ CarouselPanel::CleanupRange(
             IFC(CTransition::CancelTransitions(static_cast<CUIElement*>(spChild.Cast<UIElement>()->GetHandle())));
 
             // 2. simulate a leave, which is what we are effectively doing by cleaning up this range
-            IFC(CoreImports::UIElement_SetIsLeaving(static_cast<CUIElement*>(spChild.Cast<UIElement>()->GetHandle()), true));
+            IFC(XamlLayout::SetElementLeaving(static_cast<CUIElement*>(spChild.Cast<UIElement>()->GetHandle()), true));
         }
 
         IFC(spGenerator->Recycle(position, count));

@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlInputOperations.h"
 #include "ScrollContentPresenter.g.h"
 #include "ScrollViewer.g.h"
 #include "ItemsPresenter.g.h"
@@ -4116,7 +4117,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessTabStopOverride(
                             &isElementInContent));
                         if (isElementDirectChild)
                         {
-                            IFC(CoreImports::FocusManager_CanHaveFocusableChildren(
+                            IFC(XamlInput::CanHaveFocusableChildren(
                                 static_cast<CDependencyObject*>(spTabStopDO.Cast<DependencyObject>()->GetHandle()),
                                 &hasFocusableChild));
                             if (hasFocusableChild)
@@ -4345,7 +4346,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessTabStopOverride(
                             &isElementInContent));
                         if (isElementDirectChild)
                         {
-                            IFC(CoreImports::FocusManager_CanHaveFocusableChildren(
+                            IFC(XamlInput::CanHaveFocusableChildren(
                                 static_cast<CDependencyObject*>(spTabStopDO.Cast<DependencyObject>()->GetHandle()),
                                 &hasFocusableChild));
                             if (hasFocusableChild)
@@ -4566,7 +4567,7 @@ _Check_return_ HRESULT ScrollContentPresenter::ProcessCandidateTabStopOverride(
                     &isElementInContent));
                 if (isElementDirectChild)
                 {
-                    IFC(CoreImports::FocusManager_CanHaveFocusableChildren(
+                    IFC(XamlInput::CanHaveFocusableChildren(
                         static_cast<CDependencyObject*>(spFirstFocusableDO.Cast<DependencyObject>()->GetHandle()),
                         &hasFocusableChild));
                     if (hasFocusableChild)

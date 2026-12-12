@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlLayoutOperations.h"
 #include "focusmgr.h"
 #include "AppBar.g.h"
 #include "AppBarAutomationPeer.g.h"
@@ -1720,7 +1721,7 @@ AppBar::CreateLTEs()
     if (m_overlayElement)
     {
         // Create an LTE for our overlay element.
-        IFC_RETURN(CoreImports::LayoutTransitionElement_Create(
+        IFC_RETURN(XamlLayout::CreateTransitionElement(
             DXamlCore::GetCurrent()->GetHandle(),
             m_overlayElement.Cast<FrameworkElement>()->GetHandle(),
             m_parentElementForLTEs ? m_parentElementForLTEs.Cast<UIElement>()->GetHandle() : nullptr,
@@ -1763,7 +1764,7 @@ AppBar::CreateLTEs()
         }
     }
 
-    IFC_RETURN(CoreImports::LayoutTransitionElement_Create(
+    IFC_RETURN(XamlLayout::CreateTransitionElement(
         DXamlCore::GetCurrent()->GetHandle(),
         GetHandle(),
         m_parentElementForLTEs ? m_parentElementForLTEs.Cast<UIElement>()->GetHandle() : nullptr,
@@ -1804,7 +1805,7 @@ AppBar::PositionLTEs()
         wf::Point offset = {};
         IFC_RETURN(transform->TransformPoint({ 0, 0 }, &offset));
 
-        IFC_RETURN(CoreImports::LayoutTransitionElement_SetDestinationOffset(m_layoutTransitionElement, offset.X, offset.Y));
+        IFC_RETURN(XamlLayout::SetTransitionDestinationOffset(m_layoutTransitionElement, offset.X, offset.Y));
     }
 
     return S_OK;
@@ -1815,7 +1816,7 @@ AppBar::DestroyLTEs()
 {
     if (m_layoutTransitionElement)
     {
-        IFC_RETURN(CoreImports::LayoutTransitionElement_Destroy(
+        IFC_RETURN(XamlLayout::DestroyTransitionElement(
             DXamlCore::GetCurrent()->GetHandle(),
             GetHandle(),
             m_parentElementForLTEs ? m_parentElementForLTEs.Cast<UIElement>()->GetHandle() : nullptr,
@@ -1828,7 +1829,7 @@ AppBar::DestroyLTEs()
     if (m_overlayLayoutTransitionElement)
     {
         // Destroy our light-dismiss element's LTE.
-        IFC_RETURN(CoreImports::LayoutTransitionElement_Destroy(
+        IFC_RETURN(XamlLayout::DestroyTransitionElement(
             DXamlCore::GetCurrent()->GetHandle(),
             m_overlayElement.Cast<FrameworkElement>()->GetHandle(),
             m_parentElementForLTEs ? m_parentElementForLTEs.Cast<UIElement>()->GetHandle() : nullptr,

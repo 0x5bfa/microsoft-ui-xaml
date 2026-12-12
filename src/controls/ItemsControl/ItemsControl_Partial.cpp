@@ -2,6 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlInputOperations.h"
+#include "XamlLayoutOperations.h"
 #include "focusmgr.h"
 #include "XamlTelemetry.h"
 #include "ItemsControl.g.h"
@@ -748,7 +750,7 @@ _Check_return_
     {
         INT32 tick = 0;
         VirtualizingPanel* pVirtualizingPanel = spVirtualizingItemsHost.Cast<VirtualizingPanel>();
-        IFC(CoreImports::LayoutManager_GetLayoutTickForTransition(static_cast<CUIElement*>(spItemsHost.Cast<Panel>()->GetHandle()), (XINT16*)&tick));
+        IFC(XamlLayout::GetTransitionLayoutTick(static_cast<CUIElement*>(spItemsHost.Cast<Panel>()->GetHandle()), (XINT16*)&tick));
         pVirtualizingPanel->SetItemsHostValidatedTick(tick);    // communicate the tick in which this host got validated (first time on screen).
         goto Cleanup;
     }
@@ -2520,7 +2522,7 @@ _Check_return_ HRESULT ItemsControl::UpdateTickContextCounters()
     HRESULT hr = S_OK;
     XINT16 currentTickCounterId = 0;
 
-    IFC(CoreImports::LayoutManager_GetLayoutTickForTransition(static_cast<CUIElement*>(GetHandle()), &currentTickCounterId));
+    IFC(XamlLayout::GetTransitionLayoutTick(static_cast<CUIElement*>(GetHandle()), &currentTickCounterId));
 
     // as we store one tick less from current we should adjust comparison.
     if (currentTickCounterId - 1 != m_previousTickCounterId)
@@ -3738,7 +3740,7 @@ _Check_return_ HRESULT ItemsControl::IsFocusableHelper(
             // an element in its subtree, in which case, it should still be selectable. FocusManager::CanHaveFocusableChildren
             // checks for a focusable child in the subtree.
             // The isEnabled check saves the p/invoke in the case that the item is not enabled, when it wouldn't be selectable anyway.
-            IFC(CoreImports::FocusManager_CanHaveFocusableChildren(
+            IFC(XamlInput::CanHaveFocusableChildren(
                 spControl.Cast<Control>()->GetHandle(),
                 &canHaveFocusableChildren));
         }

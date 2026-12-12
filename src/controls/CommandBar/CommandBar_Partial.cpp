@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlInputOperations.h"
 #include "CommandBar.g.h"
 #include "ItemCollection.g.h"
 #include "AppBarButton.g.h"
@@ -727,7 +728,7 @@ CommandBar::OnLeftRightKeyDown(bool isLeftKey, _Out_ bool* wasHandled)
 
     // If the ALT key is not pressed, don't shift focus.
     auto modifierKeys = wsy::VirtualKeyModifiers_None;
-    IFC_RETURN(CoreImports::Input_GetKeyboardModifiers(&modifierKeys));
+    IFC_RETURN(XamlInput::GetKeyboardModifiers(&modifierKeys));
     if ((modifierKeys & wsy::VirtualKeyModifiers_Menu) != 0)
     {
         return S_OK;
@@ -764,7 +765,7 @@ CommandBar::OnUpDownKeyDown(bool isUpKey, bool allowFocusWrap, _Out_ bool* wasHa
 
     // If the ALT key is pressed, don't shift focus.
     auto modifierKeys = wsy::VirtualKeyModifiers_None;
-    IFC_RETURN(CoreImports::Input_GetKeyboardModifiers(&modifierKeys));
+    IFC_RETURN(XamlInput::GetKeyboardModifiers(&modifierKeys));
     if ((modifierKeys & wsy::VirtualKeyModifiers_Menu) != 0)
     {
         return S_OK;
@@ -2057,7 +2058,7 @@ CommandBar::OnOverflowContentKeyDown(IInspectable* /*pSender*/, xaml_input::IKey
         case wsy::VirtualKey_Tab:
         {
             auto modifierKeys = wsy::VirtualKeyModifiers_None;
-            IFC_RETURN(CoreImports::Input_GetKeyboardModifiers(&modifierKeys));
+            IFC_RETURN(XamlInput::GetKeyboardModifiers(&modifierKeys));
 
             IFC_RETURN(HandleTabKeyPressedInOverflow((modifierKeys & wsy::VirtualKeyModifiers_Shift) != 0, &wasHandledLocally));
             break;

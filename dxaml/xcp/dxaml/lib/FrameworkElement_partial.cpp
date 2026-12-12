@@ -7,6 +7,8 @@
 //      object tree, and object lifetime feature areas.
 
 #include "precomp.h"
+#include "XamlEventRegistrationOperations.h"
+#include "XamlPropertiesOperations.h"
 #include "FrameworkElement.g.h"
 #include "framework.h"
 #include "FrameworkElementAutomationPeer.g.h"
@@ -261,7 +263,7 @@ FrameworkElement::get_BaseUriImpl(_Outptr_ wf::IUriRuntimeClass **ppBaseUri)
     HRESULT hr = S_OK;
     CValue boxedValue;
 
-    IFC(CoreImports::DependencyObject_GetBaseUri(static_cast<CFrameworkElement*>(GetHandle()), &boxedValue));
+    IFC(XamlProperties::GetObjectBaseUri(static_cast<CFrameworkElement*>(GetHandle()), &boxedValue));
 
     if (boxedValue.IsNull())
     {
@@ -925,7 +927,7 @@ IFACEMETHODIMP FrameworkElement::add_LayoutUpdated(
     if (!pLayoutUpdatedEventSource->HasHandlers())
     {
         // Tell the core we're interested in LayoutUpdated callbacks for this object.
-        IFC(CoreImports::WantsEvent(GetHandle(), ManagedEvent::ManagedEventLayoutUpdated, true));
+        IFC(XamlEventRegistration::SetElementEventInterest(GetHandle(), ManagedEvent::ManagedEventLayoutUpdated, true));
 
         // Get a weak reference to this event source and register it as one which needs to
         // be invoked when we get the LayoutUpdated callback from the core.
@@ -959,7 +961,7 @@ IFACEMETHODIMP FrameworkElement::remove_LayoutUpdated(
     if (hadHandlers && !layoutUpdatedEventSource->HasHandlers() && GetHandle() != nullptr) // Note: GetHandle can return NULL during shutdown.
     {
         // Tell the core we're no longer interested in LayoutUpdated callbacks for this object.
-        IFC_RETURN(CoreImports::WantsEvent(GetHandle(), ManagedEvent::ManagedEventLayoutUpdated, false));
+        IFC_RETURN(XamlEventRegistration::SetElementEventInterest(GetHandle(), ManagedEvent::ManagedEventLayoutUpdated, false));
 
         // Remove self from global LayoutUpdated callback queue.
         DXamlCore::GetCurrent()->UnregisterLayoutUpdatedEventSource(this);
@@ -1060,7 +1062,7 @@ IFACEMETHODIMP FrameworkElement::add_SizeChanged(
     IFC(GetSizeChangedEventSourceNoRef(&pSizeChangedEventSource));
     if (!pSizeChangedEventSource->HasHandlers())
     {
-        IFC(CoreImports::WantsEvent(GetHandle(), ManagedEvent::ManagedEventSizeChanged, true));
+        IFC(XamlEventRegistration::SetElementEventInterest(GetHandle(), ManagedEvent::ManagedEventSizeChanged, true));
     }
 
     // Add the handler
@@ -1083,7 +1085,7 @@ IFACEMETHODIMP FrameworkElement::remove_SizeChanged(
     IFC(GetSizeChangedEventSourceNoRef(&pSizeChangedEventSource));
     if (!pSizeChangedEventSource->HasHandlers() && GetHandle() != NULL) // Note: GetHandle can return NULL during shutdown.
     {
-        IFC(CoreImports::WantsEvent(GetHandle(), ManagedEvent::ManagedEventSizeChanged, false));
+        IFC(XamlEventRegistration::SetElementEventInterest(GetHandle(), ManagedEvent::ManagedEventSizeChanged, false));
     }
 
 Cleanup:
@@ -1343,7 +1345,7 @@ FrameworkElement::GetValueFromStyle(
 
     // Style is implemented in native code. If property is in current style,
     // get it.
-    IFC(CoreImports::GetManagedPropertyValueFromStyle(
+    IFC(XamlProperties::GetPropertyValueFromStyle(
         FALSE, // bUseBuiltInStyle
         GetHandle(),
         pDP,

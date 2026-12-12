@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlVisualTreeOperations.h"
 #include "SwapChainBackgroundPanel.g.h"
 
 using namespace DirectUI;
@@ -132,7 +133,7 @@ SwapChainBackgroundPanel::OnTreeParentUpdated(
 
         if (isParentPage)
         {
-            IFC(CoreImports::Page_ValidatePropertiesIfSwapChainBackgroundPanelChild(
+            IFC(XamlVisualTree::ValidateSwapChainPageProperties(
                 static_cast<CCoreServices*>(DXamlCore::GetCurrent()->GetHandle()),
                 static_cast<CUIElement*>(spNewParent->GetHandle())
                 ));

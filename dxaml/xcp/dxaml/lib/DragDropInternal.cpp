@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlInputOperations.h"
 #include "DragDropInternal.h"
 #include "ListViewBaseItem.g.h"
 #include "CoreEventArgsGroup.h"
@@ -83,7 +84,7 @@ _Check_return_ HRESULT DragDrop::DragStart(
     IFC(ctl::AsWeak<IUIElement>(pDragSource, &m_wrCurrentDragSourceWeakRef));
     IFC(ctl::AsWeak<IUIElement>(pDragItem, &m_wrPrimaryDraggedItemWeakRef));
 
-    // dragStartPoint is relative to us. CoreImports::DragDrop_RaiseEvent needs it relative to the root visual.
+    // dragStartPoint is relative to us. XamlInput::RaiseDragDropEvent needs it relative to the root visual.
     IFC(UpdateUserDragPosition(dragStartPoint));
 
     m_spDragDropVisual = pDragVisual;
@@ -100,7 +101,7 @@ _Check_return_ HRESULT DragDrop::DragStart(
         ctl::ComPtr<IUIElement> dragSource(pDragSource);
         CContentRoot* contentRoot = VisualTree::GetContentRootForElement(dragSource.Cast<UIElement>()->GetHandle());
 
-        IFC(CoreImports::DragDrop_RaiseEvent(contentRoot, static_cast<CCoreServices*>(DXamlCore::GetCurrent()->GetHandle()), DragDropMessageType::DragEnter, GetUserDragPositionAsXPOINTF()));
+        IFC(XamlInput::RaiseDragDropEvent(contentRoot, static_cast<CCoreServices*>(DXamlCore::GetCurrent()->GetHandle()), DragDropMessageType::DragEnter, GetUserDragPositionAsXPOINTF()));
     }
 
     if (SUCCEEDED(ListViewBaseItem::QueryFor(pDragItem, &spDragItemLVBI)))
@@ -131,7 +132,7 @@ _Check_return_ HRESULT DragDrop::Drop(_In_ BOOLEAN shouldFireEvent)
         IFC(m_wrCurrentDragSourceWeakRef.As<IUIElement>(&spCurrentDragSourceAsUIE));
         CContentRoot* contentRoot = VisualTree::GetContentRootForElement(spCurrentDragSourceAsUIE.Cast<UIElement>()->GetHandle());
 
-        IFC(CoreImports::DragDrop_RaiseEvent(contentRoot, static_cast<CCoreServices*>(DXamlCore::GetCurrent()->GetHandle()), DragDropMessageType::Drop, GetUserDragPositionAsXPOINTF()));
+        IFC(XamlInput::RaiseDragDropEvent(contentRoot, static_cast<CCoreServices*>(DXamlCore::GetCurrent()->GetHandle()), DragDropMessageType::Drop, GetUserDragPositionAsXPOINTF()));
     }
 
 Cleanup:
@@ -162,7 +163,7 @@ _Check_return_ HRESULT DragDrop::DragCancel(_In_ BOOLEAN shouldFireEvent)
         IFC(m_wrCurrentDragSourceWeakRef.As<IUIElement>(&spCurrentDragSourceAsUIE));
         CContentRoot* contentRoot = VisualTree::GetContentRootForElement(spCurrentDragSourceAsUIE.Cast<UIElement>()->GetHandle());
 
-        IFC(CoreImports::DragDrop_RaiseEvent(contentRoot, static_cast<CCoreServices*>(DXamlCore::GetCurrent()->GetHandle()), DragDropMessageType::DragLeave, GetUserDragPositionAsXPOINTF()));
+        IFC(XamlInput::RaiseDragDropEvent(contentRoot, static_cast<CCoreServices*>(DXamlCore::GetCurrent()->GetHandle()), DragDropMessageType::DragLeave, GetUserDragPositionAsXPOINTF()));
     }
 Cleanup:
     if(shouldFireEvent || FAILED(hr))
@@ -203,7 +204,7 @@ _Check_return_ HRESULT DragDrop::DragMove(
         IFC(m_wrCurrentDragSourceWeakRef.As<IUIElement>(&spCurrentDragSourceAsUIE));
         CContentRoot* contentRoot = VisualTree::GetContentRootForElement(spCurrentDragSourceAsUIE.Cast<UIElement>()->GetHandle());
 
-        IFC(CoreImports::DragDrop_RaiseEvent(contentRoot, static_cast<CCoreServices*>(DXamlCore::GetCurrent()->GetHandle()), DragDropMessageType::DragOver, GetUserDragPositionAsXPOINTF()));
+        IFC(XamlInput::RaiseDragDropEvent(contentRoot, static_cast<CCoreServices*>(DXamlCore::GetCurrent()->GetHandle()), DragDropMessageType::DragOver, GetUserDragPositionAsXPOINTF()));
     }
 
     IFC(m_spDragDropVisual->SetPosition(m_userDragPosition));

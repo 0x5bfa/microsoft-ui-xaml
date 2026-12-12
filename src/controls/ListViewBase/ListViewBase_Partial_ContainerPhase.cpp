@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlLayoutOperations.h"
 #include "XamlTelemetry.h"
 #include "ListViewBase.g.h"
 #include "SelectorItem.g.h"
@@ -82,7 +83,7 @@ _Check_return_ HRESULT ListViewBase::IsPrepareContainerForItemDeferred(_In_ xaml
                         INT layoutTick = 0;
                         ThemeTransitionContext tt;
 
-                        IFC(CoreImports::LayoutManager_GetLayoutTickForTransition(static_cast<CUIElement*>(static_cast<UIElement*>(static_cast<DependencyObject*>(element))->GetHandle()), (XINT16*)&layoutTick));
+                        IFC(XamlLayout::GetTransitionLayoutTick(static_cast<CUIElement*>(static_cast<UIElement*>(static_cast<DependencyObject*>(element))->GetHandle()), (XINT16*)&layoutTick));
 
                         IFC(spTCP->GetChildTransitionContext(spElement.Get(), layoutTick, &tt));
 

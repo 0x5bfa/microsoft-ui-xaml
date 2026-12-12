@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlTextOperations.h"
 #include "RichTextBlockOverflow.g.h"
 #include "RichTextBlockOverflowAutomationPeer.g.h"
 #include "TextPointer.g.h"
@@ -28,7 +29,7 @@ _Check_return_ HRESULT DirectUI::RichTextBlockOverflow::GetPlainText(_Out_ HSTRI
 
     IFCPTR(pStrPlainText);
 
-    IFC(CoreImports::CRichTextBlock_GetPlainText(
+    IFC(XamlTextNavigation::GetRichTextBlockPlainText(
         static_cast<CFrameworkElement*>(GetHandle()),
         &strLocalPlainText));
 
@@ -75,7 +76,7 @@ _Check_return_ HRESULT DirectUI::RichTextBlockOverflow::get_ContentSourceImpl(
     CRichTextBlock *pCoreMaster = NULL;
     DependencyObject *pMaster = NULL;
 
-    IFC(CoreImports::CRichTextBlockOverflow_GetMaster(
+    IFC(XamlTextNavigation::GetOverflowMaster(
         static_cast<CRichTextBlockOverflow *>(GetHandle()),
         &pCoreMaster));
 
@@ -120,7 +121,7 @@ _Check_return_ HRESULT DirectUI::RichTextBlockOverflow::get_BaselineOffsetImpl(
     XFLOAT baselineOffset = 0.0f;
 
     IFCPTR(pValue);
-    IFC(CoreImports::Text_GetBaselineOffset(
+    IFC(XamlTextNavigation::GetBaselineOffset(
         GetHandle(),
         &baselineOffset));
 
@@ -147,7 +148,7 @@ _Check_return_ HRESULT DirectUI::RichTextBlockOverflow::GetPositionFromPointImpl
     pointValue.y = point.Y;
 
 
-    IFC_RETURN(CoreImports::CRichTextBlock_GetTextPositionFromPoint(
+    IFC_RETURN(XamlTextNavigation::GetTextPositionFromPoint(
         static_cast<CFrameworkElement*>(GetHandle()),
         pointValue,
         &result));
@@ -182,7 +183,7 @@ _Check_return_ HRESULT DirectUI::RichTextBlockOverflow::GetContentEdge(
     IFCPTR(pValue);
     *pValue = NULL;
 
-    IFC(CoreImports::CRichTextBlock_GetEdge(
+    IFC(XamlTextNavigation::GetRichTextBlockEdge(
         static_cast<CFrameworkElement*>(GetHandle()),
         edge,
         &result));

@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlInputOperations.h"
 #include "TimePicker.g.h"
 #include "TimePickerValueChangedEventArgs.g.h"
 #include "TimePickerSelectedValueChangedEventArgs.g.h"
@@ -199,7 +200,7 @@ _Check_return_ HRESULT TimePicker::OnKeyDown(_In_ xaml_input::IKeyRoutedEventArg
     wsy::VirtualKey key = wsy::VirtualKey_None;
 
     IFC_RETURN(pArgs->get_Key(&key));
-    IFC_RETURN(CoreImports::Input_GetKeyboardModifiers(&nModifierKeys));
+    IFC_RETURN(XamlInput::GetKeyboardModifiers(&nModifierKeys));
 
     // Alt+Up or Alt+Down opens the TimePickerFlyout
     // but only if a FlyoutButton is present (we don't want to be able to trigger the flyout with the keyboard but not the mouse)

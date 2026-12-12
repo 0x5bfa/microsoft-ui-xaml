@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlLayoutOperations.h"
 #include "LayoutTransitionElementUtilities.g.h"
 #include "UIElement.g.h"
 
@@ -23,7 +24,7 @@ namespace DirectUI
 
         *ppTransitionElement = nullptr;
 
-        IFC(CoreImports::LayoutTransitionElement_Create(
+        IFC(XamlLayout::CreateTransitionElement(
             DXamlCore::GetCurrent()->GetHandle(),
             static_cast<CUIElement*>(static_cast<UIElement*>(pSource)->GetHandle()),
             pParent != nullptr ? static_cast<CUIElement*>(static_cast<UIElement*>(pParent)->GetHandle()) : nullptr,
@@ -46,7 +47,7 @@ namespace DirectUI
     {
         HRESULT hr = S_OK;
 
-        IFC(CoreImports::LayoutTransitionElement_Destroy(
+        IFC(XamlLayout::DestroyTransitionElement(
             DXamlCore::GetCurrent()->GetHandle(),
             static_cast<CUIElement*>(static_cast<UIElement*>(pSource)->GetHandle()),
             pParent != nullptr ? static_cast<CUIElement*>(static_cast<UIElement*>(pParent)->GetHandle()) : nullptr,

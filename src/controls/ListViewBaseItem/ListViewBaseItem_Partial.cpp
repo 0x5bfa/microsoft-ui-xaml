@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlLayoutOperations.h"
 #include "ListViewBaseItem.g.h"
 #include "ListViewBaseItemAutomationPeer.g.h"
 #include "XamlBehaviorMode.h"
@@ -1388,7 +1389,7 @@ _Check_return_ HRESULT ListViewBaseItem::CreateHoldingVisual()
     IFCPTR_RETURN(spTarget);
 
     xref_ptr<CUIElement> pHoldingVisualContainer;
-    IFC_RETURN(CoreImports::LayoutTransitionElement_Create(
+    IFC_RETURN(XamlLayout::CreateTransitionElement(
         DXamlCore::GetCurrent()->GetHandle(),
         spTarget.Cast<UIElement>()->GetHandle(),
         nullptr /* pParentElement */,
@@ -1423,7 +1424,7 @@ _Check_return_ HRESULT ListViewBaseItem::DestroyHoldingVisual()
         IFC_RETURN(GetDragVisual(&spTarget));
         IFCPTR_RETURN(spTarget);
 
-        IFC_RETURN(CoreImports::LayoutTransitionElement_Destroy(
+        IFC_RETURN(XamlLayout::DestroyTransitionElement(
             DXamlCore::GetCurrent()->GetHandle(),
             spTarget.Cast<UIElement>()->GetHandle(),
             nullptr /* pParentElement */,

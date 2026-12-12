@@ -7,6 +7,7 @@
 //      containers which are being visible or focused
 
 #include "precomp.h"
+#include "XamlLayoutOperations.h"
 #include "XamlTelemetry.h"
 #include "WrapGrid.g.h"
 #include <math.h>
@@ -546,7 +547,7 @@ WrapGrid::MeasureChildren(
         m_nItemsCount = 0;
     }
 
-    IFC_RETURN(CoreImports::LayoutManager_GetLayoutTickForTransition(static_cast<CUIElement*>(static_cast<UIElement*>(this)->GetHandle()), (XINT16*)&tick));
+    IFC_RETURN(XamlLayout::GetTransitionLayoutTick(static_cast<CUIElement*>(static_cast<UIElement*>(this)->GetHandle()), (XINT16*)&tick));
 
     // the tick was stored by itemscontrol while setting up this itemshost
     // it represents the layouttick in which all containers should be considered to have been 'loaded' on the screen
@@ -933,9 +934,9 @@ WrapGrid::ArrangeChildren(
                         }
                         hasAccountedForEdge = TRUE;
                     }
-                    IFC_RETURN(CoreImports::UIElement_SetIsEntering(static_cast<CUIElement*>(spChild.Cast<UIElement>()->GetHandle()), FALSE));
+                    IFC_RETURN(XamlLayout::SetElementEntering(static_cast<CUIElement*>(spChild.Cast<UIElement>()->GetHandle()), FALSE));
 
-                    IFC_RETURN(CoreImports::UIElement_SetCurrentTransitionLocation(
+                    IFC_RETURN(XamlLayout::SetCurrentTransitionLocation(
                         static_cast<CUIElement*>(spChild.Cast<UIElement>()->GetHandle()),
                         rcChild.X + startDeltaOfNewElements.X,
                         rcChild.Y + startDeltaOfNewElements.Y,
@@ -957,11 +958,11 @@ WrapGrid::ArrangeChildren(
                     // if we are arranging outside of the viewwindow, we just want an immediate move, so set the enter to have occurred before this moment
                     // and set the new location before the arrange comes in. When the arrange comes to this new location, no delta will be there so no
                     // transition will have to be setup.
-                    IFC_RETURN(CoreImports::UIElement_SetIsEntering(static_cast<CUIElement*>(spChild.Cast<UIElement>()->GetHandle()), !isOutsideWindowLocationBased));
+                    IFC_RETURN(XamlLayout::SetElementEntering(static_cast<CUIElement*>(spChild.Cast<UIElement>()->GetHandle()), !isOutsideWindowLocationBased));
 
                     // now that it has entered, the start location needs to be set. this corresponds to the currentOffset and the nextGenerationOffset in the
                     // layouttransition storage. A load transition would then be calculated from this point, instead of its old location in the visual tree
-                    IFC_RETURN(CoreImports::UIElement_SetCurrentTransitionLocation(static_cast<CUIElement*>(spChild.Cast<UIElement>()->GetHandle()), rcChild.X, rcChild.Y, rcChild.Width, rcChild.Height));
+                    IFC_RETURN(XamlLayout::SetCurrentTransitionLocation(static_cast<CUIElement*>(spChild.Cast<UIElement>()->GetHandle()), rcChild.X, rcChild.Y, rcChild.Width, rcChild.Height));
                 }
             }
         }

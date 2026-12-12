@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlInputOperations.h"
 #include "Popup.h"
 #include "Popup.g.h"
 #include "Window.g.h"
@@ -541,7 +542,7 @@ Popup::GetTabStop(
             pChildAsNativeDONoRef = spChild.Cast<UIElement>()->GetHandle();
             if (pChildAsNativeDONoRef)
             {
-                IFC(CoreImports::FocusManager_CanHaveFocusableChildren(
+                IFC(XamlInput::CanHaveFocusableChildren(
                     pChildAsNativeDONoRef,
                     &canHaveFocusableChildren));
 

@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlVisualTreeOperations.h"
 #include "LayoutManager.h"
 #include "UIElement.g.h"
 #include "AutomationPeer.g.h"
@@ -1870,7 +1871,7 @@ _Check_return_ HRESULT UIElement::DisconnectChildrenRecursive()
     }
 
     // Release the visual children
-    IFC(CoreImports::ClearUIElementChildren(static_cast<CUIElement*>(GetHandle())));
+    IFC(XamlVisualTree::ClearChildren(static_cast<CUIElement*>(GetHandle())));
 
     // Allow subclass prolog customization (this is internal only, not a public API)
     IFC(OnDisconnectVisualChildrenProtected());

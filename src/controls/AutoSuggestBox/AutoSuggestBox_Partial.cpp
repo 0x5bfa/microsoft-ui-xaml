@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlLayoutOperations.h"
 #include "AutomationPeer.h"
 #include "AutoSuggestBox.g.h"
 #include "AutoSuggestBox_Partial.h"
@@ -2975,7 +2976,7 @@ AutoSuggestBox::CreateLTEs()
     if (m_overlayElement)
     {
         // Create an LTE for our overlay element.
-        IFC_RETURN(CoreImports::LayoutTransitionElement_Create(
+        IFC_RETURN(XamlLayout::CreateTransitionElement(
             DXamlCore::GetCurrent()->GetHandle(),
             m_overlayElement.Cast<FrameworkElement>()->GetHandle(),
             m_parentElementForLTEs ? m_parentElementForLTEs.Cast<UIElement>()->GetHandle() : nullptr,
@@ -2995,7 +2996,7 @@ AutoSuggestBox::CreateLTEs()
         }
     }
 
-    IFC_RETURN(CoreImports::LayoutTransitionElement_Create(
+    IFC_RETURN(XamlLayout::CreateTransitionElement(
         DXamlCore::GetCurrent()->GetHandle(),
         GetHandle(),
         m_parentElementForLTEs ? m_parentElementForLTEs.Cast<UIElement>()->GetHandle() : nullptr,
@@ -3031,7 +3032,7 @@ AutoSuggestBox::PositionLTEs()
         wf::Point offset = {};
         IFC_RETURN(transform->TransformPoint({ 0, 0 }, &offset));
 
-        IFC_RETURN(CoreImports::LayoutTransitionElement_SetDestinationOffset(m_layoutTransition.Cast<UIElement>()->GetHandle(), offset.X, offset.Y));
+        IFC_RETURN(XamlLayout::SetTransitionDestinationOffset(m_layoutTransition.Cast<UIElement>()->GetHandle(), offset.X, offset.Y));
     }
 
     // Since AutoSuggestBox's suggestion list does not dismiss on window resize, we have to make sure
@@ -3076,7 +3077,7 @@ AutoSuggestBox::DestroyLTEs()
 {
     ASSERT(m_layoutTransition);
 
-    IFC_RETURN(CoreImports::LayoutTransitionElement_Destroy(
+    IFC_RETURN(XamlLayout::DestroyTransitionElement(
         DXamlCore::GetCurrent()->GetHandle(),
         GetHandle(),
         m_parentElementForLTEs ? m_parentElementForLTEs.Cast<UIElement>()->GetHandle() : nullptr,
@@ -3088,7 +3089,7 @@ AutoSuggestBox::DestroyLTEs()
     if (m_overlayLayoutTransition)
     {
         // Destroy our light-dismiss element's LTE.
-        IFC_RETURN(CoreImports::LayoutTransitionElement_Destroy(
+        IFC_RETURN(XamlLayout::DestroyTransitionElement(
             DXamlCore::GetCurrent()->GetHandle(),
             m_overlayElement.Cast<FrameworkElement>()->GetHandle(),
             m_parentElementForLTEs ? m_parentElementForLTEs.Cast<UIElement>()->GetHandle() : nullptr,

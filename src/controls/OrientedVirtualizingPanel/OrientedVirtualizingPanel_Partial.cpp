@@ -14,6 +14,7 @@
 //      - Implements IOrientedPanel interface for logical and physical Orientation
 
 #include "precomp.h"
+#include "XamlLayoutOperations.h"
 #include "layouttransition.h"
 #include "XamlTelemetry.h"
 #include "OrientedVirtualizingPanel.g.h"
@@ -2567,7 +2568,7 @@ OrientedVirtualizingPanel::CleanupRange(
             IFC(CTransition::CancelTransitions(static_cast<CUIElement*>(spChild.Cast<UIElement>()->GetHandle())));
 
             // 2. simulate a leave, which is what we are effectively doing by cleaning up this range
-            IFC(CoreImports::UIElement_SetIsLeaving(static_cast<CUIElement*>(spChild.Cast<UIElement>()->GetHandle()), true));
+            IFC(XamlLayout::SetElementLeaving(static_cast<CUIElement*>(spChild.Cast<UIElement>()->GetHandle()), true));
         }
 
         IFC(spGenerator->Recycle(position, count));
@@ -4671,8 +4672,8 @@ _Check_return_ HRESULT OrientedVirtualizingPanel::ArrangeExtraContainers(
                     extraChild.Width = childDesiredSize.Width;
                     // Turn off layout transitions
                     pCUIElementNoRef = static_cast<CUIElement*>(spVisualChild.Cast<UIElement>()->GetHandle());
-                    IFC(CoreImports::UIElement_SetIsEntering(pCUIElementNoRef, FALSE));
-                    IFC(CoreImports::UIElement_SetCurrentTransitionLocation(pCUIElementNoRef, extraChild.X, extraChild.Y, extraChild.Width, extraChild.Height));
+                    IFC(XamlLayout::SetElementEntering(pCUIElementNoRef, FALSE));
+                    IFC(XamlLayout::SetCurrentTransitionLocation(pCUIElementNoRef, extraChild.X, extraChild.Y, extraChild.Width, extraChild.Height));
                     IFC(spVisualChild->Arrange(extraChild));
     #if DBG
                     extraContainerCount++;

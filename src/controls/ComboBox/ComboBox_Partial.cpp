@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlInputOperations.h"
 #include "NativeEventArgsFactory.h"
 #include "ComboBox.g.h"
 #include "ComboBoxAutomationPeer.g.h"
@@ -2783,7 +2784,7 @@ _Check_return_ HRESULT ComboBox::PopupKeyDown(
 
     IFCPTR_RETURN(pArgs);
     IFC_RETURN(pArgs->get_Key(&key));
-    IFC_RETURN(CoreImports::Input_GetKeyboardModifiers(&nModifierKeys));
+    IFC_RETURN(XamlInput::GetKeyboardModifiers(&nModifierKeys));
 
     const auto lastPointerType = VisualTree::GetContentRootForElement(GetHandle())->GetInputManager().GetLastInputDeviceType();
 
@@ -3020,7 +3021,7 @@ _Check_return_ HRESULT ComboBox::MainKeyDown(
     m_inputDeviceTypeUsedToOpen = DirectUI::InputDeviceType::Keyboard;
 
     IFC_RETURN(pArgs->get_Key(&keyObject));
-    IFC_RETURN(CoreImports::Input_GetKeyboardModifiers(&nModifierKeys));
+    IFC_RETURN(XamlInput::GetKeyboardModifiers(&nModifierKeys));
     switch (key)
     {
     case wsy::VirtualKey_Escape:

@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlLayoutOperations.h"
 #include "XamlTelemetry.h"
 #include "ModernCollectionBasePanel.g.h"
 #include "UIElementCollection.g.h"
@@ -789,7 +790,7 @@ _Check_return_ HRESULT ModernCollectionBasePanel::ContainerManager::ElementUnpin
             IFC(spChildren.Cast<UIElementCollection>()->RemoveAt(foundIndex));
 
             // to avoid re-parenting we should mark NonGeneratedElement that it did't leave the tree in current layout cycle.
-            IFC(CoreImports::UIElement_SetIsLeaving(static_cast<CUIElement*>(spElement.Cast<UIElement>()->GetHandle()), FALSE));
+            IFC(XamlLayout::SetElementLeaving(static_cast<CUIElement*>(spElement.Cast<UIElement>()->GetHandle()), FALSE));
         }
 
         // For all cases, disable rendering Chrome on once it's not within valid range.
@@ -855,7 +856,7 @@ _Check_return_ HRESULT ModernCollectionBasePanel::ContainerManager::AddToVisualC
         else
         {
             IFC(spChildren.Cast<UIElementCollection>()->MoveInternal(foundIndex, destinationChildIndex));
-            IFC(CoreImports::UIElement_SetIsEntering(static_cast<CUIElement*>(spElement.Cast<UIElement>()->GetHandle()), TRUE));
+            IFC(XamlLayout::SetElementEntering(static_cast<CUIElement*>(spElement.Cast<UIElement>()->GetHandle()), TRUE));
         }
         currentMap.insert(childCollectionIterator, index);
     }

@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlInputOperations.h"
 #include "NativeEventArgsFactory.h"
 #include "GripperPopup.h"
 #include "LayoutTransitionElement.g.h"
@@ -12140,7 +12141,7 @@ _Check_return_ HRESULT CUIElement::OnKeyDown(
 
      const wsy::VirtualKey originalKey = static_cast<wsy::VirtualKey>(dxamlOriginalKey);
 
-     IFC_RETURN(CoreImports::Input_GetKeyboardModifiers(&keyModifiers));
+     IFC_RETURN(XamlInput::GetKeyboardModifiers(&keyModifiers));
 
      if (KeyboardAcceleratorUtility::IsKeyValidForAccelerators(originalKey, KeyboardAcceleratorUtility::MapVirtualKeyModifiersToIntegersModifiers(keyModifiers)))
      {

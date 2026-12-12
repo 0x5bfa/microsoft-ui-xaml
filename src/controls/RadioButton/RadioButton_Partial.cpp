@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlVisualTreeOperations.h"
 #include "CRadioButton.g.h"
 #include "UnifiedFrameworkObject.h"
 #include "RadioButton.g.h"
@@ -523,9 +524,9 @@ RadioButton::GetParentForGroup(_In_ bool groupNameExists, _In_ RadioButton* radi
     // So currently we only walk the core side which ensure we always have some kind of a parent AND does not get
     // the Dxaml peer when it isn't needed.
     CValue result;
-    IFC_RETURN(CoreImports::DependencyObject_GetVisualRelative(
+    IFC_RETURN(XamlVisualTree::GetVisualRelative(
         static_cast<CUIElement*>(radioButton->GetHandle()),
-        groupNameExists ? CoreImports::VisualRelativeKind_Root : CoreImports::VisualRelativeKind_Parent,
+        groupNameExists ? XamlVisualTree::VisualRelativeKind_Root : XamlVisualTree::VisualRelativeKind_Parent,
         &result));
 
     *parent = result.DetachObject().detach();

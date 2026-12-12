@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlLayoutOperations.h"
 #include "layouttransition.h"
 #include "XamlTelemetry.h"
 #include "ModernCollectionBasePanel.g.h"
@@ -449,7 +450,7 @@ _Check_return_ HRESULT ModernCollectionBasePanel::get_PanningDirectionBaseImpl(_
     XINT16 tick = 0;
     *pValue = xaml_controls::PanelScrollingDirection::PanelScrollingDirection_None;
 
-    IFC(CoreImports::LayoutManager_GetLayoutTickForTransition(static_cast<CUIElement*>(this->GetHandle()), &tick));
+    IFC(XamlLayout::GetTransitionLayoutTick(static_cast<CUIElement*>(this->GetHandle()), &tick));
 
     // the stored panning direction, calculated during arrange, is only valid when being queried in the same tick
     if (tick == m_windowState.currentTickNumber)
@@ -764,7 +765,7 @@ _Check_return_ HRESULT ModernCollectionBasePanel::MeasureSpecialElements()
         // however, this does not mean they have to be in the valid part.
         if (shouldEnter)
         {
-            IFC(CoreImports::UIElement_SetIsEntering(static_cast<CUIElement*>(spSpecialElement.Cast<UIElement>()->GetHandle()), TRUE));
+            IFC(XamlLayout::SetElementEntering(static_cast<CUIElement*>(spSpecialElement.Cast<UIElement>()->GetHandle()), TRUE));
         }
 
         IFC(spSpecialElement->Measure(measureSize));
@@ -2113,9 +2114,9 @@ IFACEMETHODIMP ModernCollectionBasePanel::ArrangeOverride(
             &arrangedBounds));
 
         // make sure transitions do not play.
-        IFC_RETURN(CoreImports::UIElement_SetIsEntering(spCurrentElement.Cast<UIElement>()->GetHandle(), FALSE));
+        IFC_RETURN(XamlLayout::SetElementEntering(spCurrentElement.Cast<UIElement>()->GetHandle(), FALSE));
 
-        IFC_RETURN(CoreImports::UIElement_SetCurrentTransitionLocation(
+        IFC_RETURN(XamlLayout::SetCurrentTransitionLocation(
             spCurrentElement.Cast<UIElement>()->GetHandle(),
             arrangedBounds.X,
             arrangedBounds.Y,
@@ -2127,7 +2128,7 @@ IFACEMETHODIMP ModernCollectionBasePanel::ArrangeOverride(
 
     // use these values to update the panning direction
     XINT16 tick = 0;
-    IFC_RETURN(CoreImports::LayoutManager_GetLayoutTickForTransition(this->GetHandle(), &tick));
+    IFC_RETURN(XamlLayout::GetTransitionLayoutTick(this->GetHandle(), &tick));
     if (tick != m_windowState.currentTickNumber)
     {
         INT32 previousVisibleIndex = -1;
@@ -2411,10 +2412,10 @@ _Check_return_ HRESULT DirectUI::ModernCollectionBasePanel::ArrangeElements(
                 if (wasInsideVisibleWindow == false)
                 {
                     // Make sure transitions do not play
-                    IFC_RETURN(CoreImports::UIElement_SetIsEntering(spCurrentElement.Cast<UIElement>()->GetHandle(), FALSE));
+                    IFC_RETURN(XamlLayout::SetElementEntering(spCurrentElement.Cast<UIElement>()->GetHandle(), FALSE));
                     IFC_RETURN(CTransition::CancelTransitions(spCurrentElement.Cast<UIElement>()->GetHandle()));
 
-                    IFC_RETURN(CoreImports::UIElement_SetCurrentTransitionLocation(
+                    IFC_RETURN(XamlLayout::SetCurrentTransitionLocation(
                         spCurrentElement.Cast<UIElement>()->GetHandle(),
                         arrangedBounds.X,
                         arrangedBounds.Y,

@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlAutomationOperations.h"
 #include "TextAdapter.g.h"
 #include "TextRangeAdapter.g.h"
 #include "AutomationPeer.g.h"
@@ -61,7 +62,7 @@ _Check_return_ HRESULT TextAdapter::get_DocumentRangeImpl(_Outptr_ xaml_automati
     IFCPTR_RETURN(ppReturnValue);
     *ppReturnValue = nullptr;
 
-    IFC_RETURN(CoreImports::GetTextProviderValue(static_cast<CTextAdapter*>(GetHandle()), 0, CValue(), &resultValue));
+    IFC_RETURN(XamlAutomation::GetTextProviderValue(static_cast<CTextAdapter*>(GetHandle()), 0, CValue(), &resultValue));
     IFC_RETURN(CValueBoxer::UnboxObjectValue(
         &resultValue,
         MetadataAPI::GetClassInfoByIndex(KnownTypeIndex::TextRangeAdapter),
@@ -78,7 +79,7 @@ _Check_return_ HRESULT TextAdapter::get_SupportedTextSelectionImpl(_Out_ xaml_au
 
     IFCPTR_RETURN(pReturnValue);
 
-    IFC_RETURN(CoreImports::GetTextProviderValue(static_cast<CTextAdapter*>(GetHandle()), 1, CValue(), &resultValue));
+    IFC_RETURN(XamlAutomation::GetTextProviderValue(static_cast<CTextAdapter*>(GetHandle()), 1, CValue(), &resultValue));
     IFC_RETURN(CValueBoxer::UnboxEnumValue(&resultValue, nullptr, &enumValue));
     *pReturnValue = (xaml_automation::SupportedTextSelection)enumValue;
     
@@ -101,7 +102,7 @@ _Check_return_ HRESULT TextAdapter::GetSelectionImpl(
     *pppReturnValue = nullptr;
     *pReturnValueCount = 0;
 
-    IFC(CoreImports::GetTextRangeArray(static_cast<CTextAdapter*>(GetHandle()), 2, &ppChildren, &nChildCount));
+    IFC(XamlAutomation::GetTextRangeArray(static_cast<CTextAdapter*>(GetHandle()), 2, &ppChildren, &nChildCount));
     if (nChildCount > 0)
     {
         ppReturnValue = static_cast<xaml_automation::Provider::ITextRangeProvider**>(CoTaskMemAlloc(sizeof(xaml_automation::Provider::ITextRangeProvider*) * (ULONG)nChildCount));
@@ -163,7 +164,7 @@ _Check_return_ HRESULT TextAdapter::GetVisibleRangesImpl(
     *pppReturnValue = nullptr;
     *pReturnValueCount = 0;
     
-    IFC(CoreImports::GetTextRangeArray(static_cast<CTextAdapter*>(GetHandle()), 3, &ppChildren, &nChildCount));
+    IFC(XamlAutomation::GetTextRangeArray(static_cast<CTextAdapter*>(GetHandle()), 3, &ppChildren, &nChildCount));
     if (nChildCount > 0)
     {
         ppReturnValue = static_cast<xaml_automation::Provider::ITextRangeProvider**>(CoTaskMemAlloc(sizeof(xaml_automation::Provider::ITextRangeProvider*) * (ULONG)nChildCount));
@@ -225,7 +226,7 @@ _Check_return_ HRESULT TextAdapter::RangeFromChildImpl(
     IFC_RETURN(AutomationPeer::PeerFromProviderStatic(childElement, &childAsAP));
     argVal.WrapObjectNoRef((static_cast<AutomationPeer*>(childAsAP.Get()))->GetHandle());
 
-    IFC_RETURN(CoreImports::GetTextProviderValue(static_cast<CTextAdapter*>(GetHandle()), 4, argVal, &resultValue));
+    IFC_RETURN(XamlAutomation::GetTextProviderValue(static_cast<CTextAdapter*>(GetHandle()), 4, argVal, &resultValue));
     IFC_RETURN(CValueBoxer::UnboxObjectValue(
         &resultValue,
         MetadataAPI::GetClassInfoByIndex(KnownTypeIndex::TextRangeAdapter),
@@ -249,7 +250,7 @@ _Check_return_ HRESULT TextAdapter::RangeFromPointImpl(
     point.y = screenLocation.Y;      
     argVal.WrapPoint(&point);
 
-    IFC_RETURN(CoreImports::GetTextProviderValue(static_cast<CTextAdapter*>(GetHandle()), 5, argVal, &resultValue));
+    IFC_RETURN(XamlAutomation::GetTextProviderValue(static_cast<CTextAdapter*>(GetHandle()), 5, argVal, &resultValue));
     IFC_RETURN(CValueBoxer::UnboxObjectValue(
         &resultValue,
         MetadataAPI::GetClassInfoByIndex(KnownTypeIndex::TextRangeAdapter),

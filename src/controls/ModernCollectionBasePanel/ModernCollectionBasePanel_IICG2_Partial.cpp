@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlLayoutOperations.h"
 #include "layouttransition.h"
 #include "XamlTelemetry.h"
 #include "ModernCollectionBasePanel.g.h"
@@ -366,7 +367,7 @@ _Check_return_ HRESULT ModernCollectionBasePanel::GenerateContainerAtIndexImpl(_
         }
 
         // to avoid re-parenting we should mark the recycled container that it did't leave the tree in current layout cycle.
-        IFC(CoreImports::UIElement_SetIsLeaving(static_cast<CUIElement*>(spContainer.Cast<UIElement>()->GetHandle()), FALSE));
+        IFC(XamlLayout::SetElementLeaving(static_cast<CUIElement*>(spContainer.Cast<UIElement>()->GetHandle()), FALSE));
 
         // make sure it has a valid virtualizationinformation section.
         IFC(spContainer.Cast<UIElement>()->InitVirtualizationInformation());
@@ -1496,7 +1497,7 @@ _Check_return_ HRESULT ModernCollectionBasePanel::OnItemRemoved(INT nIndex, bool
             IFC(m_containerManager.RemoveFromValidContainers(validIndex, TRUE /* isForItemRemoval */));
             if (spOldContainer)
             {
-                IFC(CoreImports::UIElement_GetHasTransition(static_cast<CUIElement*>(spOldContainer.Cast<UIElement>()->GetHandle()), &isTransitioning, &trigger));
+                IFC(XamlLayout::QueryElementTransition(static_cast<CUIElement*>(spOldContainer.Cast<UIElement>()->GetHandle()), &isTransitioning, &trigger));
                 if (!isTransitioning || trigger != TransitionTrigger::Unload)
                 {
                     // unloading queue is needed only for callback from transition completion routine.
@@ -1512,7 +1513,7 @@ _Check_return_ HRESULT ModernCollectionBasePanel::OnItemRemoved(INT nIndex, bool
                     IFC(spOldContainer.Cast<UIElement>()->SetValueInternal(
                         MetadataAPI::GetDependencyPropertyByIndex(KnownPropertyIndex::ItemContainerGenerator_DeferredUnlinkingPayload), spPayload.Get(), /* fAllowReadOnly */ TRUE));
 
-                    IFC(CoreImports::UIElement_SetDeferUnlinkContainer(static_cast<CUIElement*>(spOldContainer.Cast<UIElement>()->GetHandle())));
+                    IFC(XamlLayout::DeferContainerUnlink(static_cast<CUIElement*>(spOldContainer.Cast<UIElement>()->GetHandle())));
                     IFC(m_unloadingElements->Append(spOldContainer.Get()));
                 }
             }

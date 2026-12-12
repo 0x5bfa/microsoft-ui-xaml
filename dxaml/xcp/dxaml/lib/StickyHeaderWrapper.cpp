@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlLayoutOperations.h"
 #include "StickyHeaderWrapper.h"
 #include "CompositeTransform.g.h"
 #include "SecondaryContentRelationship_Partial.h"
@@ -47,7 +48,7 @@ _Check_return_ HRESULT StickyHeaderWrapper::Clear()
         IFC(spTargetElement.Cast<UIElement>()->put_RenderTransform(nullptr));
         pNativeTarget = spTargetElement.Cast<UIElement>()->GetHandle();
     }
-    IFC(CoreImports::LayoutTransitionElement_Destroy(
+    IFC(XamlLayout::DestroyTransitionElement(
         DXamlCore::GetCurrent()->GetHandle(),
         pNativeTarget,
         m_pLTEParentNoRef,
@@ -89,7 +90,7 @@ StickyHeaderWrapper::Initialize(
     IFC(ctl::AsWeak(pPanel, &m_wrTargetHost));
     m_pLTEParentNoRef = pLTEParent->GetHandle();
 
-    IFC(CoreImports::LayoutTransitionElement_Create(
+    IFC(XamlLayout::CreateTransitionElement(
         DXamlCore::GetCurrent()->GetHandle(),
         pHeader->GetHandle(),
         m_pLTEParentNoRef,

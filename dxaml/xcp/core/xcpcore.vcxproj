@@ -78,7 +78,15 @@
         <ClCompile Include="dll\rendertargetbitmapmgr.cpp"/>
         <ClCompile Include="$(RuntimeSourcePath)\Services\xcpcore.cpp"/>
         <ClCompile Include="dll\xcpcore_namescope.cpp"/>
-        <ClCompile Include="dll\CoreImports.cpp"/>
+        <ClCompile Include="$(RuntimeSourcePath)\Services\XamlInputOperations.cpp"/>
+        <ClCompile Include="$(RuntimeSourcePath)\Services\XamlAutomationOperations.cpp"/>
+        <ClCompile Include="$(RuntimeSourcePath)\Services\XamlLoadingOperations.cpp"/>
+        <ClCompile Include="$(RuntimeSourcePath)\Services\XamlLayoutOperations.cpp"/>
+        <ClCompile Include="$(RuntimeSourcePath)\Services\XamlVisualTreeOperations.cpp"/>
+        <ClCompile Include="$(RuntimeSourcePath)\Services\XamlTextOperations.cpp"/>
+        <ClCompile Include="$(RuntimeSourcePath)\Services\XamlPropertiesOperations.cpp"/>
+        <ClCompile Include="$(RuntimeSourcePath)\Services\XamlResourcesOperations.cpp"/>
+        <ClCompile Include="$(RuntimeSourcePath)\Services\XamlEventRegistrationOperations.cpp"/>
         <ClCompile Include="dll\services.cpp"/>
         <ClCompile Include="dll\VisualTree.cpp"/>
         <ClCompile Include="dll\UriValidator.cpp"/>

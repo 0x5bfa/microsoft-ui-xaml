@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlTextOperations.h"
 #include "TextElement.g.h"
 #include "TextPointer.g.h"
 #include "AutomationPeer.g.h"
@@ -37,7 +38,7 @@ _Check_return_ HRESULT TextElement::get_ContentStartImpl(
     IFCPTR(pValue);
     *pValue = NULL;
 
-    IFC(CoreImports::TextElement_GetEdge(
+    IFC(XamlTextNavigation::GetElementEdge(
         static_cast<CTextElement*>(GetHandle()),
         CTextPointerWrapper::ElementEdge::ContentStart,
         &result));
@@ -75,7 +76,7 @@ _Check_return_ HRESULT TextElement::get_ContentEndImpl(
     IFCPTR(pValue);
     *pValue = NULL;
 
-    IFC(CoreImports::TextElement_GetEdge(
+    IFC(XamlTextNavigation::GetElementEdge(
         static_cast<CTextElement*>(GetHandle()),
         CTextPointerWrapper::ElementEdge::ContentEnd,
         &result));
@@ -113,7 +114,7 @@ _Check_return_ HRESULT TextElement::get_ElementStartImpl(
     IFCPTR(pValue);
     *pValue = NULL;
 
-    IFC(CoreImports::TextElement_GetEdge(
+    IFC(XamlTextNavigation::GetElementEdge(
         static_cast<CTextElement*>(GetHandle()),
         CTextPointerWrapper::ElementEdge::ElementStart,
         &result));
@@ -151,7 +152,7 @@ _Check_return_ HRESULT TextElement::get_ElementEndImpl(
     IFCPTR(pValue);
     *pValue = NULL;
 
-    IFC(CoreImports::TextElement_GetEdge(
+    IFC(XamlTextNavigation::GetElementEdge(
         static_cast<CTextElement*>(GetHandle()),
         CTextPointerWrapper::ElementEdge::ElementEnd,
         &result));

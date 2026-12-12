@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlLoadingOperations.h"
 #include "xamlbinarywriter.h"
 #include "XBFXamlTypeWrapper.h"
 
@@ -101,7 +102,7 @@ HRESULT XamlBinaryWriterFactory::WriteImpl(
             ASSERT( cXamlTextBufferBytesRead == static_cast<XUINT32>(cXamlTextBufferSize) );
 
             // Call the parser to generate the Binary Xaml
-            if (SUCCEEDED(CoreImports::Parser_GenerateBinaryXaml(
+            if (SUCCEEDED(XamlLoading::GenerateBinaryXaml(
                     DXamlCore::GetCurrent()->GetHandle(),
                     pXamlTextBuffer,
                     cXamlTextBufferBytesRead,

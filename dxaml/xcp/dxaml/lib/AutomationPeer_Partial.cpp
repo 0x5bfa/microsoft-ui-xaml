@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlAutomationOperations.h"
 #include "AutomationPeer.h"
 #include "UIAPatternProvider.h"
 #include "AutomationCValue.h"
@@ -3885,7 +3886,7 @@ _Check_return_ HRESULT AutomationPeerFactory::ListenerExistsImpl(
     HRESULT hr = S_OK;
     bool bListenerExist = false;
 
-    IFC(CoreImports::AutomationListenerExists(static_cast<CCoreServices*>(DXamlCore::GetCurrent()->GetHandle()), (UIAXcp::APAutomationEvents)eventId, &bListenerExist));
+    IFC(XamlAutomation::HasListener(static_cast<CCoreServices*>(DXamlCore::GetCurrent()->GetHandle()), (UIAXcp::APAutomationEvents)eventId, &bListenerExist));
     *returnValue = !!bListenerExist;
 
 Cleanup:
@@ -3947,7 +3948,7 @@ Cleanup:
 BOOLEAN AutomationPeer::ArePropertyChangedListeners()
 {
     bool bListenerExist = false;
-    IGNOREHR(CoreImports::AutomationListenerExists(static_cast<CCoreServices*>(DXamlCore::GetCurrent()->GetHandle()), UIAXcp::APAutomationEvents::AEPropertyChanged, &bListenerExist));
+    IGNOREHR(XamlAutomation::HasListener(static_cast<CCoreServices*>(DXamlCore::GetCurrent()->GetHandle()), UIAXcp::APAutomationEvents::AEPropertyChanged, &bListenerExist));
     return !!bListenerExist;
 }
 

@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlInputOperations.h"
 #include "DropOperationTarget.h"
 #include "DragDropInternal.h"
 #include "ListViewBase.g.h"
@@ -339,7 +340,7 @@ _Check_return_ HRESULT DropOperationTarget::ProcessDragDropEventAction(
         contentRoot = VisualTree::GetContentRootForElement(hitTestRootIsland);
     }
 
-    IFC_RETURN(CoreImports::DragDrop_RaiseEvent(contentRoot, static_cast<CCoreServices*>(dxamlCore->GetHandle()), type, pointF, TRUE /*raiseDragEventsSync*/,
+    IFC_RETURN(XamlInput::RaiseDragDropEvent(contentRoot, static_cast<CCoreServices*>(dxamlCore->GetHandle()), type, pointF, TRUE /*raiseDragEventsSync*/,
                                      pDragInfo, static_cast<wf::IAsyncOperation<wadt::DataPackageOperation>*>(pRaiseDragDropEventAsyncOperation),
                                      &acceptedOperation, hitTestRootIsland.get()));
 

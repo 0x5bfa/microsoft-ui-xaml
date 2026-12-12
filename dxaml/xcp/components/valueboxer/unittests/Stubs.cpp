@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlResourcesOperations.h"
 
 #include "CDependencyObject.h"
 #include <ThemeResource.h>
@@ -97,12 +98,12 @@ _Check_return_ HRESULT CCornerRadius::CornerRadiusFromString(
     return S_OK;
 }
 
-// pinvoke
+// Resource URI operations
 
-namespace CoreImports
+namespace XamlResources
 {
 
-_Check_return_ HRESULT CoreServices_CombineResourceUri(
+_Check_return_ HRESULT CombineResourceUri(
     _In_ CCoreServices *pCore,
     _In_ const xstring_ptr_view& strBaseUri,
     _In_ const xstring_ptr_view& strUri,
@@ -111,7 +112,7 @@ _Check_return_ HRESULT CoreServices_CombineResourceUri(
     return S_OK;
 }
 
-_Check_return_ HRESULT CoreServices_GetBaseUri(
+_Check_return_ HRESULT GetBaseUri(
     _In_ CCoreServices *pCore,
     _Out_ xstring_ptr* pstrBaseUri)
 {

@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlEventRegistrationOperations.h"
 #include "CompositionTarget.h"
 
 
@@ -48,7 +49,7 @@ namespace DirectUI
         if (!pEventSource->HasHandlers())
         {
             // Tell the core we're interested in Rendering callbacks for this object.
-            IFC(CoreImports::WantsEventStatic(static_cast<CCoreServices *>(pdxc->GetHandle()), ManagedEvent::ManagedEventRendering, TRUE));
+            IFC(XamlEventRegistration::SetStaticEventInterest(static_cast<CCoreServices *>(pdxc->GetHandle()), ManagedEvent::ManagedEventRendering, TRUE));
         }
         IFC(pEventSource->AddHandler(pValue));
         ptToken->value = (INT64)pValue;
@@ -82,7 +83,7 @@ namespace DirectUI
         if (!pEventSource->HasHandlers())
         {
             // Tell the core we're not interested in Rendering callbacks for this object.
-            IFC(CoreImports::WantsEventStatic(static_cast<CCoreServices *>(pdxc->GetHandle()), ManagedEvent::ManagedEventRendering, FALSE));
+            IFC(XamlEventRegistration::SetStaticEventInterest(static_cast<CCoreServices *>(pdxc->GetHandle()), ManagedEvent::ManagedEventRendering, FALSE));
         }
 
         tToken.value = 0;
@@ -125,7 +126,7 @@ namespace DirectUI
         if (!pEventSource->HasHandlers())
         {
             // Tell the core we're interested in Rendered callbacks for this object.
-            IFC(CoreImports::WantsEventStatic(static_cast<CCoreServices *>(pdxc->GetHandle()), ManagedEvent::ManagedEventRendered, TRUE));
+            IFC(XamlEventRegistration::SetStaticEventInterest(static_cast<CCoreServices *>(pdxc->GetHandle()), ManagedEvent::ManagedEventRendered, TRUE));
         }
         IFC(pEventSource->AddHandler(pValue));
         ptToken->value = (INT64)pValue;
@@ -159,7 +160,7 @@ namespace DirectUI
         if (!pEventSource->HasHandlers())
         {
             // Tell the core we're not interested in Rendered callbacks for this object.
-            IFC(CoreImports::WantsEventStatic(static_cast<CCoreServices *>(pdxc->GetHandle()), ManagedEvent::ManagedEventRendered, FALSE));
+            IFC(XamlEventRegistration::SetStaticEventInterest(static_cast<CCoreServices *>(pdxc->GetHandle()), ManagedEvent::ManagedEventRendered, FALSE));
         }
 
         tToken.value = 0;

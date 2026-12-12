@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlTextOperations.h"
 #include "BindingExpression.g.h"
 #include "TextBlock.g.h"
 #include "TextBlockAutomationPeer.g.h"
@@ -105,7 +106,7 @@ _Check_return_ HRESULT TextBlock::get_BaselineOffsetImpl(
     XFLOAT baselineOffset = 0.0f;
 
     IFCPTR(pValue);
-    IFC(CoreImports::Text_GetBaselineOffset(
+    IFC(XamlTextNavigation::GetBaselineOffset(
         GetHandle(),
         &baselineOffset));
 
@@ -138,7 +139,7 @@ _Check_return_ HRESULT DirectUI::TextBlock::SelectImpl(
     IFC(CValueBoxer::BoxObjectValue(&valueStart, /* pSourceType*/ NULL, ctl::iinspectable_cast(spStartInternalPointer.Get()), &buffer, &spDOStart));
     IFC(CValueBoxer::BoxObjectValue(&valueEnd, /* pSourceType*/ NULL, ctl::iinspectable_cast(spEndInternalPointer.Get()), &buffer, &spDOEnd));
 
-    IFC(CoreImports::TextBlock_Select(
+    IFC(XamlTextNavigation::SelectTextBlockRange(
         static_cast<::CTextBlock*>(GetHandle()),
         &valueStart,
         &valueEnd));
@@ -177,7 +178,7 @@ _Check_return_ HRESULT DirectUI::TextBlock::GetContentEdge(
     IFCPTR(pValue);
     *pValue = NULL;
 
-    IFC(CoreImports::TextBlock_GetEdge(
+    IFC(XamlTextNavigation::GetTextBlockEdge(
         static_cast<CTextBlock*>(GetHandle()),
         edge,
         &result));
@@ -214,7 +215,7 @@ _Check_return_ HRESULT DirectUI::TextBlock::GetSelectionEdge(
     IFCPTR(pValue);
     *pValue = NULL;
 
-    IFC(CoreImports::TextBlock_GetSelectionEdge(
+    IFC(XamlTextNavigation::GetTextBlockSelectionEdge(
         static_cast<CTextBlock*>(GetHandle()),
         edge,
         &result));

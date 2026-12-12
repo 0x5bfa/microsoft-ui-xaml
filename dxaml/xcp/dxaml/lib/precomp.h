@@ -149,7 +149,6 @@
 #include "InternalStructs.h"
 #include "MetadataAPI.h"
 #include "ActivationAPI.h"
-#include "CoreImports.h"
 #include "ErrorInfo.h"
 #include "ErrorHelper.h"
 #include "TrackerPtrWrapper.h"

@@ -47,7 +47,7 @@
 #include "ExternalObjectReference_partial.h"
 #include "ThemeResourceExpression.h"
 #include "comInstantiation.h" // uses ctl::make
-#include "CoreImports.h"
+#include "XamlResourcesOperations.h"
 
 #include "DependencyObject.h" // needed by FontFamily.g.h, PropertyPath.g.h
 #include "FontFamily.g.h"
@@ -1498,13 +1498,13 @@ _Check_return_ HRESULT CValueBoxer::UnboxValue(
         xstring_ptr xstrBaseUri;
         CCoreServices* coreServices = DXamlServices::GetHandle();
 
-        IFC_RETURN(CoreImports::CoreServices_GetBaseUri(
+        IFC_RETURN(XamlResources::GetBaseUri(
                 coreServices,
                 &xstrBaseUri));
 
         xruntime_string_ptr strCombinedUri;
 
-        IFC_RETURN(CoreImports::CoreServices_CombineResourceUri(
+        IFC_RETURN(XamlResources::CombineResourceUri(
                 coreServices,
                 xstrBaseUri,
                 strUri,

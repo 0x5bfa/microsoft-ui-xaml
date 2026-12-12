@@ -2,6 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlTextOperations.h"
+#include "XamlVisualTreeOperations.h"
 #include "VisualTreeHelper.h"
 #include "Window_Partial.h"
 #include "TextCommon.h"
@@ -485,7 +487,7 @@ VisualTreeHelper::GetParentStaticPrivate(
     // Handle this case.
     if (Link::IsLink(static_cast<DependencyObject*>(pReference)->GetHandle()))
     {
-        IFC_RETURN(CoreImports::GetLinkHostFrameworkElement(
+        IFC_RETURN(XamlTextNavigation::GetLinkHostFrameworkElement(
             static_cast<CInline*>(static_cast<DependencyObject*>(pReference)->GetHandle()),
             &result));
         pDO = result.AsObject();
@@ -589,7 +591,7 @@ VisualTreeHelper::GetVisualRelative(
     }
 
     // Get the parent or child.
-    IFC(CoreImports::DependencyObject_GetVisualRelative(
+    IFC(XamlVisualTree::GetVisualRelative(
         static_cast<CUIElement*>(static_cast<DependencyObject*>(pReference)->GetHandle()),
         (XINT32)relativeKind,
         &result));

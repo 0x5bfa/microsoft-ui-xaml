@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlLayoutOperations.h"
 #include "Transition.g.h"
 #include "DoubleAnimation.g.h"
 #include "DoubleAnimationUsingKeyFrames.g.h"
@@ -266,7 +267,7 @@ static _Check_return_ HRESULT GetTransitionContextImpl(
     *pRelevantInformation = FALSE;
     INT layoutTick = 0;
 
-    IFC(CoreImports::LayoutManager_GetLayoutTickForTransition(static_cast<CUIElement*>(static_cast<UIElement*>(element)->GetHandle()), (XINT16*)&layoutTick));
+    IFC(XamlLayout::GetTransitionLayoutTick(static_cast<CUIElement*>(static_cast<UIElement*>(element)->GetHandle()), (XINT16*)&layoutTick));
 
     if (pElementAsProvider)
     {
@@ -1213,7 +1214,7 @@ _Check_return_ HRESULT EdgeUIThemeTransition::ParticipatesInTransitionImpl(
     if (*returnValue && UsePanelAnimationInsteadOfEdgeAnimation())
     {
         INT16 tick = 0;
-        IFC(CoreImports::LayoutManager_GetLayoutTickForTransition(static_cast<CUIElement*>(static_cast<UIElement*>(element)->GetHandle()), (XINT16*)&tick));
+        IFC(XamlLayout::GetTransitionLayoutTick(static_cast<CUIElement*>(static_cast<UIElement*>(element)->GetHandle()), (XINT16*)&tick));
         *returnValue = tick == m_iNextTickToReactTo;
     }
 Cleanup:
@@ -1242,7 +1243,7 @@ _Check_return_ HRESULT EdgeUIThemeTransition::CreateStoryboardImpl(
     if (UsePanelAnimationInsteadOfEdgeAnimation())
     {
         INT16 tick = 0;
-        IFC(CoreImports::LayoutManager_GetLayoutTickForTransition(static_cast<CUIElement*>(static_cast<UIElement*>(element)->GetHandle()), (XINT16*)&tick));
+        IFC(XamlLayout::GetTransitionLayoutTick(static_cast<CUIElement*>(static_cast<UIElement*>(element)->GetHandle()), (XINT16*)&tick));
         if (tick != m_iNextTickToReactTo)
         {
             goto Cleanup;

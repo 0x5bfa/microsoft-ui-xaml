@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlInputOperations.h"
 #include "ToolTip.g.h"
 #include "ToolTipAutomationPeer.g.h"
 #include "Popup.g.h"
@@ -2256,7 +2257,7 @@ ToolTip::IsControlKeyOnly(
     _In_ wsy::VirtualKey key)
 {
     wsy::VirtualKeyModifiers modifiers = wsy::VirtualKeyModifiers_None;
-    if (key == wsy::VirtualKey_Control && SUCCEEDED(CoreImports::Input_GetKeyboardModifiers(&modifiers)))
+    if (key == wsy::VirtualKey_Control && SUCCEEDED(XamlInput::GetKeyboardModifiers(&modifiers)))
     {
         return (!IsFlagSet(modifiers, wsy::VirtualKeyModifiers_Menu) &&
                 !IsFlagSet(modifiers, wsy::VirtualKeyModifiers_Shift) &&

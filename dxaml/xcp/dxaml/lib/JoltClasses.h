@@ -14,7 +14,7 @@
 #include "EnumDefs.g.h" // uses DirectUI::ManagedEvent
 #include <bit_vector.h>
 #include "LifetimeUtils.h"
-#include "CoreImports.h"
+#include "XamlEventRegistrationOperations.h"
 
 namespace DirectUI
 {
@@ -534,7 +534,7 @@ namespace DirectUI
             // remember that we want the event
             if (m_delegates.Size() == 1)
             {
-                IFC(CoreImports::WantsEvent(m_pTarget->GetHandle(), DirectUI::ManagedEvent::ManagedEventInheritanceContextChanged, true));
+                IFC(XamlEventRegistration::SetElementEventInterest(m_pTarget->GetHandle(), DirectUI::ManagedEvent::ManagedEventInheritanceContextChanged, true));
             }
 
         Cleanup:
@@ -552,7 +552,7 @@ namespace DirectUI
             // We removed the last delegate
             if (m_delegates.Size() == 0 && oldSize > 0)
             {
-                IFC(CoreImports::WantsEvent(m_pTarget->GetHandle(), DirectUI::ManagedEvent::ManagedEventInheritanceContextChanged, false));
+                IFC(XamlEventRegistration::SetElementEventInterest(m_pTarget->GetHandle(), DirectUI::ManagedEvent::ManagedEventInheritanceContextChanged, false));
             }
 
         Cleanup:

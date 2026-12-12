@@ -106,12 +106,10 @@ CUIElement* UIElement::GetHandle() const
 }
 ```
 
-Not all of the calls from DXaml to Core are implemented this way though. In Silverlight, calling from `System.Windows` 
-to Core required a `pinvoke` call, since it was going from managed to native. So in Silverlight there was a 
-`pinvokes.cs` file for all calls to Core. That was ported to C++, and so now there's a `pinvokes.cpp` (renamed to `CoreImports.cpp`) file through 
-which many calls are made. For example, in `pinvokes.cpp` the `UIElement_Arrange` method is used by DXaml to call 
-`CUIElement::Arrange` in the Core.
-**Since this boundary does not exist anymore, there is not reason to have this indirection and it should be removed.**
+Silverlight used P/Invoke to call the native runtime from its managed implementation.
+When WinUI moved the implementation to C++, the forwarding functions were collected in
+the internal CoreImports module. WinUI now calls the owning C++ types directly where
+possible and keeps the remaining operations in modules for their respective subsystems.
 
 ### Core layer to Dxaml layer communication
 

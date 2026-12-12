@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlPropertiesOperations.h"
 #include "ScrollViewer.g.h"
 #include "ScrollViewer.h"
 #include "PropertyMetadata.g.h"
@@ -15348,7 +15349,7 @@ _Check_return_ HRESULT ScrollViewer::OnHeaderPropertyChanged(
     if (spNewHeader)
     {
         IFC(spNewHeader.As<IDependencyObject>(&spDependencyObject));
-        IFC(CoreImports::DependencyObject_GetIsAssociated(
+        IFC(XamlProperties::GetAssociationState(
             spDependencyObject.Cast<DependencyObject>()->GetHandle(),
             &isAssociated,
             &allowsMultipleAssociations));
@@ -15742,7 +15743,7 @@ _Check_return_ HRESULT ScrollViewer::UpdateHeaderAssociatedStatus(
         }
     }
 
-    IFC(CoreImports::DependencyObject_GetIsAssociated(
+    IFC(XamlProperties::GetAssociationState(
         pObjectCore,
         &isAssociated,
         &allowsMultipleAssociations));

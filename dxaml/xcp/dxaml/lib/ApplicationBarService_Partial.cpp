@@ -8,6 +8,8 @@
 // making sure appbars are closed in response to lightdismiss.
 
 #include "precomp.h"
+#include "XamlInputOperations.h"
+#include "XamlLayoutOperations.h"
 #include "ApplicationBarService.g.h"
 #include "AppBarLightDismiss.g.h"
 #include "Grid.g.h"
@@ -736,7 +738,7 @@ ApplicationBarService::EvaluatePopupState()
                 // when setting to true, our bar hosts will get a potential load trigger
                 // this would be completely correct, since those elements are being entered.
                 // however, we need the bottom barhost not to think it is in a load situation
-                IFC(CoreImports::UIElement_SetIsEntering(static_cast<CUIElement*>(m_tpBottomBarHost->GetHandle()), FALSE));
+                IFC(XamlLayout::SetElementEntering(static_cast<CUIElement*>(m_tpBottomBarHost->GetHandle()), FALSE));
             }
         }
     }
@@ -825,7 +827,7 @@ ApplicationBarService::OnBoundsChanged(_In_ BOOLEAN inputPaneChange)
     // allow the transition to occur.
     if (inputPaneChange && m_tpBottomHostTransition)
     {
-        IFC(CoreImports::LayoutManager_GetLayoutTickForTransition(static_cast<CUIElement*>(static_cast<Border*>(m_tpBottomBarHost.Get())->GetHandle()), (XINT16*)&tick));
+        IFC(XamlLayout::GetTransitionLayoutTick(static_cast<CUIElement*>(static_cast<Border*>(m_tpBottomBarHost.Get())->GetHandle()), (XINT16*)&tick));
         m_tpBottomHostTransition->SetToOnlyReactToTickAndUseIHMTiming(tick);
     }
 
@@ -1517,7 +1519,7 @@ ApplicationBarService::GetKeyboardModifiers(
 {
     HRESULT hr = S_OK;
 
-    IFC(CoreImports::Input_GetKeyboardModifiers(pModifierKeys));
+    IFC(XamlInput::GetKeyboardModifiers(pModifierKeys));
 
 Cleanup:
     RRETURN(hr);

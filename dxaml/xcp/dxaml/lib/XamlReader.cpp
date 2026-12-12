@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlLoadingOperations.h"
 #include "XamlReader.g.h"
 
 using namespace DirectUI;
@@ -22,7 +23,7 @@ XamlReaderFactory::LoadImpl(_In_ HSTRING xaml, _Outptr_ IInspectable** ppReturnV
 
     pszStrXaml = WindowsGetStringRawBuffer(xaml, &cStrXaml);
 
-    hr = CoreImports::Host_CreateFromXaml(
+    hr = XamlLoading::LoadFromText(
         pCore->GetHandle(),
         cStrXaml,
         pszStrXaml,
@@ -75,7 +76,7 @@ XamlReaderFactory::LoadWithInitialTemplateValidationImpl(_In_ HSTRING xaml, _Out
 
     pszStrXaml = WindowsGetStringRawBuffer(xaml, &cStrXaml);
 
-    hr = CoreImports::Host_CreateFromXaml(
+    hr = XamlLoading::LoadFromText(
         pCore->GetHandle(),
         cStrXaml,
         pszStrXaml,

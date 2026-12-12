@@ -2,6 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlInputOperations.h"
+#include "XamlPropertiesOperations.h"
 #include "CControl.h"
 #include "Control.g.h"
 #include "UnifiedFrameworkObject.h"
@@ -189,7 +191,7 @@ Control::GetValueFromBuiltInStyle(
 
     // Style is implemented in native code. If property exists in the
     // objects' built-in style, get it's value.
-    IFC(CoreImports::GetManagedPropertyValueFromStyle(
+    IFC(XamlProperties::GetPropertyValueFromStyle(
         TRUE, // bUseBuiltInStyle
         GetHandle(),
         pDP,
@@ -1181,7 +1183,7 @@ _Check_return_ HRESULT Control::GetKeyboardModifiers(
 
     IFCPTR(pModifierKeys);
 
-    IFC(CoreImports::Input_GetKeyboardModifiers(pModifierKeys));
+    IFC(XamlInput::GetKeyboardModifiers(pModifierKeys));
 
 Cleanup:
     RRETURN(hr);

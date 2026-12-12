@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlInputOperations.h"
 #include "Selector.g.h"
 #include "SelectorAutomationPeer.g.h"
 #include "ScrollViewer.g.h"
@@ -1554,7 +1555,7 @@ _Check_return_
 
     if (*pFocused)
     {
-        IFC(CoreImports::Input_GetKeyboardModifiers(&nModifiersKey));
+        IFC(XamlInput::GetKeyboardModifiers(&nModifiersKey));
         if (wsy::VirtualKeyModifiers_Control ==
             (nModifiersKey & wsy::VirtualKeyModifiers_Control))
         {

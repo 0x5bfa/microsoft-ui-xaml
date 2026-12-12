@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlLoadingOperations.h"
 #include "DefaultValueConverter.h"
 #include "StaticStore.h"
 
@@ -700,7 +701,7 @@ CoreValueConverter::ConvertStringToCoreValue(
 
     IFC(xstring_ptr::CloneRuntimeStringHandle(hValue, &strValue));
 
-    IFC_NOTRACE(CoreImports::ConvertStringToTypedCValue(DXamlCore::GetCurrentNoCreate()->GetHandle(),
+    IFC_NOTRACE(XamlLoading::ConvertStringToTypedValue(DXamlCore::GetCurrentNoCreate()->GetHandle(),
         pTargetType->GetName(),
         strValue,
         &sConvertedValue));

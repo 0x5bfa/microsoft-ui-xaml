@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlVisualTreeOperations.h"
 #include "PointerPointTransform.h"
 #include "UIElement.g.h"
 
@@ -223,7 +224,7 @@ PointerPointTransform::CreatePointerPointTransform(
 
     // Get the transform  from the hidden root visual to the relative element.
     xref_ptr<CGeneralTransform> transformNative;
-    IFC_RETURN(CoreImports::RootVisual_TransformToVisual(
+    IFC_RETURN(XamlVisualTree::TransformRootToVisual(
         coreServices,
         relativeElement,
         transformNative.ReleaseAndGetAddressOf()));

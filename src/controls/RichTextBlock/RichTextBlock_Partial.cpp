@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlTextOperations.h"
 #include "RichTextBlock.g.h"
 #include "RichTextBlockAutomationPeer.g.h"
 #include "TextPointer.g.h"
@@ -30,7 +31,7 @@ _Check_return_ HRESULT DirectUI::RichTextBlock::GetPlainText(_Out_ HSTRING* pStr
 
     IFCPTR(pStrPlainText);
 
-    IFC(CoreImports::CRichTextBlock_GetPlainText(
+    IFC(XamlTextNavigation::GetRichTextBlockPlainText(
         static_cast<CFrameworkElement*>(GetHandle()),
         &strLocalPlainText));
 
@@ -114,7 +115,7 @@ _Check_return_ HRESULT DirectUI::RichTextBlock::get_BaselineOffsetImpl(
     XFLOAT baselineOffset = 0.0f;
 
     IFCPTR(pValue);
-    IFC(CoreImports::Text_GetBaselineOffset(
+    IFC(XamlTextNavigation::GetBaselineOffset(
         GetHandle(),
         &baselineOffset));
 
@@ -146,7 +147,7 @@ _Check_return_ HRESULT DirectUI::RichTextBlock::SelectImpl(
     IFC(CValueBoxer::BoxObjectValue(&valueStart, /* pSourceType */ NULL, ctl::iinspectable_cast(spStartInternalPointer.Get()), &buffer,  &spDOStart));
     IFC(CValueBoxer::BoxObjectValue(&valueEnd, /* pSourceType */ NULL, ctl::iinspectable_cast(spEndInternalPointer.Get()), &buffer, &spDOEnd));
 
-    IFC(CoreImports::CRichTextBlock_Select(
+    IFC(XamlTextNavigation::SelectRichTextBlockRange(
         static_cast<CRichTextBlock*>(GetHandle()),
         &valueStart,
         &valueEnd));
@@ -172,7 +173,7 @@ _Check_return_ HRESULT DirectUI::RichTextBlock::GetPositionFromPointImpl(
     pointValue.y = point.Y;
 
 
-    IFC_RETURN(CoreImports::CRichTextBlock_GetTextPositionFromPoint(
+    IFC_RETURN(XamlTextNavigation::GetTextPositionFromPoint(
         static_cast<CFrameworkElement*>(GetHandle()),
         pointValue,
         &result));
@@ -214,7 +215,7 @@ _Check_return_ HRESULT DirectUI::RichTextBlock::GetContentEdge(
     IFCPTR(pValue);
     *pValue = NULL;
 
-    IFC(CoreImports::CRichTextBlock_GetEdge(
+    IFC(XamlTextNavigation::GetRichTextBlockEdge(
         static_cast<CFrameworkElement*>(GetHandle()),
         edge,
         &result));
@@ -252,7 +253,7 @@ _Check_return_ HRESULT DirectUI::RichTextBlock::GetSelectionEdge(
     IFCPTR(pValue);
     *pValue = NULL;
 
-    IFC(CoreImports::CRichTextBlock_GetSelectionEdge(
+    IFC(XamlTextNavigation::GetRichTextBlockSelectionEdge(
         static_cast<CRichTextBlock*>(GetHandle()),
         edge,
         &result));

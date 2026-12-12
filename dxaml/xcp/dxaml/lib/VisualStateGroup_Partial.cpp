@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlLayoutOperations.h"
 #include "VisualStateGroup.g.h"
 #include "VisualStateChangedEventArgs.g.h"
 
@@ -36,7 +37,7 @@ _Check_return_ HRESULT VisualStateGroup::get_CurrentStateImpl(
     IFCPTR(pValue);
     *pValue = NULL;
 
-    IFC(CoreImports::VisualStateGroup_GetCurrentState(
+    IFC(XamlLayout::GetCurrentVisualState(
         static_cast<CVisualStateGroup*>(GetHandle()),
         &value));
 

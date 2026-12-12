@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlAutomationOperations.h"
 #include "TextRangeAdapter.h"
 #include "AutomationPeer.g.h"
 #include "TextAdapter.g.h"
@@ -59,7 +60,7 @@ _Check_return_ HRESULT TextRangeAdapter::CloneImpl(_Outptr_ xaml_automation::Pro
     IFCPTR_RETURN(ppReturnValue);
     *ppReturnValue = nullptr;
 
-    IFC_RETURN(CoreImports::GetTextRangeProviderValue(static_cast<CTextRangeAdapter*>(GetHandle()), 0, CValue(), &resultValue));
+    IFC_RETURN(XamlAutomation::GetTextRangeProviderValue(static_cast<CTextRangeAdapter*>(GetHandle()), 0, CValue(), &resultValue));
     IFC_RETURN(CValueBoxer::UnboxObjectValue(
         &resultValue,
         MetadataAPI::GetClassInfoByIndex(KnownTypeIndex::TextRangeAdapter),
@@ -81,7 +82,7 @@ _Check_return_ HRESULT TextRangeAdapter::CompareImpl(
     if (ctl::is<ITextRangeAdapter>(textRangeProvider))
     {
         argVal.WrapObjectNoRef((static_cast<TextRangeAdapter*>(textRangeProvider))->GetHandle());
-        IFC_RETURN(CoreImports::GetTextRangeProviderValue(static_cast<CTextRangeAdapter*>(GetHandle()), 1, argVal, &resultValue));
+        IFC_RETURN(XamlAutomation::GetTextRangeProviderValue(static_cast<CTextRangeAdapter*>(GetHandle()), 1, argVal, &resultValue));
         IFC_RETURN(CValueBoxer::UnboxValue(&resultValue, bReturnValue));
     }
     else
@@ -124,7 +125,7 @@ _Check_return_ HRESULT TextRangeAdapter::ExpandToEnclosingUnitImpl(_In_ xaml_aut
     CValue argVal;
 
     argVal.SetEnum(unit);
-    IFC_RETURN(CoreImports::GetTextRangeProviderValue(static_cast<CTextRangeAdapter*>(GetHandle()), 3, argVal, &resultValue));
+    IFC_RETURN(XamlAutomation::GetTextRangeProviderValue(static_cast<CTextRangeAdapter*>(GetHandle()), 3, argVal, &resultValue));
 
     return S_OK;
 }
@@ -171,7 +172,7 @@ _Check_return_ HRESULT TextRangeAdapter::GetAttributeValueImpl(_In_ INT attribut
 
     argVal.SetSigned(attributeId);
 
-    IFC_RETURN(CoreImports::GetTextRangeProviderValue(static_cast<CTextRangeAdapter*>(GetHandle()), 6, argVal, &resultValue));
+    IFC_RETURN(XamlAutomation::GetTextRangeProviderValue(static_cast<CTextRangeAdapter*>(GetHandle()), 6, argVal, &resultValue));
 
     // in case range has mixed values, Mixed Attribute IUnknown must be returned to UIA Core
     // as IInspectable doesn't provide public wrapper for IUnkown we use UnSetValue to identify it.
@@ -223,7 +224,7 @@ _Check_return_ HRESULT TextRangeAdapter::GetEnclosingElementImpl(
 
     *ppReturnValue = nullptr;
 
-    IFC_RETURN(CoreImports::GetTextRangeProviderValue(static_cast<CTextRangeAdapter*>(GetHandle()), 8, CValue(), &resultValue));
+    IFC_RETURN(XamlAutomation::GetTextRangeProviderValue(static_cast<CTextRangeAdapter*>(GetHandle()), 8, CValue(), &resultValue));
     IFC_RETURN(CValueBoxer::UnboxObjectValue(&resultValue, MetadataAPI::GetClassInfoByIndex(KnownTypeIndex::AutomationPeer), __uuidof(xaml_automation_peers::IAutomationPeer), reinterpret_cast<void**>(spEnclosingElementAsAP.ReleaseAndGetAddressOf())));
     IFCPTR_RETURN(spEnclosingElementAsAP.Get());
     IFC_RETURN(AutomationPeer::ProviderFromPeerStatic(spEnclosingElementAsAP.Get(), ppReturnValue));
@@ -239,7 +240,7 @@ _Check_return_ HRESULT TextRangeAdapter::GetTextImpl(_In_ INT maxLength, _Out_ H
     IFCPTR_RETURN(pReturnValue);
     argVal.SetSigned(maxLength);
 
-    IFC_RETURN(CoreImports::GetTextRangeProviderValue(static_cast<CTextRangeAdapter*>(GetHandle()), 9, argVal, &resultValue));
+    IFC_RETURN(XamlAutomation::GetTextRangeProviderValue(static_cast<CTextRangeAdapter*>(GetHandle()), 9, argVal, &resultValue));
     IFC_RETURN(CValueBoxer::UnboxValue(&resultValue, pReturnValue));
 
     return S_OK;
@@ -294,7 +295,7 @@ _Check_return_ HRESULT TextRangeAdapter::SelectImpl()
 {
     CValue resultValue;
 
-    IFC_RETURN(CoreImports::GetTextRangeProviderValue(static_cast<CTextRangeAdapter*>(GetHandle()), 13, CValue(), &resultValue));
+    IFC_RETURN(XamlAutomation::GetTextRangeProviderValue(static_cast<CTextRangeAdapter*>(GetHandle()), 13, CValue(), &resultValue));
 
     return S_OK;
 }
@@ -303,7 +304,7 @@ _Check_return_ HRESULT TextRangeAdapter::AddToSelectionImpl()
 {
     CValue resultValue;
 
-    IFC_RETURN(CoreImports::GetTextRangeProviderValue(static_cast<CTextRangeAdapter*>(GetHandle()), 14, CValue(), &resultValue));
+    IFC_RETURN(XamlAutomation::GetTextRangeProviderValue(static_cast<CTextRangeAdapter*>(GetHandle()), 14, CValue(), &resultValue));
 
     return S_OK;
 }
@@ -312,7 +313,7 @@ _Check_return_ HRESULT TextRangeAdapter::RemoveFromSelectionImpl()
 {
     CValue resultValue;
 
-    IFC_RETURN(CoreImports::GetTextRangeProviderValue(static_cast<CTextRangeAdapter*>(GetHandle()), 15, CValue(), &resultValue));
+    IFC_RETURN(XamlAutomation::GetTextRangeProviderValue(static_cast<CTextRangeAdapter*>(GetHandle()), 15, CValue(), &resultValue));
 
     return S_OK;
 }
@@ -323,7 +324,7 @@ _Check_return_ HRESULT TextRangeAdapter::ScrollIntoViewImpl(_In_ BOOLEAN alignTo
     CValue argVal;
 
     argVal.SetBool(!!alignToTop);
-    IFC_RETURN(CoreImports::GetTextRangeProviderValue(static_cast<CTextRangeAdapter*>(GetHandle()), 16, argVal, &resultValue));
+    IFC_RETURN(XamlAutomation::GetTextRangeProviderValue(static_cast<CTextRangeAdapter*>(GetHandle()), 16, argVal, &resultValue));
 
     return S_OK;
 }

@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlLoadingOperations.h"
 #include "ContentDialog.g.h"
 #include "ContentDialogMetadata.h"
 #include "CaretBrowsingDialog.h"
@@ -118,7 +119,7 @@ void PopCaretBrowsingContentDialog(_In_ IInspectable* xamlRootInsp)
         cStrXaml = ARRAYSIZE(turnOnString) - 1;  //CreateFromXaml expects a size that doesn't include the null terminator
     }
 
-    IFCFAILFAST(CoreImports::Host_CreateFromXaml(
+    IFCFAILFAST(XamlLoading::LoadFromText(
         DXamlCore::GetCurrent()->GetHandle(),
         cStrXaml,
         mystring,

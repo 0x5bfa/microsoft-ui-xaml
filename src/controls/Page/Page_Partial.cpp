@@ -2,6 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlAutomationOperations.h"
+#include "XamlVisualTreeOperations.h"
 #include "Page.g.h"
 #include "AppBar.g.h"
 #include "JoltClasses.h"
@@ -94,7 +96,7 @@ _Check_return_ HRESULT Page::OnPropertyChanged2(_In_ const PropertyChangedParams
     HRESULT hr = S_OK;
 
     // Ensure that this is not a disallowed property if this Page element's content is a SwapChainBackgroundPanel element.
-    IFC(CoreImports::Page_ValidatePropertyIfSwapChainBackgroundPanelChild(
+    IFC(XamlVisualTree::ValidateSwapChainPageProperty(
         static_cast<CCoreServices*>(DXamlCore::GetCurrent()->GetHandle()),
         static_cast<CUIElement*>(this->GetHandle()),
         args.m_pDP->GetIndex()
@@ -392,7 +394,7 @@ Page::OnTreeParentUpdated(
 {
     HRESULT hr = S_OK;
 
-    IFC(CoreImports::Page_EnsureIsRootVisualIfSwapChainBackgroundPanelChild(
+    IFC(XamlVisualTree::ValidateSwapChainPageRoot(
             static_cast<CCoreServices*>(DXamlCore::GetCurrent()->GetHandle()),
             static_cast<CUIElement*>(this->GetHandle())
             ));
@@ -491,7 +493,7 @@ _Check_return_ HRESULT
 
     IFC_RETURN(GetFocusedElement(&spCurrentFocusedElement));
 
-    IFC_RETURN(CoreImports::Page_ValidatePropertiesIfSwapChainBackgroundPanelChild(
+    IFC_RETURN(XamlVisualTree::ValidateSwapChainPageProperties(
         static_cast<CCoreServices*>(DXamlCore::GetCurrent()->GetHandle()),
         static_cast<CUIElement*>(GetHandle())
         ));
@@ -526,7 +528,7 @@ _Check_return_ HRESULT
 
             if (bAutomationListener)
             {
-                IFC_RETURN(CoreImports::AutomationRaiseFocusChangedOnUIAWindow(DXamlCore::GetCurrent()->GetHandle(), this->GetHandle()));
+                IFC_RETURN(XamlAutomation::RaiseFocusChangedOnWindow(DXamlCore::GetCurrent()->GetHandle(), this->GetHandle()));
             }
         }
     }

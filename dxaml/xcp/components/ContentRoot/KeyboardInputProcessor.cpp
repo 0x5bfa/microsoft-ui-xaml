@@ -25,7 +25,7 @@
 #include "KeyboardAcceleratorUtility.h"
 
 #include "MUX-ETWEvents.h"
-#include "CoreImports.h"
+#include "XamlInputOperations.h"
 
 #include "ScrollContentControl.h"
 #include "PALInputPaneInteraction.h"
@@ -182,7 +182,7 @@ _Check_return_ HRESULT KeyboardInputProcessor::ProcessKeyboardInput(
         if (!*handled && !handledShouldNotImpedeTextInput && KeyboardAcceleratorUtility::IsKeyValidForAccelerators(virtualKey, modifierKeys))
         {
             wsy::VirtualKeyModifiers keyModifiers = wsy::VirtualKeyModifiers::VirtualKeyModifiers_None;
-            IFCFAILFAST(CoreImports::Input_GetKeyboardModifiers(&keyModifiers));
+            IFCFAILFAST(XamlInput::GetKeyboardModifiers(&keyModifiers));
             *handled = KeyboardAcceleratorUtility::ProcessGlobalAccelerators(virtualKey, keyModifiers, contentRoot->GetAllLiveKeyboardAccelerators());
         }
 

@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlLoadingOperations.h"
 
 #include "DefaultStyles.h"
 #include "XamlReader.g.h"
@@ -245,7 +246,7 @@ _Check_return_ HRESULT StyleCache::LoadStylesFromBuffer(
 
     *ppStyles = nullptr;
 
-    IFC_RETURN(CoreImports::CreateFromXamlBytes(
+    IFC_RETURN(XamlLoading::LoadFromBytes(
             DXamlCore::GetCurrent()->GetHandle(),
             buffer,
             strSourceAssemblyName,

@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlTextOperations.h"
 #include "TextPointer.g.h"
 #include "TextPointerWrapper.g.h"
 
@@ -87,7 +88,7 @@ _Check_return_ HRESULT TextPointer::get_ParentImpl(
     // release queue.  (See bug 624391.)  To mitigate against that, flush the queue first.
     DXamlCore::GetCurrent()->ReleaseQueuedObjects();
 
-    IFC(CoreImports::TextPointer_GetParent(
+    IFC(XamlTextNavigation::GetPointerParent(
         static_cast<CTextPointerWrapper *>(m_pInternalPointer->GetHandle()),
         &result));
 
@@ -123,7 +124,7 @@ _Check_return_ HRESULT TextPointer::get_VisualParentImpl(
     // release queue.  (See bug 624391.)  To mitigate against that, flush the queue first.
     DXamlCore::GetCurrent()->ReleaseQueuedObjects();
     
-    IFC(CoreImports::TextPointer_GetVisualParent(
+    IFC(XamlTextNavigation::GetPointerVisualParent(
         static_cast<CTextPointerWrapper *>(m_pInternalPointer->GetHandle()),
         &result));
 
@@ -149,7 +150,7 @@ _Check_return_ HRESULT TextPointer::get_LogicalDirectionImpl(
 
     IFCPTR(pValue);
 
-    IFC(CoreImports::TextPointer_GetLogicalDirection(
+    IFC(XamlTextNavigation::GetPointerLogicalDirection(
         static_cast<CTextPointerWrapper *>(m_pInternalPointer->GetHandle()),
         &resultValue));
 
@@ -167,7 +168,7 @@ _Check_return_ HRESULT TextPointer::get_OffsetImpl(
     HRESULT hr = S_OK;
     XINT32 offset = 0;
 
-    IFC(CoreImports::TextPointer_GetOffset(
+    IFC(XamlTextNavigation::GetPointerOffset(
         static_cast<CTextPointerWrapper *>(m_pInternalPointer->GetHandle()),
         &offset));
     
@@ -184,7 +185,7 @@ _Check_return_ HRESULT TextPointer::GetCharacterRectImpl(
 {
     HRESULT hr = S_OK;
     
-    IFC(CoreImports::TextPointer_GetCharacterRect(
+    IFC(XamlTextNavigation::GetPointerCharacterRect(
         static_cast<CTextPointerWrapper *>(m_pInternalPointer->GetHandle()),
         direction,
         returnValue));
@@ -211,7 +212,7 @@ _Check_return_ HRESULT TextPointer::GetPositionAtOffsetImpl(
     IFCPTR(returnValue);    
     *returnValue = NULL;
 
-    IFC(CoreImports::TextPointer_GetPositionAtOffset(
+    IFC(XamlTextNavigation::GetPointerPositionAtOffset(
         static_cast<CTextPointerWrapper *>(m_pInternalPointer->GetHandle()),
         offset,
         direction,

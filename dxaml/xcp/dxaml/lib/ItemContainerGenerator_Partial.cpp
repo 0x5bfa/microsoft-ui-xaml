@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlLayoutOperations.h"
 #include "XamlTelemetry.h"
 #include "ItemContainerGenerator.g.h"
 #include "GroupStyle.g.h"
@@ -1417,7 +1418,7 @@ ItemContainerGenerator::Generator::GenerateNext(
                     IFC(m_pFactory->m_tpRecyclableContainers->GetAt(0, &spRecycledContainer));
                     #if DBG
                     bool isTransitioning = false;
-                    IFC(CoreImports::UIElement_GetHasTransition(static_cast<CUIElement*>(spRecycledContainer.Cast<UIElement>()->GetHandle()), &isTransitioning, NULL));
+                    IFC(XamlLayout::QueryElementTransition(static_cast<CUIElement*>(spRecycledContainer.Cast<UIElement>()->GetHandle()), &isTransitioning, NULL));
                     ASSERT(!isTransitioning, L"we should not have put a transitioning item in the recycle queue");
                     #endif
 
@@ -2169,7 +2170,7 @@ ItemContainerGenerator::UnlinkContainerFromItem(
 
             if (spContainerAsUI->GetHandle() != NULL) // Note: GetHandle can return NULL during shutdown.
             {
-                IFC(CoreImports::UIElement_GetHasTransition(static_cast<CUIElement*>(spContainerAsUI->GetHandle()), &isTransitioning, &trigger));
+                IFC(XamlLayout::QueryElementTransition(static_cast<CUIElement*>(spContainerAsUI->GetHandle()), &isTransitioning, &trigger));
             }
 
             // only defer if we are unloading (recycling will have cancelled all other types)
@@ -2181,7 +2182,7 @@ ItemContainerGenerator::UnlinkContainerFromItem(
                 IFC(static_cast<DependencyObject*>(pContainer)->SetValueInternal(
                     MetadataAPI::GetDependencyPropertyByIndex(KnownPropertyIndex::ItemContainerGenerator_DeferredUnlinkingPayload), spPayload.Get(), /* fAllowReadOnly */ TRUE));
 
-                IFC(CoreImports::UIElement_SetDeferUnlinkContainer(static_cast<CUIElement*>(static_cast<UIElement*>(pContainer)->GetHandle())));
+                IFC(XamlLayout::DeferContainerUnlink(static_cast<CUIElement*>(static_cast<UIElement*>(pContainer)->GetHandle())));
             }
             else
             {

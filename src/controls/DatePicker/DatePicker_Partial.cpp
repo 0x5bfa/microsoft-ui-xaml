@@ -9,6 +9,7 @@
 //      to provide a standardized, touch-based XAML control for selecting localized dates.
 
 #include "precomp.h"
+#include "XamlInputOperations.h"
 #include "DatePicker.g.h"
 #include "ComboBox.g.h"
 #include "Selector.g.h"
@@ -149,7 +150,7 @@ _Check_return_ HRESULT DatePicker::OnKeyDown(_In_ xaml_input::IKeyRoutedEventArg
     wsy::VirtualKey key = wsy::VirtualKey_None;
 
     IFC_RETURN(pArgs->get_Key(&key));
-    IFC_RETURN(CoreImports::Input_GetKeyboardModifiers(&nModifierKeys));
+    IFC_RETURN(XamlInput::GetKeyboardModifiers(&nModifierKeys));
 
     // Alt+Up or Alt+Down opens the DatePickerFlyout
     // but only if a FlyoutButton is present (we don't want to be able to trigger the flyout with the keyboard but not the mouse)

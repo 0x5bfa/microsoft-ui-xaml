@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlLayoutOperations.h"
 #include "VirtualizingStackPanel.g.h"
 #include "PropertyMetadata.g.h"
 #include "ListViewBase.g.h"
@@ -725,7 +726,7 @@ VirtualizingStackPanel::MeasureOverride(
 
     m_lineCount = m_nItemsCount;
 
-    IFC_RETURN(CoreImports::LayoutManager_GetLayoutTickForTransition(static_cast<CUIElement*>(static_cast<UIElement*>(this)->GetHandle()), (XINT16*)&tick));
+    IFC_RETURN(XamlLayout::GetTransitionLayoutTick(static_cast<CUIElement*>(static_cast<UIElement*>(this)->GetHandle()), (XINT16*)&tick));
     // the tick was stored by itemscontrol while setting up this itemshost
     // it represents the layouttick in which all containers should be considered to have been 'loaded' on the screen
     m_isGeneratingNewContainers = tick == GetItemsHostValidatedTick();
@@ -1282,9 +1283,9 @@ IFACEMETHODIMP VirtualizingStackPanel::ArrangeOverride(
                             }
                             hasAccountedForEdge = TRUE;
                         }
-                        IFC_RETURN(CoreImports::UIElement_SetIsEntering(static_cast<CUIElement*>(pChildAsUINoRef->GetHandle()), FALSE));
+                        IFC_RETURN(XamlLayout::SetElementEntering(static_cast<CUIElement*>(pChildAsUINoRef->GetHandle()), FALSE));
 
-                        IFC_RETURN(CoreImports::UIElement_SetCurrentTransitionLocation(
+                        IFC_RETURN(XamlLayout::SetCurrentTransitionLocation(
                             static_cast<CUIElement*>(pChildAsUINoRef->GetHandle()),
                             isHorizontal ? rcChild.X + startDeltaOfNewElements : rcChild.X,
                             isHorizontal ? rcChild.Y : rcChild.Y + startDeltaOfNewElements,
@@ -1303,11 +1304,11 @@ IFACEMETHODIMP VirtualizingStackPanel::ArrangeOverride(
                         // if we are arranging outside of the viewwindow, we just want an immediate move, so set the enter to have occurred before this moment
                         // and set the new location before the arrange comes in. When the arrange comes to this new location, no delta will be there so no
                         // transition will have to be setup.
-                        IFC_RETURN(CoreImports::UIElement_SetIsEntering(static_cast<CUIElement*>(pChildAsUINoRef->GetHandle()), !isOutsideWindowLocationBased));
+                        IFC_RETURN(XamlLayout::SetElementEntering(static_cast<CUIElement*>(pChildAsUINoRef->GetHandle()), !isOutsideWindowLocationBased));
 
                         // now that it has entered, the start location needs to be set. this corresponds to the currentOffset and the nextGenerationOffset in the
                         // layouttransition storage. A load transition would then be calculated from this point, instead of its old location in the visual tree
-                        IFC_RETURN(CoreImports::UIElement_SetCurrentTransitionLocation(static_cast<CUIElement*>(pChildAsUINoRef->GetHandle()), rcChild.X, rcChild.Y, rcChild.Width, rcChild.Height));
+                        IFC_RETURN(XamlLayout::SetCurrentTransitionLocation(static_cast<CUIElement*>(pChildAsUINoRef->GetHandle()), rcChild.X, rcChild.Y, rcChild.Width, rcChild.Height));
                     }
                 }
             }

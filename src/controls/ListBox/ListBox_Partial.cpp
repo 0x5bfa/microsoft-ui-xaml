@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlInputOperations.h"
 #include "ListBox.g.h"
 #include "ListBoxAutomationPeer.g.h"
 #include "ListBoxItem.g.h"
@@ -281,7 +282,7 @@ ListBox::OnKeyDown(
                 }
             }
         case wsy::VirtualKey_Space:
-            IFC(CoreImports::Input_GetKeyboardModifiers(&nModifierKeys));
+            IFC(XamlInput::GetKeyboardModifiers(&nModifierKeys));
             if (wsy::VirtualKeyModifiers_Menu != (nModifierKeys &
                 (wsy::VirtualKeyModifiers_Menu | wsy::VirtualKeyModifiers_Menu)))
             {
@@ -316,7 +317,7 @@ ListBox::OnKeyDown(
             IFC(get_SelectionMode(&mode));
             if (mode != xaml_controls::SelectionMode_Single)
             {
-                IFC(CoreImports::Input_GetKeyboardModifiers(&nModifierKeys));
+                IFC(XamlInput::GetKeyboardModifiers(&nModifierKeys));
                 if (wsy::VirtualKeyModifiers_Control ==
                     (nModifierKeys & wsy::VirtualKeyModifiers_Control))
                 {
@@ -361,7 +362,7 @@ ListBox::OnKeyDown(
         if (0 <= newFocusedIndex)
         {
             IFC(get_SelectionMode(&mode));
-            IFC(CoreImports::Input_GetKeyboardModifiers(&nModifierKeys));
+            IFC(XamlInput::GetKeyboardModifiers(&nModifierKeys));
 
             if (mode == xaml_controls::SelectionMode_Extended &&
                 (wsy::VirtualKeyModifiers_Shift ==
@@ -465,7 +466,7 @@ ListBox::HandleItemSelection(
     switch(mode)
     {
         case xaml_controls::SelectionMode_Single:
-            IFC_RETURN(CoreImports::Input_GetKeyboardModifiers(&nModifierKeys));
+            IFC_RETURN(XamlInput::GetKeyboardModifiers(&nModifierKeys));
             if (wsy::VirtualKeyModifiers_Control ==
                 (nModifierKeys & wsy::VirtualKeyModifiers_Control))
             {
@@ -482,7 +483,7 @@ ListBox::HandleItemSelection(
             break;
 
         case xaml_controls::SelectionMode_Extended:
-            IFC_RETURN(CoreImports::Input_GetKeyboardModifiers(&nModifierKeys));
+            IFC_RETURN(XamlInput::GetKeyboardModifiers(&nModifierKeys));
             if ((wsy::VirtualKeyModifiers_Shift ==
                 (nModifierKeys & wsy::VirtualKeyModifiers_Shift)) &&
                 (wsy::VirtualKeyModifiers_Control ==

@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlVisualTreeOperations.h"
 #include "ContentControl.h"
 #include "ContentControl.g.h"
 #include "UnifiedFrameworkObject.h"
@@ -356,7 +357,7 @@ ContentControl::get_ContentTemplateRootImpl(_Outptr_ IUIElement** pValue)
 
     *pValue = NULL;
 
-    IFC(CoreImports::ContentControl_TryGetContentTemplateRoot(static_cast<CContentControl*>(this->GetHandle()), &pContentTemplateRoot));
+    IFC(XamlVisualTree::TryGetContentTemplateRoot(static_cast<CContentControl*>(this->GetHandle()), &pContentTemplateRoot));
 
     if (pContentTemplateRoot)
     {

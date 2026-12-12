@@ -6,6 +6,7 @@
 //      It's used by the singleton DragDrop class, which is in turn used by ListViewBase.
 
 #include "precomp.h"
+#include "XamlLayoutOperations.h"
 #include "DragDropVisual.h"
 #include "UIElement.g.h"
 
@@ -171,7 +172,7 @@ _Check_return_ HRESULT DragDropVisual::Show()
 
             m_tpDragVisualContainerTransform.Clear();
 
-            IFC(CoreImports::LayoutTransitionElement_Create(
+            IFC(XamlLayout::CreateTransitionElement(
                 pCore->GetHandle(),
                 m_tpDragVisual.Cast<UIElement>()->GetHandle(),
                 nullptr /* pParentElement */,
@@ -237,7 +238,7 @@ _Check_return_ HRESULT DragDropVisual::HideCore(
         auto *pCoreDragVisual = static_cast<UIElement*>(pDragVisual)->GetHandle();
         auto *pCoreDragVisualContainer = static_cast<UIElement*>(pDragVisualContainer)->GetHandle();
 
-        IFC(CoreImports::LayoutTransitionElement_Destroy(
+        IFC(XamlLayout::DestroyTransitionElement(
             DXamlCore::GetCurrent()->GetHandle(),
             pCoreDragVisual,
             nullptr /*pParentElement */,

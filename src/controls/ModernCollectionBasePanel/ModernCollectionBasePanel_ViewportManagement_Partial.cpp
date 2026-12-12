@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "XamlLayoutOperations.h"
 #include "ModernCollectionBasePanel.g.h"
 #include "ItemsPresenter.g.h"
 #include "namespacealiases.h"
@@ -949,11 +950,11 @@ ModernCollectionBasePanel::AdjustLayoutTransitionsForElement(
                 }
 
         bool hasTransitions = false;
-        IFC_RETURN(CoreImports::UIElement_GetHasTransition(pTarget, &hasTransitions, nullptr));
+        IFC_RETURN(XamlLayout::QueryElementTransition(pTarget, &hasTransitions, nullptr));
         if (hasTransitions)
         {
             // pTarget is fading out (being unloaded). It's too late to set its current
-            // transition location with CoreImports::UIElement_SetCurrentTransitionLocation. We need
+            // transition location with XamlLayout::SetCurrentTransitionLocation. We need
             // to update m_transformStart so that it gets picked up by the transition system.
             LayoutTransitionStorage* transitionStorage = pTarget->GetLayoutTransitionStorage();
             ASSERT(transitionStorage != nullptr);
@@ -963,7 +964,7 @@ ModernCollectionBasePanel::AdjustLayoutTransitionsForElement(
         else
         {
             IFC_RETURN(element->InvalidateArrange());
-            IFC_RETURN(CoreImports::UIElement_SetCurrentTransitionLocation(
+            IFC_RETURN(XamlLayout::SetCurrentTransitionLocation(
                 pTarget,
                 currentOffset.x,
                 currentOffset.y,
