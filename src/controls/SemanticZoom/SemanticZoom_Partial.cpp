@@ -7,6 +7,7 @@
 //      gestures.
 
 #include "precomp.h"
+#include "AutomationPeer.h"
 #include "SemanticZoom.g.h"
 #include "SemanticZoomAutomationPeer.g.h"
 #include "ScrollViewer.g.h"
@@ -1150,9 +1151,7 @@ _Check_return_ HRESULT SemanticZoom::AutomationReparentPresenters(
             ctl::ComPtr<xaml_automation_peers::IAutomationPeer> spPresenterSubpeer;
             IFC(spAPChildren->GetAt(childIdx, &spPresenterSubpeer));
 
-            IFC(CoreImports::SetAutomationPeerParent(
-            static_cast<CAutomationPeer*>(spPresenterSubpeer.Cast<AutomationPeer>()->GetHandle()),
-            static_cast<CAutomationPeer*>(spSemanticZoomAutomationPeer.Cast<SemanticZoomAutomationPeer>()->GetHandle())));
+            static_cast<CAutomationPeer*>(spPresenterSubpeer.Cast<AutomationPeer>()->GetHandle())->SetAPParent(static_cast<CAutomationPeer*>(spSemanticZoomAutomationPeer.Cast<SemanticZoomAutomationPeer>()->GetHandle()));
         }
     }
 
@@ -1175,9 +1174,7 @@ _Check_return_ HRESULT SemanticZoom::AutomationReparentPresenters(
             ctl::ComPtr<xaml_automation_peers::IAutomationPeer> spPresenterSubpeer;
             IFC(spAPChildren->GetAt(childIdx, &spPresenterSubpeer));
 
-            IFC(CoreImports::SetAutomationPeerParent(
-            static_cast<CAutomationPeer*>(spPresenterSubpeer.Cast<AutomationPeer>()->GetHandle()),
-            static_cast<CAutomationPeer*>(spSemanticZoomAutomationPeer.Cast<SemanticZoomAutomationPeer>()->GetHandle())));
+            static_cast<CAutomationPeer*>(spPresenterSubpeer.Cast<AutomationPeer>()->GetHandle())->SetAPParent(static_cast<CAutomationPeer*>(spSemanticZoomAutomationPeer.Cast<SemanticZoomAutomationPeer>()->GetHandle()));
         }
     }
 

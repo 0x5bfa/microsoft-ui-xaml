@@ -3,6 +3,7 @@
 
 #include "precomp.h"
 #include "Timeline.g.h"
+#include "Timeline.h"
 #include "DoubleKeyFrame.g.h"
 #include "PointKeyFrame.g.h"
 #include "ColorKeyFrame.g.h"
@@ -75,16 +76,9 @@ Cleanup:
 _Check_return_ HRESULT
 TimelineFactory::get_AllowDependentAnimationsImpl(_Out_ BOOLEAN* pValue)
 {
-    HRESULT hr = S_OK;
-    bool allowDependentAnimations = false;
-
-    IFCPTR(pValue);
-
-    IFC(CoreImports::Timeline_GetAllowDependentAnimations(&allowDependentAnimations));
-    *pValue = static_cast<BOOLEAN>(allowDependentAnimations);
-
-Cleanup:
-    RRETURN(hr);
+    IFCPTR_RETURN(pValue);
+    *pValue = static_cast<BOOLEAN>(CTimeline::s_allowDependentAnimations);
+    return S_OK;
 }
 
 //------------------------------------------------------------------------

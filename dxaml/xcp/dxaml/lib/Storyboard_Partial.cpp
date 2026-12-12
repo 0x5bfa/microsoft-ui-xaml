@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "storyboard.h"
 #include "Storyboard.g.h"
 
 using namespace DirectUI;
@@ -31,7 +32,7 @@ Cleanup:
 
 _Check_return_ HRESULT DirectUI::Storyboard::GetCurrentStateImpl(_Out_ xaml_animation::ClockState* returnValue)
 {
-    auto currentState = CoreImports::Timeline_GetClockState(checked_cast<CTimeline>(GetHandle()));
+    auto currentState = checked_cast<CTimeline>(GetHandle())->GetPublicClockState();
     *returnValue = static_cast<xaml_animation::ClockState>(currentState);
     return S_OK;
 }
@@ -39,7 +40,7 @@ _Check_return_ HRESULT DirectUI::Storyboard::GetCurrentStateImpl(_Out_ xaml_anim
 _Check_return_ HRESULT DirectUI::Storyboard::GetCurrentTimeImpl(_Out_ wf::TimeSpan* returnValue)
 {
     wf::TimeSpan currentTimeSpan = {};
-    double currentTime = CoreImports::Timeline_GetCurrentTime(checked_cast<CTimeline>(GetHandle()));
+    double currentTime = checked_cast<CTimeline>(GetHandle())->GetCurrentTime();
 
     currentTimeSpan.Duration = static_cast<INT64>(currentTime * TicksPerSecond);
     *returnValue = currentTimeSpan;

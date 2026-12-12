@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "TextRangeAdapter.h"
 #include "AutomationPeer.g.h"
 #include "TextAdapter.g.h"
 #include "TextRangeAdapter.g.h"
@@ -103,8 +104,7 @@ _Check_return_ HRESULT TextRangeAdapter::CompareEndpointsImpl(
     if (ctl::is<ITextRangeAdapter>(textRangeProvider))
     {
         target = static_cast<CTextRangeAdapter*>((static_cast<TextRangeAdapter*>(textRangeProvider))->GetHandle());
-        IFC_RETURN(CoreImports::TextRangeAdapter_CompareEndpoints(
-            static_cast<CTextRangeAdapter*>(GetHandle()),
+        IFC_RETURN(static_cast<CTextRangeAdapter*>(GetHandle())->CompareEndpoints(
             (UIAXcp::TextPatternRangeEndpoint)endpoint,
             target,
             (UIAXcp::TextPatternRangeEndpoint)targetEndpoint,
@@ -198,7 +198,7 @@ _Check_return_ HRESULT TextRangeAdapter::GetBoundingRectanglesImpl(_Out_ UINT* r
     *ppReturnValue = nullptr;
     *returnValueCount = 0;
 
-    IFC(CoreImports::TextRangeAdapter_GetBoundingRectangles(static_cast<CTextRangeAdapter*>(GetHandle()), &pReturnValue, &nChildCount));
+    IFC(static_cast<CTextRangeAdapter*>(GetHandle())->GetBoundingRectangles(&pReturnValue, &nChildCount));
 
     *ppReturnValue = static_cast<DOUBLE*>(CoTaskMemAlloc(sizeof(DOUBLE) * (ULONG)nChildCount));
     IFCOOMFAILFAST(ppReturnValue);
@@ -249,7 +249,7 @@ _Check_return_ HRESULT TextRangeAdapter::MoveImpl(_In_ xaml_automation::Text::Te
 {
     IFCPTR_RETURN(pReturnValue);
     *pReturnValue = 0;
-    IFC_RETURN(CoreImports::TextRangeAdapter_Move(static_cast<CTextRangeAdapter*>(GetHandle()),(UIAXcp::TextUnit)unit, count, pReturnValue));
+    IFC_RETURN(static_cast<CTextRangeAdapter*>(GetHandle())->Move((UIAXcp::TextUnit)unit, count, pReturnValue));
 
     return S_OK;
 }
@@ -258,8 +258,7 @@ _Check_return_ HRESULT TextRangeAdapter::MoveEndpointByUnitImpl(_In_ xaml_automa
 {
     IFCPTR_RETURN(pReturnValue);
     *pReturnValue = 0;
-    IFC_RETURN(CoreImports::TextRangeAdapter_MoveEndpointByUnit(
-        static_cast<CTextRangeAdapter*>(GetHandle()),
+    IFC_RETURN(static_cast<CTextRangeAdapter*>(GetHandle())->MoveEndpointByUnit(
         (UIAXcp::TextPatternRangeEndpoint)endpoint,
         (UIAXcp::TextUnit)unit,
         count,
@@ -278,8 +277,7 @@ _Check_return_ HRESULT TextRangeAdapter::MoveEndpointByRangeImpl(
     if (ctl::is<ITextRangeAdapter>(textRangeProvider))
     {
         target = static_cast<CTextRangeAdapter*>((static_cast<TextRangeAdapter*>(textRangeProvider))->GetHandle());
-        IFC_RETURN(CoreImports::TextRangeAdapter_MoveEndpointByRange(
-            static_cast<CTextRangeAdapter*>(GetHandle()),
+        IFC_RETURN(static_cast<CTextRangeAdapter*>(GetHandle())->MoveEndpointByRange(
             (UIAXcp::TextPatternRangeEndpoint)endpoint,
             target,
             (UIAXcp::TextPatternRangeEndpoint)targetEndpoint));
@@ -348,7 +346,7 @@ _Check_return_ HRESULT TextRangeAdapter::GetChildrenImpl(
     *pppReturnValue = nullptr;
     *pReturnValueCount = 0;
 
-    IFC(CoreImports::TextRangeAdapter_GetChildren(static_cast<CTextRangeAdapter*>(GetHandle()), &ppChildren, &nChildCount));
+    IFC(static_cast<CTextRangeAdapter*>(GetHandle())->GetChildren(&ppChildren, &nChildCount));
 
     if (nChildCount > 0)
     {

@@ -319,21 +319,7 @@ _Check_return_ HRESULT Popup_GetSavedFocusState(
     RRETURN(hr);
 }
 
-_Check_return_ HRESULT Popup_SetFocusStateAfterClosing(
-    _In_ CDependencyObject* pPopupCDO,
-    _In_ DirectUI::FocusState focusState)
-{
-    static_cast<CPopup*>(pPopupCDO)->SetFocusStateAfterClosing(focusState);
-    RRETURN(S_OK);
-}
 
-_Check_return_ HRESULT Popup_SetShouldTakeFocus(
-    _In_ CDependencyObject* pPopupCDO,
-    _In_ bool shouldTakeFocus)
-{
-    static_cast<CPopup*>(pPopupCDO)->SetShouldTakeFocus(shouldTakeFocus);
-    RRETURN(S_OK);
-}
 
 _Check_return_ HRESULT FocusManager_GetFirstFocusableElement(
     _In_ CDependencyObject* pSearchStart,
@@ -668,31 +654,7 @@ _Check_return_ HRESULT LayoutManager_GetLayoutTickForTransition(_In_ CUIElement*
 }
 
 
-_Check_return_ HRESULT DispatcherTimer_Start(
-    _In_ CDispatcherTimer *pDispatcherTimer)
-{
-    IFC_RETURN(pDispatcherTimer->Start());
 
-    return S_OK;
-}
-
-_Check_return_ HRESULT DispatcherTimer_Stop(
-    _In_ CDispatcherTimer *pDispatcherTimer)
-{
-    IFC_RETURN(pDispatcherTimer->Stop());
-
-    return S_OK;
-}
-
-_Check_return_ HRESULT SetAutomationPeerParent(
-    _In_ CAutomationPeer* pAutomationPeer,              // comes in as a CDependencyObject interface
-    _In_ CAutomationPeer* pParentAutomationPeer)
-{
-    HRESULT hr = S_OK;
-    pAutomationPeer->SetAPParent(pParentAutomationPeer);
-
-    RRETURN(hr);
-}
 
 _Check_return_ HRESULT GetTextProviderValue(
     _In_ CTextAdapter* pTextProvider,              // comes in as a CDependencyObject interface
@@ -874,72 +836,10 @@ _Check_return_ HRESULT GetTextRangeProviderValue(
     return S_OK;
 }
 
-_Check_return_ HRESULT TextRangeAdapter_CompareEndpoints(
-    _In_ CTextRangeAdapter* pTextRangeProvider,
-    _In_ UIAXcp::TextPatternRangeEndpoint endPoint,
-    _In_ CTextRangeAdapter* pTargetTextRangeProvider,
-    _In_ UIAXcp::TextPatternRangeEndpoint targetEndPoint,
-    _Out_ XINT32* pReturnValue)
-{
-    IFC_RETURN(pTextRangeProvider->CompareEndpoints(endPoint, pTargetTextRangeProvider, targetEndPoint,  pReturnValue));
 
-    return S_OK;
-}
 
-_Check_return_ HRESULT TextRangeAdapter_GetBoundingRectangles(
-    _In_ CTextRangeAdapter* pTextRangeProvider,
-    _Outptr_result_buffer_all_(*pnCount) double** ppRectangles,
-    _Out_ XINT32* pnCount)
-{
-    IFC_RETURN(pTextRangeProvider->GetBoundingRectangles(ppRectangles, pnCount));
 
-    return S_OK;
-}
 
-_Check_return_ HRESULT TextRangeAdapter_Move(
-    _In_ CTextRangeAdapter* pTextRangeProvider,
-    _In_ UIAXcp::TextUnit unit,
-    _In_ XINT32 count,
-    _Out_ XINT32* pReturnValue)
-{
-    IFC_RETURN(pTextRangeProvider->Move(unit, count, pReturnValue));
-
-    return S_OK;
-}
-
-_Check_return_ HRESULT TextRangeAdapter_MoveEndpointByUnit(
-    _In_ CTextRangeAdapter* pTextRangeProvider,
-    _In_ UIAXcp::TextPatternRangeEndpoint endPoint,
-    _In_ UIAXcp::TextUnit unit,
-    _In_ XINT32 count,
-    _Out_ XINT32* pReturnValue)
-{
-    IFC_RETURN(pTextRangeProvider->MoveEndpointByUnit(endPoint, unit, count, pReturnValue));
-
-    return S_OK;
-}
-
-_Check_return_ HRESULT TextRangeAdapter_MoveEndpointByRange(
-    _In_ CTextRangeAdapter* pTextRangeProvider,
-    _In_ UIAXcp::TextPatternRangeEndpoint endPoint,
-    _In_ CTextRangeAdapter* pTargetTextRangeProvider,
-    _In_ UIAXcp::TextPatternRangeEndpoint targetEndPoint)
-{
-    IFC_RETURN(pTextRangeProvider->MoveEndpointByRange(endPoint, pTargetTextRangeProvider, targetEndPoint));
-
-    return S_OK;
-}
-
-_Check_return_ HRESULT TextRangeAdapter_GetChildren(
-    _In_ CTextRangeAdapter* pTextRangeProvider,
-    _Outptr_result_buffer_all_(*pnCount) CAutomationPeer*** pppChildren,
-    _Out_ XINT32* pnCount)
-{
-    *pppChildren = NULL;
-    *pnCount = 0;
-    IFC_RETURN(pTextRangeProvider->GetChildren(pppChildren, pnCount));
-    return S_OK;
-}
 
 
 _Check_return_ HRESULT AutomationListenerExists(
@@ -957,17 +857,6 @@ _Check_return_ HRESULT AutomationListenerExists(
     return S_OK;
 }
 
-_Check_return_ HRESULT AutomationRaiseAutomationPropertyChanged(
-    _In_ CAutomationPeer* pAutomationPeer,
-    _In_ UIAXcp::APAutomationProperties nAutomationPropertyIndex,
-    _In_ const CValue& oldValue,
-    _In_ const CValue& newValue)
-{
-    HRESULT hr = S_OK;
-    pAutomationPeer->RaisePropertyChangedEvent(nAutomationPropertyIndex, oldValue, newValue);
-
-    RRETURN(hr);
-}
 
 _Check_return_ HRESULT AutomationRaiseFocusChangedOnUIAWindow(
     _In_ CCoreServices* pCore,
@@ -1212,12 +1101,6 @@ _Check_return_ HRESULT ConvertStringToTypedCValue(
     return S_OK;
 }
 
-_Check_return_ HRESULT PrintDocument_EndPreview(
-    _In_ CPrintDocument* pPrintDocument)
-{
-    pPrintDocument->EndPreview();
-    RRETURN(S_OK);
-}
 
 //------------------------------------------------------------------------
 //
@@ -1489,23 +1372,6 @@ TESTSignalManagedMemLeak(_Out_ bool *showAssert)
 #endif
 }
 
-//------------------------------------------------------------------------
-//
-//  Method:   ContentControl_SetContentIsNotLogical
-//
-//  Synopsis:
-//    sets a flag in contentcontrol indicating that it should not treat its content as
-//    its logical child. this is called when contentcontrol is generated as a wrapper for
-//    an item in itemscontrol.
-//
-//------------------------------------------------------------------------
-_Check_return_ HRESULT ContentControl_SetContentIsNotLogical(
-    _In_ CContentControl* pContentControl)
-{
-    pContentControl->SetContentIsLogical(false);
-
-    return S_OK;
-}
 
 // Try to get the content template root.  This is a "try" because the CUIElement
 // that is returned may not have a peer.
@@ -1644,23 +1510,6 @@ _Check_return_ HRESULT ScrollContentControl_SetFocusOnFlyoutLightDismissPopupByP
     return S_OK;
 }
 
-//------------------------------------------------------------------------
-//
-//  Method:   ContentControl_SetContentIsTemplateBoundManaged
-//
-//  Synopsis:
-//    Allows the managed side to indicate that the content is templatebound.
-//
-//------------------------------------------------------------------------
-_Check_return_ HRESULT ContentControl_SetContentIsTemplateBoundManaged(
-    _In_ CContentControl* pContentControl,
-    _In_ bool bIsTemplateBoundByManaged)
-{
-    pContentControl->SetContentIsTemplateboundManaged(bIsTemplateBoundByManaged);
-
-    return S_OK;
-}
-
 
 _Check_return_ HRESULT RefreshXamlSchemaContext(
     _In_ CCoreServices* pCore)
@@ -1734,93 +1583,6 @@ _Check_return_ HRESULT XamlSchemaContext_AddAssemblyXmlnsDefinition(
     return S_OK;
 }
 
-//------------------------------------------------------------------------
-//
-//  Method:   EasingFunctionBase_Ease
-//
-//  Synopsis:
-//      Calls the core Ease method for the provided IEasingFunctionBase.
-//
-//------------------------------------------------------------------------
-_Check_return_ HRESULT EasingFunctionBase_Ease(
-    _In_ CEasingFunctionBase* pEasingFunction,
-    _In_ XFLOAT fNormalizedTime,
-    _Out_ XFLOAT* pfAlpha)
-{
-    IFCEXPECT_RETURN(pfAlpha);
-    *pfAlpha = pEasingFunction->Ease(fNormalizedTime);
-
-    return S_OK;
-}
-
-//------------------------------------------------------------------------
-//
-//  Method:   WriteableBitmap_Invalidate
-//
-//  Synopsis:
-//      Marks the WriteableBitmap object as dirty.
-//
-//------------------------------------------------------------------------
-_Check_return_ HRESULT WriteableBitmap_Invalidate(
-    _In_ CWriteableBitmap* pWriteableBitmap)
-{
-    IFCPTR_RETURN(pWriteableBitmap);
-
-    IFC_RETURN(pWriteableBitmap->Invalidate());
-
-    return S_OK;
-}
-
-
-//------------------------------------------------------------------------
-//
-//  Method:   WriteableBitmap_CopyPixels
-//
-//  Synopsis:
-//      Called from WriteableBitmap.SetSource
-//      WriteableBitmap.SetSource uses the base implementation found in
-//      BitmapSource to decode a source stream into WriteableBitmap's
-//      surface. This is done on the native side.
-//      WriteableBitmap allows access to the pixels, hence, the surface
-//      contents must be copied to a managed array and that array will be
-//      used by WriteableBitmap's surface.
-//      This method takes in a pointer to the managed array, initializes
-//      it with the current contents of WriteableBitmap's surface and then
-//      sets that pointer as the bits of the surface.
-//
-//------------------------------------------------------------------------
-_Check_return_ HRESULT WriteableBitmap_CopyPixels(
-    _In_ CWriteableBitmap* pWriteableBitmap,
-    _In_ XHANDLE hPixels)
-{
-    IFCPTR_RETURN(pWriteableBitmap);
-
-    IFC_RETURN(pWriteableBitmap->CopyPixels(hPixels));
-
-    return S_OK;
-}
-
-
-//------------------------------------------------------------------------
-//
-//  Method:   WriteableBitmap_Create
-//
-//  Synopsis:
-//      Creates a new WriteableBitmap
-//
-//------------------------------------------------------------------------
-_Check_return_ HRESULT WriteableBitmap_Create(
-    _In_ CWriteableBitmap* pWriteableBitmap,
-    _In_ XHANDLE hPixels,
-    _In_ XINT32 iWidth,
-    _In_ XINT32 iHeight)
-{
-    IFCPTR_RETURN(pWriteableBitmap);
-
-    IFC_RETURN(pWriteableBitmap->Create(hPixels, iWidth, iHeight));
-
-    return S_OK;
-}
 
 //------------------------------------------------------------------------
 //
@@ -2438,14 +2200,6 @@ _Check_return_ HRESULT GetLinkHostFrameworkElement(
     return S_OK;
 }
 
-_Check_return_ HRESULT CoreServices_SetCustomResourceLoader(
-    _In_ CCoreServices *pCore,
-    _In_opt_ ICustomResourceLoader *pLoader
-    )
-{
-    pCore->SetCustomResourceLoader(pLoader);
-    RRETURN(S_OK);
-}
 
 _Check_return_ HRESULT CoreServices_GetCustomResourceLoader(
     _In_ CCoreServices *pCore,
@@ -3022,24 +2776,6 @@ _Check_return_ HRESULT DragDrop_RaiseEvent(
 // Checks whether or not the given visual has an active associated drag visual.
 // pVisual: A pointer to the visual (previously passed to DragDrop_CreateDragVisual as pVisual).
 // Returns: true if the visual has an active associated drag visual.
-_Check_return_ HRESULT Timeline_SetAllowDependentAnimations(_In_ bool allowDependentAnimations)
-{
-    CTimeline::s_allowDependentAnimations = allowDependentAnimations;
-
-    RRETURN(S_OK);
-}
-
-_Check_return_ HRESULT Timeline_GetAllowDependentAnimations(_Out_ bool *pAllowDependentAnimations)
-{
-    HRESULT hr = S_OK; // WARNING_IGNORES_FAILURES
-
-    IFCEXPECT(pAllowDependentAnimations)
-
-    *pAllowDependentAnimations = CTimeline::s_allowDependentAnimations;
-
-Cleanup:
-    RRETURN(S_OK);
-}
 
 _Check_return_ HRESULT CStoryboard_SetStoryboardStartedCallback(
     _In_ std::function<HRESULT(CDependencyObject* /* storyboard */, CDependencyObject* /* target */)>* callback)
@@ -3206,13 +2942,6 @@ _Check_return_ HRESULT Page_EnsureIsRootVisualIfSwapChainBackgroundPanelChild(
     return S_OK;
 }
 
-_Check_return_ HRESULT CDataTemplate_SetHasElementFactory(
-    _In_ CDataTemplate* pNativeInstance,
-    _In_ bool hasElementFactory)
-{
-    pNativeInstance->SetHasElementFactory(hasElementFactory);
-    return S_OK;
-}
 
 _Check_return_ HRESULT LayoutTransitionElement_Destroy(
     _In_ CCoreServices* pCore,

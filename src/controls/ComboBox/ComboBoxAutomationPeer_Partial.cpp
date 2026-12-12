@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "AutomationPeer.h"
 #include "ComboBoxAutomationPeer.g.h"
 #include "ComboBox.g.h"
 #include "ComboBoxItemDataAutomationPeer.g.h"
@@ -400,7 +401,7 @@ _Check_return_ HRESULT ComboBoxAutomationPeer::RaiseExpandCollapseAutomationEven
 
     IFC(CValueBoxer::BoxEnumValue(&valueOld, oldValue));
     IFC(CValueBoxer::BoxEnumValue(&valueNew, newValue));
-    IFC(CoreImports::AutomationRaiseAutomationPropertyChanged(static_cast<CAutomationPeer*>(GetHandle()), UIAXcp::APAutomationProperties::APExpandCollapseStateProperty, valueOld, valueNew));
+    static_cast<CAutomationPeer*>(GetHandle())->RaisePropertyChangedEvent(UIAXcp::APAutomationProperties::APExpandCollapseStateProperty, valueOld, valueNew);
 
 Cleanup:
     RRETURN(hr);

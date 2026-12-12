@@ -304,11 +304,8 @@ _Check_return_
 HRESULT
 ContentControl::SetContentIsNotLogical()
 {
-    HRESULT hr = S_OK;
-    IFC(CoreImports::ContentControl_SetContentIsNotLogical(static_cast<CContentControl*>(GetHandle())));
-
-Cleanup:
-    RRETURN(hr);
+    static_cast<CContentControl*>(GetHandle())->SetContentIsLogical(false);
+    return S_OK;
 }
 
 _Check_return_

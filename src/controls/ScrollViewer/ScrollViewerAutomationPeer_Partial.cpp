@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "AutomationPeer.h"
 #include "ScrollViewerAutomationPeer.g.h"
 #include "ScrollViewer.g.h"
 #include "IScrollInfo.g.h"
@@ -468,7 +469,7 @@ _Check_return_ HRESULT ScrollViewerAutomationPeer::RaiseAutomationEvents(DOUBLE 
     {
         IFC(CValueBoxer::BoxValue(&valueOld, oldScrollable));
         IFC(CValueBoxer::BoxValue(&valueNew, newScrollable));
-        IFC(CoreImports::AutomationRaiseAutomationPropertyChanged(pHandle, UIAXcp::APAutomationProperties::APHorizontallyScrollableProperty, valueOld, valueNew));
+        pHandle->RaisePropertyChangedEvent(UIAXcp::APAutomationProperties::APHorizontallyScrollableProperty, valueOld, valueNew);
     }
 
     oldScrollable = AutomationIsScrollable(extentY, viewportY, minOffsetY);
@@ -477,7 +478,7 @@ _Check_return_ HRESULT ScrollViewerAutomationPeer::RaiseAutomationEvents(DOUBLE 
     {
         IFC(CValueBoxer::BoxValue(&valueOld, oldScrollable));
         IFC(CValueBoxer::BoxValue(&valueNew, newScrollable));
-        IFC(CoreImports::AutomationRaiseAutomationPropertyChanged(pHandle, UIAXcp::APAutomationProperties::APVerticallyScrollableProperty, valueOld, valueNew));
+        pHandle->RaisePropertyChangedEvent(UIAXcp::APAutomationProperties::APVerticallyScrollableProperty, valueOld, valueNew);
     }
 
     oldViewSize = AutomationGetViewSize(extentX, viewportX, minOffsetX);
@@ -486,7 +487,7 @@ _Check_return_ HRESULT ScrollViewerAutomationPeer::RaiseAutomationEvents(DOUBLE 
     {
         IFC(CValueBoxer::BoxValue(&valueOld, oldViewSize));
         IFC(CValueBoxer::BoxValue(&valueNew, newViewSize));
-        IFC(CoreImports::AutomationRaiseAutomationPropertyChanged(pHandle, UIAXcp::APAutomationProperties::APHorizontalViewSizeProperty, valueOld, valueNew));
+        pHandle->RaisePropertyChangedEvent(UIAXcp::APAutomationProperties::APHorizontalViewSizeProperty, valueOld, valueNew);
     }
 
     oldViewSize = AutomationGetViewSize(extentY, viewportY, minOffsetY);
@@ -495,7 +496,7 @@ _Check_return_ HRESULT ScrollViewerAutomationPeer::RaiseAutomationEvents(DOUBLE 
     {
         IFC(CValueBoxer::BoxValue(&valueOld, oldViewSize));
         IFC(CValueBoxer::BoxValue(&valueNew, newViewSize));
-        IFC(CoreImports::AutomationRaiseAutomationPropertyChanged(pHandle, UIAXcp::APAutomationProperties::APVerticalViewSizeProperty, valueOld, valueNew));
+        pHandle->RaisePropertyChangedEvent(UIAXcp::APAutomationProperties::APVerticalViewSizeProperty, valueOld, valueNew);
     }
 
     oldScrollPercent = AutomationGetScrollPercent(extentX, viewportX, offsetX, minOffsetX);
@@ -504,7 +505,7 @@ _Check_return_ HRESULT ScrollViewerAutomationPeer::RaiseAutomationEvents(DOUBLE 
     {
         IFC(CValueBoxer::BoxValue(&valueOld, oldScrollPercent));
         IFC(CValueBoxer::BoxValue(&valueNew, newScrollPercent));
-        IFC(CoreImports::AutomationRaiseAutomationPropertyChanged(pHandle, UIAXcp::APAutomationProperties::APHorizontalScrollPercentProperty, valueOld, valueNew));
+        pHandle->RaisePropertyChangedEvent(UIAXcp::APAutomationProperties::APHorizontalScrollPercentProperty, valueOld, valueNew);
     }
 
     oldScrollPercent = AutomationGetScrollPercent(extentY, viewportY, offsetY, minOffsetY);
@@ -513,7 +514,7 @@ _Check_return_ HRESULT ScrollViewerAutomationPeer::RaiseAutomationEvents(DOUBLE 
     {
         IFC(CValueBoxer::BoxValue(&valueOld, oldScrollPercent));
         IFC(CValueBoxer::BoxValue(&valueNew, newScrollPercent));
-        IFC(CoreImports::AutomationRaiseAutomationPropertyChanged(pHandle, UIAXcp::APAutomationProperties::APVerticalScrollPercentProperty, valueOld, valueNew));
+        pHandle->RaisePropertyChangedEvent(UIAXcp::APAutomationProperties::APVerticalScrollPercentProperty, valueOld, valueNew);
     }
 
 Cleanup:

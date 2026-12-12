@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "Popup.h"
 #include "Popup.g.h"
 #include "Window.g.h"
 #include "PopupAutomationPeer.g.h"
@@ -612,7 +613,7 @@ Popup::LightDismiss(
     ASSERT(shouldDismiss);
 #endif
 
-    IFC(CoreImports::Popup_SetFocusStateAfterClosing(GetHandle(), static_cast<FocusState>(focusStateAfterClosing)));
+    static_cast<CPopup*>(GetHandle())->SetFocusStateAfterClosing(static_cast<FocusState>(focusStateAfterClosing));
 
     IFC(Close());
 

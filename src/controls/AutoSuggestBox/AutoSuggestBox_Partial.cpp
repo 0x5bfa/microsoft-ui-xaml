@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "AutomationPeer.h"
 #include "AutoSuggestBox.g.h"
 #include "AutoSuggestBox_Partial.h"
 #include "ListView_Partial.h"
@@ -1737,7 +1738,7 @@ _Check_return_ HRESULT
                 XHANDLE handle = spAutomationPeer.Cast<AutomationPeer>()->GetHandle();
                 if (handle)
                 {
-                    IFC(CoreImports::AutomationRaiseAutomationPropertyChanged(static_cast<CAutomationPeer*>(handle), UIAXcp::APAutomationProperties::APControlledPeersProperty, CValue(), CValue()));
+                    static_cast<CAutomationPeer*>(handle)->RaisePropertyChangedEvent(UIAXcp::APAutomationProperties::APControlledPeersProperty, CValue(), CValue());
                 }
             }
         }

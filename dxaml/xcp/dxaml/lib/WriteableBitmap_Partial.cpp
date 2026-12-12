@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "WriteableBitmap.h"
 #include "WriteableBitmap.g.h"
 
 using namespace DirectUI;
@@ -72,7 +73,8 @@ _Check_return_ HRESULT WriteableBitmap::InvalidateImpl()
 
     IFC(CheckThread());
 
-    IFC(CoreImports::WriteableBitmap_Invalidate(static_cast<CWriteableBitmap*>(GetHandle())));
+    IFCPTR(static_cast<CWriteableBitmap*>(GetHandle()));
+    IFC(static_cast<CWriteableBitmap*>(GetHandle())->Invalidate());
 
 Cleanup:
     RRETURN(hr);
@@ -125,7 +127,8 @@ WriteableBitmap::RefreshPixelBuffer()
     IFC(pBufferInternal->Buffer(&pPixels));
 
     // Call into core to copy the source image over to the WriteableBitmap pixels.
-    IFC(CoreImports::WriteableBitmap_CopyPixels(static_cast<CWriteableBitmap*>(GetHandle()), static_cast<XHANDLE>(pPixels)));
+    IFCPTR(static_cast<CWriteableBitmap*>(GetHandle()));
+    IFC(static_cast<CWriteableBitmap*>(GetHandle())->CopyPixels(static_cast<XHANDLE>(pPixels)));
 
 Cleanup:
     ReleaseInterface(pBufferInternal);
@@ -170,8 +173,8 @@ _Check_return_ HRESULT WriteableBitmapFactory::CreateInstanceWithDimensionsImpl(
     IFC(pBufferInternal->Buffer(&pPixels));
 
     // Call into core for initialization.
-    IFC(CoreImports::WriteableBitmap_Create(
-        static_cast<CWriteableBitmap*>(spWriteableBitmap->GetHandle()),
+    IFCPTR(static_cast<CWriteableBitmap*>(spWriteableBitmap->GetHandle()));
+    IFC(static_cast<CWriteableBitmap*>(spWriteableBitmap->GetHandle())->Create(
         static_cast<XHANDLE>(pPixels),
         pixelWidth,
         pixelHeight));

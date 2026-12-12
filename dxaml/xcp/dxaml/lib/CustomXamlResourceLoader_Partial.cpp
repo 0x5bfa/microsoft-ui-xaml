@@ -69,7 +69,7 @@ namespace DirectUI
             pLoaderWrapper = new CustomXamlResourceLoaderWrapper(pValue);
         }
 
-        IFC(CoreImports::CoreServices_SetCustomResourceLoader(DXamlCore::GetCurrent()->GetHandle(), pLoaderWrapper));
+        DXamlCore::GetCurrent()->GetHandle()->SetCustomResourceLoader(pLoaderWrapper);
 
     Cleanup:
         ReleaseInterface(pLoaderWrapper);

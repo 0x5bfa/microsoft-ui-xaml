@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "AutomationPeer.h"
 #include "AppBarButtonAutomationPeer.g.h"
 #include "AppBarButton.g.h"
 #include "AppBarButtonHelpers.h"
@@ -222,7 +223,7 @@ _Check_return_ HRESULT AppBarButtonAutomationPeer::RaiseExpandCollapseAutomation
 
     IFC_RETURN(CValueBoxer::BoxEnumValue(&valueOld, oldValue));
     IFC_RETURN(CValueBoxer::BoxEnumValue(&valueNew, newValue));
-    IFC_RETURN(CoreImports::AutomationRaiseAutomationPropertyChanged(static_cast<CAutomationPeer*>(GetHandle()), UIAXcp::APAutomationProperties::APExpandCollapseStateProperty, valueOld, valueNew));
+    static_cast<CAutomationPeer*>(GetHandle())->RaisePropertyChangedEvent(UIAXcp::APAutomationProperties::APExpandCollapseStateProperty, valueOld, valueNew);
     return S_OK;
 }
 

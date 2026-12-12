@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "AutomationPeer.h"
 #include "ItemsControlAutomationPeer.g.h"
 #include "ItemsControl.g.h"
 #include "ScrollViewer.g.h"
@@ -830,8 +831,7 @@ _Check_return_ HRESULT ItemsControlAutomationPeer::FindItemByPropertyImpl(
 
                     if (!foundInChildrenCache)
                     {
-                        IFC(CoreImports::SetAutomationPeerParent(static_cast<CAutomationPeer*>(static_cast<ItemAutomationPeer*>(pItemPeer)->GetHandle()),
-                            static_cast<CAutomationPeer*>(GetHandle())));
+                        static_cast<CAutomationPeer*>(static_cast<ItemAutomationPeer*>(pItemPeer)->GetHandle())->SetAPParent(static_cast<CAutomationPeer*>(GetHandle()));
                     }
 
                     IFC(ProviderFromPeer(pItemPeerAsAP, ppReturnValue));

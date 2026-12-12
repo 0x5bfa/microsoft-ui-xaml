@@ -174,14 +174,6 @@ namespace CoreImports
         _In_ CDependencyObject* pPopupCDO,
         _Out_ DirectUI::FocusState *pFocusState);
 
-    _Check_return_ HRESULT Popup_SetFocusStateAfterClosing(
-        _In_ CDependencyObject* pPopupCDO,
-        _In_ DirectUI::FocusState focusState);
-
-    _Check_return_ HRESULT Popup_SetShouldTakeFocus(
-        _In_ CDependencyObject* pPopupCDO,
-        _In_ bool shouldTakeFocus);
-
     _Check_return_ HRESULT FocusManager_GetFirstFocusableElement(
         _In_ CDependencyObject* pSearchStart,
         _Outptr_ CDependencyObject** ppFirstFocusableElement);
@@ -263,16 +255,6 @@ namespace CoreImports
         _In_ CUIElement* pTarget);
 
 
-    _Check_return_ HRESULT DispatcherTimer_Start(
-        _In_ CDispatcherTimer* pDispatcherTimer);
-
-    _Check_return_ HRESULT DispatcherTimer_Stop(
-        _In_ CDispatcherTimer* pDispatcherTimer);
-
-    _Check_return_ HRESULT SetAutomationPeerParent(
-        _In_ CAutomationPeer* pAutomationPeer,
-        _In_ CAutomationPeer* pParentAutomationPeer);
-
     _Check_return_ HRESULT GetTextProviderValue(
         _In_ CTextAdapter* ptextprovider,
         _In_ XUINT32 nAPIIndex,
@@ -291,52 +273,10 @@ namespace CoreImports
         _Outptr_result_buffer_all_(*pnCount) CTextRangeAdapter*** pppChildren,
         _Out_ XINT32* pnCount);
 
-    _Check_return_ HRESULT TextRangeAdapter_CompareEndpoints(
-        _In_ CTextRangeAdapter* pTextRangeProvider,
-        _In_ UIAXcp::TextPatternRangeEndpoint endPoint,
-        _In_ CTextRangeAdapter* pTargetTextRangeProvider,
-        _In_ UIAXcp::TextPatternRangeEndpoint targetEndPoint,
-        _Out_ XINT32* pReturnValue);
-
-    _Check_return_ HRESULT TextRangeAdapter_GetBoundingRectangles(
-        _In_ CTextRangeAdapter* pTextRangeProvider,
-        _Outptr_result_buffer_all_(*pnCount) double** ppRectangles,
-        _Out_ XINT32* pnCount);
-
-    _Check_return_ HRESULT TextRangeAdapter_Move(
-        _In_ CTextRangeAdapter* pTextRangeProvider,
-        _In_ UIAXcp::TextUnit unit,
-        _In_ XINT32 count,
-        _Out_ XINT32* pReturnValue);
-
-    _Check_return_ HRESULT TextRangeAdapter_MoveEndpointByUnit(
-        _In_ CTextRangeAdapter* pTextRangeProvider,
-        _In_ UIAXcp::TextPatternRangeEndpoint endPoint,
-        _In_ UIAXcp::TextUnit unit,
-        _In_ XINT32 count,
-        _Out_ XINT32* pReturnValue);
-
-    _Check_return_ HRESULT TextRangeAdapter_MoveEndpointByRange(
-        _In_ CTextRangeAdapter* pTextRangeProvider,
-        _In_ UIAXcp::TextPatternRangeEndpoint endPoint,
-        _In_ CTextRangeAdapter* pTargetTextRangeProvider,
-        _In_ UIAXcp::TextPatternRangeEndpoint targetEndPoint);
-
-    _Check_return_ HRESULT TextRangeAdapter_GetChildren(
-        _In_ CTextRangeAdapter* pTextRangeProvider,
-        _Outptr_result_buffer_all_(*pnCount) CAutomationPeer*** pppChildren,
-        _Out_ XINT32* pnCount);
-
     _Check_return_ HRESULT AutomationListenerExists(
         _In_ CCoreServices* pCore,
         _In_ UIAXcp::APAutomationEvents nAutomationEventIndex,
         _Out_ bool* bExists);
-
-    _Check_return_ HRESULT AutomationRaiseAutomationPropertyChanged(
-        _In_ CAutomationPeer* pAutomationPeer,
-        _In_ UIAXcp::APAutomationProperties nAutomationPropertyIndex,
-        _In_ const CValue& oldValue,
-        _In_ const CValue& newValue);
 
     _Check_return_ HRESULT AutomationRaiseFocusChangedOnUIAWindow(
         _In_ CCoreServices* pCore,
@@ -447,9 +387,6 @@ namespace CoreImports
         _In_ const xstring_ptr_view& strClassName,
         _Inout_ CValue* pFullName);
 
-    _Check_return_ HRESULT ContentControl_SetContentIsNotLogical(
-        _In_ CContentControl* pContentControl);
-
     _Check_return_ HRESULT ContentControl_TryGetContentTemplateRoot(
         _In_ CContentControl* pContentControl,
         _Outptr_ CUIElement** ppContentTemplateRoot);
@@ -472,10 +409,6 @@ namespace CoreImports
         _In_ CScrollContentControl* pScrollContentControl,
         _Out_ bool* pfIsFocusedOnLightDismissPopupOfFlyout);
 
-    _Check_return_ HRESULT ContentControl_SetContentIsTemplateBoundManaged(
-        _In_ CContentControl* pContentControl,
-        _In_ bool bIsTemplateBoundByManaged);
-
         _Check_return_ HRESULT RefreshXamlSchemaContext(
         _In_ CCoreServices* pCore);
 
@@ -489,24 +422,6 @@ namespace CoreImports
         _In_ const xstring_ptr& strXmlNamespace,
         _In_ XamlTypeNamespaceToken tTypeNamespace,
         _In_ const xstring_ptr& strTypeNamespace);
-
-    _Check_return_ HRESULT EasingFunctionBase_Ease(
-        _In_ CEasingFunctionBase* pEasingFunction,
-        _In_ XFLOAT fNormalizedTime,
-        _Out_ XFLOAT* pfAlpha);
-
-    _Check_return_ HRESULT WriteableBitmap_Invalidate(
-        _In_ CWriteableBitmap* pWriteableBitmap);
-
-    _Check_return_ HRESULT WriteableBitmap_CopyPixels(
-        _In_ CWriteableBitmap* pWriteableBitmap,
-        _In_ XHANDLE hPixels);
-
-    _Check_return_ HRESULT WriteableBitmap_Create(
-        _In_ CWriteableBitmap* pWriteableBitmap,
-        _In_ XHANDLE hPixels,
-        _In_ XINT32 iWidth,
-        _In_ XINT32 iHeight);
 
     _Check_return_ HRESULT SurfaceImageSource_Initialize(
         _In_ CSurfaceImageSource* pSurfaceImageSource,
@@ -705,9 +620,6 @@ namespace CoreImports
         _In_ CInline* pLink,
         _Out_ CValue* pHostElement);
 
-    _Check_return_ HRESULT PrintDocument_EndPreview(
-        CPrintDocument* pPrintDocument);
-
     _Check_return_ HRESULT ManipulationHandler_NotifyCanManipulateElements(
         _In_ XHANDLE hManipulationHandler,
         _In_ bool fCanManipulateElementsByTouch,
@@ -830,16 +742,6 @@ namespace CoreImports
         _In_ CTimeline* pTimeline,
         _In_ CDependencyObject* pTarget);
 
-    DirectUI::ClockState Timeline_GetClockState(
-        _In_ CTimeline *timeline);
-
-    double Timeline_GetCurrentTime(
-        _In_ CTimeline *timeline);
-
-    xref_ptr<CDependencyObject> Timeline_ResolveName(
-        _In_ CTimeline *timeline,
-        _In_ const xstring_ptr& strName);
-
     // Raises a drag and drop event of the specified type. See InputManager.ProcessDragDrop.
     _Check_return_ HRESULT DragDrop_RaiseEvent(
         _In_ CContentRoot* contentRoot,
@@ -851,13 +753,6 @@ namespace CoreImports
         _In_opt_ IInspectable* pDragDropAsyncOperation = nullptr,
         _Inout_opt_ DirectUI::DataPackageOperation* pAcceptedOperation = nullptr,
         _In_opt_ CDependencyObject* hitTestRoot = nullptr);
-
-    // Checks whether or not the given visual has an active associated drag visual.
-    // pVisual: A pointer to the visual (previously passed to DragDrop_CreateDragVisual as pVisual).
-    // Returns: TRUE if the visual has an active associated drag visual.
-    _Check_return_ HRESULT CoreServices_SetCustomResourceLoader(
-        _In_ CCoreServices *pCore,
-        _In_opt_ ICustomResourceLoader *pLoader);
 
     _Check_return_ HRESULT CoreServices_GetCustomResourceLoader(
         _In_ CCoreServices *pCore,
@@ -886,12 +781,6 @@ namespace CoreImports
         _Outptr_result_bytebuffer_(*pcXamlBinaryBufferSize) XBYTE         **ppXamlBinaryBuffer,
         _Out_                                       XUINT32        *pcXamlBinaryBufferSize);
 
-    _Check_return_ HRESULT Timeline_SetAllowDependentAnimations(
-        _In_ bool allowDependentAnimations);
-
-    _Check_return_ HRESULT Timeline_GetAllowDependentAnimations(
-        _Out_ bool *pAllowDependentAnimations);
-
     _Check_return_ HRESULT HostProperties_SetInvisibleHitTestMode(
         _In_ CCoreServices* pCore,
         _In_ bool bInvisibleHitTestMode);
@@ -911,10 +800,6 @@ namespace CoreImports
     _Check_return_ HRESULT Page_ValidatePropertiesIfSwapChainBackgroundPanelChild(
         _In_ CCoreServices* pCore,
         _In_ CUIElement *pUIElement);
-
-    _Check_return_ HRESULT CDataTemplate_SetHasElementFactory(
-        _In_ CDataTemplate* pNativeInstance,
-        _In_ bool hasElementFactory);
 
     // Build a LayoutTransition visual
     // pTargetUIElement: A pointer to the visual content to be displayed on the parent layer. This visual must be in the visual tree.

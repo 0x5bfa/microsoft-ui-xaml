@@ -7,6 +7,7 @@
 //      in this class.
 
 #include "precomp.h"
+#include "timer.h"
 #include "DispatcherTimer.g.h"
 
 using namespace DirectUI;
@@ -23,7 +24,7 @@ _Check_return_ HRESULT DispatcherTimer::StartImpl()
     HRESULT hr = S_OK;
     
     m_fIsEnabled = TRUE;
-    IFC(CoreImports::DispatcherTimer_Start(static_cast<CDispatcherTimer *>(GetHandle())));
+    IFC(static_cast<CDispatcherTimer *>(GetHandle())->Start());
 
 Cleanup:
     RRETURN(hr);

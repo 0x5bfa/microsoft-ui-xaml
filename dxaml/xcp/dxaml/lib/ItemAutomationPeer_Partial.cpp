@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "AutomationPeer.h"
 #include "ItemAutomationPeer.g.h"
 #include "ItemsControlAutomationPeer.g.h"
 #include "ItemsControl.g.h"
@@ -129,8 +130,7 @@ ItemAutomationPeer::put_Parent(
 
    // Set parent in core layer as well from here as the items might be queried irrespective of GetChildren.
    // Also as this is not a FrameworkElement element either the parent info in core won't be available either by Visual tree.
-   IFC(CoreImports::SetAutomationPeerParent(static_cast<CAutomationPeer*>(GetHandle()),
-       static_cast<CAutomationPeer*>(static_cast<ItemsControlAutomationPeer*>(pItemsControlAutomationPeer)->GetHandle())));
+   static_cast<CAutomationPeer*>(GetHandle())->SetAPParent(static_cast<CAutomationPeer*>(static_cast<ItemsControlAutomationPeer*>(pItemsControlAutomationPeer)->GetHandle()));
 
 Cleanup:
     RRETURN(hr);
@@ -1094,7 +1094,7 @@ _Check_return_ HRESULT ItemAutomationPeer::RaiseAutomationIsSelectedChanged(BOOL
 
         IFC(CValueBoxer::BoxValue(&valueOld, negIsSelected));
         IFC(CValueBoxer::BoxValue(&valueNew, isSelected));
-        IFC(CoreImports::AutomationRaiseAutomationPropertyChanged(static_cast<CAutomationPeer*>(GetHandle()), UIAXcp::APAutomationProperties::APIsSelectedProperty, valueOld, valueNew));
+        static_cast<CAutomationPeer*>(GetHandle())->RaisePropertyChangedEvent(UIAXcp::APAutomationProperties::APIsSelectedProperty, valueOld, valueNew);
     }
 
 Cleanup:

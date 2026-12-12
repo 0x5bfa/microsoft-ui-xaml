@@ -51,7 +51,7 @@ _Check_return_ HRESULT DirectUI::DataTemplate::SetElementFactory(_In_ xaml::IDat
     SetPtrValue(m_elementFactory, value);
     // Mark the core object so the core LoadContent path can call this callback. The factory
     // is always non-null (set once at construction), so the core flag is only ever enabled.
-    IFC_RETURN(CoreImports::CDataTemplate_SetHasElementFactory(static_cast<CDataTemplate*>(GetHandle()), true));
+    static_cast<CDataTemplate*>(GetHandle())->SetHasElementFactory(true);
     return S_OK;
 }
 

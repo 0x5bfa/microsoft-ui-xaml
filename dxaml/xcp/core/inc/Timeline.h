@@ -186,6 +186,10 @@ public:
 
     bool IsInTimeManager() const { return m_fIsInTimeManager; }
 
+    DirectUI::ClockState GetPublicClockState() const;
+    double GetCurrentTime() const { return m_rCurrentTime; }
+    xref_ptr<CDependencyObject> ResolveTargetName(_In_ const xstring_ptr& name);
+
     void ResolveName(
         _In_ const xstring_ptr& strName,
         _In_opt_ CTimeline *pParentTimeline,

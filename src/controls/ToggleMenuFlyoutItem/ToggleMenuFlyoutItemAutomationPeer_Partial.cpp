@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "AutomationPeer.h"
 #include "ToggleMenuFlyoutItemAutomationPeer.g.h"
 #include "ToggleMenuFlyoutItem.g.h"
 #include "MenuFlyoutPresenter.g.h"
@@ -210,7 +211,7 @@ _Check_return_ HRESULT ToggleMenuFlyoutItemAutomationPeer::RaiseToggleStatePrope
         IFC(CValueBoxer::BoxEnumValue(&valueOld, oldValue));
         IFC(CValueBoxer::BoxEnumValue(&valueNew, newValue));
 
-        IFC(CoreImports::AutomationRaiseAutomationPropertyChanged(static_cast<CAutomationPeer*>(GetHandle()), UIAXcp::APAutomationProperties::APToggleStateProperty, valueOld, valueNew));
+        static_cast<CAutomationPeer*>(GetHandle())->RaisePropertyChangedEvent(UIAXcp::APAutomationProperties::APToggleStateProperty, valueOld, valueNew);
     }
 
 Cleanup:

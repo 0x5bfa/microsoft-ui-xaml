@@ -17,37 +17,16 @@ bool CTimeline::s_allowDependentAnimations = TRUE;
 
 XFLOAT CTimeline::s_timeTolerance = 0.0005f; // 0.5 milliseconds
 
-namespace CoreImports
+DirectUI::ClockState CTimeline::GetPublicClockState() const
 {
-    DirectUI::ClockState Timeline_GetClockState(_In_ CTimeline *timeline)
-    {
-        // Determine what the clock state is.
-        // The internal state NotStarted maps to the external state DirectUI::ClockState::Active.
-        if (timeline->m_clockState == DirectUI::ClockState::NotStarted)
-        {
-            return DirectUI::ClockState::Active;
-        }
-        else
-        {
-            return timeline->m_clockState;
-        }
-    }
+    return m_clockState == DirectUI::ClockState::NotStarted ? DirectUI::ClockState::Active : m_clockState;
+}
 
-    // Returns the current time in seconds
-    double Timeline_GetCurrentTime(_In_ CTimeline *timeline)
-    {
-        return timeline->m_rCurrentTime;
-    }
-
-    // Resolves an object name to the object that it refers to.
-    xref_ptr<CDependencyObject> Timeline_ResolveName(
-        _In_ CTimeline *timeline,
-        _In_ const xstring_ptr& strName)
-    {
-        xref_ptr<CDependencyObject> resolved;
-        timeline->ResolveName(strName, nullptr /* pParentTimeline */, resolved.ReleaseAndGetAddressOf());
-        return resolved;
-    }
+xref_ptr<CDependencyObject> CTimeline::ResolveTargetName(_In_ const xstring_ptr& name)
+{
+    xref_ptr<CDependencyObject> resolved;
+    ResolveName(name, nullptr /* pParentTimeline */, resolved.ReleaseAndGetAddressOf());
+    return resolved;
 }
 
 CTimeline::~CTimeline()

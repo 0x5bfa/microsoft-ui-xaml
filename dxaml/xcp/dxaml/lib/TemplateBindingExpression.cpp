@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "ContentControl.h"
 #include "TemplateBindingExpression.h"
 #include "Control.g.h"
 #include "ContentControl.g.h"
@@ -86,7 +87,7 @@ _Check_return_ HRESULT TemplateBindingExpression::OnAttach(
     // Let the ContentControl know its Content property has been bound
     if (m_pTargetProperty->GetIndex() == KnownPropertyIndex::ContentControl_Content)
     {
-        IFC(CoreImports::ContentControl_SetContentIsTemplateBoundManaged(static_cast<CContentControl*>(m_pTarget->GetHandle()), true));
+        static_cast<CContentControl*>(m_pTarget->GetHandle())->SetContentIsTemplateboundManaged(true);
     }
 
     // Register this expression directly as a property changed handler
@@ -138,7 +139,7 @@ _Check_return_ HRESULT TemplateBindingExpression::OnDetach()
     // Let the ContentControl know its Content property has been bound
     if (m_pTargetProperty->GetIndex() == KnownPropertyIndex::ContentControl_Content)
     {
-        IFC(CoreImports::ContentControl_SetContentIsTemplateBoundManaged(static_cast<CContentControl*>(m_pTarget->GetHandle()), false));
+        static_cast<CContentControl*>(m_pTarget->GetHandle())->SetContentIsTemplateboundManaged(false);
     }
 
     // m_pTarget is a weak reference so we don't need to Release

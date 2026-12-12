@@ -10,20 +10,9 @@ using namespace xaml;
 
 _Check_return_ HRESULT DirectUI::EasingFunctionBase::EaseImpl(_In_ DOUBLE normalizedTime, _Out_ DOUBLE* returnValue)
 {
-    HRESULT hr = S_OK;
-    XFLOAT fAlpha = 0.0f;
-    XFLOAT fNormalizedTime = static_cast<XFLOAT>(normalizedTime);
-
-    IFCPTR(returnValue);
-
-    IFC(CoreImports::EasingFunctionBase_Ease(
-        static_cast<CEasingFunctionBase*>(GetHandle()),
-        fNormalizedTime,
-        &fAlpha));
-
-    *returnValue = static_cast<DOUBLE>(fAlpha);
-
-Cleanup:
-    RRETURN(hr);
+    IFCPTR_RETURN(returnValue);
+    const auto easing = static_cast<CEasingFunctionBase*>(GetHandle());
+    *returnValue = static_cast<double>(easing->Ease(static_cast<float>(normalizedTime)));
+    return S_OK;
 }
 

@@ -367,7 +367,7 @@ HRESULT PrintDocumentSource::MakeDocument(
     // MakeDocument may be called on a worker therad. We post a dispatcher callback to do most of our
     // work on the UI-thread. However, on this thread, let the core object know that preview stage is over
     // so that it can immediately stop processing pending preview calls from the application.
-    IFC(CoreImports::PrintDocument_EndPreview( static_cast<CPrintDocument*>(spPrintDocumentDO->GetHandle())));
+    static_cast<CPrintDocument*>(spPrintDocumentDO->GetHandle())->EndPreview();
 
     if (docSettings)
     {

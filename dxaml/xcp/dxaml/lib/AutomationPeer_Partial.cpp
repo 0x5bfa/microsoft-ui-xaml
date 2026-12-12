@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "AutomationPeer.h"
 #include "AutomationCValue.h"
 #include "UiaWrapper.h"
 #include "AutomationPeer.g.h"
@@ -138,11 +139,8 @@ _Check_return_ HRESULT DirectUI::AutomationPeer::QueryInterfaceImpl(_In_ REFIID 
 
 _Check_return_ HRESULT AutomationPeer::SetParentImpl(_In_ xaml_automation_peers::IAutomationPeer* parent)
 {
-    HRESULT hr = S_OK;
-   IFC(CoreImports::SetAutomationPeerParent(static_cast<CAutomationPeer*>(GetHandle()),
-       static_cast<CAutomationPeer*>((static_cast<AutomationPeer*>(parent))->GetHandle())));
-Cleanup:
-    RRETURN(hr);
+    static_cast<CAutomationPeer*>(GetHandle())->SetAPParent(static_cast<CAutomationPeer*>((static_cast<AutomationPeer*>(parent))->GetHandle()));
+    return S_OK;
 }
 
 _Check_return_ HRESULT AutomationPeer::GetPatternCoreImpl(_In_ xaml_automation_peers::PatternInterface patternInterface, _Outptr_ IInspectable** returnValue)
@@ -170,8 +168,7 @@ _Check_return_ HRESULT AutomationPeer::GetChildrenImpl(_Outptr_ wfc::IVector<xam
             IFC(pAPChildren->GetAt(i, &pAP));
             if (pAP)
             {
-                IFC(CoreImports::SetAutomationPeerParent(static_cast<CAutomationPeer*>(static_cast<AutomationPeer*>(pAP)->GetHandle()),
-                    static_cast<CAutomationPeer*>(GetHandle())));
+                static_cast<CAutomationPeer*>(static_cast<AutomationPeer*>(pAP)->GetHandle())->SetAPParent(static_cast<CAutomationPeer*>(GetHandle()));
             }
             ReleaseInterface(pAP);
         }
@@ -851,7 +848,7 @@ _Check_return_ HRESULT AutomationPeer::RaiseStructureChangedEventImpl(
         }
     }
 
-    IFC_RETURN(CoreImports::AutomationRaiseAutomationPropertyChanged(static_cast<CAutomationPeer*>(GetHandle()), ePropertiesEnum, oldValue, newValue));
+    static_cast<CAutomationPeer*>(GetHandle())->RaisePropertyChangedEvent(ePropertiesEnum, oldValue, newValue);
 
     return S_OK;
 }
@@ -901,15 +898,11 @@ _Check_return_ HRESULT AutomationPeer::RaisePropertyChangedEvent(
     _In_ const CValue& oldValue,
     _In_ const CValue& newValue)
 {
-    HRESULT hr = S_OK;
-
     AutomationPropertiesEnum ePropertiesEnum;
 
     static_cast<AutomationProperty*>(pAutomationProperty)->GetAutomationPropertiesEnum(&ePropertiesEnum);
-    IFC(CoreImports::AutomationRaiseAutomationPropertyChanged(static_cast<CAutomationPeer*>(GetHandle()), (UIAXcp::APAutomationProperties)ePropertiesEnum, oldValue, newValue));
-
-Cleanup:
-    RRETURN(hr);
+    static_cast<CAutomationPeer*>(GetHandle())->RaisePropertyChangedEvent((UIAXcp::APAutomationProperties)ePropertiesEnum, oldValue, newValue);
+    return S_OK;
 }
 
 
@@ -1143,7 +1136,7 @@ _Check_return_ HRESULT AutomationPeer::RaisePropertyChangedEventById(_In_ UIAXcp
 
     IFC(CValueBoxer::BoxValue(&cvalueOld, oldValue));
     IFC(CValueBoxer::BoxValue(&cvalueNew, newValue));
-    IFC(CoreImports::AutomationRaiseAutomationPropertyChanged(static_cast<CAutomationPeer*>(GetHandle()), propertyId, cvalueOld, cvalueNew));
+    static_cast<CAutomationPeer*>(GetHandle())->RaisePropertyChangedEvent(propertyId, cvalueOld, cvalueNew);
 
 Cleanup:
     RRETURN(hr);
@@ -1151,16 +1144,12 @@ Cleanup:
 
 _Check_return_ HRESULT AutomationPeer::RaisePropertyChangedEventById(_In_ UIAXcp::APAutomationProperties propertyId, _In_ BOOLEAN oldValue, _In_ BOOLEAN newValue)
 {
-    HRESULT hr = S_OK;
     CValue cvalueOld;
     CValue cvalueNew;
-
     cvalueOld.SetBool(!!oldValue);
     cvalueNew.SetBool(!!newValue);
-    IFC(CoreImports::AutomationRaiseAutomationPropertyChanged(static_cast<CAutomationPeer*>(GetHandle()), propertyId, cvalueOld, cvalueNew));
-
-Cleanup:
-    RRETURN(hr);
+    static_cast<CAutomationPeer*>(GetHandle())->RaisePropertyChangedEvent(propertyId, cvalueOld, cvalueNew);
+    return S_OK;
 }
 
 // Get the string value from the specified target AutomationPeer

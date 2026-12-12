@@ -11,6 +11,7 @@
 //        * Expose Attached property as storage from Flyouts in XAML.
 
 #include "precomp.h"
+#include "Popup.h"
 
 #include "FlyoutBase_partial.h"
 
@@ -1317,7 +1318,7 @@ _Check_return_ HRESULT FlyoutBase::Open()
         IFC_RETURN(AddRootVisualPointerMovedHandler());
     }
 
-    IFC_RETURN(CoreImports::Popup_SetShouldTakeFocus(m_tpPopup.Cast<Popup>()->GetHandle(), !!m_shouldTakeFocus));
+    static_cast<CPopup*>(m_tpPopup.Cast<Popup>()->GetHandle())->SetShouldTakeFocus(!!m_shouldTakeFocus);
     IFC_RETURN(m_tpPopup.Cast<Popup>()->put_Opacity(1.0));
 
     xaml_primitives::FlyoutPlacementMode placementMode = g_defaultPlacementMode;
@@ -1910,7 +1911,7 @@ _Check_return_ HRESULT FlyoutBase::PerformPlacement(
     }
 
     // We don't want our popup to grab the focus since we will be focusing the flyout ourselves.
-    IFC(CoreImports::Popup_SetShouldTakeFocus(pPopupNoRef->GetHandle(), FALSE));
+    static_cast<CPopup*>(pPopupNoRef->GetHandle())->SetShouldTakeFocus(FALSE);
 
     if (preparePopupTheme)
     {

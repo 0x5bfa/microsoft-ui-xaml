@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "AutomationPeer.h"
 #include "RadioButtonAutomationPeer.g.h"
 #include "RadioButton.g.h"
 
@@ -210,7 +211,7 @@ _Check_return_ HRESULT RadioButtonAutomationPeer::RaiseIsSelectedPropertyChanged
         IFC(CValueBoxer::BoxValue(&valueOld, bOldValue));
         IFC(CValueBoxer::BoxValue(&valueNew, bNewValue));
 
-        IFC(CoreImports::AutomationRaiseAutomationPropertyChanged(static_cast<CAutomationPeer*>(GetHandle()), UIAXcp::APAutomationProperties::APIsSelectedProperty, valueOld, valueNew));
+        static_cast<CAutomationPeer*>(GetHandle())->RaisePropertyChangedEvent(UIAXcp::APAutomationProperties::APIsSelectedProperty, valueOld, valueNew);
     }
 
 Cleanup:

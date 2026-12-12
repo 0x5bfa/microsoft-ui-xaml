@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "Timeline.h"
 
 #include "vsanimation.h"
 #include "Timeline.g.h"
@@ -202,9 +203,7 @@ _Check_return_ HRESULT PointerDownThemeAnimation::CreateTimelines(_In_ BOOLEAN b
 
         IFC_RETURN(xstring_ptr::CloneRuntimeStringHandle(strTargetName.Get(), &strName));
 
-        spCoreDO = CoreImports::Timeline_ResolveName(
-            checked_cast<CTimeline>(GetHandle()),
-            strName);
+        spCoreDO = checked_cast<CTimeline>(GetHandle())->ResolveTargetName(strName);
 
         if (spCoreDO)
         {
@@ -427,7 +426,7 @@ _Check_return_ HRESULT PointerUpThemeAnimation::OnTimelineCompleted(_In_ IInspec
 
         IFC(xstring_ptr::CloneRuntimeStringHandle(strTargetName.Get(), &strName));
 
-        if (auto spCoreDO = CoreImports::Timeline_ResolveName(checked_cast<CTimeline>(GetHandle()), strName))
+        if (auto spCoreDO = checked_cast<CTimeline>(GetHandle())->ResolveTargetName(strName))
         {
             // Even if we got a core object, the peer might not exist (might be GC'd but
             // not finalized).  So *Try* to get it, we do a null check later.
@@ -499,7 +498,7 @@ _Check_return_ HRESULT PointerUpThemeAnimation::CreateTimelines(_In_ BOOLEAN bOn
 
         IFC_RETURN(xstring_ptr::CloneRuntimeStringHandle(strTargetName.Get(), &strName));
 
-        if (auto spCoreDO = CoreImports::Timeline_ResolveName(checked_cast<CTimeline>(GetHandle()), strName))
+        if (auto spCoreDO = checked_cast<CTimeline>(GetHandle())->ResolveTargetName(strName))
         {
             IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(spCoreDO, &spDO));
         }
