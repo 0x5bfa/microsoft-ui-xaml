@@ -9,7 +9,6 @@
 #include "DOCollection.h"
 
 #include <XamlControlAppearance.h>
-#include <XamlPropertyProjection.h>
 #include <XamlTransitions.h>
 #include <XamlWindowing.h>
 #include "XamlParserCallbacks.h"
@@ -25,11 +24,6 @@ _Check_return_ HRESULT CDependencyObject::ClearRuntimeExpectedReference()
 }
 
 _Check_return_ HRESULT DirectUI::XamlParserCallbacks::FrameworkCallbacks_CheckPeerType(_In_ CDependencyObject*, _In_ const xstring_ptr&, _In_ XINT32)
-{
-    return E_NOTIMPL;
-}
-
-_Check_return_ HRESULT XamlPropertyProjection::ExternalObjectReference_GetTarget(_In_ CDependencyObject*, _Outptr_opt_result_maybenull_ IInspectable**)
 {
     return E_NOTIMPL;
 }
@@ -59,9 +53,7 @@ _Check_return_ HRESULT CXamlCompositionBrush::NotifyDisconnected()
     return E_NOTIMPL;
 }
 
-_Check_return_ HRESULT XamlPropertyProjection::GetCustomTypeFullName(
-        _In_ CDependencyObject* ,
-        _Out_ xstring_ptr* )
+_Check_return_ HRESULT CDependencyObject::GetCustomTypeFullName(_Out_ xstring_ptr*)
 {
     return E_NOTIMPL;
 }

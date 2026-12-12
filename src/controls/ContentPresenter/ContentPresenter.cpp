@@ -6,7 +6,6 @@
 
 #include <XamlContentPresentation.h>
 #include <XamlControlAppearance.h>
-#include <XamlPropertyProjection.h>
 #include "MetadataAPI.h"
 #include "DeferredMapping.h"
 
@@ -391,7 +390,7 @@ CContentPresenter::Content(
                         if (fInvalidationWorthwhile && pArgs->AsObject()->GetTypeIndex() == KnownTypeIndex::ExternalObjectReference)
                         {
                             bool fAreEqual = false;
-                            IFC(XamlPropertyProjection::HaveSameType(pArgs->AsObject(), pThis->m_cachedContent.AsObject(), &fAreEqual));
+                            IFC(CDependencyObject::HaveSameType(pArgs->AsObject(), pThis->m_cachedContent.AsObject(), &fAreEqual));
                             fInvalidationNeeded = !fAreEqual;
                         }
                     }
@@ -416,7 +415,7 @@ CContentPresenter::Content(
                         // ManagedObjectReference on the native side and, therefore, we have to reverse pinvoke to
                         // compare the types.
                         bool fAreEqual = false;
-                        IFC(XamlPropertyProjection::HaveSameType(pArgs->AsObject(), pThis->m_content.AsObject(), &fAreEqual));
+                        IFC(CDependencyObject::HaveSameType(pArgs->AsObject(), pThis->m_content.AsObject(), &fAreEqual));
                         fInvalidationNeeded = !fAreEqual;
                     }
                 }
@@ -541,7 +540,7 @@ CContentPresenter::SetDataContext()
     {
         // Need to clear the data context on this object to allow the content
         // to inherit from the parent
-        IFC_RETURN(XamlPropertyProjection::ClearDataContext(this));
+        IFC_RETURN(ClearProjectedDataContext());
     }
     else
     {
@@ -552,7 +551,7 @@ CContentPresenter::SetDataContext()
             IFC_RETURN(pObject->EnsurePeer());
         }
 
-        IFC_RETURN(XamlPropertyProjection::SetDataContext(this, &m_content));
+        IFC_RETURN(SetProjectedDataContext(&m_content));
     }
 
     return S_OK;

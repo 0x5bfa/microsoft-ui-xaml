@@ -48,6 +48,10 @@ class CFrameworkElement : public CUIElement
     friend class DirectUI::DxamlCoreTestHooks;
     friend class DirectUI::FrameworkElement;
 
+protected:
+    _Check_return_ HRESULT SetProjectedDataContext(_In_ CValue* pValue);
+    _Check_return_ HRESULT ClearProjectedDataContext();
+
 public:
 #if defined(__XAML_UNITTESTS__)
     CFrameworkElement()  // !!! FOR UNIT TESTING ONLY !!!

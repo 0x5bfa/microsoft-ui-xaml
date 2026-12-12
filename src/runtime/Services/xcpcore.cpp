@@ -4,7 +4,6 @@
 #include "precomp.h"
 
 #include <XamlControlAppearance.h>
-#include <XamlPropertyProjection.h>
 #include <XamlRuntimeLifetime.h>
 #include <XamlWindowing.h>
 #include "NativeEventArgsFactory.h"
@@ -2929,7 +2928,7 @@ CCoreServices::GetPropertyIndexForPropertyPath(
 
         if (attempts == 1)
         {
-            IFC_RETURN(XamlPropertyProjection::GetCustomTypeIndex(pTarget, &nClassID));
+            IFC_RETURN(pTarget->GetCustomTypeIndex(&nClassID));
 
             if (nClassID == KnownTypeIndex::UnknownType)
             {

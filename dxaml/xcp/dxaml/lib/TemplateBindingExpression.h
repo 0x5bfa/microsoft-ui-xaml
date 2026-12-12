@@ -8,13 +8,13 @@
 
 #include "BindingExpressionBase.g.h"
 
+class CControl;
+
 namespace DirectUI
 {
     class Control;
 
-    // Expression used to evaluate template bindings.  The core will create
-    // TemplateBindingExpressions by calling the SetTemplateBinding callbacks
-    // that are also defined below on TemplateBindingExpression.
+    // Expression used to evaluate template bindings.
     //
     // Reference ownership notes:
     // This class implements IDPChangedEventHandler directly (rather than using a
@@ -120,11 +120,7 @@ namespace DirectUI
     // Callbacks
         // Set a template binding between two properties on two objects.  This
         // is a callback from the core.
-        static _Check_return_ HRESULT SetTemplateBinding(
-            _In_ CDependencyObject* source,
-            _In_ const CDependencyProperty* sourceProperty,
-            _In_ CDependencyObject* target,
-            _In_ const CDependencyProperty* targetProperty);
+        friend class ::CControl;
 
     // IDPChangedEventHandler
         IFACEMETHODIMP Invoke(

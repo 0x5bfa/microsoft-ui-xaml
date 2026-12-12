@@ -217,6 +217,7 @@ protected:
     ~CControl() override;
 
 private:
+    _Check_return_ HRESULT BindTemplateProperty(_In_ const CDependencyProperty* sourceProperty, _In_ CDependencyObject* target, _In_ const CDependencyProperty* targetProperty);
     _Check_return_ HRESULT EnsureBuiltInStyleApplied();
     _Check_return_ HRESULT ApplyBuiltInStyle();
 

@@ -28,6 +28,43 @@
 using namespace DirectUI;
 using namespace DirectUISynonyms;
 
+_Check_return_ HRESULT CFrameworkElement::SetProjectedDataContext(_In_ CValue* pValue)
+{
+    HRESULT hr = S_OK;
+    DependencyObject *pDO = NULL;
+    IFrameworkElement *pFE = NULL;
+    IInspectable *pUnboxedValue = NULL;
+
+    IFC(CValueBoxer::UnboxObjectValue(pValue, NULL, &pUnboxedValue));
+
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(this, &pDO));
+
+    IFC(ctl::do_query_interface(pFE, pDO));
+
+    IFC(pFE->put_DataContext(pUnboxedValue));
+
+Cleanup:
+    ReleaseInterface(pUnboxedValue);
+    ReleaseInterface(pFE);
+    ctl::release_interface(pDO);
+
+    RRETURN(hr);
+}
+
+_Check_return_ HRESULT CFrameworkElement::ClearProjectedDataContext()
+{
+    HRESULT hr = S_OK;
+    DependencyObject *pDO = NULL;
+
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(this, &pDO));
+    IFC(pDO->ClearValue(
+        MetadataAPI::GetDependencyPropertyByIndex(KnownPropertyIndex::FrameworkElement_DataContext)));
+
+Cleanup:
+    ctl::release_interface(pDO);
+    RRETURN(hr);
+}
+
 FrameworkElement::~FrameworkElement()
 {
     if (m_pChainedGoToElementStateSourceControls)

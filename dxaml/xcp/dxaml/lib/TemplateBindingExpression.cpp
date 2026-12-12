@@ -383,10 +383,8 @@ Cleanup:
 
 
 
-// Set a template binding between two properties on two objects.  This is a
-// callback from the core.
-_Check_return_ HRESULT TemplateBindingExpression::SetTemplateBinding(
-    _In_ CDependencyObject* source,
+// Bind a property on a template element to a property on its owning control.
+_Check_return_ HRESULT CControl::BindTemplateProperty(
     _In_ const CDependencyProperty* sourceProperty,
     _In_ CDependencyObject* target,
     _In_ const CDependencyProperty* targetProperty)
@@ -399,7 +397,7 @@ _Check_return_ HRESULT TemplateBindingExpression::SetTemplateBinding(
     const CDependencyProperty* targetDP = nullptr;
 
     // Get the managed peers.
-    IFC(DirectUI::DependencyObject::GetRuntimeInterface(source, &sourcePeer));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(this, &sourcePeer));
     IFC(DirectUI::DependencyObject::GetRuntimeInterface(target, &targetPeer));
 
     // Try to get the underlying DP so we can attach a binding.
@@ -407,7 +405,7 @@ _Check_return_ HRESULT TemplateBindingExpression::SetTemplateBinding(
     IFC(MetadataAPI::TryGetUnderlyingDependencyProperty(targetProperty, &targetDP));
 
     // Create and set the TemplateBindingExpression.
-    IFC(SetTemplateBinding(sourcePeer.Cast<Control>(), sourceDP, targetPeer.Get(), targetDP));
+    IFC(DirectUI::TemplateBindingExpression::SetTemplateBinding(sourcePeer.Cast<Control>(), sourceDP, targetPeer.Get(), targetDP));
 
 Cleanup:
     RRETURN(hr);

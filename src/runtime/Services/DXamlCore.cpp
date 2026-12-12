@@ -4293,22 +4293,6 @@ bool DXamlCore::TryGetXamlIslandBoundsForElement(_In_opt_ CDependencyObject* dep
     IFC_RETURN(bindingOperations->SetBinding(target, targetProperty.Get(), binding.Get()));
     return S_OK;
 }
-/* static */ _Check_return_ HRESULT DXamlCore::SetBindingCore(
-    _In_ CDependencyObject* source,
-    _In_ HSTRING path,
-    _In_ CDependencyObject* target,
-    KnownPropertyIndex targetPropertyIndex)
-{
-    ctl::ComPtr<DependencyObject> sourceDO;
-    ctl::ComPtr<DependencyObject> targetDO;
-
-    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(source, &sourceDO));
-    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(target, &targetDO));
-
-    IFC_RETURN(SetBinding(ctl::as_iinspectable(sourceDO.Get()), path, targetDO.Get(), targetPropertyIndex));
-    return S_OK;
-}
-
 /* static */ _Check_return_ HRESULT DXamlCore::SetDirectBinding(
     _In_ DependencyObject* source,
     KnownPropertyIndex sourcePropertyIndex,

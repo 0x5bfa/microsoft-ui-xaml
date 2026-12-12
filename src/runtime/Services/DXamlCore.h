@@ -604,12 +604,6 @@ namespace DirectUI
             KnownPropertyIndex targetPropertyIndex,
             _In_opt_ xaml_data::IValueConverter* converter = nullptr);
 
-        static _Check_return_ HRESULT SetBindingCore(
-            _In_ CDependencyObject* source,
-            _In_ HSTRING path,
-            _In_ CDependencyObject* target,
-            KnownPropertyIndex targetPropertyIndex);
-
         void RegisterForChangeVisualStateOnDynamicScrollbarsSettingChanged(_In_ Control* control);
         void UnregisterFromDynamicScrollbarsSettingChanged(_In_ Control* element);
         _Check_return_ HRESULT OnAutoHideScrollbarsChanged();

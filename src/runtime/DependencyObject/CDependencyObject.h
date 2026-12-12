@@ -1155,6 +1155,10 @@ protected:
 public:
     _Check_return_ HRESULT NotifyThemeChanged(_In_ Theming::Theme theme, bool forceRefresh = false);
     _Check_return_ HRESULT GetProjectedDefaultValue(_In_ const CDependencyProperty* pDP, _Out_ CValue* pValue);
+    _Check_return_ HRESULT GetCustomTypeIndex(_Out_ KnownTypeIndex* typeID);
+    _Check_return_ HRESULT GetCustomTypeFullName(_Out_ xstring_ptr* pstrFullName);
+    static _Check_return_ HRESULT HaveSameType(_In_ CDependencyObject* nativeObject1, _In_ CDependencyObject* nativeObject2, _Out_ bool* areEqual);
+    _Check_return_ HRESULT BindPropertyFrom(_In_ CDependencyObject* source, _In_ HSTRING path, KnownPropertyIndex targetPropertyIndex);
     _Check_return_ HRESULT ApplyMarkupBinding(KnownPropertyIndex propertyId, _In_ CDependencyObject* pBinding);
     _Check_return_ HRESULT EnterProjection(_In_ const EnterParams& params);
     _Check_return_ HRESULT LeaveProjection(_In_ const LeaveParams& params);

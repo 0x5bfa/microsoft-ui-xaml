@@ -3263,6 +3263,87 @@ Cleanup:
     RRETURN(hr);
 }
 
+_Check_return_ HRESULT CDependencyObject::GetCustomTypeIndex(_Out_ KnownTypeIndex* typeID)
+{
+    HRESULT hr = S_OK;
+    ctl::ComPtr<DependencyObject> spDO;
+    const CClassInfo* pType = nullptr;
+
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(this, &spDO));
+
+    IFC(MetadataAPI::GetClassInfoFromObject_SkipWinRTPropertyOtherType(ctl::as_iinspectable(spDO.Get()), &pType));
+    IFCPTR(pType);
+
+    *typeID = pType->GetIndex();
+
+Cleanup:
+    RRETURN(hr);
+}
+
+_Check_return_ HRESULT CDependencyObject::GetCustomTypeFullName(_Out_ xstring_ptr* pstrFullName)
+{
+    HRESULT hr = S_OK;
+    ctl::ComPtr<DependencyObject> spDO;
+    const CClassInfo* pType = nullptr;
+
+    pstrFullName->Reset();
+
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(this, &spDO));
+
+    // Only retrieve the type name for custom types.
+    if (spDO->IsComposed())
+    {
+        IFC(MetadataAPI::GetClassInfoFromObject_SkipWinRTPropertyOtherType(ctl::as_iinspectable(spDO.Get()), &pType));
+        *pstrFullName = pType->GetFullName();
+    }
+
+Cleanup:
+    RRETURN(hr);
+}
+
+_Check_return_ HRESULT CDependencyObject::HaveSameType(_In_ CDependencyObject* nativeObject1, _In_ CDependencyObject* nativeObject2, _Out_ bool* areEqual)
+{
+    HRESULT hr = S_OK;
+    DependencyObject* pDO1 = NULL;
+    DependencyObject* pDO2 = NULL;
+
+    IInspectable *pValue1 = NULL;
+    IInspectable *pValue2 = NULL;
+
+    const CClassInfo* pType1 = NULL;
+    const CClassInfo* pType2 = NULL;
+
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeObject1, &pDO1));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeObject2, &pDO2));
+
+    CValueBoxer::UnwrapExternalObjectReferenceIfPresent(ctl::as_iinspectable(pDO1), &pValue1);
+    CValueBoxer::UnwrapExternalObjectReferenceIfPresent(ctl::as_iinspectable(pDO2), &pValue2);
+
+    IFC(DirectUI::MetadataAPI::GetClassInfoFromObject_SkipWinRTPropertyOtherType(pValue1, &pType1));
+    IFC(DirectUI::MetadataAPI::GetClassInfoFromObject_SkipWinRTPropertyOtherType(pValue2, &pType2));
+
+    *areEqual = pType1 == pType2;
+
+Cleanup:
+    ctl::release_interface(pDO1);
+    ctl::release_interface(pDO2);
+    ReleaseInterface(pValue1);
+    ReleaseInterface(pValue2);
+    RRETURN(hr);
+}
+
+_Check_return_ HRESULT CDependencyObject::BindPropertyFrom(_In_ CDependencyObject* source, _In_ HSTRING path, KnownPropertyIndex targetPropertyIndex)
+{
+    ctl::ComPtr<DependencyObject> sourceDO;
+    ctl::ComPtr<DependencyObject> targetDO;
+
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(source, &sourceDO));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(this, &targetDO));
+
+    IFC_RETURN(DXamlCore::SetBinding(ctl::as_iinspectable(sourceDO.Get()), path, targetDO.Get(), targetPropertyIndex));
+    return S_OK;
+}
+
 _Check_return_ HRESULT CDependencyObject::GetProjectedDefaultValue(_In_ const CDependencyProperty* pDP, _Out_ CValue* pValue)
 {
     HRESULT hr = S_OK;

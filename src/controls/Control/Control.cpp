@@ -6,7 +6,6 @@
 #include <XamlAppBars.h>
 #include <XamlControlAppearance.h>
 #include <XamlFlyouts.h>
-#include <XamlPropertyProjection.h>
 #include "NativeEventArgsFactory.h"
 
 #include "ThemeResource.h"
@@ -529,7 +528,7 @@ CControl::SubscribeToPropertyChanges(
         // If the target object does not have a managed peer it is time to create one.
         IFC(target->EnsurePeer());
 
-        IFC(XamlPropertyProjection::SetTemplateBinding(this, sourceProperty, target, targetProperty));
+        IFC(BindTemplateProperty(sourceProperty, target, targetProperty));
     }
     else
     {

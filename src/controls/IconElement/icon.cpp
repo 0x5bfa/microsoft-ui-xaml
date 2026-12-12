@@ -3,7 +3,6 @@
 
 #include "precomp.h"
 
-#include <XamlPropertyProjection.h>
 #include "CIconSource.g.h"
 #include "CBitmapIconSource.g.h"
 #include "CFontIconSource.g.h"
@@ -1549,35 +1548,35 @@ _Check_return_ HRESULT CIconSourceElement::SwapIconElements()
             IFC_RETURN(CFontIcon::Create(reinterpret_cast<CDependencyObject**>(m_iconElement.ReleaseAndGetAddressOf()), &cp));
             IFC_RETURN(m_iconElement->PegManagedPeer());
 
-            IFC_RETURN(XamlPropertyProjection::SetBinding(m_iconSource.get(), wrl_wrappers::HStringReference(L"Glyph").Get(), m_iconElement.get(), KnownPropertyIndex::FontIcon_Glyph));
-            IFC_RETURN(XamlPropertyProjection::SetBinding(m_iconSource.get(), wrl_wrappers::HStringReference(L"FontFamily").Get(), m_iconElement.get(), KnownPropertyIndex::FontIcon_FontFamily));
-            IFC_RETURN(XamlPropertyProjection::SetBinding(m_iconSource.get(), wrl_wrappers::HStringReference(L"FontSize").Get(), m_iconElement.get(), KnownPropertyIndex::FontIcon_FontSize));
-            IFC_RETURN(XamlPropertyProjection::SetBinding(m_iconSource.get(), wrl_wrappers::HStringReference(L"FontStyle").Get(), m_iconElement.get(), KnownPropertyIndex::FontIcon_FontStyle));
-            IFC_RETURN(XamlPropertyProjection::SetBinding(m_iconSource.get(), wrl_wrappers::HStringReference(L"FontWeight").Get(), m_iconElement.get(), KnownPropertyIndex::FontIcon_FontWeight));
-            IFC_RETURN(XamlPropertyProjection::SetBinding(m_iconSource.get(), wrl_wrappers::HStringReference(L"IsTextScaleFactorEnabled").Get(), m_iconElement.get(), KnownPropertyIndex::FontIcon_IsTextScaleFactorEnabled));
-            IFC_RETURN(XamlPropertyProjection::SetBinding(m_iconSource.get(), wrl_wrappers::HStringReference(L"MirroredWhenRightToLeft").Get(), m_iconElement.get(), KnownPropertyIndex::FontIcon_MirroredWhenRightToLeft));
+            IFC_RETURN(m_iconElement->BindPropertyFrom(m_iconSource.get(), wrl_wrappers::HStringReference(L"Glyph").Get(), KnownPropertyIndex::FontIcon_Glyph));
+            IFC_RETURN(m_iconElement->BindPropertyFrom(m_iconSource.get(), wrl_wrappers::HStringReference(L"FontFamily").Get(), KnownPropertyIndex::FontIcon_FontFamily));
+            IFC_RETURN(m_iconElement->BindPropertyFrom(m_iconSource.get(), wrl_wrappers::HStringReference(L"FontSize").Get(), KnownPropertyIndex::FontIcon_FontSize));
+            IFC_RETURN(m_iconElement->BindPropertyFrom(m_iconSource.get(), wrl_wrappers::HStringReference(L"FontStyle").Get(), KnownPropertyIndex::FontIcon_FontStyle));
+            IFC_RETURN(m_iconElement->BindPropertyFrom(m_iconSource.get(), wrl_wrappers::HStringReference(L"FontWeight").Get(), KnownPropertyIndex::FontIcon_FontWeight));
+            IFC_RETURN(m_iconElement->BindPropertyFrom(m_iconSource.get(), wrl_wrappers::HStringReference(L"IsTextScaleFactorEnabled").Get(), KnownPropertyIndex::FontIcon_IsTextScaleFactorEnabled));
+            IFC_RETURN(m_iconElement->BindPropertyFrom(m_iconSource.get(), wrl_wrappers::HStringReference(L"MirroredWhenRightToLeft").Get(), KnownPropertyIndex::FontIcon_MirroredWhenRightToLeft));
         }
         else if (auto symbolIconSource = do_pointer_cast<CSymbolIconSource>(m_iconSource.get()))
         {
             IFC_RETURN(CSymbolIcon::Create(reinterpret_cast<CDependencyObject**>(m_iconElement.ReleaseAndGetAddressOf()), &cp));
             IFC_RETURN(m_iconElement->PegManagedPeer());
 
-            IFC_RETURN(XamlPropertyProjection::SetBinding(m_iconSource.get(), wrl_wrappers::HStringReference(L"Symbol").Get(), m_iconElement.get(), KnownPropertyIndex::SymbolIcon_Symbol));
+            IFC_RETURN(m_iconElement->BindPropertyFrom(m_iconSource.get(), wrl_wrappers::HStringReference(L"Symbol").Get(), KnownPropertyIndex::SymbolIcon_Symbol));
         }
         else if (auto bitmapIconSource = do_pointer_cast<CBitmapIconSource>(m_iconSource.get()))
         {
             IFC_RETURN(CBitmapIcon::Create(reinterpret_cast<CDependencyObject**>(m_iconElement.ReleaseAndGetAddressOf()), &cp));
             IFC_RETURN(m_iconElement->PegManagedPeer());
 
-            IFC_RETURN(XamlPropertyProjection::SetBinding(m_iconSource.get(), wrl_wrappers::HStringReference(L"UriSource").Get(), m_iconElement.get(), KnownPropertyIndex::BitmapIcon_UriSource));
-            IFC_RETURN(XamlPropertyProjection::SetBinding(m_iconSource.get(), wrl_wrappers::HStringReference(L"ShowAsMonochrome").Get(), m_iconElement.get(), KnownPropertyIndex::BitmapIcon_ShowAsMonochrome));
+            IFC_RETURN(m_iconElement->BindPropertyFrom(m_iconSource.get(), wrl_wrappers::HStringReference(L"UriSource").Get(), KnownPropertyIndex::BitmapIcon_UriSource));
+            IFC_RETURN(m_iconElement->BindPropertyFrom(m_iconSource.get(), wrl_wrappers::HStringReference(L"ShowAsMonochrome").Get(), KnownPropertyIndex::BitmapIcon_ShowAsMonochrome));
         }
         else if (auto pathIconSource = do_pointer_cast<CPathIconSource>(m_iconSource.get()))
         {
             IFC_RETURN(CPathIcon::Create(reinterpret_cast<CDependencyObject**>(m_iconElement.ReleaseAndGetAddressOf()), &cp));
             IFC_RETURN(m_iconElement->PegManagedPeer());
 
-            IFC_RETURN(XamlPropertyProjection::SetBinding(m_iconSource.get(), wrl_wrappers::HStringReference(L"Data").Get(), m_iconElement.get(), KnownPropertyIndex::PathIcon_Data));
+            IFC_RETURN(m_iconElement->BindPropertyFrom(m_iconSource.get(), wrl_wrappers::HStringReference(L"Data").Get(), KnownPropertyIndex::PathIcon_Data));
         }
 
         // Here is a typical visualtree structure when we are using XamlUICommand in AppBarButton
@@ -1589,7 +1588,7 @@ _Check_return_ HRESULT CIconSourceElement::SwapIconElements()
         // So we only SetBinding when IconSource.Foreground is not the default one.
         if (m_iconElement && !m_iconSource->IsPropertyDefaultByIndex(KnownPropertyIndex::IconSource_Foreground))
         {
-            IFC_RETURN(XamlPropertyProjection::SetBinding(m_iconSource.get(), wrl_wrappers::HStringReference(L"Foreground").Get(), m_iconElement.get(), KnownPropertyIndex::IconElement_Foreground));
+            IFC_RETURN(m_iconElement->BindPropertyFrom(m_iconSource.get(), wrl_wrappers::HStringReference(L"Foreground").Get(), KnownPropertyIndex::IconElement_Foreground));
         }
 
         IFC_RETURN(AddChildElement(m_iconElement.get()));
