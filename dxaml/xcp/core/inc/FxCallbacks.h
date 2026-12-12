@@ -140,12 +140,6 @@ namespace FxCallbacks
 
     _Check_return_ HRESULT BitmapSource_SetSourceAsync(_In_ CBitmapSource* pNative, _In_ wsts::IRandomAccessStream* pStreamSource, _Outptr_ wf::IAsyncAction** ppReturnValue);
 
-    _Check_return_ HRESULT FrameworkElement_MeasureOverride(_In_ CFrameworkElement* nativeTarget, _In_ XFLOAT inWidth, _In_ XFLOAT inHeight, _Out_ XFLOAT* outWidth, _Out_ XFLOAT* outHeight);
-
-    _Check_return_ HRESULT FrameworkElement_ArrangeOverride(_In_ CFrameworkElement* nativeTarget, _In_ XFLOAT inWidth, _In_ XFLOAT inHeight, _Out_ XFLOAT* outWidth, _Out_ XFLOAT* outHeight);
-
-    _Check_return_ HRESULT FrameworkElement_OnApplyTemplate(_In_ CFrameworkElement* nativeTarget);
-
     _Check_return_ HRESULT FrameworkElement_GetLogicalParentForAP(_In_ CDependencyObject* nativeTarget, _Outptr_ CDependencyObject** ppLogicalParentForAP);
 
     _Check_return_ HRESULT Hub_NotifyDMHubStateChange(_In_ CDependencyObject* nativeTarget, _In_ XUINT32 state);

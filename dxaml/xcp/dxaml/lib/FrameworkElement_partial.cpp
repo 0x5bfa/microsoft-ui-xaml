@@ -8,6 +8,7 @@
 
 #include "precomp.h"
 #include "FrameworkElement.g.h"
+#include "framework.h"
 #include "FrameworkElementAutomationPeer.g.h"
 #include "CollectionViewGroup.g.h"
 #include "Binding.g.h"
@@ -275,176 +276,70 @@ Cleanup:
     RRETURN(hr);
 }
 
-// Apply a template to the element.
-_Check_return_ HRESULT FrameworkElement::OnApplyTemplateFromCore(
-    _In_ CFrameworkElement* nativeTarget)
+_Check_return_ HRESULT CFrameworkElement::NotifyTemplateApplied()
 {
-    HRESULT hr = S_OK;
-    DependencyObject* pPeer = NULL;
-    IFrameworkElement* pPeerAsFE = NULL;
-
-    IFCPTR(nativeTarget);
-
-    // Get the framework peer
-    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &pPeer));
-
-    // Call OnApplyTemplate
-    IFC(ctl::do_query_interface(pPeerAsFE, pPeer));
-    IFC(static_cast<FrameworkElement*>(pPeerAsFE)->OnApplyTemplateProtected());
-
-Cleanup:
-    ctl::release_interface(pPeer);
-    ReleaseInterface(pPeerAsFE);
-    RRETURN(hr);
+    ctl::ComPtr<DependencyObject> instance;
+    ctl::ComPtr<xaml::IFrameworkElement> element;
+    IFC_RETURN(DependencyObject::GetRuntimeInterface(this, &instance));
+    IFC_RETURN(instance.As(&element));
+    IFC_RETURN(element.Cast<FrameworkElement>()->OnApplyTemplateProtected());
+    return S_OK;
 }
 
-// Provides the behavior for the Measure pass of layout. Classes can override
-// this method to define their own Measure pass behavior.
-_Check_return_ HRESULT
-FrameworkElement::MeasureOverrideImpl(
-    wf::Size availableSize,
-    _Out_ wf::Size* returnValue)
+_Check_return_ HRESULT FrameworkElement::MeasureOverrideImpl(wf::Size availableSize, _Out_ wf::Size* returnValue)
 {
-    HRESULT hr = S_OK;
-    FLOAT width = 0.0;
-    FLOAT height = 0.0;
-
-    IFC(CoreImports::FrameworkElement_MeasureOverride(
-        static_cast<CFrameworkElement*>(GetHandle()),
-        availableSize.Width,
-        availableSize.Height,
-        &width,
-        &height));
-
-    returnValue->Width = width;
-    returnValue->Height = height;
-
-Cleanup:
-    RRETURN(hr);
+    const auto element = static_cast<CFrameworkElement*>(GetHandle());
+    IFCEXPECT_RETURN(element);
+    XSIZEF desiredSize{};
+    IFC_RETURN(element->MeasureOverride({availableSize.Width, availableSize.Height}, desiredSize));
+    *returnValue = {desiredSize.width, desiredSize.height};
+    return S_OK;
 }
 
-
-// Provides the behavior for the Measure pass of layout.
-_Check_return_ HRESULT
-FrameworkElement::MeasureOverrideFromCore(
-    _In_ CFrameworkElement* nativeTarget,
-    _In_ XFLOAT inWidth,
-    _In_ XFLOAT inHeight,
-    _Out_ XFLOAT* outWidth,
-    _Out_ XFLOAT* outHeight)
+_Check_return_ HRESULT CFrameworkElement::MeasureWithOverride(_In_ XSIZEF availableSize, _Out_ XSIZEF& desiredSize)
 {
-    HRESULT hr = S_OK;
-    DependencyObject* pPeer = NULL;
-    wf::Size availableSize = {};
-    wf::Size desiredSize = {};
+    desiredSize = {};
+    ctl::ComPtr<DependencyObject> instance;
+    IFC_RETURN(DependencyObject::GetRuntimeInterface(this, &instance));
+    IFCEXPECT_RETURN(ctl::is<xaml::IFrameworkElement>(instance.Get()));
 
-    IFCPTR(nativeTarget);
-    IFCPTR(outWidth);
-    IFCPTR(outHeight);
-    *outWidth = 0.0;
-    *outHeight = 0.0;
-
-    // Get the framework peer
-    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &pPeer));
-
-    availableSize.Width = inWidth;
-    availableSize.Height = inHeight;
-
-    // Invoke the override
-    IFCEXPECT(ctl::is<IFrameworkElement>(pPeer));
-    IFC(static_cast<FrameworkElement*>(pPeer)->MeasureOverrideProtected(availableSize, &desiredSize));
-
-    // Enforce that MeasureOverride cannot return Infinity or NaN size even
-    // if given Infinite available size.
-    if (DoubleUtil::IsInfinity(desiredSize.Width) ||
-        DoubleUtil::IsInfinity(desiredSize.Height) ||
-        DoubleUtil::IsNaN(desiredSize.Width) ||
-        DoubleUtil::IsNaN(desiredSize.Height))
+    wf::Size result{};
+    IFC_RETURN(instance.Cast<FrameworkElement>()->MeasureOverrideProtected({availableSize.width, availableSize.height}, &result));
+    if (DoubleUtil::IsInfinity(result.Width) || DoubleUtil::IsInfinity(result.Height) ||
+        DoubleUtil::IsNaN(result.Width) || DoubleUtil::IsNaN(result.Height))
     {
-        // TODO: Throw exception
-        IFC(E_FAIL);
+        IFC_RETURN(E_FAIL);
     }
-
-    *outWidth = desiredSize.Width;
-    *outHeight = desiredSize.Height;
-
-Cleanup:
-    ctl::release_interface(pPeer);
-    RRETURN(hr);
+    desiredSize = {result.Width, result.Height};
+    return S_OK;
 }
 
-// Provides the behavior for the Arrange pass of layout. Classes can override
-// this method to define their own Arrange pass behavior.
-_Check_return_ HRESULT
-FrameworkElement::ArrangeOverrideImpl(
-    wf::Size finalSize,
-    _Out_ wf::Size* returnValue)
+_Check_return_ HRESULT FrameworkElement::ArrangeOverrideImpl(wf::Size finalSize, _Out_ wf::Size* returnValue)
 {
-    HRESULT hr = S_OK;
-    FLOAT width = 0.0;
-    FLOAT height = 0.0;
-
-    IFC(CoreImports::FrameworkElement_ArrangeOverride(
-        static_cast<CFrameworkElement*>(GetHandle()),
-        finalSize.Width,
-        finalSize.Height,
-        &width,
-        &height));
-
-    returnValue->Width = width;
-    returnValue->Height = height;
-
-Cleanup:
-    RRETURN(hr);
+    const auto element = static_cast<CFrameworkElement*>(GetHandle());
+    IFCEXPECT_RETURN(element);
+    XSIZEF arrangedSize{};
+    IFC_RETURN(element->ArrangeOverride({finalSize.Width, finalSize.Height}, arrangedSize));
+    *returnValue = {arrangedSize.width, arrangedSize.height};
+    return S_OK;
 }
 
-// Provides the behavior for the Arrange pass of layout.
-_Check_return_ HRESULT
-FrameworkElement::ArrangeOverrideFromCore(
-    _In_ CFrameworkElement* nativeTarget,
-    _In_ XFLOAT inWidth,
-    _In_ XFLOAT inHeight,
-    _Out_ XFLOAT* outWidth,
-    _Out_ XFLOAT* outHeight)
+_Check_return_ HRESULT CFrameworkElement::ArrangeWithOverride(_In_ XSIZEF finalSize, _Out_ XSIZEF& arrangedSize)
 {
-    HRESULT hr = S_OK;
-    DependencyObject* pPeer = NULL;
-    wf::Size finalSize = {};
-    wf::Size usedSize = {};
+    arrangedSize = {};
+    ctl::ComPtr<DependencyObject> instance;
+    IFC_RETURN(DependencyObject::GetRuntimeInterface(this, &instance));
+    IFCEXPECT_RETURN(ctl::is<xaml::IFrameworkElement>(instance.Get()));
 
-    IFCPTR(nativeTarget);
-    IFCPTR(outWidth);
-    IFCPTR(outHeight);
-    *outWidth = 0.0;
-    *outHeight = 0.0;
-
-    // Get the framework peer
-    IFC(DirectUI::DependencyObject::GetRuntimeInterface(nativeTarget, &pPeer));
-
-    finalSize.Width = inWidth;
-    finalSize.Height = inHeight;
-
-    // Invoke the override
-    IFCEXPECT(ctl::is<IFrameworkElement>(pPeer));
-    IFC(static_cast<FrameworkElement*>(pPeer)->ArrangeOverrideProtected(finalSize, &usedSize));
-
-    // Enforce that ArrangeOverride cannot return Infinity or NaN size even
-    // if given Infinite available size.
-    if (DoubleUtil::IsInfinity(usedSize.Width) ||
-        DoubleUtil::IsInfinity(usedSize.Height) ||
-        DoubleUtil::IsNaN(usedSize.Width) ||
-        DoubleUtil::IsNaN(usedSize.Height))
+    wf::Size result{};
+    IFC_RETURN(instance.Cast<FrameworkElement>()->ArrangeOverrideProtected({finalSize.width, finalSize.height}, &result));
+    if (DoubleUtil::IsInfinity(result.Width) || DoubleUtil::IsInfinity(result.Height) ||
+        DoubleUtil::IsNaN(result.Width) || DoubleUtil::IsNaN(result.Height))
     {
-        // TODO: Throw exception
-        IFC(E_FAIL);
+        IFC_RETURN(E_FAIL);
     }
-
-    *outWidth = usedSize.Width;
-    *outHeight = usedSize.Height;
-
-Cleanup:
-    ctl::release_interface(pPeer);
-    RRETURN(hr);
+    arrangedSize = {result.Width, result.Height};
+    return S_OK;
 }
 
 _Check_return_ HRESULT

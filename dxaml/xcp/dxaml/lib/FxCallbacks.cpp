@@ -642,15 +642,6 @@ namespace FxCallbacks
                                                                     _Outptr_ wf::IAsyncAction** ppReturnValue)
         { return DirectUI::BitmapSource::SetSourceAsync(pNative, pStreamSource, ppReturnValue); }
 
-    _Check_return_ HRESULT FrameworkElement_MeasureOverride(_In_ CFrameworkElement* nativeTarget, _In_ XFLOAT inWidth, _In_ XFLOAT inHeight, _Out_ XFLOAT* outWidth, _Out_ XFLOAT* outHeight)
-        { return DirectUI::FrameworkElement::MeasureOverrideFromCore(nativeTarget, inWidth, inHeight, outWidth, outHeight); }
-
-    _Check_return_ HRESULT FrameworkElement_ArrangeOverride(_In_ CFrameworkElement* nativeTarget, _In_ XFLOAT inWidth, _In_ XFLOAT inHeight, _Out_ XFLOAT* outWidth, _Out_ XFLOAT* outHeight)
-        { return DirectUI::FrameworkElement::ArrangeOverrideFromCore(nativeTarget, inWidth, inHeight, outWidth, outHeight); }
-
-    _Check_return_ HRESULT FrameworkElement_OnApplyTemplate(_In_ CFrameworkElement* nativeTarget)
-        { return DirectUI::FrameworkElement::OnApplyTemplateFromCore(nativeTarget); }
-
     _Check_return_ HRESULT FrameworkElement_GetLogicalParentForAP(_In_ CDependencyObject* nativeTarget, _Outptr_ CDependencyObject** ppLogicalParentForAP)
         { return DirectUI::FrameworkElement::GetLogicalParentForAPCore(nativeTarget, ppLogicalParentForAP); }
 

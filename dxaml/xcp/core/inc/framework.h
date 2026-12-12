@@ -40,11 +40,13 @@ enum class FocusVisualType : uint8_t
 namespace DirectUI
 {
     class DxamlCoreTestHooks;
+    class FrameworkElement;
 }
 
 class CFrameworkElement : public CUIElement
 {
     friend class DirectUI::DxamlCoreTestHooks;
+    friend class DirectUI::FrameworkElement;
 
 public:
 #if defined(__XAML_UNITTESTS__)
@@ -231,9 +233,9 @@ public:
         _In_ DirectUI::FocusState focusState,
         _Out_ BOOLEAN* returnValue);
 
-    _Check_return_ HRESULT MeasureOverrideForPInvoke(_In_ XSIZEF availableSize, _Out_ XSIZEF* desiredSize);
-
-    _Check_return_ HRESULT ArrangeOverrideForPInvoke(_In_ XSIZEF finalSize, _Out_ XSIZEF* pNewFinalSize);
+    _Check_return_ HRESULT MeasureWithOverride(_In_ XSIZEF availableSize, _Out_ XSIZEF& desiredSize);
+    _Check_return_ HRESULT ArrangeWithOverride(_In_ XSIZEF finalSize, _Out_ XSIZEF& arrangedSize);
+    _Check_return_ HRESULT NotifyTemplateApplied();
 
     _Check_return_ bool IsPropertySetByStyle(_In_ const CDependencyProperty *pdp) const final;
 

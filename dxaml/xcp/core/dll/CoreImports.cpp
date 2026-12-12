@@ -469,57 +469,6 @@ _Check_return_ HRESULT CreateFromXamlBytes(
 }
 
 
-_Check_return_ HRESULT FrameworkElement_MeasureOverride(
-    _In_ CFrameworkElement* pElement,
-    _In_ XFLOAT fAvailableWidth,
-    _In_ XFLOAT fAvailableHeight,
-    _Inout_ XFLOAT* pfDesiredWidth,
-    _Inout_ XFLOAT* pfDesiredHeight)
-{
-    XSIZEF availableSize, desiredSize;
-
-    IFCEXPECT_RETURN(pElement);
-    IFCPTR_RETURN(pfDesiredWidth);
-    IFCPTR_RETURN(pfDesiredHeight);
-
-    availableSize.height = fAvailableHeight;
-    availableSize.width = fAvailableWidth;
-    desiredSize.height =  desiredSize.width = 0.0f;
-
-    IFC_RETURN(pElement->MeasureOverrideForPInvoke(availableSize, &desiredSize));
-
-    *pfDesiredWidth = desiredSize.width;
-    *pfDesiredHeight = desiredSize.height;
-
-    return S_OK;
-}
-
-
-_Check_return_ HRESULT FrameworkElement_ArrangeOverride(
-    _In_ CFrameworkElement* pElement,
-    _In_ XFLOAT fFinalWidth,
-    _In_ XFLOAT fFinalHeight,
-    _Inout_ XFLOAT* pfActualWidth,
-    _Inout_ XFLOAT* pfActualHeight)
-{
-    XSIZEF finalSize, newFinalSize;
-
-    IFCEXPECT_RETURN(pElement);
-    IFCPTR_RETURN(pfActualWidth);
-    IFCPTR_RETURN(pfActualHeight);
-
-    finalSize.height = fFinalHeight;
-    finalSize.width = fFinalWidth;
-    newFinalSize.width = newFinalSize.height = 0.0f;
-
-    IFC_RETURN(pElement->ArrangeOverrideForPInvoke(finalSize, &newFinalSize));
-
-    *pfActualWidth = newFinalSize.width;
-    *pfActualHeight = newFinalSize.height;
-
-    return S_OK;
-}
-
 _Check_return_ HRESULT UIElement_SetCurrentTransitionLocation(
     _In_ CUIElement* pTarget,
     _In_ XFLOAT left,

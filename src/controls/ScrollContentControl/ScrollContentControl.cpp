@@ -42,7 +42,8 @@ CScrollContentControl::EnterImpl(_In_ CDependencyObject *pNamescopeOwner, _In_ E
         ASSERT(pContentPresenter && pContentPresenter->OfTypeByIndex<KnownTypeIndex::ContentPresenter>());
 
         // Notify OnApplyTemplate to hook up the scrolling components.
-        IFC_RETURN(FxCallbacks::FrameworkElement_OnApplyTemplate(pContentPresenter));
+        IFCPTR_RETURN(pContentPresenter);
+        IFC_RETURN(pContentPresenter->NotifyTemplateApplied());
 
         SetRootScrollViewerSettingApplyTemplate(FALSE);
     }

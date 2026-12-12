@@ -89,7 +89,7 @@ _Check_return_ HRESULT CItemsPresenter::OnApplyTemplate()
 {
     if (HasManagedPeer())
     {
-        IFC_RETURN(FxCallbacks::FrameworkElement_OnApplyTemplate(this));
+        IFC_RETURN(NotifyTemplateApplied());
     }
 
     return S_OK;
@@ -227,12 +227,7 @@ CItemsPresenter::MeasureOverride(_In_ XSIZEF availableSize, _Out_ XSIZEF& desire
 
     if (HasManagedPeer())
     {
-        IFC_RETURN(FxCallbacks::FrameworkElement_MeasureOverride(
-            this,
-            availableSize.width,
-            availableSize.height,
-            &(desiredSize.width),
-            &(desiredSize.height)));
+        IFC_RETURN(MeasureWithOverride(availableSize, desiredSize));
     }
     else
     {
@@ -264,10 +259,7 @@ CItemsPresenter::ArrangeOverride(_In_ XSIZEF finalSize, _Out_ XSIZEF& newFinalSi
 
     if (HasManagedPeer())
     {
-        IFC(FxCallbacks::FrameworkElement_ArrangeOverride(this, finalSize.width,
-            finalSize.height,
-            &(newFinalSize.width),
-            &(newFinalSize.height)));
+        IFC(ArrangeWithOverride(finalSize, newFinalSize));
     }
     else
     {

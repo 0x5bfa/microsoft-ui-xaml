@@ -101,23 +101,6 @@ namespace DirectUI
 
         virtual _Check_return_ HRESULT HasFocus(_Out_ BOOLEAN *pbHasFocus);
 
-        static _Check_return_ HRESULT OnApplyTemplateFromCore(
-            _In_ CFrameworkElement* nativeTarget);
-
-        static _Check_return_ HRESULT MeasureOverrideFromCore(
-            _In_ CFrameworkElement* nativeTarget,
-            _In_ XFLOAT inWidth,
-            _In_ XFLOAT inHeight,
-            _Out_ XFLOAT* outWidth,
-            _Out_ XFLOAT* outHeight);
-
-        static _Check_return_ HRESULT ArrangeOverrideFromCore(
-            _In_ CFrameworkElement* nativeTarget,
-            _In_ XFLOAT inWidth,
-            _In_ XFLOAT inHeight,
-            _Out_ XFLOAT* outWidth,
-            _Out_ XFLOAT* outHeight);
-
         static _Check_return_ HRESULT GetLogicalParentForAPCore(
             _In_ CDependencyObject* nativeTarget,
             _Outptr_result_maybenull_ CDependencyObject** ppLogicalParentForAP);

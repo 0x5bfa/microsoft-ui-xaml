@@ -1328,13 +1328,10 @@ CFrameworkElement::InvokeApplyTemplate(_Out_ BOOLEAN* bAddedVisuals)
             // properties to the values from this control
             IFC_RETURN(pControl->RefreshTemplateBindings(TemplateBindingsRefreshType::All));
         }
-        // If the object has a managed peer that is a custom type, then it might have
-        // an overloaded OnApplyTemplate. Reverse P/Invoke to get that overload, if any.
-        // If there's no overload, the default Control.OnApplyTemplate will be invoked,
-        // which will just P/Invoke back to the native CControl::OnApplyTemplate.
+        // Composable controls can supply an OnApplyTemplate override through WinRT.
         if (HasManagedPeer() && IsCustomType())
         {
-            IFC_RETURN(FxCallbacks::FrameworkElement_OnApplyTemplate(this));
+            IFC_RETURN(NotifyTemplateApplied());
         }
         else
         {
@@ -1532,49 +1529,6 @@ CFrameworkElement::RemoveTemplateChild()
     RRETURN(E_UNEXPECTED);
 }
 
-//------------------------------------------------------------------------
-//
-//  Method:   MeasureOverrideForPInvoke
-//
-//  Synopsis:
-//      This is the public entry point to get the platform MeasureOverride implementation.
-//      This should be only called from FrameworkElement_MeasureOverride, the entry point
-//      for the P/Invoke. DO NOT CALL THIS METHOD FROM ANYWHERE ELSE.
-//------------------------------------------------------------------------
-_Check_return_
- HRESULT
- CFrameworkElement::MeasureOverrideForPInvoke(
-    _In_ XSIZEF availableSize,
-    _Out_ XSIZEF* pDesiredSize
-)
-{
-    IFC_RETURN(MeasureOverride(availableSize, *pDesiredSize));
-
-    return S_OK;
-}
-
-//------------------------------------------------------------------------
-//
-//  Method:   ArrangeOverrideForPInvoke
-//
-//  Synopsis:
-//      This is the public entry point to get the platform ArrangeOverride implementation.
-//      This should be only called from FrameworkElement_ArrangeOverride, the entry point
-//      for the P/Invoke. DO NOT CALL THIS METHOD FROM ANYWHERE ELSE.
-//------------------------------------------------------------------------
-_Check_return_
- HRESULT
- CFrameworkElement::ArrangeOverrideForPInvoke(
-    _In_ XSIZEF finalSize,
-    _Out_ XSIZEF* pNewFinalSize
-)
-{
-    IFC_RETURN(ArrangeOverride(finalSize, *pNewFinalSize));
-
-    return S_OK;
-}
-
-
 _Check_return_ HRESULT
 CFrameworkElement::MeasureOverride(_In_ XSIZEF availableSize, _Out_ XSIZEF& desiredSize)
 {
@@ -1703,9 +1657,7 @@ CFrameworkElement::MeasureCore(XSIZEF availableSize, XSIZEF& desiredSize)
         frameworkAvailableSize = availableSize;
     }
 
-    // If the object has a managed peer and that is not one of the platform types, then there
-    // might be an implementation of MeasureOverride defined by that type. Reverse P/Invoke to get that
-    // implementation. Otherwise call the native virtual.
+    // Composable controls can supply a layout override through WinRT.
     if (HasManagedPeer() && IsCustomType())
     {
         if (EventEnabledMeasureOverrideBegin())
@@ -1713,10 +1665,7 @@ CFrameworkElement::MeasureCore(XSIZEF availableSize, XSIZEF& desiredSize)
             TraceMeasureOverrideBegin(reinterpret_cast<XUINT64>(this));
         }
 
-        IFC_RETURN(FxCallbacks::FrameworkElement_MeasureOverride(this, frameworkAvailableSize.width,
-            frameworkAvailableSize.height,
-            &(desiredSize.width),
-            &(desiredSize.height)));
+        IFC_RETURN(MeasureWithOverride(frameworkAvailableSize, desiredSize));
 
         if (EventEnabledMeasureOverrideEnd())
         {
@@ -1953,9 +1902,7 @@ CFrameworkElement::ArrangeCore(XRECTF finalRect)
         }
     }
 
-    // If the object has a managed peer and that is not one of the platform types, then there
-    // might be an implementation of ArrangeOverride defined by that type. Reverse P/Invoke to get that
-    // implementation. Otherwise call the native virtual.
+    // Composable controls can supply a layout override through WinRT.
     if (HasManagedPeer() && IsCustomType())
     {
         if (EventEnabledArrangeOverrideBegin())
@@ -1963,10 +1910,7 @@ CFrameworkElement::ArrangeCore(XRECTF finalRect)
             TraceArrangeOverrideBegin(reinterpret_cast<XUINT64>(this));
         }
 
-        IFC_RETURN(FxCallbacks::FrameworkElement_ArrangeOverride(this, arrangeSize.width,
-            arrangeSize.height,
-            &(innerInkSize.width),
-            &(innerInkSize.height)));
+        IFC_RETURN(ArrangeWithOverride(arrangeSize, innerInkSize));
 
         if (EventEnabledArrangeOverrideEnd())
         {

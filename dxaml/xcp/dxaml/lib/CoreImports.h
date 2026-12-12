@@ -209,20 +209,6 @@ namespace CoreImports
         _In_ const xstring_ptr_view& strXamlResourceUri,
         _Out_ CValue *pObject);
 
-    _Check_return_ HRESULT FrameworkElement_MeasureOverride(
-        _In_ CFrameworkElement* pElement,
-        _In_ XFLOAT fAvailableWidth,
-        _In_ XFLOAT fAvailableHeight,
-        _Inout_ XFLOAT* pfDesiredWidth,
-        _Inout_ XFLOAT* pfDesiredHeight);
-
-    _Check_return_ HRESULT FrameworkElement_ArrangeOverride(
-        _In_ CFrameworkElement* pElement,
-        _In_ XFLOAT fFinalWidth,
-        _In_ XFLOAT fFinalHeight,
-        _Inout_ XFLOAT* pfActualWidth,
-        _Inout_ XFLOAT* pfActualHeight);
-
     _Check_return_ HRESULT UIElement_SetCurrentTransitionLocation(
         _In_ CUIElement* pTarget,
         _In_ XFLOAT left,
