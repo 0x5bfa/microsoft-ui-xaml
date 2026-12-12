@@ -2097,13 +2097,6 @@ _Check_return_ HRESULT DragDrop_RaiseEvent(
 // pVisual: A pointer to the visual (previously passed to DragDrop_CreateDragVisual as pVisual).
 // Returns: true if the visual has an active associated drag visual.
 
-_Check_return_ HRESULT CStoryboard_SetStoryboardStartedCallback(
-    _In_ std::function<HRESULT(CDependencyObject* /* storyboard */, CDependencyObject* /* target */)>* callback)
-{
-    CStoryboard::SetStoryboardStartedCallback(callback);
-    RRETURN(S_OK);
-}
-
 //
 // List of properties that are disallowed on Page element when it has a SwapChainBackgroundPanel child.
 //

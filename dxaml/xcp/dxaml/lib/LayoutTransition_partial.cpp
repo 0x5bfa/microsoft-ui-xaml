@@ -436,7 +436,9 @@ _Check_return_ HRESULT RepositionThemeTransition::CreateStoryboardImpl(
     }
 
     IFC(ctl::make(&spSB));
-    IFC(CoreImports::Storyboard_SetTarget(static_cast<CTimeline*>(spSB->GetHandle()), static_cast<UIElement*>(element)->GetHandle()));
+    IFCPTR(static_cast<CTimeline*>(spSB->GetHandle()));
+    IFCPTR(static_cast<UIElement*>(element)->GetHandle());
+    IFC(static_cast<CTimeline*>(spSB->GetHandle())->SetTargetObject(static_cast<UIElement*>(element)->GetHandle()));
     IFC(spSB->get_Children(&spChildren));
 
     IFC(ThemeGenerator::AddTimelinesForThemeAnimation(TAS_REPOSITION, TA_REPOSITION_TARGET, NULL, NULL, FALSE, sourceoffset, destoffset, spChildren.Get()));
@@ -473,7 +475,9 @@ _Check_return_ HRESULT InputPaneThemeTransition::CreateStoryboardImpl(
     ctl::ComPtr<wfc::IVector<xaml_animation::Timeline*>> spChildren;
 
     IFC(ctl::make(&spSB));
-    IFC(CoreImports::Storyboard_SetTarget(static_cast<CTimeline*>(spSB->GetHandle()), static_cast<UIElement*>(element)->GetHandle()));
+    IFCPTR(static_cast<CTimeline*>(spSB->GetHandle()));
+    IFCPTR(static_cast<UIElement*>(element)->GetHandle());
+    IFC(static_cast<CTimeline*>(spSB->GetHandle())->SetTargetObject(static_cast<UIElement*>(element)->GetHandle()));
     IFC(spSB->get_Children(&spChildren));
 
     if (IsInputPaneShow())
@@ -522,7 +526,9 @@ _Check_return_ HRESULT MenuPopupThemeTransition::CreateStoryboardImpl(
     ctl::ComPtr<wfc::IVector<xaml_animation::Timeline*>> spTimelines;
 
     IFC(ctl::make(&spStoryboard));
-    IFC(CoreImports::Storyboard_SetTarget(static_cast<CTimeline*>(spStoryboard.Get()->GetHandle()), static_cast<UIElement*>(element)->GetHandle()));
+    IFCPTR(static_cast<CTimeline*>(spStoryboard.Get()->GetHandle()));
+    IFCPTR(static_cast<UIElement*>(element)->GetHandle());
+    IFC(static_cast<CTimeline*>(spStoryboard.Get()->GetHandle())->SetTargetObject(static_cast<UIElement*>(element)->GetHandle()));
     IFC(spStoryboard->get_Children(&spTimelines));
 
     if (transitionTrigger == xaml::TransitionTrigger_Load)
@@ -683,7 +689,9 @@ _Check_return_ HRESULT PickerFlyoutThemeTransition::CreateStoryboardImpl(
     ctl::ComPtr<wfc::IVector<xaml_animation::Timeline*>> spTimelines;
 
     IFC_RETURN(ctl::make(&spStoryboard));
-    IFC_RETURN(CoreImports::Storyboard_SetTarget(static_cast<CTimeline*>(spStoryboard.Get()->GetHandle()), static_cast<UIElement*>(element)->GetHandle()));
+    IFCPTR_RETURN(static_cast<CTimeline*>(spStoryboard.Get()->GetHandle()));
+    IFCPTR_RETURN(static_cast<UIElement*>(element)->GetHandle());
+    IFC_RETURN(static_cast<CTimeline*>(spStoryboard.Get()->GetHandle())->SetTargetObject(static_cast<UIElement*>(element)->GetHandle()));
     IFC_RETURN(spStoryboard->get_Children(&spTimelines));
 
     IFC_RETURN(get_OpenedLength(&openedLength));
@@ -820,12 +828,16 @@ _Check_return_ HRESULT ContentThemeTransition::CreateStoryboardImpl(
     }
 
     IFC(ctl::make(&spPrimarySB));
-    IFC(CoreImports::Storyboard_SetTarget(static_cast<CTimeline*>(spPrimarySB->GetHandle()), static_cast<UIElement*>(element)->GetHandle()));
+    IFCPTR(static_cast<CTimeline*>(spPrimarySB->GetHandle()));
+    IFCPTR(static_cast<UIElement*>(element)->GetHandle());
+    IFC(static_cast<CTimeline*>(spPrimarySB->GetHandle())->SetTargetObject(static_cast<UIElement*>(element)->GetHandle()));
     IFC(spPrimarySB->get_Children(&spPrimaryChildren));
     IFC(storyboards->Append(spPrimarySB.Get()));
 
     IFC(ctl::make(&spSecondarySB));
-    IFC(CoreImports::Storyboard_SetTarget(static_cast<CTimeline*>(spSecondarySB->GetHandle()), static_cast<UIElement*>(element)->GetHandle()));
+    IFCPTR(static_cast<CTimeline*>(spSecondarySB->GetHandle()));
+    IFCPTR(static_cast<UIElement*>(element)->GetHandle());
+    IFC(static_cast<CTimeline*>(spSecondarySB->GetHandle())->SetTargetObject(static_cast<UIElement*>(element)->GetHandle()));
     IFC(spSecondarySB->get_Children(&spSecondaryChildren));
 
     spChildren = spPrimaryChildren;
@@ -958,7 +970,9 @@ _Check_return_ HRESULT PopupThemeTransition::CreateReaderboardStoryboards(
             ctl::ComPtr<wfc::IVector<xaml_animation::Timeline*>> spTimelines;
 
             IFC(ctl::make(&spStoryboard));
-            IFC(CoreImports::Storyboard_SetTarget(static_cast<CTimeline*>(spStoryboard.Get()->GetHandle()), static_cast<UIElement*>(element)->GetHandle()));
+            IFCPTR(static_cast<CTimeline*>(spStoryboard.Get()->GetHandle()));
+            IFCPTR(static_cast<UIElement*>(element)->GetHandle());
+            IFC(static_cast<CTimeline*>(spStoryboard.Get()->GetHandle())->SetTargetObject(static_cast<UIElement*>(element)->GetHandle()));
             IFC(spStoryboard->get_Children(&spTimelines));
 
             ThemeGeneratorHelper themeSupplier(offset, offset, nullptr, nullptr, FALSE, spTimelines.Get());
@@ -1052,7 +1066,9 @@ _Check_return_ HRESULT PopupThemeTransition::CreateReaderboardStoryboards(
                 // of every storyboard. We need one LTE for each segment in the readerboard, thus we will create a new
                 // storyboard for each segment and set the original UIElement as the target.
                 IFC(ctl::make(&spStoryboard));
-                IFC(CoreImports::Storyboard_SetTarget(static_cast<CTimeline*>(spStoryboard.Get()->GetHandle()), static_cast<UIElement*>(element)->GetHandle()));
+                IFCPTR(static_cast<CTimeline*>(spStoryboard.Get()->GetHandle()));
+                IFCPTR(static_cast<UIElement*>(element)->GetHandle());
+                IFC(static_cast<CTimeline*>(spStoryboard.Get()->GetHandle())->SetTargetObject(static_cast<UIElement*>(element)->GetHandle()));
                 IFC(spStoryboard->get_Children(&spTimelines));
 
                 ThemeGeneratorHelper themeSupplier(offset, offset, nullptr, nullptr, FALSE, spTimelines.Get());
@@ -1143,7 +1159,9 @@ _Check_return_ HRESULT PopupThemeTransition::CreateStoryboardImpl(
     IFC(get_FromVerticalOffset(&y));
 
     IFC(ctl::make(&spSB));
-    IFC(CoreImports::Storyboard_SetTarget(static_cast<CTimeline*>(spSB->GetHandle()), static_cast<UIElement*>(element)->GetHandle()));
+    IFCPTR(static_cast<CTimeline*>(spSB->GetHandle()));
+    IFCPTR(static_cast<UIElement*>(element)->GetHandle());
+    IFC(static_cast<CTimeline*>(spSB->GetHandle())->SetTargetObject(static_cast<UIElement*>(element)->GetHandle()));
     IFC(spSB->get_Children(&spChildren));
 
     if (transitionTrigger == xaml::TransitionTrigger_Load)
@@ -1236,7 +1254,9 @@ _Check_return_ HRESULT EdgeUIThemeTransition::CreateStoryboardImpl(
     #endif
 
     IFC(ctl::make(&spSB));
-    IFC(CoreImports::Storyboard_SetTarget(static_cast<CTimeline*>(spSB->GetHandle()), static_cast<UIElement*>(element)->GetHandle()));
+    IFCPTR(static_cast<CTimeline*>(spSB->GetHandle()));
+    IFCPTR(static_cast<UIElement*>(element)->GetHandle());
+    IFC(static_cast<CTimeline*>(spSB->GetHandle())->SetTargetObject(static_cast<UIElement*>(element)->GetHandle()));
     IFC(spSB->get_Children(&spChildren));
 
     IFC(get_Edge(&direction))
@@ -1340,7 +1360,9 @@ _Check_return_ HRESULT PaneThemeTransition::CreateStoryboardImpl(
     #endif
 
     IFC(ctl::make(&spSB));
-    IFC(CoreImports::Storyboard_SetTarget(static_cast<CTimeline*>(spSB->GetHandle()), static_cast<UIElement*>(element)->GetHandle()));
+    IFCPTR(static_cast<CTimeline*>(spSB->GetHandle()));
+    IFCPTR(static_cast<UIElement*>(element)->GetHandle());
+    IFC(static_cast<CTimeline*>(spSB->GetHandle())->SetTargetObject(static_cast<UIElement*>(element)->GetHandle()));
     IFC(spSB->get_Children(&spChildren));
 
     IFC(get_Edge(&direction))
@@ -1524,7 +1546,9 @@ _Check_return_ HRESULT EntranceThemeTransition::CreateStoryboardImpl(
     #endif
 
     IFC(ctl::make(&spSB));
-    IFC(CoreImports::Storyboard_SetTarget(static_cast<CTimeline*>(spSB->GetHandle()), static_cast<UIElement*>(element)->GetHandle()));
+    IFCPTR(static_cast<CTimeline*>(spSB->GetHandle()));
+    IFCPTR(static_cast<UIElement*>(element)->GetHandle());
+    IFC(static_cast<CTimeline*>(spSB->GetHandle())->SetTargetObject(static_cast<UIElement*>(element)->GetHandle()));
     IFC(spSB->get_Children(&spChildren));
 
     IFC(ThemeGenerator::AddTimelinesForThemeAnimation(TAS_ENTERPAGE, TA_ENTERPAGE_TARGET, NULL, NULL, FALSE, sourceoffset, destoffset, spChildren.Get()));
@@ -1621,7 +1645,9 @@ _Check_return_ HRESULT AddDeleteRepositionHelperLoad(
 
     // prepare primary storyboard. We hold off on secondary storyboard since it is not always needed
     IFC_RETURN(ctl::make(&spPrimaryStoryboard));
-    IFC_RETURN(CoreImports::Storyboard_SetTarget(static_cast<CTimeline*>(spPrimaryStoryboard->GetHandle()), static_cast<UIElement*>(element)->GetHandle()));
+    IFCPTR_RETURN(static_cast<CTimeline*>(spPrimaryStoryboard->GetHandle()));
+    IFCPTR_RETURN(static_cast<UIElement*>(element)->GetHandle());
+    IFC_RETURN(static_cast<CTimeline*>(spPrimaryStoryboard->GetHandle())->SetTargetObject(static_cast<UIElement*>(element)->GetHandle()));
     IFC_RETURN(spPrimaryStoryboard->get_Children(&spPrimaryChildren));
     IFC_RETURN(storyboards->Append(spPrimaryStoryboard.Get()));
 
@@ -1743,7 +1769,9 @@ _Check_return_ HRESULT AddDeleteRepositionHelperUnload(
 
     // prepare primary storyboard. We hold off on secondary storyboard since it is not always needed
     IFC_RETURN(ctl::make(&spPrimaryStoryboard));
-    IFC_RETURN(CoreImports::Storyboard_SetTarget(static_cast<CTimeline*>(spPrimaryStoryboard->GetHandle()), static_cast<UIElement*>(element)->GetHandle()));
+    IFCPTR_RETURN(static_cast<CTimeline*>(spPrimaryStoryboard->GetHandle()));
+    IFCPTR_RETURN(static_cast<UIElement*>(element)->GetHandle());
+    IFC_RETURN(static_cast<CTimeline*>(spPrimaryStoryboard->GetHandle())->SetTargetObject(static_cast<UIElement*>(element)->GetHandle()));
     IFC_RETURN(spPrimaryStoryboard->get_Children(&spPrimaryChildren));
     IFC_RETURN(storyboards->Append(spPrimaryStoryboard.Get()));
 
@@ -1879,7 +1907,9 @@ _Check_return_ HRESULT AddDeleteRepositionHelperReparentAndLayout(
 
     // prepare primary storyboard. We hold off on secondary storyboard since it is not always needed
     IFC_RETURN(ctl::make(&spPrimaryStoryboard));
-    IFC_RETURN(CoreImports::Storyboard_SetTarget(static_cast<CTimeline*>(spPrimaryStoryboard->GetHandle()), static_cast<UIElement*>(element)->GetHandle()));
+    IFCPTR_RETURN(static_cast<CTimeline*>(spPrimaryStoryboard->GetHandle()));
+    IFCPTR_RETURN(static_cast<UIElement*>(element)->GetHandle());
+    IFC_RETURN(static_cast<CTimeline*>(spPrimaryStoryboard->GetHandle())->SetTargetObject(static_cast<UIElement*>(element)->GetHandle()));
     IFC_RETURN(spPrimaryStoryboard->get_Children(&spPrimaryChildren));
     IFC_RETURN(storyboards->Append(spPrimaryStoryboard.Get()));
 
@@ -1951,7 +1981,9 @@ _Check_return_ HRESULT AddDeleteRepositionHelperReparentAndLayout(
 
         // need two animations, one for the source column, one for the destination column (portalling) or for the crossfade
         IFC_RETURN(ctl::make(&spSecondaryStoryboard));
-        IFC_RETURN(CoreImports::Storyboard_SetTarget(static_cast<CTimeline*>(spSecondaryStoryboard->GetHandle()), static_cast<UIElement*>(element)->GetHandle()));
+        IFCPTR_RETURN(static_cast<CTimeline*>(spSecondaryStoryboard->GetHandle()));
+        IFCPTR_RETURN(static_cast<UIElement*>(element)->GetHandle());
+        IFC_RETURN(static_cast<CTimeline*>(spSecondaryStoryboard->GetHandle())->SetTargetObject(static_cast<UIElement*>(element)->GetHandle()));
         IFC_RETURN(spSecondaryStoryboard->get_Children(&spSecondaryChildren));
         IFC_RETURN(storyboards->Append(spSecondaryStoryboard.Get()));
 
@@ -2365,7 +2397,9 @@ _Check_return_ HRESULT ContentDialogOpenCloseThemeTransition::CreateStoryboardIm
 
     // Create the storyboard for ContentDialog Open or Close theme transition
     IFC(ctl::make(&spStoryboard));
-    IFC(CoreImports::Storyboard_SetTarget(static_cast<CTimeline*>(spStoryboard.Get()->GetHandle()), spElement.Cast<UIElement>()->GetHandle()));
+    IFCPTR(static_cast<CTimeline*>(spStoryboard.Get()->GetHandle()));
+    IFCPTR(spElement.Cast<UIElement>()->GetHandle());
+    IFC(static_cast<CTimeline*>(spStoryboard.Get()->GetHandle())->SetTargetObject(spElement.Cast<UIElement>()->GetHandle()));
 
     IFC(spStoryboard->get_Children(&spTimelines));
 

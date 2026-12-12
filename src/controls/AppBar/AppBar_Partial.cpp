@@ -2023,20 +2023,18 @@ AppBar::UpdateTargetForOverlayAnimations()
     {
         IFC_RETURN(m_overlayOpeningStoryboard->Stop());
 
-        IFC_RETURN(CoreImports::Storyboard_SetTarget(
-            static_cast<CTimeline*>(m_overlayOpeningStoryboard.Cast<Storyboard>()->GetHandle()),
-            m_overlayLayoutTransitionElement.get())
-            );
+        IFCPTR_RETURN(static_cast<CTimeline*>(m_overlayOpeningStoryboard.Cast<Storyboard>()->GetHandle()));
+        IFCPTR_RETURN(m_overlayLayoutTransitionElement.get());
+        IFC_RETURN(static_cast<CTimeline*>(m_overlayOpeningStoryboard.Cast<Storyboard>()->GetHandle())->SetTargetObject(m_overlayLayoutTransitionElement.get()));
     }
 
     if (m_overlayClosingStoryboard)
     {
         IFC_RETURN(m_overlayClosingStoryboard->Stop());
 
-        IFC_RETURN(CoreImports::Storyboard_SetTarget(
-            static_cast<CTimeline*>(m_overlayClosingStoryboard.Cast<Storyboard>()->GetHandle()),
-            m_overlayLayoutTransitionElement.get())
-            );
+        IFCPTR_RETURN(static_cast<CTimeline*>(m_overlayClosingStoryboard.Cast<Storyboard>()->GetHandle()));
+        IFCPTR_RETURN(m_overlayLayoutTransitionElement.get());
+        IFC_RETURN(static_cast<CTimeline*>(m_overlayClosingStoryboard.Cast<Storyboard>()->GetHandle())->SetTargetObject(m_overlayLayoutTransitionElement.get()));
     }
 
     return S_OK;

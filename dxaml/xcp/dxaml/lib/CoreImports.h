@@ -309,34 +309,6 @@ namespace CoreImports
         _In_ CVisualStateGroup* pVisualStateGroup,
         _Out_ CValue* pCurrentState);
 
-    _Check_return_ HRESULT Transform_Inverse(
-        _In_ CTransform* pTransform,
-        _Out_ CGeneralTransform **ppResult);
-
-    _Check_return_ HRESULT Transform_Transform(
-        _In_ void *pvTransform,
-        _In_ XPOINTF ptHit,
-        _Inout_ XPOINTF *pResult);
-
-    _Check_return_ HRESULT Transform_TransformBounds(
-        _In_ void *pvTransform,
-        _In_ XRECTF rectHit,
-        _Inout_ XRECTF *pResult);
-
-    _Check_return_ HRESULT InternalTransform_Inverse(
-        _In_ CInternalTransform* pTransform,
-        _Out_ CGeneralTransform **ppResult);
-
-    _Check_return_ HRESULT InternalTransform_Transform(
-        _In_ void *pvTransform,
-        _In_ XPOINTF ptHit,
-        _Inout_ XPOINTF *pResult);
-
-    _Check_return_ HRESULT InternalTransform_TransformBounds(
-        _In_ void *pvTransform,
-        _In_ XRECTF rectHit,
-        _Inout_ XRECTF *pResult);
-
     _Check_return_ HRESULT LayoutManager_ClearErrorOccurredDuringLayout(
         _In_ CCoreServices* pCore);
 
@@ -448,10 +420,6 @@ namespace CoreImports
         _In_ bool bIsForHorizontalSnapPoints,
         _In_ bool bNotifyChanges);
 
-    _Check_return_ HRESULT Storyboard_SetTarget(
-        _In_ CTimeline* pTimeline,
-        _In_ CDependencyObject* pTarget);
-
     // Raises a drag and drop event of the specified type. See InputManager.ProcessDragDrop.
     _Check_return_ HRESULT DragDrop_RaiseEvent(
         _In_ CContentRoot* contentRoot,
@@ -484,9 +452,6 @@ namespace CoreImports
     _Check_return_ HRESULT HostProperties_SetInvisibleHitTestMode(
         _In_ CCoreServices* pCore,
         _In_ bool bInvisibleHitTestMode);
-
-    _Check_return_ HRESULT CStoryboard_SetStoryboardStartedCallback(
-        _In_ std::function<HRESULT(CDependencyObject* /* storyboard */, CDependencyObject* /* target */)>* callback);
 
     _Check_return_ HRESULT Page_ValidatePropertyIfSwapChainBackgroundPanelChild(
         _In_ CCoreServices* pCore,

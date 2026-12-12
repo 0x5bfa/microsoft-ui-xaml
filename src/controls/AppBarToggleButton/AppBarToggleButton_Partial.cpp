@@ -369,7 +369,9 @@ AppBarToggleButton::CreateStoryboardForWidthAdjustmentsForLabelOnRightStyle(
     ctl::ComPtr<ObjectAnimationUsingKeyFrames> objectAnimation;
     IFC_RETURN(ctl::make(&objectAnimation));
 
-    IFC_RETURN(CoreImports::Storyboard_SetTarget(static_cast<CTimeline*>(objectAnimation->GetHandle()), GetHandle()));
+    IFCPTR_RETURN(static_cast<CTimeline*>(objectAnimation->GetHandle()));
+    IFCPTR_RETURN(GetHandle());
+    IFC_RETURN(static_cast<CTimeline*>(objectAnimation->GetHandle())->SetTargetObject(GetHandle()));
     IFC_RETURN(StoryboardFactory::SetTargetPropertyStatic(objectAnimation.Get(), wrl_wrappers::HStringReference(L"Width").Get()));
 
     ctl::ComPtr<wfc::IVector<xaml_animation::ObjectKeyFrame*>> objectKeyFrames;

@@ -6338,20 +6338,18 @@ ComboBox::UpdateTargetForOverlayAnimations()
     {
         IFC_RETURN(m_overlayOpeningStoryboard->Stop());
 
-        IFC_RETURN(CoreImports::Storyboard_SetTarget(
-            static_cast<CTimeline*>(m_overlayOpeningStoryboard.Cast<Storyboard>()->GetHandle()),
-            overlayElement.Cast<FrameworkElement>()->GetHandle())
-            );
+        IFCPTR_RETURN(static_cast<CTimeline*>(m_overlayOpeningStoryboard.Cast<Storyboard>()->GetHandle()));
+        IFCPTR_RETURN(overlayElement.Cast<FrameworkElement>()->GetHandle());
+        IFC_RETURN(static_cast<CTimeline*>(m_overlayOpeningStoryboard.Cast<Storyboard>()->GetHandle())->SetTargetObject(overlayElement.Cast<FrameworkElement>()->GetHandle()));
     }
 
     if (m_overlayClosingStoryboard)
     {
         IFC_RETURN(m_overlayClosingStoryboard->Stop());
 
-        IFC_RETURN(CoreImports::Storyboard_SetTarget(
-            static_cast<CTimeline*>(m_overlayClosingStoryboard.Cast<Storyboard>()->GetHandle()),
-            overlayElement.Cast<FrameworkElement>()->GetHandle())
-            );
+        IFCPTR_RETURN(static_cast<CTimeline*>(m_overlayClosingStoryboard.Cast<Storyboard>()->GetHandle()));
+        IFCPTR_RETURN(overlayElement.Cast<FrameworkElement>()->GetHandle());
+        IFC_RETURN(static_cast<CTimeline*>(m_overlayClosingStoryboard.Cast<Storyboard>()->GetHandle())->SetTargetObject(overlayElement.Cast<FrameworkElement>()->GetHandle()));
     }
 
     return S_OK;

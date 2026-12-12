@@ -49,6 +49,8 @@ public:
         bool fInverse = false
         ) final;
 
+    _Check_return_ HRESULT TransformBounds(_In_ XRECTF bounds, _Out_ XRECTF* transformed);
+
     virtual void GetTransform(_Out_ CMILMatrix *pMatrix) = 0;
 
     void EnsureWUCAnimationStarted(_Inout_ WinRTExpressionConversionContext* context) override;

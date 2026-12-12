@@ -669,10 +669,7 @@ public:
     }
 
     // CInternalTransform methods
-    _Check_return_ HRESULT static Transform(
-        _In_ void *pvInternalTransform,
-        _In_ XPOINTF ptHit,
-        _Inout_ XPOINTF *pResult);
+    _Check_return_ HRESULT TransformBounds(_In_ XRECTF bounds, _Out_ XRECTF* transformed);
 
     _Check_return_ HRESULT Inverse(_Outptr_ CGeneralTransform **ppResult);
 

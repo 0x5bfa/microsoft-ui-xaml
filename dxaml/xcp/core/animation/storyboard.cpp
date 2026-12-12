@@ -1254,21 +1254,6 @@ _Check_return_ HRESULT CStoryboard::GetDuration(
     return S_OK;
 }
 
-namespace CoreImports
-{
-    _Check_return_ HRESULT Storyboard_SetTarget(
-        _In_ CTimeline *pTimeline,
-        _In_ CDependencyObject *pDO )
-    {
-        IFCPTR_RETURN(pTimeline);
-        IFCPTR_RETURN(pDO);
-
-        IFC_RETURN( pTimeline->SetTargetObject(pDO) );
-
-        return S_OK;
-    }
-}
-
 CDependencyObject* CStoryboard::GetStandardNameScopeParent()
 {
     auto parent = CParallelTimeline::GetStandardNameScopeParent();

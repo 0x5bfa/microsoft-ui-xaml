@@ -500,12 +500,12 @@ IFACEMETHODIMP
 
             return pCallback(spStoryboard.Get(), spTarget.Get());
         };
-        IFC_RETURN(CoreImports::CStoryboard_SetStoryboardStartedCallback(&s_callback));
+        CStoryboard::SetStoryboardStartedCallback(&s_callback);
     }
     else
     {
         s_callback = nullptr;
-        IFC_RETURN(CoreImports::CStoryboard_SetStoryboardStartedCallback(nullptr));
+        CStoryboard::SetStoryboardStartedCallback(nullptr);
     }
     return S_OK;
 }

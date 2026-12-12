@@ -9,12 +9,14 @@ using namespace DirectUI;
 
 _Check_return_ HRESULT StoryboardFactory::SetTargetImpl(_In_ xaml_animation::ITimeline* pTimeline, _In_ xaml::IDependencyObject* pTarget)
 {
-    HRESULT hr = S_OK;
-
-    IFC(CoreImports::Storyboard_SetTarget(static_cast<CTimeline*>(static_cast<Timeline*>(pTimeline)->GetHandle()), static_cast<DependencyObject*>(pTarget)->GetHandle()));
-
-Cleanup:
-    RRETURN(hr);
+    IFCPTR_RETURN(pTimeline);
+    IFCPTR_RETURN(pTarget);
+    const auto timeline = static_cast<CTimeline*>(static_cast<Timeline*>(pTimeline)->GetHandle());
+    const auto target = static_cast<DependencyObject*>(pTarget)->GetHandle();
+    IFCPTR_RETURN(timeline);
+    IFCPTR_RETURN(target);
+    IFC_RETURN(timeline->SetTargetObject(target));
+    return S_OK;
 }
 
 _Check_return_ HRESULT DirectUI::Storyboard::SeekImpl(_In_ wf::TimeSpan offset)

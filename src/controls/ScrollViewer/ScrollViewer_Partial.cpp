@@ -10657,7 +10657,9 @@ _Check_return_ HRESULT ScrollViewer::ReflowAroundCoreInputViewOcclusions()
         ctl::ComPtr<ObjectAnimationUsingKeyFrames> objectAnimation;
         IFC_RETURN(ctl::make(&objectAnimation));
 
-        IFC_RETURN(CoreImports::Storyboard_SetTarget(static_cast<CTimeline*>(objectAnimation->GetHandle()), m_trElementRoot.Cast<FrameworkElement>()->GetHandle()));
+        IFCPTR_RETURN(static_cast<CTimeline*>(objectAnimation->GetHandle()));
+        IFCPTR_RETURN(m_trElementRoot.Cast<FrameworkElement>()->GetHandle());
+        IFC_RETURN(static_cast<CTimeline*>(objectAnimation->GetHandle())->SetTargetObject(m_trElementRoot.Cast<FrameworkElement>()->GetHandle()));
         IFC_RETURN(StoryboardFactory::SetTargetPropertyStatic(objectAnimation.Get(), wrl_wrappers::HStringReference(L"Margin").Get()));
 
         ctl::ComPtr<wfc::IVector<xaml_animation::ObjectKeyFrame*>> objectKeyFrames;

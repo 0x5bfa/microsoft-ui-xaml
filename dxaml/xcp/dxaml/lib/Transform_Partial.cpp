@@ -37,7 +37,7 @@ Transform::get_InverseCore(_Outptr_ IGeneralTransform** ppValue)
     IFCEXPECT(pCore);
     IFCEXPECT(ppValue);
 
-    IFC(CoreImports::Transform_Inverse(static_cast<CTransform*>(GetHandle()), &pGeneralTransform));
+    IFC(static_cast<CTransform*>(GetHandle())->Inverse(&pGeneralTransform));
 
     IFC(DirectUI::DependencyObject::GetRuntimeInterface(pGeneralTransform, &spDO));
     IFC(spDO.CopyTo(ppValue));
@@ -61,7 +61,11 @@ Transform::TransformBoundsCore(wf::Rect rect, _Out_ wf::Rect* pReturnValue)
     xrect.Width = rect.Width;
     xrect.Height = rect.Height;
 
-    IFC(CoreImports::Transform_TransformBounds(GetHandle(), xrect, &xrect2));
+    {
+        CTransform* transform = nullptr;
+        IFC(DoPointerCast(transform, GetHandle()));
+        IFC(transform->TransformBounds(xrect, &xrect2));
+    }
 
     pReturnValue->X = xrect2.X;
     pReturnValue->Y = xrect2.Y;
@@ -78,6 +82,7 @@ Transform::TryTransformCore(wf::Point inPoint, _Out_ wf::Point* pOutPoint, _Out_
     HRESULT hr = S_OK;
     XPOINTF xpoint = {};
     XPOINTF xpoint2 = {};
+    CTransform* transform = nullptr;
 
     IFCPTR(pOutPoint);
     IFCPTR(pReturnValue);
@@ -85,7 +90,8 @@ Transform::TryTransformCore(wf::Point inPoint, _Out_ wf::Point* pOutPoint, _Out_
     xpoint.x = inPoint.X;
     xpoint.y = inPoint.Y;
 
-    if (SUCCEEDED(CoreImports::Transform_Transform(GetHandle(), xpoint, &xpoint2)))
+    transform = do_pointer_cast<CTransform>(GetHandle());
+    if (transform && SUCCEEDED(transform->TransformPoints(&xpoint, &xpoint2)))
     {
         pOutPoint->X = xpoint2.x;
         pOutPoint->Y = xpoint2.y;

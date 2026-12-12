@@ -2213,7 +2213,9 @@ ApplicationBarService::CreateOverlayAnimations()
         ctl::ComPtr<Storyboard> localStoryboard;
         IFC_RETURN(ctl::make(&localStoryboard));
 
-        IFC_RETURN(CoreImports::Storyboard_SetTarget(static_cast<CTimeline*>(localStoryboard->GetHandle()), target));
+        IFCPTR_RETURN(static_cast<CTimeline*>(localStoryboard->GetHandle()));
+        IFCPTR_RETURN(target);
+        IFC_RETURN(static_cast<CTimeline*>(localStoryboard->GetHandle())->SetTargetObject(target));
 
         ctl::ComPtr<wfc::IVector<xaml_animation::Timeline*>> children;
         IFC_RETURN(localStoryboard->get_Children(&children));
@@ -2272,20 +2274,18 @@ ApplicationBarService::UpdateTargetForOverlayAnimations()
     {
         IFC_RETURN(m_overlayOpeningStoryboard->Stop());
 
-        IFC_RETURN(CoreImports::Storyboard_SetTarget(
-            static_cast<CTimeline*>(m_overlayOpeningStoryboard.Cast<Storyboard>()->GetHandle()),
-            overlayElement.Cast<FrameworkElement>()->GetHandle())
-            );
+        IFCPTR_RETURN(static_cast<CTimeline*>(m_overlayOpeningStoryboard.Cast<Storyboard>()->GetHandle()));
+        IFCPTR_RETURN(overlayElement.Cast<FrameworkElement>()->GetHandle());
+        IFC_RETURN(static_cast<CTimeline*>(m_overlayOpeningStoryboard.Cast<Storyboard>()->GetHandle())->SetTargetObject(overlayElement.Cast<FrameworkElement>()->GetHandle()));
     }
 
     if (m_overlayClosingStoryboard)
     {
         IFC_RETURN(m_overlayClosingStoryboard->Stop());
 
-        IFC_RETURN(CoreImports::Storyboard_SetTarget(
-            static_cast<CTimeline*>(m_overlayClosingStoryboard.Cast<Storyboard>()->GetHandle()),
-            overlayElement.Cast<FrameworkElement>()->GetHandle())
-            );
+        IFCPTR_RETURN(static_cast<CTimeline*>(m_overlayClosingStoryboard.Cast<Storyboard>()->GetHandle()));
+        IFCPTR_RETURN(overlayElement.Cast<FrameworkElement>()->GetHandle());
+        IFC_RETURN(static_cast<CTimeline*>(m_overlayClosingStoryboard.Cast<Storyboard>()->GetHandle())->SetTargetObject(overlayElement.Cast<FrameworkElement>()->GetHandle()));
     }
 
     return S_OK;

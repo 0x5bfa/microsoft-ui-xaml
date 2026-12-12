@@ -4,176 +4,19 @@
 #include "precomp.h"
 #include "MinMath.h"
 
-
-namespace CoreImports
+_Check_return_ HRESULT CTransform::TransformBounds(_In_ XRECTF bounds, _Out_ XRECTF* transformed)
 {
-    //------------------------------------------------------------------------
-    //
-    //  Synopsis:
-    //      Transform a point
-    //
-    //------------------------------------------------------------------------
-    _Check_return_
-    HRESULT
-    InternalTransform_Transform(
-        _In_ void *pvInternalTransform,
-        _In_ XPOINTF ptHit,
-        _Inout_ XPOINTF *pResult)
-    {
-        CInternalTransform *pInternalTransform = NULL;
-        IFC_RETURN(DoPointerCast(pInternalTransform, static_cast<CDependencyObject *>( pvInternalTransform )));
-
-        IFCPTR_RETURN(pResult);
-
-        IFC_RETURN(CInternalTransform::Transform(pInternalTransform, ptHit, pResult));
-
-        return S_OK;
-    }
-
-    //------------------------------------------------------------------------
-    //
-    //  Synopsis:
-    //      Transform a rect
-    //
-    //------------------------------------------------------------------------
-    _Check_return_
-    HRESULT
-    InternalTransform_TransformBounds(
-        _In_ void *pvInternalTransform,
-        _In_ XRECTF rectHit,
-        _Inout_ XRECTF *pResult)
-    {
-        HRESULT hr = S_OK;
-
-        CInternalTransform *pInternalTransform = NULL;
-        ITransformer *pTransformer = NULL;
-        IFC(DoPointerCast(pInternalTransform, static_cast<CDependencyObject *>( pvInternalTransform )));
-
-        pTransformer = pInternalTransform->GetTransformer();
-
-        IFCPTR(pResult);
-
-        IFC(CTransformer::TransformBounds(pTransformer, &rectHit, pResult, pInternalTransform->GetIsReverse()));
-
-    Cleanup:
-        ReleaseInterface(pTransformer);
-        RRETURN(hr);
-    }
-
-    //------------------------------------------------------------------------
-    //
-    //  Synopsis:
-    //      Get the inverse
-    //
-    //------------------------------------------------------------------------
-    _Check_return_
-    HRESULT
-    InternalTransform_Inverse(
-        _In_ CInternalTransform *pInternalTransform,
-        _Out_ CGeneralTransform **pResult)
-    {
-        IFCPTR_RETURN(pResult);
-        IFC_RETURN(pInternalTransform->Inverse(pResult));
-
-        return S_OK;
-    }
-
-    //------------------------------------------------------------------------
-    //
-    //  Synopsis:
-    //      Transform a point
-    //
-    //------------------------------------------------------------------------
-    _Check_return_
-    HRESULT
-    Transform_Transform(
-        _In_ void *pvTransform,
-        _In_ XPOINTF ptHit,
-        _Inout_ XPOINTF *pResult)
-    {
-        CTransform *pTransform = NULL;
-        IFC_RETURN(DoPointerCast(pTransform, static_cast<CDependencyObject*>(pvTransform)));
-
-        IFCPTR_RETURN(pResult);
-
-        IFC_RETURN(pTransform->TransformPoints(&ptHit, pResult));
-
-        return S_OK;
-    }
-
-    //------------------------------------------------------------------------
-    //
-    //  Synopsis:
-    //      Transform a rect
-    //
-    //------------------------------------------------------------------------
-    _Check_return_
-    HRESULT
-    Transform_TransformBounds(
-        _In_ void *pvTransform,
-        _In_ XRECTF rectHit,
-        _Inout_ XRECTF *pResult)
-    {
-        CTransform *pTransform = NULL;
-        CMILMatrix mat(FALSE);
-
-        IFC_RETURN(DoPointerCast(pTransform, static_cast<CDependencyObject *>( pvTransform )));
-
-        pTransform->GetTransform(&mat);
-
-        IFCPTR_RETURN(pResult);
-
-        mat.TransformBounds(&rectHit, pResult);
-
-        return S_OK;
-    }
-
-    //------------------------------------------------------------------------
-    //
-    //  Synopsis:
-    //      Get the inverse
-    //
-    //------------------------------------------------------------------------
-    _Check_return_
-    HRESULT
-    Transform_Inverse(
-        _In_ CTransform *pTransform,
-        _Out_ CGeneralTransform **pResult)
-    {
-        IFC_RETURN(pTransform->Inverse(pResult));
-
-        return S_OK;
-    }
+    CMILMatrix matrix(FALSE);
+    GetTransform(&matrix);
+    matrix.TransformBounds(&bounds, transformed);
+    return S_OK;
 }
 
-//------------------------------------------------------------------------
-//
-//  Synopsis:
-//      Public API to transform a point
-//
-//------------------------------------------------------------------------
-_Check_return_ HRESULT
-CInternalTransform::Transform(
-    _In_ void *pvInternalTransform,
-    _In_ XPOINTF ptHit,
-    _Inout_ XPOINTF *pResult
-    )
+_Check_return_ HRESULT CInternalTransform::TransformBounds(_In_ XRECTF bounds, _Out_ XRECTF* transformed)
 {
-    // Validate parameters
-    if ( pvInternalTransform == NULL
-      || pResult == NULL )
-    {
-        IFC_RETURN(E_INVALIDARG);
-    }
-    else
-    {
-        CInternalTransform *pGT = static_cast<CInternalTransform*>(pvInternalTransform);
-        IFCPTR_RETURN(pGT);
-
-        // Do the actual work
-        IFC_RETURN( pGT->TransformPoints( &ptHit, pResult, 1 ) );
-    }
-
+    xref_ptr<ITransformer> transformer;
+    transformer.attach(GetTransformer());
+    IFC_RETURN(CTransformer::TransformBounds(transformer.get(), &bounds, transformed, GetIsReverse()));
     return S_OK;
 }
 
