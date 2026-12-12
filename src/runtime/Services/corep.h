@@ -2173,6 +2173,8 @@ public:
         _In_opt_ CEventArgs* args,
         _In_ XUINT32 flags) { return E_NOTIMPL; }
 
+    virtual _Check_return_ HRESULT RaiseSizeChangedEvent(
+        _In_ CFrameworkElement* sender, const XSIZEF& previousSize, const XSIZEF& newSize) { return E_NOTIMPL; }
     virtual _Check_return_ HRESULT RaiseRenderingEvent(wf::TimeSpan renderingTime) { return E_NOTIMPL; }
     virtual _Check_return_ HRESULT RaiseRenderedEvent(wf::TimeSpan frameDuration) { return E_NOTIMPL; }
 

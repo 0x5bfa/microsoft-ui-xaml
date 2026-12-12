@@ -3830,7 +3830,7 @@ namespace Microsoft.UI.Xaml
     }
 
     [TypeFlags(IsCreateableFromXAML = false)]
-    [NativeName("CSizeChangedEventArgs")]
+    [ClassFlags(UsesCppWinRTImplementation = true)]
     [Guids(ClassGuid = "1b1829a5-a84c-44d0-abee-9a0ec040d8e1")]
     public sealed class SizeChangedEventArgs
      : Microsoft.UI.Xaml.RoutedEventArgs

@@ -18,6 +18,7 @@
 #include "TypeTable.g.h"
 #include "EnumValueTable.h"
 #include "ProjectedTypeMetadata.h"
+#include <winrt/Microsoft.UI.Xaml.h>
 #include <winrt/Microsoft.UI.Xaml.Media.h>
 
 // Namespaces.
@@ -8991,8 +8992,8 @@ extern const MetaDataTypeNameInfo c_aTypeNameInfos[KnownTypeCount] =
     },
     // Microsoft.UI.Xaml.SizeChangedEventArgs
     {
-        XSTRING_PTR_STORAGE(L"SizeChangedEventArgs"), // Name
-        XSTRING_PTR_STORAGE(L"Microsoft.UI.Xaml.SizeChangedEventArgs"), // Full name
+        DirectUI::ProjectedTypeName<winrt::Microsoft::UI::Xaml::SizeChangedEventArgs>(), // Name
+        DirectUI::ProjectedTypeFullName<winrt::Microsoft::UI::Xaml::SizeChangedEventArgs>(), // Full name
         KnownNamespaceIndex::Microsoft_UI_Xaml, // Declaring namespace index
     },
     // Microsoft.UI.Xaml.Media.Imaging.SoftwareBitmapSource
@@ -21539,7 +21540,7 @@ extern constexpr IID c_aTypeUUIDs[KnownTypeCount] =
     __uuidof(ABI::Microsoft::UI::Xaml::Controls::ISelectionChangedEventArgs),
     __uuidof(ABI::Microsoft::UI::Xaml::ISetter),
     __uuidof(ABI::Microsoft::UI::Xaml::Media::Animation::ISineEase),
-    __uuidof(ABI::Microsoft::UI::Xaml::ISizeChangedEventArgs),
+    DirectUI::ProjectedTypeId<winrt::Microsoft::UI::Xaml::SizeChangedEventArgs>(),
     __uuidof(ABI::Microsoft::UI::Xaml::Media::Imaging::ISoftwareBitmapSource),
     __uuidof(ABI::Microsoft::UI::Xaml::Media::ISolidColorBrush),
     __uuidof(ABI::Microsoft::UI::Xaml::Media::Animation::ISplineColorKeyFrame),

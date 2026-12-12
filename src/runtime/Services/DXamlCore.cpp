@@ -3,6 +3,7 @@
 
 #include "precomp.h"
 #include "CompositionTargetEventArgs.h"
+#include "SizeChangedEventArgs.h"
 #include <CoreWindow.h>
 #include "UserControl.g.h"
 #include "Control.g.h"
@@ -1737,9 +1738,7 @@ DXamlCore::RaiseEvent(_In_opt_ CDependencyObject* target, _In_ ManagedEvent even
 {
     HRESULT hr = S_OK;
     ctl::ComPtr<DependencyObject> spSender;
-    ctl::ComPtr<xaml::IFrameworkElement> spSenderAsIFE;
     ctl::ComPtr<IInspectable> spArgs;
-    ctl::ComPtr<xaml::ISizeChangedEventArgs> spSizeChangedArgs;
     bool isArgsTypeExist = false;
 
 #ifdef TRACE_EVENTS
@@ -1778,14 +1777,6 @@ DXamlCore::RaiseEvent(_In_opt_ CDependencyObject* target, _In_ ManagedEvent even
 
     switch (eventId)
     {
-        case ManagedEvent::ManagedEventSizeChanged:
-            {
-                IFC(spSender.As(&spSenderAsIFE));
-                IFC(spArgs.As(&spSizeChangedArgs));
-                IFC(spSenderAsIFE.Cast<FrameworkElement>()->OnSizeChanged(spSenderAsIFE.Get(), spSizeChangedArgs.Get()));
-            }
-            break;
-
         case ManagedEvent::ManagedEventLayoutUpdated:
             {
                 IFC(OnLayoutUpdated(ctl::as_iinspectable(spArgs.Get())));
@@ -2048,6 +2039,23 @@ _Check_return_ HRESULT DXamlCore::GetFocusManagerLosingFocusEventSource(_Outptr_
     *ppEventSource = pEventSource;
     ctl::addref_interface(pEventSource);
 
+    return S_OK;
+}
+
+_Check_return_ HRESULT DXamlCore::RaiseSizeChangedEvent(
+    _In_ CFrameworkElement* sender, const XSIZEF& previousSize, const XSIZEF& newSize)
+{
+    ctl::ComPtr<xaml::IFrameworkElement> projectedSender;
+    ctl::ComPtr<xaml::ISizeChangedEventArgs> args;
+    IFC_RETURN(CreateSizeChangedEventArgs(previousSize, newSize, args.ReleaseAndGetAddressOf()));
+    IFC_RETURN(DependencyObject::GetRuntimeInterface(sender, projectedSender.ReleaseAndGetAddressOf()));
+
+    const auto hr = projectedSender.Cast<FrameworkElement>()->OnSizeChanged(projectedSender.Get(), args.Get());
+    if (FAILED(hr))
+    {
+        ErrorHelper::ReportUnhandledError(hr);
+    }
+    IFC_RETURN(hr);
     return S_OK;
 }
 

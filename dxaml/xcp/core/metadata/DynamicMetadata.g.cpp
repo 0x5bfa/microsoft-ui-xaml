@@ -1146,7 +1146,6 @@ static_assert(sizeof(CXamlCompositionBrush::m_fallbackColor) == sizeof(uint32_t)
 #include "SelectionChangedEventArgs_Partial.h"
 #include "Setter.g.h"
 #include "SineEase.g.h"
-#include "SizeChangedEventArgs.g.h"
 #include "SoftwareBitmapSource_Partial.h"
 #include "SolidColorBrush.g.h"
 #include "SplineColorKeyFrame.g.h"

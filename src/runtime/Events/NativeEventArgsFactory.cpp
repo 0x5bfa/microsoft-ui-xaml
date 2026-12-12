@@ -40,7 +40,6 @@
 #include "NoFocusCandidateFoundEventArgs.h"
 #include "RightTappedEventArgs.h"
 #include "RoutedEventArgs.h"
-#include "SizeChangedEventArgs.h"
 #include "SplitViewPaneClosingEventArgs.h"
 #include "SvgImageSourceFailedEventArgs.h"
 #include "SvgImageSourceOpenedEventArgs.h"
@@ -91,7 +90,6 @@
 #include "PointerRoutedEventArgs.g.h"
 #include "RightTappedRoutedEventArgs.g.h"
 #include "RoutedEventArgs.g.h"
-#include "SizeChangedEventArgs.g.h"
 #include "SplitViewPaneClosingEventArgs.g.h"
 #include "SvgImageSourceFailedEventArgs.g.h"
 #include "SvgImageSourceOpenedEventArgs.g.h"
@@ -295,11 +293,6 @@ namespace DirectUI
     CEventArgs* AllocateRuntimeEventArgs(CRoutedEventArgs*, ConstructEventArgs construct, void* arguments)
     {
         return UnifiedEventArgs<CRoutedEventArgs, RoutedEventArgs>::Allocate(construct, arguments);
-    }
-
-    CEventArgs* AllocateRuntimeEventArgs(CSizeChangedEventArgs*, ConstructEventArgs construct, void* arguments)
-    {
-        return UnifiedEventArgs<CSizeChangedEventArgs, SizeChangedEventArgs>::Allocate(construct, arguments);
     }
 
     CEventArgs* AllocateRuntimeEventArgs(CSplitViewPaneClosingEventArgs*, ConstructEventArgs construct, void* arguments)

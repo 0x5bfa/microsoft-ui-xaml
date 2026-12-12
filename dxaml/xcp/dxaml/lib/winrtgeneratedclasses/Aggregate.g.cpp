@@ -82,7 +82,6 @@ using namespace DirectUI;
 #include "Setter.g.cpp"
 #include "SetterBase.g.cpp"
 #include "SetterBaseCollection.g.cpp"
-#include "SizeChangedEventArgs.g.cpp"
 #include "SizeHelper.g.cpp"
 #include "StaggerFunctionBase.g.cpp"
 #include "StartupEventArgs.g.cpp"

@@ -72,6 +72,9 @@
         <ClCompile Include="$(RuntimeSourcePath)\Events\CompositionTargetEventArgs.cpp">
             <AdditionalIncludeDirectories>$(XamlRuntimeProjections);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
         </ClCompile>
+        <ClCompile Include="$(RuntimeSourcePath)\Events\SizeChangedEventArgs.cpp">
+            <AdditionalIncludeDirectories>$(XamlRuntimeProjections);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+        </ClCompile>
         <ClCompile Include="..\PropertyPathStep.cpp"/>
         <ClCompile Include="..\PropertyPath.cpp"/>
         <ClCompile Include="..\DependencyObjectPropertyAccess.cpp"/>

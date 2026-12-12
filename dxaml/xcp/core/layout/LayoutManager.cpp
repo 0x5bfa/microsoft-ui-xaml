@@ -624,13 +624,7 @@ void CLayoutManager::RaiseSizeChangedEvents()
 
             if (auto layoutStorage = item.m_pElement->GetLayoutStorage())
             {
-                xref_ptr<CSizeChangedEventArgs> args = DirectUI::MakeRuntimeEventArgsRef<CSizeChangedEventArgs>(item.m_oldSize, item.m_pElement->RenderSize);
-                // AddRef for args is done on the managed side
-
-                IGNOREHR(m_pCoreServices->RaiseEvent(
-                    item.m_pElement,
-                    DirectUI::ManagedEvent::ManagedEventSizeChanged,
-                    args));
+                IGNOREHR(m_pCoreServices->RaiseSizeChangedEvent(item.m_pElement, item.m_oldSize, item.m_pElement->RenderSize));
             }
 
             XamlTelemetry::IndividualSizeChangedEnd(item.m_pElement);

@@ -7,6 +7,7 @@
 
 #undef WINRT_LEAN_AND_MEAN
 #include <winrt/Microsoft.UI.Xaml.Media.h>
+#include "RuntimeEventInterface.h"
 
 namespace DirectUI
 {
@@ -44,61 +45,10 @@ namespace DirectUI
             bool m_closed = false;
         };
 
-        // The generated interface methods use the lifetime and identity of their owning event object.
-        template <typename Derived, typename Interface>
-        class FrameEventArgsAbi : public winrt::impl::producer<Derived, Interface>
+        class RenderingEventArgsAbi final : public RuntimeEventInterface<RenderingEventArgsAbi, media::IRenderingEventArgs, FrameEventArgs>
         {
         public:
-            using InterfaceType = Interface;
-
-            explicit FrameEventArgsAbi(FrameEventArgs& owner) noexcept : m_owner(owner) {}
-
-            struct abi_guard
-            {
-                explicit abi_guard(FrameEventArgsAbi& abi)
-                {
-                    abi.m_owner.CheckReadable();
-                }
-            };
-
-            int32_t QueryInterface(winrt::guid const& iid, void** value) noexcept
-            {
-                return m_owner.QueryInterface(iid, value);
-            }
-
-            uint32_t AddRef() noexcept
-            {
-                return m_owner.AddRef();
-            }
-
-            uint32_t Release() noexcept
-            {
-                return m_owner.Release();
-            }
-
-            int32_t GetIids(winrt::impl::count_type* count, winrt::impl::guid_type** iids) noexcept
-            {
-                return m_owner.GetIids(count, iids);
-            }
-
-            int32_t abi_GetRuntimeClassName(void** name) noexcept
-            {
-                return m_owner.GetRuntimeClassName(reinterpret_cast<HSTRING*>(name));
-            }
-
-            int32_t abi_GetTrustLevel(winrt::Windows::Foundation::TrustLevel* level) noexcept
-            {
-                return m_owner.GetTrustLevel(reinterpret_cast<TrustLevel*>(level));
-            }
-
-        protected:
-            FrameEventArgs& m_owner;
-        };
-
-        class RenderingEventArgsAbi final : public FrameEventArgsAbi<RenderingEventArgsAbi, media::IRenderingEventArgs>
-        {
-        public:
-            using FrameEventArgsAbi::FrameEventArgsAbi;
+            using RuntimeEventInterface::RuntimeEventInterface;
             using MetadataClass = media::RenderingEventArgs;
             using AbiInterface = xaml_media::IRenderingEventArgs;
 
@@ -108,10 +58,10 @@ namespace DirectUI
             }
         };
 
-        class RenderedEventArgsAbi final : public FrameEventArgsAbi<RenderedEventArgsAbi, media::IRenderedEventArgs>
+        class RenderedEventArgsAbi final : public RuntimeEventInterface<RenderedEventArgsAbi, media::IRenderedEventArgs, FrameEventArgs>
         {
         public:
-            using FrameEventArgsAbi::FrameEventArgsAbi;
+            using RuntimeEventInterface::RuntimeEventInterface;
             using MetadataClass = media::RenderedEventArgs;
             using AbiInterface = xaml_media::IRenderedEventArgs;
 
@@ -151,38 +101,24 @@ namespace DirectUI
             HRESULT GetRuntimeClassNameImpl(_Out_ HSTRING* className) override
             {
                 constexpr auto name = winrt::name_of<typename Abi::MetadataClass>();
-                return WindowsCreateString(name.data(), static_cast<UINT32>(name.size()), className);
+                IFC_RETURN(WindowsCreateString(name.data(), static_cast<UINT32>(name.size()), className));
+                return S_OK;
             }
 
         private:
             Abi m_abi{ *this };
         };
-
-        template <typename Abi>
-        _Check_return_ HRESULT CreateFrameEventArgs(wf::TimeSpan time, _Outptr_ IInspectable** eventArgs)
-        {
-            *eventArgs = nullptr;
-
-            using ComEvent = ctl::ComObject<CompositionTargetEventArgs<Abi>>;
-            ctl::ComPtr<IInspectable> instance;
-            auto* object = ComEvent::ConstructInPlace(::operator new(sizeof(ComEvent)), nullptr, time);
-            instance.Attach(static_cast<ctl::ComBase*>(object));
-            IFC_RETURN(ctl::ComObjectBase::CreateInstanceBase(object));
-
-            *eventArgs = instance.Detach();
-            return S_OK;
-        }
     }
 
     _Check_return_ HRESULT CreateRenderingEventArgs(wf::TimeSpan renderingTime, _Outptr_ IInspectable** eventArgs)
     {
-        IFC_RETURN(CreateFrameEventArgs<RenderingEventArgsAbi>(renderingTime, eventArgs));
+        IFC_RETURN(CreateRuntimeEvent<CompositionTargetEventArgs<RenderingEventArgsAbi>>(eventArgs, renderingTime));
         return S_OK;
     }
 
     _Check_return_ HRESULT CreateRenderedEventArgs(wf::TimeSpan frameDuration, _Outptr_ IInspectable** eventArgs)
     {
-        IFC_RETURN(CreateFrameEventArgs<RenderedEventArgsAbi>(frameDuration, eventArgs));
+        IFC_RETURN(CreateRuntimeEvent<CompositionTargetEventArgs<RenderedEventArgsAbi>>(eventArgs, frameDuration));
         return S_OK;
     }
 

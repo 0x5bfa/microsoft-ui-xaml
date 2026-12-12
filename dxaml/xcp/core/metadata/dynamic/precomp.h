@@ -217,7 +217,6 @@
 #include "xcp_error.h"
 #include "ErrorEventArgs.h"
 #include "ParserErrorEventArgs.h"
-#include "SizeChangedEventArgs.h"
 #include "ContextMenuEventArgs.h"
 #include "DMContent.h"
 #include "DMViewport.h"

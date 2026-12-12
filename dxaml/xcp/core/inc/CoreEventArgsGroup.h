@@ -28,7 +28,6 @@
 #include "IsEnabledChangedEventArgs.h"
 #include "ContextMenuEventArgs.h"
 #include "VisualStateChangedEventArgs.h"
-#include "SizeChangedEventArgs.h"
 #include "TextChangedEventArgs.h"
 #include "TextControlPasteEventArgs.h"
 #include "TextControlCopyingToClipboardEventArgs.h"

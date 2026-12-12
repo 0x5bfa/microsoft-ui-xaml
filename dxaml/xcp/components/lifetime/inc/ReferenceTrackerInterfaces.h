@@ -50,7 +50,7 @@ namespace DirectUI
     // have no XAML shutdown hooks and are registered with a null value instead.
     interface ITrackedRuntimeObject
     {
-        // Called under the reference tracker lock to close access to the tracked interfaces.
+        // Closes access to the tracked interfaces before removing the registration.
         virtual void DisconnectTracking() = 0;
         virtual void BeginShutdown() = 0;
         virtual _Check_return_ HRESULT EndShutdown() = 0;

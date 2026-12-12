@@ -45,7 +45,6 @@ class CNoFocusCandidateFoundEventArgs;
 class CPointerEventArgs;
 class CRightTappedEventArgs;
 class CRoutedEventArgs;
-class CSizeChangedEventArgs;
 class CSplitViewPaneClosingEventArgs;
 class CStartupEventArgs;
 class CSvgImageSourceFailedEventArgs;
@@ -102,7 +101,6 @@ namespace DirectUI
     CEventArgs* AllocateRuntimeEventArgs(CPointerEventArgs*, ConstructEventArgs construct, void* arguments);
     CEventArgs* AllocateRuntimeEventArgs(CRightTappedEventArgs*, ConstructEventArgs construct, void* arguments);
     CEventArgs* AllocateRuntimeEventArgs(CRoutedEventArgs*, ConstructEventArgs construct, void* arguments);
-    CEventArgs* AllocateRuntimeEventArgs(CSizeChangedEventArgs*, ConstructEventArgs construct, void* arguments);
     CEventArgs* AllocateRuntimeEventArgs(CSplitViewPaneClosingEventArgs*, ConstructEventArgs construct, void* arguments);
     CEventArgs* AllocateRuntimeEventArgs(CStartupEventArgs*, ConstructEventArgs construct, void* arguments);
     CEventArgs* AllocateRuntimeEventArgs(CSvgImageSourceFailedEventArgs*, ConstructEventArgs construct, void* arguments);

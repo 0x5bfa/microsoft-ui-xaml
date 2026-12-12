@@ -10,7 +10,7 @@
 #include "DoubleAnimation.g.h"
 #include "Storyboard.g.h"
 #include "ScrollViewer.g.h"
-#include "SizeChangedEventArgs.g.h"
+#include "RoutedEventArgs.g.h"
 #include "IsEnabledChangedEventArgs.g.h"
 #include "CharacterReceivedRoutedEventArgs.g.h"
 #include "TextAlternativesAsyncOperation.h"
@@ -665,7 +665,9 @@ _Check_return_ HRESULT TextBox::OnSizeChanged(
 
         // Prevent this event from continuing to bubble up because we are animating from the
         // "old" value.
-        IFC(static_cast<SizeChangedEventArgs*>(pArgs)->SetHandled(TRUE));
+        ctl::ComPtr<RoutedEventArgs> routedArgs;
+        IFC(ctl::do_query_interface(routedArgs, pArgs));
+        IFC(routedArgs->SetHandled(true));
     }
 
 Cleanup:
