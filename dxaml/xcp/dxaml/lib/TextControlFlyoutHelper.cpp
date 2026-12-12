@@ -372,7 +372,7 @@ _Check_return_ HRESULT TextControlFlyout::ShowAt(wf::Point point, wf::Rect exclu
     IFC_RETURN(CloseIfOpen());
 
     // ShowAtStatic might return a failed HR if the pointer was released outside the window.
-    IGNOREHR(FlyoutBase::ShowAtStatic(GetFlyoutNoRef(), GetActiveOwnerNoRef(), point, exclusionRect, showMode));
+    IGNOREHR(CFlyoutBase::ShowAt(GetFlyoutNoRef(), GetActiveOwnerNoRef(), point, exclusionRect, showMode));
 
     return S_OK;
 }

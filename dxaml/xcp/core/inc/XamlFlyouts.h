@@ -21,17 +21,7 @@ namespace XamlFlyouts
 {
     _Check_return_ HRESULT GetParentMenuFlyoutSubItem(_In_ CDependencyObject* nativeDO, _Outptr_ CDependencyObject** ppMenuFlyoutSubItem);
 
-    _Check_return_ HRESULT FlyoutBase_ShowAt(_In_ CFlyoutBase* pFlyoutBase, _In_ CFrameworkElement* pTarget);
-
-    _Check_return_ HRESULT FlyoutBase_ShowAt(_In_ CFlyoutBase* pFlyoutBase, _In_ CFrameworkElement* pTarget, _In_ wf::Point point, _In_ wf::Rect exclusionRect, _In_ xaml_primitives::FlyoutShowMode flyoutShowMode);
-
     _Check_return_ HRESULT MenuFlyout_ShowAt(_In_ CMenuFlyout* pMenuFlyout, _In_ CUIElement* pTarget, _In_ wf::Point point);
-
-    _Check_return_ HRESULT FlyoutBase_CloseOpenFlyout(_In_opt_ CFlyoutBase* parentFlyout);
-
-    _Check_return_ HRESULT FlyoutBase_OnClosing(_In_ CFlyoutBase* object, _Out_ bool* cancel);
-
-    _Check_return_ HRESULT FlyoutBase_GetPlacementTargetNoRef(_In_ CFlyoutBase* flyout, _Outptr_ CFrameworkElement** placementTarget);
 
     _Check_return_ HRESULT TextControlFlyout_ShowAt(_In_ CFlyoutBase* flyoutBase, _In_ CFrameworkElement* target, wf::Point point, wf::Rect exclusionRect, xaml_primitives::FlyoutShowMode flyoutShowMode);
 

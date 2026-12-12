@@ -3,7 +3,6 @@
 
 #include "precomp.h"
 #include "XamlFlyouts.h"
-#include <FlyoutBase.g.h>
 #include <FlyoutPresenter_Partial.h>
 #include <MenuFlyout.g.h>
 #include <MenuFlyoutPresenter.g.h>
@@ -19,34 +18,9 @@ namespace XamlFlyouts
         return DirectUI::MenuFlyoutPresenter::GetParentMenuFlyoutSubItem(nativeDO, ppMenuFlyoutSubItem);
     }
 
-    _Check_return_ HRESULT FlyoutBase_ShowAt(_In_ CFlyoutBase* pFlyoutBase, _In_ CFrameworkElement* pTarget)
-    {
-        return DirectUI::FlyoutBase::ShowAtStatic(pFlyoutBase, pTarget);
-    }
-
-    _Check_return_ HRESULT FlyoutBase_ShowAt(_In_ CFlyoutBase* pFlyoutBase, _In_ CFrameworkElement* pTarget, _In_ wf::Point point, _In_ wf::Rect exclusionRect, _In_ xaml_primitives::FlyoutShowMode flyoutShowMode)
-    {
-        return DirectUI::FlyoutBase::ShowAtStatic(pFlyoutBase, pTarget, point, exclusionRect, flyoutShowMode);
-    }
-
     _Check_return_ HRESULT MenuFlyout_ShowAt(_In_ CMenuFlyout* pMenuFlyout, _In_ CUIElement* pTarget, _In_ wf::Point point)
     {
         return DirectUI::MenuFlyout::ShowAtStatic(pMenuFlyout, pTarget, point);
-    }
-
-    _Check_return_ HRESULT FlyoutBase_CloseOpenFlyout(_In_opt_ CFlyoutBase* parentFlyout)
-    {
-        return DirectUI::FlyoutBase::CloseOpenFlyout(parentFlyout);
-    }
-
-    _Check_return_ HRESULT FlyoutBase_OnClosing(_In_ CFlyoutBase* object, _Out_ bool* cancel)
-    {
-        return DirectUI::FlyoutBase::OnClosingStatic(object, cancel);
-    }
-
-    _Check_return_ HRESULT FlyoutBase_GetPlacementTargetNoRef(_In_ CFlyoutBase* flyout, _Outptr_ CFrameworkElement** placementTarget)
-    {
-        return DirectUI::FlyoutBase::GetPlacementTargetNoRef(flyout, placementTarget);
     }
 
     _Check_return_ HRESULT TextControlFlyout_ShowAt(_In_ CFlyoutBase* flyoutBase, _In_ CFrameworkElement* target, wf::Point point, wf::Rect exclusionRect, xaml_primitives::FlyoutShowMode flyoutShowMode)

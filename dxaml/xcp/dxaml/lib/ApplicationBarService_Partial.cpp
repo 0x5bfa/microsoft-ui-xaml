@@ -958,7 +958,7 @@ ApplicationBarService::OpenApplicationBar(_In_ AppBar* pAppBar, _In_ DirectUI::A
     if (applicationBarIsRegistered)
     {
         // As per requirements, opening an AppBar should close any open FlyoutBase.
-        IFC(FlyoutBase::CloseOpenFlyout());
+        IFC(CFlyoutBase::CloseOpenFlyout());
     }
 
 Cleanup:
@@ -984,7 +984,7 @@ ApplicationBarService::CloseApplicationBar(_In_ AppBar* pAppBar, _In_ DirectUI::
         // Close any open FlyoutBase when AppBar is closing.
         // This is applicable when AppBar is closed by Win+Z or by right-click.  Other Flyouts will be
         // closed by light-dismiss prior to closing AppBar.
-        IFC(FlyoutBase::CloseOpenFlyout());
+        IFC(CFlyoutBase::CloseOpenFlyout());
     }
 
 Cleanup:

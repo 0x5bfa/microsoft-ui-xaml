@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include <FlyoutBase.h>
 #include "NativeEventArgsFactory.h"
 #include "InputManager.h"
 #include "PointerInputProcessor.h"
@@ -1125,7 +1126,7 @@ _Check_return_ HRESULT PointerInputProcessor::HitTestWithLightDismissAwareness(
 
                                 if (auto associatedFlyoutNoRef = popup->GetAssociatedFlyoutNoRef())
                                 {
-                                    IFC_RETURN(XamlFlyouts::FlyoutBase_GetPlacementTargetNoRef(associatedFlyoutNoRef, &placementTargetNoRef));
+                                    IFC_RETURN(associatedFlyoutNoRef->GetPlacementTargetNoRef(&placementTargetNoRef));
                                 }
 
                                 if (placementTargetNoRef->IsAncestorOf(subtreeHitTestDO))
@@ -1166,7 +1167,7 @@ _Check_return_ HRESULT PointerInputProcessor::HitTestWithLightDismissAwareness(
                                 associatedFlyout = contactPopup->GetAssociatedFlyoutNoRef();
                             }
 
-                            IFC_RETURN(XamlFlyouts::FlyoutBase_CloseOpenFlyout(associatedFlyout));
+                            IFC_RETURN(CFlyoutBase::CloseOpenFlyout(associatedFlyout));
                         }
                         else if (popupRoot)
                         {

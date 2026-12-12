@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include <FlyoutBase.h>
 
 #include <XamlDragDrop.h>
 #include <XamlFlyouts.h>
@@ -3784,7 +3785,7 @@ CPopup::OnClosing(_Out_ bool* cancel)
     // If this popup is associated with a flyout, then give it a chance to cancel closing.
     if (IsFlyout())
     {
-        IFC_RETURN(XamlFlyouts::FlyoutBase_OnClosing(m_associatedFlyoutWeakRef.lock_noref(), cancel));
+        IFC_RETURN(CFlyoutBase::NotifyClosing(m_associatedFlyoutWeakRef.lock_noref(), cancel));
     }
 
     return S_OK;

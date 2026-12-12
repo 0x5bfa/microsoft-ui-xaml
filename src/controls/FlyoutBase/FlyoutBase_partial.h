@@ -26,6 +26,7 @@ namespace DirectUI
     PARTIAL_CLASS(FlyoutBase)
     {
         friend class DxamlCoreTestHooks;
+        friend class ::CFlyoutBase;
     public:
 
     enum class PreferredJustification
@@ -44,9 +45,6 @@ namespace DirectUI
         FlyoutBase();
 
         ~FlyoutBase() override;
-
-        // Helper for getting FlyoutMetadata and closing open flyout.
-        static _Check_return_ HRESULT CloseOpenFlyout(_In_opt_ CFlyoutBase* parentFlyoutCore = nullptr);
 
         static _Check_return_ HRESULT HideFlyout(_In_ CFlyoutBase* flyout);
 
@@ -90,21 +88,6 @@ namespace DirectUI
         _Check_return_ HRESULT put_IsLightDismissOverlayEnabledImpl(BOOLEAN value);
 
         _Check_return_ HRESULT get_IsConstrainedToRootBoundsImpl(_Out_ BOOLEAN* pValue);
-
-        // Callback for ShowAt() from core layer
-        static _Check_return_ HRESULT ShowAtStatic(
-            _In_ CFlyoutBase* pCoreFlyoutBase,
-            _In_ CFrameworkElement* pCoreTarget);
-
-        // Callback for ShowAt() from core layer
-        static _Check_return_ HRESULT ShowAtStatic(
-            _In_ CFlyoutBase* pFlyoutBase,
-            _In_ CFrameworkElement* pTarget,
-            wf::Point point,
-            wf::Rect exclusionRect,
-            xaml_primitives::FlyoutShowMode flyoutShowMode);
-
-        static _Check_return_ HRESULT OnClosingStatic(_In_ CFlyoutBase* object, _Out_ bool* cancel);
 
         static const FLOAT FlyoutMargin;
 
@@ -219,9 +202,6 @@ namespace DirectUI
         // Helper method to set/clear m_tpPlacementTarget and maintain associated state and event handlers.
         _Check_return_ HRESULT SetPlacementTarget(_In_opt_ xaml::IFrameworkElement* pPlacementTarget);
     public:
-       static _Check_return_ HRESULT GetPlacementTargetNoRef(
-           _In_ CFlyoutBase* flyout,
-           _Outptr_ CFrameworkElement** placementTarget);
 
     private:
         // Initializes popup and presenter on the first call, synchronizes properties, raises opening
@@ -344,7 +324,7 @@ namespace DirectUI
 
         // Placement target and placement mode saved while the flyout is open
         TrackerPtr<xaml::IFrameworkElement> m_tpPlacementTarget;
-        MajorPlacementMode m_majorPlacementMode;
+        MajorPlacementMode& MajorPlacement();
         PreferredJustification m_preferredJustification = PreferredJustification::Center;
 
         TrackerPtr<xaml_controls::IControl> m_tpPresenter;

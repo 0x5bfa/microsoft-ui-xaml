@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include <FlyoutBase.h>
 
 #include <XamlDragDrop.h>
 #include <XamlFlyouts.h>
@@ -12770,7 +12771,7 @@ _Check_return_ HRESULT CUIElement::OnContextRequestedCore(
                 }
                 else
                 {
-                    IFC_RETURN(XamlFlyouts::FlyoutBase_ShowAt(flyout.get(), frameworkElementNoRef, point, RectUtil::CreateEmptyRect(), xaml_primitives::FlyoutShowMode_Standard));
+                    IFC_RETURN(CFlyoutBase::ShowAt(flyout.get(), frameworkElementNoRef, point, RectUtil::CreateEmptyRect(), xaml_primitives::FlyoutShowMode_Standard));
                 }
             }
             else if (flyout->GetTypeIndex() == KnownTypeIndex::MenuFlyout && gotPoint)
@@ -12789,7 +12790,7 @@ _Check_return_ HRESULT CUIElement::OnContextRequestedCore(
                 }
                 else
                 {
-                    IFC_RETURN(XamlFlyouts::FlyoutBase_ShowAt(flyout.get(), frameworkElementNoRef));
+                    IFC_RETURN(CFlyoutBase::ShowAt(flyout.get(), frameworkElementNoRef));
                 }
             }
 

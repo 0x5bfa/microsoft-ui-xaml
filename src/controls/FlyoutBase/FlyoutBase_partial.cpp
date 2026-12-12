@@ -811,8 +811,11 @@ FlyoutBase::FlyoutBase()
     , m_isLightDismissOverlayEnabled(TRUE)
 {
     DBG_FLYOUT_TRACE(L">>> FlyoutBase::FlyoutBase()");
+}
 
-    m_majorPlacementMode = GetMajorPlacementFromPlacement(g_defaultPlacementMode);
+FlyoutBase::MajorPlacementMode& FlyoutBase::MajorPlacement()
+{
+    return static_cast<CFlyoutBase*>(GetHandle())->m_majorPlacementMode;
 }
 
 FlyoutBase::~FlyoutBase()
@@ -1287,7 +1290,7 @@ _Check_return_ HRESULT FlyoutBase::Open()
 
     ctl::ComPtr<IFrameworkElement> presenterAsFE;
     IFC_RETURN(m_tpPresenter.As(&presenterAsFE));
-    if (m_majorPlacementMode == MajorPlacementMode::Full)
+    if (MajorPlacement() == MajorPlacementMode::Full)
     {
         // In full mode we don't need to measure the presenter's size to determine placement.
         // By default Popup will give it infinite size, which we don't want for perf reasons.
@@ -1323,7 +1326,7 @@ _Check_return_ HRESULT FlyoutBase::Open()
 
     xaml_primitives::FlyoutPlacementMode placementMode = g_defaultPlacementMode;
     IFC_RETURN(GetEffectivePlacement(&placementMode));
-    m_majorPlacementMode = GetMajorPlacementFromPlacement(placementMode);
+    MajorPlacement() = GetMajorPlacementFromPlacement(placementMode);
     m_preferredJustification = GetJustificationFromPlacementMode(placementMode);
 
     flyoutMetadata->SetOpenFlyout(this, m_tpPlacementTarget.Get());
@@ -1697,13 +1700,13 @@ _Check_return_ HRESULT FlyoutBase::ValidateAndSetParameters(
         IFC_RETURN(E_INVALIDARG);
     }
 
-    m_majorPlacementMode = majorplacementMode;
+    MajorPlacement() = majorplacementMode;
     IFC_RETURN(SetPlacementTarget(pPlacementTarget));
 
     // Find out placement target bounds when it's guaranteed to be in visual tree in case if it goes away
     // (as would be the case in flyout invoked by element from another flyout).
     IFC_RETURN(CalculatePlacementTargetBoundsPrivate(
-          &m_majorPlacementMode,
+          &MajorPlacement(),
           spPlacementTarget.Get(),
           &m_placementTargetBounds,
           &m_allowPlacementFallbacks));
@@ -1813,7 +1816,7 @@ _Check_return_ HRESULT FlyoutBase::PerformPlacement(
         m_tpPlacementTarget.Cast<FrameworkElement>(),
         m_isTargetPositionSet,
         m_targetPoint,
-        m_majorPlacementMode == MajorPlacementMode::Full,
+        MajorPlacement() == MajorPlacementMode::Full,
         &availableWindowRect));
 
     // If placement target is in live tree, get its coordinates.  If not, reuse ones cached when FlyoutBase
@@ -1822,7 +1825,7 @@ _Check_return_ HRESULT FlyoutBase::PerformPlacement(
     if (m_tpPlacementTarget.Cast<FrameworkElement>()->IsInLiveTree())
     {
         IFC(CalculatePlacementTargetBoundsPrivate(
-            &m_majorPlacementMode,
+            &MajorPlacement(),
             m_tpPlacementTarget.Get(),
             &m_placementTargetBounds,
             &m_allowPlacementFallbacks,
@@ -1834,7 +1837,7 @@ _Check_return_ HRESULT FlyoutBase::PerformPlacement(
     // Reverse meaning of left and right for RTL.
     // Popup's coordinates (0, 0) are always in upper-left hand corner.
     GetEffectivePlacementMode(
-        m_majorPlacementMode,
+        MajorPlacement(),
         placementTargetFlowDirection,
         &effectivePlacementMode);
 
@@ -2775,7 +2778,7 @@ Cleanup:
     RRETURN(hr);
 }
 
-_Check_return_ HRESULT FlyoutBase::CloseOpenFlyout(_In_opt_ CFlyoutBase* parentFlyoutCore)
+_Check_return_ HRESULT CFlyoutBase::CloseOpenFlyout(_In_opt_ CFlyoutBase* parentFlyoutCore)
 {
     DBG_FLYOUT_TRACE(L">>> FlyoutBase::CloseOpenFlyout()");
 
@@ -2980,7 +2983,7 @@ FlyoutBase::NotifyInputPaneStateChange(
     {
         bottomAppBarVerticalCorrection = m_cachedInputPaneHeight / zoomScale;
 
-        if (m_presenterResized && m_majorPlacementMode != FlyoutBase::MajorPlacementMode::Full)
+        if (m_presenterResized && MajorPlacement() != FlyoutBase::MajorPlacementMode::Full)
         {
             // The presenter's size was reduced by us to fit it on screen.
             // Now that the IHM is going away, let it size itself again.
@@ -3038,12 +3041,10 @@ FlyoutBase::SetPlacementTarget(_In_opt_ IFrameworkElement* pPlacementTarget)
     return S_OK;
 }
 
-/* static */ _Check_return_ HRESULT FlyoutBase::GetPlacementTargetNoRef(
-    _In_ CFlyoutBase* flyout,
-    _Outptr_ CFrameworkElement** placementTarget)
+_Check_return_ HRESULT CFlyoutBase::GetPlacementTargetNoRef(_Outptr_ CFrameworkElement** placementTarget)
 {
     ctl::ComPtr<DependencyObject> flyoutPeer;
-    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(flyout, &flyoutPeer));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(this, &flyoutPeer));
     ASSERT(ctl::is<IFlyoutBase>(flyoutPeer));
 
     *placementTarget = static_cast<CFrameworkElement*>(flyoutPeer.Cast<FlyoutBase>()->m_tpPlacementTarget.Cast<FrameworkElement>()->GetHandle());
@@ -3784,8 +3785,7 @@ FlyoutBase::FindParentFlyoutFromElement(
     return S_OK;
 }
 
-// Callback for ShowAt() from core layer
-_Check_return_ HRESULT FlyoutBase::ShowAtStatic(
+_Check_return_ HRESULT CFlyoutBase::ShowAt(
     _In_ CFlyoutBase* pCoreFlyoutBase,
     _In_ CFrameworkElement* pCoreTarget)
 {
@@ -3805,8 +3805,7 @@ _Check_return_ HRESULT FlyoutBase::ShowAtStatic(
     return S_OK;
 }
 
-// Callback for ShowAt() from core layer
-_Check_return_ HRESULT FlyoutBase::ShowAtStatic(
+_Check_return_ HRESULT CFlyoutBase::ShowAt(
     _In_ CFlyoutBase* pFlyoutBase,
     _In_ CFrameworkElement* pTarget,
     wf::Point point,
@@ -3864,7 +3863,7 @@ _Check_return_ HRESULT FlyoutBase::get_IsConstrainedToRootBoundsImpl(_Out_ BOOLE
 }
 
 _Check_return_ HRESULT
-FlyoutBase::OnClosingStatic(_In_ CFlyoutBase* object, _Out_ bool* cancel)
+CFlyoutBase::NotifyClosing(_In_ CFlyoutBase* object, _Out_ bool* cancel)
 {
     ctl::ComPtr<DependencyObject> peer;
     IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(object, &peer));

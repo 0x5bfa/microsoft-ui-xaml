@@ -3,6 +3,15 @@
 
 #pragma once
 
+#include <NamespaceAliases.h>
+#include <fwd/windows.foundation.h>
+
+class CFrameworkElement;
+namespace DirectUI { class FlyoutBase; }
+XAML_ABI_NAMESPACE_BEGIN
+namespace Microsoft::UI::Xaml::Controls::Primitives { enum FlyoutShowMode : int; }
+XAML_ABI_NAMESPACE_END
+
 // FlyoutBase is DependencyObject and x:Name registration for
 // framework objects is performed on UIElement level, flyout needs to
 // have an object in core which will override EnterImpl method to register
@@ -24,6 +33,12 @@ public:
 
     DECLARE_UNIFIED_CREATE();
 
+    static _Check_return_ HRESULT ShowAt(_In_ CFlyoutBase* flyout, _In_ CFrameworkElement* target);
+    static _Check_return_ HRESULT ShowAt(_In_ CFlyoutBase* flyout, _In_ CFrameworkElement* target, wf::Point point, wf::Rect exclusionRect, xaml_primitives::FlyoutShowMode showMode);
+    static _Check_return_ HRESULT NotifyClosing(_In_ CFlyoutBase* flyout, _Out_ bool* cancel);
+    static _Check_return_ HRESULT CloseOpenFlyout(_In_opt_ CFlyoutBase* parentFlyout = nullptr);
+    _Check_return_ HRESULT GetPlacementTargetNoRef(_Outptr_ CFrameworkElement** placementTarget);
+
     KnownTypeIndex GetTypeIndex() const override
     {
         return DependencyObjectTraits<CFlyoutBase>::Index;
@@ -43,6 +58,9 @@ protected:
     _Check_return_ HRESULT LeaveImpl(_In_ CDependencyObject *pNamescopeOwner, _In_ LeaveParams params) override;
 
 private:
+    friend class DirectUI::FlyoutBase;
+    MajorPlacementMode m_majorPlacementMode = MajorPlacementMode::Top;
+
     struct OnPlacementUpdatedSubscriber
     {
         OnPlacementUpdatedSubscriber(xref::weakref_ptr<CDependencyObject> ipTarget,
