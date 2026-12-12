@@ -556,16 +556,6 @@ namespace DirectUI
             _In_ CDependencyObject* pDO,
             _In_ const PropertyChangedParams& args);
 
-        static _Check_return_ HRESULT GetDefaultValueCallback(
-            _In_ CDependencyObject* pReferenceObject,
-            _In_ const CDependencyProperty* pDP,
-            _Out_ CValue* pValue);
-
-        static _Check_return_ HRESULT SetBindingCallback(
-            _In_ CDependencyObject* pTarget,
-            _In_ KnownPropertyIndex propertyId,
-            _In_ CDependencyObject* pBinding);
-
         static _Check_return_ HRESULT AddPeerReferenceToItemCallback(
             _In_ CDependencyObject* nativeSource,
             _In_ CDependencyObject* nativeTarget);
@@ -581,21 +571,6 @@ namespace DirectUI
             _In_ bool bPreservePegNoRef = false,
             _In_opt_ IInspectable* pNewValueOuter = nullptr,
             _Outptr_opt_result_maybenull_ IInspectable** ppOldValueOuter = nullptr);
-
-        static _Check_return_ HRESULT EnterImpl(
-            _In_ CDependencyObject* nativeDO,
-            _In_ CDependencyObject* nativeNamescopeOwner,
-            _In_ bool bLive,
-            _In_ bool bSkipNameRegistration,
-            _In_ bool bCoercedIsEnabled,
-            _In_ bool bUseLayoutRounding);
-
-        static _Check_return_ HRESULT LeaveImpl(
-            _In_ CDependencyObject* nativeDO,
-            _In_ CDependencyObject* nativeNamescopeOwner,
-            _In_ bool bLive, _In_ bool bSkipNameRegistration,
-            _In_ bool bCoercedIsEnabled,
-            _In_ bool bVisualTreeBeingReset);
 
         static _Check_return_ HRESULT SetFocusedElement(
             _In_ DependencyObject* pFocusedElement,
@@ -735,14 +710,6 @@ namespace DirectUI
                 pDO = NULL;
             }
         }
-
-    public:
-        static _Check_return_ HRESULT NotifyDeferredElementStateChangedStatic(
-            _In_ CDependencyObject* parent,
-            _In_ KnownPropertyIndex propertyIndex,
-            _In_ DeferredElementStateChange state,
-            _In_ UINT32 collectionIndex,
-            _In_ CDependencyObject* realizedElement);
 
     protected:
         virtual _Check_return_ HRESULT NotifyDeferredElementStateChanged(

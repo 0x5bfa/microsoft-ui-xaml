@@ -67,6 +67,7 @@
         (*((CDependencyObject **) &((XUINT8 *) this)[o]))->Release()
 
 class CDependencyProperty;
+enum class DeferredElementStateChange;
 class CPropertyBase;
 class CValue;
 class CClassInfo;
@@ -1153,6 +1154,12 @@ protected:
 
 public:
     _Check_return_ HRESULT NotifyThemeChanged(_In_ Theming::Theme theme, bool forceRefresh = false);
+    _Check_return_ HRESULT GetProjectedDefaultValue(_In_ const CDependencyProperty* pDP, _Out_ CValue* pValue);
+    _Check_return_ HRESULT ApplyMarkupBinding(KnownPropertyIndex propertyId, _In_ CDependencyObject* pBinding);
+    _Check_return_ HRESULT EnterProjection(_In_ const EnterParams& params);
+    _Check_return_ HRESULT LeaveProjection(_In_ const LeaveParams& params);
+    _Check_return_ HRESULT NotifyDeferredElementStateChanged(KnownPropertyIndex propertyIndex, DeferredElementStateChange state, UINT32 collectionIndex, _In_ CDependencyObject* realizedElement);
+
     _Check_return_ HRESULT RefreshExpressionsOnThemeChange(_In_ Theming::Theme theme, _In_ bool forceRefresh);
 
     // Notifies us that a DP's value is going to be set from a ThemeResourceExpression in the framework.

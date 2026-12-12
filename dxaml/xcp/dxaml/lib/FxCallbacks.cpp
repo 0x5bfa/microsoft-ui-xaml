@@ -520,21 +520,6 @@ public:
 
 namespace FxCallbacks
 {
-    _Check_return_ HRESULT DependencyObject_EnterImpl(_In_ CDependencyObject* nativeDO, _In_ CDependencyObject* nativeNamescopeOwner, _In_ bool bLive, _In_ bool bSkipNameRegistration, _In_ bool bCoercedIsEnabled, _In_ bool bUseLayoutRounding)
-        { return DirectUI::DependencyObject::EnterImpl(nativeDO, nativeNamescopeOwner, bLive, bSkipNameRegistration, bCoercedIsEnabled, bUseLayoutRounding); }
-
-    _Check_return_ HRESULT DependencyObject_LeaveImpl(_In_ CDependencyObject* nativeDO, _In_ CDependencyObject* nativeNamescopeOwner, _In_ bool bLive, _In_ bool bSkipNameRegistration, _In_ bool bCoercedIsEnabled, _In_ bool bVisualTreeBeingReset)
-        { return DirectUI::DependencyObject::LeaveImpl(nativeDO, nativeNamescopeOwner, bLive, bSkipNameRegistration, bCoercedIsEnabled, bVisualTreeBeingReset); }
-
-    _Check_return_ HRESULT DependencyObject_SetBinding(_In_ CDependencyObject* nativeTarget, _In_ KnownPropertyIndex propertyId, _In_ CDependencyObject* pBinding)
-        { return DirectUI::DependencyObject::SetBindingCallback(nativeTarget, propertyId, pBinding); }
-
-    _Check_return_ HRESULT DependencyObject_GetDefaultValue(_In_ CDependencyObject* pReferenceObject, _In_ const CDependencyProperty* pDP, _Out_ CValue* pValue)
-        { return DirectUI::DependencyObject::GetDefaultValueCallback(pReferenceObject, pDP, pValue); }
-
-    _Check_return_ HRESULT DependencyObject_NotifyDeferredElementStateChanged(_In_ CDependencyObject* parent, _In_ KnownPropertyIndex propertyIndex, _In_ DeferredElementStateChange state, _In_ UINT32 collectionIndex, _In_ CDependencyObject* realizedElement)
-        { return DirectUI::DependencyObject::NotifyDeferredElementStateChangedStatic(parent, propertyIndex, state, collectionIndex, realizedElement); }
-
     _Check_return_ HRESULT FlyoutPresenter_GetParentMenuFlyoutSubItem(_In_ CDependencyObject* nativeDO, _Outptr_ CDependencyObject** ppMenuFlyoutSubItem)
         { return DirectUI::MenuFlyoutPresenter::GetParentMenuFlyoutSubItem(nativeDO, ppMenuFlyoutSubItem); }
 

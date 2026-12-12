@@ -21,14 +21,7 @@ _Check_return_ HRESULT CFlyoutBase::EnterImpl(_In_ CDependencyObject *pNamescope
 
     if(HasManagedPeer())
     {
-        IFC_RETURN(FxCallbacks::DependencyObject_EnterImpl(
-            this,
-            pNamescopeOwner,
-            params.fIsLive,
-            params.fSkipNameRegistration,
-            params.fCoercedIsEnabled,
-            params.fUseLayoutRounding
-        ));
+        IFC_RETURN(EnterProjection(params));
     }
 
     return S_OK;
@@ -40,14 +33,7 @@ _Check_return_ HRESULT CFlyoutBase::LeaveImpl(_In_ CDependencyObject *pNamescope
 
     if(HasManagedPeer())
     {
-        IFC_RETURN(FxCallbacks::DependencyObject_LeaveImpl(
-            this,
-            pNamescopeOwner,
-            params.fIsLive,
-            params.fSkipNameRegistration,
-            params.fCoercedIsEnabled,
-            params.fVisualTreeBeingReset
-        ));
+        IFC_RETURN(LeaveProjection(params));
     }
 
     return S_OK;

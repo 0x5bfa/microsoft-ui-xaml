@@ -62,16 +62,6 @@ XAML_ABI_NAMESPACE_END
 
 namespace FxCallbacks
 {
-    _Check_return_ HRESULT DependencyObject_EnterImpl(_In_ CDependencyObject* nativeDO, _In_ CDependencyObject* nativeNamescopeOwner, _In_ bool bLive, _In_ bool bSkipNameRegistration, _In_ bool bCoercedIsEnabled, _In_ bool bUseLayoutRounding);
-
-    _Check_return_ HRESULT DependencyObject_LeaveImpl(_In_ CDependencyObject* nativeDO, _In_ CDependencyObject* nativeNamescopeOwner, _In_ bool bLive, _In_ bool bSkipNameRegistration, _In_ bool bCoercedIsEnabled, _In_ bool bVisualTreeBeingReset);
-
-    _Check_return_ HRESULT DependencyObject_SetBinding(_In_ CDependencyObject* nativeTarget, _In_ KnownPropertyIndex propertyId, _In_ CDependencyObject* pBinding);
-
-    _Check_return_ HRESULT DependencyObject_GetDefaultValue(_In_ CDependencyObject* pReferenceObject, _In_ const CDependencyProperty* pDP, _Out_ CValue* pValue);
-
-    _Check_return_ HRESULT DependencyObject_NotifyDeferredElementStateChanged(_In_ CDependencyObject* parent, _In_ KnownPropertyIndex propertyIndex, _In_ DeferredElementStateChange state, _In_ UINT32 collectionIndex, _In_ CDependencyObject* realizedElement);
-
     _Check_return_ HRESULT FlyoutPresenter_GetParentMenuFlyoutSubItem(_In_ CDependencyObject* nativeDO, _Outptr_ CDependencyObject** ppMenuFlyoutSubItem);
 
     _Check_return_ HRESULT UIElement_NotifyCanDragChanged(_In_ CUIElement* nativeTarget, _In_ bool fCanDrag);

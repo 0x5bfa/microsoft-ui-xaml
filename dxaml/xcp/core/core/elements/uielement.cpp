@@ -1487,14 +1487,7 @@ _Check_return_ HRESULT CUIElement::EnterImpl(_In_ CDependencyObject *pNamescopeO
     //If this object has a managed peer, it needs to process Enter as well.
     if(HasManagedPeer())
     {
-        IFC_RETURN(FxCallbacks::DependencyObject_EnterImpl(
-            this,
-            pNamescopeOwner,
-            params.fIsLive,
-            params.fSkipNameRegistration,
-            params.fCoercedIsEnabled,
-            params.fUseLayoutRounding
-        ));
+        IFC_RETURN(EnterProjection(params));
     }
 
     const auto contentRoot = VisualTree::GetContentRootForElement(this);
@@ -1940,14 +1933,7 @@ _Check_return_ HRESULT CUIElement::LeaveImpl(_In_ CDependencyObject *pNamescopeO
     // If this object has a managed peer, it needs to process Leave as well.
     if (HasManagedPeer())
     {
-        IFC_RETURN(FxCallbacks::DependencyObject_LeaveImpl(
-            this,
-            pNamescopeOwner,
-            params.fIsLive,
-            params.fSkipNameRegistration,
-            params.fCoercedIsEnabled,
-            params.fVisualTreeBeingReset
-        ));
+        IFC_RETURN(LeaveProjection(params));
     }
 
     if (params.fIsLive)

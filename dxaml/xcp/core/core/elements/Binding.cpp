@@ -8,7 +8,7 @@
 
 _Check_return_ HRESULT CBinding::SetBinding(_In_ CDependencyObject* pDependencyObject,  _In_ KnownPropertyIndex propIndex)
 {
-    IFC_RETURN(FxCallbacks::DependencyObject_SetBinding(pDependencyObject, propIndex, this));
+    IFC_RETURN(pDependencyObject->ApplyMarkupBinding(propIndex, this));
     return S_OK;
 }
 

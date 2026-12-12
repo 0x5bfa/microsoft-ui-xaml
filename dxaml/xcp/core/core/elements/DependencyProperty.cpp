@@ -28,7 +28,7 @@ _Check_return_ HRESULT CDependencyProperty::GetDefaultValueFromPeer(
 {
     if (referenceObject)
     {
-        return FxCallbacks::DependencyObject_GetDefaultValue(referenceObject, this, defaultValue);
+        return referenceObject->GetProjectedDefaultValue(this, defaultValue);
     }
     else
     {

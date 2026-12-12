@@ -271,8 +271,7 @@ _Check_return_ HRESULT CDeferredElement::InsertRealizedElement(
     {
         // Special-case properties which need to be added via framework (e.g. into collection raising events)
 
-        IFC_RETURN(FxCallbacks::DependencyObject_NotifyDeferredElementStateChanged(
-            parent,
+        IFC_RETURN(parent->NotifyDeferredElementStateChanged(
             propertyIndex,
             DeferredElementStateChange::Realized,
             m_owningStorage->CalculateRealizedElementInsertionIndex(this),
@@ -336,8 +335,7 @@ _Check_return_ HRESULT CDeferredElement::RemoveRealizedElement(
     {
         // Special-case properties which need to be removed via framework (e.g. into collection raising events)
 
-        IFC_RETURN(FxCallbacks::DependencyObject_NotifyDeferredElementStateChanged(
-            parent,
+        IFC_RETURN(parent->NotifyDeferredElementStateChanged(
             propertyIndex,
             DeferredElementStateChange::Deferred,
             0,  // Don't care about collection index when removing.

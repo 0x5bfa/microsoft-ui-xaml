@@ -3263,15 +3263,12 @@ Cleanup:
     RRETURN(hr);
 }
 
-_Check_return_ HRESULT DependencyObject::GetDefaultValueCallback(
-    _In_ CDependencyObject* pReferenceObject,
-    _In_ const CDependencyProperty* pDP,
-    _Out_ CValue* pValue)
+_Check_return_ HRESULT CDependencyObject::GetProjectedDefaultValue(_In_ const CDependencyProperty* pDP, _Out_ CValue* pValue)
 {
     HRESULT hr = S_OK;
     ctl::ComPtr<DependencyObject> spReferenceObjectDO;
 
-    IFC(DirectUI::DependencyObject::GetRuntimeInterface(pReferenceObject, &spReferenceObjectDO));
+    IFC(DirectUI::DependencyObject::GetRuntimeInterface(this, &spReferenceObjectDO));
     IFCFAILFAST(spReferenceObjectDO->GetDefaultValue2(pDP, pValue));
 
 Cleanup:
@@ -3279,10 +3276,7 @@ Cleanup:
 }
 
 _Check_return_ HRESULT
-DependencyObject::SetBindingCallback(
-    _In_ CDependencyObject* pTarget,
-    _In_ KnownPropertyIndex propertyId,
-    _In_ CDependencyObject* pBinding)
+CDependencyObject::ApplyMarkupBinding(KnownPropertyIndex propertyId, _In_ CDependencyObject* pBinding)
 {
 
     ctl::ComPtr<DependencyObject> spTargetDO;
@@ -3291,7 +3285,7 @@ DependencyObject::SetBindingCallback(
     ctl::ComPtr<DependencyObject> spBindingAsDO;
 
     // Get the peers.
-    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pTarget, &spTargetDO));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(this, &spTargetDO));
     IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(pBinding, &spBindingAsDO));
 
     // PegNoRef the target. We assume that this callback only ever gets called during parse.
@@ -3946,13 +3940,7 @@ IFACEMETHODIMP DependencyObject::get_DispatcherQueue(__RPC__deref_out_opt msy::I
     return S_OK;
 }
 
-_Check_return_ HRESULT DependencyObject::EnterImpl(
-    _In_ CDependencyObject* nativeDO,
-    _In_ CDependencyObject* nativeNamescopeOwner,
-    _In_ bool bLive,
-    _In_ bool bSkipNameRegistration,
-    _In_ bool bCoercedIsEnabled,
-    _In_ bool bUseLayoutRounding)
+_Check_return_ HRESULT CDependencyObject::EnterProjection(_In_ const EnterParams& params)
 {
     HRESULT hr = S_OK;
 
@@ -3960,16 +3948,16 @@ _Check_return_ HRESULT DependencyObject::EnterImpl(
 
     // We're trying to get rid of the live-enter-walk.
     // BUG 252678: However, due to ordering issues with Loaded and Unloaded events, we're reinstating it for now.
-    IFC(DirectUI::DependencyObject::FindRuntimeInterface(nativeDO, &pTargetDO));
+    IFC(DirectUI::DependencyObject::FindRuntimeInterface(this, &pTargetDO));
 
     if (pTargetDO)
     {
         static auto runtimeEnabledFeatureDetector = RuntimeFeatureBehavior::GetRuntimeEnabledFeatureDetector();
 
-        IFC(pTargetDO->EnterImpl(bLive, bSkipNameRegistration, bCoercedIsEnabled, bUseLayoutRounding));
+        IFC(pTargetDO->EnterImpl(params.fIsLive, params.fSkipNameRegistration, params.fCoercedIsEnabled, params.fUseLayoutRounding));
 
         // Signals the debug tool, if available, that the tree has mutated.
-        if (bLive && runtimeEnabledFeatureDetector->IsFeatureEnabled(RuntimeFeatureBehavior::RuntimeEnabledFeature::XamlDiagnostics))
+        if (params.fIsLive && runtimeEnabledFeatureDetector->IsFeatureEnabled(RuntimeFeatureBehavior::RuntimeEnabledFeature::XamlDiagnostics))
         {
             const auto diagInterop = ::Diagnostics::GetDiagnosticsInterop(true);
             if (diagInterop && diagInterop->IsEnabledForThread(DXamlCore::GetCurrent()->GetThreadId()))
@@ -3984,12 +3972,7 @@ Cleanup:
     RRETURN(hr);
 }
 
-_Check_return_ HRESULT DependencyObject::LeaveImpl(
-    _In_ CDependencyObject* nativeDO,
-    _In_ CDependencyObject* nativeNamescopeOwner,
-    _In_ bool bLive, _In_ bool bSkipNameRegistration,
-    _In_ bool bCoercedIsEnabled,
-    _In_ bool bVisualTreeBeingReset)
+_Check_return_ HRESULT CDependencyObject::LeaveProjection(_In_ const LeaveParams& params)
 {
     HRESULT hr = S_OK;
 
@@ -3999,17 +3982,17 @@ _Check_return_ HRESULT DependencyObject::LeaveImpl(
     // garbage collected but not finalized, so we use TryGetPeerWithInternalRef rather
     // than TryGetPeer
 
-    IFC(DirectUI::DependencyObject::FindRuntimeInterfaceWithInnerReference(nativeDO, &pTargetDO));
+    IFC(DirectUI::DependencyObject::FindRuntimeInterfaceWithInnerReference(this, &pTargetDO));
     if (pTargetDO)
     {
         static auto runtimeEnabledFeatureDetector = RuntimeFeatureBehavior::GetRuntimeEnabledFeatureDetector();
 
         // We're trying to get rid of the live-enter-walk.
         // BUG 252678: However, due to ordering issues with Loaded and Unloaded events, we're reinstating it for now.
-        IFC(pTargetDO->LeaveImpl(bLive, bSkipNameRegistration, bCoercedIsEnabled, bVisualTreeBeingReset));
+        IFC(pTargetDO->LeaveImpl(params.fIsLive, params.fSkipNameRegistration, params.fCoercedIsEnabled, params.fVisualTreeBeingReset));
 
         // Signals the debug tool, if available, that the tree has mutated.
-        if (bLive && runtimeEnabledFeatureDetector->IsFeatureEnabled(RuntimeFeatureBehavior::RuntimeEnabledFeature::XamlDiagnostics))
+        if (params.fIsLive && runtimeEnabledFeatureDetector->IsFeatureEnabled(RuntimeFeatureBehavior::RuntimeEnabledFeature::XamlDiagnostics))
         {
             const auto diagInterop = ::Diagnostics::GetDiagnosticsInterop(false);
             if(diagInterop && diagInterop->IsEnabledForThread(DXamlCore::GetCurrent()->GetThreadId()))
@@ -4534,16 +4517,11 @@ _Check_return_ HRESULT DependencyObject::ClearExpectedReferenceOnPeer(
     return S_OK;
 }
 
-_Check_return_ HRESULT DependencyObject::NotifyDeferredElementStateChangedStatic(
-    _In_ CDependencyObject* parent,
-    _In_ KnownPropertyIndex propertyIndex,
-    _In_ DeferredElementStateChange state,
-    _In_ UINT32 collectionIndex,
-    _In_ CDependencyObject* realizedElement)
+_Check_return_ HRESULT CDependencyObject::NotifyDeferredElementStateChanged(KnownPropertyIndex propertyIndex, DeferredElementStateChange state, UINT32 collectionIndex, _In_ CDependencyObject* realizedElement)
 {
     ctl::ComPtr<DependencyObject> parentDO;
 
-    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(parent, &parentDO));
+    IFC_RETURN(DirectUI::DependencyObject::GetRuntimeInterface(this, &parentDO));
 
     IFC_RETURN(parentDO->NotifyDeferredElementStateChanged(
         propertyIndex,
