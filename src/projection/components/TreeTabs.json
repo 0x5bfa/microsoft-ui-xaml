@@ -19,5 +19,10 @@
   "Controls.TabViewTabTearOutWindowRequestedEventArgs": "*",
   "Controls.TabViewTabTearOutRequestedEventArgs": "*",
   "Controls.TabViewExternalTornOutTabsDroppingEventArgs": "*",
-  "Controls.TabViewExternalTornOutTabsDroppedEventArgs": "*"
+  "Controls.TabViewExternalTornOutTabsDroppedEventArgs": "*",
+  "Controls.TabView": "ContainerFromIndex ContainerFromItem",
+  "Controls.Primitives.TabViewListView": "",
+  "Controls.TabViewItem": "",
+  "Automation.Peers.TabViewAutomationPeer": "*",
+  "Automation.Peers.TabViewItemAutomationPeer": "*"
 }
