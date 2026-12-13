@@ -5,6 +5,7 @@
 #include "runtime/CurrentChangingEventArgs/CurrentChangingEventArgs.mux.h"
 #include "runtime/PropertyChangedEventArgs/PropertyChangedEventArgs.mux.h"
 #include "CollectionView.h"
+#include "ChangeProjection.h"
 
 namespace winrt::Microsoft::UI::Xaml::Data::implementation::views
 {
@@ -39,18 +40,10 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation::views
         else if (auto collection = value.try_as<Interop::INotifyCollectionChanged>())
         {
             kind = Kind::Collection;
-            token = collection.CollectionChanged([callback](auto const&, Interop::NotifyCollectionChangedEventArgs const& e)
+            projection = std::make_shared<ChangeProjection>();
+            token = collection.CollectionChanged([state = projection, callback](Value const& sender, Interop::NotifyCollectionChangedEventArgs const& e)
             {
-                using Action = Interop::NotifyCollectionChangedAction;
-                auto one = [](auto const& list) { return list && list.Size() == 1; };
-                if (e && e.Action() == Action::Add && e.NewStartingIndex() >= 0 && one(e.NewItems()))
-                    callback(Change::ItemInserted, uint32_t(e.NewStartingIndex()));
-                else if (e && e.Action() == Action::Remove && e.OldStartingIndex() >= 0 && one(e.OldItems()))
-                    callback(Change::ItemRemoved, uint32_t(e.OldStartingIndex()));
-                else if (e && e.Action() == Action::Replace && e.NewStartingIndex() >= 0 &&
-                    e.NewStartingIndex() == e.OldStartingIndex() && one(e.OldItems()) && one(e.NewItems()))
-                    callback(Change::ItemChanged, uint32_t(e.NewStartingIndex()));
-                else callback(Change::Reset, 0);
+                state->change(sender, e, callback);
             });
         }
         else if (auto bindable = value.try_as<Interop::IBindableObservableVector>())
@@ -138,31 +131,56 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation::views
         else if (!direct) reset_items(mux::runtime::item_snapshot(value));
     }
 
+    bool Observer::projecting() const
+    {
+        return projection && projection->active();
+    }
+
+    uint32_t Observer::size() const
+    {
+        if (projecting()) return projection->size();
+        auto value = source.get();
+        if (auto v = value.try_as<Vector>()) return v.Size();
+        if (auto v = value.try_as<Interop::IBindableVector>()) return v.Size();
+        if (auto v = value.try_as<VectorView>()) return v.Size();
+        return value.as<Interop::IBindableVectorView>().Size();
+    }
+
+    Value Observer::at(uint32_t index) const
+    {
+        if (projecting()) return projection->at(index);
+        auto value = source.get();
+        if (auto v = value.try_as<Vector>()) return v.GetAt(index);
+        if (auto v = value.try_as<Interop::IBindableVector>()) return v.GetAt(index);
+        if (auto v = value.try_as<VectorView>()) return v.GetAt(index);
+        return value.as<Interop::IBindableVectorView>().GetAt(index);
+    }
+
+    Values Observer::items() const
+    {
+        if (!projecting()) return mux::runtime::item_snapshot(source.get());
+        Values result;
+        auto count = projection->size();
+        result.reserve(count);
+        for (uint32_t i = 0; i < count; ++i) result.push_back(projection->at(i));
+        return result;
+    }
+
     uint32_t View::Size()
     {
         tracking.check_thread();
-        if (!direct) return uint32_t(output.size());
-        auto source = observer.source.get();
-        if (auto v = source.try_as<Vector>()) return v.Size();
-        if (auto v = source.try_as<Interop::IBindableVector>()) return v.Size();
-        if (auto v = source.try_as<VectorView>()) return v.Size();
-        return source.as<Interop::IBindableVectorView>().Size();
+        return direct ? observer.size() : uint32_t(output.size());
     }
 
     Value View::GetAt(uint32_t index)
     {
         if (index >= Size()) throw hresult_out_of_bounds();
-        if (!direct) return output[index]->get();
-        auto source = observer.source.get();
-        if (auto v = source.try_as<Vector>()) return v.GetAt(index);
-        if (auto v = source.try_as<Interop::IBindableVector>()) return v.GetAt(index);
-        if (auto v = source.try_as<VectorView>()) return v.GetAt(index);
-        return source.as<Interop::IBindableVectorView>().GetAt(index);
+        return direct ? observer.at(index) : output[index]->get();
     }
 
     VectorView View::GetView()
     {
-        if (direct)
+        if (direct && !observer.projecting())
         {
             auto source = observer.source.get();
             if (auto v = source.try_as<Vector>()) return v.GetView();
@@ -177,6 +195,7 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation::views
     {
         if (direct)
         {
+            if (observer.projecting()) return observer.projection->index_of(value, index);
             auto source = observer.source.get();
             if (auto vector = source.try_as<Vector>()) return vector.IndexOf(value, index);
             if (auto vector = source.try_as<Interop::IBindableVector>()) return vector.IndexOf(value, index);
@@ -336,8 +355,7 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation::views
         {
             if (auto node = member.get())
             {
-                auto source = node->observer.source.get();
-                auto values = mux::runtime::item_snapshot(source);
+                auto values = node->observer.items();
                 Failure failure;
                 if (action == Change::Reset || index > values.size() ||
                     (action != Change::ItemRemoved && index == values.size()))
@@ -358,7 +376,7 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation::views
     void View::refresh_groups()
     {
         Values all, entries;
-        for (auto const& value : mux::runtime::item_snapshot(observer.source.get()))
+        for (auto const& value : observer.items())
         {
             auto node = create_group(value);
             entries.push_back(node);
@@ -403,7 +421,7 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation::views
     {
         if (!grouped)
         {
-            if (!direct) reset_items(mux::runtime::item_snapshot(observer.source.get()));
+            if (!direct) reset_items(observer.items());
             adjust(action, index, false);
             return;
         }
@@ -420,7 +438,7 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation::views
         Node next{ nullptr };
         if (action != Change::ItemRemoved)
         {
-            auto source = mux::runtime::item_snapshot(observer.source.get());
+            auto source = observer.items();
             if (index >= source.size()) throw hresult_out_of_bounds();
             next = create_group(source[index]);
         }

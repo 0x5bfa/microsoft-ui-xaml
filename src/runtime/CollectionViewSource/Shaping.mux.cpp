@@ -247,7 +247,7 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation::views
         if (!active && !rule.filter && !rule.sort.custom && rule.sort.fields.empty() && rule.groups.empty()) return;
         Rows next;
         Ordered accepted;
-        auto items = mux::runtime::item_snapshot(SourceCollection());
+        auto items = observer.items();
         next.reserve(items.size());
         for (auto const& item : items)
         {
@@ -283,7 +283,7 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation::views
             auto vector = source.try_as<Vector>();
             auto bindable = source.try_as<Interop::IBindableVector>();
             if (!vector && !bindable) { request(); return; }
-            auto count = vector ? vector.Size() : bindable.Size();
+            auto count = observer.size();
             if (index > rows.size() || (action != Change::ItemInserted && index == rows.size()) ||
                 count + (action == Change::ItemRemoved) != rows.size() + (action == Change::ItemInserted))
             {
@@ -297,8 +297,7 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation::views
                 std::shared_ptr<Row> added;
                 if (action != Change::ItemRemoved)
                 {
-                    added = std::make_shared<Row>(tracking, vector ? vector.GetAt(index) : bindable.GetAt(index),
-                        old ? old->id : ++serial);
+                    added = std::make_shared<Row>(tracking, observer.at(index), old ? old->id : ++serial);
                     added->index = index;
                     observe(added, rule);
                     evaluate(added, rule, All);

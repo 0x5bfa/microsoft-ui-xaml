@@ -35,12 +35,18 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation::views
         hstring type;
     };
 
+    struct ChangeProjection;
     struct Observer
     {
         explicit Observer(mux::runtime::Lifetime& owner) : source(owner) {}
         ~Observer();
         void observe(Value const&, std::function<void(Change, uint32_t)> const&);
+        bool projecting() const;
+        uint32_t size() const;
+        Value at(uint32_t index) const;
+        Values items() const;
         Ref<Value> source;
+        std::shared_ptr<ChangeProjection> projection;
         event_token token{};
         enum class Kind { Vector, Bindable, Collection } kind{};
     };
@@ -149,7 +155,7 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation::views
     private:
         template<class F> void write(F const& action)
         {
-            if (!writable()) throw hresult_illegal_method_call();
+            if (!writable() || observer.projecting()) throw hresult_illegal_method_call();
             auto source = observer.source.get();
             if (auto vector = source.try_as<Vector>()) action(vector);
             else if (auto bindable = source.try_as<Interop::IBindableVector>()) action(bindable);
