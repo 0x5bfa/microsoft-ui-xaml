@@ -1,5 +1,6 @@
 {
   "Media.TileBrush": "",
   "Media.ImageBrush": "",
-  "Media.LoadedImageSourceLoadCompletedEventArgs": "*"
+  "Media.LoadedImageSourceLoadCompletedEventArgs": "*",
+  "Media.LoadedImageSurface": "*"
 }
