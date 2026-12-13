@@ -1,0 +1,23 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project>
+  <!-- The debugger runs on the x64 build host even for x86 and ARM64 apps. -->
+  <PropertyGroup>
+    <WinUIDebuggerPackage>$(WinUIOutput)packages\WinUI.DbgExt-$(Configuration)-x64.zip</WinUIDebuggerPackage>
+  </PropertyGroup>
+  <Target Name="PackDebugger" Returns="$(WinUIDebuggerPackage)">
+    <PropertyGroup>
+      <_WinUIDebuggerDll>$(WinUIHostBin)WinUI.DbgExt\WinUIDbgExt.dll</_WinUIDebuggerDll>
+      <_WinUIDebuggerStage>$(WinUIOutput)packages\stage-dbgext-x64\</_WinUIDebuggerStage>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(_WinUIDebuggerDll)')"
+           Text="Missing $(_WinUIDebuggerDll). Build WinUI.DbgExt.vcxproj for $(Configuration)|x64 first." />
+    <!-- Keep the extension and its usage guide out of the app staging tree.
+         Never distribute private PDBs, test fixtures or other host outputs. -->
+    <RemoveDir Directories="$(_WinUIDebuggerStage)" />
+    <Copy SourceFiles="$(_WinUIDebuggerDll);$(WinUIRepository)src\tools\dbgext\README.md"
+          DestinationFolder="$(_WinUIDebuggerStage)" />
+    <ZipDirectory SourceDirectory="$(_WinUIDebuggerStage)" DestinationFile="$(WinUIDebuggerPackage)" Overwrite="true" />
+    <RemoveDir Directories="$(_WinUIDebuggerStage)" />
+    <Message Importance="High" Text="Packaged the x64 WinDbg extension in $(WinUIDebuggerPackage)." />
+  </Target>
+</Project>
