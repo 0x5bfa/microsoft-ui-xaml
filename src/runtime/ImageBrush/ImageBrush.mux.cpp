@@ -1,0 +1,138 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+#include "Runtime.h"
+#include "runtime/ImageBrush/ImageBrush.mux.h"
+#include "runtime/ImageSource/ImageSource.mux.h"
+#include "runtime/ExceptionRoutedEventArgs/ExceptionRoutedEventArgs.mux.h"
+#include <d2d1_1.h>
+
+namespace winrt::Microsoft::UI::Xaml::Media::implementation
+{
+    ImageBrush::~ImageBrush() { detach(); }
+
+    void ImageBrush::detach()
+    {
+        if (auto source = observed.get())
+            get_self<implementation::ImageSource>(source)->frameChanged.remove(frameToken);
+        observed = nullptr;
+        frameToken = {};
+        bitmapOpened.revoke();
+        bitmapFailed.revoke();
+        svgOpened.revoke();
+        svgFailed.revoke();
+    }
+
+    void ImageBrush::replaced(Property const& property, Object const& previous, Object const& next)
+    {
+        TileBrush::replaced(property, previous, next);
+        if (&property != &ImageSourceDescriptor) return;
+        detach();
+        if (!next) return;
+
+        auto source = next.as<Media::ImageSource>();
+        auto node = get_self<implementation::ImageSource>(source);
+        auto weak = get_weak();
+        observed = source;
+        auto bitmap = source.try_as<Imaging::BitmapImage>();
+        auto vector = source.try_as<Imaging::SvgImageSource>();
+        auto loaded = [weak](auto const& sender, auto const&)
+        {
+            if (auto brush = weak.get(); brush && brush->ImageSource() == sender) brush->opened();
+        };
+        if (bitmap)
+        {
+            bitmapOpened = bitmap.ImageOpened(auto_revoke, loaded);
+            bitmapFailed = bitmap.ImageFailed(auto_revoke, [weak](Object const& sender, Xaml::ExceptionRoutedEventArgs const& args)
+            {
+                if (auto brush = weak.get(); brush && brush->ImageSource() == sender) brush->failed(args.ErrorMessage());
+            });
+        }
+        else if (vector)
+        {
+            svgOpened = vector.Opened(auto_revoke, loaded);
+            svgFailed = vector.OpenFailed(auto_revoke, [weak](auto const& sender, Imaging::SvgImageSourceFailedEventArgs const& args)
+            {
+                if (auto brush = weak.get(); brush && brush->ImageSource() == sender)
+                    brush->failed(L"Could not load SVG image (status " + to_hstring(int(args.Status())) + L").");
+            });
+        }
+        // Animated bitmaps publish a new frame on every tick, but only
+        // raise ImageOpened once per load. Other sources use the first frame.
+        bool ready = !!node->frame().pixels;
+        frameToken = node->frameChanged.add([weak, current = observed, ready, hasEvents = !!bitmap || !!vector]() mutable
+        {
+            auto brush = weak.get();
+            auto source = current.get();
+            if (!brush || !source || brush->ImageSource() != source) return;
+            bool available = !!get_self<implementation::ImageSource>(source)->frame().pixels;
+            bool notify = !hasEvents && !ready && available;
+            ready = available;
+            brush->invalidated(false);
+            if (notify && brush->ImageSource() == source) brush->opened();
+        });
+        if (ready) opened();
+    }
+
+    void ImageBrush::opened()
+    {
+        auto owner = get_strong().as<Media::ImageBrush>();
+        auto args = make_self<Xaml::implementation::RoutedEventArgs>();
+        args->original.set(owner);
+        queue_event<Xaml::RoutedEventHandler>(L"Microsoft.UI.Xaml.Media.ImageBrush.ImageOpened",
+            owner, args.as<Xaml::RoutedEventArgs>());
+    }
+
+    void ImageBrush::failed(hstring const& message)
+    {
+        auto owner = get_strong().as<Media::ImageBrush>();
+        auto args = make_self<Xaml::implementation::ExceptionRoutedEventArgs>(message);
+        args->original.set(owner);
+        queue_event<Xaml::ExceptionRoutedEventHandler>(L"Microsoft.UI.Xaml.Media.ImageBrush.ImageFailed",
+            owner, args.as<Xaml::ExceptionRoutedEventArgs>());
+    }
+
+    ImageBrush::Paint ImageBrush::paint(winrt::Windows::Foundation::Rect const& bounds, double opacity)
+    {
+        auto source = ImageSource();
+        if (!source || opacity <= 0 || bounds.Width <= 0 || bounds.Height <= 0) return {};
+        auto bitmap = get_self<implementation::ImageSource>(source)->frame();
+        if (!bitmap.pixels || !bitmap.width || !bitmap.height || bitmap.width > bitmap.pixels.Length() / 4 / bitmap.height) return {};
+        auto transform = mapping(bounds.Width, bounds.Height, float(bitmap.width), float(bitmap.height));
+        if (!transform.IsInvertible()) return {};
+
+        // An image brush clamps to the source rectangle. Expand the rectangle
+        // into transparent space where the transformed image leaves a gap,
+        // instead of stretching the last pixel across the letterbox.
+        auto rect = D2D1::RectF(0, 0, float(bitmap.width), float(bitmap.height));
+        auto inverse = transform;
+        inverse.Invert();
+        for (auto x : { 0.f, bounds.Width })
+            for (auto y : { 0.f, bounds.Height })
+            {
+                auto p = inverse.TransformPoint({ x, y });
+                if (p.x < -.001f) rect.left = -1;
+                if (p.y < -.001f) rect.top = -1;
+                if (p.x > bitmap.width + .001f) rect.right = float(bitmap.width) + 1;
+                if (p.y > bitmap.height + .001f) rect.bottom = float(bitmap.height) + 1;
+            }
+
+        // Drawing may run after the brush and its source have been released.
+        return [bitmap, transform, rect, opacity](ID2D1RenderTarget* target)
+        {
+            com_ptr<ID2D1DeviceContext> context;
+            check_hresult(target->QueryInterface(__uuidof(ID2D1DeviceContext), context.put_void()));
+            auto properties = D2D1::BitmapProperties(D2D1::PixelFormat(
+                DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED));
+            com_ptr<ID2D1Bitmap> pixels;
+            check_hresult(target->CreateBitmap(D2D1::SizeU(bitmap.width, bitmap.height), bitmap.pixels.data(),
+                bitmap.width * 4, properties, pixels.put()));
+            com_ptr<ID2D1ImageBrush> result;
+            D2D1_IMAGE_BRUSH_PROPERTIES image{ rect, D2D1_EXTEND_MODE_CLAMP, D2D1_EXTEND_MODE_CLAMP,
+                D2D1_INTERPOLATION_MODE_LINEAR };
+            auto brush = D2D1::BrushProperties(float(std::clamp(opacity, 0., 1.)), transform);
+            check_hresult(context->CreateImageBrush(pixels.get(), &image, &brush, result.put()));
+            return result.as<ID2D1Brush>();
+        };
+    }
+}
