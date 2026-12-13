@@ -36,6 +36,17 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         return items.get();
     }
 
+    void MenuFlyout::OnProcessKeyboardAccelerators(Input::ProcessKeyboardAcceleratorEventArgs const& args)
+    {
+        if (!args) throw hresult_invalid_argument();
+        for (auto const& item : Items())
+        {
+            if (args.Handled()) break;
+            if (item.IsEnabled() && item.Visibility() == Xaml::Visibility::Visible)
+                item.TryInvokeKeyboardAccelerator(args);
+        }
+    }
+
     void MenuFlyout::refresh(Controls::MenuFlyoutPresenter const& view)
     {
         // ItemsControl consumes an IIterable<IInspectable>. Keep the snapshot

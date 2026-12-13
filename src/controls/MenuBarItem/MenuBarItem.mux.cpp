@@ -4,6 +4,7 @@
 #include "Runtime.h"
 #include "controls/MenuBar/MenuBar.mux.h"
 #include "controls/MenuBarItem/MenuBarItem.mux.h"
+#include "controls/InfoBar/BarResources.h"
 #include "controls/MenuFlyout/MenuFlyout.mux.h"
 #include "Controls.MenuBarItemFlyout.mux.g.h"
 #include "runtime/AutomationProperty/AutomationProperty.mux.h"
@@ -13,6 +14,29 @@
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     using namespace mux::runtime;
+
+    MenuBarItem::MenuBarItem()
+    {
+        initialize(DefaultStyleKeyDescriptor, box_value(hstring(name_of<Controls::MenuBarItem>())));
+        initialize(DefaultStyleResourceUriDescriptor, bar_style_uri());
+    }
+
+    MenuBarItem::~MenuBarItem()
+    {
+        try { detach_button(); }
+        catch (hresult_error const&) { /* The template is disconnected. */ }
+    }
+
+    void MenuBarItem::OnProcessKeyboardAccelerators(Input::ProcessKeyboardAcceleratorEventArgs const& args)
+    {
+        Control::OnProcessKeyboardAccelerators(args);
+        for (auto const& entry : Items())
+        {
+            if (args.Handled()) break;
+            if (entry.IsEnabled() && entry.Visibility() == Xaml::Visibility::Visible)
+                entry.TryInvokeKeyboardAccelerator(args);
+        }
+    }
 
     Controls::MenuBar MenuBarItem::bar()
     {

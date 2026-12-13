@@ -11,6 +11,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         using List = winrt::Windows::Foundation::Collections::IVector<Controls::MenuFlyoutItemBase>;
         List Items();
+        void OnProcessKeyboardAccelerators(Input::ProcessKeyboardAcceleratorEventArgs const&) override;
         Peer OnCreateAutomationPeer() override;
         void OnKeyDown(Input::KeyRoutedEventArgs const&) override;
         void replaced(Property const&, Object const&, Object const&) override;

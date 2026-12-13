@@ -9,6 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct RadioMenuFlyoutItem : generated::RadioMenuFlyoutItemT<RadioMenuFlyoutItem>
     {
+        RadioMenuFlyoutItem();
         void invoke() override;
         void replaced(Property const&, Object const&, Object const&) override;
         void loaded(bool, bool) override;

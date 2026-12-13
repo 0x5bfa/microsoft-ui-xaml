@@ -7,7 +7,9 @@
 #include "controls/MenuFlyoutPresenter/MenuFlyoutPresenter.mux.h"
 #include "controls/ToggleMenuFlyoutItem/ToggleMenuFlyoutItem.mux.h"
 #include "controls/RadioMenuFlyoutItem/RadioMenuFlyoutItem.mux.h"
+#include "controls/InfoBar/BarResources.h"
 #include "Controls.Primitives.MenuFlyoutItemTemplateSettings.mux.g.h"
+#include "runtime/KeyboardAccelerator/AcceleratorRouting.h"
 #include "runtime/AutomationProperty/AutomationProperty.mux.h"
 #include "runtime/MenuFlyoutItemAutomationPeer/MenuFlyoutItemAutomationPeer.mux.h"
 #include "runtime/ToggleMenuFlyoutItemAutomationPeer/ToggleMenuFlyoutItemAutomationPeer.mux.h"
@@ -21,6 +23,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     Object MenuFlyoutItem::initial(Property const& key)
     {
+        if (&key == &KeyboardAcceleratorTextOverrideDescriptor) return box_value(accelerators::display_text(self()));
+        if (&key == &KeyboardAcceleratorPlacementModeDescriptor) return box_value(Input::KeyboardAcceleratorPlacementMode::Hidden);
         if (&key == &TemplateSettingsDescriptor)
         {
             auto settings = make<Primitives::implementation::MenuFlyoutItemTemplateSettings>();
@@ -56,21 +60,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         else update(IsEnabledDescriptor, Source::Coercion, std::nullopt);
     }
 
-    static hstring accelerator_label(Input::KeyboardAccelerator const& accelerator)
-    {
-        using Mods = winrt::Windows::System::VirtualKeyModifiers;
-        auto modifiers = accelerator.Modifiers();
-        std::wstring label;
-        if ((modifiers & Mods::Control) != Mods::None) label += L"Ctrl+";
-        if ((modifiers & Mods::Menu) != Mods::None) label += L"Alt+";
-        if ((modifiers & Mods::Shift) != Mods::None) label += L"Shift+";
-        if ((modifiers & Mods::Windows) != Mods::None) label += L"Win+";
-        wchar_t key[128]{};
-        auto scan = MapVirtualKeyW(UINT(accelerator.Key()), MAPVK_VK_TO_VSC_EX);
-        if (!GetKeyNameTextW(LONG((scan & 0xff) << 16 | (scan & 0xff00 ? 1 << 24 : 0)), key, 128)) return {};
-        return hstring(label + key);
-    }
-
     void MenuFlyoutItem::command_property(Identifier const& key)
     {
         // Publish command defaults below style and local values. Removing a
@@ -93,10 +82,18 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
         else if (key == CommandType::KeyboardAcceleratorsProperty())
         {
+            auto dp = accelerators::collection_property();
+            auto& property = descriptor(dp);
+            update(property, Source::Template, std::nullopt);
+            auto local = GetValue(dp).try_as<accelerators::List>();
             auto keys = source ? source.KeyboardAccelerators() : nullptr;
-            if (keys && keys.Size())
-                update(KeyboardAcceleratorTextOverrideDescriptor, Source::Inherited, box_value(accelerator_label(keys.GetAt(0))));
-            else update(KeyboardAcceleratorTextOverrideDescriptor, Source::Inherited, std::nullopt);
+            if (keys && keys.Size() && (!local || !local.Size()))
+            {
+                update(property, Source::Template, keys);
+                accelerators::connected(self());
+            }
+            if (auto view = parent_presenter()) get_self<MenuFlyoutPresenter>(view)->refresh_columns();
+            if (auto text = shortcut.get()) text.Text(KeyboardAcceleratorTextOverride());
         }
     }
 
@@ -203,6 +200,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     }
 
     thread_local std::map<hstring, weak_ref<Controls::RadioMenuFlyoutItem>> RadioMenuFlyoutItem::selections;
+
+    RadioMenuFlyoutItem::RadioMenuFlyoutItem()
+    {
+        initialize(DefaultStyleKeyDescriptor, box_value(hstring(name_of<Controls::RadioMenuFlyoutItem>())));
+        initialize(DefaultStyleResourceUriDescriptor, bar_style_uri());
+    }
 
     void RadioMenuFlyoutItem::forget(hstring const& name)
     {

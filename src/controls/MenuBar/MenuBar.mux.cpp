@@ -4,6 +4,7 @@
 #include "Runtime.h"
 #include "controls/MenuBar/MenuBar.mux.h"
 #include "controls/MenuBarItem/MenuBarItem.mux.h"
+#include "controls/InfoBar/BarResources.h"
 #include "controls/ItemCollection/ItemCollection.mux.h"
 #include "controls/ItemsPanelTemplate/ItemsPanelTemplate.mux.h"
 #include "runtime/MenuBarAutomationPeer/MenuBarAutomationPeer.mux.h"
@@ -65,6 +66,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             events.notify(this->get_strong().template as<vectors::IObservableVector<T>>(), make<ItemCollection::ChangeArgs>(change, index));
         }
     };
+
+    MenuBar::MenuBar()
+    {
+        initialize(DefaultStyleKeyDescriptor, box_value(hstring(name_of<Controls::MenuBar>())));
+        initialize(DefaultStyleResourceUriDescriptor, bar_style_uri());
+    }
 
     Object MenuBar::initial(Property const& key)
     {

@@ -9,6 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct MenuBar : generated::MenuBarT<MenuBar>
     {
+        MenuBar();
         Object initial(Property const&) override;
         Visual default_content() override;
         Peer OnCreateAutomationPeer() override;

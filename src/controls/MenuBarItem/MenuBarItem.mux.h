@@ -9,6 +9,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct MenuBarItem : generated::MenuBarItemT<MenuBarItem>
     {
+        MenuBarItem();
+        ~MenuBarItem();
+        void OnProcessKeyboardAccelerators(Input::ProcessKeyboardAcceleratorEventArgs const&) override;
         Object initial(Property const&) override;
         Visual default_content() override;
         Peer OnCreateAutomationPeer() override;

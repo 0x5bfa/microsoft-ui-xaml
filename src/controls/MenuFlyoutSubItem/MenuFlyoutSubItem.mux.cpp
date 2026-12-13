@@ -45,6 +45,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     MenuFlyoutSubItem::List MenuFlyoutSubItem::Items() { return ensure_menu().Items(); }
 
+    void MenuFlyoutSubItem::OnProcessKeyboardAccelerators(Input::ProcessKeyboardAcceleratorEventArgs const& args)
+    {
+        MenuFlyoutItemBase::OnProcessKeyboardAccelerators(args);
+        if (!args.Handled() && submenu.get()) get_self<MenuFlyout>(submenu.get())->OnProcessKeyboardAccelerators(args);
+    }
+
     bool MenuFlyoutSubItem::expanded()
     {
         auto value = submenu.get();
