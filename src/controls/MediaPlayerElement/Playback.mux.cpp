@@ -5,6 +5,7 @@
 #include "controls/MediaPlayerPresenter/MediaPlayerPresenter.mux.h"
 #include "Playback.h"
 #include <FrameworkUdk/MediaPlayerExtension.h>
+#include <FrameworkUdk/MediaPlaybackDataSourceExtension.h>
 
 namespace mux::runtime::media
 {
@@ -21,6 +22,16 @@ namespace mux::runtime::media
         template<class T> T resolve(char const* name)
         {
             return module ? reinterpret_cast<T>(GetProcAddress(module, name)) : nullptr;
+        }
+
+        template<class T, class Value>
+        bool send(Player const& player, char const* name, Value value)
+        {
+            auto invoke = resolve<T>(name);
+            if (!invoke) return false;
+            auto data = player.as<winrt::Windows::Media::Playback::IMediaPlayer2>();
+            check_hresult(invoke(reinterpret_cast<abi::IMediaPlayer2*>(get_abi(data)), value));
+            return true;
         }
 
         using Handler = ::ABI::Windows::Foundation::ITypedEventHandler<abi::MediaPlayer*, ::IInspectable*>;
@@ -132,6 +143,69 @@ namespace mux::runtime::media
     {
         if (castingToken) api->removeCasting(raw(player), { castingToken });
         if (loopToken) api->removeLoop(raw(player), { loopToken });
+    }
+
+    void Playback::command(Command action)
+    {
+        if (!session || !player.CommandManager().IsEnabled()) return;
+        using Request = MediaPlaybackDataSourceExtension_MediaPlaybackCommands;
+        static constexpr Request commands[]{ Request::MediaPlaybackCommand_Play, Request::MediaPlaybackCommand_Pause,
+            Request::MediaPlaybackCommand_Next, Request::MediaPlaybackCommand_Previous,
+            Request::MediaPlaybackCommand_FastForward, Request::MediaPlaybackCommand_Rewind };
+        if (api->send<decltype(&MediaPlaybackDataSourceExtension_SendMediaPlaybackCommand)>(player,
+            "MediaPlaybackDataSourceExtension_SendMediaPlaybackCommand", commands[static_cast<size_t>(action)])) return;
+
+        switch (action)
+        {
+        case Command::Play: player.Play(); break;
+        case Command::Pause: player.Pause(); break;
+        case Command::Next: if (list) list.MoveNext(); break;
+        case Command::Previous: if (list) list.MovePrevious(); break;
+        default:
+            double step = action == Command::Forward ? 2. : -2.;
+            auto previous = session.PlaybackRate();
+            auto next = previous * step > 0 && std::abs(previous) >= 2 ? previous * 2 : step;
+            if (std::abs(next) > 16) next = 1;
+            if (session.IsSupportedPlaybackRateRange(next, next)) session.PlaybackRate(next);
+        }
+    }
+
+    void Playback::seek(Time value, bool scrub)
+    {
+        if (!session || !session.CanSeek()) return;
+        value = std::max(value, Time{});
+        auto duration = session.NaturalDuration();
+        if (duration.count() > 0) value = std::min(value, duration);
+        if (!scrub)
+        {
+            if (!player.CommandManager().IsEnabled()) return;
+            if (api->send<decltype(&MediaPlaybackDataSourceExtension_SendPlaybackPositionChangeRequest)>(player,
+                "MediaPlaybackDataSourceExtension_SendPlaybackPositionChangeRequest", value.count())) return;
+        }
+        session.Position(value);
+    }
+
+    void Playback::rate(double value)
+    {
+        if (!session || !player.CommandManager().IsEnabled()) return;
+        if (!api->send<decltype(&MediaPlaybackDataSourceExtension_SendPlaybackRateChangeRequest)>(player,
+            "MediaPlaybackDataSourceExtension_SendPlaybackRateChangeRequest", value)) session.PlaybackRate(value);
+    }
+
+    int Playback::repeat_mode() const
+    {
+        return player.IsLoopingEnabled() ? 1 : list && list.AutoRepeatEnabled() ? 2 : 0;
+    }
+
+    void Playback::repeat()
+    {
+        if (!session || !player.CommandManager().IsEnabled()) return;
+        using Repeat = MediaPlaybackDataSourceExtension_RepeatMode;
+        auto mode = static_cast<Repeat>((repeat_mode() + 1) % (list ? 3 : 2));
+        if (api->send<decltype(&MediaPlaybackDataSourceExtension_SendRepeatModeChangeRequest)>(player,
+            "MediaPlaybackDataSourceExtension_SendRepeatModeChangeRequest", mode)) return;
+        player.IsLoopingEnabled(mode == Repeat::One);
+        if (list) list.AutoRepeatEnabled(mode == Repeat::All);
     }
 
     VideoLayout video_layout(Size bounds, Size natural, xaml::Media::Stretch stretch)

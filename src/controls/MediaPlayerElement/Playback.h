@@ -25,8 +25,10 @@ namespace mux::runtime::media
 
     // Source and break changes can replace both the list item and the active
     // session. Always unregister from the objects we actually subscribed to.
+    struct PlayerExtensions;
     struct Playback
     {
+        enum class Command { Play, Pause, Next, Previous, Forward, Rewind };
         enum class Change { Source, Video, State, Looping };
         using Notify = std::function<void(Change)>;
 
@@ -34,6 +36,11 @@ namespace mux::runtime::media
         ~Playback();
         Playback(Playback const&) = delete;
         Playback& operator=(Playback const&) = delete;
+        void command(Command);
+        void seek(Time position, bool scrub);
+        void rate(double);
+        void repeat();
+        int repeat_mode() const;
         Player player{ nullptr };
         Session session{ nullptr };
         Item item{ nullptr };
@@ -50,7 +57,7 @@ namespace mux::runtime::media
         Breaks::BreakStarted_revoker started;
         Breaks::BreakEnded_revoker ended;
         Breaks::BreakSkipped_revoker skipped;
-        std::unique_ptr<struct PlayerExtensions> api;
+        std::unique_ptr<PlayerExtensions> api;
         int64_t castingToken{}, loopToken{};
     };
 
