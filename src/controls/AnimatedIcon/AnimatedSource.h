@@ -7,7 +7,7 @@ namespace mux::animated
 {
     namespace composition = winrt::Microsoft::UI::Composition;
     using Color = winrt::Windows::UI::Color;
-    using Visual = winrt::Microsoft::UI::Xaml::Controls::IAnimatedVisual;
+    using Animated = winrt::Microsoft::UI::Xaml::Controls::IAnimatedVisual;
     using Markers = winrt::Windows::Foundation::Collections::IMapView<winrt::hstring, double>;
     using Compositor = composition::Compositor;
 
@@ -25,7 +25,7 @@ namespace mux::animated
 
     protected:
         template<class Animation>
-        Visual create(Compositor const& compositor, winrt::Windows::Foundation::IInspectable& diagnostics)
+        Animated create(Compositor const& compositor, winrt::Windows::Foundation::IInspectable& diagnostics)
         {
             diagnostics = nullptr;
             if (!Animation::IsRuntimeCompatible()) return nullptr;

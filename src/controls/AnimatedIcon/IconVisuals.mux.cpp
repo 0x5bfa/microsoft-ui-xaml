@@ -66,7 +66,7 @@ namespace mux::animated
 
 namespace winrt::Microsoft::UI::Xaml::Controls::AnimatedVisuals::implementation
 {
-    mux::animated::Visual AnimatedAcceptVisualSource::TryCreateAnimatedVisual(
+    mux::animated::Animated AnimatedAcceptVisualSource::TryCreateAnimatedVisual(
         mux::animated::Compositor const& compositor, winrt::Windows::Foundation::IInspectable& diagnostics)
     {
         return create<mux::animated::AnimatedAcceptVisualSource_AnimatedVisual>(compositor, diagnostics);
@@ -77,7 +77,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::AnimatedVisuals::implementation
         return mux::animated::AnimatedAcceptVisualSource_Markers();
     }
 
-    mux::animated::Visual AnimatedBackVisualSource::TryCreateAnimatedVisual(
+    mux::animated::Animated AnimatedBackVisualSource::TryCreateAnimatedVisual(
         mux::animated::Compositor const& compositor, winrt::Windows::Foundation::IInspectable& diagnostics)
     {
         return create<mux::animated::AnimatedBackVisualSource_AnimatedVisual>(compositor, diagnostics);
@@ -88,7 +88,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::AnimatedVisuals::implementation
         return mux::animated::AnimatedBackVisualSource_Markers();
     }
 
-    mux::animated::Visual AnimatedChevronDownSmallVisualSource::TryCreateAnimatedVisual(
+    mux::animated::Animated AnimatedChevronDownSmallVisualSource::TryCreateAnimatedVisual(
         mux::animated::Compositor const& compositor, winrt::Windows::Foundation::IInspectable& diagnostics)
     {
         return create<mux::animated::AnimatedChevronDownSmallVisualSource_AnimatedVisual>(compositor, diagnostics);
@@ -99,7 +99,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::AnimatedVisuals::implementation
         return mux::animated::AnimatedChevronDownSmallVisualSource_Markers();
     }
 
-    mux::animated::Visual AnimatedChevronRightDownSmallVisualSource::TryCreateAnimatedVisual(
+    mux::animated::Animated AnimatedChevronRightDownSmallVisualSource::TryCreateAnimatedVisual(
         mux::animated::Compositor const& compositor, winrt::Windows::Foundation::IInspectable& diagnostics)
     {
         return create<mux::animated::AnimatedChevronRightDownSmallVisualSource_AnimatedVisual>(compositor, diagnostics);
@@ -110,7 +110,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::AnimatedVisuals::implementation
         return mux::animated::AnimatedChevronRightDownSmallVisualSource_Markers();
     }
 
-    mux::animated::Visual AnimatedChevronUpDownSmallVisualSource::TryCreateAnimatedVisual(
+    mux::animated::Animated AnimatedChevronUpDownSmallVisualSource::TryCreateAnimatedVisual(
         mux::animated::Compositor const& compositor, winrt::Windows::Foundation::IInspectable& diagnostics)
     {
         return create<mux::animated::AnimatedChevronUpDownSmallVisualSource_AnimatedVisual>(compositor, diagnostics);
@@ -121,7 +121,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::AnimatedVisuals::implementation
         return mux::animated::AnimatedChevronUpDownSmallVisualSource_Markers();
     }
 
-    mux::animated::Visual AnimatedFindVisualSource::TryCreateAnimatedVisual(
+    mux::animated::Animated AnimatedFindVisualSource::TryCreateAnimatedVisual(
         mux::animated::Compositor const& compositor, winrt::Windows::Foundation::IInspectable& diagnostics)
     {
         return create<mux::animated::AnimatedFindVisualSource_AnimatedVisual>(compositor, diagnostics);
@@ -132,7 +132,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::AnimatedVisuals::implementation
         return mux::animated::AnimatedFindVisualSource_Markers();
     }
 
-    mux::animated::Visual AnimatedGlobalNavigationButtonVisualSource::TryCreateAnimatedVisual(
+    mux::animated::Animated AnimatedGlobalNavigationButtonVisualSource::TryCreateAnimatedVisual(
         mux::animated::Compositor const& compositor, winrt::Windows::Foundation::IInspectable& diagnostics)
     {
         return create<mux::animated::AnimatedGlobalNavigationButtonVisualSource_AnimatedVisual>(compositor, diagnostics);
@@ -143,7 +143,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::AnimatedVisuals::implementation
         return mux::animated::AnimatedGlobalNavigationButtonVisualSource_Markers();
     }
 
-    mux::animated::Visual AnimatedSettingsVisualSource::TryCreateAnimatedVisual(
+    mux::animated::Animated AnimatedSettingsVisualSource::TryCreateAnimatedVisual(
         mux::animated::Compositor const& compositor, winrt::Windows::Foundation::IInspectable& diagnostics)
     {
         return create<mux::animated::AnimatedSettingsVisualSource_AnimatedVisual>(compositor, diagnostics);

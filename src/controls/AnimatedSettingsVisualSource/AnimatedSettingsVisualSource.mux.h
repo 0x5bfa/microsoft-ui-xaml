@@ -11,7 +11,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::AnimatedVisuals::implementation
     struct AnimatedSettingsVisualSource : mux::animated::Source<AnimatedSettingsVisualSourceT<AnimatedSettingsVisualSource>>
     {
         AnimatedSettingsVisualSource() : Source({ 0xFF, 0x13, 0x17, 0x18 }) {}
-        mux::animated::Visual TryCreateAnimatedVisual(mux::animated::Compositor const&,
+        mux::animated::Animated TryCreateAnimatedVisual(mux::animated::Compositor const&,
             winrt::Windows::Foundation::IInspectable&);
         mux::animated::Markers Markers();
     };
