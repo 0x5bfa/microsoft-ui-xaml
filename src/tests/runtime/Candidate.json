@@ -82,5 +82,12 @@
   "LaunchActivatedEventArgs": "*",
   "DebugSettings": "EnableFrameRateCounter IsBindingTracingEnabled IsTextPerformanceVisualizationEnabled FailFastOnErrors IsXamlResourceReferenceTracingEnabled LayoutCycleTracingLevel LayoutCycleDebugBreakLevel",
   "Controls.XamlControlsResources": "EnsureRevealLights",
-  "Controls.NavigationViewDisplayModeChangedEventArgs": "*"
+  "Controls.NavigationViewDisplayModeChangedEventArgs": "*",
+  "Media.GradientBrush": "",
+  "Media.LinearGradientBrush": "Translation Rotation Scale TransformMatrix CenterPoint",
+  "Media.GradientStop": "",
+  "Media.GradientStopCollection": "*",
+  "Media.GeneralTransform": "Inverse TransformPoint TryTransform TransformBounds InverseCore TryTransformCore TransformBoundsCore",
+  "Media.Transform": "",
+  "Media.ScaleTransform": ""
 }

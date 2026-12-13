@@ -156,8 +156,24 @@ namespace
             CHECK(brush == background);
             CHECK(brush.Color() == unbox_value<Color>(resources.Lookup(colorKey)));
             CHECK(brush == dict.Lookup(box_value(L"ButtonBackground")).as<xaml::Media::SolidColorBrush>());
-            std::printf("result themes %u %u %u %u %g %g %u %u\n", resources.Size(), themes.Size(),
-                dict.Size(), light.Size(), radius.BottomRight, stroke.Bottom, brush.Color().A, background.Color().G);
+            auto elevation = [](auto const& values)
+            {
+                auto gradient = values.Lookup(box_value(L"ControlElevationBorderBrush")).template as<xaml::Media::LinearGradientBrush>();
+                auto stops = gradient.GradientStops();
+                CHECK(stops.Size() == 2 && gradient.MappingMode() == xaml::Media::BrushMappingMode::Absolute);
+                CHECK(gradient.StartPoint().Y == 0 && gradient.EndPoint().Y == 3);
+                CHECK(std::abs(stops.GetAt(0).Offset() - 0.33) < 0.00001 && stops.GetAt(1).Offset() == 1);
+                return gradient;
+            };
+            auto darkBorder = elevation(dict);
+            auto lightBorder = elevation(light);
+            auto flip = lightBorder.RelativeTransform().as<xaml::Media::ScaleTransform>();
+            CHECK(flip.ScaleX() == 1 && flip.ScaleY() == -1 && flip.CenterY() == 0.5);
+            auto point = flip.TransformPoint({ 0, 1 });
+            CHECK(point.Y == 0 && flip.Inverse().TransformPoint(point).Y == 1);
+            std::printf("result themes %u %u %u %u %g %g %u %u %u %u\n", resources.Size(), themes.Size(),
+                dict.Size(), light.Size(), radius.BottomRight, stroke.Bottom, brush.Color().A, background.Color().G,
+                darkBorder.GradientStops().GetAt(0).Color().A, lightBorder.GradientStops().GetAt(1).Color().A);
         }
         xaml::Markup::IXamlMetadataProvider provider = metadata_provider();
         xaml::Markup::IXamlType GetXamlType(hstring const& name) { return provider.GetXamlType(name); }

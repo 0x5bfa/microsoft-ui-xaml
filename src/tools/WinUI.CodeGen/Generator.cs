@@ -278,6 +278,7 @@ internal sealed class Generator(GenerationInput input)
         var properties = new StringBuilder();
         var constructors = new StringBuilder();
         var collections = new StringBuilder();
+        var conversions = new StringBuilder();
         var typeNames = new StringBuilder();
         var typeSetters = new StringBuilder();
         var objectSetters = new StringBuilder();
@@ -299,6 +300,11 @@ internal sealed class Generator(GenerationInput input)
             }
             if (typeIds.TryGetValue(name, out var typeId) && typeId != 0)
                 typeNames.AppendLine($"case {typeId}: return L\"{model.Name}\";");
+            foreach (var p in model.Properties)
+            {
+                if (p.Type == "Windows.Foundation.Point" && propertyIds.TryGetValue(name + "_" + p.Name, out var id) && id != 0)
+                    conversions.AppendLine($"case {id}: return scalar<winrt::Windows::Foundation::Point>(value);");
+            }
             // Non-DP properties in a node stream use the projected accessor.
             var accessors = Declarations(Path.Combine(input.Templates, stem + ".h")).ToArray();
             foreach (var method in accessors)
@@ -370,10 +376,11 @@ internal sealed class Generator(GenerationInput input)
             """);
         files.Add("WinUI.xbf.g.inl", constructors.ToString());
         files.Add("WinUI.collections.g.inl", collections.ToString());
+        files.Add("WinUI.conversions.g.inl", conversions.ToString());
         var scalars = new StringBuilder();
         foreach (var (name, cpp) in new (string, string)[] {
             ("Boolean", "bool"), ("Color", "winrt::Windows::UI::Color"), ("CornerRadius", "xaml::CornerRadius"),
-            ("Double", "double"), ("Int32", "int32_t"), ("String", "hstring"), ("Thickness", "xaml::Thickness") })
+            ("Double", "double"), ("Int32", "int32_t"), ("Point", "winrt::Windows::Foundation::Point"), ("String", "hstring"), ("Thickness", "xaml::Thickness") })
             scalars.AppendLine($"case {typeIds[name]}: return scalar<{cpp}>(value);");
         files.Add("WinUI.scalars.g.inl", scalars.ToString());
         var constants = new StringBuilder();

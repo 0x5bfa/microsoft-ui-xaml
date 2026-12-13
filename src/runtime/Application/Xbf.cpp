@@ -69,6 +69,21 @@ namespace mux::runtime
 
     template<class T> static Object scalar(Object const& value)
     {
+        if constexpr (std::is_same_v<T, winrt::Windows::Foundation::Point>)
+        {
+            if (auto text = value.try_as<winrt::Windows::Foundation::IReference<hstring>>())
+            {
+                std::wistringstream input{ std::wstring(text.Value()) };
+                input.imbue(std::locale::classic());
+                T point;
+                wchar_t separator{};
+                if (!(input >> point.X >> separator >> point.Y) || separator != L',' ||
+                    !std::isfinite(point.X) || !std::isfinite(point.Y)) throw hresult_invalid_argument();
+                input >> std::ws;
+                if (!input.eof()) throw hresult_invalid_argument();
+                return box_value(point);
+            }
+        }
         if constexpr (std::is_same_v<T, xaml::CornerRadius> || std::is_same_v<T, xaml::Thickness>)
         {
             if (value.try_as<winrt::Windows::Foundation::IReference<hstring>>())
@@ -101,7 +116,7 @@ namespace mux::runtime
         switch (type)
         {
 #include "WinUI.scalars.g.inl"
-        default: throw hresult_not_implemented(L"Unknown XBF scalar type");
+        default: throw hresult_not_implemented(L"Unknown XBF scalar type " + to_hstring(type));
         }
     }
 
@@ -119,14 +134,14 @@ namespace mux::runtime
         switch (type)
         {
 #include "WinUI.xbf.g.inl"
-        default: throw hresult_not_implemented(L"Unknown XBF type");
+        default: throw hresult_not_implemented(L"Unknown XBF type " + to_hstring(type));
         }
     }
 
     static Identifier member(uint16_t id)
     {
         for (auto key : properties) if (id && key->xbfProperty == id) return property(*key);
-        throw hresult_not_implemented(L"Unknown XBF property");
+        throw hresult_not_implemented(L"Unknown XBF property " + to_hstring(id));
     }
 
     static Object get_member(Object const& owner, uint16_t id)
@@ -143,6 +158,7 @@ namespace mux::runtime
         using namespace winrt::Windows::Foundation::Collections;
         if (auto list = collection.try_as<IVector<Visual>>()) list.Append(value.as<Visual>());
         else if (auto list = collection.try_as<IVector<Object>>()) list.Append(value);
+        else if (auto list = collection.try_as<IVector<xaml::Media::GradientStop>>()) list.Append(value.as<xaml::Media::GradientStop>());
         else throw hresult_not_implemented(L"XBF collection element type");
     }
 
@@ -165,6 +181,15 @@ namespace mux::runtime
         }
     }
 
+    static Object converted_value(uint16_t id, Object const& value)
+    {
+        switch (id)
+        {
+#include "WinUI.conversions.g.inl"
+        default: return value;
+        }
+    }
+
     static void set_member(Object const& owner, uint16_t id, Object const& value)
     {
         switch (id)
@@ -173,7 +198,7 @@ namespace mux::runtime
         default:
             if (id == xaml::implementation::FrameworkElement::StyleDescriptor.xbfProperty)
                 get_self<xaml::implementation::FrameworkElement>(owner.as<xaml::FrameworkElement>())->set_parsed_style(value);
-            else owner.as<xaml::DependencyObject>().SetValue(member(id), value);
+            else owner.as<xaml::DependencyObject>().SetValue(member(id), converted_value(id, value));
         }
     }
 
@@ -404,7 +429,7 @@ namespace mux::runtime
                 }
                 default: throw hresult_invalid_argument();
                 }
-                auto item = make_self<xaml::implementation::Setter>(property, payload);
+                auto item = make_self<xaml::implementation::Setter>(property, converted_value(descriptor(property).xbfProperty, payload));
                 item->themeKey = theme;
                 setters.Append(item.as<xaml::Setter>());
             }
