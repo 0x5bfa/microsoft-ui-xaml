@@ -124,6 +124,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (!value) return nullptr;
         if (auto child = value.try_as<Xaml::UIElement>()) return child;
         Controls::TextBlock text;
+        // Plain content is the owner's label, not a separate input target.
+        text.IsHitTestVisible(false);
         text.Text(mux::runtime::item_text(value));
         return text;
     }
