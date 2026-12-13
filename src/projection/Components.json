@@ -232,6 +232,7 @@
   "Media.Imaging.BitmapSource": "SetSource SetSourceAsync",
   "ExceptionRoutedEventArgs": "*",
   "Media.Imaging.DownloadProgressEventArgs": "*",
+  "Media.Imaging.SoftwareBitmapSource": "SetBitmapAsync Close",
   "Media.Imaging.BitmapImage": "Play Stop",
   "Media.Imaging.WriteableBitmap": "PixelBuffer Invalidate",
   "Controls.Image": "",

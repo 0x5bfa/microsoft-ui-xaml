@@ -13,7 +13,6 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
         virtual void SetSource(Stream const&);
         virtual winrt::Windows::Foundation::IAsyncAction SetSourceAsync(Stream);
     protected:
-        static Frame allocate(int64_t width, int64_t height);
         struct Sequence
         {
             Frame first;

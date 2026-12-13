@@ -18,6 +18,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
         Frame const& frame() const { return current; }
         void watch(Controls::Image const& image, bool subscribe);
     protected:
+        static Frame allocate(int64_t width, int64_t height);
         void invalidate();
         void notify_failure(hstring const&);
         Frame current;

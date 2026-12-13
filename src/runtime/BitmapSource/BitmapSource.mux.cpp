@@ -9,6 +9,17 @@
 
 namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {
+    ImageSource::Frame ImageSource::allocate(int64_t width, int64_t height)
+    {
+        if (width <= 0 || height <= 0 || width > 16384 || height > 16384)
+            throw hresult_invalid_argument();
+        uint32_t bytes = uint32_t(width * height * 4);
+        winrt::Windows::Storage::Streams::Buffer buffer(bytes);
+        buffer.Length(bytes);
+        std::memset(buffer.data(), 0, bytes);
+        return { uint32_t(width), uint32_t(height), buffer };
+    }
+
     void ImageSource::watch(Controls::Image const& image, bool subscribe)
     {
         std::erase_if(views, [&](auto const& weak)
@@ -29,17 +40,6 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
 
 namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
 {
-    BitmapSource::Frame BitmapSource::allocate(int64_t width, int64_t height)
-    {
-        if (width <= 0 || height <= 0 || width > 16384 || height > 16384)
-            throw hresult_invalid_argument();
-        uint32_t bytes = uint32_t(width * height * 4);
-        winrt::Windows::Storage::Streams::Buffer buffer(bytes);
-        buffer.Length(bytes);
-        std::memset(buffer.data(), 0, bytes);
-        return { uint32_t(width), uint32_t(height), buffer };
-    }
-
     BitmapSource::Sequence BitmapSource::read_frame(Stream const& source, uint32_t index,
         int32_t requestedWidth, int32_t requestedHeight)
     {
