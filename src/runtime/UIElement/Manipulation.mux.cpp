@@ -229,13 +229,18 @@ namespace mux::runtime
         return state && state->scrollPort;
     }
 
+    void observe_scroll_port(Visual const&);
+
     void register_scroll_port(Visual const& element)
     {
         if (!element) throw hresult_invalid_argument();
         auto& node = Node::node(element);
         node.tracking.check_thread();
         auto state = storage(element);
-        if (!std::exchange(state->scrollPort, true)) node.InvalidateArrange();
+        if (state->scrollPort) return;
+        observe_scroll_port(element);
+        state->scrollPort = true;
+        node.InvalidateArrange();
     }
 }
 

@@ -99,6 +99,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 
     ScrollPresenter::Size ScrollPresenter::MeasureOverride(Size const& size)
     {
+        RegisterAsScrollPort(self());
         auto child = Content();
         if (!child) return {};
         using AxisMode = ScrollingContentOrientation;

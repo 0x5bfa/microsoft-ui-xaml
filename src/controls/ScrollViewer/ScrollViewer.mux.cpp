@@ -61,6 +61,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     ScrollViewer::Size ScrollViewer::MeasureOverride(Size const& size)
     {
+        RegisterAsScrollPort(self());
         auto horizontal = HorizontalScrollMode() != ScrollMode::Disabled &&
             HorizontalScrollBarVisibility() != ScrollBarVisibility::Disabled;
         auto vertical = VerticalScrollMode() != ScrollMode::Disabled &&
