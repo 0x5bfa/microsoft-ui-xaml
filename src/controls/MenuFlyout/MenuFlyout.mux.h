@@ -13,7 +13,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using Point = winrt::Windows::Foundation::Point;
         using FlyoutBase::ShowAt;
         List Items();
-        void OnProcessKeyboardAccelerators(Input::ProcessKeyboardAcceleratorEventArgs const&);
+        void OnProcessKeyboardAccelerators(Input::ProcessKeyboardAcceleratorEventArgs const&) override;
         void ShowAt(Xaml::UIElement const&, Point const&);
         Controls::Control CreatePresenter() override;
         void replaced(Property const&, Object const&, Object const&) override;

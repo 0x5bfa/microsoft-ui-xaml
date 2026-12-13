@@ -38,6 +38,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void MenuFlyout::OnProcessKeyboardAccelerators(Input::ProcessKeyboardAcceleratorEventArgs const& args)
     {
+        tracking.check_thread();
         if (!args) throw hresult_invalid_argument();
         for (auto const& item : Items())
         {

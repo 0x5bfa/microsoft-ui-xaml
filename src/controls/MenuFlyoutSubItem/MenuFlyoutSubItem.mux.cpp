@@ -48,7 +48,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void MenuFlyoutSubItem::OnProcessKeyboardAccelerators(Input::ProcessKeyboardAcceleratorEventArgs const& args)
     {
         MenuFlyoutItemBase::OnProcessKeyboardAccelerators(args);
-        if (!args.Handled() && submenu.get()) get_self<MenuFlyout>(submenu.get())->OnProcessKeyboardAccelerators(args);
+        if (!args.Handled() && submenu.get()) submenu.get().TryInvokeKeyboardAccelerator(args);
     }
 
     bool MenuFlyoutSubItem::expanded()
