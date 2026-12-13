@@ -7,7 +7,9 @@
 
 namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 {
-    struct ConnectedAnimationConfiguration : ConnectedAnimationConfigurationT<ConnectedAnimationConfiguration>
+    // The public base has no factory of its own, but its derived classes
+    // accept an outer identity and use this root's C++/WinRT storage.
+    struct ConnectedAnimationConfiguration : ConnectedAnimationConfigurationT<ConnectedAnimationConfiguration, winrt::composable>
     {
     };
 }
