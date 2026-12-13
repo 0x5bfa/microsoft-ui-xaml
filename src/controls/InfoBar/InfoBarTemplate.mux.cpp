@@ -20,7 +20,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Controls::Border frame;
         frame.Name(L"ContentRoot");
         frame.VerticalAlignment(Xaml::VerticalAlignment::Top);
-        get_self<Xaml::implementation::FrameworkElement>(frame)->scopeRoot = true;
+        get_self<Xaml::implementation::FrameworkElement>(frame.as<Xaml::FrameworkElement>())->scopeRoot = true;
         template_binding(frame, Controls::Border::BorderBrushProperty(), BorderBrushProperty());
         template_binding(frame, Controls::Border::BorderThicknessProperty(), BorderThicknessProperty());
         template_binding(frame, Controls::Border::CornerRadiusProperty(), CornerRadiusProperty());
