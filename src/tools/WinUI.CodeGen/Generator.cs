@@ -225,6 +225,15 @@ internal sealed partial class Generator(GenerationInput input)
     private static string DefaultValue(Property property, string cpp, string owner)
     {
         if (property.Default is not string s) return $"::mux::runtime::default_value<{cpp}>()";
+        if (property.Type == "Windows.UI.Color" && s.StartsWith('{') && s.EndsWith('}'))
+        {
+            var channels = s[1..^1].Split(',', StringSplitOptions.TrimEntries);
+            if (channels.Length == 4 && channels.All(c => byte.TryParse(c, NumberStyles.None, CultureInfo.InvariantCulture, out _)))
+            {
+                var bytes = channels.Select(c => byte.Parse(c, CultureInfo.InvariantCulture));
+                return $"winrt::box_value({cpp}{{ {string.Join(", ", bytes)} }})";
+            }
+        }
         if (property.Type == "String" && Regex.IsMatch(s, @"^\\u[0-9A-Fa-f]{4}$") &&
             ushort.TryParse(s.AsSpan(2), NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out ushort glyph) &&
             !char.IsSurrogate((char)glyph))
@@ -261,7 +270,8 @@ internal sealed partial class Generator(GenerationInput input)
 
     private string Stem(RuntimeClass model)
     {
-        if (model.Name.StartsWith("Microsoft.UI.Private.Controls.", StringComparison.Ordinal)) return model.Name;
+        if (model.Name.StartsWith("Microsoft.UI.Private.Controls.", StringComparison.Ordinal) ||
+            model.Name.StartsWith("Microsoft.UI.Private.Media.", StringComparison.Ordinal)) return model.Name;
         if (!model.Name.StartsWith(input.Prefix + ".", StringComparison.Ordinal))
             throw new InvalidDataException($"{model.Name} is outside {input.Prefix}");
         return model.Name[(input.Prefix.Length + 1)..];

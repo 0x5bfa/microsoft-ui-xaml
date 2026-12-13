@@ -33,8 +33,9 @@ internal static class Candidate
         var components = types.Select(entry =>
         {
             string name = entry.Key;
-            bool isPrivate = name.StartsWith("Microsoft.UI.Private.Controls.", StringComparison.Ordinal);
-            string folder = isPrivate || name.StartsWith("Controls.", StringComparison.Ordinal) ? "controls" : "runtime";
+            bool privateControl = name.StartsWith("Microsoft.UI.Private.Controls.", StringComparison.Ordinal);
+            bool isPrivate = privateControl || name.StartsWith("Microsoft.UI.Private.Media.", StringComparison.Ordinal);
+            string folder = privateControl || name.StartsWith("Controls.", StringComparison.Ordinal) ? "controls" : "runtime";
             string leaf = name.Split('.')[^1];
             string header = $"{folder}/{leaf}/{leaf}.mux.h";
             if (entry.Value is "@auto" or "@auto @fields") header = $"{name}.mux.g.h";

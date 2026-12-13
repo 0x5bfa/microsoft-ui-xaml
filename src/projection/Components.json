@@ -30,6 +30,7 @@
   "Controls.Primitives.FlyoutBaseClosingEventArgs": "*",
   "Controls.Primitives.FlyoutBase": "TryInvokeKeyboardAccelerator OnProcessKeyboardAccelerators ShowAt Hide XamlRoot ShowAttachedFlyout IsConstrainedToRootBounds CreatePresenter",
   "Controls.Flyout": "",
+  "Microsoft.UI.Private.Media.XamlAmbientLight": "",
   "Media.XamlLight": "AddTargetElement RemoveTargetElement AddTargetBrush RemoveTargetBrush CompositionLight GetId OnConnected OnDisconnected",
   "Media.Brush": "StartAnimation StopAnimation PopulatePropertyInfoOverride PopulatePropertyInfo",
   "Media.SolidColorBrush": "",

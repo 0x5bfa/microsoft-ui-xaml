@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include <winrt/Microsoft.UI.Private.Media.h>
 #include "runtime/XamlLight/XamlLight.mux.h"
 #include "runtime/Brush/Brush.mux.h"
 #include "runtime/UIElement/UIElement.mux.h"
@@ -78,12 +79,17 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
         if (!light) return;
         auto id = overridable().GetId();
         auto& node = Node::node(element);
-        bool selected = node.lightTargets.contains(id);
+        auto selected_by = [&](Xaml::DependencyObject const& target)
+        {
+            return id == L"Microsoft.UI.Xaml.Media.XamlAmbientLight" &&
+                UI::Private::Media::XamlAmbientLight::GetIsTarget(target);
+        };
+        bool selected = node.lightTargets.contains(id) || selected_by(element);
         if (!selected)
             for (auto const& entry : node.brushes)
             {
                 auto brush = element.GetValue(mux::runtime::property(*entry.first)).try_as<Media::Brush>();
-                if (brush && get_self<Brush>(brush)->lightTargets.contains(id))
+                if (brush && (get_self<Brush>(brush)->lightTargets.contains(id) || selected_by(brush)))
                 {
                     selected = true;
                     break;

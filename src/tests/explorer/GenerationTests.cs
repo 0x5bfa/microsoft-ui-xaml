@@ -76,6 +76,9 @@ public sealed class GenerationTests
         StringAssert.Contains(types, "case 540: return construct<winrt::Microsoft::UI::Xaml::Controls::Button>();");
         StringAssert.Contains(Generated("Controls.Button.mux.g.h"),
             "#include \"controls/ButtonBase/ButtonBase.mux.h\"");
+        var ambient = Generated("Microsoft.UI.Private.Media.XamlAmbientLight.mux.g.h");
+        StringAssert.Contains(ambient, "winrt::Windows::UI::Color{ 255, 255, 255, 255 }");
+        StringAssert.Contains(ambient, "winrt::Microsoft::UI::Private::Media::implementation");
         var treeItem = Generated("Controls.TreeViewItem.mux.g.h");
         StringAssert.Contains(treeItem, "winrt::hstring(L\"\\xE76C\")");
         StringAssert.Contains(treeItem, "winrt::hstring(L\"\\xE70D\")");
