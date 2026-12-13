@@ -2,138 +2,366 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/AutomationElementIdentifiers/AutomationElementIdentifiers.mux.h"
-#include "runtime/AutomationPeer/AutomationPeer.mux.h"
-#include "runtime/AutomationProperty/AutomationProperty.mux.h"
-#include "runtime/IRawElementProviderSimple/IRawElementProviderSimple.mux.h"
-#include "runtime/UIElement/UIElement.mux.h"
-#include "runtime/WinRT/Host.h"
+#include "PatternProviders.h"
+#include "TextProviders.h"
+#include <array>
+#include <cmath>
 #include <commctrl.h>
-#include <UIAutomation.h>
 #include "WinUI.automation.g.inl"
 
 namespace mux::runtime
 {
-    using namespace winrt;
-    namespace peers = xaml::Automation::Peers;
-    namespace patterns = xaml::Automation::Provider;
-    using Peer = peers::AutomationPeer;
-    using PeerImpl = peers::implementation::AutomationPeer;
-    using Node = xaml::implementation::UIElement;
-    using Pattern = peers::PatternInterface;
-    using Simple = com_ptr<::IRawElementProviderSimple>;
-
-    static int runtime_id(Peer const& peer)
+    struct PatternEntry
     {
-        return int(get_self<PeerImpl>(peer)->id.Part2);
-    }
-
-    struct AutomationConnection : std::enable_shared_from_this<AutomationConnection>
-    {
-        HWND window{};
-        weak_ref<xaml::XamlRoot> root;
-        std::map<int, Simple> providers;
-
-        Peer root_peer()
-        {
-            auto live = root.get();
-            auto value = live ? live.Content() : nullptr;
-            if (!value) return nullptr;
-            if (auto peer = peers::FrameworkElementAutomationPeer::CreatePeerForElement(value)) return peer;
-            // A layout-only root still needs an HWND fragment boundary.
-            auto result = peers::FrameworkElementAutomationPeer(value.as<xaml::FrameworkElement>());
-            Node::node(value).peer.set(result);
-            return result;
-        }
-
-        Simple provider(Peer const& peer);
-
-        POINT origin() const
-        {
-            POINT point{};
-            check_bool(ClientToScreen(window, &point));
-            return point;
-        }
+        PATTERNID id;
+        PROPERTYID available;
+        ::IUnknown* (*resolve)(ProviderTarget const&, Peer const&);
+        bool (*supported)(Peer const&);
     };
 
-    static BSTR string_value(hstring const& value)
+    template<class Adapter>
+    constexpr PatternEntry pattern(PATTERNID id, PROPERTYID available)
     {
-        return check_pointer(SysAllocStringLen(value.c_str(), value.size()));
+        return { id, available,
+            [](ProviderTarget const& target, Peer const& peer) -> ::IUnknown*
+            {
+                return Adapter::resolve(target, peer).detach();
+            },
+            [](Peer const& peer)
+            {
+                Object value = peer.GetPattern(Adapter::kind);
+                return value.try_as<typename Adapter::Provider>() || value.try_as<typename Adapter::Interface>();
+            }
+        };
     }
 
-    struct Variant : VARIANT
+    // TextRange has no PATTERNID. Text providers return ITextRangeProvider
+    // objects directly, including in SAFEARRAYs for selection and visibility.
+    static constexpr PatternEntry pattern_entries[] = {
+        pattern<InvokePattern>(UIA_InvokePatternId, UIA_IsInvokePatternAvailablePropertyId),
+        pattern<SelectionPattern>(UIA_SelectionPatternId, UIA_IsSelectionPatternAvailablePropertyId),
+        pattern<ValuePattern>(UIA_ValuePatternId, UIA_IsValuePatternAvailablePropertyId),
+        pattern<RangeValuePattern>(UIA_RangeValuePatternId, UIA_IsRangeValuePatternAvailablePropertyId),
+        pattern<ScrollPattern>(UIA_ScrollPatternId, UIA_IsScrollPatternAvailablePropertyId),
+        pattern<ScrollItemPattern>(UIA_ScrollItemPatternId, UIA_IsScrollItemPatternAvailablePropertyId),
+        pattern<ExpandCollapsePattern>(UIA_ExpandCollapsePatternId, UIA_IsExpandCollapsePatternAvailablePropertyId),
+        pattern<GridPattern>(UIA_GridPatternId, UIA_IsGridPatternAvailablePropertyId),
+        pattern<GridItemPattern>(UIA_GridItemPatternId, UIA_IsGridItemPatternAvailablePropertyId),
+        pattern<MultipleViewPattern>(UIA_MultipleViewPatternId, UIA_IsMultipleViewPatternAvailablePropertyId),
+        pattern<WindowPattern>(UIA_WindowPatternId, UIA_IsWindowPatternAvailablePropertyId),
+        pattern<SelectionItemPattern>(UIA_SelectionItemPatternId, UIA_IsSelectionItemPatternAvailablePropertyId),
+        pattern<DockPattern>(UIA_DockPatternId, UIA_IsDockPatternAvailablePropertyId),
+        pattern<TablePattern>(UIA_TablePatternId, UIA_IsTablePatternAvailablePropertyId),
+        pattern<TableItemPattern>(UIA_TableItemPatternId, UIA_IsTableItemPatternAvailablePropertyId),
+        pattern<TogglePattern>(UIA_TogglePatternId, UIA_IsTogglePatternAvailablePropertyId),
+        pattern<TransformPattern>(UIA_TransformPatternId, UIA_IsTransformPatternAvailablePropertyId),
+        pattern<Transform2Pattern>(UIA_TransformPattern2Id, UIA_IsTransformPattern2AvailablePropertyId),
+        pattern<ItemContainerPattern>(UIA_ItemContainerPatternId, UIA_IsItemContainerPatternAvailablePropertyId),
+        pattern<VirtualizedItemPattern>(UIA_VirtualizedItemPatternId, UIA_IsVirtualizedItemPatternAvailablePropertyId),
+        pattern<AnnotationPattern>(UIA_AnnotationPatternId, UIA_IsAnnotationPatternAvailablePropertyId),
+        pattern<DragPattern>(UIA_DragPatternId, UIA_IsDragPatternAvailablePropertyId),
+        pattern<DropTargetPattern>(UIA_DropTargetPatternId, UIA_IsDropTargetPatternAvailablePropertyId),
+        pattern<ObjectModelPattern>(UIA_ObjectModelPatternId, UIA_IsObjectModelPatternAvailablePropertyId),
+        pattern<SpreadsheetPattern>(UIA_SpreadsheetPatternId, UIA_IsSpreadsheetPatternAvailablePropertyId),
+        pattern<SpreadsheetItemPattern>(UIA_SpreadsheetItemPatternId, UIA_IsSpreadsheetItemPatternAvailablePropertyId),
+        pattern<StylesPattern>(UIA_StylesPatternId, UIA_IsStylesPatternAvailablePropertyId),
+        pattern<SynchronizedInputPattern>(UIA_SynchronizedInputPatternId, UIA_IsSynchronizedInputPatternAvailablePropertyId),
+        pattern<CustomNavigationPattern>(UIA_CustomNavigationPatternId, UIA_IsCustomNavigationPatternAvailablePropertyId),
+        pattern<TextPattern>(UIA_TextPatternId, UIA_IsTextPatternAvailablePropertyId),
+        pattern<Text2Pattern>(UIA_TextPattern2Id, UIA_IsTextPattern2AvailablePropertyId),
+        pattern<TextEditPattern>(UIA_TextEditPatternId, UIA_IsTextEditPatternAvailablePropertyId),
+        pattern<TextChildPattern>(UIA_TextChildPatternId, UIA_IsTextChildPatternAvailablePropertyId),
+    };
+
+    struct PatternProperty
     {
-        Variant() { VariantInit(this); }
-        Variant(Variant const&) = delete;
-        ~Variant() { VariantClear(this); }
-        void set(hstring const& value) { bstrVal = string_value(value); vt = VT_BSTR; }
-        void set(bool value) { boolVal = value ? VARIANT_TRUE : VARIANT_FALSE; vt = VT_BOOL; }
-        void set(int value) { lVal = value; vt = VT_I4; }
-        void set(Object const& value)
+        PROPERTYID id;
+        automation::AutomationProperty (*identifier)();
+        void (*read)(ProviderTarget const&, Peer const&, Variant&);
+    };
+
+    // Use the native getter for both direct UIA calls and property requests.
+    // Its BSTR, interface or SAFEARRAY ownership transfers to the VARIANT.
+    template<class Native, class T>
+    static void read_native(Native* provider, HRESULT (STDMETHODCALLTYPE Native::*getter)(T*),
+        VARTYPE type, Variant& value)
+    {
+        T result{};
+        check_hresult((provider->*getter)(&result));
+        if constexpr (std::is_same_v<T, BSTR>)
         {
-            if (!value) return;
-            if (auto text = value.try_as<hstring>()) set(*text);
-            else if (auto flag = value.try_as<bool>()) set(*flag);
-            else if (auto integer = value.try_as<int32_t>()) set(*integer);
-            else if (auto number = value.try_as<double>()) { dblVal = *number; vt = VT_R8; }
+            value.bstrVal = result;
+            value.vt = VT_BSTR;
         }
-    };
-
-    struct Array
-    {
-        SAFEARRAY* value;
-        Array(VARTYPE type, uint32_t size) : value(check_pointer(SafeArrayCreateVector(type, 0, size))) {}
-        Array(Array const&) = delete;
-        ~Array() { if (value) SafeArrayDestroy(value); }
-        void put(LONG i, void* item) { check_hresult(SafeArrayPutElement(value, &i, item)); }
-        SAFEARRAY* detach() { return std::exchange(value, nullptr); }
-    };
-
-    static Peer peer_for(patterns::IRawElementProviderSimple const& value)
-    {
-        if (!value) return nullptr;
-        return get_self<patterns::implementation::IRawElementProviderSimple>(value)->peer.get();
+        else if constexpr (std::is_same_v<T, ::IRawElementProviderSimple*>) value.object(result);
+        else if constexpr (std::is_same_v<T, SAFEARRAY*>) value.array(type, result);
+        else if constexpr (std::is_same_v<T, double>) value.set(result);
+        else if (type == VT_BOOL) value.set(result != FALSE);
+        else value.set(int(result));
     }
 
-    // The UIA client may retain a fragment past unload. Never hold a visual or
-    // an apartment alive for the sake of a stale accessibility reference.
+    template<class Adapter, auto Getter, VARTYPE Type = VT_I4>
+    static void read_pattern(ProviderTarget const& target, Peer const& peer, Variant& value)
+    {
+        if (auto provider = Adapter::resolve(target, peer, true))
+            read_native(provider.get(), Getter, Type, value);
+    }
+
+    namespace ids = automation::implementation;
+    static constexpr PatternProperty pattern_properties[] = {
+        { UIA_SelectionSelectionPropertyId, &ids::SelectionPatternIdentifiers::SelectionProperty,
+            &read_pattern<SelectionPattern, &::ISelectionProvider::GetSelection, VT_UNKNOWN> },
+        { UIA_SelectionCanSelectMultiplePropertyId, &ids::SelectionPatternIdentifiers::CanSelectMultipleProperty,
+            &read_pattern<SelectionPattern, &::ISelectionProvider::get_CanSelectMultiple, VT_BOOL> },
+        { UIA_SelectionIsSelectionRequiredPropertyId, &ids::SelectionPatternIdentifiers::IsSelectionRequiredProperty,
+            &read_pattern<SelectionPattern, &::ISelectionProvider::get_IsSelectionRequired, VT_BOOL> },
+        { UIA_ValueValuePropertyId, &ids::ValuePatternIdentifiers::ValueProperty,
+            &read_pattern<ValuePattern, &::IValueProvider::get_Value> },
+        { UIA_ValueIsReadOnlyPropertyId, &ids::ValuePatternIdentifiers::IsReadOnlyProperty,
+            &read_pattern<ValuePattern, &::IValueProvider::get_IsReadOnly, VT_BOOL> },
+        { UIA_RangeValueValuePropertyId, &ids::RangeValuePatternIdentifiers::ValueProperty,
+            &read_pattern<RangeValuePattern, &::IRangeValueProvider::get_Value> },
+        { UIA_RangeValueIsReadOnlyPropertyId, &ids::RangeValuePatternIdentifiers::IsReadOnlyProperty,
+            &read_pattern<RangeValuePattern, &::IRangeValueProvider::get_IsReadOnly, VT_BOOL> },
+        { UIA_RangeValueMaximumPropertyId, &ids::RangeValuePatternIdentifiers::MaximumProperty,
+            &read_pattern<RangeValuePattern, &::IRangeValueProvider::get_Maximum> },
+        { UIA_RangeValueMinimumPropertyId, &ids::RangeValuePatternIdentifiers::MinimumProperty,
+            &read_pattern<RangeValuePattern, &::IRangeValueProvider::get_Minimum> },
+        { UIA_RangeValueLargeChangePropertyId, &ids::RangeValuePatternIdentifiers::LargeChangeProperty,
+            &read_pattern<RangeValuePattern, &::IRangeValueProvider::get_LargeChange> },
+        { UIA_RangeValueSmallChangePropertyId, &ids::RangeValuePatternIdentifiers::SmallChangeProperty,
+            &read_pattern<RangeValuePattern, &::IRangeValueProvider::get_SmallChange> },
+        { UIA_ScrollHorizontalScrollPercentPropertyId, &ids::ScrollPatternIdentifiers::HorizontalScrollPercentProperty,
+            &read_pattern<ScrollPattern, &::IScrollProvider::get_HorizontalScrollPercent> },
+        { UIA_ScrollVerticalScrollPercentPropertyId, &ids::ScrollPatternIdentifiers::VerticalScrollPercentProperty,
+            &read_pattern<ScrollPattern, &::IScrollProvider::get_VerticalScrollPercent> },
+        { UIA_ScrollHorizontalViewSizePropertyId, &ids::ScrollPatternIdentifiers::HorizontalViewSizeProperty,
+            &read_pattern<ScrollPattern, &::IScrollProvider::get_HorizontalViewSize> },
+        { UIA_ScrollVerticalViewSizePropertyId, &ids::ScrollPatternIdentifiers::VerticalViewSizeProperty,
+            &read_pattern<ScrollPattern, &::IScrollProvider::get_VerticalViewSize> },
+        { UIA_ScrollHorizontallyScrollablePropertyId, &ids::ScrollPatternIdentifiers::HorizontallyScrollableProperty,
+            &read_pattern<ScrollPattern, &::IScrollProvider::get_HorizontallyScrollable, VT_BOOL> },
+        { UIA_ScrollVerticallyScrollablePropertyId, &ids::ScrollPatternIdentifiers::VerticallyScrollableProperty,
+            &read_pattern<ScrollPattern, &::IScrollProvider::get_VerticallyScrollable, VT_BOOL> },
+        { UIA_ExpandCollapseExpandCollapseStatePropertyId, &ids::ExpandCollapsePatternIdentifiers::ExpandCollapseStateProperty,
+            &read_pattern<ExpandCollapsePattern, &::IExpandCollapseProvider::get_ExpandCollapseState> },
+        { UIA_GridRowCountPropertyId, &ids::GridPatternIdentifiers::RowCountProperty,
+            &read_pattern<GridPattern, &::IGridProvider::get_RowCount> },
+        { UIA_GridColumnCountPropertyId, &ids::GridPatternIdentifiers::ColumnCountProperty,
+            &read_pattern<GridPattern, &::IGridProvider::get_ColumnCount> },
+        { UIA_GridItemRowPropertyId, &ids::GridItemPatternIdentifiers::RowProperty,
+            &read_pattern<GridItemPattern, &::IGridItemProvider::get_Row> },
+        { UIA_GridItemColumnPropertyId, &ids::GridItemPatternIdentifiers::ColumnProperty,
+            &read_pattern<GridItemPattern, &::IGridItemProvider::get_Column> },
+        { UIA_GridItemRowSpanPropertyId, &ids::GridItemPatternIdentifiers::RowSpanProperty,
+            &read_pattern<GridItemPattern, &::IGridItemProvider::get_RowSpan> },
+        { UIA_GridItemColumnSpanPropertyId, &ids::GridItemPatternIdentifiers::ColumnSpanProperty,
+            &read_pattern<GridItemPattern, &::IGridItemProvider::get_ColumnSpan> },
+        { UIA_GridItemContainingGridPropertyId, &ids::GridItemPatternIdentifiers::ContainingGridProperty,
+            &read_pattern<GridItemPattern, &::IGridItemProvider::get_ContainingGrid> },
+        { UIA_MultipleViewCurrentViewPropertyId, &ids::MultipleViewPatternIdentifiers::CurrentViewProperty,
+            &read_pattern<MultipleViewPattern, &::IMultipleViewProvider::get_CurrentView> },
+        { UIA_MultipleViewSupportedViewsPropertyId, &ids::MultipleViewPatternIdentifiers::SupportedViewsProperty,
+            &read_pattern<MultipleViewPattern, &::IMultipleViewProvider::GetSupportedViews, VT_I4> },
+        { UIA_WindowCanMaximizePropertyId, &ids::WindowPatternIdentifiers::CanMaximizeProperty,
+            &read_pattern<WindowPattern, &::IWindowProvider::get_CanMaximize, VT_BOOL> },
+        { UIA_WindowCanMinimizePropertyId, &ids::WindowPatternIdentifiers::CanMinimizeProperty,
+            &read_pattern<WindowPattern, &::IWindowProvider::get_CanMinimize, VT_BOOL> },
+        { UIA_WindowIsModalPropertyId, &ids::WindowPatternIdentifiers::IsModalProperty,
+            &read_pattern<WindowPattern, &::IWindowProvider::get_IsModal, VT_BOOL> },
+        { UIA_WindowWindowVisualStatePropertyId, &ids::WindowPatternIdentifiers::WindowVisualStateProperty,
+            &read_pattern<WindowPattern, &::IWindowProvider::get_WindowVisualState> },
+        { UIA_WindowWindowInteractionStatePropertyId, &ids::WindowPatternIdentifiers::WindowInteractionStateProperty,
+            &read_pattern<WindowPattern, &::IWindowProvider::get_WindowInteractionState> },
+        { UIA_WindowIsTopmostPropertyId, &ids::WindowPatternIdentifiers::IsTopmostProperty,
+            &read_pattern<WindowPattern, &::IWindowProvider::get_IsTopmost, VT_BOOL> },
+        { UIA_SelectionItemIsSelectedPropertyId, &ids::SelectionItemPatternIdentifiers::IsSelectedProperty,
+            &read_pattern<SelectionItemPattern, &::ISelectionItemProvider::get_IsSelected, VT_BOOL> },
+        { UIA_SelectionItemSelectionContainerPropertyId, &ids::SelectionItemPatternIdentifiers::SelectionContainerProperty,
+            &read_pattern<SelectionItemPattern, &::ISelectionItemProvider::get_SelectionContainer> },
+        { UIA_DockDockPositionPropertyId, &ids::DockPatternIdentifiers::DockPositionProperty,
+            &read_pattern<DockPattern, &::IDockProvider::get_DockPosition> },
+        { UIA_TableRowHeadersPropertyId, &ids::TablePatternIdentifiers::RowHeadersProperty,
+            &read_pattern<TablePattern, &::ITableProvider::GetRowHeaders, VT_UNKNOWN> },
+        { UIA_TableColumnHeadersPropertyId, &ids::TablePatternIdentifiers::ColumnHeadersProperty,
+            &read_pattern<TablePattern, &::ITableProvider::GetColumnHeaders, VT_UNKNOWN> },
+        { UIA_TableRowOrColumnMajorPropertyId, &ids::TablePatternIdentifiers::RowOrColumnMajorProperty,
+            &read_pattern<TablePattern, &::ITableProvider::get_RowOrColumnMajor> },
+        { UIA_TableItemRowHeaderItemsPropertyId, &ids::TableItemPatternIdentifiers::RowHeaderItemsProperty,
+            &read_pattern<TableItemPattern, &::ITableItemProvider::GetRowHeaderItems, VT_UNKNOWN> },
+        { UIA_TableItemColumnHeaderItemsPropertyId, &ids::TableItemPatternIdentifiers::ColumnHeaderItemsProperty,
+            &read_pattern<TableItemPattern, &::ITableItemProvider::GetColumnHeaderItems, VT_UNKNOWN> },
+        { UIA_ToggleToggleStatePropertyId, &ids::TogglePatternIdentifiers::ToggleStateProperty,
+            &read_pattern<TogglePattern, &::IToggleProvider::get_ToggleState> },
+        { UIA_TransformCanMovePropertyId, &ids::TransformPatternIdentifiers::CanMoveProperty,
+            &read_pattern<TransformPattern, &::ITransformProvider::get_CanMove, VT_BOOL> },
+        { UIA_TransformCanResizePropertyId, &ids::TransformPatternIdentifiers::CanResizeProperty,
+            &read_pattern<TransformPattern, &::ITransformProvider::get_CanResize, VT_BOOL> },
+        { UIA_TransformCanRotatePropertyId, &ids::TransformPatternIdentifiers::CanRotateProperty,
+            &read_pattern<TransformPattern, &::ITransformProvider::get_CanRotate, VT_BOOL> },
+        { UIA_Transform2CanZoomPropertyId, &ids::TransformPattern2Identifiers::CanZoomProperty,
+            &read_pattern<Transform2Pattern, &::ITransformProvider2::get_CanZoom, VT_BOOL> },
+        { UIA_Transform2ZoomLevelPropertyId, &ids::TransformPattern2Identifiers::ZoomLevelProperty,
+            &read_pattern<Transform2Pattern, &::ITransformProvider2::get_ZoomLevel> },
+        { UIA_Transform2ZoomMinimumPropertyId, &ids::TransformPattern2Identifiers::MinZoomProperty,
+            &read_pattern<Transform2Pattern, &::ITransformProvider2::get_ZoomMinimum> },
+        { UIA_Transform2ZoomMaximumPropertyId, &ids::TransformPattern2Identifiers::MaxZoomProperty,
+            &read_pattern<Transform2Pattern, &::ITransformProvider2::get_ZoomMaximum> },
+        { UIA_AnnotationAnnotationTypeIdPropertyId, &ids::AnnotationPatternIdentifiers::AnnotationTypeIdProperty,
+            &read_pattern<AnnotationPattern, &::IAnnotationProvider::get_AnnotationTypeId> },
+        { UIA_AnnotationAnnotationTypeNamePropertyId, &ids::AnnotationPatternIdentifiers::AnnotationTypeNameProperty,
+            &read_pattern<AnnotationPattern, &::IAnnotationProvider::get_AnnotationTypeName> },
+        { UIA_AnnotationAuthorPropertyId, &ids::AnnotationPatternIdentifiers::AuthorProperty,
+            &read_pattern<AnnotationPattern, &::IAnnotationProvider::get_Author> },
+        { UIA_AnnotationDateTimePropertyId, &ids::AnnotationPatternIdentifiers::DateTimeProperty,
+            &read_pattern<AnnotationPattern, &::IAnnotationProvider::get_DateTime> },
+        { UIA_AnnotationTargetPropertyId, &ids::AnnotationPatternIdentifiers::TargetProperty,
+            &read_pattern<AnnotationPattern, &::IAnnotationProvider::get_Target> },
+        { UIA_DragIsGrabbedPropertyId, &ids::DragPatternIdentifiers::IsGrabbedProperty,
+            &read_pattern<DragPattern, &::IDragProvider::get_IsGrabbed, VT_BOOL> },
+        { UIA_DragDropEffectPropertyId, &ids::DragPatternIdentifiers::DropEffectProperty,
+            &read_pattern<DragPattern, &::IDragProvider::get_DropEffect> },
+        { UIA_DragDropEffectsPropertyId, &ids::DragPatternIdentifiers::DropEffectsProperty,
+            &read_pattern<DragPattern, &::IDragProvider::get_DropEffects, VT_BSTR> },
+        { UIA_DragGrabbedItemsPropertyId, &ids::DragPatternIdentifiers::GrabbedItemsProperty,
+            &read_pattern<DragPattern, &::IDragProvider::GetGrabbedItems, VT_UNKNOWN> },
+        { UIA_DropTargetDropTargetEffectPropertyId, &ids::DropTargetPatternIdentifiers::DropTargetEffectProperty,
+            &read_pattern<DropTargetPattern, &::IDropTargetProvider::get_DropTargetEffect> },
+        { UIA_DropTargetDropTargetEffectsPropertyId, &ids::DropTargetPatternIdentifiers::DropTargetEffectsProperty,
+            &read_pattern<DropTargetPattern, &::IDropTargetProvider::get_DropTargetEffects, VT_BSTR> },
+        { UIA_SpreadsheetItemFormulaPropertyId, &ids::SpreadsheetItemPatternIdentifiers::FormulaProperty,
+            &read_pattern<SpreadsheetItemPattern, &::ISpreadsheetItemProvider::get_Formula> },
+        { UIA_SpreadsheetItemAnnotationObjectsPropertyId, nullptr,
+            &read_pattern<SpreadsheetItemPattern, &::ISpreadsheetItemProvider::GetAnnotationObjects, VT_UNKNOWN> },
+        { UIA_SpreadsheetItemAnnotationTypesPropertyId, nullptr,
+            &read_pattern<SpreadsheetItemPattern, &::ISpreadsheetItemProvider::GetAnnotationTypes, VT_I4> },
+        { UIA_StylesStyleIdPropertyId, &ids::StylesPatternIdentifiers::StyleIdProperty,
+            &read_pattern<StylesPattern, &::IStylesProvider::get_StyleId> },
+        { UIA_StylesStyleNamePropertyId, &ids::StylesPatternIdentifiers::StyleNameProperty,
+            &read_pattern<StylesPattern, &::IStylesProvider::get_StyleName> },
+        { UIA_StylesFillColorPropertyId, &ids::StylesPatternIdentifiers::FillColorProperty,
+            &read_pattern<StylesPattern, &::IStylesProvider::get_FillColor> },
+        { UIA_StylesFillPatternStylePropertyId, &ids::StylesPatternIdentifiers::FillPatternStyleProperty,
+            &read_pattern<StylesPattern, &::IStylesProvider::get_FillPatternStyle> },
+        { UIA_StylesShapePropertyId, &ids::StylesPatternIdentifiers::ShapeProperty,
+            &read_pattern<StylesPattern, &::IStylesProvider::get_Shape> },
+        { UIA_StylesFillPatternColorPropertyId, &ids::StylesPatternIdentifiers::FillPatternColorProperty,
+            &read_pattern<StylesPattern, &::IStylesProvider::get_FillPatternColor> },
+        { UIA_StylesExtendedPropertiesPropertyId, &ids::StylesPatternIdentifiers::ExtendedPropertiesProperty,
+            &read_pattern<StylesPattern, &::IStylesProvider::get_ExtendedProperties> },
+    };
+
+    static automation::AutomationProperty property_for(PROPERTYID id)
+    {
+        if (!id) return nullptr;
+        for (auto const& property : pattern_properties)
+        {
+            if (property.id == id && property.identifier) return property.identifier();
+        }
+        using Element = ids::AutomationElementIdentifiers;
+        switch (id)
+        {
+        case UIA_AcceleratorKeyPropertyId: return Element::AcceleratorKeyProperty();
+        case UIA_AccessKeyPropertyId: return Element::AccessKeyProperty();
+        case UIA_AutomationIdPropertyId: return Element::AutomationIdProperty();
+        case UIA_BoundingRectanglePropertyId: return Element::BoundingRectangleProperty();
+        case UIA_ClassNamePropertyId: return Element::ClassNameProperty();
+        case UIA_ClickablePointPropertyId: return Element::ClickablePointProperty();
+        case UIA_ControlTypePropertyId: return Element::ControlTypeProperty();
+        case UIA_HasKeyboardFocusPropertyId: return Element::HasKeyboardFocusProperty();
+        case UIA_HelpTextPropertyId: return Element::HelpTextProperty();
+        case UIA_IsContentElementPropertyId: return Element::IsContentElementProperty();
+        case UIA_IsControlElementPropertyId: return Element::IsControlElementProperty();
+        case UIA_IsEnabledPropertyId: return Element::IsEnabledProperty();
+        case UIA_IsKeyboardFocusablePropertyId: return Element::IsKeyboardFocusableProperty();
+        case UIA_IsOffscreenPropertyId: return Element::IsOffscreenProperty();
+        case UIA_IsPasswordPropertyId: return Element::IsPasswordProperty();
+        case UIA_IsRequiredForFormPropertyId: return Element::IsRequiredForFormProperty();
+        case UIA_ItemStatusPropertyId: return Element::ItemStatusProperty();
+        case UIA_ItemTypePropertyId: return Element::ItemTypeProperty();
+        case UIA_LabeledByPropertyId: return Element::LabeledByProperty();
+        case UIA_LocalizedControlTypePropertyId: return Element::LocalizedControlTypeProperty();
+        case UIA_NamePropertyId: return Element::NameProperty();
+        case UIA_OrientationPropertyId: return Element::OrientationProperty();
+        case UIA_LiveSettingPropertyId: return Element::LiveSettingProperty();
+        case UIA_ControllerForPropertyId: return Element::ControlledPeersProperty();
+        case UIA_PositionInSetPropertyId: return Element::PositionInSetProperty();
+        case UIA_SizeOfSetPropertyId: return Element::SizeOfSetProperty();
+        case UIA_LevelPropertyId: return Element::LevelProperty();
+        case UIA_AnnotationObjectsPropertyId: return Element::AnnotationsProperty();
+        case UIA_LandmarkTypePropertyId: return Element::LandmarkTypeProperty();
+        case UIA_LocalizedLandmarkTypePropertyId: return Element::LocalizedLandmarkTypeProperty();
+        case UIA_IsPeripheralPropertyId: return Element::IsPeripheralProperty();
+        case UIA_IsDataValidForFormPropertyId: return Element::IsDataValidForFormProperty();
+        case UIA_FullDescriptionPropertyId: return Element::FullDescriptionProperty();
+        case UIA_DescribedByPropertyId: return Element::DescribedByProperty();
+        case UIA_FlowsToPropertyId: return Element::FlowsToProperty();
+        case UIA_FlowsFromPropertyId: return Element::FlowsFromProperty();
+        case UIA_CulturePropertyId: return Element::CultureProperty();
+        case UIA_HeadingLevelPropertyId: return Element::HeadingLevelProperty();
+        case UIA_IsDialogPropertyId: return Element::IsDialogProperty();
+        default: throw hresult_invalid_argument();
+        }
+    }
+
+    static void pattern_property(ProviderTarget const& target, Peer const& peer, PROPERTYID id, Variant& value)
+    {
+        for (auto const& entry : pattern_entries)
+        {
+            if (entry.available == id)
+            {
+                value.set(entry.supported(peer));
+                return;
+            }
+        }
+        for (auto const& property : pattern_properties)
+        {
+            if (property.id == id)
+            {
+                property.read(target, peer, value);
+                return;
+            }
+        }
+    }
+
     template<bool Root>
-    struct Fragment : implements<Fragment<Root>, ::IRawElementProviderSimple, ::IRawElementProviderFragment,
-        std::conditional_t<Root, ::IRawElementProviderFragmentRoot, no_weak_ref>, ::IInvokeProvider, ::IToggleProvider,
-        ::IExpandCollapseProvider, ::ISelectionProvider, ::ISelectionItemProvider, ::IScrollProvider,
-        ::IScrollItemProvider, ::IVirtualizedItemProvider, ::IItemContainerProvider,
-        ::IGridProvider, ::IGridItemProvider, ::ITableProvider, ::ITableItemProvider, non_agile>
+    struct Fragment : implements<Fragment<Root>, ::IRawElementProviderSimple2, ::IRawElementProviderFragment,
+        std::conditional_t<Root, ::IRawElementProviderFragmentRoot, no_weak_ref>, IProjectionSource, non_agile>,
+        ProviderTarget
     {
         Fragment(std::shared_ptr<AutomationConnection> const& connection, Peer const& peer) :
-            connection(connection), target(peer) {}
+            ProviderTarget{ connection, peer } {}
 
-        std::weak_ptr<AutomationConnection> connection;
-        weak_ref<Peer> target;
-
-        template<class F> HRESULT with_peer(F&& f) noexcept
+        void* find_interface(guid const& id) const noexcept override
         {
-            try
-            {
-                auto live = connection.lock();
-                auto peer = target.get();
-                if (!live || !live->window || !peer) return UIA_E_ELEMENTNOTAVAILABLE;
-                auto element = get_self<PeerImpl>(peer)->owner.get();
-                if (!element || !element.XamlRoot() || element.XamlRoot() != live->root.get())
-                    return UIA_E_ELEMENTNOTAVAILABLE;
-                f(*live, peer);
-                return S_OK;
-            }
-            catch (...) { return to_hresult(); }
+            using Adapter = typename Fragment::implements_type;
+            if (is_guid_of<::IRawElementProviderSimple>(id))
+                return Adapter::find_interface(guid_of<::IRawElementProviderSimple2>());
+            return Adapter::find_interface(id);
+        }
+
+        HRESULT STDMETHODCALLTYPE ShowContextMenu() noexcept final
+        {
+            return with_peer([](auto&, Peer const& peer) { peer.ShowContextMenu(); });
+        }
+
+        HRESULT STDMETHODCALLTYPE GetProjection(::IUnknown** result) noexcept final
+        {
+            if (!result) return E_POINTER;
+            *result = nullptr;
+            return with_peer([&](auto&, Peer const& peer) { *result = peer.as<::IUnknown>().detach(); });
         }
 
         HRESULT STDMETHODCALLTYPE get_ProviderOptions(ProviderOptions* value) noexcept final
         {
+            if (!value) return E_POINTER;
             *value = ProviderOptions(ProviderOptions_ServerSideProvider | ProviderOptions_UseComThreading);
             return S_OK;
         }
 
         HRESULT STDMETHODCALLTYPE get_HostRawElementProvider(::IRawElementProviderSimple** result) noexcept final
         {
+            if (!result) return E_POINTER;
             *result = nullptr;
             return with_peer([&](auto& live, auto const&)
             {
@@ -143,57 +371,24 @@ namespace mux::runtime
 
         HRESULT STDMETHODCALLTYPE GetPatternProvider(PATTERNID id, ::IUnknown** result) noexcept final
         {
+            if (!result) return E_POINTER;
             *result = nullptr;
             return with_peer([&](auto&, Peer const& peer)
             {
-                switch (id)
+                for (auto const& entry : pattern_entries)
                 {
-                case UIA_InvokePatternId:
-                    if (peer.GetPattern(Pattern::Invoke)) *result = static_cast<::IInvokeProvider*>(this);
-                    break;
-                case UIA_TogglePatternId:
-                    if (peer.GetPattern(Pattern::Toggle)) *result = static_cast<::IToggleProvider*>(this);
-                    break;
-                case UIA_ExpandCollapsePatternId:
-                    if (peer.GetPattern(Pattern::ExpandCollapse)) *result = static_cast<::IExpandCollapseProvider*>(this);
-                    break;
-                case UIA_ScrollPatternId:
-                    if (peer.GetPattern(Pattern::Scroll)) *result = static_cast<::IScrollProvider*>(this);
-                    break;
-                case UIA_ScrollItemPatternId:
-                    if (peer.GetPattern(Pattern::ScrollItem)) *result = static_cast<::IScrollItemProvider*>(this);
-                    break;
-                case UIA_VirtualizedItemPatternId:
-                    if (peer.GetPattern(Pattern::VirtualizedItem)) *result = static_cast<::IVirtualizedItemProvider*>(this);
-                    break;
-                case UIA_ItemContainerPatternId:
-                    if (peer.GetPattern(Pattern::ItemContainer)) *result = static_cast<::IItemContainerProvider*>(this);
-                    break;
-                case UIA_GridPatternId:
-                    if (peer.GetPattern(Pattern::Grid)) *result = static_cast<::IGridProvider*>(this);
-                    break;
-                case UIA_GridItemPatternId:
-                    if (peer.GetPattern(Pattern::GridItem)) *result = static_cast<::IGridItemProvider*>(this);
-                    break;
-                case UIA_TablePatternId:
-                    if (peer.GetPattern(Pattern::Table)) *result = static_cast<::ITableProvider*>(this);
-                    break;
-                case UIA_TableItemPatternId:
-                    if (peer.GetPattern(Pattern::TableItem)) *result = static_cast<::ITableItemProvider*>(this);
-                    break;
-                case UIA_SelectionPatternId:
-                    if (peer.GetPattern(Pattern::Selection)) *result = static_cast<::ISelectionProvider*>(this);
-                    break;
-                case UIA_SelectionItemPatternId:
-                    if (peer.GetPattern(Pattern::SelectionItem)) *result = static_cast<::ISelectionItemProvider*>(this);
-                    break;
+                    if (entry.id == id)
+                    {
+                        *result = entry.resolve(*this, peer);
+                        break;
+                    }
                 }
-                if (*result) (*result)->AddRef();
             });
         }
 
         HRESULT STDMETHODCALLTYPE GetPropertyValue(PROPERTYID id, VARIANT* result) noexcept final
         {
+            if (!result) return E_POINTER;
             VariantInit(result);
             return with_peer([&](auto& live, Peer const& peer)
             {
@@ -208,6 +403,61 @@ namespace mux::runtime
                     {
                         value.punkVal = live.provider(label).detach();
                         value.vt = VT_UNKNOWN;
+                    }
+                    break;
+                case UIA_BoundingRectanglePropertyId:
+                {
+                    UiaRect rect{};
+                    check_hresult(get_BoundingRectangle(&rect));
+                    value.array(VT_R8, doubles(std::array{ rect.left, rect.top, rect.width, rect.height }));
+                    break;
+                }
+                case UIA_ClickablePointPropertyId:
+                {
+                    auto point = peer.GetClickablePoint();
+                    if (std::isfinite(point.X) && std::isfinite(point.Y))
+                    {
+                        auto origin = live.origin();
+                        double scale = live.root.get().RasterizationScale();
+                        value.array(VT_R8, doubles(std::array{ origin.x + point.X * scale, origin.y + point.Y * scale }));
+                    }
+                    break;
+                }
+                case UIA_ControllerForPropertyId:
+                    if (auto peers = peer.GetControlledPeers()) value.array(VT_UNKNOWN, providers(live, peers));
+                    break;
+                case UIA_DescribedByPropertyId:
+                case UIA_FlowsToPropertyId:
+                case UIA_FlowsFromPropertyId:
+                {
+                    auto overrides = peer.as<peers::IAutomationPeerOverrides>();
+                    auto related = id == UIA_DescribedByPropertyId ? overrides.GetDescribedByCore() :
+                        id == UIA_FlowsToPropertyId ? overrides.GetFlowsToCore() : overrides.GetFlowsFromCore();
+                    if (related)
+                    {
+                        std::vector<Peer> items;
+                        for (auto const& item : related) items.push_back(item);
+                        value.array(VT_UNKNOWN, providers(live, items));
+                    }
+                    break;
+                }
+                case UIA_AnnotationTypesPropertyId:
+                case UIA_AnnotationObjectsPropertyId:
+                    if (auto annotations = peer.GetAnnotations())
+                    {
+                        if (id == UIA_AnnotationTypesPropertyId)
+                        {
+                            std::vector<int> types;
+                            for (auto const& item : annotations) types.push_back(int(item.Type()));
+                            value.array(VT_I4, integers(types));
+                        }
+                        else
+                        {
+                            std::vector<Peer> items;
+                            for (auto const& item : annotations)
+                                if (auto annotation = item.Peer()) items.push_back(annotation);
+                            value.array(VT_UNKNOWN, providers(live, items));
+                        }
                     }
                     break;
                 case UIA_NamePropertyId: value.set(peer.GetName()); break;
@@ -238,26 +488,33 @@ namespace mux::runtime
                 case UIA_IsDataValidForFormPropertyId: value.set(peer.IsDataValidForForm()); break;
                 case UIA_OrientationPropertyId: value.set(int(peer.GetOrientation())); break;
                 case UIA_LiveSettingPropertyId: value.set(int(peer.GetLiveSetting())); break;
-                case UIA_LandmarkTypePropertyId: value.set(int(peer.GetLandmarkType())); break;
-                case UIA_HeadingLevelPropertyId: value.set(int(peer.GetHeadingLevel())); break;
+                case UIA_LandmarkTypePropertyId:
+                {
+                    auto type = int(peer.GetLandmarkType());
+                    value.set(type ? int(UIA_CustomLandmarkTypeId) + type - 1 : 0);
+                    break;
                 }
-                *result = value;
-                value.vt = VT_EMPTY;
+                case UIA_HeadingLevelPropertyId: value.set(int(HeadingLevel_None) + int(peer.GetHeadingLevel())); break;
+                default: pattern_property(*this, peer, id, value); break;
+                }
+                value.detach_to(result);
             });
         }
 
         HRESULT STDMETHODCALLTYPE Navigate(NavigateDirection direction, ::IRawElementProviderFragment** result) noexcept final
         {
+            if (!result) return E_POINTER;
             *result = nullptr;
             return with_peer([&](auto& live, Peer const& peer)
             {
-                auto next = peer.Navigate(peers::AutomationNavigationDirection(direction)).try_as<Peer>();
-                if (next) *result = live.provider(next).template as<::IRawElementProviderFragment>().detach();
+                auto next = native_element(live, peer.Navigate(peers::AutomationNavigationDirection(direction)));
+                if (next) *result = next.template as<::IRawElementProviderFragment>().detach();
             });
         }
 
         HRESULT STDMETHODCALLTYPE GetRuntimeId(SAFEARRAY** result) noexcept final
         {
+            if (!result) return E_POINTER;
             *result = nullptr;
             return with_peer([&](auto&, Peer const& peer)
             {
@@ -275,6 +532,8 @@ namespace mux::runtime
 
         HRESULT STDMETHODCALLTYPE get_BoundingRectangle(UiaRect* result) noexcept final
         {
+            if (!result) return E_POINTER;
+            *result = {};
             return with_peer([&](auto& live, Peer const& peer)
             {
                 auto r = peer.GetBoundingRectangle();
@@ -286,6 +545,7 @@ namespace mux::runtime
 
         HRESULT STDMETHODCALLTYPE GetEmbeddedFragmentRoots(SAFEARRAY** result) noexcept final
         {
+            if (!result) return E_POINTER;
             *result = nullptr;
             return S_OK;
         }
@@ -296,327 +556,29 @@ namespace mux::runtime
 
         HRESULT STDMETHODCALLTYPE get_FragmentRoot(::IRawElementProviderFragmentRoot** result) noexcept final
         {
+            if (!result) return E_POINTER;
             *result = nullptr;
             return with_peer([&](auto& live, auto const&) { *result = live.provider(live.root_peer()).template as<::IRawElementProviderFragmentRoot>().detach(); });
         }
 
         HRESULT STDMETHODCALLTYPE ElementProviderFromPoint(double x, double y, ::IRawElementProviderFragment** result) noexcept
         {
+            if (!result) return E_POINTER;
             *result = nullptr;
             return with_peer([&](auto& live, Peer const& peer)
             {
-                auto origin = live.origin();
-                auto scale = live.root.get().RasterizationScale();
-                auto child = peer.GetElementFromPoint({ float((x - origin.x) / scale), float((y - origin.y) / scale) }).try_as<Peer>();
-                if (child) *result = live.provider(child).template as<::IRawElementProviderFragment>().detach();
+                auto child = native_element(live, peer.GetElementFromPoint(live.client_point(x, y)));
+                if (child) *result = child.template as<::IRawElementProviderFragment>().detach();
             });
         }
         HRESULT STDMETHODCALLTYPE GetFocus(::IRawElementProviderFragment** result) noexcept
         {
+            if (!result) return E_POINTER;
             *result = nullptr;
             return with_peer([&](auto& live, Peer const& peer)
             {
-                if (auto child = peer.GetFocusedElement().try_as<Peer>()) *result = live.provider(child).template as<::IRawElementProviderFragment>().detach();
-            });
-        }
-
-        template<class T, class F> HRESULT pattern(Pattern id, F f) noexcept
-        {
-            return with_peer([&](auto& live, Peer const& peer)
-            {
-                auto obj = peer.GetPattern(id).try_as<T>();
-                if (!obj) throw hresult_no_interface();
-                f(live, obj);
-            });
-        }
-
-        HRESULT STDMETHODCALLTYPE Scroll(::ScrollAmount horizontal, ::ScrollAmount vertical) noexcept final
-        {
-            return pattern<patterns::IScrollProvider>(Pattern::Scroll, [&](auto&, auto const& value)
-            {
-                value.Scroll(xaml::Automation::ScrollAmount(horizontal), xaml::Automation::ScrollAmount(vertical));
-            });
-        }
-        HRESULT STDMETHODCALLTYPE SetScrollPercent(double horizontal, double vertical) noexcept final
-        {
-            return pattern<patterns::IScrollProvider>(Pattern::Scroll, [&](auto&, auto const& value)
-            {
-                value.SetScrollPercent(horizontal, vertical);
-            });
-        }
-        HRESULT STDMETHODCALLTYPE get_HorizontallyScrollable(BOOL* result) noexcept final
-        {
-            return pattern<patterns::IScrollProvider>(Pattern::Scroll, [&](auto&, auto const& value)
-            {
-                *result = value.HorizontallyScrollable();
-            });
-        }
-        HRESULT STDMETHODCALLTYPE get_VerticallyScrollable(BOOL* result) noexcept final
-        {
-            return pattern<patterns::IScrollProvider>(Pattern::Scroll, [&](auto&, auto const& value)
-            {
-                *result = value.VerticallyScrollable();
-            });
-        }
-        HRESULT STDMETHODCALLTYPE get_HorizontalViewSize(double* result) noexcept final
-        {
-            return pattern<patterns::IScrollProvider>(Pattern::Scroll, [&](auto&, auto const& value)
-            {
-                *result = value.HorizontalViewSize();
-            });
-        }
-        HRESULT STDMETHODCALLTYPE get_VerticalViewSize(double* result) noexcept final
-        {
-            return pattern<patterns::IScrollProvider>(Pattern::Scroll, [&](auto&, auto const& value)
-            {
-                *result = value.VerticalViewSize();
-            });
-        }
-        HRESULT STDMETHODCALLTYPE get_HorizontalScrollPercent(double* result) noexcept final
-        {
-            return pattern<patterns::IScrollProvider>(Pattern::Scroll, [&](auto&, auto const& value)
-            {
-                *result = value.HorizontalScrollPercent();
-            });
-        }
-        HRESULT STDMETHODCALLTYPE get_VerticalScrollPercent(double* result) noexcept final
-        {
-            return pattern<patterns::IScrollProvider>(Pattern::Scroll, [&](auto&, auto const& value)
-            {
-                *result = value.VerticalScrollPercent();
-            });
-        }
-        HRESULT STDMETHODCALLTYPE ScrollIntoView() noexcept final
-        {
-            return pattern<patterns::IScrollItemProvider>(Pattern::ScrollItem, [](auto&, auto const& value)
-            {
-                value.ScrollIntoView();
-            });
-        }
-        HRESULT STDMETHODCALLTYPE Realize() noexcept final
-        {
-            return pattern<patterns::IVirtualizedItemProvider>(Pattern::VirtualizedItem, [](auto&, auto const& value)
-            {
-                value.Realize();
-            });
-        }
-        HRESULT STDMETHODCALLTYPE FindItemByProperty(::IRawElementProviderSimple* start, PROPERTYID id, VARIANT match,
-            ::IRawElementProviderSimple** result) noexcept final
-        {
-            *result = nullptr;
-            return with_peer([&](auto& live, Peer const& peer)
-            {
-                auto container = peer.GetPattern(Pattern::ItemContainer).as<patterns::IItemContainerProvider>();
-                if (!container) throw hresult_no_interface();
-                patterns::IRawElementProviderSimple after{ nullptr };
-                if (start)
-                {
-                    for (auto const& item : peer.GetChildren())
-                        if (live.provider(item).get() == start)
-                        {
-                            after = get_self<PeerImpl>(peer)->ProviderFromPeer(item);
-                            break;
-                        }
-                    if (!after) throw hresult_invalid_argument();
-                }
-                using Id = xaml::Automation::AutomationElementIdentifiers;
-                xaml::Automation::AutomationProperty key{ nullptr };
-                Object value{ nullptr };
-                if (id)
-                {
-                    if (id == UIA_NamePropertyId) key = Id::NameProperty();
-                    else if (id == UIA_AutomationIdPropertyId) key = Id::AutomationIdProperty();
-                    else if (id == UIA_ClassNamePropertyId) key = Id::ClassNameProperty();
-                    else throw hresult_invalid_argument();
-                    if (match.vt != VT_BSTR) throw hresult_invalid_argument();
-                    value = box_value(hstring(match.bstrVal, SysStringLen(match.bstrVal)));
-                }
-                if (auto found = container.FindItemByProperty(after, key, value))
-                    *result = live.provider(peer_for(found)).detach();
-            });
-        }
-
-        HRESULT STDMETHODCALLTYPE Invoke() noexcept final
-        {
-            return pattern<patterns::IInvokeProvider>(Pattern::Invoke, [](auto&, auto const& value) { value.Invoke(); });
-        }
-        HRESULT STDMETHODCALLTYPE Toggle() noexcept final
-        {
-            return pattern<patterns::IToggleProvider>(Pattern::Toggle, [](auto&, auto const& value) { value.Toggle(); });
-        }
-        HRESULT STDMETHODCALLTYPE Expand() noexcept final
-        {
-            return pattern<patterns::IExpandCollapseProvider>(Pattern::ExpandCollapse, [](auto&, auto const& value) { value.Expand(); });
-        }
-        HRESULT STDMETHODCALLTYPE Collapse() noexcept final
-        {
-            return pattern<patterns::IExpandCollapseProvider>(Pattern::ExpandCollapse, [](auto&, auto const& value) { value.Collapse(); });
-        }
-        HRESULT STDMETHODCALLTYPE Select() noexcept final
-        {
-            return pattern<patterns::ISelectionItemProvider>(Pattern::SelectionItem, [](auto&, auto const& value) { value.Select(); });
-        }
-        HRESULT STDMETHODCALLTYPE AddToSelection() noexcept final
-        {
-            return pattern<patterns::ISelectionItemProvider>(Pattern::SelectionItem, [](auto&, auto const& value) { value.AddToSelection(); });
-        }
-        HRESULT STDMETHODCALLTYPE RemoveFromSelection() noexcept final
-        {
-            return pattern<patterns::ISelectionItemProvider>(Pattern::SelectionItem, [](auto&, auto const& value) { value.RemoveFromSelection(); });
-        }
-        HRESULT STDMETHODCALLTYPE get_ToggleState(::ToggleState* result) noexcept final
-        {
-            return pattern<patterns::IToggleProvider>(Pattern::Toggle, [&](auto&, auto const& value)
-            {
-                *result = ::ToggleState(value.ToggleState());
-            });
-        }
-        HRESULT STDMETHODCALLTYPE get_ExpandCollapseState(::ExpandCollapseState* result) noexcept final
-        {
-            return pattern<patterns::IExpandCollapseProvider>(Pattern::ExpandCollapse, [&](auto&, auto const& value)
-            {
-                *result = ::ExpandCollapseState(value.ExpandCollapseState());
-            });
-        }
-        HRESULT STDMETHODCALLTYPE get_IsSelected(BOOL* result) noexcept final
-        {
-            return pattern<patterns::ISelectionItemProvider>(Pattern::SelectionItem, [&](auto&, auto const& value)
-            {
-                *result = BOOL(value.IsSelected());
-            });
-        }
-        HRESULT STDMETHODCALLTYPE get_CanSelectMultiple(BOOL* result) noexcept final
-        {
-            return pattern<patterns::ISelectionProvider>(Pattern::Selection, [&](auto&, auto const& value)
-            {
-                *result = BOOL(value.CanSelectMultiple());
-            });
-        }
-        HRESULT STDMETHODCALLTYPE get_IsSelectionRequired(BOOL* result) noexcept final
-        {
-            return pattern<patterns::ISelectionProvider>(Pattern::Selection, [&](auto&, auto const& value)
-            {
-                *result = BOOL(value.IsSelectionRequired());
-            });
-        }
-        static SAFEARRAY* providers(AutomationConnection& live, com_array<patterns::IRawElementProviderSimple> const& items)
-        {
-            Array values(VT_UNKNOWN, items.size());
-            LONG index{};
-            for (auto const& item : items) values.put(index++, live.provider(peer_for(item)).get());
-            return values.detach();
-        }
-        HRESULT STDMETHODCALLTYPE GetSelection(SAFEARRAY** result) noexcept final
-        {
-            *result = nullptr;
-            return pattern<patterns::ISelectionProvider>(Pattern::Selection, [&](auto& live, auto const& value)
-            {
-                *result = providers(live, value.GetSelection());
-            });
-        }
-        HRESULT STDMETHODCALLTYPE GetRowHeaders(SAFEARRAY** result) noexcept final
-        {
-            *result = nullptr;
-            return pattern<patterns::ITableProvider>(Pattern::Table, [&](auto& live, auto const& value)
-            {
-                *result = providers(live, value.GetRowHeaders());
-            });
-        }
-        HRESULT STDMETHODCALLTYPE GetColumnHeaders(SAFEARRAY** result) noexcept final
-        {
-            *result = nullptr;
-            return pattern<patterns::ITableProvider>(Pattern::Table, [&](auto& live, auto const& value)
-            {
-                *result = providers(live, value.GetColumnHeaders());
-            });
-        }
-        HRESULT STDMETHODCALLTYPE GetRowHeaderItems(SAFEARRAY** result) noexcept final
-        {
-            *result = nullptr;
-            return pattern<patterns::ITableItemProvider>(Pattern::TableItem, [&](auto& live, auto const& value)
-            {
-                *result = providers(live, value.GetRowHeaderItems());
-            });
-        }
-        HRESULT STDMETHODCALLTYPE GetColumnHeaderItems(SAFEARRAY** result) noexcept final
-        {
-            *result = nullptr;
-            return pattern<patterns::ITableItemProvider>(Pattern::TableItem, [&](auto& live, auto const& value)
-            {
-                *result = providers(live, value.GetColumnHeaderItems());
-            });
-        }
-        HRESULT STDMETHODCALLTYPE get_ColumnCount(int* result) noexcept final
-        {
-            return pattern<patterns::IGridProvider>(Pattern::Grid, [&](auto&, auto const& value)
-            {
-                *result = value.ColumnCount();
-            });
-        }
-        HRESULT STDMETHODCALLTYPE get_RowCount(int* result) noexcept final
-        {
-            return pattern<patterns::IGridProvider>(Pattern::Grid, [&](auto&, auto const& value)
-            {
-                *result = value.RowCount();
-            });
-        }
-        HRESULT STDMETHODCALLTYPE get_Row(int* result) noexcept final
-        {
-            return pattern<patterns::IGridItemProvider>(Pattern::GridItem, [&](auto&, auto const& value)
-            {
-                *result = value.Row();
-            });
-        }
-        HRESULT STDMETHODCALLTYPE get_Column(int* result) noexcept final
-        {
-            return pattern<patterns::IGridItemProvider>(Pattern::GridItem, [&](auto&, auto const& value)
-            {
-                *result = value.Column();
-            });
-        }
-        HRESULT STDMETHODCALLTYPE get_RowSpan(int* result) noexcept final
-        {
-            return pattern<patterns::IGridItemProvider>(Pattern::GridItem, [&](auto&, auto const& value)
-            {
-                *result = value.RowSpan();
-            });
-        }
-        HRESULT STDMETHODCALLTYPE get_ColumnSpan(int* result) noexcept final
-        {
-            return pattern<patterns::IGridItemProvider>(Pattern::GridItem, [&](auto&, auto const& value)
-            {
-                *result = value.ColumnSpan();
-            });
-        }
-        HRESULT STDMETHODCALLTYPE get_RowOrColumnMajor(::RowOrColumnMajor* result) noexcept final
-        {
-            return pattern<patterns::ITableProvider>(Pattern::Table, [&](auto&, auto const& value)
-            {
-                *result = static_cast<::RowOrColumnMajor>(value.RowOrColumnMajor());
-            });
-        }
-        HRESULT STDMETHODCALLTYPE GetItem(int row, int column, ::IRawElementProviderSimple** result) noexcept final
-        {
-            *result = nullptr;
-            return pattern<patterns::IGridProvider>(Pattern::Grid, [&](auto& live, auto const& value)
-            {
-                if (auto item = value.GetItem(row, column)) *result = live.provider(peer_for(item)).detach();
-            });
-        }
-        HRESULT STDMETHODCALLTYPE get_ContainingGrid(::IRawElementProviderSimple** result) noexcept final
-        {
-            *result = nullptr;
-            return pattern<patterns::IGridItemProvider>(Pattern::GridItem, [&](auto& live, auto const& value)
-            {
-                if (auto grid = value.ContainingGrid()) *result = live.provider(peer_for(grid)).detach();
-            });
-        }
-        HRESULT STDMETHODCALLTYPE get_SelectionContainer(::IRawElementProviderSimple** result) noexcept final
-        {
-            *result = nullptr;
-            return pattern<patterns::ISelectionItemProvider>(Pattern::SelectionItem, [&](auto& live, auto const& pattern)
-            {
-                *result = live.provider(peer_for(pattern.SelectionContainer())).detach();
+                if (auto child = native_element(live, peer.GetFocusedElement()))
+                    *result = child.template as<::IRawElementProviderFragment>().detach();
             });
         }
     };
@@ -689,14 +651,68 @@ namespace mux::runtime
         }
     }
 
-    static Simple event_provider(Peer peer)
+    static Simple event_provider(Peer peer, std::shared_ptr<AutomationConnection>* connection = nullptr)
     {
         if (!UiaClientsAreListening()) return {};
         while (auto source = peer.EventsSource()) peer = source;
-        auto owner = get_self<PeerImpl>(peer)->owner.get();
+        auto owner = peer_owner(peer);
         auto host = owner ? Node::node(owner).host() : nullptr;
         if (!host || !host->automation || !host->automation->window) return {};
-        return host->automation->provider(peer);
+        auto live = host->automation;
+        if (connection) *connection = live;
+        return live->provider(peer);
+    }
+
+    static void event_value(AutomationConnection& live, Variant& result, Object const& value)
+    {
+        using namespace winrt::Windows::Foundation;
+        using Collections::IVectorView;
+        result.set(value);
+        if (!value || result.vt != VT_EMPTY) return;
+        if (auto peer = value.try_as<Peer>()) result.object(live.provider(peer).detach());
+        else if (auto raw = value.try_as<Raw>()) result.object(live.provider(raw).detach());
+        else if (auto peers = value.try_as<IVectorView<Peer>>()) result.array(VT_UNKNOWN, providers(live, peers));
+        else if (auto elements = value.try_as<IVectorView<Raw>>()) result.array(VT_UNKNOWN, providers(live, elements));
+        else if (auto items = value.try_as<IVectorView<int32_t>>()) result.array(VT_I4, integers(items));
+        else if (auto texts = value.try_as<IVectorView<hstring>>()) result.array(VT_BSTR, strings(texts));
+        else if (auto numbers = value.try_as<IVectorView<double>>()) result.array(VT_R8, doubles(numbers));
+        else if (auto list = value.try_as<IPropertyValue>())
+        {
+            switch (list.Type())
+            {
+            case PropertyType::StringArray:
+            {
+                com_array<hstring> texts;
+                list.GetStringArray(texts);
+                result.array(VT_BSTR, strings(texts));
+                break;
+            }
+            case PropertyType::Int32Array:
+            {
+                com_array<int32_t> ids;
+                list.GetInt32Array(ids);
+                result.array(VT_I4, integers(ids));
+                break;
+            }
+            case PropertyType::DoubleArray:
+            {
+                com_array<double> numbers;
+                list.GetDoubleArray(numbers);
+                result.array(VT_R8, doubles(numbers));
+                break;
+            }
+            case PropertyType::InspectableArray:
+            {
+                com_array<Object> objects;
+                list.GetInspectableArray(objects);
+                result.array(VT_UNKNOWN, native_array(VT_UNKNOWN, objects, [&](Array& array, LONG index, Object const& item)
+                {
+                    array.put(index, native_element(live, item).get());
+                }));
+                break;
+            }
+            }
+        }
     }
 }
 
@@ -962,11 +978,12 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         Object const& oldValue, Object const& newValue)
     {
         if (!property) throw hresult_invalid_argument();
-        if (auto provider = event_provider(get_strong().as<Peer>()))
+        std::shared_ptr<AutomationConnection> live;
+        if (auto provider = event_provider(get_strong().as<Peer>(), &live))
         {
             Variant before, after;
-            before.set(oldValue);
-            after.set(newValue);
+            event_value(*live, before, oldValue);
+            event_value(*live, after, newValue);
             auto id = get_self<Automation::implementation::AutomationProperty>(property)->id;
             check_hresult(UiaRaiseAutomationPropertyChangedEvent(provider.get(), id, before, after));
         }
