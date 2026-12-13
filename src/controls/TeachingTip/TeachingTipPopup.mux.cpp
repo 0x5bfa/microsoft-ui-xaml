@@ -7,7 +7,7 @@
 #include "controls/TeachingTipClosedEventArgs/TeachingTipClosedEventArgs.mux.h"
 #include "controls/TeachingTipClosingEventArgs/TeachingTipClosingEventArgs.mux.h"
 #include <winrt/Windows.ApplicationModel.h>
-#if defined(MUX_PRERELEASE) && __has_include("Controls.TeachingTipOpenedEventArgs.mux.g.h")
+#ifdef MUX_PRERELEASE
 #include "Controls.TeachingTipOpenedEventArgs.mux.g.h"
 #endif
 
@@ -473,10 +473,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 #ifdef MUX_PRERELEASE
         else if (m_open && IsOpen())
         {
-            Controls::TeachingTipOpenedEventArgs args{ nullptr };
-#if __has_include("Controls.TeachingTipOpenedEventArgs.mux.g.h")
-            args = make<TeachingTipOpenedEventArgs>();
-#endif
+            auto args = make<TeachingTipOpenedEventArgs>();
             raise<TipHandler<Controls::TeachingTipOpenedEventArgs>>(L"Microsoft.UI.Xaml.Controls.TeachingTip.Opened",
                 self().as<Controls::TeachingTip>(), args);
         }
