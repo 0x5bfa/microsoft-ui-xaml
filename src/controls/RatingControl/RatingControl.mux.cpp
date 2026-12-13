@@ -50,6 +50,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         initialize(FontFamilyDescriptor, Media::FontFamily(L"Segoe Fluent Icons"));
 
         Controls::Grid grid;
+        get_self<Xaml::implementation::FrameworkElement>(grid.as<Element>())->scopeRoot = true;
         grid.Name(L"LayoutRoot");
         template_binding(grid, Controls::Panel::BackgroundProperty(), BackgroundProperty());
         Panel content;

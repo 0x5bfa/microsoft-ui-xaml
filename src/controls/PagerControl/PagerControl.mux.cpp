@@ -36,6 +36,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         m_defaultContent = true;
         Controls::Grid grid;
+        get_self<Xaml::implementation::FrameworkElement>(grid.as<Element>())->scopeRoot = true;
         grid.Name(L"RootGrid");
         template_binding(grid, Controls::Panel::BackgroundProperty(), BackgroundProperty());
         template_binding(grid, Controls::Grid::BorderBrushProperty(), BorderBrushProperty());

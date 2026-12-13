@@ -33,6 +33,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         m_defaultContent = true;
         Controls::StackPanel panel;
+        get_self<Xaml::implementation::FrameworkElement>(panel.as<Element>())->scopeRoot = true;
         panel.Name(L"RootPanel");
         template_binding(panel, Controls::StackPanel::OrientationProperty(), OrientationProperty());
         template_binding(panel, Controls::Panel::BackgroundProperty(), BackgroundProperty());
@@ -62,6 +63,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         repeater.ItemTemplate(item);
         repeater.ItemsSource(TemplateSettings().PipsPagerItems());
         viewer.Content(repeater);
+        viewer.ApplyTemplate();
         panel.Children().Append(viewer);
         navigation(L"NextPageButton", NextButtonStyleProperty());
         return panel;
