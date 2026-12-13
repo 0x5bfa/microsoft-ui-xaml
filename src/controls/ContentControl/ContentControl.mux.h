@@ -10,7 +10,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct ContentControl : generated::ContentControlT<ContentControl>
     {
         Visual ContentTemplateRoot() { return visual.get(); }
-        Visual default_content() override { return Content().try_as<Visual>(); }
+        Visual default_content() override;
         void replaced(Property const&, Object const&, Object const&) override;
         virtual void OnContentChanged(Object const&, Object const&) {}
         virtual void OnContentTemplateChanged(Xaml::DataTemplate const&, Xaml::DataTemplate const&) {}

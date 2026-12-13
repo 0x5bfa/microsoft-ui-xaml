@@ -11,9 +11,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         Visuals children() override
         {
-            if (auto child = Content().try_as<Visual>()) return { child };
+            if (auto child = presented.get()) return { child };
             return {};
         }
+        mux::runtime::tracker_ref<Visual> presented{ tracking };
+        void refresh_content();
         Xaml::Thickness inset() override;
         void paint(Surface&, Rect const&, double) override;
         Xaml::BrushTransition BackgroundTransition() { return backgroundTransition; }
@@ -24,17 +26,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void replacing(Property const& key, Object const& old, Object const& next) override
         {
             FrameworkElement::replacing(key, old, next);
-            if (&key == &ContentDescriptor)
+            if (&key == &ContentDescriptor && !ContentTemplate() && !ContentTemplateSelector())
                 if (auto child = next.try_as<Visual>()) validate_child(child);
         }
         void replaced(Property const& key, Object const& old, Object const& next) override
         {
             FrameworkElement::replaced(key, old, next);
-            if (&key == &ContentDescriptor)
-            {
-                if (auto child = old.try_as<Visual>()) orphan(child);
-                if (auto child = next.try_as<Visual>()) adopt(child);
-            }
+            if (&key == &ContentDescriptor || &key == &ContentTemplateDescriptor || &key == &ContentTemplateSelectorDescriptor)
+                refresh_content();
             if (&key == &ContentTemplateDescriptor)
                 overridable().OnContentTemplateChanged(old.try_as<Xaml::DataTemplate>(), next.try_as<Xaml::DataTemplate>());
             if (&key == &ContentTemplateSelectorDescriptor)

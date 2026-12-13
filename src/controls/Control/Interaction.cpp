@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/ItemsControl/ItemValues.h"
 #include "WinUI.types.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
@@ -102,14 +103,48 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (&key == &ContentDescriptor) template_child(Content());
     }
 
+    static Xaml::UIElement content_visual(IInspectable const& value, Xaml::DataTemplate blueprint,
+        Controls::DataTemplateSelector const& selector, Xaml::UIElement const& owner)
+    {
+        if (!blueprint && selector) blueprint = selector.SelectTemplate(value, owner);
+        if (blueprint)
+        {
+            Xaml::ElementFactoryGetArgs args;
+            args.Data(value);
+            args.Parent(owner);
+            return blueprint.as<Xaml::IElementFactory>().GetElement(args);
+        }
+        if (!value) return nullptr;
+        if (auto child = value.try_as<Xaml::UIElement>()) return child;
+        Controls::TextBlock text;
+        text.Text(mux::runtime::item_text(value));
+        return text;
+    }
+
+    Xaml::UIElement ContentControl::default_content()
+    {
+        return content_visual(Content(), ContentTemplate(), ContentTemplateSelector(), self());
+    }
+
+    void ContentPresenter::refresh_content()
+    {
+        auto next = content_visual(Content(), ContentTemplate(), ContentTemplateSelector(), self());
+        auto old = presented.get();
+        if (old == next) return;
+        if (next) validate_child(next);
+        presented.set(next);
+        if (old) orphan(old);
+        if (next) adopt(next);
+        InvalidateMeasure();
+    }
+
     void ContentControl::replaced(Property const& key, Object const& old, Object const& next)
     {
         Control::replaced(key, old, next);
-        if (&key == &ContentDescriptor)
-        {
-            if (applied && !Template()) template_child(default_content());
-            overridable().OnContentChanged(old, next);
-        }
+        if (applied && !Template() && (&key == &ContentDescriptor ||
+            &key == &ContentTemplateDescriptor || &key == &ContentTemplateSelectorDescriptor))
+            template_child(default_content());
+        if (&key == &ContentDescriptor) overridable().OnContentChanged(old, next);
         if (&key == &ContentTemplateDescriptor)
             overridable().OnContentTemplateChanged(old.try_as<DataTemplate>(), next.try_as<DataTemplate>());
         if (&key == &ContentTemplateSelectorDescriptor)
