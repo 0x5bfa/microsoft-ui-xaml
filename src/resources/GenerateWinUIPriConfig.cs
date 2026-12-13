@@ -38,10 +38,16 @@ public sealed class GenerateWinUIPriConfig : Task
                     resources.Add(Index(root, directory, "layout", files));
                 }
 
+                // MakePRI strips a directory named "resources" when deriving file qualifiers.
+                // Give generated RESWs a local root and list only the language and file name.
                 var translations = Strings.Where(s => s.GetMetadata("Group") == group).Select(s => s.GetMetadata("FullPath"));
-                resources.Add(Index(@"\", directory, "strings", translations,
-                    new XElement("indexer-config", new XAttribute("type", "RESW"),
-                        new XAttribute("convertDotsToSlashes", "true"), new XAttribute("initialPath", map))));
+                string languageRoot = Path.Combine(OutputRoot, "languages");
+                var resw = new XElement("indexer-config", new XAttribute("type", "RESW"),
+                    new XAttribute("convertDotsToSlashes", "true"), new XAttribute("initialPath", map));
+                var generated = translations.Where(p => p.StartsWith(languageRoot + "\\", StringComparison.OrdinalIgnoreCase));
+                resources.Add(Index(@"\", directory, "strings", translations.Except(generated), resw));
+                if (generated.Any())
+                    resources.Add(Index(languageRoot, directory, "framework", generated.Select(p => p.Substring(languageRoot.Length + 1)), resw));
 
                 var binaries = Pages.Where(p => p.GetMetadata("Group") == group).Select(p => p.GetMetadata("RelativePath"));
                 resources.Add(Index(root, directory, "embed", binaries,

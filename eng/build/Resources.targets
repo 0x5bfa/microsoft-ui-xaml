@@ -51,22 +51,16 @@
 
   <UsingTask TaskName="GenerateWinUIThemes" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
     <Task>
-      <Reference Include="System.Xml" />
-      <Reference Include="System.Xml.Linq" />
       <Code Type="Class" Language="cs" Source="$(_WinUIResourceRoot)GenerateWinUIThemes.cs" />
     </Task>
   </UsingTask>
   <UsingTask TaskName="GenerateWinUIPriConfig" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
     <Task>
-      <Reference Include="System.Xml" />
-      <Reference Include="System.Xml.Linq" />
       <Code Type="Class" Language="cs" Source="$(_WinUIResourceRoot)GenerateWinUIPriConfig.cs" />
     </Task>
   </UsingTask>
   <UsingTask TaskName="GenerateWinUILanguages" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
     <Task>
-      <Reference Include="System.Xml" />
-      <Reference Include="System.Xml.Linq" />
       <Code Type="Class" Language="cs" Source="$(_WinUIResourceRoot)GenerateWinUILanguages.cs" />
     </Task>
   </UsingTask>
@@ -112,7 +106,10 @@
                 Log.LogError("Expected the WinUI.CodeGen XAML input flags for pass " + pass);
                 return false;
             }
-            input = input.Replace(flags, "\"CodeGenerationControlFlags\":\"NoPageCodeGen;NoTypeInfoCodeGen\",\"DisableXbfLineInfo\":true");
+            // Native dictionaries use Color, FontWeight and IReference<T> from the SDK contracts.
+            // Keep these contracts in the compiler's initial schema lookup set.
+            input = input.Replace("\"IsSystemReference\":true", "\"IsSystemReference\":false")
+                         .Replace(flags, "\"CodeGenerationControlFlags\":\"NoPageCodeGen;NoTypeInfoCodeGen\",\"DisableXbfLineInfo\":true");
             System.IO.File.WriteAllText(System.IO.Path.Combine(DirectoryPath, "resources" + pass + ".json"), input);
         }
       ]]></Code>
