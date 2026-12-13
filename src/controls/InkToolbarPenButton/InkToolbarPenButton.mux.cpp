@@ -212,7 +212,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         {
             winrt::Windows::UI::ViewManagement::UISettings settings;
             // UWP resolves the system color by tool type: Highlight for the highlighter, WindowText for pens.
-            auto systemColor = try_as<Controls::InkToolbarHighlighterButton>()
+            auto systemColor = this->self().try_as<Controls::InkToolbarHighlighterButton>()
                 ? settings.UIElementColor(winrt::Windows::UI::ViewManagement::UIElementType::Highlight)
                 : settings.UIElementColor(winrt::Windows::UI::ViewManagement::UIElementType::WindowText);
             // Match the OS reference background: HighContrastHelper uses UIElementType_Background (PageBackground fallback).

@@ -125,7 +125,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         // after construction, or in a bare test host with no visual tree), so guard the cast: an
         // unrealized button is treated as unchecked rather than dereferencing a null interface.
         bool shouldShowExtensionGlyph = false;
-        if (auto self = try_as<Controls::InkToolbarMenuButton>())
+        if (auto self = this->self().try_as<Controls::InkToolbarMenuButton>())
         {
             shouldShowExtensionGlyph =
                 (NumberOfStencils() > 1) &&
@@ -199,7 +199,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             {
                 // Guard the cast: this can run before the button is realized as a ToggleButton, in which
                 // case there is no checked state to clear (matches UWP's guaranteed-non-null QueryInterface).
-                if (auto self = try_as<Controls::InkToolbarMenuButton>())
+                if (auto self = this->self().try_as<Controls::InkToolbarMenuButton>())
                 {
                     InkToolbar::SetButtonCheck(self, InkToolbarMenuButtonCheckedState::Unchecked);
                 }
@@ -277,7 +277,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     bool InkToolbarStencilButton::IsAnyStencilSelected()
     {
-        auto stencilAsButtonBase = try_as<Controls::Primitives::ButtonBase>();
+        auto stencilAsButtonBase = this->self().try_as<Controls::Primitives::ButtonBase>();
 
         Xaml::UIElement flyoutContent{ nullptr };
         if (InkButtonManager::GetL3Content(stencilAsButtonBase, flyoutContent))
@@ -297,7 +297,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void InkToolbarStencilButton::SetupL3(wchar_t const* itemName)
     {
-        auto thisAsButtonBase = try_as<Controls::Primitives::ButtonBase>();
+        auto thisAsButtonBase = this->self().try_as<Controls::Primitives::ButtonBase>();
 
         Xaml::UIElement flyoutContent{ nullptr };
         if (InkButtonManager::GetL3Content(thisAsButtonBase, flyoutContent))
@@ -320,7 +320,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void InkToolbarStencilButton::SetL3StencilItemCheck(Controls::InkToolbarStencilKind stencilKind, bool check)
     {
-        auto thisAsButtonBase = try_as<Controls::Primitives::ButtonBase>();
+        auto thisAsButtonBase = this->self().try_as<Controls::Primitives::ButtonBase>();
 
         Xaml::UIElement flyoutContent{ nullptr };
         if (InkButtonManager::GetL3Content(thisAsButtonBase, flyoutContent))
@@ -384,7 +384,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void InkToolbarStencilButton::PrepareFlyout()
     {
-        auto thisAsButtonBase = try_as<Controls::Primitives::ButtonBase>();
+        auto thisAsButtonBase = this->self().try_as<Controls::Primitives::ButtonBase>();
 
         Xaml::UIElement flyoutContent{ nullptr };
         if (InkButtonManager::GetL3Content(thisAsButtonBase, flyoutContent))

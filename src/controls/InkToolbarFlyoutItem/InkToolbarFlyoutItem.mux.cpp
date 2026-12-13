@@ -24,10 +24,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         m_parentButton = winrt::make_weak(parentButton);
         if (m_clickRegistrationToken) return false;
 
-        auto self = try_as<Xaml::UIElement>();
+        auto self = this->self();
 
         // Click.
-        if (auto buttonBase = try_as<Controls::Primitives::ButtonBase>())
+        if (auto buttonBase = this->self().try_as<Controls::Primitives::ButtonBase>())
         {
             m_clickRegistrationToken = buttonBase.Click(
                 Xaml::RoutedEventHandler([weak = get_weak()](winrt::Windows::Foundation::IInspectable const& s, Xaml::RoutedEventArgs const& e) { if (auto live = weak.get()) live->OnItemClick(s, e); }));
@@ -59,7 +59,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     // Returns the content text.
     winrt::hstring InkToolbarFlyoutItem::TryGetTextContent()
     {
-        auto contentControl = try_as<Controls::ContentControl>();
+        auto contentControl = this->self().try_as<Controls::ContentControl>();
         if (!contentControl)
         {
             return {};

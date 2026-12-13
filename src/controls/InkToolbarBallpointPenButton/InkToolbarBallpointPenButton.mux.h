@@ -37,8 +37,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             {
                 attrs.Color(solid.Color());
             }
-            auto self = this->try_as<Controls::InkToolbarPenButton>();
-            float w = InkToolbarPenButton::DetermineStrokeWidth(self);
+            auto penButton = self().as<Controls::InkToolbarPenButton>();
+            float w = InkToolbarPenButton::DetermineStrokeWidth(penButton);
             attrs.Size({ w, w });
             attrs.PenTip(winrt::Windows::UI::Input::Inking::PenTipShape::Circle);
             return attrs;

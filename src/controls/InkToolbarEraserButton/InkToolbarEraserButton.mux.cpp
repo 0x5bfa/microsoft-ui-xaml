@@ -64,7 +64,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     // Set up flyout items in the eraser flyout and hook up to the Checked events.
     void InkToolbarEraserButton::SetupL3(wchar_t const* itemName)
     {
-        auto thisAsButtonBase = try_as<Controls::Primitives::ButtonBase>();
+        auto thisAsButtonBase = this->self().try_as<Controls::Primitives::ButtonBase>();
 
         Xaml::UIElement flyoutContent{ nullptr };
         if (InkButtonManager::GetL3Content(thisAsButtonBase, flyoutContent))
@@ -139,7 +139,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         // after construction, or in a bare test host with no visual tree), so guard the cast: an
         // unrealized button is treated as unchecked rather than dereferencing a null interface.
         bool shouldShowExtensionGlyph = false;
-        if (auto self = try_as<Controls::InkToolbarToolButton>())
+        if (auto self = this->self().try_as<Controls::InkToolbarToolButton>())
         {
             shouldShowExtensionGlyph = ShouldShowL3() && InkToolbar::IsButtonChecked(self);
         }
@@ -188,7 +188,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void InkToolbarEraserButton::SetL3EraserItemCheck(EraserKind kind, bool check)
     {
-        auto thisAsButtonBase = try_as<Controls::Primitives::ButtonBase>();
+        auto thisAsButtonBase = this->self().try_as<Controls::Primitives::ButtonBase>();
 
         Xaml::UIElement flyoutContent{ nullptr };
         if (InkButtonManager::GetL3Content(thisAsButtonBase, flyoutContent))
@@ -278,7 +278,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     // Called when the eraser L3 opens: hook the Click event once, and show/hide items per visibility.
     void InkToolbarEraserButton::PrepareFlyout()
     {
-        auto thisAsButtonBase = try_as<Controls::Primitives::ButtonBase>();
+        auto thisAsButtonBase = this->self().try_as<Controls::Primitives::ButtonBase>();
 
         Xaml::UIElement flyoutContent{ nullptr };
         if (InkButtonManager::GetL3Content(thisAsButtonBase, flyoutContent))
@@ -321,7 +321,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     // Refresh the flyout item visuals.
     void InkToolbarEraserButton::UpdateFlyoutItemVisuals()
     {
-        auto thisAsButtonBase = try_as<Controls::Primitives::ButtonBase>();
+        auto thisAsButtonBase = this->self().try_as<Controls::Primitives::ButtonBase>();
 
         Xaml::UIElement flyoutContent{ nullptr };
         if (InkButtonManager::GetL3Content(thisAsButtonBase, flyoutContent))
@@ -340,7 +340,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void InkToolbarEraserButton::SetFocusToSelectedEraser(Xaml::FocusState focusState)
     {
         auto kind = SelectedEraser();
-        auto thisAsButtonBase = try_as<Controls::Primitives::ButtonBase>();
+        auto thisAsButtonBase = this->self().try_as<Controls::Primitives::ButtonBase>();
 
         Xaml::UIElement flyoutContent{ nullptr };
         if (InkButtonManager::GetL3Content(thisAsButtonBase, flyoutContent))
@@ -360,7 +360,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void InkToolbarEraserButton::AdvanceEraserSelection(bool forward)
     {
         auto kind = SelectedEraser();
-        auto thisAsButtonBase = try_as<Controls::Primitives::ButtonBase>();
+        auto thisAsButtonBase = this->self().try_as<Controls::Primitives::ButtonBase>();
 
         Xaml::UIElement flyoutContent{ nullptr };
         if (InkButtonManager::GetL3Content(thisAsButtonBase, flyoutContent))
@@ -391,7 +391,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         UNREFERENCED_PARAMETER(sender);
         UNREFERENCED_PARAMETER(args);
 
-        if (auto self = try_as<Controls::InkToolbarToolButton>())
+        if (auto self = this->self().try_as<Controls::InkToolbarToolButton>())
         {
             if (ShouldShowL3() && InkToolbar::IsButtonChecked(self))
             {

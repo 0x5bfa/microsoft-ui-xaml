@@ -56,8 +56,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             {
                 attrs.Color(solid.Color());
             }
-            auto self = this->try_as<Controls::InkToolbarPenButton>();
-            float w = InkToolbarPenButton::DetermineStrokeWidth(self);
+            auto penButton = self().as<Controls::InkToolbarPenButton>();
+            float w = InkToolbarPenButton::DetermineStrokeWidth(penButton);
             // UWP highlighter uses a chisel nib: Width = strokeWidth / 3, Height = strokeWidth.
             attrs.Size({ w / 3.0f, w });
             attrs.PenTip(winrt::Windows::UI::Input::Inking::PenTipShape::Rectangle);

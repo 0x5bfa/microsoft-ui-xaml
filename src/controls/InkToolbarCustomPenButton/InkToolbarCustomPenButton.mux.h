@@ -25,8 +25,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         {
             if (auto customPen = CustomPen())
             {
-                auto self = this->try_as<Controls::InkToolbarPenButton>();
-                float w = InkToolbarPenButton::DetermineStrokeWidth(self);
+                auto penButton = self().as<Controls::InkToolbarPenButton>();
+                float w = InkToolbarPenButton::DetermineStrokeWidth(penButton);
                 return customPen.CreateInkDrawingAttributes(SelectedBrush(), w);
             }
             return nullptr;
