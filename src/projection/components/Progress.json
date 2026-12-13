@@ -12,5 +12,7 @@
   "Controls.PersonPicture": "@fields",
   "Automation.Peers.PersonPictureAutomationPeer": "",
   "Controls.TeachingTipClosedEventArgs": "*",
-  "Controls.TeachingTipClosingEventArgs": "*"
+  "Controls.TeachingTipClosingEventArgs": "*",
+  "Controls.TeachingTip": "",
+  "Automation.Peers.TeachingTipAutomationPeer": ""
 }
