@@ -8,6 +8,8 @@
 #include "runtime/FrameworkElement/FrameworkElement.mux.h"
 #include "runtime/WinRT/Host.h"
 #include "runtime/InlineCollection/InlineCollection.mux.h"
+#include "runtime/Collections/TrackedVector.h"
+#include "runtime/TextHighlighter/TextHighlighter.mux.h"
 #include <d2d1_1.h>
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
@@ -154,6 +156,26 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         return size;
     }
 
+    TextBlock::Highlights TextBlock::TextHighlighters()
+    {
+        if (!highlights.get())
+        {
+            auto items = make_self<mux::runtime::ObjectVector<Documents::TextHighlighter>>();
+            items->changed = [weak = get_weak()](auto const& old, auto const& next)
+            {
+                if (auto owner = weak.get())
+                {
+                    using Entry = Documents::implementation::TextHighlighter;
+                    for (auto const& item : old) get_self<Entry>(item)->owner = {};
+                    for (auto const& item : next) get_self<Entry>(item)->owner = owner->view();
+                    owner->InvalidateMeasure();
+                }
+            };
+            highlights.set(items.as<Highlights>());
+        }
+        return highlights.get();
+    }
+
     void TextBlock::paint(Surface& surface, Rect const& rect, double opacity)
     {
         if (!layout || Text().empty()) return;
@@ -166,6 +188,52 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         {
             target->DrawTextLayout({}, value.get(), brush, options);
         };
-        surface.shape(std::move(fill), Foreground(), opacity);
+        struct Highlight { Rect area; Media::Brush foreground; };
+        std::vector<Highlight> overlays;
+        auto mark = [&](uint32_t offset, uint32_t count, Media::Brush const& background, Media::Brush const& foreground)
+        {
+            auto length = Text().size();
+            if (!count || offset >= length || (!background && !foreground)) return;
+            count = std::min(count, length - offset);
+            UINT32 required{};
+            auto status = layout->HitTestTextRange(offset, count, 0, 0, nullptr, 0, &required);
+            if (status != E_NOT_SUFFICIENT_BUFFER) check_hresult(status);
+            std::vector<DWRITE_HIT_TEST_METRICS> hits(required);
+            check_hresult(layout->HitTestTextRange(offset, count, 0, 0, hits.data(), required, &required));
+            for (auto const& hit : hits)
+            {
+                if (!hit.width || !hit.height) continue;
+                if (background) surface.fill({ fill.bounds.X + hit.left, fill.bounds.Y + hit.top,
+                    hit.width, hit.height }, background, opacity);
+                if (foreground) overlays.push_back({ { hit.left, hit.top, hit.width, hit.height }, foreground });
+            }
+        };
+        if (document)
+            for (auto const& section : document->sections)
+                if (auto element = section.element.get())
+                    mark(section.range.startPosition, section.range.length, nullptr, element.Foreground());
+        if (auto list = highlights.get())
+            for (auto const& item : list)
+                for (auto const& range : item.Ranges())
+                    if (range.StartIndex >= 0 && range.Length > 0)
+                        mark(range.StartIndex, range.Length, item.Background(), item.Foreground());
+        if (document && end > start)
+        {
+            auto color = SelectionHighlightColor();
+            if (!color) color = Media::SolidColorBrush({ 160, 0, 120, 215 });
+            mark(document->index(start), document->index(end) - document->index(start), color, nullptr);
+        }
+        surface.shape(fill, Foreground(), opacity);
+        auto draw = fill.draw;
+        for (auto const& overlay : overlays)
+        {
+            fill.draw = [draw, r = overlay.area](ID2D1RenderTarget* target, ID2D1Brush* brush)
+            {
+                target->PushAxisAlignedClip({ r.X, r.Y, r.X + r.Width, r.Y + r.Height }, D2D1_ANTIALIAS_MODE_ALIASED);
+                draw(target, brush);
+                target->PopAxisAlignedClip();
+            };
+            surface.shape(fill, overlay.foreground, opacity);
+        }
     }
 }

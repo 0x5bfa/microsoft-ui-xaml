@@ -29,6 +29,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
         using Position = Documents::TextPointer;
         using Affinity = Documents::LogicalDirection;
+        using Highlights = winrt::Windows::Foundation::Collections::IVector<Documents::TextHighlighter>;
+        Highlights TextHighlighters();
+        mux::runtime::tracker_ref<Highlights> highlights{ tracking };
         Documents::InlineCollection Inlines();
         Position ContentStart() { return pointer(0, Affinity::Forward); }
         Position ContentEnd() { return pointer(content().end(), Affinity::Backward); }
