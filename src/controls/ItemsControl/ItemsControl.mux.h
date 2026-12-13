@@ -56,7 +56,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         mux::runtime::tracker_ref<Controls::ItemContainerGenerator> generator{ tracking };
         mux::runtime::tracker_ref<Controls::Panel> panel{ tracking };
         void clear_slots();
-        Container realize(uint32_t index, bool prepare = true);
+        virtual Container realize(uint32_t index, bool prepare = true);
     private:
         void source_changed(Object const&, Object const&);
         void disconnect(Object const&);
