@@ -33,21 +33,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
         // Frame reports the original HRESULT through NavigationFailed and
         // a separate E_UNEXPECTED error through Application.UnhandledException.
-        struct UnhandledNavigation : implements<UnhandledNavigation, Xaml::IUnhandledExceptionEventArgs>
-        {
-            hstring GetRuntimeClassName() const { return hstring(name_of<Xaml::UnhandledExceptionEventArgs>()); }
-            hresult Exception() { return E_UNEXPECTED; }
-            hstring Message() { return L"Microsoft.UI.Xaml.Controls.Frame.NavigationFailed was unhandled."; }
-            bool Handled() { return handled; }
-            void Handled(bool value) { handled = value; }
-            bool handled{};
-        };
-
         void report_unhandled()
         {
-            if (auto app = Xaml::implementation::Application::Current())
-                get_self<Xaml::implementation::Application>(app)->m_UnhandledException(
-                    app, make<UnhandledNavigation>().as<Xaml::UnhandledExceptionEventArgs>());
+            Xaml::implementation::Application::unhandled(E_UNEXPECTED,
+                L"Microsoft.UI.Xaml.Controls.Frame.NavigationFailed was unhandled.");
         }
     }
 

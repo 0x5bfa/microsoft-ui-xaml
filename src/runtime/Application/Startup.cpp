@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/UnhandledExceptionEventArgs/UnhandledExceptionEventArgs.mux.h"
 #include "runtime/DebugSettings/DebugSettings.mux.h"
 #include "runtime/Application/Application.mux.h"
 #include "runtime/ApplicationInitializationCallbackParams/ApplicationInitializationCallbackParams.mux.h"
@@ -132,6 +133,15 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     }
 
     Application::App Application::Current() { return state.current; }
+
+    bool Application::unhandled(hresult code, hstring const& message)
+    {
+        auto app = Current();
+        if (!app) return false;
+        auto args = make<UnhandledExceptionEventArgs>(code, message);
+        get_self<Application>(app)->m_UnhandledException(app, args);
+        return args.Handled();
+    }
 
     void Application::attach(App const& app)
     {

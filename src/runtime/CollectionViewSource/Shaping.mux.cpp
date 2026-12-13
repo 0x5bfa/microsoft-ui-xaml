@@ -10,28 +10,10 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation::views
 {
     namespace
     {
-        struct ShapeError : implements<ShapeError, Xaml::IUnhandledExceptionEventArgs>
-        {
-            explicit ShapeError(hresult_error const& error) : code(error.code()), message(error.message()) {}
-            hstring GetRuntimeClassName() const { return hstring(name_of<Xaml::UnhandledExceptionEventArgs>()); }
-            hresult Exception() const { return code; }
-            hstring Message() const { return message; }
-            bool Handled() const { return handled; }
-            void Handled(bool value) { handled = value; }
-            hresult code;
-            hstring message;
-            bool handled{};
-        };
-
         void report(hresult_error const& error)
         {
             if (error.code() == RPC_E_WRONG_THREAD || error.code() == E_OUTOFMEMORY) throw error;
-            if (auto app = Xaml::implementation::Application::Current())
-            {
-                auto args = make<ShapeError>(error).as<Xaml::UnhandledExceptionEventArgs>();
-                get_self<Xaml::implementation::Application>(app)->m_UnhandledException(app, args);
-                if (args.Handled()) return;
-            }
+            if (Xaml::implementation::Application::unhandled(error.code(), error.message())) return;
             OutputDebugStringW(error.message().c_str());
         }
     }

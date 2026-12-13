@@ -26,6 +26,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         };
 
         static App Current();
+        static bool unhandled(hresult, hstring const&);
         static void Start(Xaml::ApplicationInitializationCallback const&);
         static void LoadComponent(Object const&, Uri const&, Controls::Primitives::ComponentResourceLocation = {});
         static void attach(App const&);
