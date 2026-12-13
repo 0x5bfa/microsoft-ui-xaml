@@ -4,6 +4,7 @@
     <WinUICandidateProject>true</WinUICandidateProject>
   </PropertyGroup>
   <Import Project="..\..\Directory.Build.props" />
+  <Import Project="helix\Helix.targets" />
   <PropertyGroup>
     <WinUITests>$(WinUIRepository)src\tests\</WinUITests>
     <TestAssembly>$(WinUIBin)WinUI.Tests\WinUI.Tests.dll</TestAssembly>
