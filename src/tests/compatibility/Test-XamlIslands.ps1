@@ -49,6 +49,12 @@ if ($package.Channel -eq 'Preview') { $files += 'compact_themeresources' }
 $hashes = @{}
 foreach ($name in $files) { $hashes[$name] = (Get-FileHash -LiteralPath "$themes\$name.xbf").Hash }
 
+$system = "$ProductRoot\BuildOutput\obj\amd64chk\dxaml\xcp\dxaml\themes\autogen"
+$systemHashes = @{}
+foreach ($item in 'ThemeResources','Styles') {
+    $systemHashes[$item] = (Get-FileHash -LiteralPath "$system\$item.xbf").Hash
+}
+
 function Invoke-IslandClient([string] $Name, [string[]] $Arguments) {
     $native = 'runtimes/win10-x64/native/'
     $dir = "$Output\$Name"
@@ -75,6 +81,11 @@ function Invoke-IslandClient([string] $Name, [string[]] $Arguments) {
         if ((Get-FileHash "$folder\$item.xbf").Hash -cne $hashes[$item]) { throw "Theme mismatch for $item" }
     }
     Copy-Item -LiteralPath "$folder\themeresources.xbf" -Destination $dir
+    [void][IO.Directory]::CreateDirectory("$dir\System")
+    foreach ($item in $systemHashes.Keys) {
+        Copy-Item -LiteralPath "$system\$item.xbf" -Destination "$dir\System"
+        if ((Get-FileHash "$dir\System\$item.xbf").Hash -cne $systemHashes[$item]) { throw "System mismatch for $item" }
+    }
     Push-Location $dir
     try {
         $PSNativeCommandUseErrorActionPreference = $false
@@ -94,7 +105,7 @@ function Invoke-IslandClient([string] $Name, [string[]] $Arguments) {
             if ($status -ne 0 -or $results.Count -ne 1) { throw "$Name/$scenario exited with $status. See $dir\$scenario.log" }
             if ($scenario -eq 'resources') {
                 $expected = if ($package.Channel -eq 'Preview') { '00000000' } else { '80070057' }
-                if ($results[0] -cne "result resources 716 $expected 1 40") { throw "Unexpected compact resource result for $Name" }
+                if ($results[0] -cnotlike "result resources 716 $expected 1 40 15 ?*") { throw "Unexpected compact resource result for $Name" }
                 if ($lines -cnotcontains 'restored size 716') {
                     if ($Name -ne 'old') { throw 'Incorrect dictionary size after restoring theme' }
                     Write-Warning 'Legacy dictionary size reflects previously realized keys after a source change.'

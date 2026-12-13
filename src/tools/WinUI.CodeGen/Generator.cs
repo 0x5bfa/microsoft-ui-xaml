@@ -20,6 +20,7 @@ internal sealed class Generator(GenerationInput input)
     private readonly Dictionary<string, RuntimeClass> classes = new(StringComparer.Ordinal);
     private readonly Dictionary<string, string> files = new(StringComparer.OrdinalIgnoreCase);
     private readonly List<string> pending = [];
+    private readonly SortedDictionary<ushort, string> typeNamesById = [];
     private readonly HashSet<string> enums = new(StringComparer.Ordinal);
     private readonly Dictionary<string, ushort> typeIds = ReadTable(input.Tables, "Type");
     private readonly Dictionary<string, ushort> propertyIds = ReadTable(input.Tables, "Property");
@@ -77,6 +78,12 @@ internal sealed class Generator(GenerationInput input)
                 string name = source.Name(handle);
                 if (source.Name(source.Reader.GetTypeDefinition(handle).BaseType) == "System.Enum")
                     enums.Add(name);
+                // Deferred template targets can be named before their classes are activated.
+                string shortName = name[(name.LastIndexOf('.') + 1)..];
+                if (name.StartsWith(input.Prefix + ".", StringComparison.Ordinal) &&
+                    typeIds.TryGetValue(shortName, out var id) && id != 0 &&
+                    !typeNamesById.TryAdd(id, name) && typeNamesById[id] != name)
+                    throw new InvalidDataException($"Ambiguous XBF type {shortName}");
                 if (!requested.ContainsKey(name)) continue;
                 var model = Model.Read(source, handle);
                 if (overrides.TryGetValue(name, out var enriched))
@@ -298,8 +305,6 @@ internal sealed class Generator(GenerationInput input)
                 EmitProperties(model, header, properties);
                 files.Add($"{stem}.mux.g.h", header.ToString());
             }
-            if (typeIds.TryGetValue(name, out var typeId) && typeId != 0)
-                typeNames.AppendLine($"case {typeId}: return L\"{model.Name}\";");
             foreach (var p in model.Properties)
             {
                 if (p.Type == "Windows.Foundation.Point" && propertyIds.TryGetValue(name + "_" + p.Name, out var id) && id != 0)
@@ -380,7 +385,8 @@ internal sealed class Generator(GenerationInput input)
         var scalars = new StringBuilder();
         foreach (var (name, cpp) in new (string, string)[] {
             ("Boolean", "bool"), ("Color", "winrt::Windows::UI::Color"), ("CornerRadius", "xaml::CornerRadius"),
-            ("Double", "double"), ("Int32", "int32_t"), ("Point", "winrt::Windows::Foundation::Point"), ("String", "hstring"), ("Thickness", "xaml::Thickness") })
+            ("Double", "double"), ("Int32", "int32_t"), ("Point", "winrt::Windows::Foundation::Point"),
+            ("FontFamily", "xaml::Media::FontFamily"), ("String", "hstring"), ("Thickness", "xaml::Thickness") })
             scalars.AppendLine($"case {typeIds[name]}: return scalar<{cpp}>(value);");
         files.Add("WinUI.scalars.g.inl", scalars.ToString());
         var constants = new StringBuilder();
@@ -392,6 +398,8 @@ internal sealed class Generator(GenerationInput input)
                 constants.AppendLine($"case {id}: return box_value(static_cast<winrt::{name.Replace(".", "::")}>(value));");
         }
         files.Add("WinUI.enums.g.inl", constants.ToString());
+        foreach (var (id, name) in typeNamesById)
+            typeNames.AppendLine($"case {id}: return L\"{name}\";");
         files.Add("WinUI.names.g.inl", typeNames.ToString());
         files.Add("WinUI.typeSetters.g.inl", typeSetters.ToString());
         files.Add("WinUI.objectSetters.g.inl", objectSetters.ToString());

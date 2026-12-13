@@ -5,6 +5,30 @@
 #include "WinUI.types.g.h"
 
 #include <winrt/Windows.UI.ViewManagement.h>
+#include <winrt/Windows.Globalization.h>
+#include <winrt/Windows.Globalization.Fonts.h>
+
+namespace winrt::Microsoft::UI::Xaml::Media::implementation
+{
+    hstring FontFamily::default_name()
+    {
+        using namespace winrt::Windows::Globalization;
+        hstring language{ L"en-US" };
+        try
+        {
+            auto languages = ApplicationLanguages::Languages();
+            if (languages.Size()) language = languages.GetAt(0);
+        }
+        catch (hresult_error const&) { /* No application language context. */ }
+        if (language == L"ja" || language == L"ja-JP" || language == L"ko" || language == L"ko-KR")
+            return Fonts::LanguageFontGroup(language).UITextFont().FontFamily();
+
+        wchar_t scripts[6]{};
+        bool latin = GetLocaleInfoEx(language.c_str(), LOCALE_SSCRIPTS, scripts, ARRAYSIZE(scripts)) &&
+            CompareStringOrdinal(scripts, -1, L"Latn;", -1, TRUE) == CSTR_EQUAL;
+        return latin ? L"Segoe UI Variable" : L"Segoe UI";
+    }
+}
 
 namespace winrt::Microsoft::UI::Xaml::implementation
 {
@@ -16,6 +40,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         struct ApplicationThread
         {
             Xaml::Application current{ nullptr };
+            Xaml::ResourceDictionary system{ nullptr };
+            bool attemptedSystemLoad{};
             bool starting{}, running{}, exiting{};
         };
         thread_local ApplicationThread state;
@@ -43,6 +69,23 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         auto app = make<Application>();
         app.DispatcherShutdownMode(Xaml::DispatcherShutdownMode::OnExplicitShutdown);
         attach(app);
+    }
+
+    Xaml::ResourceDictionary Application::system_resources()
+    {
+        if (!state.current || state.attemptedSystemLoad) return state.system;
+        state.attemptedSystemLoad = true;
+        auto resources = make<ResourceDictionary>();
+        try { resources.Source(Uri(L"ms-appx:///System/ThemeResources.xaml")); }
+        catch (hresult_error const& error)
+        {
+            // A standalone host can run without the product theme payload.
+            if (error.code() == HRESULT_FROM_WIN32(ERROR_FILE_NOT_FOUND)) return nullptr;
+            state.attemptedSystemLoad = false;
+            throw;
+        }
+        state.system = resources;
+        return resources;
     }
 
     void Application::shutdown()

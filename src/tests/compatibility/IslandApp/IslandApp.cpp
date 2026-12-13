@@ -112,6 +112,14 @@ namespace
             CHECK(original == L"ms-appx:///Microsoft.UI.Xaml/Themes/themeresources.xaml");
             CHECK(!resources.UseCompactResources() && resources.ThemeDictionaries().Size() == 3);
             auto initial = resources.Size();
+            auto sizeKey = box_value(L"ControlContentThemeFontSize");
+            auto familyKey = box_value(L"ContentControlThemeFontFamily");
+            CHECK(resources.HasKey(sizeKey) && resources.HasKey(familyKey));
+            CHECK(unbox_value<double>(resources.Lookup(sizeKey)) == 14);
+            auto font = resources.Lookup(familyKey).as<xaml::Media::FontFamily>();
+            CHECK(!font.Source().empty() && font.Source() == xaml::Media::FontFamily::XamlAutoFontFamily().Source());
+            auto style = resources.Lookup(box_value(L"DefaultButtonStyle")).as<xaml::Style>();
+            CHECK(style.Setters().Size() == 15 && style.TargetType().Name == L"Microsoft.UI.Xaml.Controls.Button");
             CHECK(height() == 40);
             hresult result{};
             try { resources.UseCompactResources(true); }
@@ -131,7 +139,8 @@ namespace
             CHECK(!resources.UseCompactResources() && resources.Source().AbsoluteUri() == original);
             CHECK(height() == 40 && resources.ThemeDictionaries().Size() == 3);
             std::printf("restored size %u\n", resources.Size());
-            std::printf("result resources %u %08X %d %g\n", initial, unsigned(result), compact, height());
+            std::printf("result resources %u %08X %d %g %u %ls\n", initial, unsigned(result), compact,
+                height(), style.Setters().Size(), font.Source().c_str());
         }
 
         static void verify_themes()

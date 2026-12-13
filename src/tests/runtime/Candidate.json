@@ -89,5 +89,6 @@
   "Media.GradientStopCollection": "*",
   "Media.GeneralTransform": "Inverse TransformPoint TryTransform TransformBounds InverseCore TryTransformCore TransformBoundsCore",
   "Media.Transform": "",
-  "Media.ScaleTransform": ""
+  "Media.ScaleTransform": "",
+  "Media.FontFamily": "*"
 }

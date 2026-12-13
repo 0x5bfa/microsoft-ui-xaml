@@ -29,6 +29,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         static void attach(App const&);
         static void initialize_island();
         static void shutdown();
+        static Xaml::ResourceDictionary system_resources();
         Application();
         void Exit();
         Xaml::ResourceDictionary Resources();

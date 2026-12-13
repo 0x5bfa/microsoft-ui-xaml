@@ -69,6 +69,8 @@ namespace mux::runtime
 
     template<class T> static Object scalar(Object const& value)
     {
+        if constexpr (std::is_same_v<T, xaml::Media::FontFamily>)
+            return xaml::Media::FontFamily(unbox_value<hstring>(value));
         if constexpr (std::is_same_v<T, winrt::Windows::Foundation::Point>)
         {
             if (auto text = value.try_as<winrt::Windows::Foundation::IReference<hstring>>())
@@ -108,7 +110,7 @@ namespace mux::runtime
                 return box_value(T{ parts[0], parts[1], parts[2], parts[3] });
             }
         }
-        return box_value(unbox_value<T>(value));
+        if constexpr (!std::is_base_of_v<Object, T>) return box_value(unbox_value<T>(value));
     }
 
     static Object convert(uint16_t type, Object const& value)
@@ -349,10 +351,12 @@ namespace mux::runtime
         static Object lookup(Resources const& scope, Object const& key)
         {
             for (auto it = scope.rbegin(); it != scope.rend(); ++it)
-                if (auto dict = it->get(); dict && dict.HasKey(key)) return dict.Lookup(key);
+                if (auto dict = it->get())
+                    if (auto source = get_self<xaml::implementation::ResourceDictionary>(dict)->find(key))
+                        return source.Lookup(key);
             if (auto app = xaml::implementation::Application::Current(); app && app.Resources().HasKey(key))
                 return app.Resources().Lookup(key);
-            throw hresult_out_of_bounds(L"Missing XBF resource");
+            throw hresult_out_of_bounds(L"Missing XBF resource " + unbox_value<hstring>(key));
         }
 
         void dictionary(Reader& nodes, Dictionary const& value, Resources const& scope)
@@ -554,7 +558,15 @@ namespace mux::runtime
                     connector.Connect(id, current());
                     break;
                 }
-                case 13: current().as<xaml::FrameworkElement>().Name(unbox_value<hstring>(constant(nodes))); break;
+                case 13:
+                {
+                    auto name = unbox_value<hstring>(constant(nodes));
+                    if (auto element = current().try_as<xaml::FrameworkElement>()) element.Name(name);
+                    // A named template in a resource dictionary is indexed by the
+                    // dictionary's deferred entry and has no FrameworkElement.Name.
+                    else if (!current().try_as<xaml::Controls::ControlTemplate>()) throw hresult_no_interface();
+                    break;
+                }
                 case 15: // SetCustomRuntimeData
                     if (auto owner = current().try_as<xaml::Style>()) style(nodes, owner, dictionaries(stack, outer));
                     else dictionary(nodes, current().as<Dictionary>(), dictionaries(stack, outer));

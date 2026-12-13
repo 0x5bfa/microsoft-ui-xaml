@@ -372,6 +372,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         for (auto current = element(); !value && current; current = node(current).visual_parent().try_as<Element>())
             resolve(current.Resources());
         if (!value) if (auto app = Application::Current()) resolve(app.Resources());
+        if (!value) if (auto system = Application::system_resources()) resolve(system);
         return value;
     }
 
@@ -528,12 +529,15 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 
     bool ResourceDictionary::HasKey(Object const& key)
     {
-        return !!find(key);
+        if (find(key)) return true;
+        auto system = Application::system_resources();
+        return system && !!get_self<ResourceDictionary>(system)->find(key);
     }
 
     Object ResourceDictionary::Lookup(Object const& key)
     {
         auto dict = find(key);
+        if (!dict) if (auto system = Application::system_resources()) dict = get_self<ResourceDictionary>(system)->find(key);
         if (!dict) throw hresult_out_of_bounds();
         return get_self<ResourceDictionary>(dict)->lookup_local(unbox_value<hstring>(key));
     }
