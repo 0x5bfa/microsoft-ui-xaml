@@ -1,5 +1,7 @@
 {
   "Controls.SwipeItem": "",
   "Controls.SwipeItemInvokedEventArgs": "*",
-  "Controls.SwipeItems": "First GetAt Size GetView IndexOf SetAt InsertAt RemoveAt Append RemoveAtEnd Clear GetMany ReplaceAll"
+  "Controls.SwipeItems": "First GetAt Size GetView IndexOf SetAt InsertAt RemoveAt Append RemoveAtEnd Clear GetMany ReplaceAll",
+  "Controls.SwipeControl": "Close",
+  "Microsoft.UI.Private.Controls.SwipeTestHooks": "*"
 }
