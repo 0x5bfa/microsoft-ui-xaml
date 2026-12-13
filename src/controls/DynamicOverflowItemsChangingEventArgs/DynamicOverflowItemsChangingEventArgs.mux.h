@@ -9,9 +9,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct DynamicOverflowItemsChangingEventArgs : generated::DynamicOverflowItemsChangingEventArgsT<DynamicOverflowItemsChangingEventArgs>
     {
+        DynamicOverflowItemsChangingEventArgs() = default;
         explicit DynamicOverflowItemsChangingEventArgs(CommandBarDynamicOverflowAction action) : action(action) {}
         CommandBarDynamicOverflowAction Action() const noexcept { return action; }
     private:
-        CommandBarDynamicOverflowAction action;
+        CommandBarDynamicOverflowAction action{ CommandBarDynamicOverflowAction::AddingToOverflow };
     };
 }
