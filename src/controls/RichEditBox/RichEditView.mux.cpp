@@ -50,6 +50,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (auto viewer = scroller.get()) viewer.Content(nullptr);
         scroller = {};
         runs.clear();
+        compositionLength = 0;
         if (std::exchange(grouping, false)) Document().EndUndoGroup();
     }
 
@@ -89,6 +90,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                     owner->Document().BeginUndoGroup();
                     owner->grouping = true;
                 }
+                owner->compositionStart = args.StartIndex();
+                owner->compositionLength = args.Length();
                 owner->raise<RichHandler<Controls::TextCompositionStartedEventArgs>>(
                     L"Microsoft.UI.Xaml.Controls.RichEditBox.TextCompositionStarted", owner->self().as<Controls::RichEditBox>(), args);
             }
@@ -96,14 +99,20 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         compositionChanged = view.TextCompositionChanged(auto_revoke, [weak](auto const&, Controls::TextCompositionChangedEventArgs const& args)
         {
             if (auto owner = weak.get())
+            {
+                owner->compositionStart = args.StartIndex();
+                owner->compositionLength = args.Length();
                 owner->raise<RichHandler<Controls::TextCompositionChangedEventArgs>>(
                     L"Microsoft.UI.Xaml.Controls.RichEditBox.TextCompositionChanged", owner->self().as<Controls::RichEditBox>(), args);
+            }
         });
         compositionEnded = view.TextCompositionEnded(auto_revoke, [weak](auto const&, Controls::TextCompositionEndedEventArgs const& args)
         {
             if (auto owner = weak.get())
             {
                 if (std::exchange(owner->grouping, false)) owner->Document().EndUndoGroup();
+                owner->compositionStart = args.StartIndex();
+                owner->compositionLength = args.Length();
                 owner->sync_text();
                 owner->raise<RichHandler<Controls::TextCompositionEndedEventArgs>>(
                     L"Microsoft.UI.Xaml.Controls.RichEditBox.TextCompositionEnded", owner->self().as<Controls::RichEditBox>(), args);

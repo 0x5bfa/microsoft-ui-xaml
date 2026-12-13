@@ -8,6 +8,8 @@
 #include "controls/TextBox/TextBox.mux.h"
 #include "controls/TextBox/TextEntry.h"
 #include "runtime/RoutedEventArgs/RoutedEventArgs.mux.h"
+#include <winrt/Windows.Data.Text.h>
+#include <winrt/Windows.Globalization.h>
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
@@ -66,6 +68,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void RichEditBox::notify_text(bool content)
     {
+        if (content && !grouping) compositionLength = 0;
         if (content)
             if (auto flyout = SelectionFlyout(); flyout && flyout.IsOpen()) flyout.Hide();
         sync_text();
@@ -195,11 +198,111 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         return menu;
     }
 
+    namespace
+    {
+        using Alternatives = winrt::Windows::Foundation::IAsyncOperation<RichEditBox::Strings>;
+        using AsyncStatus = winrt::Windows::Foundation::AsyncStatus;
+
+        Alternatives candidates(hstring const& value)
+        {
+            using namespace winrt::Windows::Data::Text;
+            auto language = winrt::Windows::Globalization::Language::CurrentInputMethodLanguageTag();
+            TextPredictionGenerator prediction(language);
+            auto resolved = prediction.ResolvedLanguage();
+            // Simplified Chinese prefers conversion, even if a predictor exists.
+            if (resolved == L"und" || LANGIDFROMLCID(LocaleNameToLCID(resolved.c_str(), 0)) ==
+                MAKELANGID(LANG_CHINESE, SUBLANG_CHINESE_SIMPLIFIED))
+            {
+                TextConversionGenerator conversion(language);
+                if (conversion.ResolvedLanguage() == L"und" || conversion.LanguageAvailableButNotInstalled()) return nullptr;
+                return conversion.GetCandidatesAsync(value);
+            }
+            if (prediction.LanguageAvailableButNotInstalled()) return nullptr;
+            return prediction.GetCandidatesAsync(value);
+        }
+
+        Alternatives contextual_alternatives(hstring text, uint32_t first, uint32_t count)
+        {
+            auto result = single_threaded_vector<hstring>();
+            if (count && text.size() <= 500 && first <= text.size() && count <= text.size() - first)
+            {
+                std::wstring_view value{ text };
+                if (auto request = candidates(hstring(value.substr(first, count))))
+                {
+                    RichEditBox::Strings options{ nullptr };
+                    try { options = co_await request; }
+                    catch (hresult_error const&) { co_return result.GetView(); }
+                    auto prefix = hstring(value.substr(0, first));
+                    auto suffix = hstring(value.substr(first + count));
+                    for (auto const& option : options) result.Append(prefix + option + suffix);
+                }
+            }
+            co_return result.GetView();
+        }
+
+        // The public operation has a unique ID and rejects access after Close.
+        // Neither the async request nor its completion retains the control.
+        struct AlternativesOperation : implements<AlternativesOperation, Alternatives, winrt::Windows::Foundation::IAsyncInfo>
+        {
+            using Completion = winrt::Windows::Foundation::AsyncOperationCompletedHandler<RichEditBox::Strings>;
+            explicit AlternativesOperation(Alternatives const& request) : operation(request) {}
+
+            hstring GetRuntimeClassName() const { return hstring(name_of<Alternatives>()); }
+            uint32_t Id() const { check_open(); return id; }
+            AsyncStatus Status() const { check_open(); return operation.Status(); }
+            hresult ErrorCode() const { check_open(); return operation.ErrorCode(); }
+            RichEditBox::Strings GetResults() { check_open(); return operation.GetResults(); }
+            void Cancel() { check_open(); operation.Cancel(); }
+            void Close()
+            {
+                if (operation.Status() == AsyncStatus::Started) throw hresult_illegal_method_call();
+                closed = true;
+            }
+
+            Completion Completed()
+            {
+                slim_lock_guard guard(lock);
+                check_open();
+                return completion;
+            }
+
+            void Completed(Completion const& handler)
+            {
+                {
+                    slim_lock_guard guard(lock);
+                    check_open();
+                    if (assigned) throw hresult_illegal_delegate_assignment();
+                    completion = handler;
+                    assigned = true;
+                }
+                operation.Completed([self = get_strong()](auto const&, AsyncStatus status)
+                {
+                    Completion callback{ nullptr };
+                    {
+                        slim_lock_guard guard(self->lock);
+                        callback = std::exchange(self->completion, nullptr);
+                    }
+                    if (callback) callback(self.as<Alternatives>(), status);
+                });
+            }
+
+        private:
+            void check_open() const { if (closed) throw hresult_illegal_method_call(); }
+            inline static std::atomic<uint32_t> nextId{};
+            uint32_t const id{ ++nextId };
+            Alternatives const operation;
+            slim_mutex lock;
+            Completion completion{ nullptr };
+            bool assigned{};
+            std::atomic_bool closed{};
+        };
+    }
+
     winrt::Windows::Foundation::IAsyncOperation<RichEditBox::Strings> RichEditBox::GetLinguisticAlternativesAsync()
     {
         tracking.check_thread();
-        if (auto view = editor()) co_return co_await view.GetLinguisticAlternativesAsync();
-        co_return single_threaded_vector<hstring>().GetView();
+        auto text = compositionLength > 0 ? plain_text() : hstring{};
+        return make<AlternativesOperation>(contextual_alternatives(text, compositionStart, compositionLength));
     }
 
     bool RichEditBox::navigate_link(int32_t offset)

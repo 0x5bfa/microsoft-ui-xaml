@@ -66,6 +66,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void hint();
         bool syncing{}, selecting{}, changing{}, editing{}, focused{}, pointerOver{}, grouping{};
         int32_t start{}, length{};
+        int32_t compositionStart{}, compositionLength{};
         weak_ref<Controls::TextBox> input;
         weak_ref<Controls::ScrollViewer> scroller;
         weak_ref<Controls::StackPanel> stack;
