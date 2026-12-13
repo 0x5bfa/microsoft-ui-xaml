@@ -10,8 +10,28 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
     using namespace mux::runtime;
     using Handler = winrt::Windows::Foundation::EventHandler<Object>;
-    using Node = Xaml::implementation::UIElement;
     using Root = Xaml::implementation::XamlRoot;
+
+    Popup::Popup()
+    {
+        // An unparented popup can acquire its XamlRoot after IsOpen was set.
+        // It will not be visited by the root content's measure pass.
+        Loaded([weak = get_weak()](auto const&, auto const&)
+        {
+            if (auto popup = weak.get(); popup && popup->IsOpen()) popup->synchronize();
+        });
+    }
+
+    Popup::Object Popup::initial(Property const& key)
+    {
+        if (&key == &ChildTransitionsDescriptor)
+        {
+            Media::Animation::TransitionCollection transitions;
+            initialize(key, transitions);
+            return transitions;
+        }
+        return FrameworkElement::initial(key);
+    }
 
     void Popup::replacing(Property const& key, Object const& old, Object const& next)
     {
@@ -43,11 +63,28 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
     {
         FrameworkElement::replaced(key, old, next);
         if (&key == &SystemBackdropDescriptor) disconnect_backdrop();
+        if (&key == &DataContextDescriptor)
+            if (auto child = Child()) node(child).context_changed();
+        if (&key == &ChildDescriptor)
+        {
+            // A closed popup still owns its logical child. Only connect its
+            // visual subtree while open, and release the association on replacement.
+            if (auto child = old.try_as<Visual>(); child && child != attached.get() && node(child).visual_parent() == self())
+            {
+                node(child).association = {};
+                node(child).context_changed();
+            }
+            if (auto child = next.try_as<Visual>(); child && child == Child())
+            {
+                node(child).association = self();
+                node(child).context_changed();
+            }
+        }
         if (&key != &IsOpenDescriptor && &key != &ChildDescriptor && &key != &PlacementTargetDescriptor) return;
         if (IsOpen() && !XamlRoot() && !association.get())
             if (auto target = PlacementTarget(); target && target.XamlRoot()) XamlRoot(target.XamlRoot());
         synchronize();
-        if (&key == &IsOpenDescriptor)
+        if (&key == &IsOpenDescriptor && IsOpen() == unbox_value<bool>(next))
             raise<Handler>(IsOpen() ? L"Microsoft.UI.Xaml.Controls.Primitives.Popup.Opened" :
                 L"Microsoft.UI.Xaml.Controls.Primitives.Popup.Closed", self(), Object{ nullptr });
     }
@@ -76,19 +113,34 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         auto lifetime = get_strong();
         syncing = true;
         struct Reset { bool& flag; ~Reset() { flag = false; } } reset{ syncing };
+        std::exception_ptr failure;
         for (;;)
         {
             auto root = XamlRoot();
             auto owner = host();
             auto next = IsOpen() && owner && !owner->closing ? Child() : Visual{ nullptr };
             auto child = attached.get();
-            if (child && child != next)
+            if (child && (child != next || registeredRoot.get() != root))
             {
                 attached = {};
-                if (node(child).visual_parent() == self()) orphan(child);
+                try
+                {
+                    if (node(child).visual_parent() == self())
+                    {
+                        if (child == Child()) node(child).connect(nullptr);
+                        else orphan(child);
+                    }
+                }
+                catch (...)
+                {
+                    // An Unloaded handler must not strand the open reference
+                    // or leave a stale popup in the root's enumeration.
+                    if (child != Child() && node(child).visual_parent() == self()) node(child).association = {};
+                    failure = std::current_exception();
+                }
                 continue;
             }
-            if (!next)
+            if (!next || (openPopup && registeredRoot.get() != root))
             {
                 if (!openPopup) break;
                 detach();
@@ -101,6 +153,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
                 std::erase_if(list, [](auto const& weak) { return !weak.get(); });
                 auto popup = self().as<Primitives::Popup>();
                 list.emplace_back(popup);
+                registeredRoot = root;
                 openPopup = popup;
                 openedOnce = true;
                 previousFocus = owner->focused;
@@ -119,12 +172,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
             }
             if (IsOpen() && Child() == next) announce(true);
         }
+        if (failure) std::rethrow_exception(failure);
     }
 
     void Popup::detach()
     {
         auto popup = std::exchange(openPopup, nullptr);
-        if (auto root = XamlRoot())
+        if (auto root = registeredRoot.get())
         {
             auto& list = get_self<Root>(root)->popups;
             std::erase_if(list, [&](auto const& weak)
@@ -133,19 +187,30 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
                 return !value || value == popup;
             });
         }
+        registeredRoot = {};
         layer = nullptr;
         window.reset();
-        disconnect_backdrop();
-        if (auto owner = host())
+        std::exception_ptr failure;
+        auto attempt = [&](auto action)
         {
-            owner->invalidate();
-            if (!owner->closing && !owner->focused.get())
-                if (auto previous = previousFocus.get(); previous && previous.XamlRoot() == XamlRoot())
-                    previous.Focus(previousState == Xaml::FocusState::Unfocused ? Xaml::FocusState::Programmatic : previousState);
-        }
+            try { action(); }
+            catch (...) { if (!failure) failure = std::current_exception(); }
+        };
+        attempt([&] { disconnect_backdrop(); });
+        attempt([&]
+        {
+            if (auto owner = host())
+            {
+                owner->invalidate();
+                if (!owner->closing && !owner->focused.get())
+                    if (auto previous = previousFocus.get(); previous && previous.XamlRoot() == XamlRoot())
+                        previous.Focus(previousState == Xaml::FocusState::Unfocused ? Xaml::FocusState::Programmatic : previousState);
+            }
+        });
         previousFocus = {};
-        announce(false);
-        if (auto callback = onDismissed) callback();
+        attempt([&] { announce(false); });
+        if (auto callback = onDismissed) attempt(callback);
+        if (failure) std::rethrow_exception(failure);
     }
 
     void Popup::dismiss()

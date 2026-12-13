@@ -41,8 +41,15 @@ namespace mux::runtime::popups
         for (auto it = stack.rbegin(); it != stack.rend(); ++it)
         {
             if (!it->IsOpen()) continue;
-            it->IsOpen(false);
-            if (!Node::node(*it).association.get() && it->XamlRoot() == host.root) it->XamlRoot(nullptr);
+            // A failed app callback during shutdown cannot block the rest of
+            // the stack or the host's subsequent disconnection of root content.
+            try { it->IsOpen(false); }
+            catch (winrt::hresult_error const&) {}
+            try
+            {
+                if (!Node::node(*it).association.get() && it->XamlRoot() == host.root) it->XamlRoot(nullptr);
+            }
+            catch (winrt::hresult_error const&) {}
         }
     }
 

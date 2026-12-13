@@ -13,6 +13,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
     {
         using Mode = Primitives::PopupPlacementMode;
         using Link = UI::Content::ContentExternalBackdropLink;
+        Popup();
+        Object initial(Property const&) override;
         static bool DefaultShouldConstrainToRootBounds() { return true; }
         bool IsConstrainedToRootBounds();
         Mode ActualPlacement() { tracking.check_thread(); return actual; }
@@ -46,6 +48,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         // Keep the open visual alive even if the caller releases its last
         // reference. Host teardown closes every popup before dropping the root.
         Primitives::Popup openPopup{ nullptr };
+        weak_ref<Xaml::XamlRoot> registeredRoot;
         weak_ref<Visual> attached;
         weak_ref<Visual> previousFocus;
         Xaml::FocusState previousState{};
