@@ -5,10 +5,23 @@
 
 #include "Media.ImageBrush.mux.g.h"
 
+namespace winrt::Microsoft::UI::Xaml::implementation { struct UIElement; }
+
 namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {
     struct ImageBrush : generated::ImageBrushT<ImageBrush>
     {
+        // The same brush may be shared across elements. The drawing callback
+        // needs the current element's clip only while recording the fill.
+        struct PaintScope
+        {
+            using Node = Xaml::implementation::UIElement;
+            explicit PaintScope(Node& node) : previous(std::exchange(current, &node)) {}
+            ~PaintScope() { current = previous; }
+            static inline thread_local Node* current{};
+            Node* previous{};
+        };
+
         using Paint = std::function<com_ptr<ID2D1Brush>(ID2D1RenderTarget*)>;
         ~ImageBrush();
         void replaced(Property const&, Object const&, Object const&) override;

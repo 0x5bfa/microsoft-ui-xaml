@@ -5,6 +5,7 @@
 #include "runtime/ImageBrush/ImageBrush.mux.h"
 #include "runtime/ImageSource/ImageSource.mux.h"
 #include "runtime/ExceptionRoutedEventArgs/ExceptionRoutedEventArgs.mux.h"
+#include "runtime/UIElement/UIElement.mux.h"
 #include <d2d1_1.h>
 
 namespace winrt::Microsoft::UI::Xaml::Media::implementation
@@ -92,6 +93,43 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
             owner, args.as<Xaml::ExceptionRoutedEventArgs>());
     }
 
+    static mux::runtime::Rect visible_bounds(mux::runtime::Rect const& bounds)
+    {
+        auto owner = ImageBrush::PaintScope::current;
+        mux::runtime::Rect area{ 0, 0, bounds.Width, bounds.Height };
+        if (!owner) return area;
+        auto inverse = owner->world_transform();
+        if (!inverse.Invert()) return {};
+        auto intersect = [&](mux::runtime::Rect const& rect, mux::runtime::Affine const& matrix)
+        {
+            float left = INFINITY, top = INFINITY, right = -INFINITY, bottom = -INFINITY;
+            for (auto x : { rect.X, rect.X + rect.Width })
+                for (auto y : { rect.Y, rect.Y + rect.Height })
+                {
+                    auto p = matrix.TransformPoint({ x, y });
+                    left = std::min(left, p.x - bounds.X);
+                    top = std::min(top, p.y - bounds.Y);
+                    right = std::max(right, p.x - bounds.X);
+                    bottom = std::max(bottom, p.y - bounds.Y);
+                }
+            left = std::max(left, area.X);
+            top = std::max(top, area.Y);
+            area = { left, top, std::max(0.f, std::min(right, area.X + area.Width) - left),
+                std::max(0.f, std::min(bottom, area.Y + area.Height) - top) };
+        };
+        if (auto host = owner->host())
+        {
+            auto size = host->root.Size();
+            intersect({ 0, 0, size.Width, size.Height }, inverse);
+        }
+        for (auto current = owner->self(); current; current = owner->node(current).visual_parent())
+        {
+            auto& node = owner->node(current);
+            if (auto clip = node.local_clip()) intersect(*clip, node.world_transform() * inverse);
+        }
+        return area;
+    }
+
     ImageBrush::Paint ImageBrush::paint(winrt::Windows::Foundation::Rect const& bounds, double opacity)
     {
         auto source = ImageSource();
@@ -109,8 +147,15 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
         auto inverse = transform;
         inverse.Invert();
         float left = INFINITY, top = INFINITY, right = -INFINITY, bottom = -INFINITY;
-        for (auto x : { 0.f, bounds.Width })
-            for (auto y : { 0.f, bounds.Height })
+        auto area = source.try_as<Imaging::VirtualSurfaceImageSource>() ?
+            visible_bounds(bounds) : mux::runtime::Rect{ 0, 0, bounds.Width, bounds.Height };
+        if (area.Width <= 0 || area.Height <= 0)
+        {
+            node->visible_region({});
+            return {};
+        }
+        for (auto x : { area.X, area.X + area.Width })
+            for (auto y : { area.Y, area.Y + area.Height })
             {
                 auto p = inverse.TransformPoint({ x, y });
                 left = std::min(left, p.x);
