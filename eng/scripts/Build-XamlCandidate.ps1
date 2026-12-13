@@ -142,8 +142,16 @@ try {
     if ($pairs[0].Preview) { $cc += '/DMUX_PRERELEASE' }
     $pch = "/Fp$Output\Runtime.pch"
     $objects = @()
-    foreach ($file in 'runtime\lifetime\Lifetime','runtime\DependencyProperty\Property',
-        'runtime\DependencyObject\DependencyObject.mux','runtime\WinRT\Component',
+    # Compile each selected component's optional translation unit with the
+    # same inputs as its generated header.
+    $implementations = foreach ($component in $components) {
+        $unit = [IO.Path]::ChangeExtension($component.Header, 'cpp')
+        if (Test-Path -LiteralPath "$src\$unit" -PathType Leaf) {
+            $unit.Substring(0, $unit.Length - 4)
+        }
+    }
+    $sources = @('runtime\lifetime\Lifetime','runtime\DependencyProperty\Property',
+        'runtime\WinRT\Component',
         'runtime\FrameworkElement\Values',
         'runtime\UIElement\Layout',
         'controls\Grid\LayoutControls',
@@ -161,7 +169,8 @@ try {
         'runtime\AutomationPeer\Automation',
         'runtime\AutomationPeer\Provider',
         'tests\runtime\CandidateTests',
-        'tests\runtime\IntegrationTests') {
+        'tests\runtime\IntegrationTests') + @($implementations)
+    foreach ($file in $sources) {
         $name = Split-Path $file -Leaf
         $object = "$Output\$name.obj"
         $mode = if ($objects.Count) { '/YuRuntime.h' } else { '/YcRuntime.h' }

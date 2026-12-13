@@ -1,0 +1,156 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+#include "Runtime.h"
+#include "WinUI.types.g.h"
+
+namespace winrt::Microsoft::UI::Xaml::Controls::implementation
+{
+    using namespace mux::runtime;
+    using namespace winrt::Windows::Foundation;
+
+    void Button::clicked() { if (auto flyout = Flyout()) flyout.ShowAt(element()); }
+    Button::Peer Button::OnCreateAutomationPeer()
+    {
+        return Automation::Peers::ButtonAutomationPeer(self().as<Controls::Button>());
+    }
+}
+
+namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
+{
+    using namespace mux::runtime;
+
+    ButtonBase::~ButtonBase()
+    {
+        try { if (auto cmd = subscribed.get()) cmd.CanExecuteChanged(command_token); }
+        catch (hresult_error const&) { /* The command has disconnected. */ }
+    }
+
+    void ButtonBase::replaced(Property const& key, Object const& old, Object const& next)
+    {
+        ContentControl::replaced(key, old, next);
+        if (applied && Template() && (&key == &IsPressedDescriptor || &key == &IsPointerOverDescriptor || &key == &IsEnabledDescriptor))
+        {
+            auto queue = DispatcherQueue();
+            if (!queue || !queue.TryEnqueue([weak = get_weak()]
+                {
+                    if (auto button = weak.get(); button && button->applied) button->update_state(true);
+                })) update_state(true);
+        }
+        if (&key == &CommandDescriptor)
+        {
+            if (auto cmd = old.try_as<Input::ICommand>()) cmd.CanExecuteChanged(command_token);
+            subscribed = {};
+            if (auto cmd = Command())
+            {
+                command_token = cmd.CanExecuteChanged([weak = get_weak()](auto&, auto&)
+                {
+                    if (auto pin = weak.get()) pin->refresh_command();
+                });
+                subscribed = cmd;
+            }
+        }
+        if (&key == &CommandDescriptor || &key == &CommandParameterDescriptor) refresh_command();
+    }
+
+    void ButtonBase::update_state(bool transitions)
+    {
+        if (!Template()) return;
+        auto state = !IsEnabled() ? L"Disabled" : IsPressed() ? L"Pressed" : IsPointerOver() ? L"PointerOver" : L"Normal";
+        Xaml::VisualStateManager::GoToState(self().as<Controls::Control>(), state, transitions);
+    }
+
+    void ButtonBase::refresh_command()
+    {
+        auto cmd = Command();
+        if (cmd && !cmd.CanExecute(CommandParameter())) update(IsEnabledDescriptor, Source::Coercion, box_value(false));
+        else update(IsEnabledDescriptor, Source::Coercion, std::nullopt);
+    }
+
+    void ButtonBase::pressed(bool value) { update(IsPressedDescriptor, Source::Inherited, box_value(value)); }
+    void ButtonBase::OnPointerEntered(Input::PointerRoutedEventArgs const&)
+    {
+        update(IsPointerOverDescriptor, Source::Inherited, box_value(true));
+        if (ClickMode() == Controls::ClickMode::Hover) { pressed(true); invoke(); }
+    }
+    void ButtonBase::OnPointerExited(Input::PointerRoutedEventArgs const&)
+    {
+        update(IsPointerOverDescriptor, Source::Inherited, box_value(false));
+        if (pressedKey == Key::None) pressed(false);
+    }
+    void ButtonBase::OnPointerPressed(Input::PointerRoutedEventArgs const& e)
+    {
+        if (!enabled() || ClickMode() == Controls::ClickMode::Hover) return;
+        e.Handled(true);
+        Focus(Xaml::FocusState::Pointer);
+        if (!CapturePointer(e.Pointer())) return;
+        pressed(true);
+        if (ClickMode() == Controls::ClickMode::Press) invoke();
+    }
+    void ButtonBase::OnPointerReleased(Input::PointerRoutedEventArgs const& e)
+    {
+        if (!IsPressed() || ClickMode() == Controls::ClickMode::Hover) return;
+        e.Handled(true);
+        pressed(false);
+        if (ClickMode() == Controls::ClickMode::Release) invoke();
+    }
+    void ButtonBase::OnPointerCaptureLost(Input::PointerRoutedEventArgs const&) { if (pressedKey == Key::None) pressed(false); }
+    void ButtonBase::OnLostFocus(Xaml::RoutedEventArgs const&)
+    {
+        if (FocusState() != Xaml::FocusState::Unfocused) return;
+        pressedKey = Key::None;
+        pressed(false);
+    }
+
+    void ButtonBase::OnKeyDown(Input::KeyRoutedEventArgs const& e)
+    {
+        if (!enabled() || ClickMode() == Controls::ClickMode::Hover) return;
+        auto key = e.Key();
+        if (key != Key::Space && key != Key::Enter) return;
+        e.Handled(true);
+        if (pressedKey != Key::None) return;
+        pressedKey = key;
+        pressed(true);
+        if (ClickMode() == Controls::ClickMode::Press) invoke();
+    }
+
+    void ButtonBase::OnKeyUp(Input::KeyRoutedEventArgs const& e)
+    {
+        if (pressedKey == Key::None || e.Key() != pressedKey) return;
+        e.Handled(true);
+        pressedKey = Key::None;
+        // Click and command handlers still observe the pressed state on release.
+        try { if (IsPressed() && ClickMode() == Controls::ClickMode::Release) invoke(); }
+        catch (...) { pressed(false); throw; }
+        if (pressedKey == Key::None) pressed(false);
+    }
+
+    void ButtonBase::invoke()
+    {
+        if (!enabled()) return;
+        auto args = make_self<Xaml::implementation::RoutedEventArgs>();
+        args->original.set(self());
+        raise<Xaml::RoutedEventHandler>(L"Microsoft.UI.Xaml.Controls.Primitives.ButtonBase.Click",
+            self(), args.as<Xaml::RoutedEventArgs>());
+        if (auto cmd = Command(); cmd && cmd.CanExecute(CommandParameter())) cmd.Execute(CommandParameter());
+        clicked();
+        if (auto current = peer.get())
+            current.RaiseAutomationEvent(Automation::Peers::AutomationEvents::InvokePatternOnInvoked);
+    }
+}
+
+namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
+{
+    using Node = Xaml::implementation::UIElement;
+
+    AutomationPeer::Object ButtonAutomationPeer::GetPatternCore(Pattern const& pattern)
+    {
+        return pattern == Pattern::Invoke ? get_strong().as<Object>() : nullptr;
+    }
+
+    void ButtonAutomationPeer::Invoke()
+    {
+        if (!IsEnabled()) throw hresult_error(HRESULT(0x80040200));
+        Node::node(Owner()).invoke();
+    }
+}

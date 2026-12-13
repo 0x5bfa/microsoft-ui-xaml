@@ -1,0 +1,386 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+#include "Runtime.h"
+#include "WinUI.types.g.h"
+
+namespace winrt::Microsoft::UI::Xaml::Controls::implementation
+{
+    using namespace mux::runtime;
+    using namespace winrt::Windows::Foundation;
+
+    NavigationView::Peer NavigationView::OnCreateAutomationPeer()
+    {
+        return Automation::Peers::NavigationViewAutomationPeer(self().as<Controls::NavigationView>());
+    }
+
+    using Items = Collections::IVector<Object>;
+    using Menu = ObjectVector<Object>;
+
+    void NavigationViewItem::update_state(bool transitions)
+    {
+        auto owner = visual_parent().try_as<Controls::NavigationView>();
+        auto top = owner && owner.PaneDisplayMode() == NavigationViewPaneDisplayMode::Top;
+        Xaml::VisualStateManager::GoToState(self().as<Controls::Control>(),
+            top ? L"OnTopNavigationPrimary" : L"OnLeftNavigation", transitions);
+    }
+
+    Object NavigationViewItem::initial(Property const& key)
+    {
+        if (&key != &MenuItemsDescriptor) return NavigationViewItemBase::initial(key);
+        if (!menu.get()) menu.set(make<Menu>());
+        return menu.get();
+    }
+
+    Object NavigationView::initial(Property const& key)
+    {
+        if (&key != &MenuItemsDescriptor && &key != &FooterMenuItemsDescriptor) return ContentControl::initial(key);
+        auto& list = &key == &MenuItemsDescriptor ? menu : footer;
+        if (!list.get())
+        {
+            auto items = make_self<Menu>();
+            items->validate = [weak = get_weak()](auto const& old, auto const& next)
+            {
+                if (auto owner = weak.get())
+                {
+                    std::set<Visual> seen;
+                    for (auto& item : next)
+                    {
+                        if (auto child = item.template try_as<Controls::NavigationViewItemBase>())
+                        {
+                            if (!seen.insert(child).second) throw hresult_invalid_argument();
+                            if (std::find(old.begin(), old.end(), item) == old.end()) owner->validate_child(child);
+                        }
+                    }
+                }
+            };
+            items->changed = [weak = get_weak()](auto const& old, auto const& next)
+            {
+                if (auto owner = weak.get())
+                {
+                    for (auto& item : old)
+                        if (std::find(next.begin(), next.end(), item) == next.end())
+                        {
+                            if (auto child = item.template try_as<Controls::NavigationViewItemBase>()) owner->orphan(child);
+                            if (owner->SelectedItem() == item) owner->SelectedItem(nullptr);
+                        }
+                    for (auto& item : next)
+                        if (std::find(old.begin(), old.end(), item) == old.end())
+                            if (auto child = item.template try_as<Controls::NavigationViewItemBase>()) owner->adopt(child);
+                }
+            };
+            list.set(items.as<Items>());
+        }
+        return list.get();
+    }
+
+    Visuals NavigationView::children()
+    {
+        auto result = ContentControl::children();
+        for (auto const& list : { menu.get(), footer.get() })
+            if (list) for (auto const& item : list)
+                if (auto child = item.try_as<Controls::NavigationViewItemBase>()) result.push_back(child);
+        return result;
+    }
+
+    void NavigationView::update_display_mode(float width)
+    {
+        using Mode = NavigationViewDisplayMode;
+        using Pane = NavigationViewPaneDisplayMode;
+        auto previous = DisplayMode();
+        auto pane = PaneDisplayMode();
+        auto mode = Mode::Minimal;
+        if (pane == Pane::Left) mode = Mode::Expanded;
+        if (pane == Pane::LeftCompact) mode = Mode::Compact;
+        if (pane == Pane::Auto)
+        {
+            if (width >= ExpandedModeThresholdWidth()) mode = Mode::Expanded;
+            else if (width <= 0 || width >= CompactModeThresholdWidth()) mode = Mode::Compact;
+        }
+        if (!modeDirty && previous == mode) return;
+        modeDirty = false;
+        bool first = !std::exchange(initialized, true);
+        update(DisplayModeDescriptor, Source::Inherited, box_value(mode));
+        using Args = Controls::NavigationViewDisplayModeChangedEventArgs;
+        raise<TypedEventHandler<Controls::NavigationView, Args>>(
+            L"Microsoft.UI.Xaml.Controls.NavigationView.DisplayModeChanged",
+            self().as<Controls::NavigationView>(), make<NavigationViewDisplayModeChangedEventArgs>(mode));
+        if (modeDirty) return;
+        auto open = IsPaneOpen();
+        if (mode == Mode::Expanded && IsPaneVisible() && !forceClosed) open = true;
+        if (mode == Mode::Minimal || (mode == Mode::Compact && (first || previous == Mode::Expanded))) open = false;
+        if (IsPaneOpen() != open)
+        {
+            adapting = true;
+            try { IsPaneOpen(open); }
+            catch (...) { adapting = false; throw; }
+            adapting = false;
+        }
+    }
+
+    float NavigationView::item_height()
+    {
+        auto minimum = resource(L"NavigationViewItemOnLeftMinHeight");
+        auto margin = resource(L"NavigationViewItemButtonMargin");
+        auto spacing = margin ? unbox_value<Thickness>(*margin) : Thickness{ 4, 2, 4, 2 };
+        return float((minimum ? unbox_value<double>(*minimum) : 36.) + spacing.Top + spacing.Bottom);
+    }
+
+    Size NavigationView::MeasureOverride(Size const& size)
+    {
+        Size result{};
+        for (auto const& child : children())
+        {
+            child.Measure(size);
+            result.Width = std::max(result.Width, child.DesiredSize().Width);
+            result.Height += child.DesiredSize().Height;
+        }
+        return result;
+    }
+
+    Size NavigationView::ArrangeOverride(Size const& size)
+    {
+        update_display_mode(size.Width);
+        auto hidden = !IsPaneVisible() || (!IsPaneOpen() && DisplayMode() == NavigationViewDisplayMode::Minimal);
+        auto width = hidden ? 0.f : std::min(size.Width, float(IsPaneOpen() ? OpenPaneLength() : CompactPaneLength()));
+        auto inset = DisplayMode() == NavigationViewDisplayMode::Expanded ? width :
+            std::min(width, float(CompactPaneLength()));
+        auto minimum = item_height();
+        float top{};
+        auto items = children();
+        for (auto& child : items)
+        {
+            if (child == visual.get())
+                child.Arrange({ inset, 0, size.Width - inset, size.Height });
+            else
+            {
+                auto height = hidden ? 0.f : std::max(minimum, child.DesiredSize().Height);
+                child.Arrange({ 0, top, width, height });
+                top += height;
+            }
+        }
+        return size;
+    }
+
+    Xaml::DependencyObject NavigationView::ContainerFromMenuItem(Object const& item)
+    {
+        return item.try_as<Controls::NavigationViewItemBase>();
+    }
+
+    Object NavigationView::MenuItemFromContainer(Xaml::DependencyObject const& value)
+    {
+        return value.try_as<Controls::NavigationViewItemBase>();
+    }
+
+    void NavigationView::replaced(Property const& key, Object const& old, Object const& next)
+    {
+        ContentControl::replaced(key, old, next);
+        auto sender = self().as<Controls::NavigationView>();
+        if (&key == &PaneDisplayModeDescriptor)
+        {
+            modeDirty = true;
+            // Switching pane presenters releases focus on the outgoing item.
+            if (auto owner = host())
+                if (auto item = owner->focused.get(); item && item.try_as<Controls::NavigationViewItemBase>() &&
+                    node(item).visual_parent() == sender) owner->focus(nullptr, Xaml::FocusState::Unfocused);
+        }
+        if (&key == &SelectedItemDescriptor)
+        {
+            if (auto before = old.try_as<Controls::NavigationViewItemBase>()) before.IsSelected(false);
+            auto container = ContainerFromMenuItem(next).try_as<Controls::NavigationViewItemBase>();
+            if (container) container.IsSelected(true);
+            auto args = make_self<NavigationViewSelectionChangedEventArgs>();
+            args->item.set(next);
+            args->container.set(container);
+            args->settings = next && next == SettingsItem();
+            using Arg = Controls::NavigationViewSelectionChangedEventArgs;
+            raise<TypedEventHandler<Controls::NavigationView, Arg>>(
+                L"Microsoft.UI.Xaml.Controls.NavigationView.SelectionChanged", sender, args.as<Arg>());
+            if (auto item = next.try_as<Controls::NavigationViewItem>(); item && SelectedItem() == next &&
+                IsPaneOpen() && DisplayMode() != NavigationViewDisplayMode::Expanded &&
+                !item.HasUnrealizedChildren() && !item.MenuItems().Size()) IsPaneOpen(false);
+        }
+        if (&key == &IsPaneOpenDescriptor)
+        {
+            if (!adapting) forceClosed = !IsPaneOpen();
+            using Handler = TypedEventHandler<Controls::NavigationView, Object>;
+            if (IsPaneOpen())
+            {
+                raise<Handler>(L"Microsoft.UI.Xaml.Controls.NavigationView.PaneOpening", sender, Object{ nullptr });
+                raise<Handler>(L"Microsoft.UI.Xaml.Controls.NavigationView.PaneOpened", sender, Object{ nullptr });
+            }
+            else raise<Handler>(L"Microsoft.UI.Xaml.Controls.NavigationView.PaneClosed", sender, Object{ nullptr });
+        }
+    }
+
+    void NavigationView::select(Object const& value, bool invoked)
+    {
+        auto item = value.try_as<Controls::NavigationViewItem>();
+        if (invoked)
+        {
+            auto args = make_self<NavigationViewItemInvokedEventArgs>();
+            args->item.set(item ? item.Content() : value);
+            args->container.set(value.try_as<Controls::NavigationViewItemBase>());
+            args->settings = value && value == SettingsItem();
+            using Arg = Controls::NavigationViewItemInvokedEventArgs;
+            raise<TypedEventHandler<Controls::NavigationView, Arg>>(
+                L"Microsoft.UI.Xaml.Controls.NavigationView.ItemInvoked", self().as<Controls::NavigationView>(), args.as<Arg>());
+        }
+        if (!item || !invoked || item.SelectsOnInvoked()) SelectedItem(value);
+    }
+
+    void NavigationView::OnGotFocus(Xaml::RoutedEventArgs const& args)
+    {
+        if (SelectionFollowsFocus() != NavigationViewSelectionFollowsFocus::Enabled) return;
+        auto item = args.OriginalSource().try_as<Controls::NavigationViewItem>();
+        if (item && item.SelectsOnInvoked() && !item.IsSelected() && node(item).visual_parent() == self())
+            select(item, true);
+    }
+
+    void NavigationView::OnKeyDown(Input::KeyRoutedEventArgs const& e)
+    {
+        auto key = e.Key();
+        auto item = e.OriginalSource().try_as<Controls::NavigationViewItem>();
+        auto list = MenuItems();
+        uint32_t index{};
+        if (item)
+        {
+            if (!list.IndexOf(item, index))
+            {
+                list = FooterMenuItems();
+                if (!list.IndexOf(item, index)) return;
+            }
+        }
+        else
+        {
+            if (e.OriginalSource() != self() || !list.Size()) return;
+            if (!list.IndexOf(SelectedItem(), index)) index = 0;
+        }
+
+        if (key == Key::Enter || key == Key::Space || e.OriginalKey() == Key::GamepadA)
+        {
+            if (e.KeyStatus().WasKeyDown || (key == Key::Space && e.KeyStatus().IsMenuKeyDown)) return;
+            e.Handled(true);
+            select(list.GetAt(index), true);
+            return;
+        }
+
+        if (key != Key::Down && key != Key::Up && key != Key::Home && key != Key::End) return;
+        int step = key == Key::Down || key == Key::Home ? 1 : -1;
+        int64_t start = key == Key::Home ? 0 : key == Key::End ? int64_t(list.Size()) - 1 : int64_t(index) + step;
+        for (auto i = start; i >= 0 && i < list.Size(); i += step)
+        {
+            auto next = list.GetAt(uint32_t(i)).try_as<Controls::NavigationViewItem>();
+            if (!next || !next.IsTabStop()) continue;
+            if (next.Focus(Xaml::FocusState::Keyboard))
+            {
+                e.Handled(true);
+                break;
+            }
+        }
+    }
+
+    void NavigationView::OnPointerReleased(Input::PointerRoutedEventArgs const& e)
+    {
+        if (auto item = e.OriginalSource().try_as<Controls::NavigationViewItemBase>())
+        {
+            select(item, true);
+            e.Handled(true);
+        }
+    }
+
+    NavigationViewItem::Peer NavigationViewItem::OnCreateAutomationPeer()
+    {
+        return Automation::Peers::NavigationViewItemAutomationPeer(self().as<Controls::NavigationViewItem>());
+    }
+}
+
+namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
+{
+    using Node = Xaml::implementation::UIElement;
+
+    struct Selection : implements<Selection, Automation::Provider::ISelectionProvider>
+    {
+        explicit Selection(Controls::NavigationView const& view) : owner(view) {}
+        bool CanSelectMultiple() { return false; }
+        bool IsSelectionRequired() { return false; }
+        com_array<Automation::Provider::IRawElementProviderSimple> GetSelection()
+        {
+            auto view = owner.get();
+            if (!view) throw hresult_error(HRESULT(0x80040201));
+            auto item = view.SelectedItem().try_as<Xaml::UIElement>();
+            if (!item) return {};
+            auto peer = FrameworkElementAutomationPeer::CreatePeerForElement(item);
+            if (!peer) return {};
+            return { get_self<AutomationPeer>(peer)->ProviderFromPeer(peer) };
+        }
+        weak_ref<Controls::NavigationView> owner;
+    };
+
+    struct SelectionItem : implements<SelectionItem, Automation::Provider::ISelectionItemProvider>
+    {
+        explicit SelectionItem(Controls::NavigationViewItem const& item) : owner(item) {}
+        auto target()
+        {
+            auto item = owner.get();
+            auto view = item ? Node::node(item).visual_parent().try_as<Controls::NavigationView>() : nullptr;
+            if (!view) throw hresult_error(HRESULT(0x80040201));
+            return std::pair{ view, item };
+        }
+        bool IsSelected() { return target().second.IsSelected(); }
+        Automation::Provider::IRawElementProviderSimple SelectionContainer()
+        {
+            auto peer = FrameworkElementAutomationPeer::CreatePeerForElement(target().first);
+            return get_self<AutomationPeer>(peer)->ProviderFromPeer(peer);
+        }
+        void Select()
+        {
+            auto [view, item] = target();
+            if (!view.IsEnabled() || !item.IsEnabled()) throw hresult_error(HRESULT(0x80040200));
+            // Selecting from UIA goes through the same invocation path as a click.
+            get_self<Controls::implementation::NavigationView>(view)->select(item, true);
+        }
+        void AddToSelection() { Select(); }
+        void RemoveFromSelection()
+        {
+            auto [view, item] = target();
+            if (view.SelectedItem() == item) view.SelectedItem(nullptr);
+        }
+        weak_ref<Controls::NavigationViewItem> owner;
+    };
+
+    AutomationPeer::Object NavigationViewAutomationPeer::GetPatternCore(Pattern const& pattern)
+    {
+        if (pattern == Pattern::Selection && Owner()) return make<Selection>(Owner().as<Controls::NavigationView>());
+        return nullptr;
+    }
+
+    AutomationPeer::Object NavigationViewItemAutomationPeer::GetPatternCore(Pattern const& pattern)
+    {
+        if (!Owner()) return nullptr;
+        if (pattern == Pattern::SelectionItem)
+            return make<SelectionItem>(Owner().as<Controls::NavigationViewItem>());
+        if (pattern == Pattern::ExpandCollapse && ExpandCollapseState() != Automation::ExpandCollapseState::LeafNode)
+            return get_strong().as<Object>();
+        return nullptr;
+    }
+
+    Automation::ExpandCollapseState NavigationViewItemAutomationPeer::ExpandCollapseState()
+    {
+        auto item = Owner().as<Controls::NavigationViewItem>();
+        if (!item.HasUnrealizedChildren() && !item.MenuItems().Size()) return Automation::ExpandCollapseState::LeafNode;
+        return item.IsExpanded() ? Automation::ExpandCollapseState::Expanded : Automation::ExpandCollapseState::Collapsed;
+    }
+
+    void NavigationViewItemAutomationPeer::Expand()
+    {
+        if (!IsEnabled()) throw hresult_error(HRESULT(0x80040200));
+        Owner().as<Controls::NavigationViewItem>().IsExpanded(true);
+    }
+
+    void NavigationViewItemAutomationPeer::Collapse()
+    {
+        if (!IsEnabled()) throw hresult_error(HRESULT(0x80040200));
+        Owner().as<Controls::NavigationViewItem>().IsExpanded(false);
+    }
+}
