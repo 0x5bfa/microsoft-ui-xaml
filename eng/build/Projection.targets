@@ -5,12 +5,18 @@
     <ProjectionInput Include="$(WinUIMetadata)Microsoft.UI.Xaml.Controls.Tabular.g.winmd" Condition="'$(WinUIChannel)' == 'Preview'" />
     <ProjectionReference Include="$(WinUIMetadata)core\Microsoft.UI.winmd;$(WinUIMetadata)core\Microsoft.Foundation.winmd;$(WinUIMetadata)core\Microsoft.Graphics.winmd;@(DependencyMetadata)" />
     <ProjectionInputs Include="@(ProjectionInput);@(ProjectionReference);$(CppWinRTExe);$(MSBuildThisFileFullPath);$(WinUIRepository)Directory.Packages.props" />
-    <GenerationInput Include="$(WinUIRepository)src\projection\Components.json;$(WinUICodeGen);$(MSBuildThisFileFullPath)" />
+    <ComponentList Include="$(WinUIRepository)src\projection\components\*.json" />
+    <ComponentList Remove="$(WinUIRepository)src\projection\components\*.Preview.json" Condition="'$(WinUIChannel)' != 'Preview'" />
+    <GenerationInput Include="@(ComponentList);$(WinUIObj)components.list;$(WinUIRepository)src\projection\Components.json;$(WinUICodeGen);$(MSBuildThisFileFullPath)" />
     <GenerationInput Include="$(WinUIRepository)src\projection\Components.Preview.json" Condition="'$(WinUIChannel)' == 'Preview'" />
     <StableIndex Include="$(WinUIRepository)src\projection\indexes\Stable*Indexes.csv" />
     <AuthoringInput Include="$(WinUIMetadata)authoring\microsoft.ui.xaml.coretypes.winmd;$(WinUIMetadata)authoring\microsoft.ui.xaml.controls.controls.winmd" />
   </ItemGroup>
-  <Target Name="PrepareCandidate" Inputs="@(GenerationInput)" Outputs="$(WinUICandidate)config.json">
+  <Target Name="TrackComponentLists">
+    <MakeDir Directories="$(WinUIObj)" />
+    <WriteLinesToFile File="$(WinUIObj)components.list" Lines="Components.json;@(ComponentList)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+  </Target>
+  <Target Name="PrepareCandidate" DependsOnTargets="TrackComponentLists" Inputs="@(GenerationInput)" Outputs="$(WinUICandidate)config.json">
     <Exec Command="dotnet &quot;$(WinUICodeGen)&quot; prepare &quot;$(WinUIRepository).&quot; &quot;$(WinUIOutput).&quot; $(WinUIChannel)" />
   </Target>
   <Target Name="CheckProjectionOutputs" DependsOnTargets="PrepareCandidate">

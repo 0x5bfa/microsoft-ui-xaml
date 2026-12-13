@@ -140,7 +140,7 @@ internal sealed partial class Generator(GenerationInput input)
     private void ReadClasses()
     {
         var requested = input.Components.ToDictionary(c => c.Name, StringComparer.Ordinal);
-        bool InternalFields(string name) => requested[name].Implemented is ["@fields"];
+        bool InternalFields(string name) => requested[name].Implemented is ["@fields"] or ["@auto", "@fields"];
         var overrides = new Dictionary<string, RuntimeClass>(StringComparer.Ordinal);
         if (input.Pairs.Length == 0) throw new InvalidDataException("Missing authoring inputs");
         foreach (var pair in input.Pairs)
@@ -413,7 +413,8 @@ internal sealed partial class Generator(GenerationInput input)
         // The isolated target names the methods supplied by the implementation.
         // A stale entry is an error, even when other members are still pending.
         var implemented = input.Components.Single(c => c.Name == model.Name).Implemented ?? [];
-        if (implemented is ["@fields"]) implemented = [];
+        bool automatic = implemented is ["@auto"] or ["@auto", "@fields"];
+        if (automatic || implemented is ["@fields"]) implemented = [];
         foreach (string nameOfMethod in implemented)
             if (methods.RemoveAll(m => m.Name == nameOfMethod) == 0)
                 throw new InvalidDataException($"{model.Name}: no matching method {nameOfMethod}");
@@ -469,6 +470,13 @@ internal sealed partial class Generator(GenerationInput input)
             header.AppendLine($"        {add.Declaration} {{ return this->AddEvent(L\"{model.Name}.{add.Name}\", {add.Parameters.Split(' ')[^1]}); }}");
             header.AppendLine($"        {remove.Declaration} {{ this->RemoveEvent(L\"{model.Name}.{add.Name}\", {remove.Parameters.Split(' ')[^1]}); }}");
         }
+        if (automatic)
+        {
+            if (methods.Count != 0)
+                throw new InvalidDataException($"{model.Name}: @auto cannot implement {methods[0].Declaration}");
+            if (root && model.Properties.Any(p => p.AttachedTarget == null))
+                throw new InvalidDataException($"{model.Name}: @auto requires an inherited property store");
+        }
         // Only the isolated migration target may carry members not yet ported.
         // Keep the exact outstanding signatures available to the comparison run.
         foreach (var method in methods)
@@ -479,6 +487,15 @@ internal sealed partial class Generator(GenerationInput input)
             header.AppendLine($"        {method.Declaration} {{ throw winrt::hresult_not_implemented(); }}");
         }
         header.AppendLine("    };\n}");
+        if (automatic)
+        {
+            header.AppendLine($$"""
+                namespace {{model.Namespace}}::implementation
+                {
+                    struct {{name}} : generated::{{name}}T<{{name}}> {};
+                }
+                """);
+        }
     }
 
     private void Emit()

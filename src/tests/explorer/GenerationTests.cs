@@ -104,6 +104,11 @@ public sealed class GenerationTests
         }
         var files = Snapshot(input.Output);
         CollectionAssert.AreEqual(Snapshot(Path.Combine(Candidate, "mux")), files);
+        foreach (var component in input.Components.Where(c => c.Implemented?.FirstOrDefault() == "@auto"))
+        {
+            var name = component.Name.Split('.')[^1];
+            StringAssert.Contains(Generated(component.Header), $"struct {name} : generated::{name}T<{name}>");
+        }
         var times = Snapshot(input.Output, times: true);
         run.Generate(input);
         CollectionAssert.AreEqual(times, Snapshot(input.Output, times: true));
@@ -139,6 +144,8 @@ public sealed class GenerationTests
             CollectionAssert.AreEqual(files, Snapshot(input.Output));
         }
 
+        Reject(input with { Components = input.Components.Select(c => c.Name == "Microsoft.UI.Xaml.FrameworkElement" ?
+            c with { Implemented = ["@auto"] } : c).ToArray() }, "@auto cannot implement");
         var components = (Component[])input.Components.Clone();
         int grid = Array.FindIndex(components, c => c.Name == "Microsoft.UI.Xaml.Controls.Grid");
         components[grid] = components[grid] with { Implemented = [..components[grid].Implemented!, "UnrecognizedGridMember"] };

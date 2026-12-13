@@ -21,6 +21,15 @@ internal static class Candidate
         }
         Include("Components.json");
         if (preview) Include("Components.Preview.json");
+        var directory = Path.Combine(source, "src", "projection", "components");
+        if (Directory.Exists(directory))
+        {
+            foreach (string file in Directory.EnumerateFiles(directory, "*.json").Order(StringComparer.Ordinal))
+            {
+                if (preview || !file.EndsWith(".Preview.json", StringComparison.OrdinalIgnoreCase))
+                    Include(file);
+            }
+        }
         var components = types.Select(entry =>
         {
             string name = entry.Key;
@@ -28,7 +37,8 @@ internal static class Candidate
             string folder = isPrivate || name.StartsWith("Controls.", StringComparison.Ordinal) ? "controls" : "runtime";
             string leaf = name.Split('.')[^1];
             string header = $"{folder}/{leaf}/{leaf}.mux.h";
-            if (!File.Exists(Path.Combine(source, "src", header))) throw new FileNotFoundException(header);
+            if (entry.Value is "@auto" or "@auto @fields") header = $"{name}.mux.g.h";
+            else if (!File.Exists(Path.Combine(source, "src", header))) throw new FileNotFoundException(header);
             return new Component(isPrivate ? name : $"{prefix}.{name}", header, entry.Value == "*",
                 entry.Value.Split(' ', StringSplitOptions.RemoveEmptyEntries));
         }).ToArray();
