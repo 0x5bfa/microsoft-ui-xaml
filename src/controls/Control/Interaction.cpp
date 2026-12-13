@@ -219,6 +219,49 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         return result;
     }
 
+    void NavigationView::update_display_mode(float width)
+    {
+        using Mode = NavigationViewDisplayMode;
+        using Pane = NavigationViewPaneDisplayMode;
+        auto previous = DisplayMode();
+        auto pane = PaneDisplayMode();
+        auto mode = Mode::Minimal;
+        if (pane == Pane::Left) mode = Mode::Expanded;
+        if (pane == Pane::LeftCompact) mode = Mode::Compact;
+        if (pane == Pane::Auto)
+        {
+            if (width >= ExpandedModeThresholdWidth()) mode = Mode::Expanded;
+            else if (width <= 0 || width >= CompactModeThresholdWidth()) mode = Mode::Compact;
+        }
+        if (!modeDirty && previous == mode) return;
+        modeDirty = false;
+        bool first = !std::exchange(initialized, true);
+        update(DisplayModeDescriptor, Source::Inherited, box_value(mode));
+        using Args = Controls::NavigationViewDisplayModeChangedEventArgs;
+        raise<TypedEventHandler<Controls::NavigationView, Args>>(
+            L"Microsoft.UI.Xaml.Controls.NavigationView.DisplayModeChanged",
+            self().as<Controls::NavigationView>(), make<NavigationViewDisplayModeChangedEventArgs>(mode));
+        if (modeDirty) return;
+        auto open = IsPaneOpen();
+        if (mode == Mode::Expanded && IsPaneVisible() && !forceClosed) open = true;
+        if (mode == Mode::Minimal || (mode == Mode::Compact && (first || previous == Mode::Expanded))) open = false;
+        if (IsPaneOpen() != open)
+        {
+            adapting = true;
+            try { IsPaneOpen(open); }
+            catch (...) { adapting = false; throw; }
+            adapting = false;
+        }
+    }
+
+    float NavigationView::item_height()
+    {
+        auto minimum = resource(L"NavigationViewItemOnLeftMinHeight");
+        auto margin = resource(L"NavigationViewItemButtonMargin");
+        auto spacing = margin ? unbox_value<Thickness>(*margin) : Thickness{ 4, 2, 4, 2 };
+        return float((minimum ? unbox_value<double>(*minimum) : 36.) + spacing.Top + spacing.Bottom);
+    }
+
     Size NavigationView::MeasureOverride(Size const& size)
     {
         Size result{};
@@ -233,16 +276,21 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     Size NavigationView::ArrangeOverride(Size const& size)
     {
-        auto width = IsPaneVisible() ? std::min(size.Width, float(IsPaneOpen() ? OpenPaneLength() : CompactPaneLength())) : 0.f;
+        update_display_mode(size.Width);
+        auto hidden = !IsPaneVisible() || (!IsPaneOpen() && DisplayMode() == NavigationViewDisplayMode::Minimal);
+        auto width = hidden ? 0.f : std::min(size.Width, float(IsPaneOpen() ? OpenPaneLength() : CompactPaneLength()));
+        auto inset = DisplayMode() == NavigationViewDisplayMode::Expanded ? width :
+            std::min(width, float(CompactPaneLength()));
+        auto minimum = item_height();
         float top{};
         auto items = children();
         for (auto& child : items)
         {
             if (child == visual.get())
-                child.Arrange({ width, 0, size.Width - width, size.Height });
+                child.Arrange({ inset, 0, size.Width - inset, size.Height });
             else
             {
-                auto height = std::max(36.f, child.DesiredSize().Height);
+                auto height = hidden ? 0.f : std::max(minimum, child.DesiredSize().Height);
                 child.Arrange({ 0, top, width, height });
                 top += height;
             }
@@ -264,6 +312,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         ContentControl::replaced(key, old, next);
         auto sender = self().as<Controls::NavigationView>();
+        if (&key == &PaneDisplayModeDescriptor)
+        {
+            modeDirty = true;
+            // Switching pane presenters releases focus on the outgoing item.
+            if (auto owner = host())
+                if (auto item = owner->focused.get(); item && item.try_as<Controls::NavigationViewItemBase>() &&
+                    node(item).visual_parent() == sender) owner->focus(nullptr, Xaml::FocusState::Unfocused);
+        }
         if (&key == &SelectedItemDescriptor)
         {
             if (auto before = old.try_as<Controls::NavigationViewItemBase>()) before.IsSelected(false);
@@ -282,6 +338,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
         if (&key == &IsPaneOpenDescriptor)
         {
+            if (!adapting) forceClosed = !IsPaneOpen();
             using Handler = TypedEventHandler<Controls::NavigationView, Object>;
             if (IsPaneOpen())
             {

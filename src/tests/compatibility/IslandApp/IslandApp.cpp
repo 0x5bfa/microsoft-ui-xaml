@@ -99,6 +99,8 @@ namespace
         return operation.GetResults();
     }
 
+    void navigation();
+
     struct App : xaml::ApplicationT<App, xaml::Markup::IXamlMetadataProvider>
     {
         static inline std::wstring_view scenario;
@@ -205,6 +207,7 @@ namespace
             CHECK(queue.TryEnqueue([]
             {
                 if (scenario == L"resources") verify_resources();
+                if (scenario == L"navigation") navigation();
                 sequence += 'Q';
                 xaml::Application::Current().Exit();
             }));
@@ -223,7 +226,7 @@ namespace
             CHECK(xaml::Application::Current());
         });
         CHECK(!xaml::Application::Current());
-        if (scenario == L"metadata" || scenario == L"resources")
+        if (scenario == L"metadata" || scenario == L"resources" || scenario == L"navigation")
         {
             // The legacy process-wide metadata cache can still own the outer after
             // the queue has stopped. Preserve the release point in the trace.
@@ -440,6 +443,107 @@ namespace
         ui.stop();
         CHECK(trace == "AAaBBYbAAXa");
         std::printf("result focus %s\n", trace.c_str());
+    }
+
+    void navigation()
+    {
+        namespace c = xaml::Controls;
+        std::string trace, modes;
+        weak_ref<c::NavigationView> owner;
+        weak_ref<c::NavigationViewItem> selected;
+        xaml::Application::Current().Resources().MergedDictionaries().Append(c::XamlControlsResources());
+        {
+            Island island(0, { 255, 0, 0, 0 }, true);
+            island.source.SiteBridge().MoveAndResize({ 0, 0, 680, 400 });
+            island.panel.Width(640);
+            island.panel.Height(380);
+            c::NavigationView nav;
+            c::NavigationViewItem first, second;
+            owner = nav;
+            selected = second;
+            auto mode = nav.DisplayModeChanged([&](auto const&, auto const& args)
+            {
+                CHECK(nav.DisplayMode() == args.DisplayMode());
+                modes += char('0' + int(args.DisplayMode()));
+            });
+            nav.IsSettingsVisible(false);
+            nav.IsPaneOpen(true);
+            nav.PaneDisplayMode(c::NavigationViewPaneDisplayMode::Left);
+            first.Content(box_value(L"First"));
+            second.Content(box_value(L"Second"));
+            nav.MenuItems().Append(first);
+            nav.MenuItems().Append(second);
+            auto selection = nav.SelectionChanged([&](auto const&, auto const& args)
+            {
+                CHECK(nav.SelectedItem() == args.SelectedItem() && args.SelectedItem() == args.SelectedItemContainer());
+                trace += args.SelectedItem() == first ? 'A' : args.SelectedItem() == second ? 'B' : '?';
+            });
+            auto invoked = nav.ItemInvoked([&](auto const&, auto const& args)
+            {
+                auto item = args.InvokedItemContainer().template as<c::NavigationViewItem>();
+                CHECK(unbox_value<hstring>(args.InvokedItem()) == unbox_value<hstring>(item.Content()));
+                trace += item == first ? 'I' : item == second ? 'J' : '?';
+            });
+            auto fg = first.GotFocus([&](auto const&, auto const&) { trace += 'F'; });
+            auto sg = second.GotFocus([&](auto const&, auto const&) { trace += 'G'; });
+            auto expect = [&](std::string_view expected)
+            {
+                until([&] { return trace.size() >= expected.size(); }, "navigation events");
+                CHECK(trace == expected);
+            };
+            auto press = [&](WPARAM key, LPARAM code)
+            {
+                post_key(island, WM_KEYDOWN, key, code);
+                post_key(island, WM_KEYUP, key, code | 0xc0000000);
+            };
+            island.panel.Child(nav);
+            until([&] { return first.IsLoaded() && second.IsLoaded() && first.ActualWidth() == 320; }, "items");
+            CHECK(first.ActualHeight() == 40 && modes == "2" && nav.IsPaneOpen());
+            CHECK(first.Focus(xaml::FocusState::Keyboard));
+            expect("FF");
+            press(VK_RETURN, 0x001c0001);
+            expect("FFIA");
+            press(VK_RETURN, 0x001c0001);
+            expect("FFIAI");
+            press(VK_DOWN, 0x01500001);
+            expect("FFIAIG");
+            CHECK(first.IsSelected() && !second.IsSelected() && second.FocusState() == xaml::FocusState::Keyboard);
+            press(VK_SPACE, 0x00390001);
+            expect("FFIAIGJB");
+            CHECK(!first.IsSelected() && second.IsSelected() && nav.IsPaneOpen());
+
+            // Keep dispatching until the legacy selection indicator's 600 ms
+            // composition batch has delivered its completion callback.
+            auto deadline = GetTickCount64() + 1000;
+            until([&] { return GetTickCount64() >= deadline; }, "selection indicator");
+            using Pane = c::NavigationViewPaneDisplayMode;
+            nav.PaneDisplayMode(Pane::LeftCompact);
+            until([&] { return first.ActualWidth() == 48 && !nav.IsPaneOpen(); }, "compact");
+            CHECK(second.FocusState() == xaml::FocusState::Unfocused);
+            nav.PaneDisplayMode(Pane::LeftMinimal);
+            until([&] { return modes.size() >= 3; }, "minimal");
+            nav.PaneDisplayMode(Pane::Auto);
+            until([&] { return modes.size() >= 4; }, "auto");
+            for (auto width : { 641., 1008., 640., 641. })
+            {
+                auto count = modes.size();
+                island.panel.Width(width);
+                until([&] { return nav.ActualWidth() == width && modes.size() > count; }, "adaptive mode");
+                CHECK(nav.IsPaneOpen() == (width == 1008));
+            }
+            CHECK(modes == "21001201" && trace == "FFIAIGJB");
+            first.GotFocus(fg);
+            second.GotFocus(sg);
+            nav.DisplayModeChanged(mode);
+            nav.SelectionChanged(selection);
+            nav.ItemInvoked(invoked);
+            island.panel.Child(nullptr);
+            until([&] { return !nav.IsLoaded() && !second.IsLoaded(); }, "navigation detach");
+            CHECK(nav.SelectedItem() == second && second.IsSelected());
+            island.close();
+        }
+        until([&] { return !owner.get() && !selected.get(); }, "navigation release");
+        std::printf("result navigation %s %s released\n", trace.c_str(), modes.c_str());
     }
 
     void keyboard()
@@ -704,7 +808,7 @@ int wmain(int argc, wchar_t** argv) try
         winrt_activation_handler = activate;
     }
     auto scenario = std::wstring_view(argv[1]);
-    if (scenario == L"app" || scenario == L"metadata" || scenario == L"themes" || scenario == L"resources") application(scenario);
+    if (scenario == L"app" || scenario == L"metadata" || scenario == L"themes" || scenario == L"resources" || scenario == L"navigation") application(scenario);
     else if (scenario == L"pixels") pixels();
     else if (scenario == L"keyboard") keyboard();
     else if (scenario == L"focus") transfer_focus();

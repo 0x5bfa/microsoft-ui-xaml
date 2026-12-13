@@ -465,6 +465,10 @@ namespace
         Host host({ 220, 160 });
         host.content(view);
         host.render();
+        CHECK(view.DisplayMode() == controls::NavigationViewDisplayMode::Minimal && !view.IsPaneOpen());
+        CHECK(FE::CreatePeerForElement(group).IsOffscreen());
+        view.PaneDisplayMode(controls::NavigationViewPaneDisplayMode::Left);
+        host.render();
         AP::SetName(group, L"Group");
         AP::SetAutomationId(group, L"group-id");
         AP::SetHelpText(group, L"Expand to show items");
@@ -542,8 +546,34 @@ namespace
             CHECK(args.SelectedItem() == nav.SelectedItem());
             log += 'S';
         });
+        using Pane = controls::NavigationViewPaneDisplayMode;
+        using Mode = controls::NavigationViewDisplayMode;
+        std::string modes;
+        nav.DisplayModeChanged([&](auto const&, auto const& args)
+        {
+            CHECK(nav.DisplayMode() == args.DisplayMode());
+            modes += char('0' + int(args.DisplayMode()));
+        });
         Host host({ 120, 90 });
+        nav.PaneDisplayMode(Pane::Left);
         host.content(nav);
+        host.render();
+        CHECK(nav.DisplayMode() == Mode::Expanded && nav.IsPaneOpen() && a.ActualHeight() == 40);
+        nav.PaneDisplayMode(Pane::LeftCompact);
+        host.render();
+        CHECK(!nav.IsPaneOpen() && a.ActualWidth() == 48);
+        nav.PaneDisplayMode(Pane::LeftMinimal);
+        host.render();
+        nav.PaneDisplayMode(Pane::Auto);
+        host.render();
+        CHECK(modes == "2100" && !nav.IsPaneOpen() && !a.ActualWidth());
+        for (auto width : { 641.f, 1008.f, 640.f, 641.f })
+        {
+            host.resize({ width, 90 }, 1);
+            host.render();
+            CHECK(nav.IsPaneOpen() == (width == 1008));
+        }
+        CHECK(modes == "21001201" && a.ActualWidth() == 48);
         CHECK(nav.Focus(ui::FocusState::Keyboard));
         host.key(Key::Enter, true);
         CHECK(log == "IS" && nav.SelectedItem() == a && a.IsSelected());

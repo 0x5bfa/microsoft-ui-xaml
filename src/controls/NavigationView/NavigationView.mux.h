@@ -20,6 +20,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Visuals children() override;
         Size MeasureOverride(Size const&) override;
         Size ArrangeOverride(Size const&) override;
+        void update_display_mode(float width);
+        float item_height();
+        bool modeDirty{ true }, initialized{}, forceClosed{}, adapting{};
         void select(Object const& value, bool invoked);
         void OnKeyDown(Input::KeyRoutedEventArgs const&) override;
         void OnGotFocus(Xaml::RoutedEventArgs const&) override;
