@@ -187,10 +187,8 @@ namespace mux::runtime
             for (auto const& fill : frame.fills)
             {
                 auto r = fill.bounds;
-                auto x = [&](float value) { return float(std::round((value - frame.originX) * frame.scale)); };
-                auto y = [&](float value) { return float(std::round((value - frame.originY) * frame.scaleY)); };
-                auto transform = D2D1::Matrix3x2F::Scale((x(r.X + r.Width) - x(r.X)) / r.Width,
-                    (y(r.Y + r.Height) - y(r.Y)) / r.Height) * D2D1::Matrix3x2F::Translation(x(r.X), y(r.Y));
+                auto transform = Affine::Translation(r.X, r.Y) * fill.transform *
+                    Affine::Translation(-frame.originX, -frame.originY) * Affine::Scale(float(frame.scale), float(frame.scaleY));
                 context->SetTransform(transform);
                 context->SetAntialiasMode(fill.rounded() ? D2D1_ANTIALIAS_MODE_PER_PRIMITIVE : D2D1_ANTIALIAS_MODE_ALIASED);
                 com_ptr<ID2D1LinearGradientBrush> gradient;

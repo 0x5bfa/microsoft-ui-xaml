@@ -14,19 +14,25 @@ namespace mux::runtime
 
     namespace
     {
-        struct Offset : implements<Offset, Transform>
+        struct Relative : implements<Relative, Transform>
         {
-            explicit Offset(float x, float y) : x(x), y(y) {}
-            float x, y;
-            Transform Inverse() { return make<Offset>(-x, -y); }
+            explicit Relative(Affine const& transform) : matrix(transform) {}
+            Affine matrix;
+            Transform Inverse()
+            {
+                auto inverse = matrix;
+                if (!inverse.Invert()) return nullptr;
+                return make<Relative>(inverse);
+            }
             bool TryTransform(Point const& value, Point& result)
             {
-                result = { value.X + x, value.Y + y };
+                auto point = matrix.TransformPoint({ value.X, value.Y });
+                result = { point.x, point.y };
                 return true;
             }
             bool TryTransformBounds(Rect const& r, Rect& result)
             {
-                result = { r.X + x, r.Y + y, r.Width, r.Height };
+                result = xaml::Media::implementation::Transform::project(matrix).TransformBounds(r);
                 return true;
             }
         };
@@ -312,8 +318,9 @@ namespace mux::runtime
     static Sample relative(Sample const& point, Visual const& element)
     {
         if (!element) return point;
-        auto r = Node::node(element).absolute();
-        return point.GetTransformedPoint(make<Offset>(-r.X, -r.Y));
+        auto inverse = Node::node(element).world_transform();
+        if (!inverse.Invert()) throw hresult_invalid_argument();
+        return point.GetTransformedPoint(make<Relative>(inverse));
     }
 }
 

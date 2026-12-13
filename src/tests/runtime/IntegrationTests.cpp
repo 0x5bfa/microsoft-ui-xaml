@@ -141,6 +141,37 @@ namespace
         CHECK(!weak.get());
     }
 
+    void coordinate_space()
+    {
+        controls::Canvas canvas;
+        controls::Border back, front;
+        for (auto const& child : { back, front })
+        {
+            child.Width(24);
+            child.Height(20);
+            controls::Canvas::SetLeft(child, 8);
+            controls::Canvas::SetTop(child, 6);
+            canvas.Children().Append(child);
+        }
+        Host host({ 96, 64 });
+        host.content(canvas);
+        host.render();
+        auto& root = ui::implementation::UIElement::node(canvas);
+        CHECK(root.hit(12, 8) == front);
+        controls::Canvas::SetZIndex(back, 2);
+        CHECK(root.hit(12, 8) == back && canvas.Children().GetAt(0) == back);
+        media::CompositeTransform transform;
+        transform.ScaleX(2);
+        transform.TranslateX(4);
+        back.RenderTransform(transform);
+        auto relative = back.TransformToVisual(front);
+        auto point = relative.TransformPoint({ 5, 2 });
+        CHECK(point.X == 14 && point.Y == 2);
+        CHECK(relative.Inverse().TransformPoint(point).X == 5);
+        CHECK(root.hit(10, 8) == front && root.hit(48, 8) == back);
+        host.close();
+    }
+
     void panel_layout()
     {
         controls::StackPanel stack;
@@ -860,6 +891,7 @@ int wmain(int argc, wchar_t** argv) try
     run(L"layout", []
     {
         layout();
+        coordinate_space();
         panel_layout();
         device_recreation();
         std::puts("layout passed");

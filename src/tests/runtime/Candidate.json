@@ -1,7 +1,7 @@
 {
   "DependencyObject": "*",
   "DependencyProperty": "*",
-  "UIElement": "DesiredSize RenderSize ActualOffset ActualSize Measure Arrange InvalidateMeasure InvalidateArrange UpdateLayout Focus XamlRoot AddHandler RemoveHandler OnCreateAutomationPeer RasterizationScale CapturePointer ReleasePointerCapture ReleasePointerCaptures GetVisualInternal Translation Rotation Scale TransformMatrix CenterPoint RotationAxis OpacityTransition TranslationTransition RotationTransition ScaleTransition StartAnimation StopAnimation PopulatePropertyInfoOverride PopulatePropertyInfo ProtectedCursor",
+  "UIElement": "DesiredSize RenderSize ActualOffset ActualSize Measure Arrange InvalidateMeasure InvalidateArrange UpdateLayout Focus XamlRoot AddHandler RemoveHandler OnCreateAutomationPeer RasterizationScale CapturePointer ReleasePointerCapture ReleasePointerCaptures GetVisualInternal Translation Rotation Scale TransformMatrix CenterPoint RotationAxis OpacityTransition TranslationTransition RotationTransition ScaleTransition StartAnimation StopAnimation PopulatePropertyInfoOverride PopulatePropertyInfo ProtectedCursor TransformToVisual",
   "FrameworkElement": "Resources Parent IsLoaded FindName SetBinding GetBindingExpression SetThemeResourceBinding MeasureOverride ArrangeOverride OnApplyTemplate GoToElementStateCore",
   "Controls.Control": "ApplyTemplate GetTemplateChild",
   "Controls.ContentControl": "ContentTemplateRoot OnContentChanged OnContentTemplateChanged OnContentTemplateSelectorChanged",
@@ -119,5 +119,10 @@
   "Controls.NavigationViewTemplateSettings": "",
   "Controls.Primitives.NavigationViewItemPresenterTemplateSettings": "",
   "Controls.Primitives.SplitViewTemplateSettings": "*",
-  "Controls.Primitives.ToolTipTemplateSettings": "*"
+  "Controls.Primitives.ToolTipTemplateSettings": "*",
+  "Controls.Canvas": "",
+  "Media.MatrixTransform": "",
+  "Media.TranslateTransform": "",
+  "Media.RotateTransform": "",
+  "Media.SkewTransform": ""
 }

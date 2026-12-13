@@ -46,9 +46,11 @@ namespace mux::runtime
             Layer layer{};
             Point start{}, end{};
             std::vector<Stop> stops;
+            Affine transform{ Affine::Identity() };
             xaml::Media::GradientSpreadMethod spread{};
             bool rounded() const { return corners.TopLeft || corners.TopRight || corners.BottomRight || corners.BottomLeft; }
         };
+        Affine transform{ Affine::Identity() };
         std::vector<Fill> fills;
         std::vector<uint32_t> pixels;
         std::shared_ptr<DrawingDevice> device;

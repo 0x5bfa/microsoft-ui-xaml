@@ -32,7 +32,14 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         if (v.CenterPoint() != CenterPoint()) v.CenterPoint(CenterPoint());
         if (v.RotationAxis() != RotationAxis()) v.RotationAxis(RotationAxis());
         if (v.RotationAngleInDegrees() != Rotation()) v.RotationAngleInDegrees(Rotation());
-        if (v.TransformMatrix() != TransformMatrix()) v.TransformMatrix(TransformMatrix());
+        auto matrix = TransformMatrix();
+        if (RenderTransform())
+        {
+            auto m = render_transform();
+            matrix = Matrix{ m._11, m._12, 0, 0, m._21, m._22, 0, 0,
+                0, 0, 1, 0, m._31, m._32, 0, 1 } * matrix;
+        }
+        if (v.TransformMatrix() != matrix) v.TransformMatrix(matrix);
     }
 
     void UIElement::visual_changed(std::wstring_view name)

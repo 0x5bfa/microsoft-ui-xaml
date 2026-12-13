@@ -203,15 +203,70 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         arranging = false;
     }
 
+    UIElement::Visuals UIElement::stacking_order()
+    {
+        auto list = children();
+        // Sorting a snapshot leaves the collection, layout and tab order intact.
+        std::stable_sort(list.begin(), list.end(), [](auto const& a, auto const& b)
+        {
+            return Controls::Canvas::GetZIndex(a) < Controls::Canvas::GetZIndex(b);
+        });
+        return list;
+    }
+
+    Affine UIElement::render_transform()
+    {
+        if (auto transform = RenderTransform())
+        {
+            auto origin = RenderTransformOrigin();
+            auto x = origin.X * bounds.Width, y = origin.Y * bounds.Height;
+            return Affine::Translation(-x, -y) * get_self<Media::implementation::Transform>(transform)->matrix() *
+                Affine::Translation(x, y);
+        }
+        return Affine::Identity();
+    }
+
+    Affine UIElement::world_transform()
+    {
+        auto result = Affine::Identity();
+        for (auto element = self(); element; element = node(element).visual_parent())
+        {
+            auto& item = node(element);
+            auto offset = item.ActualOffset() + item.Translation();
+            auto center = item.CenterPoint();
+            auto scale = item.Scale();
+            auto m = item.TransformMatrix();
+            result = result * item.render_transform() * Affine(m.m11, m.m12, m.m21, m.m22, m.m41, m.m42) *
+                Affine::Scale(scale.x, scale.y, { center.x, center.y }) *
+                Affine::Rotation(item.Rotation(), { center.x, center.y }) *
+                Affine::Translation(offset.x, offset.y);
+        }
+        return result;
+    }
+
+    Media::GeneralTransform UIElement::TransformToVisual(Visual const& visual)
+    {
+        tracking.check_thread();
+        auto result = world_transform();
+        if (visual)
+        {
+            if (visual.XamlRoot() != XamlRoot()) throw hresult_invalid_argument();
+            auto inverse = node(visual).world_transform();
+            if (!inverse.Invert()) throw hresult_invalid_argument();
+            result = result * inverse;
+        }
+        return Media::implementation::Transform::project(result);
+    }
+
     Rect UIElement::absolute()
     {
-        auto rect = bounds;
-        for (auto value = visual_parent(); value; value = node(value).visual_parent())
-        {
-            rect.X += node(value).bounds.X;
-            rect.Y += node(value).bounds.Y;
-        }
-        return rect;
+        auto transform = world_transform();
+        auto a = transform.TransformPoint({ 0, 0 });
+        auto b = transform.TransformPoint({ bounds.Width, 0 });
+        auto c = transform.TransformPoint({ 0, bounds.Height });
+        auto d = transform.TransformPoint({ bounds.Width, bounds.Height });
+        auto x = std::min({ a.x, b.x, c.x, d.x }), y = std::min({ a.y, b.y, c.y, d.y });
+        return { x, y, std::max({ a.x, b.x, c.x, d.x }) - x, std::max({ a.y, b.y, c.y, d.y }) - y };
     }
 
     static float dimension(double offered, double requested, double minimum, double maximum)

@@ -16,8 +16,10 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
         winrt::Windows::Foundation::Point GetPosition(Xaml::UIElement const& relative)
         {
             if (!relative) return point;
-            auto bounds = Xaml::implementation::UIElement::node(relative).absolute();
-            return { point.X - bounds.X, point.Y - bounds.Y };
+            auto matrix = Xaml::implementation::UIElement::node(relative).world_transform();
+            if (!matrix.Invert()) throw hresult_invalid_argument();
+            auto local = matrix.TransformPoint({ point.X, point.Y });
+            return { local.x, local.y };
         }
         winrt::Windows::Foundation::Point point{};
         bool handled{};

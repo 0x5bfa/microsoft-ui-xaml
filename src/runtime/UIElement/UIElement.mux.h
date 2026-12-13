@@ -62,6 +62,10 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         double RasterizationScale();
         void RasterizationScale(double value);
         Host* host();
+        Visuals stacking_order();
+        mux::runtime::Affine render_transform();
+        mux::runtime::Affine world_transform();
+        Media::GeneralTransform TransformToVisual(Visual const&);
         Rect absolute();
         void draw(Surface&, double);
         Visual hit(float x, float y);

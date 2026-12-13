@@ -5,6 +5,7 @@
 
 #define NOMINMAX
 #include <windows.h>
+#include <d2d1.h>
 #include <weakreference.h>
 #include <activation.h>
 #include <winstring.h>
@@ -52,6 +53,7 @@
 
 namespace mux::runtime
 {
+    using Affine = D2D1::Matrix3x2F;
     template<class Args> bool handled(Args const& args)
     {
         if constexpr (requires { args.Handled(); }) return args.Handled();

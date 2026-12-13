@@ -53,7 +53,11 @@ namespace mux::runtime
         }
         else return;
         if (container) compose(fill);
-        else fills.push_back(std::move(fill));
+        else
+        {
+            fill.transform = transform;
+            fills.push_back(std::move(fill));
+        }
     }
 
     void Surface::box(Rect const& r, xaml::Media::Brush const& bg, xaml::Media::Brush const& border,
@@ -212,7 +216,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     void UIElement::draw(Surface& surface, double alpha)
     {
         if (Visibility() != Xaml::Visibility::Visible) return;
-        auto r = absolute();
+        Rect r{ 0, 0, bounds.Width, bounds.Height };
+        auto previous = surface.transform;
         auto container = surface.container;
         auto x = surface.originX, y = surface.originY;
         if (container)
@@ -226,9 +231,14 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             surface.originX = r.X;
             surface.originY = r.Y;
         }
-        else alpha *= Opacity();
+        else
+        {
+            alpha *= Opacity();
+            surface.transform = world_transform();
+        }
         paint(surface, r, alpha);
-        for (auto& child : children()) node(child).draw(surface, alpha);
+        for (auto& child : stacking_order()) node(child).draw(surface, alpha);
+        surface.transform = previous;
         surface.container = container;
         surface.originX = x;
         surface.originY = y;
@@ -236,10 +246,12 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 
     UIElement::Visual UIElement::hit(float x, float y)
     {
-        auto r = absolute();
-        if (Visibility() != Xaml::Visibility::Visible || !IsHitTestVisible() || !enabled() ||
-            x < r.X || y < r.Y || x >= r.X + r.Width || y >= r.Y + r.Height) return nullptr;
-        auto list = children();
+        if (Visibility() != Xaml::Visibility::Visible || !IsHitTestVisible() || !enabled()) return nullptr;
+        auto inverse = world_transform();
+        if (!inverse.Invert()) return nullptr;
+        auto point = inverse.TransformPoint({ x, y });
+        if (point.x < 0 || point.y < 0 || point.x >= bounds.Width || point.y >= bounds.Height) return nullptr;
+        auto list = stacking_order();
         for (auto it = list.rbegin(); it != list.rend(); ++it)
             if (auto found = node(*it).hit(x, y)) return found;
         return self();
