@@ -232,6 +232,7 @@ try {
             "DisableXamlGeneratedMainNoCtorCpp")
         Set-TestDumpPolicy
     }
-    if ($IfNeeded) { Set-Content -LiteralPath $marker -Value 'done' }
+    # Explicit machine pre-run and the first work item share the same marker.
+    Set-Content -LiteralPath $marker -Value 'done'
 }
 finally { Pop-Location }
