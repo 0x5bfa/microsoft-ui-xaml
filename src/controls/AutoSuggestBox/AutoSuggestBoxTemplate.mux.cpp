@@ -99,12 +99,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto target = GetTemplateChild(L"SuggestionsList").try_as<List>();
         if (!target)
         {
-            if (auto factory = try_get_activation_factory<Controls::ListView, Controls::IListViewFactory>())
-            {
-                Object inner{ nullptr };
-                target = factory.CreateInstance(nullptr, inner);
-            }
-            else target = Controls::ListBox{};
+            target = Controls::ListView{};
             target.Name(L"SuggestionsList");
         }
         list.set(target);

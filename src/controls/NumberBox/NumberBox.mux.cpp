@@ -63,14 +63,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         {
             if (!scope.get())
             {
-                auto factory = try_get_activation_factory<Input::InputScopeName, Input::IInputScopeNameFactory>();
-                auto scopes = try_get_activation_factory<Input::InputScope>();
-                if (factory && scopes)
-                {
-                    auto value = scopes.ActivateInstance<Input::InputScope>();
-                    value.Names().Append(factory.CreateInstance(Input::InputScopeNameValue::Number));
-                    scope.set(value);
-                }
+                Input::InputScope value;
+                value.Names().Append(Input::InputScopeName(Input::InputScopeNameValue::Number));
+                scope.set(value);
             }
             return scope.get();
         }
