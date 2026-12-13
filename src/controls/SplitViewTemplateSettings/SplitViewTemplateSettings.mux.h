@@ -3,18 +3,12 @@
 
 #pragma once
 
-#include "Controls.Primitives.SplitViewTemplateSettings.g.h"
+#include "Controls.Primitives.SplitViewTemplateSettings.mux.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
-    struct SplitViewTemplateSettings : SplitViewTemplateSettingsT<SplitViewTemplateSettings, Xaml::implementation::DependencyObject>
+    struct SplitViewTemplateSettings : generated::SplitViewTemplateSettingsT<SplitViewTemplateSettings>
     {
-        double OpenPaneLength() { return open; }
-        double NegativeOpenPaneLength() { return -open; }
-        double OpenPaneLengthMinusCompactLength() { return open - compact; }
-        double NegativeOpenPaneLengthMinusCompactLength() { return compact - open; }
-        Xaml::GridLength OpenPaneGridLength() { return { open, GridUnitType::Pixel }; }
-        Xaml::GridLength CompactPaneGridLength() { return { compact, GridUnitType::Pixel }; }
-        double open{}, compact{};
+
     };
 }

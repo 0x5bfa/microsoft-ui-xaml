@@ -28,7 +28,21 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         if (v.Offset() != offset) v.Offset(offset);
         if (v.Size() != ActualSize()) v.Size(ActualSize());
         if (v.Opacity() != float(Opacity())) v.Opacity(float(Opacity()));
-        if (v.Scale() != Scale()) v.Scale(Scale());
+        auto scale = Scale();
+        scale.x *= layoutScale;
+        scale.y *= layoutScale;
+        if (v.Scale() != scale) v.Scale(scale);
+        if (auto clip = local_clip())
+        {
+            auto inset = v.Clip().try_as<UI::Composition::InsetClip>();
+            if (!inset) inset = v.Compositor().CreateInsetClip();
+            inset.LeftInset(clip->X);
+            inset.TopInset(clip->Y);
+            inset.RightInset(bounds.Width - clip->X - clip->Width);
+            inset.BottomInset(bounds.Height - clip->Y - clip->Height);
+            if (!v.Clip()) v.Clip(inset);
+        }
+        else if (v.Clip()) v.Clip(nullptr);
         if (v.CenterPoint() != CenterPoint()) v.CenterPoint(CenterPoint());
         if (v.RotationAxis() != RotationAxis()) v.RotationAxis(RotationAxis());
         if (v.RotationAngleInDegrees() != Rotation()) v.RotationAngleInDegrees(Rotation());

@@ -741,6 +741,20 @@ namespace
         child.Height(25);
         host.render();
         CHECK(!view.VerticalOffset() && !view.ScrollableHeight() && changes == 3);
+        view.ZoomToFactor(2);
+        host.render();
+        CHECK(view.ZoomFactor() == 2 && view.ScrollableHeight() == 10);
+        CHECK(child.TransformToVisual(view).TransformPoint({ 1, 3 }).Y == 6);
+
+        ui::Shapes::Rectangle shape;
+        media::RectangleGeometry clip;
+        clip.Rect({ 0, 0, 20, 20 });
+        shape.Clip(clip);
+        shape.Fill(media::SolidColorBrush({ 255, 0, 255, 0 }));
+        host.content(shape);
+        host.render();
+        CHECK(host.frame.pixels[0] == 0xff00ff00 && !host.frame.pixels[24]);
+        CHECK(!ui::implementation::UIElement::node(shape).hit(24, 8));
     }
 
     void icon_sources()

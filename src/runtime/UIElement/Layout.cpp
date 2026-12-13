@@ -78,6 +78,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         auto& child = node(value);
         child.connect(nullptr);
         child.association = {};
+        child.layoutScale = 1;
         child.context_changed();
         InvalidateMeasure();
     }
@@ -224,6 +225,13 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         return list;
     }
 
+    std::optional<Rect> UIElement::local_clip()
+    {
+        if (auto clip = Clip()) return clip.Bounds();
+        if (self().try_as<Controls::IScrollAnchorProvider>()) return Rect{ 0, 0, bounds.Width, bounds.Height };
+        return std::nullopt;
+    }
+
     Affine UIElement::render_transform()
     {
         if (auto transform = RenderTransform())
@@ -249,7 +257,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             result = result * item.render_transform() * Affine(m.m11, m.m12, m.m21, m.m22, m.m41, m.m42) *
                 Affine::Scale(scale.x, scale.y, { center.x, center.y }) *
                 Affine::Rotation(item.Rotation(), { center.x, center.y }) *
-                Affine::Translation(offset.x, offset.y);
+                Affine::Scale(item.layoutScale, item.layoutScale) * Affine::Translation(offset.x, offset.y);
         }
         return result;
     }

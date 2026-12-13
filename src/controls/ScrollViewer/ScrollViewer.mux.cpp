@@ -71,7 +71,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             visibility(VerticalScrollBarVisibility(), ScrollableHeight()));
         ChangeView(nullptr, nullptr, nullptr, true);
         if (child)
-            child.Arrange({ -float(HorizontalOffset()), -float(VerticalOffset()), width, height });
+        {
+            node(child).layoutScale = scale;
+            child.Arrange({ -float(HorizontalOffset()), -float(VerticalOffset()), width / scale, height / scale });
+        }
         return size;
     }
 

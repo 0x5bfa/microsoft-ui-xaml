@@ -118,7 +118,7 @@
   "Controls.NavigationViewItemSeparator": "",
   "Controls.NavigationViewTemplateSettings": "",
   "Controls.Primitives.NavigationViewItemPresenterTemplateSettings": "",
-  "Controls.Primitives.SplitViewTemplateSettings": "*",
+  "Controls.Primitives.SplitViewTemplateSettings": "@fields",
   "Controls.Primitives.ToolTipTemplateSettings": "*",
   "Controls.Canvas": "",
   "Media.MatrixTransform": "",
@@ -138,5 +138,9 @@
   "Controls.Primitives.RangeBase": "OnMinimumChanged OnMaximumChanged OnValueChanged",
   "Controls.Primitives.ScrollBar": "",
   "Controls.ScrollViewerViewChangedEventArgs": "*",
-  "Controls.Primitives.RangeBaseValueChangedEventArgs": "*"
+  "Controls.Primitives.RangeBaseValueChangedEventArgs": "*",
+  "Shapes.Shape": "",
+  "Shapes.Rectangle": "",
+  "Media.Geometry": "Empty StandardFlatteningTolerance Bounds",
+  "Media.RectangleGeometry": ""
 }

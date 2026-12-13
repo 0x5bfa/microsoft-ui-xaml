@@ -58,6 +58,7 @@ internal sealed class Generator(GenerationInput input)
     private void ReadClasses()
     {
         var requested = input.Components.ToDictionary(c => c.Name, StringComparer.Ordinal);
+        bool InternalFields(string name) => requested[name].Implemented is ["@fields"];
         var overrides = new Dictionary<string, RuntimeClass>(StringComparer.Ordinal);
         if (input.Pairs.Length == 0) throw new InvalidDataException("Missing authoring inputs");
         foreach (var pair in input.Pairs)
@@ -68,7 +69,7 @@ internal sealed class Generator(GenerationInput input)
             foreach (var handle in authoring.Reader.TypeDefinitions)
             {
                 string name = authoring.Name(handle);
-                if (requested.ContainsKey(name) && !overrides.TryAdd(name, Model.Read(authoring, handle)))
+                if (requested.ContainsKey(name) && !overrides.TryAdd(name, Model.Read(authoring, handle, InternalFields(name))))
                     throw new InvalidDataException($"Multiple authoring inputs for {name}");
             }
         }
@@ -94,7 +95,7 @@ internal sealed class Generator(GenerationInput input)
                     !typeNamesById.TryAdd(id, name) && typeNamesById[id] != name)
                     throw new InvalidDataException($"Ambiguous XBF type {shortName}");
                 if (!requested.ContainsKey(name)) continue;
-                var model = Model.Read(source, handle);
+                var model = Model.Read(source, handle, InternalFields(name));
                 if (overrides.TryGetValue(name, out var enriched))
                 {
                     // Merging can remove build-only attributes, but cannot change a property's identity.
@@ -280,7 +281,9 @@ internal sealed class Generator(GenerationInput input)
         }
         // The isolated target names the methods supplied by the implementation.
         // A stale entry is an error, even when other members are still pending.
-        foreach (string nameOfMethod in input.Components.Single(c => c.Name == model.Name).Implemented ?? [])
+        var implemented = input.Components.Single(c => c.Name == model.Name).Implemented ?? [];
+        if (implemented is ["@fields"]) implemented = [];
+        foreach (string nameOfMethod in implemented)
             if (methods.RemoveAll(m => m.Name == nameOfMethod) == 0)
                 throw new InvalidDataException($"{model.Name}: no matching method {nameOfMethod}");
 

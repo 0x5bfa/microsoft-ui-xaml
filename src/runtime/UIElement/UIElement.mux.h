@@ -20,6 +20,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         using PointerAction = mux::runtime::PointerAction;
         Visual self() { return get_strong().as<Visual>(); }
         static UIElement& node(Visual const& value) { return *get_self<UIElement>(value); }
+        float layoutScale{ 1 };
+        std::optional<Rect> local_clip();
         virtual Visuals children() { return {}; }
         virtual void context_changed() {}
         virtual void loaded(bool, bool) {}

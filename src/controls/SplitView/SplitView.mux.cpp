@@ -23,8 +23,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (auto current = settings.get())
         {
             auto data = get_self<Primitives::implementation::SplitViewTemplateSettings>(current);
-            data->open = OpenPaneLength();
-            data->compact = CompactPaneLength();
+            auto open = OpenPaneLength(), compact = CompactPaneLength();
+            data->update(data->OpenPaneLengthDescriptor, Source::Inherited, box_value(open));
+            data->update(data->NegativeOpenPaneLengthDescriptor, Source::Inherited, box_value(-open));
+            data->update(data->OpenPaneLengthMinusCompactLengthDescriptor, Source::Inherited, box_value(open - compact));
+            data->update(data->NegativeOpenPaneLengthMinusCompactLengthDescriptor, Source::Inherited, box_value(compact - open));
+            data->update(data->OpenPaneGridLengthDescriptor, Source::Inherited,
+                box_value(Xaml::GridLength{ open, GridUnitType::Pixel }));
+            data->update(data->CompactPaneGridLengthDescriptor, Source::Inherited,
+                box_value(Xaml::GridLength{ compact, GridUnitType::Pixel }));
         }
     }
 

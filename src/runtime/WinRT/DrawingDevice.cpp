@@ -187,8 +187,15 @@ namespace mux::runtime
             for (auto const& fill : frame.fills)
             {
                 auto r = fill.bounds;
-                auto transform = Affine::Translation(r.X, r.Y) * fill.transform *
-                    Affine::Translation(-frame.originX, -frame.originY) * Affine::Scale(float(frame.scale), float(frame.scaleY));
+                auto viewport = Affine::Translation(-frame.originX, -frame.originY) *
+                    Affine::Scale(float(frame.scale), float(frame.scaleY));
+                if (auto clip = fill.clip)
+                {
+                    context->SetTransform(viewport);
+                    context->PushAxisAlignedClip(D2D1::RectF(clip->X, clip->Y, clip->X + clip->Width,
+                        clip->Y + clip->Height), D2D1_ANTIALIAS_MODE_ALIASED);
+                }
+                auto transform = Affine::Translation(r.X, r.Y) * fill.transform * viewport;
                 context->SetTransform(transform);
                 context->SetAntialiasMode(fill.rounded() ? D2D1_ANTIALIAS_MODE_PER_PRIMITIVE : D2D1_ANTIALIAS_MODE_ALIASED);
                 com_ptr<ID2D1LinearGradientBrush> gradient;
@@ -211,6 +218,7 @@ namespace mux::runtime
                 if (fill.layer == Surface::Layer::Outer && !fill.rounded())
                     context->FillRectangle(D2D1::RectF(0, 0, r.Width, r.Height), paint);
                 else context->FillGeometry(path(factory.get(), fill).get(), paint);
+                if (fill.clip) context->PopAxisAlignedClip();
             }
             check_hresult(context->EndDraw());
             auto copy = bitmap(D2D1_BITMAP_OPTIONS_CPU_READ | D2D1_BITMAP_OPTIONS_CANNOT_DRAW);

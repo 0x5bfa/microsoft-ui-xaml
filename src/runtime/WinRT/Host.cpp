@@ -58,6 +58,7 @@ namespace mux::runtime
         else
         {
             fill.transform = transform;
+            fill.clip = clip;
             fills.push_back(std::move(fill));
         }
     }
@@ -220,6 +221,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         if (Visibility() != Xaml::Visibility::Visible) return;
         Rect r{ 0, 0, bounds.Width, bounds.Height };
         auto previous = surface.transform;
+        auto previousClip = surface.clip;
         auto container = surface.container;
         auto x = surface.originX, y = surface.originY;
         if (container)
@@ -237,10 +239,29 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         {
             alpha *= Opacity();
             surface.transform = world_transform();
+            if (auto clip = local_clip())
+            {
+                auto m = surface.transform;
+                auto a = m.TransformPoint({ clip->X, clip->Y });
+                auto b = m.TransformPoint({ clip->X + clip->Width, clip->Y + clip->Height });
+                auto c = m.TransformPoint({ clip->X + clip->Width, clip->Y });
+                auto d = m.TransformPoint({ clip->X, clip->Y + clip->Height });
+                auto left = std::min({ a.x, b.x, c.x, d.x }), top = std::min({ a.y, b.y, c.y, d.y });
+                auto right = std::max({ a.x, b.x, c.x, d.x }), bottom = std::max({ a.y, b.y, c.y, d.y });
+                if (previousClip)
+                {
+                    left = std::max(left, previousClip->X);
+                    top = std::max(top, previousClip->Y);
+                    right = std::min(right, previousClip->X + previousClip->Width);
+                    bottom = std::min(bottom, previousClip->Y + previousClip->Height);
+                }
+                surface.clip = Rect{ left, top, std::max(0.f, right - left), std::max(0.f, bottom - top) };
+            }
         }
         paint(surface, r, alpha);
         for (auto& child : stacking_order()) node(child).draw(surface, alpha);
         surface.transform = previous;
+        surface.clip = previousClip;
         surface.container = container;
         surface.originX = x;
         surface.originY = y;
@@ -253,6 +274,9 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         if (!inverse.Invert()) return nullptr;
         auto point = inverse.TransformPoint({ x, y });
         if (point.x < 0 || point.y < 0 || point.x >= bounds.Width || point.y >= bounds.Height) return nullptr;
+        if (auto clip = local_clip())
+            if (point.x < clip->X || point.y < clip->Y || point.x >= clip->X + clip->Width ||
+                point.y >= clip->Y + clip->Height) return nullptr;
         auto list = stacking_order();
         for (auto it = list.rbegin(); it != list.rend(); ++it)
             if (auto found = node(*it).hit(x, y)) return found;

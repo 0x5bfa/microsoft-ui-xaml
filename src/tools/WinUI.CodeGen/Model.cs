@@ -50,7 +50,7 @@ internal static class Model
         if (a.MoveNext()) throw new InvalidDataException($"Unexpected declaration {a.Current}");
     }
 
-    internal static RuntimeClass Read(Winmd source, TypeDefinitionHandle handle)
+    internal static RuntimeClass Read(Winmd source, TypeDefinitionHandle handle, bool internalFields = false)
     {
         var md = source.Reader;
         var type = md.GetTypeDefinition(handle);
@@ -95,7 +95,7 @@ internal static class Model
 
         var fields = new List<Property>();
         var setters = new HashSet<string>(StringComparer.Ordinal);
-        bool allFields = source.Attributes(handle).Any(a => a.Name == Mux + "NeedsDependencyPropertyFieldAttribute");
+        bool allFields = internalFields || source.Attributes(handle).Any(a => a.Name == Mux + "NeedsDependencyPropertyFieldAttribute");
         var members = new SortedSet<string>(StringComparer.Ordinal);
         foreach (var (name, ph) in properties)
         {
