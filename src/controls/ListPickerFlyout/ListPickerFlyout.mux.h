@@ -10,7 +10,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct ListPickerFlyout : generated::ListPickerFlyoutT<ListPickerFlyout>
     {
         using Result = winrt::Windows::Foundation::Collections::IVectorView<Object>;
+        using List = winrt::Windows::Foundation::Collections::IVector<Object>;
         ListPickerFlyout();
+        List SelectedItems() { return selectionList.get(); }
         static int32_t DefaultSelectedIndex() { return -1; }
         winrt::Windows::Foundation::IAsyncOperation<Result> ShowAtAsync(Xaml::FrameworkElement const& target)
         {
@@ -27,7 +29,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void synchronize(std::vector<Object> const&, bool replace);
         void choose(size_t);
         std::vector<weak_ref<Controls::TextBlock>> checks;
-        mux::runtime::tracker_ref<winrt::Windows::Foundation::Collections::IVector<Object>> rows{ tracking };
+        mux::runtime::tracker_ref<List> rows{ tracking }, selectionList{ tracking };
         std::vector<bool> checkedItems;
         void dismissed() override;
         bool updating{};

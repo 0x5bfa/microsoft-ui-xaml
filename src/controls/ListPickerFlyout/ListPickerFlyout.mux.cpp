@@ -16,7 +16,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         {
             if (auto owner = weak.get()) owner->synchronize(values, false);
         };
-        initialize(SelectedItemsDescriptor, selected.as<winrt::Windows::Foundation::Collections::IVector<Object>>());
+        selectionList.set(selected.as<List>());
     }
 
     void ListPickerFlyout::synchronize(std::vector<Object> const& values, bool replace)
