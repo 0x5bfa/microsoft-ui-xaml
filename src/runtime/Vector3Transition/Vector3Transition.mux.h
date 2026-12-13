@@ -16,7 +16,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             if (value.count() < 0) throw hresult_invalid_argument();
             duration = value;
         }
-        DurationType duration{ std::chrono::milliseconds(167) };
+        DurationType duration{ std::chrono::milliseconds(300) };
         Xaml::Vector3TransitionComponents Components() { return components; }
         void Components(Xaml::Vector3TransitionComponents value) { components = value; }
         Xaml::Vector3TransitionComponents components{ Xaml::Vector3TransitionComponents(7) };

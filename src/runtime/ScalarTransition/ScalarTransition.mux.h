@@ -16,6 +16,6 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             if (value.count() < 0) throw hresult_invalid_argument();
             duration = value;
         }
-        DurationType duration{ std::chrono::milliseconds(167) };
+        DurationType duration{ std::chrono::milliseconds(300) };
     };
 }
