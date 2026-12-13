@@ -372,9 +372,10 @@ internal sealed class Generator(GenerationInput input)
             }
             foreach (var p in model.Properties)
             {
-                if (p.Type is "Windows.Foundation.Point" or "Windows.UI.Text.FontWeight" &&
+                if (p.Type is "Windows.Foundation.Point" or "Windows.UI.Text.FontWeight" or
+                    "Microsoft.UI.Xaml.Media.Brush" or "Microsoft.UI.Xaml.GridLength" &&
                     propertyIds.TryGetValue(name + "_" + p.Name, out var id) && id != 0)
-                    conversions.AppendLine($"case {id}: return scalar<winrt::{p.Type.Replace(".", "::")}>(value);");
+                    conversions.AppendLine($"case {id}: return scalar<winrt::{p.Type.Replace(".", "::")}>(value, previous);");
             }
             // Non-DP properties in a node stream use the projected accessor.
             var accessors = Declarations(Path.Combine(input.Templates, stem + ".h")).ToArray();
@@ -465,6 +466,8 @@ internal sealed class Generator(GenerationInput input)
             """);
         files.Add("WinUI.xbf.g.inl", constructors.ToString());
         files.Add("WinUI.local.g.inl", localConstructors.ToString());
+        files.Add("WinUI.xamlNames.g.inl", string.Concat(emitted.Order(StringComparer.Ordinal)
+            .Select(name => $"    L\"{name}\",{Environment.NewLine}")));
         files.Add("WinUI.collections.g.inl", collections.ToString());
         files.Add("WinUI.conversions.g.inl", conversions.ToString());
         var symbols = new StringBuilder();

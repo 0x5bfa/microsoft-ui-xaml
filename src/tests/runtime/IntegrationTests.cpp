@@ -98,8 +98,14 @@ namespace
             std::puts("theme resources via internal resolver");
         }
         CHECK(button.Height() == 12);
+        auto fill = controls::Control::BackgroundProperty();
+        auto color = winrt::Windows::UI::Color{ 255, 41, 52, 63 };
+        b.Resources().Insert(box_value(L"color"), box_value(color));
+        get_self<ui::implementation::FrameworkElement>(button.as<ui::FrameworkElement>())->SetThemeResourceBinding(fill, L"color");
+        auto brush = button.Background().as<media::SolidColorBrush>();
+        CHECK(brush.Color() == color);
         b.Resources().Insert(box_value(L"spacing"), box_value(18.));
-        CHECK(button.Height() == 18);
+        CHECK(button.Height() == 18 && button.Background() == brush);
         b.Resources().Remove(key);
         CHECK(std::isnan(button.Height()));
 

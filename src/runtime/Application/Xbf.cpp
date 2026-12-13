@@ -72,8 +72,26 @@ namespace mux::runtime
         throw hresult_not_implemented(L"XBF constructor");
     }
 
-    template<class T> static Object scalar(Object const& value)
+    template<class T> static Object scalar(Object const& value, Object const& previous = nullptr)
     {
+        if constexpr (std::is_same_v<T, xaml::Media::Brush>)
+        {
+            if (auto color = value.try_as<winrt::Windows::UI::Color>())
+            {
+                if (auto brush = previous.try_as<xaml::Media::SolidColorBrush>(); brush && brush.Color() == *color)
+                    return brush;
+                return xaml::Media::SolidColorBrush(*color);
+            }
+            return value;
+        }
+        if constexpr (std::is_same_v<T, xaml::GridLength>)
+        {
+            if (auto pixels = value.try_as<double>())
+            {
+                if (!std::isfinite(*pixels) || *pixels < 0) throw hresult_invalid_argument();
+                return box_value(T{ *pixels, xaml::GridUnitType::Pixel });
+            }
+        }
         if constexpr (std::is_same_v<T, winrt::Windows::UI::Text::FontWeight>)
         {
             if (auto text = value.try_as<winrt::Windows::Foundation::IReference<hstring>>())
@@ -214,7 +232,7 @@ namespace mux::runtime
         }
     }
 
-    static Object converted_value(uint16_t id, Object const& value)
+    Object converted_value(uint16_t id, Object const& value, Object const& previous)
     {
         switch (id)
         {
@@ -324,13 +342,16 @@ namespace mux::runtime
                     // The presentation namespace covers several WinRT namespaces.
                     // Resolve local owners such as attached-property providers by
                     // their registered type names before consulting app metadata.
+                    static constexpr std::wstring_view names[]{
+#include "WinUI.xamlNames.g.inl"
+                    };
                     std::wstring_view owner;
-                    for (auto key : properties)
-                        if (key->owner.substr(key->owner.rfind(L'.') + 1) == name)
-                        {
-                            if (!owner.empty() && owner != key->owner) throw hresult_invalid_argument(L"Ambiguous XAML owner");
-                            owner = key->owner;
-                        }
+                    for (auto type : names)
+                    {
+                        if (type.substr(type.rfind(L'.') + 1) != name) continue;
+                        if (!owner.empty()) throw hresult_invalid_argument(L"Ambiguous XAML owner");
+                        owner = type;
+                    }
                     if (!owner.empty()) { types.emplace_back(owner); continue; }
                 }
                 types.push_back(prefix.empty() ? name : prefix + L"." + name);
@@ -819,9 +840,13 @@ namespace mux::runtime
                 if (stack.empty()) throw hresult_invalid_argument();
                 return stack.back();
             };
-            while (!nodes.data.empty())
+            uint32_t offset{};
+            uint8_t op{};
+            while (!nodes.data.empty()) try
             {
-                switch (nodes.read<uint8_t>())
+                offset = static_cast<uint32_t>(programs[nodes.streamIndex].size() - nodes.data.size());
+                op = nodes.read<uint8_t>();
+                switch (op)
                 {
                 case 3: case 18: // AddNamespace, PushScopeAddNamespace
                     nodes.read<uint16_t>();
@@ -989,7 +1014,27 @@ namespace mux::runtime
                 {
                     auto dp = property_reference(nodes);
                     auto key = unbox_value<hstring>(constant(nodes));
-                    get_self<xaml::implementation::FrameworkElement>(current().as<Element>())->SetThemeResourceBinding(dp, key);
+                    using Framework = xaml::implementation::FrameworkElement;
+                    if (auto element = current().try_as<Element>())
+                        get_self<Framework>(element)->SetThemeResourceBinding(dp, key);
+                    else
+                    {
+                        // Objects such as column definitions inherit the enclosing
+                        // element's resource scope without becoming visual children.
+                        Element scope{ nullptr };
+                        for (auto it = stack.rbegin(); it != stack.rend() && !scope; ++it)
+                            scope = it->try_as<Element>();
+                        auto target = current().as<xaml::DependencyObject>();
+                        auto& property = descriptor(dp);
+                        if (scope)
+                        {
+                            auto owner = get_self<Framework>(scope);
+                            owner->resourceTargets.push_back({ make_weak(target), &property, key });
+                            owner->refresh_resources();
+                        }
+                        else target.SetValue(dp, converted_value(property.xbfProperty,
+                            lookup(dictionaries(stack, outer), box_value(key))));
+                    }
                     break;
                 }
                 case 33:
@@ -1016,6 +1061,11 @@ namespace mux::runtime
                     break;
                 default: throw hresult_not_implemented(L"Unsupported XBF node");
                 }
+            }
+            catch (hresult_error const& error)
+            {
+                throw hresult_error(error.code(), L"XBF stream " + to_hstring(nodes.streamIndex) + L" byte " +
+                    to_hstring(offset) + L" node " + to_hstring(op) + L" / " + error.message());
             }
             if (!stack.empty() || !pending) throw hresult_invalid_argument();
             return pending;

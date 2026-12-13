@@ -42,6 +42,13 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         Dictionary Resources();
         void Resources(Dictionary const&);
         void SetThemeResourceBinding(Identifier const&, hstring const&);
+        struct ResourceTarget
+        {
+            weak_ref<Xaml::DependencyObject> target;
+            Property const* property;
+            hstring name;
+        };
+        std::vector<ResourceTarget> resourceTargets;
         void refresh_resources();
         void SetBinding(Identifier const&, Data::BindingBase const&);
         Expression GetBindingExpression(Identifier const&);

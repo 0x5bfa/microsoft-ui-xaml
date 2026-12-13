@@ -50,6 +50,7 @@ namespace mux::runtime
     Identifier property(Property const& descriptor);
     Property const& descriptor(Identifier const& id);
     Object unset_value();
+    Object converted_value(uint16_t id, Object const& value, Object const& previous = nullptr);
     void release_identifiers();
 
     template<class T> bool applies_to(Object const& owner) { return !!owner.try_as<T>(); }

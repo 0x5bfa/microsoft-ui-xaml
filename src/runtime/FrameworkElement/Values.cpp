@@ -203,7 +203,7 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
             if (!data->hasFallbackValue) { owner.ClearValue(dp); return; }
             value = binding.FallbackValue();
         }
-        owner.SetValue(dp, value);
+        owner.SetValue(dp, converted_value(descriptor(dp).xbfProperty, value, owner.ReadLocalValue(dp)));
     }
 
     void BindingExpression::UpdateSource()
@@ -364,7 +364,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
                 if (!theme.empty())
                 {
                     themedStyle = true;
-                    next.emplace(&key, resource(theme).value_or(itemValue->resolved_value()));
+                    next.emplace(&key, converted_value(key.xbfProperty, resource(theme).value_or(itemValue->resolved_value()),
+                        GetValue(property(key))));
                 }
                 else next.emplace(&key, itemValue->resolved_value());
             }
@@ -443,8 +444,21 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         for (auto& [property, name] : keys)
         {
             auto value = resource(name);
+            if (value) value = converted_value(property->xbfProperty, *value, ReadLocalValue(mux::runtime::property(*property)));
             if (auto entry = resource_keys.find(property); entry != resource_keys.end() && entry->second == name)
                 update(*property, Source::Local, value);
+        }
+        // SetValue can run application code and reenter template expansion.
+        auto targets = resourceTargets;
+        for (auto& entry : targets)
+        {
+            if (auto target = entry.target.get())
+            {
+                auto dp = property(*entry.property);
+                if (auto value = resource(entry.name))
+                    target.SetValue(dp, converted_value(entry.property->xbfProperty, *value, target.ReadLocalValue(dp)));
+                else target.ClearValue(dp);
+            }
         }
         for (auto& child : children())
             if (auto fe = child.try_as<Element>()) get_self<FrameworkElement>(fe)->refresh_resources();
