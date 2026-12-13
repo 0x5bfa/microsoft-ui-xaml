@@ -166,7 +166,9 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         Visual visual_parent() const { return association.get().try_as<Visual>(); }
         weak_ref<Xaml::XamlRoot> root;
         mux::runtime::tracker_ref<Peer> peer{ tracking };
-        Rect bounds{};
+        Rect bounds{}, layoutSlot{};
+        Size availableSize{};
+        static thread_local weak_ref<Visual> layoutFailure;
         Size desired{};
         bool measuring{}, arranging{}, detached{}, pendingLoad{};
         std::map<int64_t, std::pair<std::wstring_view, void*>> handlers;

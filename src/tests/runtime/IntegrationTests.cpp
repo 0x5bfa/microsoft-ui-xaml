@@ -299,6 +299,10 @@ namespace
         CHECK(stack.DesiredSize().Height == 40);
         stack.Arrange({ 0, 0, 120, 100 });
         CHECK(second.ActualOffset().y == 20);
+        using Info = controls::Primitives::LayoutInformation;
+        CHECK(Info::GetAvailableSize(stack).Width == 120 && Info::GetAvailableSize(stack).Height == 100);
+        auto slot = Info::GetLayoutSlot(second);
+        CHECK(slot.X == 0 && slot.Y == 20 && slot.Width == 120 && slot.Height == 20);
 
         using Axis = controls::Orientation;
         using Alignment = controls::Primitives::SnapPointsAlignment;

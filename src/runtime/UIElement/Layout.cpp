@@ -187,18 +187,34 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 
     void UIElement::UpdateLayout() { if (auto owner = host()) owner->render(); }
 
+    thread_local weak_ref<UIElement::Visual> UIElement::layoutFailure;
+    static thread_local uint32_t layoutDepth{};
+
+    struct LayoutPass
+    {
+        LayoutPass() { if (!layoutDepth++) UIElement::layoutFailure = {}; }
+        ~LayoutPass() { --layoutDepth; }
+    };
+
     void UIElement::Measure(Size const& size)
     {
         tracking.check_thread();
         if (measuring || !(size.Width >= 0 && size.Height >= 0)) throw hresult_invalid_argument();
         detached = false;
+        LayoutPass pass;
+        availableSize = size;
         measuring = true;
         try
         {
             prepare();
             desired = Visibility() == Xaml::Visibility::Collapsed ? Size{} : measure_core(size);
         }
-        catch (...) { measuring = false; throw; }
+        catch (...)
+        {
+            measuring = false;
+            if (!layoutFailure.get()) layoutFailure = self();
+            throw;
+        }
         measuring = false;
     }
 
@@ -208,9 +224,16 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         if (arranging || !(rect.Width >= 0 && rect.Height >= 0) || !std::isfinite(rect.Width + rect.Height))
             throw hresult_invalid_argument();
         detached = false;
+        LayoutPass pass;
+        layoutSlot = rect;
         arranging = true;
         try { arrange_core(Visibility() == Xaml::Visibility::Collapsed ? Rect{} : rect); }
-        catch (...) { arranging = false; throw; }
+        catch (...)
+        {
+            arranging = false;
+            if (!layoutFailure.get()) layoutFailure = self();
+            throw;
+        }
         arranging = false;
     }
 
