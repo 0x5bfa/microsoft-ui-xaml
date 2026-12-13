@@ -27,7 +27,7 @@ the Sample App Tests section of [testing-FAQ.md](../testing/testing-FAQ.md) for 
 
 ## Building
 
-The easiest way to build these apps is to run buildsamples.cmd after doing a full local build (build.cmd)
+The easiest way to build these apps is to run buildsamples.cmd after doing a full local build (eng\legacy\Build.cmd)
 
 These apps are configured to be able to build in multiple different ways:
 

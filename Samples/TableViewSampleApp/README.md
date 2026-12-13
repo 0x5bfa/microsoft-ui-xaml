@@ -28,8 +28,8 @@ package from the feed and fails with `CS0234: The type or namespace name 'Tabula
 The supported flow packs the component and passes the matching version for you:
 
 ```
-.\Build.cmd product
-.\Build.cmd samples
+.\eng\legacy\Build.cmd product
+.\eng\legacy\Build.cmd samples
 ```
 
 To iterate on just this app, pack once and point the build at that version:

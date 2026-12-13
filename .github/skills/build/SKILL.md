@@ -5,24 +5,26 @@ description: Build the WinUI repository. Use when asked to build, compile, or re
 
 # Building WinUI
 
-## AI Agent Quick Start
+For the x64 candidate, open `WinUI.slnx` or use `.\Build.cmd /p:Configuration=Debug /p:Platform=x64` without initialization. See [M3.5](../../../docs/design-notes/m3-5.md) for tests and other configurations.
+
+## Legacy product quick start
 
 ```powershell
 # Always wrap commands with .\initrun.ps1 — it sets up the build environment automatically.
 # Default flavor is amd64chk. Override with -Flavor.
 
-.\initrun.ps1 .\build.cmd /q                            # full repo build (product + tests) — USE THIS BY DEFAULT
-.\initrun.ps1 .\build.cmd /q product                    # product code only (no tests)
-.\initrun.ps1 .\build.cmd /q mux                        # MUX only (Microsoft.UI.Xaml.dll)
+.\initrun.ps1 .\eng\legacy\Build.cmd /q                            # full repo build (product + tests) — USE THIS BY DEFAULT
+.\initrun.ps1 .\eng\legacy\Build.cmd /q product                    # product code only (no tests)
+.\initrun.ps1 .\eng\legacy\Build.cmd /q mux                        # MUX only (Microsoft.UI.Xaml.dll)
 .\initrun.ps1 msb /q "path\to\project.vcxproj"          # build a single project
-.\initrun.ps1 -Flavor arm64fre .\build.cmd /q           # build for a different flavor
+.\initrun.ps1 -Flavor arm64fre .\eng\legacy\Build.cmd /q           # build for a different flavor
 ```
 
 **Rules:**
 - Always prefix with `.\initrun.ps1`, this sets up critical environment variables and sanity-checks the environment
 - Always pass `/q` for quiet output (errors only)
 - Set `initial_wait` to at least **300 seconds** — builds take 1-10+ minutes
-- **When the user asks to "build the repo" or just "build" without specifying a target, use `.\initrun.ps1 .\build.cmd /q` (full build).** 
+- **When building the legacy product without a specific target, use `.\initrun.ps1 .\eng\legacy\Build.cmd /q` (full build).**
 Only use `mux` or a single project when the user asks for a specific component or when you know exactly which files changed.
 
 ## First-Time Setup
@@ -49,13 +51,13 @@ If you get build errors that seem to indicate missing dependencies, that might m
 
 | Command | What it builds | Time |
 |---------|---------------|------|
-| `.\initrun.ps1 .\build.cmd /q` | Everything (product + tests) | 10+ min |
-| `.\initrun.ps1 .\build.cmd /q mux` | `Microsoft.UI.Xaml.dll` only | 1-6 min |
-| `.\initrun.ps1 .\build.cmd /q product` | Product code (no tests) | 5-10 min |
-| `.\initrun.ps1 .\build.cmd /q /c` | Clean + full rebuild | 15+ min |
+| `.\initrun.ps1 .\eng\legacy\Build.cmd /q` | Everything (product + tests) | 10+ min |
+| `.\initrun.ps1 .\eng\legacy\Build.cmd /q mux` | `Microsoft.UI.Xaml.dll` only | 1-6 min |
+| `.\initrun.ps1 .\eng\legacy\Build.cmd /q product` | Product code (no tests) | 5-10 min |
+| `.\initrun.ps1 .\eng\legacy\Build.cmd /q /c` | Clean + full rebuild | 15+ min |
 | `.\initrun.ps1 msb /q "<project>"` | Single `.vcxproj` | 5s - 5 min |
 
-### Flags (for `.\build.cmd`)
+### Flags (for `.\eng\legacy\Build.cmd`)
 
 | Flag | Effect |
 |------|--------|
@@ -72,8 +74,8 @@ If you get build errors that seem to indicate missing dependencies, that might m
 | `dxaml/xcp/**` (source only) | `.\initrun.ps1 msb /q "dxaml\xcp\dxaml\dllsrv\winrt\native\Microsoft.ui.xaml.vcxproj"` |
 | Controls DLL sources under `src/controls` or `controls/idl/**` (source only) | `.\initrun.ps1 msb /q "src\controls\dll\Microsoft.UI.Xaml.Controls.vcxproj"` |
 | `dxaml/test/native/external/<area>/**` (source only) | `.\initrun.ps1 msb /q "dxaml\test\native\external\<area>\Microsoft.UI.Xaml.Tests.External.<Area>.vcxproj"` |
-| `.vcxproj`, `.vcxitems`, `.props`, `.targets`, NuGet deps | `.\initrun.ps1 .\build.cmd /q` |
-| Multiple areas or unsure | `.\initrun.ps1 .\build.cmd /q` |
+| `.vcxproj`, `.vcxitems`, `.props`, `.targets`, NuGet deps | `.\initrun.ps1 .\eng\legacy\Build.cmd /q` |
+| Multiple areas or unsure | `.\initrun.ps1 .\eng\legacy\Build.cmd /q` |
 
 Test areas: `controls`, `foundation`, `framework`, `automation`
 
@@ -92,14 +94,14 @@ This typically happens when building with the default `/m:4` parallelism on mach
 **Root Cause:** Multiple parallel cl.exe compiler instances each try to allocate large PCH memory regions, exhausting the process address space.
 
 **Fix:**
-1. Use the `/b` flag in `build.cmd` which sets `/m:2` (2 parallel processes):
+1. Use the `/b` flag in `eng\legacy\Build.cmd` which sets `/m:2` (2 parallel processes):
    ```powershell
-   .\initrun.ps1 .\build.cmd /q /b
+   .\initrun.ps1 .\eng\legacy\Build.cmd /q /b
    ```
 2. If `/b` still fails, close other memory-intensive applications (browsers, VS instances, etc.).
 3. If it keeps failing, stale PCH files from a previous build with a different compiler version may be the cause. Do a clean build:
    ```powershell
-   .\initrun.ps1 .\build.cmd /q /c /b
+   .\initrun.ps1 .\eng\legacy\Build.cmd /q /c /b
    ```
 
 ### `error C1853: precompiled header file is from a different version of the compiler`
@@ -109,7 +111,7 @@ This typically happens when building with the default `/m:4` parallelism on mach
 
 **Fix:** Do a clean build with `/c`:
 ```powershell
-.\initrun.ps1 .\build.cmd /q /c /b
+.\initrun.ps1 .\eng\legacy\Build.cmd /q /c /b
 ```
 
 ### Missing Spectre mitigation libs

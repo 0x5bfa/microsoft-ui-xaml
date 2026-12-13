@@ -1,5 +1,7 @@
 # Developer Guide
 
+For the x64 candidate, open `WinUI.slnx` in Visual Studio 2026 or run `.\Build.cmd /p:Configuration=Debug /p:Platform=x64`. See the [candidate build and test guide](../design-notes/m3-5.md). The instructions below cover the legacy product.
+
 This guide provides instructions on how to build the repo. If you encouter any errors in building WinUI or the WinUI Gallery, refer to [common errors FAQ](../common-errors-FAQ.md)
 <!-- test comment 3 -->
 Documentation related to concepts and code architecture of the repo can be found here:
@@ -31,7 +33,7 @@ coding related information to help get started with the repository.
 * Install the latest Visual Studio, then the .vsconfig file [(details)](#install-visual-studio)
 * Clone the repo [(details)](#clone-the-winui-repo)
 * In cmd, from the repo directory, run `init.cmd`. Or in PowerShell, run `init.ps1`. [(details)](#initialize-cmd-or-powershell-with-support-for-vs-build-tools)
-* Run `build.cmd` [(details)](#building-winui)
+* Run `eng\legacy\Build.cmd` [(details)](#building-winui)
 
 ## Preparing the machine for building
 
@@ -174,7 +176,7 @@ sharing props/targets files with it.  Any projects using C++/CX are and will rem
 From the root of the repo:
 
 ```
-build.cmd
+eng\legacy\Build.cmd
 ```
 
 Notes:
@@ -183,7 +185,7 @@ Notes:
 + The `/m` allows the build to spawn up to as many as many processes as there are logical CPUs
 + Did your build fail due to memory errors?  Please see the "Swap Space" section above
 
-For more information on the various ways to build, run `build.cmd /?`. There are predefined "targets" that specify
+For more information on the various ways to build, run `eng\legacy\Build.cmd /?`. There are predefined "targets" that specify
 which subsets of the code to build, such as product code, tests, or sample applications. There are also many
 "options", some unique to WinUI and some applicable to all msbuild commands. These include many useful switches such as
 `/c`, which will clear out anything in your repository created by a previous build.

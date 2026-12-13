@@ -1,5 +1,7 @@
 # Getting started with building WinUI from GitHub
 
+For the x64 candidate, open `WinUI.slnx` in Visual Studio 2026 or run `.\Build.cmd /p:Configuration=Debug /p:Platform=x64`. See the [candidate build and test guide](docs/design-notes/m3-5.md). The instructions below cover the legacy product.
+
 > [!IMPORTANT]  
 > The WinUI OSS effort is still in progress. See the [WinUI OSS Update post](https://github.com/microsoft/microsoft-ui-xaml/discussions/10700) to check the latest status. Also see [Current limitations](#current-limitations).
 
@@ -59,7 +61,7 @@ Starting with a command prompt or PowerShell at the root of your WinUI repo:
 
 2. Build the project:
    ```
-   .\build.cmd
+   .\eng\legacy\Build.cmd
    ```
 
 If the build was successful, the output should show this at the end:
@@ -73,7 +75,7 @@ See [below](#build-failures) for more information on investigating build failure
 
 To do a clean build, you can run add a `/c` parameter:
    ```
-   .\build.cmd /c
+   .\eng\legacy\Build.cmd /c
    ```
 
 ## Build output
@@ -248,7 +250,7 @@ error C1076: compiler limit: internal heap limit reached
 error C1060: compiler is out of heap space
 ```
 
-One option is to simply retry an incremental build by running `build.cmd` again. This simple
+One option is to simply retry an incremental build by running `eng\legacy\Build.cmd` again. This simple
 approach often works, but it may take multiple attempts.
 
 Another option, which is more reliable, is to limit the number of parallel compiler processes
@@ -256,7 +258,7 @@ by setting the `CL` environment variable before building. For example, in CMD:
 ```
 set CL=/MP2
 ```
-And then run the build again with `build.cmd`.
+And then run the build again with `eng\legacy\Build.cmd`.
 
 ### Install MSBuild Log Viewer
 

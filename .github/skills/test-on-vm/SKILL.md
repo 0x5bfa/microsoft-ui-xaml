@@ -16,7 +16,7 @@ This skill and script are experimental and may not be stable.
 Build the repository first. Follow the **build** skill:
 
 ```powershell
-.\initrun.ps1 .\build.cmd /q
+.\initrun.ps1 .\eng\legacy\Build.cmd /q
 ```
 
 Also verify:

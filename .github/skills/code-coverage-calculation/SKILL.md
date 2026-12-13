@@ -20,7 +20,7 @@ All commands run from the repo root. `<skill>` = `.github\skills\code-coverage-c
 
 | Check | How | If missing |
 |---|---|---|
-| Local build of the flavor (default `amd64chk`), from the current branch | The module DLL exists under `BuildOutput\bin\amd64chk\Product\`, and for MUXC/Tabular the link log `BuildOutput\obj\amd64chk\src\controls\dll` (or `dll-tabular`) `\**\link.command.1.tlog` exists | Ask before building (10+ min), then run `.\initrun.ps1 .\build.cmd /q` from the repo root. |
+| Local build of the flavor (default `amd64chk`), from the current branch | The module DLL exists under `BuildOutput\bin\amd64chk\Product\`, and for MUXC/Tabular the link log `BuildOutput\obj\amd64chk\src\controls\dll` (or `dll-tabular`) `\**\link.command.1.tlog` exists | Ask before building (10+ min), then run `.\initrun.ps1 .\eng\legacy\Build.cmd /q` from the repo root. |
 | VS Enterprise code coverage | `Microsoft.CodeCoverage.Console.exe` under `%ProgramFiles%\Microsoft Visual Studio` | Stop; the user must install it. |
 | `dotnet-coverage` | `Get-Command dotnet-coverage` | Tell the user: `dotnet tool install --global dotnet-coverage` |
 | Hyper-V rights | `Get-VM` succeeds | Stop. Ask the user to add their account (from `whoami`) to **Hyper-V Administrators** in an elevated PowerShell window, then sign out and back in. Never elevate or add group members yourself. |
@@ -88,7 +88,7 @@ username or password from memory, an earlier session, or an earlier run without 
 5. The build must contain those tests. Before instrumenting, the orchestrator lists the matching tests in
    `TestPayload\<flavor>` with TAEF (the same selection `runtests` uses on the VM) and stops in seconds if a
    filter matches none. That usually means `BuildOutput` was built from an older commit or another branch.
-   Tell the user, ask before rebuilding (`.\initrun.ps1 .\build.cmd /q`), then rerun with `-RefreshPayload`.
+   Tell the user, ask before rebuilding (`.\initrun.ps1 .\eng\legacy\Build.cmd /q`), then rerun with `-RefreshPayload`.
 
 **B. Not in `src\controls`: investigate `dxaml` (MUX, `Microsoft.ui.xaml.dll`) and get approval**
 
