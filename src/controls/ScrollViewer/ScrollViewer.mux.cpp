@@ -208,14 +208,30 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void ScrollViewer::from_bar(bool horizontal, Primitives::ScrollEventArgs const& args)
     {
-        auto track = args.ScrollEventType() == Primitives::ScrollEventType::ThumbTrack;
-        if (track && IsDeferredScrollingEnabled()) return;
-        auto value = track ? args.NewValue() : snap(horizontal, args.NewValue());
-        if (horizontal) ChangeView(value, nullptr, nullptr, true);
-        else ChangeView(nullptr, value, nullptr, true);
+        auto& origin = dragStart[horizontal ? 0 : 1];
+        if (args.ScrollEventType() == Primitives::ScrollEventType::ThumbTrack)
+        {
+            if (IsDeferredScrollingEnabled()) return;
+            if (!origin) origin = horizontal ? HorizontalOffset() : VerticalOffset();
+            if (timer) timer.Stop();
+            timer = nullptr;
+            auto next = make<ScrollViewerView>(horizontal ? args.NewValue() : HorizontalOffset(),
+                horizontal ? VerticalOffset() : args.NewValue(), ZoomFactor());
+            apply(next, next, true, false);
+            return;
+        }
+        auto start = std::exchange(origin, std::nullopt);
+        auto value = snap(horizontal, args.NewValue(), start);
+        bool moved = horizontal ? ChangeView(value, nullptr, nullptr, true) : ChangeView(nullptr, value, nullptr, true);
+        // EndScroll closes the sequence even if the last ThumbTrack reached the final offset.
+        if (start && !moved)
+        {
+            auto view = make<ScrollViewerView>(HorizontalOffset(), VerticalOffset(), ZoomFactor());
+            apply(view, view, false, false);
+        }
     }
 
-    double ScrollViewer::snap(bool horizontal, double position)
+    double ScrollViewer::snap(bool horizontal, double position, std::optional<double> origin)
     {
         auto mode = horizontal ? HorizontalSnapPointsType() : VerticalSnapPointsType();
         auto info = Content().try_as<Primitives::IScrollSnapPointsInfo>();
@@ -223,7 +239,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto axis = horizontal ? Orientation::Horizontal : Orientation::Vertical;
         auto alignment = horizontal ? HorizontalSnapPointsAlignment() : VerticalSnapPointsAlignment();
         auto length = horizontal ? ViewportWidth() : ViewportHeight();
-        auto current = horizontal ? HorizontalOffset() : VerticalOffset();
+        auto current = origin.value_or(horizontal ? HorizontalOffset() : VerticalOffset());
         auto shift = alignment == Primitives::SnapPointsAlignment::Far ? length :
             alignment == Primitives::SnapPointsAlignment::Center ? length / 2 : 0.;
         auto single = mode == SnapPointsType::MandatorySingle || mode == SnapPointsType::OptionalSingle;
@@ -252,28 +268,41 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         return result;
     }
 
+    float ScrollViewer::snap_zoom(float factor, float origin)
+    {
+        auto mode = ZoomSnapPointsType();
+        if (mode == SnapPointsType::None || factor == origin) return factor;
+        auto single = mode == SnapPointsType::MandatorySingle || mode == SnapPointsType::OptionalSingle;
+        float distance = INFINITY, result = factor;
+        for (auto point : ZoomSnapPoints())
+        {
+            if (point < MinZoomFactor() || point > MaxZoomFactor()) continue;
+            if (single && (point - origin) * (factor - origin) <= 0) continue;
+            auto delta = std::abs(point - (single ? origin : factor));
+            if (delta < distance) { result = point; distance = delta; }
+        }
+        if ((mode == SnapPointsType::Optional || mode == SnapPointsType::OptionalSingle) &&
+            std::abs(factor - result) > factor * .1f) return factor;
+        return result;
+    }
+
+    bool ScrollViewer::zoom_at(float factor, double x, double y)
+    {
+        factor = std::clamp(snap_zoom(factor, ZoomFactor()), MinZoomFactor(), MaxZoomFactor());
+        auto ratio = factor / ZoomFactor();
+        return ChangeView((HorizontalOffset() + x) * ratio - x, (VerticalOffset() + y) * ratio - y, factor, true);
+    }
+
     void ScrollViewer::OnPointerWheelChanged(Input::PointerRoutedEventArgs const& args)
     {
         if (!IsEnabled()) return;
         auto point = args.GetCurrentPoint(self());
         auto delta = point.Properties().MouseWheelDelta() * .4;
-        if ((args.KeyModifiers() & Modifiers::Control) != Modifiers::None && ZoomMode() == Controls::ZoomMode::Enabled)
+        if ((args.KeyModifiers() & Modifiers::Control) != Modifiers::None)
         {
-            float factor = ZoomFactor() * float(std::pow(1.1, delta / 48.));
-            if (ZoomSnapPointsType() != SnapPointsType::None)
-            {
-                auto distance = INFINITY;
-                for (auto value : ZoomSnapPoints())
-                    if ((value - ZoomFactor()) * delta > 0 && std::abs(value - ZoomFactor()) < distance)
-                    {
-                        factor = value;
-                        distance = std::abs(value - ZoomFactor());
-                    }
-            }
-            auto ratio = std::clamp(factor, MinZoomFactor(), MaxZoomFactor()) / ZoomFactor();
+            if (ZoomMode() != Controls::ZoomMode::Enabled) return;
             auto p = point.Position();
-            args.Handled(ChangeView((HorizontalOffset() + p.X) * ratio - p.X,
-                (VerticalOffset() + p.Y) * ratio - p.Y, factor, true) || !IsZoomChainingEnabled());
+            args.Handled(zoom_at(ZoomFactor() * float(std::pow(1.1, delta / 48.)), p.X, p.Y) || !IsZoomChainingEnabled());
             return;
         }
         bool horizontal = point.Properties().IsHorizontalMouseWheel();
@@ -293,6 +322,17 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void ScrollViewer::OnKeyDown(Input::KeyRoutedEventArgs const& args)
     {
         if (!IsEnabled()) return;
+        if ((GetKeyState(VK_CONTROL) & 0x8000) && ZoomMode() == Controls::ZoomMode::Enabled)
+        {
+            auto add = args.Key() == Key::Add || int(args.Key()) == VK_OEM_PLUS;
+            auto subtract = args.Key() == Key::Subtract || int(args.Key()) == VK_OEM_MINUS;
+            if (add || subtract)
+            {
+                args.Handled(zoom_at(ZoomFactor() * (add ? 1.1f : 1.f / 1.1f), ViewportWidth() / 2, ViewportHeight() / 2)
+                    || !IsZoomChainingEnabled());
+                return;
+            }
+        }
         double x = HorizontalOffset(), y = VerticalOffset();
         switch (args.Key())
         {

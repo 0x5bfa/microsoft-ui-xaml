@@ -17,16 +17,20 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         static auto DefaultVerticalScrollMode() { return Controls::ScrollMode::Enabled; }
         static auto DefaultHorizontalScrollMode() { return Controls::ScrollMode::Enabled; }
         static auto DefaultVerticalScrollBarVisibility() { return Controls::ScrollBarVisibility::Visible; }
-        static auto DefaultComputedVerticalScrollBarVisibility() { return Xaml::Visibility::Collapsed; }
-        static auto DefaultComputedHorizontalScrollBarVisibility() { return Xaml::Visibility::Collapsed; }
+        static auto DefaultComputedVerticalScrollBarVisibility() { return Xaml::Visibility::Visible; }
+        static auto DefaultComputedHorizontalScrollBarVisibility() { return Xaml::Visibility::Visible; }
         static bool DefaultIsHorizontalRailEnabled() { return true; }
         static bool DefaultIsVerticalRailEnabled() { return true; }
         static bool DefaultIsHorizontalScrollChainingEnabled() { return true; }
         static bool DefaultIsVerticalScrollChainingEnabled() { return true; }
+        static bool DefaultIsZoomChainingEnabled() { return true; }
+        static auto DefaultHorizontalSnapPointsType() { return SnapPointsType::Optional; }
+        static auto DefaultVerticalSnapPointsType() { return SnapPointsType::Optional; }
+        static auto DefaultZoomSnapPointsType() { return SnapPointsType::Optional; }
         static bool DefaultIsScrollInertiaEnabled() { return true; }
         static bool DefaultIsZoomInertiaEnabled() { return true; }
         static bool DefaultBringIntoViewOnFocusChange() { return true; }
-        static auto DefaultZoomMode() { return Controls::ZoomMode::Disabled; }
+        static auto DefaultZoomMode() { return Controls::ZoomMode::Enabled; }
         Peer OnCreateAutomationPeer() override;
         Object initial(Property const&) override;
         void OnKeyDown(Input::KeyRoutedEventArgs const&) override;
@@ -58,7 +62,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         UI::Dispatching::DispatcherQueueTimer timer{ nullptr };
         void apply(View const&, View const&, bool intermediate, bool inertia);
         void sync_bars();
-        double snap(bool horizontal, double position);
+        std::optional<double> dragStart[2];
+        double snap(bool horizontal, double position, std::optional<double> origin = std::nullopt);
+        float snap_zoom(float factor, float origin);
+        bool zoom_at(float factor, double x, double y);
         void from_bar(bool horizontal, Primitives::ScrollEventArgs const&);
     };
 }
