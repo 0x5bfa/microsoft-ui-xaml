@@ -11,6 +11,7 @@
 #include "runtime/RoutedEventArgs/RoutedEventArgs.mux.h"
 #include "runtime/UIElement/UIElement.mux.h"
 #include "runtime/WinRT/Host.h"
+#include "runtime/XamlUICommand/CommandBindings.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
@@ -30,8 +31,51 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 
     ButtonBase::~ButtonBase()
     {
-        try { if (auto cmd = subscribed.get()) cmd.CanExecuteChanged(command_token); }
+        try { unsubscribe_command(subscribed.get()); }
         catch (hresult_error const&) { /* The command has disconnected. */ }
+    }
+
+    void ButtonBase::subscribe_command(Input::ICommand const& cmd)
+    {
+        if (!cmd || command_token) return;
+        auto token = cmd.CanExecuteChanged([weak = get_weak()](auto const&, auto const&)
+        {
+            if (auto pin = weak.get()) pin->refresh_command();
+        });
+        // A custom event accessor can replace Command while adding the handler.
+        if (Command() != cmd || command_token)
+        {
+            cmd.CanExecuteChanged(token);
+            return;
+        }
+        command_token = token;
+        // Only final release needs a weak lookup. Replacement and tree removal
+        // also work for commands that do not implement IWeakReferenceSource.
+        if (cmd.try_as<::IWeakReferenceSource>()) subscribed = cmd;
+    }
+
+    void ButtonBase::unsubscribe_command(Input::ICommand const& cmd)
+    {
+        auto token = std::exchange(command_token, std::nullopt);
+        subscribed = {};
+        if (token && cmd) cmd.CanExecuteChanged(*token);
+    }
+
+    void ButtonBase::changing_root(bool live)
+    {
+        auto cmd = Command();
+        if (!live)
+        {
+            unsubscribe_command(cmd);
+            return;
+        }
+        commanding::validate_for_tree(cmd);
+        if (cmd && !command_token)
+        {
+            subscribe_command(cmd);
+            // CanExecute may have changed while this button was detached.
+            refresh_command();
+        }
     }
 
     void ButtonBase::replaced(Property const& key, Object const& old, Object const& next)
@@ -46,16 +90,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         }
         if (&key == &CommandDescriptor)
         {
-            if (auto cmd = old.try_as<Input::ICommand>()) cmd.CanExecuteChanged(command_token);
-            subscribed = {};
-            if (auto cmd = Command())
-            {
-                command_token = cmd.CanExecuteChanged([weak = get_weak()](auto&, auto&)
-                {
-                    if (auto pin = weak.get()) pin->refresh_command();
-                });
-                subscribed = cmd;
-            }
+            unsubscribe_command(old.try_as<Input::ICommand>());
+            auto target = element();
+            commanding::update_bindings(target, old, nullptr, ContentProperty());
+            if (Command() != next) return;
+            subscribe_command(next.try_as<Input::ICommand>());
+            if (Command() != next) return;
+            commanding::update_bindings(target, nullptr, next, ContentProperty());
         }
         if (&key == &CommandDescriptor || &key == &CommandParameterDescriptor) refresh_command();
     }
@@ -76,8 +117,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 
     void ButtonBase::refresh_command()
     {
+        auto revision = ++commandRevision;
         auto cmd = Command();
-        if (cmd && !cmd.CanExecute(CommandParameter())) update(IsEnabledDescriptor, Source::Coercion, box_value(false));
+        bool canExecute = !cmd || cmd.CanExecute(CommandParameter());
+        // A nested Command or CommandParameter change has already updated IsEnabled.
+        if (revision != commandRevision) return;
+        if (!canExecute) update(IsEnabledDescriptor, Source::Coercion, box_value(false));
         else update(IsEnabledDescriptor, Source::Coercion, std::nullopt);
     }
 
@@ -146,7 +191,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         args->original.set(self());
         raise<Xaml::RoutedEventHandler>(L"Microsoft.UI.Xaml.Controls.Primitives.ButtonBase.Click",
             self(), args.as<Xaml::RoutedEventArgs>());
-        if (auto cmd = Command(); cmd && cmd.CanExecute(CommandParameter())) cmd.Execute(CommandParameter());
+        if (auto cmd = Command())
+        {
+            auto parameter = CommandParameter();
+            if (cmd.CanExecute(parameter)) cmd.Execute(parameter);
+        }
         clicked();
         if (auto current = peer.get())
             current.RaiseAutomationEvent(Automation::Peers::AutomationEvents::InvokePatternOnInvoked);
