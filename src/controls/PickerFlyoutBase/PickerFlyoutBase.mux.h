@@ -25,8 +25,16 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         template<class T>
         winrt::Windows::Foundation::IAsyncOperation<T> show(Xaml::FrameworkElement target)
         {
-            tracking.check_thread();
-            if (!target || pending || IsOpen()) throw hresult_illegal_method_call();
+            validate_show(target);
+            return begin_show<T>(std::move(target));
+        }
+
+    private:
+        void validate_show(Xaml::FrameworkElement const&);
+
+        template<class T>
+        winrt::Windows::Foundation::IAsyncOperation<T> begin_show(Xaml::FrameworkElement target)
+        {
             auto lifetime = get_strong();
             auto request = std::make_shared<Request>();
             pending = request;
@@ -46,6 +54,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
                     else if (queue) queue.TryEnqueue(stop);
                 });
                 ShowAt(target);
+                if (!request->ready && !IsOpen()) throw hresult_illegal_method_call();
                 co_await Wait{ *request };
                 if (cancel()) throw hresult_canceled();
                 if constexpr (std::is_same_v<T, bool>) co_return !!request->result;
@@ -58,7 +67,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
             }
         }
 
-    private:
         struct Request
         {
             Object result{ nullptr };

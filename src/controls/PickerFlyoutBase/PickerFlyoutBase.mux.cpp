@@ -9,6 +9,19 @@
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
+    void PickerFlyoutBase::validate_show(Xaml::FrameworkElement const& target)
+    {
+        using mux::runtime::localized_string;
+        using mux::runtime::StringTable;
+        tracking.check_thread();
+        if (!target) throw hresult_invalid_argument();
+        // Report start failures synchronously, before creating the async operation.
+        if (pending) throw hresult_error(E_ASYNC_OPERATION_NOT_STARTED, localized_string(5530,
+            L"Only a single async operation can be in progress for a given flyout instance.", StringTable::Phone));
+        if (IsOpen()) throw hresult_error(E_ASYNC_OPERATION_NOT_STARTED, localized_string(5533,
+            L"Async operation cannot be started on a flyout that is already open.", StringTable::Phone));
+    }
+
     void PickerFlyoutBase::complete(Object const& value)
     {
         if (auto request = std::exchange(pending, nullptr))
