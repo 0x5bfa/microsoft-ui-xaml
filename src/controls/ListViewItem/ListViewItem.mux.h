@@ -27,6 +27,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         {
             return Automation::Peers::ListViewItemAutomationPeer(self().as<Controls::ListViewItem>());
         }
+        void OnPointerPressed(Input::PointerRoutedEventArgs const&) override;
         bool pointer_over() const { return pointerOver; }
         bool is_pressed() const { return pressed; }
         Visual default_content() override;

@@ -26,5 +26,13 @@
   "Controls.ListViewHeaderItem": "",
   "Automation.Peers.ListViewHeaderItemAutomationPeer": "",
   "Controls.GridViewHeaderItem": "",
-  "Automation.Peers.GridViewHeaderItemAutomationPeer": ""
+  "Automation.Peers.GridViewHeaderItemAutomationPeer": "",
+  "Controls.ListViewBase": "SelectedItems SelectedRanges ScrollIntoView SelectAll LoadMoreItemsAsync SetDesiredContainerUpdateDuration SelectRange DeselectRange IsDragSource TryStartConnectedAnimationAsync PrepareConnectedAnimation InitializeViewChange CompleteViewChange MakeVisible StartViewChangeFrom StartViewChangeTo CompleteViewChangeFrom CompleteViewChangeTo",
+  "Controls.ListView": "",
+  "Controls.GridView": "",
+  "Automation.Peers.ListViewBaseAutomationPeer": "DropEffect DropEffects",
+  "Automation.Peers.ListViewAutomationPeer": "",
+  "Automation.Peers.ListViewItemDataAutomationPeer": "ScrollIntoView",
+  "Automation.Peers.GridViewAutomationPeer": "",
+  "Automation.Peers.GridViewItemDataAutomationPeer": "ScrollIntoView"
 }

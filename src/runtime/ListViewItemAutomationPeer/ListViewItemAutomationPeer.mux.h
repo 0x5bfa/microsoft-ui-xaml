@@ -11,6 +11,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
     {
         explicit ListViewItemAutomationPeer(Controls::ListViewItem const& value) { owner = value; }
         hstring GetClassNameCore() override { return L"ListViewItem"; }
+        Object GetPatternCore(Pattern const&) override;
         Type GetAutomationControlTypeCore() override { return Type::ListItem; }
     };
 }

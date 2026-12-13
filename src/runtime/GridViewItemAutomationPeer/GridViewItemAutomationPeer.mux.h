@@ -11,6 +11,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
     {
         explicit GridViewItemAutomationPeer(Controls::GridViewItem const& value) { owner = value; }
         hstring GetClassNameCore() override { return L"GridViewItem"; }
+        Object GetPatternCore(Pattern const&) override;
         Type GetAutomationControlTypeCore() override { return Type::ListItem; }
     };
 }
