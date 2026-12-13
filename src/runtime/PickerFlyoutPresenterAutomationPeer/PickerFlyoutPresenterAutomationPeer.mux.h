@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include "runtime/Resources/Strings.h"
+
 #include "Automation.Peers.PickerFlyoutPresenterAutomationPeer.mux.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
@@ -11,6 +13,15 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
     {
         explicit PickerFlyoutPresenterAutomationPeer(Controls::PickerFlyoutPresenter const& value) { owner = value; }
         Type GetAutomationControlTypeCore() override { return Type::Pane; }
+        hstring GetNameCore() override
+        {
+            if (auto element = owner.get())
+            {
+                auto name = Automation::AutomationProperties::GetName(element);
+                if (!name.empty()) return name;
+            }
+            return mux::runtime::localized_string(5239, L"picker", mux::runtime::StringTable::Phone);
+        }
         hstring GetClassNameCore() override { return L"PickerFlyoutPresenter"; }
     };
 }

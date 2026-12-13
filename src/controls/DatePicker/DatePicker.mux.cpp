@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/Resources/Strings.h"
 #include "controls/DatePicker/DatePicker.mux.h"
 #include "controls/DatePicker/PickerCalendar.h"
 #include "controls/DatePickerValueChangedEventArgs/DatePickerValueChangedEventArgs.mux.h"
@@ -238,6 +239,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         picker.DayFormat(DayFormat());
         picker.MonthFormat(MonthFormat());
         picker.YearFormat(YearFormat());
+        auto title = Primitives::PickerFlyoutBase::GetTitle(self());
+        if (title.empty()) title = mux::runtime::localized_string(5030, L"CHOOSE A DATE", mux::runtime::StringTable::Phone);
+        Primitives::PickerFlyoutBase::SetTitle(picker, title);
         picker.LightDismissOverlayMode(LightDismissOverlayMode());
         auto selected = SelectedDate();
         picker.Date(std::clamp(selected ? selected.Value() : winrt::clock::now(), low, high));

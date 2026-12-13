@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/Resources/Strings.h"
 #include "controls/ItemsPickedEventArgs/ItemsPickedEventArgs.mux.h"
 #include "controls/ListPickerFlyout/ListPickerFlyout.mux.h"
 #include "controls/ListPickerFlyoutPresenter/ListPickerFlyoutPresenter.mux.h"
@@ -15,6 +16,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     ListPickerFlyout::ListPickerFlyout()
     {
+        initialize(TitleDescriptor, box_value(localized_string(5032, L"CHOOSE AN ITEM", StringTable::Phone)));
         auto selected = make_self<ObjectVector<Object>>();
         selected->changed = [weak = get_weak()](auto const&, auto const& values)
         {

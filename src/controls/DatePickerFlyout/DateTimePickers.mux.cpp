@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/Resources/Strings.h"
 #include "controls/DatePickedEventArgs/DatePickedEventArgs.mux.h"
 #include "controls/DatePickerFlyout/DatePickerFlyout.mux.h"
 #include "controls/DatePickerFlyoutPresenter/DatePickerFlyoutPresenter.mux.h"
@@ -41,15 +42,18 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         std::array indexes{ 0, 1, 2 };
         std::sort(indexes.begin(), indexes.end(), [&](int a, int b) { return positions[a] < positions[b]; });
         std::array visible{ YearVisible(), MonthVisible(), DayVisible() };
+        static constexpr uint32_t ids[]{ 5233, 5232, 5231 };
+        static constexpr wchar_t const* names[]{ L"year", L"month", L"day" };
         labels = {};
         for (auto index : indexes)
-            if (visible[index]) row.Children().Append(field(labels[index], [index](Picker& owner, int step)
+            if (visible[index]) row.Children().Append(field(labels[index],
+                mux::runtime::localized_string(ids[index], names[index], mux::runtime::StringTable::Phone), [index](Picker& owner, int step)
             {
                 static_cast<DatePickerFlyout&>(owner).change(index, step);
             }));
         refresh();
         auto view = make_self<DatePickerFlyoutPresenter>();
-        view->panel.set(panel_for(row, true));
+        view->panel.set(panel_for(row, true, true));
         return view.as<Controls::Control>();
     }
 
@@ -117,14 +121,17 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         row.Orientation(Controls::Orientation::Horizontal);
         labels = {};
         int count = ClockIdentifier() == L"12HourClock" ? 3 : 2;
+        static constexpr uint32_t ids[]{ 5236, 5235, 5237 };
+        static constexpr wchar_t const* names[]{ L"hour", L"minute", L"period" };
         for (int index = 0; index < count; ++index)
-            row.Children().Append(field(labels[index], [index](Picker& owner, int step)
+            row.Children().Append(field(labels[index],
+                mux::runtime::localized_string(ids[index], names[index], mux::runtime::StringTable::Phone), [index](Picker& owner, int step)
             {
                 static_cast<TimePickerFlyout&>(owner).change(index, step);
             }));
         refresh();
         auto view = make_self<TimePickerFlyoutPresenter>();
-        view->panel.set(panel_for(row, true));
+        view->panel.set(panel_for(row, true, true));
         return view.as<Controls::Control>();
     }
 

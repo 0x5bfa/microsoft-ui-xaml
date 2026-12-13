@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/Resources/Strings.h"
 #include "controls/PickerFlyout/PickerFlyout.mux.h"
 #include "controls/PickerFlyoutBase/PickerFlyoutBase.mux.h"
 #include "controls/PickerFlyoutPresenter/PickerFlyoutPresenter.mux.h"
@@ -49,19 +50,20 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         return view;
     }
 
-    Controls::StackPanel PickerFlyoutBase::field(weak_ref<Controls::TextBlock>& label,
+    Controls::StackPanel PickerFlyoutBase::field(weak_ref<Controls::TextBlock>& label, hstring const& name,
         std::function<void(PickerFlyoutBase&, int)> change)
     {
         Controls::StackPanel column;
         Controls::TextBlock text;
         label = text;
+        Automation::AutomationProperties::SetName(column, name);
         column.Children().Append(action(L"+", [change](auto& owner) { change(owner, 1); }));
         column.Children().Append(text);
         column.Children().Append(action(L"\u2212", [change](auto& owner) { change(owner, -1); }));
         return column;
     }
 
-    Controls::StackPanel PickerFlyoutBase::panel_for(Xaml::UIElement const& content, bool buttons)
+    Controls::StackPanel PickerFlyoutBase::panel_for(Xaml::UIElement const& content, bool buttons, bool dateTime)
     {
         Controls::StackPanel panel;
         panel.Background(Media::SolidColorBrush({ 255, 255, 255, 255 }));
@@ -79,8 +81,18 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         {
             Controls::StackPanel row;
             row.Orientation(Controls::Orientation::Horizontal);
-            row.Children().Append(action(L"\u2713", [](auto& owner) { owner.confirm(); }));
-            row.Children().Append(action(L"\u00d7", [](auto& owner) { owner.Hide(); }));
+            using mux::runtime::localized_string;
+            using mux::runtime::StringTable;
+            auto done = localized_string(5130, L"Done", StringTable::Phone);
+            auto cancel = localized_string(5131, L"Cancel", StringTable::Phone);
+            auto accept = action(dateTime ? hstring(L"\u2713") : done, [](auto& owner) { owner.confirm(); });
+            auto dismiss = action(dateTime ? hstring(L"\u00d7") : cancel, [](auto& owner) { owner.Hide(); });
+            Automation::AutomationProperties::SetName(accept, dateTime ?
+                localized_string(5602, L"Accept", StringTable::Phone) : done);
+            Automation::AutomationProperties::SetName(dismiss, dateTime ?
+                localized_string(5603, L"Dismiss", StringTable::Phone) : cancel);
+            row.Children().Append(accept);
+            row.Children().Append(dismiss);
             panel.Children().Append(row);
         }
         return panel;

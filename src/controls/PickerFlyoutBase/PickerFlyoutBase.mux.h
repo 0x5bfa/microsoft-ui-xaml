@@ -17,8 +17,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
     protected:
         void complete(Object const&);
         Controls::Control present(Xaml::UIElement const& content, bool buttons);
-        Controls::StackPanel panel_for(Xaml::UIElement const& content, bool buttons);
-        Controls::StackPanel field(weak_ref<Controls::TextBlock>& label, std::function<void(PickerFlyoutBase&, int)>);
+        Controls::StackPanel panel_for(Xaml::UIElement const& content, bool buttons, bool dateTime = false);
+        Controls::StackPanel field(weak_ref<Controls::TextBlock>& label, hstring const& name,
+            std::function<void(PickerFlyoutBase&, int)>);
         Controls::Button action(hstring const&, std::function<void(PickerFlyoutBase&)>);
 
         template<class T>

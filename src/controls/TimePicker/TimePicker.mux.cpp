@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/Resources/Strings.h"
 #include "controls/TimePicker/TimePicker.mux.h"
 #include "controls/TimePickerFlyout/TimePickerFlyout.mux.h"
 #include "controls/DatePicker/PickerCalendar.h"
@@ -181,6 +182,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
         picker.ClockIdentifier(ClockIdentifier());
         picker.MinuteIncrement(MinuteIncrement());
+        auto title = Primitives::PickerFlyoutBase::GetTitle(self());
+        if (title.empty()) title = mux::runtime::localized_string(5031, L"CHOOSE A TIME", mux::runtime::StringTable::Phone);
+        Primitives::PickerFlyoutBase::SetTitle(picker, title);
         picker.LightDismissOverlayMode(LightDismissOverlayMode());
         auto selected = SelectedTime();
         picker.Time(selected ? selected.Value() : TimePickerFlyout::DefaultTime());
