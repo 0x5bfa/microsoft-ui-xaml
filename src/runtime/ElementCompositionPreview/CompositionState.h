@@ -20,6 +20,7 @@ namespace mux::runtime
 
         std::vector<std::shared_ptr<LayoutTransition>> overlays;
         std::vector<std::weak_ptr<LayoutTransition>> copies;
+        std::optional<winrt::Windows::Foundation::Rect> reparent;
         bool redirected();
         void draw_transitions(Surface&, double);
         void connect_transitions(xaml::XamlRoot const&);

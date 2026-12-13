@@ -3,11 +3,14 @@
 
 #include "Runtime.h"
 #include "LayoutTransitionElementUtilities.mux.h"
+#include "runtime/Transition/Transition.mux.h"
+#include "runtime/LayoutTransitionElementUtilities/Transitions.h"
 #include "runtime/UIElement/UIElement.mux.h"
 
 namespace mux::runtime
 {
     using Node = xaml::implementation::UIElement;
+    using Board = xaml::Media::Animation::Storyboard;
     using Preview = xaml::Hosting::ElementCompositionPreview;
 
     // Keep overlays out of the panel's child collection and normal layout.
@@ -15,18 +18,23 @@ namespace mux::runtime
     struct LayoutTransition
     {
         winrt::weak_ref<Visual> source;
-        tracker_ref<Visual> proxy;
+        tracker_ref<Visual> proxy, held;
+        tracker_ref<Board> animation;
+        winrt::event_token completion{};
+        Point origin{};
+        bool playing{}, unloading{}, attached{ true };
         winrt::Microsoft::UI::Composition::CompositionVisualSurface sample{ nullptr };
         winrt::Microsoft::UI::Composition::SpriteVisual sprite{ nullptr };
 
         LayoutTransition(Node& owner, Visual const& from, Visual const& element)
-            : source(from), proxy(owner.tracking)
+            : source(from), proxy(owner.tracking), held(owner.tracking), animation(owner.tracking)
         {
             proxy.set(element);
         }
 
         void draw(Surface& surface, double alpha)
         {
+            if (!attached) return;
             auto from = source.get();
             auto element = proxy.get();
             if (!from || !element || !element.XamlRoot() || from.XamlRoot() != element.XamlRoot() ||
@@ -47,10 +55,162 @@ namespace mux::runtime
             sample.SourceSize({ size.Width, size.Height });
             sprite.Size({ size.Width, size.Height });
             element.Measure(size);
-            element.Arrange({ 0, 0, size.Width, size.Height });
+            element.Arrange({ origin.X, origin.Y, size.Width, size.Height });
             if (Node::node(element).visual_parent()) Node::node(element).draw(surface, alpha);
         }
     };
+
+    namespace transitions
+    {
+        using Trigger = xaml::TransitionTrigger;
+        using Parent = xaml::TransitionParent;
+        using Effect = xaml::Media::Animation::implementation::Transition;
+        using Layer = xaml::Internal::implementation::LayoutTransitionElementUtilities;
+
+        static bool is_proxy(Visual const& parent, Visual const& element)
+        {
+            auto& state = Node::node(parent).compositionState;
+            return state && std::any_of(state->overlays.begin(), state->overlays.end(),
+                [&](auto const& layer) { return layer->proxy.get() == element; });
+        }
+
+        static auto collection(Node& item, Visual const& parent)
+        {
+            auto list = item.Transitions();
+            if (!list && parent)
+            {
+                if (auto panel = parent.try_as<xaml::Controls::Panel>()) list = panel.ChildrenTransitions();
+                else if (auto presenter = parent.try_as<xaml::Controls::ContentPresenter>()) list = presenter.ContentTransitions();
+                else if (auto content = parent.try_as<xaml::Controls::ContentControl>()) list = content.ContentTransitions();
+            }
+            return list;
+        }
+
+        static void finish(std::shared_ptr<LayoutTransition> const& layer)
+        {
+            if (!layer->playing) return;
+            auto proxy = layer->proxy.get();
+            auto element = layer->source.get();
+            auto parent = Node::node(proxy).visual_parent();
+            auto animation = layer->animation.get();
+            auto unloading = layer->unloading;
+            layer->playing = false;
+            animation.Completed(layer->completion);
+            animation.Stop();
+            if (!parent || !element) return;
+            Layer::DestroyLayoutTransitionElement(element, parent, proxy);
+            auto& item = Node::node(element);
+            if (unloading && !item.visual_parent() && !item.compositionState->redirected())
+                item.connect(nullptr);
+        }
+
+        void cancel(Node& item)
+        {
+            if (!item.compositionState) return;
+            auto copies = item.compositionState->copies;
+            for (auto& weak : copies)
+                if (auto layer = weak.lock()) finish(layer);
+        }
+
+        static bool run(Node& item, Rect const& previous, Trigger trigger)
+        {
+            auto parent = item.visual_parent();
+            auto root = item.XamlRoot();
+            if (!root || !parent || is_proxy(parent, item.self())) return false;
+            auto list = collection(item, parent);
+            if (!list || !list.Size()) return false;
+            BOOL enabled = TRUE;
+            SystemParametersInfoW(SPI_GETCLIENTAREAANIMATION, 0, &enabled, 0);
+            if (!enabled) return false;
+
+            auto source = item.self();
+            auto siblings = Node::node(parent).children();
+            auto index = uint32_t(std::find(siblings.begin(), siblings.end(), source) - siblings.begin());
+            bool started{};
+            try
+            {
+                for (auto const& effect : list)
+                {
+                    auto transition = effect.try_as<xaml::Media::Animation::ITransitionPrivate>();
+                    if (!transition || !transition.ParticipatesInTransition(source, trigger)) continue;
+                    auto boards = winrt::single_threaded_vector<Board>();
+                    auto placement = Parent::ParentToCommonParent;
+                    transition.CreateStoryboard(source, previous, item.bounds, trigger, boards, placement);
+                    if (!boards.Size()) continue;
+
+                    auto target = parent;
+                    if (placement == Parent::ParentToRoot) target = root.Content();
+                    else if (placement == Parent::ParentToGrandParent)
+                        if (auto grand = Node::node(parent).visual_parent()) target = grand;
+                    auto origin = parent.TransformToVisual(target).TransformPoint({ item.bounds.X, item.bounds.Y });
+                    auto delay = Effect::stagger(effect, index);
+                    for (auto const& board : boards)
+                    {
+                        auto proxy = Layer::CreateLayoutTransitionElement(source, target);
+                        auto layer = Node::node(target).compositionState->overlays.back();
+                        layer->origin = origin;
+                        layer->animation.set(board);
+                        layer->unloading = trigger == Trigger::Unload;
+                        if (layer->unloading) layer->held.set(source);
+                        layer->playing = true;
+                        Effect::prepare(board, proxy);
+                        if (delay.count())
+                        {
+                            auto start = delay;
+                            if (auto offset = board.BeginTime()) start += offset.Value();
+                            board.BeginTime(start);
+                        }
+                        layer->completion = board.Completed([weak = std::weak_ptr<LayoutTransition>(layer)](auto&&, auto&&)
+                        {
+                            if (auto current = weak.lock()) finish(current);
+                        });
+                        board.Begin();
+                        started |= layer->playing;
+                    }
+                }
+            }
+            catch (...)
+            {
+                cancel(item);
+                throw;
+            }
+            return started;
+        }
+
+        void interrupt_unload(Node& item)
+        {
+            auto state = item.compositionState;
+            if (!state || !item.presented) return;
+            for (auto const& weak : state->copies)
+                if (auto layer = weak.lock(); layer && layer->playing && layer->unloading)
+                {
+                    auto previous = *item.presented;
+                    cancel(item);
+                    state->reparent = previous;
+                    return;
+                }
+        }
+
+        bool unload(Node& item)
+        {
+            cancel(item);
+            auto host = item.host();
+            return item.presented && host && host->composition && !host->closing &&
+                run(item, *item.presented, Trigger::Unload);
+        }
+
+        void present(Node& item)
+        {
+            cancel(item);
+            if (auto state = item.compositionState; state && state->reparent)
+            {
+                auto previous = *state->reparent;
+                state->reparent.reset();
+                run(item, previous, Trigger::Reparent);
+            }
+            else run(item, item.presented.value_or(item.bounds), item.presented ? Trigger::Layout : Trigger::Load);
+        }
+    }
 
     void CompositionState::draw_transitions(Surface& surface, double alpha)
     {
@@ -62,12 +222,20 @@ namespace mux::runtime
     {
         auto snapshot = overlays;
         for (auto const& layer : snapshot)
-            if (auto element = layer->proxy.get()) Node::node(element).connect(root);
+        {
+            if (!root && layer->playing) transitions::finish(layer);
+            else if (layer->attached)
+                if (auto element = layer->proxy.get()) Node::node(element).connect(root);
+        }
     }
 
     bool CompositionState::redirected()
     {
-        std::erase_if(copies, [](auto const& weak) { return weak.expired(); });
+        std::erase_if(copies, [](auto const& weak)
+        {
+            auto layer = weak.lock();
+            return !layer || !layer->attached;
+        });
         return !copies.empty();
     }
 }
@@ -120,10 +288,13 @@ namespace winrt::Microsoft::UI::Xaml::Internal::implementation
         auto& overlays = owner.compositionState->overlays;
         auto removed = std::erase_if(overlays, [&](auto const& layer)
         {
-            return layer->source.get() == source && layer->proxy.get() == proxy;
+            if (layer->source.get() != source || layer->proxy.get() != proxy) return false;
+            layer->attached = false;
+            return true;
         });
         if (!removed) throw hresult_invalid_argument();
         Preview::SetElementChildVisual(proxy, nullptr);
+        Node::node(proxy).presented.reset();
         owner.orphan(proxy);
     }
 }

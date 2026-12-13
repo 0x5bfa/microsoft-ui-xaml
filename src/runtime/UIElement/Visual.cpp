@@ -4,6 +4,7 @@
 #include "Runtime.h"
 #include "runtime/PlaneProjection/ProjectionMatrix.h"
 #include "runtime/UIElement/UIElement.mux.h"
+#include "runtime/LayoutTransitionElementUtilities/Transitions.h"
 #include "runtime/WindowsXamlManager/WindowsXamlManager.mux.h"
 #include "runtime/WinRT/Host.h"
 
@@ -26,13 +27,12 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     namespace
     {
         namespace comp = winrt::Microsoft::UI::Composition;
-        namespace animations = Xaml::Media::Animation;
         using Span = winrt::Windows::Foundation::TimeSpan;
         using Vector = winrt::Windows::Foundation::Numerics::float3;
         using Visual = comp::Visual;
 
         template<class T>
-        void animate(Visual const& visual, hstring const& name, T from, T to, Span duration, Span delay = {})
+        void animate(Visual const& visual, hstring const& name, T from, T to, Span duration)
         {
             if (duration.count() <= 0 || from == to) return;
             auto compositor = visual.Compositor();
@@ -42,11 +42,6 @@ namespace winrt::Microsoft::UI::Xaml::implementation
                 else return compositor.CreateVector3KeyFrameAnimation();
             }();
             curve.Duration(duration);
-            if (delay.count())
-            {
-                curve.DelayTime(delay);
-                curve.DelayBehavior(comp::AnimationDelayBehavior::SetInitialValueBeforeDelay);
-            }
             curve.InsertKeyFrame(0, from);
             curve.InsertKeyFrame(1, to, compositor.CreateCubicBezierEasingFunction({ .1f, .9f }, { .2f, 1 }));
             visual.StartAnimation(name, curve);
@@ -63,76 +58,6 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             animate(visual, name, from, to, policy.Duration());
         }
 
-        void layout_transition(UIElement& item, Visual const& visual, UIElement::Rect const& previous, bool first)
-        {
-            auto transitions = item.Transitions();
-            auto parent = item.visual_parent();
-            if (!transitions && parent)
-            {
-                if (auto panel = parent.try_as<Controls::Panel>()) transitions = panel.ChildrenTransitions();
-                else if (auto presenter = parent.try_as<Controls::ContentPresenter>()) transitions = presenter.ContentTransitions();
-                else if (auto content = parent.try_as<Controls::ContentControl>()) transitions = content.ContentTransitions();
-            }
-            if (!transitions) return;
-            auto to = visual.Offset();
-            for (auto const& transition : transitions)
-            {
-                Vector from = to;
-                bool fade{}, stagger{};
-                if (!first)
-                {
-                    if (auto move = transition.try_as<animations::RepositionThemeTransition>())
-                        stagger = move.IsStaggeringEnabled();
-                    else if (!transition.try_as<animations::ReorderThemeTransition>() &&
-                        !transition.try_as<animations::AddDeleteThemeTransition>()) continue;
-                    from.x += previous.X - item.bounds.X;
-                    from.y += previous.Y - item.bounds.Y;
-                }
-                else if (auto entrance = transition.try_as<animations::EntranceThemeTransition>())
-                {
-                    from.x += float(entrance.FromHorizontalOffset());
-                    from.y += float(entrance.FromVerticalOffset());
-                    fade = true;
-                    stagger = entrance.IsStaggeringEnabled();
-                }
-                else if (auto popup = transition.try_as<animations::PopupThemeTransition>())
-                {
-                    from.x += float(popup.FromHorizontalOffset());
-                    from.y += float(popup.FromVerticalOffset());
-                    fade = true;
-                }
-                else if (auto content = transition.try_as<animations::ContentThemeTransition>())
-                {
-                    from.x += float(content.HorizontalOffset());
-                    from.y += float(content.VerticalOffset());
-                    fade = true;
-                }
-                else if (transition.try_as<animations::AddDeleteThemeTransition>()) fade = true;
-                else
-                {
-                    using Edge = Controls::Primitives::EdgeTransitionLocation;
-                    auto pane = transition.try_as<animations::PaneThemeTransition>();
-                    auto edge = transition.try_as<animations::EdgeUIThemeTransition>();
-                    if (!pane && !edge) continue;
-                    switch (pane ? pane.Edge() : edge.Edge())
-                    {
-                    case Edge::Left: from.x -= item.bounds.Width; break;
-                    case Edge::Right: from.x += item.bounds.Width; break;
-                    case Edge::Top: from.y -= item.bounds.Height; break;
-                    case Edge::Bottom: from.y += item.bounds.Height; break;
-                    }
-                }
-                Span delay{};
-                if (stagger && parent)
-                {
-                    auto siblings = UIElement::node(parent).children();
-                    auto index = std::find(siblings.begin(), siblings.end(), item.self()) - siblings.begin();
-                    delay = std::chrono::milliseconds(25 * std::min<std::ptrdiff_t>(8, index));
-                }
-                animate(visual, L"Offset", from, to, std::chrono::milliseconds(300), delay);
-                if (fade) animate(visual, L"Opacity", 0.f, visual.Opacity(), std::chrono::milliseconds(167), delay);
-            }
-        }
     }
 
     void UIElement::sync_visual(bool presenting)
@@ -190,7 +115,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         if (v.TransformMatrix() != matrix) v.TransformMatrix(matrix);
         if (presenting && (!presented || presented->X != bounds.X || presented->Y != bounds.Y))
         {
-            layout_transition(*this, v, presented.value_or(bounds), !presented);
+            mux::runtime::transitions::present(*this);
             presented = bounds;
         }
     }

@@ -16,6 +16,7 @@
 #include "runtime/SizeChangedEventArgs/SizeChangedEventArgs.mux.h"
 #include "runtime/Transform/Transform.mux.h"
 #include "runtime/UIElement/UIElement.mux.h"
+#include "runtime/LayoutTransitionElementUtilities/Transitions.h"
 #include "runtime/WinRT/Host.h"
 
 namespace winrt::Microsoft::UI::Xaml::implementation
@@ -26,7 +27,9 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 
     void UIElement::validate_child(Visual const& value)
     {
-        if (!value || node(value).association.get() || value.XamlRoot()) throw hresult_invalid_argument();
+        if (!value || node(value).association.get()) throw hresult_invalid_argument();
+        if (value.XamlRoot()) transitions::interrupt_unload(node(value));
+        if (value.XamlRoot()) throw hresult_invalid_argument();
         for (auto current = self(); current; current = node(current).visual_parent())
             if (current == value) throw hresult_invalid_argument();
     }
@@ -43,7 +46,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     void UIElement::orphan(Visual const& value)
     {
         auto& child = node(value);
-        child.connect(nullptr);
+        if (!transitions::unload(child)) child.connect(nullptr);
         child.association = {};
         child.layoutScale = 1;
         child.context_changed();
@@ -53,6 +56,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     void UIElement::connect(Xaml::XamlRoot const& value)
     {
         if (root.get() == value) return;
+        if (!value) transitions::cancel(*this);
         // Loaded can be deferred or skipped entirely when there are no listeners.
         changing_root(!!value);
         bool deferUnload{};
