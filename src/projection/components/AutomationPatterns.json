@@ -1,0 +1,23 @@
+{
+  "Automation.AnnotationPatternIdentifiers": "@auto",
+  "Automation.DockPatternIdentifiers": "@auto",
+  "Automation.DragPatternIdentifiers": "@auto",
+  "Automation.DropTargetPatternIdentifiers": "@auto",
+  "Automation.ExpandCollapsePatternIdentifiers": "@auto",
+  "Automation.GridItemPatternIdentifiers": "@auto",
+  "Automation.GridPatternIdentifiers": "@auto",
+  "Automation.MultipleViewPatternIdentifiers": "@auto",
+  "Automation.RangeValuePatternIdentifiers": "@auto",
+  "Automation.ScrollPatternIdentifiers": "@auto",
+  "Automation.SelectionItemPatternIdentifiers": "@auto",
+  "Automation.SelectionPatternIdentifiers": "@auto",
+  "Automation.SpreadsheetItemPatternIdentifiers": "@auto",
+  "Automation.StylesPatternIdentifiers": "@auto",
+  "Automation.TableItemPatternIdentifiers": "@auto",
+  "Automation.TablePatternIdentifiers": "@auto",
+  "Automation.TogglePatternIdentifiers": "@auto",
+  "Automation.TransformPattern2Identifiers": "@auto",
+  "Automation.TransformPatternIdentifiers": "@auto",
+  "Automation.ValuePatternIdentifiers": "@auto",
+  "Automation.WindowPatternIdentifiers": "@auto"
+}

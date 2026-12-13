@@ -10,6 +10,7 @@
 #include "runtime/WinRT/Host.h"
 #include <commctrl.h>
 #include <UIAutomation.h>
+#include "WinUI.automation.g.inl"
 
 namespace mux::runtime
 {

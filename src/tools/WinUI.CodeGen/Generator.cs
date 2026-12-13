@@ -21,6 +21,7 @@ internal sealed partial class Generator(GenerationInput input)
     private readonly Dictionary<string, RuntimeClass> classes = new(StringComparer.Ordinal);
     private readonly Dictionary<string, string> files = new(StringComparer.OrdinalIgnoreCase);
     private readonly List<string> pending = [];
+    private readonly StringBuilder automationIdentifiers = new();
     private readonly SortedDictionary<ushort, string> typeNamesById = [];
     private readonly HashSet<string> enums = new(StringComparer.Ordinal);
     private readonly Dictionary<string, string[]> enumMembers = new(StringComparer.Ordinal);
@@ -470,6 +471,33 @@ internal sealed partial class Generator(GenerationInput input)
             header.AppendLine($"        {add.Declaration} {{ return this->AddEvent(L\"{model.Name}.{add.Name}\", {add.Parameters.Split(' ')[^1]}); }}");
             header.AppendLine($"        {remove.Declaration} {{ this->RemoveEvent(L\"{model.Name}.{add.Name}\", {remove.Parameters.Split(' ')[^1]}); }}");
         }
+        if (automatic && model.Name.StartsWith("Microsoft.UI.Xaml.Automation.", StringComparison.Ordinal) &&
+            Regex.Match(name, @"^(\w+)Pattern(\d*)Identifiers$") is { Success: true } pattern)
+        {
+            string prefix = pattern.Groups[1].Value + pattern.Groups[2].Value;
+            foreach (var method in methods.ToArray())
+            {
+                if (!method.Static || method.Parameters.Length != 0 ||
+                    method.ReturnType != "winrt::Microsoft::UI::Xaml::Automation::AutomationProperty" ||
+                    !method.Name.EndsWith("Property", StringComparison.Ordinal)) continue;
+                string suffix = method.Name[..^8] switch
+                {
+                    "MaxZoom" => "ZoomMaximum",
+                    "MinZoom" => "ZoomMinimum",
+                    var property => property
+                };
+                header.AppendLine($"        {method.Declaration};");
+                automationIdentifiers.AppendLine($$"""
+                    template<class D, class... I>
+                    Automation::AutomationProperty generated::{{name}}T<D, I...>::{{method.Name}}()
+                    {
+                        static auto value = winrt::make<AutomationProperty>(UIA_{{prefix}}{{suffix}}PropertyId);
+                        return value;
+                    }
+                    """);
+                methods.Remove(method);
+            }
+        }
         if (automatic)
         {
             if (methods.Count != 0)
@@ -634,6 +662,11 @@ internal sealed partial class Generator(GenerationInput input)
             }
             """;
         files.Add("WinUI.types.g.h", code);
+        var patternHeaders = input.Components.Where(c => c.Implemented is ["@auto"] &&
+            c.Name.EndsWith("Identifiers", StringComparison.Ordinal)).OrderBy(c => c.Name, StringComparer.Ordinal);
+        files.Add("WinUI.automation.g.inl",
+            string.Concat(patternHeaders.Select(c => $"#include \"{c.Header}\"\n")) +
+            "namespace winrt::Microsoft::UI::Xaml::Automation::implementation\n{\n" + automationIdentifiers + "}\n");
         // XBF consumes projected constructors and members only. Do not include
         // implementation headers or maintain a second list of namespaces.
         var namespaces = emitted.Select(name => name[..name.LastIndexOf('.')])

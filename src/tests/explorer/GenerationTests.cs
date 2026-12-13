@@ -106,6 +106,9 @@ public sealed class GenerationTests
         }
         var files = Snapshot(input.Output);
         CollectionAssert.AreEqual(Snapshot(Path.Combine(Candidate, "mux")), files);
+        var identifiers = Generated("WinUI.automation.g.inl");
+        StringAssert.Contains(identifiers, "UIA_ExpandCollapseExpandCollapseStatePropertyId");
+        StringAssert.Contains(identifiers, "UIA_Transform2ZoomMaximumPropertyId");
         var projections = Generated("WinUI.projections.g.h");
         StringAssert.Contains(projections, "#include <winrt/Microsoft.UI.Xaml.Controls.h>");
         Assert.IsFalse(projections.Contains(".mux.", StringComparison.Ordinal));
