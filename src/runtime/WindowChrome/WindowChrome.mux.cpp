@@ -99,9 +99,11 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     void WindowChrome::refresh()
     {
         if (!appWindow) return;
+        auto pin = get_strong();
         auto presenter = appWindow.Presenter().try_as<UI::Windowing::OverlappedPresenter>();
         bool extended = presenter && presenter.HasTitleBar() && appWindow.TitleBar().ExtendsContentIntoTitleBar();
         update(captionVisibility, Source::Local, box_value(extended ? Xaml::Visibility::Visible : Xaml::Visibility::Collapsed));
+        if (!appWindow) return;
         auto bar = titleBar.get();
         auto root = XamlRoot();
         auto surface = host();

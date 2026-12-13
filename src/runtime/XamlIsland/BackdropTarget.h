@@ -24,7 +24,9 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     {
         explicit BackdropConnection(mux::runtime::Lifetime& owner) : value(owner) {}
 
-        void set(Media::SystemBackdrop const& next, BackdropTarget const& target, Xaml::XamlRoot const& root)
+        // OnTargetDisconnected may close the host or replace the backdrop.
+        // Retain the root independently of the host member across the callback.
+        void set(Media::SystemBackdrop next, BackdropTarget const& target, Xaml::XamlRoot root)
         {
             auto previous = value.get();
             if (previous == next) return;

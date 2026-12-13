@@ -198,7 +198,11 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             if (value) owner->validate_child(value);
             owner->Content(value);
         }
-        else root->content(value);
+        else
+        {
+            auto owner = root;
+            owner->content(value);
+        }
     }
 
     UI::Composition::Compositor Window::Compositor()
@@ -334,7 +338,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         }
         try
         {
-            if (chrome) chrome->disconnect();
+            if (auto owner = chrome) owner->disconnect();
             if (root && root->source->host)
                 backdrop.set(nullptr, pin.as<BackdropTarget>(), root->source->host->root);
             closed = true;
@@ -386,19 +390,19 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         if (auto hwnd = std::exchange(handle, nullptr))
         {
             SetWindowLongPtrW(hwnd, GWLP_USERDATA, 0);
+            // Remove the HWND before native teardown can reenter and create a
+            // replacement window. Check the list again after destruction.
+            auto manager = Manager::GetForCurrentThread();
+            bool registered = manager && get_self<Manager>(manager)->windows.erase(hwnd) != 0;
             if (!destroying) DestroyWindow(hwnd);
             appWindow = nullptr;
             try
             {
-                if (auto manager = Manager::GetForCurrentThread())
+                if (registered && get_self<Manager>(manager)->windows.empty())
                 {
-                    auto& windows = get_self<Manager>(manager)->windows;
-                    if (windows.erase(hwnd) && windows.empty())
-                    {
-                        auto app = Application::Current();
-                        if (app && app.DispatcherShutdownMode() == Xaml::DispatcherShutdownMode::OnLastWindowClose)
-                            app.Exit();
-                    }
+                    auto app = Application::Current();
+                    if (app && app.DispatcherShutdownMode() == Xaml::DispatcherShutdownMode::OnLastWindowClose)
+                        app.Exit();
                 }
             }
             catch (...) {}
