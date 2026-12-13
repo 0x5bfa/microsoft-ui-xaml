@@ -3,15 +3,13 @@
 
 #pragma once
 
-#include "controls/ItemCollection/ItemCollection.mux.h"
+#include "runtime/Collections/CollectionEvent.h"
+#include "runtime/Collections/TrackedVector.h"
 #include "DependencyObjectCollection.g.h"
 
-namespace winrt::Microsoft::UI::Xaml::Controls::implementation
+namespace winrt::Microsoft::UI::Xaml::implementation
 {
-    // InkToolbar.Children must expose both the observable vector ABI and
-    // IDependencyObject. Use the runtime's tracked vector for the child references.
-    struct InkToolbarChildren : Xaml::implementation::DependencyObjectCollectionT<
-        InkToolbarChildren, Xaml::implementation::DependencyObject>
+    struct DependencyObjectCollection : DependencyObjectCollectionT<DependencyObjectCollection, DependencyObject>
     {
         using Child = Xaml::DependencyObject;
         using Vector = winrt::Windows::Foundation::Collections::IVector<Child>;
@@ -19,7 +17,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using Handler = winrt::Windows::Foundation::Collections::VectorChangedEventHandler<Child>;
         using Change = winrt::Windows::Foundation::Collections::CollectionChange;
 
-        InkToolbarChildren() { items.set(make<::mux::runtime::ObjectVector<Child>>()); }
+        DependencyObjectCollection() { items.set(make<::mux::runtime::ObjectVector<Child>>()); }
 
         auto First() { return items.get().First(); }
         auto GetView() { return items.get().GetView(); }
@@ -64,7 +62,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         ::mux::runtime::CollectionEvent<Handler> events{ tracking };
         void notify(Change change, uint32_t index)
         {
-            events.notify(get_strong().as<Observable>(), make<ItemCollection::ChangeArgs>(change, index));
+            events.notify(get_strong().as<Observable>(), make<::mux::runtime::VectorChangeArgs>(change, index));
         }
     };
 }

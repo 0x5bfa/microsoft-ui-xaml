@@ -18,14 +18,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using Args = winrt::Windows::Foundation::Collections::IVectorChangedEventArgs;
         using Base = mux::runtime::TrackedVector<ItemCollection, mux::runtime::Object,
             ItemCollectionT<ItemCollection, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>;
-        struct ChangeArgs : winrt::implements<ChangeArgs, Args>
-        {
-            ChangeArgs(Change action, uint32_t index) : action(action), index(index) {}
-            Change CollectionChange() { return action; }
-            uint32_t Index() { return index; }
-            Change action;
-            uint32_t index;
-        };
+        using ChangeArgs = mux::runtime::VectorChangeArgs;
 
         event_token VectorChanged(Handler const& handler) { return events.add(handler); }
         void VectorChanged(event_token const& token) noexcept { events.remove(token); }

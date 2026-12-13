@@ -3,7 +3,7 @@
 
 #include "Runtime.h"
 #include "controls/InkToolbar/InkToolbar.mux.h"
-#include "controls/InkToolbar/InkToolbarChildren.h"
+#include "runtime/DependencyObjectCollection/DependencyObjectCollection.mux.h"
 #include "controls/FlyoutBase/FlyoutBase.mux.h"
 #include "controls/InkToolbarToolButton/InkToolbarToolButton.mux.h"
 #include "controls/InkToolbarPenButton/InkToolbarPenButton.mux.h"
@@ -31,7 +31,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         initialize(DefaultStyleKeyDescriptor, box_value(hstring(name_of<Controls::InkToolbar>())));
 
         // Create the Children collection and observe changes to it.
-        auto children = make<InkToolbarChildren>().as<Xaml::DependencyObjectCollection>();
+        auto children = make<Xaml::implementation::DependencyObjectCollection>();
         m_childrenChanged = children.as<winrt::Windows::Foundation::Collections::IObservableVector<Xaml::DependencyObject>>()
             .VectorChanged(auto_revoke, { get_weak(), &InkToolbar::OnChildrenChanged });
         initialize(ChildrenDescriptor, children);

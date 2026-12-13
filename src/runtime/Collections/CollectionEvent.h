@@ -7,6 +7,17 @@
 
 namespace mux::runtime
 {
+    struct VectorChangeArgs : winrt::implements<VectorChangeArgs,
+        winrt::Windows::Foundation::Collections::IVectorChangedEventArgs>
+    {
+        using Change = winrt::Windows::Foundation::Collections::CollectionChange;
+        VectorChangeArgs(Change action, uint32_t index) : action(action), index(index) {}
+        Change CollectionChange() { return action; }
+        uint32_t Index() { return index; }
+        Change action;
+        uint32_t index;
+    };
+
     template<class Handler>
     struct CollectionEvent
     {
