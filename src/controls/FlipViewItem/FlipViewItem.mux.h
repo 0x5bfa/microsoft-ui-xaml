@@ -13,6 +13,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         {
             return Automation::Peers::FlipViewItemAutomationPeer(self().as<Controls::FlipViewItem>());
         }
+        void OnPointerPressed(Input::PointerRoutedEventArgs const&) override;
         void OnPointerReleased(Input::PointerRoutedEventArgs const& e) override
         {
             if (pressed && IsEnabled()) Focus(Xaml::FocusState::Pointer);
