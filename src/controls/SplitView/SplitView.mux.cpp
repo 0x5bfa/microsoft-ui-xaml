@@ -5,12 +5,116 @@
 #include "runtime/ElementSoundPlayer/ElementSoundPlayer.mux.h"
 #include "controls/Control/Control.mux.h"
 #include "controls/SplitView/SplitView.mux.h"
+#include "controls/SplitViewPaneClosingEventArgs/SplitViewPaneClosingEventArgs.mux.h"
 #include "Controls.Primitives.SplitViewTemplateSettings.mux.g.h"
 #include "runtime/WinRT/Host.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     using Mode = Controls::SplitViewDisplayMode;
+    using winrt::Windows::Foundation::TypedEventHandler;
+
+    SplitView::SplitView()
+    {
+        SizeChanged([weak = get_weak()](auto const&, Xaml::SizeChangedEventArgs const& args)
+        {
+            if (args.PreviousSize() != Size{})
+                if (auto view = weak.get()) view->try_dismiss();
+        });
+    }
+
+    void SplitView::loaded(bool live, bool deferred)
+    {
+        rootChanged.revoke();
+        if (auto current = XamlRoot(); live && current)
+        {
+            rootChanged = current.Changed(auto_revoke, [weak = get_weak()](auto const&, auto const&)
+            {
+                if (auto view = weak.get()) view->try_dismiss();
+            });
+        }
+        Control::loaded(live, deferred);
+    }
+
+    bool SplitView::can_dismiss()
+    {
+        auto mode = DisplayMode();
+        return IsPaneOpen() && !dismissing && (mode == Mode::Overlay || mode == Mode::CompactOverlay);
+    }
+
+    bool SplitView::raise_closing()
+    {
+        auto args = make<SplitViewPaneClosingEventArgs>();
+        raise<TypedEventHandler<Controls::SplitView, Controls::SplitViewPaneClosingEventArgs>>(
+            L"Microsoft.UI.Xaml.Controls.SplitView.PaneClosing", self().as<Controls::SplitView>(), args);
+        return args.Cancel();
+    }
+
+    bool SplitView::try_dismiss()
+    {
+        if (!can_dismiss()) return false;
+        auto generation = paneGeneration;
+        dismissing = true;
+        try
+        {
+            // A handler may close or reopen the pane itself. In that case its change wins.
+            if (!raise_closing() && generation == paneGeneration) IsPaneOpen(false);
+        }
+        catch (...)
+        {
+            dismissing = false;
+            throw;
+        }
+        dismissing = false;
+        return !IsPaneOpen();
+    }
+
+    void SplitView::pane_changed(bool open)
+    {
+        using Handler = TypedEventHandler<Controls::SplitView, Object>;
+        auto sender = self().as<Controls::SplitView>();
+        auto generation = ++paneGeneration;
+        if (open)
+            raise<Handler>(L"Microsoft.UI.Xaml.Controls.SplitView.PaneOpening", sender, Object{ nullptr });
+        else if (!std::exchange(dismissing, false))
+            raise_closing(); // An explicit IsPaneOpen change is not cancellable.
+        if (generation != paneGeneration) return;
+        Xaml::implementation::ElementSoundPlayer::request(open ? Xaml::ElementSoundKind::Show : Xaml::ElementSoundKind::Hide, self());
+        if (generation != paneGeneration) return;
+        raise<Handler>(open ? L"Microsoft.UI.Xaml.Controls.SplitView.PaneOpened" :
+            L"Microsoft.UI.Xaml.Controls.SplitView.PaneClosed", sender, Object{ nullptr });
+    }
+
+    void SplitView::OnKeyDown(Input::KeyRoutedEventArgs const& args)
+    {
+        using mux::runtime::Key;
+        if (args.Handled() || !can_dismiss()) return;
+        if (args.Key() == Key::Escape || args.OriginalKey() == Key::GamepadB)
+        {
+            args.Handled(true);
+            try_dismiss();
+        }
+    }
+
+    void SplitView::OnPointerReleased(Input::PointerRoutedEventArgs const& args)
+    {
+        if (args.Handled() || !can_dismiss()) return;
+        auto source = args.OriginalSource().try_as<Visual>();
+        if (Template())
+        {
+            if (!source || source != GetTemplateChild(L"LightDismissLayer")) return;
+        }
+        else
+        {
+            for (auto child = source; child && child != self(); child = node(child).visual_parent())
+                if (child == Pane()) return;
+            auto x = args.GetCurrentPoint(self()).Position().X;
+            auto distance = PanePlacement() == Controls::SplitViewPanePlacement::Right ? ActualWidth() - x : x;
+            if (distance < OpenPaneLength()) return;
+        }
+        args.Handled(true);
+        try_dismiss();
+    }
 
     SplitView::Object SplitView::initial(Property const& key)
     {
@@ -61,8 +165,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (&key == &TemplateDescriptor && !old)
             for (auto child : { Content(), Pane() }) if (child) orphan(child);
         Control::replaced(key, old, value);
-        if (&key == &IsPaneOpenDescriptor)
-            Xaml::implementation::ElementSoundPlayer::request(IsPaneOpen() ? Xaml::ElementSoundKind::Show : Xaml::ElementSoundKind::Hide, self());
+        if (&key == &IsPaneOpenDescriptor) pane_changed(IsPaneOpen());
         if (&key == &OpenPaneLengthDescriptor || &key == &CompactPaneLengthDescriptor) refresh_lengths();
         if (Template()) return;
         if (&key == &TemplateDescriptor)

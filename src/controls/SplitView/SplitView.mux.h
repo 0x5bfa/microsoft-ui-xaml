@@ -11,7 +11,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         static double DefaultOpenPaneLength() { return 320; }
         static double DefaultCompactPaneLength() { return 48; }
+        SplitView();
         Object initial(Property const&) override;
+        void loaded(bool live, bool deferred) override;
+        void OnKeyDown(Input::KeyRoutedEventArgs const&) override;
+        void OnPointerReleased(Input::PointerRoutedEventArgs const&) override;
+        bool can_dismiss();
+        bool try_dismiss();
         Visuals children() override;
         void replacing(Property const&, Object const&, Object const&) override;
         void replaced(Property const&, Object const&, Object const&) override;
@@ -19,5 +25,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Size ArrangeOverride(Size const&) override;
         void refresh_lengths();
         mux::runtime::tracker_ref<Primitives::SplitViewTemplateSettings> settings{ tracking };
+
+    private:
+        bool raise_closing();
+        void pane_changed(bool open);
+        bool dismissing{};
+        uint64_t paneGeneration{};
+        Xaml::XamlRoot::Changed_revoker rootChanged;
     };
 }
