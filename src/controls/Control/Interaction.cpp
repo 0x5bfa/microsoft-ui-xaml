@@ -400,7 +400,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
     void ButtonBase::OnPointerExited(Input::PointerRoutedEventArgs const&)
     {
         update(IsPointerOverDescriptor, Source::Inherited, box_value(false));
-        if (!space) pressed(false);
+        if (pressedKey == Key::None) pressed(false);
     }
     void ButtonBase::OnPointerPressed(Input::PointerRoutedEventArgs const& e)
     {
@@ -418,31 +418,34 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         pressed(false);
         if (ClickMode() == Controls::ClickMode::Release) invoke();
     }
-    void ButtonBase::OnPointerCaptureLost(Input::PointerRoutedEventArgs const&) { if (!space) pressed(false); }
-    void ButtonBase::OnLostFocus(Xaml::RoutedEventArgs const&) { space = false; pressed(false); }
+    void ButtonBase::OnPointerCaptureLost(Input::PointerRoutedEventArgs const&) { if (pressedKey == Key::None) pressed(false); }
+    void ButtonBase::OnLostFocus(Xaml::RoutedEventArgs const&)
+    {
+        pressedKey = Key::None;
+        pressed(false);
+    }
+
     void ButtonBase::OnKeyDown(Input::KeyRoutedEventArgs const& e)
     {
-        if (!enabled()) return;
-        if (e.Key() == Key::Enter) invoke();
-        else if (e.Key() == Key::Space)
-        {
-            if (!space)
-            {
-                space = true;
-                pressed(true);
-                if (ClickMode() == Controls::ClickMode::Press) invoke();
-            }
-        }
-        else return;
+        if (!enabled() || ClickMode() == Controls::ClickMode::Hover) return;
+        auto key = e.Key();
+        if (key != Key::Space && key != Key::Enter) return;
         e.Handled(true);
+        if (pressedKey != Key::None) return;
+        pressedKey = key;
+        pressed(true);
+        if (ClickMode() == Controls::ClickMode::Press) invoke();
     }
+
     void ButtonBase::OnKeyUp(Input::KeyRoutedEventArgs const& e)
     {
-        if (!space || e.Key() != Key::Space) return;
+        if (pressedKey == Key::None || e.Key() != pressedKey) return;
         e.Handled(true);
-        space = false;
-        pressed(false);
-        if (ClickMode() == Controls::ClickMode::Release) invoke();
+        pressedKey = Key::None;
+        // Click and command handlers still observe the pressed state on release.
+        try { if (IsPressed() && ClickMode() == Controls::ClickMode::Release) invoke(); }
+        catch (...) { pressed(false); throw; }
+        if (pressedKey == Key::None) pressed(false);
     }
 
     void ButtonBase::invoke()

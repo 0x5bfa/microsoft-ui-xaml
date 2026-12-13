@@ -26,6 +26,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         virtual void clicked() {}
         event_token command_token{};
         weak_ref<Input::ICommand> subscribed;
-        bool space{};
+        mux::runtime::Key pressedKey{};
     };
 }

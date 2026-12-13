@@ -560,10 +560,22 @@ namespace
         int checked{};
         toggle.Checked([&](auto const&, auto const&) { ++checked; });
         toggle.Focus(ui::FocusState::Keyboard);
+        std::string trace;
+        toggle.RegisterPropertyChangedCallback(controls::Primitives::ButtonBase::IsPressedProperty(),
+            [&](auto const&, auto const&) { trace += toggle.IsPressed() ? '+' : '-'; });
+        toggle.Click([&](auto const&, auto const&) { CHECK(toggle.IsPressed()); trace += 'C'; });
         host.key(Key::Enter, true);
-        CHECK(checked == 1 && toggle.IsChecked().Value());
         host.key(Key::Enter, true);
-        CHECK(checked == 1 && !toggle.IsChecked().Value());
+        CHECK(checked == 0 && trace == "+");
+        host.key(Key::Enter, false);
+        CHECK(checked == 1 && toggle.IsChecked().Value() && trace == "+C-");
+        host.key(Key::Enter, true);
+        host.key(Key::Enter, false);
+        CHECK(checked == 1 && !toggle.IsChecked().Value() && trace == "+C-+C-");
+        host.key(Key::Space, true);
+        host.focus(nullptr, ui::FocusState::Unfocused);
+        host.key(Key::Space, false);
+        CHECK(!toggle.IsPressed() && trace == "+C-+C-+-");
     }
 
     void automation_client()
