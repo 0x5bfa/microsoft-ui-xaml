@@ -39,7 +39,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             return;
         }
         // BeforeTextChanging observes the old public value. A nested edit supersedes this one.
-        if (action != Action::Compose && (!allow_text(state.text) || Text() != old)) return;
+        if (!protectedInput && action != Action::Compose && (!allow_text(state.text) || Text() != old)) return;
         if ((action == Action::Undo && undo.empty()) || (action == Action::Redo && redo.empty())) return;
         edit = Edit{ action, state.anchor, state.caret };
         struct Reset { std::optional<Edit>& value; ~Reset() { value.reset(); } } reset{ edit };
@@ -188,6 +188,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void TextBox::replace(int32_t start, int32_t length, std::wstring_view value, bool user)
     {
         if (user && (IsReadOnly() || !IsEnabled())) return;
+        if (auto sink = protectedInput)
+        {
+            sink->replace(start, length, value);
+            return;
+        }
         std::wstring text{ Text() };
         start = std::min(start, int32_t(text.size()));
         length = std::min(length, int32_t(text.size()) - start);

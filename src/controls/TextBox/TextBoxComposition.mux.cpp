@@ -52,7 +52,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         auto scope = InputScope();
         auto names = scope ? scope.Names() : nullptr;
-        set_scope(inputWindow, names && names.Size() ? static_cast<::InputScope>(names.GetAt(0).NameValue()) : IS_DEFAULT);
+        auto value = names && names.Size() ? static_cast<::InputScope>(names.GetAt(0).NameValue()) : IS_DEFAULT;
+        if (protectedInput && value != IS_NUMERIC_PIN) value = IS_PASSWORD;
+        set_scope(inputWindow, value);
     }
 
     void TextBox::attach_input()
@@ -107,7 +109,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             if (!surface || !surface->root || get_self<Xaml::implementation::XamlRoot>(surface->root)->island) return false;
             return surface->character(char16_t(w));
         }
-        if (message < WM_IME_STARTCOMPOSITION || message > WM_IME_KEYUP || IsReadOnly()) return false;
+        if (protectedInput || message < WM_IME_STARTCOMPOSITION || message > WM_IME_KEYUP || IsReadOnly()) return false;
         switch (message)
         {
         case WM_IME_STARTCOMPOSITION:

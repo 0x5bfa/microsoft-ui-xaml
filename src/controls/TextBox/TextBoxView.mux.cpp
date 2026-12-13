@@ -5,6 +5,8 @@
 #include "controls/TextBox/TextBox.mux.h"
 #include "controls/TextBox/TextEntry.h"
 #include "controls/TextBlock/TextBlock.mux.h"
+#include "runtime/WinRT/Host.h"
+#include <d2d1_1.h>
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
@@ -114,6 +116,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (!block) return;
         auto text = Text();
         auto view = get_self<TextBlock>(block);
+        if (protectedInput) block.Opacity(protectedInput->revealed ? 0. : 1.);
         if (!view->document || block.Text() != text)
         {
             // A plain run has no element boundaries: text offsets are UTF-16 indices.
@@ -224,6 +227,23 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         auto block = presenter.get();
         if (!block) return;
+        if (auto layout = password_layout())
+        {
+            float x{}, y{};
+            DWRITE_HIT_TEST_METRICS metrics{};
+            check_hresult(layout->HitTestTextPosition(caret, FALSE, &x, &y, &metrics));
+            auto viewer = scroller.get();
+            auto width = std::max(0.f, float(viewer.ActualWidth()) - 1);
+            auto& offset = protectedInput->offset;
+            offset = std::clamp(offset, x - width, x);
+            if (auto bar = cursor.get())
+            {
+                bar.Height(metrics.height);
+                Controls::Canvas::SetLeft(bar, x - offset + viewer.HorizontalOffset());
+                Controls::Canvas::SetTop(bar, y);
+            }
+            return;
+        }
         auto rect = get_self<TextBlock>(block)->character(caret, Documents::LogicalDirection::Forward);
         if (auto bar = cursor.get())
         {
@@ -251,7 +271,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void TextBox::update_state(bool transitions)
     {
         auto focused = FocusState() != Xaml::FocusState::Unfocused;
-        auto clear = ActualWidth() >= 5 * std::max(14., FontSize()) && focused && !Text().empty() &&
+        auto clear = !protectedInput && ActualWidth() >= 5 * std::max(14., FontSize()) && focused && !Text().empty() &&
             !IsReadOnly() && TextWrapping() == Xaml::TextWrapping::NoWrap && !AcceptsReturn();
         if (auto button = clearButton.get()) button.Visibility(clear ? VisibilityState::Visible : VisibilityState::Collapsed);
         if (auto viewer = scroller.get(); viewer && !Template()) viewer.Margin({ 0, 0, clear ? 28. : 0., 0 });
@@ -288,9 +308,87 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     int32_t TextBox::hit(Point point)
     {
+        if (auto layout = password_layout())
+        {
+            point = TransformToVisual(scroller.get()).TransformPoint(point);
+            BOOL trailing{}, inside{};
+            DWRITE_HIT_TEST_METRICS hit{};
+            check_hresult(layout->HitTestPoint(point.X + protectedInput->offset, point.Y, &trailing, &inside, &hit));
+            return int32_t(hit.textPosition + (trailing ? hit.length : 0));
+        }
         auto block = display();
         if (scroller.get()) point = TransformToVisual(block).TransformPoint(point);
         auto position = get_self<TextBlock>(block)->hit_text(point);
         return position ? position.Offset() : 0;
+    }
+
+    void TextBox::reveal_password(bool visible)
+    {
+        if (!protectedInput || protectedInput->revealed == visible) return;
+        protectedInput->revealed = visible;
+        protectedInput->offset = 0;
+        if (auto block = presenter.get()) block.Opacity(visible ? 0. : 1.);
+        reveal = true;
+        InvalidateArrange();
+    }
+
+    // Borrow the masked presenter's text format. Only DirectWrite sees the revealed characters.
+    // Neither the TextBlock nor its automation peer ever receives a plaintext Text property.
+    com_ptr<IDWriteTextLayout> TextBox::password_layout()
+    {
+        auto sink = protectedInput;
+        if (!sink || !sink->revealed) return {};
+        auto viewer = scroller.get();
+        auto block = presenter.get();
+        if (!block || !viewer || viewer.ActualWidth() <= 0 || viewer.ActualHeight() <= 0) return {};
+        auto text = sink->read();
+        if (text.empty()) return {};
+        static const auto factory = []
+        {
+            com_ptr<IDWriteFactory> value;
+            check_hresult(DWriteCreateFactory(DWRITE_FACTORY_TYPE_SHARED, __uuidof(IDWriteFactory),
+                reinterpret_cast<IUnknown**>(value.put())));
+            return value;
+        }();
+        auto format = get_self<TextBlock>(block)->text_layout();
+        com_ptr<IDWriteTextLayout> layout;
+        check_hresult(factory->CreateTextLayout(text.c_str(), text.size(), format.get(),
+            float(viewer.ActualWidth()), float(viewer.ActualHeight()), layout.put()));
+        check_hresult(layout->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP));
+        return layout;
+    }
+
+    void TextBox::paint(Surface& surface, Rect const& rect, double opacity)
+    {
+        Control::paint(surface, rect, opacity);
+        auto layout = password_layout();
+        if (!layout) return;
+        auto origin = scroller.get().TransformToVisual(self()).TransformPoint({});
+        auto width = layout->GetMaxWidth(), height = layout->GetMaxHeight();
+        auto offset = protectedInput->offset;
+        auto x = rect.X + origin.X, y = rect.Y + origin.Y;
+        if (SelectionLength() && FocusState() != Xaml::FocusState::Unfocused)
+        {
+            UINT32 count{};
+            auto status = layout->HitTestTextRange(SelectionStart(), SelectionLength(), -offset, 0, nullptr, 0, &count);
+            if (status != E_NOT_SUFFICIENT_BUFFER) check_hresult(status);
+            std::vector<DWRITE_HIT_TEST_METRICS> ranges(count);
+            check_hresult(layout->HitTestTextRange(SelectionStart(), SelectionLength(), -offset, 0, ranges.data(), count, &count));
+            auto color = SelectionHighlightColor();
+            if (!color) color = Media::SolidColorBrush({ 160, 0, 120, 215 });
+            for (auto const& range : ranges)
+            {
+                auto left = std::max(0.f, range.left), right = std::min(width, range.left + range.width);
+                if (right > left) surface.fill({ x + left, y + range.top, right - left, range.height }, color, opacity);
+            }
+        }
+        Surface::Fill fill{ { x, y, width, height } };
+        fill.draw = [layout, offset, width, height](ID2D1RenderTarget* target, ID2D1Brush* brush)
+        {
+            target->PushAxisAlignedClip({ 0, 0, width, height }, D2D1_ANTIALIAS_MODE_ALIASED);
+            target->DrawTextLayout({ -offset, 0 }, layout.get(), brush, D2D1_DRAW_TEXT_OPTIONS_ENABLE_COLOR_FONT);
+            target->PopAxisAlignedClip();
+        };
+        surface.shape(std::move(fill), presenter.get().Foreground(), opacity);
     }
 }

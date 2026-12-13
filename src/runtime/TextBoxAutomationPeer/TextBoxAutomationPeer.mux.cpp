@@ -12,6 +12,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     TextBox::Peer TextBox::OnCreateAutomationPeer()
     {
+        if (protectedInput) return nullptr;
         return Automation::Peers::TextBoxAutomationPeer(self().as<Controls::TextBox>());
     }
 

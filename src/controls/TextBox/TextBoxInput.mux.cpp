@@ -247,7 +247,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (auto custom = ContextFlyout()) { custom.ShowAt(element()); return; }
         if (auto custom = SelectionFlyout()) { custom.ShowAt(element()); return; }
         Controls::MenuFlyout menu;
-        if (IsSpellCheckEnabled() && !IsReadOnly())
+        if (!protectedInput && IsSpellCheckEnabled() && !IsReadOnly())
         {
             populate_proofing(menu);
             if (menu.Items().Size()) menu.Items().Append(Controls::MenuFlyoutSeparator{});
@@ -263,10 +263,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             });
             menu.Items().Append(item);
         };
-        if (!IsReadOnly()) add(L"Undo", CanUndo(), &TextBox::Undo);
-        if (!IsReadOnly()) add(L"Redo", CanRedo(), &TextBox::Redo);
-        if (!IsReadOnly()) add(L"Cut", SelectionLength() > 0, &TextBox::CutSelectionToClipboard);
-        add(L"Copy", SelectionLength() > 0, &TextBox::CopySelectionToClipboard);
+        if (!protectedInput)
+        {
+            if (!IsReadOnly()) add(L"Undo", CanUndo(), &TextBox::Undo);
+            if (!IsReadOnly()) add(L"Redo", CanRedo(), &TextBox::Redo);
+            if (!IsReadOnly()) add(L"Cut", SelectionLength() > 0, &TextBox::CutSelectionToClipboard);
+            add(L"Copy", SelectionLength() > 0, &TextBox::CopySelectionToClipboard);
+        }
         if (!IsReadOnly()) add(L"Paste", CanPasteClipboardContent(), &TextBox::PasteFromClipboard);
         add(L"Select all", !Text().empty(), &TextBox::SelectAll);
         menu.ShowAt(self(), point);
@@ -274,7 +277,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void TextBox::copy(bool cut)
     {
-        if (!SelectionLength() || (cut && IsReadOnly())) return;
+        if (protectedInput || !SelectionLength() || (cut && IsReadOnly())) return;
         auto sender = self().as<Controls::TextBox>();
         if (cut)
         {
@@ -310,14 +313,17 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void TextBox::PasteFromClipboard()
     {
         if (IsReadOnly()) return;
+        auto target = protectedInput;
         auto args = make<TextControlPasteEventArgs>();
         raise<Controls::TextControlPasteEventHandler>(L"Microsoft.UI.Xaml.Controls.TextBox.Paste", self(), args);
         if (args.Handled() || !CanPasteClipboardContent()) return;
         auto operation = transfer::Clipboard::GetContent().GetTextAsync();
         auto queue = DispatcherQueue();
-        auto paste = [weak = get_weak()](hstring const& value)
+        auto paste = [weak = get_weak(), target](hstring const& value)
         {
-            if (auto owner = weak.get()) owner->replace(owner->SelectionStart(), owner->SelectionLength(), value, true);
+            // A template change may have detached or reassigned this editor during the read.
+            if (auto owner = weak.get(); owner && owner->protectedInput == target)
+                owner->replace(owner->SelectionStart(), owner->SelectionLength(), value, true);
         };
         if (operation.Status() == winrt::Windows::Foundation::AsyncStatus::Completed) paste(operation.GetResults());
         else operation.Completed([queue, paste](auto const& result, auto status)

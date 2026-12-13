@@ -4,6 +4,7 @@
 #pragma once
 
 #include "Controls.TextBox.mux.g.h"
+#include <dwrite.h>
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
@@ -71,7 +72,20 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         int32_t insertion_point() const { return caret; }
         std::optional<std::pair<int32_t, int32_t>> composition_range(bool target);
 
+        // PasswordBox owns the value. The editor, clipboard commands and history see only the mask.
+        struct ProtectedInput
+        {
+            std::function<void(int32_t, int32_t, std::wstring_view)> replace;
+            std::function<hstring()> read;
+            bool revealed{};
+            float offset{};
+        };
+        std::shared_ptr<ProtectedInput> protectedInput;
+        void reveal_password(bool);
+        void paint(Surface&, Rect const&, double) override;
+
     private:
+        com_ptr<IDWriteTextLayout> password_layout();
         struct State { hstring text; int32_t anchor{}, caret{}; };
         enum class Action { Assign, Replace, Undo, Redo, Compose };
         struct Edit { Action action; int32_t anchor, caret; };
