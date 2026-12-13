@@ -51,13 +51,17 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation::transiti
         if (board.Children().Size()) result.Append(board);
     }
 
-    void Tracks::key(std::wstring_view path, double value, int64_t ms, std::optional<Curve> curve)
+    void Tracks::key(std::wstring_view path, double value, int64_t ms, std::optional<Curve> curve, int64_t firstStart)
     {
         auto [entry, fresh] = properties.try_emplace(path);
         auto& animation = entry->second;
         if (fresh)
         {
             Board::SetTargetProperty(animation, hstring(path));
+            // A theme segment without an explicit initial value samples the
+            // target at its start time. The preceding delay is not part of
+            // the interpolation interval. Later keys share this time origin.
+            if (firstStart) animation.BeginTime(Span{ firstStart * 10000 });
             animation.EnableDependentAnimation(true);
             board.Children().Append(animation);
         }
@@ -75,7 +79,9 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation::transiti
             frame = key;
         }
         frame.Value(value);
-        frame.KeyTime(Animation::KeyTime{ Span{ ms * 10000 } });
+        auto start = animation.BeginTime();
+        auto offset = start ? start.Value() : Span{};
+        frame.KeyTime(Animation::KeyTime{ Span{ ms * 10000 } - offset });
         animation.KeyFrames().Append(frame);
     }
 
@@ -125,7 +131,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation::transiti
                 // normalized origin. CompositeTransform centers are in DIPs.
                 auto const& pair = data.pair;
                 bool crop = p.eTransformType == TATT_CLIP;
-                if (p.eFlags & TATF_HASORIGINVALUES)
+                if ((p.eFlags & TATF_HASORIGINVALUES) && !properties.contains(crop ? clipCx : cx))
                 {
                     key(crop ? clipCx : cx, pair.rOriginX * bounds.Width, 0);
                     key(crop ? clipCy : cy, pair.rOriginY * bounds.Height, 0);
@@ -133,7 +139,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation::transiti
                 auto scale = [&](std::wstring_view property, double first, double last)
                 {
                     if (initial) segment(property, first, last, start, duration, easing);
-                    else key(property, last, start + duration, easing);
+                    else key(property, last, start + duration, easing, start);
                 };
                 scale(crop ? clipSx : sx, pair.rInitialX, pair.rX);
                 scale(crop ? clipSy : sy, pair.rInitialY, pair.rY);
@@ -142,7 +148,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation::transiti
             case TATT_OPACITY:
                 if (initial || initialOpacity)
                     segment(opacity, initialOpacity.value_or(data.alpha.rInitialOpacity), data.alpha.rOpacity, start, duration, easing);
-                else key(opacity, data.alpha.rOpacity, start + duration, easing);
+                else key(opacity, data.alpha.rOpacity, start + duration, easing, start);
                 break;
             }
         }

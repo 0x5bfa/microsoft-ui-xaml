@@ -41,7 +41,8 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation::transiti
         Tracks(Element const&, Rect const&);
         Board board;
         Rect bounds;
-        void key(std::wstring_view path, double value, int64_t ms, std::optional<Curve> curve = {});
+        void key(std::wstring_view path, double value, int64_t ms, std::optional<Curve> curve = {},
+            int64_t firstStart = 0);
         void ease(std::wstring_view, double value, int64_t ms, Animation::EasingFunctionBase const&);
         void segment(std::wstring_view, double from, double to, int64_t start, int64_t duration, Curve);
         void theme(int story, int target, Point from = {}, Point to = {}, bool clip = false,
