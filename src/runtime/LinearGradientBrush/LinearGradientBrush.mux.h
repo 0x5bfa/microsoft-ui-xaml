@@ -21,11 +21,16 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
             EndPoint({ std::cos(radians), std::sin(radians) });
         }
 
+        UI::Composition::CompositionLinearGradientBrush animation_source();
+        UI::Composition::CompositionLinearGradientBrush backing{ nullptr };
+
         float2 Translation() const { return m_Translation; }
         void Translation(float2 const& value)
         {
             if (m_Translation == value) return;
             m_Translation = value;
+            if (backing) backing.Offset(value);
+            invalidated(false);
             raise<winrt::Windows::Foundation::TypedEventHandler<Media::LinearGradientBrush, Object>>(
                 L"Microsoft.UI.Xaml.Media.LinearGradientBrush.TranslationChanged", get_strong().as<Media::LinearGradientBrush>(), Object{ nullptr });
         }
@@ -35,6 +40,8 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
         {
             if (m_Rotation == value) return;
             m_Rotation = value;
+            if (backing) backing.RotationAngleInDegrees(float(value));
+            invalidated(false);
             raise<winrt::Windows::Foundation::TypedEventHandler<Media::LinearGradientBrush, Object>>(
                 L"Microsoft.UI.Xaml.Media.LinearGradientBrush.RotationChanged", get_strong().as<Media::LinearGradientBrush>(), Object{ nullptr });
         }
@@ -44,6 +51,8 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
         {
             if (m_Scale == value) return;
             m_Scale = value;
+            if (backing) backing.Scale(value);
+            invalidated(false);
             raise<winrt::Windows::Foundation::TypedEventHandler<Media::LinearGradientBrush, Object>>(
                 L"Microsoft.UI.Xaml.Media.LinearGradientBrush.ScaleChanged", get_strong().as<Media::LinearGradientBrush>(), Object{ nullptr });
         }
@@ -53,6 +62,8 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
         {
             if (m_TransformMatrix == value) return;
             m_TransformMatrix = value;
+            if (backing) backing.TransformMatrix(value);
+            invalidated(false);
             raise<winrt::Windows::Foundation::TypedEventHandler<Media::LinearGradientBrush, Object>>(
                 L"Microsoft.UI.Xaml.Media.LinearGradientBrush.TransformMatrixChanged", get_strong().as<Media::LinearGradientBrush>(), Object{ nullptr });
         }
@@ -62,6 +73,8 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
         {
             if (m_CenterPoint == value) return;
             m_CenterPoint = value;
+            if (backing) backing.CenterPoint(value);
+            invalidated(false);
             raise<winrt::Windows::Foundation::TypedEventHandler<Media::LinearGradientBrush, Object>>(
                 L"Microsoft.UI.Xaml.Media.LinearGradientBrush.CenterPointChanged", get_strong().as<Media::LinearGradientBrush>(), Object{ nullptr });
         }

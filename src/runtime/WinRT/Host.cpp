@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/LinearGradientBrush/LinearGradientBrush.mux.h"
 #include "runtime/PopupHost/PopupHost.h"
 #include "runtime/AccessKeyManager/AccessKeys.h"
 #include "runtime/Shape/Shape.mux.h"
@@ -73,6 +74,26 @@ namespace mux::runtime
             if (!gradient(linear)) return;
             fill.start = endpoint(linear.StartPoint(), linear.MappingMode());
             fill.end = endpoint(linear.EndPoint(), linear.MappingMode());
+            auto impl = get_self<xaml::Media::implementation::LinearGradientBrush>(linear);
+            if (container && !fill.draw && impl->backing)
+                fill.animated = impl->backing;
+            else
+            {
+                auto center = linear.CenterPoint();
+                auto scale = linear.Scale();
+                auto offset = linear.Translation();
+                auto matrix = linear.TransformMatrix();
+                auto transform = Affine::Scale(scale.x, scale.y, { center.x, center.y }) *
+                    Affine::Rotation(float(linear.Rotation()), { center.x, center.y }) *
+                    Affine::Translation(offset.x, offset.y) *
+                    Affine{ matrix.m11, matrix.m12, matrix.m21, matrix.m22, matrix.m31, matrix.m32 };
+                auto project = [&](Point p) {
+                    auto local = transform.TransformPoint({ p.X, p.Y });
+                    return Point{ local.x, local.y };
+                };
+                fill.start = project(fill.start);
+                fill.end = project(fill.end);
+            }
             if (linear.ColorInterpolationMode() == xaml::Media::ColorInterpolationMode::ScRgbLinearInterpolation)
                 fill.interpolation = Space::RgbLinear;
             if (fill.start == fill.end) fill.stops = { fill.stops.back() };

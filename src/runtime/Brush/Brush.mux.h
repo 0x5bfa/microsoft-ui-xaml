@@ -9,6 +9,12 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {
     struct Brush : generated::BrushT<Brush>
     {
+        using Animation = UI::Composition::ICompositionAnimationBase;
+        using Info = UI::Composition::AnimationPropertyInfo;
+        void StartAnimation(Animation const&);
+        void StopAnimation(Animation const&);
+        void PopulatePropertyInfo(hstring const&, Info const&);
+        virtual void PopulatePropertyInfoOverride(hstring const&, Info const&);
         event<delegate<bool>> invalidated;
 
         void changed(Property const& property) override

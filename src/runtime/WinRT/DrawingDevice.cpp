@@ -127,6 +127,15 @@ namespace mux::runtime
                 linear.MappingMode(CompositionMappingMode::Absolute);
                 linear.StartPoint({ fill.start.X, fill.start.Y });
                 linear.EndPoint({ fill.end.X, fill.end.Y });
+                if (fill.animated)
+                {
+                    for (auto name : { L"Offset", L"RotationAngleInDegrees", L"Scale", L"CenterPoint", L"TransformMatrix" })
+                    {
+                        auto binding = compositor.CreateExpressionAnimation(hstring(std::wstring(L"source.") + name));
+                        binding.SetReferenceParameter(L"source", fill.animated);
+                        linear.StartAnimation(name, binding);
+                    }
+                }
                 gradient = linear;
             }
             gradient.InterpolationSpace(fill.interpolation);

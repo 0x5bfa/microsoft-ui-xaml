@@ -30,7 +30,7 @@
   "Controls.Primitives.FlyoutBaseClosingEventArgs": "*",
   "Controls.Primitives.FlyoutBase": "TryInvokeKeyboardAccelerator OnProcessKeyboardAccelerators ShowAt Hide XamlRoot ShowAttachedFlyout IsConstrainedToRootBounds CreatePresenter",
   "Controls.Flyout": "",
-  "Media.Brush": "",
+  "Media.Brush": "StartAnimation StopAnimation PopulatePropertyInfoOverride PopulatePropertyInfo",
   "Media.SolidColorBrush": "",
   "Controls.Panel": "Children BackgroundTransition BorderBrushProtected BorderThicknessProtected CornerRadiusProtected",
   "Controls.Grid": "RowDefinitions ColumnDefinitions",

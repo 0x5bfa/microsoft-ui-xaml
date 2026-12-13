@@ -55,6 +55,7 @@ namespace mux::runtime
             // Capture only immutable drawing data, never the control or its event handlers.
             std::function<void(ID2D1RenderTarget*, ID2D1Brush*)> draw;
             Point radii{};
+            winrt::Microsoft::UI::Composition::CompositionLinearGradientBrush animated{ nullptr };
             winrt::Microsoft::UI::Composition::CompositionColorSpace interpolation{};
             bool rounded() const { return corners.TopLeft || corners.TopRight || corners.BottomRight || corners.BottomLeft; }
         };
