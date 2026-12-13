@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/Resources/Strings.h"
 #include "runtime/AutomationPeer/AutomationPeer.mux.h"
 #include "runtime/AutomationPeerAnnotation/AutomationPeerAnnotation.mux.h"
 #include "runtime/FrameworkElementAutomationPeer/FrameworkElementAutomationPeer.mux.h"
@@ -194,8 +195,60 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 
     hstring AutomationPeer::GetLocalizedControlTypeCore()
     {
-        auto value = owner.get();
-        return value ? AP::GetLocalizedControlType(value) : hstring{};
+        if (auto value = owner.get())
+        {
+            auto label = AP::GetLocalizedControlType(value);
+            if (!label.empty()) return label;
+        }
+
+        // Ask the overridable peer for its actual type before selecting the default label.
+        using mux::runtime::localized_string;
+        switch (GetAutomationControlType())
+        {
+        case Type::Button: return localized_string(5200, L"button");
+        case Type::Calendar: return localized_string(5201, L"calendar");
+        case Type::CheckBox: return localized_string(5202, L"check box");
+        case Type::ComboBox: return localized_string(5203, L"combo box");
+        case Type::Edit: return localized_string(5204, L"edit");
+        case Type::Hyperlink: return localized_string(5205, L"link");
+        case Type::Image: return localized_string(5206, L"image");
+        case Type::ListItem: return localized_string(5207, L"list item");
+        case Type::List: return localized_string(5208, L"list");
+        case Type::Menu: return localized_string(5209, L"menu");
+        case Type::MenuBar: return localized_string(5210, L"menu bar");
+        case Type::MenuItem: return localized_string(5211, L"menu item");
+        case Type::ProgressBar: return localized_string(5212, L"progress bar");
+        case Type::RadioButton: return localized_string(5213, L"radio button");
+        case Type::ScrollBar: return localized_string(5214, L"scroll bar");
+        case Type::Slider: return localized_string(5215, L"slider");
+        case Type::Spinner: return localized_string(5216, L"spinner");
+        case Type::StatusBar: return localized_string(5217, L"status bar");
+        case Type::Tab: return localized_string(5218, L"tab");
+        case Type::TabItem: return localized_string(5219, L"tab item");
+        case Type::Text: return localized_string(5220, L"text");
+        case Type::ToolBar: return localized_string(5221, L"tool bar");
+        case Type::ToolTip: return localized_string(5222, L"tool tip");
+        case Type::Tree: return localized_string(5223, L"tree");
+        case Type::TreeItem: return localized_string(5224, L"tree item");
+        case Type::Custom: return localized_string(5225, L"custom");
+        case Type::Group: return localized_string(5226, L"group");
+        case Type::Thumb: return localized_string(5227, L"thumb");
+        case Type::DataGrid: return localized_string(5228, L"data grid");
+        case Type::DataItem: return localized_string(5229, L"data item");
+        case Type::Document: return localized_string(5230, L"document");
+        case Type::SplitButton: return localized_string(5231, L"split button");
+        case Type::Window: return localized_string(5232, L"window");
+        case Type::Pane: return localized_string(5233, L"pane");
+        case Type::Header: return localized_string(5234, L"header");
+        case Type::HeaderItem: return localized_string(5235, L"header item");
+        case Type::Table: return localized_string(5236, L"table");
+        case Type::TitleBar: return localized_string(5237, L"title bar");
+        case Type::Separator: return localized_string(5238, L"separator");
+        case Type::SemanticZoom: return localized_string(5239, L"semantic zoom");
+        case Type::AppBar: return localized_string(5280, L"app bar");
+        case Type::FlipView: return localized_string(5343, L"flip view");
+        default: throw hresult_error(E_FAIL);
+        }
     }
 
     Peers::AutomationOrientation AutomationPeer::GetOrientationCore()
