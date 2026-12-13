@@ -58,7 +58,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Size extent{}, viewport{};
         float x{}, y{}, interval{}, period{};
         int32_t loopIndex{};
-        bool centerPending{};
+        bool offsetPending{};
         bool vertical{ true }, wrapping{}, virtualizing{};
         bool canHorizontal{}, canVertical{}, external{};
         weak_ref<Controls::ScrollViewer> viewer;
@@ -67,6 +67,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     private:
         void watch(Controls::ItemCollection const&, Panel&);
         void reset_sizes();
+        std::vector<weak_ref<Visual>> retained;
         std::map<int32_t, Size> sizes;
         mux::runtime::tracker_ref<Object> anchor;
         weak_ref<Controls::ItemCollection> observed;

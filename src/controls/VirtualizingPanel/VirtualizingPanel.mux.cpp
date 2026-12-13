@@ -56,13 +56,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void VirtualizingPanel::OnItemsChanged(Object const&, Args const&)
     {
-        layout.slots.clear();
+        if (!measuring && !arranging) layout.slots.clear();
         InvalidateMeasure();
     }
 
     void VirtualizingPanel::OnClearChildren()
     {
-        layout.slots.clear();
+        if (!measuring && !arranging) layout.slots.clear();
         layout.extent = {};
         layout.x = layout.y = 0;
         InvalidateMeasure();

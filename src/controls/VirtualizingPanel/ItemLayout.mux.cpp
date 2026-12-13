@@ -149,14 +149,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 try { container = generator.GenerateNext(fresh); }
                 catch (...) { generator.Stop(); throw; }
                 generator.Stop();
-                if (!container) throw hresult_out_of_bounds();
+                // ChoosingItemContainer may synchronously replace the source.
+                if (!container || owner.ContainerFromIndex(index) != container) return nullptr;
                 if (fresh) generator.PrepareItemContainer(container);
                 auto item = container.as<Visual>();
                 realized.emplace(index, item);
                 return item;
             }
 
-            void publish(ItemLayout::Options const& options, bool const& changed)
+            void publish(ItemLayout::Options const& options, bool const& changed, std::vector<weak_ref<Visual>>& retained)
             {
                 if (!owner || changed) return;
                 // Keep the focused container even if only a descendant owns focus.
@@ -173,6 +174,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                         (options.cancelCleanup && options.cancelCleanup(owner.ItemFromContainer(item), item)))
                     {
                         needed.insert(index);
+                        retained.emplace_back(item);
                     }
                     else expired.push_back(index);
                     if (changed) return;
@@ -306,12 +308,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             (!wrapping && estimate <= 0 && virtualizing)))
         {
             auto it = sizes.find(0);
-            if (it == sizes.end())
+            if (it == sizes.end() || (wrapping && containers.realized.contains(0)))
             {
                 auto first = containers.get(0);
+                if (!first || changed) { panel.InvalidateMeasure(); return extent; }
                 first.Measure(axes.size({ std::isnan(cell.Width) ? space : cell.Width,
                     std::isnan(cell.Height) ? INFINITY : cell.Height }));
-                it = sizes.emplace(0, axes.size(first.DesiredSize())).first;
+                if (changed) { panel.InvalidateMeasure(); return extent; }
+                it = sizes.insert_or_assign(0, axes.size(first.DesiredSize())).first;
             }
             if (std::isnan(cell.Width)) cell.Width = it->second.Width;
             if (std::isnan(cell.Height)) cell.Height = it->second.Height;
@@ -323,6 +327,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         perLine = wrapping ? int32_t(wrap::capacity(space, cell.Width, count, options.maximum)) : 1;
         firstVisible = lastVisible = firstCache = lastCache = -1;
         slots.clear();
+        retained.clear();
         float length{}, breadth{};
         // A touch-opened ComboBox scrolls through copies of one logical
         // list, separated by an empty item. Keep at most one container per
@@ -338,19 +343,19 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             {
                 float selected = float(std::max(options.selected, 0)) * stride;
                 y = float(middle) * period + selected;
-                centerPending = external;
+                offsetPending = external;
             }
             else if (period != oldPeriod)
             {
                 y += std::floor(y / oldPeriod) * (period - oldPeriod);
-                centerPending = external;
+                offsetPending = external;
             }
             loopIndex = int32_t(std::clamp(std::floor(y / period), 0.f, float(copies - 1)));
             auto bringIndex = std::exchange(requested, -1);
             if (bringIndex >= 0 && bringIndex < count)
             {
                 y = float(loopIndex) * period + float(bringIndex) * stride;
-                centerPending = external;
+                offsetPending = external;
             }
             auto local = y - float(loopIndex) * period;
             int32_t index{};
@@ -369,6 +374,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             {
                 if (current == count) return stride;
                 auto child = containers.get(current);
+                if (!child || changed) { changed = true; return stride; }
                 child.Measure({ limit.Width, INFINITY });
                 auto desired = child.DesiredSize();
                 sizes[current] = desired;
@@ -394,14 +400,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             }
             std::sort(slots.begin(), slots.end(), [](auto const& a, auto const& b) { return a.rect.Y < b.rect.Y; });
             extent = { std::max(breadth, oldPeriod ? extent.Width : 0.f), period * float(copies) };
-            containers.publish(options, changed);
+            containers.publish(options, changed, retained);
             initialized = true;
             if (changed || oldPeriod != period) panel.InvalidateMeasure();
             if (!std::isfinite(viewport.Width)) viewport.Width = extent.Width;
             return extent;
         }
         period = 0;
-        centerPending = false;
+        offsetPending = false;
         auto anchorIndex = std::exchange(requested, -1);
         auto delta = 0.f;
         if (anchorIndex < 0 && rotated) anchorIndex = previousFirst;
@@ -491,6 +497,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                     {
                         int32_t current = index + column;
                         auto child = containers.get(current);
+                        if (!child || changed) { changed = true; break; }
                         child.Measure(axes.size(wrapping ? cell : Size{ across, INFINITY }));
                         auto desired = axes.size(child.DesiredSize());
                         if (!wrapping)
@@ -531,6 +538,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             breadth = std::max(breadth, groupWidth + crossPad);
             length = along + float(pad.Bottom);
         }
+        if (changed)
+        {
+            panel.InvalidateMeasure();
+            return extent;
+        }
         if (measured)
         {
             double total{};
@@ -540,8 +552,31 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
         if (!count && !containers.groups.front().header) length = breadth = 0;
         extent = axes.size({ breadth, length });
-        if (anchorIndex >= 0 && virtualizing)
-            set_offset(panel, !vertical, start + leading);
+        if (anchorIndex >= 0 && anchorIndex < count && virtualizing)
+        {
+            // Refine estimates with the measured anchor, including intervening
+            // headers and non-uniform item sizes. The parent still has its old
+            // extent during measure, so publish its new offset during arrange.
+            for (auto const& slot : slots)
+                if (slot.index == anchorIndex)
+                {
+                    auto const& r = slot.rect;
+                    if (updated && options.updating == Mode::KeepLastItemInView && anchorIndex == count - 1)
+                        start = r.Y + r.Height - visible.Height;
+                    else if (updated || rotated) start = r.Y + delta;
+                    else if (r.Y < start) start = r.Y;
+                    else if (r.Y + r.Height > start + visible.Height) start = r.Y + r.Height - visible.Height;
+                    break;
+                }
+            auto target = std::clamp(start + leading, 0.f, std::max(0.f, length + leading - visible.Height));
+            if (external)
+            {
+                offsetPending = target != offset;
+                offset = target;
+            }
+            else set_offset(panel, !vertical, target);
+            localStart = offset - leading;
+        }
         if (virtualizing && offset > std::max(0.f, length + leading - visible.Height) && !external)
             set_offset(panel, !vertical, length - visible.Height);
         direction = !initialized || offset == oldOffset ? Direction::None :
@@ -549,7 +584,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         initialized = true;
         if (items && firstVisible >= 0 && !changed) anchor.set(items.GetAt(firstVisible));
         else anchor.set(nullptr);
-        containers.publish(options, changed);
+        containers.publish(options, changed, retained);
         if (changed) panel.InvalidateMeasure();
         if (virtualizing && measured > 0 && std::max(1.f, estimate) != stride && sizes.size() < size_t(count))
             panel.InvalidateMeasure();
@@ -561,10 +596,20 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     ItemLayout::Size ItemLayout::arrange(Size size)
     {
         Axes axes{ vertical };
-        // The viewer publishes the inflated extent immediately before this
-        // arrange pass, so the center offset is no longer clamped to zero.
-        if (std::exchange(centerPending, false))
-            if (auto scroll = viewer.get()) scroll.ScrollToVerticalOffset(double(y) * scroll.ZoomFactor());
+        if (std::exchange(offsetPending, false))
+            if (auto scroll = viewer.get())
+            {
+                if (vertical) scroll.ScrollToVerticalOffset(double(y) * scroll.ZoomFactor());
+                else scroll.ScrollToHorizontalOffset(double(x) * scroll.ZoomFactor());
+            }
+        if (changed) return size;
+        // A canceled cleanup or a retained focus path must not leave the
+        // previous slot painted over a newly realized item.
+        for (auto const& weak : retained)
+        {
+            if (changed) return size;
+            if (auto item = weak.get()) item.Arrange({ 50000, 50000, 0, 0 });
+        }
         auto finalSize = axes.size(size);
         auto required = axes.size(extent);
         int32_t lines = count ? (count - 1) / perLine + 1 : 0;
@@ -572,6 +617,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         wrap::Alignment dy(verticalAlignment, size.Height, extent.Height, vertical ? lines : perLine);
         for (auto const& slot : slots)
         {
+            if (changed) return size;
             auto child = slot.element.get();
             if (!child) continue;
             auto r = slot.rect;
