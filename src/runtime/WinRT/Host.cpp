@@ -7,6 +7,7 @@
 #include "runtime/PopupHost/PopupHost.h"
 #include "runtime/AccessKeyManager/AccessKeys.h"
 #include "runtime/Shape/Shape.mux.h"
+#include "runtime/Glyphs/Glyphs.mux.h"
 #include "runtime/UIElement/UIElement.mux.h"
 #include "runtime/WinRT/Host.h"
 #include "runtime/XamlBindingHelper/Rendering.h"
@@ -446,10 +447,12 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         auto inverse = world_transform();
         if (!inverse.Invert()) return nullptr;
         auto point = inverse.TransformPoint({ x, y });
-        if (point.x < 0 || point.y < 0 || point.x >= bounds.Width || point.y >= bounds.Height) return nullptr;
         if (auto clip = local_clip())
             if (point.x < clip->X || point.y < clip->Y || point.x >= clip->X + clip->Width ||
                 point.y >= clip->Y + clip->Height) return nullptr;
+        if (auto glyphs = self().try_as<Documents::Glyphs>())
+            return winrt::get_self<Documents::implementation::Glyphs>(glyphs)->contains(point.x, point.y) ? self() : nullptr;
+        if (point.x < 0 || point.y < 0 || point.x >= bounds.Width || point.y >= bounds.Height) return nullptr;
         auto list = stacking_order();
         for (auto it = list.rbegin(); it != list.rend(); ++it)
             if (auto found = node(*it).hit(x, y)) return found;
