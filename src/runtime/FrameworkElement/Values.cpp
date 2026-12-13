@@ -371,7 +371,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             {
                 auto setter = item.as<Xaml::Setter>();
                 auto& key = descriptor(setter.Property());
-                if (!key.writable || &key == &StyleDescriptor || !key.applies(self())) throw hresult_invalid_argument();
+                if (!key.writable || &key == &StyleDescriptor || !key.applies(self()))
+                    throw hresult_invalid_argument(L"Invalid setter " + hstring(key.owner) + L"." + hstring(key.name));
                 if (next.contains(&key)) continue;
                 auto itemValue = get_self<Setter>(setter);
                 auto const& theme = itemValue->themeKey;

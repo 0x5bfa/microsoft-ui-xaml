@@ -115,7 +115,10 @@ namespace mux::runtime
             }
         }
         if constexpr (std::is_same_v<T, xaml::Media::FontFamily>)
-            return xaml::Media::FontFamily(unbox_value<hstring>(value));
+        {
+            if (auto text = value.try_as<hstring>()) return xaml::Media::FontFamily(*text);
+            return value;
+        }
         if constexpr (std::is_same_v<T, winrt::Windows::Foundation::Point>)
         {
             if (auto text = value.try_as<winrt::Windows::Foundation::IReference<hstring>>())
@@ -461,7 +464,26 @@ namespace mux::runtime
                 auto const& local = at(members, id);
                 auto const& name = at(types, local.owner);
 #include "WinUI.localSetters.g.inl"
-                if (auto dp = named_property(name, local.name)) owner.as<xaml::DependencyObject>().SetValue(dp, value);
+                if (auto dp = named_property(name, local.name))
+                {
+                    auto& key = descriptor(dp);
+                    auto typed = value;
+                    if (key.validate == &validate_value<double> ||
+                        key.validate == &validate_value<winrt::Windows::Foundation::IReference<double>>)
+                    {
+                        if (auto text = value.try_as<hstring>())
+                        {
+                            std::wistringstream input{ std::wstring(*text) };
+                            input.imbue(std::locale::classic());
+                            double number{};
+                            if (!(input >> number) || !std::isfinite(number)) throw hresult_invalid_argument();
+                            input >> std::ws;
+                            if (!input.eof()) throw hresult_invalid_argument();
+                            typed = box_value(number);
+                        }
+                    }
+                    owner.as<xaml::DependencyObject>().SetValue(dp, typed);
+                }
                 else local_member(id).SetValue(owner, value);
             }
         }
@@ -730,7 +752,15 @@ namespace mux::runtime
                 state->resolve = [scope](hstring const& key) { return lookup(scope, box_value(key)); };
                 auto offset = input.number();
                 auto hasStoryboard = input.read<uint8_t>();
-                if (hasStoryboard == 2) storyboard(stream(index, offset), *state);
+                if (hasStoryboard == 2)
+                {
+                    // Validate the offset now, but expand only a selected state.
+                    auto start = stream(index, offset);
+                    state->readStoryboard = [self = shared_from_this(), start](State& owner)
+                    {
+                        self->storyboard(start, owner);
+                    };
+                }
                 else if (hasStoryboard != 1) throw hresult_invalid_argument();
                 for (auto n = input.number(); n; --n) state_setter(stream(index, input.number()), *state);
                 for (int vector = 0; vector < 4; ++vector)
@@ -883,14 +913,15 @@ namespace mux::runtime
                 case 11: // CheckPeerType
                     if (nodes.text() != get_class_name(component)) throw hresult_invalid_argument();
                     break;
-                case 23: // CreateTypeBeginInit on the caller's existing root
-                    if (!stack.empty()) throw hresult_invalid_argument();
-                    if (auto id = nodes.stable(); component) stack.push_back(component);
-                    else stack.push_back(activate(id));
-                    break;
-                case 20:
+                case 23: // CreateTypeBeginInit after a namespace scope
+                case 20: // PushScopeCreateTypeBeginInit
                 {
                     auto type = nodes.read<uint16_t>();
+                    if (op == 23 && stack.empty() && component)
+                    {
+                        stack.push_back(component);
+                        break;
+                    }
                     if (!(type & 0x8000)) stack.push_back(construct_local(type));
                     else if ((type & 0x7fff) == symbols::TemplateBinding)
                     {

@@ -103,7 +103,10 @@ namespace winrt::Microsoft::UI::Xaml::implementation
                 pendingLoad = true;
                 owner->entering.emplace_back(self());
             }
-            prepare();
+            // Resolve inherited and implicit styles when connected. Realize a
+            // control's template only if layout actually visits that branch.
+            if (auto element = self().try_as<Xaml::FrameworkElement>())
+                get_self<FrameworkElement>(element)->FrameworkElement::prepare();
         }
         else
         {

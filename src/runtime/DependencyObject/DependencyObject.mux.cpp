@@ -58,7 +58,11 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         Object normalized{ nullptr };
         if (value)
         {
-            key.validate(*value);
+            try { key.validate(*value); }
+            catch (hresult_invalid_argument const&)
+            {
+                throw hresult_invalid_argument(L"Invalid value for " + hstring(key.owner) + L"." + hstring(key.name));
+            }
             normalized = key.coerce ? key.coerce(*value) : *value;
         }
         auto old = effective(key);

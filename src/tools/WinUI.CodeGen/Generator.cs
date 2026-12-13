@@ -392,7 +392,7 @@ internal sealed class Generator(GenerationInput input)
                     localSetters.AppendLine("        throw hresult_invalid_argument(L\"Unknown XAML enum value\");\n    }");
                 }
                 if (p.Type is "Windows.Foundation.Point" or "Windows.UI.Text.FontWeight" or
-                    "Microsoft.UI.Xaml.Media.Brush" or "Microsoft.UI.Xaml.GridLength" &&
+                    "Microsoft.UI.Xaml.Media.Brush" or "Microsoft.UI.Xaml.Media.FontFamily" or "Microsoft.UI.Xaml.GridLength" &&
                     propertyIds.TryGetValue(name + "_" + p.Name, out var id) && id != 0)
                     conversions.AppendLine($"case {id}: return scalar<winrt::{p.Type.Replace(".", "::")}>(value, previous);");
             }

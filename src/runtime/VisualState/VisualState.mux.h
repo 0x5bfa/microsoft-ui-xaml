@@ -17,6 +17,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             bool setter{};
         };
         std::vector<Change> changes;
+        std::function<void(VisualState&)> readStoryboard;
         std::function<Object(hstring const&)> resolve;
         using Triggers = winrt::Windows::Foundation::Collections::IVector<Xaml::StateTriggerBase>;
         using Timeline = Xaml::Media::Animation::Storyboard;

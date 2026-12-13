@@ -10,7 +10,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct Control : generated::ControlT<Control>
     {
         bool ApplyTemplate();
-        void prepare() override { ApplyTemplate(); }
+        void prepare() override
+        {
+            FrameworkElement::prepare();
+            if (Visibility() == Xaml::Visibility::Visible) ApplyTemplate();
+        }
         Xaml::DependencyObject GetTemplateChild(hstring const&);
         virtual void update_state(bool) {}
         virtual Visual default_content() { return nullptr; }

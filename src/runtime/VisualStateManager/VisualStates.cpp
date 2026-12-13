@@ -121,6 +121,13 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         struct Update { Xaml::DependencyObject target; Property const* key; Object value; bool deferred; };
         std::vector<Update> updates;
         auto next = get_self<VisualState>(state);
+        if (next->readStoryboard)
+        {
+            auto count = next->changes.size();
+            try { next->readStoryboard(*next); }
+            catch (...) { next->changes.resize(count); throw; }
+            next->readStoryboard = {};
+        }
         for (auto const& change : next->changes)
         {
             auto target = root.FindName(change.target).try_as<Xaml::DependencyObject>();
@@ -155,6 +162,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
                 auto resource = get_self<FrameworkElement>(owner ? owner : root)->resource(change.text);
                 value = resource ? *resource : next->resolve(change.text);
             }
+            value = converted_value(key.xbfProperty, value);
             key.validate(value);
             updates.push_back({ target, &key, value, change.setter && !!before });
         }
@@ -182,8 +190,10 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         for (auto const& item : updates)
         {
             data->applied.push_back({ make_weak(item.target), item.key, item.deferred });
-            auto apply = [item]
+            auto apply = [item, weak = make_weak(group), revision]
             {
+                auto group = weak.get();
+                if (!group || get_self<VisualStateGroup>(group)->revision != revision) return;
                 get_self<DependencyObject>(item.target)->update(*item.key, DependencyObject::Source::Animation, item.value);
             };
             if (!item.deferred || !queue || !queue.TryEnqueue(apply)) apply();
