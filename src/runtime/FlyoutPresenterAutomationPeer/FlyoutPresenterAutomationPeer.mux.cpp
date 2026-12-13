@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/FlyoutBase/FlyoutBase.mux.h"
 #include "runtime/FlyoutPresenterAutomationPeer/FlyoutPresenterAutomationPeer.mux.h"
 #include "runtime/UIElement/UIElement.mux.h"
 #include "runtime/WinRT/Host.h"
@@ -25,7 +26,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         {
             id = Automation::AutomationProperties::GetAutomationId(parent);
             if (id.empty())
-                id = unbox_value_or<hstring>(parent.GetValue(Xaml::FrameworkElement::NameProperty()), hstring{});
+                id = get_self<Controls::Primitives::implementation::FlyoutBase>(parent)->xamlName;
         }
         return id;
     }

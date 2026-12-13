@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/FlyoutBase/FlyoutBase.mux.h"
 #include <winrt/Windows.Media.Playback.h>
 #include "controls/Control/Control.mux.h"
 #include "controls/ControlTemplate/ControlTemplate.mux.h"
@@ -1284,6 +1285,8 @@ namespace mux::runtime
                     {
                         if (auto text = current().try_as<xaml::Documents::TextElement>())
                             get_self<xaml::Documents::implementation::TextElement>(text)->name = name;
+                        else if (auto flyout = current().try_as<xaml::Controls::Primitives::FlyoutBase>())
+                            get_self<xaml::Controls::Primitives::implementation::FlyoutBase>(flyout)->xamlName = name;
                         else if (auto state = current().try_as<xaml::VisualState>())
                             get_self<xaml::implementation::VisualState>(state)->name = name;
                         else if (auto group = current().try_as<xaml::VisualStateGroup>())

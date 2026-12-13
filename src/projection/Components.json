@@ -343,7 +343,7 @@
   "Data.RelativeSource": "*",
   "VisualTransition": "*",
   "Controls.Primitives.NavigationViewItemPresenter": "",
-  "Controls.FlyoutPresenter": "@auto",
+  "Controls.FlyoutPresenter": "",
   "Controls.ScrollViewer": "ChangeView ScrollToHorizontalOffset ScrollToVerticalOffset ZoomToFactor CurrentAnchor RegisterAnchorCandidate UnregisterAnchorCandidate InvalidateScrollInfo",
   "Interop.NotifyCollectionChangedEventArgs": "*",
   "Controls.ItemsSourceView": "*",

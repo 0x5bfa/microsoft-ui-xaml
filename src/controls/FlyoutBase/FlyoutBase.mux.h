@@ -27,6 +27,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         void close(bool force);
         virtual void dismissed() {}
         virtual bool confirm() { return false; }
+        hstring xamlName;
         weak_ref<Controls::Control> presenter;
     private:
         weak_ref<Xaml::XamlRoot> root;
