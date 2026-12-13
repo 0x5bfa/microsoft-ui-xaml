@@ -12,8 +12,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     struct HubSectionCollection;
     using HubCollectionBase = mux::runtime::TrackedVector<HubSectionCollection, Controls::HubSection,
-        HubSectionCollectionT<HubSectionCollection, hub_collections::IVector<IInspectable>,
-            hub_collections::IIterable<IInspectable>, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>;
+        HubSectionCollectionT<HubSectionCollection, hub_collections::IVector<mux::runtime::Object>,
+            hub_collections::IIterable<mux::runtime::Object>, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>;
 
     // XAML also inserts sections through the object vector. Both interfaces
     // must validate, parent and publish exactly the same edits.
