@@ -46,6 +46,7 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
         static event_token FocusedElementRemoved(Input::FocusedElementRemovedEventHandler const&);
         static void FocusedElementRemoved(event_token const&) noexcept;
         static Target removed(Element const& old, Element const& proposed);
+        static Element focus_visual(Target const&);
         static Target search(Direction, Options const&, bool ignoreClipping, bool ignoreCone);
         static Target search_from(Direction, mux::runtime::Object const&, Rect, Rect, bool, bool);
         static void engage(mux::runtime::Object const&);

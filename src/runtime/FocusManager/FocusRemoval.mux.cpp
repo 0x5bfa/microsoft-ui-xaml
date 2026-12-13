@@ -147,16 +147,17 @@ namespace mux::runtime
         auto root = host.root;
         auto state = old.FocusState();
         auto proposed = successor(host, subtree, old);
-        auto replacement = xaml::Input::implementation::FocusManager::removed(old, proposed);
+        using Manager = xaml::Input::implementation::FocusManager;
+        auto replacement = Manager::removed(old, proposed);
         if (host.root != root || host.closing || host.focused.get() != old) return;
-        auto next = replacement.try_as<Visual>();
+        auto next = Manager::focus_visual(replacement);
         if (eligible(host, next, subtree))
         {
             auto fe = next.try_as<xaml::FrameworkElement>();
             if (state == State::Unfocused || (state == State::Pointer && fe && !fe.AllowFocusOnInteraction()))
                 state = State::Programmatic;
             bool activate = subtree.Visibility() == xaml::Visibility::Visible;
-            if (focus_target(host, next, state, Direction::Next, activate)) return;
+            if (Manager::set_focused(replacement, state, false, false, Direction::Next, activate)) return;
         }
         if (host.focused.get() == old) host.focus(nullptr, State::Unfocused);
     }

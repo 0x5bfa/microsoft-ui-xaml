@@ -18,6 +18,9 @@
 #include "runtime/UIElement/UIElement.mux.h"
 #include "runtime/UIElement/Bubbling.h"
 #include "runtime/XamlRoot/XamlRoot.mux.h"
+#include "controls/TextBlock/TextBlock.mux.h"
+#include "controls/RichTextBlock/RichTextBlock.mux.h"
+#include "runtime/Hyperlink/Hyperlink.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Input::implementation
 {
@@ -29,6 +32,25 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
     using Direction = Input::FocusNavigationDirection;
     using Device = Input::FocusInputDeviceKind;
     using Rect = mux::runtime::Rect;
+
+    static Target logical_target(Element const& item)
+    {
+        if (auto text = item.try_as<Controls::TextBlock>())
+            if (auto link = get_self<Controls::implementation::TextBlock>(text)->focusedLink.get()) return link;
+        return item;
+    }
+
+    Element FocusManager::focus_visual(Target const& target)
+    {
+        if (auto link = target.try_as<Documents::Hyperlink>())
+        {
+            auto owner = get_self<Documents::implementation::Hyperlink>(link)->host();
+            if (auto rich = owner.try_as<Controls::RichTextBlock>())
+                return get_self<Controls::implementation::RichTextBlock>(rich)->presenter();
+            return owner.try_as<Controls::TextBlock>();
+        }
+        return target.try_as<Element>();
+    }
 
     struct FocusEvents
     {
@@ -109,7 +131,7 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
         if (!Manager::GetForCurrentThread()) return proposed;
         auto source = events();
         if (!source->FocusedElementRemoved) return proposed;
-        auto args = make_self<FocusedElementRemovedEventArgs>(old, proposed);
+        auto args = make_self<FocusedElementRemovedEventArgs>(logical_target(old), proposed);
         source->FocusedElementRemoved(nullptr, args.as<Input::FocusedElementRemovedEventArgs>());
         return args->NewFocusedElement();
     }
@@ -142,6 +164,11 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
     {
         if (!Manager::GetForCurrentThread()) return nullptr;
         auto last = events()->lastRoot.get();
+        if (last)
+        {
+            auto host = get_self<Xaml::implementation::XamlRoot>(last)->host;
+            if (!host || host->closing) last = nullptr;
+        }
         for (auto& weak : Manager::current().roots)
             if (auto island = weak.get())
             {
@@ -163,7 +190,7 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
     {
         if (!root) throw hresult_invalid_argument();
         auto host = get_self<Xaml::implementation::XamlRoot>(root)->host;
-        return host ? host->focused.get() : nullptr;
+        return host ? logical_target(host->focused.get()) : nullptr;
     }
 
     static mux::runtime::Visuals stops(Element const& scope, Element const& current)
@@ -192,6 +219,57 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
     {
         auto size = item.RenderSize();
         return item.TransformToVisual(nullptr).TransformBounds({ 0, 0, size.Width, size.Height });
+    }
+
+    static Direction local_direction(Element const& item, Direction direction)
+    {
+        if (auto fe = item.try_as<Xaml::FrameworkElement>(); fe && fe.FlowDirection() == Xaml::FlowDirection::RightToLeft)
+        {
+            if (direction == Direction::Left) return Direction::Right;
+            if (direction == Direction::Right) return Direction::Left;
+        }
+        return direction;
+    }
+
+    static Target directional_link(Element const& item, Direction direction)
+    {
+        switch (local_direction(item, direction))
+        {
+        case Direction::Left: return item.XYFocusLeft();
+        case Direction::Right: return item.XYFocusRight();
+        case Direction::Up: return item.XYFocusUp();
+        case Direction::Down: return item.XYFocusDown();
+        default: throw hresult_invalid_argument();
+        }
+    }
+
+    static XYFocusNavigationStrategyOverride resolve_strategy(Element current, Direction direction,
+        XYFocusNavigationStrategyOverride requested)
+    {
+        using Override = XYFocusNavigationStrategyOverride;
+        if (requested != Override::Auto && requested != Override::None) return requested;
+        // Auto on the options explicitly skips the current element's local preference.
+        if (requested == Override::Auto && current) current = Node::node(current).visual_parent();
+        for (; current; current = Node::node(current).visual_parent())
+        {
+            XYFocusNavigationStrategy strategy{};
+            switch (local_direction(current, direction))
+            {
+            case Direction::Left: strategy = current.XYFocusLeftNavigationStrategy(); break;
+            case Direction::Right: strategy = current.XYFocusRightNavigationStrategy(); break;
+            case Direction::Up: strategy = current.XYFocusUpNavigationStrategy(); break;
+            case Direction::Down: strategy = current.XYFocusDownNavigationStrategy(); break;
+            default: throw hresult_invalid_argument();
+            }
+            switch (strategy)
+            {
+            case XYFocusNavigationStrategy::Projection: return Override::Projection;
+            case XYFocusNavigationStrategy::NavigationDirectionDistance: return Override::NavigationDirectionDistance;
+            case XYFocusNavigationStrategy::RectilinearDistance: return Override::RectilinearDistance;
+            default: break;
+            }
+        }
+        return Override::Projection;
     }
 
     Target FocusManager::FindNextElement(Direction direction)
@@ -266,18 +344,19 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
             return it == list.end() ? nullptr : *it;
         }
 
+        Element overrideRoot{ nullptr };
         Target link{ nullptr };
-        if (current)
+        for (auto item = current; item; item = Node::node(item).visual_parent())
         {
-            switch (direction)
+            auto candidate = directional_link(item, direction);
+            if (candidate && std::find(list.begin(), list.end(), candidate.try_as<Element>()) != list.end())
             {
-            case Direction::Left: link = current.XYFocusLeft(); break;
-            case Direction::Right: link = current.XYFocusRight(); break;
-            case Direction::Up: link = current.XYFocusUp(); break;
-            case Direction::Down: link = current.XYFocusDown(); break;
-            default: throw hresult_invalid_argument();
+                if (item == current) return candidate;
+                link = candidate;
+                overrideRoot = item;
+                break;
             }
-            if (link && std::find(list.begin(), list.end(), link.try_as<Element>()) != list.end()) return link;
+            if (item == scope) break;
         }
 
         auto hint = options ? options.HintRect() : Rect{};
@@ -286,7 +365,8 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
             if (!current) return list.empty() ? nullptr : list.front();
             hint = bounds(current);
         }
-        auto strategy = options ? options.XYFocusNavigationStrategyOverride() : XYFocusNavigationStrategyOverride::Auto;
+        auto strategy = resolve_strategy(current, direction, options ?
+            options.XYFocusNavigationStrategyOverride() : XYFocusNavigationStrategyOverride::None);
         bool horizontal = direction == Direction::Left || direction == Direction::Right;
         bool reverse = direction == Direction::Left || direction == Direction::Up;
         auto axis = [horizontal](Rect value)
@@ -321,6 +401,12 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
             result = item;
             best = score;
         }
+        if (result && overrideRoot)
+        {
+            for (auto parent = result; parent; parent = Node::node(parent).visual_parent())
+                if (parent == overrideRoot) return result;
+            return link;
+        }
         return result;
     }
 
@@ -337,12 +423,14 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
         Direction direction, bool requestActivation)
     {
         if (!target) throw hresult_invalid_argument();
-        if (auto link = target.try_as<Documents::Hyperlink>()) return link.Focus(state);
-        auto element = target.try_as<Element>();
+        auto element = focus_visual(target);
         if (!element || state == Xaml::FocusState::Unfocused) return false;
         auto host = Node::node(element).host();
         if (!host || !mux::runtime::focus_target(*host, element, state, direction, requestActivation)) return false;
-        if (host->focused.get() == element && (force || state == Xaml::FocusState::Keyboard))
+        if (host->focused.get() != element) return true;
+        if (auto link = target.try_as<Documents::Hyperlink>())
+            get_self<Controls::implementation::TextBlock>(element.as<Controls::TextBlock>())->focus_link(link, state);
+        if (force || state == Xaml::FocusState::Keyboard)
         {
             Xaml::BringIntoViewOptions options;
             options.AnimationDesired(animate);
@@ -370,7 +458,10 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
         auto item = FindNextElement(direction, options).try_as<Element>();
         if (!item)
         {
-            auto current = GetFocusedElement().try_as<Element>();
+            auto scope = options ? options.SearchRoot().try_as<Element>() : nullptr;
+            auto root = scope ? scope.XamlRoot() : active_root();
+            auto host = root ? get_self<Xaml::implementation::XamlRoot>(root)->host : nullptr;
+            auto current = host ? host->focused.get() : nullptr;
             if (current) mux::runtime::focus_missing(current, direction);
             return false;
         }
@@ -381,10 +472,14 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
     FocusManager::Result FocusManager::TryFocusAsync(Target item, Xaml::FocusState state)
     {
         if (!item) throw hresult_invalid_argument();
-        auto target = item.try_as<Element>();
-        bool moved = target && target.Focus(state);
-        if (auto link = item.try_as<Documents::Hyperlink>()) moved = link.Focus(state);
-        co_return make<FocusMovementResult>(moved);
+        auto target = focus_visual(item);
+        auto link = item.try_as<Documents::Hyperlink>();
+        if (!target || !target.XamlRoot() || !(link ? link.IsTabStop() : target.IsTabStop()))
+            co_return make<FocusMovementResult>(false);
+        for (auto parent = target; parent; parent = Node::node(parent).visual_parent())
+            if (parent.Visibility() != Xaml::Visibility::Visible || !Node::node(parent).enabled())
+                co_return make<FocusMovementResult>(false);
+        co_return make<FocusMovementResult>(set_focused(item, state, false, false, Direction::None, true));
     }
 
     FocusManager::Result FocusManager::TryMoveFocusAsync(Direction direction)
