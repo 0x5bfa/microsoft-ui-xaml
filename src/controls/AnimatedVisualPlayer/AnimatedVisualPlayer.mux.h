@@ -12,7 +12,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         static bool DefaultAutoPlay() { return true; }
         static double DefaultPlaybackRate() { return 1; }
         static Media::Stretch DefaultStretch() { return Media::Stretch::Uniform; }
-        using Action = Windows::Foundation::IAsyncAction;
+        using Action = winrt::Windows::Foundation::IAsyncAction;
 
         ~AnimatedVisualPlayer();
         UI::Composition::CompositionObject ProgressObject();

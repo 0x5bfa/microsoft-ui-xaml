@@ -18,7 +18,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 animation.set(nullptr);
                 auto view = previous.RootVisual();
                 if (auto parent = view.Parent()) parent.Children().Remove(view);
-                if (auto closable = previous.try_as<Windows::Foundation::IClosable>()) closable.Close();
+                if (auto closable = previous.try_as<winrt::Windows::Foundation::IClosable>()) closable.Close();
             }
         }
         if (&key == &FallbackIconSourceDescriptor || (&key == &SourceDescriptor && !next)) update_fallback();
@@ -137,7 +137,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 }
             }
         }
-        auto duration = std::chrono::duration_cast<Windows::Foundation::TimeSpan>(visual.Duration() * segment);
+        auto duration = std::chrono::duration_cast<winrt::Windows::Foundation::TimeSpan>(visual.Duration() * segment);
         BOOL enabled = TRUE;
         if (animate) SystemParametersInfoW(SPI_GETCLIENTAREAANIMATION, 0, &enabled, 0);
         if (animate && enabled && duration >= std::chrono::milliseconds(20))

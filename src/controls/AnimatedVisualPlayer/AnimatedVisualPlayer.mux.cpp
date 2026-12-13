@@ -9,7 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     namespace comp = winrt::Microsoft::UI::Composition;
     using Store = Xaml::implementation::DependencyObject::Source;
-    using Time = Windows::Foundation::TimeSpan;
+    using Time = winrt::Windows::Foundation::TimeSpan;
 
     AnimatedVisualPlayer::Peer AnimatedVisualPlayer::OnCreateAutomationPeer()
     {
