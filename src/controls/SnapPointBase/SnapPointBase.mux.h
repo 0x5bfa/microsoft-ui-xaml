@@ -7,7 +7,9 @@
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
-    struct SnapPointBase : SnapPointBaseT<SnapPointBase>
+    // The four concrete factories compose with an outer object. C++/WinRT
+    // allocates that identity on the root even though it has no factory.
+    struct SnapPointBase : SnapPointBaseT<SnapPointBase, winrt::composable>
     {
     protected:
         static void validate(double offset, double interval, double start, double end)
