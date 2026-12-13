@@ -69,7 +69,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             }
         }
 
-        enum class Source { Inherited, Style, Local, Animation, Coercion };
+        enum class Source { Inherited, Style, Template, Local, Animation, Coercion };
         void update(Property const&, Source, std::optional<Object> const&);
         void initialize(Property const& key, Object const& value)
         {

@@ -22,7 +22,29 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (value) validate_child(value);
         visual.set(value);
         if (old) orphan(old);
-        if (value) adopt(value);
+        if (value)
+        {
+            if (auto fe = value.try_as<Element>(); fe && Template())
+                get_self<FrameworkElement>(fe)->scopeRoot = true;
+            adopt(value);
+        }
+    }
+
+    void Control::template_binding(Element const& target, Identifier const& dp, Identifier const& source)
+    {
+        auto apply = [weak = make_weak(target), dp](Xaml::DependencyObject const& owner, Identifier const& key)
+        {
+            if (auto child = weak.get())
+                get_self<FrameworkElement>(child)->update(descriptor(dp), Source::Template, owner.GetValue(key));
+        };
+        apply(element(), source);
+        templateTokens.emplace_back(source, RegisterPropertyChangedCallback(source, apply));
+    }
+
+    void Control::clear_template_bindings()
+    {
+        for (auto const& [property, token] : templateTokens) UnregisterPropertyChangedCallback(property, token);
+        templateTokens.clear();
     }
 
     bool Control::ApplyTemplate()
@@ -30,11 +52,21 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (applied) return false;
         auto blueprint = Template();
         auto build = blueprint ? get_self<ControlTemplate>(blueprint)->build : nullptr;
-        auto value = build ? build(self().as<Controls::Control>()) : default_content();
-        template_child(value);
         applied = true;
-        overridable().OnApplyTemplate();
-        return !!value;
+        try
+        {
+            auto value = build ? build(self().as<Controls::Control>()) : default_content();
+            template_child(value);
+            overridable().OnApplyTemplate();
+            return !!value;
+        }
+        catch (...)
+        {
+            clear_template_bindings();
+            template_child(nullptr);
+            applied = false;
+            throw;
+        }
     }
 
     Xaml::DependencyObject Control::GetTemplateChild(hstring const& name)
@@ -48,6 +80,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         FrameworkElement::replaced(key, old, next);
         if (&key == &TemplateDescriptor)
         {
+            clear_template_bindings();
             template_child(nullptr);
             applied = false;
         }

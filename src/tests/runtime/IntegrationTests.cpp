@@ -251,19 +251,31 @@ namespace
         button.Content(box_value(L"Inspect"));
         controls::ControlTemplate blueprint;
         int builds{};
-        get_self<controls::implementation::ControlTemplate>(blueprint)->build = [&](auto const&)
+        get_self<controls::implementation::ControlTemplate>(blueprint)->build = [&](auto const& owner)
         {
             ++builds;
             controls::Border child;
             child.Name(L"part");
+            get_self<controls::implementation::Control>(owner)->template_binding(child,
+                controls::Border::BackgroundProperty(), controls::Control::BackgroundProperty());
             return child;
         };
         button.Template(blueprint);
         CHECK(button.ApplyTemplate() && !button.ApplyTemplate() && builds == 1);
-        auto part = button.FindName(L"part").as<controls::Border>();
+        auto part = button.as<controls::IControlProtected>().GetTemplateChild(L"part").as<controls::Border>();
+        CHECK(part && part.FindName(L"part") == part && !button.FindName(L"part"));
+        auto brush = media::SolidColorBrush({ 255, 23, 44, 65 });
+        button.Background(brush);
+        CHECK(part.Background() == brush);
+        part.Background(nullptr);
+        CHECK(!part.Background());
+        part.ClearValue(controls::Border::BackgroundProperty());
+        CHECK(part.Background() == brush);
         CHECK(part == button.ContentTemplateRoot());
         button.Template(nullptr);
-        CHECK(!button.FindName(L"part") && !part.Parent());
+        CHECK(!button.as<controls::IControlProtected>().GetTemplateChild(L"part") && !part.Parent());
+        button.Background(nullptr);
+        CHECK(part.Background() == brush);
 
         controls::Grid grid;
         grid.Children().Append(button);

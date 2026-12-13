@@ -99,10 +99,27 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 
     Object FrameworkElement::FindName(hstring const& name)
     {
-        if (Name() == name && !name.empty()) return self();
+        if (name.empty()) return nullptr;
+        auto scope = element();
+        while (!get_self<FrameworkElement>(scope)->scopeRoot)
+        {
+            auto owner = node(scope).parent.get().try_as<Element>();
+            if (!owner) break;
+            scope = owner;
+        }
+        return get_self<FrameworkElement>(scope)->find_in_scope(name);
+    }
+
+    Object FrameworkElement::find_in_scope(hstring const& name)
+    {
+        if (Name() == name) return self();
         for (auto& child : children())
             if (auto fe = child.try_as<Element>())
-                if (auto result = fe.FindName(name)) return result;
+            {
+                auto item = get_self<FrameworkElement>(fe);
+                if (!item->scopeRoot)
+                    if (auto found = item->find_in_scope(name)) return found;
+            }
         return nullptr;
     }
 

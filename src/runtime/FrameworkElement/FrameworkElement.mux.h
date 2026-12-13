@@ -24,6 +24,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         bool IsLoaded() { return !!root.get(); }
         Xaml::DependencyObject Parent() { return IsLoaded() ? parent.get() : nullptr; }
         Object FindName(hstring const&);
+        Object find_in_scope(hstring const&);
+        bool scopeRoot{};
         Dictionary Resources();
         void Resources(Dictionary const&);
         void SetThemeResourceBinding(Identifier const&, hstring const&);

@@ -14,6 +14,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Xaml::DependencyObject GetTemplateChild(hstring const&);
         virtual Visual default_content() { return nullptr; }
         void template_child(Visual const&);
+        void template_binding(Element const&, Identifier const&, Identifier const&);
+        void clear_template_bindings();
+        std::vector<std::pair<Identifier, int64_t>> templateTokens;
         Visuals children() override { return visual.get() ? Visuals{ visual.get() } : Visuals{}; }
         static bool DefaultIsEnabled() { return true; }
         Object initial(Property const&) override;
