@@ -14,6 +14,36 @@ public sealed class GenerationTests
     private static readonly string Candidate = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "candidate"));
     private static string Generated(string name) => File.ReadAllText(Path.Combine(Candidate, "mux", name));
 
+    private static void VerifyServers(string[] factories)
+    {
+        var deployment = XDocument.Parse(Generated("Microsoft.UI.Xaml.manifest"));
+        XNamespace assembly = "urn:schemas-microsoft-com:asm.v1";
+        XNamespace winrt = "urn:schemas-microsoft-com:winrt.v1";
+        var entries = deployment.Root!.Elements(assembly + "file")
+            .SelectMany(file => file.Elements(winrt + "activatableClass").Select(c =>
+                (Name: c.Attribute("name")!.Value, Dll: file.Attribute("name")!.Value, Model: c.Attribute("threadingModel")!.Value)))
+            .ToArray();
+        CollectionAssert.AllItemsAreUnique(entries.Select(e => e.Name).ToArray());
+        CollectionAssert.AreEquivalent(factories, entries.Where(e => e.Dll == "Microsoft.UI.Xaml.dll").Select(e => e.Name).ToArray());
+        var external = entries.Where(e => e.Dll != "Microsoft.UI.Xaml.dll").ToArray();
+        Assert.AreEqual(16, external.Length);
+        Assert.IsTrue(external.All(e => e.Dll == "Microsoft.UI.Xaml.Controls.Charts.dll" &&
+            (e.Name.StartsWith("Microsoft.UI.Xaml.Controls.Charts.", StringComparison.Ordinal) ||
+             e.Name == "Microsoft.UI.Xaml.XamlTypeInfo.XamlControlsChartsXamlMetaDataProvider")));
+
+        XNamespace appx = "http://schemas.microsoft.com/appx/manifest/foundation/windows10";
+        var package = XDocument.Parse(Generated("Microsoft.UI.Xaml.registrations.xml"));
+        var servers = package.Descendants(appx + "InProcessServer")
+            .SelectMany(server => server.Elements(appx + "ActivatableClass").Select(c =>
+                (c.Attribute("ActivatableClassId")!.Value, server.Element(appx + "Path")!.Value,
+                    c.Attribute("ThreadingModel")!.Value))).ToArray();
+        CollectionAssert.AreEquivalent(entries, servers);
+        var metadata = XDocument.Parse(Generated("Microsoft.UI.Xaml.props"));
+        var classes = metadata.Descendants("WinUIRuntimeClass").Select(c =>
+            (c.Attribute("Include")!.Value, c.Attribute("ImplementationDll")!.Value, c.Attribute("ThreadingModel")!.Value)).ToArray();
+        CollectionAssert.AreEquivalent(entries, classes);
+    }
+
     [TestMethod]
     public void ManagedIndexes()
     {
@@ -51,6 +81,7 @@ public sealed class GenerationTests
             .Descendants(XName.Get("activatableClass", "urn:schemas-microsoft-com:winrt.v1"))
             .Select(entry => entry.Attribute("name")!.Value).ToArray();
         CollectionAssert.AllItemsAreUnique(factories);
+        VerifyServers(factories);
         CollectionAssert.Contains(factories, "Microsoft.UI.Xaml.Controls.Button");
         CollectionAssert.Contains(factories, "Microsoft.UI.Xaml.Controls.NavigationView");
         var module = Generated("WinUI.module.g.h");

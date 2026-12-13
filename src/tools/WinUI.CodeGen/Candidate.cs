@@ -18,7 +18,7 @@ internal static class Candidate
         return preview ? [.. names[..marker], .. names[(marker + 1)..]] : names[..marker];
     }
 
-    internal static void Prepare(string source, string build, bool preview)
+    internal static void Prepare(string source, string build, bool preview, string[] externalServers)
     {
         const string prefix = "Microsoft.UI.Xaml";
         string metadata = Path.Combine(build, "metadata");
@@ -83,7 +83,7 @@ internal static class Candidate
         contracts.Add(Path.Combine(metadata, "private", "microsoft.ui.xaml.private.winmd"));
         var settings = new GenerationInput(contracts.ToArray(),
             pairs, Path.Combine(source, @"src\projection\indexes"), Path.Combine(output, "stubs"),
-            prefix, components, Path.Combine(output, "mux"));
+            prefix, components, Path.Combine(output, "mux"), ExternalServers: externalServers);
         File.WriteAllText(Path.Combine(output, "config.json"), JsonSerializer.Serialize(settings));
     }
 }

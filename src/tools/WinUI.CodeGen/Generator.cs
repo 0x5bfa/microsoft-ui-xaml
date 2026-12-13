@@ -6,7 +6,6 @@ using System.Reflection.Metadata;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
-using System.Xml.Linq;
 
 namespace WinUI.CodeGen;
 
@@ -15,7 +14,7 @@ internal sealed record Component(string Name, string Header, bool Handwritten = 
 internal sealed record MetadataPair(string Contract, string Authoring);
 internal sealed record GenerationInput(
     string[] Metadata, MetadataPair[] Pairs, string Tables, string Templates,
-    string Prefix, Component[] Components, string Output, bool AllowIncompleteSurface = false);
+    string Prefix, Component[] Components, string Output, bool AllowIncompleteSurface = false, string[]? ExternalServers = null);
 
 internal sealed partial class Generator(GenerationInput input)
 {
@@ -803,13 +802,7 @@ internal sealed partial class Generator(GenerationInput input)
             .Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal);
         files.Add("WinUI.projections.g.h", "#pragma once\n" +
             string.Concat(namespaces.Select(name => $"#include <winrt/{name}.h>\n")));
-        XNamespace assembly = "urn:schemas-microsoft-com:asm.v1";
-        XNamespace winrt = "urn:schemas-microsoft-com:winrt.v1";
-        var manifest = new XElement(assembly + "assembly", new XAttribute("manifestVersion", "1.0"),
-            new XElement(assembly + "file", new XAttribute("name", "WinUI.Candidate.dll"),
-                factoryNames.Select(name => new XElement(winrt + "activatableClass",
-                    new XAttribute("name", name), new XAttribute("threadingModel", "both")))));
-        files.Add("WinUI.manifest", manifest.ToString());
+        WriteRegistrations(factoryNames);
         for (int i = 0; i < units.Length; i++)
             files.Add($"WinUI.factories.{i}.g.cpp", "#include \"Runtime.h\"\n" + string.Concat(units[i].Values));
         files.Add("WinUI.module.g.h", $$"""
