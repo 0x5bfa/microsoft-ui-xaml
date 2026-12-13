@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/ElementSoundPlayer/ElementSoundPlayer.mux.h"
 #include "Frame.mux.h"
 #include "controls/Page/Page.mux.h"
 #include "runtime/Application/Application.mux.h"
@@ -322,7 +323,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (info) set_navigation_transition(info);
         auto stack = BackStack();
         if (!stack.Size()) throw hresult_error(E_FAIL);
-        navigate(stack.GetAt(stack.Size() - 1), Mode::Back, true);
+        if (navigate(stack.GetAt(stack.Size() - 1), Mode::Back, true))
+            Xaml::implementation::ElementSoundPlayer::request(Xaml::ElementSoundKind::GoBack, self());
     }
 
     void Frame::GoForward()

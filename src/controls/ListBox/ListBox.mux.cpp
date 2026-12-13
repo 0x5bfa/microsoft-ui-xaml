@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/ElementSoundPlayer/ElementSoundPlayer.mux.h"
 #include "controls/ListBox/ListBox.mux.h"
 #include "controls/ListBoxItem/ListBoxItem.mux.h"
 
@@ -132,6 +133,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void ListBox::activate(int32_t index, bool pointer)
     {
         if (!selectable(index)) return;
+        Xaml::implementation::ElementSoundPlayer::request(Xaml::ElementSoundKind::Invoke, self());
         if (pointer) focus_item(index, Xaml::FocusState::Pointer);
         auto mode = SelectionMode();
         bool control = (GetKeyState(VK_CONTROL) & 0x8000) != 0;

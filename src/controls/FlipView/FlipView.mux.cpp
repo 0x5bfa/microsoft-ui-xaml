@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/ElementSoundPlayer/ElementSoundPlayer.mux.h"
 #include "controls/FlipView/FlipView.mux.h"
 #include "controls/FlipViewItem/FlipViewItem.mux.h"
 #include "controls/ItemsPresenter/ItemsPresenter.mux.h"
@@ -262,8 +263,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     bool FlipView::move_page(int32_t index, Xaml::FocusState state)
     {
         if (!IsEnabled() || !selectable(index) || index == SelectedIndex()) return false;
+        auto previous = SelectedIndex();
         select_only(index);
         if (SelectedIndex() != index) return false;
+        Xaml::implementation::ElementSoundPlayer::request(index > previous ?
+            Xaml::ElementSoundKind::MoveNext : Xaml::ElementSoundKind::MovePrevious, self());
         if (auto target = ContainerFromIndex(index).try_as<Visual>()) target.Focus(state);
         return true;
     }

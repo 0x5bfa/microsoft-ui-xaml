@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/ElementSoundPlayer/ElementSoundPlayer.mux.h"
 #include "controls/CalendarView/CalendarView.mux.h"
 #include "controls/CalendarViewSelectedDatesChangedEventArgs/CalendarViewSelectedDatesChangedEventArgs.mux.h"
 #include "controls/DatePicker/PickerCalendar.h"
@@ -194,6 +195,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void CalendarView::activate(Date date, Xaml::FocusState focus)
     {
         if (!IsEnabled()) return;
+        Xaml::implementation::ElementSoundPlayer::request(Xaml::ElementSoundKind::Invoke, self());
         if (DisplayMode() != Mode::Month)
         {
             auto previous = picking::calendar(CalendarIdentifier());

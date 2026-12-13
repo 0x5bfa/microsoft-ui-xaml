@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/ElementSoundPlayer/ElementSoundPlayer.mux.h"
 #include "controls/CalendarDatePicker/CalendarDatePicker.mux.h"
 #include "controls/CalendarDatePickerDateChangedEventArgs/CalendarDatePickerDateChangedEventArgs.mux.h"
 #include "controls/CalendarView/CalendarView.mux.h"
@@ -334,6 +335,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (!IsEnabled() || !inside(args.OriginalSource())) return;
         Focus(Xaml::FocusState::Pointer);
         IsCalendarOpen(true);
+        if (IsCalendarOpen()) Xaml::implementation::ElementSoundPlayer::request(Xaml::ElementSoundKind::Invoke, self());
         args.Handled(true);
     }
 
@@ -341,7 +343,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         using mux::runtime::Key;
         if (!IsEnabled() || args.KeyStatus().IsMenuKeyDown || ((GetKeyState(VK_CONTROL) | GetKeyState(VK_SHIFT)) & 0x8000)) return;
-        if (args.Key() == Key::Enter || args.Key() == Key::Space) IsCalendarOpen(true);
+        if (args.Key() == Key::Enter || args.Key() == Key::Space)
+        {
+            IsCalendarOpen(true);
+            if (IsCalendarOpen()) Xaml::implementation::ElementSoundPlayer::request(Xaml::ElementSoundKind::Invoke, self());
+        }
         else if (args.Key() == Key::Escape && IsCalendarOpen()) IsCalendarOpen(false);
         else return;
         args.Handled(true);

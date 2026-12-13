@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/ElementSoundPlayer/ElementSoundPlayer.mux.h"
 #include "controls/ListViewBase/ListViewBase.mux.h"
 #include "controls/ItemClickEventArgs/ItemClickEventArgs.mux.h"
 #include "controls/ListViewItem/ListViewItem.mux.h"
@@ -117,6 +118,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             if (zoom.CanChangeViews()) zoom.IsZoomedInViewActive(true);
             return;
         }
+        if (IsItemClickEnabled() || mode != Mode::None)
+            Xaml::implementation::ElementSoundPlayer::request(Xaml::ElementSoundKind::Invoke, self());
         if (IsItemClickEnabled())
         {
             if (row) index = IndexFromContainer(row);

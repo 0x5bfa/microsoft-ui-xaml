@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/ElementSoundPlayer/ElementSoundPlayer.mux.h"
 #include "controls/AppBar/AppBar.mux.h"
 #include "controls/InfoBar/BarResources.h"
 #include "Controls.Primitives.AppBarTemplateSettings.mux.g.h"
@@ -210,6 +211,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void AppBar::OnOpened(Object const& args)
     {
+        Xaml::implementation::ElementSoundPlayer::request(Xaml::ElementSoundKind::Show, self());
         raise<AppBarEvent>(L"Microsoft.UI.Xaml.Controls.AppBar.Opened", self(), args);
     }
 
@@ -226,6 +228,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void AppBar::OnClosed(Object const& args)
     {
+        Xaml::implementation::ElementSoundPlayer::request(Xaml::ElementSoundKind::Hide, self());
         raise<AppBarEvent>(L"Microsoft.UI.Xaml.Controls.AppBar.Closed", self(), args);
     }
 

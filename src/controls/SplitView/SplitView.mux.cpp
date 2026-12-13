@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/ElementSoundPlayer/ElementSoundPlayer.mux.h"
 #include "controls/Control/Control.mux.h"
 #include "controls/SplitView/SplitView.mux.h"
 #include "Controls.Primitives.SplitViewTemplateSettings.mux.g.h"
@@ -60,6 +61,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (&key == &TemplateDescriptor && !old)
             for (auto child : { Content(), Pane() }) if (child) orphan(child);
         Control::replaced(key, old, value);
+        if (&key == &IsPaneOpenDescriptor)
+            Xaml::implementation::ElementSoundPlayer::request(IsPaneOpen() ? Xaml::ElementSoundKind::Show : Xaml::ElementSoundKind::Hide, self());
         if (&key == &OpenPaneLengthDescriptor || &key == &CompactPaneLengthDescriptor) refresh_lengths();
         if (Template()) return;
         if (&key == &TemplateDescriptor)

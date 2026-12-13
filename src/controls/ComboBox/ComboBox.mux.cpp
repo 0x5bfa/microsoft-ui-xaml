@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/ElementSoundPlayer/ElementSoundPlayer.mux.h"
 #include "controls/ComboBox/ComboBox.mux.h"
 #include "controls/ComboBoxItem/ComboBoxItem.mux.h"
 #include "controls/ItemsControl/ItemValues.h"
@@ -43,6 +44,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         auto args = make_self<Xaml::implementation::RoutedEventArgs>();
         args->original.set(self());
+        Xaml::implementation::ElementSoundPlayer::request(open ? Xaml::ElementSoundKind::Show : Xaml::ElementSoundKind::Hide, self());
         if (open) overridable().OnDropDownOpened(args.as<Object>());
         else overridable().OnDropDownClosed(args.as<Object>());
 
