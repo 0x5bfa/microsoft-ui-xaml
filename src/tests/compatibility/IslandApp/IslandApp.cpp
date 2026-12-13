@@ -27,6 +27,7 @@
 #include <winrt/Microsoft.UI.Xaml.Controls.Primitives.h>
 #include <winrt/Microsoft.UI.Xaml.Automation.h>
 #include "../../AutomationClient.h"
+#include "WindowPixels.h"
 #include <winrt/Microsoft.UI.Xaml.Media.h>
 #include <winrt/Microsoft.UI.Xaml.Media.Imaging.h>
 #include <winrt/Microsoft.UI.Xaml.Markup.h>
@@ -430,6 +431,8 @@ namespace
             Island island(0, { 255, 0, 0, 0 }, true);
             island.panel.Width(64);
             island.panel.Height(32);
+            test::WindowPixels output(island.hwnd);
+            auto scale = island.panel.XamlRoot().RasterizationScale();
             xaml::ResourceDictionary scene;
             xaml::Application::LoadComponent(scene, winrt::Windows::Foundation::Uri(L"ms-appx:///Scene.xaml"));
             using Border = xaml::Controls::Border;
@@ -501,8 +504,10 @@ namespace
                             throw hresult_error(E_FAIL);
                         }
                     }
+                until([&] { return output.matches(scale, background, stroke); }, "composed tile");
                 island.panel.Child(nullptr);
                 until([&] { return !tile.IsLoaded(); }, "tile unload");
+                until([&] { return output.matches(scale, island.color, island.color); }, "composed background");
             };
             for (auto const& tile : { parsed, direct, bound }) verify(tile, fill);
             Color changed{ 255, 201, 19, 31 };
@@ -512,7 +517,7 @@ namespace
             island.close();
         }
         ui.stop();
-        std::puts("result pixels 64 32 5");
+        std::puts("result pixels 64 32 5 composed 10");
     }
 
     void concurrent(bool simultaneous)

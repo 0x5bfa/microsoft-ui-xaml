@@ -36,7 +36,7 @@ try {
     $env:Lib = "$vc\lib\x64;$kit\Lib\$v\um\x64;$kit\Lib\$v\ucrt\x64"
     cl.exe /nologo /std:c++20 /EHsc /permissive- /Zc:__cplusplus /W3 /bigobj /Od /MD `
         "/I$Client\obj\projection" "/I$Client\obj\generated" "/I$Client\obj" "/I$($interop[0].Directory.Parent.FullName)" `
-        "$PSScriptRoot\IslandApp\IslandApp.cpp" "$PSScriptRoot\IslandApp\Metadata.cpp" /link runtimeobject.lib windowsapp.lib ole32.lib user32.lib oleaut32.lib uiautomationcore.lib
+        "$PSScriptRoot\IslandApp\IslandApp.cpp" "$PSScriptRoot\IslandApp\Metadata.cpp" /link runtimeobject.lib windowsapp.lib ole32.lib user32.lib oleaut32.lib uiautomationcore.lib d3d11.lib
     mt.exe -nologo -manifest "$Client\obj\LegacyApp.manifest" "-outputresource:IslandApp.exe;#1"
 } finally {
     Pop-Location
