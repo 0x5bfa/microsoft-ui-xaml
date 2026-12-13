@@ -1,0 +1,50 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project DefaultTargets="Test">
+  <PropertyGroup>
+    <WinUICandidateProject>true</WinUICandidateProject>
+  </PropertyGroup>
+  <Import Project="..\..\Directory.Build.props" />
+  <PropertyGroup>
+    <WinUITests>$(WinUIRepository)src\tests\</WinUITests>
+    <TestAssembly>$(WinUIBin)WinUI.Tests\WinUI.Tests.dll</TestAssembly>
+    <Results>$(WinUIOutput)results\</Results>
+    <RunId>$([System.Guid]::NewGuid())</RunId>
+    <TestRunner Condition="'$(TestRunner)' == ''">CI</TestRunner>
+    <VSConsole>$(MSBuildExtensionsPath32)\..\Common7\IDE\Extensions\TestPlatform\vstest.console.exe</VSConsole>
+    <Runner Condition="'$(TestRunner)' == 'CI'">dotnet vstest</Runner>
+    <Runner Condition="'$(TestRunner)' == 'VisualStudio'">&quot;$(VSConsole)&quot;</Runner>
+  </PropertyGroup>
+  <!-- The caller builds WinUI.slnx once. Every check consumes the same binaries. -->
+  <Target Name="CheckBuild">
+    <Error Condition="'$(Platform)' != 'x64' or !Exists('$(WinUICandidate)WinUI.Candidate.dll') or !Exists('$(TestAssembly)')"
+           Text="Build WinUI.slnx for $(Configuration)|x64 first." />
+    <MakeDir Directories="$(Results)" />
+  </Target>
+  <Target Name="Test" DependsOnTargets="CheckBuild">
+    <Error Condition="'$(Runner)' == ''" Text="Choose CI or VisualStudio for TestRunner." />
+    <Exec Command="$(Runner) &quot;$(TestAssembly)&quot; /ResultsDirectory:&quot;$(Results).&quot; /Logger:&quot;trx;LogFileName=$(TestRunner).trx&quot;" />
+    <Exec Command="pwsh -NoProfile -File &quot;$(MSBuildThisFileDirectory)Test-WinUIOutputs.ps1&quot; -Build &quot;$(WinUIOutput).&quot; -TestRun $(TestRunner)" />
+  </Target>
+  <Target Name="CodeGen" DependsOnTargets="CheckBuild">
+    <Exec Command="pwsh -NoProfile -File &quot;$(WinUITests)compatibility\Test-XamlCodeGen.ps1&quot; -Candidate &quot;$(WinUICandidate).&quot;" />
+  </Target>
+  <Target Name="NativeAOT" DependsOnTargets="CheckBuild">
+    <Exec EnvironmentVariables="WinUIRoot=$(WinUIRoot);NUGET_PACKAGES=$(RestorePackagesPath);WinUICsWinRTFeed=$(WinUICsWinRTFeed)"
+          Command="dotnet publish &quot;$(WinUITests)runtime\managed\LifetimeTests.csproj&quot; -c Release -p:WinUILifetimeConfiguration=$(Configuration) -r win-x64 -m:1 -p:Platform=x64 -p:WinUILifetimePublish=true -p:PublishAot=true -p:IlcSingleThreaded=true -o &quot;$(WinUIBin)AOT&quot;" />
+    <ItemGroup>
+      <Construction Include="managed;native;derived" />
+    </ItemGroup>
+    <Exec Timeout="60000" Command="&quot;$(WinUIBin)AOT\LifetimeTests.exe&quot; %(Construction.Identity) managed" />
+    <Exec Timeout="60000" Command="&quot;$(WinUIBin)AOT\LifetimeTests.exe&quot; %(Construction.Identity) native" />
+  </Target>
+  <Target Name="Compare" DependsOnTargets="CheckBuild">
+    <Error Condition="'$(WinUIReferenceRoot)' == '' or !Exists('$(WinUIReferenceRoot)\$(WinUIChannel)\product.json')"
+           Text="Provide WinUIReferenceRoot pointing to the archived revision directory." />
+    <MSBuild Projects="$(WinUITests)compatibility\IslandApp\IslandApp.vcxproj"
+             Properties="Configuration=$(Configuration);Platform=x64;WinUIReferenceRoot=$(WinUIReferenceRoot)" />
+    <ItemGroup>
+      <Scenario Include="LegacyApp;XamlIslands" />
+    </ItemGroup>
+    <Exec Command="pwsh -NoProfile -File &quot;$(WinUITests)compatibility\Test-%(Scenario.Identity).ps1&quot; -Snapshot &quot;$(WinUIReferenceRoot)\$(WinUIChannel)&quot; -Client &quot;$(WinUIOutput)comparison&quot; -Candidate &quot;$(WinUICandidate).&quot; -Output &quot;$(Results)$(RunId)\%(Scenario.Identity)&quot;" />
+  </Target>
+</Project>

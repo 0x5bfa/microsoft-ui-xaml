@@ -17,7 +17,7 @@
   </PropertyGroup>
   <Import Project="$(WinUIDirectory)Dependencies.props" />
   <ItemGroup>
-    <ProjectReference Include="$(WinUIRepository)src\projection\WinUI.Metadata.vcxproj"
+    <ProjectReference Include="$(WinUIRepository)src\projection\WinUI.Metadata.vcxproj" Condition="'$(WinUILifetimePublish)' != 'true'"
                       ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" Private="false" />
     <CsWinRTInputs Include="$(WinUIMetadata)core\Microsoft.UI.Xaml.winmd;$(WinUIMetadata)Microsoft.UI.Xaml.Controls.g.winmd" />
     <CsWinRTInputs Include="$(WinUIMetadata)core\Microsoft.UI.winmd;$(WinUIMetadata)core\Microsoft.Foundation.winmd;$(WinUIMetadata)core\Microsoft.Graphics.winmd;@(DependencyMetadata)" />

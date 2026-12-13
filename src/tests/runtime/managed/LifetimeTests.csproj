@@ -12,7 +12,7 @@
     <CsWinRTEnableOpaqueRcwMarshalling>true</CsWinRTEnableOpaqueRcwMarshalling>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\WinUI.TestHost.vcxproj" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" Private="false" />
+    <ProjectReference Include="..\WinUI.TestHost.vcxproj" Condition="'$(WinUILifetimePublish)' != 'true'" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" Private="false" />
     <Compile Include="LifetimeTests.cs" />
     <ProjectReference Include="Projection.csproj" GlobalPropertiesToRemove="PublishAot" />
     <None Include="$(WinUICandidate)WinUI.TestHost.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />

@@ -10,11 +10,15 @@
     <WinUIDebug>$(Configuration.StartsWith('Debug'))</WinUIDebug>
     <WinUIRoot Condition="'$(WinUIRoot)' == ''">$(WinUIRepository)artifacts\winui\</WinUIRoot>
     <WinUIOutput>$(WinUIRoot)x64\$(Configuration)\</WinUIOutput>
+    <WinUIOutput Condition="'$(WinUILifetimePublish)' == 'true'">$(WinUIRoot)x64\$(WinUILifetimeConfiguration)\</WinUIOutput>
     <WinUIBin>$(WinUIOutput)bin\</WinUIBin>
     <WinUIObj>$(WinUIOutput)obj\$(MSBuildProjectName)\</WinUIObj>
+    <!-- Publish the NativeAOT client without replacing the JIT restore or outputs. -->
+    <WinUIObj Condition="'$(WinUILifetimePublish)' == 'true'">$(WinUIOutput)obj\aot\$(MSBuildProjectName)\</WinUIObj>
     <BaseIntermediateOutputPath>$(WinUIObj)</BaseIntermediateOutputPath>
     <IntermediateOutputPath>$(WinUIObj)</IntermediateOutputPath>
     <OutputPath>$(WinUIBin)$(MSBuildProjectName)\</OutputPath>
+    <OutputPath Condition="'$(WinUILifetimePublish)' == 'true'">$(WinUIOutput)obj\aot\bin\$(MSBuildProjectName)\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
     <DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
