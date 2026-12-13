@@ -6,6 +6,7 @@
 #include <array>
 #include <tuple>
 #include "Controls.TeachingTip.mux.g.h"
+#include "controls/TeachingTipTestHooks/TeachingTipTestHooks.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
@@ -24,6 +25,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         bool IsIdle() const noexcept { return !m_animating && !m_closing; }
 
     private:
+        using Hooks = UI::Private::Controls::implementation::TeachingTipTestHooks;
+        friend Hooks;
+        void Notify(event<Hooks::Handler>& handler)
+        {
+            if (handler) handler(self().as<Controls::TeachingTip>(), nullptr);
+        }
+        void UpdateIdle();
+        void UpdateShadow();
+        static void UpdateElevation(Visual const&, float);
         void UpdateDefaultBrushes();
         using Mode = TeachingTipPlacementMode;
         using Hero = TeachingTipHeroContentPlacementMode;
@@ -66,6 +76,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         std::tuple<Mode, bool> DetermineEffectivePlacementUntargeted(double, double);
         std::tuple<Xaml::Thickness, Xaml::Thickness> DetermineSpaceAroundTarget();
         Rect GetWindowBounds();
+        Rect GetScreenBounds();
+        mux::runtime::tracker_ref<Hooks::Easing> m_expandEasing{ tracking }, m_contractEasing{ tracking };
+        Hooks::Duration m_expandDuration{ std::chrono::milliseconds(300) };
+        Hooks::Duration m_contractDuration{ std::chrono::milliseconds(200) };
+        Rect m_testWindow{}, m_testScreen{};
+        bool m_useTestWindow{}, m_useTestScreen{}, m_follow{}, m_returnTop{ true }, m_shadow{ true }, m_idle{ true };
+        float m_contentElevation{ 32.f }, m_tailElevation{};
         static std::array<Mode, 13> GetPlacementFallbackOrder(Mode);
 
         mux::runtime::tracker_ref<Element> m_rootElement{ tracking };

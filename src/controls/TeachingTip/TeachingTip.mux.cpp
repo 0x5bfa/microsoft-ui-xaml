@@ -109,15 +109,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (auto grid = m_contentRootGrid.get())
         {
             Automation::AutomationProperties::SetLocalizedLandmarkType(grid, bar_resource(L"TeachingTipCustomLandmarkName", L"Tip"));
-            if (!grid.Shadow())
-            {
-#if __has_include("Media.ThemeShadow.mux.g.h") || __has_include("runtime/ThemeShadow/ThemeShadow.mux.h")
-                grid.Shadow(Media::ThemeShadow{});
-#endif
-                grid.Translation({ 0, 0, 32 });
-            }
+            UpdateShadow();
+            UpdateElevation(grid, m_contentElevation);
         }
 
+        UpdateElevation(m_tailPolygon.get(), m_tailElevation);
         auto close = [weak = get_weak()](auto const&, auto const&)
         {
             if (auto tip = weak.get())
@@ -158,6 +154,23 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         OnContentChanged(nullptr, Content());
     }
 
+    void TeachingTip::UpdateElevation(Visual const& part, float value)
+    {
+        if (!part) return;
+        auto offset = part.Translation();
+        offset.z = value;
+        part.Translation(offset);
+    }
+
+    void TeachingTip::UpdateShadow()
+    {
+        if (auto grid = m_contentRootGrid.get())
+        {
+            if (!m_shadow) grid.Shadow(nullptr);
+            else if (!grid.Shadow()) grid.Shadow(Media::ThemeShadow{});
+        }
+    }
+
     void TeachingTip::AttachTarget()
     {
         m_targetUnloaded.revoke();
@@ -168,6 +181,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         {
             if (auto tip = weak.get()) tip->RequestClose(true);
         });
+        if (!m_follow) return;
         m_targetLayout = target.LayoutUpdated(auto_revoke, [weak = get_weak()](auto const&, auto const&)
         {
             if (auto tip = weak.get(); tip && tip->m_open && tip->Target() &&
@@ -214,8 +228,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (&key == &TargetDescriptor) AttachTarget();
         if (&key == &TitleDescriptor || &key == &SubtitleDescriptor)
         {
+            auto control = self().as<Controls::TeachingTip>();
+            bool title = &key == &TitleDescriptor;
+            auto visibility = [&] { return title ? Hooks::GetTitleVisibility(control) : Hooks::GetSubtitleVisibility(control); };
+            auto before = visibility();
             UpdateText();
             UpdatePopupProperties();
+            if (before != visibility()) Notify(title ? Hooks::onTitleVisibility : Hooks::onSubtitleVisibility);
         }
         if (&key == &ActionButtonContentDescriptor || &key == &CloseButtonContentDescriptor || &key == &IsLightDismissEnabledDescriptor)
             UpdateButtonsState();

@@ -20,6 +20,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (placement != m_placement)
         {
             m_placement = placement;
+            Notify(Hooks::onEffectivePlacement);
         }
 
         auto&& nullableTailOcclusionGrid = m_tailOcclusionGrid.get();

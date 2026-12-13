@@ -240,10 +240,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void TeachingTip::UpdateHero(Hero placement)
     {
-        m_heroPlacement = placement;
+        auto previous = std::exchange(m_heroPlacement, placement);
         bool bottom = placement == Hero::Bottom;
         go_to_state(bottom ? L"HeroContentBottom" : L"HeroContentTop", false);
         if (auto hero = m_heroContentBorder.get(); hero && !Template()) Controls::Grid::SetRow(hero, bottom ? 2 : 0);
+        if (previous != placement) Notify(Hooks::onEffectiveHeroContentPlacement);
     }
 
     void TeachingTip::UpdateDynamicHeroContentPlacementToTop()

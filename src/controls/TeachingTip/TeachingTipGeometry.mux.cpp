@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/WinRT/Host.h"
 #include "controls/TeachingTip/TeachingTip.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
@@ -52,7 +53,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     std::tuple<TeachingTipPlacementMode, bool> TeachingTip::DetermineEffectivePlacement()
     {
         // An unconstrained tip follows the requested placement across monitor boundaries.
-        if (!ShouldConstrainToRootBounds())
+        if (!ShouldConstrainToRootBounds() && m_returnTop)
         {
             auto const placement =  GetFlowDirectionAdjustedPlacement(PreferredPlacement());
             if (placement == Mode::Auto)
@@ -283,22 +284,45 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     std::tuple<TeachingTipPlacementMode, bool> TeachingTip::DetermineEffectivePlacementUntargeted(double height, double width)
     {
-        auto window = GetWindowBounds();
+        auto window = ShouldConstrainToRootBounds() ? GetWindowBounds() : GetScreenBounds();
         bool fits = window.Height > height && window.Width > width;
         return { fits ? Mode::Bottom : Mode::Top, !fits };
     }
 
     std::tuple<Xaml::Thickness, Xaml::Thickness> TeachingTip::DetermineSpaceAroundTarget()
     {
-        auto bounds = GetWindowBounds();
-        auto target = m_targetBounds;
-        Xaml::Thickness space{ target.X, target.Y, bounds.Width - target.X - target.Width,
-            bounds.Height - target.Y - target.Height };
-        return { space, space };
+        auto space = [target = m_targetBounds](Rect const& bounds) -> Xaml::Thickness
+        {
+            return { double(target.X) - bounds.X, double(target.Y) - bounds.Y,
+                double(bounds.X) + bounds.Width - target.X - target.Width,
+                double(bounds.Y) + bounds.Height - target.Y - target.Height };
+        };
+        auto window = space(GetWindowBounds());
+        return { window, ShouldConstrainToRootBounds() ? window : space(GetScreenBounds()) };
+    }
+
+    TeachingTip::Rect TeachingTip::GetScreenBounds()
+    {
+        if (m_useTestScreen) return m_testScreen;
+        if (auto owner = host(); owner && owner->window)
+        {
+            POINT origin{};
+            MONITORINFO info{ sizeof(MONITORINFO) };
+            auto monitor = MonitorFromWindow(owner->window, MONITOR_DEFAULTTONEAREST);
+            if (GetMonitorInfoW(monitor, &info) && ClientToScreen(owner->window, &origin))
+            {
+                auto scale = static_cast<float>(XamlRoot().RasterizationScale());
+                auto bounds = info.rcMonitor;
+                return { float(bounds.left - origin.x) / scale, float(bounds.top - origin.y) / scale,
+                    float(bounds.right - bounds.left) / scale, float(bounds.bottom - bounds.top) / scale };
+            }
+        }
+        return GetWindowBounds();
     }
 
     TeachingTip::Rect TeachingTip::GetWindowBounds()
     {
+        if (m_useTestWindow) return m_testWindow;
         if (auto const xamlRoot = this->XamlRoot())
         {
             return Rect{ 0, 0, xamlRoot.Size().Width, xamlRoot.Size().Height };

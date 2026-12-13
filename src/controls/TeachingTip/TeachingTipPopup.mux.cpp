@@ -37,6 +37,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
     }
 
+    void TeachingTip::UpdateIdle()
+    {
+        bool idle = IsIdle();
+        if (std::exchange(m_idle, idle) != idle) Notify(Hooks::onIdleStatus);
+    }
+
     void TeachingTip::QueueOpenChange()
     {
         if (m_queued || m_detaching) return;
@@ -57,6 +63,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                     else if (!tip->m_open && tip->XamlRoot()) tip->Open();
                 }
                 else if (tip->m_open && !tip->m_closing) tip->RequestClose();
+                tip->Notify(Hooks::onOpenedStatus);
             }
         };
         if (auto owner = host(); owner && owner->composition)
@@ -157,6 +164,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             if (target.XamlRoot() && target.XamlRoot() != XamlRoot()) return false;
             m_targetBounds = node(target).absolute();
         }
+        auto oldX = m_horizontalOffset;
+        auto oldY = m_verticalOffset;
         if (target ? PositionTargetedPopup() : PositionUntargetedPopup()) return false;
         if (auto popup = m_popup.get())
         {
@@ -169,6 +178,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             Controls::Canvas::SetLeft(content, m_horizontalOffset);
             Controls::Canvas::SetTop(content, m_verticalOffset);
         }
+        if (m_open && (oldX != m_horizontalOffset || oldY != m_verticalOffset)) Notify(Hooks::onOffset);
         return true;
     }
 
@@ -198,6 +208,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             UpdateLightDismiss();
             indicator.IsOpen(true);
             popup.IsOpen(true);
+            Notify(Hooks::onOffset);
             return;
         }
 
@@ -233,6 +244,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             }
         });
         flyout.ShowAt(element());
+        Notify(Hooks::onOffset);
     }
 
     void TeachingTip::UpdateLightDismiss()
@@ -271,6 +283,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (!m_open || m_closing) return;
         m_closing = true;
         m_animating = false;
+        UpdateIdle();
         auto args = make_self<TeachingTipClosingEventArgs>(m_reason, [weak = get_weak(), generation = ++m_generation](bool cancel)
         {
             auto tip = weak.get();
@@ -279,6 +292,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             else
             {
                 tip->m_closing = false;
+                tip->UpdateIdle();
                 tip->m_reason = Reason::Programmatic;
                 tip->IsOpen(true);
                 if (auto indicator = tip->m_lightDismissPopup.get(); indicator && !indicator.IsOpen()) indicator.IsOpen(true);
@@ -294,6 +308,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         {
             ++m_generation;
             m_closing = false;
+            UpdateIdle();
             if (m_open) IsOpen(true);
             throw;
         }
@@ -340,7 +355,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             view.Scale({ 1, 1, 1 });
         }
         m_animating = m_closing = false;
-        m_placement = Mode::Auto;
+        UpdateIdle();
+        if (std::exchange(m_placement, Mode::Auto) != Mode::Auto) Notify(Hooks::onEffectivePlacement);
         RaiseClosed();
         if (m_reason == Reason::CloseButton)
             if (auto previous = m_previousFocus.get()) previous.Focus(Xaml::FocusState::Programmatic);
@@ -430,19 +446,23 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto grid = m_tailOcclusionGrid.get();
         BOOL enabled = TRUE;
         SystemParametersInfoW(SPI_GETCLIENTAREAANIMATION, 0, &enabled, 0);
-        if (!enabled || !grid || !host() || !host()->composition)
+        auto duration = expanding ? m_expandDuration : m_contractDuration;
+        if (!enabled || !grid || !host() || !host()->composition || duration <= Hooks::Duration::zero())
         {
             AnimationCompleted(expanding, generation);
             return;
         }
         m_animating = true;
+        UpdateIdle();
+        if (generation != m_generation) return;
         auto view = node(grid).GetVisualInternal();
         auto compositor = view.Compositor();
         auto batch = compositor.CreateScopedBatch(UI::Composition::CompositionBatchTypes::Animation);
-        auto easing = expanding ? compositor.CreateCubicBezierEasingFunction({ .1f, .9f }, { .2f, 1.f }) :
-            compositor.CreateCubicBezierEasingFunction({ .7f, 0.f }, { 1.f, .5f });
+        auto easing = expanding ? m_expandEasing.get() : m_contractEasing.get();
+        if (!easing)
+            easing = expanding ? compositor.CreateCubicBezierEasingFunction({ .1f, .9f }, { .2f, 1.f }) :
+                compositor.CreateCubicBezierEasingFunction({ .7f, 0.f }, { 1.f, .5f });
         auto scale = compositor.CreateVector3KeyFrameAnimation();
-        auto duration = std::chrono::milliseconds(expanding ? 300 : 200);
         scale.Duration(duration);
         Vector smallScale{ 20.f / std::max(float(grid.ActualWidth()), 1.f), 20.f / std::max(float(grid.ActualHeight()), 1.f), 1 };
         Vector normal{ 1, 1, 1 };
@@ -454,8 +474,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             auto visual = node(body).GetVisualInternal();
             auto elevation = compositor.CreateScalarKeyFrameAnimation();
             elevation.Duration(duration);
-            elevation.InsertKeyFrame(0, expanding ? .01f : 32.f);
-            elevation.InsertKeyFrame(1, expanding ? 32.f : .01f, easing);
+            elevation.InsertKeyFrame(0, expanding ? .01f : m_contentElevation);
+            elevation.InsertKeyFrame(1, expanding ? m_contentElevation : .01f, easing);
             visual.StartAnimation(L"Offset.Z", elevation);
         }
         batch.Completed([weak = get_weak(), expanding, generation](auto const&, auto const&)
@@ -469,6 +489,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         if (generation != m_generation) return;
         m_animating = false;
+        UpdateIdle();
         if (!expanding) FinishClose();
 #ifdef MUX_PRERELEASE
         else if (m_open && IsOpen())
