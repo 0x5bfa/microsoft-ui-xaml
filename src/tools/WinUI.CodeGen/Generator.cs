@@ -470,7 +470,7 @@ internal sealed partial class Generator(GenerationInput input)
         // A stale entry is an error, even when other members are still pending.
         var implemented = input.Components.Single(c => c.Name == model.Name).Implemented ?? [];
         bool automatic = implemented is ["@auto"] or ["@auto", "@fields"];
-        if (automatic || implemented is ["@fields"]) implemented = [];
+        if (automatic || implemented is ["@fields"] or ["@factory"]) implemented = [];
         foreach (string nameOfMethod in implemented)
             if (methods.RemoveAll(m => m.Name == nameOfMethod) == 0)
                 throw new InvalidDataException($"{model.Name}: no matching method {nameOfMethod}");
@@ -722,14 +722,19 @@ internal sealed partial class Generator(GenerationInput input)
             module.AppendLine($"#include \"{component.Header}\"");
             // A collection or event argument without a public constructor may
             // have no activation factory in the C++/WinRT component.
-            if (!File.ReadLines(Path.Combine(input.Templates, stem + ".h")).Any(
-                line => line.EndsWith("::factory_implementation", StringComparison.Ordinal)))
+            bool projectedFactory = File.ReadLines(Path.Combine(input.Templates, stem + ".h")).Any(
+                line => line.EndsWith("::factory_implementation", StringComparison.Ordinal));
+            bool customFactory = component.Implemented is ["@factory"];
+            if (customFactory && projectedFactory)
+                throw new InvalidDataException($"Duplicate projected and private factories for {model.Name}");
+            if (!projectedFactory && !customFactory)
             {
                 module.AppendLine($"#include \"{stem}.g.cpp\"");
                 AddImplementation(stem, module);
                 return;
             }
-            module.AppendLine($$"""
+            // A private-only constructor can still provide a C++/WinRT factory in the component header.
+            if (projectedFactory) module.AppendLine($$"""
                 namespace {{model.Namespace}}::factory_implementation
                 {
                     struct {{name}} : ::mux::runtime::factory_base<implementation::{{name}}, {{name}}T<{{name}}, implementation::{{name}}>> {};

@@ -241,7 +241,7 @@
   "Media.Animation.SplitCloseThemeAnimation": "",
   "Media.Animation.SwipeHintThemeAnimation": "",
   "Media.Animation.SwipeBackThemeAnimation": "",
-  "Media.Animation.Transition": "@auto",
+  "Media.Animation.Transition": "@factory",
   "Media.Animation.NavigationTransitionInfo": "GetNavigationStateCore SetNavigationStateCore",
   "Media.Animation.CommonNavigationTransitionInfo": "",
   "Media.Animation.ContinuumNavigationTransitionInfo": "@auto",
