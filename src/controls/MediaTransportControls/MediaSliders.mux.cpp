@@ -64,6 +64,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Controls::ToolTipService::SetToolTip(element, box_value(name));
     }
 
+    static Xaml::DependencyObject slider_part(Controls::Slider const& slider, hstring const& name)
+    {
+        return get_self<Control>(slider.as<Controls::Control>())->GetTemplateChild(name);
+    }
+
     void MediaTransportControls::attach_slider(SliderPart const& slider, bool isSeek)
     {
         auto weak = get_weak();
@@ -192,10 +197,26 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         slider.IsThumbToolTipEnabled(true);
         auto find = [&](hstring const& name) -> Object
         {
-            if (auto value = slider.FindName(name)) return value;
-            if (auto thumb = slider.FindName(L"HorizontalThumb").try_as<Element>())
+            if (auto value = slider_part(slider, name)) return value;
+            if (auto thumb = slider_part(slider, L"HorizontalThumb").try_as<Element>())
                 if (auto tip = Controls::ToolTipService::GetToolTip(thumb).try_as<Controls::ToolTip>())
-                    if (auto content = tip.Content().try_as<Element>()) return content.FindName(name);
+                {
+                    if (!slider.Template() && tip.Content().try_as<Controls::TextBlock>())
+                    {
+                        Controls::StackPanel panel;
+                        Controls::Image image;
+                        image.Name(L"ThumbnailImage");
+                        image.MaxWidth(240);
+                        image.MaxHeight(135);
+                        panel.Children().Append(image);
+                        Controls::TextBlock time;
+                        time.Name(L"TimeElapsedPreview");
+                        panel.Children().Append(time);
+                        tip.Content(panel);
+                    }
+                    if (auto content = tip.Content().try_as<Element>())
+                        return get_self<Xaml::implementation::FrameworkElement>(content)->find_in_scope(name);
+                }
             return nullptr;
         };
         if (auto text = find(L"TimeElapsedPreview").try_as<Controls::TextBlock>())
@@ -244,7 +265,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         {
             double ratio = live ? 0 : double(position->current.count()) / position->duration.count();
             slider.Value(slider.Minimum() + std::clamp(ratio, 0., 1.) * (slider.Maximum() - slider.Minimum()));
-            if (auto bar = slider.FindName(L"DownloadProgressIndicator").try_as<Primitives::RangeBase>())
+            if (auto bar = slider_part(slider, L"DownloadProgressIndicator").try_as<Primitives::RangeBase>())
             {
                 if (Automation::AutomationProperties::GetName(bar).empty())
                     slider_label(bar, media::resource(5259, L"Download Progress"));

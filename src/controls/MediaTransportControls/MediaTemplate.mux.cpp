@@ -75,13 +75,31 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         // Mirror the named parts of MediaTransportControls.xaml when the
         // host supplies no theme dictionary. Custom templates use the same
         // event subscriptions, state changes and command sizing below.
+        auto dimension = [&](hstring const& key, double fallback)
+        {
+            if (auto value = resource(key)) return unbox_value_or<double>(*value, fallback);
+            return fallback;
+        };
+        auto brush = [&](hstring const& key, winrt::Windows::UI::Color fallback) -> Media::Brush
+        {
+            if (auto value = resource(key))
+                if (auto result = value->try_as<Media::Brush>()) return result;
+            return Media::SolidColorBrush(fallback);
+        };
+        auto width = dimension(L"MediaTransportControlsAppBarButtonWidth", 40.);
+        auto height = dimension(L"MediaTransportControlsAppBarButtonHeight", 40.);
+        auto sliderHeight = dimension(L"MediaTransportControlsSliderHeight", 32.);
         Controls::Border root;
         root.Name(L"ControlPanel_ControlPanelVisibilityStates_Border");
         root.VerticalAlignment(Xaml::VerticalAlignment::Bottom);
-        root.Background(Media::SolidColorBrush({ 220, 32, 32, 32 }));
-        root.CornerRadius({ 8, 8, 8, 8 });
-        root.Padding({ 12, 6, 12, 6 });
-        root.MaxWidth(720);
+        root.Background(brush(L"MediaTransportControlsPanelBackground", { 220, 32, 32, 32 }));
+        root.BorderBrush(brush(L"MediaTransportControlsBorderBrush", { 60, 128, 128, 128 }));
+        auto border = dimension(L"MediaTransportControlsBorderThickness", 1.);
+        root.BorderThickness({ border, border, border, border });
+        auto corners = resource(L"OverlayCornerRadius");
+        root.CornerRadius(corners ? unbox_value_or<Xaml::CornerRadius>(*corners, Xaml::CornerRadius{ 8, 8, 8, 8 }) :
+            Xaml::CornerRadius{ 8, 8, 8, 8 });
+        root.MaxWidth(dimension(L"MediaTransportControlsMaxWidth", 720.));
         get_self<Xaml::implementation::FrameworkElement>(root.as<Element>())->scopeRoot = true;
         state_group(root, L"ControlPanelVisibilityStates", { L"ControlPanelFadeIn", L"ControlPanelFadeOut" });
         state_group(root, L"MediaStates", { L"Normal", L"Loading", L"Error", L"Disabled", L"Buffering" });
@@ -105,11 +123,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Controls::AppBarButton play;
         play.Name(L"PlayPauseButtonOnLeft");
         play.Icon(Controls::SymbolIcon(Glyph::Play));
+        play.Width(width);
+        play.Height(height);
         left.Child(play);
         track.Children().Append(left);
         SliderPart seekBar;
         seekBar.Name(L"ProgressSlider");
         seekBar.Maximum(100);
+        seekBar.Height(sliderHeight);
+        seekBar.MinWidth(80);
         seekBar.StepFrequency(.01);
         seekBar.IsThumbToolTipEnabled(false);
         track.Children().Append(seekBar);
@@ -126,13 +148,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             Controls::TextBlock time;
             time.Name(name);
             time.HorizontalAlignment(times.Children().Size() ? Xaml::HorizontalAlignment::Right : Xaml::HorizontalAlignment::Left);
-            time.Foreground(Media::SolidColorBrush({ 255, 255, 255, 255 }));
+            time.Foreground(brush(L"MediaTransportControlsFillMediaText", { 255, 255, 255, 255 }));
             times.Children().Append(time);
         }
         panel.Children().Append(times);
         Controls::CommandBar bar;
         bar.Name(L"MediaControlsCommandBar");
         bar.IsDynamicOverflowEnabled(false);
+        bar.DefaultLabelPosition(Controls::CommandBarDefaultLabelPosition::Collapsed);
+        bar.Background(Media::SolidColorBrush({ 0, 0, 0, 0 }));
         bar.OverflowButtonVisibility(Controls::CommandBarOverflowButtonVisibility::Collapsed);
         auto separator = [&](hstring const& name)
         {
@@ -169,7 +193,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                     SliderPart slider;
                     slider.Name(L"VolumeSlider");
                     slider.Maximum(100);
-                    slider.Width(150);
+                    slider.Width(dimension(L"MediaTransportControlsSliderWidth", 190.));
+                    slider.Height(sliderHeight);
                     slider.IsThumbToolTipEnabled(false);
                     group.Children().Append(slider);
                     Controls::TextBlock text;
@@ -181,7 +206,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 button = item;
             }
             button.Name(name);
-            button.Width(48);
+            button.Width(width);
+            button.Height(height);
             Controls::MediaTransportControlsHelper::SetDropoutOrder(button, spec.order);
             bar.PrimaryCommands().Append(button.as<Controls::ICommandBarElement>());
         }
@@ -280,7 +306,16 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         {
             visible(slider, IsSeekBarVisible());
             slider.TabIndex(1);
-            if (!Template()) slider.Margin({ IsCompact() ? 48. : 0., 0, 0, 0 });
+            if (!Template())
+            {
+                Xaml::Thickness margin{ 7, 2, 7, 1 };
+                if (auto value = resource(IsCompact() ? L"MediaTransportControlsProgressSliderCompactMargin" :
+                    L"MediaTransportControlsProgressSliderMargin"))
+                    margin = unbox_value_or<Xaml::Thickness>(*value, margin);
+                if (IsCompact())
+                    if (auto left = part<ButtonPart>(L"PlayPauseButtonOnLeft")) margin.Left += left.Width();
+                slider.Margin(margin);
+            }
         }
         if (auto bar = part<Controls::CommandBar>(L"MediaControlsCommandBar")) bar.TabIndex(IsCompact() ? 2 : 0);
         if (auto left = part<ButtonPart>(L"PlayPauseButtonOnLeft")) left.TabIndex(0);
@@ -414,7 +449,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             entries.push_back({ view, order ? order.Value() : 0, width, show });
             if (show) required += width;
         }
-        auto available = Template() ? panelWidth : std::min(720.f, panelWidth) - 24;
+        auto available = panelWidth;
+        if (!Template() && visual.get()) available = std::min(panelWidth, float(visual.get().as<Element>().MaxWidth()));
         while (required > available)
         {
             auto candidate = entries.end();
