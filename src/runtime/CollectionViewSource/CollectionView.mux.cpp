@@ -175,6 +175,14 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation::views
 
     bool View::IndexOf(Value const& value, uint32_t& index)
     {
+        if (direct)
+        {
+            auto source = observer.source.get();
+            if (auto vector = source.try_as<Vector>()) return vector.IndexOf(value, index);
+            if (auto vector = source.try_as<Interop::IBindableVector>()) return vector.IndexOf(value, index);
+            if (auto vector = source.try_as<VectorView>()) return vector.IndexOf(value, index);
+            return source.as<Interop::IBindableVectorView>().IndexOf(value, index);
+        }
         for (index = 0; index < Size(); ++index)
             if (mux::runtime::same_item(GetAt(index), value)) return true;
         index = 0;

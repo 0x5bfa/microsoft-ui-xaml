@@ -273,6 +273,11 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
             if (!data->hasFallbackValue) { owner.ClearValue(dp); return; }
             value = binding.FallbackValue();
         }
+        // A pathless collection binding supplies the view itself. Preserve it
+        // for ItemsSource, and honor the provider for string-valued targets.
+        if (value && descriptor(dp).validate == &validate_value<hstring>)
+            if (auto provider = value.try_as<Data::ICustomPropertyProvider>())
+                value = box_value(provider.GetStringRepresentation());
         owner.SetValue(dp, converted_value(descriptor(dp).xbfProperty, value, owner.ReadLocalValue(dp)));
     }
 

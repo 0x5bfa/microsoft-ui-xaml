@@ -62,7 +62,12 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation::views
         mux::runtime::TypeName Type() const;
         Data::ICustomProperty GetCustomProperty(hstring const&);
         Data::ICustomProperty GetIndexedProperty(hstring const&, mux::runtime::TypeName const&) { return nullptr; }
-        hstring GetStringRepresentation() { return mux::runtime::item_text(key.get()); }
+        hstring GetStringRepresentation()
+        {
+            auto value = key.get();
+            if (!computed && !value) return L"Microsoft.UI.Xaml.Data.CollectionViewGroup";
+            return mux::runtime::item_text(value);
+        }
         event_token PropertyChanged(Data::PropertyChangedEventHandler const& handler) { return property.add(handler); }
         void PropertyChanged(event_token token) noexcept { property.remove(token); }
         void count_changed();
