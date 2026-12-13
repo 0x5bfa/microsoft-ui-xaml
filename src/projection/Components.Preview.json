@@ -15,5 +15,11 @@
   "Controls.Tabular.TableViewColumnHeader": "Column",
   "Controls.Tabular.TableViewRow": "",
   "Controls.Tabular.TableViewGroupHeader": "",
-  "Controls.Tabular.TableViewRowTemplateSelector": ""
+  "Controls.Tabular.TableViewRowTemplateSelector": "",
+  "Controls.Tabular.TableViewSortingEventArgs": "*",
+  "Controls.Tabular.TableViewSortedEventArgs": "*",
+  "Controls.Tabular.TableViewColumnReorderedEventArgs": "*",
+  "Controls.Tabular.TableViewGroupExpandingEventArgs": "*",
+  "Controls.Tabular.TableViewGroupCollapsedEventArgs": "*",
+  "Controls.Tabular.TableViewGroupInfo": "*"
 }
