@@ -24,6 +24,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
         Provider ContainingGrid();
         com_array<Provider> GetRowHeaderItems() { return {}; }
         com_array<Provider> GetColumnHeaderItems();
+        hstring GetLocalizedControlTypeCore() override;
         hstring GetNameCore() override;
     };
 }

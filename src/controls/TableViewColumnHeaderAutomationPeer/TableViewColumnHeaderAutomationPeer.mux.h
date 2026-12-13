@@ -17,6 +17,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
             return FrameworkElementAutomationPeer::GetPatternCore(kind);
         }
         void Invoke();
+        hstring GetHelpTextCore() override;
         hstring GetNameCore() override;
     };
 }

@@ -19,6 +19,7 @@
 
 #ifdef MUX_PRERELEASE
 #include "controls/ItemsControl/ItemValues.h"
+#include "runtime/Resources/TabularStrings.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
 {
@@ -190,12 +191,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
 
     hstring TableViewRowAutomationPeer::GetNameCore()
     {
+        auto separator = mux::runtime::tabular_string(L"TableViewCellTextSeparator", L", ");
         std::wstring label;
         for (auto const& child : GetChildrenCore())
         {
             auto name = child.GetName();
             if (name.empty()) continue;
-            if (!label.empty()) label += L", ";
+            if (!label.empty()) label += separator.c_str();
             label += name;
         }
         return label.empty() ? FrameworkElementAutomationPeer::GetNameCore() : hstring(label);
@@ -226,11 +228,43 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
         return { headers[index] };
     }
 
+    hstring TableViewCellAutomationPeer::GetLocalizedControlTypeCore()
+    {
+        auto type = mux::runtime::tabular_string(L"TableViewCellLocalizedControlType", {});
+        return type.empty() ? FrameworkElementAutomationPeer::GetLocalizedControlTypeCore() : type;
+    }
+
     hstring TableViewCellAutomationPeer::GetNameCore()
     {
-        if (auto cell = Owner().try_as<Controls::Border>())
-            if (auto label = cell.Child().try_as<Controls::TextBlock>()) return label.Text();
-        return FrameworkElementAutomationPeer::GetNameCore();
+        auto name = FrameworkElementAutomationPeer::GetNameCore();
+        if (!name.empty()) return name;
+        auto cell = Owner().try_as<Controls::Border>();
+        if (!cell) return {};
+        auto content = cell.Child();
+        if (auto label = content.try_as<Controls::TextBlock>()) name = label.Text();
+        else if (auto check = content.try_as<Controls::CheckBox>())
+        {
+            if (auto state = check.IsChecked())
+                name = state.Value() ? mux::runtime::tabular_string(L"TableViewBooleanTrue", L"True") :
+                    mux::runtime::tabular_string(L"TableViewBooleanFalse", L"False");
+        }
+        else if (content)
+        {
+            if (auto peer = FEPeer::CreatePeerForElement(content)) name = peer.GetName();
+            if (name.empty()) return {};
+        }
+        if (name.empty()) name = mux::runtime::tabular_string(L"TableViewCellBlankName", L"blank");
+
+        // A reachable column header already supplies the context through ITableItemProvider.
+        auto table = table_of(cell);
+        auto implementation = get_self<TableView>(table);
+        auto strip = implementation->headers.get();
+        if (strip && strip.Visibility() == Xaml::Visibility::Visible) return name;
+        auto columns = implementation->visible_columns();
+        auto index = uint32_t(Column());
+        if (index >= columns.size()) return name;
+        return mux::runtime::tabular_pair(L"TableViewCellNameFormat", L"%1!s!, %2!s!",
+            mux::runtime::item_text(columns[index].Header()), name);
     }
 
     int32_t TableViewGroupHeaderAutomationPeer::Row()
@@ -267,8 +301,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
 
     hstring TableViewGroupHeaderAutomationPeer::GetNameCore()
     {
+        auto name = FrameworkElementAutomationPeer::GetNameCore();
+        if (!name.empty()) return name;
         auto info = Owner().as<Tabular::TableViewGroupHeader>().DataContext().try_as<Tabular::TableViewGroupInfo>();
-        return info ? info.KeyText() : FrameworkElementAutomationPeer::GetNameCore();
+        return info ? mux::runtime::tabular_pair(L"TableViewGroupHeaderNameFormat", L"%1!s! %2!s!",
+            info.KeyText(), info.ItemCountText()) : hstring{};
     }
 
     void TableViewColumnHeaderAutomationPeer::Invoke()
@@ -277,6 +314,38 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
         auto column = Owner().as<Tabular::TableViewColumnHeader>().Column();
         if (!column || !table.CanUserSortColumns() || !column.CanUserSort()) throw hresult_illegal_method_call();
         table.ToggleSortDirection(column);
+    }
+
+    hstring TableViewColumnHeaderAutomationPeer::GetHelpTextCore()
+    {
+        using mux::runtime::tabular_string;
+        auto help = FrameworkElementAutomationPeer::GetHelpTextCore();
+        if (!help.empty()) return help;
+        auto header = Owner().as<Tabular::TableViewColumnHeader>();
+        auto column = header.Column();
+        if (!column) return {};
+        auto table = table_of(header);
+        auto append = [&](hstring const& value)
+        {
+            help = mux::runtime::tabular_pair(L"TableViewColumnHeaderHelpTextFormat", L"%1!s!. %2!s!", help, value);
+        };
+        if (auto tip = column.HeaderToolTip().try_as<hstring>(); tip && *tip != GetNameCore()) help = *tip;
+        switch (column.SortDirection())
+        {
+        case Tabular::SortDirection::Ascending:
+            append(tabular_string(L"TableViewSortAscendingHelpText", L"Sorted ascending"));
+            break;
+        case Tabular::SortDirection::Descending:
+            append(tabular_string(L"TableViewSortDescendingHelpText", L"Sorted descending"));
+            break;
+        default:
+            if (table.CanUserSortColumns() && column.CanUserSort())
+                append(tabular_string(L"TableViewSortNoneHelpText", L"Not sorted"));
+            break;
+        }
+        if (table.CanUserReorderColumns() && get_self<TableView>(table)->visible_columns().size() > 1)
+            append(tabular_string(L"TableViewColumnMoveHelpText", L"Ctrl+Shift+Left or Right to move the column"));
+        return help;
     }
 
     hstring TableViewColumnHeaderAutomationPeer::GetNameCore()
