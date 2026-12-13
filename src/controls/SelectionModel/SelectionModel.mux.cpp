@@ -104,7 +104,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             View view;
             uint32_t position{};
         };
-        selection_collections::IIterator<T> First() { return make<Iterator>(this->template as<View>()); }
+        selection_collections::IIterator<T> First()
+        {
+            return make<Iterator>(this->get_strong().template as<View>());
+        }
         std::vector<Group> groups;
         uint32_t count{};
     };
