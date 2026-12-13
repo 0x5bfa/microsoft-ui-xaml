@@ -8,6 +8,8 @@
   "Hosting.XamlIslandRoot": "GetIslandFromElement Content FocusController SetScreenOffsetOverride TrySetFocus",
   "WindowChrome": "",
   "Media.SystemBackdrop": "GetDefaultSystemBackdropConfiguration OnTargetConnected OnTargetDisconnected OnDefaultSystemBackdropConfigurationChanged",
+  "Media.MicaBackdrop": "",
+  "Media.DesktopAcrylicBackdrop": "",
   "Window": "*",
   "FrameworkView": "*",
   "FrameworkViewSource": "*"
