@@ -14,6 +14,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         virtual Object LayoutStateCore() { return state.get(); }
         virtual void LayoutStateCore(Object const& value) { state.set(value); }
         weak_ref<Controls::ItemsRepeater> repeater;
+        weak_ref<Controls::Panel> panel;
         mux::runtime::tracker_ref<Object> state{ tracking };
     };
 }
