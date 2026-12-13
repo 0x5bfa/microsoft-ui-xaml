@@ -8,5 +8,7 @@
   "Controls.ProgressBar": "@fields",
   "Automation.Peers.ProgressBarAutomationPeer": "",
   "Controls.ProgressRing": "@fields",
-  "Automation.Peers.ProgressRingAutomationPeer": "IsReadOnly LargeChange Maximum Minimum SmallChange Value SetValue"
+  "Automation.Peers.ProgressRingAutomationPeer": "IsReadOnly LargeChange Maximum Minimum SmallChange Value SetValue",
+  "Controls.PersonPicture": "@fields",
+  "Automation.Peers.PersonPictureAutomationPeer": ""
 }
