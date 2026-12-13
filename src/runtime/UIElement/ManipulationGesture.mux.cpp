@@ -124,9 +124,20 @@ namespace mux::runtime
         auto element = target.get();
         if (!element || finished || system) return nullptr;
         auto args = arguments<implargs::ManipulationInertiaStartingRoutedEventArgs>(*this, element);
-        args->TranslationBehavior(make<implargs::InertiaTranslationBehavior>());
-        args->RotationBehavior(make<implargs::InertiaRotationBehavior>());
-        args->ExpansionBehavior(make<implargs::InertiaExpansionBehavior>());
+        // Unspecified settings on this event are NaN. A newly activated,
+        // standalone behavior retains its own zero-initialized properties.
+        auto translation = make<implargs::InertiaTranslationBehavior>();
+        translation.DesiredDeceleration(NAN);
+        translation.DesiredDisplacement(NAN);
+        args->TranslationBehavior(translation);
+        auto rotation = make<implargs::InertiaRotationBehavior>();
+        rotation.DesiredDeceleration(NAN);
+        rotation.DesiredRotation(NAN);
+        args->RotationBehavior(rotation);
+        auto expansion = make<implargs::InertiaExpansionBehavior>();
+        expansion.DesiredDeceleration(NAN);
+        expansion.DesiredExpansion(NAN);
+        args->ExpansionBehavior(expansion);
         auto value = args.as<Inertia>();
         raise_motion(element, value);
         handled |= args->Handled();
@@ -328,7 +339,7 @@ namespace mux::runtime
 
     void Gesture::coast()
     {
-        auto& speed = sample.velocities;
+        auto speed = sample.velocities;
         if (!has(Mode::TranslateInertia)) speed.Linear = {};
         if (!has(Mode::RotateInertia)) speed.Angular = 0;
         if (!has(Mode::ScaleInertia)) speed.Expansion = 0;
@@ -342,6 +353,7 @@ namespace mux::runtime
         }
         auto settings = inertia();
         if (finished) return;
+        sample.velocities = speed;
         auto deceleration = [](float speed, double desired, double distance)
         {
             if (distance > 0) return float(speed * speed / (2 * distance));
@@ -398,6 +410,11 @@ namespace mux::runtime
     {
         if (finished || processing || state.samples.empty()) return false;
         handled = false;
+        struct Processing
+        {
+            bool& active;
+            ~Processing() { active = false; }
+        } guard{ processing };
         processing = true;
         auto point = state.samples.front();
         auto id = point.PointerId();
@@ -423,7 +440,12 @@ namespace mux::runtime
                     Points ordered(state.samples.rbegin(), state.samples.rend());
                     detector.ProcessMoveEvents(single_threaded_vector<input::PointerPoint>(std::move(ordered)));
                 }
-                else for (auto it = state.samples.rbegin(); it != state.samples.rend() && !finished && !complete; ++it) move(*it);
+                else
+                {
+                    // Handlers can pump pointer input and replace the host's samples.
+                    auto samples = state.samples;
+                    for (auto it = samples.rbegin(); it != samples.rend() && !finished && !complete; ++it) move(*it);
+                }
             }
             else if (action == PointerAction::Up)
             {
@@ -447,7 +469,6 @@ namespace mux::runtime
             }
             else if (action == PointerAction::Cancel || action == PointerAction::Lost) finish();
         }
-        processing = false;
         if (complete) finish();
         if (started)
         {
