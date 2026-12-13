@@ -1,0 +1,4 @@
+{
+  "Controls.RichEditBoxSelectionChangingEventArgs": "*",
+  "Controls.RichEditBoxTextChangingEventArgs": "*"
+}
