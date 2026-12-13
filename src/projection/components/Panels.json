@@ -1,3 +1,4 @@
 {
-  "Controls.Viewbox": "Child"
+  "Controls.Viewbox": "Child",
+  "Controls.WrapPanel": ""
 }
