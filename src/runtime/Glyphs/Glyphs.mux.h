@@ -22,6 +22,7 @@ namespace winrt::Microsoft::UI::Xaml::Documents::implementation
         void replaced(Property const&, Object const&, Object const&) override;
         Size MeasureOverride(Size const&) override;
         void paint(Surface&, Rect const&, double opacity) override;
+        bool contains(float x, float y);
 
     private:
         struct Run;

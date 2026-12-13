@@ -157,6 +157,7 @@ namespace winrt::Microsoft::UI::Xaml::Documents::implementation
         com_ptr<IDWriteFontFace> face;
         float em{};
         Size size{};
+        D2D1_RECT_F content{}, ink{};
         D2D1_POINT_2F origin{};
         std::vector<UINT16> indices;
         std::vector<float> advances;
@@ -181,8 +182,33 @@ namespace winrt::Microsoft::UI::Xaml::Documents::implementation
                     check_hresult(face->GetGlyphIndices(&code, 1, &index));
                 }
                 DWRITE_GLYPH_METRICS glyph{};
-                if (!advance) check_hresult(face->GetDesignGlyphMetrics(&index, 1, &glyph));
-                auto width = advance ? *advance * em / 100 : glyph.advanceWidth * scale;
+                check_hresult(face->GetDesignGlyphMetrics(&index, 1, &glyph));
+                auto natural = glyph.advanceWidth * scale;
+                auto width = advance ? *advance * em / 100 : natural;
+
+                // The alignment box uses explicit advances. The hit rectangle
+                // uses design widths and the first glyph's baseline instead.
+                auto left = origin.x + size.Width + u * em / 100;
+                auto baseline = origin.y - v * em / 100;
+                auto top = baseline - metrics.ascent * scale;
+                auto outline = D2D1::RectF(left + glyph.leftSideBearing * scale,
+                    baseline + (glyph.topSideBearing - glyph.verticalOriginY) * scale,
+                    left + natural - glyph.rightSideBearing * scale,
+                    baseline + (float(glyph.advanceHeight) - glyph.verticalOriginY - glyph.bottomSideBearing) * scale);
+                if (indices.empty())
+                {
+                    content = D2D1::RectF(left, top, left + natural, top + size.Height);
+                    ink = outline;
+                }
+                else
+                {
+                    content.left = std::min(content.left, left);
+                    content.right = std::max(content.right, left + natural);
+                    ink.left = std::min(ink.left, outline.left);
+                    ink.top = std::min(ink.top, outline.top);
+                    ink.right = std::max(ink.right, outline.right);
+                    ink.bottom = std::max(ink.bottom, outline.bottom);
+                }
                 size.Width += width;
                 indices.push_back(index);
                 advances.push_back(width);
@@ -219,7 +245,8 @@ namespace winrt::Microsoft::UI::Xaml::Documents::implementation
             if (indices.empty()) size = {};
         }
 
-        void draw(ID2D1RenderTarget* target, ID2D1Brush* foreground, bool color, UINT32 palette, float alpha) const
+        void draw(ID2D1RenderTarget* target, ID2D1Brush* foreground, D2D1_POINT_2F start,
+            bool color, UINT32 palette, float alpha) const
         {
             DWRITE_GLYPH_RUN glyphs{ face.get(), em, UINT32(indices.size()), indices.data(),
                 advances.data(), offsets.data(), FALSE, 0 };
@@ -233,13 +260,13 @@ namespace winrt::Microsoft::UI::Xaml::Documents::implementation
                     formats |= DWRITE_GLYPH_IMAGE_FORMATS_PNG | DWRITE_GLYPH_IMAGE_FORMATS_JPEG |
                         DWRITE_GLYPH_IMAGE_FORMATS_TIFF | DWRITE_GLYPH_IMAGE_FORMATS_PREMULTIPLIED_B8G8R8A8 |
                         DWRITE_GLYPH_IMAGE_FORMATS_SVG;
-                auto hr = factory()->TranslateColorGlyphRun(origin, &glyphs, nullptr, formats,
+                auto hr = factory()->TranslateColorGlyphRun(start, &glyphs, nullptr, formats,
                     DWRITE_MEASURING_MODE_NATURAL, nullptr, palette, layers.put());
                 if (hr != DWRITE_E_NOCOLOR) check_hresult(hr);
             }
             if (!layers)
             {
-                target->DrawGlyphRun(origin, &glyphs, foreground);
+                target->DrawGlyphRun(start, &glyphs, foreground);
                 return;
             }
             com_ptr<ID2D1SolidColorBrush> ink;
@@ -336,17 +363,31 @@ namespace winrt::Microsoft::UI::Xaml::Documents::implementation
         return run ? run->size : Size{};
     }
 
+    bool Glyphs::contains(float x, float y)
+    {
+        layout();
+        if (!run) return x >= 0 && x < bounds.Width && y >= 0 && y < bounds.Height;
+        auto const& area = run->content;
+        return x >= area.left && x < area.right && y >= area.top && y < area.bottom;
+    }
+
     void Glyphs::paint(Surface& surface, Rect const& rect, double opacity)
     {
         auto brush = Fill();
         if (!brush) return;
         layout();
         if (!run || run->indices.empty()) return;
-        Surface::Fill fill{ rect };
-        fill.draw = [value = run, color = IsColorFontEnabled(), palette = UINT32(ColorFontPaletteIndex()),
+        // A zero advance or a negative side bearing can put ink outside
+        // the element's layout slot. Size the composition surface to fit it.
+        auto left = std::min(0.f, std::floor(run->ink.left));
+        auto top = std::min(0.f, std::floor(run->ink.top));
+        auto right = std::max(rect.Width, std::ceil(run->ink.right));
+        auto bottom = std::max(rect.Height, std::ceil(run->ink.bottom));
+        Surface::Fill fill{ { rect.X + left, rect.Y + top, right - left, bottom - top } };
+        fill.draw = [value = run, left, top, color = IsColorFontEnabled(), palette = UINT32(ColorFontPaletteIndex()),
             alpha = float(opacity * brush.Opacity())](ID2D1RenderTarget* target, ID2D1Brush* ink)
         {
-            value->draw(target, ink, color, palette, alpha);
+            value->draw(target, ink, { value->origin.x - left, value->origin.y - top }, color, palette, alpha);
         };
         surface.shape(fill, brush, opacity);
     }
