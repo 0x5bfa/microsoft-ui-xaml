@@ -243,7 +243,19 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     std::optional<Rect> UIElement::local_clip()
     {
         if (auto clip = Clip()) return clip.Bounds();
-        if (self().try_as<Controls::IScrollAnchorProvider>()) return Rect{ 0, 0, bounds.Width, bounds.Height };
+        auto element = self();
+        if (element.try_as<Controls::IScrollAnchorProvider>())
+        {
+            auto permits_overflow = []<typename T>(T const& view)
+            {
+                if constexpr (requires { view.CanContentRenderOutsideBounds(); })
+                    return view && view.CanContentRenderOutsideBounds();
+                return false;
+            };
+            if (permits_overflow(element.try_as<Controls::Primitives::ScrollPresenter>()) ||
+                permits_overflow(element.try_as<Controls::ScrollView>())) return std::nullopt;
+            return Rect{ 0, 0, bounds.Width, bounds.Height };
+        }
         return std::nullopt;
     }
 
