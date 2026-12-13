@@ -5,6 +5,7 @@
 
 #include "UIElement.mux.g.h"
 #include "runtime/WinRT/Host.h"
+#include "runtime/ElementCompositionPreview/CompositionState.h"
 
 namespace winrt::Microsoft::UI::Xaml::implementation
 {
@@ -88,6 +89,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         std::optional<Rect> presented;
         void visual_changed(std::wstring_view);
         mux::runtime::Container compositionVisual{ nullptr };
+        std::shared_ptr<mux::runtime::CompositionState> compositionState;
         Vector translation{};
         Vector Translation() { return translation; }
         void Translation(Vector const& value)

@@ -140,7 +140,9 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         if (!compositionVisual) return;
         auto& v = compositionVisual;
         auto offset = ActualOffset() + Translation();
-        if (auto old = v.Offset(); old != offset)
+        if (compositionState && compositionState->translating)
+            v.Properties().InsertVector3(L"LayoutOffset", offset);
+        else if (auto old = v.Offset(); old != offset)
         {
             v.Offset(offset);
             if (presented && translationTransition && bounds.X == presented->X && bounds.Y == presented->Y)

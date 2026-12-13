@@ -297,7 +297,17 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 
     void UIElement::draw(Surface& surface, double alpha)
     {
-        if (Visibility() != Xaml::Visibility::Visible) return;
+        if (Visibility() != Xaml::Visibility::Visible)
+        {
+            if (compositionState && compositionState->visible && compositionState->hide && compositionVisual && surface.container)
+            {
+                if (auto previous = compositionVisual.Parent()) previous.Children().Remove(compositionVisual);
+                surface.container.Children().InsertAtTop(compositionVisual);
+                compositionState->present(self(), false);
+            }
+            else if (compositionState) compositionState->visible = false;
+            return;
+        }
         Rect r{ 0, 0, bounds.Width, bounds.Height };
         auto previous = surface.transform;
         auto previousClip = surface.clip;
@@ -340,6 +350,15 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         draw_shadow(*this, surface, alpha);
         paint(surface, r, alpha);
         for (auto& child : stacking_order()) node(child).draw(surface, alpha);
+        if (compositionState && surface.container)
+        {
+            if (auto child = compositionState->child)
+            {
+                if (auto owner = child.Parent()) owner.Children().Remove(child);
+                surface.container.Children().InsertAtTop(child);
+            }
+            compositionState->present(self(), true);
+        }
         surface.transform = previous;
         surface.clip = previousClip;
         surface.container = container;
