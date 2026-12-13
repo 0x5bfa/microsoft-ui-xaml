@@ -6,5 +6,6 @@
   "Controls.Primitives.ColorSpectrum": "",
   "Automation.Peers.ColorSpectrumAutomationPeer": "*",
   "Controls.Primitives.ColorPickerSlider": "",
-  "Automation.Peers.ColorPickerSliderAutomationPeer": "*"
+  "Automation.Peers.ColorPickerSliderAutomationPeer": "*",
+  "Controls.ColorPicker": ""
 }
