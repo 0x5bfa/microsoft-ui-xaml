@@ -120,11 +120,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 }
             }
 
-            assert(0 <= index && index < static_cast<int>(m_childrenNodes.size()));
+            if (index >= static_cast<int>(m_childrenNodes.size())) throw hresult_changed_state();
 
-            if (m_childrenNodes.at(index) == nullptr)
+            if (m_childrenNodes[index] == nullptr)
             {
-                auto childData = m_dataSource.get().GetAt(index);
+                auto source = m_dataSource.get();
+                auto childData = source.GetAt(index);
                 if (childData != nullptr)
                 {
                     auto const childDataIndexPath = winrt::get_self<implementation::IndexPath>(IndexPath())->CloneWithChildIndex(index);
@@ -145,7 +146,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 }
 
                 // A ChildrenRequested handler may have changed the source.
-                if (index >= static_cast<int>(m_childrenNodes.size())) throw hresult_changed_state();
+                if (source != m_dataSource.get() || index >= static_cast<int>(m_childrenNodes.size()))
+                    throw hresult_changed_state();
+                if (auto existing = m_childrenNodes[index]) return existing;
                 m_childrenNodes[index] = child;
                 m_realizedChildrenNodeCount++;
             }
@@ -154,13 +157,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 child = m_childrenNodes[index];
             }
         }
-        else
+        else if (index < static_cast<int>(m_childrenNodes.size()))
         {
-            if (m_childrenNodes.size() > 0)
-            {
-                assert(0 <= index && index < static_cast<int>(m_childrenNodes.size()));
-                child = m_childrenNodes[index];
-            }
+            child = m_childrenNodes[index];
         }
 
         return child;

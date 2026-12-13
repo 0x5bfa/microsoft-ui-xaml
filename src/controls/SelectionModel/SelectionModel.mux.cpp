@@ -201,9 +201,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 m_rootNode,
                 value,
                 true, /* realizeChildren */
-                [](std::shared_ptr<SelectionNode> currentNode, const Controls::IndexPath& path, int depth, int childIndex)
+                [](std::shared_ptr<SelectionNode> currentNode, const Controls::IndexPath&, int, int childIndex)
             {
-                currentNode->AnchorIndex(path.GetAt(depth));
+                currentNode->AnchorIndex(childIndex);
             }
             );
         }
@@ -601,6 +601,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             info.Node->Clear();
         });
 
+        // SingleSelect and SelectedIndex can immediately query the cleared tree
+        // before the replacement selection publishes its notification.
+        m_selectedIndicesCached = nullptr;
+        m_selectedItemsCached = nullptr;
         if (resetAnchor)
         {
             AnchorIndex(nullptr);
