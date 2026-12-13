@@ -94,7 +94,8 @@ namespace mux::runtime
     template<bool Root>
     struct Fragment : implements<Fragment<Root>, ::IRawElementProviderSimple, ::IRawElementProviderFragment,
         std::conditional_t<Root, ::IRawElementProviderFragmentRoot, no_weak_ref>, ::IInvokeProvider, ::IToggleProvider,
-        ::IExpandCollapseProvider, ::ISelectionProvider, ::ISelectionItemProvider, non_agile>
+        ::IExpandCollapseProvider, ::ISelectionProvider, ::ISelectionItemProvider, ::IScrollProvider,
+        ::IScrollItemProvider, ::IVirtualizedItemProvider, ::IItemContainerProvider, non_agile>
     {
         Fragment(std::shared_ptr<AutomationConnection> const& connection, Peer const& peer) :
             connection(connection), target(peer) {}
@@ -148,6 +149,18 @@ namespace mux::runtime
                     break;
                 case UIA_ExpandCollapsePatternId:
                     if (peer.GetPattern(Pattern::ExpandCollapse)) *result = static_cast<::IExpandCollapseProvider*>(this);
+                    break;
+                case UIA_ScrollPatternId:
+                    if (peer.GetPattern(Pattern::Scroll)) *result = static_cast<::IScrollProvider*>(this);
+                    break;
+                case UIA_ScrollItemPatternId:
+                    if (peer.GetPattern(Pattern::ScrollItem)) *result = static_cast<::IScrollItemProvider*>(this);
+                    break;
+                case UIA_VirtualizedItemPatternId:
+                    if (peer.GetPattern(Pattern::VirtualizedItem)) *result = static_cast<::IVirtualizedItemProvider*>(this);
+                    break;
+                case UIA_ItemContainerPatternId:
+                    if (peer.GetPattern(Pattern::ItemContainer)) *result = static_cast<::IItemContainerProvider*>(this);
                     break;
                 case UIA_SelectionPatternId:
                     if (peer.GetPattern(Pattern::Selection)) *result = static_cast<::ISelectionProvider*>(this);
@@ -295,6 +308,112 @@ namespace mux::runtime
                 auto obj = peer.GetPattern(id).try_as<T>();
                 if (!obj) throw hresult_no_interface();
                 f(live, obj);
+            });
+        }
+
+        HRESULT STDMETHODCALLTYPE Scroll(::ScrollAmount horizontal, ::ScrollAmount vertical) noexcept final
+        {
+            return pattern<patterns::IScrollProvider>(Pattern::Scroll, [&](auto&, auto const& value)
+            {
+                value.Scroll(xaml::Automation::ScrollAmount(horizontal), xaml::Automation::ScrollAmount(vertical));
+            });
+        }
+        HRESULT STDMETHODCALLTYPE SetScrollPercent(double horizontal, double vertical) noexcept final
+        {
+            return pattern<patterns::IScrollProvider>(Pattern::Scroll, [&](auto&, auto const& value)
+            {
+                value.SetScrollPercent(horizontal, vertical);
+            });
+        }
+        HRESULT STDMETHODCALLTYPE get_HorizontallyScrollable(BOOL* result) noexcept final
+        {
+            return pattern<patterns::IScrollProvider>(Pattern::Scroll, [&](auto&, auto const& value)
+            {
+                *result = value.HorizontallyScrollable();
+            });
+        }
+        HRESULT STDMETHODCALLTYPE get_VerticallyScrollable(BOOL* result) noexcept final
+        {
+            return pattern<patterns::IScrollProvider>(Pattern::Scroll, [&](auto&, auto const& value)
+            {
+                *result = value.VerticallyScrollable();
+            });
+        }
+        HRESULT STDMETHODCALLTYPE get_HorizontalViewSize(double* result) noexcept final
+        {
+            return pattern<patterns::IScrollProvider>(Pattern::Scroll, [&](auto&, auto const& value)
+            {
+                *result = value.HorizontalViewSize();
+            });
+        }
+        HRESULT STDMETHODCALLTYPE get_VerticalViewSize(double* result) noexcept final
+        {
+            return pattern<patterns::IScrollProvider>(Pattern::Scroll, [&](auto&, auto const& value)
+            {
+                *result = value.VerticalViewSize();
+            });
+        }
+        HRESULT STDMETHODCALLTYPE get_HorizontalScrollPercent(double* result) noexcept final
+        {
+            return pattern<patterns::IScrollProvider>(Pattern::Scroll, [&](auto&, auto const& value)
+            {
+                *result = value.HorizontalScrollPercent();
+            });
+        }
+        HRESULT STDMETHODCALLTYPE get_VerticalScrollPercent(double* result) noexcept final
+        {
+            return pattern<patterns::IScrollProvider>(Pattern::Scroll, [&](auto&, auto const& value)
+            {
+                *result = value.VerticalScrollPercent();
+            });
+        }
+        HRESULT STDMETHODCALLTYPE ScrollIntoView() noexcept final
+        {
+            return pattern<patterns::IScrollItemProvider>(Pattern::ScrollItem, [](auto&, auto const& value)
+            {
+                value.ScrollIntoView();
+            });
+        }
+        HRESULT STDMETHODCALLTYPE Realize() noexcept final
+        {
+            return pattern<patterns::IVirtualizedItemProvider>(Pattern::VirtualizedItem, [](auto&, auto const& value)
+            {
+                value.Realize();
+            });
+        }
+        HRESULT STDMETHODCALLTYPE FindItemByProperty(::IRawElementProviderSimple* start, PROPERTYID id, VARIANT match,
+            ::IRawElementProviderSimple** result) noexcept final
+        {
+            *result = nullptr;
+            return with_peer([&](auto& live, Peer const& peer)
+            {
+                auto container = peer.GetPattern(Pattern::ItemContainer).as<patterns::IItemContainerProvider>();
+                if (!container) throw hresult_no_interface();
+                patterns::IRawElementProviderSimple after{ nullptr };
+                if (start)
+                {
+                    for (auto const& item : peer.GetChildren())
+                        if (live.provider(item).get() == start)
+                        {
+                            after = get_self<PeerImpl>(peer)->ProviderFromPeer(item);
+                            break;
+                        }
+                    if (!after) throw hresult_invalid_argument();
+                }
+                using Id = xaml::Automation::AutomationElementIdentifiers;
+                xaml::Automation::AutomationProperty key{ nullptr };
+                Object value{ nullptr };
+                if (id)
+                {
+                    if (id == UIA_NamePropertyId) key = Id::NameProperty();
+                    else if (id == UIA_AutomationIdPropertyId) key = Id::AutomationIdProperty();
+                    else if (id == UIA_ClassNamePropertyId) key = Id::ClassNameProperty();
+                    else throw hresult_invalid_argument();
+                    if (match.vt != VT_BSTR) throw hresult_invalid_argument();
+                    value = box_value(hstring(match.bstrVal, SysStringLen(match.bstrVal)));
+                }
+                if (auto found = container.FindItemByProperty(after, key, value))
+                    *result = live.provider(peer_for(found)).detach();
             });
         }
 
