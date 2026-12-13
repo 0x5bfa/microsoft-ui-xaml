@@ -7,5 +7,7 @@
   "Controls.NumberBox": "",
   "Automation.Peers.NumberBoxAutomationPeer": "*",
   "Controls.AutoSuggestBox": "",
-  "Automation.Peers.AutoSuggestBoxAutomationPeer": "Invoke"
+  "Automation.Peers.AutoSuggestBoxAutomationPeer": "Invoke",
+  "Controls.PasswordBox": "SelectAll PasteFromClipboard",
+  "Automation.Peers.PasswordBoxAutomationPeer": "*"
 }
