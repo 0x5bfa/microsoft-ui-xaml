@@ -129,29 +129,38 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation::validation
         if (presenter) presenter.Content(error_content(owner, target, !line));
     }
 
+    void sync_editor(Control& owner, bool detach)
+    {
+        if (!owner.applied || !owner.visual.get()) return;
+        auto target = owner.self().as<Target>();
+        auto asb = target.try_as<Controls::AutoSuggestBox>();
+        auto combo = target.try_as<Controls::ComboBox>();
+        if (!asb && !combo) return;
+        auto editor = owner.GetTemplateChild(asb ? L"TextBox" : L"EditableText").try_as<Controls::TextBox>();
+        if (!editor) return;
+
+        // Forward into the template layer. A local binding on a custom editor
+        // wins, and an editor retained after retemplating loses the old command.
+        auto child = get_self<Control>(editor.as<Controls::Control>());
+        auto forward = [&](std::wstring_view name, Object const& value)
+        {
+            if (auto dp = mux::runtime::find_property(editor, name))
+                child->update(mux::runtime::descriptor(dp), Control::Source::Template,
+                    value ? std::optional<Object>{ value } : std::nullopt);
+        };
+        bool active = !detach && (asb || combo.IsEditable());
+        forward(L"ValidationContext", active ? target.ValidationContext() : nullptr);
+        forward(L"ValidationCommand", active ? target.as<Controls::IInputValidationControl2>().ValidationCommand() : nullptr);
+    }
+
     void settings_changed(Control& owner)
     {
         if (!owner.applied || !owner.visual.get()) return;
         auto target = owner.self().as<Target>();
+        sync_editor(owner, false);
+        // The built-in AutoSuggestBox uses the editor's own header.
+        if (!owner.Template() && target.try_as<Controls::AutoSuggestBox>()) return;
         auto context = target.ValidationContext();
-        auto command = target.as<Controls::IInputValidationControl2>().ValidationCommand();
-        auto asb = target.try_as<Controls::AutoSuggestBox>();
-        auto combo = target.try_as<Controls::ComboBox>();
-        if (asb || combo)
-        {
-            auto editor = owner.GetTemplateChild(asb ? L"TextBox" : L"EditableText").try_as<Target>();
-            if (editor)
-            {
-                bool active = asb || combo.IsEditable();
-                auto nextContext = active ? context : nullptr;
-                auto nextCommand = active ? command : nullptr;
-                if (editor.ValidationContext() != nextContext) editor.ValidationContext(nextContext);
-                auto source = editor.as<Controls::IInputValidationControl2>();
-                if (source.ValidationCommand() != nextCommand) source.ValidationCommand(nextCommand);
-            }
-            // The built-in AutoSuggestBox uses the editor's own header.
-            if (asb && !owner.Template()) return;
-        }
         bool required = context && context.IsInputRequired() && (member(owner, L"Header") || member(owner, L"HeaderTemplate"));
         if (auto marker = part(owner, L"RequiredHeaderPresenter", required, true))
         {
@@ -184,7 +193,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void Control::apply_validation()
     {
-        if (!self().try_as<Controls::IInputValidationControl>()) return;
+        auto input = self().try_as<Controls::IInputValidationControl>();
+        if (!input || !input.try_as<Controls::IInputValidationControl2>()) return;
         validation::settings_changed(*this);
         validation::present(*this);
     }

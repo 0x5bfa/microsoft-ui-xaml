@@ -65,6 +65,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation::validation
 
         void edit(Change change, uint32_t index, array_view<Error const> added)
         {
+            auto sender = get_strong().as<Errors>();
             auto list = items.get();
             auto next = views::snapshot(list);
             auto count = change == Change::Reset ? next.size() : change == Change::ItemInserted ? 0u : 1u;
@@ -73,7 +74,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation::validation
             for (size_t i = 0; i < count; ++i) removed.push_back(next[index + i].as<Error>());
             for (auto const& item : added) if (!item) throw hresult_invalid_argument();
             auto first = next.erase(next.begin() + index, next.begin() + index + count);
-            next.insert(first, added.begin(), added.end());
+            if (!added.empty()) next.insert(first, added.begin(), added.end());
             auto storage = get_self<Storage>(list);
             storage->assign(next);
 
@@ -103,7 +104,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation::validation
                 for (size_t i = 0; i < added.size(); ++i) raise(Action::Added, next[index + i].as<Error>());
             }
             failure.attempt([&] { storage->notify(change, index); });
-            failure.attempt([&] { events.notify(get_strong().as<Errors>(), make<mux::runtime::VectorChangeArgs>(change, index)); });
+            failure.attempt([&] { events.notify(sender, make<mux::runtime::VectorChangeArgs>(change, index)); });
             failure.check();
         }
     };

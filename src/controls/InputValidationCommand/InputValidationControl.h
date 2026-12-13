@@ -27,6 +27,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation::validation
     void command_changed(Control& owner, Object const& old, Object const& next);
     void present(Control& owner);
     void settings_changed(Control& owner);
+    void sync_editor(Control& owner, bool detach);
 
     // The private interfaces are implemented by individual input controls.
     // The original XBF tables assign the seven properties consecutive IDs.
@@ -103,6 +104,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation::validation
 
         void replaced(Property const& key, Object const& old, Object const& next) override
         {
+            if constexpr (std::is_same_v<T, Controls::AutoSuggestBox> || std::is_same_v<T, Controls::ComboBox>)
+                if (&key == &Base::TemplateDescriptor) validation::sync_editor(*this, true);
             Base::replaced(key, old, next);
             if (&key == &ValidationCommandDescriptor) command_changed(*this, old, next);
             else if (&key == &ValidationContextDescriptor || key.name == L"Header" || key.name == L"HeaderTemplate" ||
