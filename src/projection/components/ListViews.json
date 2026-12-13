@@ -5,5 +5,8 @@
   "Controls.ChoosingGroupHeaderContainerEventArgs": "*",
   "Controls.ContainerContentChangingEventArgs": "*",
   "Controls.DragItemsStartingEventArgs": "*",
-  "Controls.DragItemsCompletedEventArgs": "*"
+  "Controls.DragItemsCompletedEventArgs": "*",
+  "Controls.GroupItem": "",
+  "Automation.Peers.GroupItemAutomationPeer": "",
+  "Controls.ItemsPresenter": "AreHorizontalSnapPointsRegular AreVerticalSnapPointsRegular GetIrregularSnapPoints GetRegularSnapPoints"
 }
