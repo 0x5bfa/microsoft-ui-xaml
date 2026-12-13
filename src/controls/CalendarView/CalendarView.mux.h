@@ -75,6 +75,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     private:
         void change_scope(int);
+        void scroll_rows(Controls::ScrollViewer const&);
         void zoom(int);
         void rebuild();
         void populate();
@@ -92,7 +93,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using Pending = std::unique_ptr<mux::runtime::tracker_ref<ChangingArgs>>;
         std::vector<Pending> pending;
         std::array<weak_ref<PanelType>, 3> panels;
-        std::array<event_token, 3> clicks{};
+        std::array<weak_ref<Controls::ScrollViewer>, 3> viewers;
+        std::array<event_token, 3> clicks{}, scrollTokens{};
+        int topRow{}, totalRows{}, leadingDays{};
+        float rowHeight{};
+        std::optional<int> scrollRow;
+        bool adjusting{}, alignToRow{};
         weak_ref<PanelType> week;
         Date display{ winrt::clock::now() }, today{ display }, firstScope{}, lastScope{};
         hstring timeZone;

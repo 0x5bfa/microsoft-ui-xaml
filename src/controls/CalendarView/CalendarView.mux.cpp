@@ -49,6 +49,27 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             return era == value.Era() && year == value.Year() &&
                 (mode == Mode::Decade || (month == value.Month() && (mode == Mode::Year || day == value.Day())));
         }
+
+        // Search with Calendar arithmetic. Dividing elapsed ticks by a day
+        // would place the first row incorrectly across daylight saving changes.
+        int distance(picking::Calendar const& calendar, Date first, Date last, Mode mode)
+        {
+            if (last <= first || same_entry(calendar, first, last, mode)) return 0;
+            int low = 0, high = 1;
+            auto before = [&](int count)
+            {
+                auto current = step(calendar, first, mode, count, first, last);
+                return current < last && !same_entry(calendar, current, last, mode);
+            };
+            while (before(high)) high *= 2;
+            while (high - low > 1)
+            {
+                int middle = low + (high - low) / 2;
+                if (before(middle)) low = middle;
+                else high = middle;
+            }
+            return high;
+        }
     }
 
     CalendarView::Date CalendarView::DefaultMinDate() { return picking::default_limits().first; }
@@ -62,7 +83,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void CalendarView::SetDisplayDate(Date const& date)
     {
         tracking.check_thread();
+        if (generating && date == display) return;
         display = date;
+        scrollRow.reset();
         rebuild();
     }
 
@@ -116,11 +139,16 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             names.Children().Append(part);
         }
         root.Children().Append(names);
-        for (auto name : panelNames)
+        for (int i = 0; i < 3; ++i)
         {
             PanelType panel;
-            panel.Name(name);
-            root.Children().Append(panel);
+            panel.Name(panelNames[i]);
+            Controls::ScrollViewer viewer;
+            viewer.Name(scrollNames[i]);
+            viewer.Content(panel);
+            viewer.HorizontalScrollMode(Controls::ScrollMode::Disabled);
+            viewer.VerticalScrollBarVisibility(Controls::ScrollBarVisibility::Hidden);
+            root.Children().Append(viewer);
         }
         return root;
     }
@@ -129,7 +157,17 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         for (int i = 0; i < 3; ++i)
         {
-            panels[i] = GetTemplateChild(panelNames[i]).try_as<PanelType>();
+            auto panel = GetTemplateChild(panelNames[i]).try_as<PanelType>();
+            if (auto scroll = GetTemplateChild(scrollNames[i]).try_as<Controls::ScrollViewer>())
+            {
+                if (!panel) panel = scroll.Content().try_as<PanelType>();
+                viewers[i] = scroll;
+                scrollTokens[i] = scroll.ViewChanged([weak = get_weak()](Object const& sender, auto const&)
+                {
+                    if (auto owner = weak.get()) owner->scroll_rows(sender.as<Controls::ScrollViewer>());
+                });
+            }
+            panels[i] = panel;
             auto part = GetTemplateChild(buttonsNames[i]).try_as<Controls::Button>();
             buttons[i] = part;
             if (part)
@@ -179,7 +217,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (&key == &TemplateDescriptor)
         {
             for (int i = 0; i < 3; ++i)
+            {
                 if (auto part = buttons[i].get()) part.Click(clicks[i]);
+                if (auto scroll = viewers[i].get()) scroll.ViewChanged(scrollTokens[i]);
+            }
+            viewers = {};
             recycle();
         }
         Control::replaced(key, old, next);
@@ -211,11 +253,24 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     CalendarView::Size CalendarView::ArrangeOverride(Size const& finalSize)
     {
+        adjusting = true;
+        struct Reset { bool& flag; ~Reset() { flag = false; } } reset{ adjusting };
         auto size = Control::ArrangeOverride(finalSize);
+        if (alignToRow)
+        {
+            if (auto scroll = viewers[int(DisplayMode())].get(); scroll && scroll.ViewportHeight() > 0)
+            {
+                alignToRow = false;
+                if (scroll.ChangeView(nullptr, double(topRow) * rowHeight, nullptr, true))
+                    size = Control::ArrangeOverride(finalSize);
+            }
+        }
         auto settings = TemplateSettings();
         auto target = get_self<Settings>(settings);
         Rect clip{ 0, 0, finalSize.Width, finalSize.Height };
-        if (auto panel = panels[int(DisplayMode())].get())
+        if (auto scroll = viewers[int(DisplayMode())].get())
+            clip = { 0, 0, float(scroll.ViewportWidth()), float(scroll.ViewportHeight()) };
+        else if (auto panel = panels[int(DisplayMode())].get())
             clip = { 0, 0, float(panel.ActualWidth()), float(panel.ActualHeight()) };
         target->update(Settings::CenterXDescriptor, Source::Local, box_value(clip.Width / 2.0));
         target->update(Settings::CenterYDescriptor, Source::Local, box_value(clip.Height / 2.0));
@@ -268,6 +323,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto mode = DisplayMode();
         auto value = picking::calendar(CalendarIdentifier());
         auto [low, high] = picking::supported_range(value, MinDate(), MaxDate());
+        auto requested = std::exchange(scrollRow, std::nullopt);
         auto recycled = recycle();
         auto settings = TemplateSettings();
         auto target = get_self<Settings>(settings);
@@ -278,7 +334,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         {
             auto visibility = i == int(mode) ? Xaml::Visibility::Visible : Xaml::Visibility::Collapsed;
             if (auto panel = panels[i].get()) panel.Visibility(visibility);
-            if (auto scroll = GetTemplateChild(scrollNames[i]).try_as<Controls::ScrollViewer>()) scroll.Visibility(visibility);
+            if (auto scroll = viewers[i].get()) scroll.Visibility(visibility);
         }
         update_weekdays();
         auto panel = panels[int(mode)].get();
@@ -333,12 +389,30 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         int offset = page * capacity - leading;
         Date start = step(value, std::clamp(firstScope, low, high), mode, offset, low, high);
         int slot = 0;
-        if (mode == Mode::Month)
+        topRow = totalRows = leadingDays = 0;
+        rowHeight = mode == Mode::Month ? 40.f : 56.f;
+        if (auto scroll = viewers[int(mode)].get())
+        {
+            value.SetDateTime(low);
+            if (mode == Mode::Month) leadingDays = (int(value.DayOfWeek()) - int(FirstDayOfWeek()) + 7) % 7;
+            totalRows = 1 + (distance(value, low, high, mode) + leadingDays) / columns;
+            int targetRow = requested ? *requested : (distance(value, low, start, mode) + leadingDays) / columns;
+            topRow = std::clamp(targetRow, 0, std::max(0, totalRows - rows));
+            int position = topRow * columns - leadingDays;
+            slot = std::max(0, -position);
+            start = step(value, low, mode, std::max(0, position), low, high);
+            scroll.Height(double(rows) * rowHeight);
+            alignToRow = !requested;
+            // Include a partially visible trailing row during movement.
+            if (requested && scroll.VerticalOffset() > topRow * rowHeight && capacity <= INT32_MAX - columns)
+                capacity += columns;
+        }
+        else if (mode == Mode::Month)
         {
             value.SetDateTime(start);
             slot = (int(value.DayOfWeek()) - int(FirstDayOfWeek()) + 7) % 7;
         }
-        get_self<Primitives::implementation::CalendarPanel>(panel)->dimensions(columns, rows, slot, mode == Mode::Month ? 40.f : 56.f);
+        get_self<Primitives::implementation::CalendarPanel>(panel)->dimensions(columns, rows, slot, rowHeight, topRow, totalRows);
         auto itemFormat = picking::formatter(mode == Mode::Month ? L"day" : mode == Mode::Year ?
             L"month.abbreviated" : L"year", CalendarIdentifier(), Language());
         auto groupFormat = picking::formatter(mode == Mode::Month ? L"month.abbreviated" : L"year", CalendarIdentifier(), Language());
@@ -407,9 +481,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             date = next;
         }
         if (again || !applied) return;
-        bool before = firstScope > low || page > 0;
+        bool before = totalRows ? topRow > 0 : (firstScope > low || page > 0);
         bool after = lastScope < high || (!cells.empty() && cells.back().date < lastScope &&
             cells.back().date < high && !same_entry(value, cells.back().date, lastScope, mode));
+        if (totalRows) after = topRow < totalRows - rows;
         target->update(Settings::HeaderTextDescriptor, Source::Local, box_value(header));
         target->update(Settings::HasMoreContentBeforeDescriptor, Source::Local, box_value(before));
         target->update(Settings::HasMoreContentAfterDescriptor, Source::Local, box_value(after));
@@ -647,12 +722,37 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         args.Handled(true);
     }
 
+    void CalendarView::scroll_rows(Controls::ScrollViewer const& scroll)
+    {
+        auto mode = DisplayMode();
+        if (generating || adjusting || alignToRow || cells.empty() || scroll != viewers[int(mode)].get()) return;
+        auto offset = scroll.VerticalOffset();
+        int row = std::clamp(int(offset / rowHeight), 0, std::max(0, totalRows - rows));
+        bool extra = offset > row * rowHeight;
+        if (row == topRow && extra == (cells.back().slot >= rows * columns)) return;
+        auto value = picking::calendar(CalendarIdentifier());
+        auto [low, high] = picking::supported_range(value, MinDate(), MaxDate());
+        if (low > high) return;
+        int center = (row + rows / 2) * columns - leadingDays;
+        display = step(value, low, mode, std::max(0, center), low, high);
+        scrollRow = row;
+        rebuild();
+    }
+
     void CalendarView::OnPointerWheelChanged(Input::PointerRoutedEventArgs const& args)
     {
         if (cells.empty() || !IsEnabled()) return;
         int delta = args.GetCurrentPoint(self()).Properties().MouseWheelDelta();
         if (!delta) return;
-        change_scope(delta > 0 ? -1 : 1);
-        args.Handled(true);
+        if (auto scroll = viewers[int(DisplayMode())].get())
+        {
+            auto offset = scroll.VerticalOffset() + (delta > 0 ? -rowHeight : rowHeight);
+            args.Handled(scroll.ChangeView(nullptr, double(offset), nullptr, true));
+        }
+        else
+        {
+            change_scope(delta > 0 ? -1 : 1);
+            args.Handled(true);
+        }
     }
 }
