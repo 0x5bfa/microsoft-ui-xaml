@@ -18,5 +18,7 @@
   "Controls.ScrollingZoomCompletedEventArgs": "*",
   "Controls.ScrollingBringingIntoViewEventArgs": "*",
   "Controls.ScrollingAnchorRequestedEventArgs": "*",
-  "Controls.AnchorRequestedEventArgs": "*"
+  "Controls.AnchorRequestedEventArgs": "*",
+  "Controls.Primitives.ScrollEventArgs": "*",
+  "Automation.Peers.ScrollBarAutomationPeer": ""
 }
