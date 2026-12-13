@@ -83,7 +83,7 @@ internal static class Candidate
         contracts.Add(Path.Combine(metadata, "private", "microsoft.ui.xaml.private.winmd"));
         var settings = new GenerationInput(contracts.ToArray(),
             pairs, Path.Combine(source, @"src\projection\indexes"), Path.Combine(output, "stubs"),
-            prefix, components, Path.Combine(output, "mux"), AllowIncompleteSurface: true);
+            prefix, components, Path.Combine(output, "mux"));
         File.WriteAllText(Path.Combine(output, "config.json"), JsonSerializer.Serialize(settings));
     }
 }

@@ -251,7 +251,7 @@ public sealed class GenerationTests
         {
             Implemented = input.Components[grid].Implemented!.Where(name => name != "RowDefinitions").ToArray()
         };
-        Reject(input with { Components = components, AllowIncompleteSurface = false }, "No implementation for");
+        Reject(input with { Components = components }, "No implementation for");
 
         var copy = input with { Tables = run.Directory };
         foreach (var path in Directory.GetFiles(input.Tables, "*.csv"))
