@@ -2,5 +2,10 @@
   "Controls.Primitives.Selector": "GetIsSelectionActive",
   "Controls.Primitives.SelectorItem": "",
   "Automation.Peers.SelectorAutomationPeer": "CanSelectMultiple IsSelectionRequired GetSelection",
-  "Automation.Peers.SelectorItemAutomationPeer": "IsSelected SelectionContainer AddToSelection RemoveFromSelection Select"
+  "Automation.Peers.SelectorItemAutomationPeer": "IsSelected SelectionContainer AddToSelection RemoveFromSelection Select",
+  "Controls.ListBox": "SelectedItems ScrollIntoView SelectAll",
+  "Controls.ListBoxItem": "",
+  "Automation.Peers.ListBoxAutomationPeer": "",
+  "Automation.Peers.ListBoxItemAutomationPeer": "",
+  "Automation.Peers.ListBoxItemDataAutomationPeer": "ScrollIntoView"
 }
