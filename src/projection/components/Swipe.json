@@ -3,5 +3,9 @@
   "Controls.SwipeItemInvokedEventArgs": "*",
   "Controls.SwipeItems": "First GetAt Size GetView IndexOf SetAt InsertAt RemoveAt Append RemoveAtEnd Clear GetMany ReplaceAll",
   "Controls.SwipeControl": "Close",
-  "Microsoft.UI.Private.Controls.SwipeTestHooks": "*"
+  "Microsoft.UI.Private.Controls.SwipeTestHooks": "*",
+  "Controls.RefreshInteractionRatioChangedEventArgs": "*",
+  "Controls.RefreshRequestedEventArgs": "*",
+  "Controls.RefreshStateChangedEventArgs": "*",
+  "Microsoft.UI.Private.Controls.PullToRefreshHelperTestApi": "*"
 }
