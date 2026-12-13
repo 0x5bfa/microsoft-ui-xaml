@@ -99,15 +99,21 @@ namespace mux::runtime
             animation.Stop();
             if (!parent || !element) return;
             Layer::DestroyLayoutTransitionElement(element, parent, proxy);
-            auto& item = Node::node(element);
-            if (unloading && !item.visual_parent() && !item.compositionState->redirected())
-                item.connect(nullptr);
+            if (!unloading) return;
+            auto& item = Node::node(layer->held.get());
+            if (item.visual_parent()) return;
+            for (auto const& weak : item.compositionState->removals)
+                if (auto other = weak.lock(); other && other->playing) return;
+            item.compositionState->removals.clear();
+            item.connect(nullptr);
         }
 
         void cancel(Node& item)
         {
             if (!item.compositionState) return;
             auto copies = item.compositionState->copies;
+            auto& removals = item.compositionState->removals;
+            copies.insert(copies.end(), removals.begin(), removals.end());
             for (auto& weak : copies)
                 if (auto layer = weak.lock()) finish(layer);
         }
@@ -146,12 +152,18 @@ namespace mux::runtime
                     auto delay = Effect::stagger(effect, index);
                     for (auto const& board : boards)
                     {
-                        auto proxy = Layer::CreateLayoutTransitionElement(source, target);
+                        auto subject = Effect::source(board, source);
+                        auto proxy = Layer::CreateLayoutTransitionElement(subject, target);
                         auto layer = Node::node(target).compositionState->overlays.back();
-                        layer->origin = origin;
+                        layer->origin = subject == source ? origin : subject.TransformToVisual(target).TransformPoint({ 0, 0 });
                         layer->animation.set(board);
                         layer->unloading = trigger == Trigger::Unload;
-                        if (layer->unloading) layer->held.set(source);
+                        if (layer->unloading)
+                        {
+                            layer->held.set(source);
+                            if (!item.compositionState) item.compositionState = std::make_shared<CompositionState>();
+                            item.compositionState->removals.emplace_back(layer);
+                        }
                         layer->playing = true;
                         Effect::prepare(board, proxy);
                         if (delay.count())
@@ -181,7 +193,7 @@ namespace mux::runtime
         {
             auto state = item.compositionState;
             if (!state || !item.presented) return;
-            for (auto const& weak : state->copies)
+            for (auto const& weak : state->removals)
                 if (auto layer = weak.lock(); layer && layer->playing && layer->unloading)
                 {
                     auto previous = *item.presented;
@@ -201,7 +213,7 @@ namespace mux::runtime
 
         void present(Node& item)
         {
-            cancel(item);
+            if (item.presented) cancel(item);
             if (auto state = item.compositionState; state && state->reparent)
             {
                 auto previous = *state->reparent;

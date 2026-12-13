@@ -19,7 +19,7 @@ namespace mux::runtime
         uint64_t revision{};
 
         std::vector<std::shared_ptr<LayoutTransition>> overlays;
-        std::vector<std::weak_ptr<LayoutTransition>> copies;
+        std::vector<std::weak_ptr<LayoutTransition>> copies, removals;
         std::optional<winrt::Windows::Foundation::Rect> reparent;
         bool redirected();
         void draw_transitions(Surface&, double);
