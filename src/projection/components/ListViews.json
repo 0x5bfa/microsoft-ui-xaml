@@ -13,5 +13,12 @@
   "Controls.FlipViewItem": "",
   "Automation.Peers.FlipViewAutomationPeer": "",
   "Automation.Peers.FlipViewItemAutomationPeer": "",
-  "Automation.Peers.FlipViewItemDataAutomationPeer": "ScrollIntoView"
+  "Automation.Peers.FlipViewItemDataAutomationPeer": "ScrollIntoView",
+  "Controls.ListViewItem": "TemplateSettings",
+  "Controls.Primitives.ListViewItemPresenter": "",
+  "Automation.Peers.ListViewItemAutomationPeer": "",
+  "Controls.GridViewItem": "TemplateSettings",
+  "Controls.Primitives.GridViewItemPresenter": "",
+  "Automation.Peers.GridViewItemAutomationPeer": "",
+  "Controls.RevealListViewItemPresenter": ""
 }

@@ -1,0 +1,38 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+#pragma once
+
+#include "Controls.Primitives.ListViewItemTemplateSettings.mux.g.h"
+#include "Controls.ListViewItem.mux.g.h"
+
+namespace winrt::Microsoft::UI::Xaml::Controls::implementation
+{
+    struct ListViewItem : generated::ListViewItemT<ListViewItem>
+    {
+        using Settings = Primitives::ListViewItemTemplateSettings;
+        using SettingsImpl = Primitives::implementation::ListViewItemTemplateSettings;
+        Settings TemplateSettings()
+        {
+            if (!settings.get()) settings.set(make_self<SettingsImpl>().as<Settings>());
+            return settings.get();
+        }
+        void drag_count(int32_t count)
+        {
+            get_self<SettingsImpl>(TemplateSettings())->update(SettingsImpl::DragItemsCountDescriptor,
+                Source::Inherited, box_value(count));
+            update_state(true);
+        }
+        Peer OnCreateAutomationPeer() override
+        {
+            return Automation::Peers::ListViewItemAutomationPeer(self().as<Controls::ListViewItem>());
+        }
+        bool pointer_over() const { return pointerOver; }
+        bool is_pressed() const { return pressed; }
+        Visual default_content() override;
+        void update_state(bool) override;
+        void paint(Surface&, Rect const&, double) override;
+    private:
+        mux::runtime::tracker_ref<Settings> settings{ tracking };
+    };
+}
