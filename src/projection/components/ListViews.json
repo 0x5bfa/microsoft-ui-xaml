@@ -34,5 +34,6 @@
   "Automation.Peers.ListViewAutomationPeer": "",
   "Automation.Peers.ListViewItemDataAutomationPeer": "ScrollIntoView",
   "Automation.Peers.GridViewAutomationPeer": "",
-  "Automation.Peers.GridViewItemDataAutomationPeer": "ScrollIntoView"
+  "Automation.Peers.GridViewItemDataAutomationPeer": "ScrollIntoView",
+  "Controls.ListViewPersistenceHelper": "*"
 }

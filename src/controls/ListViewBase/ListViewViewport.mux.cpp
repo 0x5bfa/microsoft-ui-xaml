@@ -113,8 +113,47 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             ScrollIntoView(item, pendingAlignment);
         }
         if (pendingIndexScroll >= 0) bring(pendingIndexScroll, pendingAlignment);
+        if (restoredOffset) apply_restored_scroll();
         viewport_changed();
         return result;
+    }
+
+    void ListViewBase::restore_scroll(Object const& value, bool header, bool footer, double offset)
+    {
+        restoredItem.set(value);
+        restoredOffset = offset;
+        restoreHeader = header;
+        restoreFooter = footer;
+        if (value) ScrollIntoView(value, Alignment::Leading);
+        InvalidateArrange();
+        if (ItemsPanelRoot() && !arranging && !measuring) UpdateLayout();
+    }
+
+    void ListViewBase::apply_restored_scroll()
+    {
+        auto host = presenter.get();
+        auto scroll = viewer.get();
+        if (!host || !scroll) return;
+        auto offset = *restoredOffset;
+        Visual target{ nullptr };
+        if (restoreHeader || restoreFooter)
+        {
+            auto parts = get_self<ItemsPresenter>(host)->children();
+            if (parts.size() != 3) return;
+            target = restoreHeader ? parts.front() : parts.back();
+        }
+        else
+        {
+            auto item = restoredItem.get();
+            target = location(item);
+            if (!target && index_of(item) >= 0) return;
+            auto stack = ItemsPanelRoot().try_as<Controls::ItemsStackPanel>();
+            if (stack && stack.ItemsUpdatingScrollMode() == Controls::ItemsUpdatingScrollMode::KeepLastItemInView)
+                offset -= horizontal() ? scroll.ViewportWidth() : scroll.ViewportHeight();
+        }
+        restoredOffset.reset();
+        restoredItem.set(nullptr);
+        if (target) align(target, offset);
     }
 
     void ListViewBase::viewport_changed()

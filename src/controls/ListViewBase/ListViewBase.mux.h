@@ -84,6 +84,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Visual location(Object const&);
         void align(Visual const&, double offset);
         int32_t first_visible();
+        void restore_scroll(Object const&, bool header, bool footer, double offset);
     protected:
         Container realize(uint32_t, bool prepare = true) override;
     private:
@@ -100,6 +101,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void run_phases();
         void bring(int32_t, Alignment);
         void viewport_changed();
+        void apply_restored_scroll();
         Visual animation_target(Object const&, hstring const&);
         void begin_drag(int32_t, Package const&);
         void finish_drag(Operation);
@@ -125,6 +127,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         mux::runtime::tracker_ref<Package> dragData{ tracking };
         mux::runtime::tracker_ref<Load> pendingLoadMore{ tracking };
         mux::runtime::tracker_ref<Object> pendingItemScroll{ tracking };
+        mux::runtime::tracker_ref<Object> restoredItem{ tracking };
+        std::optional<double> restoredOffset;
+        bool restoreHeader{}, restoreFooter{};
         Indices dragIndices;
         Point pressPoint{};
         Time budget{ std::chrono::milliseconds(8) };
