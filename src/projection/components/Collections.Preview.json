@@ -1,0 +1,6 @@
+{
+  "Data.FilterEventArgs": "*",
+  "Data.SortDescription": "@fields",
+  "Data.GroupDescription": "GroupNames SortDescriptions CustomSort GroupNameFromItem NamesMatch OnPropertyChanged GroupNameFromItemCore NamesMatchCore",
+  "Data.PropertyGroupDescription": "@fields"
+}
