@@ -64,13 +64,13 @@ function Invoke-IslandClient([string] $Name, [string[]] $Arguments) {
         if ((Get-FileHash -LiteralPath $path).Hash -cne $file.Sha256) { throw "Hash mismatch for $relative" }
     }
     if ($Name -eq 'old') { Copy-Item "$dir\Microsoft.UI.Xaml.Controls.pri" "$dir\resources.pri" }
-    Copy-Item "$Output\IslandApp.exe","$Client\obj\generated\Custom.xbf" $dir
+    Copy-Item "$Output\IslandApp.exe","$Client\obj\generated\Custom.xbf","$Client\obj\generated\Scene.xbf" $dir
     Copy-Item -LiteralPath $theme -Destination $dir
     if ((Get-FileHash "$dir\themeresources.xbf").Hash -cne $themeHash) { throw 'Theme resource mismatch' }
     Push-Location $dir
     try {
         $PSNativeCommandUseErrorActionPreference = $false
-        foreach ($scenario in 'hidden','visible','sequential','concurrent','app','metadata','themes') {
+        foreach ($scenario in 'hidden','visible','sequential','concurrent','app','metadata','themes','pixels') {
             $lines = @(& .\IslandApp.exe $scenario @Arguments)
             $status = $LASTEXITCODE
             $lines | Set-Content "$dir\$scenario.log"

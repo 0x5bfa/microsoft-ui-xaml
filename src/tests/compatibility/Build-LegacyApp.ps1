@@ -70,6 +70,7 @@ try {
         XamlPages = @(
             New-ProjectItem "$pwd\View.xaml"
             New-ProjectItem "$pwd\Custom.xaml"
+            New-ProjectItem "$pwd\Scene.xaml"
         )
         TargetPlatformMinVersion = '10.0.19041.0'
         IsPass1 = $true

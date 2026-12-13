@@ -21,6 +21,7 @@
 #include <winrt/Microsoft.UI.Xaml.h>
 #include <winrt/Microsoft.UI.Xaml.Hosting.h>
 #include <winrt/Microsoft.UI.Xaml.Controls.h>
+#include <winrt/Microsoft.UI.Xaml.Data.h>
 #include <winrt/Microsoft.UI.Xaml.Media.h>
 #include <winrt/Microsoft.UI.Xaml.Media.Imaging.h>
 #include <winrt/Microsoft.UI.Xaml.Markup.h>
@@ -297,6 +298,77 @@ namespace
         }
     };
 
+    void pixels()
+    {
+        Thread ui;
+        {
+            Island island(0, { 255, 0, 0, 0 }, true);
+            island.panel.Width(64);
+            island.panel.Height(32);
+            xaml::ResourceDictionary scene;
+            xaml::Application::LoadComponent(scene, winrt::Windows::Foundation::Uri(L"ms-appx:///Scene.xaml"));
+            using Border = xaml::Controls::Border;
+            using Brush = xaml::Media::SolidColorBrush;
+            auto parsed = scene.Lookup(box_value(L"Tile")).as<Border>();
+            scene.Remove(box_value(L"Tile"));
+            Border direct, bound;
+            Color fill{ 255, 35, 69, 103 }, stroke{ 255, 152, 118, 84 };
+            direct.Width(64);
+            direct.Height(32);
+            direct.Background(Brush(fill));
+            direct.BorderBrush(Brush(stroke));
+            direct.BorderThickness({ 8, 8, 8, 8 });
+            auto bind = [&](xaml::DependencyProperty const& dp, hstring const& path)
+            {
+                xaml::Data::Binding expression;
+                expression.Source(direct);
+                expression.Path(xaml::PropertyPath(path));
+                bound.SetBinding(dp, expression);
+            };
+            bind(xaml::FrameworkElement::WidthProperty(), L"Width");
+            bind(xaml::FrameworkElement::HeightProperty(), L"Height");
+            bind(Border::BorderThicknessProperty(), L"BorderThickness");
+            bind(Border::BorderBrushProperty(), L"BorderBrush");
+            bind(Border::BackgroundProperty(), L"Background");
+            auto verify = [&](Border const& tile, Color background)
+            {
+                CHECK(tile.Width() == 64 && tile.Height() == 32);
+                CHECK(tile.GetValue(Border::BackgroundProperty()) == tile.Background());
+                CHECK(tile.Background().as<Brush>().Color() == background);
+                CHECK(tile.BorderBrush().as<Brush>().Color() == stroke);
+                CHECK((tile.BorderThickness() == xaml::Thickness{ 8, 8, 8, 8 }));
+                island.panel.Child(tile);
+                until([&] { return tile.IsLoaded() && tile.ActualWidth() == 64 && tile.ActualHeight() == 32; }, "tile");
+                xaml::Media::Imaging::RenderTargetBitmap frame;
+                complete(frame.RenderAsync(tile, 64, 32));
+                auto bytes = complete(frame.GetPixelsAsync());
+                CHECK(frame.PixelWidth() == 64 && frame.PixelHeight() == 32 && bytes.Length() == 64 * 32 * 4);
+                for (unsigned y = 0; y < 32; ++y)
+                    for (unsigned x = 0; x < 64; ++x)
+                    {
+                        auto pixel = bytes.data() + 4 * (y * 64 + x);
+                        auto color = x < 8 || y < 8 || x >= 56 || y >= 24 ? stroke : background;
+                        if (pixel[0] != color.B || pixel[1] != color.G || pixel[2] != color.R || pixel[3] != 255)
+                        {
+                            std::printf("unexpected pixel (%u,%u) BGRA %u %u %u %u\n",
+                                x, y, pixel[0], pixel[1], pixel[2], pixel[3]);
+                            throw hresult_error(E_FAIL);
+                        }
+                    }
+                island.panel.Child(nullptr);
+                until([&] { return !tile.IsLoaded(); }, "tile unload");
+            };
+            for (auto const& tile : { parsed, direct, bound }) verify(tile, fill);
+            Color changed{ 255, 201, 19, 31 };
+            direct.Background(Brush(changed));
+            verify(bound, changed);
+            verify(parsed, fill);
+            island.close();
+        }
+        ui.stop();
+        std::puts("result pixels 64 32 5");
+    }
+
     void concurrent(bool simultaneous)
     {
         std::atomic<int> phase{};
@@ -394,6 +466,7 @@ int wmain(int argc, wchar_t** argv) try
     auto scenario = std::wstring_view(argv[1]);
     App::checkThemes = scenario == L"themes";
     if (scenario == L"app" || scenario == L"metadata" || App::checkThemes) application(scenario == L"metadata");
+    else if (scenario == L"pixels") pixels();
     else if (scenario == L"sequential" || scenario == L"concurrent") concurrent(scenario == L"concurrent");
     else roots(scenario == L"visible");
     CHECK(!!GetModuleHandleW(L"Microsoft.UI.Xaml.dll") == !factory);
