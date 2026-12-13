@@ -124,5 +124,6 @@
   "Media.MatrixTransform": "",
   "Media.TranslateTransform": "",
   "Media.RotateTransform": "",
-  "Media.SkewTransform": ""
+  "Media.SkewTransform": "",
+  "Controls.Primitives.CornerRadiusFilterConverter": "Convert ConvertBack"
 }

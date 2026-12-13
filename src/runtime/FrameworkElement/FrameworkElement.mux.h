@@ -10,7 +10,6 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     struct FrameworkElement : generated::FrameworkElementT<FrameworkElement>
     {
         using Element = Xaml::FrameworkElement;
-        using Expression = Data::BindingExpression;
         using Dictionary = Xaml::ResourceDictionary;
         Element element() { return get_strong().as<Element>(); }
         static Xaml::ElementTheme DefaultActualTheme();
@@ -51,12 +50,10 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         std::vector<ResourceTarget> resourceTargets;
         void refresh_resources();
         void SetBinding(Identifier const&, Data::BindingBase const&);
-        Expression GetBindingExpression(Identifier const&);
         void local_write(Property const&, bool) override;
         void replaced(Property const&, Object const&, Object const&) override;
         void replacing(Property const&, Object const&, Object const&) override;
         void apply_style(Xaml::Style const&);
-        void refresh_bindings();
         Size measure_core(Size size) override;
         void arrange_core(Rect const&) override;
         virtual Size MeasureOverride(Size const&);
@@ -70,6 +67,5 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         mux::runtime::tracker_ref<Dictionary> resources{ tracking };
         std::set<Property const*> styled;
         std::map<Property const*, hstring> resource_keys;
-        std::map<Property const*, mux::runtime::tracker_ref<Expression>> bindings;
     };
 }

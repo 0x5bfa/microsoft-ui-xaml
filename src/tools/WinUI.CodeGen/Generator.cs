@@ -22,6 +22,7 @@ internal sealed class Generator(GenerationInput input)
     private readonly List<string> pending = [];
     private readonly SortedDictionary<ushort, string> typeNamesById = [];
     private readonly HashSet<string> enums = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, string[]> enumMembers = new(StringComparer.Ordinal);
     private readonly HashSet<string> interfaces = new(StringComparer.Ordinal);
     private readonly Dictionary<string, ushort> typeIds = ReadTable(input.Tables, "Type");
     private readonly Dictionary<string, ushort> propertyIds = ReadTable(input.Tables, "Property");
@@ -80,7 +81,12 @@ internal sealed class Generator(GenerationInput input)
                 var definition = source.Reader.GetTypeDefinition(handle);
                 if ((definition.Attributes & System.Reflection.TypeAttributes.Interface) != 0) interfaces.Add(name);
                 if (source.Name(definition.BaseType) == "System.Enum")
+                {
                     enums.Add(name);
+                    if (name.StartsWith(input.Prefix + ".", StringComparison.Ordinal))
+                        enumMembers[name] = definition.GetFields().Select(source.Reader.GetFieldDefinition)
+                            .Where(f => !f.GetDefaultValue().IsNil).Select(f => source.Text(f.Name)).ToArray();
+                }
                 // Deferred template targets can be named before their classes are activated.
                 string shortName = name[(name.LastIndexOf('.') + 1)..];
                 if (name.StartsWith(input.Prefix + ".", StringComparison.Ordinal) &&
@@ -372,6 +378,17 @@ internal sealed class Generator(GenerationInput input)
             }
             foreach (var p in model.Properties)
             {
+                if (model.PublicSetters.Contains(p.Name) && propertyIds.GetValueOrDefault(name + "_" + p.Name) == 0 &&
+                    enumMembers.TryGetValue(p.Type, out var members))
+                {
+                    // Local enum values have no stable XBF type number. The writer
+                    // stores their names as strings for conversion by the target.
+                    localSetters.AppendLine($"if (name == L\"{model.Name}\" && local.name == L\"{p.Name}\")");
+                    localSetters.AppendLine("    if (auto text = value.try_as<hstring>()) {");
+                    foreach (var member in members)
+                        localSetters.AppendLine($"        if (*text == L\"{member}\") {{ owner.as<{model.Namespace}::{name}>().{p.Name}(winrt::{p.Type.Replace(".", "::")}::{member}); return; }}");
+                    localSetters.AppendLine("        throw hresult_invalid_argument(L\"Unknown XAML enum value\");\n    }");
+                }
                 if (p.Type is "Windows.Foundation.Point" or "Windows.UI.Text.FontWeight" or
                     "Microsoft.UI.Xaml.Media.Brush" or "Microsoft.UI.Xaml.GridLength" &&
                     propertyIds.TryGetValue(name + "_" + p.Name, out var id) && id != 0)
@@ -477,7 +494,7 @@ internal sealed class Generator(GenerationInput input)
         foreach (var name in new[] { "VisualStateManager_VisualStateGroups", "Storyboard_Children",
             "Storyboard_TargetName", "Storyboard_TargetProperty", "ObjectAnimationUsingKeyFrames_KeyFrames",
             "ObjectKeyFrame_KeyTime", "ObjectKeyFrame_Value", "Setter_Target", "Setter_Value",
-            "TemplateBinding_Property" })
+            "TemplateBinding_Property", "Binding_Source" })
             symbols.AppendLine($"inline constexpr uint16_t {name} = {propertyIds[name]};");
         files.Add("WinUI.states.g.inl", symbols.ToString());
         var scalars = new StringBuilder();

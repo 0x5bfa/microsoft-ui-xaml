@@ -176,16 +176,18 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
         relative = {};
         if (mode != Data::RelativeSourceMode::None)
         {
-            auto element = mode == Data::RelativeSourceMode::Self ? owner :
-                get_self<Xaml::implementation::FrameworkElement>(owner)->templatedParent.get();
+            Source element = mode == Data::RelativeSourceMode::Self ? owner : templatedParent.get();
             relative = element;
             value = element;
             item.set(nullptr);
         }
         else
         {
-            value = data->hasSource ? binding.Source() : binding.ElementName().empty() ?
-                owner.DataContext() : owner.FindName(binding.ElementName());
+            auto element = owner.try_as<Element>();
+            if (!data->themeSource.empty() && element)
+                value = get_self<Xaml::implementation::FrameworkElement>(element)->resource(data->themeSource).value_or(nullptr);
+            else if (data->hasSource) value = binding.Source();
+            else if (element) value = binding.ElementName().empty() ? element.DataContext() : element.FindName(binding.ElementName());
             item.set(value);
         }
         auto path = binding.Path() ? binding.Path().Path() : hstring{};
@@ -228,17 +230,24 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 
     void FrameworkElement::SetBinding(Identifier const& dp, Data::BindingBase const& value)
     {
+        bind(dp, value, templatedParent.get());
+        resource_keys.erase(&descriptor(dp));
+    }
+
+    void DependencyObject::bind(Identifier const& dp, Data::BindingBase const& value, Xaml::FrameworkElement const& parent)
+    {
+        tracking.check_thread();
         auto& key = descriptor(dp);
         auto binding = value.as<Data::Binding>();
-        if (!binding || !key.writable || !key.applies(self())) throw hresult_invalid_argument();
-        auto expr = make_self<Expr>(element(), dp, binding);
+        auto owner = get_strong().as<Xaml::DependencyObject>();
+        if (!binding || !key.writable || !key.applies(owner)) throw hresult_invalid_argument();
+        auto expr = make_self<Expr>(owner, dp, binding, parent);
         if (auto previous = GetBindingExpression(dp)) get_self<Expr>(previous)->detach();
-        resource_keys.erase(&key);
         bindings.try_emplace(&key, tracking).first->second.set(expr.as<Expression>());
         expr->refresh();
     }
 
-    FrameworkElement::Expression FrameworkElement::GetBindingExpression(Identifier const& dp)
+    DependencyObject::Expression DependencyObject::GetBindingExpression(Identifier const& dp)
     {
         auto it = bindings.find(&descriptor(dp));
         return it == bindings.end() ? nullptr : it->second.get();
@@ -250,6 +259,11 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         // A local null and an unset Style have the same projected value but
         // only the latter participates in implicit style lookup.
         if (&key == &StyleDescriptor && stylePrepared && !Style() && !pendingStyle) resolve_style(false);
+        DependencyObject::local_write(key, clear);
+    }
+
+    void DependencyObject::local_write(Property const& key, bool clear)
+    {
         auto it = bindings.find(&key);
         if (it == bindings.end()) return;
         auto expression = it->second.get();
@@ -265,7 +279,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         bindings.erase(it);
     }
 
-    void FrameworkElement::refresh_bindings()
+    void DependencyObject::refresh_bindings()
     {
         std::vector<Expression> current;
         for (auto& [key, entry] : bindings) current.push_back(entry.get());
@@ -440,6 +454,12 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         }
         update(ActualThemeDescriptor, Source::Inherited, box_value(theme));
         if ((stylePrepared || themedStyle) && !pendingStyle) resolve_style(false);
+        std::vector<Expression> themed;
+        for (auto& [_, entry] : bindings)
+            if (!get_self<Data::implementation::Binding>(entry.get().ParentBinding())->themeSource.empty())
+                themed.push_back(entry.get());
+        for (auto& binding : themed) get_self<Expr>(binding)->refresh();
+
         auto keys = resource_keys;
         for (auto& [property, name] : keys)
         {

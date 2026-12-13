@@ -15,6 +15,7 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
         Data::BindingMode Mode() { return m_Mode; }
         void Mode(Data::BindingMode const& value) { m_Mode = value; }
         Data::BindingMode m_Mode{ Data::BindingMode::OneWay };
+        hstring themeSource;
         IInspectable Source() { return m_Source.get(); }
         void Source(IInspectable const& value) { m_Source.set(value); hasSource = true; }
         mux::runtime::tracker_ref<IInspectable> m_Source{ tracking };

@@ -10,6 +10,11 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
     struct BindingOperations : BindingOperationsT<BindingOperations>
     {
         static void SetBinding(Xaml::DependencyObject const& target, Xaml::DependencyProperty const& dp,
-            Data::BindingBase const& binding) { target.as<Xaml::FrameworkElement>().SetBinding(dp, binding); }
+            Data::BindingBase const& binding)
+        {
+            if (!target) throw hresult_invalid_argument();
+            if (auto element = target.try_as<Xaml::FrameworkElement>()) element.SetBinding(dp, binding);
+            else get_self<Xaml::implementation::DependencyObject>(target)->bind(dp, binding);
+        }
     };
 }

@@ -48,6 +48,19 @@ namespace
         CHECK(button.DataContext() == first && button.ReadLocalValue(context) == ui::DependencyProperty::UnsetValue());
 
         auto width = ui::FrameworkElement::WidthProperty();
+        {
+            controls::ColumnDefinition column;
+            ui::Data::Binding length;
+            length.Path(ui::PropertyPath(L"Width"));
+            length.Source(first);
+            ui::Data::BindingOperations::SetBinding(column, controls::ColumnDefinition::WidthProperty(), length);
+            CHECK(column.Width().GridUnitType == ui::GridUnitType::Pixel && column.Width().Value == 28);
+            first.Width(29);
+            CHECK(column.Width().Value == 29);
+            column.ClearValue(controls::ColumnDefinition::WidthProperty());
+            first.Width(28);
+            CHECK(column.Width().GridUnitType == ui::GridUnitType::Star);
+        }
         ui::Data::Binding binding;
         binding.Path(ui::PropertyPath(L"Width"));
         binding.Mode(ui::Data::BindingMode::TwoWay);

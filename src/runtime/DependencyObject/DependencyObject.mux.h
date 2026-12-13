@@ -17,6 +17,10 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         using Property = mux::runtime::Property;
         using Callback = Xaml::DependencyPropertyChangedCallback;
 
+        using Expression = Data::BindingExpression;
+        void bind(Identifier const&, Data::BindingBase const&, Xaml::FrameworkElement const& templatedParent = nullptr);
+        Expression GetBindingExpression(Identifier const&);
+        void refresh_bindings();
         Object GetValue(Identifier const& dp);
         Object GetAnimationBaseValue(Identifier const& dp) { return effective(mux::runtime::descriptor(dp), Source::Local); }
         Object ReadLocalValue(Identifier const& dp);
@@ -106,7 +110,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     protected:
         virtual void replacing(Property const&, Object const&, Object const&) {}
         virtual void replaced(Property const&, Object const&, Object const&) {}
-        virtual void local_write(Property const&, bool) {}
+        virtual void local_write(Property const&, bool);
+        std::map<Property const*, mux::runtime::tracker_ref<Expression>> bindings;
         virtual void changed(Property const&) {}
         virtual void retain_publication() {}
 

@@ -994,9 +994,14 @@ namespace mux::runtime
                 {
                     if (auto binding = pending.try_as<xaml::Data::BindingBase>())
                     {
-                        auto target = current().as<Element>();
-                        get_self<xaml::implementation::FrameworkElement>(target)->templatedParent = parent;
-                        target.SetBinding(property_reference(nodes), binding);
+                        auto target = current().as<xaml::DependencyObject>();
+                        auto dp = property_reference(nodes);
+                        if (auto element = target.try_as<Element>())
+                        {
+                            get_self<xaml::implementation::FrameworkElement>(element)->templatedParent = parent;
+                            element.SetBinding(dp, binding);
+                        }
+                        else get_self<xaml::implementation::DependencyObject>(target)->bind(dp, binding, parent);
                     }
                     else set(current(), nodes.read<uint16_t>(), pending);
                     pending = nullptr;
@@ -1012,6 +1017,12 @@ namespace mux::runtime
                     break;
                 case 36:
                 {
+                    if (auto binding = current().try_as<xaml::Data::Binding>())
+                    {
+                        if (nodes.stable() != symbols::Binding_Source) throw hresult_not_implemented(L"Theme resource binding");
+                        get_self<xaml::Data::implementation::Binding>(binding)->themeSource = unbox_value<hstring>(constant(nodes));
+                        break;
+                    }
                     auto dp = property_reference(nodes);
                     auto key = unbox_value<hstring>(constant(nodes));
                     using Framework = xaml::implementation::FrameworkElement;
