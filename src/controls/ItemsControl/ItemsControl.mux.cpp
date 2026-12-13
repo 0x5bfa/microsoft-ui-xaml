@@ -147,6 +147,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         else if (!recycled.empty())
         {
             container = recycled.back()->container.get();
+            if (auto element = container.try_as<Xaml::UIElement>())
+                Media::Animation::implementation::Transition::recycled(element);
             recycled.pop_back();
         }
         else container = overridable().GetContainerForItemOverride();
