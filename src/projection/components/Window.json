@@ -10,6 +10,7 @@
   "Media.SystemBackdrop": "GetDefaultSystemBackdropConfiguration OnTargetConnected OnTargetDisconnected OnDefaultSystemBackdropConfigurationChanged",
   "Media.MicaBackdrop": "",
   "Media.DesktopAcrylicBackdrop": "",
+  "Controls.SystemBackdropElement": "",
   "Window": "*",
   "FrameworkView": "*",
   "FrameworkViewSource": "*"
