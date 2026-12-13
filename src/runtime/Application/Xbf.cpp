@@ -325,6 +325,7 @@ namespace mux::runtime
         using Resources = std::vector<weak_ref<Dictionary>>;
 
         winrt::Windows::Foundation::Uri baseUri{ nullptr };
+        hstring resourceBase;
         std::vector<hstring> strings;
         std::vector<std::vector<uint8_t>> programs;
 
@@ -1023,6 +1024,7 @@ namespace mux::runtime
             Connector const& parentBindings = nullptr, Connector bindings = nullptr)
         {
             auto connector = component ? component.try_as<Connector>() : eventRoot.get();
+            std::optional<uint16_t> componentType;
             std::vector<std::pair<size_t, markup::Namespaces>> scopes;
             markup::Namespaces extensionNamespaces;
             auto target_member = [&](uint16_t id)
@@ -1040,6 +1042,32 @@ namespace mux::runtime
             {
                 if (stack.empty()) throw hresult_invalid_argument();
                 return stack.back();
+            };
+            // A UID belongs to one instance, not to its children or to the
+            // namespace scope. Retain replacements only until EndInit.
+            using Schema = markup::syntax::Schema;
+            struct Replacements
+            {
+                size_t depth;
+                Schema::Localized values;
+            };
+            std::vector<Replacements> localized;
+            auto replaced = [&](uint16_t id)
+            {
+                if (localized.empty() || localized.back().depth != stack.size() || localized.back().values.empty()) return false;
+                auto field = member_info(id);
+                return field && localized.back().values.contains(Schema::member_key(field));
+            };
+            auto finish = [&]
+            {
+                if (localized.empty() || localized.back().depth != stack.size()) return;
+                auto target = current();
+                for (auto const& [name, entry] : localized.back().values)
+                {
+                    auto const& [field, text] = entry;
+                    field.SetValue(target, member_value(target, field, box_value(text)));
+                }
+                localized.pop_back();
             };
             auto leave_scope = [&]
             {
@@ -1090,6 +1118,7 @@ namespace mux::runtime
                     }
                     if (op == 23 && stack.empty() && component)
                     {
+                        componentType = type;
                         if (auto element = component.try_as<Element>())
                             get_self<xaml::implementation::FrameworkElement>(element)->baseUri = baseUri;
                         stack.push_back(component);
@@ -1108,6 +1137,7 @@ namespace mux::runtime
                             return markup::custom_resource(key, nullptr, markup::target_member(styleProperty));
                         expect(nodes, 32);
                         auto id = nodes.read<uint16_t>();
+                        if (replaced(id)) { leave_scope(); break; }
                         auto target = current();
                         auto setter = target.try_as<xaml::Setter>();
                         if (setter && setter.Property() && id == (0x8000 | symbols::Setter_Value))
@@ -1120,11 +1150,15 @@ namespace mux::runtime
                         if (!parent) throw hresult_invalid_argument();
                         expect(nodes, 27, symbols::TemplateBinding_Property);
                         auto name = unbox_value<hstring>(constant(nodes));
-                        auto source = find_property(parent, name);
-                        if (!source) throw hresult_invalid_argument(L"Unknown template property " + name);
                         expect(nodes, 33);
                         expect(nodes, 32);
-                        template_binding(parent, current(), nodes.read<uint16_t>(), source);
+                        auto id = nodes.read<uint16_t>();
+                        if (!replaced(id))
+                        {
+                            auto source = find_property(parent, name);
+                            if (!source) throw hresult_invalid_argument(L"Unknown template property " + name);
+                            template_binding(parent, current(), id, source);
+                        }
                         leave_scope();
                     }
                     else if ((type & 0x7fff) == symbols::DeferredElement)
@@ -1226,6 +1260,26 @@ namespace mux::runtime
                     }
                     break;
                 }
+                case 14: // GetResourcePropertyBag
+                {
+                    auto uid = unbox_value<hstring>(constant(nodes));
+                    if (!current() || uid.empty() || (!localized.empty() && localized.back().depth == stack.size()))
+                        throw hresult_invalid_argument(L"Invalid x:Uid");
+                    if (!resourceBase.empty())
+                        uid = winrt::Windows::Foundation::Uri(resourceBase, uid).AbsoluteUri();
+                    Schema schema{ provider.get() };
+                    auto info = schema.lookup(get_class_name(current()));
+                    if (!info && stack.size() == 1 && componentType)
+                    {
+                        auto id = *componentType;
+                        info = id & 0x8000 ? markup::resolve(type_name(id & 0x7fff)) : local_type(id);
+                    }
+                    if (!info) throw hresult_invalid_argument(L"Cannot resolve owner for x:Uid '" + uid + L"'");
+                    markup::syntax::Scope scope{ namespaces };
+                    scope.prefixes.try_emplace(hstring{}, hstring(markup::syntax::presentation));
+                    localized.push_back({ stack.size(), schema.localized(info, scope, uid) });
+                    break;
+                }
                 case 15: // SetCustomRuntimeData
                     if (auto owner = current().try_as<xaml::Style>()) style(nodes, owner, dictionaries(stack, outer), namespaces);
                     else if (auto groups = current().try_as<Groups>()) visual_states(nodes, groups, dictionaries(stack, outer));
@@ -1270,6 +1324,7 @@ namespace mux::runtime
                 {
                     auto id = nodes.read<uint16_t>();
                     auto value = constant(nodes);
+                    if (replaced(id)) break;
                     auto target = current();
                     if (op == 27 && (value.try_as<hstring>() || value.try_as<double>()))
                         value = member_value(target, member_info(id), value);
@@ -1279,13 +1334,15 @@ namespace mux::runtime
                 case 28:
                 {
                     auto id = nodes.read<uint16_t>();
-                    set(current(), id, property_reference(nodes));
+                    auto source = nodes.read<uint16_t>();
+                    if (!replaced(id)) set(current(), id, property_reference(source));
                     break;
                 }
                 case 29:
                 {
                     auto id = nodes.read<uint16_t>();
                     auto name = type_reference(nodes);
+                    if (replaced(id)) break;
                     if (id & 0x8000) set_type(current(), id & 0x7fff, name);
                     else set(current(), id, box_value(markup::syntax::type_name(name)));
                     break;
@@ -1293,19 +1350,22 @@ namespace mux::runtime
                 case 30:
                 {
                     auto id = nodes.read<uint16_t>();
-                    set(current(), id, lookup(dictionaries(stack, outer), constant(nodes)));
+                    auto key = constant(nodes);
+                    if (!replaced(id)) set(current(), id, lookup(dictionaries(stack, outer), key));
                     break;
                 }
                 case 31:
                 {
                     if (!parent) throw hresult_invalid_argument();
                     auto target = nodes.read<uint16_t>();
-                    template_binding(parent, current(), target, property_reference(nodes));
+                    auto source = nodes.read<uint16_t>();
+                    if (!replaced(target)) template_binding(parent, current(), target, property_reference(source));
                     break;
                 }
                 case 32: // SetValueFromMarkupExtension
                 {
                     auto id = nodes.read<uint16_t>();
+                    if (replaced(id)) { pending = nullptr; break; }
                     if (pending.try_as<xaml::Markup::IMarkupExtension>())
                         pending = markup::provide_value(pending, current(), target_member(id), stack.front(),
                             baseUri, provider.get(), extensionNamespaces);
@@ -1334,14 +1394,16 @@ namespace mux::runtime
                     break;
                 case 36:
                 {
+                    auto id = nodes.read<uint16_t>();
+                    auto key = unbox_value<hstring>(constant(nodes));
+                    if (replaced(id)) break;
                     if (auto binding = current().try_as<xaml::Data::Binding>())
                     {
-                        if (nodes.stable() != symbols::Binding_Source) throw hresult_not_implemented(L"Theme resource binding");
-                        get_self<xaml::Data::implementation::Binding>(binding)->themeSource = unbox_value<hstring>(constant(nodes));
+                        if (id != (0x8000 | symbols::Binding_Source)) throw hresult_not_implemented(L"Theme resource binding");
+                        get_self<xaml::Data::implementation::Binding>(binding)->themeSource = key;
                         break;
                     }
-                    auto dp = property_reference(nodes);
-                    auto key = unbox_value<hstring>(constant(nodes));
+                    auto dp = property_reference(id);
                     using Framework = xaml::implementation::FrameworkElement;
                     if (auto element = current().try_as<Element>())
                         get_self<Framework>(element)->SetThemeResourceBinding(dp, key);
@@ -1366,6 +1428,7 @@ namespace mux::runtime
                     break;
                 }
                 case 33:
+                    finish();
                     pending = current();
                     if (pending.try_as<xaml::Markup::IMarkupExtension>()) extensionNamespaces = namespaces;
                     stack.pop_back();
@@ -1376,7 +1439,7 @@ namespace mux::runtime
                         return pending;
                     }
                     break;
-                case 2: current(); stack.pop_back(); leave_scope(); break;
+                case 2: current(); finish(); stack.pop_back(); leave_scope(); break;
                 case 10: // AddToDictionaryWithKey
                     current().as<winrt::Windows::Foundation::Collections::IMap<Object, Object>>().Insert(constant(nodes), pending);
                     pending = nullptr;
@@ -1386,9 +1449,12 @@ namespace mux::runtime
                     pending = nullptr;
                     break;
                 case 7:
-                    set(current(), nodes.read<uint16_t>(), pending);
+                {
+                    auto id = nodes.read<uint16_t>();
+                    if (!replaced(id)) set(current(), id, pending);
                     pending = nullptr;
                     break;
+                }
                 default: throw hresult_not_implemented(L"Unsupported XBF node");
                 }
             }
@@ -1424,7 +1490,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     }
 
     void Application::LoadComponent(IInspectable const& component, Uri const& uri,
-        Controls::Primitives::ComponentResourceLocation)
+        Controls::Primitives::ComponentResourceLocation location)
     {
         if (!component || !uri || uri.SchemeName() != L"ms-appx" || !uri.Host().empty())
             throw hresult_invalid_argument();
@@ -1447,6 +1513,9 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         if (!stream.read(reinterpret_cast<char*>(bytes.data()), bytes.size())) throw hresult_invalid_argument();
         auto loader = std::make_shared<mux::runtime::Xbf>();
         loader->baseUri = uri;
+        if (location == Controls::Primitives::ComponentResourceLocation::Nested)
+            if (auto end = path.find(L'/', 1); end != path.npos)
+                loader->resourceBase = L"ms-resource://" + hstring(path.substr(0, end)) + L"/Resources/";
         loader->load(component, { bytes });
     }
 }
