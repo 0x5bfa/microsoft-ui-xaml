@@ -67,6 +67,7 @@ internal static class Candidate
             Path.Combine(metadata, "Microsoft.UI.Xaml.Controls.g.winmd")
         };
         if (preview) contracts.Add(Path.Combine(metadata, "Microsoft.UI.Xaml.Controls.Tabular.g.winmd"));
+        contracts.Add(Path.Combine(metadata, "private", "microsoft.ui.xaml.private.winmd"));
         var settings = new GenerationInput(contracts.ToArray(),
             pairs, Path.Combine(source, @"src\projection\indexes"), Path.Combine(output, "stubs"),
             prefix, components, Path.Combine(output, "mux"), AllowIncompleteSurface: true);

@@ -3,6 +3,8 @@
   <ItemGroup>
     <ProjectionInput Include="$(WinUIMetadata)core\Microsoft.UI.Xaml.winmd;$(WinUIMetadata)Microsoft.UI.Xaml.Controls.g.winmd" />
     <ProjectionInput Include="$(WinUIMetadata)Microsoft.UI.Xaml.Controls.Tabular.g.winmd" Condition="'$(WinUIChannel)' == 'Preview'" />
+    <!-- Private XAML contracts contribute implementations only, never public package metadata. -->
+    <ProjectionInput Include="$(WinUIMetadata)private\microsoft.ui.xaml.private.winmd" />
     <ProjectionReference Include="$(WinUIMetadata)core\Microsoft.UI.winmd;$(WinUIMetadata)core\Microsoft.Foundation.winmd;$(WinUIMetadata)core\Microsoft.Graphics.winmd;@(DependencyMetadata)" />
     <ProjectionInputs Include="@(ProjectionInput);@(ProjectionReference);$(CppWinRTExe);$(MSBuildThisFileFullPath);$(WinUIRepository)Directory.Packages.props" />
     <ComponentList Include="$(WinUIRepository)src\projection\components\*.json" />

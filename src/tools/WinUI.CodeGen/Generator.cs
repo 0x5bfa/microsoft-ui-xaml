@@ -322,10 +322,9 @@ internal sealed partial class Generator(GenerationInput input)
         }
         var methods = Declarations(Path.Combine(input.Templates, stem + ".h")).ToList();
         string name = model.ShortName;
-        // Forward additional C++/WinRT interfaces on roots so non-DependencyObject
-        // components can opt into the same lifetime support as handwritten roots.
-        string parameters = root ? "class D, class... I" : "class D";
-        string inheritance = parent == null ? ", I..." : ", " + parent.Implementation;
+        // Let each implementation opt into additional interfaces from the private
+        // contract without adding them to its public WinMD or changing its base.
+        string inheritance = parent == null ? ", I..." : $", {parent.Implementation}, I...";
         string baseType = $"implementation::{name}T<D{inheritance}>";
         string classInfo = "";
         // Some sealed classes repeat a provider already implemented by their runtime base.
@@ -358,7 +357,7 @@ internal sealed partial class Generator(GenerationInput input)
             #include "{{stem}}.g.h"
             namespace {{model.Namespace}}::implementation::generated
             {
-                template<{{parameters}}> struct {{name}}T : {{baseType}}
+                template<class D, class... I> struct {{name}}T : {{baseType}}
                 {
                     {{weak}}{{(classInfo.Length == 0 ? "" : "\n" + classInfo)}}
             """);
