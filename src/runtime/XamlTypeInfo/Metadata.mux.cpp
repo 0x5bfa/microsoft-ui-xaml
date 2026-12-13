@@ -1,0 +1,236 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+#include "Runtime.h"
+#include "Metadata.h"
+#include <sstream>
+
+namespace mux::runtime::markup
+{
+    using namespace winrt;
+    using Member = xaml::Markup::IXamlMember;
+    using Name = std::wstring_view;
+    using Activate = Object (*)();
+    using Append = bool (*)(Object const&, Object const&);
+
+    struct ClassInfo
+    {
+        Name name, parent, content, item;
+        bool dictionary;
+        Activate activate;
+        Append add;
+    };
+
+    struct MemberInfo
+    {
+        Name owner, name, type;
+        Property const* dp;
+        Object (*get)(Object const&);
+        void (*set)(Object const&, Object const&);
+    };
+
+    struct EnumValue
+    {
+        Name type, name;
+        Activate box;
+    };
+
+    template<class T> constexpr Activate constructor()
+    {
+        if constexpr (std::is_default_constructible_v<T> && std::is_base_of_v<Object, T>)
+            return []() -> Object { return T{}; };
+        return nullptr;
+    }
+
+    template<class T> bool append(Object const& collection, Object const& item)
+    {
+        auto list = collection.try_as<T>();
+        if (!list) return false;
+        using Value = decltype(list.GetAt(0));
+        list.Append(read<Value>(item));
+        return true;
+    }
+
+#include "WinUI.metadata.g.inl"
+
+    // Only immutable metadata is process-wide. No apartment or projected
+    // XAML object is retained by a type descriptor or a member descriptor.
+    static ClassInfo const* find(Name name)
+    {
+        auto item = std::lower_bound(std::begin(classes), std::end(classes), name,
+            [](ClassInfo const& info, Name key) { return info.name < key; });
+        return item != std::end(classes) && item->name == name ? item : nullptr;
+    }
+
+    static auto const& member_index()
+    {
+        static const auto index = []
+        {
+            std::map<std::pair<Name, Name>, MemberInfo const*> result;
+            for (auto const& member : members) result.emplace(std::pair{ member.owner, member.name }, &member);
+            return result;
+        }();
+        return index;
+    }
+
+    void initialize() { (void)member_index(); }
+
+    bool populate(Object const& collection, Object const& item)
+    {
+        for (auto const& info : classes)
+            if (info.add && info.add(collection, item)) return true;
+        return false;
+    }
+
+    static Type describe(Name name);
+
+    struct XamlMember : implements<XamlMember, Member>
+    {
+        explicit XamlMember(MemberInfo const& info) : info(info) {}
+        bool IsAttachable() { return info.dp && info.dp->attached; }
+        bool IsDependencyProperty() { return info.dp != nullptr; }
+        bool IsReadOnly() { return info.dp ? !info.dp->writable : !info.set; }
+        hstring Name() { return hstring(info.name); }
+        markup::Type TargetType() { return describe(info.owner); }
+        markup::Type Type() { return describe(info.type); }
+        Object GetValue(Object const& instance)
+        {
+            if (!instance) throw hresult_invalid_argument();
+            if (info.dp) return instance.as<xaml::DependencyObject>().GetValue(property(*info.dp));
+            return info.get(instance);
+        }
+        void SetValue(Object const& instance, Object const& value)
+        {
+            if (!instance) throw hresult_invalid_argument();
+            if (IsReadOnly()) throw hresult_illegal_method_call();
+            if (info.dp)
+            {
+                auto target = instance.as<xaml::DependencyObject>();
+                auto id = property(*info.dp);
+                target.SetValue(id, converted_value(info.dp->xbfProperty, value, target.ReadLocalValue(id)));
+            }
+            else info.set(instance, value);
+        }
+        MemberInfo const& info;
+    };
+
+    template<class T> static Object number(hstring const& text)
+    {
+        std::wistringstream input{ std::wstring(text) };
+        input.imbue(std::locale::classic());
+        T result{};
+        if (!(input >> result)) throw hresult_invalid_argument();
+        input >> std::ws;
+        if (!input.eof()) throw hresult_invalid_argument();
+        return box_value(result);
+    }
+
+    struct XamlType : implements<XamlType, Type>
+    {
+        explicit XamlType(Name value) : name(value), info(find(name)) {}
+        hstring FullName() { return hstring(name); }
+        TypeName UnderlyingType()
+        {
+            using Kind = winrt::Windows::UI::Xaml::Interop::TypeKind;
+            return { FullName(), name.find(L'.') == Name::npos ? Kind::Primitive : Kind::Metadata };
+        }
+        Type BaseType() { return info ? describe(info->parent) : nullptr; }
+        bool IsConstructible() { return info && info->activate; }
+        bool IsArray() { return name.ends_with(L"[]"); }
+        bool IsCollection() { return info && info->add; }
+        bool IsDictionary()
+        {
+            for (auto current = info; current; current = find(current->parent))
+                if (current->dictionary) return true;
+            return false;
+        }
+        bool IsMarkupExtension()
+        {
+            for (auto current = info; current; current = find(current->parent))
+                if (current->name == L"Microsoft.UI.Xaml.Markup.MarkupExtension") return true;
+            return false;
+        }
+        bool IsBindable() { return info != nullptr; }
+        Type ItemType() { return IsDictionary() ? describe(L"Object") : info ? describe(info->item) : nullptr; }
+        Type KeyType() { return IsDictionary() ? describe(L"Object") : nullptr; }
+        Type BoxedType()
+        {
+            constexpr Name prefix = L"Windows.Foundation.IReference`1<";
+            if (!name.starts_with(prefix) || !name.ends_with(L">")) return nullptr;
+            return describe(name.substr(prefix.size(), name.size() - prefix.size() - 1));
+        }
+
+        Member GetMember(hstring const& member)
+        {
+            auto const& index = member_index();
+            for (auto current = info; current; current = find(current->parent))
+            {
+                auto it = index.find({ current->name, member });
+                if (it != index.end()) return make<XamlMember>(*it->second);
+            }
+            return nullptr;
+        }
+        Member ContentProperty()
+        {
+            for (auto current = info; current; current = find(current->parent))
+                if (!current->content.empty()) return GetMember(hstring(current->content));
+            return nullptr;
+        }
+        Object ActivateInstance()
+        {
+            if (!IsConstructible()) throw hresult_illegal_method_call();
+            return info->activate();
+        }
+        Object CreateFromString(hstring const& text)
+        {
+            if (name == L"String" || name == L"Object") return box_value(text);
+            if (name == L"Boolean")
+            {
+                if (text == L"True" || text == L"true" || text == L"1") return box_value(true);
+                if (text == L"False" || text == L"false" || text == L"0") return box_value(false);
+            }
+            if (name == L"Double") return number<double>(text);
+            if (name == L"Single") return number<float>(text);
+            if (name == L"Int32") return number<int32_t>(text);
+            if (name == L"UInt32") return number<uint32_t>(text);
+            if (name == L"Int64") return number<int64_t>(text);
+            if (name == L"UInt64") return number<uint64_t>(text);
+            if (name == L"Windows.Foundation.Uri") return winrt::Windows::Foundation::Uri(text);
+            if (name == L"Microsoft.UI.Xaml.PropertyPath") return xaml::PropertyPath(text);
+            if (auto boxed = BoxedType()) return boxed.CreateFromString(text);
+            for (auto const& entry : constants)
+                if (entry.box && entry.type == name && entry.name == text) return entry.box();
+            throw hresult_invalid_argument(FullName());
+        }
+        void AddToVector(Object const& instance, Object const& value)
+        {
+            if (!IsCollection() || !info->add(instance, value)) throw hresult_invalid_argument();
+        }
+        void AddToMap(Object const& instance, Object const& key, Object const& value)
+        {
+            if (!IsDictionary() || !instance) throw hresult_invalid_argument();
+            instance.as<winrt::Windows::Foundation::Collections::IMap<Object, Object>>().Insert(key, value);
+        }
+        void RunInitializer()
+        {
+            for (auto const& entry : members)
+                if (entry.owner == name && entry.dp) property(*entry.dp);
+        }
+        Name name;
+        ClassInfo const* info;
+    };
+
+    static Type describe(Name name)
+    {
+        if (name.empty()) return nullptr;
+        return make<XamlType>(name);
+    }
+
+    Type resolve(Name name)
+    {
+        if (auto info = find(name)) return describe(info->name);
+        for (auto const& entry : constants)
+            if (entry.box && entry.type == name) return describe(entry.type);
+        return nullptr;
+    }
+}

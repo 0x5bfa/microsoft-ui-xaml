@@ -1,5 +1,6 @@
 {
   "DependencyObject": "*",
+  "XamlTypeInfo.XamlControlsXamlMetaDataProvider": "*",
   "DependencyProperty": "*",
   "UIElement": "DesiredSize RenderSize ActualOffset ActualSize Measure Arrange InvalidateMeasure InvalidateArrange UpdateLayout Focus XamlRoot AddHandler RemoveHandler OnCreateAutomationPeer RasterizationScale CapturePointer ReleasePointerCapture ReleasePointerCaptures GetVisualInternal Translation Rotation Scale TransformMatrix CenterPoint RotationAxis OpacityTransition TranslationTransition RotationTransition ScaleTransition StartAnimation StopAnimation PopulatePropertyInfoOverride PopulatePropertyInfo ProtectedCursor TransformToVisual GetChildrenInTabFocusOrder",
   "FrameworkElement": "Resources Parent IsLoaded FindName SetBinding GetBindingExpression SetThemeResourceBinding MeasureOverride ArrangeOverride OnApplyTemplate GoToElementStateCore",

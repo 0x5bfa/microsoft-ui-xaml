@@ -3,6 +3,7 @@
 
 #include "Runtime.h"
 #include "WinUI.types.g.h"
+#include "runtime/XamlTypeInfo/Metadata.h"
 #include <sstream>
 
 namespace mux::runtime
@@ -207,15 +208,7 @@ namespace mux::runtime
 
     static void append(Object const& collection, Object const& value)
     {
-        using namespace winrt::Windows::Foundation::Collections;
-        if (auto list = collection.try_as<IVector<Visual>>()) list.Append(value.as<Visual>());
-        else if (auto list = collection.try_as<IVector<xaml::Controls::RowDefinition>>()) list.Append(value.as<xaml::Controls::RowDefinition>());
-        else if (auto list = collection.try_as<IVector<xaml::Controls::ColumnDefinition>>()) list.Append(value.as<xaml::Controls::ColumnDefinition>());
-        else if (auto list = collection.try_as<IVector<Object>>()) list.Append(value);
-        else if (auto list = collection.try_as<IVector<xaml::Controls::GroupStyle>>())
-            list.Append(value.as<xaml::Controls::GroupStyle>());
-        else if (auto list = collection.try_as<IVector<xaml::Media::GradientStop>>()) list.Append(value.as<xaml::Media::GradientStop>());
-        else throw hresult_not_implemented(L"XBF collection element type");
+        if (!markup::populate(collection, value)) throw hresult_invalid_argument(L"XBF collection element type");
     }
 
     static hstring type_name(uint16_t type)
@@ -374,6 +367,7 @@ namespace mux::runtime
         xaml::Markup::IXamlType local_type(uint32_t id)
         {
             auto const& name = at(types, id);
+            if (auto type = markup::resolve(name)) return type;
             auto resolver = provider.get();
             if (!resolver) throw hresult_no_interface(L"XBF requires an application metadata provider");
             auto type = resolver.GetXamlType(name);
