@@ -23,7 +23,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         {
             bool vertical{ true }, wrap{}, sticky{}, recycle{ true }, requiresScroll{};
             Size cell{ NAN, NAN };
-            int32_t maximum{ -1 };
+            int32_t maximum{ -1 }, selected{ -1 };
+            bool loop{};
             float cache{}, buffer{};
             Xaml::Thickness padding{};
             Primitives::GroupHeaderPlacement placement{ Primitives::GroupHeaderPlacement::Top };
@@ -55,7 +56,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         int32_t count{}, perLine{ 1 };
         Direction direction{};
         Size extent{}, viewport{};
-        float x{}, y{}, interval{};
+        float x{}, y{}, interval{}, period{};
+        int32_t loopIndex{};
+        bool centerPending{};
         bool vertical{ true }, wrapping{}, virtualizing{};
         bool canHorizontal{}, canVertical{}, external{};
         weak_ref<Controls::ScrollViewer> viewer;

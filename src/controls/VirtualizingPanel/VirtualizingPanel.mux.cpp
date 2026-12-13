@@ -159,7 +159,20 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto margin = Margin();
         SnapPoints result{ direction, regular(), float(vertical ? margin.Top : margin.Left),
             float(vertical ? margin.Bottom : margin.Right), layout.interval, {} };
-        if (!result.regular)
+        if (self().try_as<Primitives::CarouselPanel>())
+        {
+            if (layout.period > 0)
+            {
+                float next = layout.period * float(layout.loopIndex + 1);
+                float separator = next - layout.interval / 2;
+                float bottom = separator - layout.viewport.Height;
+                if (layout.y + layout.viewport.Height > next - layout.interval) bottom += layout.period;
+                result.leading = 0;
+                result.lines = { { separator - 2 * layout.period, 0 }, { separator - layout.period, 0 },
+                    { bottom, 0 }, { bottom + layout.period, 0 } };
+            }
+        }
+        else if (!result.regular)
             for (auto const& slot : layout.slots)
                 if (slot.index >= 0) result.lines.emplace_back(slot.rect.Y, slot.rect.Height);
         return result;

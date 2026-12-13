@@ -18,7 +18,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto target = panel.self();
         auto owner = Controls::ItemsControl::GetItemsOwner(target);
         if (!owner) owner = panel.templatedParent.get().try_as<Controls::ItemsControl>();
-        return owner && owner.ItemsPanelRoot() == target ? owner : nullptr;
+        if (owner && owner.ItemsPanelRoot() == target) return owner;
+        // A ComboBox can present its panel in a separate flyout visual tree.
+        if (auto host = panel.host())
+            for (auto const& overlay : host->overlays)
+                if (auto control = overlay.flyout.Target().try_as<Controls::ItemsControl>();
+                    control && control.ItemsPanelRoot() == target) return control;
+        return nullptr;
     }
 
     void ItemLayout::reset_sizes()
@@ -315,6 +321,87 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         interval = count ? (wrapping ? cell.Height : estimate) : 0;
         auto stride = std::max(1.f, interval);
         perLine = wrapping ? int32_t(wrap::capacity(space, cell.Width, count, options.maximum)) : 1;
+        firstVisible = lastVisible = firstCache = lastCache = -1;
+        slots.clear();
+        float length{}, breadth{};
+        // A touch-opened ComboBox scrolls through copies of one logical
+        // list, separated by an empty item. Keep at most one container per
+        // source item, including when the viewport straddles the separator.
+        if (options.loop && virtualizing && count > 0 && containers.groups.size() == 1 &&
+            !containers.groups.front().header && float(count) * stride > visible.Height)
+        {
+            constexpr int32_t middle = 200, copies = middle * 2 + 1;
+            auto oldPeriod = period;
+            period = stride * (float(count) + 1);
+            for (auto const& item : sizes) period += item.second.Height - stride;
+            if (oldPeriod == 0 || updated)
+            {
+                float selected = float(std::max(options.selected, 0)) * stride;
+                y = float(middle) * period + selected;
+                centerPending = external;
+            }
+            else if (period != oldPeriod)
+            {
+                y += std::floor(y / oldPeriod) * (period - oldPeriod);
+                centerPending = external;
+            }
+            loopIndex = int32_t(std::clamp(std::floor(y / period), 0.f, float(copies - 1)));
+            auto bringIndex = std::exchange(requested, -1);
+            if (bringIndex >= 0 && bringIndex < count)
+            {
+                y = float(loopIndex) * period + float(bringIndex) * stride;
+                centerPending = external;
+            }
+            auto local = y - float(loopIndex) * period;
+            int32_t index{};
+            float origin{};
+            for (auto const& [known, size] : sizes)
+            {
+                auto edge = origin + float(known - index) * stride;
+                if (edge + size.Height > local) break;
+                origin = edge + size.Height;
+                index = known + 1;
+            }
+            auto skip = int32_t(std::clamp(std::floor(double(local - origin) / stride), 0., double(count - index)));
+            index += skip;
+            origin += float(loopIndex) * period + float(skip) * stride;
+            auto measureItem = [&](int32_t current, float position, bool reverse)
+            {
+                if (current == count) return stride;
+                auto child = containers.get(current);
+                child.Measure({ limit.Width, INFINITY });
+                auto desired = child.DesiredSize();
+                sizes[current] = desired;
+                containers.needed.insert(current);
+                if (reverse) position -= desired.Height;
+                slots.push_back({ make_weak(child), current, { 0, position, desired.Width, desired.Height } });
+                breadth = std::max(breadth, desired.Width);
+                return desired.Height;
+            };
+            int32_t current = index;
+            float forward = origin;
+            while (forward < y + visible.Height + options.buffer && !changed && !containers.needed.contains(current))
+            {
+                forward += measureItem(current, forward, false);
+                current = current == count ? 0 : current + 1;
+            }
+            current = index == 0 ? count : index - 1;
+            float backward = origin;
+            while (backward > y - options.buffer && !changed && !containers.needed.contains(current))
+            {
+                backward -= measureItem(current, backward, true);
+                current = current == 0 ? count : current - 1;
+            }
+            std::sort(slots.begin(), slots.end(), [](auto const& a, auto const& b) { return a.rect.Y < b.rect.Y; });
+            extent = { std::max(breadth, oldPeriod ? extent.Width : 0.f), period * float(copies) };
+            containers.publish(options, changed);
+            initialized = true;
+            if (changed || oldPeriod != period) panel.InvalidateMeasure();
+            if (!std::isfinite(viewport.Width)) viewport.Width = extent.Width;
+            return extent;
+        }
+        period = 0;
+        centerPending = false;
         auto anchorIndex = std::exchange(requested, -1);
         auto delta = 0.f;
         if (anchorIndex < 0 && rotated) anchorIndex = previousFirst;
@@ -351,9 +438,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         bool lineCache = options.requiresScroll && wrapping;
         auto lower = virtualizing ? start - (lineCache ? 3 * stride : extra) : -INFINITY;
         auto upper = virtualizing ? finish + (lineCache ? 4 * stride : extra) : INFINITY;
-        firstVisible = lastVisible = firstCache = lastCache = -1;
-        slots.clear();
-        float length{}, breadth{};
         int32_t measured{};
         for (auto const& group : containers.groups)
         {
@@ -477,6 +561,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     ItemLayout::Size ItemLayout::arrange(Size size)
     {
         Axes axes{ vertical };
+        // The viewer publishes the inflated extent immediately before this
+        // arrange pass, so the center offset is no longer clamped to zero.
+        if (std::exchange(centerPending, false))
+            if (auto scroll = viewer.get()) scroll.ScrollToVerticalOffset(double(y) * scroll.ZoomFactor());
         auto finalSize = axes.size(size);
         auto required = axes.size(extent);
         int32_t lines = count ? (count - 1) / perLine + 1 : 0;
