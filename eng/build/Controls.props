@@ -2,7 +2,7 @@
 <Project>
   <!-- Declaration order matters for the combined Controls contract. -->
   <ItemGroup>
-    <ControlIdl Include="$(WinUIRepository)controls\idl\Microsoft.UI.Xaml.Controls.idl" />
+    <ControlIdl Include="$(WinUIRepository)src\controls\Microsoft.UI.Xaml.Controls.idl" />
     <ControlIdl Include="$(WinUIRepository)src\controls\TestHooks\MUXControlsTestHooks.idl" />
     <ControlIdl Include="$(WinUIRepository)src\controls\Common\CornerRadiusToThicknessConverter.idl" />
     <ControlIdl Include="$(WinUIRepository)src\controls\Common\CornerRadiusFilterConverters.idl" />

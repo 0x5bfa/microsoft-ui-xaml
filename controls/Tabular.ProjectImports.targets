@@ -22,7 +22,7 @@
     Must be the FIRST @(Midl) entry so its MUX_* macros are visible to every control IDL merged
     after it. -->
   <ItemGroup>
-    <Midl Remove="$(MUXCProjectRoot)idl\Microsoft.UI.Xaml.Controls.idl" />
+    <Midl Remove="$(ControlsSourcePath)\Microsoft.UI.Xaml.Controls.idl" />
     <Midl Include="$(ControlsSourcePath)\dll-tabular\Microsoft.UI.Xaml.Controls.Tabular.idl" />
     <Reference Include="$(XamlBuildOutputRoot)\src\controls\dll\Unmerged\Microsoft.UI.Xaml.Controls.g.winmd" />
   </ItemGroup>

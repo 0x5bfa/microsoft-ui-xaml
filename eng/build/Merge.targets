@@ -17,10 +17,10 @@
     <PublicControls Include="$(ControlContract);@(TabularContract);$(WinUIDetails)lib\uap10.0\Microsoft.UI.Xaml.Controls.Charts.winmd" />
   </ItemGroup>
   <PropertyGroup>
-    <ControlsOptions>$(MidlOptions) $(ControlFlags) /I"$(WinUIRepository)controls\idl" /I"$(WinUIRepository)src\controls" /I"$(WinUIIXP)include" /I"$(WinUIUdk)" /ns_prefix /noattributename @Controls.rsp</ControlsOptions>
+    <ControlsOptions>$(MidlOptions) $(ControlFlags) /I"$(WinUIRepository)src\controls" /I"$(WinUIIXP)include" /I"$(WinUIUdk)" /ns_prefix /noattributename @Controls.rsp</ControlsOptions>
   </PropertyGroup>
   <Target Name="CompileControlIdl" DependsOnTargets="CompileCoreIdl"
-          Inputs="$(MSBuildThisFileFullPath);@(ControlIdl);$(WinUIDirectory)Controls.props;@(CoreIdl->'$(SourceMetadata)%(Filename).winmd');@(DependencyMetadata);$(WinUIRepository)controls\idl\DPCodeGenAttributes.idl;$(WinUIRepository)controls\idl\Effects.idl"
+          Inputs="$(MSBuildThisFileFullPath);@(ControlIdl);$(WinUIDirectory)Controls.props;@(CoreIdl->'$(SourceMetadata)%(Filename).winmd');@(DependencyMetadata);$(WinUIRepository)src\controls\DPCodeGenAttributes.idl"
           Outputs="$(ControlContract)">
     <ItemGroup>
       <ControlReference Include="@(PlatformMetadata);@(DependencyMetadata);$(SourceMetadata)*.controls*.winmd;$(SourceMetadata)*.coretypes*.winmd;$(WinUIContracts)\*.winmd" />
