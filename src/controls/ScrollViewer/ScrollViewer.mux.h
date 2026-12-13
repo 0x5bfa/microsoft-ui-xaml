@@ -51,7 +51,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Rect viewport{ 0, 0, INFINITY, INFINITY };
         Size measure_content(Visual const&, Size, bool horizontal, bool vertical);
         Size arrange_content(Visual const&, Size);
-        void OnPointerPressed(Input::PointerRoutedEventArgs const&) override;
         void OnPointerWheelChanged(Input::PointerRoutedEventArgs const&) override;
         Visual CurrentAnchor();
         void RegisterAnchorCandidate(Visual const&);

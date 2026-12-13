@@ -207,12 +207,4 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         return directOrigin || (interaction && get_self<Interaction>(interaction)->origin);
     }
 
-    void ScrollViewer::OnPointerPressed(Input::PointerRoutedEventArgs const& args)
-    {
-        if (!IsEnabled() || !Content() || args.Pointer().PointerDeviceType() == UI::Input::PointerDeviceType::Mouse) return;
-        sync_input();
-        if (!input) return;
-        try { input.TryRedirectForManipulation(args.GetCurrentPoint(nullptr)); }
-        catch (hresult_access_denied const&) { /* Another visual may already have taken the pointer. */ }
-    }
 }

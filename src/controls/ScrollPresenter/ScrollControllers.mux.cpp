@@ -156,19 +156,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         sync(vertical, ComputedVerticalScrollMode(), ScrollableHeight(), y, ViewportHeight());
     }
 
-    void ScrollPresenter::class_PointerPressed(Input::PointerRoutedEventArgs const& args)
-    {
-        if (!Content()) return;
-        using Device = UI::Input::PointerDeviceType;
-        auto type = args.Pointer().PointerDeviceType();
-        if (type == Device::Mouse) return;
-        auto kind = type == Device::Touch ? ScrollingInputKinds::Touch : ScrollingInputKinds::Pen;
-        if ((IgnoredInputKinds() & kind) != ScrollingInputKinds::None) return;
-        ensure_tracker();
-        try { input.TryRedirectForManipulation(args.GetCurrentPoint(nullptr)); }
-        catch (hresult_access_denied const&) {}
-    }
-
     void ScrollPresenter::class_PointerWheelChanged(Input::PointerRoutedEventArgs const& args)
     {
         if ((IgnoredInputKinds() & ScrollingInputKinds::MouseWheel) != ScrollingInputKinds::None || !Content()) return;

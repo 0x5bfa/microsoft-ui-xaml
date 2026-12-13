@@ -14,4 +14,5 @@ namespace mux::runtime
     void manipulation_pressed(Host&, PointerState&);
     bool manipulation_pointer(Host&, PointerAction, PointerState&);
     void manipulation_leaving(Visual const&);
+    bool is_scroll_port(Visual const&);
 }

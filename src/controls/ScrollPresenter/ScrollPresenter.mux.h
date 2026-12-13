@@ -59,7 +59,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         Size MeasureOverride(Size const&) override;
         Size ArrangeOverride(Size const&) override;
         void paint(Surface&, Rect const&, double) override;
-        void class_PointerPressed(Input::PointerRoutedEventArgs const&) override;
         void class_PointerWheelChanged(Input::PointerRoutedEventArgs const&) override;
         void class_KeyDown(Input::KeyRoutedEventArgs const&) override;
 
