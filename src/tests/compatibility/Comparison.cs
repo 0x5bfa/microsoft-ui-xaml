@@ -12,9 +12,9 @@ namespace WinUI.Compatibility;
 internal static class Comparison
 {
     private sealed record Payload(string Path, string Sha256);
-    private sealed record Package(string Machine, string Channel, Payload[] Files);
+    private sealed record Package(string Machine, string Channel, Payload[] Files, Payload[] Inputs);
     private const string Native = "runtimes/win10-x64/native/";
-    private static readonly string Root = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", ".."));
+    internal static readonly string Root = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", ".."));
     public static readonly string Reference = Required("WINUI_REFERENCE");
     private static readonly Package Product = Read<Package>(Path.Combine(Reference, "product.json"));
     public static readonly string Output = Required("WINUI_COMPARISON_RESULTS");
@@ -29,8 +29,8 @@ internal static class Comparison
         Assert.IsTrue(Channel is "Final" or "Preview");
     }
 
-    private static string Required(string name) => Environment.GetEnvironmentVariable(name) is { Length: > 0 } value
-        ? Path.GetFullPath(value) : throw new InvalidOperationException($"Run the Compare target to set {name}.");
+    internal static string Required(string name) => Environment.GetEnvironmentVariable(name) is { Length: > 0 } value
+        ? Path.GetFullPath(value) : throw new InvalidOperationException($"Set {name} for the compatibility run.");
 
     public static T Read<T>(string path) => JsonSerializer.Deserialize<T>(File.ReadAllBytes(path))
         ?? throw new InvalidDataException(path);
@@ -48,6 +48,25 @@ internal static class Comparison
         if (hash != null) Assert.AreEqual(hash, Hash(destination), source);
     }
 
+    internal static void CopyReference(string name, string destination, bool layout)
+    {
+        var file = (layout ? Product.Files : Product.Inputs).Single(f => f.Path == name);
+        Copy(Path.Combine(Reference, layout ? "layout" : "", name), destination, file.Sha256);
+    }
+
+    internal static IEnumerable<(string Source, string Relative, string Sha256)> NativeFiles()
+    {
+        foreach (var file in Product.Files)
+        {
+            if (!file.Path.StartsWith(Native, StringComparison.OrdinalIgnoreCase)) continue;
+            string relative = file.Path[Native.Length..];
+            if (Path.IsPathRooted(relative) || relative.Contains(':') ||
+                relative.Split('/', '\\').Any(segment => segment is "" or ".." or "."))
+                throw new InvalidDataException(file.Path);
+            yield return (Path.Combine(Reference, "layout", file.Path), relative, file.Sha256);
+        }
+    }
+
     public static string Stage(string suite, bool old, bool resources = true)
     {
         string dir = Path.Combine(Output, suite, old ? "old" : "candidate");
@@ -55,15 +74,10 @@ internal static class Comparison
         Directory.CreateDirectory(dir);
         if (old || suite == "XamlIslands")
         {
-            foreach (var file in Product.Files)
+            foreach (var (source, relative, hash) in NativeFiles())
             {
-                if (!file.Path.StartsWith(Native, StringComparison.OrdinalIgnoreCase)) continue;
-                string relative = file.Path[Native.Length..];
-                if (Path.IsPathRooted(relative) || relative.Contains(':') ||
-                    relative.Split('/', '\\').Any(segment => segment is "" or ".." or "."))
-                    throw new InvalidDataException(file.Path);
                 if (!old && relative.StartsWith("Microsoft.UI.Xaml", StringComparison.OrdinalIgnoreCase)) continue;
-                Copy(Path.Combine(Reference, "layout", file.Path), Path.Combine(dir, relative), file.Sha256);
+                Copy(source, Path.Combine(dir, relative), hash);
             }
         }
         if (old && resources)
@@ -93,6 +107,7 @@ internal static class Comparison
             WorkingDirectory = dir,
             UseShellExecute = false,
             RedirectStandardOutput = true,
+            StandardOutputEncoding = System.Text.Encoding.UTF8,
             RedirectStandardError = true,
             CreateNoWindow = true
         };
@@ -105,6 +120,7 @@ internal static class Comparison
         catch (OperationCanceledException)
         {
             if (!process.HasExited) process.Kill(entireProcessTree: true);
+            await process.WaitForExitAsync();
             throw new TimeoutException(log);
         }
         string text = await output;

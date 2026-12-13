@@ -12,20 +12,33 @@ public sealed class LegacyAppTests
     private sealed record ClientFile(string Name, string Sha256);
     private static readonly string? Frozen = Environment.GetEnvironmentVariable("WINUI_FROZEN_CLIENT");
 
+    internal static void CopyClient(string source, string dir)
+    {
+        var files = Read<ClientFile[]>(Path.Combine(source, "client.json"));
+        CollectionAssert.AreEquivalent(new[] { "LegacyApp.exe", "View.xbf" }, files.Select(x => x.Name).ToArray());
+        foreach (var file in files)
+            Copy(Path.Combine(source, "app", file.Name), Path.Combine(dir, file.Name), file.Sha256);
+        Assert.IsFalse(File.Exists(Path.Combine(dir, "View.xaml")));
+    }
+
+    internal static readonly string[] Expected = [
+        "result flyout 1 1 0 1 1 1 2", "result content 1 1", "result derived 1 1 1",
+        "result pane 320 0", "result brush 1 0.5", "result xbf-style 3 3 32 3",
+        "result xbf-template 35 69 103 1 1", "result xbf-layout 72 18", "result tree 1 1 1 1 0 1",
+        "result binding 22 42 1", "result layout 29 52 22 48 16 29", "result peer 1 1 1",
+        "result override 1 1 37 15", "result leaf 1 0", "result selection 2 2 1 0 0",
+        "result command CE 1 1", "result toggle 1 0"];
+
     [TestMethod]
     public async Task SameClient()
     {
         bool frozen = !string.IsNullOrEmpty(Frozen);
         string source = frozen ? Path.GetFullPath(Frozen!) : Client;
-        var files = Read<ClientFile[]>(Path.Combine(source, "client.json"));
-        CollectionAssert.AreEquivalent(new[] { "LegacyApp.exe", "View.xbf" }, files.Select(x => x.Name).ToArray());
 
         async Task<string[]> Invoke(bool old)
         {
             var dir = Stage("LegacyApp", old, resources: !frozen);
-            foreach (var file in files)
-                Copy(Path.Combine(source, "app", file.Name), Path.Combine(dir, file.Name), file.Sha256);
-            Assert.IsFalse(File.Exists(Path.Combine(dir, "View.xaml")));
+            CopyClient(source, dir);
             var lines = await Run(dir, "LegacyApp.exe", dir + ".log", 0, old ? [] : [Candidate]);
             string[] expected = old ? [Path.Combine(dir, "Microsoft.UI.Xaml.dll"),
                 Path.Combine(dir, "Microsoft.UI.Xaml.Controls.dll")] : [Candidate];
@@ -40,15 +53,8 @@ public sealed class LegacyAppTests
             return lines.Where(x => x.StartsWith("result ", StringComparison.Ordinal)).ToArray();
         }
 
-        string[] expected = [
-            "result flyout 1 1 0 1 1 1 2", "result content 1 1", "result derived 1 1 1",
-            "result pane 320 0", "result brush 1 0.5", "result xbf-style 3 3 32 3",
-            "result xbf-template 35 69 103 1 1", "result xbf-layout 72 18", "result tree 1 1 1 1 0 1",
-            "result binding 22 42 1", "result layout 29 52 22 48 16 29", "result peer 1 1 1",
-            "result override 1 1 37 15", "result leaf 1 0", "result selection 2 2 1 0 0",
-            "result command CE 1 1", "result toggle 1 0"];
         var baseline = await Invoke(old: true);
-        CollectionAssert.AreEqual(frozen ? expected[..5] : expected, baseline, Channel);
+        CollectionAssert.AreEqual(frozen ? Expected[..5] : Expected, baseline, Channel);
         CollectionAssert.AreEqual(baseline, await Invoke(old: false), Channel);
     }
 

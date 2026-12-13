@@ -42,6 +42,19 @@ public sealed class IslandTests
     [DataRow("implicit")]
     public Task Rendering(string scenario) => Compare(scenario);
 
+    internal static string VerifyResources(string[] lines, bool old, string log)
+    {
+        string result = lines.Single(line => line.StartsWith("result resources ", StringComparison.Ordinal));
+        var status = Channel == "Preview" ? "00000000" : "80070057";
+        string prefix = $"result resources 716 {status} 1 40 15 ";
+        StringAssert.StartsWith(result, prefix);
+        Assert.IsTrue(result.Length > prefix.Length);
+        if (old && !lines.Contains("restored size 716"))
+            Console.WriteLine($"Legacy dictionary retained realized keys after a source change. See {log}");
+        else CollectionAssert.Contains(lines, "restored size 716");
+        return result;
+    }
+
     private static async Task Compare(string scenario)
     {
         async Task<(string Result, string? Raster, byte[]? Pixels)> Invoke(bool old)
@@ -57,17 +70,7 @@ public sealed class IslandTests
                     Console.WriteLine($"Legacy metadata cache retained the application after shutdown. See {log}");
                 else Assert.AreEqual("metadata lifetime SCLQR", lifetime, log);
             }
-            string result = Single($"result {scenario} ");
-            if (scenario == "resources")
-            {
-                var status = Channel == "Preview" ? "00000000" : "80070057";
-                string prefix = $"result resources 716 {status} 1 40 15 ";
-                StringAssert.StartsWith(result, prefix);
-                Assert.IsTrue(result.Length > prefix.Length);
-                if (old && !lines.Contains("restored size 716"))
-                    Console.WriteLine($"Legacy dictionary retained realized keys after a source change. See {log}");
-                else CollectionAssert.Contains(lines, "restored size 716");
-            }
+            string result = scenario == "resources" ? VerifyResources(lines, old, log) : Single($"result {scenario} ");
             if (scenario is not ("states" or "implicit")) return (result, null, null);
             var pixels = Convert.FromHexString(Single("bitmap ")[7..]);
             Assert.AreEqual(24 * 13 * 4, pixels.Length, log);
