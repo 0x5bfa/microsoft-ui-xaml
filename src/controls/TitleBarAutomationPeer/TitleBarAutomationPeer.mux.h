@@ -11,7 +11,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         explicit TitleBarAutomationPeer(Controls::TitleBar const& value) { owner = value; }
         Type GetAutomationControlTypeCore() override { return Type::TitleBar; }
-        hstring GetClassNameCore() override { return L"TitleBar"; }
+        hstring GetClassNameCore() override { return hstring(name_of<Controls::TitleBar>()); }
         hstring GetNameCore() override
         {
             if (auto name = AutomationPeer::GetNameCore(); !name.empty()) return name;
