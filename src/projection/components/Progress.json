@@ -3,5 +3,6 @@
   "Controls.Expander": "@fields",
   "Controls.ExpanderExpandingEventArgs": "@auto",
   "Controls.ExpanderCollapsedEventArgs": "@auto",
-  "Automation.Peers.ExpanderAutomationPeer": "ExpandCollapseState Expand Collapse"
+  "Automation.Peers.ExpanderAutomationPeer": "ExpandCollapseState Expand Collapse",
+  "Automation.Peers.RangeBaseAutomationPeer": "IsReadOnly LargeChange Maximum Minimum SmallChange Value SetValue"
 }
