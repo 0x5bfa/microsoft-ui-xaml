@@ -11,7 +11,31 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     TextBox::Visual TextBox::default_content()
     {
-        update(PaddingDescriptor, Source::Inherited, box_value(Xaml::Thickness{ 10, 5, 6, 6 }));
+        // Retain local values and style setters when supplying the built-in template defaults.
+        auto thickness = [&](Property const& property, hstring const& name, Xaml::Thickness fallback)
+        {
+            if (auto themed = resource(name)) fallback = themed->try_as<Xaml::Thickness>().value_or(fallback);
+            update(property, Source::Inherited, box_value(fallback));
+        };
+        thickness(PaddingDescriptor, L"TextControlThemePadding", { 10, 5, 6, 6 });
+        thickness(BorderThicknessDescriptor, L"TextControlBorderThemeThickness", { 1, 1, 1, 1 });
+        using Color = winrt::Windows::UI::Color;
+        auto dark = ActualTheme() == Xaml::ElementTheme::Dark;
+        auto brush = [&](Property const& property, hstring const& name, Color fallback)
+        {
+            Media::Brush value{ nullptr };
+            if (auto themed = resource(name)) value = themed->try_as<Media::Brush>();
+            if (!value) value = Media::SolidColorBrush(fallback);
+            update(property, Source::Inherited, value);
+        };
+        brush(ForegroundDescriptor, L"TextControlForeground", dark ? Color{ 255, 255, 255, 255 } : Color{ 228, 0, 0, 0 });
+        brush(BackgroundDescriptor, L"TextControlBackground", dark ? Color{ 15, 255, 255, 255 } : Color{ 179, 255, 255, 255 });
+        brush(BorderBrushDescriptor, L"TextControlBorderBrush", dark ? Color{ 36, 255, 255, 255 } : Color{ 36, 0, 0, 0 });
+        brush(PlaceholderForegroundDescriptor, L"TextControlPlaceholderForeground",
+            dark ? Color{ 200, 255, 255, 255 } : Color{ 154, 0, 0, 0 });
+        if (auto themed = resource(L"TextControlSelectionHighlightColor"))
+            if (auto color = themed->try_as<Media::SolidColorBrush>())
+                update(SelectionHighlightColorDescriptor, Source::Inherited, color);
         Controls::StackPanel layout;
         get_self<Xaml::implementation::FrameworkElement>(layout.as<Element>())->scopeRoot = true;
         stack = layout;
@@ -20,6 +44,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         layout.Children().Append(header);
         Controls::StackPanel body;
         Controls::Grid face;
+        if (auto width = resource(L"TextControlThemeMinWidth")) face.MinWidth(width->try_as<double>().value_or(0));
+        if (auto height = resource(L"TextControlThemeMinHeight"))
+        {
+            auto m = inset();
+            face.MinHeight(std::max(0., height->try_as<double>().value_or(32) - m.Top - m.Bottom));
+        }
         Controls::ScrollViewer viewer;
         viewer.Name(L"ContentElement");
         viewer.IsTabStop(false);
@@ -117,9 +147,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto style = [&](Controls::TextBlock const& target)
         {
             if (FontFamily()) target.FontFamily(FontFamily());
-            if (FontSize() > 0) target.FontSize(FontSize());
-            if (FontWeight().Weight) target.FontWeight(FontWeight());
-            if (int(FontStretch())) target.FontStretch(FontStretch());
+            else target.ClearValue(Controls::TextBlock::FontFamilyProperty());
+            target.FontSize(FontSize() > 0 ? FontSize() : TextBlock::DefaultFontSize());
+            target.FontWeight(FontWeight().Weight ? FontWeight() : TextBlock::DefaultFontWeight());
+            target.FontStretch(int(FontStretch()) ? FontStretch() : TextBlock::DefaultFontStretch());
             target.FontStyle(FontStyle());
             target.Language(Language());
             target.FlowDirection(flow);
@@ -130,12 +161,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         };
         style(block);
         if (Foreground()) block.Foreground(Foreground());
+        else block.ClearValue(Controls::TextBlock::ForegroundProperty());
         if (auto hint = placeholder.get())
         {
             style(hint);
             hint.Text(PlaceholderText());
             if (PlaceholderForeground()) hint.Foreground(PlaceholderForeground());
-            else if (!Template()) hint.Opacity(.6);
+            else if (!Template()) hint.ClearValue(Controls::TextBlock::ForegroundProperty());
             hint.Visibility(text.empty() ? VisibilityState::Visible : VisibilityState::Collapsed);
         }
         if (auto viewer = scroller.get())
