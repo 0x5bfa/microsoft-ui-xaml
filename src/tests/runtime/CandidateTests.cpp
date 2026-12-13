@@ -315,25 +315,31 @@ namespace
     }
 }
 
-int main()
+int main(int argc, char** argv)
 {
     std::setvbuf(stdout, nullptr, _IONBF, 0);
     winrt::init_apartment(winrt::apartment_type::single_threaded);
     try
     {
-        values();
-        std::puts("values passed");
-        factories();
-        std::puts("factories passed");
-        ownership();
-        std::puts("ownership passed");
-        brushes();
-        std::puts("brushes passed");
-        tracker();
-        std::puts("event args and tracker handles passed");
-        deferred();
-        rejected();
-        std::puts("deferred release passed");
+        if (argc > 2) return 2;
+        std::string_view group = argc == 2 ? argv[1] : "all";
+        bool ran{};
+        auto run = [&](char const* name, auto test)
+        {
+            if (group == "all" || group == name)
+            {
+                test();
+                std::printf("%s passed\n", name);
+                ran = true;
+            }
+        };
+        run("values", values);
+        run("factories", factories);
+        run("ownership", ownership);
+        run("brushes", brushes);
+        run("tracker", tracker);
+        run("deferred", [] { deferred(); rejected(); });
+        if (!ran) return 2;
         mux::runtime::shutdown_thread();
         mux::runtime::release_identifiers();
         winrt::uninit_apartment();

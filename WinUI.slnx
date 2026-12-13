@@ -38,6 +38,9 @@
     <Project Path="src/tests/runtime/managed/LegacyTests.csproj">
       <Platform Project="x64" />
     </Project>
+    <Project Path="src/tests/explorer/WinUI.Tests.csproj">
+      <Platform Project="x64" />
+    </Project>
   </Folder>
   <Folder Name="/Samples/">
     <Project Path="src/samples/Candidate/Candidate.vcxproj" />

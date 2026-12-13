@@ -19,5 +19,7 @@
     <WinUIWindowsNetRef>10.0.26100.88-preview</WinUIWindowsNetRef>
     <WinUIClientNetRef>10.0.26100.85-preview</WinUIClientNetRef>
     <WinUILegacyNetRef>10.0.26100.87</WinUILegacyNetRef>
+    <WinUITestSdkVersion>18.12.1</WinUITestSdkVersion>
+    <WinUIMSTestVersion>4.5.3</WinUIMSTestVersion>
   </PropertyGroup>
 </Project>
