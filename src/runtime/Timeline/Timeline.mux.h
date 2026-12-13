@@ -25,7 +25,6 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
                 get_strong().as<Animation::Timeline>(), Object{ nullptr });
         }
         weak_ref<Xaml::DependencyObject> target;
-        hstring targetName, targetPath;
     private:
         inline static std::atomic<bool> dependent{ true };
     };

@@ -74,14 +74,14 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
             track.reverse = item.AutoReverse();
             track.hold = item.FillBehavior() == FillBehavior::HoldEnd;
             if (auto direct = data->target.get()) owner = direct;
-            else if (!data->targetName.empty())
+            else if (auto name = Animation::Storyboard::GetTargetName(item); !name.empty())
             {
                 auto root = scope ? scope : owner.try_as<Xaml::FrameworkElement>();
                 if (!root) throw hresult_invalid_argument(L"Storyboard requires a name scope");
-                owner = root.FindName(data->targetName).try_as<Target>();
-                if (!owner) throw hresult_invalid_argument(data->targetName);
+                owner = root.FindName(name).try_as<Target>();
+                if (!owner) throw hresult_invalid_argument(name);
             }
-            if (!data->targetPath.empty()) path = data->targetPath;
+            if (auto value = Animation::Storyboard::GetTargetProperty(item); !value.empty()) path = value;
             if (auto group = item.try_as<Animation::Storyboard>())
             {
                 ancestors.push_back(item);

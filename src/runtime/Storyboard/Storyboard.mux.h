@@ -24,10 +24,6 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
         void SkipToFill();
         Animation::ClockState GetCurrentState();
         Span GetCurrentTime();
-        static hstring GetTargetName(Item const& item) { return timeline(item).targetName; }
-        static hstring GetTargetProperty(Item const& item) { return timeline(item).targetPath; }
-        static void SetTargetName(Item const& item, hstring const& name) { timeline(item).targetName = name; }
-        static void SetTargetProperty(Item const& item, hstring const& path) { timeline(item).targetPath = path; }
         static void SetTarget(Item const& item, Target const& target) { timeline(item).target = target; }
     private:
         static Timeline& timeline(Item const& item)

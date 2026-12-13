@@ -148,7 +148,7 @@
   "Media.Animation.ColorKeyFrameCollection": "*",
   "Media.Animation.ObjectKeyFrameCollection": "*",
   "Media.Animation.TimelineCollection": "*",
-  "Media.Animation.Storyboard": "Children Seek Stop Begin Pause Resume GetCurrentState GetCurrentTime SeekAlignedToLastTick SkipToFill GetTargetProperty SetTargetProperty GetTargetName SetTargetName SetTarget",
+  "Media.Animation.Storyboard": "Children Seek Stop Begin Pause Resume GetCurrentState GetCurrentTime SeekAlignedToLastTick SkipToFill SetTarget",
   "Media.Animation.Transition": "",
   "Media.Animation.NavigationTransitionInfo": "GetNavigationStateCore SetNavigationStateCore",
   "Media.Animation.CommonNavigationTransitionInfo": "",
