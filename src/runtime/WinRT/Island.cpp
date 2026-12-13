@@ -146,7 +146,7 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
             if (auto target = source->host->focused.get())
             {
                 // Activating the island and moving focus within it each raise a routed event.
-                Node::node(target).set_focus(target.FocusState());
+                Node::node(target).notify_focus(true);
             }
             else
             {
@@ -157,7 +157,7 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         lost = focus.LostFocus([weak = std::weak_ptr(host)](auto const&, auto const&)
         {
             if (auto surface = weak.lock(); surface && !surface->closing)
-                surface->focus(nullptr, Xaml::FocusState::Unfocused);
+                if (auto target = surface->focused.get()) Node::node(target).notify_focus(false);
         });
         auto dispatch = [weak = std::weak_ptr(host)](bool down)
         {

@@ -344,6 +344,73 @@ namespace
         std::puts("result automation ITC");
     }
 
+    void focus_first(Island const& island)
+    {
+        hosting::XamlSourceFocusNavigationRequest request(hosting::XamlSourceFocusNavigationReason::First);
+        CHECK(island.source.NavigateFocus(request).WasFocusMoved());
+        CHECK(island.source.HasFocus());
+    }
+
+    void post_key(Island const& island, UINT message, WPARAM key, LPARAM status)
+    {
+        // Only post to this test island's focused input site on this UI thread.
+        auto target = GetFocus();
+        CHECK(target && IsChild(island.hwnd, target));
+        CHECK(GetWindowThreadProcessId(target, nullptr) == GetCurrentThreadId());
+        check_bool(PostMessageW(target, message, key, status));
+    }
+
+    void transfer_focus()
+    {
+        Thread ui;
+        std::string trace;
+        {
+            Island a(0, { 255, 0, 0, 0 }, true);
+            Island b(1, { 255, 0, 0, 0 }, true);
+            xaml::Controls::Button first, second;
+            first.GotFocus([&](auto const&, auto const&) { trace += 'A'; });
+            first.LostFocus([&](auto const&, auto const&) { trace += 'a'; });
+            second.GotFocus([&](auto const&, auto const&) { trace += 'B'; });
+            second.LostFocus([&](auto const&, auto const&) { trace += 'b'; });
+            first.Click([&](auto const&, auto const&) { trace += 'X'; });
+            second.Click([&](auto const&, auto const&) { trace += 'Y'; });
+            a.panel.Child(first);
+            b.panel.Child(second);
+            until([&] { return first.IsLoaded() && second.IsLoaded(); }, "both islands");
+            focus_first(a);
+            until([&] { return trace.size() >= 2; }, "first focus");
+            CHECK(trace == "AA");
+            post_key(a, WM_KEYDOWN, VK_SPACE, 0x00390001);
+            until([&] { return first.IsPressed(); }, "press in A");
+
+            focus_first(b);
+            until([&] { return trace.size() >= 5; }, "transfer to B");
+            CHECK(trace == "AAaBB" && !a.source.HasFocus() && first.IsPressed());
+            CHECK(first.FocusState() == xaml::FocusState::Keyboard && second.FocusState() == xaml::FocusState::Keyboard);
+            post_key(b, WM_KEYUP, VK_SPACE, 0xc0390001);
+            post_key(b, WM_KEYDOWN, VK_SPACE, 0x00390001);
+            until([&] { return second.IsPressed(); }, "press in B");
+            post_key(b, WM_KEYUP, VK_SPACE, 0xc0390001);
+            until([&] { return trace.size() >= 6; }, "click in B");
+            CHECK(trace == "AAaBBY" && first.IsPressed() && !second.IsPressed());
+
+            focus_first(a);
+            until([&] { return trace.size() >= 9; }, "return to A");
+            CHECK(trace == "AAaBBYbAA" && !b.source.HasFocus());
+            b.close();
+            CHECK(second.FocusState() == xaml::FocusState::Unfocused && a.source.HasFocus());
+            post_key(a, WM_KEYDOWN, VK_SPACE, 0x00390001);
+            post_key(a, WM_KEYUP, VK_SPACE, 0xc0390001);
+            until([&] { return trace.size() >= 10; }, "click in A");
+            CHECK(trace == "AAaBBYbAAX" && !first.IsPressed());
+            a.close();
+            until([&] { return trace.size() >= 11; }, "unload A");
+        }
+        ui.stop();
+        CHECK(trace == "AAaBBYbAAXa");
+        std::printf("result focus %s\n", trace.c_str());
+    }
+
     void keyboard()
     {
         Thread ui;
@@ -382,30 +449,16 @@ namespace
 
             island.panel.Child(button);
             until([&] { return button.IsLoaded() && button.ActualWidth() > 0; }, "button layout");
-            auto focus = [&]
-            {
-                hosting::XamlSourceFocusNavigationRequest request(hosting::XamlSourceFocusNavigationReason::First);
-                CHECK(source.NavigateFocus(request).WasFocusMoved());
-                CHECK(source.HasFocus() && button.FocusState() == xaml::FocusState::Keyboard);
-            };
-            focus();
-            CHECK(trace.empty());
+            focus_first(island);
+            CHECK(button.FocusState() == xaml::FocusState::Keyboard && trace.empty());
             expect("GG");
-            // Only post to this test island's focused input site on this UI thread.
-            auto key = [&](UINT message, WPARAM key, LPARAM status)
-            {
-                auto target = GetFocus();
-                CHECK(target && IsChild(island.hwnd, target));
-                CHECK(GetWindowThreadProcessId(target, nullptr) == GetCurrentThreadId());
-                check_bool(PostMessageW(target, message, key, status));
-            };
-            key(WM_KEYDOWN, VK_SPACE, 0x00390001);
+            post_key(island, WM_KEYDOWN, VK_SPACE, 0x00390001);
             expect("GGPD+");
-            key(WM_KEYUP, VK_SPACE, 0xc0390001);
+            post_key(island, WM_KEYUP, VK_SPACE, 0xc0390001);
             expect("GGPD+QUC-");
-            key(WM_KEYDOWN, VK_RETURN, 0x001c0001);
+            post_key(island, WM_KEYDOWN, VK_RETURN, 0x001c0001);
             expect("GGPD+QUC-PD+");
-            key(WM_KEYUP, VK_RETURN, 0xc01c0001);
+            post_key(island, WM_KEYUP, VK_RETURN, 0xc01c0001);
             expect("GGPD+QUC-PD+QUC-");
 
             island.panel.Child(nullptr);
@@ -413,7 +466,7 @@ namespace
             CHECK(button.FocusState() == xaml::FocusState::Unfocused && source.HasFocus());
             island.panel.Child(button);
             until([&] { return button.IsLoaded(); }, "reattach");
-            focus();
+            focus_first(island);
             expect("GGPD+QUC-PD+QUC-LG");
             button.UnregisterPropertyChangedCallback(pressed, token);
             island.panel.Child(nullptr);
@@ -624,6 +677,7 @@ int wmain(int argc, wchar_t** argv) try
     if (scenario == L"app" || scenario == L"metadata" || App::checkThemes) application(scenario == L"metadata");
     else if (scenario == L"pixels") pixels();
     else if (scenario == L"keyboard") keyboard();
+    else if (scenario == L"focus") transfer_focus();
     else if (scenario == L"automation") automation();
     else if (scenario == L"sequential" || scenario == L"concurrent") concurrent(scenario == L"concurrent");
     else roots(scenario == L"visible");

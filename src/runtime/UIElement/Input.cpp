@@ -36,24 +36,28 @@ namespace mux::runtime
     {
         if (value && (!root || value.XamlRoot() != root || !Node::node(value).enabled() ||
             value.Visibility() != xaml::Visibility::Visible)) return false;
+        // Each island remembers its logical target while a different input site
+        // has keyboard focus. Window activation is a separate notification.
         auto old = focused.get();
-        if (old == value) return true;
+        auto controller = composition && root ? input::InputFocusController::GetForIsland(root.ContentIsland()) :
+            input::InputFocusController{ nullptr };
+        bool active = !controller || controller.HasFocus();
+        if (old == value && (!value || active)) return true;
         focused = value;
-        if (old) Node::node(old).set_focus(xaml::FocusState::Unfocused);
-        if (value && focused.get() == value)
+        if (old && old != value) Node::node(old).set_focus(xaml::FocusState::Unfocused, active);
+        if (!value || focused.get() != value) return !value;
+        auto& target = Node::node(value);
+        target.set_focus(state, active);
+        if (!active && focused.get() == value)
         {
-            Node::node(value).set_focus(state);
-            if (composition && root && focused.get() == value)
+            if (!controller.TrySetFocus())
             {
-                auto controller = input::InputFocusController::GetForIsland(root.ContentIsland());
-                if (!controller.HasFocus() && !controller.TrySetFocus())
-                {
-                    focus(nullptr, xaml::FocusState::Unfocused);
-                    return false;
-                }
+                if (focused.get() == value) focus(nullptr, xaml::FocusState::Unfocused);
+                return false;
             }
+            if (focused.get() == value) target.notify_focus(true);
         }
-        return true;
+        return focused.get() == value;
     }
 }
 
@@ -64,10 +68,14 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         return host() && state != Xaml::FocusState::Unfocused && host()->focus(self(), state);
     }
 
-    void UIElement::set_focus(Xaml::FocusState state)
+    void UIElement::set_focus(Xaml::FocusState state, bool notify)
     {
         update(FocusStateDescriptor, Source::Inherited, box_value(state));
-        bool got = state != Xaml::FocusState::Unfocused;
+        if (notify) notify_focus(state != Xaml::FocusState::Unfocused);
+    }
+
+    void UIElement::notify_focus(bool got)
+    {
         if (got && peer.get()) peer.get().RaiseAutomationEvent(Automation::Peers::AutomationEvents::AutomationFocusChanged);
         auto args = make_self<RoutedEventArgs>();
         args->original.set(self());

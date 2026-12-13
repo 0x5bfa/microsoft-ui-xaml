@@ -421,6 +421,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
     void ButtonBase::OnPointerCaptureLost(Input::PointerRoutedEventArgs const&) { if (pressedKey == Key::None) pressed(false); }
     void ButtonBase::OnLostFocus(Xaml::RoutedEventArgs const&)
     {
+        if (FocusState() != Xaml::FocusState::Unfocused) return;
         pressedKey = Key::None;
         pressed(false);
     }

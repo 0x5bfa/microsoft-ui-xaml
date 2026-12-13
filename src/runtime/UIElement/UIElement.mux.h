@@ -141,7 +141,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         Xaml::Vector3Transition ScaleTransition() { return scaleTransition; }
         void ScaleTransition(Xaml::Vector3Transition const& value) { scaleTransition = value; }
         bool Focus(Xaml::FocusState const& state);
-        void set_focus(Xaml::FocusState state);
+        void set_focus(Xaml::FocusState state, bool notify);
+        void notify_focus(bool gained);
         UI::Input::InputCursor ProtectedCursor() { return cursor; }
         void ProtectedCursor(UI::Input::InputCursor const& value);
         UI::Input::InputCursor cursor{ nullptr };
