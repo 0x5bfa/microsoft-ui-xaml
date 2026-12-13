@@ -104,6 +104,9 @@ public sealed class GenerationTests
         }
         var files = Snapshot(input.Output);
         CollectionAssert.AreEqual(Snapshot(Path.Combine(Candidate, "mux")), files);
+        var projections = Generated("WinUI.projections.g.h");
+        StringAssert.Contains(projections, "#include <winrt/Microsoft.UI.Xaml.Controls.h>");
+        Assert.IsFalse(projections.Contains(".mux.", StringComparison.Ordinal));
         foreach (var component in input.Components.Where(c => c.Implemented?.FirstOrDefault() == "@auto"))
         {
             var name = component.Name.Split('.')[^1];

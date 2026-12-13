@@ -630,6 +630,12 @@ internal sealed partial class Generator(GenerationInput input)
             }
             """;
         files.Add("WinUI.types.g.h", code);
+        // XBF consumes projected constructors and members only. Do not include
+        // implementation headers or maintain a second list of namespaces.
+        var namespaces = emitted.Select(name => name[..name.LastIndexOf('.')])
+            .Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal);
+        files.Add("WinUI.projections.g.h", "#pragma once\n" +
+            string.Concat(namespaces.Select(name => $"#include <winrt/{name}.h>\n")));
         XNamespace assembly = "urn:schemas-microsoft-com:asm.v1";
         XNamespace winrt = "urn:schemas-microsoft-com:winrt.v1";
         var manifest = new XElement(assembly + "assembly", new XAttribute("manifestVersion", "1.0"),

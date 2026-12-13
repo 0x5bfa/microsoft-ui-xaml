@@ -19,12 +19,8 @@
 #include "runtime/WinRT/Host.h"
 #include "runtime/XamlTypeInfo/Metadata.h"
 #include "runtime/TextElement/TextElement.mux.h"
-#include <winrt/Microsoft.UI.Xaml.XamlTypeInfo.h>
+#include "WinUI.projections.g.h"
 #include <winrt/Microsoft.UI.Xaml.Interop.h>
-#ifdef MUX_PRERELEASE
-#include <winrt/Microsoft.UI.Private.Controls.h>
-#include <winrt/Microsoft.UI.Xaml.Controls.Tabular.h>
-#endif
 #include <sstream>
 
 namespace mux::runtime
