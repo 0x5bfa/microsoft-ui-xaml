@@ -106,6 +106,7 @@
   "Controls.TimePickerFlyoutPresenter": "",
   "Controls.DatePickedEventArgs": "OldDate NewDate",
   "Controls.TimePickedEventArgs": "OldTime NewTime",
+  "Controls.SelectionChangedEventArgs": "*",
   "Controls.ItemsPickedEventArgs": "AddedItems RemovedItems",
   "Media.ImageSource": "",
   "Media.Imaging.BitmapSource": "SetSource SetSourceAsync",
