@@ -1,0 +1,9 @@
+{
+  "Controls.Primitives.DragStartedEventArgs": "*",
+  "Controls.Primitives.DragDeltaEventArgs": "*",
+  "Controls.Primitives.DragCompletedEventArgs": "*",
+  "Controls.Primitives.Thumb": "CancelDrag",
+  "Controls.Primitives.RepeatButton": "",
+  "Automation.Peers.ThumbAutomationPeer": "",
+  "Automation.Peers.RepeatButtonAutomationPeer": "Invoke"
+}
