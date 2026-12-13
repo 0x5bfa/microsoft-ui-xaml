@@ -4,4 +4,18 @@
     <Error Condition="'$(Platform)' != 'x64'" Text="Select x64 for the M3 candidate." />
     <Error Condition="!Exists('$(WinUISdkBin)midlrt.exe')" Text="Install Windows SDK $(WinUISdkVersion)." />
   </Target>
+  <!-- Keep NuGet's restore inputs for Rebuild. Standard Clean does not know
+       about the projection tools, published AOT client or staged payloads. -->
+  <Target Name="CleanWinUIProject" AfterTargets="Clean" Condition="'$(WinUIOutput)' != ''">
+    <ItemGroup>
+      <GeneratedFile Include="$(WinUIObj)**\*" Exclude="$(WinUIObj)*.nuget.*;$(WinUIObj)project.assets.json" />
+    </ItemGroup>
+    <Delete Files="@(GeneratedFile)" />
+    <RemoveDir Directories="$(WinUIBin)$(MSBuildProjectName)" />
+    <RemoveDir Directories="$(WinUIOutput)obj\aot;$(WinUIBin)AOT" Condition="'$(MSBuildProjectName)' == 'LifetimeTests'" />
+    <RemoveDir Directories="$(WinUIClient);$(WinUIOutput)comparison" Condition="'$(MSBuildProjectName)' == 'LegacyApp'" />
+    <RemoveDir Directories="$(WinUICandidate)validation" Condition="'$(MSBuildProjectName)' == 'WinUI.Projection'" />
+    <Delete Files="$(WinUICandidate)$(TargetName).exp;$(WinUICandidate)$(TargetName).lib"
+            Condition="'$(OutDir)' == '$(WinUICandidate)'" />
+  </Target>
 </Project>
