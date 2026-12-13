@@ -9,14 +9,14 @@
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
-    struct ItemCollection : mux::runtime::TrackedVector<ItemCollection, IInspectable,
+    struct ItemCollection : mux::runtime::TrackedVector<ItemCollection, mux::runtime::Object,
         ItemCollectionT<ItemCollection, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
         using Handler = winrt::Windows::Foundation::Collections::VectorChangedEventHandler<IInspectable>;
         using Observable = winrt::Windows::Foundation::Collections::IObservableVector<IInspectable>;
         using Change = winrt::Windows::Foundation::Collections::CollectionChange;
         using Args = winrt::Windows::Foundation::Collections::IVectorChangedEventArgs;
-        using Base = mux::runtime::TrackedVector<ItemCollection, IInspectable,
+        using Base = mux::runtime::TrackedVector<ItemCollection, mux::runtime::Object,
             ItemCollectionT<ItemCollection, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>;
         struct ChangeArgs : winrt::implements<ChangeArgs, Args>
         {

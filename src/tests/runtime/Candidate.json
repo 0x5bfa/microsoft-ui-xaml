@@ -43,6 +43,8 @@
   "Controls.DataTemplateSelector": "*",
   "Controls.StyleSelector": "*",
   "Controls.ItemCollection": "*",
+  "Controls.GroupStyle": "*",
+  "Controls.GroupStyleSelector": "*",
   "Controls.ItemsPanelTemplate": "*",
   "FrameworkTemplate": "*",
   "Controls.Primitives.ToggleButton": "OnToggle",

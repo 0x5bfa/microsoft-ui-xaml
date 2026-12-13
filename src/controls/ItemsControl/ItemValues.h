@@ -4,6 +4,7 @@
 #pragma once
 
 #include "runtime/BindingExpression/BindingExpression.mux.h"
+#include <winrt/Microsoft.UI.Xaml.Interop.h>
 
 namespace mux::runtime
 {
@@ -55,8 +56,20 @@ namespace mux::runtime
     {
         std::vector<Object> items;
         if (!source) return items;
-        for (auto const& item : source.as<winrt::Windows::Foundation::Collections::IIterable<Object>>())
-            items.push_back(item);
+        if (auto iterable = source.try_as<winrt::Windows::Foundation::Collections::IIterable<Object>>())
+        {
+            for (auto const& item : iterable) items.push_back(item);
+        }
+        else if (auto bindable = source.try_as<xaml::Interop::IBindableIterable>())
+        {
+            auto cursor = bindable.First();
+            while (cursor.HasCurrent())
+            {
+                items.push_back(cursor.Current());
+                cursor.MoveNext();
+            }
+        }
+        else throw winrt::hresult_invalid_argument(L"ItemsSource must be iterable.");
         return items;
     }
 }
