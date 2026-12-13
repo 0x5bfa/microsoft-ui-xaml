@@ -716,6 +716,33 @@ namespace
         CHECK(std::isnan(button.Width()) && dict.Size() == 1);
     }
 
+    void scrolling()
+    {
+        Host host({ 80, 40 });
+        controls::ScrollViewer view;
+        view.VerticalScrollBarVisibility(controls::ScrollBarVisibility::Auto);
+        controls::Border child;
+        child.Height(120);
+        view.Content(child);
+        host.content(view);
+        host.render();
+        CHECK(view.ViewportHeight() == 40 && view.ScrollableHeight() == 80);
+        int changes{};
+        view.ViewChanged([&](auto const&, auto const& args) { CHECK(!args.IsIntermediate()); ++changes; });
+        CHECK(view.ChangeView(nullptr, 30., nullptr, true));
+        host.render();
+        CHECK(changes == 1 && child.ActualOffset().y == -30);
+        view.RegisterAnchorCandidate(child);
+        CHECK(view.CurrentAnchor() == child);
+        view.UnregisterAnchorCandidate(child);
+        CHECK(!view.CurrentAnchor());
+        view.ScrollToVerticalOffset(300);
+        CHECK(view.VerticalOffset() == 80 && changes == 2);
+        child.Height(25);
+        host.render();
+        CHECK(!view.VerticalOffset() && !view.ScrollableHeight() && changes == 3);
+    }
+
     void icon_sources()
     {
         controls::FontIconSource source;
@@ -984,6 +1011,7 @@ int wmain(int argc, wchar_t** argv) try
     });
     run(L"controls", []
     {
+        scrolling();
         icon_sources();
         presenter();
         navigation();

@@ -102,7 +102,7 @@
   "VisualTransition": "*",
   "Controls.Primitives.NavigationViewItemPresenter": "",
   "Controls.FlyoutPresenter": "",
-  "Controls.ScrollViewer": "",
+  "Controls.ScrollViewer": "ChangeView ScrollToHorizontalOffset ScrollToVerticalOffset ZoomToFactor CurrentAnchor RegisterAnchorCandidate UnregisterAnchorCandidate InvalidateScrollInfo",
   "Controls.ItemsRepeater": "",
   "Controls.Layout": "",
   "Controls.VirtualizingLayout": "",
@@ -133,5 +133,10 @@
   "Controls.FontIconSource": "",
   "Controls.AnimatedVisuals.AnimatedBackVisualSource": "",
   "Controls.AnimatedVisuals.AnimatedGlobalNavigationButtonVisualSource": "",
-  "Controls.AnimatedVisuals.AnimatedChevronUpDownSmallVisualSource": ""
+  "Controls.AnimatedVisuals.AnimatedChevronUpDownSmallVisualSource": "",
+  "Controls.ScrollContentPresenter": "CanVerticallyScroll CanHorizontallyScroll ExtentWidth ExtentHeight ViewportWidth ViewportHeight HorizontalOffset VerticalOffset ScrollOwner LineUp LineDown LineLeft LineRight PageUp PageDown PageLeft PageRight MouseWheelUp MouseWheelDown MouseWheelLeft MouseWheelRight SetHorizontalOffset SetVerticalOffset MakeVisible",
+  "Controls.Primitives.RangeBase": "OnMinimumChanged OnMaximumChanged OnValueChanged",
+  "Controls.Primitives.ScrollBar": "",
+  "Controls.ScrollViewerViewChangedEventArgs": "*",
+  "Controls.Primitives.RangeBaseValueChangedEventArgs": "*"
 }
