@@ -9,7 +9,9 @@
 #include "runtime/Application/Application.mux.h"
 #include "runtime/Binding/Binding.mux.h"
 #include "runtime/BindingExpressionBase/BindingExpressionBase.mux.h"
+#include "runtime/CustomXamlResourceLoader/CustomXamlResourceLoader.mux.h"
 #include "runtime/DataTemplate/DataTemplate.mux.h"
+#include "runtime/MarkupExtension/MarkupServices.h"
 #include "runtime/DependencyObject/DependencyObject.mux.h"
 #include "runtime/FrameworkElement/FrameworkElement.mux.h"
 #include "runtime/ResourceDictionary/ResourceDictionary.mux.h"
@@ -315,6 +317,7 @@ namespace mux::runtime
         struct LocalMember { uint32_t owner; hstring name; };
         using Provider = xaml::Markup::IXamlMetadataProvider;
         std::vector<hstring> types;
+        std::vector<hstring> uris;
         std::vector<LocalMember> members;
         weak_ref<Provider> provider;
 
@@ -351,7 +354,6 @@ namespace mux::runtime
                 clr.push_back(at(strings, namespaces.read<uint32_t>()));
             }
             auto xml = table(5);
-            std::vector<hstring> uris;
             for (auto count = xml.read<uint32_t>(); count; --count)
                 uris.push_back(at(strings, xml.read<uint32_t>()));
             auto typeTable = table(3);
@@ -565,7 +567,7 @@ namespace mux::runtime
             throw hresult_out_of_bounds(L"Missing XBF resource " + unbox_value<hstring>(key));
         }
 
-        void dictionary(Reader& nodes, Dictionary const& value, Resources const& scope)
+        void dictionary(Reader& nodes, Dictionary const& value, Resources const& scope, markup::Namespaces const& namespaces)
         {
             auto index = deferred_stream(nodes);
             auto version = nodes.number();
@@ -581,11 +583,11 @@ namespace mux::runtime
                     xaml::implementation::ResourceDictionary::Key key{ name, type };
                     auto offset = nodes.number();
                     stream(index, offset);
-                    auto create = [self = shared_from_this(), scope, index, offset](Dictionary const& owner)
+                    auto create = [self = shared_from_this(), scope, index, offset, namespaces](Dictionary const& owner)
                     {
                         auto resources = scope;
                         if (resources.empty() || !resources.back().get()) resources.emplace_back(owner);
-                        return self->run(self->stream(index, offset), nullptr, nullptr, resources, true);
+                        return self->run(self->stream(index, offset), nullptr, nullptr, resources, true, nullptr, false, namespaces);
                     };
                     if (!dict->deferred.emplace(key, create).second) throw hresult_invalid_argument();
                 }
@@ -599,7 +601,7 @@ namespace mux::runtime
             for (auto const& key : eager) value.Lookup(box_value(key));
         }
 
-        void style(Reader& nodes, xaml::Style const& value, Resources const& scope)
+        void style(Reader& nodes, xaml::Style const& value, Resources const& scope, markup::Namespaces const& namespaces)
         {
             auto index = deferred_stream(nodes);
             if (nodes.number() != 11) throw hresult_not_implemented(L"XBF style version");
@@ -613,7 +615,7 @@ namespace mux::runtime
                 if (flags & 0x40)
                 {
                     if (flags & 0xf) throw hresult_invalid_argument();
-                    auto item = run(stream(index, nodes.number()), nullptr, nullptr, scope, true);
+                    auto item = run(stream(index, nodes.number()), nullptr, nullptr, scope, true, nullptr, false, namespaces);
                     setters.Append(item.as<xaml::Setter>());
                     continue;
                 }
@@ -633,7 +635,7 @@ namespace mux::runtime
                 case 0x20: payload = constant(nodes); break;
                 case 0x04: payload = box_value(string(nodes)); break;
                 case 0x08:
-                    payload = run(stream(index, nodes.number()), nullptr, nullptr, scope, true);
+                    payload = run(stream(index, nodes.number()), nullptr, nullptr, scope, true, nullptr, false, namespaces, property);
                     break;
                 case 0x01: case 0x02:
                 {
@@ -935,9 +937,16 @@ namespace mux::runtime
             if (run(stream(0), component, nullptr, {}, false) != component) throw hresult_invalid_argument();
         }
 
-        Object run(Reader nodes, Object const& component, Control const& parent, Resources const& outer, bool single, Reader* remaining = nullptr, bool templateScope = false)
+        Object run(Reader nodes, Object const& component, Control const& parent, Resources const& outer, bool single, Reader* remaining = nullptr,
+            bool templateScope = false, markup::Namespaces namespaces = {}, Identifier const& styleProperty = nullptr)
         {
             auto connector = component.try_as<xaml::Markup::IComponentConnector>();
+            std::vector<std::pair<size_t, markup::Namespaces>> scopes;
+            markup::Namespaces extensionNamespaces;
+            auto target_member = [&](uint16_t id)
+            {
+                return (id & 0x8000) ? markup::target_member(property_reference(id)) : local_member(id);
+            };
             std::vector<Object> stack;
             auto scope_root = [&]
             {
@@ -950,6 +959,14 @@ namespace mux::runtime
                 if (stack.empty()) throw hresult_invalid_argument();
                 return stack.back();
             };
+            auto leave_scope = [&]
+            {
+                if (!scopes.empty() && scopes.back().first == stack.size())
+                {
+                    namespaces = std::move(scopes.back().second);
+                    scopes.pop_back();
+                }
+            };
             uint32_t offset{};
             uint8_t op{};
             while (!nodes.data.empty()) try
@@ -959,9 +976,13 @@ namespace mux::runtime
                 switch (op)
                 {
                 case 3: case 18: // AddNamespace, PushScopeAddNamespace
-                    nodes.read<uint16_t>();
-                    nodes.text();
+                {
+                    if (op == 18) scopes.emplace_back(stack.size(), namespaces);
+                    auto uri = nodes.read<uint16_t>();
+                    auto prefix = nodes.text();
+                    namespaces[prefix] = at(uris, uri);
                     break;
+                }
                 case 11: // CheckPeerType
                     if (nodes.text() != get_class_name(component)) throw hresult_invalid_argument();
                     break;
@@ -977,6 +998,25 @@ namespace mux::runtime
                         break;
                     }
                     if (!(type & 0x8000)) stack.push_back(construct_local(type));
+                    else if ((type & 0x7fff) == symbols::CustomResource)
+                    {
+                        // The internal XBF extension has only a key and no projected runtime class.
+                        auto tag = nodes.read<uint8_t>();
+                        if ((tag != 26 && tag != 27) || nodes.stable() != symbols::CustomResource_ResourceKey)
+                            throw hresult_invalid_argument(L"Invalid CustomResource key");
+                        auto key = unbox_value<hstring>(constant(nodes));
+                        expect(nodes, 33);
+                        if (single && stack.empty() && styleProperty)
+                            return markup::custom_resource(key, nullptr, markup::target_member(styleProperty));
+                        expect(nodes, 32);
+                        auto id = nodes.read<uint16_t>();
+                        auto target = current();
+                        auto setter = target.try_as<xaml::Setter>();
+                        if (setter && setter.Property() && id == (0x8000 | symbols::Setter_Value))
+                            set(target, id, markup::custom_resource(key, nullptr, markup::target_member(setter.Property())));
+                        else set(target, id, markup::custom_resource(key, target, target_member(id)));
+                        leave_scope();
+                    }
                     else if ((type & 0x7fff) == symbols::TemplateBinding)
                     {
                         if (!parent) throw hresult_invalid_argument();
@@ -987,6 +1027,7 @@ namespace mux::runtime
                         expect(nodes, 33);
                         expect(nodes, 32);
                         template_binding(parent, current(), nodes.read<uint16_t>(), source);
+                        leave_scope();
                     }
                     else if ((type & 0x7fff) == symbols::DeferredElement)
                     {
@@ -1001,13 +1042,13 @@ namespace mux::runtime
                         expect(nodes, 8);
                         auto children = current().as<xaml::Controls::UIElementCollection>();
                         auto scope = dictionaries(stack, outer);
-                        auto resolve = [self = shared_from_this(), index, scope, items = make_weak(children),
+                        auto resolve = [self = shared_from_this(), index, scope, namespaces, items = make_weak(children),
                             owner = make_weak(parent), position = children.Size(), realized = std::make_shared<weak_ref<Visual>>()]() -> Object
                         {
                             if (auto child = realized->get()) return child;
                             auto list = items.get();
                             if (!list) return nullptr;
-                            auto child = self->run(self->stream(index), nullptr, owner.get(), scope, true).as<Visual>();
+                            auto child = self->run(self->stream(index), nullptr, owner.get(), scope, true, nullptr, false, namespaces).as<Visual>();
                             *realized = child;
                             if (auto element = child.try_as<Element>())
                                 get_self<xaml::implementation::FrameworkElement>(element)->defer = [items, realized]
@@ -1024,6 +1065,7 @@ namespace mux::runtime
                             catch (...) { *realized = {}; throw; }
                             return child;
                         };
+                        leave_scope();
                         if (realize == 2) resolve();
                         if (!scope_root()->namedObjects.emplace(name, std::move(resolve)).second) throw hresult_invalid_argument();
                     }
@@ -1082,18 +1124,18 @@ namespace mux::runtime
                     break;
                 }
                 case 15: // SetCustomRuntimeData
-                    if (auto owner = current().try_as<xaml::Style>()) style(nodes, owner, dictionaries(stack, outer));
+                    if (auto owner = current().try_as<xaml::Style>()) style(nodes, owner, dictionaries(stack, outer), namespaces);
                     else if (auto groups = current().try_as<Groups>()) visual_states(nodes, groups, dictionaries(stack, outer));
-                    else dictionary(nodes, current().as<Dictionary>(), dictionaries(stack, outer));
+                    else dictionary(nodes, current().as<Dictionary>(), dictionaries(stack, outer), namespaces);
                     break;
                 case 17: // SetDeferredProperty on a framework template.
                 {
                     nodes.stable();
                     auto index = deferred_stream(nodes);
                     auto scope = dictionaries(stack, outer);
-                    auto create = [self = shared_from_this(), index, scope](Control const& control)
+                    auto create = [self = shared_from_this(), index, scope, namespaces](Control const& control)
                     {
-                        return self->run(self->stream(index), nullptr, control, scope, false, nullptr, true).as<Visual>();
+                        return self->run(self->stream(index), nullptr, control, scope, false, nullptr, true, namespaces).as<Visual>();
                     };
                     if (auto control = current().try_as<xaml::Controls::ControlTemplate>())
                         get_self<xaml::Controls::implementation::ControlTemplate>(control)->build = create;
@@ -1138,10 +1180,14 @@ namespace mux::runtime
                 }
                 case 32: // SetValueFromMarkupExtension
                 {
+                    auto id = nodes.read<uint16_t>();
+                    if (pending.try_as<xaml::Markup::IMarkupExtension>())
+                        pending = markup::provide_value(pending, current(), target_member(id), stack.front(),
+                            baseUri, provider.get(), extensionNamespaces);
                     if (auto binding = pending.try_as<xaml::Data::BindingBase>())
                     {
                         auto target = current().as<xaml::DependencyObject>();
-                        auto dp = property_reference(nodes);
+                        auto dp = property_reference(id);
                         if (auto element = target.try_as<Element>())
                         {
                             get_self<xaml::implementation::FrameworkElement>(element)->templatedParent = parent;
@@ -1149,7 +1195,7 @@ namespace mux::runtime
                         }
                         else get_self<xaml::implementation::DependencyObject>(target)->bind(dp, binding, parent);
                     }
-                    else set(current(), nodes.read<uint16_t>(), pending);
+                    else set(current(), id, pending);
                     pending = nullptr;
                     break;
                 }
@@ -1196,14 +1242,16 @@ namespace mux::runtime
                 }
                 case 33:
                     pending = current();
+                    if (pending.try_as<xaml::Markup::IMarkupExtension>()) extensionNamespaces = namespaces;
                     stack.pop_back();
+                    leave_scope();
                     if (single && stack.empty())
                     {
                         if (remaining) *remaining = nodes;
                         return pending;
                     }
                     break;
-                case 2: current(); stack.pop_back(); break;
+                case 2: current(); stack.pop_back(); leave_scope(); break;
                 case 10: // AddToDictionaryWithKey
                     current().as<winrt::Windows::Foundation::Collections::IMap<Object, Object>>().Insert(constant(nodes), pending);
                     pending = nullptr;

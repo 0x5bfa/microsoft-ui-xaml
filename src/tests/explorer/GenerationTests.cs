@@ -101,6 +101,9 @@ public sealed class GenerationTests
         StringAssert.Contains(number, "winrt::box_value(std::numeric_limits<double>::max())");
         StringAssert.Contains(number, "winrt::box_value(-std::numeric_limits<double>::max())");
         StringAssert.Contains(number, "winrt::box_value(std::numeric_limits<double>::quiet_NaN())");
+        var symbols = Generated("WinUI.states.g.inl");
+        StringAssert.Contains(symbols, "CustomResource = 193;");
+        StringAssert.Contains(symbols, "CustomResource_ResourceKey = 360;");
         var metadata = Generated("WinUI.metadata.g.inl");
         StringAssert.Contains(metadata, "&append<winrt::Windows::Foundation::Collections::IVector<winrt::Microsoft::UI::Xaml::UIElement>>");
         StringAssert.Contains(metadata, "L\"Microsoft.UI.Xaml.Controls.Border\", L\"Microsoft.UI.Xaml.FrameworkElement\", L\"Child\"");
