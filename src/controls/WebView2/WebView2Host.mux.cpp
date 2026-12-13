@@ -72,7 +72,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             {
                 visual = compositor.CreateContainerVisual();
                 if (SUCCEEDED(splice->CreateDCompVisualUnderMUCVisual(
-                    reinterpret_cast<::IUnknown*>(get_abi(visual)), device.get(), target.put()))) return;
+                    reinterpret_cast<::IUnknown*>(winrt::get_abi(visual)), device.get(), target.put()))) return;
                 visual = nullptr;
             }
 
