@@ -21,5 +21,6 @@
   "Controls.Tabular.TableViewColumnReorderedEventArgs": "*",
   "Controls.Tabular.TableViewGroupExpandingEventArgs": "*",
   "Controls.Tabular.TableViewGroupCollapsedEventArgs": "*",
-  "Controls.Tabular.TableViewGroupInfo": "*"
+  "Controls.Tabular.TableViewGroupInfo": "*",
+  "Controls.Tabular.TableView": "Select Deselect IsSelected DeselectAll IndexOf StartBringItemIntoView ExpandGroup CollapseGroup ExpandAllGroups CollapseAllGroups SortByColumn ToggleSortDirection ClearSort"
 }
