@@ -445,39 +445,43 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         default: return;
         }
 
-        auto focus = [&](int32_t target)
-        {
-            auto item = repeater.TryGetElement(target);
-            if (!item || !node(item).enabled() || item.Visibility() != Xaml::Visibility::Visible ||
-                !item.Focus(Xaml::FocusState::Keyboard)) return false;
-            if (!(GetKeyState(VK_CONTROL) & 0x8000)) select(target);
-            e.Handled(true);
-            return true;
-        };
+        using Direction = Input::FocusNavigationDirection;
+        auto original = e.OriginalKey();
+        bool gamepad = original == Key::GamepadDPadLeft || original == Key::GamepadDPadRight ||
+            original == Key::GamepadDPadUp || original == Key::GamepadDPadDown;
         if (spatial)
         {
-            auto origin = node(child).absolute();
-            std::vector<std::pair<double, int32_t>> candidates;
-            for (auto const& item : node(repeater).children())
+            // Search within the repeater, below the group's TabFocusNavigation=Once boundary.
+            Input::FindNextElementOptions options;
+            options.SearchRoot(repeater);
+            if (Input::FocusManager::TryMoveFocus(direction < 0 ? Direction::Left : Direction::Right, options))
             {
-                auto rect = node(item).absolute();
-                auto dx = (rect.X - origin.X) * static_cast<float>(direction);
-                if (dx <= 0) continue;
-                auto dy = rect.Y - origin.Y;
-                candidates.emplace_back(double(dx) * dx + double(dy) * dy, repeater.GetElementIndex(item));
+                e.Handled(true);
+                return;
             }
-            std::sort(candidates.begin(), candidates.end());
-            for (auto const& candidate : candidates) if (focus(candidate.second)) return;
         }
         else
         {
             for (int32_t i = index + direction; i >= 0 && i < view.Count(); i += direction)
-                if (focus(i)) return;
+            {
+                auto item = repeater.TryGetElement(i);
+                if (item && item.Focus(Xaml::FocusState::Keyboard))
+                {
+                    e.Handled(true);
+                    return;
+                }
+            }
         }
-        // Keep keyboard navigation inside the group. Let gamepad edge navigation bubble.
-        auto original = e.OriginalKey();
-        e.Handled(original != Key::GamepadDPadLeft && original != Key::GamepadDPadRight &&
-            original != Key::GamepadDPadUp && original != Key::GamepadDPadDown);
+        if (!gamepad)
+        {
+            e.Handled(true);
+            return;
+        }
+        Input::FindNextElementOptions outside;
+        if (auto rootValue = XamlRoot()) outside.SearchRoot(rootValue.Content());
+        auto next = spatial ? (direction < 0 ? Direction::Left : Direction::Right) :
+            (direction < 0 ? Direction::Previous : Direction::Next);
+        e.Handled(Input::FocusManager::TryMoveFocus(next, outside));
     }
 }
 
