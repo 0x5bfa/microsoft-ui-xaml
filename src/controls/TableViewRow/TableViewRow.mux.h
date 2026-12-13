@@ -9,6 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
 {
     struct TableViewRow : generated::TableViewRowT<TableViewRow>
     {
+        Peer OnCreateAutomationPeer() override;
         Visual default_content() override { return cells.get(); }
         void selected(bool value) { update(IsSelectedDescriptor, Source::Inherited, box_value(value)); }
         mux::runtime::tracker_ref<Tabular::TableViewCellsPanel> cells{ tracking };

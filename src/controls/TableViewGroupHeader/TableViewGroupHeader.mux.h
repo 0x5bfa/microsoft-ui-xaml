@@ -9,6 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
 {
     struct TableViewGroupHeader : generated::TableViewGroupHeaderT<TableViewGroupHeader>
     {
+        Peer OnCreateAutomationPeer() override;
         void expanded(bool enabled, bool value)
         {
             update(IsExpandableDescriptor, Source::Inherited, box_value(enabled));

@@ -9,6 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
 {
     struct TableViewColumnHeader : generated::TableViewColumnHeaderT<TableViewColumnHeader>
     {
+        Peer OnCreateAutomationPeer() override;
         Tabular::TableViewColumn Column() { return column.get(); }
         mux::runtime::tracker_ref<Tabular::TableViewColumn> column{ tracking };
     };

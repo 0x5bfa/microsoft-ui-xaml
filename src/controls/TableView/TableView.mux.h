@@ -9,6 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
 {
     struct TableView : generated::TableViewT<TableView>
     {
+        Peer OnCreateAutomationPeer() override;
         using Column = Tabular::TableViewColumn;
         using Direction = Tabular::SortDirection;
         using List = winrt::Windows::Foundation::Collections::IVector<Object>;

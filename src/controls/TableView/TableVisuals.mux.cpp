@@ -235,6 +235,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
         for (auto const& field : visible_columns())
         {
             Controls::Border cell;
+            node(cell).peer.set(Tabular::TableViewCellAutomationPeer(cell));
             cell.Width(field.ActualWidth());
             cell.Padding({ 8, 2, 8, 2 });
             if (vertical || horizontal)
