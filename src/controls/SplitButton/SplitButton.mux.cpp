@@ -6,6 +6,7 @@
 #include "controls/FlyoutBase/FlyoutBase.mux.h"
 #include "controls/InfoBar/BarResources.h"
 #include "controls/SplitButton/SplitButton.mux.h"
+#include "controls/SplitButtonTestApi/SplitButtonTestApi.mux.h"
 #include "controls/ToggleSplitButton/ToggleSplitButton.mux.h"
 #include "Controls.SplitButtonClickEventArgs.mux.g.h"
 #include "Controls.ToggleSplitButtonIsCheckedChangedEventArgs.mux.g.h"
@@ -176,6 +177,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void SplitButton::Part::disconnect()
     {
         click.revoke();
+        entered.revoke();
+        exited.revoke();
+        pointerPressed.revoke();
+        released.revoke();
+        canceled.revoke();
+        captureLost.revoke();
         if (auto value = button.get())
         {
             value.UnregisterPropertyChangedCallback(ButtonType::IsPressedProperty(), pressed);
@@ -202,6 +209,16 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         {
             if (auto owner = weak.get()) owner->update_state(true);
         };
+        auto pointer = [weak = get_weak()](auto const&, Input::PointerRoutedEventArgs const& args)
+        {
+            if (auto owner = weak.get()) owner->update_pointer(args);
+        };
+        part.entered = value.PointerEntered(auto_revoke, pointer);
+        part.exited = value.PointerExited(auto_revoke, pointer);
+        part.pointerPressed = value.PointerPressed(auto_revoke, pointer);
+        part.released = value.PointerReleased(auto_revoke, pointer);
+        part.canceled = value.PointerCanceled(auto_revoke, pointer);
+        part.captureLost = value.PointerCaptureLost(auto_revoke, pointer);
         part.pressed = value.RegisterPropertyChangedCallback(ButtonType::IsPressedProperty(), changed);
         part.over = value.RegisterPropertyChangedCallback(ButtonType::IsPointerOverProperty(), changed);
     }
@@ -293,8 +310,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 !enabled() ? L"ButtonBackgroundDisabled" : L"ButtonBackground";
             for (auto const& part : { main, more })
             {
-                auto resourceKey = enabled() && part.IsPressed() ? L"ButtonBackgroundPressed" :
-                    enabled() && part.IsPointerOver() ? L"ButtonBackgroundPointerOver" : key;
+                bool pressed = touch || down ? main.IsPressed() || more.IsPressed() || down : part.IsPressed();
+                auto resourceKey = enabled() && pressed ? L"ButtonBackgroundPressed" :
+                    enabled() && !touch && part.IsPointerOver() ? L"ButtonBackgroundPointerOver" : key;
                 part.SetThemeResourceBinding(Controls::Control::BackgroundProperty(), resourceKey);
             }
         }
@@ -342,7 +360,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void SplitButton::OnPointerEntered(Input::PointerRoutedEventArgs const& args)
     {
-        touch = args.Pointer().PointerDeviceType() == UI::Input::PointerDeviceType::Touch;
+        update_pointer(args);
+    }
+
+    void SplitButton::update_pointer(Input::PointerRoutedEventArgs const& args)
+    {
+        auto isTouch = UI::Private::Controls::implementation::SplitButtonTestApi::SimulateTouch() ||
+            args.Pointer().PointerDeviceType() == UI::Input::PointerDeviceType::Touch;
+        if (touch == isTouch) return;
+        touch = isTouch;
         update_state(true);
     }
 

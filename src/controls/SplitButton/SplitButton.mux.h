@@ -31,10 +31,17 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         {
             weak_ref<Controls::Button> button;
             Controls::Button::Click_revoker click;
+            Visual::PointerEntered_revoker entered;
+            Visual::PointerExited_revoker exited;
+            Visual::PointerPressed_revoker pointerPressed;
+            Visual::PointerReleased_revoker released;
+            Visual::PointerCanceled_revoker canceled;
+            Visual::PointerCaptureLost_revoker captureLost;
             int64_t pressed{}, over{};
             void disconnect();
         };
         void attach(Part&, hstring const&, bool);
+        void update_pointer(Input::PointerRoutedEventArgs const&);
         void disconnect_flyout();
         void execute();
         Part primary, secondary;
