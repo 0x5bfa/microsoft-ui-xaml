@@ -102,6 +102,7 @@
   "Controls.PivotItemEventArgs": "*",
   "Controls.ItemsPanelTemplate": "*",
   "FrameworkTemplate": "*",
+  "Controls.Primitives.CornerRadiusToThicknessConverter": "Convert ConvertBack",
   "Controls.Primitives.ToggleButton": "OnToggle",
   "Controls.NavigationViewItemInvokedEventArgs": "*",
   "Controls.NavigationViewSelectionChangedEventArgs": "*",

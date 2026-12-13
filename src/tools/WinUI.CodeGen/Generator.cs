@@ -268,6 +268,10 @@ internal sealed partial class Generator(GenerationInput input)
             return $"winrt::box_value(std::int32_t({i.ToString(CultureInfo.InvariantCulture)}))";
         if (property.Type == "UInt32" && uint.TryParse(s, NumberStyles.Integer, CultureInfo.InvariantCulture, out uint u))
             return $"winrt::box_value(std::uint32_t({u.ToString(CultureInfo.InvariantCulture)}u))";
+        if (property.Type == "Double" && s.EndsWith('f') &&
+            float.TryParse(s.AsSpan(0, s.Length - 1), NumberStyles.Float, CultureInfo.InvariantCulture, out float single) &&
+            float.IsFinite(single))
+            return FormattableString.Invariant($"winrt::box_value(double(float({single:R})))");
         if (property.Type == "Double" && double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out double d)
             && double.IsFinite(d)) return FormattableString.Invariant($"winrt::box_value(double({d:R}))");
         if (property.Type == "Windows.Foundation.Point" &&

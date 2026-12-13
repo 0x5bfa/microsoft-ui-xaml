@@ -107,6 +107,8 @@ public sealed class GenerationTests
             StringAssert.Contains(Generated("Controls.Primitives.ColorSpectrum.mux.g.h"),
                 "Numerics::float4{ float(0), float(0), float(1), float(1) }");
         CollectionAssert.Contains(factories, "Microsoft.UI.Xaml.Media.Animation.Transition");
+        StringAssert.Contains(Generated("Controls.Primitives.CornerRadiusToThicknessConverter.mux.g.h"),
+            "winrt::box_value(double(float(1)))");
         var symbols = Generated("WinUI.states.g.inl");
         StringAssert.Contains(symbols, "NullExtension = 239;");
         StringAssert.Contains(symbols, "Binding_Path = 493;");
