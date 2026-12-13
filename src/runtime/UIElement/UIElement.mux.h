@@ -36,6 +36,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         virtual Peer OnCreateAutomationPeer() { return nullptr; }
         virtual bool enabled() { return true; }
         virtual void invoke() {}
+        static auto DefaultManipulationMode() { return Input::ManipulationModes::System; }
         static double DefaultOpacity() { return 1; }
         static bool DefaultIsHitTestVisible() { return true; }
         static bool DefaultIsTapEnabled() { return true; }

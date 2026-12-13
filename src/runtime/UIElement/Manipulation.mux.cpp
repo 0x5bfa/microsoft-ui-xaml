@@ -42,17 +42,6 @@ namespace mux::runtime
             return value;
         }
 
-        template<class Element>
-        void initialize_mode(Element& node)
-        {
-            // The inherited slot is below styles, templates and local values.
-            // A host projection without a typed default would otherwise treat
-            // a missing mode as an explicit opt-out (None) on every ancestor.
-            if constexpr (!requires { Element::DefaultManipulationMode(); })
-                if (node.ManipulationMode() == Mode::None)
-                    node.initialize(Element::ManipulationModeDescriptor, box_value(Mode::System));
-        }
-
         std::shared_ptr<Gesture> join(Visual const& element, Mode mode, bool system, Device device)
         {
             auto state = storage(element);
@@ -168,7 +157,6 @@ namespace mux::runtime
         auto device = state.pointer.PointerDeviceType();
         for (auto const& item : route(source))
         {
-            initialize_mode(Node::node(item));
             if (!contact->scroller.get() && DirectManipulation::modes(item, device) != Mode::None)
                 contact->scroller = item;
         }
