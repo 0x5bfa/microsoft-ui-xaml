@@ -731,15 +731,36 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
         bool up = key == Key::Up || key == Key::GamepadDPadUp;
         bool down = key == Key::Down || key == Key::GamepadDPadDown;
-        if (!overflow && (up || down || (key == Key::Tab && hosted_in_flyout())) && hasSecondary)
+        bool flyout = hosted_in_flyout();
+        if (flyout && (up || down))
+        {
+            // Vertical navigation visits both lists in logical order, including
+            // the More button. Crossing into the overflow opens it on demand.
+            auto strip = primaryView.get();
+            auto menu = secondaryView.get().try_as<Controls::ItemsControl>();
+            auto targets = focus_targets(strip, more.get());
+            auto firstOverflow = targets.size();
+            auto secondary = focus_targets(menu, nullptr);
+            targets.insert(targets.end(), secondary.begin(), secondary.end());
+            if (targets.empty() || !host()) return false;
+            auto current = std::find(targets.begin(), targets.end(), host()->focused.get());
+            if (current == targets.end()) return true;
+            auto index = size_t(current - targets.begin());
+            auto next = (index + (up ? targets.size() - 1 : 1)) % targets.size();
+            if (next >= firstOverflow && !IsOpen()) IsOpen(true);
+            if (next < firstOverflow || IsOpen()) move_to(targets[next], next < firstOverflow ? strip : menu);
+            return true;
+        }
+        if (!overflow && (up || down || (key == Key::Tab && flyout)) && hasSecondary)
         {
             if (!IsOpen()) IsOpen(true);
             return IsOpen() && focus_command(true, up);
         }
-        if (overflow && key == Key::Tab && hosted_in_flyout()) return focus_command(false, false);
+        if (overflow && key == Key::Tab && flyout) return focus_command(false, false);
         if (key == Key::Home || key == Key::End) return focus_command(overflow, key == Key::End);
         bool left = key == Key::Left || key == Key::GamepadDPadLeft;
         bool right = key == Key::Right || key == Key::GamepadDPadRight;
+        if (flyout && overflow && (left || right)) return true;
         if (overflow ? !(up || down) : !(left || right)) return false;
         bool reverse = overflow ? up : left != (FlowDirection() == Xaml::FlowDirection::RightToLeft);
         auto view = overflow ? secondaryView.get().try_as<Controls::ItemsControl>() : primaryView.get();
@@ -749,8 +770,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (it == list.end()) return focus_command(overflow, reverse);
         auto index = int(it - list.begin()) + (reverse ? -1 : 1);
         auto count = int(list.size());
-        if ((index < 0 || index == count) && overflow && hosted_in_flyout() && hasPrimary)
-            return focus_command(false, reverse);
+        // In a flyout horizontal navigation stops at either end of the strip.
+        if (flyout && (index < 0 || index == count)) return true;
         return move_to(list[(index + count) % count], view);
     }
 
