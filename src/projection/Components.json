@@ -139,6 +139,7 @@
   "DataContextChangedEventArgs": "*",
   "Controls.NavigationViewItemBase": "@auto",
   "Controls.NavigationViewItem": "",
+  "Internal.SecondaryContentRelationship": "CreateStickyHeaderRelationship CreateClipTransformRelationship CreateParallaxRelationship CreateStaticElementRelationship SetAuxiliaryDependencyPropertyHolder Apply PrepareForCurveUpdate Remove UpdateDependencyProperties",
   "Input.InputManager": "*",
   "Input.Pointer": "*",
   "Input.RightTappedRoutedEventArgs": "*",
