@@ -13,11 +13,17 @@ namespace mux::runtime
 
     enum class PointerAction { Enter, Move, Down, Up, Exit, Cancel, Lost };
     using Container = winrt::Microsoft::UI::Composition::ContainerVisual;
+    struct DrawingDevice;
     struct Surface
     {
         int width{}, height{};
         double scale{ 1 }, scaleY{ 1 };
+        struct Fill { Rect bounds; winrt::Windows::UI::Color color; };
+        std::vector<Fill> fills;
         std::vector<uint32_t> pixels;
+        std::shared_ptr<DrawingDevice> device;
+        void discard_device();
+        void rasterize();
         Container container{ nullptr };
         float originX{}, originY{};
         void fill(Rect const&, xaml::Media::Brush const&, double opacity);

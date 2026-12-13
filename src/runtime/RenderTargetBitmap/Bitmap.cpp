@@ -34,8 +34,9 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
         frame.scale = double(width) / bounds.Width;
         frame.scaleY = double(height) / bounds.Height;
         auto count = uint32_t(width * height);
-        frame.pixels.resize(count);
         node.draw(frame, 1);
+        frame.rasterize();
+        if (auto owner = node.host()) owner->frame.device = frame.device;
         auto buffer = winrt::Windows::Storage::Streams::Buffer(count * 4);
         buffer.Length(count * 4);
         std::memcpy(buffer.data(), frame.pixels.data(), buffer.Length());

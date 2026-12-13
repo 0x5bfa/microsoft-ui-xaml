@@ -146,6 +146,7 @@ try {
         'runtime\UIElement\Layout',
         'controls\Grid\LayoutControls',
         'runtime\WinRT\Host',
+        'runtime\WinRT\DrawingDevice',
         'runtime\WinRT\Island',
         'runtime\UIElement\Visual',
         'runtime\RenderTargetBitmap\Bitmap',
@@ -162,7 +163,7 @@ try {
         cl.exe @cc $pch $mode "/Fo$object" "$src\$file.cpp"
         if (!$file.StartsWith('tests\')) { $objects += $object }
     }
-    $libs = @('windowsapp.lib','ole32.lib','runtimeobject.lib','user32.lib','gdi32.lib','oleaut32.lib','comctl32.lib','uiautomationcore.lib')
+    $libs = @('windowsapp.lib','ole32.lib','runtimeobject.lib','user32.lib','gdi32.lib','oleaut32.lib','comctl32.lib','uiautomationcore.lib','d2d1.lib','d3d11.lib')
     link.exe /nologo /dll "/out:$Output\WinUI.Candidate.dll" @objects @libs
     link.exe /nologo "/out:$Output\CandidateTests.exe" "$Output\CandidateTests.obj" @objects @libs
     & "$Output\CandidateTests.exe"

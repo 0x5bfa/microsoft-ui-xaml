@@ -162,6 +162,38 @@ namespace
         CHECK(!border.Parent() && !border.XamlRoot() && !border.IsLoaded());
     }
 
+    void device_recreation()
+    {
+        Host a({ 12, 8 }), b({ 12, 8 });
+        controls::Border left, right;
+        media::SolidColorBrush color({ 255, 240, 0, 0 });
+        left.Background(color);
+        right.Background(media::SolidColorBrush({ 255, 0, 86, 0 }));
+        a.content(left);
+        b.content(right);
+        int sizes{}, changes{};
+        auto sizeToken = left.SizeChanged([&](auto const&, auto const&) { ++sizes; });
+        auto changeToken = color.RegisterPropertyChangedCallback(media::SolidColorBrush::ColorProperty(),
+            [&](auto const&, auto const&) { ++changes; });
+        a.render();
+        b.render();
+        auto old = a.frame.device;
+        CHECK(old && b.frame.device == old && sizes == 1 && changes == 0);
+        CHECK(a.frame.pixels[0] == 0xfff00000 && b.frame.pixels[0] == 0xff005600);
+        a.frame.discard_device();
+        b.invalidate();
+        b.render();
+        CHECK(b.frame.device && b.frame.device != old && b.frame.pixels[0] == 0xff005600);
+        CHECK(left.Background() == color && left.XamlRoot() == a.root);
+        color.Color({ 255, 20, 40, 60 });
+        CHECK(a.dirty && !b.dirty);
+        a.render();
+        CHECK(a.frame.device == b.frame.device && a.frame.pixels[0] == 0xff14283c);
+        CHECK(sizes == 1 && changes == 1);
+        left.SizeChanged(sizeToken);
+        color.UnregisterPropertyChangedCallback(media::SolidColorBrush::ColorProperty(), changeToken);
+    }
+
     struct Command : implements<Command, ui::Input::ICommand>
     {
         explicit Command(std::string& log) : log(log) {}
@@ -578,6 +610,8 @@ int wmain(int argc, wchar_t** argv) try
     std::puts("tree, styles, resources and binding passed");
     layout();
     std::puts("layout and raster passed");
+    device_recreation();
+    std::puts("shared drawing device recreation passed");
     interaction();
     window_messages();
     std::puts("template, input, command, flyout and automation passed");

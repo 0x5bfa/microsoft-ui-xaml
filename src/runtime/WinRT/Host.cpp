@@ -27,20 +27,8 @@ namespace mux::runtime
             container.Children().InsertAtTop(sprite);
             return;
         }
-        int left = std::max(0, int(std::round((r.X - originX) * scale)));
-        int top = std::max(0, int(std::round((r.Y - originY) * scaleY)));
-        int right = std::min(width, int(std::round((r.X - originX + r.Width) * scale)));
-        int bottom = std::min(height, int(std::round((r.Y - originY + r.Height) * scaleY)));
-        for (int y = top; y < bottom; ++y)
-            for (int x = left; x < right; ++x)
-            {
-                auto& pixel = pixels[size_t(y) * width + x];
-                auto blend = [pixel, a](int channel, int shift)
-                {
-                    return ((channel * a + ((pixel >> shift) & 255) * (255 - a) + 127) / 255) << shift;
-                };
-                pixel = blend(c.R, 16) | blend(c.G, 8) | blend(c.B, 0) | blend(255, 24);
-            }
+        c.A = uint8_t(a);
+        fills.push_back({ r, c });
     }
 
     void Surface::box(Rect const& r, xaml::Media::Brush const& bg, xaml::Media::Brush const& border,
@@ -137,7 +125,7 @@ namespace mux::runtime
             frame.height = int(std::ceil(size.Height * frame.scale));
             frame.container = composition;
             if (composition) composition.Children().RemoveAll();
-            else frame.pixels.assign(size_t(frame.width) * frame.height, 0);
+            else frame.fills.clear();
             if (auto visual = root.Content())
             {
                 visual.Measure(size);
@@ -145,6 +133,7 @@ namespace mux::runtime
                 visual.Arrange({ 0, 0, size.Width, size.Height });
                 if (root && root.Content() == visual) Node::node(visual).draw(frame, 1);
             }
+            if (root && !composition && !dirty) frame.rasterize();
         }
         if (window && !frame.pixels.empty())
         {
