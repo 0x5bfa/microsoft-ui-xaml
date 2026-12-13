@@ -57,6 +57,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation::transiti
         bool mixed() const { return adding && deleting; }
         bool known() const { return adding || deleting || reordered || reset; }
     };
+    bool is_recycled(Element const&);
     Context context(Element const&);
     void collection(Context, Element const&, Rect const&, Rect const&, Trigger, Boards const&, Parent&);
     void navigate(Animation::NavigationThemeTransition const&, Element const&, Rect const&, Trigger, Boards const&);

@@ -34,6 +34,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 
         bool participates(Effect const& effect, Element const& element, Trigger trigger)
         {
+            if (element && is_recycled(element)) return false;
             bool load = trigger == Trigger::Load;
             bool unload = trigger == Trigger::Unload;
             bool layout = trigger == Trigger::Layout;

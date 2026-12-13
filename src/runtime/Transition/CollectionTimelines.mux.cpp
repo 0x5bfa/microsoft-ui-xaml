@@ -24,6 +24,13 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation::transiti
     // Mutations within a single layout pass are coalesced. Only successive
     // passes count toward the fast-mutation threshold of virtualizing panels.
     static thread_local std::vector<Batch> batches;
+    static thread_local std::vector<weak_ref<Element>> reused;
+    static thread_local event_token recycleTick{};
+
+    bool is_recycled(Element const& element)
+    {
+        return std::any_of(reused.begin(), reused.end(), [&](auto const& entry) { return entry.get() == element; });
+    }
 
     static void changed(Owner const& owner, Change change)
     {
@@ -162,6 +169,19 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation::transiti
 
 namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 {
+    void Transition::recycled(Xaml::UIElement const& container)
+    {
+        if (!container) return;
+        if (!transitions::recycleTick)
+            transitions::recycleTick = Media::implementation::CompositionTarget::Rendered([](auto const&, auto const&)
+            {
+                Media::implementation::CompositionTarget::Rendered(transitions::recycleTick);
+                transitions::recycleTick = {};
+                transitions::reused.clear();
+            });
+        transitions::reused.emplace_back(container);
+    }
+
     void Transition::items_reordered(Controls::ItemsControl const& owner, uint32_t count)
     {
         // ReplaceAll emits Reset. Restore the more specific operation before
