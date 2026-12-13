@@ -25,6 +25,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         winrt::event_token StrokeCanceled(Handler const& h) { return m_strokeCanceled.add(h); }
         void StrokeCanceled(winrt::event_token const& t) noexcept { m_strokeCanceled.remove(t); }
 
+        // The ink thread serializes stroke transitions, including strokes that
+        // started before a toolbar attached. UI readers only need the count.
+        void BeginStroke() noexcept { ++m_activeStrokes; }
+        void FinishStroke() noexcept { if (m_activeStrokes.load()) --m_activeStrokes; }
+        bool IsInking() const noexcept { return m_activeStrokes.load() != 0; }
+
         // Internal (not on the winmd surface): raise helpers called by the InkPresenter proxy.
         void RaiseStrokeStarted(winrt::Windows::UI::Core::PointerEventArgs const& a) { m_strokeStarted(*this, a); }
         void RaiseStrokeContinued(winrt::Windows::UI::Core::PointerEventArgs const& a) { m_strokeContinued(*this, a); }
@@ -45,6 +51,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void SetOwner(winrt::weak_ref<muxc::InkPresenter> const& owner) { m_owner = owner; }
 
     private:
+        std::atomic<uint32_t> m_activeStrokes{};
         winrt::weak_ref<muxc::InkPresenter> m_owner{ nullptr };
         InkTrackedEvent<Handler> m_strokeStarted;
         InkTrackedEvent<Handler> m_strokeContinued;

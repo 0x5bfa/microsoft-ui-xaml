@@ -978,6 +978,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         return m_strokeInput;
     }
 
+    bool InkPresenter::IsInking() const noexcept
+    {
+        return m_strokeInput && winrt::get_self<implementation::InkStrokeInput>(m_strokeInput)->IsInking();
+    }
+
     muxc::InkUnprocessedInput InkPresenter::UnprocessedInput()
     {
         return m_unprocessedInput;
@@ -1420,8 +1425,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         {
             return [marshalToUi, strokeInput, raise, hasHandler](inking::InkStrokeInput const&, winrt::Windows::UI::Core::PointerEventArgs const& args)
             {
-                // Nothing to copy or deliver when the app has no handler for this event.
-                if (!(winrt::get_self<implementation::InkStrokeInput>(strokeInput)->*hasHandler)())
+                auto input = winrt::get_self<implementation::InkStrokeInput>(strokeInput);
+                if (raise == &implementation::InkStrokeInput::RaiseStrokeStarted) input->BeginStroke();
+                else if (raise == &implementation::InkStrokeInput::RaiseStrokeEnded ||
+                    raise == &implementation::InkStrokeInput::RaiseStrokeCanceled) input->FinishStroke();
+
+                if (!(input->*hasHandler)())
                 {
                     return;
                 }
