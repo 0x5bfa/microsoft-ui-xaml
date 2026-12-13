@@ -31,6 +31,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
                 row = Tab{};
                 row.DataContext(args.Item());
                 row.Header(content);
+                row.ContentTemplate(blueprint);
                 row.Content(args.Item());
             }
             args.ItemContainer(row);
@@ -61,6 +62,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
     {
         if (auto tab = element.try_as<Tab>()) get_self<TabImpl>(tab)->view = nullptr;
         ListView::ClearContainerForItemOverride(element, item);
+    }
+
+    void TabViewListView::OnKeyDown(Input::KeyRoutedEventArgs const& args)
+    {
+        // The strip is horizontal. Let directional focus navigation handle vertical moves.
+        using mux::runtime::Key;
+        if (args.Key() != Key::Up && args.Key() != Key::Down) ListView::OnKeyDown(args);
     }
 
     void TabViewListView::OnDragOver(Xaml::DragEventArgs const& args)

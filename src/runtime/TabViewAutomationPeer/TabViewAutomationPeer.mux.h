@@ -12,7 +12,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         Automation::Provider::ISelectionProvider>
     {
         explicit TabViewAutomationPeer(Controls::TabView const& value) { owner = value; }
-        hstring GetClassNameCore() override { return L"TabView"; }
+        hstring GetClassNameCore() override { return L"Microsoft.UI.Xaml.Controls.TabView"; }
         Type GetAutomationControlTypeCore() override { return Type::Tab; }
         Object GetPatternCore(Pattern const& pattern) override
         {

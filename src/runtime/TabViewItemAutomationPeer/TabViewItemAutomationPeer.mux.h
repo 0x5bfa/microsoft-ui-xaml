@@ -14,7 +14,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         using Base = TabViewItemAutomationPeerT<TabViewItemAutomationPeer, ListViewItemAutomationPeer,
             Automation::Provider::ISelectionItemProvider, Automation::Provider::IDragProvider>;
         explicit TabViewItemAutomationPeer(Controls::TabViewItem const& value) : Base(value) {}
-        hstring GetClassNameCore() override { return L"TabViewItem"; }
+        hstring GetClassNameCore() override { return L"Microsoft.UI.Xaml.Controls.TabViewItem"; }
         Type GetAutomationControlTypeCore() override { return Type::TabItem; }
         Object GetPatternCore(Pattern const&) override;
         hstring GetNameCore() override;

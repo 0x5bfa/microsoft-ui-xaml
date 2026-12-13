@@ -101,7 +101,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         for (auto& revoke : detach) revoke();
         detach.clear();
-        if (auto old = strip.get().try_as<PrimitiveStrip>()) get_self<StripImpl>(old)->view = nullptr;
+        if (auto previous = strip.get())
+        {
+            if (auto old = previous.try_as<PrimitiveStrip>()) get_self<StripImpl>(old)->view = nullptr;
+            node(previous).update(MaxWidthDescriptor, Source::Template, std::nullopt);
+            if (dragOver) node(previous).update(MinWidthDescriptor, Source::Coercion, std::nullopt);
+        }
+        dragOver = false;
         strip = nullptr;
         scroller = nullptr;
         increase = nullptr;
@@ -213,7 +219,27 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         {
             if (auto owner = weak.get()) owner->drag_completed(args);
         });
-        detach.emplace_back([weak = strip, itemToken, selection, start, end]
+        auto focus = view.GettingFocus([weak = strip](auto const&, Input::GettingFocusEventArgs const& args)
+        {
+            // Overlapping separators can make the adjacent tab a vertical focus candidate.
+            auto direction = args.Direction();
+            if (direction != Input::FocusNavigationDirection::Up && direction != Input::FocusNavigationDirection::Down) return;
+            auto list = weak.get();
+            auto from = args.OldFocusedElement().try_as<Tab>();
+            auto to = args.NewFocusedElement().try_as<Tab>();
+            if (!list || !from || !to || list.IndexFromContainer(from) < 0 || list.IndexFromContainer(to) < 0) return;
+            if (args.InputDevice() == Input::FocusInputDeviceKind::GameController && list.XamlRoot())
+            {
+                Input::FindNextElementOptions options;
+                options.ExclusionRect(bounds(list));
+                options.SearchRoot(list.XamlRoot().Content());
+                auto next = Input::FocusManager::FindNextElement(direction, options);
+                if (!next || !args.TrySetNewFocusedElement(next)) args.Cancel(true);
+            }
+            else args.Cancel(true);
+            args.Handled(true);
+        });
+        detach.emplace_back([weak = strip, itemToken, selection, start, end, focus]
         {
             if (auto view = weak.get())
             {
@@ -221,6 +247,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 view.SelectionChanged(selection);
                 view.DragItemsStarting(start);
                 view.DragItemsCompleted(end);
+                view.GettingFocus(focus);
             }
         });
         if (!view.try_as<PrimitiveStrip>())

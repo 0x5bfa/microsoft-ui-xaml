@@ -5,6 +5,8 @@
 #include "controls/TabViewItem/TabViewItem.mux.h"
 #include "controls/TabView/TabView.mux.h"
 #include "controls/InfoBar/BarResources.h"
+#include "runtime/VisualState/VisualState.mux.h"
+#include "runtime/VisualStateGroup/VisualStateGroup.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
@@ -19,13 +21,78 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         return Automation::Peers::TabViewItemAutomationPeer(self().as<Tab>());
     }
 
+    void TabViewItem::paint(Surface& surface, Rect const& bounds, double opacity)
+    {
+        // The tab template draws selection with a curved background instead of a list indicator.
+        Control::paint(surface, bounds, opacity);
+    }
+
     TabViewItem::Visual TabViewItem::default_content()
     {
         // The selected page is presented by TabView. Only the header belongs
         // in the strip, including when the page itself is a UIElement.
         if (auto current = visual.get()) return current;
         using Grid = Controls::Grid;
+        Grid layout;
+        layout.Name(L"LayoutRoot");
+        auto group = [&](hstring const& name, std::initializer_list<wchar_t const*> names)
+        {
+            Xaml::VisualStateGroup states;
+            get_self<Xaml::implementation::VisualStateGroup>(states)->name = name;
+            for (auto item : names)
+            {
+                Xaml::VisualState state;
+                get_self<Xaml::implementation::VisualState>(state)->name = item;
+                states.States().Append(state);
+            }
+            Xaml::VisualStateManager::GetVisualStateGroups(layout).Append(states);
+        };
+        group(L"CommonStates", { L"Normal", L"PointerOver", L"Pressed", L"Selected", L"PressedSelected", L"PointerOverSelected" });
+        group(L"DisabledStates", { L"Enabled", L"Disabled" });
+        group(L"IconStates", { L"Icon", L"NoIcon" });
+        group(L"TabWidthModes", { L"StandardWidth", L"Compact" });
+        group(L"CloseIconStates", { L"CloseButtonVisible", L"CloseButtonCollapsed" });
+        group(L"", { L"ForegroundNotSet", L"ForegroundSet" });
+        group(L"", { L"NormalBottomBorderLine", L"LeftOfSelectedTab", L"RightOfSelectedTab", L"NoBottomBorderLine" });
+        group(L"", { L"DragDropVisualVisible", L"DragDropVisualNotVisible" });
+
+        auto brush = [&](hstring const& name, winrt::Windows::UI::Color fallback) -> Media::Brush
+        {
+            if (auto value = resource(name))
+                if (auto color = value->try_as<Media::Brush>()) return color;
+            return Media::SolidColorBrush(fallback);
+        };
+        Controls::Border bottom;
+        bottom.Name(L"BottomBorderLine");
+        bottom.VerticalAlignment(Xaml::VerticalAlignment::Bottom);
+        bottom.Height(1);
+        bottom.Background(brush(L"TabViewBorderBrush", { 48, 128, 128, 128 }));
+        layout.Children().Append(bottom);
+        bottomLine = bottom;
+
+        // Keep the geometry out of the measure pass. Its width depends on the arranged tab.
+        Controls::Canvas canvas;
+        Shapes::Path path;
+        path.Name(L"SelectedBackgroundPath");
+        path.Fill(brush(L"TabViewItemHeaderBackgroundSelected", { 64, 128, 128, 128 }));
+        path.Margin({ -4, 0, -4, 0 });
+        path.Visibility(Xaml::Visibility::Collapsed);
+        path.Data(TabViewTemplateSettings().TabGeometry());
+        canvas.Children().Append(path);
+        layout.Children().Append(canvas);
+        Grid drag;
+        drag.Name(L"TabDragVisualContainer");
+        drag.Visibility(Xaml::Visibility::Collapsed);
+        drag.Background(brush(L"TabViewItemHeaderDragBackground", { 96, 128, 128, 128 }));
+        layout.Children().Append(drag);
+        dragVisual = drag;
+
         Grid root;
+        root.Name(L"TabContainer");
+        tabContainer = root;
+        if (auto value = resource(L"TabViewItemHeaderBackground"))
+            if (auto color = value->try_as<Media::Brush>()) update(BackgroundDescriptor, Source::Inherited, color);
+        template_binding(root, Controls::Panel::BackgroundProperty(), BackgroundProperty());
         root.MinHeight(36);
         root.Padding({ 10, 0, 4, 0 });
         for (auto unit : { GridUnitType::Auto, GridUnitType::Star, GridUnitType::Auto, GridUnitType::Auto })
@@ -34,7 +101,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             column.Width({ 1, unit });
             root.ColumnDefinitions().Append(column);
         }
-        Controls::ContentPresenter icon;
+        Controls::ContentControl icon;
+        icon.Name(L"IconControl");
+        icon.IsTabStop(false);
         icon.VerticalAlignment(Xaml::VerticalAlignment::Center);
         icon.Margin({ 0, 0, 8, 0 });
         iconHost = icon;
@@ -58,16 +127,24 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         line.Width(1);
         line.Height(16);
         line.VerticalAlignment(Xaml::VerticalAlignment::Center);
-        line.Background(Media::SolidColorBrush({ 72, 128, 128, 128 }));
+        line.Background(brush(L"TabViewItemSeparator", { 72, 128, 128, 128 }));
         Grid::SetColumn(line, 3);
         root.Children().Append(line);
-        return root;
+        layout.Children().Append(root);
+        return layout;
     }
 
     void TabViewItem::OnApplyTemplate()
     {
         ListViewItem::OnApplyTemplate();
         if (auto previous = closeButton.get()) previous.Click(clickToken);
+        if (Template())
+        {
+            iconHost = nullptr;
+            tabContainer = nullptr;
+            dragVisual = nullptr;
+            bottomLine = nullptr;
+        }
         headerHost = GetTemplateChild(L"ContentPresenter").try_as<Controls::ContentPresenter>();
         backgroundPath = GetTemplateChild(L"SelectedBackgroundPath").try_as<Visual>();
         separator = GetTemplateChild(L"TabSeparator").try_as<Visual>();
@@ -126,7 +203,18 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void TabViewItem::adjacent(wchar_t const* state, bool show, bool dragging)
     {
         if (auto line = separator.get()) line.Opacity(show && !pointer_over() && !is_pressed() ? 1.0 : 0.0);
-        if (Template() && applied)
+        if (auto bottom = bottomLine.get())
+        {
+            std::wstring_view position{ state };
+            bottom.Visibility(position == L"NoBottomBorderLine" ? Xaml::Visibility::Collapsed : Xaml::Visibility::Visible);
+            bottom.Margin({ position == L"RightOfSelectedTab" ? 2.0 : 0.0, 0, position == L"LeftOfSelectedTab" ? 2.0 : 0.0, 0 });
+        }
+        if (auto drag = dragVisual.get())
+        {
+            drag.Visibility(dragging ? Xaml::Visibility::Visible : Xaml::Visibility::Collapsed);
+            if (auto path = backgroundPath.get()) path.Opacity(dragging ? 0.0 : 1.0);
+        }
+        if (applied && visual.get())
         {
             Xaml::VisualStateManager::GoToState(self().as<Controls::Control>(), state, false);
             Xaml::VisualStateManager::GoToState(self().as<Controls::Control>(),
@@ -143,23 +231,56 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         bool close = IsClosable() && (!parent || parent.CloseButtonOverlayMode() != TabViewCloseButtonOverlayMode::OnPointerOver ||
             IsSelected() || pointer_over());
         bool icon = !!TabViewTemplateSettings().IconElement();
-        if (!Template())
-        {
-            if (auto button = closeButton.get()) button.Visibility(close && !compact ? Xaml::Visibility::Visible : Xaml::Visibility::Collapsed);
-            if (auto header = headerHost.get()) header.Visibility(compact && icon ? Xaml::Visibility::Collapsed : Xaml::Visibility::Visible);
-            if (auto host = iconHost.get()) host.Visibility(icon ? Xaml::Visibility::Visible : Xaml::Visibility::Collapsed);
-            return;
-        }
-        if (!applied) return;
+        if (!applied || !visual.get()) return;
+        bool local = ReadLocalValue(ForegroundProperty()) != mux::runtime::unset_value();
         auto state = [&](wchar_t const* name)
         {
             Xaml::VisualStateManager::GoToState(self().as<Controls::Control>(), name, transitions);
         };
+        if (!Template())
+        {
+            state(IsEnabled() ? L"Enabled" : L"Disabled");
+            if (IsSelected()) state(is_pressed() ? L"PressedSelected" : pointer_over() ? L"PointerOverSelected" : L"Selected");
+            else state(is_pressed() ? L"Pressed" : pointer_over() ? L"PointerOver" : L"Normal");
+
+            hstring suffix{ !IsEnabled() ? L"Disabled" : IsSelected() ? L"Selected" :
+                is_pressed() ? L"Pressed" : pointer_over() ? L"PointerOver" : L"" };
+            auto foreground = [&](hstring const& key)
+            {
+                if (!suffix.empty() || !local)
+                    if (auto value = resource(key + suffix))
+                        if (auto color = value->try_as<Media::Brush>()) return color;
+                return Foreground();
+            };
+            if (auto button = closeButton.get()) button.Visibility(close ? Xaml::Visibility::Visible : Xaml::Visibility::Collapsed);
+            if (auto header = headerHost.get())
+            {
+                header.Visibility(compact ? Xaml::Visibility::Collapsed : Xaml::Visibility::Visible);
+                header.Foreground(foreground(L"TabViewItemHeaderForeground"));
+            }
+            if (auto host = iconHost.get())
+            {
+                host.Visibility(icon ? Xaml::Visibility::Visible : Xaml::Visibility::Collapsed);
+                host.Margin({ 0, 0, compact ? 0.0 : 8.0, 0 });
+                host.Foreground(foreground(L"TabViewItemIconForeground"));
+            }
+            if (auto path = backgroundPath.get())
+                path.Visibility(IsSelected() ? Xaml::Visibility::Visible : Xaml::Visibility::Collapsed);
+            if (auto panel = tabContainer.get())
+            {
+                Media::Brush brush{ nullptr };
+                if (!IsSelected() && !suffix.empty())
+                    if (auto value = resource(L"TabViewItemHeaderBackground" + suffix))
+                        brush = value->try_as<Media::Brush>();
+                if (brush) panel.Background(brush);
+                else panel.ClearValue(Controls::Panel::BackgroundProperty());
+            }
+        }
         state(icon ? L"Icon" : L"NoIcon");
         state(compact ? L"Compact" : L"StandardWidth");
         state(close ? L"CloseButtonVisible" : L"CloseButtonCollapsed");
         if (!IsSelected() && !pointer_over())
-            state(ReadLocalValue(ForegroundProperty()) == mux::runtime::unset_value() ? L"ForegroundNotSet" : L"ForegroundSet");
+            state(local ? L"ForegroundSet" : L"ForegroundNotSet");
     }
 
     void TabViewItem::replaced(Property const& key, Object const& old, Object const& value)
@@ -263,6 +384,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         geometry.FillRule(Media::FillRule::Nonzero);
         geometry.Figures().Append(figure);
         TabViewTemplateSettings().TabGeometry(geometry);
+        if (!Template())
+            if (auto path = backgroundPath.get().try_as<Shapes::Path>()) path.Data(geometry);
     }
 
     void TabViewItem::raise_close(CloseArgs const& args)

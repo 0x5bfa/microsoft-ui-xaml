@@ -17,6 +17,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         TabViewItem();
         static bool DefaultIsClosable() { return true; }
         Visual default_content() override;
+        void paint(Surface&, Rect const&, double) override;
         void OnApplyTemplate() override;
         Peer OnCreateAutomationPeer() override;
         Size ArrangeOverride(Size const&) override;
@@ -39,7 +40,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void geometry(Size);
         void request_close();
         void pointer_state();
-        weak_ref<Controls::ContentPresenter> headerHost, iconHost;
+        weak_ref<Controls::ContentPresenter> headerHost;
+        weak_ref<Controls::ContentControl> iconHost;
+        weak_ref<Controls::Grid> tabContainer, dragVisual;
+        weak_ref<Controls::Border> bottomLine;
         weak_ref<Controls::ToolTip> tooltip;
         weak_ref<Visual> separator, backgroundPath;
         event_token clickToken{};

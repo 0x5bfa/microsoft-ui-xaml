@@ -16,6 +16,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         void PrepareContainerForItemOverride(Container const&, Object const&) override;
         void ClearContainerForItemOverride(Container const&, Object const&) override;
         Controls::Panel new_panel() override;
+        void OnKeyDown(Input::KeyRoutedEventArgs const&) override;
         void OnDragOver(Xaml::DragEventArgs const&) override;
         void OnDragEnter(Xaml::DragEventArgs const&) override;
         void OnDragLeave(Xaml::DragEventArgs const&) override;

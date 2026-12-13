@@ -188,14 +188,17 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (!Template() && space < minimum * slots + padding.Left + padding.Right) space -= 56;
         space = std::max(0.0, space);
         if (auto definition = column.get()) definition.MaxWidth(space);
-        if (view.MaxWidth() != space) view.MaxWidth(space);
+        auto list = get_self<ListViewBase>(view.as<Controls::ListViewBase>());
+        list->update(MaxWidthDescriptor, Source::Template, box_value(space));
         if (TabWidthMode() != TabViewWidthMode::Equal || !slots) tabWidth = 0;
         else if (!delayResize || !tabWidth)
             tabWidth = std::clamp((space - padding.Left - padding.Right) / slots, minimum, maximum);
         for (int32_t i = 0; i < count; ++i)
             if (auto tab = tab_at(i)) get_self<TabViewItem>(tab)->update_width(tabWidth);
-        if (dragOver) view.MinWidth(std::min(space, (tabWidth > 0 ? tabWidth : minimum) * slots));
-        else if (view.MinWidth() != 0) view.ClearValue(Xaml::FrameworkElement::MinWidthProperty());
+        // Reserving the drop slot must preserve any local width on a custom strip.
+        if (dragOver)
+            list->update(MinWidthDescriptor, Source::Coercion, box_value(std::min(space, (tabWidth > 0 ? tabWidth : minimum) * slots)));
+        else list->update(MinWidthDescriptor, Source::Coercion, std::nullopt);
     }
 
     void TabView::update_states()
