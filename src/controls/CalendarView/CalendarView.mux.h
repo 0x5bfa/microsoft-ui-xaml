@@ -72,6 +72,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void focus_date(Date);
         void on_focus(Date);
         hstring formatted(Date, hstring const&);
+        Peer row_header(Date);
+        Controls::ScrollViewer active_viewer() { return viewers[int(DisplayMode())].get(); }
 
     private:
         void change_scope(int);
@@ -89,6 +91,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         uint64_t generation{};
         void selection_automation(Dates const&, Dates const&);
         void install_item_peer(Xaml::FrameworkElement const&, bool header);
+        void install_scroll_peer(Controls::ScrollViewer const&);
+        mux::runtime::tracker_ref<Peer> currentHeader{ tracking }, previousHeader{ tracking };
         using ChangingArgs = Controls::CalendarViewDayItemChangingEventArgs;
         using Pending = std::unique_ptr<mux::runtime::tracker_ref<ChangingArgs>>;
         std::vector<Pending> pending;

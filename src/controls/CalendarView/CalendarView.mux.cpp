@@ -162,6 +162,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             {
                 if (!panel) panel = scroll.Content().try_as<PanelType>();
                 viewers[i] = scroll;
+                install_scroll_peer(scroll);
                 scrollTokens[i] = scroll.ViewChanged([weak = get_weak()](Object const& sender, auto const&)
                 {
                     if (auto owner = weak.get()) owner->scroll_rows(sender.as<Controls::ScrollViewer>());
