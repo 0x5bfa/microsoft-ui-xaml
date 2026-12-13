@@ -28,5 +28,6 @@
   "Controls.Tabular.TableViewCellAutomationPeer": "Row Column RowSpan ColumnSpan ContainingGrid GetRowHeaderItems GetColumnHeaderItems",
   "Controls.Tabular.TableViewGroupHeaderAutomationPeer": "Row Column RowSpan ColumnSpan ContainingGrid ExpandCollapseState Expand Collapse",
   "Controls.Tabular.TableViewColumnHeaderAutomationPeer": "Invoke",
-  "Microsoft.UI.Private.Controls.TableViewTestHooks": "*"
+  "Microsoft.UI.Private.Controls.TableViewTestHooks": "*",
+  "Controls.Tabular.TabularControlsResources": ""
 }
