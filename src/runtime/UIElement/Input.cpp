@@ -165,24 +165,12 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         }
     }
 
-    Xaml::RoutedEvent UIElement::event_id(std::wstring_view name)
-    {
-        static std::mutex mutex;
-        static std::map<std::wstring_view, Xaml::RoutedEvent> events;
-        std::scoped_lock lock(mutex);
-        if (auto entry = events.find(name); entry != events.end()) return entry->second;
-        return events.emplace(name, make<RoutedEvent>(name)).first->second;
-    }
-
     void UIElement::AddHandler(Xaml::RoutedEvent const& id, Object const& handler, bool too)
     {
         if (!id || !handler) throw hresult_invalid_argument();
-        auto name = get_self<RoutedEvent>(id)->name;
-        event_token token;
-        if (name.find(L"Pointer") != name.npos) token = AddEvent(name, handler.as<Input::PointerEventHandler>(), too);
-        else if (name.ends_with(L"Tapped")) token = AddEvent(name, handler.as<Input::TappedEventHandler>(), too);
-        else token = AddEvent(name, handler.as<Input::KeyEventHandler>(), too);
-        handlers.emplace(token.value, std::pair{ name, get_abi(handler) });
+        auto event = get_self<RoutedEvent>(id);
+        auto token = event->add(*this, event->name, handler, too);
+        handlers.emplace(token.value, std::pair{ event->name, get_abi(handler) });
     }
 
     void UIElement::RemoveHandler(Xaml::RoutedEvent const& id, Object const& handler)

@@ -41,6 +41,13 @@ if (!$button.Contains('L"Microsoft.UI.Xaml.Controls.Button", L"Flyout", 540, 115
     throw 'Wrong Flyout descriptor, stable number or flags'
 }
 
+$events = Get-Content "$($settings.Output)\UIElement.mux.g.h" -Raw
+if (!$events.Contains('event_id<winrt::Microsoft::UI::Xaml::Input::KeyEventHandler>(L"Microsoft.UI.Xaml.UIElement.KeyDown")') -or
+    !$events.Contains('event_id<winrt::Microsoft::UI::Xaml::Input::PointerEventHandler>(L"Microsoft.UI.Xaml.UIElement.PointerWheelChanged")') -or
+    $events -match 'RoutedEvent \w+Event\(\) \{ throw') {
+    throw 'Routed event identifiers must use the delegate type declared in the projection'
+}
+
 $types = Get-Content "$($settings.Output)\WinUI.xbf.g.inl" -Raw
 $collections = Get-Content "$($settings.Output)\WinUI.collections.g.inl" -Raw
 if (!$types.Contains('case 442: return construct<winrt::Microsoft::UI::Xaml::Controls::Grid>();') -or

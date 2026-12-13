@@ -252,10 +252,27 @@ namespace
         host.key(Key::A, true);
         CHECK(events == "PKB");
         events.clear();
+        auto down = ui::UIElement::KeyDownEvent();
+        CHECK(down == ui::UIElement::KeyDownEvent() && down != ui::UIElement::PreviewKeyDownEvent());
+        CHECK(ui::UIElement::PointerWheelChangedEvent() != ui::UIElement::DoubleTappedEvent());
+        CHECK(ui::UIElement::GettingFocusEvent() && ui::UIElement::ContextRequestedEvent());
+        int handled{};
+        ui::Input::KeyEventHandler observer = [&](auto const& sender, auto const& args)
+        {
+            CHECK(sender == grid && args.OriginalSource() == button && args.Handled());
+            ++handled;
+        };
+        Object handler{ nullptr };
+        copy_from_abi(handler, get_abi(observer));
+        grid.AddHandler(down, handler, true);
         host.key(Key::Space, true);
-        CHECK(button.IsPressed() && events == "P");
+        CHECK(button.IsPressed() && events == "P" && handled == 1);
+        grid.RemoveHandler(down, handler);
         host.key(Key::Space, false);
         CHECK(!button.IsPressed() && events == "PCE");
+        events.clear();
+        host.key(Key::A, true);
+        CHECK(events == "PKB" && handled == 1);
         events.clear();
         int taps{}, lost{};
         auto tapped = grid.Tapped([&](auto const&, auto const& args)

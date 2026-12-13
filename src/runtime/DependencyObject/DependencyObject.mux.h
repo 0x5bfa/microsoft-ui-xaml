@@ -4,6 +4,7 @@
 #pragma once
 
 #include "DependencyObject.g.h"
+#include "runtime/RoutedEvent/RoutedEvent.mux.h"
 #include "runtime/lifetime/Lifetime.h"
 
 namespace winrt::Microsoft::UI::Xaml::implementation
@@ -39,6 +40,15 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             return event_token{ token };
         }
         void RemoveEvent(std::wstring_view name, event_token token) noexcept;
+
+        template<class Handler>
+        static Xaml::RoutedEvent event_id(std::wstring_view name)
+        {
+            return RoutedEvent::get(name, [](DependencyObject& owner, std::wstring_view event, Object const& value, bool too)
+            {
+                return owner.AddEvent(event, value.as<Handler>(), too);
+            });
+        }
 
         template<class Handler, class Sender, class Args>
         void raise(std::wstring_view name, Sender const& sender, Args const& args)

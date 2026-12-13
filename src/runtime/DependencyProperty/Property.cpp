@@ -3,6 +3,7 @@
 
 #include "Runtime.h"
 #include "DependencyProperty.mux.h"
+#include "runtime/RoutedEvent/RoutedEvent.mux.h"
 #include "runtime/PropertyMetadata/PropertyMetadata.mux.h"
 #include "runtime/DependencyPropertyChangedEventArgs/DependencyPropertyChangedEventArgs.mux.h"
 
@@ -28,11 +29,20 @@ namespace mux::runtime
             std::map<Property const*, Identifier> byDescriptor;
             std::map<void*, Property const*> byIdentity;
             std::map<Property const*, std::unique_ptr<Registration>> registered;
+            std::map<std::wstring_view, xaml::RoutedEvent> events;
             Object unset{ nullptr };
         };
 
         std::mutex guard;
         Identifiers identifiers;
+    }
+
+    xaml::RoutedEvent event_id(std::wstring_view name, xaml::implementation::RoutedEvent::Add add)
+    {
+        std::scoped_lock lock(guard);
+        auto& events = identifiers.events;
+        if (auto entry = events.find(name); entry != events.end()) return entry->second;
+        return events.emplace(name, winrt::make<xaml::implementation::RoutedEvent>(name, add)).first->second;
     }
 
     Identifier property(Property const& descriptor)
@@ -124,5 +134,13 @@ namespace mux::runtime
         Identifiers old;
         std::scoped_lock lock(guard);
         std::swap(old, identifiers);
+    }
+}
+
+namespace winrt::Microsoft::UI::Xaml::implementation
+{
+    Xaml::RoutedEvent RoutedEvent::get(std::wstring_view name, Add add)
+    {
+        return mux::runtime::event_id(name, add);
     }
 }

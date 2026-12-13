@@ -238,9 +238,16 @@ internal sealed class Generator(GenerationInput input)
             var remove = methods.Single(m => m.Name == add.Name && m.Parameters.StartsWith("winrt::event_token ", StringComparison.Ordinal));
             methods.Remove(add);
             methods.Remove(remove);
+            var handler = add.Parameters[..add.Parameters.LastIndexOf(" const&", StringComparison.Ordinal)];
+            var id = methods.SingleOrDefault(m => m.Static && m.Name == add.Name + "Event" &&
+                m.Parameters.Length == 0 && m.ReturnType == "winrt::" + input.Prefix.Replace(".", "::") + "::RoutedEvent");
+            if (id != null)
+            {
+                methods.Remove(id);
+                header.AppendLine($"        {id.Declaration} {{ return D::template event_id<{handler}>(L\"{model.Name}.{add.Name}\"); }}");
+            }
             if (root)
             {
-                var handler = add.Parameters[..add.Parameters.LastIndexOf(" const&", StringComparison.Ordinal)];
                 header.AppendLine($"        winrt::event<{handler}> m_{add.Name};");
                 header.AppendLine($"        {add.Declaration} {{ return m_{add.Name}.add({add.Parameters.Split(' ')[^1]}); }}");
                 header.AppendLine($"        {remove.Declaration} {{ m_{add.Name}.remove({remove.Parameters.Split(' ')[^1]}); }}");

@@ -148,19 +148,6 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         virtual void on_tapped(Input::TappedRoutedEventArgs const&) {}
         void dispatch_key(Input::KeyRoutedEventArgs const&, bool down, bool preview);
         void dispatch_pointer(Input::PointerRoutedEventArgs const&, PointerAction);
-        static Xaml::RoutedEvent event_id(std::wstring_view);
-        static Xaml::RoutedEvent KeyDownEvent() { return event_id(L"Microsoft.UI.Xaml.UIElement.KeyDown"); }
-        static Xaml::RoutedEvent KeyUpEvent() { return event_id(L"Microsoft.UI.Xaml.UIElement.KeyUp"); }
-        static Xaml::RoutedEvent PreviewKeyDownEvent() { return event_id(L"Microsoft.UI.Xaml.UIElement.PreviewKeyDown"); }
-        static Xaml::RoutedEvent PreviewKeyUpEvent() { return event_id(L"Microsoft.UI.Xaml.UIElement.PreviewKeyUp"); }
-        static Xaml::RoutedEvent PointerPressedEvent() { return event_id(L"Microsoft.UI.Xaml.UIElement.PointerPressed"); }
-        static Xaml::RoutedEvent PointerReleasedEvent() { return event_id(L"Microsoft.UI.Xaml.UIElement.PointerReleased"); }
-        static Xaml::RoutedEvent PointerEnteredEvent() { return event_id(L"Microsoft.UI.Xaml.UIElement.PointerEntered"); }
-        static Xaml::RoutedEvent PointerExitedEvent() { return event_id(L"Microsoft.UI.Xaml.UIElement.PointerExited"); }
-        static Xaml::RoutedEvent PointerMovedEvent() { return event_id(L"Microsoft.UI.Xaml.UIElement.PointerMoved"); }
-        static Xaml::RoutedEvent PointerCanceledEvent() { return event_id(L"Microsoft.UI.Xaml.UIElement.PointerCanceled"); }
-        static Xaml::RoutedEvent PointerCaptureLostEvent() { return event_id(L"Microsoft.UI.Xaml.UIElement.PointerCaptureLost"); }
-        static Xaml::RoutedEvent TappedEvent() { return event_id(L"Microsoft.UI.Xaml.UIElement.Tapped"); }
         void AddHandler(Xaml::RoutedEvent const&, Object const&, bool);
         void RemoveHandler(Xaml::RoutedEvent const&, Object const&);
 
