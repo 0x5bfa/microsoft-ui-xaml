@@ -1,0 +1,7 @@
+{
+  "Controls.AutoSuggestBox": ["Controls.IInputValidationControl", "Controls.IInputValidationControl2"],
+  "Controls.ComboBox": ["Controls.IInputValidationControl", "Controls.IInputValidationControl2"],
+  "Controls.PasswordBox": ["Controls.IInputValidationControl", "Controls.IInputValidationControl2"],
+  "Controls.RichEditBox": ["Controls.IInputValidationControl", "Controls.IInputValidationControl2"],
+  "Controls.TextBox": ["Controls.IInputValidationControl", "Controls.IInputValidationControl2"]
+}

@@ -113,6 +113,21 @@ public sealed class GenerationTests
         StringAssert.Contains(symbols, "CustomResource_ResourceKey = 360;");
         StringAssert.Contains(Generated("WinUI.enumTypes.g.h"), "#include <winrt/Microsoft.UI.Xaml.Media.h>");
         var metadata = Generated("WinUI.metadata.g.inl");
+        if (factories.Contains("Microsoft.UI.Xaml.Controls.InputValidationError"))
+        {
+            var descriptors = Generated("WinUI.types.g.h");
+            foreach (var owner in new[] { "TextBox", "PasswordBox", "ComboBox", "AutoSuggestBox", "RichEditBox" })
+            {
+                foreach (var property in new[] { "ErrorTemplate", "HasValidationErrors", "InputValidationKind",
+                    "InputValidationMode", "ValidationCommand", "ValidationContext", "ValidationErrors" })
+                {
+                    var descriptor = $"&winrt::Microsoft::UI::Xaml::Controls::implementation::{owner}::{property}Descriptor,";
+                    StringAssert.Contains(descriptors, descriptor);
+                    StringAssert.Contains(metadata, descriptor);
+                }
+                StringAssert.Contains(metadata, $"L\"Microsoft.UI.Xaml.Controls.{owner}\", L\"ValidationErrors\", L\"Windows.Foundation.Collections.IObservableVector`1<Object>\"");
+            }
+        }
         StringAssert.Contains(metadata, "L\"Microsoft.UI.Xaml.Media.AlignmentX\", L\"Center\", 1u, &box_enum<winrt::Microsoft::UI::Xaml::Media::AlignmentX>");
         StringAssert.Contains(metadata, "&append<winrt::Windows::Foundation::Collections::IVector<winrt::Microsoft::UI::Xaml::UIElement>>");
         StringAssert.Contains(metadata, "L\"Microsoft.UI.Xaml.Controls.Border\", L\"Microsoft.UI.Xaml.FrameworkElement\", L\"Child\"");
