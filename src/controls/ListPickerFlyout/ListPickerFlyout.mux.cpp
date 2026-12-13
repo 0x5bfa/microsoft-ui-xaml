@@ -108,7 +108,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Controls::ScrollViewer viewer;
         viewer.MaxHeight(320);
         viewer.Content(column);
-        return present(viewer, ShouldShowConfirmationButtons());
+        auto view = make_self<ListPickerFlyoutPresenter>();
+        view->panel.set(panel_for(viewer, ShouldShowConfirmationButtons()));
+        return view.as<Controls::Control>();
     }
 
     void ListPickerFlyout::choose(size_t i)

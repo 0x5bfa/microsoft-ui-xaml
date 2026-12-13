@@ -92,6 +92,8 @@
   "Controls.ListPickerFlyout": "ShowAtAsync",
   "Controls.DatePickerFlyout": "ShowAtAsync",
   "Controls.TimePickerFlyout": "ShowAtAsync",
+  "Controls.DatePickerFlyoutItem": "GetCustomProperty GetIndexedProperty Type GetStringRepresentation",
+  "Controls.ListPickerFlyoutPresenter": "",
   "Controls.DatePickerFlyoutPresenter": "",
   "Controls.TimePickerFlyoutPresenter": "",
   "Controls.DatePickedEventArgs": "OldDate NewDate",
