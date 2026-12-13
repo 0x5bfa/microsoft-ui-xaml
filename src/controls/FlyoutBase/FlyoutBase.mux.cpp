@@ -20,7 +20,14 @@ namespace mux::runtime
         presenter.Measure(size);
         if (!flyout.IsOpen() || !presenter.XamlRoot()) return;
         auto anchor = Node::node(target).absolute();
-        auto placement = flyout.Placement();
+        auto options = winrt::get_self<xaml::Controls::Primitives::implementation::FlyoutBase>(flyout);
+        auto placement = options->placement.value_or(flyout.Placement());
+        if (options->position)
+        {
+            auto point = target.TransformToVisual(nullptr).TransformPoint(*options->position);
+            anchor = { point.X, point.Y, 0, 0 };
+            if (!options->placement || placement == Placement::Auto) placement = Placement::BottomEdgeAlignedLeft;
+        }
         auto extent = placement == Placement::Full ? size : presenter.DesiredSize();
         float w = std::min(extent.Width, size.Width), h = std::min(extent.Height, size.Height);
         float x = anchor.X + (anchor.Width - w) / 2, y = anchor.Y + (anchor.Height - h) / 2;
@@ -47,6 +54,17 @@ namespace mux::runtime
         if (placement == Placement::LeftEdgeAlignedBottom || placement == Placement::RightEdgeAlignedBottom) y = anchor.Y + anchor.Height - h;
         if (placement == Placement::TopEdgeAlignedLeft || placement == Placement::BottomEdgeAlignedLeft) x = anchor.X;
         if (placement == Placement::TopEdgeAlignedRight || placement == Placement::BottomEdgeAlignedRight) x = anchor.X + anchor.Width - w;
+        if (options->exclusion && placement != Placement::Full)
+        {
+            auto avoid = target.TransformToVisual(nullptr).TransformBounds(*options->exclusion);
+            if (x + w > avoid.X && x < avoid.X + avoid.Width && y + h > avoid.Y && y < avoid.Y + avoid.Height)
+            {
+                if (avoid.Y + avoid.Height + h <= size.Height) y = avoid.Y + avoid.Height;
+                else if (avoid.Y >= h) y = avoid.Y - h;
+                else if (avoid.X + avoid.Width + w <= size.Width) x = avoid.X + avoid.Width;
+                else if (avoid.X >= w) x = avoid.X - w;
+            }
+        }
         presenter.Arrange({ std::clamp(x, 0.f, size.Width - w), std::clamp(y, 0.f, size.Height - h), w, h });
         if (flyout.IsOpen() && presenter.XamlRoot()) Node::node(presenter).draw(frame, 1);
     }
@@ -111,8 +129,25 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 
     void FlyoutBase::ShowAt(Xaml::FrameworkElement const& value)
     {
+        ShowAt(value, nullptr);
+    }
+
+    void FlyoutBase::ShowAt(Xaml::DependencyObject const& target, Primitives::FlyoutShowOptions const& options)
+    {
+        auto value = target.try_as<Xaml::FrameworkElement>();
         if (!value) throw hresult_invalid_argument();
         if (IsOpen() || opening || closing) return;
+        position.reset();
+        exclusion.reset();
+        placement.reset();
+        mode = ShowMode();
+        if (options)
+        {
+            if (auto point = options.Position()) position = point.Value();
+            if (auto rect = options.ExclusionRect()) exclusion = rect.Value();
+            if (options.Placement() != FlyoutPlacementMode::Auto) placement = options.Placement();
+            if (options.ShowMode() != FlyoutShowMode::Auto) mode = options.ShowMode();
+        }
         auto owner = Node::node(value).host();
         if (!owner || owner->closing) throw hresult_illegal_method_call();
         auto sender = get_strong().as<Primitives::FlyoutBase>();
@@ -141,7 +176,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
             close(true);
             throw;
         }
-        if (IsOpen() && Node::node(value).host() == owner) owner->navigate(false, true);
+        if (IsOpen() && Node::node(value).host() == owner &&
+            (mode == FlyoutShowMode::Auto || mode == FlyoutShowMode::Standard)) owner->navigate(false, true);
         if (IsOpen()) raise<Handler>(L"Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase.Opened", sender, Object{ nullptr });
     }
 

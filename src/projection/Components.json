@@ -13,6 +13,7 @@
   "Controls.Primitives.ButtonBase": "",
   "Controls.Button": "",
   "Controls.NavigationView": "MenuItemFromContainer ContainerFromMenuItem Expand Collapse",
+  "Controls.Primitives.FlyoutShowOptions": "*",
   "Controls.Primitives.FlyoutBaseClosingEventArgs": "*",
   "Controls.Primitives.FlyoutBase": "TryInvokeKeyboardAccelerator OnProcessKeyboardAccelerators ShowAt Hide XamlRoot ShowAttachedFlyout IsConstrainedToRootBounds CreatePresenter",
   "Controls.Flyout": "",

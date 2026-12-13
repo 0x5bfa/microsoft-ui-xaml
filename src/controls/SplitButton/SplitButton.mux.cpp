@@ -304,25 +304,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         auto flyout = Flyout();
         if (!flyout || flyout.IsOpen() || !enabled()) return;
-        // Supply the split-button placement for this showing only. The owner
-        // retains any local placement and subsequent changes to the flyout.
-        auto value = get_self<FlyoutImpl>(flyout);
-        value->update(FlyoutImpl::PlacementDescriptor, Source::Coercion,
-            box_value(Primitives::FlyoutPlacementMode::BottomEdgeAlignedLeft));
-        auto token = std::make_shared<event_token>();
-        *token = flyout.Closed([token](Object const& sender, Object const&)
-        {
-            auto source = sender.as<FlyoutType>();
-            source.Closed(*token);
-            get_self<FlyoutImpl>(source)->update(FlyoutImpl::PlacementDescriptor, Source::Coercion, std::nullopt);
-        });
-        try { flyout.ShowAt(element()); }
-        catch (...)
-        {
-            flyout.Closed(*token);
-            value->update(FlyoutImpl::PlacementDescriptor, Source::Coercion, std::nullopt);
-            throw;
-        }
+        Primitives::FlyoutShowOptions options;
+        options.Placement(Primitives::FlyoutPlacementMode::BottomEdgeAlignedLeft);
+        flyout.ShowAt(element(), options);
     }
 
     void SplitButton::primary_click()

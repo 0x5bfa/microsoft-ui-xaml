@@ -260,7 +260,9 @@ namespace mux::runtime
             if (auto flyout = node.ContextFlyout())
                 if (auto owner = node.self().try_as<xaml::FrameworkElement>())
                 {
-                    flyout.ShowAt(owner);
+                    xaml::Controls::Primitives::FlyoutShowOptions options;
+                    if (position) options.Position(args->GetPosition(owner));
+                    flyout.ShowAt(owner, options);
                     value.Handled(true);
                 }
         });
@@ -310,7 +312,10 @@ namespace mux::runtime
                 auto path = route(hit);
                 if (std::find(path.begin(), path.end(), pass) != path.end()) target = hit;
             }
-            if (!target && action == PointerAction::Down)
+            auto mode = get_self<xaml::Controls::Primitives::implementation::FlyoutBase>(flyout)->mode;
+            if (!target && (action == PointerAction::Down || (action == PointerAction::Move &&
+                mode == xaml::Controls::Primitives::FlyoutShowMode::TransientWithDismissOnPointerMoveAway &&
+                (!flyout.Target() || !Node::node(flyout.Target()).hit(position.X, position.Y)))))
             {
                 flyout.Hide();
                 return true;

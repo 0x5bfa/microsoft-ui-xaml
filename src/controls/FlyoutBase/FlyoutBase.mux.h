@@ -12,10 +12,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         Xaml::XamlRoot XamlRoot() { return root.get(); }
         void XamlRoot(Xaml::XamlRoot const& value) { root = value; }
         void ShowAt(Xaml::FrameworkElement const&);
-        void ShowAt(Xaml::DependencyObject const& target, Primitives::FlyoutShowOptions const&)
-        {
-            ShowAt(target.as<Xaml::FrameworkElement>());
-        }
+        void ShowAt(Xaml::DependencyObject const& target, Primitives::FlyoutShowOptions const&);
+        std::optional<winrt::Windows::Foundation::Point> position;
+        std::optional<winrt::Windows::Foundation::Rect> exclusion;
+        std::optional<Primitives::FlyoutPlacementMode> placement;
+        Primitives::FlyoutShowMode mode{};
         static void ShowAttachedFlyout(Xaml::FrameworkElement const&);
         static bool DefaultShouldConstrainToRootBounds() { return true; }
         bool IsConstrainedToRootBounds() { return ShouldConstrainToRootBounds(); }
