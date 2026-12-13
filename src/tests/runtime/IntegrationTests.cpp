@@ -716,6 +716,26 @@ namespace
         CHECK(std::isnan(button.Width()) && dict.Size() == 1);
     }
 
+    void icon_sources()
+    {
+        controls::FontIconSource source;
+        source.Glyph(L"A");
+        auto first = source.CreateIconElement().as<controls::FontIcon>();
+        weak_ref<controls::IconElement> released;
+        {
+            auto second = source.CreateIconElement().as<controls::FontIcon>();
+            CHECK(first != second && first.Glyph() == L"A" && second.Glyph() == L"A");
+            released = second;
+        }
+        CHECK(!released.get());
+        source.Glyph(L"B");
+        CHECK(first.Glyph() == L"B");
+        controls::AnimatedIcon owner;
+        owner.FallbackIconSource(source);
+        CHECK(owner.FallbackIconSource() == source);
+        owner.FallbackIconSource(nullptr);
+    }
+
     void presenter()
     {
         controls::ContentPresenter presenter;
@@ -964,6 +984,7 @@ int wmain(int argc, wchar_t** argv) try
     });
     run(L"controls", []
     {
+        icon_sources();
         presenter();
         navigation();
         std::puts("controls passed");

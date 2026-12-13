@@ -127,5 +127,11 @@
   "Media.SkewTransform": "",
   "Controls.Primitives.CornerRadiusFilterConverter": "Convert ConvertBack",
   "Media.XamlCompositionBrushBase": "CompositionBrush OnConnected OnDisconnected",
-  "Media.AcrylicBrush": ""
+  "Media.AcrylicBrush": "",
+  "Controls.FontIcon": "",
+  "Controls.IconSource": "CreateIconElement CreateIconElementCore GetIconElementPropertyCore",
+  "Controls.FontIconSource": "",
+  "Controls.AnimatedVisuals.AnimatedBackVisualSource": "",
+  "Controls.AnimatedVisuals.AnimatedGlobalNavigationButtonVisualSource": "",
+  "Controls.AnimatedVisuals.AnimatedChevronUpDownSmallVisualSource": ""
 }
