@@ -308,21 +308,55 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (!item || !invoked || item.SelectsOnInvoked()) SelectedItem(value);
     }
 
+    void NavigationView::OnGotFocus(Xaml::RoutedEventArgs const& args)
+    {
+        if (SelectionFollowsFocus() != NavigationViewSelectionFollowsFocus::Enabled) return;
+        auto item = args.OriginalSource().try_as<Controls::NavigationViewItem>();
+        if (item && item.SelectsOnInvoked() && !item.IsSelected() && node(item).visual_parent() == self())
+            select(item, true);
+    }
+
     void NavigationView::OnKeyDown(Input::KeyRoutedEventArgs const& e)
     {
+        auto key = e.Key();
+        auto item = e.OriginalSource().try_as<Controls::NavigationViewItem>();
         auto list = MenuItems();
-        if (!list.Size()) return;
-        uint32_t i{};
-        bool found = list.IndexOf(SelectedItem(), i);
-        if (!found) i = 0;
-        if (e.Key() == Key::Down || e.Key() == Key::Up)
+        uint32_t index{};
+        if (item)
         {
-            if (found) i = (i + (e.Key() == Key::Down ? 1 : list.Size() - 1)) % list.Size();
-            select(list.GetAt(i), false);
+            if (!list.IndexOf(item, index))
+            {
+                list = FooterMenuItems();
+                if (!list.IndexOf(item, index)) return;
+            }
         }
-        else if (e.Key() == Key::Enter || e.Key() == Key::Space) select(list.GetAt(i), true);
-        else return;
-        e.Handled(true);
+        else
+        {
+            if (e.OriginalSource() != self() || !list.Size()) return;
+            if (!list.IndexOf(SelectedItem(), index)) index = 0;
+        }
+
+        if (key == Key::Enter || key == Key::Space || e.OriginalKey() == Key::GamepadA)
+        {
+            if (e.KeyStatus().WasKeyDown || (key == Key::Space && e.KeyStatus().IsMenuKeyDown)) return;
+            e.Handled(true);
+            select(list.GetAt(index), true);
+            return;
+        }
+
+        if (key != Key::Down && key != Key::Up && key != Key::Home && key != Key::End) return;
+        int step = key == Key::Down || key == Key::Home ? 1 : -1;
+        int64_t start = key == Key::Home ? 0 : key == Key::End ? int64_t(list.Size()) - 1 : int64_t(index) + step;
+        for (auto i = start; i >= 0 && i < list.Size(); i += step)
+        {
+            auto next = list.GetAt(uint32_t(i)).try_as<Controls::NavigationViewItem>();
+            if (!next || !next.IsTabStop()) continue;
+            if (next.Focus(Xaml::FocusState::Keyboard))
+            {
+                e.Handled(true);
+                break;
+            }
+        }
     }
 
     void NavigationView::OnPointerReleased(Input::PointerRoutedEventArgs const& e)

@@ -533,7 +533,8 @@ namespace
         std::string log;
         nav.ItemInvoked([&](auto const&, auto const& args)
         {
-            CHECK(args.InvokedItemContainer() == a && unbox_value<hstring>(args.InvokedItem()) == L"A");
+            auto item = args.InvokedItemContainer();
+            CHECK((item == a || item == b) && args.InvokedItem() == item.template as<controls::NavigationViewItem>().Content());
             log += 'I';
         });
         nav.SelectionChanged([&](auto const&, auto const& args)
@@ -549,10 +550,17 @@ namespace
         host.key(Key::Enter, true);
         CHECK(log == "ISI");
         host.key(Key::Down, true);
-        CHECK(log == "ISIS" && nav.SelectedItem() == b && !a.IsSelected() && b.IsSelected());
+        CHECK(log == "ISI" && b.FocusState() == ui::FocusState::Keyboard && nav.SelectedItem() == a);
+        host.key(Key::Space, true);
+        CHECK(log == "ISIIS" && nav.SelectedItem() == b && !a.IsSelected() && b.IsSelected());
+        nav.SelectionFollowsFocus(controls::NavigationViewSelectionFollowsFocus::Enabled);
+        host.key(Key::Home, true);
+        CHECK(log == "ISIISIS" && nav.SelectedItem() == a && a.IsSelected() && !b.IsSelected());
+        host.key(Key::End, true);
+        CHECK(log == "ISIISISIS" && nav.SelectedItem() == b);
         host.pointer(PointerAction::Down, 10, 10);
         host.pointer(PointerAction::Up, 10, 10);
-        CHECK(log == "ISISIS" && nav.SelectedItem() == a && !nav.IsPaneOpen());
+        CHECK(log == "ISIISISISIS" && nav.SelectedItem() == a && !nav.IsPaneOpen());
         auto peer = peers::FrameworkElementAutomationPeer::CreatePeerForElement(nav);
         CHECK(peer && peer.GetClassName() == L"NavigationView");
         controls::Primitives::ToggleButton toggle;

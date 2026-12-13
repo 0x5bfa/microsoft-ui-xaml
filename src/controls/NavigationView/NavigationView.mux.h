@@ -22,6 +22,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Size ArrangeOverride(Size const&) override;
         void select(Object const& value, bool invoked);
         void OnKeyDown(Input::KeyRoutedEventArgs const&) override;
+        void OnGotFocus(Xaml::RoutedEventArgs const&) override;
         void OnPointerReleased(Input::PointerRoutedEventArgs const&) override;
         mux::runtime::tracker_ref<winrt::Windows::Foundation::Collections::IVector<Object>> menu{ tracking }, footer{ tracking };
     };
