@@ -3,5 +3,7 @@
   "Controls.RichEditBoxTextChangingEventArgs": "*",
   "Controls.TextCommandBarFlyout": "",
   "Controls.RichEditBox": "Document TextDocument GetLinguisticAlternativesAsync",
-  "Automation.Peers.RichEditBoxAutomationPeer": "*"
+  "Automation.Peers.RichEditBoxAutomationPeer": "*",
+  "Controls.HasValidationErrorsChangedEventArgs": "*",
+  "Data.DataErrorsChangedEventArgs": "*"
 }
