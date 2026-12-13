@@ -154,11 +154,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         else Focus(Xaml::FocusState::Programmatic);
     }
 
-    bool ComboBox::highlighted(int32_t index)
+    bool ComboBox::highlighted(int32_t index, bool isSelected)
     {
         if (IsDropDownOpen() && SelectionChangedTrigger() == Trigger::Committed)
             return index >= 0 && index == previewIndex;
-        return selected(index);
+        return isSelected;
     }
 
     void ComboBox::preview(int32_t index)

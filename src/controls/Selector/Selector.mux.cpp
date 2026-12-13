@@ -374,6 +374,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
             if (index >= 0) next = { index };
             if (index >= 0 || ItemsSource()) pendingItem.set(nullptr);
         }
+        // Inserting or removing a list item does not remove an editable ComboBox's
+        // custom value. That selection has no item index to rebase.
+        if (next.empty() && action != Action::Reset && allow_custom() &&
+            indices.size() == 1 && indices.front() == -1)
+        {
+            apply_selection({}, selection.front()->get());
+            return;
+        }
         if (next.empty() && selection.empty() && SelectedValue())
         {
             auto index = find_value(SelectedValue());

@@ -12,6 +12,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     ComboBox::Visual ComboBox::default_content()
     {
+        update(PaddingDescriptor, Source::Inherited, box_value(Xaml::Thickness{ 12, 5, 0, 7 }));
+        update(MaxDropDownHeightDescriptor, Source::Inherited, box_value(504.));
         Controls::StackPanel layout;
         get_self<Xaml::implementation::FrameworkElement>(layout.as<Element>())->scopeRoot = true;
         headerLayout = layout;

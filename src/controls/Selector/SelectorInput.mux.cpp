@@ -184,19 +184,69 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
                 }
             }
         }
-        if (&key == &IsSelectedDescriptor || &key == &IsEnabledDescriptor || &key == &FocusStateDescriptor)
+        if (&key == &IsSelectedDescriptor || &key == &IsEnabledDescriptor || &key == &FocusStateDescriptor ||
+            &key == &ActualThemeDescriptor)
             update_state(true);
+    }
+
+    SelectorItem::Visual SelectorItem::default_content()
+    {
+        auto combo = self().try_as<Controls::ComboBoxItem>();
+        if (combo || self().try_as<Controls::ListBoxItem>())
+        {
+            auto padding = resource(combo ? L"ComboBoxItemThemePadding" : L"ListBoxItemPadding");
+            auto fallback = combo ? Xaml::Thickness{ 11, 5, 11, 7 } : Xaml::Thickness{ 12, 9, 12, 12 };
+            update(PaddingDescriptor, Source::Inherited, padding.value_or(box_value(fallback)));
+        }
+        return ContentControl::default_content();
+    }
+
+    void SelectorItem::paint(Surface& surface, Rect const& bounds, double opacity)
+    {
+        ContentControl::paint(surface, bounds, opacity);
+        if (!Template())
+            if (auto brush = stateBrush.get())
+                surface.box(bounds, brush, nullptr, {}, opacity, CornerRadius(), BackgroundSizing());
     }
 
     void SelectorItem::update_state(bool transitions)
     {
-        if (!Template()) return;
+        auto parent = selector.get();
+        // IsSelected changes before the selection transaction publishes its new indices.
+        auto chosen = IsSelected();
+        if (parent) chosen = get_self<Selector>(parent)->highlighted(parent.IndexFromContainer(self()), chosen);
+        if (!Template())
+        {
+            auto combo = self().try_as<Controls::ComboBoxItem>();
+            if (!combo && !self().try_as<Controls::ListBoxItem>()) return;
+            Media::Brush brush{ nullptr };
+            if (chosen || (IsEnabled() && (pressed || pointerOver)))
+            {
+                hstring key{ combo ? L"ComboBoxItemBackground" : L"ListBoxItemBackground" };
+                if (chosen) key = key + L"Selected";
+                if (!IsEnabled()) key = key + L"Disabled";
+                else if (pressed) key = key + L"Pressed";
+                else if (pointerOver) key = key + L"PointerOver";
+                if (auto themed = resource(key)) brush = (*themed).try_as<Media::Brush>();
+                if (!brush)
+                {
+                    using Color = winrt::Windows::UI::Color;
+                    auto alpha = uint8_t(pressed ? 112 : pointerOver ? 80 : 56);
+                    brush = Media::SolidColorBrush(chosen ? Color{ alpha, 0, 120, 215 } : Color{ alpha, 128, 128, 128 });
+                }
+            }
+            if (stateBrush.get() != brush)
+            {
+                stateBrush.set(brush);
+                InvalidateMeasure();
+            }
+            return;
+        }
+        stateBrush.set(nullptr);
         auto control = self().as<Controls::Control>();
         auto state = [&](wchar_t const* name) { Xaml::VisualStateManager::GoToState(control, name, transitions); };
         state(!IsEnabled() ? (Content().try_as<Controls::Control>() ? L"Normal" : L"Disabled") :
             pressed ? L"Pressed" : pointerOver ? L"PointerOver" : L"Normal");
-        auto parent = selector.get();
-        auto chosen = parent ? get_self<Selector>(parent)->highlighted(parent.IndexFromContainer(self())) : IsSelected();
         if (chosen)
             state(!IsEnabled() ? L"SelectedDisabled" : pressed ? L"SelectedPressed" :
                 pointerOver ? L"SelectedPointerOver" : parent && Selector::GetIsSelectionActive(parent) ?

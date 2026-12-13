@@ -17,9 +17,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         void OnPointerReleased(Input::PointerRoutedEventArgs const&) override;
         void OnPointerCaptureLost(Input::PointerRoutedEventArgs const&) override;
         void OnPointerCanceled(Input::PointerRoutedEventArgs const& e) override { OnPointerCaptureLost(e); }
+        Visual default_content() override;
+        void paint(Surface&, Rect const&, double) override;
         void update_state(bool) override;
     protected:
         weak_ref<Primitives::Selector> selector;
         bool pointerOver{}, pressed{};
+    private:
+        mux::runtime::tracker_ref<Media::Brush> stateBrush{ tracking };
     };
 }

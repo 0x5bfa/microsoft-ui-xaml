@@ -26,7 +26,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 
         virtual bool multiple() { return false; }
         virtual void activate(int32_t, bool pointer);
-        virtual bool highlighted(int32_t index) { return selected(index); }
+        virtual bool highlighted(int32_t, bool isSelected) { return isSelected; }
         int32_t index_of(Object const&);
         bool selected(int32_t) const;
         Indices const& selected_indices() const { return indices; }

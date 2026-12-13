@@ -63,7 +63,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         {
             remember_selection();
             if (!applied) ApplyTemplate();
-            previewIndex = SelectedIndex();
+            if (!editing) previewIndex = SelectedIndex();
             if (previewIndex < 0 && !IsEditable()) previewIndex = navigate(mux::runtime::Key::Home, -1);
             update_content();
             show_popup();
@@ -142,7 +142,16 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             Controls::Border frame;
             frame.Name(L"PopupBorder");
             frame.CornerRadius(CornerRadius());
-            frame.Background(Background());
+            auto background = Background();
+            if (auto themed = resource(L"ComboBoxDropDownBackground"))
+                background = (*themed).try_as<Media::Brush>();
+            if (!background)
+            {
+                using Color = winrt::Windows::UI::Color;
+                background = Media::SolidColorBrush(ActualTheme() == Xaml::ElementTheme::Dark ?
+                    Color{ 255, 32, 32, 32 } : Color{ 255, 255, 255, 255 });
+            }
+            frame.Background(background);
             frame.BorderBrush(BorderBrush());
             frame.BorderThickness(BorderThickness());
             frame.Child(viewer);
@@ -193,9 +202,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         double below = std::max(0.f, area.Height - bounds.Y - bounds.Height);
         double above = std::max(0.f, bounds.Y);
         double maximum = std::min(std::max(0., MaxDropDownHeight()), std::max(above, below));
-        double minimum = 0.;
+        double minimum = 80.;
         if (auto value = resource(L"ComboBoxPopupThemeMinWidth"))
-            minimum = (*value).try_as<double>().value_or(0.);
+            minimum = (*value).try_as<double>().value_or(minimum);
         minimum = std::min<double>(area.Width, minimum);
         viewer.MinWidth(std::max<double>(bounds.Width, minimum));
         viewer.MaxHeight(maximum);
@@ -261,10 +270,18 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         restore_content();
         Selector::items_changed(change);
-        if (saved && originalItem.get()) originalIndex = index_of(originalItem.get());
+        if (saved && originalIndex >= 0)
+        {
+            originalIndex = index_of(originalItem.get());
+            if (originalIndex < 0)
+            {
+                originalItem.set(nullptr);
+                originalText.clear();
+            }
+        }
         if (IsDropDownOpen())
         {
-            previewIndex = SelectedIndex();
+            previewIndex = editing ? search(Text(), 0, true) : SelectedIndex();
             if (previewIndex < 0 && !IsEditable()) previewIndex = navigate(mux::runtime::Key::Home, -1);
             refresh_containers();
         }

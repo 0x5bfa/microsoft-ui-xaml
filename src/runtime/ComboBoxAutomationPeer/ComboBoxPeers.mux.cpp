@@ -147,6 +147,45 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         return FrameworkElementAutomationPeer::GetChildrenCore();
     }
 
+    Controls::ComboBox ComboBoxItemDataAutomationPeer::closed_parent()
+    {
+        auto peer = ItemsControlAutomationPeer();
+        auto value = peer ? peer.Owner().try_as<Controls::ComboBox>() : nullptr;
+        return value && !value.IsDropDownOpen() ? value : nullptr;
+    }
+
+    bool ComboBoxItemDataAutomationPeer::IsOffscreenCore()
+    {
+        if (auto combo = closed_parent()) return !mux::runtime::same_item(combo.SelectedItem(), Item());
+        return SelectorItemAutomationPeer::IsOffscreenCore();
+    }
+
+    AutomationPeer::Rect ComboBoxItemDataAutomationPeer::GetBoundingRectangleCore()
+    {
+        if (auto combo = closed_parent())
+        {
+            if (mux::runtime::same_item(combo.SelectedItem(), Item()))
+                if (auto label = get_self<ComboImpl>(combo)->presenter())
+                    return Xaml::implementation::UIElement::node(label).absolute();
+            return {};
+        }
+        return SelectorItemAutomationPeer::GetBoundingRectangleCore();
+    }
+
+    collections::IVector<AutomationPeer::Peer> ComboBoxItemDataAutomationPeer::GetChildrenCore()
+    {
+        if (auto combo = closed_parent(); combo && mux::runtime::same_item(combo.SelectedItem(), Item()))
+            if (auto label = get_self<ComboImpl>(combo)->presenter())
+                return Peers::FrameworkElementAutomationPeer(label).GetChildren();
+        return SelectorItemAutomationPeer::GetChildrenCore();
+    }
+
+    void ComboBoxItemDataAutomationPeer::ScrollIntoView()
+    {
+        // The closed ComboBox has no scrollable popup or realized list to scroll.
+        if (!closed_parent()) scroll_into_view();
+    }
+
     void ComboBoxItemDataAutomationPeer::Select()
     {
         SelectorItemAutomationPeer::Select();

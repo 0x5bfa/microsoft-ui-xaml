@@ -15,9 +15,14 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         }
         hstring GetClassNameCore() override { return L"ComboBoxItem"; }
         Type GetAutomationControlTypeCore() override { return Type::ListItem; }
-        void ScrollIntoView() { scroll_into_view(); }
+        bool IsOffscreenCore() override;
+        Rect GetBoundingRectangleCore() override;
+        collections::IVector<Peer> GetChildrenCore() override;
+        void ScrollIntoView();
         void Realize() override { ScrollIntoView(); }
         void Select() override;
         void AddToSelection() override;
+    private:
+        Controls::ComboBox closed_parent();
     };
 }

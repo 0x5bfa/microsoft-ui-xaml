@@ -28,7 +28,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         bool IsItemItsOwnContainerOverride(Object const& item) override { return !!item.try_as<Controls::ComboBoxItem>(); }
         Container GetContainerForItemOverride() override { return Controls::ComboBoxItem{}; }
         bool allow_custom() override { return IsEditable(); }
-        bool highlighted(int32_t index) override;
+        bool highlighted(int32_t index, bool isSelected) override;
         void activate(int32_t index, bool pointer) override;
         void selection_changed(int32_t, int32_t) override;
         void items_changed(Change const&) override;
