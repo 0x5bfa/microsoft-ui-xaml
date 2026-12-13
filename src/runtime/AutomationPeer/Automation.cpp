@@ -17,7 +17,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         while (element)
         {
             if (auto peer = FrameworkElementAutomationPeer::CreatePeerForElement(element)) return peer;
-            element = Node::node(element).parent.get();
+            element = Node::node(element).visual_parent();
         }
         return nullptr;
     }
@@ -220,7 +220,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
     {
         auto value = owner.get();
         if (!value || !value.XamlRoot() || !value.XamlRoot().IsHostVisible()) return true;
-        for (auto current = value; current; current = Node::node(current).parent.get())
+        for (auto current = value; current; current = Node::node(current).visual_parent())
             if (current.Visibility() == Xaml::Visibility::Collapsed) return true;
         auto bounds = GetBoundingRectangle();
         auto size = value.XamlRoot().Size();
@@ -375,7 +375,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
     {
         if (auto parent = explicitParent.get()) return parent;
         auto value = owner.get();
-        return value ? nearest(Node::node(value).parent.get()) : nullptr;
+        return value ? nearest(Node::node(value).visual_parent()) : nullptr;
     }
 
     void AutomationPeer::SetParent(Peer const& value)

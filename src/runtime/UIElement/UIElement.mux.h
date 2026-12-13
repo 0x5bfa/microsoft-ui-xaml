@@ -154,7 +154,9 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         void AddHandler(Xaml::RoutedEvent const&, Object const&, bool);
         void RemoveHandler(Xaml::RoutedEvent const&, Object const&);
 
-        weak_ref<Visual> parent;
+        // A resource dictionary owns its elements without becoming a visual ancestor.
+        weak_ref<Xaml::DependencyObject> association;
+        Visual visual_parent() const { return association.get().try_as<Visual>(); }
         weak_ref<Xaml::XamlRoot> root;
         mux::runtime::tracker_ref<Peer> peer{ tracking };
         Rect bounds{};

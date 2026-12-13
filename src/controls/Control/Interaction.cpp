@@ -564,7 +564,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         auto target()
         {
             auto item = owner.get();
-            auto view = item ? Node::node(item).parent.get().try_as<Controls::NavigationView>() : nullptr;
+            auto view = item ? Node::node(item).visual_parent().try_as<Controls::NavigationView>() : nullptr;
             if (!view) throw hresult_error(HRESULT(0x80040201));
             return std::pair{ view, item };
         }

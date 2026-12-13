@@ -23,7 +23,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         void context_changed() override;
         void loaded(bool) override;
         bool IsLoaded() { return !!root.get(); }
-        Xaml::DependencyObject Parent() { return IsLoaded() ? parent.get() : nullptr; }
+        Xaml::DependencyObject Parent() { return IsLoaded() ? visual_parent() : nullptr; }
         Object FindName(hstring const&);
         Object find_in_scope(hstring const&);
         bool scopeRoot{}, parsingStyle{}, pendingStyle{}, themedStyle{};

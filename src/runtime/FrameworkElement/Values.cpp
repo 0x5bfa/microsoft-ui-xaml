@@ -253,7 +253,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 
     void FrameworkElement::context_changed()
     {
-        auto owner = parent.get().try_as<Element>();
+        auto owner = visual_parent().try_as<Element>();
         update(DataContextDescriptor, Source::Inherited, owner ? std::optional<Object>{ owner.DataContext() } : std::nullopt);
         refresh_resources();
     }
@@ -369,7 +369,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             if (auto found = get_self<ResourceDictionary>(dict)->find(key, element()))
                 value = get_self<ResourceDictionary>(found)->lookup_local(name);
         };
-        for (auto current = element(); !value && current; current = node(current).parent.get().try_as<Element>())
+        for (auto current = element(); !value && current; current = node(current).visual_parent().try_as<Element>())
             resolve(current.Resources());
         if (!value) if (auto app = Application::Current()) resolve(app.Resources());
         return value;
@@ -380,7 +380,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         auto theme = RequestedTheme();
         if (theme == Xaml::ElementTheme::Default)
         {
-            auto owner = parent.get().try_as<Element>();
+            auto owner = visual_parent().try_as<Element>();
             theme = owner ? owner.ActualTheme() : DefaultActualTheme();
         }
         update(ActualThemeDescriptor, Source::Inherited, box_value(theme));
@@ -436,20 +436,50 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         for (auto& w : copy) if (auto fe = w.get()) get_self<FrameworkElement>(fe)->refresh_resources();
     }
 
+    bool ResourceDictionary::store_item(hstring const& name, Object const& value)
+    {
+        auto old = items.find(name);
+        auto previous = old == items.end() ? Object{ nullptr } : old->second.get();
+        auto visual = value.try_as<Xaml::UIElement>();
+        if (visual && previous != value && (visual.XamlRoot() || UIElement::node(visual).association.get()))
+            throw hresult_error(HRESULT(0x800F1000), L"Element already has an owner"); // E_NER_INVALID_OPERATION
+
+        auto [entry, added] = items.try_emplace(name, tracking);
+        try { entry->second.set(value); }
+        catch (...) { if (added) items.erase(entry); throw; }
+        if (previous != value)
+        {
+            if (auto child = previous.try_as<Xaml::UIElement>()) UIElement::node(child).association = {};
+            if (visual) UIElement::node(visual).association = get_strong().as<Xaml::DependencyObject>();
+        }
+        return deferred.erase(name) != 0 || !added;
+    }
+
     bool ResourceDictionary::Insert(Object const& key, Object const& value)
     {
-        auto name = unbox_value<hstring>(key);
-        bool replaced = deferred.erase(name) != 0;
-        auto [entry, added] = items.try_emplace(name, tracking);
-        entry->second.set(value);
+        bool replaced = store_item(unbox_value<hstring>(key), value);
         refresh();
-        return replaced || !added;
+        return replaced;
     }
 
     void ResourceDictionary::Remove(Object const& key)
     {
         auto name = unbox_value<hstring>(key);
-        if (!items.erase(name) && !deferred.erase(name)) throw hresult_out_of_bounds();
+        if (auto entry = items.find(name); entry != items.end())
+        {
+            if (auto child = entry->second.get().try_as<Xaml::UIElement>()) UIElement::node(child).association = {};
+            items.erase(entry);
+        }
+        else if (!deferred.erase(name)) throw hresult_out_of_bounds();
+        refresh();
+    }
+
+    void ResourceDictionary::Clear()
+    {
+        for (auto& [name, item] : items)
+            if (auto child = item.get().try_as<Xaml::UIElement>()) UIElement::node(child).association = {};
+        items.clear();
+        deferred.clear();
         refresh();
     }
 
@@ -521,10 +551,9 @@ namespace winrt::Microsoft::UI::Xaml::implementation
                 ~Reset() { active.erase(key); }
             } reset{ realizing, name };
             auto value = create(get_strong().as<Xaml::ResourceDictionary>());
-            auto [entry, added] = items.try_emplace(name, tracking);
-            if (added) entry->second.set(value);
-            deferred.erase(name);
-            return entry->second.get();
+            if (auto existing = items.find(name); existing != items.end()) return existing->second.get();
+            if (deferred.contains(name)) store_item(name, value);
+            return value;
         }
         throw hresult_out_of_bounds();
     }

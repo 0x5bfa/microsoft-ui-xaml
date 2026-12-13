@@ -52,15 +52,15 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 
     void UIElement::validate_child(Visual const& value)
     {
-        if (!value || node(value).parent.get() || value.XamlRoot()) throw hresult_invalid_argument();
-        for (auto current = self(); current; current = node(current).parent.get())
+        if (!value || node(value).association.get() || value.XamlRoot()) throw hresult_invalid_argument();
+        for (auto current = self(); current; current = node(current).visual_parent())
             if (current == value) throw hresult_invalid_argument();
     }
 
     void UIElement::adopt(Visual const& value)
     {
         auto& child = node(value);
-        child.parent = self();
+        child.association = self();
         child.context_changed();
         child.connect(root.get());
         InvalidateMeasure();
@@ -70,7 +70,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     {
         auto& child = node(value);
         child.connect(nullptr);
-        child.parent = {};
+        child.association = {};
         child.context_changed();
         InvalidateMeasure();
     }
@@ -103,7 +103,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         auto scope = element();
         while (!get_self<FrameworkElement>(scope)->scopeRoot)
         {
-            auto owner = node(scope).parent.get().try_as<Element>();
+            auto owner = node(scope).visual_parent().try_as<Element>();
             if (!owner) break;
             scope = owner;
         }
@@ -131,7 +131,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 
     void UIElement::XamlRoot(Xaml::XamlRoot const& value)
     {
-        if (parent.get() || (root.get() && value && root.get() != value)) throw hresult_invalid_argument();
+        if (association.get() || (root.get() && value && root.get() != value)) throw hresult_invalid_argument();
         connect(value);
     }
 
@@ -178,7 +178,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     Rect UIElement::absolute()
     {
         auto rect = bounds;
-        for (auto value = parent.get(); value; value = node(value).parent.get())
+        for (auto value = visual_parent(); value; value = node(value).visual_parent())
         {
             rect.X += node(value).bounds.X;
             rect.Y += node(value).bounds.Y;

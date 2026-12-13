@@ -12,7 +12,7 @@ namespace mux::runtime
     Visuals route(Visual source)
     {
         Visuals path;
-        for (; source; source = Node::node(source).parent.get()) path.push_back(source);
+        for (; source; source = Node::node(source).visual_parent()) path.push_back(source);
         return path;
     }
 

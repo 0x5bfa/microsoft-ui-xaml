@@ -310,7 +310,28 @@ namespace
             using Border = xaml::Controls::Border;
             using Brush = xaml::Media::SolidColorBrush;
             auto parsed = scene.Lookup(box_value(L"Tile")).as<Border>();
+            try { island.panel.Child(parsed); CHECK(false); }
+            catch (hresult_invalid_argument const&) {}
+            CHECK(!island.panel.Child() && scene.Lookup(box_value(L"Tile")) == parsed);
             scene.Remove(box_value(L"Tile"));
+
+            auto reject = [](auto&& operation)
+            {
+                try { operation(); }
+                catch (hresult_error const& e) { CHECK(e.code() == HRESULT(0x800F1000)); return; }
+                CHECK(false);
+            };
+            xaml::ResourceDictionary other;
+            auto key = box_value(L"Other");
+            Border item;
+            other.Insert(key, item);
+            reject([&] { other.Insert(box_value(L"Next"), item); });
+            reject([&] { scene.Insert(key, item); });
+            CHECK(other.Size() == 1 && !scene.HasKey(key));
+            other.Clear();
+            island.panel.Child(item);
+            reject([&] { other.Insert(key, item); });
+            island.panel.Child(nullptr);
             Border direct, bound;
             Color fill{ 255, 35, 69, 103 }, stroke{ 255, 152, 118, 84 };
             direct.Width(64);

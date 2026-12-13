@@ -32,7 +32,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         auto First() { return GetView().First(); }
         bool Insert(Object const& key, Object const& value);
         void Remove(Object const& key);
-        void Clear() { items.clear(); deferred.clear(); refresh(); }
+        void Clear();
+        bool store_item(hstring const&, Object const&);
         void refresh();
         using Create = std::function<Object(Xaml::ResourceDictionary const&)>;
         std::map<hstring, Create> deferred;

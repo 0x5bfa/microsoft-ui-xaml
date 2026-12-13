@@ -82,7 +82,7 @@ namespace mux::runtime
         auto state = get_self<Root>(pin);
         auto old = state->content;
         if (old == next) return;
-        if (next && (next.XamlRoot() || Node::node(next).parent.get())) throw hresult_invalid_argument();
+        if (next && (next.XamlRoot() || Node::node(next).association.get())) throw hresult_invalid_argument();
         state->content = nullptr;
         if (old) Node::node(old).connect(nullptr);
         if (!root || state->content || (closing && next)) return;
