@@ -233,6 +233,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void ContentDialog::replaced(Property const& key, Object const& old, Object const& next)
     {
+        if (&key == &TemplateDescriptor && ending && pending) finish(pending->result);
         // The built-in layout has a persistent presenter. Replacing the
         // entire template here would detach the buttons during a deferral.
         if (applied && !Template() && (&key == &ContentDescriptor || &key == &ContentTemplateDescriptor ||
@@ -314,9 +315,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (!applied) return;
         if (auto heading = title.get()) heading.Visibility(Title() || TitleTemplate() ? Xaml::Visibility::Visible : Xaml::Visibility::Collapsed);
         update_buttons(transitions);
-        auto state = !visible ? L"DialogHidden" : inPlace ? L"DialogShowing" : L"DialogShowingWithoutSmokeLayer";
+        auto state = !visible || ending ? L"DialogHidden" : inPlace ? L"DialogShowing" : L"DialogShowingWithoutSmokeLayer";
         if (!Template() || !go_to_state(state, transitions))
-            if (auto root = layout.get()) root.Visibility(visible ? Xaml::Visibility::Visible : Xaml::Visibility::Collapsed);
+        {
+            stateChanged.revoke();
+            if (auto root = layout.get()) root.Visibility(visible && !ending ? Xaml::Visibility::Visible : Xaml::Visibility::Collapsed);
+        }
         if (Template()) go_to_state(FullSizeDesired() ? L"FullDialogSizing" : L"DefaultDialogSizing", transitions);
         else if (auto card = background.get())
             card.VerticalAlignment(FullSizeDesired() ? Xaml::VerticalAlignment::Stretch : Xaml::VerticalAlignment::Center);

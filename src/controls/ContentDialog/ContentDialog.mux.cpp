@@ -121,6 +121,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         ApplyTemplate();
         if (pending != request) return;
         visible = true;
+        if (inPlace || DispatcherQueue()) watch_state(true);
         if (!inPlace)
         {
             Primitives::Popup layer;
@@ -158,10 +159,49 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             layer.IsOpen(true);
         }
         else update_state(true);
-        if (pending != request) return;
+        if (!stateChanged && pending == request) finish_open();
+    }
+
+    bool ContentDialog::watch_state(bool entering)
+    {
+        auto scope = visual.get().try_as<Element>();
+        if (!Template() || !scope) return false;
+        hstring target = !entering ? L"DialogHidden" : inPlace ? L"DialogShowing" : L"DialogShowingWithoutSmokeLayer";
+        for (auto const& group : Xaml::VisualStateManager::GetVisualStateGroups(scope))
+        {
+            if (group.Name() != L"DialogShowingStates" || (group.CurrentState() && group.CurrentState().Name() == target))
+                continue;
+            bool found{};
+            for (auto const& state : group.States()) if (state.Name() == target) found = true;
+            if (!found) continue;
+            stateChanged = group.CurrentStateChanged(auto_revoke,
+                [weak = get_weak(), token = std::weak_ptr(pending), target, entering](auto const&, Xaml::VisualStateChangedEventArgs const& args)
+            {
+                auto dialog = weak.get();
+                auto request = token.lock();
+                if (!dialog || !request || dialog->pending != request || !args.NewState() || args.NewState().Name() != target)
+                    return;
+                dialog->stateChanged.revoke();
+                if (!entering) return dialog->finish(request->result);
+                try { dialog->finish_open(); }
+                catch (...)
+                {
+                    if (dialog->pending == request) dialog->finish(Result::None, std::current_exception());
+                }
+            });
+            return true;
+        }
+        return false;
+    }
+
+    void ContentDialog::finish_open()
+    {
+        auto request = pending;
+        if (!request || !visible || opened || finishing) return;
         InvalidateMeasure();
         UpdateLayout();
         if (pending != request) return;
+        if (!inPlace || !Template()) animate(true, Result::None);
         focus_initial();
         if (pending != request) return;
         opened = true;
@@ -223,7 +263,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 if (!dialog || !operation || dialog->pending != operation) return;
                 auto layer = dialog->popup.get();
                 if (canceled && (dialog->inPlace || (layer && layer.IsOpen()))) dialog->closing = false;
-                else dialog->finish(result);
+                else dialog->begin_close(result);
             });
             raise<DialogHandler<Controls::ContentDialogClosingEventArgs>>(L"Microsoft.UI.Xaml.Controls.ContentDialog.Closing",
                 self().as<Dialog>(), args.as<Controls::ContentDialogClosingEventArgs>());
@@ -234,6 +274,65 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             if (pending == request) closing = false;
             throw;
         }
+    }
+
+    void ContentDialog::begin_close(Result result)
+    {
+        auto request = pending;
+        request->result = result;
+        ending = true;
+        try
+        {
+            if (auto root = layout.get())
+                node(root).update(IsHitTestVisibleDescriptor, Source::Coercion, box_value(false));
+            if (pending != request) return;
+            if (inPlace && Template())
+            {
+                if (watch_state(false) && go_to_state(L"DialogHidden", true)) return;
+            }
+            else if (animate(false, result)) return;
+        }
+        catch (...)
+        {
+            if (pending == request) finish(result, std::current_exception());
+            return;
+        }
+        if (pending == request) finish(result);
+    }
+
+    bool ContentDialog::animate(bool entering, Result result)
+    {
+        auto card = background.get();
+        if (!card || !host() || !host()->composition || host()->closing || !node(card).compositionVisual) return false;
+        BOOL enabled = TRUE;
+        SystemParametersInfoW(SPI_GETCLIENTAREAANIMATION, 0, &enabled, 0);
+        if (!enabled) return false;
+        auto view = node(card).compositionVisual;
+        auto compositor = view.Compositor();
+        auto batch = compositor.CreateScopedBatch(UI::Composition::CompositionBatchTypes::Animation);
+        auto scale = compositor.CreateVector3KeyFrameAnimation();
+        auto opacity = compositor.CreateScalarKeyFrameAnimation();
+        auto easing = compositor.CreateCubicBezierEasingFunction({ .1f, .9f }, { .2f, 1.f });
+        auto normal = card.Scale();
+        Vector expanded{ normal.x * 1.05f, normal.y * 1.05f, normal.z };
+        auto size = card.ActualSize();
+        view.CenterPoint({ size.x / 2, size.y / 2, 0 });
+        scale.Duration(std::chrono::milliseconds(entering ? 250 : 125));
+        scale.InsertKeyFrame(0, entering ? expanded : normal);
+        scale.InsertKeyFrame(1, entering ? normal : expanded, easing);
+        opacity.Duration(std::chrono::milliseconds(entering ? 167 : 83));
+        opacity.InsertKeyFrame(0, entering ? 0.f : float(card.Opacity()));
+        opacity.InsertKeyFrame(1, entering ? float(card.Opacity()) : 0.f);
+        view.StartAnimation(L"Scale", scale);
+        view.StartAnimation(L"Opacity", opacity);
+        if (!entering)
+            batch.Completed([weak = get_weak(), token = std::weak_ptr(pending), result](auto const&, auto const&)
+            {
+                if (auto dialog = weak.get())
+                    if (auto operation = token.lock(); operation && dialog->pending == operation) dialog->finish(result);
+            });
+        batch.End();
+        return true;
     }
 
     void ContentDialog::click(ButtonKind kind)
@@ -281,6 +380,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto layer = popup.get();
         auto restore = transplanted ? layout.get() : Element{ nullptr };
         auto prior = previousFocus.get();
+        stateChanged.revoke();
         forget(value);
         visible = false;
         auto attempt = [&](auto action)
@@ -288,7 +388,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             try { action(); }
             catch (...) { if (!error) error = std::current_exception(); }
         };
-        attempt([&] { update_state(inPlace); });
+        attempt([&] { update_state(false); });
+        if (ending)
+            if (auto rootElement = layout.get())
+                attempt([&] { node(rootElement).update(IsHitTestVisibleDescriptor, Source::Coercion, std::nullopt); });
+        if (auto card = background.get(); card && (!inPlace || !Template()))
+            attempt([&] { node(card).sync_visual(); });
         if (layer)
         {
             auto state = get_self<PopupImpl>(layer);
@@ -323,7 +428,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                     value, make<ContentDialogClosedEventArgs>(result));
             });
         }
-        clicking = closing = finishing = opened = inPlace = transplanted = false;
+        clicking = closing = ending = finishing = opened = inPlace = transplanted = false;
         pending.reset();
         request->error = error;
         request->result = result;

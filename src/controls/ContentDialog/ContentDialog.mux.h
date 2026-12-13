@@ -62,9 +62,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
         Operation show(Placement, std::shared_ptr<Request>);
         void open(Placement);
+        void finish_open();
+        bool watch_state(bool);
         void transplant(Primitives::Popup const&);
         void click(ButtonKind);
         void close(Result);
+        void begin_close(Result);
+        bool animate(bool, Result);
         void finish(Result, std::exception_ptr error = {});
         void focus_initial();
         bool handle_key(Key, Modifiers);
@@ -94,6 +98,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Visual::ProcessKeyboardAccelerators_revoker processing;
         Visual::GotFocus_revoker gotFocus;
         Visual::LostFocus_revoker lostFocus;
-        bool inPlace{}, transplanted{}, visible{}, opened{}, clicking{}, closing{}, finishing{}, processingKeys{};
+        Xaml::VisualStateGroup::CurrentStateChanged_revoker stateChanged;
+        bool inPlace{}, transplanted{}, visible{}, opened{}, clicking{}, closing{}, ending{}, finishing{}, processingKeys{};
     };
 }
