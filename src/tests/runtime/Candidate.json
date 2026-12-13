@@ -42,6 +42,7 @@
   "ElementFactoryRecycleArgs": "*",
   "Controls.DataTemplateSelector": "*",
   "Controls.StyleSelector": "*",
+  "Controls.ItemCollection": "*",
   "Controls.ItemsPanelTemplate": "*",
   "FrameworkTemplate": "*",
   "Controls.Primitives.ToggleButton": "OnToggle",
