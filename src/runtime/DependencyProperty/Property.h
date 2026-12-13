@@ -61,7 +61,14 @@ namespace mux::runtime
     template<class T> Object box(T const& value)
     {
         if constexpr (std::is_base_of_v<Object, T>) return value;
-        else return winrt::box_value(value);
+        else
+        {
+            // WinRT delegates derive from IUnknown and travel through XAML as
+            // IReference<T>. Preserve a missing delegate as a null member.
+            if constexpr (std::is_base_of_v<winrt::Windows::Foundation::IUnknown, T>)
+                if (!value) return nullptr;
+            return winrt::box_value(value);
+        }
     }
 
     template<class T> T read(Object const& value)
@@ -70,7 +77,12 @@ namespace mux::runtime
         {
             return value ? value.as<T>() : T{nullptr};
         }
-        else return winrt::unbox_value<T>(value);
+        else
+        {
+            if constexpr (std::is_base_of_v<winrt::Windows::Foundation::IUnknown, T>)
+                if (!value) return nullptr;
+            return winrt::unbox_value<T>(value);
+        }
     }
 
     template<class T> Object default_value()
@@ -97,7 +109,7 @@ namespace mux::runtime
 
     template<class T> void validate_value(Object const& value)
     {
-        if constexpr (!std::is_base_of_v<Object, T>)
+        if constexpr (!std::is_base_of_v<winrt::Windows::Foundation::IUnknown, T>)
         {
             if (!value) throw winrt::hresult_invalid_argument();
         }

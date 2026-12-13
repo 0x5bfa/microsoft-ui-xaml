@@ -38,6 +38,17 @@ namespace
 
     void values()
     {
+#if __has_include("Data.SortDescription.g.h")
+        using Comparer = xaml::Data::CollectionViewComparer;
+        Comparer comparer = [](Object const& x, Object const& y)
+        {
+            return winrt::unbox_value<int32_t>(x) - winrt::unbox_value<int32_t>(y);
+        };
+        auto restored = mux::runtime::read<Comparer>(mux::runtime::box(comparer));
+        CHECK(restored(winrt::box_value(5), winrt::box_value(2)) == 3);
+        CHECK(!mux::runtime::box(Comparer{ nullptr }));
+        CHECK(!mux::runtime::read<Comparer>(nullptr));
+#endif
         controls::Button button;
         controls::NavigationView nav;
         auto id = controls::Button::FlyoutProperty();
