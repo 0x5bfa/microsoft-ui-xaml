@@ -49,6 +49,8 @@
   "SizeHelper": "*",
   "RectHelper": "*",
   "RoutedEventArgs": "*",
+  "Input.InputScopeName": "@fields",
+  "Input.InputScope": "Names",
   "Input.FocusManager": "*",
   "Input.FocusMovementResult": "*",
   "Input.FindNextElementOptions": "*",
