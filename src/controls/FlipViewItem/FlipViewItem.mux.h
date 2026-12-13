@@ -13,6 +13,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         {
             return Automation::Peers::FlipViewItemAutomationPeer(self().as<Controls::FlipViewItem>());
         }
+        void OnKeyDown(Input::KeyRoutedEventArgs const&) override;
+        void OnPointerWheelChanged(Input::PointerRoutedEventArgs const&) override;
         void OnPointerPressed(Input::PointerRoutedEventArgs const&) override;
         void OnPointerReleased(Input::PointerRoutedEventArgs const& e) override
         {

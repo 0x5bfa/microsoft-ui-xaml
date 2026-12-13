@@ -28,8 +28,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void ListViewBase::watch_press(int32_t index, Input::PointerRoutedEventArgs const& e)
     {
-        if (!CanDragItems() && !CanReorderItems() && !IsSwipeEnabled()) return;
-        pressIndex = index;
+        if (IsDragSource()) return;
+        bool swipe = IsSwipeEnabled() && e.Pointer().PointerDeviceType() == UI::Input::PointerDeviceType::Touch;
+        pressIndex = CanDragItems() || CanReorderItems() || swipe ? index : -1;
+        pressPointer = e.Pointer().PointerId();
         pressPoint = e.GetCurrentPoint(self()).Position();
     }
 
@@ -184,7 +186,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void ListViewBase::OnPointerMoved(Input::PointerRoutedEventArgs const& e)
     {
-        if (!IsEnabled() || e.Handled() || (pressIndex < 0 && !IsDragSource())) return;
+        if (!IsEnabled() || e.Handled() || pressPointer != e.Pointer().PointerId() ||
+            (pressIndex < 0 && !IsDragSource())) return;
         auto point = e.GetCurrentPoint(self());
         if (!point.Properties().IsLeftButtonPressed()) { pressIndex = -1; return; }
         auto position = point.Position();
@@ -194,9 +197,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             if (std::abs(dx) < GetSystemMetrics(SM_CXDRAG) && std::abs(dy) < GetSystemMetrics(SM_CYDRAG)) return;
             if (!CanReorderItems() && !CanDragItems())
             {
-                if (IsSwipeEnabled() && SelectionMode() != Mode::None && std::abs(horizontal() ? dy : dx) >= 32)
+                if (IsSwipeEnabled() && e.Pointer().PointerDeviceType() == UI::Input::PointerDeviceType::Touch &&
+                    SelectionMode() != Mode::None && std::abs(horizontal() ? dy : dx) >= 32)
                 {
                     auto index = std::exchange(pressIndex, -1);
+                    if (auto row = ContainerFromIndex(index).try_as<Row>())
+                        get_self<Primitives::implementation::SelectorItem>(row)->OnPointerCaptureLost(e);
                     set_selected(index, !selected(index));
                     e.Handled(true);
                 }
@@ -223,6 +229,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void ListViewBase::OnPointerReleased(Input::PointerRoutedEventArgs const& e)
     {
+        if (pressPointer != e.Pointer().PointerId()) return;
         pressIndex = -1;
         if (!IsDragSource()) return;
         auto position = e.GetCurrentPoint(self()).Position();

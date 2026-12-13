@@ -4,6 +4,8 @@
 #include "Runtime.h"
 #include "controls/ListViewBase/ListViewBase.mux.h"
 #include "controls/ItemClickEventArgs/ItemClickEventArgs.mux.h"
+#include "controls/ListViewItem/ListViewItem.mux.h"
+#include "controls/GridViewItem/GridViewItem.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
@@ -182,6 +184,19 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             target = current + (backwards ? -step : step);
         }
         return selectable(target) ? target : -1;
+    }
+
+    // Handle navigation before the scrolling host sees a key bubbled from an item.
+    void ListViewItem::OnKeyDown(Input::KeyRoutedEventArgs const& args)
+    {
+        if (auto view = selector.get().try_as<Controls::ListViewBase>())
+            get_self<ListViewBase>(view)->OnKeyDown(args);
+    }
+
+    void GridViewItem::OnKeyDown(Input::KeyRoutedEventArgs const& args)
+    {
+        if (auto view = selector.get().try_as<Controls::ListViewBase>())
+            get_self<ListViewBase>(view)->OnKeyDown(args);
     }
 
     void ListViewBase::OnKeyDown(Input::KeyRoutedEventArgs const& args)

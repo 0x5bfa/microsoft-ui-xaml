@@ -27,6 +27,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         {
             return Automation::Peers::GridViewItemAutomationPeer(self().as<Controls::GridViewItem>());
         }
+        void OnKeyDown(Input::KeyRoutedEventArgs const&) override;
         void OnPointerPressed(Input::PointerRoutedEventArgs const&) override;
         bool pointer_over() const { return pointerOver; }
         bool is_pressed() const { return pressed; }

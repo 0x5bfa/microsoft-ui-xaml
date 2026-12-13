@@ -38,7 +38,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     private:
         void show_buttons();
         void resize_page(Element const&);
-        void animation_tick();
         void stop_animation();
         bool move_page(int32_t index, Xaml::FocusState);
         void align_page(bool animate);
@@ -47,13 +46,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         weak_ref<Primitives::ButtonBase> buttons[4];
         event_token clicks[4]{}, viewToken{};
         UI::Dispatching::DispatcherQueueTimer hideTimer{ nullptr };
-        UI::Dispatching::DispatcherQueueTimer animationTimer{ nullptr };
-        std::chrono::steady_clock::time_point animationStart;
-        double animationFrom{}, animationTo{}, panStart{}, panOffset{};
+        double panStart{}, panOffset{};
         std::optional<uint32_t> contact;
         Size pageSize{ INFINITY, INFINITY };
         uint64_t wheelTime{};
         int32_t wheelDirection{};
-        bool show{}, aligning{};
+        bool show{}, aligning{}, animating{};
     };
 }

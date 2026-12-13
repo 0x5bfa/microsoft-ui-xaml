@@ -216,7 +216,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     FlipView::Size FlipView::ArrangeOverride(Size const& size)
     {
         auto result = Selector::ArrangeOverride(size);
-        if (!animationTimer && !contact) align_page(false);
+        if (!animating && !contact) align_page(false);
         update_state(false);
         return result;
     }
@@ -228,53 +228,28 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (!scroll || index < 0 || aligning || contact) return;
         stop_animation();
         bool down = vertical();
-        animationFrom = down ? scroll.VerticalOffset() : scroll.HorizontalOffset();
-        animationTo = index * (down ? scroll.ViewportHeight() : scroll.ViewportWidth());
         BOOL enabled = TRUE;
         if (animate) SystemParametersInfoW(SPI_GETCLIENTAREAANIMATION, 0, &enabled, 0);
-        if (animate && enabled && IsLoaded() && animationTo != animationFrom && DispatcherQueue())
-        {
-            animationTimer = DispatcherQueue().CreateTimer();
-            animationTimer.Interval(std::chrono::milliseconds(16));
-            animationTimer.IsRepeating(true);
-            animationTimer.Tick([weak = get_weak()](auto const& timer, auto const&)
-            {
-                if (auto view = weak.get(); view && view->animationTimer == timer) view->animation_tick();
-                else timer.Stop();
-            });
-            animationStart = std::chrono::steady_clock::now();
-            animationTimer.Start();
-            return;
-        }
+        bool smooth = animate && enabled && scroll.IsLoaded() && scroll.DispatcherQueue();
         aligning = true;
         struct Reset { bool& flag; ~Reset() { flag = false; } } reset{ aligning };
-        scroll.ChangeView(down ? 0. : animationTo, down ? animationTo : 0., nullptr, true);
+        auto moved = scroll.ChangeView(down ? 0. : index * scroll.ViewportWidth(),
+            down ? index * scroll.ViewportHeight() : 0., nullptr, !smooth);
+        animating = moved && smooth;
     }
 
     void FlipView::stop_animation()
     {
-        if (auto timer = std::exchange(animationTimer, nullptr)) timer.Stop();
-    }
-
-    void FlipView::animation_tick()
-    {
-        auto scroll = viewer.get();
-        if (!scroll || !IsLoaded()) { stop_animation(); return; }
-        auto elapsed = std::chrono::duration<double>(std::chrono::steady_clock::now() - animationStart).count();
-        double remaining = std::max(0., 1. - elapsed / .25);
-        double offset = animationTo + (animationFrom - animationTo) * remaining * remaining * remaining;
-        aligning = true;
-        struct Reset { bool& flag; ~Reset() { flag = false; } } reset{ aligning };
-        if (vertical()) scroll.ChangeView(nullptr, offset, nullptr, true);
-        else scroll.ChangeView(offset, nullptr, nullptr, true);
-        if (remaining == 0) stop_animation();
+        if (!std::exchange(animating, false)) return;
+        if (auto scroll = viewer.get())
+            scroll.ChangeView(scroll.HorizontalOffset(), nullptr, nullptr, true);
     }
 
     void FlipView::scrolled()
     {
         auto scroll = viewer.get();
         if (!scroll || aligning || arranging || contact || !Items().Size()) return;
-        stop_animation();
+        animating = false;
         bool down = vertical();
         double length = down ? scroll.ViewportHeight() : scroll.ViewportWidth();
         double offset = down ? scroll.VerticalOffset() : scroll.HorizontalOffset();
@@ -325,6 +300,18 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         wheelTime = now;
         wheelDirection = direction;
         if (!flip || move_page(SelectedIndex() + direction, Xaml::FocusState::Pointer)) args.Handled(true);
+    }
+
+    void FlipViewItem::OnKeyDown(Input::KeyRoutedEventArgs const& args)
+    {
+        if (auto view = selector.get().try_as<Controls::FlipView>())
+            get_self<FlipView>(view)->OnKeyDown(args);
+    }
+
+    void FlipViewItem::OnPointerWheelChanged(Input::PointerRoutedEventArgs const& args)
+    {
+        if (auto view = selector.get().try_as<Controls::FlipView>())
+            get_self<FlipView>(view)->OnPointerWheelChanged(args);
     }
 
     void FlipViewItem::OnPointerPressed(Input::PointerRoutedEventArgs const& args)

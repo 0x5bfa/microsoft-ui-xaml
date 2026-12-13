@@ -139,6 +139,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         bool restoreHeader{}, restoreFooter{};
         Indices dragIndices;
         Point pressPoint{};
+        uint32_t pressPointer{};
         Time budget{ std::chrono::milliseconds(8) };
         Alignment pendingAlignment{};
         Xaml::FocusState zoomFocus{};
