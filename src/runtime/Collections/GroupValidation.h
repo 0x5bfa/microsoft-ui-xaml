@@ -15,13 +15,13 @@ namespace mux::runtime
         {
             auto item = pending.back();
             pending.pop_back();
-            if (!item || !visited.insert(get_abi(item)).second) continue;
+            if (!item || !visited.insert(winrt::get_abi(item)).second) continue;
             if (auto group = item.template try_as<Group>())
             {
-                if (group == owner) throw hresult_invalid_argument();
+                if (group == owner) throw winrt::hresult_invalid_argument();
                 if (auto children = group.Children())
                 {
-                    if (children == list) throw hresult_invalid_argument();
+                    if (children == list) throw winrt::hresult_invalid_argument();
                     for (auto const& child : children) pending.push_back(child);
                 }
             }
