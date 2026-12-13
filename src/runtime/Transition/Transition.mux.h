@@ -15,17 +15,11 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
         static Span stagger(Animation::Transition const&, uint32_t index);
         static void items_reordered(Controls::ItemsControl const&, uint32_t count);
         static void items_changed(Controls::ItemsControl const&, winrt::Windows::Foundation::Collections::CollectionChange);
-        virtual bool ParticipatesInTransition(Xaml::UIElement const&, Xaml::TransitionTrigger const&)
-        {
-            throw hresult_not_implemented();
-        }
+        virtual bool ParticipatesInTransition(Xaml::UIElement const&, Xaml::TransitionTrigger const&);
 
         virtual void CreateStoryboard(Xaml::UIElement const&, winrt::Windows::Foundation::Rect const&,
             winrt::Windows::Foundation::Rect const&, Xaml::TransitionTrigger const&,
-            winrt::Windows::Foundation::Collections::IVector<Animation::Storyboard> const&, Xaml::TransitionParent&)
-        {
-            throw hresult_not_implemented();
-        }
+            winrt::Windows::Foundation::Collections::IVector<Animation::Storyboard> const&, Xaml::TransitionParent&);
     };
 }
 
