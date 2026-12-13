@@ -11,6 +11,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         NavigationViewItemHeader();
         ~NavigationViewItemHeader();
+        Visual default_content() override;
+        void replaced(Property const&, Object const&, Object const&) override;
         void OnApplyTemplate() override;
         void update_state(bool transitions) override;
         void changing_root(bool live) override;

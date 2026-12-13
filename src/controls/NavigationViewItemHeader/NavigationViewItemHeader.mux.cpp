@@ -4,6 +4,9 @@
 #include "Runtime.h"
 #include "controls/NavigationViewItemHeader/NavigationViewItemHeader.mux.h"
 #include "controls/NavigationView/NavigationView.mux.h"
+#include "controls/ItemsControl/ItemValues.h"
+#include "runtime/VisualState/VisualState.mux.h"
+#include "runtime/VisualStateGroup/VisualStateGroup.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
@@ -12,6 +15,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         initialize(DefaultStyleKeyDescriptor, box_value(hstring(name_of<Controls::NavigationViewItemHeader>())));
         initialize(IsEnabledDescriptor, box_value(false));
         initialize(IsTabStopDescriptor, box_value(false));
+        initialize(HorizontalContentAlignmentDescriptor, box_value(Xaml::HorizontalAlignment::Stretch));
+        initialize(mux::runtime::descriptor(Automation::AutomationProperties::AccessibilityViewProperty()),
+            box_value(Automation::Peers::AccessibilityView::Raw));
     }
 
     NavigationViewItemHeader::~NavigationViewItemHeader()
@@ -101,6 +107,49 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
     }
 
+    NavigationViewItemHeader::Visual NavigationViewItemHeader::default_content()
+    {
+        Controls::Grid grid;
+        get_self<Xaml::implementation::FrameworkElement>(grid.as<Element>())->scopeRoot = true;
+        grid.Name(L"NavigationViewItemHeaderRootGrid");
+        auto group = [&](hstring const& name, hstring const& first, hstring const& second)
+        {
+            Xaml::VisualStateGroup states;
+            get_self<Xaml::implementation::VisualStateGroup>(states)->name = name;
+            for (auto const& entry : { first, second })
+            {
+                Xaml::VisualState state;
+                get_self<Xaml::implementation::VisualState>(state)->name = entry;
+                states.States().Append(state);
+            }
+            Xaml::VisualStateManager::GetVisualStateGroups(grid).Append(states);
+        };
+        group(L"PaneStates", L"HeaderTextVisible", L"HeaderTextCollapsed");
+        group(L"DisplayModeStates", L"LeftMode", L"TopMode");
+        Controls::Grid inner;
+        inner.Name(L"InnerHeaderGrid");
+        inner.HorizontalAlignment(Xaml::HorizontalAlignment::Left);
+        Controls::TextBlock label;
+        label.Name(L"HeaderText");
+        label.VerticalAlignment(Xaml::VerticalAlignment::Center);
+        label.Margin({ 0, -1, 0, -1 });
+        label.FontSize(14);
+        label.FontWeight({ 600 });
+        label.OpticalMarginAlignment(Xaml::OpticalMarginAlignment::TrimSideBearings);
+        label.Text(mux::runtime::item_text(Content()));
+        inner.Children().Append(label);
+        grid.Children().Append(inner);
+        header = grid;
+        return grid;
+    }
+
+    void NavigationViewItemHeader::replaced(Property const& key, Object const& old, Object const& value)
+    {
+        NavigationViewItemBase::replaced(key, old, value);
+        if (applied && !Template() && (&key == &ContentDescriptor || &key == &ContentTemplateDescriptor ||
+            &key == &ContentTemplateSelectorDescriptor)) update_state(false);
+    }
+
     void NavigationViewItemHeader::OnApplyTemplate()
     {
         header = GetTemplateChild(L"NavigationViewItemHeaderRootGrid").try_as<Controls::Grid>();
@@ -121,13 +170,34 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         else if (view)
             compact = !view.IsPaneOpen() && view.DisplayMode() != NavigationViewDisplayMode::Minimal;
         bool collapsed = compact && !depth;
-        if (!go_to_state(collapsed ? L"HeaderTextCollapsed" : L"HeaderTextVisible", transitions) && !Template())
+        bool top = view && view.PaneDisplayMode() == NavigationViewPaneDisplayMode::Top;
+        go_to_state(collapsed ? L"HeaderTextCollapsed" : L"HeaderTextVisible", transitions);
+        go_to_state(top ? L"TopMode" : L"LeftMode", transitions);
+        if (!Template())
         {
-            if (auto child = visual.get())
-                node(child).update(VisibilityDescriptor, Source::Template,
-                    collapsed ? std::optional<Object>{ box_value(Xaml::Visibility::Collapsed) } : std::nullopt);
+            if (auto inner = GetTemplateChild(L"InnerHeaderGrid").try_as<Controls::Grid>())
+            {
+                auto inset = top ? 12. : 16.;
+                inner.Margin({ inset, 0, inset, 0 });
+                inner.Height(collapsed ? 0. : 40.);
+            }
+            if (auto label = GetTemplateChild(L"HeaderText").try_as<Controls::TextBlock>())
+            {
+                auto wasHidden = label.Visibility() == Xaml::Visibility::Collapsed;
+                label.Visibility(collapsed ? Xaml::Visibility::Collapsed : Xaml::Visibility::Visible);
+                if (wasHidden && !collapsed && transitions && host() && host()->composition)
+                {
+                    auto target = node(label).GetVisualInternal();
+                    auto compositor = target.Compositor();
+                    auto fade = compositor.CreateScalarKeyFrameAnimation();
+                    fade.InsertKeyFrame(0, 0);
+                    fade.InsertKeyFrame(.5f, 0);
+                    fade.InsertKeyFrame(1, 1, compositor.CreateCubicBezierEasingFunction({ 0, .35f }, { .15f, 1 }));
+                    fade.Duration(std::chrono::milliseconds(200));
+                    target.StartAnimation(L"Opacity", fade);
+                }
+            }
         }
-        if (view) go_to_state(view.PaneDisplayMode() == NavigationViewPaneDisplayMode::Top ? L"TopMode" : L"LeftMode", transitions);
         if (auto grid = header.get())
         {
             auto margin = grid.Margin();
