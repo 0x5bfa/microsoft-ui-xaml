@@ -14,6 +14,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using Container = Xaml::DependencyObject;
         using Observable = winrt::Windows::Foundation::Collections::IObservableVector<Object>;
         ~ItemsControl();
+        Peer OnCreateAutomationPeer() override;
         Controls::ItemCollection Items();
         Controls::ItemContainerGenerator ItemContainerGenerator();
         Groups GroupStyle();
