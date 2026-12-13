@@ -114,13 +114,55 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         update(ComputedVerticalScrollBarVisibilityDescriptor, Source::Inherited,
             visibility(VerticalScrollBarVisibility(), ScrollableHeight()));
         before.notify(peer.get(), ScrollMetrics::read(self().as<Controls::ScrollViewer>()));
-        ChangeView(nullptr, nullptr, nullptr, true);
-        sync_bars();
-        if (child)
+        auto x = HorizontalOffset(), y = VerticalOffset();
+        auto ratioX = HorizontalAnchorRatio(), ratioY = VerticalAnchorRatio();
+        bool track = child && !timer && !manipulating() && before.viewportWidth > 0 && before.viewportHeight > 0;
+        if (track && ratioX == 1 && x >= before.width) x = ScrollableWidth();
+        if (track && ratioY == 1 && y >= before.height) y = ScrollableHeight();
+        Visual anchor{ nullptr };
+        if (track && (!anchors.empty() || has_handler(L"Microsoft.UI.Xaml.Controls.ScrollViewer.AnchorRequested")))
+            anchor = CurrentAnchor();
+        auto boundsInContent = [&]
+        {
+            auto rect = node(anchor).bounds;
+            return anchor.TransformToVisual(child).TransformBounds({ 0, 0, rect.Width, rect.Height });
+        };
+        auto isCandidate = [&]
+        {
+            for (auto current = anchor; current; current = node(current).visual_parent())
+            {
+                if (current.Visibility() != Xaml::Visibility::Visible) return false;
+                if (current == child) return true;
+            }
+            return false;
+        };
+        auto arrange = [&]
         {
             node(child).layoutScale = scale;
             child.Arrange({ -float(HorizontalOffset()), -float(VerticalOffset()), width / scale, height / scale });
+        };
+        // Measure the anchor relative to the content so a requested scroll or
+        // zoom cannot itself be mistaken for movement of the anchored item.
+        bool anchored = anchor && isCandidate();
+        if (anchored)
+        {
+            auto old = boundsInContent();
+            arrange();
+            if (isCandidate())
+            {
+                auto next = boundsInContent();
+                if (!std::isnan(ratioX) && !(ratioX == 1 && before.horizontal >= before.width))
+                    x += scale * (next.X - old.X + ratioX * (next.Width - old.Width)) +
+                        ratioX * (before.viewportWidth - size.Width);
+                if (!std::isnan(ratioY) && !(ratioY == 1 && before.vertical >= before.height))
+                    y += scale * (next.Y - old.Y + ratioY * (next.Height - old.Height)) +
+                        ratioY * (before.viewportHeight - size.Height);
+            }
         }
+        auto moved = ChangeView(x != HorizontalOffset() ? Offset{ x } : nullptr,
+            y != VerticalOffset() ? Offset{ y } : nullptr, nullptr, true);
+        sync_bars();
+        if (child && (!anchored || moved)) arrange();
         sync_input();
         return size;
     }
@@ -432,18 +474,20 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto viewport = absolute();
         double best = INFINITY;
         Visual result{ nullptr };
+        std::erase_if(anchors, [](auto& weak) { return !weak.get(); });
         auto candidates = single_threaded_vector<Visual>();
         for (auto& weak : anchors) if (auto child = weak.get()) candidates.Append(child);
         auto view = self().as<Controls::ScrollViewer>();
-        auto args = make<AnchorRequestedEventArgs>(Content().try_as<Visual>(), candidates);
+        auto content = Content().try_as<Visual>();
+        auto args = make<AnchorRequestedEventArgs>(content, candidates);
         raise<winrt::Windows::Foundation::TypedEventHandler<Controls::ScrollViewer, Controls::AnchorRequestedEventArgs>>(
             L"Microsoft.UI.Xaml.Controls.ScrollViewer.AnchorRequested", view, args);
         if (auto anchor = args.Anchor()) return anchor;
         for (auto child : candidates)
         {
             if (!child || child.Visibility() == Xaml::Visibility::Collapsed) continue;
-            auto ancestor = node(child).visual_parent();
-            while (ancestor && ancestor != self()) ancestor = node(ancestor).visual_parent();
+            auto ancestor = child;
+            while (ancestor && ancestor != content) ancestor = node(ancestor).visual_parent();
             if (!ancestor) continue;
             auto rect = node(child).absolute();
             if (rect.X + rect.Width <= viewport.X || rect.X >= viewport.X + viewport.Width ||
@@ -479,7 +523,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             auto dx = rect.X < 0 ? rect.X : std::max(0.f, rect.X + rect.Width - bounds.Width);
             auto dy = rect.Y < 0 ? rect.Y : std::max(0.f, rect.Y + rect.Height - bounds.Height);
             auto x = HorizontalOffset(), y = VerticalOffset();
-            view.ChangeView(x + dx, y + dy, nullptr);
+            view.ChangeView(x + dx, y + dy, nullptr, true);
             rect.X -= float(HorizontalOffset() - x);
             rect.Y -= float(VerticalOffset() - y);
         }
