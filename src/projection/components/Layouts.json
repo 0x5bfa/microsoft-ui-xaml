@@ -3,5 +3,10 @@
   "Controls.FlowLayoutState": "*",
   "Controls.StackLayoutState": "*",
   "Controls.UniformGridLayoutState": "*",
-  "Controls.FlowLayout": "GetMeasureSize GetProvisionalArrangeSize ShouldBreakLine GetAnchorForRealizationRect GetAnchorForTargetElement GetExtent OnElementMeasured OnLineArranged"
+  "Controls.FlowLayout": "GetMeasureSize GetProvisionalArrangeSize ShouldBreakLine GetAnchorForRealizationRect GetAnchorForTargetElement GetExtent OnElementMeasured OnLineArranged",
+  "Controls.ItemCollectionTransition": "*",
+  "Controls.ItemCollectionTransitionProgress": "*",
+  "Controls.ItemCollectionTransitionCompletedEventArgs": "*",
+  "Controls.ItemCollectionTransitionProvider": "*",
+  "Controls.LinedFlowLayoutItemCollectionTransitionProvider": "*"
 }
