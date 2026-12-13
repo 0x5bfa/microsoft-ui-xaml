@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include <winrt/Microsoft.UI.Xaml.Documents.h>
 #include "runtime/FocusManager/FocusManager.mux.h"
 #include "runtime/FocusManager/FocusNavigation.h"
 #include "runtime/FocusMovementResult/FocusMovementResult.mux.h"
