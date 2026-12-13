@@ -6,8 +6,6 @@
 #include "Controls.ProgressBarTemplateSettings.mux.g.h"
 #include "controls/InfoBar/BarResources.h"
 #include "runtime/ProgressBarAutomationPeer/ProgressBarAutomationPeer.mux.h"
-#include "runtime/AutomationProperty/AutomationProperty.mux.h"
-#include <UIAutomation.h>
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
@@ -98,9 +96,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         {
             if (auto current = peer.get(); current && Peer::ListenerExists(Automation::Peers::AutomationEvents::PropertyChanged))
             {
-                auto id = &key == &MinimumDescriptor ? UIA_RangeValueMinimumPropertyId :
-                    &key == &MaximumDescriptor ? UIA_RangeValueMaximumPropertyId : UIA_RangeValueValuePropertyId;
-                current.RaisePropertyChangedEvent(make<Automation::implementation::AutomationProperty>(id), old, next);
+                using Ids = Automation::RangeValuePatternIdentifiers;
+                auto property = &key == &MinimumDescriptor ? Ids::MinimumProperty() :
+                    &key == &MaximumDescriptor ? Ids::MaximumProperty() : Ids::ValueProperty();
+                current.RaisePropertyChangedEvent(property, old, next);
             }
             UpdateIndicator();
         }

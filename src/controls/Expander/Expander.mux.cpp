@@ -5,9 +5,7 @@
 #include "controls/Expander/Expander.mux.h"
 #include "Controls.ExpanderTemplateSettings.mux.g.h"
 #include "controls/InfoBar/BarResources.h"
-#include "runtime/AutomationProperty/AutomationProperty.mux.h"
 #include "runtime/ExpanderAutomationPeer/ExpanderAutomationPeer.mux.h"
-#include <UIAutomation.h>
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
@@ -174,7 +172,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (auto current = peer.get(); current && Peer::ListenerExists(Automation::Peers::AutomationEvents::PropertyChanged))
         {
             using State = Automation::ExpandCollapseState;
-            auto property = make<Automation::implementation::AutomationProperty>(UIA_ExpandCollapseExpandCollapseStatePropertyId);
+            auto property = Automation::ExpandCollapsePatternIdentifiers::ExpandCollapseStateProperty();
             current.RaisePropertyChangedEvent(property, box_value(expanded ? State::Collapsed : State::Expanded),
                 box_value(expanded ? State::Expanded : State::Collapsed));
         }
