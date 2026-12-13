@@ -225,6 +225,10 @@ internal sealed partial class Generator(GenerationInput input)
     private static string DefaultValue(Property property, string cpp, string owner)
     {
         if (property.Default is not string s) return $"::mux::runtime::default_value<{cpp}>()";
+        if (property.Type == "String" && Regex.IsMatch(s, @"^\\u[0-9A-Fa-f]{4}$") &&
+            ushort.TryParse(s.AsSpan(2), NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out ushort glyph) &&
+            !char.IsSurrogate((char)glyph))
+            return $"winrt::box_value(winrt::hstring(L\"\\x{glyph:X4}\"))";
         if (property.Type == "Boolean" && s is "true" or "false") return $"winrt::box_value({s})";
         if (property.Type == "Int32" && int.TryParse(s, NumberStyles.Integer, CultureInfo.InvariantCulture, out int i))
             return $"winrt::box_value(std::int32_t({i.ToString(CultureInfo.InvariantCulture)}))";
