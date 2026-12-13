@@ -21,6 +21,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void arrange_core(Rect const&) override;
         void refresh_columns();
         bool move_focus(int step, bool edge);
+        void OnGotFocus(Xaml::RoutedEventArgs const&) override;
+        bool close_split();
+        weak_ref<Controls::SplitMenuFlyoutItem> activeSplit;
         bool narrow() const { return !touch; }
         bool checks{}, icons{}, shortcuts{}, touch{};
         weak_ref<Controls::MenuFlyout> menu;

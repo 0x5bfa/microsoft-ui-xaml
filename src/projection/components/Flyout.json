@@ -3,5 +3,7 @@
   "Microsoft.UI.Private.Controls.RadioButtonsTestHooks": "*",
   "Microsoft.UI.Private.Controls.AnimatedIconTestHooks": "*",
   "Microsoft.UI.Private.Controls.TeachingTipTestHooks": "*",
-  "Automation.Peers.FlyoutPresenterAutomationPeer": ""
+  "Automation.Peers.FlyoutPresenterAutomationPeer": "",
+  "Controls.SplitMenuFlyoutItem": "Items",
+  "Automation.Peers.SplitMenuFlyoutItemAutomationPeer": "Invoke ExpandCollapseState Collapse Expand"
 }

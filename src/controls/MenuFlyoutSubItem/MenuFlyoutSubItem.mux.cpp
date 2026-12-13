@@ -71,6 +71,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (view)
         {
             auto parent = get_self<MenuFlyoutPresenter>(view);
+            if (!parent->close_split()) return;
             if (auto other = parent->expanded.get(); other && other != self())
             {
                 get_self<MenuFlyoutSubItem>(other)->collapse();

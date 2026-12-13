@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/SplitMenuFlyoutItem/SplitMenuFlyoutItem.mux.h"
 #include "controls/MenuFlyout/MenuFlyout.mux.h"
 #include "controls/MenuFlyoutPresenter/MenuFlyoutPresenter.mux.h"
 #include "controls/MenuFlyoutItem/MenuFlyoutItem.mux.h"
@@ -118,7 +119,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         auto view = current.get();
         current = {};
-        if (view) view.ItemsSource(nullptr);
+        if (view)
+        {
+            auto presenter = get_self<MenuFlyoutPresenter>(view);
+            presenter->close_split();
+            if (auto child = presenter->expanded.get()) get_self<MenuFlyoutSubItem>(child)->collapse();
+            view.ItemsSource(nullptr);
+        }
     }
 
     void MenuFlyout::close_chain()
@@ -238,18 +245,54 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         ItemsControl::arrange_core(placement);
     }
 
+    bool MenuFlyoutPresenter::close_split()
+    {
+        if (auto split = activeSplit.get())
+        {
+            // A sibling now owns focus. Don't restore it to the secondary button.
+            activeSplit = {};
+            auto item = get_self<SplitMenuFlyoutItem>(split);
+            item->collapse();
+            if (item->expanded())
+            {
+                activeSplit = split;
+                return false;
+            }
+        }
+        return true;
+    }
+
+    void MenuFlyoutPresenter::OnGotFocus(Xaml::RoutedEventArgs const& args)
+    {
+        ItemsControl::OnGotFocus(args);
+        if (auto split = activeSplit.get())
+        {
+            auto source = args.OriginalSource().try_as<Visual>();
+            while (source && source != split && source != self()) source = node(source).visual_parent();
+            if (source == self()) close_split();
+        }
+    }
+
     bool MenuFlyoutPresenter::move_focus(int step, bool edge)
     {
         auto list = Items();
         auto count = int(list.Size());
         int index = step > 0 ? -1 : count;
         uint32_t focusedIndex{};
-        if (!edge && host() && list.IndexOf(host()->focused.get(), focusedIndex)) index = int(focusedIndex);
+        if (!edge && host())
+        {
+            auto focused = host()->focused.get();
+            while (focused && focused != self() && !focused.try_as<Controls::MenuFlyoutItemBase>())
+                focused = node(focused).visual_parent();
+            if (focused && list.IndexOf(focused, focusedIndex)) index = int(focusedIndex);
+        }
         for (int remaining = count; remaining; --remaining)
         {
             index = (index + step + count) % count;
             auto item = list.GetAt(uint32_t(index)).try_as<Controls::MenuFlyoutItemBase>();
-            if (!item || !item.IsTabStop() || !item.IsEnabled() || item.Visibility() != Xaml::Visibility::Visible ||
+            if (!item || !item.IsTabStop() || !item.IsEnabled() || item.Visibility() != Xaml::Visibility::Visible) continue;
+            auto split = item.try_as<Controls::SplitMenuFlyoutItem>();
+            if (!(split && get_self<SplitMenuFlyoutItem>(split)->focus_part(step < 0, Xaml::FocusState::Keyboard)) &&
                 !item.Focus(Xaml::FocusState::Keyboard)) continue;
             if (auto scroll = scroller.get(); scroll && item.XamlRoot() && item.XamlRoot() == scroll.XamlRoot())
             {
@@ -267,9 +310,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void MenuFlyoutPresenter::OnKeyDown(Input::KeyRoutedEventArgs const& args)
     {
         auto key = args.Key();
-        if (key == Key::Up || key == Key::GamepadDPadUp || key == Key::End)
+        if (key == Key::Up || key == Key::GamepadDPadUp || key == Key::GamepadLeftThumbstickUp || key == Key::End)
             args.Handled(move_focus(-1, key == Key::End));
-        else if (key == Key::Down || key == Key::GamepadDPadDown || key == Key::Home)
+        else if (key == Key::Down || key == Key::GamepadDPadDown || key == Key::GamepadLeftThumbstickDown || key == Key::Home)
             args.Handled(move_focus(1, key == Key::Home));
         else if (auto flyout = menu.get())
         {
