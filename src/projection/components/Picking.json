@@ -5,5 +5,9 @@
   "Controls.TimePickerSelectedValueChangedEventArgs": "*",
   "Controls.CalendarDatePickerDateChangedEventArgs": "*",
   "Controls.CalendarViewSelectedDatesChangedEventArgs": "*",
-  "Controls.CalendarViewDayItemChangingEventArgs": "*"
+  "Controls.CalendarViewDayItemChangingEventArgs": "*",
+  "Controls.DatePicker": "",
+  "Controls.TimePicker": "",
+  "Automation.Peers.DatePickerAutomationPeer": "",
+  "Automation.Peers.TimePickerAutomationPeer": ""
 }
