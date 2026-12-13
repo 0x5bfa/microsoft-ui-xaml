@@ -1,0 +1,5 @@
+{
+  "Controls.SwipeItem": "",
+  "Controls.SwipeItemInvokedEventArgs": "*",
+  "Controls.SwipeItems": "First GetAt Size GetView IndexOf SetAt InsertAt RemoveAt Append RemoveAtEnd Clear GetMany ReplaceAll"
+}
