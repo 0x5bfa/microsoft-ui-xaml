@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/KeyboardAccelerator/AcceleratorRouting.h"
 #include "runtime/KeyboardAccelerator/KeyboardAccelerator.mux.h"
 #include "runtime/KeyboardAcceleratorInvokedEventArgs/KeyboardAcceleratorInvokedEventArgs.mux.h"
 #include "runtime/XamlUICommand/CommandResources.h"
@@ -197,30 +198,38 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
                 return ch >= L' ' ? hstring(&ch, 1) : hstring{};
             }
         }
-
-        bool invoke_automation(Xaml::UIElement const& owner)
-        {
-            using Pattern = Automation::Peers::PatternInterface;
-            namespace Provider = Automation::Provider;
-            auto peer = Automation::Peers::FrameworkElementAutomationPeer::CreatePeerForElement(owner);
-            if (!peer) return false;
-
-            // This order is part of the documented keyboard invocation behavior.
-            if (auto action = peer.GetPattern(Pattern::Invoke).try_as<Provider::IInvokeProvider>())
-                action.Invoke();
-            else if (auto toggle = peer.GetPattern(Pattern::Toggle).try_as<Provider::IToggleProvider>())
-                toggle.Toggle();
-            else if (auto item = peer.GetPattern(Pattern::SelectionItem).try_as<Provider::ISelectionItemProvider>())
-                item.Select();
-            else if (auto menu = peer.GetPattern(Pattern::ExpandCollapse).try_as<Provider::IExpandCollapseProvider>())
-            {
-                if (menu.ExpandCollapseState() == Automation::ExpandCollapseState::Expanded) menu.Collapse();
-                else menu.Expand();
-            }
-            else return false;
-            return true;
-        }
     }
+}
+
+namespace mux::runtime::accelerators
+{
+    using namespace winrt::Microsoft::UI::Xaml;
+    bool invoke_automation(Visual const& owner)
+    {
+        using Pattern = Automation::Peers::PatternInterface;
+        namespace Provider = Automation::Provider;
+        auto peer = Automation::Peers::FrameworkElementAutomationPeer::CreatePeerForElement(owner);
+        if (!peer) return false;
+
+        // This order is part of the documented keyboard invocation behavior.
+        if (auto action = peer.GetPattern(Pattern::Invoke).try_as<Provider::IInvokeProvider>())
+            action.Invoke();
+        else if (auto toggle = peer.GetPattern(Pattern::Toggle).try_as<Provider::IToggleProvider>())
+            toggle.Toggle();
+        else if (auto item = peer.GetPattern(Pattern::SelectionItem).try_as<Provider::ISelectionItemProvider>())
+            item.Select();
+        else if (auto menu = peer.GetPattern(Pattern::ExpandCollapse).try_as<Provider::IExpandCollapseProvider>())
+        {
+            if (menu.ExpandCollapseState() == Automation::ExpandCollapseState::Expanded) menu.Collapse();
+            else menu.Expand();
+        }
+        else return false;
+        return true;
+    }
+}
+
+namespace winrt::Microsoft::UI::Xaml::Input::implementation
+{
 
     bool KeyboardAccelerator::invoke(Xaml::UIElement const& owner) try
     {
@@ -231,7 +240,7 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
             Input::KeyboardAcceleratorInvokedEventArgs>;
         raise<Handler>(L"Microsoft.UI.Xaml.Input.KeyboardAccelerator.Invoked", sender, args);
         if (!args.Handled()) owner.as<Xaml::IUIElementOverrides>().OnKeyboardAcceleratorInvoked(args);
-        return args.Handled() || invoke_automation(owner);
+        return args.Handled() || mux::runtime::accelerators::invoke_automation(owner);
     }
     catch (hresult_error const&)
     {

@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/AccessKeyManager/AccessKeys.h"
 #include "controls/FlyoutBase/FlyoutBase.mux.h"
 #include "runtime/CharacterReceivedRoutedEventArgs/CharacterReceivedRoutedEventArgs.mux.h"
 #include "runtime/KeyboardAccelerator/AcceleratorRouting.h"
@@ -87,6 +88,9 @@ namespace mux::runtime
         if (!target) return false;
         auto modifiers = down ? accelerators::current_modifiers() : Modifiers::None;
         if (status.IsMenuKeyDown) modifiers |= Modifiers::Menu;
+        if (access::key(inputRoot, value, down, modifiers)) return true;
+        if (down && (value == Key::Application || (value == Key::F10 && (modifiers & Modifiers::Shift) != Modifiers::None)) &&
+            context(target)) return true;
         auto args = make_self<xaml::Input::implementation::KeyRoutedEventArgs>();
         args->original.set(target);
         args->key = value;

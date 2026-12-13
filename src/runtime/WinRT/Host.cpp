@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/AccessKeyManager/AccessKeys.h"
 #include "runtime/Shape/Shape.mux.h"
 #include "runtime/UIElement/UIElement.mux.h"
 #include "runtime/WinRT/Host.h"
@@ -99,6 +100,7 @@ namespace mux::runtime
         if (!root || closing) return;
         closing = true;
         requestFrame = {};
+        access::close(root);
         detach_automation(automation);
         content(nullptr);
         if (composition) composition.Children().RemoveAll();
@@ -178,6 +180,7 @@ namespace mux::runtime
                 for (auto& layer : snapshot)
                     if (root && layer.presenter.XamlRoot() == root) layer.draw(frame, size);
             }
+            if (root && !dirty) access::draw(root, frame);
             if (root && !dirty && !entering.empty())
             {
                 for (auto const& weak : std::exchange(entering, {}))
@@ -209,6 +212,12 @@ namespace mux::runtime
         {
         case WM_PAINT: render(); ValidateRect(window, nullptr); break;
         case WM_SIZE: resize({ float(LOWORD(l) / scale), float(HIWORD(l) / scale) }, scale); break;
+        case WM_SYSKEYDOWN: case WM_SYSKEYUP:
+        {
+            winrt::Windows::UI::Core::CorePhysicalKeyStatus status{};
+            status.IsMenuKeyDown = (l & (1u << 29)) != 0;
+            return key(Key(w), msg == WM_SYSKEYDOWN, status);
+        }
         case WM_KEYDOWN: case WM_KEYUP: key(Key(w), msg == WM_KEYDOWN); break;
         case WM_LBUTTONDOWN: case WM_LBUTTONDBLCLK: pointer(PointerAction::Down, x, y); break;
         case WM_RBUTTONDOWN: case WM_RBUTTONDBLCLK: case WM_RBUTTONUP:
@@ -231,7 +240,7 @@ namespace mux::runtime
         }
         case WM_MOUSEMOVE: pointer(PointerAction::Move, x, y); break;
         case WM_CAPTURECHANGED: pointer(PointerAction::Lost, x, y); break;
-        case WM_KILLFOCUS: focus(nullptr, xaml::FocusState::Unfocused); break;
+        case WM_KILLFOCUS: access::close(root); focus(nullptr, xaml::FocusState::Unfocused); break;
         case WM_DESTROY: close(); break;
         default: return false;
         }

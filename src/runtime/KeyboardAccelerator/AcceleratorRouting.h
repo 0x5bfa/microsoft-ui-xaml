@@ -16,6 +16,7 @@ namespace mux::runtime::accelerators
         bool keepTextInput{};
     };
 
+    bool invoke_automation(Visual const& owner);
     Identifier collection_property();
     List collection(Visual const& owner);
     void connected(Visual const& owner);
