@@ -8,5 +8,10 @@
   "Controls.DragItemsCompletedEventArgs": "*",
   "Controls.GroupItem": "",
   "Automation.Peers.GroupItemAutomationPeer": "",
-  "Controls.ItemsPresenter": "AreHorizontalSnapPointsRegular AreVerticalSnapPointsRegular GetIrregularSnapPoints GetRegularSnapPoints"
+  "Controls.ItemsPresenter": "AreHorizontalSnapPointsRegular AreVerticalSnapPointsRegular GetIrregularSnapPoints GetRegularSnapPoints",
+  "Controls.FlipView": "",
+  "Controls.FlipViewItem": "",
+  "Automation.Peers.FlipViewAutomationPeer": "",
+  "Automation.Peers.FlipViewItemAutomationPeer": "",
+  "Automation.Peers.FlipViewItemDataAutomationPeer": "ScrollIntoView"
 }
