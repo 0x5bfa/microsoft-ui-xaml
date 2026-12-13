@@ -1,0 +1,14 @@
+{
+  "Controls.TextBoxBeforeTextChangingEventArgs": "*",
+  "Controls.TextBoxSelectionChangingEventArgs": "*",
+  "Controls.TextBoxTextChangingEventArgs": "*",
+  "Controls.TextChangedEventArgs": "*",
+  "Controls.ContextMenuEventArgs": "*",
+  "Controls.TextControlPasteEventArgs": "*",
+  "Controls.TextControlCopyingToClipboardEventArgs": "*",
+  "Controls.TextControlCuttingToClipboardEventArgs": "*",
+  "Controls.TextCompositionStartedEventArgs": "*",
+  "Controls.TextCompositionChangedEventArgs": "*",
+  "Controls.TextCompositionEndedEventArgs": "*",
+  "Controls.CandidateWindowBoundsChangedEventArgs": "*"
+}
