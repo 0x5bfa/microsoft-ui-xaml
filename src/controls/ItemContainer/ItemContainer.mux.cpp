@@ -7,7 +7,6 @@
 #include "runtime/ItemContainerAutomationPeer/ItemContainerAutomationPeer.mux.h"
 #include "runtime/VisualState/VisualState.mux.h"
 #include "runtime/VisualStateGroup/VisualStateGroup.mux.h"
-#include "controls/ItemsControl/ItemValues.h"
 #include "controls/InfoBar/BarResources.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
@@ -294,10 +293,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
     {
         if (auto item = Owner().try_as<Controls::ItemContainer>())
         {
-            auto child = item.Child();
-            if (auto label = child.try_as<Controls::TextBlock>()) return label.Text();
-            if (auto content = child.try_as<Controls::ContentControl>()) return mux::runtime::item_text(content.Content());
-            if (child) return mux::runtime::item_text(child);
+            if (auto value = item.Child().try_as<winrt::Windows::Foundation::IStringable>()) return value.ToString();
         }
         return {};
     }

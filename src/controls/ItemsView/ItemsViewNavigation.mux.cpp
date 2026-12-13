@@ -15,7 +15,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         bool focusable_item(Xaml::UIElement const& element)
         {
             auto control = element.try_as<Controls::Control>();
-            return control && control.IsEnabled() && control.IsTabStop() && control.Visibility() == Xaml::Visibility::Visible;
+            return control && (control.IsEnabled() || control.AllowFocusWhenDisabled()) &&
+                control.IsTabStop() && control.Visibility() == Xaml::Visibility::Visible;
         }
     }
 

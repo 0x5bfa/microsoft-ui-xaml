@@ -6,7 +6,6 @@
 #include "controls/ItemCollection/ItemCollection.mux.h"
 #include "controls/ItemsControl/ItemValues.h"
 #include "runtime/DataTemplate/DataTemplate.mux.h"
-#include "runtime/XamlTypeInfo/Metadata.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
@@ -128,11 +127,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         part.VerticalAlignment(Xaml::VerticalAlignment::Top);
         part.XYFocusKeyboardNavigation(XYFocusKeyboardNavigation());
 
-        // Resolve through the local metadata table so a build can link the
-        // template independently of the ScrollView projection translation unit.
-        auto type = mux::runtime::markup::resolve(name_of<Scroll>());
-        if (!type) throw hresult_error(REGDB_E_CLASSNOTREG, L"ScrollView is not registered.");
-        auto scroll = type.ActivateInstance().as<Scroll>();
+        Scroll scroll;
         scroll.Name(L"PART_ScrollView");
         scroll.HorizontalAnchorRatio(NAN);
         scroll.TabNavigation(TabNavigation());
