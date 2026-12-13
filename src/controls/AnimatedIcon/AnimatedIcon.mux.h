@@ -9,7 +9,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct AnimatedIcon : generated::AnimatedIconT<AnimatedIcon>
     {
-        // The template's fallback remains available without an animation player.
+        void prepare() override;
+        Size MeasureOverride(Size const&) override;
+        void paint(Surface&, Rect const&, double) override;
+        void update_fallback();
+        void set_progress(hstring const&);
+        hstring current;
+        float segment{ 1.f };
+        bool initialized{};
+        mux::runtime::tracker_ref<Controls::IAnimatedVisual> animation{ tracking };
         void replaced(Property const&, Object const&, Object const&) override;
         Visuals children() override { return fallback.get() ? Visuals{ fallback.get() } : Visuals{}; }
         mux::runtime::tracker_ref<Controls::IconElement> fallback{ tracking };

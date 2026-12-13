@@ -2,7 +2,6 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "controls/AnimatedIcon/AnimatedIcon.mux.h"
 #include "controls/FontIconSource/FontIconSource.mux.h"
 #include "controls/IconElement/IconElement.mux.h"
 #include "controls/IconSource/IconSource.mux.h"
@@ -56,15 +55,4 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
     }
 
-    void AnimatedIcon::replaced(Property const& key, Object const& old, Object const& next)
-    {
-        IconElement::replaced(key, old, next);
-        if (&key != &FallbackIconSourceDescriptor) return;
-        auto source = FallbackIconSource();
-        auto icon = source ? source.CreateIconElement() : nullptr;
-        if (icon) validate_child(icon);
-        if (auto child = fallback.get()) orphan(child);
-        fallback.set(icon);
-        if (icon) adopt(icon);
-    }
 }
