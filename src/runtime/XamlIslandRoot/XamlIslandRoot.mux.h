@@ -42,3 +42,8 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         std::optional<Point> offset;
     };
 }
+
+namespace mux::runtime
+{
+    winrt::Windows::Foundation::IActivationFactory create_Microsoft_UI_Xaml_Hosting_XamlIslandRoot();
+}

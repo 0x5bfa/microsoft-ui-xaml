@@ -3,6 +3,7 @@
 
 #include "Runtime.h"
 #include "runtime/WindowChrome/WindowChrome.mux.h"
+#include "runtime/PopupHost/PopupHost.h"
 #include "runtime/XamlRoot/XamlRoot.mux.h"
 #include "runtime/XamlRootChangedEventArgs/XamlRootChangedEventArgs.mux.h"
 
@@ -79,7 +80,9 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         update(captionVisibility, Source::Local, box_value(extended ? Xaml::Visibility::Visible : Xaml::Visibility::Collapsed));
         auto bar = titleBar.get();
         auto root = XamlRoot();
-        if (!extended || !bar || !root || bar.XamlRoot() != root || bar.Visibility() != Xaml::Visibility::Visible)
+        auto surface = host();
+        if (!extended || !bar || !root || bar.XamlRoot() != root || bar.Visibility() != Xaml::Visibility::Visible ||
+            (surface && !mux::runtime::popups::allows_focus(*surface, bar)))
         {
             region(std::nullopt);
             return;

@@ -34,3 +34,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         event_token layout{}, loaded{}, unloaded{};
     };
 }
+
+namespace mux::runtime
+{
+    winrt::Windows::Foundation::IActivationFactory create_Microsoft_UI_Xaml_WindowChrome();
+}
