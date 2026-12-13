@@ -48,6 +48,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         weak_ref<Controls::ItemsControl> primaryView;
         mux::runtime::tracker_ref<Presenter> secondaryView{ tracking };
         Size overflowSize{};
+        // A flyout applies the same primary label layout to every button.
+        std::optional<bool> flyoutLabels;
         bool hasPrimary{}, hasSecondary{}, hasBottomLabel{}, customHeight{}, showMore{};
 
     private:

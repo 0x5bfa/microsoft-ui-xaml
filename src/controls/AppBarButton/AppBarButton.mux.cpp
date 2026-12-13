@@ -154,9 +154,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             auto parts = panel.Children();
             panel.Orientation(overflow || right ? Orientation::Horizontal : Orientation::Vertical);
             panel.Spacing(overflow || right ? 8 : 4);
-            panel.Margin({ 8, 6, 8, 6 });
-            panel.MinHeight(overflow ? 24 : 36);
-            panel.MinWidth(overflow || right ? 0 : 52);
+            bool flyoutPrimary = item.flyoutLabels.has_value() && !overflow;
+            bool labeled = flyoutPrimary && *item.flyoutLabels;
+            panel.Margin(flyoutPrimary ? Xaml::Thickness{} : Xaml::Thickness{ 8, 6, 8, 6 });
+            panel.Width(flyoutPrimary ? (labeled ? 60. : 40.) : NAN);
+            panel.MinHeight(flyoutPrimary ? (labeled ? 52 : 40) : overflow ? 24 : 36);
+            panel.MinWidth(flyoutPrimary || overflow || right ? 0 : 52);
             panel.Opacity(!item.IsEnabled() ? .4 : item.IsPressed() ? .65 : item.IsPointerOver() ? .85 : 1.);
             auto visible = [](bool show) { return show ? Xaml::Visibility::Visible : Xaml::Visibility::Collapsed; };
             auto check = parts.GetAt(0).as<Controls::TextBlock>();
@@ -164,7 +167,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             check.Visibility(visible(overflow ? item.showToggles : selected || indeterminate));
             parts.GetAt(1).Visibility(visible(!overflow || item.showIcons));
             parts.GetAt(1).as<Controls::ContentPresenter>().MinWidth(overflow ? 20 : 0);
-            parts.GetAt(2).Visibility(visible(overflow || right || (!compact && position != Position::Collapsed)));
+            parts.GetAt(2).Visibility(visible(flyoutPrimary ? labeled :
+                overflow || right || (!compact && position != Position::Collapsed)));
             auto shortcut = parts.GetAt(3).as<Controls::TextBlock>();
             shortcut.Text(item.KeyboardAcceleratorTextOverride());
             shortcut.MinWidth(width);
@@ -194,11 +198,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
 
         template<class T>
-        void configure_item(T& item, Position position, bool icons, bool toggles, double width)
+        void configure_item(T& item, Position position, bool icons, bool toggles, double width,
+            std::optional<bool> flyoutLabels)
         {
             auto value = item.TemplateSettings();
             if (position == item.labelPosition && icons == item.showIcons && toggles == item.showToggles &&
-                width == value.KeyboardAcceleratorTextMinWidth()) return;
+                width == value.KeyboardAcceleratorTextMinWidth() && flyoutLabels == item.flyoutLabels) return;
+            item.flyoutLabels = flyoutLabels;
             item.labelPosition = position;
             item.showIcons = icons;
             item.showToggles = toggles;
@@ -245,13 +251,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void AppBarToggleButton::update_state(bool transitions) { button_state(*this, transitions); }
     double AppBarButton::accelerator_width() { return measure_shortcut(*this); }
     double AppBarToggleButton::accelerator_width() { return measure_shortcut(*this); }
-    void AppBarButton::configure(Position position, bool icons, bool toggles, double width)
+    void AppBarButton::configure(Position position, bool icons, bool toggles, double width,
+        std::optional<bool> flyoutLabels)
     {
-        configure_item(*this, position, icons, toggles, width);
+        configure_item(*this, position, icons, toggles, width, flyoutLabels);
     }
-    void AppBarToggleButton::configure(Position position, bool icons, bool toggles, double width)
+    void AppBarToggleButton::configure(Position position, bool icons, bool toggles, double width,
+        std::optional<bool> flyoutLabels)
     {
-        configure_item(*this, position, icons, toggles, width);
+        configure_item(*this, position, icons, toggles, width, flyoutLabels);
     }
 
     void AppBarButton::replaced(Property const& key, Object const& old, Object const& next)

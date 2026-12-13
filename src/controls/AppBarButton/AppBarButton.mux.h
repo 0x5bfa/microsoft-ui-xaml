@@ -22,10 +22,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Primitives::FlyoutBase::Opened_revoker opened;
         Primitives::FlyoutBase::Closed_revoker closed;
 
-        void configure(Controls::CommandBarDefaultLabelPosition, bool icons, bool toggles, double shortcutWidth);
+        void configure(Controls::CommandBarDefaultLabelPosition, bool icons, bool toggles, double shortcutWidth,
+            std::optional<bool> flyoutLabels = {});
         double accelerator_width();
         Controls::CommandBarDefaultLabelPosition labelPosition{};
         bool showIcons{}, showToggles{};
+        std::optional<bool> flyoutLabels;
         std::function<void()> execute;
     };
 }

@@ -408,7 +408,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             if (!menu && item.IsCompact() == IsOpen()) item.IsCompact(!IsOpen());
             with_button(item, [&](auto& value)
             {
-                value.configure(DefaultLabelPosition(), icons, toggles, width);
+                value.configure(DefaultLabelPosition(), icons, toggles, width, flyoutLabels);
                 value.execute = [weak = get_weak(), menu]
                 {
                     if (auto owner = weak.get()) owner->executed(menu);
@@ -448,7 +448,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             pendingRefresh = false;
             auto all = snapshot(PrimaryCommands());
             auto extra = snapshot(SecondaryCommands());
-            bool bottom{}, tall{};
+            bool bottom{}, tall{}, labeled{};
             Commands previous;
             for (auto const& item : all)
             {
@@ -459,19 +459,32 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 {
                     if (value.LabelPosition() == CommandBarLabelPosition::Default && !value.Label().empty())
                     {
+                        labeled = true;
                         bottom |= DefaultLabelPosition() == Position::Bottom;
                         tall |= DefaultLabelPosition() == Position::Right;
                     }
-                    if (!item.IsInOverflow()) value.configure(DefaultLabelPosition(), false, false, 0);
                 });
             }
+            flyoutLabels = hosted_in_flyout() ? std::optional<bool>{ labeled } : std::nullopt;
+            for (auto const& item : all)
+                if (!item.IsInOverflow())
+                    with_button(item, [&](auto& value)
+                    {
+                        value.configure(DefaultLabelPosition(), false, false, 0, flyoutLabels);
+                    });
             hasBottomLabel = bottom;
             customHeight = tall;
-            bool automatic = !extra.empty() || bottom || ClosedDisplayMode() != AppBarClosedDisplayMode::Compact ||
-                (contentHeight > compactHeight && !tall && (contentHeight - compactHeight) * RasterizationScale() >= .5);
+            hasPrimary = !all.empty();
+            bool automatic = !extra.empty() || (!hosted_in_flyout() && (bottom || ClosedDisplayMode() != AppBarClosedDisplayMode::Compact ||
+                (contentHeight > compactHeight && !tall && (contentHeight - compactHeight) * RasterizationScale() >= .5)));
             auto automaticMore = overflow_button(automatic);
             double room = lastWidth;
-            double ellipsis = 48;
+            if (auto strip = primaryView.get())
+            {
+                auto margin = strip.Margin();
+                room -= margin.Left + margin.Right;
+            }
+            double ellipsis = hosted_in_flyout() ? 44 : 48;
             if (auto buttonPart = more.get(); buttonPart && buttonPart.DesiredSize().Width > 0)
                 ellipsis = buttonPart.DesiredSize().Width;
             if (automaticMore) room -= ellipsis;
@@ -579,6 +592,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto minWidth = full ? extent.Width : touch ? dimension(L"CommandBarOverflowTouchMinWidth", 240) :
             dimension(L"CommandBarOverflowMinWidth", 160);
         if (full) maxWidth = minWidth;
+        if (hosted_in_flyout())
+        {
+            maxWidth = std::min(maxWidth, MaxWidth());
+            minWidth = std::min(minWidth, maxWidth);
+        }
         auto maxHeight = std::isfinite(extent.Height) ? extent.Height * .5 : dimension(L"CommandBarOverflowMaxHeight", 198);
         auto view = get_self<CommandBarOverflowPresenter>(menu);
         view->update(MinWidthDescriptor, Source::Inherited, box_value(minWidth));
@@ -624,8 +642,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
         refresh();
         auto result = AppBar::MeasureOverride(available);
-        bool automatic = hasSecondary || hasBottomLabel || ClosedDisplayMode() != AppBarClosedDisplayMode::Compact ||
-            (contentHeight - compactHeight) * RasterizationScale() >= .5;
+        bool automatic = hasSecondary || (!hosted_in_flyout() && (hasBottomLabel || ClosedDisplayMode() != AppBarClosedDisplayMode::Compact ||
+            (contentHeight - compactHeight) * RasterizationScale() >= .5));
         if (showMore != overflow_button(automatic))
         {
             refresh();
@@ -650,7 +668,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             go_to_state(IsDynamicOverflowEnabled() ? L"DynamicOverflowEnabled" : L"DynamicOverflowDisabled", transitions);
             if (!Template())
                 if (auto view = primaryView.get())
-                    view.Visibility(IsOpen() || ClosedDisplayMode() == AppBarClosedDisplayMode::Compact ?
+                    view.Visibility((!hosted_in_flyout() || hasPrimary) && (IsOpen() || ClosedDisplayMode() == AppBarClosedDisplayMode::Compact) ?
                         Xaml::Visibility::Visible : Xaml::Visibility::Collapsed);
         }
         AppBar::update_state(transitions);

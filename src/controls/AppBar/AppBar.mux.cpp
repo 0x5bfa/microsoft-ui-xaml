@@ -281,7 +281,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         {
             if (auto content = GetTemplateChild(L"ContentControl").try_as<Element>())
                 content.Visibility(open || mode == Mode::Compact ? Xaml::Visibility::Visible : Xaml::Visibility::Collapsed);
-            if (auto button = more.get()) button.Height(!open && mode == Mode::Minimal ? minimalHeight : compactHeight);
+            if (auto button = more.get())
+                button.Height(hosted_in_flyout() ? 40 : !open && mode == Mode::Minimal ? minimalHeight : compactHeight);
         }
         go_to_state(IsEnabled() ? L"Normal" : L"Disabled", transitions);
         auto parent = page();

@@ -30,13 +30,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
                 (!control.try_as<Controls::AppBarSeparator>() || control.IsTabStop());
         }
 
-        template<class T>
-        bool has_label(T const& item)
-        {
-            return item && item.Visibility() == Xaml::Visibility::Visible && !item.Label().empty() &&
-                item.LabelPosition() == CommandBarLabelPosition::Default;
-        }
-
         void clear_item(Xaml::UIElement const& item)
         {
             using Source = Xaml::implementation::DependencyObject::Source;
@@ -67,6 +60,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 
     Object Bar::initial(Property const& key)
     {
+        // The fallback visual hosts both regions in one overlay for hit testing.
+        // Only the primary row contributes to the command bar's own height.
+        if (&key == &ActualHeightDescriptor && !detached && !Template())
+        {
+            if (auto grid = visual.get().try_as<Controls::Grid>(); grid && grid.RowDefinitions().Size() == 2)
+                return box_value(grid.RowDefinitions().GetAt(expandingUp ? 1 : 0).ActualHeight());
+        }
         if (&key == &FlyoutTemplateSettingsDescriptor)
         {
             auto data = make<CommandBarFlyoutCommandBarTemplateSettings>();
@@ -99,6 +99,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
     void Bar::OnApplyTemplate()
     {
         Base::OnApplyTemplate();
+        if (!Template())
+        {
+            if (auto button = more.get())
+            {
+                button.Width(44);
+                button.Margin({ 0, 3, 0, 3 });
+            }
+        }
         if (auto frame = wrapper.get())
             if (auto grid = visual.get().try_as<Controls::Grid>()) frame.CornerRadius(grid.CornerRadius());
         if (auto menu = secondaryView.get())
@@ -125,7 +133,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 
     bool Bar::overflow_button(bool automatic)
     {
-        return hasPrimary && allow_collapse() && Base::overflow_button(automatic && hasSecondary);
+        return hasPrimary && allow_collapse() && Base::overflow_button(automatic);
     }
 
     void Bar::OnClosing(Object const& args)
@@ -186,15 +194,21 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
     {
         if (releasing) return;
         Base::prepared(primary, secondary);
+        if (!Template())
+        {
+            if (auto strip = primaryView.get())
+            {
+                strip.Margin({ 3, 3, showMore ? 0. : 3., 3 });
+                strip.Visibility(hasPrimary ? Xaml::Visibility::Visible : Xaml::Visibility::Collapsed);
+            }
+        }
         auto focused = host() ? host()->focused.get() : nullptr;
         Visuals first, second, all;
-        labels = false;
         for (auto const& item : primary)
         {
             auto target = item.as<Visual>();
             all.push_back(target);
             if (focusable(target)) first.push_back(target);
-            labels |= has_label(item.try_as<Controls::AppBarButton>()) || has_label(item.try_as<Controls::AppBarToggleButton>());
         }
         if (auto button = more.get(); showMore && focusable(button)) first.push_back(button);
         for (auto const& item : secondary)
@@ -224,6 +238,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
             if (old && std::find(all.begin(), all.end(), old) == all.end()) clear_item(old);
         }
 
+        bool labels = flyoutLabels.value_or(false);
         go_to_state(labels ? L"HasPrimaryLabels" : L"NoPrimaryLabels", false);
         for (auto const& item : all)
         {
@@ -231,13 +246,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
             {
                 bool primaryLabel = labels && !item.as<Controls::ICommandBarElement>().IsInOverflow();
                 Xaml::VisualStateManager::GoToState(control, primaryLabel ? L"HasPrimaryLabels" : L"NoPrimaryLabels", false);
-                if (!control.Template() && (item.try_as<Controls::AppBarButton>() || item.try_as<Controls::AppBarToggleButton>()))
-                {
-                    auto impl = get_self<Controls::implementation::Control>(control);
-                    if (auto label = impl->GetTemplateChild(L"TextLabel").try_as<Element>())
-                        label.Visibility(primaryLabel || item.as<Controls::ICommandBarElement>().IsInOverflow() ?
-                            Xaml::Visibility::Visible : Xaml::Visibility::Collapsed);
-                }
             }
         }
         if (!changed) return;

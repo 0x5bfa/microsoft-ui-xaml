@@ -51,6 +51,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         std::vector<weak_ref<Visual>> managed;
         std::vector<Primitives::ToggleButton::Checked_revoker> checked;
         std::vector<Primitives::ToggleButton::Unchecked_revoker> unchecked;
-        bool labels{}, expandingUp{}, releasing{};
+        bool expandingUp{}, releasing{};
     };
 }
