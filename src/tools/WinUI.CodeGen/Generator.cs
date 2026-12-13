@@ -16,7 +16,7 @@ internal sealed record GenerationInput(
     string[] Metadata, MetadataPair[] Pairs, string Tables, string Templates,
     string Prefix, Component[] Components, string Output, bool AllowIncompleteSurface = false);
 
-internal sealed class Generator(GenerationInput input)
+internal sealed partial class Generator(GenerationInput input)
 {
     private readonly Dictionary<string, RuntimeClass> classes = new(StringComparer.Ordinal);
     private readonly Dictionary<string, string> files = new(StringComparer.OrdinalIgnoreCase);
@@ -178,6 +178,7 @@ internal sealed class Generator(GenerationInput input)
                     throw new InvalidDataException($"Ambiguous XBF type {shortName}");
                 if (!requested.ContainsKey(name)) continue;
                 var model = Model.Read(source, handle, InternalFields(name));
+                ReadXamlDeclaration(source, handle);
                 var additional = definition.GetInterfaceImplementations()
                     .Where(i => !source.Attributes(i).Any(a => a.Name == "Windows.Foundation.Metadata.DefaultAttribute"))
                     .Select(i => source.Name(source.Reader.GetInterfaceImplementation(i).Interface)).ToArray();
@@ -660,6 +661,7 @@ internal sealed class Generator(GenerationInput input)
         files.Add("WinUI.typeSetters.g.inl", typeSetters.ToString());
         files.Add("WinUI.objectSetters.g.inl", objectSetters.ToString());
         files.Add("WinUI.localSetters.g.inl", localSetters.ToString());
+        EmitXamlMetadata();
         files.Add("unported.txt", string.Join("\n", pending));
     }
 

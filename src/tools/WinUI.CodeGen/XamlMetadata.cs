@@ -1,0 +1,124 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+using System.Reflection;
+using System.Reflection.Metadata;
+using System.Text;
+
+namespace WinUI.CodeGen;
+
+internal sealed partial class Generator
+{
+    private sealed record XamlDeclaration(string Content, string Item, bool Dictionary, Dictionary<string, string> Getters);
+    private readonly Dictionary<string, XamlDeclaration> xamlDeclarations = new(StringComparer.Ordinal);
+
+    private void ReadXamlDeclaration(Winmd source, TypeDefinitionHandle handle)
+    {
+        var md = source.Reader;
+        var type = md.GetTypeDefinition(handle);
+        var getters = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var ph in type.GetProperties())
+        {
+            var property = md.GetPropertyDefinition(ph);
+            var getter = property.GetAccessors().Getter;
+            if (getter.IsNil) continue;
+            var flags = md.GetMethodDefinition(getter).Attributes;
+            if ((flags & (MethodAttributes.MemberAccessMask | MethodAttributes.Static)) != MethodAttributes.Public) continue;
+            getters.Add(source.Text(property.Name), property.DecodeSignature(source, null).ReturnType);
+        }
+
+        string content = "";
+        foreach (var (name, blob) in source.Attributes(handle))
+        {
+            if (name != "Microsoft.UI.Xaml.Markup.ContentPropertyAttribute") continue;
+            var data = md.GetBlobReader(blob);
+            if (data.ReadUInt16() != 1) throw new InvalidDataException(source.Name(handle));
+            // MIDL emits Name as a named string field. Older metadata can use
+            // the single string constructor instead.
+            var named = data;
+            if (named.RemainingBytes >= 5 && named.ReadUInt16() == 1 && named.ReadByte() is 0x53 or 0x54 &&
+                named.ReadByte() == 0x0e && named.ReadSerializedString() == "Name")
+                data = named;
+            content = data.ReadSerializedString() ?? "";
+        }
+        string item = "";
+        bool dictionary = false;
+        foreach (var ih in type.GetInterfaceImplementations())
+        {
+            var name = source.Name(md.GetInterfaceImplementation(ih).Interface);
+            if (name.StartsWith("Windows.Foundation.Collections.IVector`1<", StringComparison.Ordinal) ||
+                name.StartsWith("Windows.Foundation.Collections.IObservableVector`1<", StringComparison.Ordinal))
+                item = name[(name.IndexOf('<') + 1)..^1];
+            if (name == "Microsoft.UI.Xaml.Interop.IBindableVector") item = "Object";
+            if (name == "Windows.Foundation.Collections.IMap`2<Object,Object>") dictionary = true;
+        }
+        xamlDeclarations.Add(source.Name(handle), new(content, item, dictionary, getters));
+    }
+
+    private void EmitXamlMetadata()
+    {
+        var types = new SortedDictionary<string, string>(StringComparer.Ordinal);
+        void Vector(string type, string cpp)
+        {
+            if (type.StartsWith("Windows.Foundation.Collections.IVector`1<", StringComparison.Ordinal) ||
+                type.StartsWith("Windows.Foundation.Collections.IObservableVector`1<", StringComparison.Ordinal))
+            {
+                string element = type[(type.IndexOf('<') + 1)..^1];
+                types.TryAdd(type, $$"""{ L"{{type}}", L"Object", L"", L"{{element}}", false, nullptr, &append<{{cpp}}> }""");
+            }
+        }
+        var members = new StringBuilder();
+        var aliases = new SortedSet<string>(StringComparer.Ordinal);
+        foreach (var component in input.Components.OrderBy(c => c.Name, StringComparer.Ordinal))
+        {
+            var model = classes[component.Name];
+            var declaration = xamlDeclarations[model.Name];
+            string owner = model.Name;
+            string cpp = model.Namespace + "::" + model.ShortName;
+            var methods = Declarations(Path.Combine(input.Templates, Stem(model) + ".h")).ToArray();
+            string append = declaration.Item.Length == 0 ? "nullptr" : $"&append<{cpp}>";
+            string dictionary = declaration.Dictionary ? "true" : "false";
+            string parent = model.Base is "System.Object" or "-" ? "Object" : model.Base;
+            types.Add(owner, $$"""{ L"{{owner}}", L"{{parent}}", L"{{declaration.Content}}", L"{{declaration.Item}}", {{dictionary}}, constructor<{{cpp}}>(), {{append}} }""");
+            var fields = new HashSet<string>(StringComparer.Ordinal);
+            if (!component.Handwritten)
+                foreach (var dp in model.Properties)
+                {
+                    fields.Add(dp.Name);
+                    aliases.Add(dp.Type);
+                    var getter = methods.FirstOrDefault(m => m.Name == (dp.AttachedTarget == null ? dp.Name : "Get" + dp.Name)
+                        && m.ReturnType != "void");
+                    if (getter != null) Vector(dp.Type, getter.ReturnType);
+                    members.AppendLine($$"""    { L"{{owner}}", L"{{dp.Name}}", L"{{dp.Type}}", &{{model.Implementation}}::{{dp.Name}}Descriptor, nullptr, nullptr },""");
+                }
+            foreach (var (name, type) in declaration.Getters.OrderBy(kv => kv.Key, StringComparer.Ordinal))
+            {
+                if (fields.Contains(name) || (!component.Handwritten && component.Implemented?.Contains(name) != true)) continue;
+                var getter = methods.FirstOrDefault(m => !m.Static && m.Name == name && m.Parameters.Length == 0);
+                if (getter == null || getter.ReturnType == "void" || type.EndsWith("[]", StringComparison.Ordinal)) continue;
+                aliases.Add(type);
+                string getterCode = $"[](Object const& owner) {{ return box(owner.as<{cpp}>().{name}()); }}";
+                string setter = model.PublicSetters.Contains(name) && methods.Any(m =>
+                    !m.Static && m.Name == name && m.ReturnType == "void" && m.Parameters.Length > 0)
+                    ? $"[](Object const& owner, Object const& value) {{ owner.as<{cpp}>().{name}(read<{getter.ReturnType}>(value)); }}"
+                    : "nullptr";
+                members.AppendLine($$"""    { L"{{owner}}", L"{{name}}", L"{{type}}", nullptr, {{getterCode}}, {{setter}} },""");
+                Vector(type, getter.ReturnType);
+            }
+        }
+        var values = new StringBuilder();
+        foreach (var name in aliases)
+            if (enumMembers.TryGetValue(name, out var constants))
+                foreach (var constant in constants)
+                    values.AppendLine($$"""    { L"{{name}}", L"{{constant}}", [] { return box(winrt::{{name.Replace(".", "::")}}::{{constant}}); } },""");
+        files.Add("WinUI.metadata.g.inl", $$"""
+            static constexpr ClassInfo classes[] = {
+            {{string.Concat(types.Values.Select(line => "    " + line + "," + Environment.NewLine))}}};
+            static constexpr MemberInfo members[] = {
+            {{members}}};
+            static constexpr EnumValue constants[] = {
+            {{values}}    { {}, {}, nullptr }
+            };
+            """);
+    }
+}
