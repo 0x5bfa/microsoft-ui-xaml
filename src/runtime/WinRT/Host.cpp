@@ -30,35 +30,58 @@ namespace mux::runtime
             c.A = uint8_t(std::clamp(std::round(c.A * opacity), 0., 255.));
             return c;
         };
+        using Space = winrt::Microsoft::UI::Composition::CompositionColorSpace;
+        auto gradient = [&](auto const& value)
+        {
+            auto stops = value.GradientStops();
+            if (!stops || !stops.Size()) return false;
+            for (auto const& stop : stops)
+                fill.stops.push_back({ float(stop.Offset()), tint(stop.Color()) });
+            std::stable_sort(fill.stops.begin(), fill.stops.end(), [](auto const& a, auto const& b) { return a.offset < b.offset; });
+            fill.spread = value.SpreadMethod();
+            return true;
+        };
+        auto endpoint = [&](Point point, xaml::Media::BrushMappingMode mode)
+        {
+            if (mode == xaml::Media::BrushMappingMode::Absolute)
+                point = { point.X / r.Width, point.Y / r.Height };
+            if (auto relative = brush.RelativeTransform()) point = relative.TransformPoint(point);
+            point = { point.X * r.Width, point.Y * r.Height };
+            if (auto transform = brush.Transform()) point = transform.TransformPoint(point);
+            return point;
+        };
         if (auto solid = brush.try_as<xaml::Media::SolidColorBrush>()) fill.color = tint(solid.Color());
+        else if (auto radial = brush.try_as<xaml::Media::RadialGradientBrush>())
+        {
+            if (!gradient(radial)) return;
+            auto mode = radial.MappingMode();
+            auto center = radial.Center();
+            fill.start = endpoint(center, mode);
+            fill.end = endpoint(radial.GradientOrigin(), mode);
+            auto x = endpoint({ center.X + float(radial.RadiusX()), center.Y }, mode);
+            auto y = endpoint({ center.X, center.Y + float(radial.RadiusY()) }, mode);
+            fill.radii = { std::hypot(x.X - fill.start.X, x.Y - fill.start.Y),
+                std::hypot(y.X - fill.start.X, y.Y - fill.start.Y) };
+            fill.interpolation = radial.InterpolationSpace();
+            if (!(fill.radii.X > 0 && fill.radii.Y > 0)) fill.stops = { fill.stops.back() };
+        }
         else if (auto composition = brush.try_as<xaml::Media::XamlCompositionBrushBase>())
             fill.color = tint(composition.FallbackColor());
         else if (auto linear = brush.try_as<xaml::Media::LinearGradientBrush>())
         {
-            auto stops = linear.GradientStops();
-            if (!stops || !stops.Size()) return;
-            for (auto const& stop : stops)
-                fill.stops.push_back({ float(stop.Offset()), tint(stop.Color()) });
-            std::stable_sort(fill.stops.begin(), fill.stops.end(), [](auto const& a, auto const& b) { return a.offset < b.offset; });
-            auto endpoint = [&](Point point)
-            {
-                if (linear.MappingMode() == xaml::Media::BrushMappingMode::Absolute)
-                    point = { point.X / r.Width, point.Y / r.Height };
-                if (auto relative = brush.RelativeTransform()) point = relative.TransformPoint(point);
-                point = { point.X * r.Width, point.Y * r.Height };
-                if (auto transform = brush.Transform()) point = transform.TransformPoint(point);
-                return point;
-            };
-            fill.start = endpoint(linear.StartPoint());
-            fill.end = endpoint(linear.EndPoint());
-            fill.spread = linear.SpreadMethod();
-            if (fill.start == fill.end || fill.stops.size() == 1)
-            {
-                fill.color = fill.stops.back().color;
-                fill.stops.clear();
-            }
+            if (!gradient(linear)) return;
+            fill.start = endpoint(linear.StartPoint(), linear.MappingMode());
+            fill.end = endpoint(linear.EndPoint(), linear.MappingMode());
+            if (linear.ColorInterpolationMode() == xaml::Media::ColorInterpolationMode::ScRgbLinearInterpolation)
+                fill.interpolation = Space::RgbLinear;
+            if (fill.start == fill.end) fill.stops = { fill.stops.back() };
         }
         else return;
+        if (fill.stops.size() == 1)
+        {
+            fill.color = fill.stops.front().color;
+            fill.stops.clear();
+        }
         submit(std::move(fill));
     }
 

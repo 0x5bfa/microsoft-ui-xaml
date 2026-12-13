@@ -111,10 +111,25 @@ namespace mux::runtime
         else if (fill.stops.empty()) brush = compositor.CreateColorBrush(fill.color);
         else
         {
-            auto gradient = compositor.CreateLinearGradientBrush();
-            gradient.MappingMode(CompositionMappingMode::Absolute);
-            gradient.StartPoint({ fill.start.X, fill.start.Y });
-            gradient.EndPoint({ fill.end.X, fill.end.Y });
+            CompositionGradientBrush gradient{ nullptr };
+            if (fill.radii.X > 0)
+            {
+                auto radial = compositor.CreateRadialGradientBrush();
+                radial.MappingMode(CompositionMappingMode::Absolute);
+                radial.EllipseCenter({ fill.start.X, fill.start.Y });
+                radial.EllipseRadius({ fill.radii.X, fill.radii.Y });
+                radial.GradientOriginOffset({ fill.end.X - fill.start.X, fill.end.Y - fill.start.Y });
+                gradient = radial;
+            }
+            else
+            {
+                auto linear = compositor.CreateLinearGradientBrush();
+                linear.MappingMode(CompositionMappingMode::Absolute);
+                linear.StartPoint({ fill.start.X, fill.start.Y });
+                linear.EndPoint({ fill.end.X, fill.end.Y });
+                gradient = linear;
+            }
+            gradient.InterpolationSpace(fill.interpolation);
             gradient.ExtendMode(fill.spread == Spread::Repeat ? CompositionGradientExtendMode::Wrap :
                 fill.spread == Spread::Reflect ? CompositionGradientExtendMode::Mirror : CompositionGradientExtendMode::Clamp);
             for (auto const& stop : fill.stops)
@@ -153,6 +168,7 @@ namespace mux::runtime
     static void paint_fill(ID2D1DeviceContext* context, com_ptr<ID2D1SolidColorBrush> const& brush, Surface::Fill const& fill)
     {
         com_ptr<ID2D1LinearGradientBrush> gradient;
+        com_ptr<ID2D1RadialGradientBrush> radial;
         ID2D1Brush* paint = brush.get();
         if (fill.stops.empty()) brush->SetColor(rgba(fill.color));
         else
@@ -164,10 +180,21 @@ namespace mux::runtime
             for (auto& stop : fill.stops) stops.push_back({ stop.offset, rgba(stop.color) });
             com_ptr<ID2D1GradientStopCollection> colors;
             check_hresult(context->CreateGradientStopCollection(stops.data(), UINT32(stops.size()),
-                D2D1_GAMMA_2_2, extend, colors.put()));
-            auto ends = D2D1::LinearGradientBrushProperties({ fill.start.X, fill.start.Y }, { fill.end.X, fill.end.Y });
-            check_hresult(context->CreateLinearGradientBrush(ends, colors.get(), gradient.put()));
-            paint = gradient.get();
+                fill.interpolation == winrt::Microsoft::UI::Composition::CompositionColorSpace::RgbLinear ?
+                    D2D1_GAMMA_1_0 : D2D1_GAMMA_2_2, extend, colors.put()));
+            if (fill.radii.X > 0)
+            {
+                auto ellipse = D2D1::RadialGradientBrushProperties({ fill.start.X, fill.start.Y },
+                    { fill.end.X - fill.start.X, fill.end.Y - fill.start.Y }, fill.radii.X, fill.radii.Y);
+                check_hresult(context->CreateRadialGradientBrush(ellipse, colors.get(), radial.put()));
+                paint = radial.get();
+            }
+            else
+            {
+                auto ends = D2D1::LinearGradientBrushProperties({ fill.start.X, fill.start.Y }, { fill.end.X, fill.end.Y });
+                check_hresult(context->CreateLinearGradientBrush(ends, colors.get(), gradient.put()));
+                paint = gradient.get();
+            }
         }
         if (fill.draw) fill.draw(context, paint);
         else if (fill.layer == Surface::Layer::Outer && !fill.rounded())
