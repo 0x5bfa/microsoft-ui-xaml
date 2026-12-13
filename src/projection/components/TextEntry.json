@@ -1,0 +1,7 @@
+{
+  "Controls.PasswordBoxPasswordChangingEventArgs": "*",
+  "Controls.NumberBoxValueChangedEventArgs": "*",
+  "Controls.AutoSuggestBoxQuerySubmittedEventArgs": "*",
+  "Controls.AutoSuggestBoxSuggestionChosenEventArgs": "*",
+  "Controls.AutoSuggestBoxTextChangedEventArgs": "CheckCurrent"
+}
