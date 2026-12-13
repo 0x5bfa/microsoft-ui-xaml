@@ -1,0 +1,187 @@
+<!doctype html>
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>WinUI visual tree</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#182e46;background:#f1f5f8;font:14px/1.45 "Segoe UI",sans-serif}
+header,main{display:grid;grid-template-columns:minmax(290px,31%) 1fr}
+header{padding:18px 22px;background:#12304b;color:white;align-items:center}
+h1,h2,p{margin:0;font-weight:600}
+h1{font-size:19px}
+h2{font-size:16px;overflow-wrap:anywhere}
+#status{color:#b9d9ee;font-variant-numeric:tabular-nums}
+main{height:calc(100vh - 64px)}
+aside{display:flex;flex-direction:column;background:white;border-right:1px solid #d3dee8;min-width:0}
+input{margin:16px;padding:9px 12px;border:1px solid #8da4b9;border-radius:5px;font:inherit}
+#tree{flex:auto;overflow:auto;padding:0 8px 14px}
+button{font:inherit;border:0;text-align:left;cursor:pointer;color:inherit;background:none;white-space:nowrap}
+#tree div{display:flex;align-items:center;min-width:max-content;border-radius:4px}
+#tree button{padding:4px 6px}
+#tree div:hover{background:#eff6fa}
+#tree .selected{background:#d5ecfa;box-shadow:inset 3px 0 #0074b2}
+#tree small{color:#597083;font:12px Consolas,monospace;margin-left:12px}
+summary{cursor:pointer}
+article{min-width:0;display:grid;grid-template-rows:minmax(180px,1fr) minmax(180px,42%);padding:16px;gap:16px;overflow:auto}
+section{border:1px solid #d3dee8;background:white;border-radius:7px;min-height:0;overflow:auto;padding:16px}
+#layout{display:flex;flex-direction:column;background:#fafcff}
+#layout p{font-size:12px;color:#537184}
+#viewport{flex:1;min-height:0}
+canvas{width:100%;height:100%;cursor:crosshair;display:block}
+code{font:13px Consolas,monospace;color:#116c91;overflow-wrap:anywhere}
+table{border-collapse:collapse;table-layout:fixed;width:100%;margin-top:12px}
+th,td{padding:6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;border-top:1px solid #e1e8ee}
+th{font-weight:500;width:46%}
+td{font:13px/1.5 Consolas,monospace;white-space:pre-wrap}
+@media(max-width:680px){header,main{display:block}aside{height:44vh}article{height:80vh}}
+</style>
+<header><h1>WinUI visual tree</h1><div id="status"></div></header>
+<main>
+  <aside>
+    <input type="search" id="filter" aria-label="Filter elements" placeholder="Filter by type, address or property">
+    <div id="tree"></div>
+  </aside>
+  <article>
+    <section id="layout">
+      <p>Layout bounds in DIPs &middot; Select a rectangle to inspect it</p>
+      <div id="viewport"><canvas id="bounds"></canvas></div>
+    </section>
+    <section>
+      <h2 id="title"></h2>
+      <code id="command"></code>
+      <table id="properties"></table>
+    </section>
+  </article>
+</main>
+<script type="application/json" id="payload"><!--TREE--></script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const data = JSON.parse(byId("payload").textContent);
+const nodes = new Map(data.nodes.map(node => [node.address, node]));
+const collapsed = new Set(), rows = new Map(), tree = byId("tree");
+const canvas = byId("bounds"), context = canvas.getContext("2d");
+let selected = data.nodes[0], boxes = [], matches;
+for (const node of data.nodes) {
+  node.parent ??= null;
+  node.depth = node.parent ? node.parent.depth + 1 : 0;
+  node.root = node.parent ? node.parent.root : node;
+  const rect = node.properties.ActualRect;
+  node.x = (node.parent?.x || 0) + (rect.left || 0);
+  node.y = (node.parent?.y || 0) + (rect.top || 0);
+  node.width = rect.width || 0;
+  node.height = rect.height || 0;
+  for (const address of node.children) {
+    const child = nodes.get(address);
+    if (child && child.depth === undefined) child.parent = node;
+  }
+}
+function render() {
+  rows.clear();
+  const output = document.createDocumentFragment();
+  let hiddenAt = Infinity;
+  for (const node of data.nodes) {
+    if (node.depth > hiddenAt || (matches && !matches.has(node))) continue;
+    hiddenAt = (!matches && collapsed.has(node)) ? node.depth : Infinity;
+    const row = document.createElement("div");
+    rows.set(node, row);
+    row.style.paddingLeft = Math.min(100, node.depth) * 16 + "px";
+    row.classList.toggle("selected", node === selected);
+    const fold = document.createElement("button");
+    fold.style.width = "26px";
+    fold.disabled = !node.children.length || !!matches;
+    fold.textContent = !node.children.length ? "" : hiddenAt < Infinity ? "\u25b8" : "\u25be";
+    fold.setAttribute("aria-label", "Toggle " + node.name);
+    fold.onclick = () => { if (!collapsed.delete(node)) collapsed.add(node); render(); };
+    const label = document.createElement("button");
+    label.textContent = node.name;
+    const id = document.createElement("small");
+    id.textContent = node.address;
+    label.append(id);
+    label.onclick = () => select(node);
+    row.append(fold, label);
+    output.append(row);
+  }
+  tree.replaceChildren(output);
+  byId("status").textContent = rows.size + " of " + nodes.size + " elements shown  \u00b7  " +
+      data.incomplete + " incomplete records";
+}
+function draw() {
+  const width = canvas.clientWidth, height = canvas.clientHeight, ratio = devicePixelRatio;
+  canvas.width = width * ratio;
+  canvas.height = height * ratio;
+  context.scale(ratio, ratio);
+  const root = selected.root;
+  const scale = Math.min((width - 28) / Math.max(root.width, 1), (height - 28) / Math.max(root.height, 1));
+  boxes = [];
+  if (scale <= 0) return;
+  function paint(box, highlight) {
+    context.strokeStyle = highlight ? "#0074b2" : "#779db950";
+    context.lineWidth = highlight ? 2.5 : 1;
+    if (highlight) {
+      context.fillStyle = "#40beff35";
+      context.fillRect(box.x, box.y, box.w, box.h);
+    }
+    context.strokeRect(box.x, box.y, box.w, box.h);
+  }
+  for (const node of data.nodes) {
+    if (node.root !== root) continue;
+    const box = {node, x:(node.x - root.x) * scale + (width - root.width * scale) / 2,
+        y:(node.y - root.y) * scale + (height - root.height * scale) / 2,
+        w:node.width * scale, h:node.height * scale};
+    boxes.push(box);
+    paint(box, false);
+  }
+  paint(boxes.find(box => box.node === selected), true);
+}
+function select(node) {
+  rows.get(selected)?.classList.remove("selected");
+  selected = node;
+  if (!rows.has(node)) {
+    matches = undefined;
+    byId("filter").value = "";
+    for (let parent = node.parent; parent; parent = parent.parent) collapsed.delete(parent);
+    render();
+  }
+  rows.get(node).classList.add("selected");
+  rows.get(node).scrollIntoView({block:"nearest", inline:"nearest"});
+  byId("title").textContent = node.name + "  \u00b7  TID " + node.thread;
+  byId("command").textContent = "!xamlelement " + node.address;
+  const table = byId("properties");
+  table.replaceChildren();
+  for (const [key, value] of Object.entries(node.properties)) {
+    const row = table.insertRow(), label = document.createElement("th");
+    label.textContent = key;
+    row.append(label);
+    row.insertCell().textContent = typeof value === "string" ? value : JSON.stringify(value);
+  }
+  draw();
+}
+byId("filter").oninput = event => {
+  const query = event.target.value.trim().toLowerCase();
+  matches = query ? new Set() : undefined;
+  if (query) for (const node of data.nodes) {
+    const text = node.name + " " + node.address + " " + JSON.stringify(node.properties);
+    if (!text.toLowerCase().includes(query)) continue;
+    for (let p = node; p && !matches.has(p); p = p.parent) matches.add(p);
+  }
+  render();
+};
+canvas.onclick = event => {
+  const x = event.offsetX, y = event.offsetY;
+  for (let i = boxes.length - 1; i >= 0; --i) {
+    const box = boxes[i];
+    if (x >= box.x && x <= box.x + box.w && y >= box.y && y <= box.y + box.h) {
+      select(box.node);
+      break;
+    }
+  }
+};
+render();
+select(selected);
+new ResizeObserver(draw).observe(byId("viewport"));
+</script>
+</html>
