@@ -79,6 +79,15 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation::transiti
         animation.KeyFrames().Append(frame);
     }
 
+    void Tracks::ease(std::wstring_view path, double value, int64_t ms, Animation::EasingFunctionBase const& easing)
+    {
+        Animation::EasingDoubleKeyFrame frame;
+        frame.KeyTime(Animation::KeyTime{ Span{ ms * 10000 } });
+        frame.Value(value);
+        frame.EasingFunction(easing);
+        properties.at(path).KeyFrames().Append(frame);
+    }
+
     void Tracks::segment(std::wstring_view path, double from, double to, int64_t start, int64_t duration, Curve curve)
     {
         if (start && !properties.contains(path)) key(path, from, 0);
@@ -142,6 +151,14 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation::transiti
 
 namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 {
+    Xaml::UIElement Transition::source(Animation::Storyboard const& board, Xaml::UIElement const& fallback)
+    {
+        if (board)
+            if (auto owner = get_self<Timeline>(board.as<Animation::Timeline>())->target.get())
+                if (auto element = owner.try_as<Xaml::UIElement>()) return element;
+        return fallback;
+    }
+
     void Transition::prepare(Animation::Storyboard const& board, Xaml::UIElement const& proxy)
     {
         if (!board || !proxy) throw hresult_invalid_argument();
@@ -160,8 +177,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
             Media::RectangleGeometry rectangle;
             auto size = proxy.RenderSize();
             if (!(size.Width > 0 && size.Height > 0))
-                if (auto target = get_self<Timeline>(board.as<Animation::Timeline>())->target.get())
-                    if (auto element = target.try_as<Xaml::UIElement>()) size = element.RenderSize();
+                size = source(board, proxy).RenderSize();
             rectangle.Rect({ 0, 0, size.Width, size.Height });
             rectangle.Transform(Media::CompositeTransform());
             proxy.Clip(rectangle);

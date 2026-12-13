@@ -10,6 +10,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
     struct Transition : generated::TransitionT<Transition, winrt::composable, Animation::ITransitionPrivate>
     {
         using Span = winrt::Windows::Foundation::TimeSpan;
+        static Xaml::UIElement source(Animation::Storyboard const&, Xaml::UIElement const& fallback);
         static void prepare(Animation::Storyboard const&, Xaml::UIElement const& proxy);
         static Span stagger(Animation::Transition const&, uint32_t index);
         static void items_changed(Controls::ItemsControl const&, winrt::Windows::Foundation::Collections::CollectionChange);
