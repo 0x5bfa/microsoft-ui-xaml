@@ -107,9 +107,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void BreadcrumbBarItem::SetVisibleInSet(bool visible, int32_t position, int32_t size)
     {
-        if (m_hidden != !visible)
+        bool hidden = !visible;
+        if (m_hidden != hidden)
         {
-            m_hidden = !visible;
+            m_hidden = hidden;
             auto disabled = m_hidden ? std::optional<Object>{ box_value(false) } : std::nullopt;
             update(IsTabStopDescriptor, Source::Coercion, disabled);
             update(IsHitTestVisibleDescriptor, Source::Coercion, disabled);
@@ -202,7 +203,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (!Template() && !m_last)
         {
             if (auto chevron = GetTemplateChild(L"PART_ChevronTextBlock").try_as<Controls::TextBlock>())
+            {
                 chevron.Text(rtl ? L"\xE973" : L"\xE974");
+                auto grid = visual.get().as<Controls::Grid>();
+                auto columns = grid.ColumnDefinitions();
+                columns.GetAt(0).Width({ 1, rtl ? GridUnitType::Auto : GridUnitType::Star });
+                columns.GetAt(1).Width({ 1, rtl ? GridUnitType::Star : GridUnitType::Auto });
+                Controls::Grid::SetColumn(chevron, rtl ? 0 : 1);
+                if (auto button = m_button.get()) Controls::Grid::SetColumn(button, rtl ? 1 : 0);
+            }
         }
         UpdateButtonState(transitions);
     }

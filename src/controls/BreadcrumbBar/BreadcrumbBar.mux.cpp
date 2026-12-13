@@ -322,8 +322,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         flyout.ShowAt(ellipsis);
         if (flyout.IsOpen())
         {
-            list.UpdateLayout();
-            if (auto first = list.TryGetElement(0)) first.Focus(Xaml::FocusState::Keyboard);
+            // The list joins the visual tree when the host measures its flyout presenter.
+            // Until then UpdateLayout on the list has no host to dispatch to.
+            ellipsis.UpdateLayout();
+            if (flyout.IsOpen())
+                if (auto first = list.TryGetElement(0)) first.Focus(Xaml::FocusState::Keyboard);
         }
     }
 
