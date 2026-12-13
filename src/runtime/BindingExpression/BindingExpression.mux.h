@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "runtime/BindingExpressionBase/BindingExpressionBase.mux.h"
 #include "Data.BindingExpression.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::Data::implementation
