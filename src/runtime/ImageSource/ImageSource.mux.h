@@ -18,6 +18,8 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
         Frame const& frame() const { return current; }
         void watch(Controls::Image const& image, bool subscribe);
         winrt::event<winrt::delegate<>> frameChanged;
+        // Virtual images request tiles in source pixel coordinates. Encoded images decode a whole frame.
+        virtual void visible_region(winrt::Windows::Foundation::Rect const&) {}
     protected:
         static Frame allocate(int64_t width, int64_t height);
         void invalidate();
