@@ -179,7 +179,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void ScrollView::update_state(bool transitions)
     {
         using Indicator = Primitives::ScrollingIndicatorMode;
-        auto mode = !showing || !IsEnabled() ? Indicator::None :
+        auto alwaysVisible = autoHide && !autoHide.Value();
+        auto mode = (!showing && !alwaysVisible) || !IsEnabled() ? Indicator::None :
             touchIndicator ? Indicator::TouchIndicator : Indicator::MouseIndicator;
         auto control = self().as<Controls::Control>();
         VisualStateManager::GoToState(control, mode == Indicator::None ? L"NoIndicator" :

@@ -49,6 +49,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void OnPointerEntered(Input::PointerRoutedEventArgs const&) override;
         void OnPointerExited(Input::PointerRoutedEventArgs const&) override;
         void update_state(bool) override;
+        winrt::Windows::Foundation::IReference<bool> autoHide{ nullptr };
 
         double HorizontalOffset();
         double VerticalOffset();

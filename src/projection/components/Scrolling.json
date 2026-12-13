@@ -30,5 +30,6 @@
   "Controls.AnnotatedScrollBarLabel": "*",
   "Controls.AnnotatedScrollBarDetailLabelRequestedEventArgs": "*",
   "Controls.AnnotatedScrollBarScrollingEventArgs": "*",
-  "Controls.AnnotatedScrollBar": "ScrollController"
+  "Controls.AnnotatedScrollBar": "ScrollController",
+  "Microsoft.UI.Private.Controls.ScrollViewTestHooks": "*"
 }
