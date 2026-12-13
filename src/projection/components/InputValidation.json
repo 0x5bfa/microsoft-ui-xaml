@@ -1,0 +1,6 @@
+{
+  "Controls.InputValidationCommand": "*",
+  "Controls.InputValidationContext": "*",
+  "Controls.InputValidationError": "*",
+  "Controls.InputValidationErrorEventArgs": "*"
+}
