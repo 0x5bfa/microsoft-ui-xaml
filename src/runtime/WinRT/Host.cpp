@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/Shape/Shape.mux.h"
 #include "runtime/UIElement/UIElement.mux.h"
 #include "runtime/WinRT/Host.h"
 #include "runtime/XamlRoot/XamlRoot.mux.h"
@@ -294,6 +295,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         auto list = stacking_order();
         for (auto it = list.rbegin(); it != list.rend(); ++it)
             if (auto found = node(*it).hit(x, y)) return found;
+        if (auto shape = self().try_as<Shapes::Shape>())
+            if (!winrt::get_self<Shapes::implementation::Shape>(shape)->contains(point.x, point.y)) return nullptr;
         return self();
     }
 }

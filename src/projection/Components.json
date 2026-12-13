@@ -346,7 +346,7 @@
   "Controls.Primitives.ScrollBar": "",
   "Controls.ScrollViewerViewChangedEventArgs": "*",
   "Controls.Primitives.RangeBaseValueChangedEventArgs": "*",
-  "Shapes.Shape": "",
+  "Shapes.Shape": "GeometryTransform GetAlphaMask",
   "Shapes.Rectangle": "",
   "Media.Geometry": "Empty StandardFlatteningTolerance Bounds",
   "Media.RectangleGeometry": ""
