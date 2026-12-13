@@ -8,6 +8,7 @@
 #include <cstdio>
 #include <thread>
 #include <barrier>
+#include <shcore.h>
 #include "../AutomationClient.h"
 
 static_assert(static_cast<uint16_t>(mux::runtime::StableEventIndex::UIElement_KeyDown) == 23);
@@ -193,6 +194,60 @@ namespace
         CHECK(relative.Inverse().TransformPoint(point).X == 5);
         CHECK(root.hit(10, 8) == front && root.hit(48, 8) == back);
         host.close();
+    }
+
+    void bitmap_layout()
+    {
+        namespace imaging = media::Imaging;
+        imaging::WriteableBitmap bitmap(2, 1);
+        CHECK(bitmap.PixelWidth() == 2 && bitmap.PixelHeight() == 1 && bitmap.PixelBuffer().Length() == 8);
+        auto fill = [&](uint32_t color)
+        {
+            auto buffer = bitmap.PixelBuffer();
+            std::fill_n(reinterpret_cast<uint32_t*>(buffer.data()), 2, color);
+            bitmap.Invalidate();
+        };
+        fill(0xffff0000);
+        controls::Image image;
+        int opened{};
+        auto token = image.ImageOpened([&](auto const& sender, auto const& args)
+        {
+            CHECK(sender == image && args.OriginalSource() == image);
+            ++opened;
+        });
+        image.Source(bitmap);
+        Host host({ 40, 40 });
+        host.content(image);
+        host.render();
+        auto center = [&] { return host.frame.pixels[20 * 40 + 20]; };
+        CHECK(opened == 1 && center() == 0xffff0000 && host.frame.pixels.front() == 0);
+        fill(0xff00ff00);
+        CHECK(host.dirty);
+        host.render();
+        CHECK(opened == 1 && center() == 0xff00ff00);
+
+        // One blue 24-bit BMP pixel, including its row padding.
+        uint8_t bytes[58]{ 'B', 'M', 58 };
+        bytes[10] = 54;
+        bytes[14] = 40;
+        bytes[18] = bytes[22] = bytes[26] = 1;
+        bytes[28] = 24;
+        bytes[54] = 255;
+        com_ptr<IStream> input;
+        check_hresult(CreateStreamOnHGlobal(nullptr, true, input.put()));
+        check_hresult(input->Write(bytes, sizeof(bytes), nullptr));
+        check_hresult(input->Seek({}, STREAM_SEEK_SET, nullptr));
+        winrt::Windows::Storage::Streams::IRandomAccessStream source{ nullptr };
+        check_hresult(CreateRandomAccessStreamOverStream(input.get(), BSOS_DEFAULT, guid_of<decltype(source)>(), put_abi(source)));
+        imaging::WriteableBitmap decoded(2, 2);
+        decoded.SetSource(source);
+        CHECK(decoded.PixelWidth() == 1 && decoded.PixelHeight() == 1);
+        image.Source(decoded);
+        host.render();
+        CHECK(opened == 2 && center() == 0xff0000ff);
+        fill(0xff000000);
+        CHECK(!host.dirty);
+        image.ImageOpened(token);
     }
 
     void text_layout()
@@ -1108,6 +1163,7 @@ int wmain(int argc, wchar_t** argv) try
         coordinate_space();
         panel_layout();
         text_layout();
+        bitmap_layout();
         device_recreation();
         std::puts("layout passed");
     });

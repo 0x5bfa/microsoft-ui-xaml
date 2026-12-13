@@ -9,6 +9,18 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {
     struct ImageSource : generated::ImageSourceT<ImageSource>
     {
-
+        using Buffer = winrt::Windows::Storage::Streams::IBuffer;
+        struct Frame
+        {
+            uint32_t width{}, height{};
+            Buffer pixels{ nullptr };
+        };
+        Frame const& frame() const { return current; }
+        void watch(Controls::Image const& image, bool subscribe);
+    protected:
+        void invalidate();
+        Frame current;
+    private:
+        std::vector<weak_ref<Controls::Image>> views;
     };
 }

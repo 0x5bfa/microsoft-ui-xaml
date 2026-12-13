@@ -1,0 +1,100 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+#include "Runtime.h"
+
+namespace winrt::Microsoft::UI::Xaml::Controls::implementation
+{
+    using SourceNode = Media::implementation::ImageSource;
+
+    void Image::replaced(Property const& key, Object const& old, Object const& next)
+    {
+        FrameworkElement::replaced(key, old, next);
+        if (&key != &SourceDescriptor) return;
+        auto image = self().as<Controls::Image>();
+        if (old) get_self<SourceNode>(old.as<Media::ImageSource>())->watch(image, false);
+        if (next) get_self<SourceNode>(next.as<Media::ImageSource>())->watch(image, true);
+        opened = false;
+    }
+
+    Image::Frame Image::frame()
+    {
+        auto value = Source();
+        return value ? get_self<SourceNode>(value)->frame() : Frame{};
+    }
+
+    Image::Size Image::scaled(Frame const& bitmap, Size available)
+    {
+        if (!bitmap.pixels) return {};
+        Size natural{ float(bitmap.width), float(bitmap.height) };
+        auto mode = Stretch();
+        if (mode == Media::Stretch::None || (!std::isfinite(available.Width) && !std::isfinite(available.Height)))
+            return natural;
+        float x = available.Width / natural.Width, y = available.Height / natural.Height;
+        if (!std::isfinite(x)) x = y;
+        if (!std::isfinite(y)) y = x;
+        if (mode == Media::Stretch::Uniform) x = y = std::min(x, y);
+        if (mode == Media::Stretch::UniformToFill) x = y = std::max(x, y);
+        return { x * natural.Width, y * natural.Height };
+    }
+
+    Image::Size Image::MeasureOverride(Size const& available)
+    {
+        return scaled(frame(), available);
+    }
+
+    Image::Size Image::ArrangeOverride(Size const& size)
+    {
+        if (!opened && frame().pixels)
+        {
+            opened = true;
+            auto args = make_self<Xaml::implementation::RoutedEventArgs>();
+            args->original.set(self());
+            raise<Xaml::RoutedEventHandler>(L"Microsoft.UI.Xaml.Controls.Image.ImageOpened",
+                self(), args.as<Xaml::RoutedEventArgs>());
+        }
+        return size;
+    }
+
+    void Image::paint(Surface& surface, Rect const& rect, double opacity)
+    {
+        auto bitmap = frame();
+        if (!bitmap.pixels || !rect.Width || !rect.Height) return;
+        auto size = scaled(bitmap, { rect.Width, rect.Height });
+        auto grid = NineGrid();
+        Surface::Fill fill{ rect };
+        fill.draw = [bitmap, size, rect, grid, opacity](ID2D1RenderTarget* target, ID2D1Brush*)
+        {
+            auto stride = bitmap.width * 4;
+            if (bitmap.pixels.Length() < stride * bitmap.height) throw hresult_invalid_argument();
+            com_ptr<ID2D1Bitmap> source;
+            auto properties = D2D1::BitmapProperties(D2D1::PixelFormat(
+                DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED));
+            check_hresult(target->CreateBitmap(D2D1::SizeU(bitmap.width, bitmap.height),
+                bitmap.pixels.data(), stride, properties, source.put()));
+            auto edges = [](float size, float origin, double leading, double trailing)
+            {
+                float start = std::clamp(float(leading), 0.f, size);
+                float end = std::clamp(size - float(trailing), start, size);
+                return std::array{ origin, origin + start, origin + end, origin + size };
+            };
+            auto sx = edges(float(bitmap.width), 0, grid.Left, grid.Right);
+            auto sy = edges(float(bitmap.height), 0, grid.Top, grid.Bottom);
+            auto dx = edges(size.Width, (rect.Width - size.Width) / 2, grid.Left, grid.Right);
+            auto dy = edges(size.Height, (rect.Height - size.Height) / 2, grid.Top, grid.Bottom);
+            target->PushAxisAlignedClip(D2D1::RectF(0, 0, rect.Width, rect.Height), D2D1_ANTIALIAS_MODE_ALIASED);
+            for (int y = 0; y < 3; ++y)
+            {
+                for (int x = 0; x < 3; ++x)
+                {
+                    if (sx[x] == sx[x + 1] || sy[y] == sy[y + 1]) continue;
+                    target->DrawBitmap(source.get(), D2D1::RectF(dx[x], dy[y], dx[x + 1], dy[y + 1]),
+                        float(opacity), D2D1_BITMAP_INTERPOLATION_MODE_LINEAR,
+                        D2D1::RectF(sx[x], sy[y], sx[x + 1], sy[y + 1]));
+                }
+            }
+            target->PopAxisAlignedClip();
+        };
+        surface.submit(std::move(fill));
+    }
+}

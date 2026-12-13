@@ -1,0 +1,24 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+#pragma once
+
+#include "Controls.Image.mux.g.h"
+#include "runtime/ImageSource/ImageSource.mux.h"
+
+namespace winrt::Microsoft::UI::Xaml::Controls::implementation
+{
+    struct Image : generated::ImageT<Image>
+    {
+        static Media::Stretch DefaultStretch() { return Media::Stretch::Uniform; }
+        Size MeasureOverride(Size const&) override;
+        Size ArrangeOverride(Size const&) override;
+        void paint(Surface&, Rect const&, double) override;
+        void replaced(Property const&, Object const&, Object const&) override;
+    private:
+        using Frame = Media::implementation::ImageSource::Frame;
+        Frame frame();
+        Size scaled(Frame const&, Size);
+        bool opened{};
+    };
+}

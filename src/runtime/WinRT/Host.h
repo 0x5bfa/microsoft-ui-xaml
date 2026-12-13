@@ -70,6 +70,7 @@ namespace mux::runtime
         void box(Rect const&, xaml::Media::Brush const&, xaml::Media::Brush const&, xaml::Thickness const&, double,
             xaml::CornerRadius const&, xaml::Controls::BackgroundSizing);
         void shape(Fill, xaml::Media::Brush const&, double);
+        void submit(Fill);
         void compose(Fill const&);
     };
 

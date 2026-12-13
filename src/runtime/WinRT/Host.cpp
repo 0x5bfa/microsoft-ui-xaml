@@ -54,6 +54,11 @@ namespace mux::runtime
             }
         }
         else return;
+        submit(std::move(fill));
+    }
+
+    void Surface::submit(Fill fill)
+    {
         if (container) compose(fill);
         else
         {

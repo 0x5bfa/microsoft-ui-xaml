@@ -40,16 +40,17 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
         auto buffer = winrt::Windows::Storage::Streams::Buffer(count * 4);
         buffer.Length(count * 4);
         std::memcpy(buffer.data(), frame.pixels.data(), buffer.Length());
-        pixels = buffer;
+        current = { uint32_t(width), uint32_t(height), buffer };
         update(PixelWidthDescriptor, Source::Inherited, box_value(width));
         update(PixelHeightDescriptor, Source::Inherited, box_value(height));
+        invalidate();
         co_return;
     }
 
     winrt::Windows::Foundation::IAsyncOperation<RenderTargetBitmap::Buffer> RenderTargetBitmap::GetPixelsAsync()
     {
         tracking.check_thread();
-        if (!pixels) throw hresult_illegal_method_call();
-        co_return pixels;
+        if (!current.pixels) throw hresult_illegal_method_call();
+        co_return current.pixels;
     }
 }

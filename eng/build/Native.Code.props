@@ -19,7 +19,7 @@
     </ClCompile>
     <Link>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>windowsapp.lib;ole32.lib;runtimeobject.lib;user32.lib;gdi32.lib;oleaut32.lib;comctl32.lib;uiautomationcore.lib;d2d1.lib;d3d11.lib;dwrite.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>windowsapp.lib;ole32.lib;runtimeobject.lib;user32.lib;gdi32.lib;oleaut32.lib;comctl32.lib;uiautomationcore.lib;d2d1.lib;d3d11.lib;dwrite.lib;windowscodecs.lib;shcore.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
 </Project>
