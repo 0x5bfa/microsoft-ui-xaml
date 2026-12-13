@@ -25,6 +25,7 @@ internal sealed class Generator(GenerationInput input)
     private readonly HashSet<string> enums = new(StringComparer.Ordinal);
     private readonly Dictionary<string, string[]> enumMembers = new(StringComparer.Ordinal);
     private readonly HashSet<string> interfaces = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, (bool Sealed, string[] Interfaces)> providers = new(StringComparer.Ordinal);
     private readonly IndexTable eventIds = ReadTable(input.Tables, "Event");
     private readonly IndexTable methodIds = ReadTable(input.Tables, "EtwMethod");
     private readonly IndexTable typeIds = ReadTable(input.Tables, "Type");
@@ -177,6 +178,10 @@ internal sealed class Generator(GenerationInput input)
                     throw new InvalidDataException($"Ambiguous XBF type {shortName}");
                 if (!requested.ContainsKey(name)) continue;
                 var model = Model.Read(source, handle, InternalFields(name));
+                var additional = definition.GetInterfaceImplementations()
+                    .Where(i => !source.Attributes(i).Any(a => a.Name == "Windows.Foundation.Metadata.DefaultAttribute"))
+                    .Select(i => source.Name(source.Reader.GetInterfaceImplementation(i).Interface)).ToArray();
+                providers[name] = (definition.Attributes.HasFlag(System.Reflection.TypeAttributes.Sealed), additional);
                 if (overrides.TryGetValue(name, out var enriched))
                 {
                     // Merging can remove build-only attributes, but cannot change a property's identity.
@@ -264,15 +269,41 @@ internal sealed class Generator(GenerationInput input)
         var methods = Declarations(Path.Combine(input.Templates, stem + ".h")).ToList();
         string name = model.ShortName;
         string inheritance = parent == null ? "" : ", " + parent.Implementation;
+        string baseType = $"implementation::{name}T<D{inheritance}>";
+        string classInfo = "";
+        // Some sealed classes repeat a provider already implemented by their runtime base.
+        // cppwinrt emits two producers for the same IID in that case. Keep the original
+        // projection and factory, and let the inherited producer dispatch the virtual method.
+        var declared = providers[model.Name];
+        if (parent != null && declared.Sealed && declared.Interfaces.Length != 0)
+        {
+            var inherited = new HashSet<string>(StringComparer.Ordinal);
+            for (var ancestor = parent; ancestor != null; classes.TryGetValue(ancestor.Base, out ancestor))
+                inherited.UnionWith(providers[ancestor.Name].Interfaces);
+            if (declared.Interfaces.Any(inherited.Contains))
+            {
+                string projected = $"{model.Namespace}::{name}";
+                var own = declared.Interfaces.Except(inherited, StringComparer.Ordinal).ToArray();
+                if (own.Any(type => type.Contains('<') || type.Contains('`')))
+                    throw new InvalidDataException($"Unsupported generic provider on {model.Name}");
+                string extra = string.Concat(own.Select(type => ", winrt::" + type.Replace(".", "::")));
+                baseType = $"winrt::implements<D, {projected}{extra}{inheritance}, winrt::no_module_lock>";
+                classInfo = $$"""
+                            using class_type = {{projected}};
+                            using composable_base = {{parent.Implementation}};
+                            hstring GetRuntimeClassName() const override { return L"{{model.Name}}"; }
+                    """;
+            }
+        }
         string weak = parent == null ? "" : "winrt::weak_ref<D> get_weak() { return this->template public_weak<D>(); }";
         header.AppendLine($$"""
             #pragma once
             #include "{{stem}}.g.h"
             namespace {{model.Namespace}}::implementation::generated
             {
-                template<class D> struct {{name}}T : implementation::{{name}}T<D{{inheritance}}>
+                template<class D> struct {{name}}T : {{baseType}}
                 {
-                    {{weak}}
+                    {{weak}}{{(classInfo.Length == 0 ? "" : "\n" + classInfo)}}
             """);
 
         foreach (var p in model.Properties)

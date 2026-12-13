@@ -42,6 +42,11 @@ public sealed class GenerationTests
         CollectionAssert.AllItemsAreUnique(factories);
         CollectionAssert.Contains(factories, "Microsoft.UI.Xaml.Controls.Button");
         CollectionAssert.Contains(factories, "Microsoft.UI.Xaml.Controls.NavigationView");
+        var derived = Generated("Automation.Peers.PivotItemDataAutomationPeer.mux.g.h");
+        StringAssert.Contains(derived, "implementation::ItemAutomationPeer");
+        StringAssert.Contains(derived, "ISelectionItemProvider");
+        StringAssert.Contains(derived, "IScrollItemProvider");
+        Assert.IsFalse(derived.Contains("IVirtualizedItemProvider", StringComparison.Ordinal));
         var trace = Generated("WinUI.trace.g.h");
         StringAssert.Contains(trace, "UIElement_KeyDown = 23,");
         StringAssert.Contains(trace, "VisualStateManager_GoToState = 131,");
