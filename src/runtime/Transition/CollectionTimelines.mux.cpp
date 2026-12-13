@@ -73,12 +73,29 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation::transiti
 
     Context context(Element const& element)
     {
-        if (!element || batches.empty()) return {};
-        auto owner = Controls::ItemsControl::GetItemsOwner(Node::node(element).visual_parent());
+        if (!element) return {};
+        // A control inside the data template is not itself an item. Only
+        // actual containers share their owner's layout mutation counters.
+        auto parent = Node::node(element).visual_parent();
+        if (!parent) return {};
+        auto owner = Controls::ItemsControl::GetItemsOwner(parent);
         if (!owner) return {};
+        Context value;
+        value.provider = !!element.try_as<Controls::ListViewItem>() || !!element.try_as<Controls::GridViewItem>() ||
+            !!element.try_as<Controls::ListViewBaseHeaderItem>() || !!element.try_as<Controls::GroupItem>();
+        if (batches.empty()) return value;
         for (auto const& batch : batches)
-            if (batch.tick && batch.owner.get() == owner) return batch.change;
-        return {};
+        {
+            if (!batch.tick || batch.owner.get() != owner) continue;
+            if (!value.provider && owner.IndexFromContainer(element) < 0) break;
+            auto result = batch.change;
+            result.provider = value.provider;
+            // The fallback for ordinary ItemsControl containers applies to
+            // collection mutations only. A reset is a content transition.
+            if (!result.provider && result.reset) return {};
+            return result;
+        }
+        return value;
     }
 
     static bool wrap_row(Element const& element, Rect const& start, Rect const& destination, Tracks& outgoing, Tracks& incoming)

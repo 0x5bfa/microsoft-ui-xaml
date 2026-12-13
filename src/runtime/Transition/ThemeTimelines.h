@@ -54,7 +54,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation::transiti
 
     struct Context
     {
-        bool adding{}, deleting{}, reordered{}, reset{}, grid{}, multiple{}, fast{};
+        bool adding{}, deleting{}, reordered{}, reset{}, grid{}, multiple{}, fast{}, provider{};
         bool mixed() const { return adding && deleting; }
         bool known() const { return adding || deleting || reordered || reset; }
     };

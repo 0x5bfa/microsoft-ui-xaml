@@ -49,7 +49,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
             if (effect.try_as<Animation::ReorderThemeTransition>())
             {
                 auto change = context(element);
-                return (load || layout || trigger == Trigger::Reparent) && (!change.known() || change.reordered);
+                return (load || layout || trigger == Trigger::Reparent) && (!change.provider || change.reordered);
             }
             // Transition itself has no generator. Composed implementations
             // receive the private interface through the outer object.
@@ -112,11 +112,14 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
         auto change = context(element);
         if (effect.try_as<Animation::AddDeleteThemeTransition>())
         {
-            if (change.reordered || change.reset) return;
+            if (change.reordered || change.reset || (change.provider && !change.known())) return;
             return collection(change, element, start, destination, trigger, boards, parent);
         }
         if (effect.try_as<Animation::ReorderThemeTransition>())
+        {
+            if (change.known() && !change.reordered && has_add_delete(element)) return;
             return collection(change, element, start, destination, trigger, boards, parent);
+        }
 
         Tracks tracks(element, destination);
         if (effect.try_as<Animation::RepositionThemeTransition>())
@@ -126,14 +129,14 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
         }
         else if (auto entrance = effect.try_as<Animation::EntranceThemeTransition>())
         {
-            if (change.known()) return;
+            if (change.provider && change.known()) return;
             if (element.try_as<Controls::ListViewBaseHeaderItem>()) parent = Parent::ParentToGrandParent;
             tracks.theme(TAS_ENTERPAGE, TA_ENTERPAGE_TARGET,
                 { float(entrance.FromHorizontalOffset()), float(entrance.FromVerticalOffset()) });
         }
         else if (auto content = effect.try_as<Animation::ContentThemeTransition>())
         {
-            if (change.known() && !change.reset) return;
+            if (change.provider && !change.reset) return;
             parent = element.try_as<Controls::ListViewBaseHeaderItem>() ?
                 Parent::ParentToGrandParent : Parent::ParentToCommonParent;
             // A layout change has both an old and a new copy. Each needs
