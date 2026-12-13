@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
 {
   "DependencyObject": "*",
   "XamlTypeInfo.XamlControlsXamlMetaDataProvider": "*",
@@ -262,6 +265,14 @@
   "Media.ScaleTransform": "",
   "Media.FontFamily": "*",
   "Controls.IconElement": "",
+  "Controls.AnimatedVisuals.AnimatedAcceptVisualSource": "*",
+  "Controls.AnimatedVisuals.AnimatedBackVisualSource": "*",
+  "Controls.AnimatedVisuals.AnimatedChevronDownSmallVisualSource": "*",
+  "Controls.AnimatedVisuals.AnimatedChevronRightDownSmallVisualSource": "*",
+  "Controls.AnimatedVisuals.AnimatedChevronUpDownSmallVisualSource": "*",
+  "Controls.AnimatedVisuals.AnimatedFindVisualSource": "*",
+  "Controls.AnimatedVisuals.AnimatedGlobalNavigationButtonVisualSource": "*",
+  "Controls.AnimatedVisuals.AnimatedSettingsVisualSource": "*",
   "Controls.AnimatedIcon": "",
   "Controls.ContentPresenter": "OnContentTemplateChanged OnContentTemplateSelectorChanged BackgroundTransition",
   "VisualState": "Name Storyboard Setters StateTriggers",
@@ -342,9 +353,6 @@
   "Controls.FontIcon": "",
   "Controls.IconSource": "CreateIconElement CreateIconElementCore GetIconElementPropertyCore",
   "Controls.FontIconSource": "",
-  "Controls.AnimatedVisuals.AnimatedBackVisualSource": "",
-  "Controls.AnimatedVisuals.AnimatedGlobalNavigationButtonVisualSource": "",
-  "Controls.AnimatedVisuals.AnimatedChevronUpDownSmallVisualSource": "",
   "Controls.ScrollContentPresenter": "CanVerticallyScroll CanHorizontallyScroll ExtentWidth ExtentHeight ViewportWidth ViewportHeight HorizontalOffset VerticalOffset ScrollOwner LineUp LineDown LineLeft LineRight PageUp PageDown PageLeft PageRight MouseWheelUp MouseWheelDown MouseWheelLeft MouseWheelRight SetHorizontalOffset SetVerticalOffset MakeVisible",
   "Controls.Primitives.RangeBase": "OnMinimumChanged OnMaximumChanged OnValueChanged",
   "Controls.Primitives.ScrollBar": "",

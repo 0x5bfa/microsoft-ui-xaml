@@ -3,12 +3,16 @@
 
 #pragma once
 
-#include "Controls.AnimatedVisuals.AnimatedChevronUpDownSmallVisualSource.mux.g.h"
+#include "Controls.AnimatedVisuals.AnimatedChevronUpDownSmallVisualSource.g.h"
+#include "controls/AnimatedIcon/AnimatedSource.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::AnimatedVisuals::implementation
 {
-    struct AnimatedChevronUpDownSmallVisualSource : generated::AnimatedChevronUpDownSmallVisualSourceT<AnimatedChevronUpDownSmallVisualSource>
+    struct AnimatedChevronUpDownSmallVisualSource : mux::animated::Source<AnimatedChevronUpDownSmallVisualSourceT<AnimatedChevronUpDownSmallVisualSource>>
     {
-
+        AnimatedChevronUpDownSmallVisualSource() : Source({ 0xFF, 0x00, 0x00, 0x00 }) {}
+        mux::animated::Visual TryCreateAnimatedVisual(mux::animated::Compositor const&,
+            winrt::Windows::Foundation::IInspectable&);
+        mux::animated::Markers Markers();
     };
 }

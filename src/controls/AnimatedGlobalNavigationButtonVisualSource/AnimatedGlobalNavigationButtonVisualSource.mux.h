@@ -3,12 +3,16 @@
 
 #pragma once
 
-#include "Controls.AnimatedVisuals.AnimatedGlobalNavigationButtonVisualSource.mux.g.h"
+#include "Controls.AnimatedVisuals.AnimatedGlobalNavigationButtonVisualSource.g.h"
+#include "controls/AnimatedIcon/AnimatedSource.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::AnimatedVisuals::implementation
 {
-    struct AnimatedGlobalNavigationButtonVisualSource : generated::AnimatedGlobalNavigationButtonVisualSourceT<AnimatedGlobalNavigationButtonVisualSource>
+    struct AnimatedGlobalNavigationButtonVisualSource : mux::animated::Source<AnimatedGlobalNavigationButtonVisualSourceT<AnimatedGlobalNavigationButtonVisualSource>>
     {
-
+        AnimatedGlobalNavigationButtonVisualSource() : Source({ 0xFF, 0x00, 0x00, 0x00 }) {}
+        mux::animated::Visual TryCreateAnimatedVisual(mux::animated::Compositor const&,
+            winrt::Windows::Foundation::IInspectable&);
+        mux::animated::Markers Markers();
     };
 }

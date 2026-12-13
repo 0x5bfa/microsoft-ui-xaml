@@ -3,12 +3,16 @@
 
 #pragma once
 
-#include "Controls.AnimatedVisuals.AnimatedBackVisualSource.mux.g.h"
+#include "Controls.AnimatedVisuals.AnimatedBackVisualSource.g.h"
+#include "controls/AnimatedIcon/AnimatedSource.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::AnimatedVisuals::implementation
 {
-    struct AnimatedBackVisualSource : generated::AnimatedBackVisualSourceT<AnimatedBackVisualSource>
+    struct AnimatedBackVisualSource : mux::animated::Source<AnimatedBackVisualSourceT<AnimatedBackVisualSource>>
     {
-
+        AnimatedBackVisualSource() : Source({ 0xFF, 0x00, 0x00, 0x00 }) {}
+        mux::animated::Visual TryCreateAnimatedVisual(mux::animated::Compositor const&,
+            winrt::Windows::Foundation::IInspectable&);
+        mux::animated::Markers Markers();
     };
 }
