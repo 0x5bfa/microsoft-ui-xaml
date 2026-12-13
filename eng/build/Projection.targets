@@ -5,7 +5,7 @@
     <ProjectionReference Include="$(WinUIMetadata)core\Microsoft.UI.winmd;$(WinUIMetadata)core\Microsoft.Foundation.winmd;$(WinUIMetadata)core\Microsoft.Graphics.winmd;@(DependencyMetadata)" />
     <ProjectionInputs Include="@(ProjectionInput);@(ProjectionReference);$(CppWinRTExe);$(MSBuildThisFileFullPath);$(WinUIRepository)Directory.Packages.props" />
     <GenerationInput Include="$(WinUIRepository)src\tests\runtime\Candidate.json;$(WinUICodeGen);$(MSBuildThisFileFullPath)" />
-    <StableIndex Include="$(WinUIRepository)dxaml\xcp\tools\XCPTypesAutoGen\XamlGen\StableXbf*Indexes.g.csv" />
+    <StableIndex Include="$(WinUIRepository)src\projection\indexes\Stable*Indexes.csv" />
     <AuthoringInput Include="$(WinUIMetadata)authoring\microsoft.ui.xaml.coretypes.winmd;$(WinUIMetadata)authoring\microsoft.ui.xaml.controls.controls.winmd" />
   </ItemGroup>
   <Target Name="PrepareCandidate" Inputs="@(GenerationInput)" Outputs="$(WinUICandidate)config.json;$(WinUICandidate)types.txt">

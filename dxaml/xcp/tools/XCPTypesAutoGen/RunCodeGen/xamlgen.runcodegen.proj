@@ -177,14 +177,14 @@
     </FileInfo>
 
     <!-- XBF -->
-    <FileInfo Include="$(XamlGenOutputPath)core\StableXbfTypeIndexes.g.csv" Condition="$(XbfGenerationArg) == 'full'">
-      <Destination>xcp\tools\XCPTypesAutoGen\XamlGen</Destination>
+    <FileInfo Include="$(XamlGenOutputPath)core\StableXbfTypeIndexes.csv" Condition="$(XbfGenerationArg) == 'full'">
+      <Destination>..\src\projection\indexes</Destination>
     </FileInfo>
-    <FileInfo Include="$(XamlGenOutputPath)core\StableXbfPropertyIndexes.g.csv" Condition="$(XbfGenerationArg) == 'full'">
-      <Destination>xcp\tools\XCPTypesAutoGen\XamlGen</Destination>
+    <FileInfo Include="$(XamlGenOutputPath)core\StableXbfPropertyIndexes.csv" Condition="$(XbfGenerationArg) == 'full'">
+      <Destination>..\src\projection\indexes</Destination>
     </FileInfo>
-    <FileInfo Include="$(XamlGenOutputPath)core\StableEventIndexes.g.csv" Condition="$(XbfGenerationArg) == 'full'">
-      <Destination>xcp\tools\XCPTypesAutoGen\XamlGen</Destination>
+    <FileInfo Include="$(XamlGenOutputPath)core\StableEventIndexes.csv" Condition="$(XbfGenerationArg) == 'full'">
+      <Destination>..\src\projection\indexes</Destination>
     </FileInfo>
 
     <!-- WidgetSpinner XBF parsing library -->

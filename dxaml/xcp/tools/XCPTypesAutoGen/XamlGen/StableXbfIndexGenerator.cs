@@ -52,10 +52,10 @@ namespace XamlGen
         internal const string StableXbfMethodIndexEnumName = "StableEtwMethodIndex";
         internal const string StableEventIndexEnumName = "StableEventIndex";
 
-        private const string TypeCsvFilename = "StableXbfTypeIndexes.g.csv";
-        private const string PropertyCsvFilename = "StableXbfPropertyIndexes.g.csv";
-        private const string MethodCsvFilename = "StableEtwMethodIndexes.g.csv";
-        private const string EventCsvFilename = "StableEventIndexes.g.csv";
+        private const string TypeCsvFilename = "StableXbfTypeIndexes.csv";
+        private const string PropertyCsvFilename = "StableXbfPropertyIndexes.csv";
+        private const string MethodCsvFilename = "StableEtwMethodIndexes.csv";
+        private const string EventCsvFilename = "StableEventIndexes.csv";
 
         private OMContextView context;
         private string inputDirectory;
@@ -79,7 +79,8 @@ namespace XamlGen
         public StableXbfIndexGenerator(OMContextView contextArg, string inputDirectoryArg, string outputDirectoryArg, bool partialXbfGenerationArg)
         {
             context = contextArg;
-            inputDirectory = inputDirectoryArg;
+            // Read the same stable ID ledger as the new projections until product cutover.
+            inputDirectory = Path.GetFullPath(Path.Combine(inputDirectoryArg, @"..\..\..\..\..\src\projection\indexes"));
             outputDirectory = outputDirectoryArg;
             partialXbfGeneration = partialXbfGenerationArg;
             UnknownTypeName = ClassDefinition.UnknownType.IndexNameWithoutPrefix;

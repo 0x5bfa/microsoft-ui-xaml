@@ -50,7 +50,10 @@ function Get-XamlSourceSnapshot {
     $mapping = Get-Content -LiteralPath "$parser/StableXbfIndexMapping.g.cpp" -Raw
     $tables = [ordered]@{}
     foreach ($table in 'XbfType','XbfProperty','Event','EtwMethod') {
-        $path = Join-Path $Root "dxaml/xcp/tools/XCPTypesAutoGen/XamlGen/Stable$($table)Indexes.g.csv"
+        $path = Join-Path $Root "src/projection/indexes/Stable${table}Indexes.csv"
+        if (!(Test-Path -LiteralPath $path)) {
+            $path = Join-Path $Root "dxaml/xcp/tools/XCPTypesAutoGen/XamlGen/Stable${table}Indexes.g.csv"
+        }
         $tables[$table] = @(Read-XamlStableTable $table (Get-Content -LiteralPath $path) $header $mapping)
     }
 

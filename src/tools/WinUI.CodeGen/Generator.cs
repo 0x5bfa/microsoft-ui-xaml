@@ -48,7 +48,7 @@ internal sealed class Generator(GenerationInput input)
         var ids = new IndexTable();
         var reserved = new HashSet<string>(StringComparer.Ordinal);
         string unknown = group == "Type" ? "UnknownType" : "UnknownType_UnknownProperty";
-        foreach (var line in File.ReadLines(Path.Combine(folder, $"StableXbf{group}Indexes.g.csv")))
+        foreach (var line in File.ReadLines(Path.Combine(folder, $"StableXbf{group}Indexes.csv")))
         {
             var parts = line.Split(',');
             if (parts.Length != 3 || !Regex.IsMatch(parts[0], @"^\w+$") || !Regex.IsMatch(parts[1], @"^\w+$") ||

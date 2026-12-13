@@ -30,7 +30,7 @@ internal static class Candidate
         }).ToArray();
         var settings = new GenerationInput(
             [Path.Combine(metadata, "core", "Microsoft.UI.Xaml.winmd"), Path.Combine(metadata, "Microsoft.UI.Xaml.Controls.g.winmd")],
-            pairs, Path.Combine(source, @"dxaml\xcp\tools\XCPTypesAutoGen\XamlGen"), Path.Combine(output, "stubs"),
+            pairs, Path.Combine(source, @"src\projection\indexes"), Path.Combine(output, "stubs"),
             prefix, components, Path.Combine(output, "mux"), AllowIncompleteSurface: true);
         File.WriteAllText(Path.Combine(output, "config.json"), JsonSerializer.Serialize(settings));
         File.WriteAllLines(Path.Combine(output, "types.txt"), components.Select(c => c.Name));

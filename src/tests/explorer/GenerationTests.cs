@@ -100,7 +100,7 @@ public sealed class GenerationTests
         var copy = input with { Tables = run.Directory };
         foreach (var path in Directory.GetFiles(input.Tables, "*.csv"))
             File.Copy(path, Path.Combine(copy.Tables, Path.GetFileName(path)));
-        var table = Path.Combine(copy.Tables, "StableXbfPropertyIndexes.g.csv");
+        var table = Path.Combine(copy.Tables, "StableXbfPropertyIndexes.csv");
         File.AppendAllText(table, "Button_Flyout,Button_Flyout,1156\n");
         Reject(copy, "Invalid XBF Property entry");
         File.WriteAllText(table, "");

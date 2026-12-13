@@ -60,7 +60,9 @@ foreach ($item in $run.SelectNodes("//*[local-name()='CreateItem' and starts-wit
     }
 }
 # The sparse ETW table is a maintained input, outside RunCodeGen's copy list.
-Add-Output "$SourceRoot\dxaml\xcp\tools\XCPTypesAutoGen\XamlGen\StableEtwMethodIndexes.g.csv" 'source' 'ETW' 'WinUI.CodeGen tables' 'stable ID and mapping'
+$etw = "$SourceRoot\src\projection\indexes\StableEtwMethodIndexes.csv"
+if (!(Test-Path -LiteralPath $etw)) { $etw = "$SourceRoot\dxaml\xcp\tools\XCPTypesAutoGen\XamlGen\StableEtwMethodIndexes.g.csv" }
+Add-Output $etw 'source' 'ETW' 'WinUI.CodeGen tables' 'stable ID and mapping'
 $projects = @('dll')
 if ($Channel -eq 'Preview') { $projects += 'dll-tabular' }
 foreach ($name in $projects) {
