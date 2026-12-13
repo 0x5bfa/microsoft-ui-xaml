@@ -165,12 +165,11 @@ void InkCommitScheduler::HookFrameEvents() noexcept
 {
     try
     {
-        namespace media = winrt::Microsoft::UI::Xaml::Media;
-        auto target = winrt::get_activation_factory<media::CompositionTarget, media::ICompositionTargetStatics>();
+        using winrt::Microsoft::UI::Xaml::Media::CompositionTarget;
         std::weak_ptr<InkCommitScheduler> weakThis = weak_from_this();
         if (!m_renderingToken)
         {
-            m_renderingToken = target.Rendering([weakThis](auto const&, auto const&)
+            m_renderingToken = CompositionTarget::Rendering([weakThis](auto const&, auto const&)
                 {
                     if (auto self = weakThis.lock())
                     {
@@ -180,7 +179,7 @@ void InkCommitScheduler::HookFrameEvents() noexcept
         }
         if (!m_renderedToken)
         {
-            m_renderedToken = target.Rendered([weakThis](auto const&, auto const&)
+            m_renderedToken = CompositionTarget::Rendered([weakThis](auto const&, auto const&)
                 {
                     if (auto self = weakThis.lock())
                     {
@@ -213,20 +212,18 @@ void InkCommitScheduler::HookFrameEvents() noexcept
 
 void InkCommitScheduler::UnhookFrameEvents() noexcept
 {
-    namespace media = winrt::Microsoft::UI::Xaml::Media;
+    using winrt::Microsoft::UI::Xaml::Media::CompositionTarget;
     const auto renderingToken = std::exchange(m_renderingToken, {});
     const auto renderedToken = std::exchange(m_renderedToken, {});
     try
     {
-        if (!renderingToken && !renderedToken) return;
-        auto target = winrt::get_activation_factory<media::CompositionTarget, media::ICompositionTargetStatics>();
         if (renderingToken)
         {
-            target.Rendering(renderingToken);
+            CompositionTarget::Rendering(renderingToken);
         }
         if (renderedToken)
         {
-            target.Rendered(renderedToken);
+            CompositionTarget::Rendered(renderedToken);
         }
     }
     catch (winrt::hresult_error const&)
