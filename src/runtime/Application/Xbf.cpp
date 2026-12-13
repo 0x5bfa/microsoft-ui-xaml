@@ -320,6 +320,22 @@ namespace mux::runtime
         std::vector<hstring> uris;
         std::vector<LocalMember> members;
         weak_ref<Provider> provider;
+        using Connector = xaml::Markup::IComponentConnector;
+        weak_ref<Connector> eventRoot;
+
+        static weak_ref<Connector> weak_connector(Connector const& connector)
+        {
+            if (connector.try_as<::IWeakReferenceSource>()) return make_weak(connector);
+            return {};
+        }
+
+        static Connector binding_connector(Connector const& root, Connector const& outer, int32_t id, Object const& target)
+        {
+            if (outer)
+                if (auto connector = outer.GetBindingConnector(id, target)) return connector;
+            if (root) return root.GetBindingConnector(id, target);
+            return nullptr;
+        }
 
         template<class T> static T const& at(std::vector<T> const& values, uint32_t index)
         {
@@ -934,13 +950,15 @@ namespace mux::runtime
                 programs.emplace_back(data.begin(), data.end());
                 previous = lines;
             }
+            eventRoot = weak_connector(component.try_as<Connector>());
             if (run(stream(0), component, nullptr, {}, false) != component) throw hresult_invalid_argument();
         }
 
         Object run(Reader nodes, Object const& component, Control const& parent, Resources const& outer, bool single, Reader* remaining = nullptr,
-            bool templateScope = false, markup::Namespaces namespaces = {}, Identifier const& styleProperty = nullptr)
+            bool templateScope = false, markup::Namespaces namespaces = {}, Identifier const& styleProperty = nullptr,
+            Connector const& parentBindings = nullptr, Connector bindings = nullptr)
         {
-            auto connector = component.try_as<xaml::Markup::IComponentConnector>();
+            auto connector = component ? component.try_as<Connector>() : eventRoot.get();
             std::vector<std::pair<size_t, markup::Namespaces>> scopes;
             markup::Namespaces extensionNamespaces;
             auto target_member = [&](uint16_t id)
@@ -1043,12 +1061,12 @@ namespace mux::runtime
                         auto children = current().as<xaml::Controls::UIElementCollection>();
                         auto scope = dictionaries(stack, outer);
                         auto resolve = [self = shared_from_this(), index, scope, namespaces, items = make_weak(children),
-                            owner = make_weak(parent), position = children.Size(), realized = std::make_shared<weak_ref<Visual>>()]() -> Object
+                            connection = weak_connector(bindings), owner = make_weak(parent), position = children.Size(), realized = std::make_shared<weak_ref<Visual>>()]() -> Object
                         {
                             if (auto child = realized->get()) return child;
                             auto list = items.get();
                             if (!list) return nullptr;
-                            auto child = self->run(self->stream(index), nullptr, owner.get(), scope, true, nullptr, false, namespaces).as<Visual>();
+                            auto child = self->run(self->stream(index), nullptr, owner.get(), scope, true, nullptr, false, namespaces, nullptr, nullptr, connection.get()).as<Visual>();
                             *realized = child;
                             if (auto element = child.try_as<Element>())
                                 get_self<xaml::implementation::FrameworkElement>(element)->defer = [items, realized]
@@ -1089,8 +1107,14 @@ namespace mux::runtime
                 case 12:
                 {
                     auto id = unbox_value<int32_t>(constant(nodes));
-                    if (!connector) throw hresult_no_interface();
-                    connector.Connect(id, current());
+                    auto target = current();
+                    if (connector) connector.Connect(id, target);
+                    if (!bindings && stack.front() == target)
+                        bindings = binding_connector(connector, parentBindings, id, target);
+                    if (bindings) bindings.Connect(id, target);
+                    if (!connector && !bindings) throw hresult_no_interface();
+                    if (auto control = target.try_as<xaml::Controls::ControlTemplate>())
+                        get_self<xaml::Controls::implementation::ControlTemplate>(control)->connectionId = id;
                     break;
                 }
                 case 13:
@@ -1133,9 +1157,25 @@ namespace mux::runtime
                     nodes.stable();
                     auto index = deferred_stream(nodes);
                     auto scope = dictionaries(stack, outer);
-                    auto create = [self = shared_from_this(), index, scope, namespaces](Control const& control)
+                    // Keep the declaring namescope weak. Each template instance owns its own connector.
+                    auto create = [self = shared_from_this(), index, scope, namespaces, outerBindings = weak_connector(bindings),
+                        source = make_weak(current().try_as<xaml::Controls::ControlTemplate>())](Control const& control)
                     {
-                        return self->run(self->stream(index), nullptr, control, scope, false, nullptr, true, namespaces).as<Visual>();
+                        auto ancestor = outerBindings.get();
+                        Connector instance{ nullptr };
+                        if (control)
+                            if (auto owner = source.get())
+                            {
+                                auto id = get_self<xaml::Controls::implementation::ControlTemplate>(owner)->connectionId;
+                                if (id != -1)
+                                {
+                                    auto component = xaml::Markup::XamlBindingHelper::GetDataTemplateComponent(control);
+                                    instance = component.try_as<Connector>();
+                                    if (!instance) instance = binding_connector(self->eventRoot.get(), ancestor, id, control);
+                                }
+                            }
+                        return self->run(self->stream(index), nullptr, control, scope, false, nullptr, true,
+                            namespaces, nullptr, ancestor, instance).as<Visual>();
                     };
                     if (auto control = current().try_as<xaml::Controls::ControlTemplate>())
                         get_self<xaml::Controls::implementation::ControlTemplate>(control)->build = create;

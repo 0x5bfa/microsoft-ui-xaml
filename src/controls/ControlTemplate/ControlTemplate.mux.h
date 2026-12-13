@@ -15,6 +15,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         TypeName TargetType() { return target; }
         void TargetType(TypeName const& value) { target = value; }
         TypeName target{};
+        int32_t connectionId{ -1 };
         std::function<Xaml::UIElement(Controls::Control const&)> build;
     };
 }
