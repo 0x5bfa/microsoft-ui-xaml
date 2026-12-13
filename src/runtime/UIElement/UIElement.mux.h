@@ -24,6 +24,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         std::optional<Rect> local_clip();
         virtual Visuals children() { return {}; }
         virtual void context_changed() {}
+        virtual void changing_root(bool) {}
         virtual void loaded(bool, bool) {}
         virtual void prepare() {}
         virtual void paint(Surface&, Rect const&, double) {}
@@ -157,6 +158,10 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         bool CapturePointer(Input::Pointer const&);
         void ReleasePointerCapture(Input::Pointer const&);
         void ReleasePointerCaptures();
+        winrt::Windows::Foundation::Collections::IVector<Input::KeyboardAccelerator> KeyboardAccelerators();
+        void TryInvokeKeyboardAccelerator(Input::ProcessKeyboardAcceleratorEventArgs const&);
+        virtual void OnKeyboardAcceleratorInvoked(Input::KeyboardAcceleratorInvokedEventArgs const&);
+        virtual void OnProcessKeyboardAccelerators(Input::ProcessKeyboardAcceleratorEventArgs const&);
         void dispatch_key(Input::KeyRoutedEventArgs const&, bool down, bool preview);
         void dispatch_pointer(Input::PointerRoutedEventArgs const&, PointerAction);
         void AddHandler(Xaml::RoutedEvent const&, Object const&, bool);
