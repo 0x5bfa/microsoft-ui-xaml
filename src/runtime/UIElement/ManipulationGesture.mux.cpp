@@ -90,6 +90,9 @@ namespace mux::runtime
                 }
             }
         }
+        // All permits free translation in both directions. Rails are opt-in.
+        if ((mode & Mode::All) == Mode::All)
+            mode = mode & ~(Mode::TranslateRailsX | Mode::TranslateRailsY);
         if (!has(Mode::TranslateX | Mode::TranslateY | Mode::Rotate | Mode::Scale |
             Mode::TranslateRailsX | Mode::TranslateRailsY)) { abandon(); return; }
         if (platform) recognize();
@@ -434,11 +437,16 @@ namespace mux::runtime
         {
             if (action == PointerAction::Move)
             {
-                // GetIntermediatePoints returns newest first.
+                // The recognizer consumes GetIntermediatePoints in its original
+                // order. Only the per-sample fallback below walks oldest first.
                 if (auto detector = recognizer)
                 {
-                    Points ordered(state.samples.rbegin(), state.samples.rend());
-                    detector.ProcessMoveEvents(single_threaded_vector<input::PointerPoint>(std::move(ordered)));
+                    auto history = single_threaded_vector<input::PointerPoint>(Points(state.samples));
+                    try { detector.ProcessMoveEvents(history); }
+                    catch (hresult_error const& error)
+                    {
+                        if (error.code() != INPUT_E_OUT_OF_ORDER) throw;
+                    }
                 }
                 else
                 {
