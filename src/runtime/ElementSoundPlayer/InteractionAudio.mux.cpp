@@ -8,6 +8,8 @@
 #include <winrt/Windows.Media.Render.h>
 #include <winrt/Windows.Media.MediaProperties.h>
 #include <MemoryBuffer.h>
+#include <windows.media.audio.h>
+#include <FrameworkUdk/AudioGraphSettingsExtension.h>
 #include <array>
 #include <mutex>
 
@@ -47,6 +49,29 @@ namespace winrt::Microsoft::UI::Xaml::implementation::sound
     struct Session : std::enable_shared_from_this<Session>
     {
         explicit Session(bool spatial) : spatial(spatial) {}
+
+        struct SpatialSettings
+        {
+            HMODULE module{};
+            ~SpatialSettings() { if (module) FreeLibrary(module); }
+
+            void enable(Audio::AudioGraphSettings const& settings)
+            {
+                // The UDK extension selects the spatial audio endpoint on
+                // supported hosts. The public emitter API also works without it.
+                if (!module) module = LoadLibraryExW(L"Microsoft.Internal.FrameworkUdk.dll", nullptr,
+                    LOAD_LIBRARY_SEARCH_DEFAULT_DIRS);
+                if (!module) return;
+                using Enable = decltype(&AudioGraphSettingsExtension_SetUseSpatialAudioApi);
+                if (auto enableSpatial = reinterpret_cast<Enable>(
+                    GetProcAddress(module, "AudioGraphSettingsExtension_SetUseSpatialAudioApi")))
+                {
+                    auto raw = reinterpret_cast<::ABI::Windows::Media::Audio::IAudioGraphSettings*>(get_abi(settings));
+                    check_hresult(enableSpatial(raw, TRUE));
+                }
+            }
+        };
+        SpatialSettings spatialSettings;
 
         // Only the serial worker accesses the graph. UI and audio callbacks
         // replace the pending cue without blocking on device initialization.
@@ -164,6 +189,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation::sound
                         }
                         Audio::AudioGraphSettings settings(WM::Render::AudioRenderCategory::SoundEffects);
                         settings.MaxPlaybackSpeedFactor(1.);
+                        if (self->spatial) self->spatialSettings.enable(settings);
                         auto result = co_await Audio::AudioGraph::CreateAsync(settings);
                         if (result.Status() != Audio::AudioGraphCreationStatus::Success) throw hresult_error(E_FAIL);
                         auto graph = result.Graph();
