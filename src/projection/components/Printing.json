@@ -1,0 +1,5 @@
+{
+  "Printing.AddPagesEventArgs": "*",
+  "Printing.GetPreviewPageEventArgs": "*",
+  "Printing.PaginateEventArgs": "*"
+}
