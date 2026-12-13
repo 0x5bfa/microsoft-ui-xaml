@@ -175,9 +175,36 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (auto bar = cursor.get())
         {
             bar.Background(block.Foreground());
-            bar.Visibility(focused && !IsReadOnly() && anchor == caret ? VisibilityState::Visible : VisibilityState::Collapsed);
+            bool visible = focused && IsEnabled() && !IsReadOnly() && anchor == caret;
+            bar.Visibility(visible ? VisibilityState::Visible : VisibilityState::Collapsed);
+            bar.Opacity(1);
+            blink(visible);
         }
         InvalidateArrange();
+    }
+
+    void TextBox::blink(bool visible)
+    {
+        if (blinkTimer) blinkTimer.Stop();
+        if (!visible) return;
+        auto delay = GetCaretBlinkTime();
+        if (!delay || delay == INFINITE) return;
+        if (!blinkTimer)
+        {
+            auto queue = DispatcherQueue();
+            if (!queue) return;
+            blinkTimer = queue.CreateTimer();
+            blinkTimer.IsRepeating(true);
+            blinkTimer.Tick([weak = get_weak()](auto const& timer, auto const&)
+            {
+                auto owner = weak.get();
+                auto bar = owner ? owner->cursor.get() : nullptr;
+                if (!bar || bar.Visibility() != VisibilityState::Visible) timer.Stop();
+                else bar.Opacity(bar.Opacity() ? 0. : 1.);
+            });
+        }
+        blinkTimer.Interval(std::chrono::milliseconds(delay));
+        blinkTimer.Start();
     }
 
     void TextBox::move_caret()
@@ -217,7 +244,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (auto viewer = scroller.get(); viewer && !Template()) viewer.Margin({ 0, 0, clear ? 28. : 0., 0 });
         if (Template())
         {
-            go_to_state(!IsEnabled() ? L"Disabled" : focused ? L"Focused" : L"Normal", transitions);
+            go_to_state(!IsEnabled() ? L"Disabled" : focused ? L"Focused" : pointerOver ? L"PointerOver" : L"Normal", transitions);
             go_to_state(clear ? L"ButtonVisible" : L"ButtonCollapsed", transitions);
 #ifdef MUX_PRERELEASE
             go_to_state(HeaderPlacement() == Controls::ControlHeaderPlacement::Left ? L"LeftHeader" : L"TopHeader", transitions);

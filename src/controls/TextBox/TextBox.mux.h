@@ -53,6 +53,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void OnLostFocus(Xaml::RoutedEventArgs const&) override;
         void OnCharacterReceived(Input::CharacterReceivedRoutedEventArgs const&) override;
         void OnKeyDown(Input::KeyRoutedEventArgs const&) override;
+        void OnPointerEntered(PointerArgs const&) override;
+        void OnPointerExited(PointerArgs const&) override;
+        void changing_root(bool) override;
         void OnPointerPressed(PointerArgs const&) override;
         void OnPointerMoved(PointerArgs const&) override;
         void OnPointerReleased(PointerArgs const&) override;
@@ -82,6 +85,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void refresh();
         void refresh_selection();
         void move_caret();
+        void blink(bool);
         void attach_input();
         void detach_input() noexcept;
         void position_ime();
@@ -96,6 +100,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         int32_t anchor{}, caret{};
         wchar_t surrogate{};
         bool reverting{}, canceled{}, reveal{}, changing{}, selecting{};
+        bool pointerOver{};
+        UI::Dispatching::DispatcherQueueTimer blinkTimer{ nullptr };
         std::optional<uint32_t> pointer;
         std::optional<Edit> edit;
         HWND inputWindow{};

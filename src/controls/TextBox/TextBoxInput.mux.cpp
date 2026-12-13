@@ -156,6 +156,30 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         args.Handled(true);
     }
 
+    void TextBox::OnPointerEntered(PointerArgs const&)
+    {
+        pointerOver = true;
+        update_state(true);
+    }
+
+    void TextBox::OnPointerExited(PointerArgs const&)
+    {
+        pointerOver = false;
+        update_state(true);
+    }
+
+    void TextBox::changing_root(bool live)
+    {
+        if (!live)
+        {
+            blink(false);
+            detach_input();
+            pointer.reset();
+            pointerOver = false;
+        }
+        Control::changing_root(live);
+    }
+
     void TextBox::OnPointerPressed(PointerArgs const& args)
     {
         if (!IsEnabled() || args.Handled()) return;
