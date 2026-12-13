@@ -12,5 +12,8 @@
   "Automation.Peers.ItemsViewAutomationPeer": "CanSelectMultiple IsSelectionRequired GetSelection",
   "Microsoft.UI.Private.Controls.ItemsViewTestHooks": "*",
   "Controls.SelectorBarItem": "",
-  "Automation.Peers.SelectorBarItemAutomationPeer": ""
+  "Automation.Peers.SelectorBarItemAutomationPeer": "",
+  "Controls.SelectorBarSelectionChangedEventArgs": "@auto",
+  "Controls.SelectorBar": "",
+  "Microsoft.UI.Private.Controls.SelectorBarTestHooks": "*"
 }
