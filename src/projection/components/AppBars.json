@@ -6,5 +6,8 @@
   "Automation.Peers.AppBarButtonAutomationPeer": "ExpandCollapseState Expand Collapse",
   "Automation.Peers.AppBarToggleButtonAutomationPeer": "",
   "Controls.AppBar": "TemplateSettings OnOpening OnOpened OnClosing OnClosed",
-  "Automation.Peers.AppBarAutomationPeer": "ToggleState Toggle ExpandCollapseState Collapse Expand IsModal IsTopmost Maximizable Minimizable InteractionState VisualState Close SetVisualState WaitForInputIdle"
+  "Automation.Peers.AppBarAutomationPeer": "ToggleState Toggle ExpandCollapseState Collapse Expand IsModal IsTopmost Maximizable Minimizable InteractionState VisualState Close SetVisualState WaitForInputIdle",
+  "Controls.DynamicOverflowItemsChangingEventArgs": "Action",
+  "Controls.CommandBarOverflowPresenter": "",
+  "Controls.CommandBar": "@fields"
 }
