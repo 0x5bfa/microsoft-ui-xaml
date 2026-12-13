@@ -299,9 +299,8 @@ namespace mux::runtime::geometry
         else if (auto group = value.try_as<GeometryGroup>()) outline = from_group(group, changes);
         else if (auto rect = value.try_as<RectangleGeometry>())
         {
-            changes.watch(rect, { RectangleGeometry::RectProperty(), RectangleGeometry::RadiusXProperty(),
-                RectangleGeometry::RadiusYProperty() });
-            outline = rectangle(rect.Rect(), float(rect.RadiusX()), float(rect.RadiusY()));
+            changes.watch(rect, { RectangleGeometry::RectProperty() });
+            outline = rectangle(rect.Rect(), 0, 0);
         }
         else if (auto oval = value.try_as<EllipseGeometry>())
         {
