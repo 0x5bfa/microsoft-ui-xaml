@@ -66,6 +66,7 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
         if (!owner) return;
         if (dp) owner.as<Source>().UnregisterPropertyChangedCallback(dp, token.value);
         else if (vector) owner.as<Observable>().VectorChanged(token);
+        else if (currency) owner.as<Data::ICollectionView>().CurrentChanged(token);
         else owner.as<Data::INotifyPropertyChanged>().PropertyChanged(token);
     }
 
@@ -94,6 +95,55 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
         auto refresh = [weak](auto const&, auto const&) { if (auto self = weak.get()) self->refresh(); };
         auto name = path.substr(0, path.find_first_of(L".["));
         path.remove_prefix(name.size());
+        // Fall through to the current item only for members the view does
+        // not expose. A factory view need not implement ICustomPropertyProvider.
+        if (auto view = value.try_as<Data::ICollectionView>(); view && !name.empty())
+        {
+            bool current = name == L"CurrentItem";
+            bool own = current || name == L"CurrentPosition" || name == L"IsCurrentBeforeFirst" ||
+                name == L"IsCurrentAfterLast" || name == L"CollectionGroups" || name == L"HasMoreItems";
+            auto provider = value.try_as<Data::ICustomPropertyProvider>();
+            if (own || ((!provider || !provider.GetCustomProperty(hstring(name))) &&
+                (!value.try_as<Source>() || !find_property(value, name))))
+            {
+                auto prefix = std::make_unique<Subscription>(tracking);
+                prefix->source.set(view);
+                prefix->viewPrefix = true;
+                if (observe)
+                {
+                    auto notifier = view.try_as<Data::INotifyPropertyChanged>();
+                    if (!own || current || !notifier)
+                    {
+                        prefix->currency = true;
+                        prefix->token = view.CurrentChanged(refresh);
+                    }
+                    else prefix->token = notifier.PropertyChanged([refresh, key = hstring(name)](
+                        auto const& sender, Data::PropertyChangedEventArgs const& args)
+                    {
+                        if (!args || args.PropertyName().empty() || args.PropertyName() == key) refresh(sender, args);
+                    });
+                }
+                subscriptions.push_back(std::move(prefix));
+                if (!own || current) value = view.CurrentItem();
+                else if (name == L"CollectionGroups") value = view.CollectionGroups();
+                else if (name == L"CurrentPosition") value = box_value(view.CurrentPosition());
+                else if (name == L"IsCurrentBeforeFirst") value = box_value(view.IsCurrentBeforeFirst());
+                else if (name == L"IsCurrentAfterLast") value = box_value(view.IsCurrentAfterLast());
+                else value = box_value(view.HasMoreItems());
+                if (own)
+                {
+                    if (path.starts_with(L"."))
+                    {
+                        path.remove_prefix(1);
+                        if (path.empty() || path.starts_with(L".")) return false;
+                    }
+                    return true;
+                }
+                if (!value || value == unset_value()) return false;
+                part.relative = {};
+                part.source.set(value);
+            }
+        }
         if (!name.empty() && value.try_as<Source>()) part.dp = find_property(value, name);
         if (part.dp)
         {
