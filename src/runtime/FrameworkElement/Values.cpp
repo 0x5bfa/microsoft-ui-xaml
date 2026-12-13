@@ -8,9 +8,11 @@
 #include "runtime/DataContextChangedEventArgs/DataContextChangedEventArgs.mux.h"
 #include "runtime/DependencyObject/DependencyObject.mux.h"
 #include "runtime/FrameworkElement/FrameworkElement.mux.h"
+#include "runtime/MarkupExtension/MarkupServices.h"
 #include "runtime/ResourceDictionary/ResourceDictionary.mux.h"
 #include "runtime/Setter/Setter.mux.h"
 #include "runtime/UIElement/UIElement.mux.h"
+#include "runtime/XamlBindingHelper/XamlBindingHelper.mux.h"
 
 namespace mux::runtime
 {
@@ -30,6 +32,41 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
     namespace collections = winrt::Windows::Foundation::Collections;
     using Items = collections::IVector<Object>;
     using Observable = collections::IObservableVector<Object>;
+
+    static TypeName binding_type(Identifier const& dp)
+    {
+        auto const& key = descriptor(dp);
+        if (key.initial) return markup::target_member(dp).Type().UnderlyingType();
+        // Dynamically registered properties have no entry in the XAML table.
+        using Kind = winrt::Windows::UI::Xaml::Interop::TypeKind;
+        return { key.validate == &validate_value<int32_t> ? L"Int32" : L"Object", Kind::Primitive };
+    }
+
+    static Object binding_value(Identifier const& dp, Object const& value, Object const& previous)
+    {
+        auto const& key = descriptor(dp);
+        try
+        {
+            // Keep the DP-specific conversions (e.g. pixels to GridLength)
+            // and the identity of assignable objects, including collection views.
+            auto converted = converted_value(key.xbfProperty, value, previous);
+            key.validate(converted);
+            return converted;
+        }
+        catch (hresult_error const& error)
+        {
+            if (error.code() != E_INVALIDARG && error.code() != E_NOINTERFACE &&
+                error.code() != TYPE_E_TYPEMISMATCH) throw;
+        }
+        if (!value) return unset_value();
+        try
+        {
+            auto converted = Markup::implementation::XamlBindingHelper::ConvertValue(binding_type(dp), value);
+            key.validate(converted);
+            return converted;
+        }
+        catch (hresult_invalid_argument const&) { return unset_value(); }
+    }
 
     BindingExpression::Value BindingExpression::Subscription::read()
     {
@@ -265,20 +302,19 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
             while (found && !remaining.empty())
                 found = step(value, remaining, binding.Mode() != Data::BindingMode::OneTime);
         resolved = found && !subscriptions.empty() && !subscriptions.back()->viewPrefix;
-        if (found && binding.Converter())
-            value = binding.Converter().Convert(value, {}, binding.ConverterParameter(), binding.ConverterLanguage());
+        auto converter = binding.Converter();
+        if (found && converter)
+            value = converter.Convert(value, binding_type(dp), binding.ConverterParameter(), binding.ConverterLanguage());
         if (found && !value && data->hasTargetNullValue) value = binding.TargetNullValue();
+        auto previous = owner.ReadLocalValue(dp);
+        if (found && value != unset_value())
+            value = converter ? converted_value(descriptor(dp).xbfProperty, value, previous) : binding_value(dp, value, previous);
         if (!found || value == unset_value())
         {
-            if (!data->hasFallbackValue) { owner.ClearValue(dp); return; }
-            value = binding.FallbackValue();
+            value = data->hasFallbackValue ? binding_value(dp, binding.FallbackValue(), previous) : unset_value();
+            if (value == unset_value()) { owner.ClearValue(dp); return; }
         }
-        // A pathless collection binding supplies the view itself. Preserve it
-        // for ItemsSource, and honor the provider for string-valued targets.
-        if (value && descriptor(dp).validate == &validate_value<hstring>)
-            if (auto provider = value.try_as<Data::ICustomPropertyProvider>())
-                value = box_value(provider.GetStringRepresentation());
-        owner.SetValue(dp, converted_value(descriptor(dp).xbfProperty, value, owner.ReadLocalValue(dp)));
+        owner.SetValue(dp, value);
     }
 
     void BindingExpression::UpdateSource()
@@ -290,8 +326,19 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
         busy = true;
         struct Reset { bool& value; ~Reset() { value = false; } } reset{ busy };
         auto value = owner.GetValue(dp);
+        auto sourceDp = subscriptions.back()->dp;
+        auto member = subscriptions.back()->member.get();
         if (auto converter = binding.Converter())
-            value = converter.ConvertBack(value, {}, binding.ConverterParameter(), binding.ConverterLanguage());
+        {
+            auto type = sourceDp ? binding_type(sourceDp) : member ? member.Type() : TypeName{};
+            value = converter.ConvertBack(value, type, binding.ConverterParameter(), binding.ConverterLanguage());
+        }
+        else if (sourceDp) value = binding_value(sourceDp, value, nullptr);
+        else if (value && member && member.CanWrite() && !member.Type().Name.empty())
+        {
+            try { value = Markup::implementation::XamlBindingHelper::ConvertValue(member.Type(), value); }
+            catch (hresult_invalid_argument const&) { return; }
+        }
         if (value != unset_value() && resolved) subscriptions.back()->write(value);
     }
 }
