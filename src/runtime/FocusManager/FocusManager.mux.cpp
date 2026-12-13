@@ -6,6 +6,7 @@
 #include <winrt/Microsoft.UI.Xaml.Documents.h>
 #include "runtime/FocusManager/FocusManager.mux.h"
 #include "runtime/FocusManager/FocusNavigation.h"
+#include "runtime/FocusedElementRemovedEventArgs/FocusedElementRemovedEventArgs.mux.h"
 #include "runtime/FocusMovementResult/FocusMovementResult.mux.h"
 #include "runtime/NoFocusCandidateFoundEventArgs/NoFocusCandidateFoundEventArgs.mux.h"
 #include "runtime/FocusManagerGotFocusEventArgs/FocusManagerGotFocusEventArgs.mux.h"
@@ -35,6 +36,14 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
         event<FocusManager::Handler<Input::FocusManagerLostFocusEventArgs>> LostFocus;
         event<FocusManager::Handler<Input::GettingFocusEventArgs>> GettingFocus;
         event<FocusManager::Handler<Input::LosingFocusEventArgs>> LosingFocus;
+        event<Input::FocusedElementRemovedEventHandler> FocusedElementRemoved;
+        struct Subscription
+        {
+            weak_ref<Xaml::XamlRoot> root;
+            weak_ref<Element> item;
+            int64_t visibility;
+        };
+        std::vector<Subscription> subscriptions;
         weak_ref<Xaml::XamlRoot> lastRoot;
     };
 
@@ -83,6 +92,50 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
     void FocusManager::LosingFocus(event_token const& token) noexcept
     {
         if (Manager::GetForCurrentThread()) events()->LosingFocus.remove(token);
+    }
+
+    event_token FocusManager::FocusedElementRemoved(Input::FocusedElementRemovedEventHandler const& handler)
+    {
+        return events()->FocusedElementRemoved.add(handler);
+    }
+
+    void FocusManager::FocusedElementRemoved(event_token const& token) noexcept
+    {
+        if (Manager::GetForCurrentThread()) events()->FocusedElementRemoved.remove(token);
+    }
+
+    Target FocusManager::removed(Element const& old, Element const& proposed)
+    {
+        if (!Manager::GetForCurrentThread()) return proposed;
+        auto source = events();
+        if (!source->FocusedElementRemoved) return proposed;
+        auto args = make_self<FocusedElementRemovedEventArgs>(old, proposed);
+        source->FocusedElementRemoved(nullptr, args.as<Input::FocusedElementRemovedEventArgs>());
+        return args->NewFocusedElement();
+    }
+
+    // Visibility changes do not detach a visual. Observe the path for each
+    // island's logical focus, including ancestors that can hide the target.
+    static void observe_focus(FocusEvents& source, Xaml::XamlRoot const& root, Element target)
+    {
+        auto property = Element::VisibilityProperty();
+        std::erase_if(source.subscriptions, [&](auto const& entry)
+        {
+            auto owner = entry.root.get();
+            if (owner && owner != root) return false;
+            if (auto item = entry.item.get()) item.UnregisterPropertyChangedCallback(property, entry.visibility);
+            return true;
+        });
+        for (; target; target = Node::node(target).visual_parent())
+        {
+            auto token = target.RegisterPropertyChangedCallback(property, [](Target const& sender, auto const&)
+            {
+                auto item = sender.as<Element>();
+                if (item.Visibility() == Xaml::Visibility::Visible) return;
+                if (auto host = Node::node(item).host()) mux::runtime::focus_removed(*host, item);
+            });
+            source.subscriptions.push_back({ make_weak(root), make_weak(target), token });
+        }
     }
 
     Xaml::XamlRoot FocusManager::active_root()
@@ -148,6 +201,41 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
 
     Target FocusManager::FindNextElement(Direction direction, Options const& options)
     {
+        return search(direction, options, true, false);
+    }
+
+    Target FocusManager::search_from(Direction direction, mux::runtime::Object const& root, Rect hint, Rect exclusion,
+        bool ignoreClipping, bool ignoreCone)
+    {
+        auto scope = root.try_as<Element>();
+        if (!scope) throw hresult_invalid_argument();
+        Options options;
+        options.SearchRoot(scope);
+        options.HintRect(hint);
+        options.ExclusionRect(exclusion);
+        return search(direction, options, ignoreClipping, ignoreCone);
+    }
+
+    static Rect visible_bounds(Element const& item, bool ignoreClipping)
+    {
+        auto rect = bounds(item);
+        if (!ignoreClipping)
+            for (auto parent = item; parent; parent = Node::node(parent).visual_parent())
+            {
+                auto clip = Node::node(parent).local_clip();
+                if (!clip) continue;
+                auto area = parent.TransformToVisual(nullptr).TransformBounds(*clip);
+                auto x = std::max(rect.X, area.X), y = std::max(rect.Y, area.Y);
+                auto right = std::min(rect.X + rect.Width, area.X + area.Width);
+                auto bottom = std::min(rect.Y + rect.Height, area.Y + area.Height);
+                if (x >= right || y >= bottom) return {};
+                rect = { x, y, right - x, bottom - y };
+            }
+        return rect;
+    }
+
+    Target FocusManager::search(Direction direction, Options const& options, bool ignoreClipping, bool ignoreCone)
+    {
         if (direction == Direction::None) throw hresult_invalid_argument();
         Element scope = options ? options.SearchRoot().try_as<Element>() : nullptr;
         auto root = scope ? scope.XamlRoot() : active_root();
@@ -212,13 +300,17 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
         for (auto const& item : list)
         {
             if (item == current) continue;
-            auto rect = axis(bounds(item));
+            auto rect = axis(visible_bounds(item, ignoreClipping));
+            if (rect.Width <= 0 || rect.Height <= 0) continue;
             float along = rect.X - origin.X + (rect.Width - origin.Width) * .5f;
             if (reverse) along = -along;
             if (along <= 0) continue;
             auto across = std::abs(rect.Y - origin.Y + (rect.Height - origin.Height) * .5f);
             auto gap = std::max(0.f, across - (origin.Height + rect.Height) * .5f);
             auto distance = std::max(0.f, along - (rect.Width + origin.Width) * .5f);
+            if (horizontal && !ignoreCone && gap > along &&
+                strategy != XYFocusNavigationStrategyOverride::NavigationDirectionDistance &&
+                strategy != XYFocusNavigationStrategyOverride::RectilinearDistance) continue;
             std::pair<float, float> score;
             if (strategy == XYFocusNavigationStrategyOverride::NavigationDirectionDistance)
                 score = { distance, across };
@@ -230,6 +322,33 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
             best = score;
         }
         return result;
+    }
+
+    void FocusManager::engage(mux::runtime::Object const& value)
+    {
+        auto item = value.try_as<Controls::Control>();
+        if (!item) throw hresult_invalid_argument();
+        auto host = Node::node(item).host();
+        if (!host || mux::runtime::engaged_control(host->focused.get())) throw hresult_illegal_method_call();
+        item.IsFocusEngaged(true);
+    }
+
+    bool FocusManager::set_focused(Target const& target, Xaml::FocusState state, bool animate, bool force,
+        Direction direction, bool requestActivation)
+    {
+        if (!target) throw hresult_invalid_argument();
+        if (auto link = target.try_as<Documents::Hyperlink>()) return link.Focus(state);
+        auto element = target.try_as<Element>();
+        if (!element || state == Xaml::FocusState::Unfocused) return false;
+        auto host = Node::node(element).host();
+        if (!host || !mux::runtime::focus_target(*host, element, state, direction, requestActivation)) return false;
+        if (host->focused.get() == element && (force || state == Xaml::FocusState::Keyboard))
+        {
+            Xaml::BringIntoViewOptions options;
+            options.AnimationDesired(animate);
+            element.StartBringIntoView(options);
+        }
+        return true;
     }
 
     Element FocusManager::FindNextFocusableElement(Direction direction)
@@ -348,7 +467,11 @@ namespace mux::runtime
             if (!accept(data)) return false;
             if (target == proposed) break;
         }
-        if (target && events) events->lastRoot = host.root;
+        if (events && target != before)
+        {
+            if (target) events->lastRoot = host.root;
+            focus::observe_focus(*events, host.root, target);
+        }
         return target != before;
     }
 
