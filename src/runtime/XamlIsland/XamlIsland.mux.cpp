@@ -52,7 +52,9 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     void XamlIsland::ShouldConstrainPopupsToWorkArea(bool value)
     {
         tracking.check_thread();
-        if (!closing) root->source->ShouldConstrainPopupsToWorkArea(value);
+        if (closing || root->source->ShouldConstrainPopupsToWorkArea() == value) return;
+        root->source->ShouldConstrainPopupsToWorkArea(value);
+        if (auto surface = root->source->host) surface->invalidate();
     }
 
     void XamlIsland::Close()

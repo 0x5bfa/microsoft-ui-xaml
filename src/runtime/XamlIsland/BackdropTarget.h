@@ -20,27 +20,39 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         operator SystemBrush() const { return island.SystemBackdrop(); }
     };
 
+    // Hold both ends across overridable callbacks. A disconnect can close
+    // the host or reenter a setter and install a different backdrop.
+    template<class Store>
+    void replace_backdrop(Media::SystemBackdrop previous, Media::SystemBackdrop next, BackdropTarget target,
+        Xaml::XamlRoot root, uint64_t& generation, Store store)
+    {
+        if (previous == next) return;
+        auto revision = ++generation;
+        store(nullptr);
+        if (previous) previous.as<Media::ISystemBackdropOverrides>().OnTargetDisconnected(target);
+        if (!next || generation != revision || !root.ContentIsland()) return;
+        store(next);
+        try { next.as<Media::ISystemBackdropOverrides>().OnTargetConnected(target, root); }
+        catch (...)
+        {
+            if (generation == revision)
+            {
+                store(nullptr);
+                // A custom implementation can fail after its base has attached.
+                try { next.as<Media::ISystemBackdropOverrides>().OnTargetDisconnected(target); } catch (...) {}
+            }
+            throw;
+        }
+    }
+
     struct BackdropConnection
     {
         explicit BackdropConnection(mux::runtime::Lifetime& owner) : value(owner) {}
 
-        // OnTargetDisconnected may close the host or replace the backdrop.
-        // Retain the root independently of the host member across the callback.
         void set(Media::SystemBackdrop next, BackdropTarget const& target, Xaml::XamlRoot root)
         {
-            auto previous = value.get();
-            if (previous == next) return;
-            auto revision = ++generation;
-            value.set(nullptr);
-            if (previous) previous.as<Media::ISystemBackdropOverrides>().OnTargetDisconnected(target);
-            if (!next || generation != revision || !root.ContentIsland()) return;
-            value.set(next);
-            try { next.as<Media::ISystemBackdropOverrides>().OnTargetConnected(target, root); }
-            catch (...)
-            {
-                if (generation == revision) value.set(nullptr);
-                throw;
-            }
+            replace_backdrop(value.get(), next, target, root, generation,
+                [this](Media::SystemBackdrop const& update) { value.set(update); });
         }
 
         mux::runtime::tracker_ref<Media::SystemBackdrop> value;

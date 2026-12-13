@@ -10,6 +10,7 @@
 #include "runtime/UIElement/UIElement.mux.h"
 #include "runtime/WindowsXamlManager/WindowsXamlManager.mux.h"
 #include "runtime/WinRT/Host.h"
+#include "runtime/XamlIsland/BackdropTarget.h"
 #include "runtime/XamlOptionalChanges/XamlOptionalChanges.mux.h"
 #include "runtime/XamlRoot/XamlRoot.mux.h"
 #include "runtime/XamlRootChangedEventArgs/XamlRootChangedEventArgs.mux.h"
@@ -30,6 +31,17 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         size_t activeManagers{};
         using Node = Xaml::implementation::UIElement;
         using Direction = Hosting::XamlSourceFocusNavigationReason;
+
+        // DesktopWindowXamlSource may receive a backdrop before the bridge
+        // exists. Its ContentIsland is the composition target for that source.
+        void source_backdrop(Xaml::XamlRoot root, Xaml::Media::SystemBackdrop next)
+        {
+            auto state = get_self<Xaml::implementation::XamlRoot>(root);
+            if (state->sourceBackdrop == next || !state->island) return;
+            Xaml::implementation::replace_backdrop(state->sourceBackdrop, next,
+                state->island.as<Xaml::implementation::BackdropTarget>(), root, state->backdropGeneration,
+                [state](Xaml::Media::SystemBackdrop const& update) { state->sourceBackdrop = update; });
+        }
 
         LRESULT CALLBACK input(HWND window, UINT message, WPARAM w, LPARAM l, UINT_PTR id, DWORD_PTR data)
         {
@@ -201,7 +213,7 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         check_bool(SetWindowSubclass(window, input, 1, reinterpret_cast<DWORD_PTR>(this)));
         owner.roots.emplace_back(get_strong().as<Source>());
         synchronize();
-        if (content) host->content(content);
+        if (!closed && content) Content(content);
     }
 
     void DesktopWindowXamlSource::synchronize()
@@ -209,6 +221,8 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         if (closed || !island || !host || !host->root) return;
         auto surface = host;
         auto root = surface->root;
+        source_backdrop(root, backdrop);
+        if (closed || !surface->root) return;
         auto state = get_self<Xaml::implementation::XamlRoot>(root);
         bool visible = state->IsHostVisible();
         bool visibilityChanged = std::exchange(state->siteVisible, visible) != visible;
@@ -230,10 +244,18 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
     {
         check_open();
         auto surface = host;
-        if (!surface) content = value;
-        else
+        // Publish the proposed value before Loaded and XamlRoot.Changed.
+        // An event handler may close this source or install different content.
+        auto next = value;
+        content = next;
+        if (surface)
         {
-            surface->content(value);
+            try { surface->content(next); }
+            catch (...)
+            {
+                if (!closed && surface->root) content = get_self<Xaml::implementation::XamlRoot>(surface->root)->content;
+                throw;
+            }
             if (!closed && surface->root) content = get_self<Xaml::implementation::XamlRoot>(surface->root)->content;
         }
     }
@@ -252,7 +274,8 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         pending = false;
         if (closed) return;
         auto surface = host;
-        surface->render();
+        source_backdrop(surface->root, backdrop);
+        if (!closed) surface->render();
     }
 
     bool DesktopWindowXamlSource::HasFocus()
@@ -290,7 +313,12 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         focus = nullptr;
         if (host)
         {
-            RemoveWindowSubclass(host->window, input, 1);
+            if (host->root)
+            {
+                // A callback failure cannot leave the bridge connected.
+                try { source_backdrop(host->root, nullptr); } catch (hresult_error const&) {}
+            }
+            if (host->window) RemoveWindowSubclass(host->window, input, 1);
             host->close();
             host.reset();
         }

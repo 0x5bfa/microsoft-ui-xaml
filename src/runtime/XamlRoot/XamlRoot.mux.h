@@ -30,6 +30,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         UI::Content::ContentIsland ContentIsland() { return island; }
         UI::Content::ContentIsland island{ nullptr };
         weak_ref<Hosting::DesktopWindowXamlSource> source;
+        Media::SystemBackdrop sourceBackdrop{ nullptr };
+        uint64_t backdropGeneration{};
         std::optional<winrt::Windows::Graphics::PointInt32> screenOrigin;
         bool siteVisible{};
         event<Handler> changed;
