@@ -150,6 +150,14 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         Xaml::Vector3Transition scaleTransition{ nullptr };
         Xaml::Vector3Transition ScaleTransition() { return scaleTransition; }
         void ScaleTransition(Xaml::Vector3Transition const& value) { scaleTransition = value; }
+        void StartBringIntoView();
+        void StartBringIntoView(Xaml::BringIntoViewOptions const&);
+        virtual void OnBringIntoViewRequested(Xaml::BringIntoViewRequestedEventArgs const&) {}
+        virtual void OnDisconnectVisualChildren() {}
+        void disconnect_visual_children() { overridable().OnDisconnectVisualChildren(); }
+        using Points = winrt::Windows::Foundation::Collections::IIterable<winrt::Windows::Foundation::Point>;
+        virtual winrt::Windows::Foundation::Collections::IIterable<Points> FindSubElementsForTouchTargeting(
+            winrt::Windows::Foundation::Point const&, Rect const&) { return nullptr; }
         using TabChildren = winrt::Windows::Foundation::Collections::IIterable<Xaml::DependencyObject>;
         TabChildren GetChildrenInTabFocusOrder();
         TabChildren tab_children() { return overridable().GetChildrenInTabFocusOrder(); }
