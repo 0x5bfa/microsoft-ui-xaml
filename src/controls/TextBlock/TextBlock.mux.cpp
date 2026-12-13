@@ -7,6 +7,7 @@
 #include "runtime/FontFamily/FontFamily.mux.h"
 #include "runtime/FrameworkElement/FrameworkElement.mux.h"
 #include "runtime/WinRT/Host.h"
+#include "runtime/InlineCollection/InlineCollection.mux.h"
 #include <d2d1_1.h>
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
@@ -39,7 +40,21 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void TextBlock::changed(Property const& property)
     {
-        if (&property == &IsTextTrimmedDescriptor) return;
+        if (&property == &IsTextTrimmedDescriptor || &property == &SelectedTextDescriptor) return;
+        if (&property == &TextDescriptor)
+        {
+            if (!synchronizing)
+            {
+                if (auto list = inlines.get()) get_self<Documents::implementation::InlineCollection>(list)->attach(nullptr);
+                inlines.set(nullptr);
+                document.reset();
+            }
+            if (start || end)
+            {
+                start = end = 0;
+                update(SelectedTextDescriptor, Source::Inherited, box_value(hstring{}));
+            }
+        }
         layout = nullptr;
         FrameworkElement::changed(property);
     }
@@ -85,6 +100,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if ((decorations & Decoration::Underline) != Decoration::None) check_hresult(next->SetUnderline(true, range));
         if ((decorations & Decoration::Strikethrough) != Decoration::None) check_hresult(next->SetStrikethrough(true, range));
 
+        if (document) document->format(next.get());
         auto metrics = lines(next.get());
         size_t count = metrics.size();
         if (MaxLines() > 0 && count > size_t(MaxLines()))

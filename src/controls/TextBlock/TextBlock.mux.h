@@ -4,7 +4,7 @@
 #pragma once
 
 #include "Controls.TextBlock.mux.g.h"
-#include <dwrite_1.h>
+#include "runtime/TextElement/TextContent.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
@@ -27,6 +27,32 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void changed(Property const&) override;
         double BaselineOffset() const { return baseline; }
 
+        using Position = Documents::TextPointer;
+        using Affinity = Documents::LogicalDirection;
+        Documents::InlineCollection Inlines();
+        Position ContentStart() { return pointer(0, Affinity::Forward); }
+        Position ContentEnd() { return pointer(content().end(), Affinity::Backward); }
+        Position SelectionStart() { return pointer(start, Affinity::Forward); }
+        Position SelectionEnd() { return pointer(end, Affinity::Backward); }
+        void SelectAll() { Select(ContentStart(), ContentEnd()); }
+        void Select(Position const&, Position const&);
+        void CopySelectionToClipboard();
+        void refresh_text();
+        void display(mux::runtime::TextContent&&);
+        mux::runtime::TextContent const& content();
+        Rect character(int32_t, Affinity);
+        Position pointer(int32_t, Affinity);
+        Position hit_text(winrt::Windows::Foundation::Point);
+        weak_ref<Xaml::FrameworkElement> owner;
+        Xaml::FrameworkElement view()
+        {
+            auto current = owner.get();
+            return current ? current : self().as<Xaml::FrameworkElement>();
+        }
+        mux::runtime::tracker_ref<Documents::InlineCollection> inlines{ tracking };
+        std::optional<mux::runtime::TextContent> document;
+        int32_t start{}, end{};
+        bool synchronizing{};
     private:
         Size format(Size);
         com_ptr<IDWriteTextLayout> layout;

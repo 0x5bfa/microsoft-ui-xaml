@@ -282,7 +282,7 @@
   "Documents.Underline": "",
   "Documents.Span": "Inlines",
   "Documents.Paragraph": "Inlines",
-  "Controls.TextBlock": "BaselineOffset",
+  "Controls.TextBlock": "BaselineOffset Inlines ContentStart ContentEnd SelectionStart SelectionEnd SelectAll Select CopySelectionToClipboard",
   "Media.CompositeTransform": "",
   "Controls.NavigationViewItemSeparator": "",
   "Controls.NavigationViewTemplateSettings": "",

@@ -18,6 +18,7 @@
 #include "runtime/VisualStateManager/VisualStateManager.mux.h"
 #include "runtime/WinRT/Host.h"
 #include "runtime/XamlTypeInfo/Metadata.h"
+#include "runtime/TextElement/TextElement.mux.h"
 #include <winrt/Microsoft.UI.Xaml.XamlTypeInfo.h>
 #include <winrt/Microsoft.UI.Xaml.Interop.h>
 #ifdef MUX_PRERELEASE
@@ -1020,6 +1021,8 @@ namespace mux::runtime
                     // their deferred entries and have no FrameworkElement.Name.
                     else if (!current().try_as<xaml::FrameworkTemplate>() && !current().try_as<xaml::Style>())
                     {
+                        if (auto text = current().try_as<xaml::Documents::TextElement>())
+                            get_self<xaml::Documents::implementation::TextElement>(text)->name = name;
                         auto weak = make_weak(current().as<xaml::DependencyObject>());
                         if (!scope_root()->namedObjects.emplace(name, [weak] { return weak.get(); }).second)
                             throw hresult_invalid_argument();

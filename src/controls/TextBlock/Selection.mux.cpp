@@ -1,0 +1,164 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+#include "Runtime.h"
+#include "controls/TextBlock/TextBlock.mux.h"
+#include "runtime/InlineCollection/InlineCollection.mux.h"
+#include "runtime/RoutedEventArgs/RoutedEventArgs.mux.h"
+#include "runtime/TextElement/TextElement.mux.h"
+#include "runtime/TextPointer/TextPointer.mux.h"
+
+namespace mux::runtime
+{
+    using Text = xaml::Controls::implementation::TextBlock;
+
+    static Text* text_view(xaml::FrameworkElement const& view)
+    {
+        if (auto block = view.try_as<xaml::Controls::TextBlock>()) return winrt::get_self<Text>(block);
+        return nullptr;
+    }
+
+    void text_changed(xaml::FrameworkElement const& view)
+    {
+        if (auto block = text_view(view)) block->refresh_text();
+    }
+}
+
+namespace winrt::Microsoft::UI::Xaml::Documents::implementation
+{
+    Documents::TextPointer TextPointer::GetPositionAtOffset(int32_t delta, Direction affinity)
+    {
+        auto owner = VisualParent();
+        auto block = mux::runtime::text_view(owner);
+        int64_t index = int64_t(offset) + delta;
+        if (!block || index < 0 || index > block->content().end()) return nullptr;
+        return block->pointer(int32_t(index), affinity);
+    }
+
+    TextPointer::Rect TextPointer::GetCharacterRect(Direction affinity)
+    {
+        auto owner = VisualParent();
+        if (auto block = mux::runtime::text_view(owner)) return block->character(offset, affinity);
+        return {};
+    }
+}
+
+namespace winrt::Microsoft::UI::Xaml::Controls::implementation
+{
+    using Collection = Documents::implementation::InlineCollection;
+
+    Documents::InlineCollection TextBlock::Inlines()
+    {
+        if (!inlines.get())
+        {
+            auto list = make_self<Collection>();
+            auto text = Text();
+            if (!text.empty())
+            {
+                Documents::Run run;
+                run.Text(text);
+                list->Append(run);
+            }
+            list->attach(self());
+            inlines.set(list.as<Documents::InlineCollection>());
+            refresh_text();
+        }
+        return inlines.get();
+    }
+
+    void TextBlock::refresh_text()
+    {
+        if (synchronizing) return;
+        mux::runtime::TextContent next;
+        for (auto const& item : Inlines()) next.append(item);
+        display(std::move(next));
+    }
+
+    void TextBlock::display(mux::runtime::TextContent&& next)
+    {
+        auto value = hstring(next.text);
+        document = std::move(next);
+        layout = nullptr;
+        if (Text() != value)
+        {
+            synchronizing = true;
+            struct Reset { bool& flag; ~Reset() { flag = false; } } reset{ synchronizing };
+            update(TextDescriptor, Source::Local, box_value(value));
+        }
+        else InvalidateMeasure();
+    }
+
+    mux::runtime::TextContent const& TextBlock::content()
+    {
+        if (!document) Inlines();
+        return *document;
+    }
+
+    TextBlock::Position TextBlock::pointer(int32_t offset, Affinity direction)
+    {
+        auto root = view();
+        Xaml::DependencyObject parent = root;
+        auto const& value = content();
+        if (offset < 0 || offset > value.end()) return nullptr;
+        for (auto const& section : value.sections)
+            if (auto element = section.element.get())
+            {
+                auto node = get_self<Documents::implementation::TextElement>(element);
+                if (offset > node->first && offset < node->last) parent = element;
+            }
+        return make<Documents::implementation::TextPointer>(parent, root, offset, direction);
+    }
+
+    TextBlock::Rect TextBlock::character(int32_t symbol, Affinity affinity)
+    {
+        auto position = content().index(symbol);
+        if (!layout) format(bounds.Width > 0 ? RenderSize() : Size{ INFINITY, INFINITY });
+        BOOL trailing = affinity == Affinity::Backward && position;
+        DWRITE_HIT_TEST_METRICS hit{};
+        float x{}, y{};
+        check_hresult(layout->HitTestTextPosition(position - trailing, trailing, &x, &y, &hit));
+        auto pad = Padding();
+        return { x + float(pad.Left), y + float(pad.Top), 0, hit.height };
+    }
+
+    TextBlock::Position TextBlock::hit_text(winrt::Windows::Foundation::Point pt)
+    {
+        auto const& value = content();
+        if (!layout) format(bounds.Width > 0 ? RenderSize() : Size{ INFINITY, INFINITY });
+        auto pad = Padding();
+        DWRITE_HIT_TEST_METRICS hit{};
+        BOOL trailing{}, inside{};
+        check_hresult(layout->HitTestPoint(pt.X - float(pad.Left), pt.Y - float(pad.Top), &trailing, &inside, &hit));
+        return pointer(value.position(hit.textPosition + (trailing ? hit.length : 0)),
+            trailing ? Affinity::Backward : Affinity::Forward);
+    }
+
+    void TextBlock::Select(Position const& a, Position const& b)
+    {
+        if (!a || !b || a.VisualParent() != view() || b.VisualParent() != view()) throw hresult_invalid_argument();
+        auto const& value = content();
+        auto low = std::min(a.Offset(), b.Offset()), high = std::max(a.Offset(), b.Offset());
+        if (low < 0 || high > value.end()) throw hresult_invalid_argument();
+        if (low == start && high == end) return;
+        start = low;
+        end = high;
+        auto offset = value.index(start);
+        auto selected = hstring(std::wstring_view(value.text).substr(offset, value.index(end) - offset));
+        update(SelectedTextDescriptor, Source::Inherited, box_value(selected));
+        InvalidateMeasure();
+        auto args = make_self<Xaml::implementation::RoutedEventArgs>();
+        args->original.set(self());
+        raise<Xaml::RoutedEventHandler>(L"Microsoft.UI.Xaml.Controls.TextBlock.SelectionChanged",
+            self(), args.as<Xaml::RoutedEventArgs>());
+    }
+
+    void TextBlock::CopySelectionToClipboard()
+    {
+        auto text = SelectedText();
+        if (text.empty()) return;
+        namespace data = winrt::Windows::ApplicationModel::DataTransfer;
+        data::DataPackage package;
+        package.SetText(text);
+        data::Clipboard::SetContent(package);
+    }
+}
