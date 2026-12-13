@@ -6,10 +6,12 @@
 #include "runtime/Geometry/GeometryDrawing.h"
 #include "runtime/DoubleCollection/DoubleCollection.mux.h"
 #include "runtime/GeometryCollection/GeometryCollection.mux.h"
+#include "runtime/GradientStopCollection/GradientStopCollection.mux.h"
 #include "runtime/PathFigureCollection/PathFigureCollection.mux.h"
 #include "runtime/PathSegmentCollection/PathSegmentCollection.mux.h"
 #include "runtime/PointCollection/PointCollection.mux.h"
 #include "runtime/Transform/Transform.mux.h"
+#include "runtime/TransformCollection/TransformCollection.mux.h"
 
 #include <variant>
 
@@ -51,9 +53,59 @@ namespace mux::runtime::geometry
         }
     }
 
+    namespace
+    {
+        // Other media collections have a single TrackedVector hook. Preserve
+        // its owner and install just one shared listener list per collection.
+        template<class Collection>
+        struct CollectionObserver
+        {
+            using List = typename Collection::List;
+            typename Collection::Hook previous;
+            Listeners listeners;
+
+            void operator()(List const& before, List const& after)
+            {
+                if (previous) previous(before, after);
+                listeners.notify();
+            }
+
+            static void attach(Collection& collection, std::shared_ptr<Invalidate> const& callback)
+            {
+                auto& hook = collection.changed;
+                auto observer = hook.template target<CollectionObserver>();
+                if (!observer)
+                {
+                    hook = CollectionObserver{ hook, {} };
+                    observer = hook.template target<CollectionObserver>();
+                }
+                observer->listeners.watch(callback);
+            }
+        };
+    }
+
+    void Subscriptions::watch(media::GradientStopCollection const& stops)
+    {
+        if (!callback || !stops || !lists.insert(get_abi(stops)).second) return;
+        using Stops = media::implementation::GradientStopCollection;
+        CollectionObserver<Stops>::attach(*get_self<Stops>(stops), callback);
+        for (auto const& stop : stops)
+            watch(stop, { media::GradientStop::ColorProperty(), media::GradientStop::OffsetProperty() });
+    }
+
     void Subscriptions::watch(media::Transform const& transform)
     {
         if (!callback || !transform) return;
+        if (auto group = transform.try_as<media::TransformGroup>())
+        {
+            watch(group, { media::TransformGroup::ChildrenProperty() });
+            auto children = group.Children();
+            if (!children || !lists.insert(get_abi(children)).second) return;
+            using Transforms = media::implementation::TransformCollection;
+            CollectionObserver<Transforms>::attach(*get_self<Transforms>(children), callback);
+            for (auto const& child : children) watch(child);
+            return;
+        }
         for (auto key : properties)
             if (!key->attached && key->owner.ends_with(L"Transform") && key->applies(transform))
                 watch(transform, { property(*key) });

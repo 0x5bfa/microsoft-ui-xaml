@@ -64,9 +64,7 @@ namespace winrt::Microsoft::UI::Xaml::Shapes::implementation
                     Media::LinearGradientBrush::EndPointProperty() });
                 changes.watch(gradient.Transform());
                 changes.watch(gradient.RelativeTransform());
-                if (auto stops = gradient.GradientStops())
-                    for (auto const& stop : stops)
-                        changes.watch(stop, { Media::GradientStop::ColorProperty(), Media::GradientStop::OffsetProperty() });
+                changes.watch(gradient.GradientStops());
             }
         }
     }

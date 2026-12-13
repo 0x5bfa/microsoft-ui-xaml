@@ -24,6 +24,7 @@ namespace mux::runtime::geometry
 
         void watch(xaml::DependencyObject const&, std::initializer_list<Identifier> keys);
         void watch(xaml::Media::Transform const&);
+        void watch(xaml::Media::GradientStopCollection const&);
         void watch(xaml::Media::DoubleCollection const&);
         void watch(xaml::Media::PointCollection const&);
 
