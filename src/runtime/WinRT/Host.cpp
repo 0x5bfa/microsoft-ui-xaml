@@ -168,6 +168,12 @@ namespace mux::runtime
                 visual.Arrange({ 0, 0, size.Width, size.Height });
                 if (root && root.Content() == visual) Node::node(visual).draw(frame, 1);
             }
+            if (root && !dirty && !overlays.empty())
+            {
+                auto snapshot = overlays;
+                for (auto& layer : snapshot)
+                    if (root && layer.presenter.XamlRoot() == root) layer.draw(frame, size);
+            }
             if (root && !dirty && !entering.empty())
             {
                 for (auto const& weak : std::exchange(entering, {}))

@@ -45,9 +45,9 @@ namespace mux::runtime
     bool Host::navigate(bool reverse, bool entering)
     {
         if (!root || closing) return false;
-        auto scope = root.Content();
+        auto scope = overlays.empty() ? root.Content() : overlays.back().presenter.as<Visual>();
         auto current = entering ? Visual{ nullptr } : focused.get();
-        bool cycle{};
+        bool cycle = !overlays.empty();
         for (auto item = current; item; item = Node::node(item).visual_parent())
         {
             if (item.TabFocusNavigation() != xaml::Input::KeyboardNavigationMode::Cycle) continue;
@@ -69,6 +69,12 @@ namespace mux::runtime
 
     bool Host::key(Key value, bool down, winrt::Windows::UI::Core::CorePhysicalKeyStatus status)
     {
+        if (down && value == Key::Escape && !overlays.empty())
+        {
+            auto flyout = overlays.back().flyout;
+            flyout.Hide();
+            return true;
+        }
         auto target = focused.get();
         if (!target || !root) return false;
         auto args = make_self<xaml::Input::implementation::KeyRoutedEventArgs>();

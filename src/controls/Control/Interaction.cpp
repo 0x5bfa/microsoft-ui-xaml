@@ -116,28 +116,3 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             overridable().OnContentTemplateSelectorChanged(old.try_as<DataTemplateSelector>(), next.try_as<DataTemplateSelector>());
     }
 }
-
-namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
-{
-    using namespace mux::runtime;
-    using Handler = winrt::Windows::Foundation::EventHandler<Object>;
-
-    void FlyoutBase::ShowAt(Xaml::FrameworkElement const& value)
-    {
-        if (!value) throw hresult_invalid_argument();
-        if (IsOpen()) return;
-        root = value.XamlRoot();
-        auto sender = get_strong().as<Object>();
-        raise<Handler>(L"Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase.Opening", sender, Object{ nullptr });
-        update(IsOpenDescriptor, Source::Inherited, box_value(true));
-        raise<Handler>(L"Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase.Opened", sender, Object{ nullptr });
-    }
-
-    void FlyoutBase::Hide()
-    {
-        if (!IsOpen()) return;
-        update(IsOpenDescriptor, Source::Inherited, box_value(false));
-        root = {};
-        raise<Handler>(L"Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase.Closed", get_strong().as<Object>(), Object{ nullptr });
-    }
-}

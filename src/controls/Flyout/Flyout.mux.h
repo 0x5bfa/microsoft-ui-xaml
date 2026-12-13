@@ -7,5 +7,9 @@
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
-    struct Flyout : generated::FlyoutT<Flyout> {};
+    struct Flyout : generated::FlyoutT<Flyout>
+    {
+        Controls::Control CreatePresenter() override;
+        void replaced(Property const&, Object const&, Object const&) override;
+    };
 }

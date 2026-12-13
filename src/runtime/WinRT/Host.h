@@ -102,6 +102,14 @@ namespace mux::runtime
         bool capture(Visual const&, Pointer const&);
         void release_capture(Visual const&, Pointer const& = nullptr);
         void update_captures(Visual const&);
+        struct Overlay
+        {
+            xaml::Controls::Primitives::FlyoutBase flyout;
+            xaml::Controls::Control presenter;
+            winrt::weak_ref<Visual> previous;
+            void draw(Surface&, Size) const;
+        };
+        std::vector<Overlay> overlays;
         std::map<uint32_t, std::shared_ptr<PointerState>> pointers;
         std::shared_ptr<PointerConnection> connection;
         bool message(UINT, WPARAM, LPARAM);

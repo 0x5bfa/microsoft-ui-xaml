@@ -16,7 +16,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         {
             ShowAt(target.as<Xaml::FrameworkElement>());
         }
-        void Hide();
+        static void ShowAttachedFlyout(Xaml::FrameworkElement const&);
+        static bool DefaultShouldConstrainToRootBounds() { return true; }
+        bool IsConstrainedToRootBounds() { return ShouldConstrainToRootBounds(); }
+        virtual Controls::Control CreatePresenter();
+        void Hide() { close(false); }
+        void close(bool force);
+        weak_ref<Controls::Control> presenter;
+    private:
         weak_ref<Xaml::XamlRoot> root;
+        bool opening{}, closing{}, detaching{};
     };
 }

@@ -250,8 +250,14 @@ namespace mux::runtime
         state->pointer = make<xaml::Input::implementation::Pointer>(point);
         state->modifiers = keys;
         state->samples = std::move(samples);
-        auto target = action == PointerAction::Exit ? Visual{ nullptr } :
-            Node::node(root.Content()).hit(position.X, position.Y);
+        auto scope = overlays.empty() ? root.Content() : overlays.back().presenter.as<Visual>();
+        auto target = action == PointerAction::Exit ? Visual{ nullptr } : Node::node(scope).hit(position.X, position.Y);
+        if (!target && !overlays.empty() && action == PointerAction::Down)
+        {
+            auto flyout = overlays.back().flyout;
+            flyout.Hide();
+            return true;
+        }
         if (action == PointerAction::Down) state->pressed = target;
         bool handled{};
         if (auto old = state->over.get(); old != target && action != PointerAction::Lost)
@@ -298,6 +304,13 @@ namespace mux::runtime
 
     void Host::leaving(Visual const& value)
     {
+        if (!overlays.empty())
+        {
+            auto snapshot = overlays;
+            for (auto const& layer : snapshot)
+                if (layer.flyout.Target() == value)
+                    get_self<xaml::Controls::Primitives::implementation::FlyoutBase>(layer.flyout)->close(true);
+        }
         if (focused.get() == value) focus(nullptr, xaml::FocusState::Unfocused);
         release_capture(value);
         auto snapshot = pointers;
