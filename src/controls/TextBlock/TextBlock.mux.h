@@ -3,6 +3,8 @@
 
 #pragma once
 
+namespace mux::runtime { struct AlphaMask; }
+
 #include "Controls.TextBlock.mux.g.h"
 #include "runtime/TextElement/TextContent.h"
 
@@ -25,6 +27,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Size MeasureOverride(Size const&) override;
         Size ArrangeOverride(Size const&) override;
         void paint(Surface&, Rect const&, double) override;
+        UI::Composition::CompositionBrush GetAlphaMask();
+        void render(Surface&, Rect const&, double);
+        std::shared_ptr<mux::runtime::AlphaMask> mask;
         void changed(Property const&) override;
         double BaselineOffset() const { return baseline; }
 

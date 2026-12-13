@@ -3,6 +3,8 @@
 
 #pragma once
 
+namespace mux::runtime { struct AlphaMask; }
+
 #include "Shapes.Shape.mux.g.h"
 #include "runtime/Geometry/GeometryDrawing.h"
 
@@ -33,15 +35,13 @@ namespace winrt::Microsoft::UI::Xaml::Shapes::implementation
 
     private:
         struct Drawing;
-        struct Mask;
         Drawing const& drawing(Size);
         mux::runtime::Affine stretch_matrix(Size, Drawing const&);
         void render(Surface&, Rect const&, double);
-        void update_mask();
 
         mux::runtime::tracker_ref<Media::DoubleCollection> dashes{ tracking };
         std::unique_ptr<Subscriptions> subscriptions;
         std::shared_ptr<Drawing> cached;
-        std::shared_ptr<Mask> mask;
+        std::shared_ptr<mux::runtime::AlphaMask> mask;
     };
 }

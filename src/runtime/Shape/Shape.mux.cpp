@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/WinRT/AlphaMask.h"
 #include "runtime/Shape/Shape.mux.h"
 #include "runtime/Transform/Transform.mux.h"
 
@@ -291,52 +292,19 @@ namespace winrt::Microsoft::UI::Xaml::Shapes::implementation
         submit(Stroke(), true);
     }
 
-    struct Shape::Mask
-    {
-        explicit Mask(composition::Compositor const& compositor)
-        {
-            frame.container = compositor.CreateContainerVisual();
-            source = compositor.CreateVisualSurface();
-            source.SourceVisual(frame.container);
-            auto alpha = compositor.CreateSurfaceBrush(source);
-            alpha.Stretch(composition::CompositionStretch::Fill);
-            brush = compositor.CreateMaskBrush();
-            brush.Source(compositor.CreateColorBrush({ 255, 255, 255, 255 }));
-            brush.Mask(alpha);
-        }
-
-        Surface frame;
-        composition::CompositionVisualSurface source{ nullptr };
-        composition::CompositionMaskBrush brush{ nullptr };
-    };
-
-    void Shape::update_mask()
-    {
-        // Draw into an independent visual so using the result for this
-        // element's own shadow cannot introduce a composition cycle.
-        auto size = RenderSize();
-        auto& frame = mask->frame;
-        frame.container.Children().RemoveAll();
-        frame.container.Size({ size.Width, size.Height });
-        if (size.Width <= 0 || size.Height <= 0) return;
-        mask->source.SourceSize({ size.Width, size.Height });
-        frame.scale = frame.scaleY = layoutScale;
-        render(frame, { 0, 0, size.Width, size.Height }, 1);
-    }
-
-    composition::CompositionBrush Shape::GetAlphaMask()
+    UI::Composition::CompositionBrush Shape::GetAlphaMask()
     {
         tracking.check_thread();
         auto compositor = GetVisualInternal().Compositor();
         if (!mask || mask->brush.Compositor() != compositor)
-            mask = std::make_shared<Mask>(compositor);
-        update_mask();
+            mask = std::make_shared<mux::runtime::AlphaMask>(compositor);
+        mask->update(RenderSize(), layoutScale, [this](auto& frame, auto area, double opacity) { render(frame, area, opacity); });
         return mask->brush;
     }
 
     void Shape::paint(Surface& surface, Rect const& rect, double opacity)
     {
         render(surface, rect, opacity);
-        if (mask) update_mask();
+        if (mask) mask->update(RenderSize(), layoutScale, [this](auto& frame, auto area, double alpha) { render(frame, area, alpha); });
     }
 }

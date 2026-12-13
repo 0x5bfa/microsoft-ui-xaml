@@ -3,6 +3,8 @@
 
 #pragma once
 
+namespace mux::runtime { struct AlphaMask; }
+
 #include "Controls.Image.mux.g.h"
 #include "runtime/ImageSource/ImageSource.mux.h"
 
@@ -15,6 +17,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Size MeasureOverride(Size const&) override;
         Size ArrangeOverride(Size const&) override;
         void paint(Surface&, Rect const&, double) override;
+        UI::Composition::CompositionBrush GetAlphaMask();
+        void render(Surface&, Rect const&, double);
+        std::shared_ptr<mux::runtime::AlphaMask> mask;
         void replaced(Property const&, Object const&, Object const&) override;
         void failed(hstring const&);
         mux::runtime::tracker_ref<Media::Brush> tint{ tracking };

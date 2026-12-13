@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/WinRT/AlphaMask.h"
 #include "controls/Image/Image.mux.h"
 #include "runtime/FrameworkElement/FrameworkElement.mux.h"
 #include "runtime/ImageSource/ImageSource.mux.h"
@@ -82,7 +83,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         return size;
     }
 
-    void Image::paint(Surface& surface, Rect const& rect, double opacity)
+    void Image::render(Surface& surface, Rect const& rect, double opacity)
     {
         auto bitmap = frame();
         if (!bitmap.pixels || !rect.Width || !rect.Height) return;
@@ -132,5 +133,21 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         };
         if (mask) surface.shape(fill, mask, opacity);
         else surface.submit(std::move(fill));
+    }
+
+    UI::Composition::CompositionBrush Image::GetAlphaMask()
+    {
+        tracking.check_thread();
+        auto compositor = GetVisualInternal().Compositor();
+        if (!mask || mask->brush.Compositor() != compositor)
+            mask = std::make_shared<mux::runtime::AlphaMask>(compositor);
+        mask->update(RenderSize(), layoutScale, [this](auto& frame, auto area, double opacity) { render(frame, area, opacity); });
+        return mask->brush;
+    }
+
+    void Image::paint(Surface& surface, Rect const& rect, double opacity)
+    {
+        render(surface, rect, opacity);
+        if (mask) mask->update(RenderSize(), layoutScale, [this](auto& frame, auto area, double alpha) { render(frame, area, alpha); });
     }
 }

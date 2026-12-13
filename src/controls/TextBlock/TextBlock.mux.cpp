@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/WinRT/AlphaMask.h"
 #include "controls/IsTextTrimmedChangedEventArgs/IsTextTrimmedChangedEventArgs.mux.h"
 #include "controls/TextBlock/TextBlock.mux.h"
 #include "runtime/FontFamily/FontFamily.mux.h"
@@ -184,7 +185,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         return highlights.get();
     }
 
-    void TextBlock::paint(Surface& surface, Rect const& rect, double opacity)
+    void TextBlock::render(Surface& surface, Rect const& rect, double opacity)
     {
         if (!layout || Text().empty()) return;
         auto padding = Padding();
@@ -243,5 +244,21 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             };
             surface.shape(fill, overlay.foreground, opacity);
         }
+    }
+
+    UI::Composition::CompositionBrush TextBlock::GetAlphaMask()
+    {
+        tracking.check_thread();
+        auto compositor = GetVisualInternal().Compositor();
+        if (!mask || mask->brush.Compositor() != compositor)
+            mask = std::make_shared<mux::runtime::AlphaMask>(compositor);
+        mask->update(RenderSize(), layoutScale, [this](auto& frame, auto area, double opacity) { render(frame, area, opacity); });
+        return mask->brush;
+    }
+
+    void TextBlock::paint(Surface& surface, Rect const& rect, double opacity)
+    {
+        render(surface, rect, opacity);
+        if (mask) mask->update(RenderSize(), layoutScale, [this](auto& frame, auto area, double alpha) { render(frame, area, alpha); });
     }
 }
