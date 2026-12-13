@@ -4,6 +4,7 @@
 #pragma once
 
 #include "Microsoft.UI.Private.Controls.ResizeGripperAutomationPeer.mux.g.h"
+#include "runtime/Resources/TabularStrings.h"
 
 namespace winrt::Microsoft::UI::Private::Controls::implementation
 {
@@ -15,7 +16,9 @@ namespace winrt::Microsoft::UI::Private::Controls::implementation
         hstring GetNameCore() override
         {
             if (auto name = AutomationPeer::GetNameCore(); !name.empty()) return name;
-            return Owner().as<Controls::ResizeGripper>().OwnerName();
+            auto name = mux::runtime::tabular_string(L"ResizeGripperName", L"Resize gripper");
+            auto gripper = Owner().try_as<Controls::ResizeGripper>();
+            return gripper ? mux::runtime::tabular_pair(L"ResizeGripperNameFormat", L"%1!s!, %2!s!", gripper.OwnerName(), name) : name;
         }
     };
 }

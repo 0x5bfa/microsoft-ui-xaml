@@ -16,6 +16,7 @@
 
 #ifdef MUX_PRERELEASE
 #include "controls/ItemsControl/ItemValues.h"
+#include "runtime/Resources/TabularStrings.h"
 #include <winrt/Microsoft.UI.Private.Controls.h>
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
@@ -219,13 +220,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
         if (auto group = data.try_as<Tabular::TableViewGroupInfo>())
         {
             Tabular::TableViewGroupHeader header;
+            header.DataContext(group);
             get_self<TableViewGroupHeader>(header)->expanded(group.IsExpandable(), group.IsExpanded());
             if (auto blueprint = GroupHeaderTemplate())
             {
                 header.ContentTemplate(blueprint);
                 header.Content(group);
             }
-            else header.Content(box_value(group.KeyText() + L" (" + group.ItemCountText() + L")"));
+            else header.Content(box_value(mux::runtime::tabular_pair(L"TableViewGroupHeaderNameFormat",
+                L"%1!s! %2!s!", group.KeyText(), group.ItemCountText())));
             header.Tapped([weak = get_weak(), key = make_weak(group)](auto const&, auto const& args)
             {
                 auto info = key.get();
