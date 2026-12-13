@@ -10,5 +10,7 @@
   "Controls.ProgressRing": "@fields",
   "Automation.Peers.ProgressRingAutomationPeer": "IsReadOnly LargeChange Maximum Minimum SmallChange Value SetValue",
   "Controls.PersonPicture": "@fields",
-  "Automation.Peers.PersonPictureAutomationPeer": ""
+  "Automation.Peers.PersonPictureAutomationPeer": "",
+  "Controls.TeachingTipClosedEventArgs": "*",
+  "Controls.TeachingTipClosingEventArgs": "*"
 }
