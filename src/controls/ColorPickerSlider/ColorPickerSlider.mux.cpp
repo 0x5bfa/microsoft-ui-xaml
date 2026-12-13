@@ -224,7 +224,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
     {
         auto number = to_hstring(static_cast<int>(std::round(Value())));
         if (ColorChannel() == Channel::Alpha)
-            return colorpicker::format(resource(L"ToolTipStringAlphaSlider"), { number });
+            return colorpicker::format(colorpicker::resource(L"ToolTipStringAlphaSlider"), { number });
 
         auto picker = GetParentColorPicker();
         std::wstring_view key;
@@ -235,8 +235,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         case Channel::Value: key = picker ? L"ToolTipStringValueSliderWithColorName" : L"ToolTipStringValueSliderWithoutColorName"; break;
         default: throw hresult_invalid_argument();
         }
-        if (!picker) return colorpicker::format(resource(key), { number });
+        if (!picker) return colorpicker::format(colorpicker::resource(key), { number });
         auto color = ColorFromRgba(HsvToRgb(with_value(current(picker), ColorChannel(), Value())));
-        return colorpicker::format(resource(key), { number, Xaml::implementation::ColorDisplayNameHelper::ToDisplayName(color) });
+        return colorpicker::format(colorpicker::resource(key), { number, Xaml::implementation::ColorDisplayNameHelper::ToDisplayName(color) });
     }
 }
