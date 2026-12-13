@@ -10,5 +10,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
     struct MonochromaticOverlayPresenter : generated::MonochromaticOverlayPresenterT<MonochromaticOverlayPresenter>
     {
         void paint(Surface& surface, Rect const& rect, double alpha) override;
+
+    private:
+        UI::Composition::CompositionEffectFactory overlayFactory{ nullptr };
+        winrt::Windows::UI::Color overlayColor{};
     };
 }

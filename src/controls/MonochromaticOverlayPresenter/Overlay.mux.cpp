@@ -3,6 +3,7 @@
 
 #include "Runtime.h"
 #include "MonochromaticOverlayPresenter.mux.h"
+#include "runtime/CompositionEffects/CompositionEffects.mux.h"
 #include "runtime/WinRT/Host.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
@@ -26,16 +27,27 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         Surface::Fill fill{ rect };
         fill.compositionOpacity = float(std::clamp(alpha, 0., 1.));
         auto color = ReplacementColor();
-        if (!color.A) fill.composition = original;
-        else
+        if (!overlayFactory || color != overlayColor || overlayFactory.Compositor() != compositor)
         {
-            // Replace RGB only. The source visual supplies the entire alpha channel.
-            color.A = 255;
-            auto mask = compositor.CreateMaskBrush();
-            mask.Source(compositor.CreateColorBrush(color));
-            mask.Mask(original);
-            fill.composition = mask;
+            auto effect = UI::Private::Composition::Effects::make_color_matrix();
+            effect.Source(UI::Composition::CompositionEffectSourceParameter{ L"source" });
+            // Transparent uses the identity matrix. Otherwise replace only RGB
+            // and preserve the source alpha, regardless of replacement opacity.
+            if (color.A)
+            {
+                UI::Private::Composition::Effects::Matrix5x4 matrix{};
+                matrix.M44 = 1;
+                matrix.M51 = color.R / 255.f;
+                matrix.M52 = color.G / 255.f;
+                matrix.M53 = color.B / 255.f;
+                effect.ColorMatrix(matrix);
+            }
+            overlayFactory = compositor.CreateEffectFactory(effect);
+            overlayColor = color;
         }
+        auto overlay = overlayFactory.CreateBrush();
+        overlay.SetSourceParameter(L"source", original);
+        fill.composition = overlay;
         surface.submit(std::move(fill));
     }
 }
