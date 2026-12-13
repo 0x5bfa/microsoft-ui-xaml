@@ -266,9 +266,15 @@ internal sealed partial class Generator(GenerationInput input)
     // Connect a class handler only when its routed event and its projected
     // override both exist. This also handles differences between channels.
     private readonly Dictionary<string, Method> routedOverrides = new(StringComparer.Ordinal);
+    private readonly HashSet<string> interactionEvents = new(StringComparer.Ordinal);
     private void ReadRoutedOverrides()
     {
         if (!classes.ContainsKey(input.Prefix + ".Controls.Control")) return;
+        if (input.Components.Any(c => c.Name == input.Prefix + ".InteractionBase"))
+        {
+            foreach (var callback in Declarations(Path.Combine(input.Templates, "InteractionBase.h")))
+                if (callback.Name.StartsWith("On", StringComparison.Ordinal)) interactionEvents.Add(callback.Name[2..]);
+        }
         var events = Declarations(Path.Combine(input.Templates, "UIElement.h"))
             .Where(m => !m.Static && m.ReturnType == "winrt::event_token")
             .Select(m => m.Name).ToHashSet(StringComparer.Ordinal);
@@ -459,10 +465,21 @@ internal sealed partial class Generator(GenerationInput input)
             if (stem == "UIElement" && routedOverrides.TryGetValue(add.Name, out var callback))
             {
                 string argument = callback.Parameters.Split(' ')[^1];
+                string interaction = id != null && interactionEvents.Contains(add.Name) ? $$"""
+                            auto owner = static_cast<D*>(this);
+                            if (owner->interactions.get())
+                                if (auto handlers = owner->interaction_handlers({{id.Name}}()))
+                                {
+                                    for (auto const& item : handlers)
+                                        item.template as<winrt::Microsoft::UI::Xaml::IInteractionBaseOverrides>().On{{add.Name}}(owner->self(), {{argument}});
+                                    return;
+                                }
+                    """ : "";
                 header.AppendLine($$"""
                         virtual void class_{{add.Name}}({{callback.Parameters}}) {}
                         void dispatch_{{add.Name}}({{callback.Parameters}})
                         {
+                    {{interaction}}
                             if (!::mux::runtime::handled({{argument}})) class_{{add.Name}}({{argument}});
                             this->template raise<{{handler}}>(L"{{model.Name}}.{{add.Name}}", static_cast<D*>(this)->self(), {{argument}});
                         }

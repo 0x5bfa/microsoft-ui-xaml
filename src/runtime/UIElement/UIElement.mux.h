@@ -145,6 +145,11 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         Xaml::Vector3Transition scaleTransition{ nullptr };
         Xaml::Vector3Transition ScaleTransition() { return scaleTransition; }
         void ScaleTransition(Xaml::Vector3Transition const& value) { scaleTransition = value; }
+        using InteractionVector = winrt::Windows::Foundation::Collections::IVector<Xaml::InteractionBase>;
+        InteractionVector Interactions();
+        mux::runtime::tracker_ref<InteractionVector> interactions{ tracking };
+        using InteractionList = winrt::Windows::Foundation::Collections::IVectorView<Xaml::InteractionBase>;
+        InteractionList interaction_handlers(Xaml::RoutedEvent const&);
         void StartBringIntoView();
         void StartBringIntoView(Xaml::BringIntoViewOptions const&);
         virtual void OnBringIntoViewRequested(Xaml::BringIntoViewRequestedEventArgs const&) {}

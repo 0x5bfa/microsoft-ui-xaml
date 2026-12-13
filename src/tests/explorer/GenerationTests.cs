@@ -65,6 +65,8 @@ public sealed class GenerationTests
         StringAssert.Contains(trace, "VisualStateManager_GoToState = 131,");
         Assert.IsFalse(trace.Contains("_Deleted", StringComparison.Ordinal));
         var events = Generated("UIElement.mux.g.h");
+        StringAssert.Contains(events, "owner->interaction_handlers(PointerPressedEvent())");
+        StringAssert.Contains(events, "IInteractionBaseOverrides>().OnPointerPressed(owner->self(),");
         StringAssert.Contains(events, """event_id<winrt::Microsoft::UI::Xaml::Input::KeyEventHandler>(L"Microsoft.UI.Xaml.UIElement.KeyDown")""");
         StringAssert.Contains(events, """event_id<winrt::Microsoft::UI::Xaml::Input::PointerEventHandler>(L"Microsoft.UI.Xaml.UIElement.PointerWheelChanged")""");
         StringAssert.DoesNotMatch(events, new System.Text.RegularExpressions.Regex(@"RoutedEvent \w+Event\(\) \{ throw"));
