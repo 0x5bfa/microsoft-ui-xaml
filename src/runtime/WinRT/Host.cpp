@@ -8,6 +8,7 @@
 #include "runtime/Shape/Shape.mux.h"
 #include "runtime/UIElement/UIElement.mux.h"
 #include "runtime/WinRT/Host.h"
+#include "runtime/XamlBindingHelper/Rendering.h"
 #include "runtime/XamlRoot/XamlRoot.mux.h"
 #include "runtime/XamlRootChangedEventArgs/XamlRootChangedEventArgs.mux.h"
 
@@ -344,6 +345,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 
     void UIElement::draw(Surface& surface, double alpha)
     {
+        if (mux::runtime::markup::rendering_suspended(*this)) return;
         if (Visibility() != Xaml::Visibility::Visible)
         {
             if (compositionState && compositionState->visible && compositionState->hide && compositionVisual && surface.container)
