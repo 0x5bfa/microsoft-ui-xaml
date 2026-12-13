@@ -437,12 +437,14 @@ namespace mux::runtime
             auto version = nodes.number();
             if (version != 12 && version != 10) throw hresult_not_implemented(L"XBF dictionary version");
             auto dict = get_self<xaml::implementation::ResourceDictionary>(value);
-            auto entries = [&]
+            auto entries = [&](bool implicit)
             {
                 for (auto count = nodes.number(); count; --count)
                 {
-                    auto key = string(nodes);
-                    if (version == 12) nodes.read<uint64_t>(); // Hash is an optimization of the old reader.
+                    auto name = string(nodes);
+                    // ResourceKeyStorage reserves bit zero for type keys.
+                    bool type = version == 12 ? (nodes.read<uint64_t>() & 1) != 0 : implicit;
+                    xaml::implementation::ResourceDictionary::Key key{ name, type };
                     auto offset = nodes.number();
                     stream(index, offset);
                     auto create = [self = shared_from_this(), scope, index, offset](Dictionary const& owner)
@@ -454,10 +456,10 @@ namespace mux::runtime
                     if (!dict->deferred.emplace(key, create).second) throw hresult_invalid_argument();
                 }
             };
-            entries();
+            entries(false);
             std::vector<hstring> eager;
             for (auto count = nodes.number(); count; --count) eager.push_back(string(nodes));
-            if (version == 10) entries(); // Older streams keep implicit style keys separately.
+            if (version == 10) entries(true); // Older streams keep implicit style keys separately.
             if (nodes.number() || (version == 10 && nodes.number()) || nodes.number())
                 throw hresult_not_implemented(L"Conditional XBF dictionary entries");
             for (auto const& key : eager) value.Lookup(box_value(key));

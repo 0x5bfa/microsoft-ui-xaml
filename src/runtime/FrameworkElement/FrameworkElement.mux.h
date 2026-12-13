@@ -31,6 +31,10 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         void prepare() override;
         void set_parsed_style(Object const&);
         std::optional<Object> resource(hstring const&);
+        std::optional<Object> resource_key(Object const& key);
+        void resolve_style(bool refresh);
+        mux::runtime::tracker_ref<Xaml::Style> implicitStyle{ tracking };
+        bool stylePrepared{};
         Dictionary Resources();
         void Resources(Dictionary const&);
         void SetThemeResourceBinding(Identifier const&, hstring const&);

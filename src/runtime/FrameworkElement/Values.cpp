@@ -228,6 +228,9 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     void FrameworkElement::local_write(Property const& key, bool clear)
     {
         resource_keys.erase(&key);
+        // A local null and an unset Style have the same projected value but
+        // only the latter participates in implicit style lookup.
+        if (&key == &StyleDescriptor && stylePrepared && !Style() && !pendingStyle) resolve_style(false);
         auto it = bindings.find(&key);
         if (it == bindings.end()) return;
         auto expression = it->second.get();
@@ -283,7 +286,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         if (&key == &StyleDescriptor)
         {
             pendingStyle = parsingStyle && !IsLoaded();
-            if (!pendingStyle) apply_style(value.try_as<Xaml::Style>());
+            if (!pendingStyle) resolve_style(true);
         }
     }
 
@@ -297,7 +300,32 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 
     void FrameworkElement::prepare()
     {
-        if (std::exchange(pendingStyle, false)) apply_style(Style());
+        if ((!stylePrepared && root.get()) || pendingStyle)
+        {
+            stylePrepared = true;
+            pendingStyle = false;
+            resolve_style(true);
+        }
+    }
+
+    void FrameworkElement::resolve_style(bool refresh)
+    {
+        auto style = Style();
+        if (style || ReadLocalValue(StyleProperty()) != Xaml::DependencyProperty::UnsetValue())
+        {
+            auto previous = implicitStyle.get();
+            implicitStyle.set(nullptr);
+            if (previous || refresh || themedStyle) apply_style(style);
+            return;
+        }
+        // An implicit style participates in effective values without setting
+        // the Style DP or colliding with a string resource of the same name.
+        auto key = box_value(TypeName{ get_class_name(element()), winrt::Windows::UI::Xaml::Interop::TypeKind::Metadata });
+        if (auto value = resource_key(key)) style = value->as<Xaml::Style>();
+        if (style == implicitStyle.get() && !refresh && !themedStyle) return;
+        if (style) style.Seal();
+        implicitStyle.set(style);
+        apply_style(style);
     }
 
     void FrameworkElement::apply_style(Xaml::Style const& style)
@@ -363,7 +391,12 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 
     std::optional<Object> FrameworkElement::resource(hstring const& name)
     {
-        auto key = box_value(name);
+        return resource_key(box_value(name));
+    }
+
+    std::optional<Object> FrameworkElement::resource_key(Object const& key)
+    {
+        auto name = ResourceDictionary::Key::from(key);
         std::optional<Object> value;
         auto resolve = [&](Dictionary const& dict)
         {
@@ -386,7 +419,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             theme = owner ? owner.ActualTheme() : DefaultActualTheme();
         }
         update(ActualThemeDescriptor, Source::Inherited, box_value(theme));
-        if (themedStyle && !pendingStyle) apply_style(Style());
+        if ((stylePrepared || themedStyle) && !pendingStyle) resolve_style(false);
         auto keys = resource_keys;
         for (auto& [property, name] : keys)
         {
@@ -439,7 +472,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         for (auto& w : copy) if (auto fe = w.get()) get_self<FrameworkElement>(fe)->refresh_resources();
     }
 
-    bool ResourceDictionary::store_item(hstring const& name, Object const& value)
+    bool ResourceDictionary::store_item(Key const& name, Object const& value)
     {
         auto old = items.find(name);
         auto previous = old == items.end() ? Object{ nullptr } : old->second.get();
@@ -460,14 +493,14 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 
     bool ResourceDictionary::Insert(Object const& key, Object const& value)
     {
-        bool replaced = store_item(unbox_value<hstring>(key), value);
+        bool replaced = store_item(Key::from(key), value);
         refresh();
         return replaced;
     }
 
     void ResourceDictionary::Remove(Object const& key)
     {
-        auto name = unbox_value<hstring>(key);
+        auto name = Key::from(key);
         if (auto entry = items.find(name); entry != items.end())
         {
             if (auto child = entry->second.get().try_as<Xaml::UIElement>()) UIElement::node(child).association = {};
@@ -488,7 +521,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 
     Xaml::ResourceDictionary ResourceDictionary::find(Object const& key, Xaml::FrameworkElement const& target)
     {
-        auto name = unbox_value<hstring>(key);
+        auto name = Key::from(key);
         auto theme = target ? target.ActualTheme() : Xaml::ElementTheme::Default;
         if (theme == Xaml::ElementTheme::Default) theme = FrameworkElement::DefaultActualTheme();
         HIGHCONTRASTW contrast{ sizeof(HIGHCONTRASTW) };
@@ -540,10 +573,10 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         auto dict = find(key);
         if (!dict) if (auto system = Application::system_resources()) dict = get_self<ResourceDictionary>(system)->find(key);
         if (!dict) throw hresult_out_of_bounds();
-        return get_self<ResourceDictionary>(dict)->lookup_local(unbox_value<hstring>(key));
+        return get_self<ResourceDictionary>(dict)->lookup_local(Key::from(key));
     }
 
-    Object ResourceDictionary::lookup_local(hstring const& name)
+    Object ResourceDictionary::lookup_local(Key name)
     {
         if (auto it = items.find(name); it != items.end()) return it->second.get();
         if (auto it = deferred.find(name); it != deferred.end())
@@ -552,8 +585,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             if (!realizing.insert(name).second) throw hresult_invalid_argument(L"Circular XBF resource");
             struct Reset
             {
-                std::set<hstring>& active;
-                hstring const& key;
+                std::set<Key>& active;
+                Key const& key;
                 ~Reset() { active.erase(key); }
             } reset{ realizing, name };
             auto value = create(get_strong().as<Xaml::ResourceDictionary>());

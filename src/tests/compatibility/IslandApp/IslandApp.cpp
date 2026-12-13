@@ -100,7 +100,7 @@ namespace
     }
 
     void navigation();
-    void button_states();
+    void button_states(bool implicit);
 
     struct App : xaml::ApplicationT<App, xaml::Markup::IXamlMetadataProvider>
     {
@@ -246,7 +246,7 @@ namespace
             {
                 if (scenario == L"resources") verify_resources();
                 if (scenario == L"navigation") navigation();
-                if (scenario == L"states") button_states();
+                if (scenario == L"states" || scenario == L"implicit") button_states(scenario == L"implicit");
                 sequence += 'Q';
                 xaml::Application::Current().Exit();
             }));
@@ -265,7 +265,7 @@ namespace
             CHECK(xaml::Application::Current());
         });
         CHECK(!xaml::Application::Current());
-        if (scenario == L"metadata" || scenario == L"resources" || scenario == L"navigation" || scenario == L"states")
+        if (scenario == L"metadata" || scenario == L"resources" || scenario == L"navigation" || scenario == L"states" || scenario == L"implicit")
         {
             // The legacy process-wide metadata cache can still own the outer after
             // the queue has stopped. Preserve the release point in the trace.
@@ -484,7 +484,7 @@ namespace
         std::printf("result focus %s\n", trace.c_str());
     }
 
-    void button_states()
+    void button_states(bool implicit)
     {
         namespace c = xaml::Controls;
         using Vsm = xaml::VisualStateManager;
@@ -496,12 +496,17 @@ namespace
             Island island(0, { 255, 0, 0, 0 }, true);
             island.panel.Width(120);
             c::Button button;
-            button.Style(resources.Lookup(box_value(L"DefaultButtonStyle")).as<xaml::Style>());
+            namespace interop = winrt::Windows::UI::Xaml::Interop;
+            auto name = get_class_name(button);
+            auto type = box_value(interop::TypeName{ name, interop::TypeKind::Metadata });
+            CHECK(resources.HasKey(type) && !resources.HasKey(box_value(name)));
+            if (!implicit) button.Style(resources.Lookup(box_value(L"DefaultButtonStyle")).as<xaml::Style>());
             button.Measure({ 120, 40 });
-            CHECK(button.DesiredSize().Width == 24 && button.DesiredSize().Height == 13);
+            CHECK(button.DesiredSize().Width == (implicit ? 0 : 24) && button.DesiredSize().Height == (implicit ? 0 : 13));
             island.panel.Child(button);
             until([&] { return button.IsLoaded() && button.ActualWidth() > 0; }, "button layout");
             CHECK(button.ActualWidth() == 24 && button.ActualHeight() == 13);
+            CHECK(button.Template() && !!button.Style() == !implicit);
             auto presenter = button.as<c::IControlProtected>().GetTemplateChild(L"ContentPresenter").as<c::ContentPresenter>();
             released = presenter;
             auto groups = Vsm::GetVisualStateGroups(presenter);
@@ -550,7 +555,7 @@ namespace
             island.close();
         }
         until([&] { return !released.get(); }, "presenter release");
-        std::printf("result states 24 13 %s released\n", trace.c_str());
+        std::printf("result %s 24 13 %s released\n", implicit ? "implicit" : "states", trace.c_str());
     }
 
     void navigation()
@@ -973,7 +978,7 @@ int wmain(int argc, wchar_t** argv) try
         winrt_activation_handler = activate;
     }
     auto scenario = std::wstring_view(argv[1]);
-    if (scenario == L"app" || scenario == L"metadata" || scenario == L"themes" || scenario == L"resources" || scenario == L"navigation" || scenario == L"states") application(scenario);
+    if (scenario == L"app" || scenario == L"metadata" || scenario == L"themes" || scenario == L"resources" || scenario == L"navigation" || scenario == L"states" || scenario == L"implicit") application(scenario);
     else if (scenario == L"pixels") pixels();
     else if (scenario == L"reconnect") reconnect();
     else if (scenario == L"keyboard") keyboard();

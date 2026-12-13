@@ -9,6 +9,29 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 {
     struct ResourceDictionary : ResourceDictionaryT<ResourceDictionary, DependencyObject>
     {
+        struct Key
+        {
+            hstring name;
+            bool type{};
+            Key(hstring const& value, bool implicit = false) : name(value), type(implicit) {}
+            static Key from(Object const& value)
+            {
+                using Type = mux::runtime::TypeName;
+                if (auto info = value.try_as<winrt::Windows::Foundation::IReference<Type>>())
+                    return { info.Value().Name, true };
+                return unbox_value<hstring>(value);
+            }
+            Object box() const
+            {
+                if (type) return box_value(mux::runtime::TypeName{ name, winrt::Windows::UI::Xaml::Interop::TypeKind::Metadata });
+                return box_value(name);
+            }
+            bool operator<(Key const& other) const
+            {
+                return type == other.type ? name < other.name : type < other.type;
+            }
+        };
+
         using Uri = winrt::Windows::Foundation::Uri;
         using Map = winrt::Windows::Foundation::Collections::IMap<Object, Object>;
         using List = winrt::Windows::Foundation::Collections::IVector<Xaml::ResourceDictionary>;
@@ -20,29 +43,29 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         uint32_t Size() { return uint32_t(items.size() + deferred.size()); }
         bool HasKey(Object const& key);
         Xaml::ResourceDictionary find(Object const& key, Xaml::FrameworkElement const& target = nullptr);
-        Object lookup_local(hstring const& name);
+        Object lookup_local(Key name);
         bool themeMap{}, loading{};
         auto GetView()
         {
-            while (!deferred.empty()) Lookup(box_value(deferred.begin()->first));
+            while (!deferred.empty()) lookup_local(deferred.begin()->first);
             auto map = single_threaded_map<Object, Object>();
-            for (auto& [name, item] : items) map.Insert(box_value(name), item.get());
+            for (auto& [name, item] : items) map.Insert(name.box(), item.get());
             return map.GetView();
         }
         auto First() { return GetView().First(); }
         bool Insert(Object const& key, Object const& value);
         void Remove(Object const& key);
         void Clear();
-        bool store_item(hstring const&, Object const&);
+        bool store_item(Key const&, Object const&);
         void refresh();
         using Create = std::function<Object(Xaml::ResourceDictionary const&)>;
-        std::map<hstring, Create> deferred;
-        std::set<hstring> realizing;
+        std::map<Key, Create> deferred;
+        std::set<Key> realizing;
         void watch(Xaml::FrameworkElement const&);
         Uri source{ nullptr };
         List merged{ nullptr };
         mux::runtime::tracker_ref<Xaml::ResourceDictionary> themes{ tracking };
-        std::map<hstring, mux::runtime::tracker_ref<Object>> items;
+        std::map<Key, mux::runtime::tracker_ref<Object>> items;
         std::vector<weak_ref<Xaml::FrameworkElement>> watchers;
     };
 }

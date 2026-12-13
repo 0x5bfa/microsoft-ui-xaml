@@ -526,6 +526,47 @@ namespace
         CHECK(provider.ToggleState() == ui::Automation::ToggleState::On && toggle.IsChecked().Value());
     }
 
+    void implicit_style()
+    {
+        auto width = ui::FrameworkElement::WidthProperty();
+        auto styleDP = ui::FrameworkElement::StyleProperty();
+        controls::Button button;
+        controls::Grid root;
+        root.Children().Append(button);
+        auto name = get_class_name(button);
+        TypeName type{ name, winrt::Windows::UI::Xaml::Interop::TypeKind::Metadata };
+        auto makeStyle = [&](double value)
+        {
+            ui::Style result(type);
+            result.Setters().Append(ui::Setter(width, box_value(value)));
+            return result;
+        };
+        auto dict = root.Resources();
+        dict.Insert(box_value(name), box_value(19.));
+        dict.Insert(box_value(type), makeStyle(24));
+        Host host({ 120, 40 });
+        host.content(root);
+        host.render();
+        CHECK(button.Width() == 24 && !button.Style());
+        CHECK(button.ReadLocalValue(styleDP) == ui::DependencyProperty::UnsetValue());
+        CHECK(unbox_value<double>(dict.Lookup(box_value(name))) == 19);
+        CHECK(dict.Size() == 2 && dict.HasKey(box_value(type)));
+        button.Resources().Insert(box_value(type), makeStyle(37));
+        CHECK(button.Width() == 37);
+        button.Style(makeStyle(42));
+        CHECK(button.Width() == 42);
+        button.ClearValue(styleDP);
+        CHECK(button.Width() == 37);
+        button.Style(nullptr);
+        CHECK(std::isnan(button.Width()) && !button.ReadLocalValue(styleDP));
+        button.ClearValue(styleDP);
+        CHECK(button.Width() == 37);
+        button.Resources().Remove(box_value(type));
+        CHECK(button.Width() == 24);
+        dict.Remove(box_value(type));
+        CHECK(std::isnan(button.Width()) && dict.Size() == 1);
+    }
+
     void presenter()
     {
         controls::ContentPresenter presenter;
@@ -748,6 +789,7 @@ int wmain(int argc, wchar_t** argv) try
     std::puts("HWND UI Automation client passed");
     accessibility();
     std::puts("automation tree, relationships and patterns passed");
+    implicit_style();
     presenter();
     navigation();
     std::puts("presenter, navigation and toggle passed");
