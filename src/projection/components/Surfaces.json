@@ -2,5 +2,6 @@
   "Media.Imaging.XamlRenderingBackgroundTask": "*",
   "Controls.SwapChainPanel": "CreateCoreIndependentInputSource",
   "Controls.SwapChainBackgroundPanel": "*",
-  "Media.Imaging.SurfaceImageSource": "*"
+  "Media.Imaging.SurfaceImageSource": "*",
+  "Media.Imaging.VirtualSurfaceImageSource": "*"
 }
