@@ -1,6 +1,7 @@
 {
   "Markup.MarkupExtension": "*",
   "Markup.ProvideValueTargetProperty": "*",
+  "Markup.XamlBindingHelper": "SuspendRendering ResumeRendering ConvertValue SetPropertyFromString SetPropertyFromBoolean SetPropertyFromChar16 SetPropertyFromDateTime SetPropertyFromDouble SetPropertyFromInt32 SetPropertyFromUInt32 SetPropertyFromInt64 SetPropertyFromUInt64 SetPropertyFromSingle SetPropertyFromPoint SetPropertyFromRect SetPropertyFromSize SetPropertyFromTimeSpan SetPropertyFromByte SetPropertyFromUri SetPropertyFromObject SetPropertyFromThickness SetPropertyFromCornerRadius SetPropertyFromColor",
   "Markup.XamlMarkupHelper": "*",
   "Resources.CustomXamlResourceLoader": "*"
 }
