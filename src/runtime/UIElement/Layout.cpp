@@ -20,53 +20,6 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 {
     using namespace mux::runtime;
 
-    static Identifier color_property(Media::Brush const& brush)
-    {
-        if (brush.try_as<Media::SolidColorBrush>()) return Media::SolidColorBrush::ColorProperty();
-        if (brush.try_as<Media::XamlCompositionBrushBase>()) return Media::XamlCompositionBrushBase::FallbackColorProperty();
-        return nullptr;
-    }
-
-    void UIElement::BrushSubscription::disconnect() noexcept
-    {
-        try
-        {
-            if (auto value = brush.get())
-            {
-                value.UnregisterPropertyChangedCallback(Media::Brush::OpacityProperty(), opacity);
-                if (color) value.UnregisterPropertyChangedCallback(color_property(value), color);
-            }
-        }
-        catch (hresult_error const&) { /* The brush has disconnected. */ }
-    }
-
-    UIElement::~UIElement()
-    {
-        for (auto& [key, entry] : brushes) entry.disconnect();
-    }
-
-    void UIElement::replaced(Property const& key, Object const&, Object const& next)
-    {
-        if (auto it = brushes.find(&key); it != brushes.end())
-        {
-            it->second.disconnect();
-            brushes.erase(it);
-        }
-        if (key.excludedFromVisualTree || !next) return;
-        if (auto brush = next.try_as<Media::Brush>())
-        {
-            auto& entry = brushes[&key];
-            entry.brush = brush;
-            Xaml::DependencyPropertyChangedCallback invalidate = [weak = get_weak()](auto&, auto&)
-            {
-                if (auto target = weak.get()) target->InvalidateMeasure();
-            };
-            entry.opacity = brush.RegisterPropertyChangedCallback(Media::Brush::OpacityProperty(), invalidate);
-            if (auto property = color_property(brush))
-                entry.color = brush.RegisterPropertyChangedCallback(property, invalidate);
-        }
-    }
-
     void UIElement::changed(Property const&) { InvalidateMeasure(); }
 
     void UIElement::validate_child(Visual const& value)

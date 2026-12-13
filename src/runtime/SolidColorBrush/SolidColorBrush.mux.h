@@ -29,6 +29,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
                 else if (&property == &OpacityDescriptor) state->opacity = Opacity();
                 else retain_publication();
             }
+            Brush::changed(property);
         }
 
         void retain_publication() override

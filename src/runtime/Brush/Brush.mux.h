@@ -7,5 +7,13 @@
 
 namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {
-    struct Brush : generated::BrushT<Brush> {};
+    struct Brush : generated::BrushT<Brush>
+    {
+        event<delegate<bool>> invalidated;
+
+        void changed(Property const& property) override
+        {
+            invalidated(property.name == L"GradientStops");
+        }
+    };
 }

@@ -43,13 +43,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         static bool DefaultIsHoldingEnabled() { return true; }
         ~UIElement();
         void replaced(Property const&, Object const&, Object const&) override;
-        struct BrushSubscription
-        {
-            weak_ref<Media::Brush> brush;
-            int64_t opacity{}, color{};
-            void disconnect() noexcept;
-        };
-        std::map<Property const*, BrushSubscription> brushes;
+        struct BrushSubscription;
+        std::map<Property const*, std::shared_ptr<BrushSubscription>> brushes;
         void changed(Property const&) override;
         void validate_child(Visual const&);
         void adopt(Visual const&);
