@@ -1,5 +1,6 @@
 {
   "Printing.AddPagesEventArgs": "*",
   "Printing.GetPreviewPageEventArgs": "*",
-  "Printing.PaginateEventArgs": "*"
+  "Printing.PaginateEventArgs": "*",
+  "Printing.PrintDocument": "AddPage AddPagesComplete SetPreviewPageCount SetPreviewPage InvalidatePreview"
 }
