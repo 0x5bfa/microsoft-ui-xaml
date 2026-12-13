@@ -5,7 +5,6 @@
 #include "runtime/DebugSettings/DebugSettings.mux.h"
 #include "controls/FlyoutBase/FlyoutBase.mux.h"
 #include <winrt/Windows.Media.Playback.h>
-#include "controls/Control/Control.mux.h"
 #include "controls/ControlTemplate/ControlTemplate.mux.h"
 #include "controls/ItemsPanelTemplate/ItemsPanelTemplate.mux.h"
 #include "runtime/Application/Application.mux.h"
@@ -539,7 +538,7 @@ namespace mux::runtime
 
         void template_binding(Control const& parent, Object const& target, uint16_t id, Identifier const& source)
         {
-            auto control = get_self<xaml::Controls::implementation::Control>(parent);
+            using Template = xaml::Controls::implementation::ControlTemplate;
             auto stable = uint16_t(id & 0x7fff);
             auto field = id & 0x8000 ? nullptr : local_member(id);
             // Projected members like Border.Child have a setter but no template
@@ -556,11 +555,10 @@ namespace mux::runtime
                         else set_member(child, stable, value);
                     }
                 };
-                apply(parent, source);
-                control->templateTokens.emplace_back(source, parent.RegisterPropertyChangedCallback(source, apply));
+                Template::bind(parent, source, apply);
                 return;
             }
-            control->template_binding(target.as<Element>(), property_reference(id, target), source);
+            Template::bind(parent, source, target.as<Element>(), property_reference(id, target));
         }
 
         Object get(Object const& owner, uint16_t id)

@@ -2,7 +2,6 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "controls/Control/Control.mux.h"
 #include "runtime/Collections/TrackedVector.h"
 #include "runtime/DependencyObject/DependencyObject.mux.h"
 #include "runtime/FrameworkElement/FrameworkElement.mux.h"
@@ -79,18 +78,12 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         }
     }
 
-    bool FrameworkElement::GoToElementStateCore(hstring const& name, bool transitions)
-    {
-        auto control = self().try_as<Xaml::Controls::Control>();
-        if (!control) return false;
-        auto child = get_self<Controls::implementation::Control>(control)->visual.get().try_as<Xaml::FrameworkElement>();
-        return child && Manager::change(control, child, name, transitions);
-    }
+    bool FrameworkElement::GoToElementStateCore(hstring const&, bool) { return false; }
 
     bool Manager::GoToState(Control const& control, hstring const& name, bool transitions)
     {
         if (!control) throw hresult_invalid_argument();
-        return get_self<Controls::implementation::Control>(control)->go_to_state(name, transitions);
+        return get_self<FrameworkElement>(control.as<Xaml::FrameworkElement>())->go_to_state(name, transitions);
     }
 
     bool Manager::change(Control const& control, Element const& root, hstring const& name, bool transitions)

@@ -13,6 +13,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void engagement_changed();
         bool engaged{};
         bool ApplyTemplate();
+        bool GoToElementStateCore(hstring const&, bool) override;
         void apply_validation();
         void prepare() override
         {

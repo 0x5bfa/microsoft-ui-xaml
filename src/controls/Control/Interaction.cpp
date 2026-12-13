@@ -9,6 +9,7 @@
 #include "controls/UserControl/UserControl.mux.h"
 #include "runtime/DependencyPropertyChangedEventArgs/DependencyPropertyChangedEventArgs.mux.h"
 #include "runtime/FrameworkElement/FrameworkElement.mux.h"
+#include "runtime/VisualStateManager/VisualStateManager.mux.h"
 #include "runtime/WinRT/Host.h"
 #include "controls/ItemsControl/ItemValues.h"
 
@@ -38,6 +39,29 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
     }
 
+    bool Control::GoToElementStateCore(hstring const& name, bool transitions)
+    {
+        auto child = visual.get().try_as<Xaml::FrameworkElement>();
+        return child && Xaml::implementation::VisualStateManager::change(
+            self().as<Controls::Control>(), child, name, transitions);
+    }
+
+    void ControlTemplate::bind(Controls::Control const& parent, Identifier const& source,
+        Xaml::DependencyPropertyChangedCallback const& apply)
+    {
+        apply(parent, source);
+        auto& tokens = get_self<Control>(parent)->templateTokens;
+        auto token = parent.RegisterPropertyChangedCallback(source, apply);
+        try { tokens.emplace_back(source, token); }
+        catch (...) { parent.UnregisterPropertyChangedCallback(source, token); throw; }
+    }
+
+    void ControlTemplate::bind(Controls::Control const& parent, Identifier const& source,
+        Xaml::FrameworkElement const& target, Identifier const& dp)
+    {
+        get_self<Control>(parent)->template_binding(target, dp, source);
+    }
+
     void Control::template_binding(Element const& target, Identifier const& dp, Identifier const& source)
     {
         auto apply = [weak = make_weak(target), dp](Xaml::DependencyObject const& owner, Identifier const& key)
@@ -45,8 +69,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             if (auto child = weak.get())
                 get_self<FrameworkElement>(child)->update(descriptor(dp), Source::Template, owner.GetValue(key));
         };
-        apply(element(), source);
-        templateTokens.emplace_back(source, RegisterPropertyChangedCallback(source, apply));
+        ControlTemplate::bind(self().as<Controls::Control>(), source, apply);
     }
 
     void Control::clear_template_bindings()

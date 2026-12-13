@@ -6,7 +6,6 @@
 #include "controls/FlyoutBase/FlyoutBase.mux.h"
 #include "XamlReader.mux.h"
 #include "Syntax.h"
-#include "controls/Control/Control.mux.h"
 #include "controls/ControlTemplate/ControlTemplate.mux.h"
 #include "controls/ItemsPanelTemplate/ItemsPanelTemplate.mux.h"
 #include "runtime/Application/Application.mux.h"
@@ -191,17 +190,16 @@ namespace mux::runtime::markup::syntax
                 auto source = parent ? find_property(parent, name) : nullptr;
                 if (!source) source = identifier(property_path(*node.scope, name, templateType));
                 if (!parent) return; // Initial validation has no control instance.
-                auto control = get_self<xaml::Controls::implementation::Control>(parent);
+                using Template = xaml::Controls::implementation::ControlTemplate;
                 if (member.IsDependencyProperty())
-                    control->template_binding(target.as<Element>(), identifier(member, target), source);
+                    Template::bind(parent, source, target.as<Element>(), identifier(member, target));
                 else
                 {
                     auto apply = [weak = make_weak(target), member](xaml::DependencyObject const& owner, Identifier const& key)
                     {
                         if (auto child = weak.get()) member.SetValue(child, owner.GetValue(key));
                     };
-                    apply(parent, source);
-                    control->templateTokens.emplace_back(source, parent.RegisterPropertyChangedCallback(source, apply));
+                    Template::bind(parent, source, apply);
                 }
             }
 

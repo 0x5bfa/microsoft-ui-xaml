@@ -14,6 +14,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using TypeName = mux::runtime::TypeName;
         TypeName TargetType() { return target; }
         void TargetType(TypeName const& value) { target = value; }
+        static void bind(Controls::Control const&, Identifier const& source, Xaml::DependencyPropertyChangedCallback const&);
+        static void bind(Controls::Control const&, Identifier const& source, Xaml::FrameworkElement const&, Identifier const& target);
         TypeName target{};
         int32_t connectionId{ -1 };
         std::function<Xaml::UIElement(Controls::Control const&)> build;
