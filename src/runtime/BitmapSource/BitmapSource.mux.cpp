@@ -35,6 +35,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
         auto snapshot = views;
         for (auto const& weak : snapshot)
             if (auto image = weak.get()) image.InvalidateMeasure();
+        frameChanged();
     }
 }
 
