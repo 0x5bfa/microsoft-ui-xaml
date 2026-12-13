@@ -8,5 +8,12 @@
   "Microsoft.UI.Private.Controls.ResizeGripper": "BeginDrag TryDrag EndDrag TryKeyboardStep",
   "Microsoft.UI.Private.Controls.ResizeGripperAutomationPeer": "",
   "Microsoft.UI.Private.Controls.SortIndicator": "",
-  "Microsoft.UI.Private.Controls.SortIndicatorAutomationPeer": ""
+  "Microsoft.UI.Private.Controls.SortIndicatorAutomationPeer": "",
+  "Controls.Tabular.TableViewColumn": "DisplayMemberBinding CellToolTipBinding NotifyCellContentChanged GetSortMemberPathCore GenerateElementCore",
+  "Controls.Tabular.TableViewTemplateColumn": "",
+  "Controls.Tabular.TableViewCellsPanel": "",
+  "Controls.Tabular.TableViewColumnHeader": "Column",
+  "Controls.Tabular.TableViewRow": "",
+  "Controls.Tabular.TableViewGroupHeader": "",
+  "Controls.Tabular.TableViewRowTemplateSelector": ""
 }

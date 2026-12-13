@@ -17,11 +17,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         {
             return get_strong().as<Controls::IDataTemplateSelectorOverrides>().SelectTemplateCore(item);
         }
-        Xaml::DataTemplate SelectTemplateCore(IInspectable const& item, Xaml::DependencyObject const&)
+        virtual Xaml::DataTemplate SelectTemplateCore(IInspectable const& item, Xaml::DependencyObject const&)
         {
             return SelectTemplate(item);
         }
-        Xaml::DataTemplate SelectTemplateCore(IInspectable const&) { return nullptr; }
+        virtual Xaml::DataTemplate SelectTemplateCore(IInspectable const&) { return nullptr; }
         Xaml::UIElement GetElement(Xaml::ElementFactoryGetArgs const& args)
         {
             if (!args) throw hresult_invalid_argument();
