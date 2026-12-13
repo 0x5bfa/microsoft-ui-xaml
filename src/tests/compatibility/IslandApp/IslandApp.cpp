@@ -575,6 +575,42 @@ namespace
         std::printf("result %s 24 13 %s released\n", implicit ? "implicit" : "states", trace.c_str());
     }
 
+    void verify_navigation_styles()
+    {
+        namespace interop = winrt::Windows::UI::Xaml::Interop;
+        namespace c = xaml::Controls;
+        xaml::ResourceDictionary dictionary;
+        dictionary.Source(winrt::Windows::Foundation::Uri(L"ms-appx:///Microsoft.UI.Xaml/Themes/generic.xaml"));
+        CHECK(dictionary.Size() == 90);
+        auto lookup = [&](hstring const& name, uint32_t count, int expectedExpressions)
+        {
+            auto type = box_value(interop::TypeName{ name, interop::TypeKind::Metadata });
+            auto style = dictionary.Lookup(type).as<xaml::Style>();
+            CHECK(style.TargetType().Name == name && style.Setters().Size() == count);
+            int expressions{}, templates{};
+            for (auto const& entry : style.Setters())
+            {
+                auto setter = entry.as<xaml::Setter>();
+                if (setter.Value().try_as<xaml::Data::BindingExpressionBase>()) ++expressions;
+                if (setter.Property() == c::Control::TemplateProperty())
+                {
+                    auto controlTemplate = setter.Value().as<c::ControlTemplate>();
+                    CHECK(controlTemplate.TargetType().Name == name);
+                    ++templates;
+                }
+            }
+            CHECK(expressions == expectedExpressions && templates == 1);
+            return style;
+        };
+        auto nav = lookup(L"Microsoft.UI.Xaml.Controls.NavigationView", 5, 2);
+        auto item = lookup(L"Microsoft.UI.Xaml.Controls.NavigationViewItem", 13, 7);
+        auto toggle = nav.Setters().GetAt(0).as<xaml::Setter>();
+        CHECK(toggle.Property() == c::NavigationView::PaneToggleButtonStyleProperty());
+        CHECK(toggle.Value().as<xaml::Style>().TargetType().Name == L"Microsoft.UI.Xaml.Controls.Button");
+        CHECK(nav.Setters().GetAt(2).as<xaml::Setter>().Property() == c::NavigationView::CompactPaneLengthProperty());
+        CHECK(item.Setters().GetAt(3).as<xaml::Setter>().Property() == c::Control::BorderThicknessProperty());
+    }
+
     void navigation(bool automation)
     {
         namespace c = xaml::Controls;
@@ -582,6 +618,7 @@ namespace
         weak_ref<c::NavigationView> owner;
         weak_ref<c::NavigationViewItem> selected;
         xaml::Application::Current().Resources().MergedDictionaries().Append(c::XamlControlsResources());
+        verify_navigation_styles();
         {
             Island island(0, { 255, 0, 0, 0 }, true);
             island.source.SiteBridge().MoveAndResize({ 0, 0, 680, 400 });

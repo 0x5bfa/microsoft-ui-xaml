@@ -202,9 +202,9 @@ namespace mux::runtime
         }
     }
 
-    static void set_type(Object const& owner, uint16_t id, uint16_t type)
+    static void set_type(Object const& owner, uint16_t id, hstring const& name)
     {
-        TypeName value{ type_name(type), winrt::Windows::UI::Xaml::Interop::TypeKind::Metadata };
+        TypeName value{ name, winrt::Windows::UI::Xaml::Interop::TypeKind::Metadata };
         switch (id)
         {
 #include "WinUI.typeSetters.g.inl"
@@ -355,9 +355,35 @@ namespace mux::runtime
             return value;
         }
 
+        hstring type_reference(Reader& nodes) const
+        {
+            auto type = nodes.read<uint16_t>();
+            return type & 0x8000 ? type_name(type & 0x7fff) : at(types, type);
+        }
+
+        static Identifier named_property(hstring const& owner, hstring const& name)
+        {
+            for (auto dp : properties)
+                if (dp->owner == owner && dp->name == name) return property(*dp);
+            return nullptr;
+        }
+
+        Identifier property_reference(Reader& nodes) const
+        {
+            auto id = nodes.read<uint16_t>();
+            if (id & 0x8000) return member(id & 0x7fff);
+            auto const& local = at(members, id);
+            auto const& owner = at(types, local.owner);
+            if (auto dp = named_property(owner, local.name)) return dp;
+            throw hresult_not_implemented(L"Unknown XBF property " + owner + L"." + local.name);
+        }
+
         Object get(Object const& owner, uint16_t id)
         {
             if (id & 0x8000) return get_member(owner, id & 0x7fff);
+            auto const& local = at(members, id);
+            if (auto dp = named_property(at(types, local.owner), local.name))
+                return owner.as<xaml::DependencyObject>().GetValue(dp);
             return local_member(id).GetValue(owner);
         }
 
@@ -368,13 +394,8 @@ namespace mux::runtime
             {
                 auto const& local = at(members, id);
                 auto const& name = at(types, local.owner);
-                for (auto dp : properties)
-                    if (dp->owner == name && dp->name == local.name)
-                    {
-                        owner.as<xaml::DependencyObject>().SetValue(property(*dp), value);
-                        return;
-                    }
-                local_member(id).SetValue(owner, value);
+                if (auto dp = named_property(name, local.name)) owner.as<xaml::DependencyObject>().SetValue(dp, value);
+                else local_member(id).SetValue(owner, value);
             }
         }
 
@@ -483,8 +504,15 @@ namespace mux::runtime
                     setters.Append(item.as<xaml::Setter>());
                     continue;
                 }
-                if (!(flags & 0x10)) throw hresult_not_implemented(L"Unresolved XBF setter property");
-                auto property = member(nodes.stable());
+                Identifier property{ nullptr };
+                if (flags & 0x10) property = property_reference(nodes);
+                else
+                {
+                    auto name = string(nodes);
+                    auto owner = type_reference(nodes);
+                    property = named_property(owner, name);
+                    if (!property) throw hresult_not_implemented(L"Unknown XBF setter " + owner + L"." + name);
+                }
                 Object payload{ nullptr };
                 hstring theme;
                 switch (flags & 0x2f)
@@ -754,9 +782,10 @@ namespace mux::runtime
                 {
                     auto name = unbox_value<hstring>(constant(nodes));
                     if (auto element = current().try_as<xaml::FrameworkElement>()) element.Name(name);
-                    // A named template in a resource dictionary is indexed by the
-                    // dictionary's deferred entry and has no FrameworkElement.Name.
-                    else if (!current().try_as<xaml::Controls::ControlTemplate>()) throw hresult_no_interface();
+                    // Named styles and templates in dictionaries are indexed by
+                    // their deferred entries and have no FrameworkElement.Name.
+                    else if (!current().try_as<xaml::Controls::ControlTemplate>() && !current().try_as<xaml::Style>())
+                        throw hresult_no_interface();
                     break;
                 }
                 case 15: // SetCustomRuntimeData
@@ -786,13 +815,13 @@ namespace mux::runtime
                 case 28:
                 {
                     auto id = nodes.read<uint16_t>();
-                    set(current(), id, member(nodes.stable()));
+                    set(current(), id, property_reference(nodes));
                     break;
                 }
                 case 29:
                 {
                     auto id = nodes.stable();
-                    set_type(current(), id, nodes.stable());
+                    set_type(current(), id, type_reference(nodes));
                     break;
                 }
                 case 30:
@@ -804,8 +833,8 @@ namespace mux::runtime
                 case 31:
                 {
                     if (!parent) throw hresult_invalid_argument();
-                    auto target = member(nodes.stable());
-                    auto source = member(nodes.stable());
+                    auto target = property_reference(nodes);
+                    auto source = property_reference(nodes);
                     get_self<xaml::Controls::implementation::Control>(parent)->template_binding(
                         current().as<Element>(), target, source);
                     break;
@@ -816,7 +845,7 @@ namespace mux::runtime
                     break;
                 case 36:
                 {
-                    auto dp = member(nodes.stable());
+                    auto dp = property_reference(nodes);
                     auto key = unbox_value<hstring>(constant(nodes));
                     get_self<xaml::implementation::FrameworkElement>(current().as<Element>())->SetThemeResourceBinding(dp, key);
                     break;
