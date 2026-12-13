@@ -3,5 +3,6 @@
   "Navigation.NavigatingCancelEventArgs": "*",
   "Navigation.NavigationEventArgs": "*",
   "Navigation.NavigationFailedEventArgs": "*",
-  "Navigation.PageStackEntry": "Parameter NavigationTransitionInfo"
+  "Navigation.PageStackEntry": "Parameter NavigationTransitionInfo",
+  "Controls.Page": "NavigationCacheMode OnNavigatedFrom OnNavigatedTo OnNavigatingFrom"
 }
