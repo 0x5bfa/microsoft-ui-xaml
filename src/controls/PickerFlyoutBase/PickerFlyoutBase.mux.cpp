@@ -42,6 +42,24 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
     Controls::Control PickerFlyoutBase::present(Xaml::UIElement const& content, bool buttons)
     {
         auto view = make<Controls::implementation::PickerFlyoutPresenter>();
+        view.Content(panel_for(content, buttons));
+        return view;
+    }
+
+    Controls::StackPanel PickerFlyoutBase::field(weak_ref<Controls::TextBlock>& label,
+        std::function<void(PickerFlyoutBase&, int)> change)
+    {
+        Controls::StackPanel column;
+        Controls::TextBlock text;
+        label = text;
+        column.Children().Append(action(L"+", [change](auto& owner) { change(owner, 1); }));
+        column.Children().Append(text);
+        column.Children().Append(action(L"\u2212", [change](auto& owner) { change(owner, -1); }));
+        return column;
+    }
+
+    Controls::StackPanel PickerFlyoutBase::panel_for(Xaml::UIElement const& content, bool buttons)
+    {
         Controls::StackPanel panel;
         panel.Background(Media::SolidColorBrush({ 255, 255, 255, 255 }));
         panel.Padding({ 8, 8, 8, 8 });
@@ -62,8 +80,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
             row.Children().Append(action(L"\u00d7", [](auto& owner) { owner.Hide(); }));
             panel.Children().Append(row);
         }
-        view.Content(panel);
-        return view;
+        return panel;
     }
 }
 
