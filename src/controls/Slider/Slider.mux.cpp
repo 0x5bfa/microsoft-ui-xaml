@@ -133,6 +133,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void Slider::OnPointerPressed(Input::PointerRoutedEventArgs const& e)
     {
         if (!enabled() || e.Handled() || m_pointer || m_dragging || !e.GetCurrentPoint(nullptr).Properties().IsLeftButtonPressed()) return;
+        // Header presenters and other elements outside the track must not change the value.
+        if (auto container = GetTemplateChild(L"SliderContainer").try_as<Visual>())
+        {
+            auto source = e.OriginalSource().try_as<Visual>();
+            while (source && source != container) source = node(source).visual_parent();
+            if (!source) return;
+        }
         Focus(Xaml::FocusState::Pointer);
         if (!CapturePointer(e.Pointer())) return;
         e.Handled(true);
@@ -143,7 +150,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void Slider::OnPointerMoved(Input::PointerRoutedEventArgs const& e)
     {
-        if (m_pointer == e.Pointer().PointerId()) move_to(e);
+        if (m_pointer == e.Pointer().PointerId())
+        {
+            e.Handled(true);
+            move_to(e);
+        }
     }
 
     void Slider::finish()
@@ -280,5 +291,31 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             || &key == &HeaderPlacementDescriptor
 #endif
             ) update_state(true);
+    }
+}
+
+namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
+{
+    collections::IVector<SliderAutomationPeer::Peer> SliderAutomationPeer::GetChildrenCore()
+    {
+        using Node = Xaml::implementation::UIElement;
+        auto result = single_threaded_vector<Peer>();
+        auto slider = Owner().try_as<Controls::Slider>();
+        if (!slider) return result;
+        auto control = get_self<Controls::implementation::Slider>(slider);
+        auto horizontal = control->GetTemplateChild(L"HorizontalTemplate").try_as<Xaml::UIElement>();
+        auto vertical = control->GetTemplateChild(L"VerticalTemplate").try_as<Xaml::UIElement>();
+        // Only the active track and its thumb belong in the automation tree.
+        auto append = [&](auto&& visit, Xaml::UIElement const& parent) -> void
+        {
+            for (auto const& child : Node::node(parent).children())
+            {
+                if ((child == horizontal || child == vertical) && child.Visibility() != Xaml::Visibility::Visible) continue;
+                if (auto peer = FrameworkElementAutomationPeer::CreatePeerForElement(child)) result.Append(peer);
+                else visit(visit, child);
+            }
+        };
+        append(append, slider);
+        return result;
     }
 }

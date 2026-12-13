@@ -12,6 +12,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         explicit SliderAutomationPeer(Controls::Slider const& value) { owner = value; }
         hstring GetClassNameCore() override { return L"Slider"; }
         Type GetAutomationControlTypeCore() override { return Type::Slider; }
+        collections::IVector<Peer> GetChildrenCore() override;
         Point GetClickablePointCore() override { return { NAN, NAN }; }
         Peers::AutomationOrientation GetOrientationCore() override
         {
