@@ -23,5 +23,7 @@
   "Automation.Peers.ScrollBarAutomationPeer": "",
   "Automation.Peers.ScrollViewerAutomationPeer": "HorizontallyScrollable VerticallyScrollable HorizontalScrollPercent VerticalScrollPercent HorizontalViewSize VerticalViewSize Scroll SetScrollPercent",
   "Controls.ScrollViewerView": "*",
-  "Controls.ScrollViewerViewChangingEventArgs": "*"
+  "Controls.ScrollViewerViewChangingEventArgs": "*",
+  "Automation.Peers.ScrollPresenterAutomationPeer": "*",
+  "Controls.Primitives.ScrollPresenter": "ExpressionAnimationSources HorizontalOffset VerticalOffset ZoomFactor ExtentWidth ExtentHeight ViewportWidth ViewportHeight ScrollableWidth ScrollableHeight State ScrollTo ScrollBy AddScrollVelocity ZoomTo ZoomBy AddZoomVelocity CurrentAnchor RegisterAnchorCandidate UnregisterAnchorCandidate HorizontalScrollController VerticalScrollController HorizontalSnapPoints VerticalSnapPoints ZoomSnapPoints"
 }
