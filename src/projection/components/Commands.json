@@ -5,6 +5,7 @@
   "Input.KeyboardAcceleratorInvokedEventArgs": "*",
   "Input.ProcessKeyboardAcceleratorEventArgs": "*",
   "Input.XamlUICommand": "CanExecute Execute NotifyCanExecuteChanged",
+  "Input.StandardUICommand": "",
   "Controls.CommandingContainer": "NotifyContextChanged",
   "Controls.CommandingContextChangedEventArgs": "*"
 }
