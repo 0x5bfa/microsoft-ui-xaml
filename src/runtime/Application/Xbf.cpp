@@ -411,6 +411,7 @@ namespace mux::runtime
             {
                 auto const& local = at(members, id);
                 auto const& name = at(types, local.owner);
+#include "WinUI.localSetters.g.inl"
                 if (auto dp = named_property(name, local.name)) owner.as<xaml::DependencyObject>().SetValue(dp, value);
                 else local_member(id).SetValue(owner, value);
             }
@@ -692,7 +693,8 @@ namespace mux::runtime
             {
                 auto group = make_self<xaml::implementation::VisualStateGroup>();
                 group->name = string(input);
-                expect(input, 1); // no dynamic timelines
+                auto dynamicTimelines = input.read<uint8_t>();
+                if (dynamicTimelines != 1 && dynamicTimelines != 2) throw hresult_invalid_argument();
                 stream(index, input.number());
                 groups.push_back(group.as<xaml::VisualStateGroup>());
             }

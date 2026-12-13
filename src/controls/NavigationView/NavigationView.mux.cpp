@@ -34,6 +34,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     Object NavigationView::initial(Property const& key)
     {
+        if (&key == &TemplateSettingsDescriptor)
+        {
+            if (!settings.get())
+            {
+                settings.set(make<NavigationViewTemplateSettings>());
+                update_settings();
+            }
+            return settings.get();
+        }
         if (&key != &MenuItemsDescriptor && &key != &FooterMenuItemsDescriptor) return ContentControl::initial(key);
         auto& list = &key == &MenuItemsDescriptor ? menu : footer;
         if (!list.get())
@@ -72,6 +81,22 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             list.set(items.as<Items>());
         }
         return list.get();
+    }
+
+    void NavigationView::update_settings()
+    {
+        auto value = settings.get();
+        if (!value) return;
+        auto state = get_self<NavigationViewTemplateSettings>(value);
+        auto visible = [](bool show) { return box_value(show ? Xaml::Visibility::Visible : Xaml::Visibility::Collapsed); };
+        auto top = PaneDisplayMode() == NavigationViewPaneDisplayMode::Top;
+        auto width = CompactPaneLength();
+        state->update(state->OpenPaneLengthDescriptor, Source::Inherited, box_value(OpenPaneLength()));
+        state->update(state->PaneToggleButtonWidthDescriptor, Source::Inherited, box_value(width));
+        state->update(state->SmallerPaneToggleButtonWidthDescriptor, Source::Inherited, box_value(std::max(0., width - 8)));
+        state->update(state->LeftPaneVisibilityDescriptor, Source::Inherited, visible(IsPaneVisible() && !top));
+        state->update(state->TopPaneVisibilityDescriptor, Source::Inherited, visible(IsPaneVisible() && top));
+        state->update(state->PaneToggleButtonVisibilityDescriptor, Source::Inherited, visible(IsPaneToggleButtonVisible() && !top));
     }
 
     Visuals NavigationView::children()
@@ -175,6 +200,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void NavigationView::replaced(Property const& key, Object const& old, Object const& next)
     {
         ContentControl::replaced(key, old, next);
+        if (&key == &OpenPaneLengthDescriptor || &key == &CompactPaneLengthDescriptor || &key == &PaneDisplayModeDescriptor ||
+            &key == &IsPaneToggleButtonVisibleDescriptor || &key == &IsPaneVisibleDescriptor) update_settings();
         auto sender = self().as<Controls::NavigationView>();
         if (&key == &PaneDisplayModeDescriptor)
         {
@@ -292,6 +319,16 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     NavigationViewItem::Peer NavigationViewItem::OnCreateAutomationPeer()
     {
         return Automation::Peers::NavigationViewItemAutomationPeer(self().as<Controls::NavigationViewItem>());
+    }
+}
+
+namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
+{
+    NavigationViewItemPresenter::Object NavigationViewItemPresenter::initial(Property const& key)
+    {
+        if (&key != &TemplateSettingsDescriptor) return ContentControl::initial(key);
+        if (!settings.get()) settings.set(make<NavigationViewItemPresenterTemplateSettings>());
+        return settings.get();
     }
 }
 

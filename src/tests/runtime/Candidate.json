@@ -107,5 +107,17 @@
   "Controls.Layout": "",
   "Controls.VirtualizingLayout": "",
   "Controls.StackLayout": "",
-  "Input.CharacterReceivedRoutedEventArgs": "*"
+  "Input.CharacterReceivedRoutedEventArgs": "*",
+  "Controls.ItemsRepeaterScrollHost": "ScrollViewer CurrentAnchor HorizontalAnchorRatio VerticalAnchorRatio",
+  "Controls.ToolTipService": "",
+  "Controls.ToolTip": "TemplateSettings",
+  "Controls.StackPanel": "",
+  "Controls.SplitView": "",
+  "Controls.TextBlock": "",
+  "Media.CompositeTransform": "",
+  "Controls.NavigationViewItemSeparator": "",
+  "Controls.NavigationViewTemplateSettings": "",
+  "Controls.Primitives.NavigationViewItemPresenterTemplateSettings": "",
+  "Controls.Primitives.SplitViewTemplateSettings": "*",
+  "Controls.Primitives.ToolTipTemplateSettings": "*"
 }

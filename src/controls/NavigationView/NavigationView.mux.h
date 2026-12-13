@@ -11,6 +11,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         static void CoerceToGreaterThanZero(double& value) { value = std::max(value, 0.0); }
         Object initial(Property const&) override;
+        void update_settings();
+        mux::runtime::tracker_ref<Controls::NavigationViewTemplateSettings> settings{ tracking };
         Peer OnCreateAutomationPeer() override;
         Xaml::DependencyObject ContainerFromMenuItem(Object const&);
         Object MenuItemFromContainer(Xaml::DependencyObject const&);

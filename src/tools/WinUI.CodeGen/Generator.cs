@@ -352,6 +352,7 @@ internal sealed class Generator(GenerationInput input)
         var typeNames = new StringBuilder();
         var typeSetters = new StringBuilder();
         var objectSetters = new StringBuilder();
+        var localSetters = new StringBuilder();
         var activators = new StringBuilder();
         var emitted = new HashSet<string>(StringComparer.Ordinal);
         var setterEnums = new HashSet<string>(StringComparer.Ordinal);
@@ -379,18 +380,18 @@ internal sealed class Generator(GenerationInput input)
             var accessors = Declarations(Path.Combine(input.Templates, stem + ".h")).ToArray();
             foreach (var method in accessors)
             {
-                if (method.Static || (!component.Handwritten && component.Implemented?.Contains(method.Name) != true) ||
-                    !propertyIds.TryGetValue(name + "_" + method.Name, out var id) || id == 0) continue;
+                if (method.Static || (!component.Handwritten && component.Implemented?.Contains(method.Name) != true)) continue;
+                propertyIds.TryGetValue(name + "_" + method.Name, out var id);
                 var access = $"owner.as<{model.Namespace}::{name}>().{method.Name}";
-                if (method.Parameters.Length == 0 && (method.ReturnType.EndsWith("Collection", StringComparison.Ordinal) ||
+                if (id != 0 && method.Parameters.Length == 0 && (method.ReturnType.EndsWith("Collection", StringComparison.Ordinal) ||
                     method.ReturnType.StartsWith("winrt::Windows::Foundation::Collections::IMap<", StringComparison.Ordinal) ||
                     method.ReturnType.StartsWith("winrt::Windows::Foundation::Collections::IVector<", StringComparison.Ordinal) ||
                     method.ReturnType.EndsWith("::ResourceDictionary", StringComparison.Ordinal)))
                     collections.AppendLine($"case {id}: return {access}();");
                 if (!model.PublicSetters.Contains(method.Name)) continue;
-                if (method.Parameters.StartsWith("winrt::Windows::UI::Xaml::Interop::TypeName const& ", StringComparison.Ordinal))
+                if (id != 0 && method.Parameters.StartsWith("winrt::Windows::UI::Xaml::Interop::TypeName const& ", StringComparison.Ordinal))
                     typeSetters.AppendLine($"case {id}: {access}(value); return;");
-                if (method.ReturnType == "void" && method.Parameters.StartsWith("winrt::Windows::Foundation::TimeSpan ", StringComparison.Ordinal))
+                if (id != 0 && method.ReturnType == "void" && method.Parameters.StartsWith("winrt::Windows::Foundation::TimeSpan ", StringComparison.Ordinal))
                     objectSetters.AppendLine($"case {id}: {access}(time_span(value)); return;");
                 if (method.ReturnType == "void" && method.Parameters.Contains(" const& ", StringComparison.Ordinal))
                 {
@@ -408,7 +409,10 @@ internal sealed class Generator(GenerationInput input)
                         _ when classes.ContainsKey(projected) || interfaces.Contains(projected) => $"value.as<{type}>()",
                         _ => null
                     };
-                    if (argument != null)
+                    if (argument == null) continue;
+                    if (id == 0)
+                        localSetters.AppendLine($"if (name == L\"{model.Name}\" && local.name == L\"{method.Name}\") {{ {access}({argument}); return; }}");
+                    else
                         objectSetters.AppendLine($"case {id}: {access}({argument}); return;");
                 }
             }
@@ -495,6 +499,7 @@ internal sealed class Generator(GenerationInput input)
         files.Add("WinUI.names.g.inl", typeNames.ToString());
         files.Add("WinUI.typeSetters.g.inl", typeSetters.ToString());
         files.Add("WinUI.objectSetters.g.inl", objectSetters.ToString());
+        files.Add("WinUI.localSetters.g.inl", localSetters.ToString());
         files.Add("unported.txt", string.Join("\n", pending));
     }
 

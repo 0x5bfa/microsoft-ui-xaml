@@ -141,6 +141,42 @@ namespace
         CHECK(!weak.get());
     }
 
+    void panel_layout()
+    {
+        controls::StackPanel stack;
+        controls::Border first, second, hidden;
+        first.Height(16);
+        second.Height(20);
+        hidden.Visibility(ui::Visibility::Collapsed);
+        stack.Spacing(4);
+        stack.Children().Append(first);
+        stack.Children().Append(hidden);
+        stack.Children().Append(second);
+        stack.Measure({ 120, 100 });
+        CHECK(stack.DesiredSize().Height == 40);
+        stack.Arrange({ 0, 0, 120, 100 });
+        CHECK(second.ActualOffset().y == 20);
+        controls::SplitView split;
+        split.Pane(stack);
+        controls::Border content;
+        split.Content(content);
+        split.DisplayMode(controls::SplitViewDisplayMode::CompactInline);
+        split.OpenPaneLength(60);
+        split.CompactPaneLength(16);
+        auto settings = split.TemplateSettings();
+        split.Measure({ 120, 100 });
+        split.Arrange({ 0, 0, 120, 100 });
+        CHECK(content.ActualWidth() == 104 && stack.ActualWidth() == 16);
+        split.IsPaneOpen(true);
+        split.OpenPaneLength(64);
+        split.Measure({ 120, 100 });
+        split.Arrange({ 0, 0, 120, 100 });
+        CHECK(content.ActualWidth() == 56 && content.ActualOffset().x == 64 && stack.ActualWidth() == 64);
+        CHECK(split.TemplateSettings() == settings && settings.OpenPaneLengthMinusCompactLength() == 48);
+        split.Pane(nullptr);
+        split.Content(nullptr);
+    }
+
     void layout()
     {
         controls::Grid grid;
@@ -824,6 +860,7 @@ int wmain(int argc, wchar_t** argv) try
     run(L"layout", []
     {
         layout();
+        panel_layout();
         device_recreation();
         std::puts("layout passed");
     });
