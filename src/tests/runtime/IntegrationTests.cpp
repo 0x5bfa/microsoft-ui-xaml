@@ -787,68 +787,95 @@ int wmain(int argc, wchar_t** argv) try
     }
     std::setvbuf(stdout, nullptr, _IONBF, 0);
     init_apartment(apartment_type::single_threaded);
-    tree();
-    binding_path();
-    std::puts("tree, styles, resources and binding passed");
-    layout();
-    std::puts("layout and raster passed");
-    device_recreation();
-    std::puts("shared drawing device recreation passed");
-    interaction();
-    window_messages();
-    pointer_history();
-    std::puts("pointer history, wheel and simultaneous touches passed");
-    std::puts("template, input, command, flyout and automation passed");
-    automation_client();
-    std::puts("HWND UI Automation client passed");
-    accessibility();
-    std::puts("automation tree, relationships and patterns passed");
-    implicit_style();
-    presenter();
-    navigation();
-    std::puts("presenter, navigation and toggle passed");
-    std::barrier sync(2);
-    std::exception_ptr error;
-    std::thread other([&]
+    if (argc > 2) return 2;
+    std::wstring_view group = argc == 2 ? argv[1] : L"all";
+    bool ran{};
+    auto run = [&](std::wstring_view name, auto test)
     {
-        init_apartment(apartment_type::single_threaded);
-        try
+        if (group == L"all" || group == name)
         {
-            Host d({ 40, 30 });
-            controls::Border border;
-            d.content(border);
-            sync.arrive_and_wait();
-            d.render();
-            CHECK(border.ActualWidth() == 40);
-            sync.arrive_and_wait();
+            test();
+            ran = true;
         }
-        catch (...) { error = std::current_exception(); sync.arrive_and_drop(); }
-        shutdown_thread();
-        uninit_apartment();
-    });
-    sync.arrive_and_wait();
-    windows();
-    sync.arrive_and_wait();
-    other.join();
-    if (error) std::rethrow_exception(error);
-    windows();
-    // Exercise concurrent final release on two additional UI apartments.
-    auto closeTogether = [&]
+    };
+    run(L"values", []
     {
-        init_apartment(apartment_type::single_threaded);
+        tree();
+        binding_path();
+        implicit_style();
+        std::puts("values passed");
+    });
+    run(L"layout", []
+    {
+        layout();
+        device_recreation();
+        std::puts("layout passed");
+    });
+    run(L"input", []
+    {
+        interaction();
+        window_messages();
+        pointer_history();
+        std::puts("input passed");
+    });
+    run(L"automation", []
+    {
+        automation_client();
+        accessibility();
+        std::puts("automation passed");
+    });
+    run(L"controls", []
+    {
+        presenter();
+        navigation();
+        std::puts("controls passed");
+    });
+    run(L"roots", []
+    {
+        std::barrier sync(2);
+        std::exception_ptr error;
+        std::thread other([&]
+        {
+            init_apartment(apartment_type::single_threaded);
+            try
+            {
+                Host d({ 40, 30 });
+                controls::Border border;
+                d.content(border);
+                sync.arrive_and_wait();
+                d.render();
+                CHECK(border.ActualWidth() == 40);
+                sync.arrive_and_wait();
+            }
+            catch (...) { error = std::current_exception(); sync.arrive_and_drop(); }
+            shutdown_thread();
+            uninit_apartment();
+        });
+        sync.arrive_and_wait();
         windows();
         sync.arrive_and_wait();
-        shutdown_thread();
-        uninit_apartment();
-    };
-    std::thread left(closeTogether), right(closeTogether);
-    left.join();
-    right.join();
-    std::puts("independent roots and UI threads passed");
+        other.join();
+        if (error) std::rethrow_exception(error);
+        windows();
+        // Exercise concurrent final release on two additional UI apartments.
+        auto closeTogether = [&]
+        {
+            init_apartment(apartment_type::single_threaded);
+            windows();
+            sync.arrive_and_wait();
+            shutdown_thread();
+            uninit_apartment();
+        };
+        std::thread left(closeTogether), right(closeTogether);
+        left.join();
+        right.join();
+        std::puts("independent roots and UI threads passed");
+    });
     shutdown_thread();
     release_identifiers();
     uninit_apartment();
-    return 0;
+    if (!ran) std::fprintf(stderr, "Unknown integration test group\n");
+    return ran ? 0 : 2;
 }
 catch (winrt::hresult_error const& error)
 {
