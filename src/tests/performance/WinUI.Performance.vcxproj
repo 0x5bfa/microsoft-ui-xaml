@@ -46,6 +46,8 @@
     <ClInclude Include="Workload.h" />
     <XamlPage Include="MinApp.xaml;ButtonApp.xaml;TextBlockApp.xaml;HelloWorldApp.xaml;NavApp.xaml" Suite="Lifecycle" />
     <XamlPage Include="BlankUserControl.xaml;ButtonUserControl.xaml;CommandBarUserControl.xaml;ExampleUserControl.xaml;ListViewUserControl.xaml;TextBoxUserControl.xaml;TreeViewUserControl.xaml" Suite="Islands" />
+    <XamlPage Include="SimpleIslandApp.xaml;HelloWorldPGO.xaml;CommonControlsPGO.xaml" Suite="PGO" />
+    <Image Include="Assets\StoreLogo.png" />
     <None Include="$(WinUIRepository)src\samples\Candidate\Platform.manifest" Link="Platform.manifest" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
@@ -56,6 +58,7 @@
       <LocalRuntime Include="$(WinUIIXP)runtimes-framework\win-x64\native\*.dll;$(WinUIIXP)runtimes-framework\win-x64\native\*.pri" />
       <LocalRuntime Include="$(WinUIFoundation)runtimes-framework\win-x64\native\Microsoft.WindowsAppRuntime.dll;$(WinUIFoundation)runtimes-framework\win-x64\native\Microsoft.Windows.ApplicationModel.Resources.dll;$(WinUIFoundation)runtimes-framework\win-x64\native\MRM.dll" />
     </ItemGroup>
+    <Copy SourceFiles="Assets\StoreLogo.png" DestinationFolder="$(OutDir)Assets" SkipUnchangedFiles="true" />
     <Copy SourceFiles="@(LocalRuntime)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
   </Target>
   <!-- A normal build only stages the executable. Measurements require an interactive desktop. -->
@@ -70,6 +73,12 @@
   <Target Name="SelectIslands">
     <ItemGroup>
       <RunScenario Include="@(XamlPage)" Condition="'%(XamlPage.Suite)' == 'Islands'" />
+    </ItemGroup>
+  </Target>
+  <Target Name="RunPGOInputs" DependsOnTargets="Build;SelectPGO;RunMeasurements" />
+  <Target Name="SelectPGO">
+    <ItemGroup>
+      <RunScenario Include="@(XamlPage)" Condition="'%(XamlPage.Suite)' == 'PGO'" />
     </ItemGroup>
   </Target>
   <Target Name="SelectAll">

@@ -54,6 +54,24 @@ namespace
         auto key = box_value(L"Root");
         auto root = resources.Lookup(key).as<xaml::FrameworkElement>();
         resources.Remove(key);
+        if (scenario == L"CommonControlsPGO")
+        {
+            auto homeKey = box_value(L"Home");
+            auto page = resources.Lookup(homeKey).as<controls::Page>();
+            resources.Remove(homeKey);
+            auto items = single_threaded_observable_vector<Windows::Foundation::IInspectable>();
+            items.Append(box_value(L"Item 1"));
+            items.Append(box_value(L"Item 2"));
+            for (auto const& control : page.Content().as<controls::StackPanel>().Children())
+            {
+                if (auto list = control.try_as<controls::ListView>()) list.ItemsSource(items);
+                if (auto scroll = control.try_as<controls::ScrollViewer>())
+                    for (auto const& child : scroll.Content().as<controls::StackPanel>().Children())
+                        if (auto repeater = child.try_as<controls::ItemsRepeater>()) repeater.ItemsSource(items);
+            }
+            auto navigation = root.as<controls::Grid>().Children().GetAt(0).as<controls::NavigationView>();
+            navigation.Content().as<controls::Frame>().Content(page);
+        }
         return root;
     }
 
