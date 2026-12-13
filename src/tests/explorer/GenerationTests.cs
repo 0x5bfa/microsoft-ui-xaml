@@ -1,6 +1,7 @@
 // Copyright (c) Microsoft Corporation. Licensed under the MIT License.
 using System.Security.Cryptography;
 using System.Text.Json;
+using System.Xml.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using WinUI.CodeGen;
 using WinUI.Xaml.Compiler;
@@ -35,7 +36,9 @@ public sealed class GenerationTests
     {
         StringAssert.Contains(Generated("Controls.Button.mux.g.h"),
             """L"Microsoft.UI.Xaml.Controls.Button", L"Flyout", 540, 1156, true, false, true""");
-        var factories = Generated("WinUI.factories.txt").Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries);
+        var factories = XDocument.Parse(Generated("WinUI.manifest"))
+            .Descendants(XName.Get("activatableClass", "urn:schemas-microsoft-com:winrt.v1"))
+            .Select(entry => entry.Attribute("name")!.Value).ToArray();
         CollectionAssert.AllItemsAreUnique(factories);
         CollectionAssert.Contains(factories, "Microsoft.UI.Xaml.Controls.Button");
         CollectionAssert.Contains(factories, "Microsoft.UI.Xaml.Controls.NavigationView");

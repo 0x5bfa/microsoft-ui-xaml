@@ -72,8 +72,12 @@ public sealed class RegistrationTests
         Assert.AreEqual(222, entries.Count(x => x.Dll == Controls));
 
         string mux = Path.Combine(Path.GetDirectoryName(Candidate)!, "mux");
-        var generated = File.ReadAllLines(Path.Combine(mux, "WinUI.factories.txt"));
-        CollectionAssert.AllItemsAreUnique(generated);
+        var manifest = XDocument.Load(Path.Combine(mux, "WinUI.manifest"));
+        var server = manifest.Root!.Elements(XName.Get("file", "urn:schemas-microsoft-com:asm.v1")).Single();
+        Assert.AreEqual(Path.GetFileName(Candidate), server.Attribute("name")!.Value);
+        var generated = server.Elements(XName.Get("activatableClass", "urn:schemas-microsoft-com:winrt.v1"))
+            .ToDictionary(x => x.Attribute("name")!.Value, x => x.Attribute("threadingModel")!.Value, StringComparer.Ordinal);
+        Assert.IsTrue(generated.Count > 0);
         var available = new List<string>();
         var remaining = new List<string>();
         var report = new List<string> { "Class,PreviousServer,ThreadingModel,Status" };
@@ -86,12 +90,16 @@ public sealed class RegistrationTests
             {
                 bool found = Probe(get, entry.Name);
                 if (entry.Dll == Charts) Assert.IsFalse(found, entry.Name);
-                else if (found) available.Add(entry.Name);
+                else if (found)
+                {
+                    Assert.AreEqual(entry.Model, generated[entry.Name], entry.Name);
+                    available.Add(entry.Name);
+                }
                 else remaining.Add(entry.Name);
                 var state = entry.Dll == Charts ? "external" : found ? "available" : "missing";
                 report.Add($"{entry.Name},{entry.Dll},{entry.Model},{state}");
             }
-            foreach (string extra in generated.Except(entries.Select(x => x.Name), StringComparer.Ordinal))
+            foreach (string extra in generated.Keys.Except(entries.Select(x => x.Name), StringComparer.Ordinal))
                 Assert.Fail($"Factory outside the reference registrations: {extra}");
         }
         finally { NativeLibrary.Free(module); }
@@ -100,7 +108,7 @@ public sealed class RegistrationTests
         Directory.CreateDirectory(Output);
         File.WriteAllLines(path, report);
         Console.WriteLine($"{Channel}: {available.Count} available, {remaining.Count} missing, 16 external. {path}");
-        CollectionAssert.AreEquivalent(generated, available.ToArray(), "Generated factory list differs from the DLL");
+        CollectionAssert.AreEquivalent(generated.Keys.ToArray(), available.ToArray(), "Generated factory list differs from the DLL");
         if (Environment.GetEnvironmentVariable("WINUI_REQUIRE_COMPLETE") == "true")
         {
             Assert.AreEqual(0, remaining.Count, path);

@@ -6,6 +6,7 @@ using System.Reflection.Metadata;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using System.Xml.Linq;
 
 namespace WinUI.CodeGen;
 
@@ -561,7 +562,13 @@ internal sealed class Generator(GenerationInput input)
             }
             """;
         files.Add("WinUI.types.g.h", code);
-        files.Add("WinUI.factories.txt", string.Join("\n", factoryNames));
+        XNamespace assembly = "urn:schemas-microsoft-com:asm.v1";
+        XNamespace winrt = "urn:schemas-microsoft-com:winrt.v1";
+        var manifest = new XElement(assembly + "assembly", new XAttribute("manifestVersion", "1.0"),
+            new XElement(assembly + "file", new XAttribute("name", "WinUI.Candidate.dll"),
+                factoryNames.Select(name => new XElement(winrt + "activatableClass",
+                    new XAttribute("name", name), new XAttribute("threadingModel", "both")))));
+        files.Add("WinUI.manifest", manifest.ToString());
         files.Add("WinUI.module.g.h", $$"""
             #include "WinUI.types.g.h"
             {{module}}
@@ -623,7 +630,8 @@ internal sealed class Generator(GenerationInput input)
         {
             foreach (string name in File.ReadLines(manifest))
             {
-                if (name == Path.GetFileName(name) && name.EndsWith(".mux.g.h", StringComparison.Ordinal) && !files.ContainsKey(name))
+                if (name == Path.GetFileName(name) && !files.ContainsKey(name) &&
+                    (name.EndsWith(".mux.g.h", StringComparison.Ordinal) || name == "WinUI.factories.txt"))
                     File.Delete(Path.Combine(input.Output, name));
             }
         }

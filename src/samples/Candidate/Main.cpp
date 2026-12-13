@@ -3,9 +3,6 @@
 
 #define NOMINMAX
 #include <windows.h>
-#include <activation.h>
-#include <roapi.h>
-#include <winstring.h>
 #undef GetCurrentTime
 #include <filesystem>
 #include <fstream>
@@ -28,21 +25,7 @@ namespace fs = std::filesystem;
 
 namespace
 {
-    using Factory = HRESULT(__stdcall*)(HSTRING, ::IActivationFactory**);
-    Factory factory{};
     char const* stage = "activation";
-
-    int32_t __stdcall activate(void* id, guid const& iid, void** result) noexcept
-    {
-        *result = nullptr;
-        uint32_t length{};
-        auto name = WindowsGetStringRawBuffer(static_cast<HSTRING>(id), &length);
-        if (!std::wstring_view(name, length).starts_with(L"Microsoft.UI.Xaml."))
-            return RoGetActivationFactory(static_cast<HSTRING>(id), iid, result);
-        com_ptr<::IActivationFactory> value;
-        auto hr = factory(static_cast<HSTRING>(id), value.put());
-        return FAILED(hr) ? hr : value->QueryInterface(iid, result);
-    }
 
     fs::path module_path(HMODULE module)
     {
@@ -137,10 +120,6 @@ namespace
 int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int) try
 {
     init_apartment(apartment_type::single_threaded);
-    auto local = module_path(nullptr).parent_path() / L"WinUI.Candidate.dll";
-    auto dll = check_pointer(LoadLibraryExW(local.c_str(), nullptr, LOAD_LIBRARY_SEARCH_DEFAULT_DIRS | LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR));
-    factory = reinterpret_cast<Factory>(check_pointer(GetProcAddress(dll, "DllGetActivationFactory")));
-    winrt_activation_handler = activate;
     {
         stage = "queue";
         auto queue = Microsoft::UI::Dispatching::DispatcherQueueController::CreateOnCurrentThread();
@@ -148,13 +127,15 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int) try
         auto manager = xaml::Hosting::WindowsXamlManager::InitializeForCurrentThread();
         wchar_t path[32768]{};
         GetEnvironmentVariableW(L"WINUI_SAMPLE_REPORT", path, ARRAYSIZE(path));
+        auto dll = check_pointer(GetModuleHandleW(L"WinUI.Candidate.dll"));
+        if (module_path(dll) != module_path(nullptr).parent_path() / L"WinUI.Candidate.dll")
+            throw hresult_error(E_UNEXPECTED);
         show(instance, dll, path);
         manager.Close();
         stage = "shutdown";
         queue.ShutdownQueue();
     }
     clear_factory_cache();
-    winrt_activation_handler = nullptr;
     uninit_apartment();
     return 0;
 }

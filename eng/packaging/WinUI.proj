@@ -16,6 +16,7 @@
            Text="Build WinUI.slnx for $(Configuration)|x64 first." />
     <RemoveDir Directories="$(Stage)" />
     <Copy SourceFiles="$(WinUICandidate)WinUI.Candidate.dll" DestinationFolder="$(Stage)runtimes\win-x64\native" />
+    <Copy SourceFiles="$(WinUICandidate)mux\WinUI.manifest" DestinationFolder="$(Stage)build\native" />
     <Copy SourceFiles="$(WinUIMetadata)public\Microsoft.UI.Xaml.winmd" DestinationFolder="$(Stage)lib\uap10.0" />
     <Copy SourceFiles="$(WinUIBin)Candidate\System\ThemeResources.xbf" DestinationFolder="$(Stage)sample\System" />
     <ZipDirectory SourceDirectory="$(Stage)" DestinationFile="$(Archive)" Overwrite="true" />
