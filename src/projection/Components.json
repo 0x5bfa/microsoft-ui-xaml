@@ -39,6 +39,8 @@
   "RoutedEvent": "*",
   "CornerRadiusHelper": "*",
   "ThicknessHelper": "*",
+  "Media.MatrixHelper": "*",
+  "Media.Media3D.Matrix3DHelper": "*",
   "GridLengthHelper": "*",
   "PointHelper": "*",
   "SizeHelper": "*",
