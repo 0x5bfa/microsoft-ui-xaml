@@ -8,6 +8,8 @@
 #include "controls/NavigationViewDisplayModeChangedEventArgs/NavigationViewDisplayModeChangedEventArgs.mux.h"
 #include "controls/NavigationViewItem/NavigationViewItem.mux.h"
 #include "Controls.NavigationViewItemBase.mux.g.h"
+#include "controls/NavigationViewItemCollapsedEventArgs/NavigationViewItemCollapsedEventArgs.mux.h"
+#include "controls/NavigationViewItemExpandingEventArgs/NavigationViewItemExpandingEventArgs.mux.h"
 #include "controls/NavigationViewItemInvokedEventArgs/NavigationViewItemInvokedEventArgs.mux.h"
 #include "controls/NavigationViewItemPresenter/NavigationViewItemPresenter.mux.h"
 #include "Controls.Primitives.NavigationViewItemPresenterTemplateSettings.mux.g.h"
@@ -34,9 +36,38 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     using Items = Collections::IVector<Object>;
     using Menu = ObjectVector<Object>;
 
+    Controls::NavigationView NavigationViewItem::navigation_view()
+    {
+        for (auto parent = visual_parent(); parent; parent = node(parent).visual_parent())
+            if (auto view = parent.try_as<Controls::NavigationView>()) return view;
+        return nullptr;
+    }
+
+    bool NavigationViewItem::has_children(Controls::NavigationViewItem const& item)
+    {
+        if (!item) return false;
+        if (auto source = item.MenuItemsSource())
+        {
+            if (auto items = source.try_as<Items>()) return items.Size() != 0;
+            if (auto view = source.try_as<Controls::ItemsSourceView>()) return view.Count() != 0;
+            return Controls::ItemsSourceView(source).Count() != 0;
+        }
+        return item.HasUnrealizedChildren() || item.MenuItems().Size() != 0;
+    }
+
+    void NavigationView::Expand(Controls::NavigationViewItem const& item)
+    {
+        if (NavigationViewItem::has_children(item)) item.IsExpanded(true);
+    }
+
+    void NavigationView::Collapse(Controls::NavigationViewItem const& item)
+    {
+        if (NavigationViewItem::has_children(item)) item.IsExpanded(false);
+    }
+
     void NavigationViewItem::update_state(bool transitions)
     {
-        auto owner = visual_parent().try_as<Controls::NavigationView>();
+        auto owner = navigation_view();
         auto top = owner && owner.PaneDisplayMode() == NavigationViewPaneDisplayMode::Top;
         Xaml::VisualStateManager::GoToState(self().as<Controls::Control>(),
             top ? L"OnTopNavigationPrimary" : L"OnLeftNavigation", transitions);
@@ -45,8 +76,80 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     Object NavigationViewItem::initial(Property const& key)
     {
         if (&key != &MenuItemsDescriptor) return NavigationViewItemBase::initial(key);
-        if (!menu.get()) menu.set(make<Menu>());
+        if (!menu.get())
+        {
+            auto items = make_self<Menu>();
+            items->changed = [weak = get_weak()](auto const&, auto const&)
+            {
+                if (auto item = weak.get(); item && !item->MenuItemsSource()) item->update_children(true);
+            };
+            menu.set(items.as<Items>());
+        }
         return menu.get();
+    }
+
+    void NavigationViewItem::OnApplyTemplate()
+    {
+        update_children(false);
+    }
+
+    void NavigationViewItem::update_children(bool sourceChanged)
+    {
+        if (!applied || !Template()) return;
+        auto expanded = IsExpanded();
+        if (auto presenter = GetTemplateChild(L"NavigationViewItemPresenter").try_as<Controls::Control>())
+        {
+            auto state = !has_children(self().as<Controls::NavigationViewItem>()) ? L"ChevronHidden" :
+                expanded ? L"ChevronVisibleOpen" : L"ChevronVisibleClosed";
+            Xaml::VisualStateManager::GoToState(presenter, state, !sourceChanged);
+        }
+        if (auto host = GetTemplateChild(L"NavigationViewItemMenuItemsHost").try_as<Controls::ItemsRepeater>())
+        {
+            if (expanded && (sourceChanged || !host.ItemsSource()))
+            {
+                auto source = MenuItemsSource();
+                if (source) host.ItemsSource(source);
+                else host.ItemsSource(Controls::ItemsSourceView(MenuItems()));
+            }
+            else if (sourceChanged && !expanded) host.ItemsSource(nullptr);
+            // Expanding handlers can populate the list before the repeater becomes visible.
+            if (!sourceChanged) host.Visibility(IsExpanded() ? Xaml::Visibility::Visible : Xaml::Visibility::Collapsed);
+        }
+    }
+
+    void NavigationViewItem::replaced(Property const& key, Object const& old, Object const& next)
+    {
+        NavigationViewItemBase::replaced(key, old, next);
+        if (&key == &MenuItemsSourceDescriptor || &key == &HasUnrealizedChildrenDescriptor) update_children(true);
+        if (&key != &IsExpandedDescriptor) return;
+        auto generation = ++expansionGeneration;
+        auto expanded = IsExpanded();
+        if (auto current = peer.get(); current && Peer::ListenerExists(Automation::Peers::AutomationEvents::PropertyChanged))
+        {
+            using State = Automation::ExpandCollapseState;
+            current.RaisePropertyChangedEvent(Automation::ExpandCollapsePatternIdentifiers::ExpandCollapseStateProperty(),
+                box_value(expanded ? State::Collapsed : State::Expanded),
+                box_value(expanded ? State::Expanded : State::Collapsed));
+        }
+        if (generation != expansionGeneration) return;
+        auto view = navigation_view();
+        auto container = self().as<Controls::NavigationViewItemBase>();
+        if (view && expanded)
+        {
+            using Args = Controls::NavigationViewItemExpandingEventArgs;
+            get_self<NavigationView>(view)->raise<TypedEventHandler<Controls::NavigationView, Args>>(
+                L"Microsoft.UI.Xaml.Controls.NavigationView.Expanding", view,
+                make<NavigationViewItemExpandingEventArgs>(view, container));
+        }
+        if (generation != expansionGeneration) return;
+        update_children(false);
+        if (view && !expanded && generation == expansionGeneration)
+        {
+            using Args = Controls::NavigationViewItemCollapsedEventArgs;
+            get_self<NavigationView>(view)->raise<TypedEventHandler<Controls::NavigationView, Args>>(
+                L"Microsoft.UI.Xaml.Controls.NavigationView.Collapsed", view,
+                make<NavigationViewItemCollapsedEventArgs>(view, container));
+        }
     }
 
     Object NavigationView::initial(Property const& key)
@@ -268,7 +371,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                     L"Microsoft.UI.Xaml.Controls.NavigationView.SelectionChanged", sender, args.as<Arg>());
                 if (auto item = next.try_as<Controls::NavigationViewItem>(); item && SelectedItem() == next &&
                     IsPaneOpen() && DisplayMode() != NavigationViewDisplayMode::Expanded &&
-                    !item.HasUnrealizedChildren() && !item.MenuItems().Size()) IsPaneOpen(false);
+                    !NavigationViewItem::has_children(item)) IsPaneOpen(false);
             }
             catch (...)
             {
@@ -338,6 +441,16 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (!item || !invoked || item.SelectsOnInvoked()) SelectedItem(value);
     }
 
+    void NavigationView::invoke_item(Object const& value)
+    {
+        select(value, true);
+        if (auto item = value.try_as<Controls::NavigationViewItem>())
+        {
+            if (NavigationViewItem::has_children(item)) item.IsExpanded(!item.IsExpanded());
+            else if (IsPaneOpen() && DisplayMode() != NavigationViewDisplayMode::Expanded) IsPaneOpen(false);
+        }
+    }
+
     void NavigationView::OnGotFocus(Xaml::RoutedEventArgs const& args)
     {
         if (SelectionFollowsFocus() != NavigationViewSelectionFollowsFocus::Enabled) return;
@@ -351,6 +464,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         mux::runtime::trace_control(*this, L"NavigationView", L"OnKeyDown");
         auto key = e.Key();
         auto item = e.OriginalSource().try_as<Controls::NavigationViewItem>();
+        bool activate = key == Key::Enter || key == Key::Space || e.OriginalKey() == Key::GamepadA;
+        if (activate && (e.KeyStatus().WasKeyDown || (key == Key::Space && e.KeyStatus().IsMenuKeyDown))) return;
+        if (item && activate && get_self<NavigationViewItem>(item)->navigation_view() == self())
+        {
+            e.Handled(true);
+            invoke_item(item);
+            return;
+        }
         auto list = MenuItems();
         uint32_t index{};
         if (item)
@@ -367,11 +488,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             if (!list.IndexOf(SelectedItem(), index)) index = 0;
         }
 
-        if (key == Key::Enter || key == Key::Space || e.OriginalKey() == Key::GamepadA)
+        if (activate)
         {
-            if (e.KeyStatus().WasKeyDown || (key == Key::Space && e.KeyStatus().IsMenuKeyDown)) return;
             e.Handled(true);
-            select(list.GetAt(index), true);
+            invoke_item(list.GetAt(index));
             return;
         }
 
@@ -392,10 +512,19 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void NavigationView::OnPointerReleased(Input::PointerRoutedEventArgs const& e)
     {
-        if (auto item = e.OriginalSource().try_as<Controls::NavigationViewItemBase>())
+        if (e.Handled()) return;
+        bool chevron{};
+        for (auto child = e.OriginalSource().try_as<Visual>(); child && child != self(); child = node(child).visual_parent())
         {
-            select(item, true);
-            e.Handled(true);
+            if (auto element = child.try_as<Element>(); element && element.Name() == L"ExpandCollapseChevron") chevron = true;
+            if (auto item = child.try_as<Controls::NavigationViewItemBase>())
+            {
+                if (auto group = item.try_as<Controls::NavigationViewItem>(); chevron && NavigationViewItem::has_children(group))
+                    group.IsExpanded(!group.IsExpanded());
+                else invoke_item(item);
+                e.Handled(true);
+                return;
+            }
         }
     }
 
@@ -417,8 +546,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
-    using Node = Xaml::implementation::UIElement;
-
     struct Selection : implements<Selection, Automation::Provider::ISelectionProvider>
     {
         explicit Selection(Controls::NavigationView const& view) : owner(view) {}
@@ -443,7 +570,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         auto target()
         {
             auto item = owner.get();
-            auto view = item ? Node::node(item).visual_parent().try_as<Controls::NavigationView>() : nullptr;
+            auto view = item ? get_self<Controls::implementation::NavigationViewItem>(item)->navigation_view() : nullptr;
             if (!view) throw hresult_error(HRESULT(0x80040201));
             return std::pair{ view, item };
         }
@@ -488,7 +615,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
     Automation::ExpandCollapseState NavigationViewItemAutomationPeer::ExpandCollapseState()
     {
         auto item = Owner().as<Controls::NavigationViewItem>();
-        if (!item.HasUnrealizedChildren() && !item.MenuItems().Size()) return Automation::ExpandCollapseState::LeafNode;
+        if (!Controls::implementation::NavigationViewItem::has_children(item)) return Automation::ExpandCollapseState::LeafNode;
         return item.IsExpanded() ? Automation::ExpandCollapseState::Expanded : Automation::ExpandCollapseState::Collapsed;
     }
 

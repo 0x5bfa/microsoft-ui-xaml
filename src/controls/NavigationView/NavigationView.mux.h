@@ -17,8 +17,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Xaml::DependencyObject ContainerFromMenuItem(Object const&);
         Object MenuItemFromContainer(Xaml::DependencyObject const&);
         void replaced(Property const&, Object const&, Object const&) override;
-        void Expand(Controls::NavigationViewItem const& item) { item.IsExpanded(true); }
-        void Collapse(Controls::NavigationViewItem const& item) { item.IsExpanded(false); }
+        void Expand(Controls::NavigationViewItem const&);
+        void Collapse(Controls::NavigationViewItem const&);
+        void invoke_item(Object const&);
         Visuals children() override;
         Size MeasureOverride(Size const&) override;
         Size ArrangeOverride(Size const&) override;
