@@ -4,21 +4,43 @@
     <WinUICandidateProject>true</WinUICandidateProject>
   </PropertyGroup>
   <Import Project="..\..\Directory.Build.props" />
+  <Import Project="$(WinUIDirectory)Resources.targets" />
   <PropertyGroup>
     <Packages>$(WinUIOutput)packages\</Packages>
     <Stage>$(Packages)stage\</Stage>
-    <Archive>$(Packages)WinUI.Candidate-$(Configuration)-x64.zip</Archive>
+    <Native>$(Stage)runtimes\win-$(WinUIArchitecture)\native\</Native>
+    <Archive>$(Packages)WinUI.Candidate-$(Configuration)-$(WinUIArchitecture).zip</Archive>
+    <ChartsNative>$(WinUIDetails)runtimes\win10-$(WinUIArchitecture)\native\Microsoft.UI.Xaml.Controls.Charts</ChartsNative>
   </PropertyGroup>
 
-  <!-- Internal, unsigned validation payload. Do not register, sign or publish. -->
-  <Target Name="Pack">
-    <Error Condition="'$(Platform)' != 'x64' or !Exists('$(WinUICandidate)WinUI.Candidate.dll')"
-           Text="Build WinUI.slnx for $(Configuration)|x64 first." />
+  <!-- Keep the deployed file names isolated from the local developer and comparison clients. -->
+  <Target Name="CheckPackageInputs">
+    <Error Condition="'$(WinUIArchitecture)' != 'x64' and '$(WinUIArchitecture)' != 'x86' and '$(WinUIArchitecture)' != 'arm64'"
+           Text="Select a supported WinUI architecture." />
+    <Error Condition="!Exists('$(WinUICandidate)WinUI.Candidate.dll') or !Exists('$(WinUICandidate)mux\Microsoft.UI.Xaml.registrations.xml')"
+           Text="Build WinUI.slnx for $(Configuration)|$(Platform) first." />
+    <ItemGroup>
+      <DeploymentMetadata Include="$(WinUICandidate)mux\Microsoft.UI.Xaml.manifest;$(WinUICandidate)mux\Microsoft.UI.Xaml.props;$(WinUICandidate)mux\Microsoft.UI.Xaml.registrations.xml" />
+      <ExternalPayload Include="$(ChartsNative).dll;$(ChartsNative).pri" />
+    </ItemGroup>
+    <Error Condition="!Exists('%(ExternalPayload.Identity)')" Text="Missing external server payload %(ExternalPayload.Identity)." />
+    <Error Condition="!Exists('%(DeploymentMetadata.Identity)')" Text="Missing deployment information %(DeploymentMetadata.Identity)." />
+  </Target>
+
+  <!-- An unsigned local candidate. Pack never registers or publishes a package. -->
+  <Target Name="Pack" DependsOnTargets="CheckPackageInputs;BuildWinUIResources">
     <RemoveDir Directories="$(Stage)" />
-    <Copy SourceFiles="$(WinUICandidate)WinUI.Candidate.dll" DestinationFolder="$(Stage)runtimes\win-x64\native" />
-    <Copy SourceFiles="$(WinUICandidate)mux\WinUI.manifest" DestinationFolder="$(Stage)build\native" />
+    <Copy SourceFiles="$(WinUICandidate)WinUI.Candidate.dll" DestinationFiles="$(Native)Microsoft.UI.Xaml.dll" />
+    <Copy SourceFiles="@(ExternalPayload)" DestinationFolder="$(Native)" />
+    <Copy SourceFiles="@(DeploymentMetadata)" DestinationFolder="$(Stage)build\native" />
     <Copy SourceFiles="$(WinUIMetadata)public\Microsoft.UI.Xaml.winmd" DestinationFolder="$(Stage)lib\uap10.0" />
-    <Copy SourceFiles="$(WinUIBin)Candidate\System\ThemeResources.xbf" DestinationFolder="$(Stage)sample\System" />
+    <Copy SourceFiles="@(WinUIResourceDesign)" DestinationFiles="@(WinUIResourceDesign->'$(Stage)%(RelativePath)')" />
+    <Copy SourceFiles="@(WinUIResourcePayload)" DestinationFiles="@(WinUIResourcePayload->'$(Native)%(RelativePath)')" />
+    <Error Condition="!Exists('$(Native)System\ThemeResources.xbf') or !Exists('$(Native)Microsoft.UI.Xaml.Controls.pri')"
+           Text="Missing system themes or localized controls." />
+    <Error Condition="('$(WinUIChannel)' == 'Preview' and !Exists('$(Native)Microsoft.UI.Xaml.Controls.Tabular.pri')) or
+                      ('$(WinUIChannel)' == 'Final' and Exists('$(Native)Microsoft.UI.Xaml.Controls.Tabular.pri'))"
+           Text="Tabular resources do not match $(WinUIChannel)." />
     <ZipDirectory SourceDirectory="$(Stage)" DestinationFile="$(Archive)" Overwrite="true" />
     <RemoveDir Directories="$(Stage)" />
   </Target>
