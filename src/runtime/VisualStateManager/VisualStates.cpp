@@ -111,7 +111,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     }
 
     bool Manager::GoToStateCore(Control const& control, Element const& root, hstring const&, Group const& group,
-        State const& state, bool)
+        State const& state, bool transitions)
     {
         if (!control || !root || !group || !state) throw hresult_invalid_argument();
         auto data = get_self<VisualStateGroup>(group);
@@ -170,6 +170,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         auto revision = ++data->revision;
         RaiseCurrentStateChanging(group, before, state, control);
         if (revision != data->revision) return false;
+        data->stop();
+        if (revision != data->revision) return false;
         data->current.set(state);
         // Discrete keyframes take effect synchronously. VisualState.Setters
         // are dispatched before the change events, with removals following them.
@@ -199,7 +201,51 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             if (!item.deferred || !queue || !queue.TryEnqueue(apply)) apply();
             if (revision != data->revision) return false;
         }
-        RaiseCurrentStateChanged(group, before, state, control);
+        using Story = Xaml::Media::Animation::Storyboard;
+        using Player = Xaml::Media::Animation::implementation::Storyboard;
+        Story transition{ nullptr };
+        if (transitions && data->transitions.get())
+        {
+            int best = -1;
+            for (auto const& item : data->Transitions())
+            {
+                auto from = item.From(), to = item.To();
+                if (!from.empty() && (!before || from != before.Name())) continue;
+                if (!to.empty() && to != state.Name()) continue;
+                int score = (from.empty() ? 0 : 1) + (to.empty() ? 0 : 2);
+                if (score <= best) continue;
+                best = score;
+                transition = item.Storyboard();
+            }
+        }
+        auto enter = [weak = make_weak(group), host = make_weak(control), scope = make_weak(root),
+            previous = weak_ref<State>(before), revision](auto const&, auto const&)
+        {
+            auto group = weak.get();
+            auto control = host.get();
+            auto root = scope.get();
+            if (!group || !control || !root) return;
+            auto data = get_self<VisualStateGroup>(group);
+            if (data->revision != revision) return;
+            data->stop();
+            if (data->revision != revision) return;
+            auto current = data->CurrentState();
+            if (auto story = current.Storyboard())
+            {
+                data->running.set(story);
+                get_self<Player>(story)->begin(root);
+            }
+            if (data->revision == revision)
+                notify_state(group, previous.get(), current, control, L"Microsoft.UI.Xaml.VisualStateGroup.CurrentStateChanged");
+        };
+        if (transition)
+        {
+            data->running.set(transition);
+            data->completion = transition.Completed(enter);
+            try { get_self<Player>(transition)->begin(root); }
+            catch (...) { if (data->revision == revision) data->stop(); throw; }
+        }
+        else enter(nullptr, nullptr);
         if (!removals.empty())
         {
             auto clear = [group, removals = std::move(removals)]

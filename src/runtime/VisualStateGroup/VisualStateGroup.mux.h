@@ -17,6 +17,17 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         };
         std::vector<Applied> applied;
         uint64_t revision{};
+        mux::runtime::tracker_ref<Xaml::Media::Animation::Storyboard> running{ tracking };
+        event_token completion{};
+        void stop()
+        {
+            if (auto story = running.get())
+            {
+                running.set(nullptr);
+                if (completion) story.Completed(std::exchange(completion, event_token{}));
+                story.Stop();
+            }
+        }
         using TransitionList = winrt::Windows::Foundation::Collections::IVector<Xaml::VisualTransition>;
         using StateList = winrt::Windows::Foundation::Collections::IVector<Xaml::VisualState>;
         hstring Name() { return name; }
