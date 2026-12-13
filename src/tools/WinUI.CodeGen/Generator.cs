@@ -497,6 +497,7 @@ internal sealed partial class Generator(GenerationInput input)
                     """);
                 methods.Remove(method);
             }
+            automationIdentifiers.AppendLine($"template struct generated::{name}T<{name}>;");
         }
         if (automatic)
         {
