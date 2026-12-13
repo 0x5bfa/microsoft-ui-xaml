@@ -39,7 +39,6 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
     private:
         void connect_input();
         event_token navigation{}, connected{}, disconnected{};
-        std::optional<Point> offset;
     };
 }
 

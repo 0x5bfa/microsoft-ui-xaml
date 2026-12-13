@@ -13,16 +13,25 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     {
         using Dimensions = mux::runtime::Size;
         using Handler = winrt::Windows::Foundation::TypedEventHandler<Xaml::XamlRoot, Xaml::XamlRootChangedEventArgs>;
-        Xaml::UIElement Content() { return content; }
+        Xaml::UIElement Content();
         Dimensions Size() { return size; }
         double RasterizationScale() { return scale; }
-        bool IsHostVisible() { return host && (!host->window || IsWindowVisible(host->window)); }
+        bool IsHostVisible()
+        {
+            if (!host || host->closing) return false;
+            if (island) return island.IsConnected() && island.IsSiteVisible();
+            return !host->window || IsWindowVisible(host->window);
+        }
         event_token Changed(Handler const& handler) { return changed.add(handler); }
         void Changed(event_token const& token) noexcept { changed.remove(token); }
         UI::Content::ContentIslandEnvironment ContentIslandEnvironment() { return island ? island.Environment() : nullptr; }
-        UI::Content::ContentCoordinateConverter CoordinateConverter() { return island ? island.CoordinateConverter() : nullptr; }
+        UI::Content::ContentCoordinateConverter CoordinateConverter();
+        mux::runtime::Rect popup_area(mux::runtime::Point);
         UI::Content::ContentIsland ContentIsland() { return island; }
         UI::Content::ContentIsland island{ nullptr };
+        weak_ref<Hosting::DesktopWindowXamlSource> source;
+        std::optional<winrt::Windows::Graphics::PointInt32> screenOrigin;
+        bool siteVisible{};
         event<Handler> changed;
         mux::runtime::Host* host{};
         Xaml::UIElement content{ nullptr };

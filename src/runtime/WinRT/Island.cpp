@@ -12,6 +12,7 @@
 #include "runtime/WinRT/Host.h"
 #include "runtime/XamlOptionalChanges/XamlOptionalChanges.mux.h"
 #include "runtime/XamlRoot/XamlRoot.mux.h"
+#include "runtime/XamlRootChangedEventArgs/XamlRootChangedEventArgs.mux.h"
 #include "runtime/XamlShutdownCompletedOnThreadEventArgs/XamlShutdownCompletedOnThreadEventArgs.mux.h"
 #include "runtime/XamlSourceFocusNavigationRequest/XamlSourceFocusNavigationRequest.mux.h"
 #include "runtime/XamlSourceFocusNavigationResult/XamlSourceFocusNavigationResult.mux.h"
@@ -191,6 +192,7 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
                 status.IsMenuKeyDown, status.WasKeyDown, status.IsKeyReleased })) args.Handled(true);
         });
         get_self<Xaml::implementation::XamlRoot>(host->root)->island = island;
+        get_self<Xaml::implementation::XamlRoot>(host->root)->source = get_strong().as<Source>();
         host->requestFrame = [weak = get_weak()] { if (auto source = weak.get()) source->schedule(); };
         changed = island.StateChanged([weak = get_weak()](auto const&, auto const&)
         {
@@ -204,13 +206,24 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
 
     void DesktopWindowXamlSource::synchronize()
     {
-        if (closed || !island || !island.IsConnected()) return;
+        if (closed || !island || !host || !host->root) return;
         auto surface = host;
-        auto size = island.ActualSize();
-        auto scale = island.RasterizationScale();
-        mux::runtime::Size next{ size.x, size.y };
-        if (surface->root.Size() != next || surface->root.RasterizationScale() != scale)
-            surface->resize(next, scale);
+        auto root = surface->root;
+        auto state = get_self<Xaml::implementation::XamlRoot>(root);
+        bool visible = state->IsHostVisible();
+        bool visibilityChanged = std::exchange(state->siteVisible, visible) != visible;
+        if (island.IsConnected())
+        {
+            auto size = island.ActualSize();
+            auto scale = island.RasterizationScale();
+            mux::runtime::Size next{ size.x, size.y };
+            if (root.Size() != next || root.RasterizationScale() != scale)
+            {
+                surface->resize(next, scale);
+                return; // resize already notified observers, including a simultaneous visibility change.
+            }
+        }
+        if (visibilityChanged) state->changed(root, make<Xaml::implementation::XamlRootChangedEventArgs>());
     }
 
     void DesktopWindowXamlSource::Content(Visual const& value)
@@ -221,7 +234,7 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         else
         {
             surface->content(value);
-            if (!closed) content = surface->root.Content();
+            if (!closed && surface->root) content = get_self<Xaml::implementation::XamlRoot>(surface->root)->content;
         }
     }
 

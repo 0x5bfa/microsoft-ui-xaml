@@ -181,7 +181,9 @@ namespace mux::runtime
         if (!root || state->content || (closing && next)) return;
         state->content = next;
         if (next) Node::node(next).connect(root);
+        if (!root || state->content != next) return;
         invalidate();
+        if (!closing) state->changed(pin, make<xaml::implementation::XamlRootChangedEventArgs>());
     }
 
     void Host::resize(Size size, double scale)
@@ -220,12 +222,13 @@ namespace mux::runtime
             frame.container = composition;
             if (composition) composition.Children().RemoveAll();
             else frame.fills.clear();
-            if (auto visual = root.Content())
+            // The host lays out WindowChrome as well as its public XamlRoot.Content.
+            if (auto visual = get_self<Root>(root)->content)
             {
                 visual.Measure(size);
-                if (!root || root.Content() != visual) continue;
+                if (!root || get_self<Root>(root)->content != visual) continue;
                 visual.Arrange({ 0, 0, size.Width, size.Height });
-                if (root && root.Content() == visual) Node::node(visual).draw(frame, 1);
+                if (root && get_self<Root>(root)->content == visual) Node::node(visual).draw(frame, 1);
             }
             if (root && !dirty) popups::draw(*this, size);
             if (root && !dirty && !overlays.empty())

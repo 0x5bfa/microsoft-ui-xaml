@@ -63,21 +63,14 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
             source->host = surface;
             surface->composition = visual;
             get_self<Xaml::implementation::XamlRoot>(surface->root)->island = island;
+            get_self<Xaml::implementation::XamlRoot>(surface->root)->source = source.as<Hosting::DesktopWindowXamlSource>();
             surface->requestFrame = [weak = source->get_weak()]
             {
                 if (auto current = weak.get()) current->schedule();
             };
-            source->changed = island.StateChanged([weak = source->get_weak()](auto const&, auto const& args)
+            source->changed = island.StateChanged([weak = source->get_weak()](auto const&, auto const&)
             {
-                auto current = weak.get();
-                if (!current || current->closed) return;
-                current->synchronize();
-                if (!current->closed && args.DidSiteVisibleChange() &&
-                    !args.DidActualSizeChange() && !args.DidRasterizationScaleChange())
-                {
-                    auto root = current->host->root;
-                    get_self<Xaml::implementation::XamlRoot>(root)->changed(root, make<Xaml::implementation::XamlRootChangedEventArgs>());
-                }
+                if (auto current = weak.get()) current->synchronize();
             });
             connected = island.Connected([weak = source->get_weak()](auto const&, auto const&)
             {
@@ -88,12 +81,14 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
                     current->synchronize();
                 }
             });
-            disconnected = island.Disconnected([weak = std::weak_ptr(surface)](auto const&, auto const&)
+            disconnected = island.Disconnected([weak = source->get_weak()](auto const&, auto const&)
             {
-                if (auto host = weak.lock(); host && !host->closing)
+                if (auto current = weak.get(); current && !current->closed)
                 {
+                    auto host = current->host;
                     host->connection.reset();
                     host->pointers.clear();
+                    current->synchronize();
                 }
             });
             connect_input();
@@ -229,9 +224,16 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
     HRESULT __stdcall XamlIslandRoot::SetScreenOffsetOverride(Point value) noexcept try
     {
         source->check_open();
-        offset = value;
+        if (!std::isfinite(value.X) || !std::isfinite(value.Y) ||
+            value.X < double(INT_MIN) || value.X > double(INT_MAX) ||
+            value.Y < double(INT_MIN) || value.Y > double(INT_MAX)) return E_INVALIDARG;
         auto root = source->host->root;
-        get_self<Xaml::implementation::XamlRoot>(root)->changed(root, make<Xaml::implementation::XamlRootChangedEventArgs>());
+        auto state = get_self<Xaml::implementation::XamlRoot>(root);
+        winrt::Windows::Graphics::PointInt32 origin{ int32_t(std::round(value.X)), int32_t(std::round(value.Y)) };
+        if (state->screenOrigin == origin) return S_OK;
+        state->screenOrigin = origin;
+        source->host->invalidate();
+        state->changed(root, make<Xaml::implementation::XamlRootChangedEventArgs>());
         return S_OK;
     }
     catch (...) { return to_hresult(); }
@@ -239,8 +241,8 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
     XamlIslandRoot::Point XamlIslandRoot::screen_offset()
     {
         source->check_open();
-        if (offset) return *offset;
-        auto origin = source->island.CoordinateConverter().ConvertLocalToScreen(Point{});
+        auto state = get_self<Xaml::implementation::XamlRoot>(source->host->root);
+        auto origin = state->screenOrigin ? *state->screenOrigin : source->island.CoordinateConverter().ConvertLocalToScreen(Point{});
         return { float(origin.X), float(origin.Y) };
     }
 
@@ -249,7 +251,7 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         if (!result) return E_POINTER;
         *result = false;
         source->check_open();
-        *result = source->focus.TrySetFocus();
+        *result = source->focus.HasFocus() || source->focus.TrySetFocus();
         return S_OK;
     }
     catch (...) { return to_hresult(); }
