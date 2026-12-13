@@ -3,11 +3,15 @@
 
 #include "Runtime.h"
 #include "WinUI.types.g.h"
+#include "WinUI.trace.g.h"
 
 #include <cstdio>
 #include <thread>
 #include <barrier>
 #include "../AutomationClient.h"
+
+static_assert(static_cast<uint16_t>(mux::runtime::StableEventIndex::UIElement_KeyDown) == 23);
+static_assert(static_cast<uint16_t>(mux::runtime::StableEtwMethodIndex::VisualStateManager_GoToState) == 131);
 
 namespace
 {

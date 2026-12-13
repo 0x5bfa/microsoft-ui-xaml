@@ -23,6 +23,11 @@ public sealed class GenerationTests
         Assert.AreEqual(1156, (int)XbfPropertyIndex.Id("Button_Flyout"));
         Assert.AreEqual("Button_Flyout", XbfPropertyIndex.Name(1156));
         Assert.IsNull(XbfPropertyIndex.Name(ushort.MaxValue));
+        Assert.AreEqual(23, (int)StableEventIndex.Id("UIElement_KeyDown"));
+        Assert.IsNull(StableEventIndex.Name(95));
+        Assert.AreEqual(0, (int)StableEventIndex.Id("CommandBase_CanExecuteChanged_Deleted0"));
+        Assert.IsNull(StableEtwMethodIndex.Name(130));
+        Assert.AreEqual("VisualStateManager_GoToState", StableEtwMethodIndex.Name(131));
     }
 
     [TestMethod]
@@ -30,6 +35,10 @@ public sealed class GenerationTests
     {
         StringAssert.Contains(Generated("Controls.Button.mux.g.h"),
             """L"Microsoft.UI.Xaml.Controls.Button", L"Flyout", 540, 1156, true, false, true""");
+        var trace = Generated("WinUI.trace.g.h");
+        StringAssert.Contains(trace, "UIElement_KeyDown = 23,");
+        StringAssert.Contains(trace, "VisualStateManager_GoToState = 131,");
+        Assert.IsFalse(trace.Contains("_Deleted", StringComparison.Ordinal));
         var events = Generated("UIElement.mux.g.h");
         StringAssert.Contains(events, """event_id<winrt::Microsoft::UI::Xaml::Input::KeyEventHandler>(L"Microsoft.UI.Xaml.UIElement.KeyDown")""");
         StringAssert.Contains(events, """event_id<winrt::Microsoft::UI::Xaml::Input::PointerEventHandler>(L"Microsoft.UI.Xaml.UIElement.PointerWheelChanged")""");
@@ -100,6 +109,17 @@ public sealed class GenerationTests
         var copy = input with { Tables = run.Directory };
         foreach (var path in Directory.GetFiles(input.Tables, "*.csv"))
             File.Copy(path, Path.Combine(copy.Tables, Path.GetFileName(path)));
+        var methods = Path.Combine(copy.Tables, "StableEtwMethodIndexes.csv");
+        var originalMethods = File.ReadAllText(methods);
+        File.WriteAllText(methods, originalMethods.Replace("VisualStateManager_GoToState,VisualStateManager_GoToState,131",
+            "Reused,Reused,130\nVisualStateManager_GoToState,VisualStateManager_GoToState,131"));
+        Reject(copy, "Invalid ETW method entry");
+        File.WriteAllText(methods, originalMethods);
+        var events = Path.Combine(copy.Tables, "StableEventIndexes.csv");
+        var originalEvents = File.ReadAllText(events);
+        File.WriteAllText(events, originalEvents.Replace("UnknownType_UnknownEvent,95", "Reused,95"));
+        Reject(copy, "Invalid Event entry");
+        File.WriteAllText(events, originalEvents);
         var table = Path.Combine(copy.Tables, "StableXbfPropertyIndexes.csv");
         File.AppendAllText(table, "Button_Flyout,Button_Flyout,1156\n");
         Reject(copy, "Invalid XBF Property entry");
