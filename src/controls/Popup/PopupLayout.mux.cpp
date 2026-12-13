@@ -100,44 +100,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         return { x, y, extent.Width, extent.Height };
     }
 
-    void Popup::play_transition()
-    {
-        if (!std::exchange(animate, false) || !layer) return;
-        auto transitions = ChildTransitions();
-        if (!transitions) return;
-        BOOL enabled = TRUE;
-        SystemParametersInfoW(SPI_GETCLIENTAREAANIMATION, 0, &enabled, 0);
-        if (!enabled) return;
-        for (auto const& transition : transitions)
-        {
-            float x{}, y{};
-            if (auto popup = transition.try_as<Media::Animation::PopupThemeTransition>())
-            {
-                x = float(popup.FromHorizontalOffset());
-                y = float(popup.FromVerticalOffset());
-            }
-            else if (auto entrance = transition.try_as<Media::Animation::EntranceThemeTransition>())
-            {
-                x = float(entrance.FromHorizontalOffset());
-                y = float(entrance.FromVerticalOffset());
-            }
-            else continue;
-            auto compositor = layer.Compositor();
-            auto easing = compositor.CreateCubicBezierEasingFunction({ .1f, .9f }, { .2f, 1.f });
-            auto move = compositor.CreateVector3KeyFrameAnimation();
-            move.Duration(std::chrono::milliseconds(250));
-            move.InsertKeyFrame(0, { x, y, 0 });
-            move.InsertKeyFrame(1, { 0, 0, 0 }, easing);
-            layer.StartAnimation(L"Offset", move);
-            auto fade = compositor.CreateScalarKeyFrameAnimation();
-            fade.Duration(std::chrono::milliseconds(167));
-            fade.InsertKeyFrame(0, 0);
-            fade.InsertKeyFrame(1, float(Opacity()));
-            layer.StartAnimation(L"Opacity", fade);
-            break;
-        }
-    }
-
     void Popup::present(Surface& frame, Size size)
     {
         auto child = attached.get();
@@ -179,7 +141,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
             place_backdrop(layer, node(child).bounds);
             if (!current()) return;
             parent.Children().InsertAtTop(layer);
-            play_transition();
             frame.container = layer;
         }
         struct Restore { Surface& frame; Container parent; ~Restore() { frame.container = parent; } } restore{ frame, original };

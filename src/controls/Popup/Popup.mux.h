@@ -41,7 +41,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         void announce(bool);
         void disconnect_backdrop();
         void place_backdrop(mux::runtime::Container const&, Rect);
-        void play_transition();
+        void child_transitions(Visual const&, bool);
         Rect place(Size, Size);
         mux::runtime::Container window_parent(Rect);
 
@@ -53,7 +53,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         weak_ref<Visual> previousFocus;
         Xaml::FocusState previousState{};
         Mode actual{};
-        bool openedOnce{}, syncing{}, disconnecting{}, animate{};
+        bool openedOnce{}, syncing{}, disconnecting{}, transitionsApplied{};
         Link backdropLink{ nullptr };
         weak_ref<Media::SystemBackdrop> connectedBackdrop;
         mux::runtime::Container layer{ nullptr };

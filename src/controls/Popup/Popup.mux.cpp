@@ -63,6 +63,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
     {
         FrameworkElement::replaced(key, old, next);
         if (&key == &SystemBackdropDescriptor) disconnect_backdrop();
+        if (&key == &ChildTransitionsDescriptor)
+            if (auto child = attached.get()) child_transitions(child, true);
         if (&key == &DataContextDescriptor)
             if (auto child = Child()) node(child).context_changed();
         if (&key == &ChildDescriptor)
@@ -96,6 +98,22 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         if (IsOpen() && !openPopup && host()) synchronize();
     }
 
+    void Popup::child_transitions(Visual const& child, bool live)
+    {
+        // Feed the same transition collection used by UIElement's layout
+        // animations, below the child's own style, template and local values.
+        auto collection = live ? ChildTransitions() : nullptr;
+        BOOL enabled = TRUE;
+        if (collection) SystemParametersInfoW(SPI_GETCLIENTAREAANIMATION, 0, &enabled, 0);
+        if (collection && enabled)
+        {
+            transitionsApplied = true;
+            node(child).update(TransitionsDescriptor, Source::Inherited, collection);
+        }
+        else if (std::exchange(transitionsApplied, false))
+            node(child).update(TransitionsDescriptor, Source::Inherited, std::nullopt);
+    }
+
     void Popup::changing_root(bool live)
     {
         if (!live && IsOpen())
@@ -123,6 +141,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
             if (child && (child != next || registeredRoot.get() != root))
             {
                 attached = {};
+                try { child_transitions(child, false); }
+                catch (...) { failure = std::current_exception(); }
                 try
                 {
                     if (node(child).visual_parent() == self())
@@ -156,18 +176,22 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
                 registeredRoot = root;
                 openPopup = popup;
                 openedOnce = true;
-                previousFocus = owner->focused;
+                if (IsLightDismissEnabled() || modal()) previousFocus = owner->focused;
                 if (auto old = previousFocus.get()) previousState = old.FocusState();
             }
             attached = next;
-            animate = true;
             adopt(next);
+            if (!IsOpen() || Child() != next || XamlRoot() != root) continue;
+            child_transitions(next, true);
             if (!IsOpen() || Child() != next || XamlRoot() != root) continue;
             if (IsLightDismissEnabled() && !modal())
             {
+                auto element = next.try_as<Element>();
+                bool allowFocus = !element || element.AllowFocusOnInteraction() ||
+                    element.ReadLocalValue(AllowFocusOnInteractionProperty()) == unset_value();
                 Visuals stops;
                 std::set<Visual> visited;
-                tab_stops(next, nullptr, stops, visited);
+                if (allowFocus) tab_stops(next, nullptr, stops, visited);
                 if (!stops.empty()) stops.front().Focus(Xaml::FocusState::Programmatic);
             }
             if (IsOpen() && Child() == next) announce(true);
