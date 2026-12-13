@@ -216,13 +216,13 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
 
     int32_t SurfaceImageSource::query_interface_tearoff(guid const& id, void** result) const noexcept
     {
-        if (id == __uuidof(surfaces::Direct2D))
+        if (id == guid{ __uuidof(surfaces::Direct2D) })
         {
             *result = static_cast<surfaces::Direct2D*>(&direct);
             direct.AddRef();
             return S_OK;
         }
-        if (id != __uuidof(surfaces::Native)) return E_NOINTERFACE;
+        if (id != guid{ __uuidof(surfaces::Native) }) return E_NOINTERFACE;
         if (!on_ui_thread()) return RPC_E_WRONG_THREAD;
         *result = static_cast<surfaces::Native*>(&native);
         native.AddRef();

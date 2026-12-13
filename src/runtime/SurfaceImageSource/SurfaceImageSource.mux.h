@@ -28,7 +28,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
             mutable Manager manager{ *this };
             int32_t query_interface_tearoff(guid const& id, void** result) const noexcept override
             {
-                if (id != __uuidof(surfaces::Manager)) return E_NOINTERFACE;
+                if (id != guid{ __uuidof(surfaces::Manager) }) return E_NOINTERFACE;
                 *result = static_cast<surfaces::Manager*>(&manager);
                 manager.AddRef();
                 return S_OK;

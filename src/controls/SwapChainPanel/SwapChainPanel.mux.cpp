@@ -62,7 +62,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     int32_t SwapChainPanel::query_interface_tearoff(guid const& id, void** result) const noexcept
     {
-        if (id != __uuidof(swapchain::PanelNative) && id != __uuidof(swapchain::PanelNative2)) return E_NOINTERFACE;
+        if (id != guid{ __uuidof(swapchain::PanelNative) } && id != guid{ __uuidof(swapchain::PanelNative2) }) return E_NOINTERFACE;
         *result = static_cast<swapchain::PanelNative2*>(&native);
         native.AddRef();
         return S_OK;
