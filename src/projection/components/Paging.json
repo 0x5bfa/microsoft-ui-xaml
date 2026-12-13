@@ -1,5 +1,7 @@
 {
   "Controls.PipsPagerSelectedIndexChangedEventArgs": "@auto",
   "Controls.PipsPager": "@fields",
-  "Automation.Peers.PipsPagerAutomationPeer": "*"
+  "Automation.Peers.PipsPagerAutomationPeer": "*",
+  "Controls.RatingControl": "",
+  "Automation.Peers.RatingControlAutomationPeer": "*"
 }
