@@ -31,5 +31,9 @@
   "Controls.AnnotatedScrollBarDetailLabelRequestedEventArgs": "*",
   "Controls.AnnotatedScrollBarScrollingEventArgs": "*",
   "Controls.AnnotatedScrollBar": "ScrollController",
-  "Microsoft.UI.Private.Controls.ScrollViewTestHooks": "*"
+  "Microsoft.UI.Private.Controls.ScrollViewTestHooks": "*",
+  "Controls.SemanticZoomLocation": "*",
+  "Controls.SemanticZoomViewChangedEventArgs": "*",
+  "Automation.Peers.SemanticZoomAutomationPeer": "ToggleState Toggle",
+  "Controls.SemanticZoom": "ToggleActiveView"
 }
