@@ -162,6 +162,21 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation::transiti
 
 namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 {
+    void Transition::items_reordered(Controls::ItemsControl const& owner, uint32_t count)
+    {
+        // ReplaceAll emits Reset. Restore the more specific operation before
+        // this pass is measured so the item copies take the reorder path.
+        transitions::changed(owner, transitions::Change::Reset);
+        for (auto& batch : transitions::batches)
+            if (batch.tick && batch.owner.get() == owner)
+            {
+                auto& change = batch.change;
+                change.reset = change.adding = change.deleting = false;
+                change.reordered = true;
+                change.multiple = count > 1;
+            }
+    }
+
     void Transition::items_changed(Controls::ItemsControl const& owner, transitions::Change change)
     {
         transitions::changed(owner, change);
