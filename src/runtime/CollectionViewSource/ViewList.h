@@ -98,6 +98,7 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation::views
         void Append(T const& value) { InsertAt(Size(), value); }
         void RemoveAtEnd() { RemoveAt(Size() - 1); }
 
+        void load(T const& item) { items.push_back(store(item)); }
         void assign(array_view<T const> values)
         {
             decltype(items) next;

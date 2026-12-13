@@ -1,3 +1,4 @@
 {
-  "Data.CurrentChangingEventArgs": "*"
+  "Data.CurrentChangingEventArgs": "*",
+  "Data.CollectionViewSource": "@preview SortDescriptions GroupDescriptions CustomSort LiveSortingProperties LiveFilteringProperties LiveGroupingProperties Filter Refresh DeferRefresh"
 }
