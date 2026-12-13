@@ -2,5 +2,8 @@
   "Controls.IndexPath": "*",
   "Controls.SelectionModelSelectionChangedEventArgs": "@auto",
   "Controls.SelectionModelChildrenRequestedEventArgs": "*",
-  "Controls.SelectionModel": "*"
+  "Controls.SelectionModel": "*",
+  "Controls.ItemContainerInvokedEventArgs": "*",
+  "Controls.ItemContainer": "",
+  "Automation.Peers.ItemContainerAutomationPeer": "IsSelected SelectionContainer AddToSelection RemoveFromSelection Select Invoke"
 }
