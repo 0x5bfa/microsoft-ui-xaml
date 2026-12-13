@@ -9,5 +9,10 @@
   "Controls.RadioMenuFlyoutItem": "",
   "Automation.Peers.MenuFlyoutItemAutomationPeer": "Invoke",
   "Automation.Peers.MenuFlyoutPresenterAutomationPeer": "",
-  "Automation.Peers.ToggleMenuFlyoutItemAutomationPeer": "Toggle ToggleState"
+  "Automation.Peers.ToggleMenuFlyoutItemAutomationPeer": "Toggle ToggleState",
+  "Controls.MenuBar": "",
+  "Controls.MenuBarItem": "",
+  "Controls.MenuBarItemFlyout": "@auto",
+  "Automation.Peers.MenuBarAutomationPeer": "",
+  "Automation.Peers.MenuBarItemAutomationPeer": "ExpandCollapseState Expand Collapse Invoke"
 }
