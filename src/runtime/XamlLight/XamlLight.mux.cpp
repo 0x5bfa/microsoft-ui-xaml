@@ -6,6 +6,8 @@
 #include "runtime/XamlLight/XamlLight.mux.h"
 #include "runtime/Brush/Brush.mux.h"
 #include "runtime/XamlCompositionBrushBase/XamlCompositionBrushBase.mux.h"
+#include "runtime/RevealBrush/RevealBrush.mux.h"
+#include "runtime/RevealHoverLight/RevealHoverLight.mux.h"
 #include "runtime/UIElement/UIElement.mux.h"
 #include "runtime/Collections/TrackedVector.h"
 
@@ -109,6 +111,19 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 
     UIElement::Object UIElement::initial(Property const& key)
     {
+        if (&key == &Media::implementation::RevealBrush::StateDescriptor)
+        {
+            // Install the observer once on first access, including a direct
+            // SetValue by the visual state system. Keep the local value unset.
+            auto value = DependencyObject::initial(key);
+            initialize(key, value);
+            RegisterPropertyChangedCallback(mux::runtime::property(key),
+                [](Xaml::DependencyObject const& sender, Xaml::DependencyProperty const&)
+                {
+                    UI::Private::Media::implementation::RevealHoverLight::state_changed(sender.as<Xaml::UIElement>());
+                });
+            return value;
+        }
         if (&key != &LightsDescriptor) return DependencyObject::initial(key);
         if (!lightList)
         {

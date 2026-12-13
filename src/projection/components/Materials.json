@@ -1,5 +1,7 @@
 {
   "Microsoft.UI.Private.Media.MaterialHelperTestApi": "SimulateDisabledByPolicy IgnoreAreEffectsFast",
   "Microsoft.UI.Private.Media.AcrylicTestApi": "AcrylicBrush IsUsingAcrylicBrush CompositionBrush NoiseBrush ForceCreateAcrylicBrush",
-  "Microsoft.UI.Private.Media.RevealBorderLight": ""
+  "Microsoft.UI.Private.Media.RevealBorderLight": "",
+  "Microsoft.UI.Private.Media.RevealHoverLight": "",
+  "Microsoft.UI.Private.Media.RevealTestApi": "TargetTheme BackgroundLight BorderLight BorderWideLight BackgroundLightMinSize BackgroundLightMaxSize GetSpotLight GetHoverLightOffsetExpression GetAsRevealBorderLight GetAsRevealHoverLight BorderLight_ShouldBeOn HoverLight_ShouldBeOn HoverLight_IsPressed HoverLight_IsPointerOver"
 }
