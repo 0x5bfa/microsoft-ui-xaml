@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/CompositionTarget/CompositionTarget.mux.h"
 #include "runtime/WinRT/Host.h"
 #include "Host.h"
 #include <d3d11.h>
@@ -313,6 +314,7 @@ namespace mux::runtime
         graphics = nullptr;
         if (device) device->device = nullptr;
         device.reset();
+        xaml::Media::implementation::CompositionTarget::surface_lost();
     }
 
     void Surface::rasterize()

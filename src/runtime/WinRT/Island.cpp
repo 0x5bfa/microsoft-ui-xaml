@@ -95,6 +95,7 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         if (shuttingDown) return;
         shuttingDown = true;
         queue.FrameworkShutdownStarting(subscription);
+        frames.reset();
         auto sources = std::move(roots);
         for (auto& weak : sources) if (auto source = weak.get()) source.Close();
         if (animations)
