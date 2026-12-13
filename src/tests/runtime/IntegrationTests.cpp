@@ -318,7 +318,10 @@ namespace
         controls::Border left, right;
         media::SolidColorBrush color({ 255, 240, 0, 0 });
         left.Background(color);
-        right.Background(media::SolidColorBrush({ 255, 0, 86, 0 }));
+        media::AcrylicBrush background;
+        background.AlwaysUseFallback(true);
+        background.FallbackColor({ 255, 0, 86, 0 });
+        right.Background(background);
         a.content(left);
         b.content(right);
         int sizes{}, changes{};
@@ -340,6 +343,8 @@ namespace
         a.render();
         CHECK(a.frame.device == b.frame.device && a.frame.pixels[0] == 0xff14283c);
         CHECK(sizes == 1 && changes == 1);
+        background.FallbackColor({ 255, 11, 22, 33 });
+        CHECK(!a.dirty && b.dirty);
         left.SizeChanged(sizeToken);
         color.UnregisterPropertyChangedCallback(media::SolidColorBrush::ColorProperty(), changeToken);
     }

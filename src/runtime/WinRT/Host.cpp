@@ -26,6 +26,8 @@ namespace mux::runtime
             return c;
         };
         if (auto solid = brush.try_as<xaml::Media::SolidColorBrush>()) fill.color = tint(solid.Color());
+        else if (auto composition = brush.try_as<xaml::Media::XamlCompositionBrushBase>())
+            fill.color = tint(composition.FallbackColor());
         else if (auto linear = brush.try_as<xaml::Media::LinearGradientBrush>())
         {
             auto stops = linear.GradientStops();

@@ -408,12 +408,40 @@ namespace mux::runtime
 
         Identifier property_reference(Reader& nodes) const
         {
-            auto id = nodes.read<uint16_t>();
+            return property_reference(nodes.read<uint16_t>());
+        }
+
+        Identifier property_reference(uint16_t id) const
+        {
             if (id & 0x8000) return member(id & 0x7fff);
             auto const& local = at(members, id);
             auto const& owner = at(types, local.owner);
             if (auto dp = named_property(owner, local.name)) return dp;
             throw hresult_not_implemented(L"Unknown XBF property " + owner + L"." + local.name);
+        }
+
+        void template_binding(Control const& parent, Object const& target, uint16_t id, Identifier const& source)
+        {
+            auto control = get_self<xaml::Controls::implementation::Control>(parent);
+            if (id & 0x8000)
+            {
+                auto stable = uint16_t(id & 0x7fff);
+                // Members such as Border.Child use the projected setter. They
+                // have no public DP identifier or template value slot.
+                if (std::none_of(std::begin(properties), std::end(properties),
+                    [stable](auto key) { return stable && key->xbfProperty == stable; }))
+                {
+                    auto apply = [weak = make_weak(target.as<Element>()), stable](
+                        xaml::DependencyObject const& owner, Identifier const& key)
+                    {
+                        if (auto child = weak.get()) set_member(child, stable, owner.GetValue(key));
+                    };
+                    apply(parent, source);
+                    control->templateTokens.emplace_back(source, parent.RegisterPropertyChangedCallback(source, apply));
+                    return;
+                }
+            }
+            control->template_binding(target.as<Element>(), property_reference(id), source);
         }
 
         Object get(Object const& owner, uint16_t id)
@@ -873,9 +901,7 @@ namespace mux::runtime
                         if (!source) throw hresult_invalid_argument(L"Unknown template property " + name);
                         expect(nodes, 33);
                         expect(nodes, 32);
-                        auto target = property_reference(nodes);
-                        get_self<xaml::Controls::implementation::Control>(parent)->template_binding(
-                            current().as<Element>(), target, source);
+                        template_binding(parent, current(), nodes.read<uint16_t>(), source);
                     }
                     else if ((type & 0x7fff) == symbols::DeferredElement)
                     {
@@ -984,10 +1010,8 @@ namespace mux::runtime
                 case 31:
                 {
                     if (!parent) throw hresult_invalid_argument();
-                    auto target = property_reference(nodes);
-                    auto source = property_reference(nodes);
-                    get_self<xaml::Controls::implementation::Control>(parent)->template_binding(
-                        current().as<Element>(), target, source);
+                    auto target = nodes.read<uint16_t>();
+                    template_binding(parent, current(), target, property_reference(nodes));
                     break;
                 }
                 case 32: // SetValueFromMarkupExtension

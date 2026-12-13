@@ -133,12 +133,14 @@ internal sealed class Generator(GenerationInput input)
         }
     }
 
-    private static string DefaultValue(Property property, string cpp)
+    private static string DefaultValue(Property property, string cpp, string owner)
     {
         if (property.Default is not string s) return $"::mux::runtime::default_value<{cpp}>()";
         if (property.Type == "Boolean" && s is "true" or "false") return $"winrt::box_value({s})";
         if (property.Type == "Double" && double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out double d)
             && double.IsFinite(d)) return $"winrt::box_value(double({d:R}))";
+        if (s == owner + "::sc_default" + property.Name)
+            return $"::mux::runtime::box(static_cast<{cpp}>(D::Default{property.Name}()))";
         string enumPrefix = "winrt::" + property.Type.Split('.')[^1] + "::";
         if (s.StartsWith(enumPrefix, StringComparison.Ordinal) && Regex.IsMatch(s[enumPrefix.Length..], @"^[a-zA-Z_]\w*$"))
             return $"winrt::box_value({cpp}::{s[enumPrefix.Length..]})";
@@ -223,7 +225,7 @@ internal sealed class Generator(GenerationInput input)
                     static ::mux::runtime::Object Initial{{p.Name}}()
                     {
                         if constexpr (requires { D::Default{{p.Name}}(); }) return ::mux::runtime::box(D::Default{{p.Name}}());
-                        return {{DefaultValue(p, cpp)}};
+                        return {{DefaultValue(p, cpp, model.ShortName)}};
                     }
                     inline static constexpr ::mux::runtime::Property {{descriptor}}{
                         L"{{model.Name}}", L"{{p.Name}}", {{owner}}, {{stable}}, {{flags}},

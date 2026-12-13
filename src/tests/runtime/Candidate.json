@@ -125,5 +125,7 @@
   "Media.TranslateTransform": "",
   "Media.RotateTransform": "",
   "Media.SkewTransform": "",
-  "Controls.Primitives.CornerRadiusFilterConverter": "Convert ConvertBack"
+  "Controls.Primitives.CornerRadiusFilterConverter": "Convert ConvertBack",
+  "Media.XamlCompositionBrushBase": "CompositionBrush OnConnected OnDisconnected",
+  "Media.AcrylicBrush": ""
 }

@@ -8,6 +8,13 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 {
     using namespace mux::runtime;
 
+    static Identifier color_property(Media::Brush const& brush)
+    {
+        if (brush.try_as<Media::SolidColorBrush>()) return Media::SolidColorBrush::ColorProperty();
+        if (brush.try_as<Media::XamlCompositionBrushBase>()) return Media::XamlCompositionBrushBase::FallbackColorProperty();
+        return nullptr;
+    }
+
     void UIElement::BrushSubscription::disconnect() noexcept
     {
         try
@@ -15,7 +22,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             if (auto value = brush.get())
             {
                 value.UnregisterPropertyChangedCallback(Media::Brush::OpacityProperty(), opacity);
-                if (color) value.UnregisterPropertyChangedCallback(Media::SolidColorBrush::ColorProperty(), color);
+                if (color) value.UnregisterPropertyChangedCallback(color_property(value), color);
             }
         }
         catch (hresult_error const&) { /* The brush has disconnected. */ }
@@ -43,8 +50,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
                 if (auto target = weak.get()) target->InvalidateMeasure();
             };
             entry.opacity = brush.RegisterPropertyChangedCallback(Media::Brush::OpacityProperty(), invalidate);
-            if (brush.try_as<Media::SolidColorBrush>())
-                entry.color = brush.RegisterPropertyChangedCallback(Media::SolidColorBrush::ColorProperty(), invalidate);
+            if (auto property = color_property(brush))
+                entry.color = brush.RegisterPropertyChangedCallback(property, invalidate);
         }
     }
 
