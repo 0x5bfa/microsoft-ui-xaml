@@ -174,15 +174,18 @@ namespace mux::runtime
             auto part = element.as<controls::Primitives::ScrollPresenter>();
             auto impl = get_self<Presenter>(part);
             if (motion.inertial && !final) impl->transition(State::Inertia);
-            auto zoom = std::clamp(impl->zoom * delta.Scale, float(part.MinZoomFactor()), float(part.MaxZoomFactor()));
-            if (final) zoom = float(impl->snapped(zoom, 2));
+            auto zoom = impl->zoom * delta.Scale;
+            if (final && motion.cumulative.Scale != 1) zoom = float(impl->snapped(zoom, 2));
+            auto minimum = std::max(0.f, float(part.MinZoomFactor()));
+            zoom = std::clamp(zoom, minimum, std::max(minimum, float(part.MaxZoomFactor())));
             auto factor = zoom / impl->zoom;
             auto x = transform(impl->x, position.X, delta.Translation.X, factor);
             auto y = transform(impl->y, position.Y, delta.Translation.Y, factor);
             if (final)
             {
-                x = impl->snapped(x, 0);
-                y = impl->snapped(y, 1);
+                // Resolve content-coordinate snap points at the final scale.
+                if (motion.cumulative.Translation.X && factor > 0) x = impl->snapped(x / factor, 0) * factor;
+                if (motion.cumulative.Translation.Y && factor > 0) y = impl->snapped(y / factor, 1) * factor;
             }
             impl->apply(x, y, zoom);
             if (final)
