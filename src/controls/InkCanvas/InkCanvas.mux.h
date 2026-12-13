@@ -6,7 +6,6 @@
 #include "controls/InkPresenter/InkInput.h"
 #include "controls/InkCanvas/InkCommitScheduler.mux.h"
 #include "controls/InkCanvas/InkTelemetry.mux.h"
-#include <CppWinrtContentExternalOutputLinkHelper.h>
 #include "Controls.InkCanvas.mux.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
@@ -14,6 +13,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     // Shared per-UI-thread data (the ink host + its dedicated thread, and the DComp device).
     // Defined in InkCanvas.cpp; InkCanvas holds it and hands the ink host to the InkPresenter proxy.
     struct InkThreadData;
+    struct InkVisualLink;
 
     struct InkCanvas : generated::InkCanvasT<InkCanvas>
     {
@@ -87,7 +87,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         muxc::InkPresenter m_inkPresenterProxy{ nullptr };
 
         // ContentExternalOutputLink host for the lifted compositor path; null on the system path.
-        ContentExternalLinkHelper::OutputLink m_systemVisualLink{ nullptr };
+        std::unique_ptr<InkVisualLink> m_systemVisualLink;
 
         // Writer-side DComp target from the system splice; roots the ink visual under the MUC visual and
         // is released in DetachFromVisualLink. Null on the other paths.

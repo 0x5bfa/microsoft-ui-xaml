@@ -3,7 +3,7 @@
 
 #include "Runtime.h"
 #include "runtime/InkCanvasAutomationPeer/InkCanvasAutomationPeer.mux.h"
-#include "controls/UIElement/UIElement.mux.h"
+#include "runtime/UIElement/UIElement.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {

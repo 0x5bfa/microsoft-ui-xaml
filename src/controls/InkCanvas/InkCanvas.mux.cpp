@@ -6,6 +6,9 @@
 #include "controls/InkPresenter/InkPresenter.mux.h"
 #include "runtime/InkCanvasAutomationPeer/InkCanvasAutomationPeer.mux.h"
 #include <winrt/Windows.UI.Composition.h>
+#if __has_include(<CppWinrtContentExternalOutputLinkHelper.h>)
+#include <CppWinrtContentExternalOutputLinkHelper.h>
+#endif
 #include <winrt/Microsoft.UI.Composition.Experimental.h>
 
 // IExpCompositorInterop2 (system-composition switcher splice) is declared in the InteractiveExperiences
@@ -54,8 +57,35 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     // separately, the per-HWND composition target - see TargetData) are shared. Scoping to the
     // thread avoids synchronization work that, for the common single-UI-thread app, would just be
     // wasted, and the cost of the shared objects here isn't that great.
+#if !__has_include(<CppWinrtContentExternalOutputLinkHelper.h>)
+    // A desktop device can only have one target per HWND and layer. Share that
+    // target between all ink canvases hosted by the same island.
+    struct InkWindowLayer
+    {
+        com_ptr<IDCompositionTarget> target;
+        com_ptr<IDCompositionVisual2> root;
+    };
+#endif
+
+    struct InkVisualLink
+    {
+#if __has_include(<CppWinrtContentExternalOutputLinkHelper.h>)
+        ContentExternalLinkHelper::OutputLink output{ nullptr };
+#else
+        std::shared_ptr<InkWindowLayer> layer;
+        com_ptr<IDCompositionVisual2> placement;
+        ~InkVisualLink()
+        {
+            if (placement && layer) layer->root->RemoveVisual(placement.get());
+        }
+#endif
+    };
+
     struct InkThreadData
     {
+#if !__has_include(<CppWinrtContentExternalOutputLinkHelper.h>)
+        std::map<HWND, std::weak_ptr<InkWindowLayer>> layers;
+#endif
         winrt::com_ptr<IInkDesktopHost> m_inkHost;
         // m_inkHost's thread id, shared with every presenter on it (see InkPresenter::m_inkThreadId).
         std::shared_ptr<std::atomic<DWORD>> m_inkThreadId{ std::make_shared<std::atomic<DWORD>>(0) };
@@ -786,14 +816,35 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
         auto compositor = GetVisualInternal().Compositor();
 
-        m_systemVisualLink = ContentExternalLinkHelper::OutputLink::Create(compositor);
-        m_systemVisualLink.IsAboveContent(true);
-
-        winrt::com_ptr<IDCompositionTarget> target = m_systemVisualLink.DCompTarget();
-        SetInkRootVisual(target.get());
-
+        m_systemVisualLink = std::make_unique<InkVisualLink>();
+#if __has_include(<CppWinrtContentExternalOutputLinkHelper.h>)
+        auto& output = m_systemVisualLink->output;
+        output = ContentExternalLinkHelper::OutputLink::Create(compositor);
+        output.IsAboveContent(true);
+        SetInkRootVisual(output.DCompTarget().get());
+        m_childVisual = output.PlacementVisual();
+#else
+        // The public IXP SDK exposes PlacementVisual but not its DComp target.
+        // Root the same DirectInk visual on the island's foreground layer instead.
+        auto device = m_threadData->m_compositionDevice.get();
+        auto& weakLayer = m_threadData->layers[m_hostHwnd];
+        auto layer = weakLayer.lock();
+        if (!layer)
+        {
+            layer = std::make_shared<InkWindowLayer>();
+            check_hresult(device->CreateTargetForHwnd(m_hostHwnd, TRUE, layer->target.put()));
+            check_hresult(device->CreateVisual(layer->root.put()));
+            check_hresult(layer->target->SetRoot(layer->root.get()));
+            weakLayer = layer;
+        }
+        m_systemVisualLink->layer = layer;
+        auto& placement = m_systemVisualLink->placement;
+        check_hresult(device->CreateVisual(placement.put()));
+        check_hresult(placement->AddVisual(m_inkRootVisual.get(), TRUE, nullptr));
+        check_hresult(layer->root->AddVisual(placement.get(), TRUE, nullptr));
+        m_childVisual = compositor.CreateContainerVisual();
+#endif
         m_commitScheduler->RequestStructuralCommit();
-        m_childVisual = m_systemVisualLink.PlacementVisual();
         if (auto currentHost = host()) currentHost->invalidate();
         PositionInkVisual();
     }
@@ -891,6 +942,37 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         const float width = static_cast<float>(ActualWidth()) * rootScale;
         const float height = static_cast<float>(ActualHeight()) * rootScale;
 
+#if !__has_include(<CppWinrtContentExternalOutputLinkHelper.h>)
+        // DirectComposition coordinates are physical. Compensate for the
+        // presenter's pixel size before applying the canvas-to-root transform.
+        if (rootScale > 0)
+        {
+            using Matrix = mux::runtime::Affine;
+            auto transform = Matrix::Scale(1 / rootScale, 1 / rootScale) * world_transform() *
+                Matrix::Scale(rootScale, rootScale);
+            auto placement = m_systemVisualLink->placement;
+            check_hresult(placement->SetTransform(transform));
+            D2D_RECT_F boundsClip{ 0, 0, width, height };
+            float opacity = 1;
+            for (auto current = self(); current; current = node(current).visual_parent())
+            {
+                opacity *= current.Visibility() == Xaml::Visibility::Visible ? static_cast<float>(current.Opacity()) : 0;
+                if (auto clip = node(current).local_clip())
+                {
+                    auto local = current.TransformToVisual(self()).TransformBounds(*clip);
+                    boundsClip.left = std::max(boundsClip.left, local.X * rootScale);
+                    boundsClip.top = std::max(boundsClip.top, local.Y * rootScale);
+                    boundsClip.right = std::min(boundsClip.right, (local.X + local.Width) * rootScale);
+                    boundsClip.bottom = std::min(boundsClip.bottom, (local.Y + local.Height) * rootScale);
+                }
+            }
+            if (boundsClip.right <= boundsClip.left || boundsClip.bottom <= boundsClip.top) boundsClip = {};
+            check_hresult(placement->SetClip(boundsClip));
+            if (auto visual = placement.try_as<IDCompositionVisual3>()) check_hresult(visual->SetOpacity(opacity));
+            m_commitScheduler->RequestStructuralCommit();
+        }
+#endif
+
         // LayoutUpdated fires on every layout pass in the tree; only touch the composition visual and the
         // ink thread when the physical size actually changed, so animations/resize don't post per-frame work.
         if (width == m_lastPlacementWidth && height == m_lastPlacementHeight)
@@ -902,7 +984,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
         // ActualWidth/Height are never negative, so always size; a collapse to 0 clears the hit-test
         // area instead of leaving the previous non-zero size stale.
-        m_systemVisualLink.PlacementVisual().Size({ width, height });
+        m_childVisual.Size({ width, height });
 
         UpdateInkPresenterSize();
     }
