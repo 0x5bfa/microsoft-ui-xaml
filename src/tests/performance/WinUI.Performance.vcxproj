@@ -1,0 +1,89 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{2D7F428E-E43B-4BC8-BBE4-86C846F615B6}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <ConfigurationType>Application</ConfigurationType>
+  </PropertyGroup>
+  <Import Project="..\..\..\eng\build\Native.Default.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <Import Project="$(WinUIDirectory)Native.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ItemGroup>
+    <ProjectReference Include="$(WinUIRepository)src\runtime\Microsoft.UI.Xaml.vcxproj" ReferenceOutputAssembly="false" LinkLibraryDependencies="false" />
+    <ProjectReference Include="$(WinUIRepository)src\compiler\WinUI.Compiler.csproj" Private="false" ReferenceOutputAssembly="false" LinkLibraryDependencies="false" />
+    <ProjectReference Include="$(WinUIRepository)src\tools\WinUI.CodeGen\WinUI.CodeGen.csproj" Private="false" ReferenceOutputAssembly="false" LinkLibraryDependencies="false" />
+  </ItemGroup>
+  <Import Project="$(WinUIDirectory)Native.Code.props" />
+  <PropertyGroup>
+    <AppMetadataDir>$(WinUIMetadata)public\</AppMetadataDir>
+    <AppXbfDir>$(OutDir)System\</AppXbfDir>
+    <AppObj>$(IntDir)xaml\</AppObj>
+    <LocalDebuggerWorkingDirectory>$(OutDir)</LocalDebuggerWorkingDirectory>
+    <LocalDebuggerCommand>$(TargetPath)</LocalDebuggerCommand>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+    <LocalDebuggerCommandArguments>MinApp 1 30000 "$(WinUIOutput)results\performance" "$(Configuration)"</LocalDebuggerCommandArguments>
+    <PerfResults Condition="'$(PerfResults)' == ''">$(WinUIOutput)results\performance</PerfResults>
+    <LaunchCount Condition="'$(LaunchCount)' == ''">1</LaunchCount>
+    <PerfTimeoutMs Condition="'$(PerfTimeoutMs)' == '' and '$(WinUIDebug)' != 'true'">3000</PerfTimeoutMs>
+    <PerfTimeoutMs Condition="'$(PerfTimeoutMs)' == ''">30000</PerfTimeoutMs>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(AppObj)projection;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <AdditionalDependencies>psapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <Manifest>
+      <AdditionalManifestFiles>$(WinUIRepository)src\samples\Candidate\Platform.manifest;$(WinUICandidate)mux\WinUI.manifest;%(AdditionalManifestFiles)</AdditionalManifestFiles>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="Main.cpp" />
+    <ClCompile Include="Workload.cpp" />
+    <ClInclude Include="Workload.h" />
+    <XamlPage Include="MinApp.xaml;ButtonApp.xaml;TextBlockApp.xaml;HelloWorldApp.xaml;NavApp.xaml" Suite="Lifecycle" />
+    <XamlPage Include="BlankUserControl.xaml;ButtonUserControl.xaml;CommandBarUserControl.xaml;ExampleUserControl.xaml;ListViewUserControl.xaml;TextBoxUserControl.xaml;TreeViewUserControl.xaml" Suite="Islands" />
+    <None Include="$(WinUIRepository)src\samples\Candidate\Platform.manifest" Link="Platform.manifest" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Import Project="$(WinUIDirectory)Xaml.targets" />
+  <Target Name="StageCandidate" AfterTargets="Build">
+    <ItemGroup>
+      <LocalRuntime Include="$(WinUICandidate)WinUI.Candidate.dll;$(WinUICandidate)WinUI.Candidate.pdb" />
+      <LocalRuntime Include="$(WinUIIXP)runtimes-framework\win-x64\native\*.dll;$(WinUIIXP)runtimes-framework\win-x64\native\*.pri" />
+      <LocalRuntime Include="$(WinUIFoundation)runtimes-framework\win-x64\native\Microsoft.WindowsAppRuntime.dll;$(WinUIFoundation)runtimes-framework\win-x64\native\Microsoft.Windows.ApplicationModel.Resources.dll;$(WinUIFoundation)runtimes-framework\win-x64\native\MRM.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(LocalRuntime)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
+  <!-- A normal build only stages the executable. Measurements require an interactive desktop. -->
+  <Target Name="MeasureMUX" DependsOnTargets="Build;SelectMUX;RunMeasurements" />
+  <Target Name="MeasureIslands" DependsOnTargets="Build;SelectIslands;RunMeasurements" />
+  <Target Name="Measure" DependsOnTargets="Build;SelectAll;RunMeasurements" />
+  <Target Name="SelectMUX">
+    <ItemGroup>
+      <RunScenario Include="@(XamlPage)" Condition="'%(XamlPage.Suite)' == 'Lifecycle' or '%(XamlPage.Suite)' == 'Islands'" />
+    </ItemGroup>
+  </Target>
+  <Target Name="SelectIslands">
+    <ItemGroup>
+      <RunScenario Include="@(XamlPage)" Condition="'%(XamlPage.Suite)' == 'Islands'" />
+    </ItemGroup>
+  </Target>
+  <Target Name="SelectAll">
+    <ItemGroup>
+      <RunScenario Include="@(XamlPage)" />
+    </ItemGroup>
+  </Target>
+  <Target Name="RunMeasurements">
+    <ItemGroup>
+      <SelectedScenario Include="@(RunScenario)" Condition="'$(PerfScenario)' == '' or '$(PerfScenario)' == '%(RunScenario.Filename)'" />
+    </ItemGroup>
+    <Error Condition="'@(SelectedScenario)' == ''" Text="No matching performance scenario for '$(PerfScenario)'." />
+    <MakeDir Directories="$(PerfResults)" />
+    <Exec WorkingDirectory="$(OutDir)"
+          Command="&quot;$(TargetPath)&quot; %(SelectedScenario.Filename) &quot;$(LaunchCount)&quot; &quot;$(PerfTimeoutMs)&quot; &quot;$(PerfResults)\.&quot; &quot;$(Configuration)&quot;" />
+  </Target>
+</Project>
