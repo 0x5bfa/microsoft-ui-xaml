@@ -104,17 +104,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void BreadcrumbBar::Disconnect()
     {
-        CloseFlyout();
+        ResetFlyout();
         m_changed.revoke();
         m_prepared.revoke();
         m_indexChanged.revoke();
         m_clearing.revoke();
-        m_dropdownPrepared.revoke();
-        m_dropdownIndexChanged.revoke();
         if (auto repeater = m_repeater.get()) repeater.ItemsSource(nullptr);
         m_repeater.set(nullptr);
         m_source.set(nullptr);
-        m_flyout.set(nullptr);
     }
 
     void BreadcrumbBar::OnApplyTemplate()
@@ -169,9 +166,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (&key == &ItemsSourceDescriptor) UpdateSource();
         else if (&key == &ItemTemplateDescriptor)
         {
+            ResetFlyout();
             if (auto repeater = m_repeater.get()) repeater.ItemTemplate(make<BreadcrumbElementFactory>(get_weak(), false));
-            if (auto flyout = m_flyout.get())
-                if (auto list = flyout.Content().try_as<Repeater>()) list.ItemTemplate(make<BreadcrumbElementFactory>(get_weak(), true));
         }
         else if (&key == &FlowDirectionDescriptor)
         {
@@ -202,8 +198,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         auto repeater = m_repeater.get();
         if (!repeater) return;
-        CloseFlyout();
-        m_flyout.set(nullptr);
+        ResetFlyout();
         auto view = m_source.get();
         std::vector<Object> items;
         if (view)
@@ -273,6 +268,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             item.ClearValue(DataContextProperty());
             AP::SetName(item, bar_resource(L"AutomationNameEllipsisBreadcrumbBarItem", L"More"));
         }
+        else if (item.DataContext() == item)
+        {
+            // An item supplied directly by the caller is its own container.
+            item.ClearValue(DataContextProperty());
+        }
     }
 
     void BreadcrumbBar::Arranged(int32_t first, bool overflow)
@@ -302,15 +302,33 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         auto source = m_source.get();
         if (!source || !m_overflow || m_first <= 1 || !ellipsis.XamlRoot()) return;
-        auto flyout = get_self<BreadcrumbBarItem>(ellipsis)->EllipsisFlyout();
-        if (flyout.IsOpen()) return;
-        m_flyout.set(flyout);
+        auto flyout = m_flyout.get();
+        if (flyout && flyout.IsOpen()) return;
         // Copy the hidden prefix in reverse order so layout and reentrant edits
         // to ItemsSource cannot change the collection being shown.
         std::vector<Object> hidden;
         for (int i = std::min(source.Count(), m_first - 1); i > 0; --i) hidden.push_back(source.GetAt(i - 1));
         if (hidden.empty()) return;
 
+        Repeater list{ nullptr };
+        if (flyout) list = flyout.Content().try_as<Repeater>();
+        else
+        {
+            flyout = get_self<BreadcrumbBarItem>(ellipsis)->EllipsisFlyout();
+            m_flyout.set(flyout);
+        }
+        if (!list) list = CreateFlyoutItems(flyout);
+        list.ItemsSource(item_list(hidden));
+        flyout.ShowAt(ellipsis);
+        if (flyout.IsOpen())
+        {
+            list.UpdateLayout();
+            if (auto first = list.TryGetElement(0)) first.Focus(Xaml::FocusState::Keyboard);
+        }
+    }
+
+    BreadcrumbBar::Repeater BreadcrumbBar::CreateFlyoutItems(Controls::Flyout const& flyout)
+    {
         Repeater list;
         list.Name(L"PART_EllipsisItemsRepeater");
         AP::SetName(list, L"EllipsisItemsRepeater");
@@ -327,15 +345,21 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         {
             if (auto bar = weak.get()) bar->PrepareItem(sender, args.Element(), args.NewIndex(), true);
         });
-        list.ItemsSource(item_list(hidden));
         AP::SetName(flyout, L"EllipsisFlyout");
         flyout.Content(list);
         flyout.Placement(Primitives::FlyoutPlacementMode::Bottom);
-        flyout.ShowAt(ellipsis);
-        if (flyout.IsOpen())
+        return list;
+    }
+
+    void BreadcrumbBar::ResetFlyout()
+    {
+        if (auto flyout = m_flyout.get())
         {
-            list.UpdateLayout();
-            if (auto first = list.TryGetElement(0)) first.Focus(Xaml::FocusState::Keyboard);
+            m_flyout.set(nullptr);
+            m_dropdownPrepared.revoke();
+            m_dropdownIndexChanged.revoke();
+            if (flyout.IsOpen()) flyout.Hide();
+            if (auto list = flyout.Content().try_as<Repeater>()) list.ItemsSource(nullptr);
         }
     }
 

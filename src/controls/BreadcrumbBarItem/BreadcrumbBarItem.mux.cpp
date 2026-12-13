@@ -46,7 +46,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void BreadcrumbBarItem::Recycle(Xaml::ElementFactoryRecycleArgs const& args)
     {
-        Reset();
+        if (m_index >= 0) Reset();
         auto factory = m_factory.get();
         if (!factory) return;
         auto child = m_factoryElement.get();

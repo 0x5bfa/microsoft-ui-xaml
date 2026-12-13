@@ -27,6 +27,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     private:
         using Repeater = Controls::ItemsRepeater;
         void Disconnect();
+        void ResetFlyout();
+        Repeater CreateFlyoutItems(Controls::Flyout const& flyout);
         void UpdateSource();
         void RefreshItems();
         void PrepareItem(Repeater const&, Visual const&, int32_t index, bool dropdown);
