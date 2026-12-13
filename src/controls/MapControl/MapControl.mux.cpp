@@ -50,6 +50,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             int64_t token;
         };
 
+        bool queued{};
         LayersChanged::VectorChanged_revoker layers;
         std::vector<ElementsChanged::VectorChanged_revoker> elements;
         std::vector<PropertyWatch> properties;
@@ -76,6 +77,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     MapControl::MapControl()
     {
         initialize(DefaultStyleKeyDescriptor, box_value(hstring(name_of<Controls::MapControl>())));
+        initialize(DefaultStyleResourceUriDescriptor, bar_style_uri());
         Layers(make<MapVector<Controls::MapLayer>>());
     }
 
@@ -213,13 +215,25 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             if (!core || core.Source() != L"about:blank") return;
             auto page = document;
 
-            // Rebuild membership after every collection edit. A layer may
-            // belong to several maps, and old vectors must stop notifying
-            // when the public DP is replaced.
+            // A layer may belong to several maps. Observe each current vector
+            // until it is replaced or its owner leaves this map.
             auto next = std::make_unique<Observers>();
             auto changed = [weak = get_weak()](auto const&, auto const&)
             {
-                if (auto map = weak.get()) map->refresh();
+                auto map = weak.get();
+                if (!map || !map->ready) return;
+                if (!map->refreshing && map->observers)
+                {
+                    // A batch of Append/SetAt calls needs one snapshot. Reject
+                    // clicks for the old indexes as soon as membership changes.
+                    if (std::exchange(map->observers->queued, true)) return;
+                    auto ticket = ++map->revision;
+                    if (auto queue = map->DispatcherQueue(); queue && queue.TryEnqueue([weak, ticket]
+                    {
+                        if (auto current = weak.get(); current && current->revision == ticket) current->refresh();
+                    })) return;
+                }
+                map->refresh();
             };
             json::JsonObject model;
             model.SetNamedValue(L"page", Value::CreateStringValue(page));
