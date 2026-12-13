@@ -3,16 +3,11 @@
 
 #pragma once
 
-#if __has_include("ColorDisplayNameHelper.g.h")
 #include "ColorDisplayNameHelper.g.h"
-#endif
 
 namespace winrt::Microsoft::UI::Xaml::implementation
 {
     struct ColorDisplayNameHelper
-#if __has_include("ColorDisplayNameHelper.g.h")
-        : ColorDisplayNameHelperT<ColorDisplayNameHelper>
-#endif
     {
         static hstring ToDisplayName(winrt::Windows::UI::Color const& color)
         {
