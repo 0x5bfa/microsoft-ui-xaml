@@ -1,0 +1,11 @@
+EXPORTS
+    DebugExtensionInitialize
+    xamlthreads
+    xamltriage
+    xamlstowed
+    xamlelement
+    xamlclrobj
+    xamlclass
+    xamltools
+    xamlsplore
+    xamlsploredumper

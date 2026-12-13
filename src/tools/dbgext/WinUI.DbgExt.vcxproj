@@ -1,0 +1,34 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{AEB8489F-3600-4FB3-9604-88DB106D8F59}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+  </PropertyGroup>
+  <Import Project="..\..\..\eng\build\Native.Default.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <Import Project="$(WinUIDirectory)Native.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="$(WinUIDirectory)Native.Code.props" />
+  <PropertyGroup>
+    <TargetName>WinUIDbgExt</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <Link>
+      <ModuleDefinitionFile>$(MSBuildProjectDirectory)\WinUI.DbgExt.def</ModuleDefinitionFile>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="Debugger.h" />
+    <ClInclude Include="Inspection.h" />
+    <ClCompile Include="Debugger.cpp" />
+    <ClCompile Include="Explorer.cpp" />
+    <ClCompile Include="Extension.cpp" />
+    <ClCompile Include="Inspection.cpp" />
+    <ClCompile Include="Triage.cpp" />
+    <ResourceCompile Include="Viewer.rc" />
+    <None Include="Viewer.html" />
+    <None Include="WinUI.DbgExt.def" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
