@@ -89,15 +89,18 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto width = dimension(L"MediaTransportControlsAppBarButtonWidth", 40.);
         auto height = dimension(L"MediaTransportControlsAppBarButtonHeight", 40.);
         auto sliderHeight = dimension(L"MediaTransportControlsSliderHeight", 32.);
-        Controls::Border root;
-        root.Name(L"ControlPanel_ControlPanelVisibilityStates_Border");
-        root.VerticalAlignment(Xaml::VerticalAlignment::Bottom);
-        root.Background(brush(L"MediaTransportControlsPanelBackground", { 220, 32, 32, 32 }));
-        root.BorderBrush(brush(L"MediaTransportControlsBorderBrush", { 60, 128, 128, 128 }));
+        // Keep the video area interactive while the panel itself is hidden.
+        Controls::Grid root;
+        root.Name(L"RootGrid");
+        root.Background(Media::SolidColorBrush({ 0, 0, 0, 0 }));
+        Controls::Border frame;
+        frame.Name(L"ControlPanel_ControlPanelVisibilityStates_Border");
+        frame.VerticalAlignment(Xaml::VerticalAlignment::Bottom);
+        frame.BorderBrush(brush(L"MediaTransportControlsBorderBrush", { 60, 128, 128, 128 }));
         auto border = dimension(L"MediaTransportControlsBorderThickness", 1.);
-        root.BorderThickness({ border, border, border, border });
+        frame.BorderThickness({ border, border, border, border });
         auto corners = resource(L"OverlayCornerRadius");
-        root.CornerRadius(corners ? unbox_value_or<Xaml::CornerRadius>(*corners, Xaml::CornerRadius{ 8, 8, 8, 8 }) :
+        frame.CornerRadius(corners ? unbox_value_or<Xaml::CornerRadius>(*corners, Xaml::CornerRadius{ 8, 8, 8, 8 }) :
             Xaml::CornerRadius{ 8, 8, 8, 8 });
         root.MaxWidth(dimension(L"MediaTransportControlsMaxWidth", 720.));
         get_self<Xaml::implementation::FrameworkElement>(root.as<Element>())->scopeRoot = true;
@@ -111,7 +114,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         state_group(root, L"CCSelectionAvailablityStates", { L"CCSelectionAvailable", L"CCSelectionUnavailable" });
         Controls::StackPanel panel;
         panel.Name(L"ControlPanelGrid");
-        root.Child(panel);
+        panel.Background(brush(L"MediaTransportControlsPanelBackground", { 220, 32, 32, 32 }));
+        frame.Child(panel);
+        root.Children().Append(frame);
         Controls::TextBlock message;
         message.Name(L"ErrorTextBlock");
         panel.Children().Append(message);

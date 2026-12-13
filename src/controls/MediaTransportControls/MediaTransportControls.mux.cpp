@@ -179,7 +179,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         if (&key == &TemplateDescriptor) reset_parts();
         Control::replaced(key, old, next);
-        if (&key == &ShowAndHideAutomaticallyDescriptor && !ShowAndHideAutomatically()) Show();
+        if (&key == &ShowAndHideAutomaticallyDescriptor)
+        {
+            if (ShowAndHideAutomatically()) schedule_hide();
+            else Show();
+        }
         if (key.owner == L"Microsoft.UI.Xaml.Controls.MediaTransportControls" || &key == &IsEnabledDescriptor)
             update_state(true);
     }
@@ -245,7 +249,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto changed = shown != value;
         shown = value;
         schedule_hide();
-        if (changed) update_state(true);
+        if (changed)
+        {
+            update_state(true);
+            InvalidateMeasure(); // The caption area excludes the visible control panel.
+        }
     }
 
     void MediaTransportControls::Show() { tracking.check_thread(); set_shown(true); }
@@ -257,13 +265,47 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         if (!shown || !parts || Visibility() != Xaml::Visibility::Visible) return 0;
         auto panel = part<Element>(L"ControlPanelGrid");
-        return panel ? panel.ActualHeight() + Margin().Bottom : 0;
+        return panel ? panel.ActualHeight() : 0;
     }
 
-    void MediaTransportControls::OnPointerEntered(Input::PointerRoutedEventArgs const&) { over = true; activity(); }
-    void MediaTransportControls::OnPointerExited(Input::PointerRoutedEventArgs const&) { over = false; schedule_hide(); }
-    void MediaTransportControls::OnPointerPressed(Input::PointerRoutedEventArgs const&) { pressed = true; activity(); }
-    void MediaTransportControls::OnPointerReleased(Input::PointerRoutedEventArgs const&) { pressed = false; schedule_hide(); }
+    void MediaTransportControls::track_panel(Input::PointerRoutedEventArgs const& args)
+    {
+        over = false;
+        auto panel = part<Element>(L"ControlPanelGrid");
+        if (!panel || args.Pointer().PointerDeviceType() == UI::Input::PointerDeviceType::Touch) return;
+        auto point = args.GetCurrentPoint(panel).Position();
+        over = point.X >= 0 && point.Y >= 0 && point.X < panel.ActualWidth() && point.Y < panel.ActualHeight();
+    }
+
+    void MediaTransportControls::OnPointerMoved(Input::PointerRoutedEventArgs const& args)
+    {
+        track_panel(args);
+        activity();
+    }
+
+    void MediaTransportControls::OnPointerEntered(Input::PointerRoutedEventArgs const& args) { OnPointerMoved(args); }
+
+    void MediaTransportControls::OnPointerExited(Input::PointerRoutedEventArgs const&)
+    {
+        over = pressed = false;
+        schedule_hide();
+    }
+
+    void MediaTransportControls::OnPointerPressed(Input::PointerRoutedEventArgs const& args)
+    {
+        pressed = true;
+        track_panel(args);
+        activity();
+    }
+
+    void MediaTransportControls::OnPointerReleased(Input::PointerRoutedEventArgs const& args)
+    {
+        // A captured button can release above the video without an intervening exit.
+        pressed = false;
+        track_panel(args);
+        schedule_hide();
+    }
+
     void MediaTransportControls::OnPointerCanceled(Input::PointerRoutedEventArgs const& args) { OnPointerReleased(args); }
     void MediaTransportControls::OnPointerCaptureLost(Input::PointerRoutedEventArgs const& args) { OnPointerReleased(args); }
 

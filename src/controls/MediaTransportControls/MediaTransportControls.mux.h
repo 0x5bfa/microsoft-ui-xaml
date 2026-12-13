@@ -38,6 +38,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void OnGotFocus(Xaml::RoutedEventArgs const&) override;
         void OnLostFocus(Xaml::RoutedEventArgs const&) override;
         void OnPointerEntered(Input::PointerRoutedEventArgs const&) override;
+        void OnPointerMoved(Input::PointerRoutedEventArgs const&) override;
         void OnPointerExited(Input::PointerRoutedEventArgs const&) override;
         void OnPointerPressed(Input::PointerRoutedEventArgs const&) override;
         void OnPointerReleased(Input::PointerRoutedEventArgs const&) override;
@@ -69,6 +70,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void connect_player();
         void set_shown(bool);
         void schedule_hide();
+        void track_panel(Input::PointerRoutedEventArgs const&);
         void sync(bool transition = true);
         void update_position();
         void update_volume();
