@@ -211,7 +211,12 @@ public sealed class GenerationTests
         Reject(input with { Pairs = pairs }, "Unexpected authoring type");
         pairs[0] = original with { Authoring = pairs[1].Authoring };
         Reject(input with { Pairs = pairs }, "Authoring changes the public contract");
-        Reject(input with { AllowIncompleteSurface = false }, "No implementation for");
+        // Keep a real gap in the negative fixture even after every selected member has been ported.
+        components[grid] = input.Components[grid] with
+        {
+            Implemented = input.Components[grid].Implemented!.Where(name => name != "RowDefinitions").ToArray()
+        };
+        Reject(input with { Components = components, AllowIncompleteSurface = false }, "No implementation for");
 
         var copy = input with { Tables = run.Directory };
         foreach (var path in Directory.GetFiles(input.Tables, "*.csv"))
