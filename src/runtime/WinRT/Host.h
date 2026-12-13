@@ -57,6 +57,7 @@ namespace mux::runtime
             Point radii{};
             winrt::Microsoft::UI::Composition::CompositionLinearGradientBrush animated{ nullptr };
             winrt::Microsoft::UI::Composition::CompositionColorSpace interpolation{};
+            std::function<winrt::com_ptr<ID2D1Brush>(ID2D1RenderTarget*)> image;
             bool rounded() const { return corners.TopLeft || corners.TopRight || corners.BottomRight || corners.BottomLeft; }
         };
         Affine transform{ Affine::Identity() };

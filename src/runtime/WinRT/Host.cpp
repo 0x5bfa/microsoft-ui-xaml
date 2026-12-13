@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/ImageBrush/ImageBrush.mux.h"
 #include "runtime/LinearGradientBrush/LinearGradientBrush.mux.h"
 #include "runtime/PopupHost/PopupHost.h"
 #include "runtime/AccessKeyManager/AccessKeys.h"
@@ -54,6 +55,11 @@ namespace mux::runtime
             return point;
         };
         if (auto solid = brush.try_as<xaml::Media::SolidColorBrush>()) fill.color = tint(solid.Color());
+        else if (auto image = brush.try_as<xaml::Media::ImageBrush>())
+        {
+            fill.image = get_self<xaml::Media::implementation::ImageBrush>(image)->paint(r, opacity);
+            if (!fill.image) return;
+        }
         else if (auto radial = brush.try_as<xaml::Media::RadialGradientBrush>())
         {
             if (!gradient(radial)) return;

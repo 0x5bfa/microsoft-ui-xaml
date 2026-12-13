@@ -107,7 +107,7 @@ namespace mux::runtime
         using Spread = xaml::Media::GradientSpreadMethod;
         auto compositor = container.Compositor();
         CompositionBrush brush{ nullptr };
-        if (fill.draw) brush = drawing_brush(fill);
+        if (fill.draw || fill.image) brush = drawing_brush(fill);
         else if (fill.stops.empty()) brush = compositor.CreateColorBrush(fill.color);
         else
         {
@@ -179,7 +179,9 @@ namespace mux::runtime
         com_ptr<ID2D1LinearGradientBrush> gradient;
         com_ptr<ID2D1RadialGradientBrush> radial;
         ID2D1Brush* paint = brush.get();
-        if (fill.stops.empty()) brush->SetColor(rgba(fill.color));
+        auto image = fill.image ? fill.image(context) : com_ptr<ID2D1Brush>{};
+        if (image) paint = image.get();
+        else if (fill.stops.empty()) brush->SetColor(rgba(fill.color));
         else
         {
             using Spread = xaml::Media::GradientSpreadMethod;
