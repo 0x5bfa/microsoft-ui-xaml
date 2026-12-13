@@ -512,7 +512,7 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
 namespace mux::runtime
 {
     namespace focus = xaml::Input::implementation;
-    using Direction = xaml::Input::FocusNavigationDirection;
+    using FocusDirection = xaml::Input::FocusNavigationDirection;
     using Device = xaml::Input::FocusInputDeviceKind;
     using Node = xaml::implementation::UIElement;
     using State = xaml::FocusState;
@@ -526,7 +526,7 @@ namespace mux::runtime
         bubble(source, [&](Node& node) { node.raise<Handler>(name, node.self(), args); });
     }
 
-    void focus_missing(Visual const& source, Direction direction)
+    void focus_missing(Visual const& source, FocusDirection direction)
     {
         auto data = winrt::make_self<focus::NoFocusCandidateFoundEventArgs>();
         data->direction = direction;
@@ -534,7 +534,7 @@ namespace mux::runtime
         route_focus<xaml::Input::NoFocusCandidateFoundEventArgs>(source, data, L"Microsoft.UI.Xaml.UIElement.NoFocusCandidateFound");
     }
 
-    static bool route_request(Host& host, Visual const& before, Visual& target, State state, Direction direction, winrt::guid correlation)
+    static bool route_request(Host& host, Visual const& before, Visual& target, State state, FocusDirection direction, winrt::guid correlation)
     {
         auto events = focus::Manager::GetForCurrentThread() ? focus::events() : nullptr;
         auto prepare = [&](auto& data)
@@ -586,12 +586,12 @@ namespace mux::runtime
         return target != before;
     }
 
-    bool focus_request(Host& host, Visual const& before, Visual& target, State& state, Direction direction, winrt::guid correlation)
+    bool focus_request(Host& host, Visual const& before, Visual& target, State& state, FocusDirection direction, winrt::guid correlation)
     {
         if (!target && before && retarget_removal(host, before, target, state))
         {
             if (host.focused.get() != before || host.closing || target == before) return false;
-            if (target && route_request(host, before, target, state, Direction::Next, correlation)) return true;
+            if (target && route_request(host, before, target, state, FocusDirection::Next, correlation)) return true;
             // A canceled or invalid replacement cannot leave focus on the detached visual.
             if (host.focused.get() != before || host.closing) return false;
             target = nullptr;
