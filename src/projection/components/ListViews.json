@@ -1,0 +1,9 @@
+{
+  "Data.ItemIndexRange": "*",
+  "Controls.ItemClickEventArgs": "*",
+  "Controls.ChoosingItemContainerEventArgs": "*",
+  "Controls.ChoosingGroupHeaderContainerEventArgs": "*",
+  "Controls.ContainerContentChangingEventArgs": "*",
+  "Controls.DragItemsStartingEventArgs": "*",
+  "Controls.DragItemsCompletedEventArgs": "*"
+}
