@@ -4,6 +4,7 @@
     <WinUICandidateProject>true</WinUICandidateProject>
   </PropertyGroup>
   <Import Project="..\..\Directory.Build.props" />
+  <Import Project="Debugger.targets" />
   <Import Project="$(WinUIDirectory)Resources.targets" />
   <PropertyGroup>
     <Packages>$(WinUIOutput)packages\</Packages>
@@ -27,7 +28,7 @@
   </Target>
 
   <!-- An unsigned local candidate. Pack never registers or publishes a package. -->
-  <Target Name="Pack" DependsOnTargets="CheckPackageInputs;BuildWinUIResources">
+  <Target Name="Pack" DependsOnTargets="CheckPackageInputs;BuildWinUIResources;PackDebugger">
     <RemoveDir Directories="$(Stage)" />
     <Copy SourceFiles="$(WinUICandidate)WinUI.Candidate.dll" DestinationFiles="$(Native)Microsoft.UI.Xaml.dll" />
     <Copy SourceFiles="@(ExternalPayload)" DestinationFolder="$(Native)" />
