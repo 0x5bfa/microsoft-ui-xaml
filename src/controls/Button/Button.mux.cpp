@@ -31,11 +31,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         ContentControl::replaced(key, old, next);
         if (applied && Template() && (&key == &IsPressedDescriptor || &key == &IsPointerOverDescriptor || &key == &IsEnabledDescriptor))
         {
-            auto queue = DispatcherQueue();
-            if (!queue || !queue.TryEnqueue([weak = get_weak()]
-                {
-                    if (auto button = weak.get(); button && button->applied) button->update_state(true);
-                })) update_state(true);
+            // A hosted button participates in the next layout pass. Detached
+            // branches have no pending dispatcher work to keep them alive.
+            if (auto surface = host(); surface && surface->composition) stateDirty = true;
+            else update_state(true);
         }
         if (&key == &CommandDescriptor)
         {
@@ -53,8 +52,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         if (&key == &CommandDescriptor || &key == &CommandParameterDescriptor) refresh_command();
     }
 
+    void ButtonBase::prepare()
+    {
+        Control::prepare();
+        if (applied && stateDirty) update_state(true);
+    }
+
     void ButtonBase::update_state(bool transitions)
     {
+        stateDirty = false;
         if (!Template()) return;
         auto state = !IsEnabled() ? L"Disabled" : IsPressed() ? L"Pressed" : IsPointerOver() ? L"PointerOver" : L"Normal";
         Xaml::VisualStateManager::GoToState(self().as<Controls::Control>(), state, transitions);

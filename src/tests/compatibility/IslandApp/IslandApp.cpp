@@ -576,10 +576,28 @@ namespace
             std::printf("bitmap ");
             for (uint32_t i = 0; i < pixels.Length(); ++i) std::printf("%02X", pixels.data()[i]);
             std::puts("");
-            group.CurrentStateChanging(changing);
-            group.CurrentStateChanged(changed);
+            auto settled = trace;
+            if (factory && !implicit)
+            {
+                // Remove the subtree before another layout pass can consume
+                // the pending state change. Keep the control alive across Close.
+                button.IsEnabled(false);
+                CHECK(group.CurrentState().Name() == L"Normal");
+            }
             island.panel.Child(nullptr);
             island.close();
+            if (factory && !implicit)
+            {
+                bool drained{};
+                namespace dispatch = Microsoft::UI::Dispatching;
+                auto queue = dispatch::DispatcherQueue::GetForCurrentThread();
+                CHECK(queue.TryEnqueue(dispatch::DispatcherQueuePriority::Low, [&] { drained = true; }));
+                until([&] { return drained; }, "pending state at shutdown");
+                CHECK(trace == settled && group.CurrentState().Name() == L"Normal");
+                std::puts("pending state canceled");
+            }
+            group.CurrentStateChanging(changing);
+            group.CurrentStateChanged(changed);
         }
         until([&] { return !released.get(); }, "presenter release");
         std::printf("result %s 24 13 %s released\n", implicit ? "implicit" : "states", trace.c_str());
@@ -747,8 +765,11 @@ namespace
 
             // Keep dispatching until the legacy selection indicator's 600 ms
             // composition batch has delivered its completion callback.
-            auto deadline = GetTickCount64() + 1000;
-            until([&] { return GetTickCount64() >= deadline; }, "selection indicator");
+            if (!factory)
+            {
+                auto deadline = GetTickCount64() + 1000;
+                until([&] { return GetTickCount64() >= deadline; }, "selection indicator");
+            }
             if (!automation)
             {
                 using Pane = c::NavigationViewPaneDisplayMode;

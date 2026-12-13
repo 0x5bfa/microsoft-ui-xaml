@@ -13,6 +13,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         void replaced(Property const&, Object const&, Object const&) override;
         void refresh_command();
         void update_state(bool) override;
+        void prepare() override;
+        bool stateDirty{};
         void OnPointerEntered(Input::PointerRoutedEventArgs const&) override;
         void OnPointerExited(Input::PointerRoutedEventArgs const&) override;
         void OnPointerPressed(Input::PointerRoutedEventArgs const&) override;
