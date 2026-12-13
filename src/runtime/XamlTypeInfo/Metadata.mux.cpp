@@ -4,6 +4,7 @@
 #include "Runtime.h"
 #include "controls/MediaPlayerElement/MediaSource.h"
 #include "WinUI.types.g.h"
+#include "WinUI.enumTypes.g.h"
 #include "Metadata.h"
 #include "runtime/PathGeometry/PathMarkup.h"
 #include <sstream>

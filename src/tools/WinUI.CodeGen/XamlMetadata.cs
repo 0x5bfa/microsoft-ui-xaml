@@ -112,6 +112,10 @@ internal sealed partial class Generator
                 Vector(type, getter.ReturnType);
             }
         }
+        var enumHeaders = enumMembers.Keys.Select(name => name[..name.LastIndexOf('.')])
+            .Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal)
+            .Select(ns => $"#include <winrt/{ns}.h>{Environment.NewLine}");
+        files.Add("WinUI.enumTypes.g.h", string.Concat(enumHeaders));
         var values = new StringBuilder();
         foreach (var (name, constants) in enumMembers)
             foreach (var (constant, value) in constants)

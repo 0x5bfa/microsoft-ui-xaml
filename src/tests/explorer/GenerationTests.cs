@@ -104,6 +104,7 @@ public sealed class GenerationTests
         var symbols = Generated("WinUI.states.g.inl");
         StringAssert.Contains(symbols, "CustomResource = 193;");
         StringAssert.Contains(symbols, "CustomResource_ResourceKey = 360;");
+        StringAssert.Contains(Generated("WinUI.enumTypes.g.h"), "#include <winrt/Microsoft.UI.Xaml.Media.h>");
         var metadata = Generated("WinUI.metadata.g.inl");
         StringAssert.Contains(metadata, "L\"Microsoft.UI.Xaml.Media.AlignmentX\", L\"Center\", 1u, &box_enum<winrt::Microsoft::UI::Xaml::Media::AlignmentX>");
         StringAssert.Contains(metadata, "&append<winrt::Windows::Foundation::Collections::IVector<winrt::Microsoft::UI::Xaml::UIElement>>");
