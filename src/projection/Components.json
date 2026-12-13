@@ -282,7 +282,7 @@
   "Media.Imaging.SoftwareBitmapSource": "SetBitmapAsync Close",
   "Media.Imaging.BitmapImage": "Play Stop",
   "Media.Imaging.WriteableBitmap": "PixelBuffer Invalidate",
-  "Controls.Image": "GetAlphaMask",
+  "Controls.Image": "GetAlphaMask GetAsCastingSource",
   "Media.Imaging.RenderTargetBitmap": "RenderAsync GetPixelsAsync",
   "Data.PropertyChangedEventArgs": "*",
   "ApplicationInitializationCallbackParams": "*",
