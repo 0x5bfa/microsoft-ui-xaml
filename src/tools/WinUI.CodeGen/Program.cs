@@ -16,8 +16,8 @@ try
         case ["client", var client]:
             XamlInputs.Client(client);
             return 0;
-        case ["prepare", var source, var build]:
-            Candidate.Prepare(Path.GetFullPath(source), Path.GetFullPath(build));
+        case ["prepare", var source, var build, var channel] when channel is "Preview" or "Final":
+            Candidate.Prepare(Path.GetFullPath(source), Path.GetFullPath(build), channel == "Preview");
             return 0;
         case ["generate", var settings]:
             Generator.Run(settings);
@@ -38,7 +38,7 @@ try
             return 0;
         }
         default:
-            Console.Error.WriteLine("Usage: WinUI.CodeGen prepare <repository> <configuration-directory>");
+            Console.Error.WriteLine("Usage: WinUI.CodeGen prepare <repository> <configuration-directory> <Preview|Final>");
             Console.Error.WriteLine("Usage: WinUI.CodeGen generate <settings.json>");
             Console.Error.WriteLine("Usage: WinUI.CodeGen exports <input.dll> <output.txt>");
             Console.Error.WriteLine("Usage: WinUI.CodeGen contract <input.winmd> <output.txt>");

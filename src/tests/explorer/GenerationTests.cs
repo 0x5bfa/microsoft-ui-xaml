@@ -82,6 +82,9 @@ public sealed class GenerationTests
     {
         using var run = new Generation();
         var input = run.Input;
+        var preview = input.Metadata.Any(path =>
+            Path.GetFileName(path) == "Microsoft.UI.Xaml.Controls.Tabular.g.winmd");
+        Assert.AreEqual(preview, input.Components.Any(c => c.Name == "Microsoft.UI.Xaml.Controls.SelectTemplateEventArgs"));
         run.Generate(input);
         var files = Snapshot(input.Output);
         CollectionAssert.AreEqual(Snapshot(Path.Combine(Candidate, "mux")), files);
@@ -99,6 +102,9 @@ public sealed class GenerationTests
     {
         using var run = new Generation();
         var input = run.Input;
+        var preview = input.Metadata.Any(path =>
+            Path.GetFileName(path) == "Microsoft.UI.Xaml.Controls.Tabular.g.winmd");
+        Assert.AreEqual(preview, input.Components.Any(c => c.Name == "Microsoft.UI.Xaml.Controls.SelectTemplateEventArgs"));
         run.Generate(input);
         var files = Snapshot(input.Output);
         void Reject(GenerationInput invalid, string expected)

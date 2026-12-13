@@ -5,14 +5,22 @@ namespace WinUI.CodeGen;
 
 internal static class Candidate
 {
-    internal static void Prepare(string source, string build)
+    internal static void Prepare(string source, string build, bool preview)
     {
         const string prefix = "Microsoft.UI.Xaml";
         string metadata = Path.Combine(build, "metadata");
         string output = Directory.CreateDirectory(Path.Combine(build, "candidate")).FullName;
-        string manifest = Path.Combine(source, "src", "tests", "runtime", "Candidate.json");
-        var types = JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(manifest))
-            ?? throw new InvalidDataException(manifest);
+        var types = new Dictionary<string, string>(StringComparer.Ordinal);
+        void Include(string file)
+        {
+            string manifest = Path.Combine(source, "src", "projection", file);
+            using var document = JsonDocument.Parse(File.ReadAllText(manifest));
+            foreach (var entry in document.RootElement.EnumerateObject())
+                if (entry.Value.GetString() is not string methods || !types.TryAdd(entry.Name, methods))
+                    throw new InvalidDataException($"Invalid or duplicate component {entry.Name} in {file}");
+        }
+        Include("Components.json");
+        if (preview) Include("Components.Preview.json");
         var components = types.Select(entry =>
         {
             string name = entry.Key;
@@ -28,8 +36,13 @@ internal static class Candidate
             string file = $"microsoft.ui.xaml.{name}.winmd";
             return new MetadataPair(Path.Combine(metadata, "source", file), Path.Combine(metadata, "authoring", file));
         }).ToArray();
-        var settings = new GenerationInput(
-            [Path.Combine(metadata, "core", "Microsoft.UI.Xaml.winmd"), Path.Combine(metadata, "Microsoft.UI.Xaml.Controls.g.winmd")],
+        var contracts = new List<string>
+        {
+            Path.Combine(metadata, "core", "Microsoft.UI.Xaml.winmd"),
+            Path.Combine(metadata, "Microsoft.UI.Xaml.Controls.g.winmd")
+        };
+        if (preview) contracts.Add(Path.Combine(metadata, "Microsoft.UI.Xaml.Controls.Tabular.g.winmd"));
+        var settings = new GenerationInput(contracts.ToArray(),
             pairs, Path.Combine(source, @"src\projection\indexes"), Path.Combine(output, "stubs"),
             prefix, components, Path.Combine(output, "mux"), AllowIncompleteSurface: true);
         File.WriteAllText(Path.Combine(output, "config.json"), JsonSerializer.Serialize(settings));
