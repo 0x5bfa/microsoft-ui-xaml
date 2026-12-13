@@ -3,6 +3,7 @@
 
 #include "Runtime.h"
 #include "Lifetime.h"
+#include "Diagnostics.h"
 
 namespace mux::runtime
 {
@@ -250,6 +251,13 @@ namespace mux::runtime
         std::scoped_lock lock(thread.mutex);
         if (thread.stopped) throw hresult_error(RO_E_CLOSED);
         thread.queue = queue;
+    }
+
+    size_t tracked_object_count()
+    {
+        auto& graph = Graph::get();
+        std::scoped_lock lock(graph.guard);
+        return graph.owners.size();
     }
 
     void collect_cycles() { Graph::get().collect(apartment.current.get()); }

@@ -156,6 +156,7 @@
   "Automation.AutomationElementIdentifiers": "*",
   "Automation.AutomationProperty": "*",
   "Settings.XamlOptionalChanges": "*",
+  "DxamlCoreTestHooks": "*",
   "Hosting.WindowsXamlManager": "*",
   "Hosting.DesktopWindowXamlSource": "*",
   "Hosting.DesktopWindowXamlSourceGotFocusEventArgs": "*",
