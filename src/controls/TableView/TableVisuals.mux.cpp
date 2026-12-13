@@ -31,10 +31,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
         std::vector<Column> result;
         for (auto const& column : Columns())
             if (column.Visibility() == Xaml::Visibility::Visible) result.push_back(column);
-        std::stable_partition(result.begin(), result.end(), [](auto const& column)
-        {
-            return column.FrozenEdge() == TableViewFrozenEdge::Leading;
-        });
         return result;
     }
 
@@ -105,6 +101,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
             auto state = get_self<TableViewRow>(row);
             state->index = args.Index();
             state->selected(table->IsSelected(args.Index()));
+            priv::implementation::TableViewTestHooks::notify(row);
             auto alternate = table->AlternatingRowBackground();
             row.Background(args.Index() % 2 && alternate ? alternate : table->RowBackground());
         });
@@ -129,6 +126,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
         auto strip = headers.get();
         auto host = repeater.get();
         if (!strip || !host) return;
+        cancel_reorder();
         auto children = strip.Children();
         children.Clear();
         update_columns();
@@ -181,8 +179,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
                 face.Children().Append(grip);
             }
             header.Content(face);
-            header.Tapped([weak = get_weak(), field = make_weak(column)](auto const&, auto const& args)
+            header.Tapped([weak = get_weak(), field = make_weak(column)](auto const& sender, auto const& args)
             {
+                auto current = sender.template as<Tabular::TableViewColumnHeader>();
+                if (std::exchange(get_self<TableViewColumnHeader>(current)->suppressTap, false))
+                {
+                    args.Handled(true);
+                    return;
+                }
                 auto table = weak.get();
                 auto value = field.get();
                 if (table && value && table->CanUserSortColumns() && value.CanUserSort())

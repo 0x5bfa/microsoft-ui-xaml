@@ -37,6 +37,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
         Visual make_row(Object const&);
         void refresh();
         void update_columns();
+        bool begin_reorder(Column const&);
+        bool reorder(double, bool commit);
+        void preview_reorder(Column const&, Column const&);
+        void cancel_reorder();
+        weak_ref<Column> dragged;
         List displayed() { return rows.get(); }
         weak_ref<Controls::ItemsRepeater> repeater;
         weak_ref<Tabular::TableViewCellsPanel> headers;

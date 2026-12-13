@@ -27,5 +27,6 @@
   "Controls.Tabular.TableViewRowAutomationPeer": "Select AddToSelection RemoveFromSelection IsSelected SelectionContainer",
   "Controls.Tabular.TableViewCellAutomationPeer": "Row Column RowSpan ColumnSpan ContainingGrid GetRowHeaderItems GetColumnHeaderItems",
   "Controls.Tabular.TableViewGroupHeaderAutomationPeer": "Row Column RowSpan ColumnSpan ContainingGrid ExpandCollapseState Expand Collapse",
-  "Controls.Tabular.TableViewColumnHeaderAutomationPeer": "Invoke"
+  "Controls.Tabular.TableViewColumnHeaderAutomationPeer": "Invoke",
+  "Microsoft.UI.Private.Controls.TableViewTestHooks": "*"
 }
