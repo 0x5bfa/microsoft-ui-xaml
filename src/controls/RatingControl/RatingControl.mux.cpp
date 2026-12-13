@@ -5,6 +5,7 @@
 #include "controls/RatingControl/RatingControl.mux.h"
 #include "runtime/RatingControlAutomationPeer/RatingControlAutomationPeer.mux.h"
 #include "controls/InfoBar/BarResources.h"
+#include "runtime/ElementSoundPlayer/ElementSoundPlayer.mux.h"
 #include <winrt/Windows.Globalization.NumberFormatting.h>
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
@@ -15,12 +16,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using Key = winrt::Windows::System::VirtualKey;
         constexpr float noPointer = -100;
         constexpr double captionSpacing = 12;
-
-        void play_sound(Xaml::ElementSoundKind sound)
-        {
-            if (auto player = try_get_activation_factory<Xaml::ElementSoundPlayer, Xaml::IElementSoundPlayerStatics>())
-                player.Play(sound);
-        }
     }
 
     RatingControl::RatingControl()
@@ -497,7 +492,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         {
             double x = args.GetCurrentPoint(panel).Position().X;
             SetRatingTo(std::ceil(x / RatingWidth() * MaxRating()), true);
-            play_sound(Xaml::ElementSoundKind::Invoke);
+            Xaml::implementation::ElementSoundPlayer::Play(Xaml::ElementSoundKind::Invoke);
         }
         m_down = false;
         if (std::exchange(m_captured, false)) panel.ReleasePointerCapture(args.Pointer());
@@ -534,7 +529,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             }
             if (original == Key::GamepadDPadLeft || original == Key::GamepadDPadRight ||
                 original == Key::GamepadLeftThumbstickLeft || original == Key::GamepadLeftThumbstickRight)
-                play_sound(Xaml::ElementSoundKind::Focus);
+                Xaml::implementation::ElementSoundPlayer::Play(Xaml::ElementSoundKind::Focus);
             switch (key)
             {
             case Key::Left: ChangeRatingBy(-direction); args.Handled(true); break;
@@ -576,7 +571,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             Value(InitialSetValue());
             RaiseValueChanged();
         }
-        play_sound(Xaml::ElementSoundKind::Invoke);
+        Xaml::implementation::ElementSoundPlayer::Play(Xaml::ElementSoundKind::Invoke);
     }
 
     void RatingControl::RestoreValue()
@@ -591,7 +586,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (std::exchange(m_discard, false)) RestoreValue();
         m_beforeEngagement = -1;
         m_confirmed = false;
-        play_sound(Xaml::ElementSoundKind::GoBack);
+        Xaml::implementation::ElementSoundPlayer::Play(Xaml::ElementSoundKind::GoBack);
         if (m_parameters) m_parameters.InsertScalar(L"starsScaleFocalPoint", noPointer);
     }
 
