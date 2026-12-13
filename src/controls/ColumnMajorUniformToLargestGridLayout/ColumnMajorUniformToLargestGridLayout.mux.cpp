@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/LayoutContext/LayoutContext.mux.h"
 #include "controls/ColumnMajorUniformToLargestGridLayout/ColumnMajorUniformToLargestGridLayout.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
@@ -63,6 +64,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
                 child.Arrange({ static_cast<float>(col * (metrics.x + ColumnSpacing())),
                     static_cast<float>(row * (metrics.y + RowSpacing())), size.Width, size.Height });
             }
+        }
+        if (arranged)
+        {
+            auto state = get_self<Controls::implementation::LayoutContext>(context.as<Controls::LayoutContext>());
+            if (auto repeater = state->repeater.get()) arranged(repeater, rows, count ? cols : 0, extra);
         }
         return finalSize;
     }

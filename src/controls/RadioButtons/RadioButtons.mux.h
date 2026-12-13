@@ -11,6 +11,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct RadioButtons : generated::RadioButtonsT<RadioButtons>
     {
         RadioButtons();
+        ~RadioButtons();
+        void enable_test_hooks(bool);
+        struct Metrics { int32_t rows{ -1 }, columns{ -1 }, larger{ -1 }; };
+        Metrics metrics() const { return m_metrics; }
         static int32_t DefaultMaxColumns() { return 1; }
         static int32_t DefaultSelectedIndex() { return -1; }
         Visual ContainerFromIndex(int32_t);
@@ -48,6 +52,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Element::Loaded_revoker m_loaded;
         int32_t m_index{ -1 };
         bool m_ready{}, m_selecting{}, m_listening{}, m_refreshing{};
+
+        void connect_layout();
+        void disconnect_layout();
+        bool m_observing{};
+        Metrics m_metrics;
+        weak_ref<Primitives::ColumnMajorUniformToLargestGridLayout> m_layout;
+        event_token m_arranged{};
+        std::optional<int64_t> m_layoutProperty;
 
         void disconnect();
         void set_source();

@@ -10,6 +10,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
     struct ColumnMajorUniformToLargestGridLayout : generated::ColumnMajorUniformToLargestGridLayoutT<ColumnMajorUniformToLargestGridLayout>
     {
         static void ValidateGreaterThanZero(int32_t value);
+        event<delegate<Controls::ItemsRepeater const&, int32_t, int32_t, int32_t>> arranged;
         Size MeasureOverride(TypedContext const&, Size const&) override;
         Size ArrangeOverride(TypedContext const&, Size const&) override;
 

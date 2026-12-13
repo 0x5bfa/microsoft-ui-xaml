@@ -2,6 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/RadioButtonsTestHooks/RadioButtonsTestHooks.mux.h"
+#include "controls/ColumnMajorUniformToLargestGridLayout/ColumnMajorUniformToLargestGridLayout.mux.h"
 #include "controls/RadioButtons/RadioButtons.mux.h"
 #include "controls/ItemCollection/ItemCollection.mux.h"
 #include "controls/SelectionChangedEventArgs/SelectionChangedEventArgs.mux.h"
@@ -103,8 +105,62 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         return panel;
     }
 
+    RadioButtons::~RadioButtons()
+    {
+        try { disconnect_layout(); }
+        catch (hresult_error const&) { /* The template may already have disconnected. */ }
+    }
+
+    void RadioButtons::disconnect_layout()
+    {
+        if (auto layout = m_layout.get())
+            get_self<Primitives::implementation::ColumnMajorUniformToLargestGridLayout>(layout)->arranged.remove(m_arranged);
+        m_layout = {};
+        if (auto token = std::exchange(m_layoutProperty, std::nullopt))
+            if (auto repeater = m_repeater.get()) repeater.UnregisterPropertyChangedCallback(Repeater::LayoutProperty(), *token);
+    }
+
+    void RadioButtons::enable_test_hooks(bool value)
+    {
+        if (std::exchange(m_observing, value) == value) return;
+        if (value) connect_layout();
+        else disconnect_layout();
+    }
+
+    void RadioButtons::connect_layout()
+    {
+        auto repeater = m_repeater.get();
+        if (!m_observing || !repeater) return;
+        m_layoutProperty = repeater.RegisterPropertyChangedCallback(Repeater::LayoutProperty(),
+            [weak = get_weak()](auto const&, auto const&)
+            {
+                if (auto group = weak.get())
+                {
+                    group->disconnect_layout();
+                    group->m_metrics = {};
+                    group->connect_layout();
+                }
+            });
+        auto layout = repeater.Layout().try_as<Primitives::ColumnMajorUniformToLargestGridLayout>();
+        if (!layout) return;
+        m_layout = layout;
+        // A layout can be shared. Only report arrangements for this group's repeater.
+        m_arranged = get_self<Primitives::implementation::ColumnMajorUniformToLargestGridLayout>(layout)->arranged.add(
+            [weak = get_weak()](Repeater const& sender, int32_t rows, int32_t columns, int32_t larger)
+            {
+                auto group = weak.get();
+                if (!group || !group->m_observing || group->m_repeater.get() != sender) return;
+                auto& result = group->m_metrics;
+                if (rows == result.rows && columns == result.columns && larger == result.larger) return;
+                result = { rows, columns, larger };
+                UI::Private::Controls::implementation::RadioButtonsTestHooks::notify(group->self().as<Controls::RadioButtons>());
+            });
+    }
+
     void RadioButtons::disconnect()
     {
+        disconnect_layout();
+        m_metrics = {};
         m_ready = false;
         m_changed.revoke();
         m_loaded.revoke();
@@ -140,6 +196,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto repeater = GetTemplateChild(L"InnerRepeater").try_as<Repeater>();
         if (!repeater) return;
         m_repeater = repeater;
+        connect_layout();
         repeater.ItemTemplate(make<RadioItemFactory>(get_weak()));
         m_prepared = repeater.ElementPrepared(auto_revoke,
             [weak = get_weak()](auto const&, Controls::ItemsRepeaterElementPreparedEventArgs const& args)
@@ -482,6 +539,31 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto next = spatial ? (direction < 0 ? Direction::Left : Direction::Right) :
             (direction < 0 ? Direction::Previous : Direction::Next);
         e.Handled(Input::FocusManager::TryMoveFocus(next, outside));
+    }
+}
+
+namespace winrt::Microsoft::UI::Private::Controls::implementation
+{
+    using RadioGroup = Xaml::Controls::implementation::RadioButtons;
+
+    void RadioButtonsTestHooks::SetTestHooksEnabled(Group const& group, bool enabled)
+    {
+        if (group) get_self<RadioGroup>(group)->enable_test_hooks(enabled);
+    }
+
+    int32_t RadioButtonsTestHooks::GetRows(Group const& group)
+    {
+        return group ? get_self<RadioGroup>(group)->metrics().rows : -1;
+    }
+
+    int32_t RadioButtonsTestHooks::GetColumns(Group const& group)
+    {
+        return group ? get_self<RadioGroup>(group)->metrics().columns : -1;
+    }
+
+    int32_t RadioButtonsTestHooks::GetLargerColumns(Group const& group)
+    {
+        return group ? get_self<RadioGroup>(group)->metrics().larger : -1;
     }
 }
 
