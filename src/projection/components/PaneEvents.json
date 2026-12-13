@@ -1,0 +1,7 @@
+{
+  "Controls.NavigationViewBackRequestedEventArgs": "@auto",
+  "Controls.NavigationViewItemCollapsedEventArgs": "*",
+  "Controls.NavigationViewItemExpandingEventArgs": "*",
+  "Controls.NavigationViewPaneClosingEventArgs": "*",
+  "Controls.SplitViewPaneClosingEventArgs": "*"
+}
