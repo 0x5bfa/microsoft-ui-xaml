@@ -18,6 +18,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         virtual void BorderBrushProtected(Media::Brush const& value) { outline.set(value); InvalidateMeasure(); }
         virtual Xaml::Thickness BorderThicknessProtected() { return thickness; }
         virtual void BorderThicknessProtected(Xaml::Thickness const& value) { thickness = value; InvalidateMeasure(); }
+        virtual Controls::BackgroundSizing sizing() { return Controls::BackgroundSizing::InnerBorderEdge; }
         virtual Xaml::CornerRadius CornerRadiusProtected() { return radius; }
         virtual void CornerRadiusProtected(Xaml::CornerRadius const& value) { radius = value; InvalidateMeasure(); }
         mux::runtime::tracker_ref<Media::Brush> outline{ tracking };

@@ -5,10 +5,144 @@
 #include "Host.h"
 #include <d3d11.h>
 #include <d2d1_1.h>
+#include <windows.graphics.interop.h>
 
 namespace mux::runtime
 {
     using namespace winrt;
+
+    // The same pair of contours describes the background and the open
+    // center of the border on both the compositor and the bitmap target.
+    static com_ptr<ID2D1PathGeometry> path(ID2D1Factory* factory, Surface::Fill const& fill)
+    {
+        com_ptr<ID2D1PathGeometry> result;
+        check_hresult(factory->CreatePathGeometry(result.put()));
+        com_ptr<ID2D1GeometrySink> sink;
+        check_hresult(result->Open(sink.put()));
+        sink->SetFillMode(D2D1_FILL_MODE_ALTERNATE);
+        auto contour = [&](bool inner)
+        {
+            auto const& t = fill.thickness;
+            auto const& c = fill.corners;
+            float x = inner ? float(t.Left) : 0, y = inner ? float(t.Top) : 0;
+            float right = fill.bounds.Width - (inner ? float(t.Right) : 0);
+            float bottom = fill.bounds.Height - (inner ? float(t.Bottom) : 0);
+            if (right <= x || bottom <= y) return;
+            auto radius = [&](double value, double thickness)
+            {
+                return value <= 0 ? 0.f : float(std::max(0., value + (inner ? -.5 : .5) * thickness));
+            };
+            auto tl = D2D1::SizeF(radius(c.TopLeft, t.Left), radius(c.TopLeft, t.Top));
+            auto tr = D2D1::SizeF(radius(c.TopRight, t.Right), radius(c.TopRight, t.Top));
+            auto br = D2D1::SizeF(radius(c.BottomRight, t.Right), radius(c.BottomRight, t.Bottom));
+            auto bl = D2D1::SizeF(radius(c.BottomLeft, t.Left), radius(c.BottomLeft, t.Bottom));
+            auto constrain = [](float length, float& first, float& second)
+            {
+                if (first + second > length)
+                {
+                    first *= length / (first + second);
+                    second = length - first;
+                }
+            };
+            constrain(right - x, tl.width, tr.width);
+            constrain(right - x, bl.width, br.width);
+            constrain(bottom - y, tl.height, bl.height);
+            constrain(bottom - y, tr.height, br.height);
+            auto arc = [&](D2D1_POINT_2F to, D2D1_SIZE_F size)
+            {
+                if (size.width && size.height)
+                    sink->AddArc(D2D1::ArcSegment(to, size, 0, D2D1_SWEEP_DIRECTION_CLOCKWISE, D2D1_ARC_SIZE_SMALL));
+                else sink->AddLine(to);
+            };
+            sink->BeginFigure({ x + tl.width, y }, D2D1_FIGURE_BEGIN_FILLED);
+            sink->AddLine({ right - tr.width, y });
+            arc({ right, y + tr.height }, tr);
+            sink->AddLine({ right, bottom - br.height });
+            arc({ right - br.width, bottom }, br);
+            sink->AddLine({ x + bl.width, bottom });
+            arc({ x, bottom - bl.height }, bl);
+            sink->AddLine({ x, y + tl.height });
+            arc({ x + tl.width, y }, tl);
+            sink->EndFigure(D2D1_FIGURE_END_CLOSED);
+        };
+        if (fill.layer != Surface::Layer::Inner) contour(false);
+        if (fill.layer != Surface::Layer::Outer) contour(true);
+        check_hresult(sink->Close());
+        return result;
+    }
+
+    struct GeometrySource : implements<GeometrySource, winrt::Windows::Graphics::IGeometrySource2D,
+        ::ABI::Windows::Graphics::IGeometrySource2DInterop>
+    {
+        explicit GeometrySource(com_ptr<ID2D1PathGeometry> value) : geometry(std::move(value)) {}
+        HRESULT __stdcall GetGeometry(ID2D1Geometry** result) noexcept final
+        {
+            if (!result) return E_POINTER;
+            *result = geometry.get();
+            (*result)->AddRef();
+            return S_OK;
+        }
+        HRESULT __stdcall TryGetGeometryUsingFactory(ID2D1Factory*, ID2D1Geometry** result) noexcept final
+        {
+            if (result) *result = nullptr;
+            return E_NOTIMPL;
+        }
+        com_ptr<ID2D1PathGeometry> geometry;
+    };
+
+    struct GeometryFactory
+    {
+        com_ptr<ID2D1Factory> instance;
+        GeometryFactory() { check_hresult(D2D1CreateFactory(D2D1_FACTORY_TYPE_MULTI_THREADED, instance.put())); }
+    };
+
+    void Surface::compose(Fill const& fill)
+    {
+        using namespace winrt::Microsoft::UI::Composition;
+        using Spread = xaml::Media::GradientSpreadMethod;
+        auto compositor = container.Compositor();
+        CompositionBrush brush{ nullptr };
+        if (fill.stops.empty()) brush = compositor.CreateColorBrush(fill.color);
+        else
+        {
+            auto gradient = compositor.CreateLinearGradientBrush();
+            gradient.MappingMode(CompositionMappingMode::Absolute);
+            gradient.StartPoint({ fill.start.X, fill.start.Y });
+            gradient.EndPoint({ fill.end.X, fill.end.Y });
+            gradient.ExtendMode(fill.spread == Spread::Repeat ? CompositionGradientExtendMode::Wrap :
+                fill.spread == Spread::Reflect ? CompositionGradientExtendMode::Mirror : CompositionGradientExtendMode::Clamp);
+            for (auto const& stop : fill.stops)
+                gradient.ColorStops().Append(compositor.CreateColorGradientStop(stop.offset, stop.color));
+            brush = gradient;
+        }
+        winrt::Microsoft::UI::Composition::Visual visual{ nullptr };
+        if (fill.layer == Layer::Outer && !fill.rounded())
+        {
+            auto sprite = compositor.CreateSpriteVisual();
+            sprite.Brush(brush);
+            visual = sprite;
+        }
+        else
+        {
+            if (!geometryFactory) geometryFactory = std::make_shared<GeometryFactory>();
+            auto source = make<GeometrySource>(path(geometryFactory->instance.get(), fill));
+            auto geometry = compositor.CreatePathGeometry(CompositionPath(source));
+            auto sprite = compositor.CreateSpriteShape(geometry);
+            sprite.FillBrush(brush);
+            auto shape = compositor.CreateShapeVisual();
+            shape.Shapes().Append(sprite);
+            visual = shape;
+        }
+        auto const& r = fill.bounds;
+        visual.Offset({ r.X - originX, r.Y - originY, 0 });
+        visual.Size({ r.Width, r.Height });
+        container.Children().InsertAtTop(visual);
+    }
+
+    static D2D1_COLOR_F rgba(Surface::Color c)
+    {
+        return D2D1::ColorF(c.R / 255.f, c.G / 255.f, c.B / 255.f, c.A / 255.f);
+    }
 
     // Only the Direct2D device is shared. Each draw has its own context, target and readback.
     struct DrawingDevice
@@ -48,14 +182,37 @@ namespace mux::runtime
             check_hresult(context->CreateSolidColorBrush(D2D1::ColorF(0u), brush.put()));
             context->BeginDraw();
             context->Clear();
+            com_ptr<ID2D1Factory> factory;
+            context->GetFactory(factory.put());
             for (auto const& fill : frame.fills)
             {
-                auto c = fill.color;
                 auto r = fill.bounds;
-                brush->SetColor(D2D1::ColorF(c.R / 255.f, c.G / 255.f, c.B / 255.f, c.A / 255.f));
                 auto x = [&](float value) { return float(std::round((value - frame.originX) * frame.scale)); };
                 auto y = [&](float value) { return float(std::round((value - frame.originY) * frame.scaleY)); };
-                context->FillRectangle(D2D1::RectF(x(r.X), y(r.Y), x(r.X + r.Width), y(r.Y + r.Height)), brush.get());
+                auto transform = D2D1::Matrix3x2F::Scale((x(r.X + r.Width) - x(r.X)) / r.Width,
+                    (y(r.Y + r.Height) - y(r.Y)) / r.Height) * D2D1::Matrix3x2F::Translation(x(r.X), y(r.Y));
+                context->SetTransform(transform);
+                context->SetAntialiasMode(fill.rounded() ? D2D1_ANTIALIAS_MODE_PER_PRIMITIVE : D2D1_ANTIALIAS_MODE_ALIASED);
+                com_ptr<ID2D1LinearGradientBrush> gradient;
+                ID2D1Brush* paint = brush.get();
+                if (fill.stops.empty()) brush->SetColor(rgba(fill.color));
+                else
+                {
+                    using Spread = xaml::Media::GradientSpreadMethod;
+                    auto extend = fill.spread == Spread::Repeat ? D2D1_EXTEND_MODE_WRAP :
+                        fill.spread == Spread::Reflect ? D2D1_EXTEND_MODE_MIRROR : D2D1_EXTEND_MODE_CLAMP;
+                    std::vector<D2D1_GRADIENT_STOP> stops;
+                    for (auto& stop : fill.stops) stops.push_back({ stop.offset, rgba(stop.color) });
+                    com_ptr<ID2D1GradientStopCollection> colors;
+                    check_hresult(context->CreateGradientStopCollection(stops.data(), UINT32(stops.size()),
+                        D2D1_GAMMA_2_2, extend, colors.put()));
+                    auto ends = D2D1::LinearGradientBrushProperties({ fill.start.X, fill.start.Y }, { fill.end.X, fill.end.Y });
+                    check_hresult(context->CreateLinearGradientBrush(ends, colors.get(), gradient.put()));
+                    paint = gradient.get();
+                }
+                if (fill.layer == Surface::Layer::Outer && !fill.rounded())
+                    context->FillRectangle(D2D1::RectF(0, 0, r.Width, r.Height), paint);
+                else context->FillGeometry(path(factory.get(), fill).get(), paint);
             }
             check_hresult(context->EndDraw());
             auto copy = bitmap(D2D1_BITMAP_OPTIONS_CPU_READ | D2D1_BITMAP_OPTIONS_CANNOT_DRAW);

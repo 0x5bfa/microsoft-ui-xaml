@@ -30,19 +30,19 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void Border::paint(Surface& dst, Rect const& r, double alpha)
     {
-        dst.box(r, Background(), BorderBrush(), BorderThickness(), alpha);
+        dst.box(r, Background(), BorderBrush(), BorderThickness(), alpha, CornerRadius(), BackgroundSizing());
     }
     void ContentPresenter::paint(Surface& dst, Rect const& r, double alpha)
     {
-        dst.box(r, Background(), BorderBrush(), BorderThickness(), alpha);
+        dst.box(r, Background(), BorderBrush(), BorderThickness(), alpha, CornerRadius(), BackgroundSizing());
     }
     void Control::paint(Surface& dst, Rect const& r, double alpha)
     {
-        if (!Template()) dst.box(r, Background(), BorderBrush(), BorderThickness(), alpha);
+        if (!Template()) dst.box(r, Background(), BorderBrush(), BorderThickness(), alpha, CornerRadius(), BackgroundSizing());
     }
     void Panel::paint(Surface& dst, Rect const& r, double alpha)
     {
-        dst.box(r, Background(), BorderBrushProtected(), BorderThicknessProtected(), alpha);
+        dst.box(r, Background(), BorderBrushProtected(), BorderThicknessProtected(), alpha, CornerRadiusProtected(), sizing());
     }
 
     Controls::UIElementCollection Panel::Children()

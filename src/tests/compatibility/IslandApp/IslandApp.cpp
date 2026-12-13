@@ -515,6 +515,18 @@ namespace
             CHECK(group.Name() == L"CommonStates" && group.States().Size() == 4);
             CHECK(presenter.BackgroundTransition().Duration().count() == 830000);
             CHECK(group.CurrentState().Name() == L"Normal");
+            xaml::Media::Imaging::RenderTargetBitmap bitmap;
+            complete(bitmap.RenderAsync(button, 24, 13));
+            auto pixels = complete(bitmap.GetPixelsAsync());
+            CHECK(pixels.Length() == 24 * 13 * 4);
+            auto sample = [&](int x, int y)
+            {
+                uint32_t value{};
+                std::memcpy(&value, pixels.data() + (24 * y + x) * 4, sizeof(value));
+                return value;
+            };
+            CHECK(!sample(0, 0) && !sample(23, 0) && !sample(0, 12) && !sample(23, 12));
+            CHECK(sample(12, 0) && sample(12, 6) && sample(12, 12));
             auto changing = group.CurrentStateChanging([&](auto const&, auto const& args)
             {
                 CHECK(args.Control() == button && args.NewState() == group.CurrentState());
@@ -549,6 +561,11 @@ namespace
             CHECK(presenter.Background() == resources.Lookup(box_value(L"ButtonBackgroundDisabled")));
             button.IsEnabled(true);
             verify(L"Normal", L"ButtonBackground", "N>PP>PP>NN>DD>N");
+            std::printf("raster %08X %08X %08X %08X %08X\n", sample(12, 0), sample(12, 6), sample(12, 12),
+                sample(0, 6), sample(23, 6));
+            std::printf("bitmap ");
+            for (uint32_t i = 0; i < pixels.Length(); ++i) std::printf("%02X", pixels.data()[i]);
+            std::puts("");
             group.CurrentStateChanging(changing);
             group.CurrentStateChanged(changed);
             island.panel.Child(nullptr);

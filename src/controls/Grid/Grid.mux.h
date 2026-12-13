@@ -17,6 +17,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Size ArrangeOverride(Size const&) override;
         Size layout(Size, bool arrange);
         Xaml::Thickness inset() override;
+        Controls::BackgroundSizing sizing() override { return BackgroundSizing(); }
         Media::Brush BorderBrushProtected() override { return BorderBrush(); }
         void BorderBrushProtected(Media::Brush const& value) override { BorderBrush(value); }
         Xaml::Thickness BorderThicknessProtected() override { return BorderThickness(); }

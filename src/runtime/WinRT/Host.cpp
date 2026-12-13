@@ -12,35 +12,57 @@ namespace mux::runtime
 
     void Surface::fill(Rect const& r, xaml::Media::Brush const& brush, double alpha)
     {
-        auto solid = brush.try_as<xaml::Media::SolidColorBrush>();
-        if (!solid || r.Width <= 0 || r.Height <= 0) return;
-        auto c = solid.Color();
-        auto a = std::clamp(int(std::round(c.A * brush.Opacity() * alpha)), 0, 255);
-        if (container)
+        shape({ r }, brush, alpha);
+    }
+
+    void Surface::shape(Fill fill, xaml::Media::Brush const& brush, double alpha)
+    {
+        auto r = fill.bounds;
+        if (!brush || r.Width <= 0 || r.Height <= 0) return;
+        auto opacity = brush.Opacity() * alpha;
+        auto tint = [&](Color c)
         {
-            auto compositor = container.Compositor();
-            auto sprite = compositor.CreateSpriteVisual();
-            sprite.Offset({ r.X - originX, r.Y - originY, 0 });
-            sprite.Size({ r.Width, r.Height });
-            c.A = uint8_t(a);
-            sprite.Brush(compositor.CreateColorBrush(c));
-            container.Children().InsertAtTop(sprite);
-            return;
+            c.A = uint8_t(std::clamp(std::round(c.A * opacity), 0., 255.));
+            return c;
+        };
+        if (auto solid = brush.try_as<xaml::Media::SolidColorBrush>()) fill.color = tint(solid.Color());
+        else if (auto linear = brush.try_as<xaml::Media::LinearGradientBrush>())
+        {
+            auto stops = linear.GradientStops();
+            if (!stops || !stops.Size()) return;
+            for (auto const& stop : stops)
+                fill.stops.push_back({ float(stop.Offset()), tint(stop.Color()) });
+            std::stable_sort(fill.stops.begin(), fill.stops.end(), [](auto const& a, auto const& b) { return a.offset < b.offset; });
+            auto endpoint = [&](Point point)
+            {
+                if (linear.MappingMode() == xaml::Media::BrushMappingMode::Absolute)
+                    point = { point.X / r.Width, point.Y / r.Height };
+                if (auto relative = brush.RelativeTransform()) point = relative.TransformPoint(point);
+                point = { point.X * r.Width, point.Y * r.Height };
+                if (auto transform = brush.Transform()) point = transform.TransformPoint(point);
+                return point;
+            };
+            fill.start = endpoint(linear.StartPoint());
+            fill.end = endpoint(linear.EndPoint());
+            fill.spread = linear.SpreadMethod();
+            if (fill.start == fill.end || fill.stops.size() == 1)
+            {
+                fill.color = fill.stops.back().color;
+                fill.stops.clear();
+            }
         }
-        c.A = uint8_t(a);
-        fills.push_back({ r, c });
+        else return;
+        if (container) compose(fill);
+        else fills.push_back(std::move(fill));
     }
 
     void Surface::box(Rect const& r, xaml::Media::Brush const& bg, xaml::Media::Brush const& border,
-        xaml::Thickness const& t, double alpha)
+        xaml::Thickness const& t, double alpha, xaml::CornerRadius const& corners, xaml::Controls::BackgroundSizing sizing)
     {
-        fill(r, bg, alpha);
-        if (!border) return;
-        float l = float(t.Left), b = float(t.Bottom), u = float(t.Top), w = float(t.Right);
-        fill({ r.X, r.Y, r.Width, u }, border, alpha);
-        fill({ r.X, r.Y + r.Height - b, r.Width, b }, border, alpha);
-        fill({ r.X, r.Y + u, l, r.Height - u - b }, border, alpha);
-        fill({ r.X + r.Width - w, r.Y + u, w, r.Height - u - b }, border, alpha);
+        bool inset = t.Left || t.Top || t.Bottom || t.Right;
+        auto layer = inset && sizing == xaml::Controls::BackgroundSizing::InnerBorderEdge ? Layer::Inner : Layer::Outer;
+        shape({ r, {}, t, corners, layer }, bg, alpha);
+        if (inset) shape({ r, {}, t, corners, Layer::Border }, border, alpha);
     }
 
     Host::Host(Size size, HWND handle, double scale) : window(handle), root(make<Root>())

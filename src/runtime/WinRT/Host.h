@@ -29,20 +29,39 @@ namespace mux::runtime
     input::PointerPoint pointer_point(uint32_t, input::PointerDeviceType, Point, bool, PointerAction, int wheel = 0);
     using Container = winrt::Microsoft::UI::Composition::ContainerVisual;
     struct DrawingDevice;
+    struct GeometryFactory;
     struct Surface
     {
         int width{}, height{};
         double scale{ 1 }, scaleY{ 1 };
-        struct Fill { Rect bounds; winrt::Windows::UI::Color color; };
+        using Color = winrt::Windows::UI::Color;
+        struct Stop { float offset; Color color; };
+        enum class Layer { Outer, Inner, Border };
+        struct Fill
+        {
+            Rect bounds;
+            Color color{};
+            xaml::Thickness thickness{};
+            xaml::CornerRadius corners{};
+            Layer layer{};
+            Point start{}, end{};
+            std::vector<Stop> stops;
+            xaml::Media::GradientSpreadMethod spread{};
+            bool rounded() const { return corners.TopLeft || corners.TopRight || corners.BottomRight || corners.BottomLeft; }
+        };
         std::vector<Fill> fills;
         std::vector<uint32_t> pixels;
         std::shared_ptr<DrawingDevice> device;
+        std::shared_ptr<GeometryFactory> geometryFactory;
         void discard_device();
         void rasterize();
         Container container{ nullptr };
         float originX{}, originY{};
         void fill(Rect const&, xaml::Media::Brush const&, double opacity);
-        void box(Rect const&, xaml::Media::Brush const&, xaml::Media::Brush const&, xaml::Thickness const&, double);
+        void box(Rect const&, xaml::Media::Brush const&, xaml::Media::Brush const&, xaml::Thickness const&, double,
+            xaml::CornerRadius const&, xaml::Controls::BackgroundSizing);
+        void shape(Fill, xaml::Media::Brush const&, double);
+        void compose(Fill const&);
     };
 
     struct AutomationConnection;

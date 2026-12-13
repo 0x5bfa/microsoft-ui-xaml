@@ -55,6 +55,35 @@ foreach ($item in 'ThemeResources','Styles') {
     $systemHashes[$item] = (Get-FileHash -LiteralPath "$system\$item.xbf").Hash
 }
 
+function Compare-ButtonPixels([string] $Scenario, [string[]] $Lines) {
+    $frames = @($Lines -cmatch '^bitmap [0-9A-F]{2496}$')
+    if ($frames.Count -ne 1) { throw "Missing button frame for $Scenario" }
+    $pixels = [Convert]::FromHexString($frames[0].Substring(7))
+    if (!$reference.ContainsKey($Scenario)) {
+        $reference[$Scenario] = $pixels
+        return
+    }
+
+    # The legacy compositor samples an alpha mask. Direct2D blends the curve directly.
+    # Only the four antialiased corner regions may differ by a rounding step.
+    $expected = $reference[$Scenario]
+    $rounded = 0
+    for ($i = 0; $i -lt $pixels.Length; $i += 4) {
+        $x = ($i / 4) % 24
+        $y = [Math]::Floor($i / 96)
+        $corner = ($x -lt 5 -or $x -ge 19) -and ($y -lt 5 -or $y -ge 8)
+        $delta = 0
+        for ($channel = $i; $channel -lt $i + 4; ++$channel) {
+            $delta = [Math]::Max($delta, [Math]::Abs([int]$pixels[$channel] - [int]$expected[$channel]))
+        }
+        if ($delta -eq 0) { continue }
+        if (!$corner -or $delta -gt 1) { throw "$Scenario pixel ($x,$y) differs by $delta" }
+        ++$rounded
+    }
+    Write-Host "$Scenario compared 312 pixels, $rounded rounded edge differences"
+}
+
+$reference = @{}
 function Invoke-IslandClient([string] $Name, [string[]] $Arguments) {
     $native = 'runtimes/win10-x64/native/'
     $dir = "$Output\$Name"
@@ -93,6 +122,7 @@ function Invoke-IslandClient([string] $Name, [string[]] $Arguments) {
             $lines = @(& .\IslandApp.exe $scenario @Arguments)
             $status = $LASTEXITCODE
             $lines | Set-Content "$dir\$scenario.log"
+            if ($status -ne 0) { throw "$Name/$scenario exited with $status. See $dir\$scenario.log" }
             if ($scenario -in 'metadata','resources','navigation','states','implicit') {
                 $lifetime = @($lines -cmatch '^metadata lifetime ')
                 if ($lifetime.Count -ne 1) { throw "Missing metadata lifetime record for $Name" }
@@ -102,7 +132,13 @@ function Invoke-IslandClient([string] $Name, [string[]] $Arguments) {
                 }
             }
             $results = @($lines -cmatch "^result $scenario ")
-            if ($status -ne 0 -or $results.Count -ne 1) { throw "$Name/$scenario exited with $status. See $dir\$scenario.log" }
+            if ($results.Count -ne 1) { throw "Missing result for $Name/$scenario" }
+            if ($scenario -in 'states','implicit') {
+                $samples = @($lines -cmatch '^raster ')
+                if ($samples.Count -ne 1) { throw "Missing $Name/$scenario button pixel samples" }
+                Compare-ButtonPixels $scenario $lines
+                $samples[0]
+            }
             if ($scenario -eq 'resources') {
                 $expected = if ($package.Channel -eq 'Preview') { '00000000' } else { '80070057' }
                 if ($results[0] -cnotlike "result resources 716 $expected 1 40 15 ?*") { throw "Unexpected compact resource result for $Name" }
