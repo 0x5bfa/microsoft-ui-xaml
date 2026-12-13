@@ -15,11 +15,12 @@
   </PropertyGroup>
   <ItemGroup>
     <CoreIdl Include="$(IdlRoot)core\*.idl;$(IdlRoot)controls\*.idl" Options="/noattributename" />
-    <CoreIdl Include="$(IdlRoot)main\microsoft.ui.xaml.idl;$(WinUIRepository)dxaml\phone\idl\Microsoft.UI.Xaml.Phone.idl" />
+    <CoreIdl Include="$(IdlRoot)main\microsoft.ui.xaml.idl;$(IdlRoot)main\windows.foundation.declarations.idl;$(WinUIRepository)dxaml\phone\idl\Microsoft.UI.Xaml.Phone.idl" />
+    <!-- Phone-private.idl is import-only and produces no WinMD. -->
     <PrivateIdl Include="$(IdlRoot)main\microsoft.ui.xaml.private.idl" />
     <AuthoringIdl Include="$(IdlRoot)core\microsoft.ui.xaml.coretypes.idl" Define="MUX_BUILD_CORE_METADATA" />
     <AuthoringIdl Include="$(IdlRoot)controls\microsoft.ui.xaml.controls.controls.idl" Define="MUX_BUILD_METADATA" />
-    <ContractInputs Include="@(CoreIdl);@(PrivateIdl);$(IdlRoot)main\Windows.UI.Xaml.CustomAttributes.idl;$(IdlRoot)main\windows.foundation.declarations.idl;$(WinUIRepository)dxaml\xcp\inc\FeatureFlags.h;$(WinUIRepository)src\tools\WinUI.CodeGen\WinUI.Authoring.idl" />
+    <ContractInputs Include="@(CoreIdl);@(PrivateIdl);$(IdlRoot)main\Windows.UI.Xaml.CustomAttributes.idl;$(WinUIRepository)dxaml\xcp\inc\FeatureFlags.h;$(WinUIRepository)src\tools\WinUI.CodeGen\WinUI.Authoring.idl" />
     <ContractInputs Include="$(MSBuildThisFileFullPath);$(WinUIDirectory)Dependencies.props;$(WinUIRepository)Directory.Packages.props" />
     <PlatformInputs Include="@(PlatformMetadata);@(FoundationMetadata)" />
   </ItemGroup>
@@ -32,7 +33,7 @@
 
   <Target Name="CompileCoreIdl" DependsOnTargets="GeneratePlatformIdl"
           Inputs="@(ContractInputs);$(GeneratedIdl)\imports.stamp"
-          Outputs="@(CoreIdl->'$(SourceMetadata)%(Filename).winmd');$(WinUIMetadata)private\microsoft.ui.xaml.private.winmd;@(AuthoringIdl->'$(WinUIMetadata)authoring\%(Filename).winmd')">
+          Outputs="@(CoreIdl->'$(SourceMetadata)%(Filename).winmd');@(PrivateIdl->'$(WinUIMetadata)private\%(Filename).winmd');@(AuthoringIdl->'$(WinUIMetadata)authoring\%(Filename).winmd')">
     <MakeDir Directories="$(SourceMetadata);$(WinUIMetadata)private;$(WinUIMetadata)authoring" />
     <Exec WorkingDirectory="$(WinUIObj)" Command="&quot;$(WinUISdkBin)midlrt.exe&quot; $(CoreOptions) %(CoreIdl.Options) /winmd &quot;$(SourceMetadata)%(CoreIdl.Filename).winmd&quot; &quot;%(CoreIdl.Identity)&quot;" />
     <Exec WorkingDirectory="$(WinUIObj)" Command="&quot;$(WinUISdkBin)midlrt.exe&quot; $(CoreOptions) /winmd &quot;$(WinUIMetadata)private\%(PrivateIdl.Filename).winmd&quot; &quot;%(PrivateIdl.Identity)&quot;" />

@@ -12,6 +12,8 @@
     <TabularContract Include="$(WinUIMetadata)Microsoft.UI.Xaml.Controls.Tabular.g.winmd" />
   </ItemGroup>
   <ItemGroup>
+    <CoreName Include="Microsoft.Foundation.winmd;Microsoft.Graphics.winmd;Microsoft.UI.winmd;Microsoft.UI.Xaml.winmd;XamlPrivateDeclarations.winmd" />
+    <MergedName Include="@(CoreName);Microsoft.UI.Private.winmd" />
     <PublicControls Include="$(ControlContract);@(TabularContract);$(WinUIDetails)lib\uap10.0\Microsoft.UI.Xaml.Controls.Charts.winmd" />
   </ItemGroup>
   <PropertyGroup>
@@ -36,12 +38,17 @@
 
   <Target Name="MergeWinUIMetadata" BeforeTargets="Build" DependsOnTargets="CompileControlIdl;CompileTabularIdl"
           Inputs="@(PlatformMetadata);@(DependencyMetadata);@(CoreIdl->'$(SourceMetadata)%(Filename).winmd');@(PublicControls);$(MSBuildThisFileFullPath)"
-          Outputs="$(WinUIMetadata)core\Microsoft.UI.Xaml.winmd;$(WinUIMetadata)public\Microsoft.UI.Xaml.winmd">
+          Outputs="@(CoreName->'$(WinUIMetadata)core\%(Identity)');@(MergedName->'$(WinUIMetadata)public\%(Identity)')">
     <Copy SourceFiles="@(DependencyMetadata)" DestinationFolder="$(WinUIObj)references" SkipUnchangedFiles="true" />
     <Copy SourceFiles="@(PlatformMetadata)" DestinationFolder="$(SourceMetadata)" SkipUnchangedFiles="true" />
     <Exec Command="&quot;$(WinUISdkBin)mdmerge.exe&quot; $(MergeOptions) -i &quot;$(SourceMetadata).&quot; -o &quot;$(WinUIMetadata)core&quot;" />
     <Copy SourceFiles="@(PublicControls)" DestinationFolder="$(WinUIObj)controls" SkipUnchangedFiles="true" />
     <Exec Command="&quot;$(WinUISdkBin)mdmerge.exe&quot; $(MergeOptions) -i &quot;$(SourceMetadata).&quot; -i &quot;$(WinUIObj)controls&quot; -createPublicMetadata -transformExperimental:transform -o &quot;$(WinUIMetadata)public&quot;" />
+  </Target>
+  <Target Name="MergeTestMetadata" BeforeTargets="Build" DependsOnTargets="MergeWinUIMetadata"
+          Inputs="$(WinUIMetadata)public\Microsoft.UI.Xaml.winmd;@(PrivateIdl->'$(WinUIMetadata)private\%(Filename).winmd');$(MSBuildThisFileFullPath)"
+          Outputs="@(MergedName->'$(WinUIMetadata)internal\%(Identity)')">
+    <Exec Command="&quot;$(WinUISdkBin)mdmerge.exe&quot; $(MergeOptions) -i &quot;$(SourceMetadata).&quot; -i &quot;$(WinUIObj)controls&quot; -i &quot;$(WinUIMetadata)private&quot; -o &quot;$(WinUIMetadata)internal&quot;" />
   </Target>
   <Target Name="CleanWinUIMetadata" AfterTargets="Clean">
     <RemoveDir Directories="$(WinUIMetadata);$(WinUIObj)" />
