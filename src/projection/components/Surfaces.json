@@ -1,5 +1,6 @@
 {
   "Media.Imaging.XamlRenderingBackgroundTask": "*",
   "Controls.SwapChainPanel": "CreateCoreIndependentInputSource",
-  "Controls.SwapChainBackgroundPanel": "*"
+  "Controls.SwapChainBackgroundPanel": "*",
+  "Media.Imaging.SurfaceImageSource": "*"
 }
