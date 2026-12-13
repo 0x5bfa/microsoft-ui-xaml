@@ -5,6 +5,9 @@
 #include "controls/MUXControlsTestHooks/ControlTrace.h"
 #include "controls/ContentControl/ContentControl.mux.h"
 #include "controls/NavigationView/NavigationView.mux.h"
+#include "Controls.NavigationViewBackRequestedEventArgs.mux.g.h"
+#include "controls/NavigationViewPaneClosingEventArgs/NavigationViewPaneClosingEventArgs.mux.h"
+#include "controls/SplitView/SplitView.mux.h"
 #include "controls/NavigationViewDisplayModeChangedEventArgs/NavigationViewDisplayModeChangedEventArgs.mux.h"
 #include "controls/NavigationViewItem/NavigationViewItem.mux.h"
 #include "Controls.NavigationViewItemBase.mux.g.h"
@@ -203,14 +206,149 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         return list.get();
     }
 
+    void NavigationView::disconnect_pane()
+    {
+        paneOpening.revoke();
+        paneOpened.revoke();
+        paneClosing.revoke();
+        paneClosed.revoke();
+        backClick.revoke();
+        closeClick.revoke();
+        toggleClick.revoke();
+        rootSplit = nullptr;
+    }
+
+    void NavigationView::OnApplyTemplate()
+    {
+        disconnect_pane();
+        if (!Template()) return;
+
+        auto weak = get_weak();
+        if (auto split = GetTemplateChild(L"RootSplitView").try_as<Controls::SplitView>())
+        {
+            if (split.IsPaneOpen() != IsPaneOpen()) split.IsPaneOpen(IsPaneOpen());
+            rootSplit = split;
+            auto forward = [weak](std::wstring_view name)
+            {
+                return [weak, name](Controls::SplitView const& source, Object const&)
+                {
+                    if (auto view = weak.get(); view && source == view->rootSplit.get())
+                    {
+                        if (view->IsPaneOpen() != source.IsPaneOpen()) view->IsPaneOpen(source.IsPaneOpen());
+                        view->notify_pane(name);
+                    }
+                };
+            };
+            paneOpening = split.PaneOpening(auto_revoke, forward(L"Microsoft.UI.Xaml.Controls.NavigationView.PaneOpening"));
+            paneOpened = split.PaneOpened(auto_revoke, forward(L"Microsoft.UI.Xaml.Controls.NavigationView.PaneOpened"));
+            paneClosed = split.PaneClosed(auto_revoke, forward(L"Microsoft.UI.Xaml.Controls.NavigationView.PaneClosed"));
+            paneClosing = split.PaneClosing(auto_revoke,
+                [weak](Controls::SplitView const& source, Controls::SplitViewPaneClosingEventArgs const& args)
+                {
+                    if (auto view = weak.get(); view && source == view->rootSplit.get())
+                    {
+                        // Light dismiss leaves both properties true until all handlers have run.
+                        if (!source.IsPaneOpen() && view->IsPaneOpen()) view->IsPaneOpen(false);
+                        view->notify_closing(args);
+                    }
+                });
+        }
+        if (auto back = GetTemplateChild(L"NavigationViewBackButton").try_as<Controls::Button>())
+        {
+            backClick = back.Click(auto_revoke, [weak](auto const&, auto const&)
+            {
+                if (auto view = weak.get()) view->request_back();
+            });
+        }
+        auto toggle = [weak](auto const&, auto const&)
+        {
+            if (auto view = weak.get()) view->IsPaneOpen(!view->IsPaneOpen());
+        };
+        if (auto button = GetTemplateChild(L"TogglePaneButton").try_as<Controls::Button>())
+            toggleClick = button.Click(auto_revoke, toggle);
+        if (auto close = GetTemplateChild(L"NavigationViewCloseButton").try_as<Controls::Button>())
+            closeClick = close.Click(auto_revoke, toggle);
+        update_settings();
+    }
+
+    void NavigationView::request_back()
+    {
+        using Args = Controls::NavigationViewBackRequestedEventArgs;
+        raise<TypedEventHandler<Controls::NavigationView, Args>>(
+            L"Microsoft.UI.Xaml.Controls.NavigationView.BackRequested",
+            self().as<Controls::NavigationView>(), make<NavigationViewBackRequestedEventArgs>());
+    }
+
+    void NavigationView::notify_pane(std::wstring_view name)
+    {
+        raise<TypedEventHandler<Controls::NavigationView, Object>>(name, self().as<Controls::NavigationView>(), Object{ nullptr });
+    }
+
+    bool NavigationView::notify_closing(Controls::SplitViewPaneClosingEventArgs const& args)
+    {
+        auto eventArgs = make<NavigationViewPaneClosingEventArgs>(args);
+        raise<TypedEventHandler<Controls::NavigationView, Controls::NavigationViewPaneClosingEventArgs>>(
+            L"Microsoft.UI.Xaml.Controls.NavigationView.PaneClosing", self().as<Controls::NavigationView>(), eventArgs);
+        return eventArgs.Cancel();
+    }
+
+    bool NavigationView::try_dismiss()
+    {
+        if (!IsPaneOpen() || dismissing) return false;
+        if (auto split = rootSplit.get()) return get_self<SplitView>(split)->try_dismiss();
+        if (DisplayMode() == NavigationViewDisplayMode::Expanded) return false;
+        auto generation = paneGeneration;
+        dismissing = true;
+        try
+        {
+            if (!notify_closing(nullptr) && generation == paneGeneration) IsPaneOpen(false);
+        }
+        catch (...)
+        {
+            dismissing = false;
+            throw;
+        }
+        dismissing = false;
+        return !IsPaneOpen();
+    }
+
+    void NavigationView::pane_changed()
+    {
+        auto generation = ++paneGeneration;
+        auto open = IsPaneOpen();
+        if (!adapting) forceClosed = !open;
+        update_settings();
+        if (generation != paneGeneration) return;
+        if (auto split = rootSplit.get())
+        {
+            // The template part publishes the events for changes in either direction.
+            if (split.IsPaneOpen() != open) split.IsPaneOpen(open);
+            return;
+        }
+
+        if (open) notify_pane(L"Microsoft.UI.Xaml.Controls.NavigationView.PaneOpening");
+        else if (!std::exchange(dismissing, false)) notify_closing(nullptr);
+        if (generation == paneGeneration)
+            notify_pane(open ? L"Microsoft.UI.Xaml.Controls.NavigationView.PaneOpened" :
+                L"Microsoft.UI.Xaml.Controls.NavigationView.PaneClosed");
+    }
+
     void NavigationView::update_settings()
     {
+        bool showBack = IsBackButtonVisible() != NavigationViewBackButtonVisible::Collapsed;
+        bool close = DisplayMode() == NavigationViewDisplayMode::Minimal && IsPaneOpen();
+        if (applied && Template())
+        {
+            if (auto button = GetTemplateChild(L"NavigationViewCloseButton").try_as<Controls::Button>())
+                button.Visibility(showBack && close ? Xaml::Visibility::Visible : Xaml::Visibility::Collapsed);
+        }
         auto value = settings.get();
         if (!value) return;
         auto state = get_self<NavigationViewTemplateSettings>(value);
         auto visible = [](bool show) { return box_value(show ? Xaml::Visibility::Visible : Xaml::Visibility::Collapsed); };
         auto top = PaneDisplayMode() == NavigationViewPaneDisplayMode::Top;
         auto width = CompactPaneLength();
+        state->update(state->BackButtonVisibilityDescriptor, Source::Inherited, visible(showBack && !close));
         state->update(state->OpenPaneLengthDescriptor, Source::Inherited, box_value(OpenPaneLength()));
         state->update(state->PaneToggleButtonWidthDescriptor, Source::Inherited, box_value(width));
         state->update(state->SmallerPaneToggleButtonWidthDescriptor, Source::Inherited, box_value(std::max(0., width - 8)));
@@ -340,8 +478,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void NavigationView::replaced(Property const& key, Object const& old, Object const& next)
     {
         mux::runtime::trace_control(*this, L"NavigationView", L"OnPropertyChanged", true, key.name);
+        if (&key == &TemplateDescriptor) disconnect_pane();
         ContentControl::replaced(key, old, next);
-        if (&key == &OpenPaneLengthDescriptor || &key == &CompactPaneLengthDescriptor || &key == &PaneDisplayModeDescriptor ||
+        if (&key == &IsBackButtonVisibleDescriptor || &key == &DisplayModeDescriptor ||
+            &key == &OpenPaneLengthDescriptor || &key == &CompactPaneLengthDescriptor || &key == &PaneDisplayModeDescriptor ||
             &key == &IsPaneToggleButtonVisibleDescriptor || &key == &IsPaneVisibleDescriptor) update_settings();
         if (&key == &TemplateDescriptor) modeDirty = true;
         auto sender = self().as<Controls::NavigationView>();
@@ -381,17 +521,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             }
             if (observe) trace_selection(generation, old, next);
         }
-        if (&key == &IsPaneOpenDescriptor)
-        {
-            if (!adapting) forceClosed = !IsPaneOpen();
-            using Handler = TypedEventHandler<Controls::NavigationView, Object>;
-            if (IsPaneOpen())
-            {
-                raise<Handler>(L"Microsoft.UI.Xaml.Controls.NavigationView.PaneOpening", sender, Object{ nullptr });
-                raise<Handler>(L"Microsoft.UI.Xaml.Controls.NavigationView.PaneOpened", sender, Object{ nullptr });
-            }
-            else raise<Handler>(L"Microsoft.UI.Xaml.Controls.NavigationView.PaneClosed", sender, Object{ nullptr });
-        }
+        if (&key == &IsPaneOpenDescriptor) pane_changed();
     }
 
     void NavigationView::trace_selection(uint64_t generation, Object const& previous, Object const& next)
@@ -462,7 +592,30 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void NavigationView::OnKeyDown(Input::KeyRoutedEventArgs const& e)
     {
         mux::runtime::trace_control(*this, L"NavigationView", L"OnKeyDown");
+        if (e.Handled()) return;
         auto key = e.Key();
+        if (key == Key::GamepadView && !IsPaneOpen() && PaneDisplayMode() != NavigationViewPaneDisplayMode::Top)
+        {
+            IsPaneOpen(true);
+            e.Handled(true);
+            return;
+        }
+        if (key == Key::GoBack || key == Key::XButton1 || (key == Key::Left && e.KeyStatus().IsMenuKeyDown))
+        {
+            e.Handled(try_dismiss());
+            return;
+        }
+        if (key == Key::Escape || e.OriginalKey() == Key::GamepadB)
+        {
+            auto split = rootSplit.get();
+            if (split ? get_self<SplitView>(split)->can_dismiss() :
+                IsPaneOpen() && DisplayMode() != NavigationViewDisplayMode::Expanded)
+            {
+                e.Handled(true);
+                try_dismiss();
+            }
+            return;
+        }
         auto item = e.OriginalSource().try_as<Controls::NavigationViewItem>();
         bool activate = key == Key::Enter || key == Key::Space || e.OriginalKey() == Key::GamepadA;
         if (activate && (e.KeyStatus().WasKeyDown || (key == Key::Space && e.KeyStatus().IsMenuKeyDown))) return;
@@ -525,6 +678,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 e.Handled(true);
                 return;
             }
+        }
+        if (!rootSplit.get() && IsPaneOpen() && DisplayMode() != NavigationViewDisplayMode::Expanded &&
+            e.GetCurrentPoint(self()).Position().X >= OpenPaneLength())
+        {
+            e.Handled(true);
+            try_dismiss();
         }
     }
 

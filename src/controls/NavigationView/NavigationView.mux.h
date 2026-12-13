@@ -12,6 +12,21 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         static void CoerceToGreaterThanZero(double& value) { value = std::max(value, 0.0); }
         Object initial(Property const&) override;
         void update_settings();
+        void OnApplyTemplate() override;
+        void disconnect_pane();
+        void request_back();
+        void notify_pane(std::wstring_view name);
+        bool notify_closing(Controls::SplitViewPaneClosingEventArgs const& args);
+        bool try_dismiss();
+        void pane_changed();
+        weak_ref<Controls::SplitView> rootSplit;
+        Controls::SplitView::PaneOpening_revoker paneOpening;
+        Controls::SplitView::PaneOpened_revoker paneOpened;
+        Controls::SplitView::PaneClosing_revoker paneClosing;
+        Controls::SplitView::PaneClosed_revoker paneClosed;
+        Controls::Button::Click_revoker backClick, closeClick, toggleClick;
+        bool dismissing{};
+        uint64_t paneGeneration{};
         mux::runtime::tracker_ref<Controls::NavigationViewTemplateSettings> settings{ tracking };
         Peer OnCreateAutomationPeer() override;
         Xaml::DependencyObject ContainerFromMenuItem(Object const&);
