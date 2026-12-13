@@ -53,6 +53,7 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
             void write(Value const&);
             void disconnect();
         };
+        static Value evaluate(Value, std::wstring_view);
         bool step(Value&, std::wstring_view&, bool);
         bool resolved{};
         std::vector<std::unique_ptr<Subscription>> subscriptions;

@@ -89,6 +89,7 @@
   "Controls.Primitives.PickerFlyoutBase": "OnConfirmed ShouldShowConfirmationButtons",
   "Controls.PickerFlyoutPresenter": "",
   "Controls.PickerFlyout": "ShowAtAsync",
+  "Controls.ListPickerFlyout": "ShowAtAsync",
   "Controls.DatePickerFlyout": "ShowAtAsync",
   "Controls.TimePickerFlyout": "ShowAtAsync",
   "Controls.DatePickerFlyoutPresenter": "",

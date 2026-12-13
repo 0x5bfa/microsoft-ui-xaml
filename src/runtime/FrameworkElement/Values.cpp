@@ -161,6 +161,15 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
         return value != unset_value();
     }
 
+    BindingExpression::Value BindingExpression::evaluate(Value value, std::wstring_view path)
+    {
+        if (path.empty() || path == L".") return value;
+        auto reader = make_self<BindingExpression>(nullptr, nullptr, nullptr, nullptr);
+        while (!path.empty())
+            if (!reader->step(value, path, false)) return nullptr;
+        return value;
+    }
+
     void BindingExpression::refresh()
     {
         auto owner = target.get();
