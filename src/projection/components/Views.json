@@ -1,3 +1,6 @@
 {
-  "Controls.IndexPath": "*"
+  "Controls.IndexPath": "*",
+  "Controls.SelectionModelSelectionChangedEventArgs": "@auto",
+  "Controls.SelectionModelChildrenRequestedEventArgs": "*",
+  "Controls.SelectionModel": "*"
 }
