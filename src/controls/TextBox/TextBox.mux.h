@@ -60,6 +60,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void OnRightTapped(Input::RightTappedRoutedEventArgs const&) override;
         int32_t hit(Point);
         Rect character(int32_t, bool);
+        Peer OnCreateAutomationPeer() override;
+        void scroll_range(int32_t, bool);
+        void context_menu(Point);
         int32_t insertion_point() const { return caret; }
         std::optional<std::pair<int32_t, int32_t>> composition_range(bool target);
 
@@ -73,7 +76,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void replace(int32_t, int32_t, std::wstring_view, bool);
         void history_changed();
         void copy(bool);
-        void context_menu(Point);
         void refresh();
         void refresh_selection();
         void move_caret();

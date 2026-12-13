@@ -11,5 +11,6 @@
   "Controls.TextCompositionChangedEventArgs": "*",
   "Controls.TextCompositionEndedEventArgs": "*",
   "Controls.CandidateWindowBoundsChangedEventArgs": "*",
-  "Controls.TextBox": "SelectedText SelectionStart SelectionLength Select SelectAll GetRectFromCharacterIndex GetLinguisticAlternativesAsync Undo Redo PasteFromClipboard CopySelectionToClipboard CutSelectionToClipboard ClearUndoRedoHistory"
+  "Controls.TextBox": "SelectedText SelectionStart SelectionLength Select SelectAll GetRectFromCharacterIndex GetLinguisticAlternativesAsync Undo Redo PasteFromClipboard CopySelectionToClipboard CutSelectionToClipboard ClearUndoRedoHistory",
+  "Automation.Peers.TextBoxAutomationPeer": "*"
 }
