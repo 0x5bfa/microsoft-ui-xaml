@@ -5,5 +5,9 @@
   "Controls.Primitives.Thumb": "CancelDrag",
   "Controls.Primitives.RepeatButton": "",
   "Automation.Peers.ThumbAutomationPeer": "",
-  "Automation.Peers.RepeatButtonAutomationPeer": "Invoke"
+  "Automation.Peers.RepeatButtonAutomationPeer": "Invoke",
+  "Controls.CheckBox": "",
+  "Controls.RadioButton": "",
+  "Automation.Peers.CheckBoxAutomationPeer": "",
+  "Automation.Peers.RadioButtonAutomationPeer": "IsSelected SelectionContainer Select AddToSelection RemoveFromSelection"
 }
