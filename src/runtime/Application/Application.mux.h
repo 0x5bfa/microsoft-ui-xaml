@@ -33,6 +33,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         static void initialize_island();
         static Hosting::WindowsXamlManager initialize_view(ViewApplication&, bool main);
         static void shutdown();
+        static void last_window_closed();
         static Xaml::ResourceDictionary system_resources();
         Application();
         void Exit();
@@ -50,9 +51,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         Xaml::ApplicationRequiresPointerMode RequiresPointerMode() { return m_RequiresPointerMode; }
         void RequiresPointerMode(Xaml::ApplicationRequiresPointerMode const& value) { m_RequiresPointerMode = value; }
         Xaml::ApplicationRequiresPointerMode m_RequiresPointerMode{};
-        Xaml::DispatcherShutdownMode DispatcherShutdownMode() { return m_DispatcherShutdownMode; }
-        void DispatcherShutdownMode(Xaml::DispatcherShutdownMode const& value) { m_DispatcherShutdownMode = value; }
-        Xaml::DispatcherShutdownMode m_DispatcherShutdownMode{};
+        Xaml::DispatcherShutdownMode DispatcherShutdownMode();
+        void DispatcherShutdownMode(Xaml::DispatcherShutdownMode const&);
 
         void OnLaunched(Xaml::LaunchActivatedEventArgs const&) {}
         void OnWindowCreated(Xaml::WindowCreatedEventArgs const&) {}

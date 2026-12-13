@@ -77,7 +77,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             });
             remember_size();
             messageTarget = std::make_unique<weak_ref<Window>>(get_weak());
-            manager.windows.emplace(handle, nullptr);
+            manager.windows.emplace(handle, Manager::DesktopWindow{ make_weak(get_strong().as<Xaml::Window>()) });
             SetWindowLongPtrW(handle, GWLP_USERDATA, reinterpret_cast<LONG_PTR>(this));
         }
         catch (...)
@@ -102,7 +102,11 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     {
         stopping = queue.ShutdownStarting(auto_revoke, [weak = get_weak()](auto const&, auto const&)
         {
-            if (auto owner = weak.get()) owner->shutdown();
+            if (auto owner = weak.get())
+            {
+                owner->queueStopping = true;
+                owner->shutdown();
+            }
         });
     }
 
@@ -286,7 +290,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         auto pin = get_strong();
         activating = true;
         struct Reset { bool& flag; ~Reset() { flag = false; } } reset{ activating };
-        Manager::current().windows.at(handle) = pin.as<Xaml::Window>();
+        Manager::current().windows.at(handle).active = pin.as<Xaml::Window>();
         if (!savePlacement)
         {
             if (overlapped())
@@ -397,12 +401,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             appWindow = nullptr;
             try
             {
-                if (registered && get_self<Manager>(manager)->windows.empty())
-                {
-                    auto app = Application::Current();
-                    if (app && app.DispatcherShutdownMode() == Xaml::DispatcherShutdownMode::OnLastWindowClose)
-                        app.Exit();
-                }
+                if (registered && !queueStopping && get_self<Manager>(manager)->windows.empty())
+                    Application::last_window_closed();
             }
             catch (...) {}
         }

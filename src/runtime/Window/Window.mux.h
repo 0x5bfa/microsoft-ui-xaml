@@ -157,6 +157,6 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         std::optional<double> limits[4];
         hstring placement;
         bool closing{}, closed{}, visible{}, shown{}, activating{}, savePlacement{}, applyingPlacement{};
-        bool explicitHeight{}, sizing{}, trackPending{}, destroying{};
+        bool explicitHeight{}, sizing{}, trackPending{}, destroying{}, queueStopping{};
     };
 }

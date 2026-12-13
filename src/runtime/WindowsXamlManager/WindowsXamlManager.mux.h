@@ -35,7 +35,12 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         Xaml::Media::Animation::ConnectedAnimationService animations{ nullptr };
         std::vector<weak_ref<Hosting::DesktopWindowXamlSource>> roots;
         // Track all desktop HWNDs, retaining the composed Window only after Activate.
-        std::map<HWND, Xaml::Window> windows;
+        struct DesktopWindow
+        {
+            weak_ref<Xaml::Window> reference;
+            Xaml::Window active{ nullptr };
+        };
+        std::map<HWND, DesktopWindow> windows;
         event<Handler> completed;
         event_token subscription{};
         Xaml::DxamlCoreTestHooks testHooks{ nullptr };

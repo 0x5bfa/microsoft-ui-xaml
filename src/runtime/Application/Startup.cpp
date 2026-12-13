@@ -67,9 +67,25 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             bool requestingManager{};
             bool attemptedSystemLoad{};
             bool starting{}, running{}, exiting{}, universal{};
+            bool inLoop{}, closingWindows{};
+            Xaml::DispatcherShutdownMode mode{ Xaml::DispatcherShutdownMode::OnExplicitShutdown };
             std::unique_ptr<CoreEvents> events;
         };
         thread_local ApplicationThread state;
+
+        void exit_desktop_loop()
+        {
+            if (state.exiting) return;
+            // A host using WindowsXamlManager can supply its own Win32 pump.
+            if (!state.starting && !state.running)
+            {
+                PostQuitMessage(0);
+                return;
+            }
+            // During initialization and OnLaunched, Start can simply skip the loop.
+            if (state.inLoop) Queue::GetForCurrentThread().EnqueueEventLoopExit();
+            state.exiting = true;
+        }
 
         template<class T> struct Deferral
         {
@@ -172,9 +188,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     void Application::initialize_island()
     {
         if (state.starting || state.current) return;
-        auto app = make<Application>();
-        app.DispatcherShutdownMode(Xaml::DispatcherShutdownMode::OnExplicitShutdown);
-        attach(app);
+        attach(make<Application>());
     }
 
     Hosting::WindowsXamlManager Application::initialize_view(ViewApplication& source, bool main)
@@ -260,6 +274,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         auto controller = Queue::GetForCurrentThread() ? Controller{ nullptr } : Controller::CreateOnCurrentThread();
         auto queue = Queue::GetForCurrentThread();
         state.starting = true;
+        state.mode = Xaml::DispatcherShutdownMode::OnLastWindowClose;
         try
         {
             auto manager = Hosting::implementation::WindowsXamlManager::InitializeForCurrentThread();
@@ -269,7 +284,13 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             state.running = true;
             if (!state.exiting)
                 state.current.as<Xaml::IApplicationOverrides>().OnLaunched(make<LaunchActivatedEventArgs>());
-            if (!state.exiting) queue.RunEventLoop();
+            if (!state.exiting)
+            {
+                state.inLoop = true;
+                queue.RunEventLoop();
+                state.inLoop = false;
+            }
+            state.exiting = true;
             manager.Close();
         }
         catch (...)
@@ -282,21 +303,50 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         shutdown();
     }
 
+    Xaml::DispatcherShutdownMode Application::DispatcherShutdownMode()
+    {
+        if (!Hosting::implementation::WindowsXamlManager::GetForCurrentThread()) throw hresult_wrong_thread();
+        return state.mode;
+    }
+
+    void Application::DispatcherShutdownMode(Xaml::DispatcherShutdownMode const& value)
+    {
+        if (!Hosting::implementation::WindowsXamlManager::GetForCurrentThread()) throw hresult_wrong_thread();
+        state.mode = value;
+    }
+
+    void Application::last_window_closed()
+    {
+        if (state.mode == Xaml::DispatcherShutdownMode::OnLastWindowClose) exit_desktop_loop();
+    }
+
     void Application::Exit()
     {
-        if (state.exiting) return;
-        state.exiting = true;
+        if (state.exiting || state.closingWindows) return;
         if (state.universal)
         {
             CoreApp::Exit();
+            state.exiting = true;
             return;
         }
-        if (state.running)
-        {
-            auto queue = Queue::GetForCurrentThread();
-            if (!queue) throw hresult_wrong_thread();
-            queue.EnqueueEventLoopExit();
-        }
+        using Manager = Hosting::implementation::WindowsXamlManager;
+        auto manager = Manager::GetForCurrentThread();
+        if (!manager) return;
+        auto& windows = get_self<Manager>(manager)->windows;
+        // Closed can close another window, cancel the close, or create a new
+        // window (potentially reusing an HWND). Do not keep inactive windows alive.
+        std::vector<weak_ref<Xaml::Window>> snapshot;
+        snapshot.reserve(windows.size());
+        for (auto const& entry : windows) snapshot.push_back(entry.second.reference);
+        state.closingWindows = true;
+        struct Reset { ~Reset() { state.closingWindows = false; } } reset;
+        for (auto const& weak : snapshot)
+            if (auto window = weak.get()) window.Close();
+
+        // In automatic mode the actual destruction of the last HWND signals
+        // the loop. A cancelled close or a new window keeps the loop running.
+        if (snapshot.empty() || state.mode == Xaml::DispatcherShutdownMode::OnExplicitShutdown)
+            exit_desktop_loop();
     }
 
     Xaml::DebugSettings Application::DebugSettings()
