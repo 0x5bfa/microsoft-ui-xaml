@@ -9,6 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     PersonPicture::Visual PersonPicture::default_content()
     {
+        UpdateDefaultBrushes();
         Controls::Grid grid;
         grid.Name(L"RootGrid");
         get_self<Xaml::implementation::FrameworkElement>(grid.as<Element>())->scopeRoot = true;
@@ -29,6 +30,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         photo.FlowDirection(Xaml::FlowDirection::LeftToRight);
         grid.Children().Append(photo);
 
+        auto badgeBrush = [](Element const& part, Identifier const& property, hstring const& key, winrt::Windows::UI::Color color)
+        {
+            get_self<Xaml::implementation::FrameworkElement>(part)->initialize(
+                mux::runtime::descriptor(property), Media::SolidColorBrush(color));
+            part.SetThemeResourceBinding(property, key);
+        };
         Controls::Grid badge;
         badge.Name(L"BadgeGrid");
         badge.VerticalAlignment(Xaml::VerticalAlignment::Top);
@@ -36,7 +43,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         badge.Margin({ 0, -4, -4, 0 });
         Shapes::Ellipse border;
         border.Name(L"BadgingBackgroundEllipse");
-        border.SetThemeResourceBinding(Shapes::Shape::FillProperty(), L"PersonPictureEllipseBadgeFillThemeBrush");
+        badgeBrush(border, Shapes::Shape::FillProperty(), L"PersonPictureEllipseBadgeFillThemeBrush", { 255, 0, 103, 192 });
         border.SetThemeResourceBinding(Shapes::Shape::StrokeProperty(), L"PersonPictureEllipseBadgeStrokeThemeBrush");
         border.StrokeThickness(2);
         badge.Children().Append(border);
@@ -46,12 +53,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Controls::TextBlock number;
         number.Name(L"BadgeNumberTextBlock");
         center(number);
-        number.SetThemeResourceBinding(Controls::TextBlock::ForegroundProperty(), L"PersonPictureEllipseBadgeForegroundThemeBrush");
+        badgeBrush(number, Controls::TextBlock::ForegroundProperty(), L"PersonPictureEllipseBadgeForegroundThemeBrush",
+            { 255, 255, 255, 255 });
         badge.Children().Append(number);
         Controls::FontIcon glyph;
         glyph.Name(L"BadgeGlyphIcon");
         center(glyph);
-        glyph.SetThemeResourceBinding(Controls::IconElement::ForegroundProperty(), L"PersonPictureEllipseBadgeForegroundThemeBrush");
+        badgeBrush(glyph, Controls::IconElement::ForegroundProperty(), L"PersonPictureEllipseBadgeForegroundThemeBrush",
+            { 255, 255, 255, 255 });
         badge.Children().Append(glyph);
         grid.Children().Append(badge);
         return grid;

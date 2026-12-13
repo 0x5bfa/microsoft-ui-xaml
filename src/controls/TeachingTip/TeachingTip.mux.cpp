@@ -4,16 +4,27 @@
 #include "Runtime.h"
 #include "controls/TeachingTip/TeachingTip.mux.h"
 #include "controls/InfoBar/BarResources.h"
+#include "controls/ProgressBar/ProgressBrushes.mux.h"
 #include "runtime/TeachingTipAutomationPeer/TeachingTipAutomationPeer.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
+    void TeachingTip::UpdateDefaultBrushes()
+    {
+        ProgressBrushes brushes(*this);
+        brushes.set(ForegroundDescriptor, L"TeachingTipForegroundBrush", { 228, 0, 0, 0 }, { 255, 255, 255, 255 });
+        brushes.set(BackgroundDescriptor, L"TeachingTipBackgroundBrush", { 255, 252, 252, 252 }, { 255, 44, 44, 44 });
+        brushes.set(BorderBrushDescriptor, L"TeachingTipBorderBrush", { 15, 0, 0, 0 }, { 51, 0, 0, 0 });
+    }
+
     TeachingTip::TeachingTip()
     {
         initialize(DefaultStyleKeyDescriptor, box_value(hstring(name_of<Controls::TeachingTip>())));
         initialize(DefaultStyleResourceUriDescriptor, bar_style_uri());
         initialize(TemplateSettingsDescriptor, Controls::TeachingTipTemplateSettings{});
         initialize(IsTabStopDescriptor, box_value(false));
+        initialize(BorderThicknessDescriptor, box_value(Xaml::Thickness{ 1, 1, 1, 1 }));
+        initialize(CornerRadiusDescriptor, box_value(Xaml::CornerRadius{ 8, 8, 8, 8 }));
         Loaded([weak = get_weak()](auto const&, auto const&)
         {
             if (auto tip = weak.get(); tip && tip->IsOpen()) tip->QueueOpenChange();
@@ -194,6 +205,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             return;
         }
         ContentControl::replaced(key, old, next);
+        if (&key == &ActualThemeDescriptor && applied && !Template()) UpdateDefaultBrushes();
         if (&key == &IsOpenDescriptor)
         {
             if (!m_detaching) QueueOpenChange();

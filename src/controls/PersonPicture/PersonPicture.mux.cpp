@@ -5,6 +5,7 @@
 #include "controls/PersonPicture/PersonPicture.mux.h"
 #include "Controls.PersonPictureTemplateSettings.mux.g.h"
 #include "controls/InfoBar/BarResources.h"
+#include "controls/ProgressBar/ProgressBrushes.mux.h"
 #include "runtime/PersonPictureAutomationPeer/PersonPictureAutomationPeer.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
@@ -34,6 +35,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
     }
 
+    void PersonPicture::UpdateDefaultBrushes()
+    {
+        ProgressBrushes brushes(*this);
+        brushes.set(ForegroundDescriptor, L"PersonPictureForegroundThemeBrush", { 228, 0, 0, 0 }, { 255, 255, 255, 255 });
+        brushes.set(BackgroundDescriptor, L"PersonPictureEllipseFillThemeBrush", { 31, 0, 0, 0 }, { 25, 255, 255, 255 });
+        brushes.set(BorderBrushDescriptor, L"PersonPictureEllipseFillStrokeBrush", { 15, 0, 0, 0 }, { 18, 255, 255, 255 });
+    }
+
     PersonPicture::PersonPicture()
     {
         initialize(DefaultStyleKeyDescriptor, box_value(hstring(name_of<Controls::PersonPicture>())));
@@ -42,6 +51,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         initialize(IsTabStopDescriptor, box_value(false));
         initialize(WidthDescriptor, box_value(96.));
         initialize(HeightDescriptor, box_value(96.));
+        initialize(BorderThicknessDescriptor, box_value(Xaml::Thickness{ 1, 1, 1, 1 }));
         SizeChanged([weak = get_weak()](auto const&, Xaml::SizeChangedEventArgs const& args)
         {
             if (auto picture = weak.get())
@@ -172,6 +182,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void PersonPicture::replaced(Property const& key, Object const& old, Object const& next)
     {
         Control::replaced(key, old, next);
+        if (&key == &ActualThemeDescriptor && applied && !Template()) UpdateDefaultBrushes();
         if (&key == &BadgeNumberDescriptor || &key == &BadgeGlyphDescriptor || &key == &BadgeImageSourceDescriptor)
             UpdateBadge();
         else if (&key == &BadgeTextDescriptor) UpdateAutomationName();

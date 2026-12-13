@@ -24,6 +24,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         bool IsIdle() const noexcept { return !m_animating && !m_closing; }
 
     private:
+        void UpdateDefaultBrushes();
         using Mode = TeachingTipPlacementMode;
         using Hero = TeachingTipHeroContentPlacementMode;
         using Reason = TeachingTipCloseReason;

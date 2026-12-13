@@ -5,10 +5,18 @@
 #include "controls/ProgressBar/ProgressBar.mux.h"
 #include "Controls.ProgressBarTemplateSettings.mux.g.h"
 #include "controls/InfoBar/BarResources.h"
+#include "controls/ProgressBar/ProgressBrushes.mux.h"
 #include "runtime/ProgressBarAutomationPeer/ProgressBarAutomationPeer.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
+    void ProgressBar::UpdateDefaultBrushes()
+    {
+        ProgressBrushes brushes(*this);
+        brushes.set(ForegroundDescriptor, L"ProgressBarForeground", { 255, 0, 103, 192 }, { 255, 96, 205, 255 });
+        brushes.set(BackgroundDescriptor, L"ProgressBarBackground", { 114, 0, 0, 0 }, { 139, 255, 255, 255 });
+    }
+
     ProgressBar::ProgressBar()
     {
         initialize(DefaultStyleKeyDescriptor, box_value(hstring(name_of<Controls::ProgressBar>())));
@@ -27,6 +35,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     ProgressBar::Visual ProgressBar::default_content()
     {
+        UpdateDefaultBrushes();
         Controls::Grid grid;
         grid.Name(L"LayoutRoot");
         get_self<Xaml::implementation::FrameworkElement>(grid.as<Element>())->scopeRoot = true;
@@ -92,6 +101,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             AnimateIndicators(false);
         }
         RangeBase::replaced(key, old, next);
+        if (&key == &ActualThemeDescriptor && applied && !Template()) UpdateDefaultBrushes();
         if (&key == &ValueDescriptor || &key == &MinimumDescriptor || &key == &MaximumDescriptor)
         {
             if (auto current = peer.get(); current && Peer::ListenerExists(Automation::Peers::AutomationEvents::PropertyChanged))

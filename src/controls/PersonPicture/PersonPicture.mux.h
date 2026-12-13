@@ -19,6 +19,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void paint(Surface&, Rect const&, double) override;
 
     private:
+        void UpdateDefaultBrushes();
         using ContactInfo = winrt::Windows::ApplicationModel::Contacts::Contact;
         using StreamReference = winrt::Windows::Storage::Streams::IRandomAccessStreamReference;
         static hstring InitialsFor(ContactInfo const&);

@@ -4,9 +4,17 @@
 #include "Runtime.h"
 #include "controls/InfoBadge/InfoBadge.mux.h"
 #include "controls/InfoBar/BarResources.h"
+#include "controls/ProgressBar/ProgressBrushes.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
+    void InfoBadge::UpdateDefaultBrushes()
+    {
+        ProgressBrushes brushes(*this);
+        brushes.set(ForegroundDescriptor, L"InfoBadgeForeground", { 255, 255, 255, 255 }, { 255, 0, 0, 0 });
+        brushes.set(BackgroundDescriptor, L"InfoBadgeBackground", { 255, 0, 103, 192 }, { 255, 96, 205, 255 });
+    }
+
     InfoBadge::InfoBadge()
     {
         initialize(DefaultStyleKeyDescriptor, box_value(hstring(name_of<Controls::InfoBadge>())));
@@ -24,6 +32,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     InfoBadge::Visual InfoBadge::default_content()
     {
+        UpdateDefaultBrushes();
         Controls::Grid grid;
         grid.Name(L"RootGrid");
         get_self<Xaml::implementation::FrameworkElement>(grid.as<Element>())->scopeRoot = true;
@@ -67,6 +76,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void InfoBadge::replaced(Property const& key, Object const& old, Object const& next)
     {
         Control::replaced(key, old, next);
+        if (&key == &ActualThemeDescriptor && applied && !Template()) UpdateDefaultBrushes();
         if (&key == &ValueDescriptor || &key == &IconSourceDescriptor) UpdateDisplayKind();
         if (&key == &CornerRadiusDescriptor) UpdateCornerRadius();
     }

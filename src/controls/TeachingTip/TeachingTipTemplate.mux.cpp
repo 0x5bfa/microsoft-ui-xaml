@@ -9,6 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     TeachingTip::Visual TeachingTip::default_content()
     {
+        UpdateDefaultBrushes();
         Controls::Border container;
         container.Name(L"Container");
         get_self<Xaml::implementation::FrameworkElement>(container.as<Element>())->scopeRoot = true;
