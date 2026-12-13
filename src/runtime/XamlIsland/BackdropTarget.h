@@ -26,7 +26,14 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     void replace_backdrop(Media::SystemBackdrop previous, Media::SystemBackdrop next, BackdropTarget target,
         Xaml::XamlRoot root, uint64_t& generation, Store store)
     {
-        if (previous == next) return;
+        // Only explicit setters reach this point with equal values. During
+        // disconnection the stored value is already null. A reentrant clear
+        // must still cancel the pending replacement without firing events.
+        if (previous == next)
+        {
+            if (!next) ++generation;
+            return;
+        }
         auto revision = ++generation;
         store(nullptr);
         if (previous) previous.as<Media::ISystemBackdropOverrides>().OnTargetDisconnected(target);

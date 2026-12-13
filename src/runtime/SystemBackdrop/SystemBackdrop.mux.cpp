@@ -122,10 +122,16 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
             }
             // AddSystemBackdropTarget may synchronously replace the target's
             // backdrop. Keep the controller alive until the call returns.
+            if (!connected) return;
             auto created = backdrop.create_controller();
-            if (!created || !connected) return;
+            if (!created) return;
+            if (!connected)
+            {
+                created.Close();
+                return;
+            }
             controller = created;
-            if (!created.AddSystemBackdropTarget(value)) throw hresult_illegal_method_call();
+            created.AddSystemBackdropTarget(value);
             if (connected) created.SetSystemBackdropConfiguration(config);
         }
 
