@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/Canvas/Canvas.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

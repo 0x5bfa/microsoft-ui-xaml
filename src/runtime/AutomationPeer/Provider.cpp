@@ -2,7 +2,12 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "WinUI.types.g.h"
+#include "runtime/AutomationElementIdentifiers/AutomationElementIdentifiers.mux.h"
+#include "runtime/AutomationPeer/AutomationPeer.mux.h"
+#include "runtime/AutomationProperty/AutomationProperty.mux.h"
+#include "runtime/IRawElementProviderSimple/IRawElementProviderSimple.mux.h"
+#include "runtime/UIElement/UIElement.mux.h"
+#include "runtime/WinRT/Host.h"
 #include <commctrl.h>
 #include <UIAutomation.h>
 

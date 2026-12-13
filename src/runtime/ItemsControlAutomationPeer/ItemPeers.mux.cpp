@@ -2,6 +2,11 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/ItemsControl/ItemsControl.mux.h"
+#include "runtime/AutomationPeer/AutomationPeer.mux.h"
+#include "runtime/FrameworkElementAutomationPeer/FrameworkElementAutomationPeer.mux.h"
+#include "runtime/ItemAutomationPeer/ItemAutomationPeer.mux.h"
+#include "runtime/ItemsControlAutomationPeer/ItemsControlAutomationPeer.mux.h"
 #include "controls/ItemsControl/ItemValues.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

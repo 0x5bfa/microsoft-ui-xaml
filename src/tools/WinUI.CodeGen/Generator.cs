@@ -275,6 +275,11 @@ internal sealed partial class Generator(GenerationInput input)
             throw new InvalidDataException($"{model.Name}: missing implementation of {model.Base}");
 
         string stem = Stem(model);
+        if (parent != null)
+        {
+            string headerPath = input.Components.Single(c => c.Name == parent.Name).Header;
+            header.AppendLine($"#include \"{headerPath}\"");
+        }
         var methods = Declarations(Path.Combine(input.Templates, stem + ".h")).ToList();
         string name = model.ShortName;
         // Forward additional C++/WinRT interfaces on roots so non-DependencyObject
@@ -601,7 +606,7 @@ internal sealed partial class Generator(GenerationInput input)
             {{includes}}
             namespace mux::runtime
             {
-                inline constexpr Property const* properties[] = {
+                inline constexpr Property const* propertyTable[] = {
             {{properties}}    };
             }
             """;
@@ -618,6 +623,7 @@ internal sealed partial class Generator(GenerationInput input)
             {{module}}
             namespace mux::runtime
             {
+                std::span<Property const* const> const properties{ propertyTable };
                 inline constexpr Factory factories[] = {
             {{activators}}    };
             }

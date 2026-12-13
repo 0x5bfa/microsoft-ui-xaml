@@ -2,6 +2,11 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/LayoutContext/LayoutContext.mux.h"
+#include "controls/Panel/Panel.mux.h"
+#ifdef MUX_PRERELEASE
+#include "controls/LayoutPanel/LayoutPanel.mux.h"
+#endif
 
 #ifdef MUX_PRERELEASE
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

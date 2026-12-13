@@ -2,6 +2,10 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/AnimatedIcon/AnimatedIcon.mux.h"
+#include "controls/FontIconSource/FontIconSource.mux.h"
+#include "controls/IconElement/IconElement.mux.h"
+#include "controls/IconSource/IconSource.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

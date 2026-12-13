@@ -2,6 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/UniformGridLayout/UniformGridLayout.mux.h"
+#include "controls/VirtualizingLayoutContext/VirtualizingLayoutContext.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

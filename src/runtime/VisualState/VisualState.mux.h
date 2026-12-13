@@ -3,6 +3,9 @@
 
 #pragma once
 
+#include "runtime/Collections/TrackedVector.h"
+#include "runtime/SetterBaseCollection/SetterBaseCollection.mux.h"
+
 #include "VisualState.mux.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::implementation

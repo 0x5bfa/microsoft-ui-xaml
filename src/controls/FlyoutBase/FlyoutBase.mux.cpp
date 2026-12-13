@@ -2,6 +2,12 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/Flyout/Flyout.mux.h"
+#include "controls/FlyoutBase/FlyoutBase.mux.h"
+#include "controls/FlyoutBaseClosingEventArgs/FlyoutBaseClosingEventArgs.mux.h"
+#include "runtime/UIElement/UIElement.mux.h"
+#include "runtime/WinRT/Host.h"
+#include "runtime/XamlRoot/XamlRoot.mux.h"
 
 namespace mux::runtime
 {

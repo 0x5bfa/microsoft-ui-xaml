@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include "controls/ItemContainerGenerator/ItemContainerGenerator.mux.h"
+
 #include "Controls.ItemsControl.mux.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

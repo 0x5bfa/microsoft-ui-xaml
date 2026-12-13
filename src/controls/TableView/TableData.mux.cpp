@@ -2,6 +2,19 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/Control/Control.mux.h"
+#include "controls/SelectionChangedEventArgs/SelectionChangedEventArgs.mux.h"
+#include "runtime/WinRT/Host.h"
+#ifdef MUX_PRERELEASE
+#include "controls/TableView/TableView.mux.h"
+#include "controls/TableViewColumn/TableViewColumn.mux.h"
+#include "controls/TableViewGroupCollapsedEventArgs/TableViewGroupCollapsedEventArgs.mux.h"
+#include "controls/TableViewGroupExpandingEventArgs/TableViewGroupExpandingEventArgs.mux.h"
+#include "controls/TableViewGroupInfo/TableViewGroupInfo.mux.h"
+#include "controls/TableViewRow/TableViewRow.mux.h"
+#include "controls/TableViewSortedEventArgs/TableViewSortedEventArgs.mux.h"
+#include "controls/TableViewSortingEventArgs/TableViewSortingEventArgs.mux.h"
+#endif
 
 #ifdef MUX_PRERELEASE
 #include "controls/ItemsControl/ItemValues.h"

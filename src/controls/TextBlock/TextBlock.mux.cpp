@@ -2,6 +2,11 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/IsTextTrimmedChangedEventArgs/IsTextTrimmedChangedEventArgs.mux.h"
+#include "controls/TextBlock/TextBlock.mux.h"
+#include "runtime/FontFamily/FontFamily.mux.h"
+#include "runtime/FrameworkElement/FrameworkElement.mux.h"
+#include "runtime/WinRT/Host.h"
 #include <d2d1_1.h>
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

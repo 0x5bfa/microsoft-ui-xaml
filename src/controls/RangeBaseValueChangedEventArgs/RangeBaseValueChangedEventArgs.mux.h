@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include "runtime/RoutedEventArgs/RoutedEventArgs.mux.h"
+
 #include "Controls.Primitives.RangeBaseValueChangedEventArgs.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation

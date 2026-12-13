@@ -2,7 +2,23 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "WinUI.types.g.h"
+#include "controls/ContentControl/ContentControl.mux.h"
+#include "controls/NavigationView/NavigationView.mux.h"
+#include "controls/NavigationViewDisplayModeChangedEventArgs/NavigationViewDisplayModeChangedEventArgs.mux.h"
+#include "controls/NavigationViewItem/NavigationViewItem.mux.h"
+#include "controls/NavigationViewItemBase/NavigationViewItemBase.mux.h"
+#include "controls/NavigationViewItemInvokedEventArgs/NavigationViewItemInvokedEventArgs.mux.h"
+#include "controls/NavigationViewItemPresenter/NavigationViewItemPresenter.mux.h"
+#include "controls/NavigationViewItemPresenterTemplateSettings/NavigationViewItemPresenterTemplateSettings.mux.h"
+#include "controls/NavigationViewSelectionChangedEventArgs/NavigationViewSelectionChangedEventArgs.mux.h"
+#include "controls/NavigationViewTemplateSettings/NavigationViewTemplateSettings.mux.h"
+#include "runtime/AutomationPeer/AutomationPeer.mux.h"
+#include "runtime/Collections/TrackedVector.h"
+#include "runtime/FrameworkElementAutomationPeer/FrameworkElementAutomationPeer.mux.h"
+#include "runtime/NavigationViewAutomationPeer/NavigationViewAutomationPeer.mux.h"
+#include "runtime/NavigationViewItemAutomationPeer/NavigationViewItemAutomationPeer.mux.h"
+#include "runtime/UIElement/UIElement.mux.h"
+#include "runtime/WinRT/Host.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

@@ -2,6 +2,14 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/LoopingSelector/LoopingSelector.mux.h"
+#include "controls/LoopingSelectorItem/LoopingSelectorItem.mux.h"
+#include "runtime/AutomationPeer/AutomationPeer.mux.h"
+#include "runtime/FrameworkElementAutomationPeer/FrameworkElementAutomationPeer.mux.h"
+#include "runtime/LoopingSelectorAutomationPeer/LoopingSelectorAutomationPeer.mux.h"
+#include "runtime/LoopingSelectorItemAutomationPeer/LoopingSelectorItemAutomationPeer.mux.h"
+#include "runtime/LoopingSelectorItemDataAutomationPeer/LoopingSelectorItemDataAutomationPeer.mux.h"
+#include "runtime/UIElement/UIElement.mux.h"
 #include "controls/ItemsControl/ItemValues.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation

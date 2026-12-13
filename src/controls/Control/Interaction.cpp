@@ -2,8 +2,15 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/ContentControl/ContentControl.mux.h"
+#include "controls/ContentPresenter/ContentPresenter.mux.h"
+#include "controls/Control/Control.mux.h"
+#include "controls/ControlTemplate/ControlTemplate.mux.h"
+#include "controls/UserControl/UserControl.mux.h"
+#include "runtime/DependencyPropertyChangedEventArgs/DependencyPropertyChangedEventArgs.mux.h"
+#include "runtime/FrameworkElement/FrameworkElement.mux.h"
+#include "runtime/WinRT/Host.h"
 #include "controls/ItemsControl/ItemValues.h"
-#include "WinUI.types.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

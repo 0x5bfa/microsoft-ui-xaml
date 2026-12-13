@@ -2,6 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/Panel/Panel.mux.h"
+#include "controls/StackPanel/StackPanel.mux.h"
+#include "runtime/RoutedEventArgs/RoutedEventArgs.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

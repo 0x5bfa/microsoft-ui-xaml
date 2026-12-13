@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include "runtime/ConnectedAnimationConfiguration/ConnectedAnimationConfiguration.mux.h"
+
 #include "Media.Animation.BasicConnectedAnimationConfiguration.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation

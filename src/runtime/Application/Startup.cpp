@@ -2,7 +2,13 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "WinUI.types.g.h"
+#include "runtime/DebugSettings/DebugSettings.mux.h"
+#include "runtime/Application/Application.mux.h"
+#include "runtime/ApplicationInitializationCallbackParams/ApplicationInitializationCallbackParams.mux.h"
+#include "runtime/FontFamily/FontFamily.mux.h"
+#include "runtime/LaunchActivatedEventArgs/LaunchActivatedEventArgs.mux.h"
+#include "runtime/ResourceDictionary/ResourceDictionary.mux.h"
+#include "runtime/WindowsXamlManager/WindowsXamlManager.mux.h"
 
 #include <winrt/Windows.UI.ViewManagement.h>
 #include <winrt/Windows.Globalization.h>

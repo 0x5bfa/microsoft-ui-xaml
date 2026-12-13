@@ -2,7 +2,13 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "WinUI.types.g.h"
+#include "runtime/XamlRoot/XamlRoot.mux.h"
+#include "runtime/FrameworkElement/FrameworkElement.mux.h"
+#include "runtime/RoutedEventArgs/RoutedEventArgs.mux.h"
+#include "runtime/SizeChangedEventArgs/SizeChangedEventArgs.mux.h"
+#include "runtime/Transform/Transform.mux.h"
+#include "runtime/UIElement/UIElement.mux.h"
+#include "runtime/WinRT/Host.h"
 
 namespace winrt::Microsoft::UI::Xaml::implementation
 {

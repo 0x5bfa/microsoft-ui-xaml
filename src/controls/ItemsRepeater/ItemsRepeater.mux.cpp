@@ -2,6 +2,15 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/ItemsRepeater/ItemsRepeater.mux.h"
+#include "controls/ItemsRepeaterElementClearingEventArgs/ItemsRepeaterElementClearingEventArgs.mux.h"
+#include "controls/ItemsRepeaterElementIndexChangedEventArgs/ItemsRepeaterElementIndexChangedEventArgs.mux.h"
+#include "controls/ItemsRepeaterElementPreparedEventArgs/ItemsRepeaterElementPreparedEventArgs.mux.h"
+#include "controls/LayoutContext/LayoutContext.mux.h"
+#include "controls/ScrollViewer/ScrollViewer.mux.h"
+#include "controls/VirtualizingLayoutContext/VirtualizingLayoutContext.mux.h"
+#include "runtime/FrameworkElement/FrameworkElement.mux.h"
+#include "runtime/WinRT/Host.h"
 #include "controls/ItemsControl/ItemValues.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

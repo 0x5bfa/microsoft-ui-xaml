@@ -3,6 +3,9 @@
 
 #pragma once
 
+#include "runtime/RoutedEventArgs/RoutedEventArgs.mux.h"
+#include "runtime/WinRT/Host.h"
+
 #include "Input.KeyRoutedEventArgs.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::Input::implementation

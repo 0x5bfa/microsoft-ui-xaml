@@ -2,6 +2,14 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/ContentControl/ContentControl.mux.h"
+#include "controls/ContentPresenter/ContentPresenter.mux.h"
+#include "controls/Control/Control.mux.h"
+#include "controls/RangeBase/RangeBase.mux.h"
+#include "controls/RangeBaseValueChangedEventArgs/RangeBaseValueChangedEventArgs.mux.h"
+#include "controls/ScrollContentPresenter/ScrollContentPresenter.mux.h"
+#include "controls/ScrollViewer/ScrollViewer.mux.h"
+#include "controls/ScrollViewerViewChangedEventArgs/ScrollViewerViewChangedEventArgs.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

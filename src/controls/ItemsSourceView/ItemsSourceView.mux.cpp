@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/ItemsSourceView/ItemsSourceView.mux.h"
 #include "runtime/Collections/TrackedVector.h"
 #include "controls/ItemsControl/ItemValues.h"
 

@@ -2,6 +2,13 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/DatePickedEventArgs/DatePickedEventArgs.mux.h"
+#include "controls/DatePickerFlyout/DatePickerFlyout.mux.h"
+#include "controls/DatePickerFlyoutPresenter/DatePickerFlyoutPresenter.mux.h"
+#include "controls/PickerFlyoutBase/PickerFlyoutBase.mux.h"
+#include "controls/TimePickedEventArgs/TimePickedEventArgs.mux.h"
+#include "controls/TimePickerFlyout/TimePickerFlyout.mux.h"
+#include "controls/TimePickerFlyoutPresenter/TimePickerFlyoutPresenter.mux.h"
 #include <winrt/Windows.Globalization.h>
 #include <winrt/Windows.Globalization.DateTimeFormatting.h>
 

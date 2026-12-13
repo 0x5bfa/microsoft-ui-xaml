@@ -2,6 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/ItemContainerGenerator/ItemContainerGenerator.mux.h"
+#include "controls/ItemsChangedEventArgs/ItemsChangedEventArgs.mux.h"
+#include "controls/ItemsControl/ItemsControl.mux.h"
 #include <winrt/Microsoft.UI.Xaml.Interop.h>
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

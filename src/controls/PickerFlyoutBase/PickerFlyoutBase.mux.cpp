@@ -2,6 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/PickerFlyout/PickerFlyout.mux.h"
+#include "controls/PickerFlyoutBase/PickerFlyoutBase.mux.h"
+#include "controls/PickerFlyoutPresenter/PickerFlyoutPresenter.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {

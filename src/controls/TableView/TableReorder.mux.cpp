@@ -2,6 +2,13 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#ifdef MUX_PRERELEASE
+#include "controls/TableView/TableView.mux.h"
+#include "controls/TableViewColumn/TableViewColumn.mux.h"
+#include "controls/TableViewColumnHeader/TableViewColumnHeader.mux.h"
+#include "controls/TableViewColumnReorderedEventArgs/TableViewColumnReorderedEventArgs.mux.h"
+#include "controls/TableViewTestHooks/TableViewTestHooks.mux.h"
+#endif
 
 #ifdef MUX_PRERELEASE
 namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation

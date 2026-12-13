@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include "runtime/DependencyObject/DependencyObject.mux.h"
+
 #include "Data.RelativeSource.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::Data::implementation

@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include "runtime/BindingBase/BindingBase.mux.h"
+
 #include "Data.Binding.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::Data::implementation

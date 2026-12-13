@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include "runtime/RoutedEventArgs/RoutedEventArgs.mux.h"
+
 #include "SizeChangedEventArgs.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::implementation

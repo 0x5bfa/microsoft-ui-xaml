@@ -2,6 +2,10 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/ItemsPickedEventArgs/ItemsPickedEventArgs.mux.h"
+#include "controls/ListPickerFlyout/ListPickerFlyout.mux.h"
+#include "controls/ListPickerFlyoutPresenter/ListPickerFlyoutPresenter.mux.h"
+#include "controls/PickerFlyoutBase/PickerFlyoutBase.mux.h"
 #include "runtime/Collections/TrackedVector.h"
 #include "controls/ItemsControl/ItemValues.h"
 

@@ -3,6 +3,9 @@
 
 #pragma once
 
+#include "runtime/RoutedEventArgs/RoutedEventArgs.mux.h"
+#include "runtime/UIElement/UIElement.mux.h"
+
 #include "Input.TappedRoutedEventArgs.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::Input::implementation

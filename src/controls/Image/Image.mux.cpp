@@ -2,6 +2,11 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/Image/Image.mux.h"
+#include "runtime/FrameworkElement/FrameworkElement.mux.h"
+#include "runtime/ImageSource/ImageSource.mux.h"
+#include "runtime/RoutedEventArgs/RoutedEventArgs.mux.h"
+#include "runtime/WinRT/Host.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

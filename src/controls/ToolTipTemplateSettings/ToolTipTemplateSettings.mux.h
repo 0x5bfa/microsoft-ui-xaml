@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include "runtime/DependencyObject/DependencyObject.mux.h"
+
 #include "Controls.Primitives.ToolTipTemplateSettings.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation

@@ -2,8 +2,28 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "WinUI.types.g.h"
+#include "controls/Control/Control.mux.h"
+#include "controls/ControlTemplate/ControlTemplate.mux.h"
+#include "controls/ItemsPanelTemplate/ItemsPanelTemplate.mux.h"
+#include "runtime/Application/Application.mux.h"
+#include "runtime/Binding/Binding.mux.h"
+#include "runtime/BindingExpressionBase/BindingExpressionBase.mux.h"
+#include "runtime/DataTemplate/DataTemplate.mux.h"
+#include "runtime/DependencyObject/DependencyObject.mux.h"
+#include "runtime/FrameworkElement/FrameworkElement.mux.h"
+#include "runtime/ResourceDictionary/ResourceDictionary.mux.h"
+#include "runtime/Setter/Setter.mux.h"
+#include "runtime/VisualState/VisualState.mux.h"
+#include "runtime/VisualStateGroup/VisualStateGroup.mux.h"
+#include "runtime/VisualStateManager/VisualStateManager.mux.h"
+#include "runtime/WinRT/Host.h"
 #include "runtime/XamlTypeInfo/Metadata.h"
+#include <winrt/Microsoft.UI.Xaml.XamlTypeInfo.h>
+#include <winrt/Microsoft.UI.Xaml.Interop.h>
+#ifdef MUX_PRERELEASE
+#include <winrt/Microsoft.UI.Private.Controls.h>
+#include <winrt/Microsoft.UI.Xaml.Controls.Tabular.h>
+#endif
 #include <sstream>
 
 namespace mux::runtime

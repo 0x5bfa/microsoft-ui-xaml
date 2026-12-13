@@ -6,6 +6,7 @@
 #include <cmath>
 #include <map>
 #include <mutex>
+#include <span>
 #include <string_view>
 #include <type_traits>
 #include <vector>
@@ -33,6 +34,8 @@ namespace mux::runtime
         bool (*applies)(Object const&);
         Object (*coerce)(Object const&);
     };
+
+    extern std::span<Property const* const> const properties;
 
     struct Factory
     {

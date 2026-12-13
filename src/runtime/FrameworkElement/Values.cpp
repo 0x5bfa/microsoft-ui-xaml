@@ -2,7 +2,15 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "WinUI.types.g.h"
+#include "runtime/Application/Application.mux.h"
+#include "runtime/Binding/Binding.mux.h"
+#include "runtime/BindingExpression/BindingExpression.mux.h"
+#include "runtime/DataContextChangedEventArgs/DataContextChangedEventArgs.mux.h"
+#include "runtime/DependencyObject/DependencyObject.mux.h"
+#include "runtime/FrameworkElement/FrameworkElement.mux.h"
+#include "runtime/ResourceDictionary/ResourceDictionary.mux.h"
+#include "runtime/Setter/Setter.mux.h"
+#include "runtime/UIElement/UIElement.mux.h"
 
 namespace mux::runtime
 {

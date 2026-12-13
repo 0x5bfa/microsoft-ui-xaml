@@ -2,7 +2,13 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "WinUI.types.g.h"
+#include "controls/FlyoutBase/FlyoutBase.mux.h"
+#include "runtime/CharacterReceivedRoutedEventArgs/CharacterReceivedRoutedEventArgs.mux.h"
+#include "runtime/KeyRoutedEventArgs/KeyRoutedEventArgs.mux.h"
+#include "runtime/RoutedEvent/RoutedEvent.mux.h"
+#include "runtime/RoutedEventArgs/RoutedEventArgs.mux.h"
+#include "runtime/UIElement/UIElement.mux.h"
+#include "runtime/WinRT/Host.h"
 #include "Bubbling.h"
 
 namespace mux::runtime

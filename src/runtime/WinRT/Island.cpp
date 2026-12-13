@@ -2,7 +2,18 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "WinUI.types.g.h"
+#include "runtime/Application/Application.mux.h"
+#include "runtime/ConnectedAnimationService/ConnectedAnimationService.mux.h"
+#include "runtime/DesktopWindowXamlSource/DesktopWindowXamlSource.mux.h"
+#include "runtime/DesktopWindowXamlSourceGotFocusEventArgs/DesktopWindowXamlSourceGotFocusEventArgs.mux.h"
+#include "runtime/DesktopWindowXamlSourceTakeFocusRequestedEventArgs/DesktopWindowXamlSourceTakeFocusRequestedEventArgs.mux.h"
+#include "runtime/UIElement/UIElement.mux.h"
+#include "runtime/WindowsXamlManager/WindowsXamlManager.mux.h"
+#include "runtime/WinRT/Host.h"
+#include "runtime/XamlRoot/XamlRoot.mux.h"
+#include "runtime/XamlShutdownCompletedOnThreadEventArgs/XamlShutdownCompletedOnThreadEventArgs.mux.h"
+#include "runtime/XamlSourceFocusNavigationRequest/XamlSourceFocusNavigationRequest.mux.h"
+#include "runtime/XamlSourceFocusNavigationResult/XamlSourceFocusNavigationResult.mux.h"
 
 #include <winrt/Microsoft.UI.Interop.h>
 #include <commctrl.h>

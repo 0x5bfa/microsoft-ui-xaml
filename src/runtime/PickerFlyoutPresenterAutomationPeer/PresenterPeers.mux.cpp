@@ -2,6 +2,16 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/DatePickerFlyoutPresenter/DatePickerFlyoutPresenter.mux.h"
+#include "controls/ListPickerFlyoutPresenter/ListPickerFlyoutPresenter.mux.h"
+#include "controls/PickerFlyoutPresenter/PickerFlyoutPresenter.mux.h"
+#include "controls/PivotItem/PivotItem.mux.h"
+#include "controls/TimePickerFlyoutPresenter/TimePickerFlyoutPresenter.mux.h"
+#include "runtime/DatePickerFlyoutPresenterAutomationPeer/DatePickerFlyoutPresenterAutomationPeer.mux.h"
+#include "runtime/ListPickerFlyoutPresenterAutomationPeer/ListPickerFlyoutPresenterAutomationPeer.mux.h"
+#include "runtime/PickerFlyoutPresenterAutomationPeer/PickerFlyoutPresenterAutomationPeer.mux.h"
+#include "runtime/PivotItemAutomationPeer/PivotItemAutomationPeer.mux.h"
+#include "runtime/TimePickerFlyoutPresenterAutomationPeer/TimePickerFlyoutPresenterAutomationPeer.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

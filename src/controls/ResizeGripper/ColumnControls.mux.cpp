@@ -2,6 +2,13 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/Control/Control.mux.h"
+#ifdef MUX_PRERELEASE
+#include "controls/ResizeGripper/ResizeGripper.mux.h"
+#include "controls/ResizeGripperDragCompletedEventArgs/ResizeGripperDragCompletedEventArgs.mux.h"
+#include "controls/ResizeGripperDragDeltaEventArgs/ResizeGripperDragDeltaEventArgs.mux.h"
+#include "controls/SortIndicator/SortIndicator.mux.h"
+#endif
 
 #ifdef MUX_PRERELEASE
 namespace winrt::Microsoft::UI::Private::Controls::implementation

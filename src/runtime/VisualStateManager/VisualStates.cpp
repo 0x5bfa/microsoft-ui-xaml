@@ -2,8 +2,18 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/Control/Control.mux.h"
+#include "runtime/Collections/TrackedVector.h"
+#include "runtime/DependencyObject/DependencyObject.mux.h"
+#include "runtime/FrameworkElement/FrameworkElement.mux.h"
+#include "runtime/Storyboard/Storyboard.mux.h"
+#include "runtime/UIElement/UIElement.mux.h"
+#include "runtime/VisualState/VisualState.mux.h"
+#include "runtime/VisualStateChangedEventArgs/VisualStateChangedEventArgs.mux.h"
+#include "runtime/VisualStateGroup/VisualStateGroup.mux.h"
+#include "runtime/VisualStateManager/VisualStateManager.mux.h"
+#include "runtime/WinRT/Host.h"
 #include <sstream>
-#include "WinUI.types.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::implementation
 {

@@ -2,7 +2,18 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "WinUI.types.g.h"
+#include "controls/ColumnDefinitionCollection/ColumnDefinitionCollection.mux.h"
+#include "controls/RowDefinitionCollection/RowDefinitionCollection.mux.h"
+#include "controls/Border/Border.mux.h"
+#include "controls/ColumnDefinition/ColumnDefinition.mux.h"
+#include "controls/ContentPresenter/ContentPresenter.mux.h"
+#include "controls/Control/Control.mux.h"
+#include "controls/Grid/Grid.mux.h"
+#include "controls/Panel/Panel.mux.h"
+#include "controls/RowDefinition/RowDefinition.mux.h"
+#include "controls/UIElementCollection/UIElementCollection.mux.h"
+#include "runtime/DependencyObject/DependencyObject.mux.h"
+#include "runtime/WinRT/Host.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include "runtime/UIElement/UIElement.mux.h"
+
 #include "Controls.Primitives.LayoutInformation.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation

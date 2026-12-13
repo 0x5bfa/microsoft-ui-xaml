@@ -52,7 +52,10 @@
 #include <functional>
 #include <fstream>
 #include <set>
+// The PCH contains projections and shared support only. Implementation
+// headers belong to the source files that actually consume them.
 #include "runtime/DependencyProperty/Property.h"
+#include "runtime/lifetime/Lifetime.h"
 
 namespace mux::runtime
 {
@@ -69,7 +72,3 @@ namespace mux::runtime
     template<class, class Base> auto select_factory(...) -> Base;
     template<class T, class Base> using factory_base = decltype(select_factory<T, Base>(0));
 }
-
-// The implementation types are shared by all candidate translation units.
-// Keep their C++/WinRT definitions in the candidate precompiled header.
-#include "WinUI.types.g.h"

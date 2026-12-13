@@ -2,6 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/BitmapSource/BitmapSource.mux.h"
+#include "runtime/ImageSource/ImageSource.mux.h"
 #include <shcore.h>
 #include <wincodec.h>
 

@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include "runtime/FrameworkTemplate/FrameworkTemplate.mux.h"
+
 #include "Controls.ItemsPanelTemplate.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

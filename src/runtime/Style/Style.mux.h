@@ -3,6 +3,10 @@
 
 #pragma once
 
+#include "runtime/DependencyObject/DependencyObject.mux.h"
+#include "runtime/SetterBase/SetterBase.mux.h"
+#include "runtime/SetterBaseCollection/SetterBaseCollection.mux.h"
+
 #include "Style.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::implementation

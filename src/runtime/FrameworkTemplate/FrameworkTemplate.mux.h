@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include "runtime/DependencyObject/DependencyObject.mux.h"
+
 #include "FrameworkTemplate.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::implementation

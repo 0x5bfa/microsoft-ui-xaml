@@ -2,6 +2,11 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/ItemCollection/ItemCollection.mux.h"
+#include "controls/ItemsPanelTemplate/ItemsPanelTemplate.mux.h"
+#include "controls/Control/Control.mux.h"
+#include "controls/ItemsControl/ItemsControl.mux.h"
+#include "runtime/WinRT/Host.h"
 #include "controls/ItemsControl/ItemValues.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

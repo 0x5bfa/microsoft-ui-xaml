@@ -2,7 +2,12 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "WinUI.types.g.h"
+#include "controls/ButtonBase/ButtonBase.mux.h"
+#include "controls/ToggleButton/ToggleButton.mux.h"
+#include "runtime/AutomationPeer/AutomationPeer.mux.h"
+#include "runtime/RoutedEventArgs/RoutedEventArgs.mux.h"
+#include "runtime/ToggleButtonAutomationPeer/ToggleButtonAutomationPeer.mux.h"
+#include "runtime/UIElement/UIElement.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {

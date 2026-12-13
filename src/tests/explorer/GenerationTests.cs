@@ -60,6 +60,8 @@ public sealed class GenerationTests
         var types = Generated("WinUI.xbf.g.inl");
         StringAssert.Contains(types, "case 442: return construct<winrt::Microsoft::UI::Xaml::Controls::Grid>();");
         StringAssert.Contains(types, "case 540: return construct<winrt::Microsoft::UI::Xaml::Controls::Button>();");
+        StringAssert.Contains(Generated("Controls.Button.mux.g.h"),
+            "#include \"controls/ButtonBase/ButtonBase.mux.h\"");
         var metadata = Generated("WinUI.metadata.g.inl");
         StringAssert.Contains(metadata, "&append<winrt::Windows::Foundation::Collections::IVector<winrt::Microsoft::UI::Xaml::UIElement>>");
         StringAssert.Contains(metadata, "L\"Microsoft.UI.Xaml.Controls.Border\", L\"Microsoft.UI.Xaml.FrameworkElement\", L\"Child\"");

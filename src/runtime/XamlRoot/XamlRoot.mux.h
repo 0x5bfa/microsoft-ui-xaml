@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include "runtime/WinRT/Host.h"
+
 #include "XamlRoot.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::implementation

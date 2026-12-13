@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include "runtime/Timeline/Timeline.mux.h"
+
 #include "Media.Animation.Storyboard.mux.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation

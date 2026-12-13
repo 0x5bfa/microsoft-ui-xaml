@@ -2,6 +2,16 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/ColorAnimation/ColorAnimation.mux.h"
+#include "runtime/ColorAnimationUsingKeyFrames/ColorAnimationUsingKeyFrames.mux.h"
+#include "runtime/DoubleAnimation/DoubleAnimation.mux.h"
+#include "runtime/DoubleAnimationUsingKeyFrames/DoubleAnimationUsingKeyFrames.mux.h"
+#include "runtime/DoubleKeyFrame/DoubleKeyFrame.mux.h"
+#include "runtime/KeySpline/KeySpline.mux.h"
+#include "runtime/ObjectAnimationUsingKeyFrames/ObjectAnimationUsingKeyFrames.mux.h"
+#include "runtime/PointAnimation/PointAnimation.mux.h"
+#include "runtime/PointAnimationUsingKeyFrames/PointAnimationUsingKeyFrames.mux.h"
+#include "runtime/Timeline/Timeline.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 {

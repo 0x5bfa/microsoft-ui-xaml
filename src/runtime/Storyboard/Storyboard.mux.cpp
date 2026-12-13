@@ -2,6 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/DependencyObject/DependencyObject.mux.h"
+#include "runtime/Storyboard/Storyboard.mux.h"
+#include "runtime/Timeline/Timeline.mux.h"
 #include "ThemeMotion.h"
 #include <chrono>
 

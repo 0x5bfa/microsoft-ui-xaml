@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include "runtime/RoutedEventArgs/RoutedEventArgs.mux.h"
+
 #include "Input.CharacterReceivedRoutedEventArgs.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::Input::implementation

@@ -2,6 +2,20 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/FrameworkElementAutomationPeer/FrameworkElementAutomationPeer.mux.h"
+#include "runtime/UIElement/UIElement.mux.h"
+#include "runtime/WinRT/Host.h"
+#ifdef MUX_PRERELEASE
+#include "controls/TableView/TableView.mux.h"
+#include "controls/TableViewAutomationPeer/TableViewAutomationPeer.mux.h"
+#include "controls/TableViewCellAutomationPeer/TableViewCellAutomationPeer.mux.h"
+#include "controls/TableViewColumnHeader/TableViewColumnHeader.mux.h"
+#include "controls/TableViewColumnHeaderAutomationPeer/TableViewColumnHeaderAutomationPeer.mux.h"
+#include "controls/TableViewGroupHeader/TableViewGroupHeader.mux.h"
+#include "controls/TableViewGroupHeaderAutomationPeer/TableViewGroupHeaderAutomationPeer.mux.h"
+#include "controls/TableViewRow/TableViewRow.mux.h"
+#include "controls/TableViewRowAutomationPeer/TableViewRowAutomationPeer.mux.h"
+#endif
 
 #ifdef MUX_PRERELEASE
 #include "controls/ItemsControl/ItemValues.h"
