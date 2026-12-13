@@ -526,6 +526,29 @@ namespace
         CHECK(provider.ToggleState() == ui::Automation::ToggleState::On && toggle.IsChecked().Value());
     }
 
+    void presenter()
+    {
+        controls::ContentPresenter presenter;
+        controls::Border content;
+        content.Width(30);
+        content.Height(16);
+        presenter.Padding({ 11, 5, 11, 6 });
+        presenter.BorderThickness({ 1, 1, 1, 1 });
+        presenter.Content(content);
+        presenter.Measure({ 140, 50 });
+        CHECK(presenter.DesiredSize().Width == 54 && presenter.DesiredSize().Height == 29);
+        controls::AnimatedIcon::SetState(presenter, L"Normal");
+        CHECK(controls::AnimatedIcon::GetState(presenter) == L"Normal");
+        Host host({ 140, 50 });
+        host.content(presenter);
+        host.render();
+        CHECK(content.Parent() == presenter && content.ActualWidth() == 30);
+        presenter.Content(nullptr);
+        CHECK(!content.XamlRoot());
+        presenter.Measure({ 140, 50 });
+        CHECK(presenter.DesiredSize().Width == 24 && presenter.DesiredSize().Height == 13);
+    }
+
     void navigation()
     {
         controls::NavigationView nav;
@@ -725,8 +748,9 @@ int wmain(int argc, wchar_t** argv) try
     std::puts("HWND UI Automation client passed");
     accessibility();
     std::puts("automation tree, relationships and patterns passed");
+    presenter();
     navigation();
-    std::puts("navigation and toggle passed");
+    std::puts("presenter, navigation and toggle passed");
     std::barrier sync(2);
     std::exception_ptr error;
     std::thread other([&]

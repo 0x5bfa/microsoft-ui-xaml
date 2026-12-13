@@ -90,5 +90,8 @@
   "Media.GeneralTransform": "Inverse TransformPoint TryTransform TransformBounds InverseCore TryTransformCore TransformBoundsCore",
   "Media.Transform": "",
   "Media.ScaleTransform": "",
-  "Media.FontFamily": "*"
+  "Media.FontFamily": "*",
+  "Controls.IconElement": "",
+  "Controls.AnimatedIcon": "",
+  "Controls.ContentPresenter": "OnContentTemplateChanged OnContentTemplateSelectorChanged BackgroundTransition"
 }

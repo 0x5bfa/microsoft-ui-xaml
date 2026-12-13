@@ -15,7 +15,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     Xaml::Thickness Border::inset() { return add(Padding(), BorderThickness()); }
     Xaml::Thickness Grid::inset() { return add(Padding(), BorderThickness()); }
-    Xaml::Thickness Control::inset() { return add(Padding(), BorderThickness()); }
+    Xaml::Thickness ContentPresenter::inset() { return add(Padding(), BorderThickness()); }
+    Xaml::Thickness Control::inset() { return Template() ? Xaml::Thickness{} : add(Padding(), BorderThickness()); }
 
     void Border::Child(Visual const& value)
     {
@@ -31,9 +32,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         dst.box(r, Background(), BorderBrush(), BorderThickness(), alpha);
     }
-    void Control::paint(Surface& dst, Rect const& r, double alpha)
+    void ContentPresenter::paint(Surface& dst, Rect const& r, double alpha)
     {
         dst.box(r, Background(), BorderBrush(), BorderThickness(), alpha);
+    }
+    void Control::paint(Surface& dst, Rect const& r, double alpha)
+    {
+        if (!Template()) dst.box(r, Background(), BorderBrush(), BorderThickness(), alpha);
     }
     void Panel::paint(Surface& dst, Rect const& r, double alpha)
     {

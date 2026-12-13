@@ -326,6 +326,8 @@ internal sealed class Generator(GenerationInput input)
                 if (!model.PublicSetters.Contains(method.Name)) continue;
                 if (method.Parameters.StartsWith("winrt::Windows::UI::Xaml::Interop::TypeName const& ", StringComparison.Ordinal))
                     typeSetters.AppendLine($"case {id}: {access}(value); return;");
+                if (method.ReturnType == "void" && method.Parameters.StartsWith("winrt::Windows::Foundation::TimeSpan ", StringComparison.Ordinal))
+                    objectSetters.AppendLine($"case {id}: {access}(time_span(value)); return;");
                 if (method.ReturnType == "void" && method.Parameters.Contains(" const& ", StringComparison.Ordinal))
                 {
                     string type = method.Parameters.Split(' ')[0];

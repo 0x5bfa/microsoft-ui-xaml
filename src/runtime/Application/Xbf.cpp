@@ -214,6 +214,23 @@ namespace mux::runtime
         }
     }
 
+    static winrt::Windows::Foundation::TimeSpan time_span(Object const& value)
+    {
+        using Duration = winrt::Windows::Foundation::TimeSpan;
+        if (auto typed = value.try_as<winrt::Windows::Foundation::IReference<Duration>>()) return typed.Value();
+        std::wistringstream input{ std::wstring(unbox_value<hstring>(value)) };
+        input.imbue(std::locale::classic());
+        int hours{}, minutes{};
+        double seconds{};
+        wchar_t first{}, second{};
+        if (!(input >> hours >> first >> minutes >> second >> seconds) || first != L':' || second != L':' ||
+            hours < 0 || hours >= 256204778 || minutes < 0 || minutes >= 60 || !(seconds >= 0 && seconds < 60))
+            throw hresult_invalid_argument();
+        input >> std::ws;
+        if (!input.eof()) throw hresult_invalid_argument();
+        return std::chrono::hours(hours) + std::chrono::minutes(minutes) + Duration(std::llround(seconds * 10000000));
+    }
+
     static void set_member(Object const& owner, uint16_t id, Object const& value)
     {
         switch (id)
@@ -286,6 +303,21 @@ namespace mux::runtime
                 auto name = at(strings, typeTable.read<uint32_t>());
                 auto prefix = (flags & 2) ? at(uris, ns) : at(clr, ns);
                 if (std::wstring_view(prefix).starts_with(L"using:")) prefix = hstring(std::wstring_view(prefix).substr(6));
+                if (prefix == L"http://schemas.microsoft.com/client/2007" ||
+                    prefix == L"http://schemas.microsoft.com/winfx/2006/xaml/presentation")
+                {
+                    // The presentation namespace covers several WinRT namespaces.
+                    // Resolve local owners such as attached-property providers by
+                    // their registered type names before consulting app metadata.
+                    std::wstring_view owner;
+                    for (auto key : properties)
+                        if (key->owner.substr(key->owner.rfind(L'.') + 1) == name)
+                        {
+                            if (!owner.empty() && owner != key->owner) throw hresult_invalid_argument(L"Ambiguous XAML owner");
+                            owner = key->owner;
+                        }
+                    if (!owner.empty()) { types.emplace_back(owner); continue; }
+                }
                 types.push_back(prefix.empty() ? name : prefix + L"." + name);
             }
             auto propertyTable = table(4);
@@ -325,7 +357,18 @@ namespace mux::runtime
         void set(Object const& owner, uint16_t id, Object const& value)
         {
             if (id & 0x8000) set_member(owner, id & 0x7fff, value);
-            else local_member(id).SetValue(owner, value);
+            else
+            {
+                auto const& local = at(members, id);
+                auto const& name = at(types, local.owner);
+                for (auto dp : properties)
+                    if (dp->owner == name && dp->name == local.name)
+                    {
+                        owner.as<xaml::DependencyObject>().SetValue(property(*dp), value);
+                        return;
+                    }
+                local_member(id).SetValue(owner, value);
+            }
         }
 
 
@@ -563,8 +606,8 @@ namespace mux::runtime
                     break;
                 case 23: // CreateTypeBeginInit on the caller's existing root
                     if (!stack.empty()) throw hresult_invalid_argument();
-                    nodes.stable();
-                    stack.push_back(component);
+                    if (auto id = nodes.stable(); component) stack.push_back(component);
+                    else stack.push_back(activate(id));
                     break;
                 case 20:
                 {
