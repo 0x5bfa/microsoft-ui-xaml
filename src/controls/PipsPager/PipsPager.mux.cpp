@@ -127,7 +127,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             });
             m_clearing = repeater.ElementClearing(auto_revoke, [weak](auto const&, auto const& args)
             {
-                if (auto pager = weak.get()) pager->m_clicks.erase(get_abi(args.Element()));
+                if (auto pager = weak.get()) pager->m_clicks.erase(winrt::get_abi(args.Element()));
             });
             m_gettingFocus = repeater.GettingFocus(auto_revoke, [weak](auto const&, Input::GettingFocusEventArgs const& args)
             {
@@ -215,7 +215,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         AP::SetSizeOfSet(item, NumberOfPages());
         if (auto button = item.try_as<Primitives::ButtonBase>())
         {
-            m_clicks[get_abi(item)] = button.Click(auto_revoke, [weak = get_weak()](Object const& sender, auto const&)
+            m_clicks[winrt::get_abi(item)] = button.Click(auto_revoke, [weak = get_weak()](Object const& sender, auto const&)
             {
                 if (auto pager = weak.get())
                     if (auto items = pager->m_repeater.get())
