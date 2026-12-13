@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/Resources/Strings.h"
 #include "controls/TextBox/TextBox.mux.h"
 #include "controls/ContextMenuEventArgs/ContextMenuEventArgs.mux.h"
 #include "controls/TextControlCopyingToClipboardEventArgs/TextControlCopyingToClipboardEventArgs.mux.h"
@@ -269,13 +270,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         };
         if (!protectedInput)
         {
-            if (!IsReadOnly()) add(L"Undo", CanUndo(), &TextBox::Undo);
-            if (!IsReadOnly()) add(L"Redo", CanRedo(), &TextBox::Redo);
-            if (!IsReadOnly()) add(L"Cut", SelectionLength() > 0, &TextBox::CutSelectionToClipboard);
-            add(L"Copy", SelectionLength() > 0, &TextBox::CopySelectionToClipboard);
+            if (!IsReadOnly()) add(mux::runtime::localized_string(5037, L"Undo"), CanUndo(), &TextBox::Undo);
+            if (!IsReadOnly()) add(mux::runtime::localized_string(5038, L"Redo"), CanRedo(), &TextBox::Redo);
+            if (!IsReadOnly()) add(mux::runtime::localized_string(5034, L"Cut"), SelectionLength() > 0, &TextBox::CutSelectionToClipboard);
+            add(mux::runtime::localized_string(5035, L"Copy"), SelectionLength() > 0, &TextBox::CopySelectionToClipboard);
         }
-        if (!IsReadOnly()) add(L"Paste", CanPasteClipboardContent(), &TextBox::PasteFromClipboard);
-        add(L"Select all", !Text().empty(), &TextBox::SelectAll);
+        if (!IsReadOnly()) add(mux::runtime::localized_string(5036, L"Paste"), CanPasteClipboardContent(), &TextBox::PasteFromClipboard);
+        add(mux::runtime::localized_string(5039, L"Select All"), !Text().empty(), &TextBox::SelectAll);
         menu.ShowAt(self(), point);
     }
 

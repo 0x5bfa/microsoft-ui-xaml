@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/Resources/Strings.h"
 #include "controls/AutoSuggestBox/AutoSuggestBox.mux.h"
 #include "controls/TextBox/TextEntry.h"
 #include "controls/TextBox/TextBox.mux.h"
@@ -23,7 +24,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         button.IsTabStop(false);
         button.Width(32);
         button.HorizontalAlignment(Xaml::HorizontalAlignment::Right);
-        Automation::AutomationProperties::SetName(button, L"Submit query");
+        if (Automation::AutomationProperties::GetName(button).empty())
+            Automation::AutomationProperties::SetName(button, mux::runtime::localized_string(5331, L"Search"));
         face.Children().Append(button);
         return root;
     }

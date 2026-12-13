@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/Resources/Strings.h"
 #include "controls/SplitMenuFlyoutItem/SplitMenuFlyoutItem.mux.h"
 #include "controls/ButtonBase/ButtonBase.mux.h"
 #include "controls/MenuFlyout/MenuFlyout.mux.h"
@@ -9,8 +10,6 @@
 #include "controls/MenuFlyoutSubItem/MenuFlyoutSubItem.mux.h"
 #include "runtime/Collections/TrackedVector.h"
 #include "runtime/SplitMenuFlyoutItemAutomationPeer/SplitMenuFlyoutItemAutomationPeer.mux.h"
-
-extern "C" IMAGE_DOS_HEADER __ImageBase;
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
@@ -146,11 +145,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto label = AP::GetName(self());
         if (label.empty()) label = Text();
         bool open = expanded();
-        wchar_t* text{};
-        auto length = LoadStringW(reinterpret_cast<HMODULE>(&__ImageBase), open ? 5337 : 5303,
-            reinterpret_cast<LPWSTR>(&text), 0);
-        std::wstring format = length > 0 ? std::wstring(text, length) :
-            std::wstring(open ? L"Less app bar for %s" : L"More options for %s");
+        std::wstring format{ mux::runtime::localized_string(open ? 5337 : 5303,
+            open ? L"Less app bar for %s" : L"More options for %s") };
         if (auto index = format.find(L"%s"); index != std::wstring::npos) format.replace(index, 2, label.c_str());
         AP::SetName(button, hstring(format));
     }

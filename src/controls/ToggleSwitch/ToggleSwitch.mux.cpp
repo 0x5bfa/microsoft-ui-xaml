@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/Resources/Strings.h"
 #include "runtime/ElementSoundPlayer/ElementSoundPlayer.mux.h"
 #include "Controls.Primitives.ToggleSwitchTemplateSettings.mux.g.h"
 #include "controls/ToggleSwitch/ToggleSwitch.mux.h"
@@ -9,26 +10,16 @@
 #include "runtime/RoutedEventArgs/RoutedEventArgs.mux.h"
 #include "controls/ItemsControl/ItemValues.h"
 
-extern "C" IMAGE_DOS_HEADER __ImageBase;
-
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     using SwitchSettings = Primitives::implementation::ToggleSwitchTemplateSettings;
     using Key = mux::runtime::Key;
 
-    static hstring switch_string(UINT id, wchar_t const* fallback)
-    {
-        // The framework's MUI strings retain the published resource IDs.
-        wchar_t* text{};
-        auto length = LoadStringW(reinterpret_cast<HMODULE>(&__ImageBase), id, reinterpret_cast<LPWSTR>(&text), 0);
-        return length > 0 ? hstring(text, static_cast<uint32_t>(length)) : hstring(fallback);
-    }
-
     ToggleSwitch::ToggleSwitch()
     {
         m_settings.set(make<SwitchSettings>());
-        initialize(OnContentDescriptor, box_value(switch_string(5041, L"On")));
-        initialize(OffContentDescriptor, box_value(switch_string(5042, L"Off")));
+        initialize(OnContentDescriptor, box_value(mux::runtime::localized_string(5041, L"On")));
+        initialize(OffContentDescriptor, box_value(mux::runtime::localized_string(5042, L"Off")));
         initialize(HorizontalAlignmentDescriptor, box_value(Xaml::HorizontalAlignment::Left));
         initialize(VerticalAlignmentDescriptor, box_value(Xaml::VerticalAlignment::Center));
         initialize(ManipulationModeDescriptor, box_value(Input::ManipulationModes::System | Input::ManipulationModes::TranslateX));
@@ -366,7 +357,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     hstring ToggleSwitchAutomationPeer::GetLocalizedControlTypeCore()
     {
-        return Controls::implementation::switch_string(5240, L"toggle switch");
+        return mux::runtime::localized_string(5240, L"toggle switch");
     }
 
     hstring ToggleSwitchAutomationPeer::GetNameCore()

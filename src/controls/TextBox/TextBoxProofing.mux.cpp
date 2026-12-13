@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/Resources/Strings.h"
 #include "controls/TextBox/TextBox.mux.h"
 #include <spellcheck.h>
 
@@ -112,11 +113,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             };
             if (action == CORRECTIVE_ACTION_DELETE)
             {
-                item(L"Delete repeated word", [start, length](TextBox& owner)
+                item(mux::runtime::localized_string(5583, L"Delete repeated word"), [start, length](TextBox& owner)
                 {
                     owner.replace(int32_t(start), int32_t(length), {}, true);
                 });
-                item(L"Ignore once", [value, start](TextBox& owner) { owner.proofing->ignored = std::pair{ value, start }; });
+                item(mux::runtime::localized_string(5580, L"Ignore"), [value, start](TextBox& owner) { owner.proofing->ignored = std::pair{ value, start }; });
                 return;
             }
             if (action == CORRECTIVE_ACTION_REPLACE)
@@ -134,8 +135,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 }
             }
             if (menu.Items().Size()) menu.Items().Append(Controls::MenuFlyoutSeparator{});
-            item(L"Add to dictionary", [word, checker](TextBox&) { check_hresult(checker->Add(word.c_str())); });
-            item(L"Ignore all", [word, checker](TextBox&) { check_hresult(checker->Ignore(word.c_str())); });
+            item(mux::runtime::localized_string(5582, L"Add to dictionary"), [word, checker](TextBox&) { check_hresult(checker->Add(word.c_str())); });
+            item(mux::runtime::localized_string(5580, L"Ignore"), [word, checker](TextBox&) { check_hresult(checker->Ignore(word.c_str())); });
             return;
         }
     }
