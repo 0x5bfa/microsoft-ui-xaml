@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include <sstream>
 #include "WinUI.types.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::implementation
@@ -68,6 +69,47 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         notify_state(group, before, after, control, L"Microsoft.UI.Xaml.VisualStateGroup.CurrentStateChanged");
     }
 
+    static Object literal(Property const& key, hstring const& text)
+    {
+        if (&key == &UIElement::VisibilityDescriptor)
+        {
+            if (text == L"Visible") return box_value(Xaml::Visibility::Visible);
+            if (text == L"Collapsed") return box_value(Xaml::Visibility::Collapsed);
+        }
+        if (&key == &FrameworkElement::HorizontalAlignmentDescriptor)
+        {
+            if (text == L"Left") return box_value(Xaml::HorizontalAlignment::Left);
+            if (text == L"Center") return box_value(Xaml::HorizontalAlignment::Center);
+            if (text == L"Right") return box_value(Xaml::HorizontalAlignment::Right);
+            if (text == L"Stretch") return box_value(Xaml::HorizontalAlignment::Stretch);
+        }
+        if (key.validate == &validate_value<double> || key.validate == &validate_value<GridLength>)
+        {
+            std::wistringstream input{ std::wstring(text) };
+            input.imbue(std::locale::classic());
+            double value{};
+            if (!(input >> value)) throw hresult_invalid_argument();
+            input >> std::ws;
+            if (!input.eof()) throw hresult_invalid_argument();
+            return key.validate == &validate_value<GridLength> ? box_value(GridLength{ value, GridUnitType::Pixel }) : box_value(value);
+        }
+        if (key.validate == &validate_value<Thickness>)
+        {
+            std::wistringstream input{ std::wstring(text) };
+            input.imbue(std::locale::classic());
+            Thickness t{};
+            wchar_t a{}, b{}, c{};
+            if (!(input >> t.Left >> a >> t.Top >> b >> t.Right >> c >> t.Bottom) ||
+                a != L',' || b != L',' || c != L',') throw hresult_invalid_argument();
+            input >> std::ws;
+            if (!input.eof()) throw hresult_invalid_argument();
+            return box_value(t);
+        }
+        if (text == L"Transparent" && key.validate == &validate_value<Media::Brush>)
+            return Media::SolidColorBrush(winrt::Windows::UI::Color{ 0, 255, 255, 255 });
+        return box_value(text);
+    }
+
     bool Manager::GoToStateCore(Control const& control, Element const& root, hstring const&, Group const& group,
         State const& state, bool)
     {
@@ -76,12 +118,12 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         auto before = data->CurrentState();
         if (before == state) return true;
 
-        struct Update { Element target; Property const* key; Object value; bool deferred; };
+        struct Update { Xaml::DependencyObject target; Property const* key; Object value; bool deferred; };
         std::vector<Update> updates;
         auto next = get_self<VisualState>(state);
         for (auto const& change : next->changes)
         {
-            auto target = root.FindName(change.target).try_as<Element>();
+            auto target = root.FindName(change.target).try_as<Xaml::DependencyObject>();
             if (!target) throw hresult_invalid_argument(L"Unknown visual state target");
             auto dp = find_property(target, change.property);
             if (!dp && change.property.size() > 2 && change.property[0] == L'(')
@@ -98,11 +140,23 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             if (!dp) throw hresult_invalid_argument(L"Unknown visual state member");
             auto& key = descriptor(dp);
             Object value{ nullptr };
-            if (change.theme.empty()) value = box_value(change.text);
-            else if (auto resource = get_self<FrameworkElement>(target)->resource(change.theme)) value = *resource;
-            else value = next->resolve(change.theme);
+            using Kind = VisualState::Change::Kind;
+            if (change.kind == Kind::Literal) value = literal(key, change.text);
+            else if (change.kind == Kind::Binding)
+            {
+                auto source = find_property(control, change.text);
+                if (!source) throw hresult_invalid_argument(L"Invalid visual state binding path");
+                value = control.GetValue(source);
+            }
+            else if (change.kind == Kind::Static) value = next->resolve(change.text);
+            else
+            {
+                auto owner = target.try_as<Element>();
+                auto resource = get_self<FrameworkElement>(owner ? owner : root)->resource(change.text);
+                value = resource ? *resource : next->resolve(change.text);
+            }
             key.validate(value);
-            updates.push_back({ target, &key, value, change.theme.empty() });
+            updates.push_back({ target, &key, value, change.setter && !!before });
         }
 
         auto revision = ++data->revision;
@@ -121,7 +175,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
                     [&](auto const& item) { return item.target == target && item.key == entry.property; }))
                 {
                     if (entry.deferred && queue) removals.push_back(entry);
-                    else get_self<FrameworkElement>(target)->update(*entry.property, DependencyObject::Source::Animation, std::nullopt);
+                    else get_self<DependencyObject>(target)->update(*entry.property, DependencyObject::Source::Animation, std::nullopt);
                 }
             if (revision != data->revision) return false;
         }
@@ -130,7 +184,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             data->applied.push_back({ make_weak(item.target), item.key, item.deferred });
             auto apply = [item]
             {
-                get_self<FrameworkElement>(item.target)->update(*item.key, DependencyObject::Source::Animation, item.value);
+                get_self<DependencyObject>(item.target)->update(*item.key, DependencyObject::Source::Animation, item.value);
             };
             if (!item.deferred || !queue || !queue.TryEnqueue(apply)) apply();
             if (revision != data->revision) return false;
@@ -145,7 +199,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
                     if (auto target = entry.target.get())
                         if (std::none_of(current.begin(), current.end(), [&](auto& item)
                             { return item.target.get() == target && item.property == entry.property; }))
-                            get_self<FrameworkElement>(target)->update(*entry.property, DependencyObject::Source::Animation, std::nullopt);
+                            get_self<DependencyObject>(target)->update(*entry.property, DependencyObject::Source::Animation, std::nullopt);
             };
             if (!queue.TryEnqueue(UI::Dispatching::DispatcherQueuePriority::Low, clear)) clear();
         }

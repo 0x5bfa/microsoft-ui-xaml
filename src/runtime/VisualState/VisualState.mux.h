@@ -11,7 +11,10 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     {
         struct Change
         {
-            hstring target, property, theme, text;
+            enum class Kind { Literal, Static, Theme, Binding };
+            Kind kind{ Kind::Literal };
+            hstring target, property, text;
+            bool setter{};
         };
         std::vector<Change> changes;
         std::function<Object(hstring const&)> resolve;

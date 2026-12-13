@@ -355,6 +355,15 @@ namespace mux::runtime
             return type;
         }
 
+        Object construct_local(uint16_t id)
+        {
+            auto const& name = at(types, id);
+#include "WinUI.local.g.inl"
+            auto resolved = local_type(id);
+            resolved.RunInitializer();
+            return resolved.ActivateInstance();
+        }
+
         xaml::Markup::IXamlMember local_member(uint16_t id)
         {
             auto const& property = at(members, id);
@@ -571,13 +580,19 @@ namespace mux::runtime
 
         static void expect(Reader& input, uint8_t tag)
         {
-            if (input.read<uint8_t>() != tag) throw hresult_not_implemented(L"Unsupported visual state node");
+            auto actual = input.read<uint8_t>();
+            if (actual != tag)
+                throw hresult_not_implemented(L"XBF stream " + to_hstring(input.streamIndex) + L" expected node " +
+                    to_hstring(tag) + L", found " + to_hstring(actual));
         }
 
         static void expect(Reader& input, uint8_t tag, uint16_t id)
         {
             expect(input, tag);
-            if (input.stable() != id) throw hresult_not_implemented(L"Unsupported visual state member");
+            auto actual = input.stable();
+            if (actual != id)
+                throw hresult_not_implemented(L"XBF stream " + to_hstring(input.streamIndex) + L" expected member " +
+                    to_hstring(id) + L", found " + to_hstring(actual));
         }
 
         // Discrete keyframes at time zero are immediate state changes. Keep
@@ -599,7 +614,8 @@ namespace mux::runtime
                 expect(input, 27, symbols::ObjectKeyFrame_KeyTime);
                 if (unbox_value<double>(constant(input)) != 0) throw hresult_not_implemented(L"Timed visual state keyframe");
                 expect(input, 36, symbols::ObjectKeyFrame_Value);
-                change.theme = unbox_value<hstring>(constant(input));
+                change.kind = State::Change::Kind::Theme;
+                change.text = unbox_value<hstring>(constant(input));
                 expect(input, 33);
                 expect(input, 8);
                 expect(input, 2);
@@ -622,7 +638,28 @@ namespace mux::runtime
             State::Change change;
             change.target = hstring(text.substr(0, dot));
             change.property = hstring(text.substr(dot + 1));
-            expect(input, 26, symbols::Setter_Value);
+            change.setter = true;
+            if (!input.data.empty() && input.data.front() == 20)
+            {
+                // The setter contains a markup extension, followed by a
+                // SetValueFromMarkupExtension node for Setter.Value.
+                auto start = input;
+                expect(input, 20, symbols::Binding);
+                auto binding = run(start, nullptr, nullptr, {}, true, &input).as<xaml::Data::Binding>();
+                if (!binding.RelativeSource() || binding.RelativeSource().Mode() != xaml::Data::RelativeSourceMode::TemplatedParent ||
+                    !binding.Path()) throw hresult_not_implemented(L"Visual state binding source");
+                change.kind = State::Change::Kind::Binding;
+                change.text = binding.Path().Path();
+                expect(input, 32, symbols::Setter_Value);
+                expect(input, 33);
+                state.changes.push_back(std::move(change));
+                return;
+            }
+            auto op = input.read<uint8_t>();
+            if (op == 36) change.kind = State::Change::Kind::Theme;
+            else if (op == 30) change.kind = State::Change::Kind::Static;
+            else if (op != 26) throw hresult_not_implemented(L"Visual state setter value");
+            if (input.stable() != symbols::Setter_Value) throw hresult_invalid_argument();
             change.text = unbox_value<hstring>(constant(input));
             expect(input, 33);
             state.changes.push_back(std::move(change));
@@ -659,9 +696,36 @@ namespace mux::runtime
                 stream(index, input.number());
                 groups.push_back(group.as<xaml::VisualStateGroup>());
             }
-            if (input.number()) throw hresult_not_implemented(L"Visual transitions");
+            std::vector<xaml::VisualTransition> transitions;
+            for (auto n = input.number(); n; --n)
+            {
+                xaml::VisualTransition transition;
+                transition.To(string(input));
+                transition.From(string(input));
+                stream(index, input.number()); // deferred storyboard
+                transitions.push_back(transition);
+            }
             expect(input, 1); // no unexpected writer tokens
-            if (input.number() || input.number()) throw hresult_not_implemented(L"Transition table");
+            std::set<uint32_t> assigned;
+            auto assign = [&](uint32_t groupIndex, uint32_t transition)
+            {
+                if (assigned.insert(transition).second)
+                    at(groups, groupIndex).Transitions().Append(at(transitions, transition));
+            };
+            for (auto n = input.number(); n; --n)
+            {
+                auto from = input.number(), to = input.number();
+                auto which = input.number();
+                auto group = at(owners, from == UINT32_MAX ? to : from);
+                if (to != UINT32_MAX && group != at(owners, to)) throw hresult_invalid_argument();
+                assign(group, which);
+            }
+            auto defaults = input.number();
+            for (uint32_t i = 0; i < defaults; ++i)
+            {
+                auto which = input.number();
+                if (which != UINT32_MAX) assign(i, which);
+            }
             stream(index, input.number());
             for (auto n = input.number(); n; --n) string(input);
             for (size_t i = 0; i < states.size(); ++i) at(groups, owners[i]).States().Append(states[i]);
@@ -738,10 +802,15 @@ namespace mux::runtime
             if (run(stream(0), component, nullptr, {}, false) != component) throw hresult_invalid_argument();
         }
 
-        Object run(Reader nodes, Object const& component, Control const& parent, Resources const& outer, bool single)
+        Object run(Reader nodes, Object const& component, Control const& parent, Resources const& outer, bool single, Reader* remaining = nullptr)
         {
             auto connector = component.try_as<xaml::Markup::IComponentConnector>();
             std::vector<Object> stack;
+            auto scope_root = [&]
+            {
+                if (stack.empty()) throw hresult_invalid_argument();
+                return get_self<xaml::implementation::FrameworkElement>(stack.front().as<Element>());
+            };
             Object pending{ nullptr };
             auto current = [&]() -> Object
             {
@@ -767,13 +836,48 @@ namespace mux::runtime
                 case 20:
                 {
                     auto type = nodes.read<uint16_t>();
-                    if (type & 0x8000) stack.push_back(activate(type & 0x7fff));
-                    else
+                    if (!(type & 0x8000)) stack.push_back(construct_local(type));
+                    else if ((type & 0x7fff) == symbols::TemplateBinding)
                     {
-                        auto resolved = local_type(type);
-                        resolved.RunInitializer();
-                        stack.push_back(resolved.ActivateInstance());
+                        if (!parent) throw hresult_invalid_argument();
+                        expect(nodes, 27, symbols::TemplateBinding_Property);
+                        auto name = unbox_value<hstring>(constant(nodes));
+                        auto source = find_property(parent, name);
+                        if (!source) throw hresult_invalid_argument(L"Unknown template property " + name);
+                        expect(nodes, 33);
+                        expect(nodes, 32);
+                        auto target = property_reference(nodes);
+                        get_self<xaml::Controls::implementation::Control>(parent)->template_binding(
+                            current().as<Element>(), target, source);
                     }
+                    else if ((type & 0x7fff) == symbols::DeferredElement)
+                    {
+                        expect(nodes, 15);
+                        auto index = deferred_stream(nodes);
+                        if (nodes.number() != 9) throw hresult_not_implemented(L"Deferred element version");
+                        auto name = string(nodes);
+                        if (nodes.number()) throw hresult_not_implemented(L"Deferred element properties");
+                        auto realize = nodes.read<uint8_t>();
+                        if (realize != 1 && realize != 2) throw hresult_invalid_argument();
+                        expect(nodes, 33);
+                        expect(nodes, 8);
+                        auto children = current().as<xaml::Controls::UIElementCollection>();
+                        auto scope = dictionaries(stack, outer);
+                        auto resolve = [self = shared_from_this(), index, scope, items = make_weak(children),
+                            owner = make_weak(parent), position = children.Size(), realized = weak_ref<Visual>{}]() mutable -> Object
+                        {
+                            if (auto child = realized.get()) return child;
+                            auto list = items.get();
+                            if (!list) return nullptr;
+                            auto child = self->run(self->stream(index), nullptr, owner.get(), scope, true).as<Visual>();
+                            list.InsertAt(std::min(position, list.Size()), child);
+                            realized = child;
+                            return child;
+                        };
+                        if (realize == 2) resolve();
+                        if (!scope_root()->namedObjects.emplace(name, std::move(resolve)).second) throw hresult_invalid_argument();
+                    }
+                    else stack.push_back(activate(type & 0x7fff));
                     break;
                 }
                 case 21: case 22: case 24: case 25: // Constant or type-converted value
@@ -801,7 +905,11 @@ namespace mux::runtime
                     // Named styles and templates in dictionaries are indexed by
                     // their deferred entries and have no FrameworkElement.Name.
                     else if (!current().try_as<xaml::Controls::ControlTemplate>() && !current().try_as<xaml::Style>())
-                        throw hresult_no_interface();
+                    {
+                        auto weak = make_weak(current().as<xaml::DependencyObject>());
+                        if (!scope_root()->namedObjects.emplace(name, [weak] { return weak.get(); }).second)
+                            throw hresult_invalid_argument();
+                    }
                     break;
                 }
                 case 15: // SetCustomRuntimeData
@@ -869,7 +977,11 @@ namespace mux::runtime
                 }
                 case 34: case 35: // ProvideStaticResourceValue, ProvideThemeResourceValue
                     pending = lookup(dictionaries(stack, outer), constant(nodes));
-                    if (single && stack.empty()) return pending;
+                    if (single && stack.empty())
+                    {
+                        if (remaining) *remaining = nodes;
+                        return pending;
+                    }
                     break;
                 case 36:
                 {
@@ -881,7 +993,11 @@ namespace mux::runtime
                 case 33:
                     pending = current();
                     stack.pop_back();
-                    if (single && stack.empty()) return pending;
+                    if (single && stack.empty())
+                    {
+                        if (remaining) *remaining = nodes;
+                        return pending;
+                    }
                     break;
                 case 2: current(); stack.pop_back(); break;
                 case 10: // AddToDictionaryWithKey

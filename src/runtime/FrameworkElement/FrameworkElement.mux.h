@@ -28,6 +28,9 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         Object FindName(hstring const&);
         Object find_in_scope(hstring const&);
         weak_ref<Element> templatedParent;
+        // Elements live in the visual tree. Other named objects and deferred
+        // children share the template's scope without extending their lifetime.
+        std::map<hstring, std::function<Object()>> namedObjects;
         bool scopeRoot{}, parsingStyle{}, pendingStyle{}, themedStyle{};
         void prepare() override;
         void set_parsed_style(Object const&);

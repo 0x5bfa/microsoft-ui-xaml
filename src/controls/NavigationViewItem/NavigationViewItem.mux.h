@@ -10,6 +10,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct NavigationViewItem : generated::NavigationViewItemT<NavigationViewItem>
     {
         Peer OnCreateAutomationPeer() override;
+        void update_state(bool transitions) override;
         Object initial(Property const&) override;
         mux::runtime::tracker_ref<winrt::Windows::Foundation::Collections::IVector<Object>> menu{ tracking };
     };

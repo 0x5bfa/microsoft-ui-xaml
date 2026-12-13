@@ -162,6 +162,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     using Items = Collections::IVector<Object>;
     using Menu = ObjectVector<Object>;
 
+    void NavigationViewItem::update_state(bool transitions)
+    {
+        auto owner = visual_parent().try_as<Controls::NavigationView>();
+        auto top = owner && owner.PaneDisplayMode() == NavigationViewPaneDisplayMode::Top;
+        Xaml::VisualStateManager::GoToState(self().as<Controls::Control>(),
+            top ? L"OnTopNavigationPrimary" : L"OnLeftNavigation", transitions);
+    }
+
     Object NavigationViewItem::initial(Property const& key)
     {
         if (&key != &MenuItemsDescriptor) return NavigationViewItemBase::initial(key);

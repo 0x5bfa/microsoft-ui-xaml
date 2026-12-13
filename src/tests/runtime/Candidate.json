@@ -98,5 +98,13 @@
   "VisualStateGroup": "Name States Transitions CurrentState",
   "VisualStateManager": "GetVisualStateGroups GoToState RaiseCurrentStateChanging RaiseCurrentStateChanged GoToStateCore",
   "VisualStateChangedEventArgs": "*",
-  "Data.RelativeSource": "*"
+  "Data.RelativeSource": "*",
+  "VisualTransition": "*",
+  "Controls.Primitives.NavigationViewItemPresenter": "",
+  "Controls.FlyoutPresenter": "",
+  "Controls.ScrollViewer": "",
+  "Controls.ItemsRepeater": "",
+  "Controls.Layout": "",
+  "Controls.VirtualizingLayout": "",
+  "Controls.StackLayout": ""
 }

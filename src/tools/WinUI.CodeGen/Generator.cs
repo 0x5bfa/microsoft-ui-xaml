@@ -299,6 +299,7 @@ internal sealed class Generator(GenerationInput input)
         var includes = new StringBuilder();
         var properties = new StringBuilder();
         var constructors = new StringBuilder();
+        var localConstructors = new StringBuilder();
         var collections = new StringBuilder();
         var conversions = new StringBuilder();
         var typeNames = new StringBuilder();
@@ -382,6 +383,8 @@ internal sealed class Generator(GenerationInput input)
             module.AppendLine($"#include \"{stem}.g.cpp\"");
             if (typeIds.TryGetValue(name, out var stable) && stable != 0)
                 constructors.AppendLine($"case {stable}: return construct<{model.Namespace}::{name}>();");
+            else
+                localConstructors.AppendLine($"if (name == L\"{model.Name}\") return construct<{model.Namespace}::{name}>();");
             activators.AppendLine($$"""
                     { L"{{model.Name}}", {{typeIds.GetValueOrDefault(name)}}, []() -> winrt::Windows::Foundation::IActivationFactory {
                         return winrt::make<{{model.Namespace}}::factory_implementation::{{name}}>();
@@ -410,14 +413,17 @@ internal sealed class Generator(GenerationInput input)
             }
             """);
         files.Add("WinUI.xbf.g.inl", constructors.ToString());
+        files.Add("WinUI.local.g.inl", localConstructors.ToString());
         files.Add("WinUI.collections.g.inl", collections.ToString());
         files.Add("WinUI.conversions.g.inl", conversions.ToString());
         var symbols = new StringBuilder();
-        foreach (var name in new[] { "Storyboard", "ObjectAnimationUsingKeyFrames", "DiscreteObjectKeyFrame", "Setter" })
+        foreach (var name in new[] { "Storyboard", "ObjectAnimationUsingKeyFrames", "DiscreteObjectKeyFrame", "Setter",
+            "TemplateBinding", "DeferredElement", "Binding" })
             symbols.AppendLine($"inline constexpr uint16_t {name} = {typeIds[name]};");
         foreach (var name in new[] { "VisualStateManager_VisualStateGroups", "Storyboard_Children",
             "Storyboard_TargetName", "Storyboard_TargetProperty", "ObjectAnimationUsingKeyFrames_KeyFrames",
-            "ObjectKeyFrame_KeyTime", "ObjectKeyFrame_Value", "Setter_Target", "Setter_Value" })
+            "ObjectKeyFrame_KeyTime", "ObjectKeyFrame_Value", "Setter_Target", "Setter_Value",
+            "TemplateBinding_Property" })
             symbols.AppendLine($"inline constexpr uint16_t {name} = {propertyIds[name]};");
         files.Add("WinUI.states.g.inl", symbols.ToString());
         var scalars = new StringBuilder();

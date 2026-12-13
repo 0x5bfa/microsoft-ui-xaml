@@ -11,7 +11,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     {
         struct Applied
         {
-            weak_ref<Xaml::FrameworkElement> target;
+            weak_ref<Xaml::DependencyObject> target;
             mux::runtime::Property const* property;
             bool deferred;
         };

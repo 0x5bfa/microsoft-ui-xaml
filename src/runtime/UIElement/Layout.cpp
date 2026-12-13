@@ -135,6 +135,10 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     Object FrameworkElement::find_in_scope(hstring const& name)
     {
         if (Name() == name) return self();
+        if (auto entry = namedObjects.find(name); entry != namedObjects.end())
+        {
+            if (auto value = entry->second()) return value;
+        }
         for (auto& child : children())
             if (auto fe = child.try_as<Element>())
             {

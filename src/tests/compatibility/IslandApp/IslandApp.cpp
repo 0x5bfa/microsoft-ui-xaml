@@ -609,6 +609,34 @@ namespace
         CHECK(toggle.Value().as<xaml::Style>().TargetType().Name == L"Microsoft.UI.Xaml.Controls.Button");
         CHECK(nav.Setters().GetAt(2).as<xaml::Setter>().Property() == c::NavigationView::CompactPaneLengthProperty());
         CHECK(item.Setters().GetAt(3).as<xaml::Setter>().Property() == c::Control::BorderThicknessProperty());
+
+        c::ScrollViewer viewer;
+        auto mode = c::ScrollViewer::HorizontalScrollModeProperty();
+        viewer.HorizontalScrollMode(c::ScrollMode::Enabled);
+        CHECK(c::ScrollViewer::GetHorizontalScrollMode(viewer) == c::ScrollMode::Enabled);
+        c::ScrollViewer::SetHorizontalScrollMode(viewer, c::ScrollMode::Disabled);
+        CHECK(viewer.HorizontalScrollMode() == c::ScrollMode::Disabled);
+        CHECK(unbox_value<c::ScrollMode>(viewer.GetValue(mode)) == c::ScrollMode::Disabled);
+
+        c::NavigationViewItem entry;
+        entry.Style(item);
+        CHECK(entry.ApplyTemplate() && !entry.ApplyTemplate());
+        auto parts = entry.as<c::IControlProtected>();
+        auto root = parts.GetTemplateChild(L"NVIRootGrid").as<c::Grid>();
+        CHECK(root.Children().Size() == 1 && root.RowDefinitions().Size() == 2);
+        auto presenter = parts.GetTemplateChild(L"NavigationViewItemPresenter").as<c::Primitives::NavigationViewItemPresenter>();
+        CHECK(presenter == root.Children().GetAt(0) && presenter.Style());
+        auto states = xaml::VisualStateManager::GetVisualStateGroups(root);
+        CHECK(states.Size() == 1 && states.GetAt(0).States().Size() == 3);
+        CHECK(states.GetAt(0).CurrentState().Name() == L"OnLeftNavigation");
+        auto attached = c::Primitives::FlyoutBase::GetAttachedFlyout(root).as<c::Flyout>();
+        CHECK(attached == parts.GetTemplateChild(L"ChildrenFlyout"));
+        CHECK(attached.Placement() == c::Primitives::FlyoutPlacementMode::RightEdgeAlignedTop);
+        CHECK(attached.FlyoutPresenterStyle().Setters().Size() == 9);
+        auto host = parts.GetTemplateChild(L"NavigationViewItemMenuItemsHost").as<c::ItemsRepeater>();
+        CHECK(host == parts.GetTemplateChild(L"NavigationViewItemMenuItemsHost") && root.Children().Size() == 2);
+        CHECK(host.Visibility() == xaml::Visibility::Collapsed && c::Grid::GetRow(host) == 1);
+        CHECK(host.Layout().as<c::StackLayout>().Orientation() == c::Orientation::Vertical);
     }
 
     void navigation(bool automation)
