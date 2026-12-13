@@ -23,7 +23,8 @@
       <PrecompiledHeaderFile>Runtime.h</PrecompiledHeaderFile>
       <PrecompiledHeaderOutputFile>$(IntDir)Runtime.pch</PrecompiledHeaderOutputFile>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
-      <ProcessorNumber>2</ProcessorNumber>
+      <ProcessorNumber Condition="'$(WinUICompileProcesses)' == ''">4</ProcessorNumber>
+      <ProcessorNumber Condition="'$(WinUICompileProcesses)' != ''">$(WinUICompileProcesses)</ProcessorNumber>
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
@@ -33,6 +34,8 @@
     </ClCompile>
     <ClCompile Include="DependencyProperty\Property.cpp" />
     <ClCompile Include="WinRT\Component.cpp" />
+    <WinUIFactoryUnit Include="0;1;2;3;4;5;6;7" />
+    <ClCompile Include="@(WinUIFactoryUnit->'$(WinUICandidate)mux\WinUI.factories.%(Identity).g.cpp')" />
     <ClCompile Include="FrameworkElement\Values.cpp" />
     <ClCompile Include="UIElement\Layout.cpp" />
     <ClCompile Include="..\controls\Grid\LayoutControls.cpp" />

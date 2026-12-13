@@ -557,7 +557,18 @@ internal sealed partial class Generator(GenerationInput input)
         EmitManagedIndexes();
         EmitTraceIndexes();
         ReadRoutedOverrides();
-        var module = new StringBuilder();
+        // Use a stable bucket per class so adding a component never renumbers
+        // the other translation units or moves their implementations.
+        const int unitCount = 8;
+        var units = Enumerable.Range(0, unitCount)
+            .Select(_ => new SortedDictionary<string, string>(StringComparer.Ordinal)).ToArray();
+        var declarations = new StringBuilder();
+        void AddImplementation(string stem, StringBuilder source)
+        {
+            uint hash = 2166136261;
+            foreach (char ch in stem) hash = unchecked((hash ^ ch) * 16777619);
+            units[hash % unitCount].Add(stem, source.ToString());
+        }
         var includes = new StringBuilder();
         var properties = new StringBuilder();
         var constructors = new StringBuilder();
@@ -650,12 +661,15 @@ internal sealed partial class Generator(GenerationInput input)
                 }
             }
             includes.AppendLine($"#include \"{component.Header}\"");
+            var module = new StringBuilder();
+            module.AppendLine($"#include \"{component.Header}\"");
             // A collection or event argument without a public constructor may
             // have no activation factory in the C++/WinRT component.
             if (!File.ReadLines(Path.Combine(input.Templates, stem + ".h")).Any(
                 line => line.EndsWith("::factory_implementation", StringComparison.Ordinal)))
             {
                 module.AppendLine($"#include \"{stem}.g.cpp\"");
+                AddImplementation(stem, module);
                 return;
             }
             module.AppendLine($$"""
@@ -670,11 +684,20 @@ internal sealed partial class Generator(GenerationInput input)
             else
                 localConstructors.AppendLine($"if (name == L\"{model.Name}\") return construct<{model.Namespace}::{name}>();");
             if (!factoryNames.Add(model.Name)) throw new InvalidDataException($"Duplicate factory for {model.Name}");
-            activators.AppendLine($$"""
-                    { L"{{model.Name}}", {{typeIds.GetValueOrDefault(name)}}, []() -> winrt::Windows::Foundation::IActivationFactory {
+            string create = "create_" + model.Name.Replace('.', '_');
+            string signature = $"winrt::Windows::Foundation::IActivationFactory {create}()";
+            declarations.AppendLine($"    {signature};");
+            module.AppendLine($$"""
+                namespace mux::runtime
+                {
+                    {{signature}}
+                    {
                         return winrt::make<{{model.Namespace}}::factory_implementation::{{name}}>();
-                    } },
+                    }
+                }
                 """);
+            AddImplementation(stem, module);
+            activators.AppendLine($$"""    { L"{{model.Name}}", {{typeIds.GetValueOrDefault(name)}}, &{{create}} },""");
         }
 
         foreach (var c in input.Components.OrderBy(c => c.Name, StringComparer.Ordinal)) Visit(c);
@@ -706,11 +729,13 @@ internal sealed partial class Generator(GenerationInput input)
                 factoryNames.Select(name => new XElement(winrt + "activatableClass",
                     new XAttribute("name", name), new XAttribute("threadingModel", "both")))));
         files.Add("WinUI.manifest", manifest.ToString());
+        for (int i = 0; i < units.Length; i++)
+            files.Add($"WinUI.factories.{i}.g.cpp", "#include \"Runtime.h\"\n" + string.Concat(units[i].Values));
         files.Add("WinUI.module.g.h", $$"""
             #include "WinUI.types.g.h"
-            {{module}}
             namespace mux::runtime
             {
+            {{declarations}}
                 std::span<Property const* const> const properties{ propertyTable };
                 inline constexpr Factory factories[] = {
             {{activators}}    };

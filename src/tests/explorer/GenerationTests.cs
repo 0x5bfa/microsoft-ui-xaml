@@ -42,6 +42,18 @@ public sealed class GenerationTests
         CollectionAssert.AllItemsAreUnique(factories);
         CollectionAssert.Contains(factories, "Microsoft.UI.Xaml.Controls.Button");
         CollectionAssert.Contains(factories, "Microsoft.UI.Xaml.Controls.NavigationView");
+        var module = Generated("WinUI.module.g.h");
+        Assert.IsFalse(module.Contains(".g.cpp\"", StringComparison.Ordinal));
+        var units = Enumerable.Range(0, 8).Select(i => Generated($"WinUI.factories.{i}.g.cpp")).ToArray();
+        foreach (var unit in units)
+        {
+            StringAssert.StartsWith(unit, "#include \"Runtime.h\"");
+            Assert.IsFalse(unit.Contains("WinUI.types.g.h", StringComparison.Ordinal));
+        }
+        var implementations = string.Concat(units);
+        var functions = System.Text.RegularExpressions.Regex.Matches(implementations, @"IActivationFactory create_(\w+)\(\)")
+            .Select(m => m.Groups[1].Value).ToArray();
+        CollectionAssert.AreEquivalent(factories.Select(name => name.Replace('.', '_')).ToArray(), functions);
         var derived = Generated("Automation.Peers.PivotItemDataAutomationPeer.mux.g.h");
         StringAssert.Contains(derived, "implementation::ItemAutomationPeer");
         StringAssert.Contains(derived, "ISelectionItemProvider");
