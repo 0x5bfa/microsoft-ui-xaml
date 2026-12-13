@@ -136,6 +136,99 @@ namespace mux::runtime
         std::vector<hstring> strings;
         std::vector<std::vector<uint8_t>> programs;
 
+        struct LocalMember { uint32_t owner; hstring name; };
+        using Provider = xaml::Markup::IXamlMetadataProvider;
+        std::vector<hstring> types;
+        std::vector<LocalMember> members;
+        weak_ref<Provider> provider;
+
+        template<class T> static T const& at(std::vector<T> const& values, uint32_t index)
+        {
+            if (index >= values.size()) throw hresult_invalid_argument();
+            return values[index];
+        }
+
+        void read_metadata(Reader meta, uint32_t minor, std::span<uint8_t const> data)
+        {
+            // Six file-relative tables: strings, assemblies, CLR namespaces, types,
+            // properties and XML namespaces. The header offsets exclude the file prefix.
+            uint64_t offsets[7]{};
+            for (size_t i = 0; i < 6; ++i) offsets[i] = meta.read<uint64_t>();
+            offsets[6] = data.size();
+            if (offsets[0] < 56 || !std::is_sorted(std::begin(offsets), std::end(offsets)))
+                throw hresult_invalid_argument();
+            auto table = [&](size_t i) -> Reader
+            {
+                return { data.subspan(size_t(offsets[i]), size_t(offsets[i + 1] - offsets[i])) };
+            };
+            auto text = table(0);
+            for (auto count = text.read<uint32_t>(); count; --count)
+            {
+                strings.push_back(text.text());
+                if (minor >= 1 && text.read<uint16_t>()) throw hresult_invalid_argument();
+            }
+            auto namespaces = table(2);
+            std::vector<hstring> clr;
+            for (auto count = namespaces.read<uint32_t>(); count; --count)
+            {
+                namespaces.read<uint32_t>(); // WinRT names already include the CLR namespace.
+                clr.push_back(at(strings, namespaces.read<uint32_t>()));
+            }
+            auto xml = table(5);
+            std::vector<hstring> uris;
+            for (auto count = xml.read<uint32_t>(); count; --count)
+                uris.push_back(at(strings, xml.read<uint32_t>()));
+            auto typeTable = table(3);
+            for (auto count = typeTable.read<uint32_t>(); count; --count)
+            {
+                auto flags = typeTable.read<uint32_t>();
+                auto ns = typeTable.read<uint32_t>();
+                auto name = at(strings, typeTable.read<uint32_t>());
+                auto prefix = (flags & 2) ? at(uris, ns) : at(clr, ns);
+                if (std::wstring_view(prefix).starts_with(L"using:")) prefix = hstring(std::wstring_view(prefix).substr(6));
+                types.push_back(prefix.empty() ? name : prefix + L"." + name);
+            }
+            auto propertyTable = table(4);
+            for (auto count = propertyTable.read<uint32_t>(); count; --count)
+            {
+                propertyTable.read<uint32_t>(); // flags
+                auto owner = propertyTable.read<uint32_t>();
+                auto name = at(strings, propertyTable.read<uint32_t>());
+                members.push_back({ owner, name });
+            }
+        }
+
+        xaml::Markup::IXamlType local_type(uint32_t id)
+        {
+            auto const& name = at(types, id);
+            auto resolver = provider.get();
+            if (!resolver) throw hresult_no_interface(L"XBF requires an application metadata provider");
+            auto type = resolver.GetXamlType(name);
+            if (!type) throw hresult_error(REGDB_E_CLASSNOTREG, name);
+            return type;
+        }
+
+        xaml::Markup::IXamlMember local_member(uint16_t id)
+        {
+            auto const& property = at(members, id);
+            auto value = local_type(property.owner).GetMember(property.name);
+            if (!value) throw hresult_invalid_argument(L"Unknown XBF member");
+            return value;
+        }
+
+        Object get(Object const& owner, uint16_t id)
+        {
+            if (id & 0x8000) return get_member(owner, id & 0x7fff);
+            return local_member(id).GetValue(owner);
+        }
+
+        void set(Object const& owner, uint16_t id, Object const& value)
+        {
+            if (id & 0x8000) set_member(owner, id & 0x7fff, value);
+            else local_member(id).SetValue(owner, value);
+        }
+
+
         hstring string(Reader& input)
         {
             size_t index = input.read<uint16_t>() & 0x7fff;
@@ -212,7 +305,6 @@ namespace mux::runtime
             for (auto const& key : eager) value.Lookup(box_value(key));
         }
 
-
         Object constant(Reader& reader)
         {
             switch (reader.read<uint8_t>())
@@ -241,19 +333,17 @@ namespace mux::runtime
             if (file.read<uint32_t>() != 0x00464258) throw hresult_invalid_argument();
             auto metadata = file.read<uint32_t>();
             auto body = file.read<uint32_t>();
-            Reader meta{ file.take(metadata) };
+            auto data = file.take(metadata);
+            Reader meta{ data };
             Reader streams{ file.take(body) };
             if (meta.read<uint32_t>() != 2) throw hresult_not_implemented(L"XBF version");
             auto minor = meta.read<uint32_t>();
-            auto start = meta.read<uint64_t>();
-            auto end = meta.read<uint64_t>();
-            if (start < 24 || start > end || end > metadata) throw hresult_invalid_argument();
-            meta.take(start - 24);
-            Reader table{ meta.take(end - start) };
-            for (auto count = table.read<uint32_t>(); count; --count)
+            read_metadata(meta, minor, data);
+            if (!types.empty())
             {
-                strings.push_back(table.text());
-                if (minor >= 1 && table.read<uint16_t>()) throw hresult_invalid_argument();
+                auto resolver = component.try_as<Provider>();
+                if (!resolver) resolver = xaml::implementation::Application::Current().try_as<Provider>();
+                if (resolver) provider = resolver;
             }
 
             auto count = streams.read<uint32_t>();
@@ -298,10 +388,21 @@ namespace mux::runtime
                     nodes.stable();
                     stack.push_back(component);
                     break;
-                case 20: stack.push_back(activate(nodes.stable())); break;
+                case 20:
+                {
+                    auto type = nodes.read<uint16_t>();
+                    if (type & 0x8000) stack.push_back(activate(type & 0x7fff));
+                    else
+                    {
+                        auto resolved = local_type(type);
+                        resolved.RunInitializer();
+                        stack.push_back(resolved.ActivateInstance());
+                    }
+                    break;
+                }
                 case 19: // PushScopeGetValue
                 {
-                    stack.push_back(get_member(current(), nodes.stable()));
+                    stack.push_back(get(current(), nodes.read<uint16_t>()));
                     break;
                 }
                 case 12:
@@ -330,14 +431,14 @@ namespace mux::runtime
                 }
                 case 26: case 27:
                 {
-                    auto id = nodes.stable();
-                    set_member(current(), id, constant(nodes));
+                    auto id = nodes.read<uint16_t>();
+                    set(current(), id, constant(nodes));
                     break;
                 }
                 case 28:
                 {
-                    auto id = nodes.stable();
-                    set_member(current(), id, member(nodes.stable()));
+                    auto id = nodes.read<uint16_t>();
+                    set(current(), id, member(nodes.stable()));
                     break;
                 }
                 case 29:
@@ -348,8 +449,8 @@ namespace mux::runtime
                 }
                 case 30:
                 {
-                    auto id = nodes.stable();
-                    set_member(current(), id, lookup(dictionaries(stack, outer), constant(nodes)));
+                    auto id = nodes.read<uint16_t>();
+                    set(current(), id, lookup(dictionaries(stack, outer), constant(nodes)));
                     break;
                 }
                 case 31:
@@ -379,7 +480,7 @@ namespace mux::runtime
                     pending = nullptr;
                     break;
                 case 7:
-                    set_member(current(), nodes.stable(), pending);
+                    set(current(), nodes.read<uint16_t>(), pending);
                     pending = nullptr;
                     break;
                 default: throw hresult_not_implemented(L"Unsupported XBF node");

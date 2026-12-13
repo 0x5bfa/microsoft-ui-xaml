@@ -35,8 +35,8 @@ try {
     $env:Include = "$vc\include;$kit\Include\$v\ucrt;$kit\Include\$v\um;$kit\Include\$v\shared;$kit\Include\$v\winrt"
     $env:Lib = "$vc\lib\x64;$kit\Lib\$v\um\x64;$kit\Lib\$v\ucrt\x64"
     cl.exe /nologo /std:c++20 /EHsc /permissive- /Zc:__cplusplus /W3 /bigobj /Od /MD `
-        "/I$Client\obj\projection" "/I$($interop[0].Directory.Parent.FullName)" `
-        "$PSScriptRoot\IslandApp\IslandApp.cpp" /link runtimeobject.lib windowsapp.lib ole32.lib user32.lib
+        "/I$Client\obj\projection" "/I$Client\obj\generated" "/I$Client\obj" "/I$($interop[0].Directory.Parent.FullName)" `
+        "$PSScriptRoot\IslandApp\IslandApp.cpp" "$PSScriptRoot\IslandApp\Metadata.cpp" /link runtimeobject.lib windowsapp.lib ole32.lib user32.lib
     mt.exe -nologo -manifest "$Client\obj\LegacyApp.manifest" "-outputresource:IslandApp.exe;#1"
 } finally {
     Pop-Location
@@ -61,14 +61,22 @@ function Invoke-IslandClient([string] $Name, [string[]] $Arguments) {
         if ((Get-FileHash -LiteralPath $path).Hash -cne $file.Sha256) { throw "Hash mismatch for $relative" }
     }
     if ($Name -eq 'old') { Copy-Item "$dir\Microsoft.UI.Xaml.Controls.pri" "$dir\resources.pri" }
-    Copy-Item "$Output\IslandApp.exe" $dir
+    Copy-Item "$Output\IslandApp.exe","$Client\obj\generated\Custom.xbf" $dir
     Push-Location $dir
     try {
         $PSNativeCommandUseErrorActionPreference = $false
-        foreach ($scenario in 'hidden','visible','sequential','concurrent','app') {
+        foreach ($scenario in 'hidden','visible','sequential','concurrent','app','metadata') {
             $lines = @(& .\IslandApp.exe $scenario @Arguments)
             $status = $LASTEXITCODE
             $lines | Set-Content "$dir\$scenario.log"
+            if ($scenario -eq 'metadata') {
+                $lifetime = @($lines -cmatch '^metadata lifetime ')
+                if ($lifetime.Count -ne 1) { throw "Missing metadata lifetime record for $Name" }
+                Write-Host "$Name $lifetime"
+                if ($Name -eq 'old' -and $lifetime[0] -ceq 'metadata lifetime SCLQ') {
+                    Write-Warning 'The legacy metadata cache retained the application after dispatcher shutdown.'
+                }
+            }
             $results = @($lines -cmatch "^result $scenario ")
             if ($status -ne 0 -or $results.Count -ne 1) { throw "$Name/$scenario exited with $status. See $dir\$scenario.log" }
             $results[0]

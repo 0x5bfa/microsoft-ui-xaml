@@ -4,6 +4,19 @@
 namespace LegacyApp
 {
     [default_interface]
+    runtimeclass XamlMetaDataProvider : Microsoft.UI.Xaml.Markup.IXamlMetadataProvider
+    {
+        XamlMetaDataProvider();
+    }
+
+    [default_interface]
+    runtimeclass Metric
+    {
+        Metric();
+        String Label;
+    }
+
+    [default_interface]
     runtimeclass View : Microsoft.UI.Xaml.Controls.UserControl
     {
         View();

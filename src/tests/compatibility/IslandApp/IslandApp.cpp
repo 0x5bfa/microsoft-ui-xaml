@@ -23,12 +23,16 @@
 #include <winrt/Microsoft.UI.Xaml.Controls.h>
 #include <winrt/Microsoft.UI.Xaml.Media.h>
 #include <winrt/Microsoft.UI.Xaml.Media.Imaging.h>
+#include <winrt/Microsoft.UI.Xaml.Markup.h>
+#include <winrt/Windows.UI.Xaml.Interop.h>
 #include <thread>
 #include <atomic>
 #include <cstdio>
 
 using namespace winrt;
 namespace xaml = Microsoft::UI::Xaml;
+xaml::Markup::IXamlMetadataProvider metadata_provider();
+bool verify_custom_resource();
 namespace hosting = xaml::Hosting;
 using Manager = hosting::WindowsXamlManager;
 using Controller = Microsoft::UI::Dispatching::DispatcherQueueController;
@@ -88,8 +92,17 @@ namespace
         return operation.GetResults();
     }
 
-    struct App : xaml::ApplicationT<App>
+    struct App : xaml::ApplicationT<App, xaml::Markup::IXamlMetadataProvider>
     {
+        static inline bool custom{};
+        xaml::Markup::IXamlMetadataProvider provider = metadata_provider();
+        xaml::Markup::IXamlType GetXamlType(hstring const& name) { return provider.GetXamlType(name); }
+        xaml::Markup::IXamlType GetXamlType(winrt::Windows::UI::Xaml::Interop::TypeName const& name)
+        {
+            return provider.GetXamlType(name);
+        }
+        com_array<xaml::Markup::XmlnsDefinition> GetXmlnsDefinitions() { return provider.GetXmlnsDefinitions(); }
+
         static inline std::string sequence;
         App()
         {
@@ -104,6 +117,7 @@ namespace
             CHECK(app.DispatcherShutdownMode() == xaml::DispatcherShutdownMode::OnLastWindowClose);
             CHECK(app.Resources() && app.Resources() == app.Resources());
             CHECK(app.DebugSettings() && app.DebugSettings() == app.DebugSettings());
+            if (custom) CHECK(verify_custom_resource());
             sequence += 'L';
             auto queue = Microsoft::UI::Dispatching::DispatcherQueue::GetForCurrentThread();
             CHECK(queue.TryEnqueue([]
@@ -114,8 +128,9 @@ namespace
         }
     };
 
-    void application()
+    void application(bool custom)
     {
+        App::custom = custom;
         CHECK(!xaml::Application::Current());
         xaml::Application::Start([](auto const& args)
         {
@@ -124,8 +139,20 @@ namespace
             make<App>();
             CHECK(xaml::Application::Current());
         });
-        CHECK(!xaml::Application::Current() && App::sequence == "SCLQR");
-        std::printf("result app %s\n", App::sequence.c_str());
+        CHECK(!xaml::Application::Current());
+        if (custom)
+        {
+            // The legacy process-wide metadata cache can still own the outer after
+            // the queue has stopped. Preserve the release point in the trace.
+            std::printf("metadata lifetime %s\n", App::sequence.c_str());
+            CHECK(App::sequence == "SCLQR" || (!factory && App::sequence == "SCLQ"));
+            std::puts("result metadata LegacyApp.Metric Label");
+        }
+        else
+        {
+            CHECK(App::sequence == "SCLQR");
+            std::printf("result app %s\n", App::sequence.c_str());
+        }
     }
 
     struct Island
@@ -315,7 +342,7 @@ int wmain(int argc, wchar_t** argv) try
         winrt_activation_handler = activate;
     }
     auto scenario = std::wstring_view(argv[1]);
-    if (scenario == L"app") application();
+    if (scenario == L"app" || scenario == L"metadata") application(scenario == L"metadata");
     else if (scenario == L"sequential" || scenario == L"concurrent") concurrent(scenario == L"concurrent");
     else roots(scenario == L"visible");
     CHECK(!!GetModuleHandleW(L"Microsoft.UI.Xaml.dll") == !factory);

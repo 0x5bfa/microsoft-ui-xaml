@@ -67,7 +67,10 @@ try {
         ReferenceAssemblyPaths = @(New-ProjectItem "$env:windir\Microsoft.NET\Framework64\v4.0.30319"; New-ProjectItem $metadata)
         ReferenceAssemblies = @($refs | ForEach-Object { New-ProjectItem $_ })
         XamlApplications = @()
-        XamlPages = @(New-ProjectItem "$pwd\View.xaml")
+        XamlPages = @(
+            New-ProjectItem "$pwd\View.xaml"
+            New-ProjectItem "$pwd\Custom.xaml"
+        )
         TargetPlatformMinVersion = '10.0.19041.0'
         IsPass1 = $true
         WindowsSdkPath = "$kit\"
