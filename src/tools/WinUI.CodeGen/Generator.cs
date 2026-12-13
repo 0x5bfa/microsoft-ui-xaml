@@ -231,15 +231,25 @@ internal sealed partial class Generator(GenerationInput input)
         if (property.Type == "UInt32" && uint.TryParse(s, NumberStyles.Integer, CultureInfo.InvariantCulture, out uint u))
             return $"winrt::box_value(std::uint32_t({u.ToString(CultureInfo.InvariantCulture)}u))";
         if (property.Type == "Double" && double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out double d)
-            && double.IsFinite(d)) return $"winrt::box_value(double({d:R}))";
+            && double.IsFinite(d)) return FormattableString.Invariant($"winrt::box_value(double({d:R}))");
+        if (property.Type == "Windows.Foundation.Point" &&
+            Regex.Match(s, @"^winrt::Point\(([^,]+),([^,]+)\)$") is { Success: true } point &&
+            float.TryParse(point.Groups[1].Value, NumberStyles.Float, CultureInfo.InvariantCulture, out float x) &&
+            float.TryParse(point.Groups[2].Value, NumberStyles.Float, CultureInfo.InvariantCulture, out float y) &&
+            float.IsFinite(x) && float.IsFinite(y))
+            return FormattableString.Invariant($"winrt::box_value({cpp}{{ float({x:R}), float({y:R}) }})");
         if (property.Type == "Double" && s is "std::numeric_limits<double>::infinity()"
             or "std::numeric_limits<double>::max()" or "-std::numeric_limits<double>::max()"
             or "std::numeric_limits<double>::quiet_NaN()")
             return $"winrt::box_value({s})";
         // A named C++ constant stays in the owning component. Never paste arbitrary IDL into C++.
-        if (s == owner + "::sc_default" + property.Name || Regex.IsMatch(s, @"^c_[A-Za-z_]\w*$"))
+        if (s == owner + "::sc_default" + property.Name || s == owner + "::s_default" + property.Name ||
+            (s == owner + "::s_defaultAnchorRatio" && property.Name is "HorizontalAnchorRatio" or "VerticalAnchorRatio") ||
+            Regex.IsMatch(s, @"^c_[A-Za-z_]\w*$"))
             return $"::mux::runtime::box(static_cast<{cpp}>(D::Default{property.Name}()))";
-        string enumPrefix = "winrt::" + property.Type.Split('.')[^1] + "::";
+        string enumPrefix = "winrt::" + property.Type.Replace(".", "::") + "::";
+        if (!s.StartsWith(enumPrefix, StringComparison.Ordinal))
+            enumPrefix = "winrt::" + property.Type.Split('.')[^1] + "::";
         if (s.StartsWith(enumPrefix, StringComparison.Ordinal) && Regex.IsMatch(s[enumPrefix.Length..], @"^[a-zA-Z_]\w*$"))
             return $"winrt::box_value({cpp}::{s[enumPrefix.Length..]})";
         throw new InvalidDataException($"{property.Name}: invalid {property.Type} default '{s}'");

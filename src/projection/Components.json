@@ -375,6 +375,7 @@
   "Media.RotateTransform": "",
   "Media.SkewTransform": "",
   "Controls.Primitives.CornerRadiusFilterConverter": "Convert ConvertBack",
+  "Media.RadialGradientBrush": "GradientStops",
   "Media.XamlCompositionBrushBase": "CompositionBrush OnConnected OnDisconnected",
   "Media.AcrylicBrush": "",
   "Controls.IconSourceElement": "",

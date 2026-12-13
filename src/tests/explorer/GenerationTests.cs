@@ -62,6 +62,10 @@ public sealed class GenerationTests
         StringAssert.Contains(types, "case 540: return construct<winrt::Microsoft::UI::Xaml::Controls::Button>();");
         StringAssert.Contains(Generated("Controls.Button.mux.g.h"),
             "#include \"controls/ButtonBase/ButtonBase.mux.h\"");
+        var radial = Generated("Media.RadialGradientBrush.mux.g.h");
+        StringAssert.Contains(radial, "winrt::box_value(winrt::Windows::Foundation::Point{ float(0.5), float(0.5) })");
+        StringAssert.Contains(radial, "winrt::box_value(winrt::Microsoft::UI::Composition::CompositionColorSpace::Auto)");
+        StringAssert.Contains(Generated("Controls.Primitives.ScrollPresenter.mux.g.h"), "static_cast<double>(D::DefaultHorizontalAnchorRatio())");
         var number = Generated("Controls.NumberBox.mux.g.h");
         StringAssert.Contains(number, "winrt::box_value(std::numeric_limits<double>::max())");
         StringAssert.Contains(number, "winrt::box_value(-std::numeric_limits<double>::max())");
