@@ -53,7 +53,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     Image::Size Image::scaled(Frame const& bitmap, Size available)
     {
-        if (!bitmap.pixels) return {};
+        if (!bitmap.width || !bitmap.height) return {};
         Size natural{ float(bitmap.width), float(bitmap.height) };
         auto mode = Stretch();
         if (mode == Media::Stretch::None || (!std::isfinite(available.Width) && !std::isfinite(available.Height)))
@@ -88,8 +88,40 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void Image::render(Surface& surface, Rect const& rect, double opacity)
     {
         auto bitmap = frame();
-        if (!bitmap.pixels || !rect.Width || !rect.Height) return;
+        if (!bitmap.width || !bitmap.height || !rect.Width || !rect.Height) return;
         auto size = scaled(bitmap, { rect.Width, rect.Height });
+        if (auto source = Source().try_as<Media::Imaging::VirtualSurfaceImageSource>())
+        {
+            auto area = rect;
+            if (auto owner = host())
+            {
+                auto inverse = world_transform();
+                if (inverse.Invert())
+                {
+                    auto root = owner->root.Size();
+                    float left = INFINITY, top = INFINITY, right = -INFINITY, bottom = -INFINITY;
+                    for (auto x : { 0.f, root.Width })
+                        for (auto y : { 0.f, root.Height })
+                        {
+                            auto p = inverse.TransformPoint({ x, y });
+                            left = std::min(left, p.x);
+                            top = std::min(top, p.y);
+                            right = std::max(right, p.x);
+                            bottom = std::max(bottom, p.y);
+                        }
+                    left = std::max(0.f, left);
+                    top = std::max(0.f, top);
+                    area = { left, top, std::max(0.f, std::min(right, rect.Width) - left),
+                        std::max(0.f, std::min(bottom, rect.Height) - top) };
+                }
+            }
+            auto sx = bitmap.width / size.Width, sy = bitmap.height / size.Height;
+            get_self<SourceNode>(source.as<Media::ImageSource>())->visible_region({
+                (area.X - (rect.Width - size.Width) * .5f) * sx,
+                (area.Y - (rect.Height - size.Height) * .5f) * sy,
+                area.Width * sx, area.Height * sy });
+        }
+        if (!bitmap.pixels) return;
         auto grid = NineGrid();
         Surface::Fill fill{ rect };
         auto mask = tint.get();

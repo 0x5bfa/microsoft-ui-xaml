@@ -96,8 +96,9 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
     {
         auto source = ImageSource();
         if (!source || opacity <= 0 || bounds.Width <= 0 || bounds.Height <= 0) return {};
-        auto bitmap = get_self<implementation::ImageSource>(source)->frame();
-        if (!bitmap.pixels || !bitmap.width || !bitmap.height || bitmap.width > bitmap.pixels.Length() / 4 / bitmap.height) return {};
+        auto node = get_self<implementation::ImageSource>(source);
+        auto bitmap = node->frame();
+        if (!bitmap.width || !bitmap.height) return {};
         auto transform = mapping(bounds.Width, bounds.Height, float(bitmap.width), float(bitmap.height));
         if (!transform.IsInvertible()) return {};
 
@@ -107,15 +108,23 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
         auto rect = D2D1::RectF(0, 0, float(bitmap.width), float(bitmap.height));
         auto inverse = transform;
         inverse.Invert();
+        float left = INFINITY, top = INFINITY, right = -INFINITY, bottom = -INFINITY;
         for (auto x : { 0.f, bounds.Width })
             for (auto y : { 0.f, bounds.Height })
             {
                 auto p = inverse.TransformPoint({ x, y });
+                left = std::min(left, p.x);
+                top = std::min(top, p.y);
+                right = std::max(right, p.x);
+                bottom = std::max(bottom, p.y);
                 if (p.x < -.001f) rect.left = -1;
                 if (p.y < -.001f) rect.top = -1;
                 if (p.x > bitmap.width + .001f) rect.right = float(bitmap.width) + 1;
                 if (p.y > bitmap.height + .001f) rect.bottom = float(bitmap.height) + 1;
             }
+
+        node->visible_region({ left, top, right - left, bottom - top });
+        if (!bitmap.pixels || bitmap.width > bitmap.pixels.Length() / 4 / bitmap.height) return {};
 
         // Drawing may run after the brush and its source have been released.
         return [bitmap, transform, rect, opacity](ID2D1RenderTarget* target)
