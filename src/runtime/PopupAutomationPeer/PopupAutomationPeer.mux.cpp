@@ -50,6 +50,17 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
             auto child = value.Child();
             return value.IsOpen() && child ? Node::node(child).absolute() : Rect{};
         }
+        bool IsOffscreenCore() override
+        {
+            auto value = popup();
+            if (!value.IsOpen() || !value.Child()) return true;
+            if (value.IsConstrainedToRootBounds()) return FrameworkElementAutomationPeer::IsOffscreenCore();
+            // A windowed popup may be completely outside the parent island.
+            auto root = value.XamlRoot();
+            auto bounds = GetBoundingRectangleCore();
+            return !root || !root.IsHostVisible() || value.Visibility() != Xaml::Visibility::Visible ||
+                value.Child().Visibility() != Xaml::Visibility::Visible || bounds.Width <= 0 || bounds.Height <= 0;
+        }
         collections::IVector<Peer> GetChildrenCore() override
         {
             auto peers = single_threaded_vector<Peer>();
@@ -94,17 +105,44 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
+    using FactoryPeer = Automation::Peers::FrameworkElementAutomationPeer;
+
+    static Automation::Peers::AutomationPeer root_peer(Popup& popup)
+    {
+        auto root = popup.XamlRoot();
+        auto content = root ? root.Content() : nullptr;
+        if (!content || content == popup.self() || popup.visual_parent()) return nullptr;
+        if (auto peer = FactoryPeer::CreatePeerForElement(content)) return peer;
+        // Match the HWND fragment root used by AutomationConnection when
+        // root content is a layout-only panel without a control peer.
+        auto element = content.try_as<Xaml::FrameworkElement>();
+        if (!element) return nullptr;
+        FactoryPeer peer(element);
+        Popup::node(content).peer.set(peer);
+        return peer;
+    }
+
     Popup::Peer Popup::OnCreateAutomationPeer()
     {
-        return make_self<Automation::Peers::implementation::PopupAutomationPeer>(self().as<Primitives::Popup>()).as<Peer>();
+        auto result = make_self<Automation::Peers::implementation::PopupAutomationPeer>(self().as<Primitives::Popup>()).as<Peer>();
+        if (IsOpen()) result.SetParent(root_peer(*this));
+        return result;
     }
 
     void Popup::announce(bool opened)
     {
         using Event = Automation::Peers::AutomationEvents;
-        if (!modal() && !IsLightDismissEnabled()) return;
+        using Change = Automation::Peers::AutomationStructureChangeType;
         auto event = opened ? Event::WindowOpened : Event::WindowClosed;
-        if (Peer::ListenerExists(event))
-            Automation::Peers::FrameworkElementAutomationPeer::CreatePeerForElement(self()).RaiseAutomationEvent(event);
+        bool notify = (modal() || IsLightDismissEnabled()) && Peer::ListenerExists(event);
+        bool structure = Peer::ListenerExists(Event::StructureChanged);
+        auto current = peer.get();
+        if (!current && !notify && !structure) return;
+        if (!current) current = FactoryPeer::CreatePeerForElement(self());
+        auto parent = root_peer(*this);
+        if (opened && parent) current.SetParent(parent);
+        if (notify) current.RaiseAutomationEvent(event);
+        if (structure && parent) parent.RaiseStructureChangedEvent(opened ? Change::ChildAdded : Change::ChildRemoved, current);
+        if (!opened && !visual_parent()) current.SetParent(nullptr);
     }
 }

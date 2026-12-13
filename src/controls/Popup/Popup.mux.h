@@ -53,7 +53,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         weak_ref<Visual> previousFocus;
         Xaml::FocusState previousState{};
         Mode actual{};
-        bool openedOnce{}, syncing{}, disconnecting{}, transitionsApplied{};
+        bool openedOnce{}, syncing{}, disconnecting{}, transitionsApplied{}, announced{};
         Link backdropLink{ nullptr };
         weak_ref<Media::SystemBackdrop> connectedBackdrop;
         mux::runtime::Container layer{ nullptr };

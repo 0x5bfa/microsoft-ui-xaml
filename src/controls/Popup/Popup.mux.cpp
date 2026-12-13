@@ -194,7 +194,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
                 if (allowFocus) tab_stops(next, nullptr, stops, visited);
                 if (!stops.empty()) stops.front().Focus(Xaml::FocusState::Programmatic);
             }
-            if (IsOpen() && Child() == next) announce(true);
+            if (IsOpen() && Child() == next && !std::exchange(announced, true)) announce(true);
         }
         if (failure) std::rethrow_exception(failure);
     }
@@ -232,7 +232,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
             }
         });
         previousFocus = {};
-        attempt([&] { announce(false); });
+        if (std::exchange(announced, false)) attempt([&] { announce(false); });
         if (auto callback = onDismissed) attempt(callback);
         if (failure) std::rethrow_exception(failure);
     }
