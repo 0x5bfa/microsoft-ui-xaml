@@ -11,6 +11,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
     {
         ~ButtonBase();
         void replaced(Property const&, Object const&, Object const&) override;
+        void changing_root(bool live) override;
+        void subscribe_command(Input::ICommand const&);
+        void unsubscribe_command(Input::ICommand const&);
         void refresh_command();
         void update_state(bool) override;
         void prepare() override;
@@ -27,8 +30,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         void pressed(bool);
         void invoke() override;
         virtual void clicked() {}
-        event_token command_token{};
+        std::optional<event_token> command_token;
         weak_ref<Input::ICommand> subscribed;
+        uint64_t commandRevision{};
         mux::runtime::Key pressedKey{};
     };
 }
