@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/ResourceManagerRequestedEventArgs/ResourceManagerRequestedEventArgs.mux.h"
 #include "XamlReader.mux.h"
 #include "Syntax.h"
 #include "runtime/XamlBindingHelper/XamlBindingHelper.mux.h"
@@ -508,7 +509,8 @@ namespace mux::runtime::markup::syntax
         mrt::ResourceMap resources{ nullptr };
         try
         {
-            resources = mrt::ResourceManager().MainResourceMap().TryGetSubtree(address.AbsoluteUri());
+            auto manager = xaml::implementation::ResourceManagerRequestedEventArgs::request();
+            resources = manager.MainResourceMap().TryGetSubtree(address.AbsoluteUri());
         }
         catch (hresult_error const& error)
         {

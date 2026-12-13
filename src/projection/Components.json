@@ -132,6 +132,7 @@
   "Automation.Peers.ButtonAutomationPeer": "Invoke",
   "Automation.Peers.NavigationViewAutomationPeer": "",
   "UnhandledExceptionEventArgs": "*",
+  "ResourceManagerRequestedEventArgs": "*",
   "Application": "LoadComponent Current Start Resources DebugSettings RequestedTheme FocusVisualKind HighContrastAdjustment Exit RequiresPointerMode DispatcherShutdownMode OnLaunched OnActivated OnFileActivated OnSearchActivated OnShareTargetActivated OnFileOpenPickerActivated OnFileSavePickerActivated OnCachedFileUpdaterActivated OnBackgroundActivated OnWindowCreated",
   "PropertyMetadata": "*",
   "XamlRoot": "*",

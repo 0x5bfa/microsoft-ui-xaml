@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/ResourceManagerRequestedEventArgs/ResourceManagerRequestedEventArgs.mux.h"
 #include "runtime/UnhandledExceptionEventArgs/UnhandledExceptionEventArgs.mux.h"
 #include "runtime/DebugSettings/DebugSettings.mux.h"
 #include "runtime/Application/Application.mux.h"
@@ -62,6 +63,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         {
             Xaml::Application current{ nullptr };
             Xaml::ResourceDictionary system{ nullptr };
+            ResourceManagerRequestedEventArgs::Manager manager{ nullptr };
+            bool requestingManager{};
             bool attemptedSystemLoad{};
             bool starting{}, running{}, exiting{}, universal{};
             std::unique_ptr<CoreEvents> events;
@@ -133,6 +136,23 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     }
 
     Application::App Application::Current() { return state.current; }
+
+    ResourceManagerRequestedEventArgs::Manager ResourceManagerRequestedEventArgs::request()
+    {
+        namespace mrt = winrt::Microsoft::Windows::ApplicationModel::Resources;
+        if (state.manager) return state.manager;
+        auto app = state.current;
+        // A lookup in the event handler itself must not raise a second request.
+        if (!app || state.requestingManager) return mrt::ResourceManager();
+        state.requestingManager = true;
+        struct Reset { ~Reset() { state.requestingManager = false; } } reset;
+        auto args = make<ResourceManagerRequestedEventArgs>();
+        get_self<Application>(app)->m_ResourceManagerRequested(app, args);
+        auto manager = args.CustomResourceManager();
+        if (!manager) manager = mrt::ResourceManager();
+        if (app == state.current) state.manager = manager;
+        return manager;
+    }
 
     bool Application::unhandled(hresult code, hstring const& message)
     {
