@@ -5,6 +5,19 @@ namespace WinUI.CodeGen;
 
 internal static class Candidate
 {
+    // A class can exist in both channels while some of its members are
+    // declared only in Preview. Keep the implementation list in one place.
+    internal static string[] Methods(string value, bool preview)
+    {
+        var names = value.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        int marker = Array.IndexOf(names, "@preview");
+        if (marker < 0) return names;
+        if (marker == names.Length - 1 || names.Any(name => name != "@preview" && (name == "*" || name.StartsWith('@'))) ||
+            Array.LastIndexOf(names, "@preview") != marker)
+            throw new InvalidDataException($"Invalid channel-specific method list '{value}'");
+        return preview ? [.. names[..marker], .. names[(marker + 1)..]] : names[..marker];
+    }
+
     internal static void Prepare(string source, string build, bool preview)
     {
         const string prefix = "Microsoft.UI.Xaml";
@@ -41,7 +54,7 @@ internal static class Candidate
             if (entry.Value is "@auto" or "@auto @fields") header = $"{name}.mux.g.h";
             else if (!File.Exists(Path.Combine(source, "src", header))) throw new FileNotFoundException(header);
             return new Component(isPrivate ? name : $"{prefix}.{name}", header, entry.Value == "*",
-                entry.Value.Split(' ', StringSplitOptions.RemoveEmptyEntries));
+                Methods(entry.Value, preview));
         }).ToArray();
         var pairs = new[] { "controls.controls", "coretypes" }.Select(name =>
         {

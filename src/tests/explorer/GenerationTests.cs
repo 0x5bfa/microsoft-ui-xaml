@@ -32,6 +32,17 @@ public sealed class GenerationTests
     }
 
     [TestMethod]
+    public void ChannelSpecificMembers()
+    {
+        const string methods = "Common @preview CustomSort Refresh";
+        CollectionAssert.AreEqual(new[] { "Common" }, WinUI.CodeGen.Candidate.Methods(methods, false));
+        CollectionAssert.AreEqual(new[] { "Common", "CustomSort", "Refresh" }, WinUI.CodeGen.Candidate.Methods(methods, true));
+        Assert.AreEqual(0, WinUI.CodeGen.Candidate.Methods("@preview Refresh", false).Length);
+        foreach (var invalid in new[] { "Refresh @preview", "@preview A @preview B", "@auto @preview A" })
+            Assert.ThrowsExactly<InvalidDataException>(() => WinUI.CodeGen.Candidate.Methods(invalid, true));
+    }
+
+    [TestMethod]
     public void NativeDescriptors()
     {
         StringAssert.Contains(Generated("Controls.Button.mux.g.h"),
