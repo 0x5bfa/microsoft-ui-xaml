@@ -1,0 +1,23 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Debug" />
+    <BuildType Name="DebugFinal" />
+    <BuildType Name="Release" />
+    <BuildType Name="ReleaseFinal" />
+    <Platform Name="x64" />
+  </Configurations>
+  <Folder Name="/Compiler/">
+    <Project Path="src/compiler/WinUI.Compiler.csproj">
+      <Platform Project="x64" />
+    </Project>
+  </Folder>
+  <Folder Name="/Tools/">
+    <Project Path="src/tools/WinUI.CodeGen/WinUI.CodeGen.csproj">
+      <Platform Project="x64" />
+    </Project>
+  </Folder>
+  <Folder Name="/Projection/">
+    <Project Path="src/projection/WinUI.Metadata.vcxproj" />
+    <Project Path="src/projection/WinUI.Projection.vcxproj" />
+  </Folder>
+</Solution>

@@ -291,3 +291,4 @@
 "tools/run-clang-tidy.ps1","manual or dynamic","caller","continue","generated files or diagnostics","src/tools"
 "tools/run-tests-on-vm.ps1",".github/skills/code-coverage-calculation/scripts/Step2-Instrument-Payload.ps1:116;.github/skills/code-coverage-calculation/scripts/Step3-Invoke-VmCoverageRun.ps1:14;.github/skills/code-coverage-calculation/scripts/Step4-Restore-Payload.ps1:12;.github/skills/code-coverage-calculation/SKILL.md:54;.github/skills/test-on-vm/SKILL.md:8;test/scripts/runtests.Tests.ps1:184;tools/Set-VmCredential.ps1:7","caller","VMName;Platform;Configuration;Credential;SkipPayload;Mode","payload or test results","src/tests and eng/ci"
 "eng/ci/Test-BuildInventory.ps1","eng/ci","all","Git index, build-inventory.csv","migration coverage","keep in CI through M5"
+"WinUI.slnx","Build.cmd, Visual Studio and CI","x64 Debug/Release, Preview/Final","candidate project graph","DLL, tools, sample and tests","keep as product entry point"

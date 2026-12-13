@@ -1,0 +1,49 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project>
+  <ItemGroup>
+    <ProjectionInput Include="$(WinUIMetadata)core\Microsoft.UI.Xaml.winmd;$(WinUIMetadata)Microsoft.UI.Xaml.Controls.g.winmd" />
+    <ProjectionReference Include="$(WinUIMetadata)core\Microsoft.UI.winmd;$(WinUIMetadata)core\Microsoft.Foundation.winmd;$(WinUIMetadata)core\Microsoft.Graphics.winmd;@(DependencyMetadata)" />
+    <ProjectionInputs Include="@(ProjectionInput);@(ProjectionReference);$(CppWinRTExe);$(MSBuildThisFileFullPath);$(WinUIRepository)Directory.Packages.props" />
+    <GenerationInput Include="$(WinUIRepository)src\tests\runtime\Candidate.json;$(WinUICodeGen);$(MSBuildThisFileFullPath)" />
+    <StableIndex Include="$(WinUIRepository)dxaml\xcp\tools\XCPTypesAutoGen\XamlGen\StableXbf*Indexes.g.csv" />
+    <AuthoringInput Include="$(WinUIMetadata)authoring\microsoft.ui.xaml.coretypes.winmd;$(WinUIMetadata)authoring\microsoft.ui.xaml.controls.controls.winmd" />
+  </ItemGroup>
+  <Target Name="PrepareCandidate" Inputs="@(GenerationInput)" Outputs="$(WinUICandidate)config.json;$(WinUICandidate)types.txt">
+    <Exec Command="dotnet &quot;$(WinUICodeGen)&quot; prepare &quot;$(WinUIRepository).&quot; &quot;$(WinUIOutput).&quot;" />
+  </Target>
+  <Target Name="CheckProjectionOutputs" DependsOnTargets="PrepareCandidate">
+    <!-- cppwinrt and CodeGen preserve timestamps when the content is unchanged. -->
+    <ItemGroup>
+      <ProjectionFile Include="$(WinUICandidate)gen\module.g.cpp;$(WinUICandidate)deps\winrt\base.h;$(WinUICandidate)stubs\Application.h" />
+    </ItemGroup>
+    <Delete Files="$(WinUIObj)projection.stamp" Condition="!Exists('%(ProjectionFile.Identity)')" />
+    <ReadLinesFromFile File="$(WinUICandidate)mux\WinUI.outputs" Condition="Exists('$(WinUICandidate)mux\WinUI.outputs')">
+      <Output TaskParameter="Lines" ItemName="GeneratedName" />
+    </ReadLinesFromFile>
+    <Delete Files="$(WinUIObj)candidate.stamp" Condition="!Exists('$(WinUICandidate)mux\WinUI.outputs') or !Exists('$(WinUICandidate)mux\%(GeneratedName.Identity)')" />
+  </Target>
+  <Target Name="GenerateCppProjection" DependsOnTargets="CheckProjectionOutputs"
+          Inputs="@(ProjectionInputs);$(WinUICandidate)types.txt"
+          Outputs="$(WinUIObj)projection.stamp">
+    <ReadLinesFromFile File="$(WinUICandidate)types.txt">
+      <Output TaskParameter="Lines" ItemName="ComponentName" />
+    </ReadLinesFromFile>
+    <GetFileHash Files="$(CppWinRTExe)">
+      <Output TaskParameter="Hash" PropertyName="CppWinRTHash" />
+    </GetFileHash>
+    <Error Condition="'$(CppWinRTHash)' != '5779330B2E07D4A2C77BDB7AE39022FE76B561400CBCCE95FE0E16194BB178BA'" Text="Unexpected C++/WinRT tool hash" />
+    <Exec WorkingDirectory="$(WinUICandidate)" Command="&quot;$(CppWinRTExe)&quot; -input @(ProjectionInput->'&quot;%(Identity)&quot;', ' ') -reference sdk -reference @(ProjectionReference->'&quot;%(Identity)&quot;', ' ') -include @(ComponentName, ' ') -name Microsoft.UI.Xaml -prefix -component stubs -output gen -optimize -base" />
+    <Exec WorkingDirectory="$(WinUICandidate)" Command="&quot;$(CppWinRTExe)&quot; -input sdk -input @(ProjectionReference->'&quot;%(Identity)&quot;', ' ') -reference @(ProjectionInput->'&quot;%(Identity)&quot;', ' ') -output deps -base" />
+    <Touch Files="$(WinUIObj)projection.stamp" AlwaysCreate="true" />
+  </Target>
+  <Target Name="GenerateCandidate" BeforeTargets="Build" DependsOnTargets="GenerateCppProjection"
+          Inputs="$(WinUIObj)projection.stamp;@(GenerationInput);@(StableIndex);@(AuthoringInput);$(WinUICandidate)config.json"
+          Outputs="$(WinUIObj)candidate.stamp">
+    <Exec Command="dotnet &quot;$(WinUICodeGen)&quot; generate &quot;$(WinUICandidate)config.json&quot;" />
+    <Touch Files="$(WinUIObj)candidate.stamp" AlwaysCreate="true" />
+  </Target>
+  <Target Name="CleanProjection" AfterTargets="Clean">
+    <RemoveDir Directories="$(WinUICandidate)gen;$(WinUICandidate)deps;$(WinUICandidate)stubs;$(WinUICandidate)mux;$(WinUIObj)" />
+    <Delete Files="$(WinUICandidate)types.txt;$(WinUICandidate)config.json" />
+  </Target>
+</Project>
