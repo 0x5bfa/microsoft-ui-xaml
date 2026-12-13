@@ -28,9 +28,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         label.VerticalAlignment(Xaml::VerticalAlignment::Center);
         face.Children().Append(label);
         // Use the editor's normal input, selection and IME paths when present.
-        if (try_get_activation_factory<Controls::TextBox, Controls::ITextBoxFactory>())
+        if (auto factory = try_get_activation_factory<Controls::TextBox, Controls::ITextBoxFactory>())
         {
-            Controls::TextBox text;
+            Object inner{ nullptr };
+            auto text = factory.CreateInstance(nullptr, inner);
             text.Name(L"EditableText");
             text.Margin({ 0, 0, 28, 0 });
             face.Children().Append(text);
