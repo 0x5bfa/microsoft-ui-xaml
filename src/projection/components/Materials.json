@@ -1,3 +1,4 @@
 {
-  "Microsoft.UI.Private.Media.MaterialHelperTestApi": "SimulateDisabledByPolicy IgnoreAreEffectsFast"
+  "Microsoft.UI.Private.Media.MaterialHelperTestApi": "SimulateDisabledByPolicy IgnoreAreEffectsFast",
+  "Microsoft.UI.Private.Media.AcrylicTestApi": "AcrylicBrush IsUsingAcrylicBrush CompositionBrush NoiseBrush ForceCreateAcrylicBrush"
 }

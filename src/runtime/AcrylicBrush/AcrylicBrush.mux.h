@@ -4,6 +4,7 @@
 #pragma once
 
 #include "Media.AcrylicBrush.mux.g.h"
+#include "runtime/MaterialHelperTestApi/MaterialResources.h"
 
 namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {
@@ -18,5 +19,24 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
         }
         static double DefaultTintOpacity() { return 1.; }
         static winrt::Windows::Foundation::TimeSpan DefaultTintTransitionDuration() { return std::chrono::milliseconds(500); }
+
+        void OnConnected() override;
+        void OnDisconnected() override;
+        void changed(Property const&) override;
+        void create(bool crossFade, bool force = false);
+        bool usingAcrylic{};
+        mux::runtime::tracker_ref<UI::Composition::CompositionSurfaceBrush> noise{ tracking };
+
+    private:
+        using Color = winrt::Windows::UI::Color;
+        struct Colors { Color tint, luminosity; };
+        Colors colors();
+        void update();
+        void animate(hstring const&, Color);
+        void cancel_transition();
+        bool connected{}, opaque{}, crossFading{};
+        MaterialSubscription materials;
+        UI::Composition::CompositionScopedBatch::Completed_revoker completion;
+        uint64_t generation{};
     };
 }
