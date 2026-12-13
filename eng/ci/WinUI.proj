@@ -43,10 +43,37 @@
            Text="Provide WinUIReferenceRoot pointing to the archived revision directory." />
     <MSBuild Projects="$(WinUITests)compatibility\IslandApp\IslandApp.vcxproj"
              Properties="Configuration=$(Configuration);Platform=x64;WinUIReferenceRoot=$(WinUIReferenceRoot)" />
-    <ItemGroup>
-      <Scenario Include="LegacyApp" />
-      <Scenario Include="XamlIslands" Options="-Group $(IslandGroup)" />
-    </ItemGroup>
-    <Exec Command="pwsh -NoProfile -File &quot;$(WinUITests)compatibility\Test-%(Scenario.Identity).ps1&quot; %(Scenario.Options) -Snapshot &quot;$(WinUIReferenceRoot)\$(WinUIChannel)&quot; -Client &quot;$(WinUIOutput)comparison&quot; -Candidate &quot;$(WinUICandidate).&quot; -Output &quot;$(Results)$(RunId)\%(Scenario.Identity)&quot;" />
+    <Error Condition="'$(IslandGroup)' != 'All' and '$(IslandGroup)' != 'Functional' and '$(IslandGroup)' != 'Rendering'"
+           Text="Choose All, Functional or Rendering for IslandGroup." />
+    <Error Condition="'$(FrozenM1Client)' != '' and '$(BaselineOnly)' == 'true'" Text="Supply a frozen client or select baseline-only islands." />
+    <PropertyGroup>
+      <ComparisonProject>$(WinUITests)compatibility\WinUI.Compatibility.Tests.csproj</ComparisonProject>
+      <ComparisonOutput>$(Results)$(RunId)</ComparisonOutput>
+      <IslandFilter>TestCategory=XamlIslands</IslandFilter>
+      <IslandFilter Condition="'$(IslandGroup)' != 'All'">TestCategory=$(IslandGroup)</IslandFilter>
+      <IslandCount>17</IslandCount>
+      <IslandCount Condition="'$(IslandGroup)' == 'Functional'">10</IslandCount>
+      <IslandCount Condition="'$(IslandGroup)' == 'Rendering'">7</IslandCount>
+      <ComparisonFilter>TestCategory=LegacyApp|$(IslandFilter)</ComparisonFilter>
+      <ExpectedCount>$([MSBuild]::Add($(IslandCount), 2))</ExpectedCount>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(BaselineOnly)' == 'true'">
+      <ComparisonFilter>$(IslandFilter)</ComparisonFilter>
+      <ExpectedCount>$(IslandCount)</ExpectedCount>
+      <IsBaseline>true</IsBaseline>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(FrozenM1Client)' != ''">
+      <ComparisonFilter>Name=SameClient</ComparisonFilter>
+      <ExpectedCount>1</ExpectedCount>
+    </PropertyGroup>
+    <!-- Evaluate the build separately so a first restore imports the test SDK's generated targets. -->
+    <MSBuild Projects="$(ComparisonProject)" Targets="Restore" Properties="MSBuildRestoreSessionId=$(RunId)" />
+    <MSBuild Projects="$(ComparisonProject)" Targets="Build" />
+    <Exec EnvironmentVariables="WINUI_REFERENCE=$(WinUIReferenceRoot)\$(WinUIChannel);WINUI_COMPARISON_RESULTS=$(ComparisonOutput);WINUI_BASELINE_ONLY=$(IsBaseline);WINUI_FROZEN_CLIENT=$(FrozenM1Client)"
+          Command="dotnet vstest &quot;$(WinUIBin)WinUI.Compatibility.Tests\WinUI.Compatibility.Tests.dll&quot; /TestCaseFilter:&quot;$(ComparisonFilter)&quot; /ResultsDirectory:&quot;$(ComparisonOutput)&quot; /Logger:&quot;trx;LogFileName=Comparison.trx&quot;" />
+    <XmlPeek XmlInputPath="$(ComparisonOutput)\Comparison.trx" Query="//*[local-name()='Counters']/@passed">
+      <Output TaskParameter="Result" PropertyName="PassedCount" />
+    </XmlPeek>
+    <Error Condition="'$(PassedCount)' != '$(ExpectedCount)'" Text="Expected $(ExpectedCount) comparison tests, passed $(PassedCount)." />
   </Target>
 </Project>
