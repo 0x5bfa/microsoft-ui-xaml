@@ -62,6 +62,8 @@
   "Automation.Peers.TimePickerFlyoutPresenterAutomationPeer": "",
   "Automation.Peers.ListPickerFlyoutPresenterAutomationPeer": "",
   "Automation.Peers.PickerFlyoutPresenterAutomationPeer": "",
+  "Automation.Peers.PivotAutomationPeer": "CanSelectMultiple IsSelectionRequired GetSelection HorizontallyScrollable VerticallyScrollable HorizontalScrollPercent VerticalScrollPercent HorizontalViewSize VerticalViewSize Scroll SetScrollPercent",
+  "Automation.Peers.PivotItemDataAutomationPeer": "IsSelected SelectionContainer Select AddToSelection RemoveFromSelection ScrollIntoView Realize",
   "Automation.Peers.PivotItemAutomationPeer": "",
   "Automation.Peers.ButtonBaseAutomationPeer": "",
   "Automation.Peers.ButtonAutomationPeer": "Invoke",

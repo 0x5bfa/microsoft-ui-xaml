@@ -9,6 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct Pivot : generated::PivotT<Pivot>
     {
+        Peer OnCreateAutomationPeer() override;
         static bool DefaultIsHeaderItemsCarouselEnabled() { return true; }
         static int32_t DefaultSelectedIndex() { return -1; }
         bool IsItemItsOwnContainerOverride(Object const& item) override { return !!item.try_as<Controls::PivotItem>(); }
