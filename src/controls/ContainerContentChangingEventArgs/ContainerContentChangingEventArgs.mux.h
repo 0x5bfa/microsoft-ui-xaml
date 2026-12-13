@@ -29,7 +29,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         mux::runtime::tracker_ref<IInspectable> item{ tracking };
         mux::runtime::tracker_ref<Callback> callback{ tracking };
         int32_t index{};
-        bool recycling{};
+        bool recycling{}, setContent{};
     private:
         uint32_t phase{};
         bool handled{};

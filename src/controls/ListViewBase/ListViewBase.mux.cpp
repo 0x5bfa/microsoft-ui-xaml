@@ -150,6 +150,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void ListViewBase::items_changed(Change const& change)
     {
+        ++revision;
         auto action = change.CollectionChange();
         auto at = action == Action::Reset ? -1 : int32_t(change.Index());
         auto rebase = [&](int32_t& index)
@@ -268,13 +269,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (auto existing = ContainerFromIndex(int32_t(index))) return existing;
         constexpr auto event = L"Microsoft.UI.Xaml.Controls.ListViewBase.ChoosingItemContainer";
         auto item = Items().GetAt(index);
-        if (!has_handler(event) || item.try_as<Row>()) return ItemsControl::realize(index, prepare);
+        if (!has_handler(event) || overridable().IsItemItsOwnContainerOverride(item))
+            return ItemsControl::realize(index, prepare);
+        auto before = revision;
         auto args = make_self<ChoosingItemContainerEventArgs>();
         args->index = int32_t(index);
         args->item.set(item);
         using Args = Controls::ChoosingItemContainerEventArgs;
         raise<ListHandler<Args>>(event, self().as<List>(), args.as<Args>());
-        if (repeat || index >= Items().Size() || !mux::runtime::same_item(item, Items().GetAt(index))) return nullptr;
+        if (repeat || before != revision || index >= Items().Size() || !mux::runtime::same_item(item, Items().GetAt(index))) return nullptr;
         auto row = args->ItemContainer();
         if (!row) return ItemsControl::realize(index, prepare);
         if (IndexFromContainer(row) >= 0 || node(row).visual_parent()) throw hresult_invalid_argument();
@@ -284,7 +287,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         slot->item.set(item);
         slot->container.set(row);
         slots[index] = std::move(slot);
-        if (args->IsContainerPrepared()) prepared = row;
+        rowState.insert_or_assign(get_abi(row), RowState{ int32_t(index), args->IsContainerPrepared() });
         if (prepare) overridable().PrepareContainerForItemOverride(row, item);
         return row;
     }
@@ -309,9 +312,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 slots[index]->header = group.header.get();
                 break;
             }
-        bool alreadyPrepared = prepared.get() == row;
-        if (alreadyPrepared) prepared = {};
-        if (!alreadyPrepared && !has_handler(L"Microsoft.UI.Xaml.Controls.ListViewBase.ContainerContentChanging"))
+        auto& state = rowState.try_emplace(get_abi(row), RowState{ index }).first->second;
+        bool alreadyPrepared = std::exchange(state.prepared, false);
+        bool defer = !alreadyPrepared && container != item && defer_content();
+        if (!alreadyPrepared && !defer && !has_handler(L"Microsoft.UI.Xaml.Controls.ListViewBase.ContainerContentChanging"))
             Selector::PrepareContainerForItemOverride(container, item);
         else
         {
@@ -324,7 +328,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 row.ContentTemplateSelector(ItemTemplateSelector());
             }
             bind_row(row, index);
-            auto handled = content_changing(row, item, index, false);
+            if (!alreadyPrepared && container != item && (row.ContentTemplate() || row.Template()))
+                row.ApplyTemplate();
+            if (IndexFromContainer(row) != index) return;
+            auto handled = content_changing(row, item, index, false, defer);
             if (!handled && !alreadyPrepared && container != item && IndexFromContainer(row) == index)
             {
                 row.DataContext(item);
@@ -338,24 +345,74 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (auto row = container.try_as<Row>())
         {
             std::erase_if(phases, [&](auto const& phase) { return phase->args.get().ItemContainer() == row; });
-            content_changing(row, nullptr, -1, true);
+            auto old = rowState.extract(get_abi(row));
+            if (!old.empty() && old.mapped().placeholder) placeholder(row, false);
+            content_changing(row, item, old.empty() ? -1 : old.mapped().index, true);
         }
         Selector::ClearContainerForItemOverride(container, item);
     }
 
-    bool ListViewBase::content_changing(Row const& row, Object const& item, int32_t index, bool recycling)
+    ListViewBase::Size ListViewBase::MeasureOverride(Size const& size)
+    {
+        measureStart = std::chrono::steady_clock::now();
+        return Selector::MeasureOverride(size);
+    }
+
+    bool ListViewBase::defer_content()
+    {
+        if (!measuring || !ShowsScrollingPlaceholders() || viewChanging || !DispatcherQueue() ||
+            std::chrono::steady_clock::now() - measureStart < budget) return false;
+        auto scroll = viewer.get();
+        if (!scroll) return false;
+        // A fresh layout has no sample for estimating the placeholder size.
+        if (auto stack = ItemsPanelRoot().try_as<Controls::ItemsStackPanel>())
+            return stack.ScrollingDirection() != PanelScrollingDirection::None;
+        if (auto wrap = ItemsPanelRoot().try_as<Controls::ItemsWrapGrid>())
+            return wrap.ScrollingDirection() != PanelScrollingDirection::None;
+        return false;
+    }
+
+    void ListViewBase::placeholder(Row const& row, bool visible)
+    {
+        auto impl = get_self<Primitives::implementation::SelectorItem>(row);
+        if (!visible)
+        {
+            impl->update(MinWidthDescriptor, Source::Inherited, std::nullopt);
+            impl->update(MinHeightDescriptor, Source::Inherited, std::nullopt);
+            impl->update(BackgroundDescriptor, Source::Inherited, std::nullopt);
+            return;
+        }
+        auto old = row.RenderSize();
+        if (old.Width <= 0 || old.Height <= 0)
+            if (auto sample = ContainerFromIndex(visibleStart).try_as<Visual>()) old = sample.RenderSize();
+        if (old.Width > 0) impl->update(MinWidthDescriptor, Source::Inherited, box_value(double(old.Width)));
+        if (old.Height > 0) impl->update(MinHeightDescriptor, Source::Inherited, box_value(double(old.Height)));
+        auto color = resource(L"ListViewItemPlaceholderBackground");
+        Media::Brush brush = color ? color->try_as<Media::Brush>() : nullptr;
+        if (!brush) brush = Media::SolidColorBrush({ 32, 128, 128, 128 });
+        impl->update(BackgroundDescriptor, Source::Inherited, brush);
+    }
+
+    bool ListViewBase::content_changing(Row const& row, Object const& item, int32_t index, bool recycling, bool defer)
     {
         constexpr auto event = L"Microsoft.UI.Xaml.Controls.ListViewBase.ContainerContentChanging";
-        if (!has_handler(event)) return false;
+        if (!defer && !has_handler(event)) return false;
         auto args = make_self<ContentImpl>();
         args->item.set(item);
         args->index = index;
         args->recycling = recycling;
         args->container = row;
         auto value = args.as<ContentArgs>();
-        raise<ListHandler<ContentArgs>>(event, self().as<List>(), value);
-        if (args->callback.get()) enqueue_phase(value);
-        return args->Handled();
+        if (has_handler(event)) raise<ListHandler<ContentArgs>>(event, self().as<List>(), value);
+        if (!recycling && IndexFromContainer(row) != index) return true;
+        if (defer && !args->Handled())
+        {
+            rowState.at(get_abi(row)).placeholder = true;
+            placeholder(row, true);
+            args->setContent = true;
+        }
+        if (args->callback.get() || args->setContent) enqueue_phase(value);
+        return defer || args->Handled();
     }
 
     void ListViewBase::enqueue_phase(ContentArgs const& args)
@@ -383,7 +440,16 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             phases.erase(next);
             auto impl = get_self<ContentImpl>(args);
             auto row = args.ItemContainer();
-            if (!row || IndexFromContainer(row) != args.ItemIndex()) continue;
+            if (!row || IndexFromContainer(row) != (args.InRecycleQueue() ? -1 : args.ItemIndex())) continue;
+            if (std::exchange(impl->setContent, false))
+            {
+                auto state = rowState.find(get_abi(row));
+                if (state == rowState.end() || !std::exchange(state->second.placeholder, false)) continue;
+                placeholder(row, false);
+                row.DataContext(args.Item());
+                row.Content(mux::runtime::item_value(args.Item(), DisplayMemberPath()));
+                if (IndexFromContainer(row) != args.ItemIndex()) continue;
+            }
             auto callback = impl->callback.get();
             impl->callback.set(nullptr);
             args.Handled(false);

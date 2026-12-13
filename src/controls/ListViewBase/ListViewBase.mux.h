@@ -51,6 +51,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void OnApplyTemplate() override;
         void PrepareContainerForItemOverride(Container const&, Object const&) override;
         void ClearContainerForItemOverride(Container const&, Object const&) override;
+        Size MeasureOverride(Size const&) override;
         Size ArrangeOverride(Size const&) override;
         Peer OnCreateAutomationPeer() override;
         virtual HeaderRow new_header() { return Controls::ListViewHeaderItem{}; }
@@ -96,7 +97,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void populate();
         void choose_header(Data::ICollectionViewGroup const&, int32_t groupIndex, int32_t first);
         void bind_row(Row const&, int32_t);
-        bool content_changing(Row const&, Object const&, int32_t, bool recycling);
+        bool content_changing(Row const&, Object const&, int32_t, bool recycling, bool defer = false);
+        bool defer_content();
+        void placeholder(Row const&, bool);
         void enqueue_phase(Controls::ContainerContentChangingEventArgs const&);
         void run_phases();
         void bring(int32_t, Alignment);
@@ -122,7 +125,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         std::vector<Group> groupRows;
         weak_ref<Controls::ItemsPresenter> presenter;
         weak_ref<Controls::ScrollViewer> viewer;
-        weak_ref<Visual> prepared;
+        struct RowState { int32_t index; bool prepared{}; bool placeholder{}; };
+        // The slots own the containers. Remove this non-owning index on recycle.
+        std::map<void*, RowState> rowState;
+        uint64_t revision{};
+        std::chrono::steady_clock::time_point measureStart;
         mux::runtime::tracker_ref<Vector> dragItems{ tracking };
         mux::runtime::tracker_ref<Package> dragData{ tracking };
         mux::runtime::tracker_ref<Load> pendingLoadMore{ tracking };

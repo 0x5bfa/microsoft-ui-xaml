@@ -24,6 +24,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             orphan(old);
         }
         panel.set(target);
+        // An owner can replace the panel synchronously during a template change.
+        // The next measure must observe the new blueprint without rebuilding it.
+        initialized = false;
         if (target)
         {
             adopt(target);
