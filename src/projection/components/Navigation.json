@@ -4,5 +4,6 @@
   "Navigation.NavigationEventArgs": "*",
   "Navigation.NavigationFailedEventArgs": "*",
   "Navigation.PageStackEntry": "Parameter NavigationTransitionInfo",
-  "Controls.Page": "NavigationCacheMode OnNavigatedFrom OnNavigatedTo OnNavigatingFrom"
+  "Controls.Page": "NavigationCacheMode OnNavigatedFrom OnNavigatedTo OnNavigatingFrom",
+  "Controls.Frame": "GoBack GoForward Navigate NavigateToType GetNavigationState SetNavigationState NavigationFailed"
 }
