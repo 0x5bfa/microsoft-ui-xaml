@@ -1,3 +1,4 @@
 {
-  "Markup.XamlReader": "*"
+  "Markup.XamlReader": "*",
+  "Markup.XamlBinaryWriter": "*"
 }

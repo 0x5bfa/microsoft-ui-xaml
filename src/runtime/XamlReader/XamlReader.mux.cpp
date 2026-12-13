@@ -289,18 +289,8 @@ namespace mux::runtime::markup::syntax
                         register_name(target, a.value);
                         continue;
                     }
-                    if (name == L"xml:lang") name = L"Language";
-                    else if (Text(name).find(L':') != Text::npos && scope.uri(name) == language)
-                        throw hresult_invalid_argument(L"Invalid directive '" + name + L"'");
-                    if (name.empty())
-                    {
-                        if (info.FullName() == name_of<xaml::Data::Binding>()) name = L"Path";
-                        else if (info.FullName() == name_of<xaml::Data::RelativeSource>()) name = L"Mode";
-                        else if (auto content = info.ContentProperty()) name = content.Name();
-                        else throw hresult_invalid_argument(node.name);
-                    }
-                    auto field = member(info, scope, name);
-                    if (!written.insert(field.IsAttachable() ? name : field.Name()).second) throw hresult_invalid_argument(name);
+                    auto field = attribute_member(info, node, a);
+                    if (!written.insert(member_key(field)).second) throw hresult_invalid_argument(name);
                     if (target.try_as<xaml::Setter>() && field.Name() == L"Value") deferred = &a;
                     else attribute(target, field, node, a);
                 }
@@ -391,17 +381,10 @@ namespace mux::runtime::markup::syntax
 
             void defer_element(xaml::Controls::UIElementCollection const& list, Node const& child)
             {
-                auto name = child.directive(L"Name");
-                auto load = child.directive(L"Load");
-                auto strategy = child.directive(L"DeferLoadStrategy");
-                if (!name || name->value.empty() || (strategy && (load || strategy->value != L"Lazy")) ||
-                    !names.insert(name->value).second) throw hresult_invalid_argument(child.name);
-                auto initial = load && unbox_value<bool>(literal(type_name(L"Boolean"), load->value));
-                auto body = std::make_shared<Node>(child);
-                std::erase_if(body->attributes, [&](auto const& a)
-                {
-                    return child.scope->directive(a.name, L"Load") || child.scope->directive(a.name, L"DeferLoadStrategy");
-                });
+                hstring name;
+                bool initial{};
+                auto body = child.deferred_body(name, initial);
+                if (!names.insert(name).second) throw hresult_invalid_argument(child.name);
                 auto root = get_self<Framework>(stack.front().as<Element>());
                 auto realize = [body, items = make_weak(list), index = list.Size(), metadata = make_weak(provider),
                     resources = dictionaries(), owner = make_weak(parent), type = templateType, uri = base,
@@ -435,18 +418,14 @@ namespace mux::runtime::markup::syntax
                     return value;
                 };
                 if (initial) realize();
-                root->namedObjects.emplace(name->value, std::move(realize));
+                root->namedObjects.emplace(name, std::move(realize));
             }
 
             void content(Object const& target, Member const& field, Node const& child, std::set<hstring>& written)
             {
                 auto type = field.Type();
-                if (!type) throw hresult_invalid_argument(field.Name());
-                auto key = field.IsAttachable() ? field.TargetType().FullName() + L"." + field.Name() : field.Name();
-                bool collection = type.IsCollection() || type.IsDictionary() || Text(type.FullName()).starts_with(L"Windows.Foundation.Collections.IMap");
-                if (collection && !field.IsReadOnly() && !child.is_text() && !child.directive(L"Key") &&
-                    full_name(*child.scope, child.name) == type.FullName()) collection = false;
-                if (collection)
+                auto key = member_key(field);
+                if (populate_member(field, child))
                 {
                     auto list = field.GetValue(target);
                     if (!list && !field.IsReadOnly() && type.IsConstructible())

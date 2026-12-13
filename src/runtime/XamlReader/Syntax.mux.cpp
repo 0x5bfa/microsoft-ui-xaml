@@ -48,6 +48,23 @@ namespace mux::runtime::markup::syntax
         return nullptr;
     }
 
+    std::shared_ptr<Node> Node::deferred_body(hstring& key, bool& initial) const
+    {
+        auto id = directive(L"Name");
+        auto load = directive(L"Load");
+        auto strategy = directive(L"DeferLoadStrategy");
+        if (!id || id->value.empty() || (strategy && (load || strategy->value != L"Lazy")))
+            throw hresult_invalid_argument(name);
+        key = id->value;
+        initial = load && unbox_value<bool>(literal(type_name(L"Boolean"), load->value));
+        auto body = std::make_shared<Node>(*this);
+        std::erase_if(body->attributes, [&](auto const& a)
+        {
+            return scope->directive(a.name, L"Load") || scope->directive(a.name, L"DeferLoadStrategy");
+        });
+        return body;
+    }
+
     namespace
     {
         constexpr Text compatibility = L"http://schemas.openxmlformats.org/markup-compatibility/2006";
@@ -446,6 +463,39 @@ namespace mux::runtime::markup::syntax
         for (auto key : properties)
             if (key->owner == full && key->name == name) return key;
         return nullptr;
+    }
+
+    Member Schema::attribute_member(Type const& owner, Node const& node, Attribute const& attribute) const
+    {
+        auto name = attribute.name;
+        if (name == L"xml:lang") name = L"Language";
+        else if (Text(name).find(L':') != Text::npos && node.scope->uri(name) == language)
+            throw hresult_invalid_argument(L"Invalid directive '" + name + L"'");
+        if (name.empty())
+        {
+            if (owner.FullName() == name_of<xaml::Data::Binding>()) name = L"Path";
+            else if (owner.FullName() == name_of<xaml::Data::RelativeSource>()) name = L"Mode";
+            else if (auto content = owner.ContentProperty()) return content;
+            else throw hresult_invalid_argument(node.name);
+        }
+        return member(owner, *node.scope, name);
+    }
+
+    hstring Schema::member_key(Member const& field)
+    {
+        if (field.IsAttachable())
+            if (auto owner = field.TargetType()) return owner.FullName() + L"." + field.Name();
+        return field.Name();
+    }
+
+    bool Schema::populate_member(Member const& field, Node const& child) const
+    {
+        auto target = field.Type();
+        if (!target) throw hresult_invalid_argument(field.Name());
+        if (!target.IsCollection() && !target.IsDictionary() &&
+            !Text(target.FullName()).starts_with(L"Windows.Foundation.Collections.IMap")) return false;
+        return field.IsReadOnly() || child.is_text() || child.directive(L"Key") ||
+            full_name(*child.scope, child.name) != target.FullName();
     }
 
     TypeName type_name(hstring const& full)

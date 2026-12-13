@@ -47,6 +47,7 @@ namespace mux::runtime::markup::syntax
         bool is_text() const { return name.empty(); }
         bool is_property() const { return Text(name).find(L'.') != Text::npos; }
         Attribute const* directive(Text keyword) const;
+        std::shared_ptr<Node> deferred_body(hstring& key, bool& initial) const;
     };
 
     std::shared_ptr<Node> parse(std::span<uint8_t const> bytes, bool utf16, Position& position);
@@ -60,6 +61,9 @@ namespace mux::runtime::markup::syntax
         hstring full_name(Scope const& scope, Text name) const;
         Type type(Node const& node, bool extension = false) const;
         Member member(Type const& owner, Scope const& scope, Text name) const;
+        Member attribute_member(Type const& owner, Node const& node, Attribute const& attribute) const;
+        bool populate_member(Member const& field, Node const& child) const;
+        static hstring member_key(Member const& field);
         static Property const* descriptor_for(Member const& member);
     };
 
