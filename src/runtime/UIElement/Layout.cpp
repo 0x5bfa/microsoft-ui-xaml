@@ -200,9 +200,17 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             horizontal == Xaml::HorizontalAlignment::Right ? 1.f : .5f);
         y = (y - result.Height) * (vertical == Xaml::VerticalAlignment::Top ? 0.f :
             vertical == Xaml::VerticalAlignment::Bottom ? 1.f : .5f);
+        auto previous = RenderSize();
         bounds = { rect.X + float(m.Left) + x, rect.Y + float(m.Top) + y, result.Width, result.Height };
         update(ActualWidthDescriptor, Source::Inherited, box_value(double(result.Width)));
         update(ActualHeightDescriptor, Source::Inherited, box_value(double(result.Height)));
+        if (previous != result)
+        {
+            auto args = make_self<SizeChangedEventArgs>(previous, result);
+            args->original.set(self());
+            raise<Xaml::SizeChangedEventHandler>(L"Microsoft.UI.Xaml.FrameworkElement.SizeChanged",
+                self(), args.as<Xaml::SizeChangedEventArgs>());
+        }
         raise<winrt::Windows::Foundation::EventHandler<Object>>(
             L"Microsoft.UI.Xaml.FrameworkElement.LayoutUpdated", self(), Object{ nullptr });
     }

@@ -31,15 +31,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         dst.box(r, Background(), BorderBrush(), BorderThickness(), alpha);
     }
-    void Grid::paint(Surface& dst, Rect const& r, double alpha)
-    {
-        dst.box(r, Background(), BorderBrush(), BorderThickness(), alpha);
-    }
     void Control::paint(Surface& dst, Rect const& r, double alpha)
     {
         dst.box(r, Background(), BorderBrush(), BorderThickness(), alpha);
     }
-    void Panel::paint(Surface& dst, Rect const& r, double alpha) { dst.fill(r, Background(), alpha); }
+    void Panel::paint(Surface& dst, Rect const& r, double alpha)
+    {
+        dst.box(r, Background(), BorderBrushProtected(), BorderThicknessProtected(), alpha);
+    }
 
     Controls::UIElementCollection Panel::Children()
     {

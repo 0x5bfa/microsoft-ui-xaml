@@ -17,7 +17,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Size ArrangeOverride(Size const&) override;
         Size layout(Size, bool arrange);
         Xaml::Thickness inset() override;
-        void paint(Surface&, Rect const&, double) override;
+        Media::Brush BorderBrushProtected() override { return BorderBrush(); }
+        void BorderBrushProtected(Media::Brush const& value) override { BorderBrush(value); }
+        Xaml::Thickness BorderThicknessProtected() override { return BorderThickness(); }
+        void BorderThicknessProtected(Xaml::Thickness const& value) override { BorderThickness(value); }
+        Xaml::CornerRadius CornerRadiusProtected() override { return CornerRadius(); }
+        void CornerRadiusProtected(Xaml::CornerRadius const& value) override { CornerRadius(value); }
         mux::runtime::tracker_ref<Controls::RowDefinitionCollection> rows{ tracking };
         mux::runtime::tracker_ref<Controls::ColumnDefinitionCollection> columns{ tracking };
     };

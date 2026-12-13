@@ -16,10 +16,21 @@ namespace mux::runtime
         if (!solid || r.Width <= 0 || r.Height <= 0) return;
         auto c = solid.Color();
         auto a = std::clamp(int(std::round(c.A * brush.Opacity() * alpha)), 0, 255);
-        int left = std::max(0, int(std::round(r.X * scale)));
-        int top = std::max(0, int(std::round(r.Y * scale)));
-        int right = std::min(width, int(std::round((r.X + r.Width) * scale)));
-        int bottom = std::min(height, int(std::round((r.Y + r.Height) * scale)));
+        if (container)
+        {
+            auto compositor = container.Compositor();
+            auto sprite = compositor.CreateSpriteVisual();
+            sprite.Offset({ r.X - originX, r.Y - originY, 0 });
+            sprite.Size({ r.Width, r.Height });
+            c.A = uint8_t(a);
+            sprite.Brush(compositor.CreateColorBrush(c));
+            container.Children().InsertAtTop(sprite);
+            return;
+        }
+        int left = std::max(0, int(std::round((r.X - originX) * scale)));
+        int top = std::max(0, int(std::round((r.Y - originY) * scaleY)));
+        int right = std::min(width, int(std::round((r.X - originX + r.Width) * scale)));
+        int bottom = std::min(height, int(std::round((r.Y - originY + r.Height) * scaleY)));
         for (int y = top; y < bottom; ++y)
             for (int x = left; x < right; ++x)
             {
@@ -61,8 +72,12 @@ namespace mux::runtime
     {
         if (!root || closing) return;
         closing = true;
+        requestFrame = {};
         detach_automation(automation);
         content(nullptr);
+        if (composition) composition.Children().RemoveAll();
+        composition = nullptr;
+        get_self<Root>(root)->island = nullptr;
         mouse = nullptr;
         get_self<Root>(root)->host = nullptr;
         root = nullptr;
@@ -102,7 +117,9 @@ namespace mux::runtime
     void Host::invalidate()
     {
         dirty = true;
-        if (window && !rendering) InvalidateRect(window, nullptr, FALSE);
+        if (rendering || closing) return;
+        if (requestFrame) requestFrame();
+        else if (window) InvalidateRect(window, nullptr, FALSE);
     }
 
     void Host::render()
@@ -115,13 +132,16 @@ namespace mux::runtime
             if (pass == 16) throw hresult_error(E_FAIL, L"Layout did not converge");
             dirty = false;
             auto size = root.Size();
-            frame.scale = root.RasterizationScale();
+            frame.scaleY = frame.scale = root.RasterizationScale();
             frame.width = int(std::ceil(size.Width * frame.scale));
             frame.height = int(std::ceil(size.Height * frame.scale));
-            frame.pixels.assign(size_t(frame.width) * frame.height, 0);
+            frame.container = composition;
+            if (composition) composition.Children().RemoveAll();
+            else frame.pixels.assign(size_t(frame.width) * frame.height, 0);
             if (auto visual = root.Content())
             {
                 visual.Measure(size);
+                if (!root || root.Content() != visual) continue;
                 visual.Arrange({ 0, 0, size.Width, size.Height });
                 if (root && root.Content() == visual) Node::node(visual).draw(frame, 1);
             }
@@ -164,9 +184,26 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     void UIElement::draw(Surface& surface, double alpha)
     {
         if (Visibility() != Xaml::Visibility::Visible) return;
-        alpha *= Opacity();
-        paint(surface, absolute(), alpha);
+        auto r = absolute();
+        auto container = surface.container;
+        auto x = surface.originX, y = surface.originY;
+        if (container)
+        {
+            GetVisualInternal();
+            sync_visual();
+            compositionVisual.Children().RemoveAll();
+            if (auto old = compositionVisual.Parent()) old.Children().Remove(compositionVisual);
+            container.Children().InsertAtTop(compositionVisual);
+            surface.container = compositionVisual;
+            surface.originX = r.X;
+            surface.originY = r.Y;
+        }
+        else alpha *= Opacity();
+        paint(surface, r, alpha);
         for (auto& child : children()) node(child).draw(surface, alpha);
+        surface.container = container;
+        surface.originX = x;
+        surface.originY = y;
     }
 
     UIElement::Visual UIElement::hit(float x, float y)

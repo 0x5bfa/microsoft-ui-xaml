@@ -17,9 +17,10 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         bool IsHostVisible() { return host && (!host->window || IsWindowVisible(host->window)); }
         event_token Changed(Handler const& handler) { return changed.add(handler); }
         void Changed(event_token const& token) noexcept { changed.remove(token); }
-        UI::Content::ContentIslandEnvironment ContentIslandEnvironment() { return nullptr; }
-        UI::Content::ContentCoordinateConverter CoordinateConverter() { return nullptr; }
-        UI::Content::ContentIsland ContentIsland() { return nullptr; }
+        UI::Content::ContentIslandEnvironment ContentIslandEnvironment() { return island ? island.Environment() : nullptr; }
+        UI::Content::ContentCoordinateConverter CoordinateConverter() { return island ? island.CoordinateConverter() : nullptr; }
+        UI::Content::ContentIsland ContentIsland() { return island; }
+        UI::Content::ContentIsland island{ nullptr };
         event<Handler> changed;
         mux::runtime::Host* host{};
         Xaml::UIElement content{ nullptr };

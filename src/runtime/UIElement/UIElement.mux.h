@@ -68,6 +68,78 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         Rect absolute();
         void draw(Surface&, double);
         Visual hit(float x, float y);
+        using Vector = winrt::Windows::Foundation::Numerics::float3;
+        using Matrix = winrt::Windows::Foundation::Numerics::float4x4;
+        using Animation = UI::Composition::ICompositionAnimationBase;
+        using Info = UI::Composition::AnimationPropertyInfo;
+        UI::Composition::Visual GetVisualInternal();
+        void StartAnimation(Animation const&);
+        void StopAnimation(Animation const&);
+        void PopulatePropertyInfoOverride(hstring const&, Info const&);
+        void PopulatePropertyInfo(hstring const&, Info const&);
+        void sync_visual();
+        void visual_changed(std::wstring_view);
+        mux::runtime::Container compositionVisual{ nullptr };
+        Vector translation{};
+        Vector Translation() { return translation; }
+        void Translation(Vector const& value)
+        {
+            if (translation == value) return;
+            translation = value;
+            visual_changed(L"Microsoft.UI.Xaml.UIElement.TranslationChanged");
+        }
+        float rotation{};
+        float Rotation() { return rotation; }
+        void Rotation(float value)
+        {
+            if (rotation == value) return;
+            rotation = value;
+            visual_changed(L"Microsoft.UI.Xaml.UIElement.RotationChanged");
+        }
+        Vector scale{ 1, 1, 1 };
+        Vector Scale() { return scale; }
+        void Scale(Vector const& value)
+        {
+            if (scale == value) return;
+            scale = value;
+            visual_changed(L"Microsoft.UI.Xaml.UIElement.ScaleChanged");
+        }
+        Vector rotationAxis{ 0, 0, 1 };
+        Vector RotationAxis() { return rotationAxis; }
+        void RotationAxis(Vector const& value)
+        {
+            if (rotationAxis == value) return;
+            rotationAxis = value;
+            visual_changed(L"Microsoft.UI.Xaml.UIElement.RotationAxisChanged");
+        }
+        Vector centerPoint{};
+        Vector CenterPoint() { return centerPoint; }
+        void CenterPoint(Vector const& value)
+        {
+            if (centerPoint == value) return;
+            centerPoint = value;
+            visual_changed(L"Microsoft.UI.Xaml.UIElement.CenterPointChanged");
+        }
+        Matrix transformMatrix{ Matrix::identity() };
+        Matrix TransformMatrix() { return transformMatrix; }
+        void TransformMatrix(Matrix const& value)
+        {
+            if (transformMatrix == value) return;
+            transformMatrix = value;
+            visual_changed(L"Microsoft.UI.Xaml.UIElement.TransformMatrixChanged");
+        }
+        Xaml::ScalarTransition opacityTransition{ nullptr };
+        Xaml::ScalarTransition OpacityTransition() { return opacityTransition; }
+        void OpacityTransition(Xaml::ScalarTransition const& value) { opacityTransition = value; }
+        Xaml::ScalarTransition rotationTransition{ nullptr };
+        Xaml::ScalarTransition RotationTransition() { return rotationTransition; }
+        void RotationTransition(Xaml::ScalarTransition const& value) { rotationTransition = value; }
+        Xaml::Vector3Transition translationTransition{ nullptr };
+        Xaml::Vector3Transition TranslationTransition() { return translationTransition; }
+        void TranslationTransition(Xaml::Vector3Transition const& value) { translationTransition = value; }
+        Xaml::Vector3Transition scaleTransition{ nullptr };
+        Xaml::Vector3Transition ScaleTransition() { return scaleTransition; }
+        void ScaleTransition(Xaml::Vector3Transition const& value) { scaleTransition = value; }
         bool Focus(Xaml::FocusState const& state);
         void set_focus(Xaml::FocusState state);
         bool CapturePointer(Input::Pointer const&);

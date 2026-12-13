@@ -113,7 +113,10 @@ namespace
             source.SiteBridge().Show();
             if (visible) ShowWindow(hwnd, SW_SHOWNOACTIVATE);
             until([&] { return panel.XamlRoot() && panel.IsLoaded() && panel.ActualWidth() == 50; }, "initial layout");
-            CHECK(panel.XamlRoot().ContentIsland() && panel.XamlRoot().ContentIsland().IsConnected());
+            auto root = panel.XamlRoot();
+            CHECK(root.ContentIsland() && root.ContentIsland().IsConnected());
+            CHECK(root.ContentIslandEnvironment() == root.ContentIsland().Environment());
+            CHECK(root.CoordinateConverter() && root.RasterizationScale() == root.ContentIsland().RasterizationScale());
         }
 
         void verify(int width)
@@ -148,18 +151,27 @@ namespace
         Controller controller = Controller::CreateOnCurrentThread();
         Manager manager = Manager::InitializeForCurrentThread();
         int shutdown{};
+        bool reentered{};
         Thread()
         {
             CHECK(Manager::GetForCurrentThread() == manager);
-            manager.XamlShutdownCompletedOnThread([this](auto const&, auto const&) { ++shutdown; });
+            manager.XamlShutdownCompletedOnThread([this](auto const& sender, auto const& args)
+            {
+                ++shutdown;
+                auto deferral = args.GetDispatcherQueueDeferral();
+                bool ended = sender == manager && !Manager::GetForCurrentThread();
+                sender.Close();
+                deferral.Complete();
+                reentered = ended;
+            });
         }
 
         void stop()
         {
             manager.Close();
-            CHECK(!shutdown);
+            CHECK(!shutdown && Manager::GetForCurrentThread() == manager);
             controller.ShutdownQueue();
-            CHECK(shutdown == 1);
+            CHECK(shutdown == 1 && reentered && !Manager::GetForCurrentThread());
             manager = nullptr;
             controller = nullptr;
         }

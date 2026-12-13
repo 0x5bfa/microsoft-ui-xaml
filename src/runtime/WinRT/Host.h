@@ -12,11 +12,14 @@ namespace mux::runtime
     using Visuals = std::vector<Visual>;
 
     enum class PointerAction { Enter, Move, Down, Up, Exit, Cancel, Lost };
+    using Container = winrt::Microsoft::UI::Composition::ContainerVisual;
     struct Surface
     {
         int width{}, height{};
-        double scale{ 1 };
+        double scale{ 1 }, scaleY{ 1 };
         std::vector<uint32_t> pixels;
+        Container container{ nullptr };
+        float originX{}, originY{};
         void fill(Rect const&, xaml::Media::Brush const&, double opacity);
         void box(Rect const&, xaml::Media::Brush const&, xaml::Media::Brush const&, xaml::Thickness const&, double);
     };
@@ -49,6 +52,8 @@ namespace mux::runtime
         HWND window{};
         xaml::XamlRoot root{ nullptr };
         Surface frame;
+        Container composition{ nullptr };
+        std::function<void()> requestFrame;
         winrt::weak_ref<Visual> focused, captured, over, pressed;
         bool dirty{ true }, rendering{}, closing{};
         std::shared_ptr<AutomationConnection> automation;

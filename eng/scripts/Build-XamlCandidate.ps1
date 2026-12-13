@@ -136,7 +136,8 @@ try {
     if ($GenerateOnly) { return }
 
     $cc = @('/nologo','/c','/std:c++20','/EHsc','/permissive-','/Zc:__cplusplus','/bigobj','/MD','/W3','/Od',
-        "/I$Output\gen","/I$Output\deps","/I$Output\mux","/I$src","/I$src\runtime\WinRT")
+        "/I$Output\gen","/I$Output\deps","/I$Output\mux","/I$src","/I$src\runtime\WinRT",
+        "/I$(Get-ProductDependency 'microsoft.frameworkudk\*\include')")
     $pch = "/Fp$Output\Runtime.pch"
     $objects = @()
     foreach ($file in 'runtime\lifetime\Lifetime','runtime\DependencyProperty\Property',
@@ -145,6 +146,9 @@ try {
         'runtime\UIElement\Layout',
         'controls\Grid\LayoutControls',
         'runtime\WinRT\Host',
+        'runtime\WinRT\Island',
+        'runtime\UIElement\Visual',
+        'runtime\RenderTargetBitmap\Bitmap',
         'runtime\UIElement\Input',
         'controls\Control\Interaction',
         'runtime\Application\Xbf',

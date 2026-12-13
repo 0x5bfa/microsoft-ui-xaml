@@ -13,6 +13,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void Child(Visual const&);
         Visuals children() override { return Child() ? Visuals{ Child() } : Visuals{}; }
         Xaml::Thickness inset() override;
+        Xaml::BrushTransition BackgroundTransition() { return backgroundTransition; }
+        void BackgroundTransition(Xaml::BrushTransition const& value) { backgroundTransition = value; }
+        Xaml::BrushTransition backgroundTransition{ nullptr };
         void paint(Surface&, Rect const&, double) override;
         mux::runtime::tracker_ref<Visual> child{ tracking };
     };

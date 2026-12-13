@@ -11,6 +11,18 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         Controls::UIElementCollection Children();
         Visuals children() override;
+        Xaml::BrushTransition BackgroundTransition() { return backgroundTransition; }
+        void BackgroundTransition(Xaml::BrushTransition const& value) { backgroundTransition = value; }
+        Xaml::BrushTransition backgroundTransition{ nullptr };
+        virtual Media::Brush BorderBrushProtected() { return outline.get(); }
+        virtual void BorderBrushProtected(Media::Brush const& value) { outline.set(value); InvalidateMeasure(); }
+        virtual Xaml::Thickness BorderThicknessProtected() { return thickness; }
+        virtual void BorderThicknessProtected(Xaml::Thickness const& value) { thickness = value; InvalidateMeasure(); }
+        virtual Xaml::CornerRadius CornerRadiusProtected() { return radius; }
+        virtual void CornerRadiusProtected(Xaml::CornerRadius const& value) { radius = value; InvalidateMeasure(); }
+        mux::runtime::tracker_ref<Media::Brush> outline{ tracking };
+        Xaml::Thickness thickness{};
+        Xaml::CornerRadius radius{};
         void paint(Surface&, Rect const&, double) override;
         mux::runtime::tracker_ref<Controls::UIElementCollection> collection{ tracking };
     };

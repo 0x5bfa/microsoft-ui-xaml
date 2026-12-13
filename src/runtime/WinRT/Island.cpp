@@ -1,0 +1,244 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+#include "Runtime.h"
+#include "WinUI.types.g.h"
+
+#include <winrt/Microsoft.UI.Interop.h>
+#include <commctrl.h>
+
+namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
+{
+    namespace
+    {
+        // The shutdown handler holds the strong reference until this queue is drained.
+        thread_local weak_ref<Hosting::WindowsXamlManager> manager;
+        std::mutex managerMutex;
+        size_t activeManagers{};
+        using Node = Xaml::implementation::UIElement;
+        using Direction = Hosting::XamlSourceFocusNavigationReason;
+
+        LRESULT CALLBACK input(HWND window, UINT message, WPARAM w, LPARAM l, UINT_PTR id, DWORD_PTR data)
+        {
+            if (message == WM_NCDESTROY) RemoveWindowSubclass(window, input, id);
+            auto source = reinterpret_cast<DesktopWindowXamlSource*>(data);
+            auto host = source->host;
+            if (host && !source->closed)
+            {
+                try
+                {
+                    switch (message)
+                    {
+                    case WM_SIZE: source->synchronize(); break;
+                    case WM_LBUTTONDOWN: case WM_LBUTTONUP: case WM_MOUSEMOVE: case WM_CAPTURECHANGED:
+                    case WM_KEYDOWN: case WM_KEYUP: case WM_KILLFOCUS:
+                        host->message(message, w, l);
+                        break;
+                    }
+                }
+                catch (...) { return DefSubclassProc(window, message, w, l); }
+            }
+            return DefSubclassProc(window, message, w, l);
+        }
+
+        bool navigate(mux::runtime::Host& host, Xaml::UIElement const& element, bool reverse)
+        {
+            if (!element || element.Visibility() != Visibility::Visible || !Node::node(element).enabled()) return false;
+            auto focus = [&] { return element.IsTabStop() && host.focus(element, Xaml::FocusState::Keyboard); };
+            if (!reverse && focus()) return true;
+            auto children = Node::node(element).children();
+            if (reverse) std::reverse(children.begin(), children.end());
+            for (auto& child : children) if (navigate(host, child, reverse)) return true;
+            return reverse && focus();
+        }
+    }
+
+    WindowsXamlManager::Manager WindowsXamlManager::GetForCurrentThread()
+    {
+        // No live manager is observable from a shutdown completion callback.
+        auto value = manager.get();
+        if (value && get_self<WindowsXamlManager>(value)->shuttingDown) return nullptr;
+        return value;
+    }
+
+    WindowsXamlManager::Manager WindowsXamlManager::InitializeForCurrentThread()
+    {
+        if (auto current = manager.get())
+        {
+            get_self<WindowsXamlManager>(current)->verify();
+            return current;
+        }
+        auto queue = Queue::GetForCurrentThread();
+        if (!queue) throw hresult_wrong_thread();
+        mux::runtime::attach_dispatcher(queue);
+        auto value = make_self<WindowsXamlManager>();
+        value->queue = queue;
+        value->compositor = UI::Composition::Compositor();
+        auto result = value.as<Manager>();
+        manager = result;
+        value->subscription = queue.FrameworkShutdownStarting([value](auto const&, Shutdown const& args)
+        {
+            value->shutdown(args);
+        });
+        std::scoped_lock lock(managerMutex);
+        ++activeManagers;
+        return result;
+    }
+
+    WindowsXamlManager& WindowsXamlManager::current()
+    {
+        return *get_self<WindowsXamlManager>(InitializeForCurrentThread());
+    }
+
+    void WindowsXamlManager::verify()
+    {
+        if (shuttingDown) throw hresult_error(RO_E_CLOSED);
+        if (!queue.HasThreadAccess()) throw hresult_wrong_thread();
+    }
+
+    void WindowsXamlManager::shutdown(Shutdown const& args)
+    {
+        if (shuttingDown) return;
+        shuttingDown = true;
+        queue.FrameworkShutdownStarting(subscription);
+        auto sources = std::move(roots);
+        for (auto& weak : sources) if (auto source = weak.get()) source.Close();
+        compositor = nullptr;
+        {
+            std::scoped_lock lock(managerMutex);
+            if (--activeManagers == 0) mux::runtime::release_identifiers();
+        }
+        mux::runtime::shutdown_thread();
+        completed(get_strong().as<Manager>(), make<XamlShutdownCompletedOnThreadEventArgs>(args));
+        completed.clear();
+        manager = {};
+        queue = nullptr;
+    }
+
+    DesktopWindowXamlSource::~DesktopWindowXamlSource()
+    {
+        try { Close(); } catch (...) {}
+    }
+
+    void DesktopWindowXamlSource::check_open()
+    {
+        if (thread != GetCurrentThreadId()) throw hresult_wrong_thread();
+        if (closed) throw hresult_error(RO_E_CLOSED);
+    }
+
+    void DesktopWindowXamlSource::Initialize(UI::WindowId const& parent)
+    {
+        check_open();
+        if (bridge) throw hresult_illegal_method_call();
+        auto& owner = WindowsXamlManager::current();
+        auto visual = owner.compositor.CreateContainerVisual();
+        bridge = Bridge::Create(owner.compositor, parent);
+        island = Island::Create(visual);
+        bridge.Connect(island);
+        auto window = UI::GetWindowFromWindowId(bridge.WindowId());
+        host = std::make_shared<mux::runtime::Host>(mux::runtime::Size{}, window);
+        host->composition = visual;
+        get_self<Xaml::implementation::XamlRoot>(host->root)->island = island;
+        host->requestFrame = [weak = get_weak()] { if (auto source = weak.get()) source->schedule(); };
+        changed = island.StateChanged([weak = get_weak()](auto const&, auto const&)
+        {
+            if (auto source = weak.get()) source->synchronize();
+        });
+        check_bool(SetWindowSubclass(window, input, 1, reinterpret_cast<DWORD_PTR>(this)));
+        owner.roots.emplace_back(get_strong().as<Source>());
+        synchronize();
+        if (content) host->content(content);
+    }
+
+    void DesktopWindowXamlSource::synchronize()
+    {
+        if (closed || !island || !island.IsConnected()) return;
+        auto surface = host;
+        auto size = island.ActualSize();
+        auto scale = island.RasterizationScale();
+        mux::runtime::Size next{ size.x, size.y };
+        if (surface->root.Size() != next || surface->root.RasterizationScale() != scale)
+            surface->resize(next, scale);
+    }
+
+    void DesktopWindowXamlSource::Content(Visual const& value)
+    {
+        check_open();
+        auto surface = host;
+        if (!surface) content = value;
+        else
+        {
+            surface->content(value);
+            if (!closed) content = surface->root.Content();
+        }
+    }
+
+    void DesktopWindowXamlSource::schedule()
+    {
+        if (pending || closed) return;
+        pending = WindowsXamlManager::current().queue.TryEnqueue([weak = get_weak()]
+        {
+            if (auto source = weak.get()) source->present();
+        });
+    }
+
+    void DesktopWindowXamlSource::present()
+    {
+        pending = false;
+        if (closed) return;
+        auto surface = host;
+        surface->render();
+    }
+
+    bool DesktopWindowXamlSource::HasFocus()
+    {
+        check_open();
+        return host && (GetFocus() == host->window || host->focused.get());
+    }
+
+    Hosting::XamlSourceFocusNavigationResult DesktopWindowXamlSource::NavigateFocus(Request const& request)
+    {
+        check_open();
+        if (!request || !host) throw hresult_invalid_argument();
+        auto reason = request.Reason();
+        auto surface = host;
+        bool reverse = reason == Direction::Last || reason == Direction::Left || reason == Direction::Up;
+        bool moved = navigate(*surface, content, reverse);
+        if (moved && !closed)
+        {
+            SetFocus(surface->window);
+            gotFocus(get_strong().as<Source>(), make<DesktopWindowXamlSourceGotFocusEventArgs>(request));
+        }
+        else if (!closed) takeFocus(get_strong().as<Source>(), make<DesktopWindowXamlSourceTakeFocusRequestedEventArgs>(request));
+        return make<XamlSourceFocusNavigationResult>(moved);
+    }
+
+    void DesktopWindowXamlSource::Close()
+    {
+        if (closed) return;
+        check_open();
+        closed = true;
+        if (island && changed) island.StateChanged(changed);
+        if (host)
+        {
+            RemoveWindowSubclass(host->window, input, 1);
+            host->close();
+            host.reset();
+        }
+        content = nullptr;
+        backdrop = nullptr;
+        if (island) island.Close();
+        island = nullptr;
+        if (bridge) bridge.Close();
+        bridge = nullptr;
+        if (auto owner = manager.get())
+        {
+            auto& roots = get_self<WindowsXamlManager>(owner)->roots;
+            std::erase_if(roots, [this](auto& weak)
+            {
+                auto source = weak.get();
+                return !source || get_self<DesktopWindowXamlSource>(source) == this;
+            });
+        }
+    }
+}

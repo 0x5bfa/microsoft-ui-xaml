@@ -1,0 +1,34 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+#pragma once
+
+#include "Hosting.WindowsXamlManager.g.h"
+
+namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
+{
+    struct WindowsXamlManager : WindowsXamlManagerT<WindowsXamlManager>
+    {
+        using Manager = Hosting::WindowsXamlManager;
+        using Args = Hosting::XamlShutdownCompletedOnThreadEventArgs;
+        using Handler = winrt::Windows::Foundation::TypedEventHandler<Manager, Args>;
+        using Queue = UI::Dispatching::DispatcherQueue;
+        using Shutdown = UI::Dispatching::DispatcherQueueShutdownStartingEventArgs;
+
+        static Manager InitializeForCurrentThread();
+        static Manager GetForCurrentThread();
+        static WindowsXamlManager& current();
+        event_token XamlShutdownCompletedOnThread(Handler const& value) { return completed.add(value); }
+        void XamlShutdownCompletedOnThread(event_token const& token) noexcept { completed.remove(token); }
+        // The dispatcher owns the apartment lifetime, including the interval between islands.
+        void Close() { if (!shuttingDown) verify(); }
+        void verify();
+        void shutdown(Shutdown const&);
+        UI::Composition::Compositor compositor{ nullptr };
+        Queue queue{ nullptr };
+        std::vector<weak_ref<Hosting::DesktopWindowXamlSource>> roots;
+        event<Handler> completed;
+        event_token subscription{};
+        bool shuttingDown{};
+    };
+}
