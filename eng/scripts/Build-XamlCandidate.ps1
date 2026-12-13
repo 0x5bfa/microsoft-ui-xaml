@@ -60,7 +60,10 @@ function Write-AuthoringMetadata([string] $Group, [string] $Name) {
     try {
         foreach ($mode in 'public','internal') {
             $options = @($flags) + @("/I$author")
-            if ($mode -eq 'internal') { $options += @('/D','MUX_BUILD_METADATA=1') }
+            if ($mode -eq 'internal') {
+                $define = if ($Group -eq 'core') { 'MUX_BUILD_CORE_METADATA=1' } else { 'MUX_BUILD_METADATA=1' }
+                $options += @('/D',$define)
+            }
             $options += @('/winrt','/W1','/nologo','/char','unsigned','/env','x64','/lcid','1033',
                 '/h',"$mode.h",'/target','NT100','/metadata_dir',$contracts,'/nomidl','/no_stamp',
                 '/no_settings_comment','/sal','/Zp8','/ms_ext','/enable_true_async','true','/ns_prefix',

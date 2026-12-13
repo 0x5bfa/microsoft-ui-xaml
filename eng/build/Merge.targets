@@ -1,0 +1,49 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project>
+  <ItemGroup Condition="'$(WinUIChannel)' == 'Preview'">
+    <TabularIdl Include="$(WinUIRepository)src\controls\dll-tabular\Microsoft.UI.Xaml.Controls.Tabular.idl" />
+    <TabularIdl Include="$(WinUIRepository)src\controls\ResizeGripper\ResizeGripper.idl" />
+    <TabularIdl Include="$(WinUIRepository)src\controls\ResizeGripper\ResizeGripperAutomationPeer.idl" />
+    <TabularIdl Include="$(WinUIRepository)src\controls\TabularShaping\SortDirection.idl" />
+    <TabularIdl Include="$(WinUIRepository)src\controls\SortIndicator\SortIndicator.idl" />
+    <TabularIdl Include="$(WinUIRepository)src\controls\SortIndicator\SortIndicatorAutomationPeer.idl" />
+    <TabularIdl Include="$(WinUIRepository)src\controls\TableView\TableViewTestHooks.idl" />
+    <TabularIdl Include="$(WinUIRepository)src\controls\TableView\TableView.idl" />
+    <TabularContract Include="$(WinUIMetadata)Microsoft.UI.Xaml.Controls.Tabular.g.winmd" />
+  </ItemGroup>
+  <ItemGroup>
+    <PublicControls Include="$(ControlContract);@(TabularContract);$(WinUIDetails)lib\uap10.0\Microsoft.UI.Xaml.Controls.Charts.winmd" />
+  </ItemGroup>
+  <PropertyGroup>
+    <ControlsOptions>$(MidlOptions) $(ControlFlags) /I"$(WinUIRepository)controls\idl" /I"$(WinUIRepository)src\controls" /I"$(WinUIIXP)include" /I"$(WinUIUdk)" /ns_prefix /noattributename @Controls.rsp</ControlsOptions>
+  </PropertyGroup>
+  <Target Name="CompileControlIdl" DependsOnTargets="CompileCoreIdl"
+          Inputs="$(MSBuildThisFileFullPath);@(ControlIdl);$(WinUIDirectory)Controls.props;@(CoreIdl->'$(SourceMetadata)%(Filename).winmd');@(DependencyMetadata);$(WinUIRepository)controls\idl\DPCodeGenAttributes.idl;$(WinUIRepository)controls\idl\Effects.idl"
+          Outputs="$(ControlContract)">
+    <ItemGroup>
+      <ControlReference Include="@(PlatformMetadata);@(DependencyMetadata);$(SourceMetadata)*.controls*.winmd;$(SourceMetadata)*.coretypes*.winmd;$(WinUIContracts)\*.winmd" />
+    </ItemGroup>
+    <WriteLinesToFile File="$(WinUIObj)Controls.g.idl" Lines="@(ControlIdl->'#include &lt;%(FullPath)&gt;')" Overwrite="true" />
+    <WriteLinesToFile File="$(WinUIObj)Controls.rsp" Lines="@(ControlReference->'/reference &quot;%(FullPath)&quot;')" Overwrite="true" />
+    <Exec WorkingDirectory="$(WinUIObj)" Command="&quot;$(WinUISdkBin)midlrt.exe&quot; $(ControlsOptions) /winmd &quot;$(ControlContract)&quot; Controls.g.idl" />
+  </Target>
+
+  <Target Name="CompileTabularIdl" DependsOnTargets="CompileControlIdl" Condition="'@(TabularIdl)' != ''"
+          Inputs="@(TabularIdl);$(ControlContract);$(MSBuildThisFileFullPath)" Outputs="@(TabularContract)">
+    <WriteLinesToFile File="$(WinUIObj)Tabular.g.idl" Lines="@(TabularIdl->'#include &lt;%(FullPath)&gt;')" Overwrite="true" />
+    <Exec WorkingDirectory="$(WinUIObj)" Command="&quot;$(WinUISdkBin)midlrt.exe&quot; $(ControlsOptions) /reference &quot;$(ControlContract)&quot; /winmd &quot;@(TabularContract)&quot; Tabular.g.idl" />
+  </Target>
+
+  <Target Name="MergeWinUIMetadata" BeforeTargets="Build" DependsOnTargets="CompileControlIdl;CompileTabularIdl"
+          Inputs="@(PlatformMetadata);@(DependencyMetadata);@(CoreIdl->'$(SourceMetadata)%(Filename).winmd');@(PublicControls);$(MSBuildThisFileFullPath)"
+          Outputs="$(WinUIMetadata)core\Microsoft.UI.Xaml.winmd;$(WinUIMetadata)public\Microsoft.UI.Xaml.winmd">
+    <Copy SourceFiles="@(DependencyMetadata)" DestinationFolder="$(WinUIObj)references" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(PlatformMetadata)" DestinationFolder="$(SourceMetadata)" SkipUnchangedFiles="true" />
+    <Exec Command="&quot;$(WinUISdkBin)mdmerge.exe&quot; $(MergeOptions) -i &quot;$(SourceMetadata).&quot; -o &quot;$(WinUIMetadata)core&quot;" />
+    <Copy SourceFiles="@(PublicControls)" DestinationFolder="$(WinUIObj)controls" SkipUnchangedFiles="true" />
+    <Exec Command="&quot;$(WinUISdkBin)mdmerge.exe&quot; $(MergeOptions) -i &quot;$(SourceMetadata).&quot; -i &quot;$(WinUIObj)controls&quot; -createPublicMetadata -transformExperimental:transform -o &quot;$(WinUIMetadata)public&quot;" />
+  </Target>
+  <Target Name="CleanWinUIMetadata" AfterTargets="Clean">
+    <RemoveDir Directories="$(WinUIMetadata);$(WinUIObj)" />
+  </Target>
+</Project>

@@ -1,0 +1,19 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="DebugFinal|x64"><Configuration>DebugFinal</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="ReleaseFinal|x64"><Configuration>ReleaseFinal</Configuration><Platform>x64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup>
+    <WinUICandidateProject>true</WinUICandidateProject>
+    <DirectoryBuildPropsPath>$(MSBuildThisFileDirectory)..\..\Directory.Build.props</DirectoryBuildPropsPath>
+    <DirectoryBuildTargetsPath>$(MSBuildThisFileDirectory)..\..\Directory.Build.targets</DirectoryBuildTargetsPath>
+    <Platform Condition="'$(Platform)' == ''">x64</Platform>
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+</Project>

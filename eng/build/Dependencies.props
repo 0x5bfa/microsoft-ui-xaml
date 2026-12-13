@@ -1,0 +1,18 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project>
+  <PropertyGroup>
+    <CppWinRTExe>$(WinUICache)microsoft.windows.cppwinrt\$(WinUICppWinRTVersion)\bin\cppwinrt.exe</CppWinRTExe>
+    <WinUIIXP>$(WinUICache)microsoft.windowsappsdk.interactiveexperiences\$(WinUIInteractiveExperiencesVersion)\</WinUIIXP>
+    <WinUIIXPMetadata>$(WinUIIXP)metadata\10.0.17763.0</WinUIIXPMetadata>
+    <WinUIFoundation>$(WinUICache)microsoft.windowsappsdk.foundation\$(WinUIFoundationVersion)\</WinUIFoundation>
+    <WinUIDetails>$(WinUICache)microsoft.internal.winuidetails\$(WinUIWinUIDetailsVersion)\</WinUIDetails>
+    <WinUIUdk>$(WinUICache)microsoft.frameworkudk\$(WinUIFrameworkUdkVersion)\include</WinUIUdk>
+    <WinUIContracts>$(WinUICache)microsoft.windows.sdk.contracts\$(WinUIContractsVersion)\ref\netstandard2.0</WinUIContracts>
+  </PropertyGroup>
+  <ItemGroup>
+    <PlatformMetadata Include="$(WinUIIXPMetadata)\Microsoft.Foundation.winmd;$(WinUIIXPMetadata)\Microsoft.Graphics.winmd;$(WinUIIXPMetadata)\Microsoft.UI.winmd" />
+    <FoundationMetadata Include="$(WinUIFoundation)metadata\Microsoft.Windows.ApplicationModel.Resources.winmd;$(WinUIFoundation)metadata\Microsoft.Windows.Storage.winmd" />
+    <DependencyMetadata Include="$(WinUIDetails)lib\uap10.0\Microsoft.UI.Text.winmd;@(FoundationMetadata)" />
+    <DependencyMetadata Include="$(WinUICache)microsoft.web.webview2\$(WinUIWebView2Version)\lib\Microsoft.Web.WebView2.Core.winmd" />
+  </ItemGroup>
+</Project>

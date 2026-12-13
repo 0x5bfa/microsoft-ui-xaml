@@ -1,0 +1,43 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project>
+  <Import Project="Controls.props" />
+  <PropertyGroup>
+    <IdlRoot>$(WinUIRepository)dxaml\xcp\dxaml\idl\winrt\</IdlRoot>
+    <SourceMetadata>$(WinUIMetadata)source\</SourceMetadata>
+    <GeneratedIdl>$(WinUIObj)imports</GeneratedIdl>
+    <ControlContract>$(WinUIMetadata)Microsoft.UI.Xaml.Controls.g.winmd</ControlContract>
+    <FeatureFlags Condition="'$(WinUIChannel)' == 'Preview'">/D MUX_PRERELEASE /D WINUI_PRERELEASE</FeatureFlags>
+    <ControlFlags Condition="'$(WinUIDebug)' == 'true'">/D DEBUG /D DBG</ControlFlags>
+    <SdkInclude>$(WinUISdkRoot)Include\$(WinUISdkVersion)</SdkInclude>
+    <MidlOptions>/nologo /winrt /nomidl /target NT100 /env x64 /char unsigned /W1 /lcid 1033 $(FeatureFlags) /metadata_dir "$(WinUIContracts)" /I"$(SdkInclude)\um" /I"$(SdkInclude)\shared" /I"$(SdkInclude)\winrt"</MidlOptions>
+    <CoreOptions>$(MidlOptions) /D WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION=0x70000 /D NTDDI_VERSION=NTDDI_WIN10_RS5 /D WINVER=_WIN32_WINNT_WIN10 /D _WIN32_WINNT=_WIN32_WINNT_WIN10 /D ENABLE_WINRT_EXPERIMENTAL_TYPES=1 /D XAML_USE_PUBLIC_SDK /I"$(WinUIRepository)dxaml\xcp\inc" /I"$(GeneratedIdl)" /I"$(IdlRoot)controls" /I"$(IdlRoot)core" /I"$(IdlRoot)main" /I"$(WinUIDetails)build\native\include\abi" /I"$(WinUIRepository)src\tools\WinUI.CodeGen" /no_stamp /no_settings_comment /sal /Zp8 /ms_ext /enable_true_async true /ns_prefix optional</CoreOptions>
+    <MergeOptions>-n:2 -n:Microsoft.UI.Xaml:3 -n:Microsoft.UI.Private:3 -metadata_dir "$(WinUIContracts)" -metadata_dir "$(WinUIObj)references" -partial -rejectDuplicateTypes</MergeOptions>
+  </PropertyGroup>
+  <ItemGroup>
+    <CoreIdl Include="$(IdlRoot)core\*.idl;$(IdlRoot)controls\*.idl" Options="/noattributename" />
+    <CoreIdl Include="$(IdlRoot)main\microsoft.ui.xaml.idl;$(WinUIRepository)dxaml\phone\idl\Microsoft.UI.Xaml.Phone.idl" />
+    <PrivateIdl Include="$(IdlRoot)main\microsoft.ui.xaml.private.idl" />
+    <AuthoringIdl Include="$(IdlRoot)core\microsoft.ui.xaml.coretypes.idl" Define="MUX_BUILD_CORE_METADATA" />
+    <AuthoringIdl Include="$(IdlRoot)controls\microsoft.ui.xaml.controls.controls.idl" Define="MUX_BUILD_METADATA" />
+    <ContractInputs Include="@(CoreIdl);@(PrivateIdl);$(IdlRoot)main\Windows.UI.Xaml.CustomAttributes.idl;$(IdlRoot)main\windows.foundation.declarations.idl;$(WinUIRepository)dxaml\xcp\inc\FeatureFlags.h;$(WinUIRepository)src\tools\WinUI.CodeGen\WinUI.Authoring.idl" />
+    <ContractInputs Include="$(MSBuildThisFileFullPath);$(WinUIDirectory)Dependencies.props;$(WinUIRepository)Directory.Packages.props" />
+    <PlatformInputs Include="@(PlatformMetadata);@(FoundationMetadata)" />
+  </ItemGroup>
+
+  <Target Name="GeneratePlatformIdl" Inputs="@(PlatformInputs);$(MSBuildThisFileFullPath)" Outputs="$(GeneratedIdl)\imports.stamp">
+    <MakeDir Directories="$(GeneratedIdl)" />
+    <Exec Command="&quot;$(WinUISdkBin)winmdidl.exe&quot; /metadata_dir:&quot;$(WinUIUnion)&quot; /metadata_dir:&quot;$(WinUIIXPMetadata)&quot; /outdir:&quot;$(GeneratedIdl)&quot; &quot;%(PlatformInputs.Identity)&quot;" />
+    <Touch Files="$(GeneratedIdl)\imports.stamp" AlwaysCreate="true" />
+  </Target>
+
+  <Target Name="CompileCoreIdl" DependsOnTargets="GeneratePlatformIdl"
+          Inputs="@(ContractInputs);$(GeneratedIdl)\imports.stamp"
+          Outputs="@(CoreIdl->'$(SourceMetadata)%(Filename).winmd');$(WinUIMetadata)private\microsoft.ui.xaml.private.winmd;@(AuthoringIdl->'$(WinUIMetadata)authoring\%(Filename).winmd')">
+    <MakeDir Directories="$(SourceMetadata);$(WinUIMetadata)private;$(WinUIMetadata)authoring" />
+    <Exec WorkingDirectory="$(WinUIObj)" Command="&quot;$(WinUISdkBin)midlrt.exe&quot; $(CoreOptions) %(CoreIdl.Options) /winmd &quot;$(SourceMetadata)%(CoreIdl.Filename).winmd&quot; &quot;%(CoreIdl.Identity)&quot;" />
+    <Exec WorkingDirectory="$(WinUIObj)" Command="&quot;$(WinUISdkBin)midlrt.exe&quot; $(CoreOptions) /winmd &quot;$(WinUIMetadata)private\%(PrivateIdl.Filename).winmd&quot; &quot;%(PrivateIdl.Identity)&quot;" />
+    <Exec WorkingDirectory="$(WinUIObj)" Command="&quot;$(WinUISdkBin)midlrt.exe&quot; $(CoreOptions) /noattributename /D %(AuthoringIdl.Define)=1 /winmd &quot;$(WinUIMetadata)authoring\%(AuthoringIdl.Filename).winmd&quot; &quot;%(AuthoringIdl.Identity)&quot;" />
+  </Target>
+
+  <Import Project="Merge.targets" />
+</Project>

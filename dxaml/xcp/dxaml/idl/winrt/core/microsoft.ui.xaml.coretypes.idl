@@ -34,7 +34,7 @@ import "windows.applicationModel.datatransfer.dragdrop.core.idl";
 import "windows.foundation.customattributes.idl";
 import "windows.ui.xaml.interop.idl";
 
-#ifdef MUX_BUILD_METADATA
+#ifdef MUX_BUILD_CORE_METADATA
 #include <WinUI.Authoring.idl>
 #else
 #define MUX_BUILD_DEFAULT(v)

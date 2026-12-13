@@ -1,0 +1,10 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project>
+  <Import Project="$(WinUIRepository)Directory.Packages.props" Condition="'$(WinUICppWinRTVersion)' == ''" />
+  <Import Project="Dependencies.props" />
+  <PropertyGroup>
+    <OutDir>$(WinUIBin)$(MSBuildProjectName)\</OutDir>
+    <IntDir>$(WinUIObj)</IntDir>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+</Project>
