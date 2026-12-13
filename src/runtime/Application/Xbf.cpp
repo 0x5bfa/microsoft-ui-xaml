@@ -175,6 +175,8 @@ namespace mux::runtime
         {
             for (auto it = scope.rbegin(); it != scope.rend(); ++it)
                 if (auto dict = it->get(); dict && dict.HasKey(key)) return dict.Lookup(key);
+            if (auto app = xaml::implementation::Application::Current(); app && app.Resources().HasKey(key))
+                return app.Resources().Lookup(key);
             throw hresult_out_of_bounds(L"Missing XBF resource");
         }
 

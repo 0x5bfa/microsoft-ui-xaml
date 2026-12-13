@@ -65,7 +65,7 @@ function Invoke-IslandClient([string] $Name, [string[]] $Arguments) {
     Push-Location $dir
     try {
         $PSNativeCommandUseErrorActionPreference = $false
-        foreach ($scenario in 'hidden','visible','sequential','concurrent') {
+        foreach ($scenario in 'hidden','visible','sequential','concurrent','app') {
             $lines = @(& .\IslandApp.exe $scenario @Arguments)
             $status = $LASTEXITCODE
             $lines | Set-Content "$dir\$scenario.log"

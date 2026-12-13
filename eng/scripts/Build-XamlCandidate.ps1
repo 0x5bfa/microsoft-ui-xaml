@@ -154,6 +154,7 @@ try {
         'runtime\UIElement\PointerInput',
         'controls\Control\Interaction',
         'runtime\Application\Xbf',
+        'runtime\Application\Startup',
         'runtime\AutomationPeer\Automation',
         'runtime\AutomationPeer\Provider',
         'tests\runtime\CandidateTests',

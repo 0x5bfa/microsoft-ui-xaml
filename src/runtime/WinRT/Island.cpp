@@ -73,6 +73,7 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         auto value = make_self<WindowsXamlManager>();
         value->queue = queue;
         value->compositor = UI::Composition::Compositor();
+        Xaml::implementation::Application::initialize_island();
         auto result = value.as<Manager>();
         manager = result;
         value->subscription = queue.FrameworkShutdownStarting([value](auto const&, Shutdown const& args)
@@ -102,6 +103,7 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         queue.FrameworkShutdownStarting(subscription);
         auto sources = std::move(roots);
         for (auto& weak : sources) if (auto source = weak.get()) source.Close();
+        Xaml::implementation::Application::shutdown();
         compositor = nullptr;
         {
             std::scoped_lock lock(managerMutex);

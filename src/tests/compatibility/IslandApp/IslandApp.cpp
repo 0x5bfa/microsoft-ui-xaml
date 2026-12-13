@@ -7,6 +7,7 @@
 #include <roapi.h>
 #include <winstring.h>
 #undef GetCurrentTime
+#include <winrt/Windows.ApplicationModel.Activation.h>
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.Foundation.Collections.h>
 #include <winrt/Windows.Foundation.Numerics.h>
@@ -49,7 +50,7 @@ namespace
         return FAILED(hr) ? hr : value->QueryInterface(iid, result);
     }
 
-    void require(bool success, int line)
+    void check_condition(bool success, int line)
     {
         if (!success)
         {
@@ -57,7 +58,7 @@ namespace
             throw hresult_error(E_FAIL);
         }
     }
-#define CHECK(...) require(bool(__VA_ARGS__), __LINE__)
+#define CHECK(...) check_condition(bool(__VA_ARGS__), __LINE__)
 
     template<class F>
     void until(F predicate, char const* operation)
@@ -85,6 +86,46 @@ namespace
     {
         until([&] { return operation.Status() != winrt::Windows::Foundation::AsyncStatus::Started; }, "render");
         return operation.GetResults();
+    }
+
+    struct App : xaml::ApplicationT<App>
+    {
+        static inline std::string sequence;
+        App()
+        {
+            CHECK(xaml::Application::Current() == get_strong().as<xaml::Application>());
+            sequence += 'C';
+        }
+        ~App() { sequence += 'R'; }
+        void OnLaunched(xaml::LaunchActivatedEventArgs const& args)
+        {
+            CHECK(args && args.Arguments().empty());
+            auto app = xaml::Application::Current();
+            CHECK(app.DispatcherShutdownMode() == xaml::DispatcherShutdownMode::OnLastWindowClose);
+            CHECK(app.Resources() && app.Resources() == app.Resources());
+            CHECK(app.DebugSettings() && app.DebugSettings() == app.DebugSettings());
+            sequence += 'L';
+            auto queue = Microsoft::UI::Dispatching::DispatcherQueue::GetForCurrentThread();
+            CHECK(queue.TryEnqueue([]
+            {
+                sequence += 'Q';
+                xaml::Application::Current().Exit();
+            }));
+        }
+    };
+
+    void application()
+    {
+        CHECK(!xaml::Application::Current());
+        xaml::Application::Start([](auto const& args)
+        {
+            CHECK(args && !xaml::Application::Current());
+            App::sequence += 'S';
+            make<App>();
+            CHECK(xaml::Application::Current());
+        });
+        CHECK(!xaml::Application::Current() && App::sequence == "SCLQR");
+        std::printf("result app %s\n", App::sequence.c_str());
     }
 
     struct Island
@@ -154,6 +195,8 @@ namespace
         bool reentered{};
         Thread()
         {
+            auto app = xaml::Application::Current();
+            CHECK(app && app.DispatcherShutdownMode() == xaml::DispatcherShutdownMode::OnExplicitShutdown);
             CHECK(Manager::GetForCurrentThread() == manager);
             manager.XamlShutdownCompletedOnThread([this](auto const& sender, auto const& args)
             {
@@ -272,7 +315,8 @@ int wmain(int argc, wchar_t** argv) try
         winrt_activation_handler = activate;
     }
     auto scenario = std::wstring_view(argv[1]);
-    if (scenario == L"sequential" || scenario == L"concurrent") concurrent(scenario == L"concurrent");
+    if (scenario == L"app") application();
+    else if (scenario == L"sequential" || scenario == L"concurrent") concurrent(scenario == L"concurrent");
     else roots(scenario == L"visible");
     CHECK(!!GetModuleHandleW(L"Microsoft.UI.Xaml.dll") == !factory);
     clear_factory_cache();

@@ -326,6 +326,15 @@ namespace winrt::Microsoft::UI::Xaml::implementation
                 get_self<ResourceDictionary>(dict)->watch(element());
                 if (dict.HasKey(key)) { value = dict.Lookup(key); break; }
             }
+            if (!value)
+            {
+                if (auto app = Application::Current())
+                {
+                    auto dict = app.Resources();
+                    get_self<ResourceDictionary>(dict)->watch(element());
+                    if (dict.HasKey(key)) value = dict.Lookup(key);
+                }
+            }
             update(*property, Source::Local, value);
         }
         for (auto& child : children())

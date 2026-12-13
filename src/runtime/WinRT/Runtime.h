@@ -13,6 +13,7 @@
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.Foundation.Collections.h>
 #include <winrt/Windows.Foundation.Numerics.h>
+#include <winrt/Windows.ApplicationModel.Activation.h>
 #include <winrt/Windows.ApplicationModel.DataTransfer.h>
 #include <winrt/Windows.UI.h>
 #include <winrt/Windows.Graphics.h>
@@ -48,3 +49,12 @@
 #include <fstream>
 #include <set>
 #include "runtime/DependencyProperty/Property.h"
+
+namespace mux::runtime
+{
+    // Preserve the projected factory unless the implementation supplies a
+    // post-composition step that needs the fully initialized outer identity.
+    template<class T, class Base> auto select_factory(int) -> typename T::template Factory<Base>;
+    template<class, class Base> auto select_factory(...) -> Base;
+    template<class T, class Base> using factory_base = decltype(select_factory<T, Base>(0));
+}

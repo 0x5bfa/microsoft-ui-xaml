@@ -330,7 +330,7 @@ internal sealed class Generator(GenerationInput input)
             module.AppendLine($$"""
                 namespace {{model.Namespace}}::factory_implementation
                 {
-                    struct {{name}} : {{name}}T<{{name}}, implementation::{{name}}> {};
+                    struct {{name}} : ::mux::runtime::factory_base<implementation::{{name}}, {{name}}T<{{name}}, implementation::{{name}}>> {};
                 }
                 """);
             module.AppendLine($"#include \"{stem}.g.cpp\"");

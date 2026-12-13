@@ -45,7 +45,7 @@
   "Automation.Peers.ButtonBaseAutomationPeer": "",
   "Automation.Peers.ButtonAutomationPeer": "Invoke",
   "Automation.Peers.NavigationViewAutomationPeer": "",
-  "Application": "LoadComponent",
+  "Application": "LoadComponent Current Start Resources DebugSettings RequestedTheme FocusVisualKind HighContrastAdjustment Exit RequiresPointerMode DispatcherShutdownMode OnLaunched OnActivated OnFileActivated OnSearchActivated OnShareTargetActivated OnFileOpenPickerActivated OnFileSavePickerActivated OnCachedFileUpdaterActivated OnBackgroundActivated OnWindowCreated",
   "PropertyMetadata": "*",
   "XamlRoot": "*",
   "Data.BindingOperations": "*",
@@ -77,5 +77,8 @@
   "BrushTransition": "*",
   "Media.ImageSource": "",
   "Media.Imaging.RenderTargetBitmap": "RenderAsync GetPixelsAsync",
-  "Data.PropertyChangedEventArgs": "*"
+  "Data.PropertyChangedEventArgs": "*",
+  "ApplicationInitializationCallbackParams": "*",
+  "LaunchActivatedEventArgs": "*",
+  "DebugSettings": "EnableFrameRateCounter IsBindingTracingEnabled IsTextPerformanceVisualizationEnabled FailFastOnErrors IsXamlResourceReferenceTracingEnabled LayoutCycleTracingLevel LayoutCycleDebugBreakLevel"
 }
