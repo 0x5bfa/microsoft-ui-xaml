@@ -273,6 +273,8 @@
   "Controls.AnimatedVisuals.AnimatedFindVisualSource": "*",
   "Controls.AnimatedVisuals.AnimatedGlobalNavigationButtonVisualSource": "*",
   "Controls.AnimatedVisuals.AnimatedSettingsVisualSource": "*",
+  "Controls.AnimatedVisualPlayer": "ProgressObject Pause PlayAsync Resume SetProgress Stop",
+  "Automation.Peers.AnimatedVisualPlayerAutomationPeer": "",
   "Controls.AnimatedIcon": "",
   "Controls.ContentPresenter": "OnContentTemplateChanged OnContentTemplateSelectorChanged BackgroundTransition",
   "VisualState": "Name Storyboard Setters StateTriggers",
