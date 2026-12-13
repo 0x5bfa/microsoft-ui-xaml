@@ -47,6 +47,16 @@
     </Project>
   </Folder>
   <Folder Name="/Tests/">
+    <Project Path="src/tests/helix/WinUI.Helix.csproj">
+      <Platform Project="x64" />
+      <Build Solution="*|x86" Project="false" />
+      <Build Solution="*|ARM64" Project="false" />
+    </Project>
+    <Project Path="src/tests/performance/WinUI.Performance.vcxproj">
+      <Platform Project="x64" />
+      <Build Solution="*|x86" Project="false" />
+      <Build Solution="*|ARM64" Project="false" />
+    </Project>
     <Project Path="src/tests/runtime/WinUI.TestHost.vcxproj">
       <Platform Project="x64" />
       <Build Solution="*|x86" Project="false" />
