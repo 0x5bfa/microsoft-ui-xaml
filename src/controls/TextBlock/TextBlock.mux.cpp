@@ -124,6 +124,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             metrics = lines(next.get());
         }
 
+        visible = 0;
+        float bottom{};
+        for (size_t i = 0; i < count && i < metrics.size(); ++i)
+        {
+            bottom += metrics[i].height;
+            if (bottom > height + .001f) break;
+            visible += metrics[i].length;
+        }
         DWRITE_TEXT_METRICS measure{};
         check_hresult(next->GetMetrics(&measure));
         trimmed = count < measure.lineCount || std::any_of(metrics.begin(), metrics.end(),

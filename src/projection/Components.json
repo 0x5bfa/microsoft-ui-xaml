@@ -284,6 +284,8 @@
   "Documents.Paragraph": "Inlines",
   "Documents.TextHighlighter": "Ranges",
   "Documents.TextHighlighterBase": "",
+  "Controls.RichTextBlock": "Blocks ContentStart ContentEnd SelectionStart SelectionEnd BaselineOffset TextHighlighters SelectAll Select GetPositionFromPoint CopySelectionToClipboard",
+  "Controls.RichTextBlockOverflow": "ContentSource ContentStart ContentEnd BaselineOffset GetPositionFromPoint",
   "Controls.TextBlock": "BaselineOffset Inlines TextHighlighters ContentStart ContentEnd SelectionStart SelectionEnd SelectAll Select CopySelectionToClipboard",
   "Media.CompositeTransform": "",
   "Controls.NavigationViewItemSeparator": "",

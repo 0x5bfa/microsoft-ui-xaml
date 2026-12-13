@@ -55,6 +55,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         mux::runtime::tracker_ref<Documents::InlineCollection> inlines{ tracking };
         std::optional<mux::runtime::TextContent> document;
         int32_t start{}, end{};
+        uint32_t visible{};
         bool synchronizing{};
     private:
         Size format(Size);

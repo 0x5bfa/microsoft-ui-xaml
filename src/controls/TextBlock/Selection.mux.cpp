@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/RichTextBlock/RichTextBlock.mux.h"
 #include "controls/TextBlock/TextBlock.mux.h"
 #include "runtime/InlineCollection/InlineCollection.mux.h"
 #include "runtime/RoutedEventArgs/RoutedEventArgs.mux.h"
@@ -15,12 +16,16 @@ namespace mux::runtime
     static Text* text_view(xaml::FrameworkElement const& view)
     {
         if (auto block = view.try_as<xaml::Controls::TextBlock>()) return winrt::get_self<Text>(block);
+        if (auto rich = view.try_as<xaml::Controls::RichTextBlock>())
+            return winrt::get_self<Text>(winrt::get_self<xaml::Controls::implementation::RichTextBlock>(rich)->presenter());
         return nullptr;
     }
 
     void text_changed(xaml::FrameworkElement const& view)
     {
-        if (auto block = text_view(view)) block->refresh_text();
+        if (auto rich = view.try_as<xaml::Controls::RichTextBlock>())
+            winrt::get_self<xaml::Controls::implementation::RichTextBlock>(rich)->refresh_text();
+        else if (auto block = text_view(view)) block->refresh_text();
     }
 }
 
