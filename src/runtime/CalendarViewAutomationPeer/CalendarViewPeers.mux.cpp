@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/Resources/Strings.h"
 #include "controls/CalendarView/CalendarView.mux.h"
 #include "controls/CalendarViewDayItem/CalendarViewDayItem.mux.h"
 #include "runtime/FrameworkElementAutomationPeer/FrameworkElementAutomationPeer.mux.h"
@@ -286,6 +287,14 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         explicit CalendarViewDayItemAutomationPeer(Day const& value) { owner = value; }
         Type GetAutomationControlTypeCore() override { return Type::DataItem; }
         hstring GetClassNameCore() override { return L"CalendarViewDayItem"; }
+        hstring GetNameCore() override
+        {
+            auto name = FrameworkPeer::GetNameCore();
+            auto item = Owner().try_as<Day>();
+            if (item && get_self<DayImpl>(item)->today)
+                return name + mux::runtime::localized_string(5106, L", today");
+            return name;
+        }
         bool IsEnabledCore() override
         {
             auto item = Owner().try_as<Day>();
