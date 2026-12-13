@@ -26,6 +26,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         constexpr LPARAM copyPlainText = 0x4000;
         constexpr DWORD cutRequested = 0x0721, copyRequested = 0x0722, pasteRequested = 0x0723;
         constexpr GUID textHostId{ 0x13e670f4, 0x1a5a, 0x11cf, { 0xab, 0xeb, 0, 0xaa, 0, 0xb6, 0x5e, 0xa1 } };
+        constexpr GUID textHost2Id{ 0x13e670f5, 0x1a5a, 0x11cf, { 0xab, 0xeb, 0, 0xaa, 0, 0xb6, 0x5e, 0xa1 } };
         constexpr GUID servicesId{ 0x8d33f741, 0xcf58, 0x11ce, { 0xa8, 0x9d, 0, 0xaa, 0, 0x6c, 0xad, 0xc5 } };
 
         struct EditLibrary
@@ -74,12 +75,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     // native window or a second set of IME and pointer handlers.
     struct RichEditBox::DocumentHost
     {
-        struct Site final : ::ITextHost
+        struct Site final : ::ITextHost2
         {
             std::atomic<ULONG> refs{ 1 };
             weak_ref<RichEditBox> owner;
-            CHARFORMATW font{};
-            PARAFORMAT paragraph{};
+            CHARFORMAT2W font{};
+            PARAFORMAT2 paragraph{};
             RECT bounds{ 0, 0, 1, 1 };
             DWORD bits{}, limit{ INFINITE };
             HWND window{};
@@ -90,8 +91,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             {
                 if (!out) return E_POINTER;
                 *out = nullptr;
-                if (id != __uuidof(::IUnknown) && id != textHostId) return E_NOINTERFACE;
-                *out = static_cast<::ITextHost*>(this);
+                if (id == __uuidof(::IUnknown) || id == textHostId) *out = static_cast<::ITextHost*>(this);
+                else if (id == textHost2Id) *out = static_cast<::ITextHost2*>(this);
+                else return E_NOINTERFACE;
                 AddRef();
                 return S_OK;
             }
@@ -162,8 +164,22 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             }
             HRESULT TxGetCharFormat(CHARFORMATW const** value) override { *value = &font; return S_OK; }
             HRESULT TxGetParaFormat(PARAFORMAT const** value) override { *value = &paragraph; return S_OK; }
-            HRESULT OnTxCharFormatChange(CHARFORMATW const* value) override { font = *value; return S_OK; }
-            HRESULT OnTxParaFormatChange(PARAFORMAT const* value) override { paragraph = *value; return S_OK; }
+            HRESULT OnTxCharFormatChange(CHARFORMATW const* value) override
+            {
+                if (!value || value->cbSize < sizeof(CHARFORMATW)) return E_INVALIDARG;
+                if (value->cbSize >= sizeof(font)) font = *static_cast<CHARFORMAT2W const*>(value);
+                else static_cast<CHARFORMATW&>(font) = *value;
+                font.cbSize = std::min(value->cbSize, UINT(sizeof(font)));
+                return S_OK;
+            }
+            HRESULT OnTxParaFormatChange(PARAFORMAT const* value) override
+            {
+                if (!value || value->cbSize < sizeof(PARAFORMAT)) return E_INVALIDARG;
+                if (value->cbSize >= sizeof(paragraph)) paragraph = *static_cast<PARAFORMAT2 const*>(value);
+                else static_cast<PARAFORMAT&>(paragraph) = *value;
+                paragraph.cbSize = std::min(value->cbSize, UINT(sizeof(paragraph)));
+                return S_OK;
+            }
             HRESULT TxGetMaxLength(DWORD* value) override { *value = limit; return S_OK; }
             HRESULT TxGetPropertyBits(DWORD mask, DWORD* value) override { *value = bits & mask; return S_OK; }
             HRESULT TxGetBackStyle(TXTBACKSTYLE* value) override { *value = TXTBACK_TRANSPARENT; return S_OK; }
@@ -172,12 +188,61 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             HRESULT TxGetSelectionBarWidth(LONG* value) override { *value = 0; return S_OK; }
             HRESULT TxGetPasswordChar(TCHAR* value) override { *value = 0; return S_OK; }
             HRESULT TxGetAcceleratorPos(LONG* value) override { *value = -1; return S_OK; }
-            BOOL TxScreenToClient(POINT* point) override { return window && ScreenToClient(window, point); }
-            BOOL TxClientToScreen(POINT* point) override { return window && ClientToScreen(window, point); }
+            BOOL map_point(POINT* point, bool toScreen) noexcept
+            {
+                try
+                {
+                    auto target = owner.get();
+                    auto view = target ? target->input.get() : nullptr;
+                    if (!view || !window || !point) return FALSE;
+                    auto root = view.XamlRoot();
+                    if (!root) return FALSE;
+                    auto scale = root.RasterizationScale();
+                    auto transform = view.TransformToVisual(nullptr);
+                    auto local = *point;
+                    if (!toScreen)
+                    {
+                        transform = transform.Inverse();
+                        if (!transform || !ScreenToClient(window, &local)) return FALSE;
+                    }
+                    auto p = transform.TransformPoint(toScreen ?
+                        winrt::Windows::Foundation::Point{ float(local.x), float(local.y) } :
+                        winrt::Windows::Foundation::Point{ float(local.x / scale), float(local.y / scale) });
+                    local = { std::lround(toScreen ? p.X * scale : p.X), std::lround(toScreen ? p.Y * scale : p.Y) };
+                    if (toScreen && !ClientToScreen(window, &local)) return FALSE;
+                    *point = local;
+                    return TRUE;
+                }
+                catch (...) { return FALSE; }
+            }
+            BOOL TxScreenToClient(POINT* point) override { return map_point(point, false); }
+            BOOL TxClientToScreen(POINT* point) override { return map_point(point, true); }
             HIMC TxImmGetContext() override { return window ? ImmGetContext(window) : nullptr; }
             void TxImmReleaseContext(HIMC context) override { if (window) ImmReleaseContext(window, context); }
             HRESULT TxActivate(LONG* old) override { *old = 0; return S_OK; }
             HRESULT TxDeactivate(LONG) override { return S_OK; }
+
+            BOOL TxIsDoubleClickPending() override
+            {
+                MSG message{};
+                return window && PeekMessageW(&message, window, WM_LBUTTONDBLCLK, WM_LBUTTONDBLCLK, PM_NOREMOVE);
+            }
+            HRESULT TxGetWindow(HWND* value) override { *value = window; return S_OK; }
+            HRESULT TxGetWindowStyles(DWORD* style, DWORD* extended) override
+            {
+                // Windowless controls have no HWND styles of their own.
+                *style = *extended = 0;
+                return S_OK;
+            }
+            HRESULT TxGetHorzExtent(LONG* value) override { *value = bounds.right; return S_OK; }
+            HPALETTE TxGetPalette() override { return nullptr; }
+            HRESULT TxGetEastAsianFlags(LONG* flags) override { *flags = 0; return S_OK; }
+            HRESULT TxGetEditStyle(DWORD item, DWORD* value) override
+            {
+                *value = 0;
+                return item == TXES_ISDIALOG ? S_OK : S_FALSE;
+            }
+            void TxFreeTextServicesNotification() override { ready = false; }
 
             // No native viewport. EN_CHANGE and EN_SELCHANGE commit the changes to
             // the XAML layout. In particular, do not capture its HWND or move its caret.
@@ -194,10 +259,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             void TxSetCapture(BOOL) override {}
             void TxSetCursor(HCURSOR, BOOL) override {}
             void TxSetFocus() override {}
+            HRESULT TxSetForegroundWindow() override { return S_FALSE; }
+            HCURSOR TxSetCursor2(HCURSOR, BOOL) override { return GetCursor(); }
+            HRESULT TxShowDropCaret(BOOL, HDC, LPCRECT) override { return S_FALSE; }
+            HRESULT TxDestroyCaret() override { return S_OK; }
         };
 
         com_ptr<Site> site;
-        com_ptr<::ITextServices> services;
+        com_ptr<::ITextServices2> services;
 
         DocumentHost() { site.attach(new Site); }
         ~DocumentHost()
@@ -224,6 +293,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             check_hresult(unknown->QueryInterface(servicesId, services.put_void()));
             send(setDpi, 96, 96);
             send(EM_SETEVENTMASK, 0, send(EM_GETEVENTMASK) | ENM_CHANGE | ENM_SELCHANGE);
+            send(EM_SETLANGOPTIONS, 0, (send(EM_GETLANGOPTIONS) | IMF_IMEALWAYSSENDNOTIFY) & ~IMF_DUALFONT);
         }
     };
 
@@ -283,13 +353,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             auto& font = site.font;
             font = {};
             font.cbSize = sizeof(font);
-            font.dwMask = CFM_FACE | CFM_SIZE | CFM_COLOR | CFM_CHARSET | CFM_BOLD | CFM_ITALIC;
+            font.dwMask = CFM_FACE | CFM_SIZE | CFM_COLOR | CFM_CHARSET | CFM_BOLD | CFM_ITALIC | CFM_WEIGHT;
             font.yHeight = LONG(std::round((FontSize() > 0 ? FontSize() : 14.) * 15));
             auto family = FontFamily();
             auto name = family ? family.Source() : hstring{};
             wcsncpy_s(font.szFaceName, name.empty() || name == L"XamlAutoFontFamily" ? L"Segoe UI" : name.c_str(), _TRUNCATE);
             font.bCharSet = DEFAULT_CHARSET;
-            if (FontWeight().Weight >= 700) font.dwEffects |= CFE_BOLD;
+            font.wWeight = FontWeight().Weight;
+            if (font.wWeight >= 700) font.dwEffects |= CFE_BOLD;
             if (FontStyle() != winrt::Windows::UI::Text::FontStyle::Normal) font.dwEffects |= CFE_ITALIC;
             if (auto brush = Foreground().try_as<Media::SolidColorBrush>())
             {
