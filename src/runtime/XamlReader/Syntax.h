@@ -62,6 +62,7 @@ namespace mux::runtime::markup::syntax
         hstring full_name(Scope const& scope, Text name) const;
         Type type(Node const& node, bool extension = false) const;
         Member member(Type const& owner, Scope const& scope, Text name) const;
+        Member property_path(Scope const& scope, Text name, hstring const& defaultOwner) const;
         Member attribute_member(Type const& owner, Node const& node, Attribute const& attribute) const;
         Localized localized(Type const& owner, Scope const& scope, hstring const& uid) const;
         bool populate_member(Member const& field, Node const& child) const;

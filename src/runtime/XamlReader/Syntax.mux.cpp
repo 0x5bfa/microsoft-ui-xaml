@@ -454,6 +454,16 @@ namespace mux::runtime::markup::syntax
         throw hresult_invalid_argument(L"Unknown member '" + hstring(name) + L"' on '" + owner.FullName() + L"'");
     }
 
+    Member Schema::property_path(Scope const& scope, Text name, hstring const& defaultOwner) const
+    {
+        if (name.starts_with(L'(') && name.ends_with(L')')) name = name.substr(1, name.size() - 2);
+        auto dot = name.find(L'.');
+        auto owner = dot == Text::npos ? defaultOwner : full_name(scope, name.substr(0, dot));
+        if (auto type = lookup(owner))
+            if (auto result = type.GetMember(hstring(name.substr(dot == Text::npos ? 0 : dot + 1)))) return result;
+        throw hresult_invalid_argument(L"Unknown property '" + hstring(name) + L"'");
+    }
+
     Property const* Schema::descriptor_for(Member const& member)
     {
         if (!member || !member.IsDependencyProperty()) return nullptr;

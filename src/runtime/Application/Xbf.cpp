@@ -242,11 +242,6 @@ namespace mux::runtime
         }
     }
 
-    static void append(Object const& collection, Object const& value)
-    {
-        if (!markup::populate(collection, value)) throw hresult_invalid_argument(L"XBF collection element type");
-    }
-
     static hstring type_name(uint16_t type)
     {
         switch (type)
@@ -456,7 +451,16 @@ namespace mux::runtime
         xaml::Markup::IXamlMember member_info(uint16_t id)
         {
             if (!(id & 0x8000)) return local_member(id);
-            if (auto key = stable_property(id & 0x7fff)) return markup::target_member(property(*key));
+            auto stable = uint16_t(id & 0x7fff);
+            if (auto key = stable_property(stable)) return markup::target_member(property(*key));
+            // Writer intrinsics also participate in markup extension target services.
+            switch (stable)
+            {
+            case symbols::Binding_Source: return markup::resolve(name_of<xaml::Data::Binding>()).GetMember(L"Source");
+            case symbols::Binding_Path: return markup::resolve(name_of<xaml::Data::Binding>()).GetMember(L"Path");
+            case symbols::Style_TargetType: return markup::resolve(name_of<xaml::Style>()).GetMember(L"TargetType");
+            case symbols::ControlTemplate_TargetType: return markup::resolve(name_of<xaml::Controls::ControlTemplate>()).GetMember(L"TargetType");
+            }
             // Projected accessors without a DP have their own generated setters.
             return nullptr;
         }
@@ -520,45 +524,66 @@ namespace mux::runtime
             return property_reference(nodes.read<uint16_t>());
         }
 
-        Identifier property_reference(uint16_t id) const
+        Identifier property_reference(uint16_t id, Object const& target = nullptr) const
         {
             if (id & 0x8000) return member(id & 0x7fff);
             auto const& local = at(members, id);
             auto const& owner = at(types, local.owner);
             if (auto dp = named_property(owner, local.name)) return dp;
+            if (target)
+                if (auto dp = find_property(target, local.name)) return dp;
             throw hresult_not_implemented(L"Unknown XBF property " + owner + L"." + local.name);
         }
 
         void template_binding(Control const& parent, Object const& target, uint16_t id, Identifier const& source)
         {
             auto control = get_self<xaml::Controls::implementation::Control>(parent);
-            if (id & 0x8000)
+            auto stable = uint16_t(id & 0x7fff);
+            auto field = id & 0x8000 ? nullptr : local_member(id);
+            // Projected members like Border.Child have a setter but no template
+            // value slot. Writer may refer to them through the local member table.
+            if (field ? !field.IsDependencyProperty() : !stable_property(stable))
             {
-                auto stable = uint16_t(id & 0x7fff);
-                // Members such as Border.Child use the projected setter. They
-                // have no public DP identifier or template value slot.
-                if (!stable_property(stable))
+                auto apply = [weak = make_weak(target.as<Element>()), stable, field](
+                    xaml::DependencyObject const& owner, Identifier const& key)
                 {
-                    auto apply = [weak = make_weak(target.as<Element>()), stable](
-                        xaml::DependencyObject const& owner, Identifier const& key)
+                    if (auto child = weak.get())
                     {
-                        if (auto child = weak.get()) set_member(child, stable, owner.GetValue(key));
-                    };
-                    apply(parent, source);
-                    control->templateTokens.emplace_back(source, parent.RegisterPropertyChangedCallback(source, apply));
-                    return;
-                }
+                        auto value = owner.GetValue(key);
+                        if (field) field.SetValue(child, value);
+                        else set_member(child, stable, value);
+                    }
+                };
+                apply(parent, source);
+                control->templateTokens.emplace_back(source, parent.RegisterPropertyChangedCallback(source, apply));
+                return;
             }
-            control->template_binding(target.as<Element>(), property_reference(id), source);
+            control->template_binding(target.as<Element>(), property_reference(id, target), source);
         }
 
         Object get(Object const& owner, uint16_t id)
         {
-            if (id & 0x8000) return get_member(owner, id & 0x7fff);
-            auto const& local = at(members, id);
-            if (auto dp = named_property(at(types, local.owner), local.name))
-                return owner.as<xaml::DependencyObject>().GetValue(dp);
-            return local_member(id).GetValue(owner);
+            Object result{ nullptr };
+            if (id & 0x8000) result = get_member(owner, id & 0x7fff);
+            else
+            {
+                auto const& local = at(members, id);
+                if (auto dp = named_property(at(types, local.owner), local.name))
+                    result = owner.as<xaml::DependencyObject>().GetValue(dp);
+                else result = local_member(id).GetValue(owner);
+            }
+            if (!result)
+            {
+                auto field = member_info(id);
+                auto type = field ? field.Type() : nullptr;
+                if (!type || field.IsReadOnly() || !type.IsConstructible() || (!type.IsCollection() && !type.IsDictionary()))
+                    throw hresult_invalid_argument(L"Missing XBF collection");
+                type.RunInitializer();
+                result = type.ActivateInstance();
+                if (!result) throw hresult_invalid_argument();
+                field.SetValue(owner, result);
+            }
+            return result;
         }
 
         void set(Object const& owner, uint16_t id, Object const& value)
@@ -643,6 +668,8 @@ namespace mux::runtime
                         return source.Lookup(key);
             if (auto app = xaml::implementation::Application::Current(); app && app.Resources().HasKey(key))
                 return app.Resources().Lookup(key);
+            if (auto system = xaml::implementation::Application::system_resources(); system && system.HasKey(key))
+                return system.Lookup(key);
             throw hresult_out_of_bounds(L"Missing XBF resource " + unbox_value<hstring>(key));
         }
 
@@ -1027,10 +1054,6 @@ namespace mux::runtime
             std::optional<uint16_t> componentType;
             std::vector<std::pair<size_t, markup::Namespaces>> scopes;
             markup::Namespaces extensionNamespaces;
-            auto target_member = [&](uint16_t id)
-            {
-                return (id & 0x8000) ? markup::target_member(property_reference(id)) : local_member(id);
-            };
             std::vector<Object> stack;
             auto scope_root = [&]
             {
@@ -1142,7 +1165,7 @@ namespace mux::runtime
                         auto setter = target.try_as<xaml::Setter>();
                         if (setter && setter.Property() && id == (0x8000 | symbols::Setter_Value))
                             set(target, id, markup::custom_resource(key, nullptr, markup::target_member(setter.Property())));
-                        else set(target, id, markup::custom_resource(key, target, target_member(id)));
+                        else set(target, id, markup::custom_resource(key, target, member_info(id)));
                         leave_scope();
                     }
                     else if ((type & 0x7fff) == symbols::TemplateBinding)
@@ -1156,6 +1179,13 @@ namespace mux::runtime
                         if (!replaced(id))
                         {
                             auto source = find_property(parent, name);
+                            if (!source)
+                            {
+                                markup::syntax::Scope scope{ namespaces };
+                                scope.prefixes.try_emplace(hstring{}, hstring(markup::syntax::presentation));
+                                auto field = Schema{ provider.get() }.property_path(scope, name, get_class_name(parent));
+                                if (auto key = Schema::descriptor_for(field)) source = property(*key);
+                            }
                             if (!source) throw hresult_invalid_argument(L"Unknown template property " + name);
                             template_binding(parent, current(), id, source);
                         }
@@ -1254,9 +1284,16 @@ namespace mux::runtime
                     {
                         if (auto text = current().try_as<xaml::Documents::TextElement>())
                             get_self<xaml::Documents::implementation::TextElement>(text)->name = name;
-                        auto weak = make_weak(current().as<xaml::DependencyObject>());
-                        if (!scope_root()->namedObjects.emplace(name, [weak] { return weak.get(); }).second)
-                            throw hresult_invalid_argument();
+                        else if (auto state = current().try_as<xaml::VisualState>())
+                            get_self<xaml::implementation::VisualState>(state)->name = name;
+                        else if (auto group = current().try_as<xaml::VisualStateGroup>())
+                            get_self<xaml::implementation::VisualStateGroup>(group)->name = name;
+                        if (stack.front().try_as<Element>() && current().try_as<xaml::DependencyObject>())
+                        {
+                            auto weak = make_weak(current().as<xaml::DependencyObject>());
+                            if (!scope_root()->namedObjects.emplace(name, [weak] { return weak.get(); }).second)
+                                throw hresult_invalid_argument();
+                        }
                     }
                     break;
                 }
@@ -1366,13 +1403,16 @@ namespace mux::runtime
                 {
                     auto id = nodes.read<uint16_t>();
                     if (replaced(id)) { pending = nullptr; break; }
+                    if (!pending) { set(current(), id, nullptr); break; }
+                    auto field = member_info(id);
                     if (pending.try_as<xaml::Markup::IMarkupExtension>())
-                        pending = markup::provide_value(pending, current(), target_member(id), stack.front(),
+                        pending = markup::provide_value(pending, current(), field, stack.front(),
                             baseUri, provider.get(), extensionNamespaces);
-                    if (auto binding = pending.try_as<xaml::Data::BindingBase>())
+                    if (auto binding = pending.try_as<xaml::Data::BindingBase>(); binding && field && field.IsDependencyProperty() &&
+                        field.Type().FullName() != name_of<xaml::Data::BindingBase>() && field.Type().FullName() != name_of<xaml::Data::Binding>())
                     {
                         auto target = current().as<xaml::DependencyObject>();
-                        auto dp = property_reference(id);
+                        auto dp = property_reference(id, target);
                         if (auto element = target.try_as<Element>())
                         {
                             get_self<xaml::implementation::FrameworkElement>(element)->templatedParent = parent;
@@ -1397,13 +1437,25 @@ namespace mux::runtime
                     auto id = nodes.read<uint16_t>();
                     auto key = unbox_value<hstring>(constant(nodes));
                     if (replaced(id)) break;
-                    if (auto binding = current().try_as<xaml::Data::Binding>())
+                    if (auto binding = current().try_as<xaml::Data::Binding>(); binding && id == (0x8000 | symbols::Binding_Source))
                     {
-                        if (id != (0x8000 | symbols::Binding_Source)) throw hresult_not_implemented(L"Theme resource binding");
                         get_self<xaml::Data::implementation::Binding>(binding)->themeSource = key;
                         break;
                     }
-                    auto dp = property_reference(id);
+                    if (auto setter = current().try_as<xaml::Setter>(); setter && id == (0x8000 | symbols::Setter_Value))
+                    {
+                        auto item = get_self<xaml::implementation::Setter>(setter);
+                        item->themeKey = key;
+                        item->fallback.set(lookup(dictionaries(stack, outer), box_value(key)));
+                        item->Value(make<xaml::Data::implementation::BindingExpressionBase>());
+                        break;
+                    }
+                    if (!(id & 0x8000) && !local_member(id).IsDependencyProperty())
+                    {
+                        set(current(), id, lookup(dictionaries(stack, outer), box_value(key)));
+                        break;
+                    }
+                    auto dp = property_reference(id, current());
                     using Framework = xaml::implementation::FrameworkElement;
                     if (auto element = current().try_as<Element>())
                         get_self<Framework>(element)->SetThemeResourceBinding(dp, key);
@@ -1441,13 +1493,32 @@ namespace mux::runtime
                     break;
                 case 2: current(); finish(); stack.pop_back(); leave_scope(); break;
                 case 10: // AddToDictionaryWithKey
-                    current().as<winrt::Windows::Foundation::Collections::IMap<Object, Object>>().Insert(constant(nodes), pending);
+                {
+                    auto owner = current();
+                    auto key = constant(nodes);
+                    if (auto map = owner.try_as<winrt::Windows::Foundation::Collections::IMap<Object, Object>>())
+                        map.Insert(key, pending);
+                    else
+                    {
+                        auto info = Schema{ provider.get() }.lookup(get_class_name(owner));
+                        if (!info || !info.IsDictionary()) throw hresult_invalid_argument(L"XBF dictionary type");
+                        info.AddToMap(owner, key, pending);
+                    }
                     pending = nullptr;
                     break;
+                }
                 case 8:
-                    append(current(), pending);
+                {
+                    auto list = current();
+                    if (!markup::populate(list, pending))
+                    {
+                        auto info = Schema{ provider.get() }.lookup(get_class_name(list));
+                        if (!info || !info.IsCollection()) throw hresult_invalid_argument(L"XBF collection element type");
+                        info.AddToVector(list, pending);
+                    }
                     pending = nullptr;
                     break;
+                }
                 case 7:
                 {
                     auto id = nodes.read<uint16_t>();
