@@ -36,5 +36,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Rect realization{ 0, 0, INFINITY, INFINITY }, viewport{ 0, 0, INFINITY, INFINITY };
         Point origin{};
         int32_t anchor{ -1 };
+        // Built-in layouts keep their measurements on the host context so a shared
+        // layout can measure a second repeater before arranging the first one.
+        struct Measurements
+        {
+            int32_t first{}, end{}, columns{ 1 };
+            float start{}, average{}, width{}, height{};
+        } measured;
     };
 }
