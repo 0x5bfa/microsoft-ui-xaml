@@ -103,6 +103,9 @@ public sealed class GenerationTests
         StringAssert.Contains(number, "winrt::box_value(std::numeric_limits<double>::quiet_NaN())");
         StringAssert.Contains(Generated("Controls.TextBox.mux.g.h"),
             "implementation::TextBoxT<D, winrt::Microsoft::UI::Xaml::Controls::implementation::Control, I...>");
+        if (factories.Contains("Microsoft.UI.Xaml.Controls.Primitives.ColorSpectrum"))
+            StringAssert.Contains(Generated("Controls.Primitives.ColorSpectrum.mux.g.h"),
+                "Numerics::float4{ float(0), float(0), float(1), float(1) }");
         var symbols = Generated("WinUI.states.g.inl");
         StringAssert.Contains(symbols, "NullExtension = 239;");
         StringAssert.Contains(symbols, "Binding_Path = 493;");

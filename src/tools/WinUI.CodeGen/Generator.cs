@@ -238,6 +238,17 @@ internal sealed partial class Generator(GenerationInput input)
     private static string DefaultValue(Property property, string cpp, string owner)
     {
         if (property.Default is not string s) return $"::mux::runtime::default_value<{cpp}>()";
+        if (property.Type is "Windows.Foundation.Numerics.Vector2" or "Windows.Foundation.Numerics.Vector3" or
+            "Windows.Foundation.Numerics.Vector4" && s.StartsWith('{') && s.EndsWith('}'))
+        {
+            var parts = s[1..^1].Split(',', StringSplitOptions.TrimEntries);
+            if (parts.Length == property.Type[^1] - '0' && parts.All(p =>
+                float.TryParse(p, NumberStyles.Float, CultureInfo.InvariantCulture, out float value) && float.IsFinite(value)))
+            {
+                var values = parts.Select(p => FormattableString.Invariant($"float({float.Parse(p, CultureInfo.InvariantCulture):R})"));
+                return $"winrt::box_value({cpp}{{ {string.Join(", ", values)} }})";
+            }
+        }
         if (property.Type == "Windows.UI.Color" && s.StartsWith('{') && s.EndsWith('}'))
         {
             var channels = s[1..^1].Split(',', StringSplitOptions.TrimEntries);
