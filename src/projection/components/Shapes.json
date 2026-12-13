@@ -1,0 +1,20 @@
+{
+  "Media.DoubleCollection": "*",
+  "Media.PointCollection": "*",
+  "Media.GeometryCollection": "*",
+  "Media.PathFigureCollection": "*",
+  "Media.PathSegmentCollection": "*",
+  "Media.PathSegment": "@auto",
+  "Media.ArcSegment": "@auto",
+  "Media.BezierSegment": "@auto",
+  "Media.LineSegment": "@auto",
+  "Media.QuadraticBezierSegment": "@auto",
+  "Media.PolyBezierSegment": "",
+  "Media.PolyLineSegment": "",
+  "Media.PolyQuadraticBezierSegment": "",
+  "Media.PathFigure": "",
+  "Media.PathGeometry": "",
+  "Media.GeometryGroup": "",
+  "Media.EllipseGeometry": "@auto",
+  "Media.LineGeometry": "@auto"
+}
