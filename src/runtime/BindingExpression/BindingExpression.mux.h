@@ -50,6 +50,8 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
             Value index{ nullptr };
             event_token token{};
             bool vector{};
+            bool viewPrefix{};
+            bool currency{};
             Value read();
             void write(Value const&);
             void disconnect();
@@ -64,6 +66,7 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
             {
                 auto entry = std::make_unique<Subscription>(tracking);
                 entry->source.set(source);
+                entry->viewPrefix = true;
                 entry->dp = Data::CollectionViewSource::ViewProperty();
                 entry->token.value = source.RegisterPropertyChangedCallback(entry->dp,
                     [weak = public_weak<BindingExpression>()](auto const&, auto const&)
