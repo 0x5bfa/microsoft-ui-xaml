@@ -37,6 +37,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void Redo();
         void ClearUndoRedoHistory();
         bool CanPasteClipboardContent();
+        Object initial(Property const&) override;
+        Primitives::FlyoutBase ProofingMenuFlyout();
         void PasteFromClipboard();
         void CopySelectionToClipboard();
         void CutSelectionToClipboard();
@@ -76,6 +78,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void replace(int32_t, int32_t, std::wstring_view, bool);
         void history_changed();
         void copy(bool);
+        void populate_proofing(Controls::MenuFlyout const&);
         void refresh();
         void refresh_selection();
         void move_caret();
@@ -101,6 +104,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Rect candidateBounds{};
         std::vector<State> undo, redo;
         mux::runtime::tracker_ref<Controls::TextBlock> presenter{ tracking };
+        mux::runtime::tracker_ref<Controls::MenuFlyout> proofingMenu{ tracking };
+        struct Proofing;
+        std::shared_ptr<Proofing> proofing;
+        bool proofingValid{};
         weak_ref<Controls::ScrollViewer> scroller;
         weak_ref<Controls::Border> cursor;
         weak_ref<Controls::TextBlock> placeholder;

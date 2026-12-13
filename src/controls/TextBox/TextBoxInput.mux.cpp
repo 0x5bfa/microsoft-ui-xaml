@@ -56,6 +56,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void TextBox::OnGotFocus(Xaml::RoutedEventArgs const&)
     {
         attach_input();
+        proofingValid = false;
         reveal = true;
         refresh_selection();
         update_state(true);
@@ -66,6 +67,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         detach_input();
         end_composition();
+        proofingValid = false;
         candidate_changed(false);
         surrogate = 0;
         refresh_selection();
@@ -200,6 +202,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (auto custom = ContextFlyout()) { custom.ShowAt(element()); return; }
         if (auto custom = SelectionFlyout()) { custom.ShowAt(element()); return; }
         Controls::MenuFlyout menu;
+        if (IsSpellCheckEnabled() && !IsReadOnly())
+        {
+            populate_proofing(menu);
+            if (menu.Items().Size()) menu.Items().Append(Controls::MenuFlyoutSeparator{});
+        }
         auto add = [&](hstring label, bool enabled, void (TextBox::*command)())
         {
             Controls::MenuFlyoutItem item;
@@ -212,6 +219,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             menu.Items().Append(item);
         };
         if (!IsReadOnly()) add(L"Undo", CanUndo(), &TextBox::Undo);
+        if (!IsReadOnly()) add(L"Redo", CanRedo(), &TextBox::Redo);
         if (!IsReadOnly()) add(L"Cut", SelectionLength() > 0, &TextBox::CutSelectionToClipboard);
         add(L"Copy", SelectionLength() > 0, &TextBox::CopySelectionToClipboard);
         if (!IsReadOnly()) add(L"Paste", CanPasteClipboardContent(), &TextBox::PasteFromClipboard);

@@ -58,6 +58,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void TextBox::replaced(Property const& key, Object const& old, Object const& next)
     {
         Control::replaced(key, old, next);
+        if (&key == &TextDescriptor || &key == &IsSpellCheckEnabledDescriptor || &key == &LanguageDescriptor ||
+            &key == &InputScopeDescriptor || &key == &IsReadOnlyDescriptor)
+            proofingValid = false;
         if (&key == &TextDescriptor)
         {
             if (reverting) return;
@@ -168,6 +171,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
         anchor = std::min(first, size);
         caret = std::min(last, size);
+        proofingValid = false;
         reveal = true;
         refresh_selection();
         auto args = make_self<Xaml::implementation::RoutedEventArgs>();
