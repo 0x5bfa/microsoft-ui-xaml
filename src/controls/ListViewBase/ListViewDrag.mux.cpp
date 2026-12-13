@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/Transition/Transition.mux.h"
 #include "controls/ListViewBase/ListViewBase.mux.h"
 #include "controls/ListViewItem/ListViewItem.mux.h"
 #include "controls/GridViewItem/GridViewItem.mux.h"
@@ -171,6 +172,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         reordering = true;
         struct Reset { bool& flag; ~Reset() { flag = false; } } reset{ reordering };
         values.ReplaceAll(reordered);
+        Media::Animation::implementation::Transition::items_reordered(
+            self().as<Controls::ItemsControl>(), uint32_t(moving.size()));
         if (source && !source.try_as<Observable>() && !source.try_as<Interop::INotifyCollectionChanged>())
             get_self<ItemCollection>(Items())->synchronize(reordered, true);
         // A collection observer can replace or edit the source during ReplaceAll.
