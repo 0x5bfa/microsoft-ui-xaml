@@ -47,10 +47,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             Media::RectangleGeometry clip;
             clip.Rect({ 0, 0, float(part.ActualWidth()), float(part.ActualHeight()) });
             part.Clip(clip);
-            rootSize = part.SizeChanged(auto_revoke, [clip](auto const&, Xaml::SizeChangedEventArgs const& args)
+            rootSize = part.SizeChanged(auto_revoke, [clip](Object const& sender, Xaml::SizeChangedEventArgs const& args)
             {
                 auto size = args.NewSize();
                 clip.Rect({ 0, 0, size.Width, size.Height });
+                node(sender.as<Visual>()).sync_visual();
             });
         }
 
@@ -65,6 +66,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             attach_visualizer();
             configure_direction();
         }
+
+        if (!defaultAdapter) adapt();
 
         // Run after the template binding has transferred Content to the
         // presenter so a replacement ScrollViewer is already in the tree.
@@ -101,6 +104,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (auto hostPanel = presenter.get())
         {
             hostPanel.Children().Clear();
+            // The default indicator slides outside the root on the compositor.
+            // Its layout slot must not intercept presses meant for the viewer.
+            node(hostPanel).update(IsHitTestVisibleDescriptor, Source::Template,
+                indicator && indicator != defaultVisualizer.get() ? std::nullopt : std::optional<Object>{ box_value(false) });
             if (indicator) hostPanel.Children().Append(indicator);
         }
         if (!indicator) return;

@@ -127,7 +127,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             {
                 if (auto control = weak.get()) control->pressed(args);
             }), true);
-        if (auto eater = GetTemplateChild(L"InputEater").try_as<Controls::Grid>())
+        inputEater = GetTemplateChild(L"InputEater").try_as<Controls::Grid>();
+        if (auto eater = inputEater.get())
+        {
+            // Transparent panels participate in hit testing. Let the content
+            // receive input until an open action needs a dismissal target.
+            node(eater).update(IsHitTestVisibleDescriptor, Source::Template, box_value(false));
             tapped = eater.Tapped(auto_revoke, [weak](auto const&, auto const& args)
             {
                 if (auto control = weak.get(); control && control->open)
@@ -136,6 +141,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                     args.Handled(true);
                 }
             });
+        }
         if (IsLoaded()) initialize_tracker();
     }
 
@@ -241,6 +247,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             if (horizontal || items.Mode() == SwipeMode::Execute) button.Height(ActualHeight());
             if (!horizontal || items.Mode() == SwipeMode::Execute) button.Width(ActualWidth());
         }
+        if (tracker && open && idle) update_offset(horizontal ? tracker.Position().x : tracker.Position().y);
     }
 
     void SwipeControl::clear_content()
@@ -252,6 +259,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
         if (auto actions = background.get()) actions.Background(nullptr);
         if (auto clip = revealClip.get()) clip.Rect({});
+        if (auto actions = background.get()) node(actions).sync_visual();
         current = {};
         side = Side::None;
         reached = false;
@@ -562,6 +570,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         float exposed = std::clamp(near_side() ? -value : value, 0.f, extent);
         float start = near_side() ? 0.f : extent - exposed;
         revealClip.get().Rect(horizontal ? Rect{ start, 0, exposed, height } : Rect{ 0, start, width, exposed });
+        if (auto actions = background.get()) node(actions).sync_visual();
         auto size = float(horizontal ? stack.ActualWidth() : stack.ActualHeight()) - 1.f;
         bool now = !open || opening ? std::abs(value) > std::min(size, threshold) : std::abs(value) < size;
         if (now != reached)
@@ -575,6 +584,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         if (open == value) return;
         open = value;
+        if (auto eater = inputEater.get())
+            node(eater).update(IsHitTestVisibleDescriptor, Source::Template, box_value(open));
         if (tracker)
         {
             tracker.Properties().InsertBoolean(L"isFarOpen", open && !near_side());

@@ -57,7 +57,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void detach_dismissal() noexcept;
         void pressed(Input::PointerRoutedEventArgs const&);
 
-        weak_ref<Controls::Grid> foreground, background;
+        weak_ref<Controls::Grid> foreground, background, inputEater;
         weak_ref<Controls::StackPanel> panel;
         weak_ref<Items> current;
         Observable::VectorChanged_revoker collections[4];
