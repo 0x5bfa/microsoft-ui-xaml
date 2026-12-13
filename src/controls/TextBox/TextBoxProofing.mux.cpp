@@ -39,7 +39,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                     return box_value(false);
             }
         }
-        return Control::initial(key);
+        return ValidationBase::initial(key);
     }
 
     Primitives::FlyoutBase TextBox::ProofingMenuFlyout()

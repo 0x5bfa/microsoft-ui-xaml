@@ -6,10 +6,12 @@
 #include <winrt/Microsoft.UI.Text.h>
 #include <winrt/Microsoft.UI.Xaml.Documents.h>
 #include "Controls.RichEditBox.mux.g.h"
+#include "controls/InputValidationCommand/InputValidationControl.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
-    struct RichEditBox : generated::RichEditBoxT<RichEditBox>
+    struct RichEditBox : validation::InputControl<Controls::RichEditBox,
+        generated::RichEditBoxT<RichEditBox, Controls::IInputValidationControl, Controls::IInputValidationControl2>, 473, 0>
     {
         using DocumentType = UI::Text::RichEditTextDocument;
         using Strings = winrt::Windows::Foundation::Collections::IVectorView<hstring>;

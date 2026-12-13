@@ -4,10 +4,12 @@
 #pragma once
 
 #include "Controls.PasswordBox.mux.g.h"
+#include "controls/InputValidationCommand/InputValidationControl.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
-    struct PasswordBox : generated::PasswordBoxT<PasswordBox>
+    struct PasswordBox : validation::InputControl<Controls::PasswordBox,
+        generated::PasswordBoxT<PasswordBox, Controls::IInputValidationControl, Controls::IInputValidationControl2>, 462, 2309>
     {
         using Mode = Controls::PasswordRevealMode;
         using Button = Primitives::ButtonBase;
@@ -16,7 +18,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         static bool DefaultIsPasswordRevealButtonEnabled() { return true; }
         static auto DefaultTextReadingOrder() { return Xaml::TextReadingOrder::DetectFromContent; }
 
-        using generated::PasswordBoxT<PasswordBox>::Password;
+        using ValidationBase::Password;
         void Password(hstring const&);
         bool CanPasteClipboardContent();
         void SelectAll();

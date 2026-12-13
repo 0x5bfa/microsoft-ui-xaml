@@ -73,22 +73,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             });
         }
 
-        void update(Target const& target) const
-        {
-            auto control = target.try_as<Controls::Control>();
-            if (!control) return;
-            auto effectiveMode = mode == Mode::Default ? target.InputValidationMode() : mode;
-            auto effectiveKind = kind == Kind::Auto ? target.InputValidationKind() : kind;
-            if (effectiveMode == Mode::Disabled)
-            {
-                Xaml::VisualStateManager::GoToState(control, L"ValidationDisabled", false);
-                return;
-            }
-            bool inlineErrors = effectiveKind == Kind::Inline;
-            Xaml::VisualStateManager::GoToState(control, inlineErrors ? L"InlineValidationEnabled" : L"CompactValidationEnabled", false);
-            Xaml::VisualStateManager::GoToState(control, !target.HasValidationErrors() ? L"ErrorsCleared" :
-                inlineErrors ? L"InlineErrors" : L"CompactErrors", false);
-        }
+        void update(Target const& target) const;
 
     private:
         void check(Target const& target) const

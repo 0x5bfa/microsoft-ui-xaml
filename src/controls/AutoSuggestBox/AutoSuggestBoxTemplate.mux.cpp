@@ -12,7 +12,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     AutoSuggestBox::Visual AutoSuggestBox::default_content()
     {
         Controls::Grid face;
-        get_self<Xaml::implementation::FrameworkElement>(face.as<Element>())->scopeRoot = true;
+        Controls::StackPanel root;
+        get_self<Xaml::implementation::FrameworkElement>(root.as<Element>())->scopeRoot = true;
+        root.Children().Append(face);
         Controls::TextBox input;
         input.Name(L"TextBox");
         face.Children().Append(input);
@@ -23,7 +25,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         button.HorizontalAlignment(Xaml::HorizontalAlignment::Right);
         Automation::AutomationProperties::SetName(button, L"Submit query");
         face.Children().Append(button);
-        return face;
+        return root;
     }
 
     void AutoSuggestBox::detach()

@@ -36,7 +36,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                     names.GetAt(0).NameValue() == Input::InputScopeNameValue::PersonalFullName)
                     return box_value(false);
         }
-        return Control::initial(property);
+        return ValidationBase::initial(property);
     }
 
     void RichEditBox::replacing(Property const& property, Object const& old, Object const& next)
@@ -49,7 +49,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void RichEditBox::replaced(Property const& property, Object const& old, Object const& next)
     {
-        Control::replaced(property, old, next);
+        ValidationBase::replaced(property, old, next);
         if (&property == &TextAlignmentDescriptor) update(HorizontalTextAlignmentDescriptor, Source::Local, next);
         else if (&property == &HorizontalTextAlignmentDescriptor) update(TextAlignmentDescriptor, Source::Local, next);
         configure_document(&property);
@@ -80,6 +80,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 L"Microsoft.UI.Xaml.Controls.RichEditBox.TextChanging", sender, make<RichEditBoxTextChangingEventArgs>(content));
         }
         queue_event<Xaml::RoutedEventHandler>(L"Microsoft.UI.Xaml.Controls.RichEditBox.TextChanged", sender, routed(sender));
+        if (content) validate_input();
         if (auto current = peer.get())
             current.RaiseAutomationEvent(Automation::Peers::AutomationEvents::TextPatternOnTextChanged);
     }

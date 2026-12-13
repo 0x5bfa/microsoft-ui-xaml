@@ -4,10 +4,12 @@
 #pragma once
 
 #include "Controls.ComboBox.mux.g.h"
+#include "controls/InputValidationCommand/InputValidationControl.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
-    struct ComboBox : generated::ComboBoxT<ComboBox>
+    struct ComboBox : validation::InputControl<Controls::ComboBox,
+        generated::ComboBoxT<ComboBox, Controls::IInputValidationControl, Controls::IInputValidationControl2>, 566, 2340>
     {
         using PointerArgs = Input::PointerRoutedEventArgs;
         using KeyArgs = Input::KeyRoutedEventArgs;

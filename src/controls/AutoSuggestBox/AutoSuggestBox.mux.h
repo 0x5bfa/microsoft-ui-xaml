@@ -4,10 +4,12 @@
 #pragma once
 
 #include "Controls.AutoSuggestBox.mux.g.h"
+#include "controls/InputValidationCommand/InputValidationControl.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
-    struct AutoSuggestBox : generated::AutoSuggestBoxT<AutoSuggestBox>
+    struct AutoSuggestBox : validation::InputControl<Controls::AutoSuggestBox,
+        generated::AutoSuggestBoxT<AutoSuggestBox, Controls::IInputValidationControl, Controls::IInputValidationControl2>, 499, 2332>
     {
         using Reason = Controls::AutoSuggestionBoxTextChangeReason;
         using List = Controls::Primitives::Selector;

@@ -113,7 +113,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void PasswordBox::replaced(Property const& key, Object const& old, Object const& next)
     {
         if (&key == &TemplateDescriptor) detach();
-        Control::replaced(key, old, next);
+        ValidationBase::replaced(key, old, next);
         if (&key == &PasswordDescriptor)
         {
             protect_local();
@@ -129,6 +129,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             queue_event<Xaml::RoutedEventHandler>(L"Microsoft.UI.Xaml.Controls.PasswordBox.PasswordChanged",
                 sender, args.as<Xaml::RoutedEventArgs>());
             update_state(true);
+            validate_input();
             return;
         }
         if (&key == &IsPasswordRevealButtonEnabledDescriptor || &key == &PasswordRevealModeDescriptor)

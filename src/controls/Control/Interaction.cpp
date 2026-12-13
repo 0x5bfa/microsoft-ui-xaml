@@ -68,6 +68,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             template_child(value);
             overridable().OnApplyTemplate();
             update_state(false);
+            apply_validation();
             return !!value;
         }
         catch (...)

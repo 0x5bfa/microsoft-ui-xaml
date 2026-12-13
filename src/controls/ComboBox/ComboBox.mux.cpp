@@ -264,6 +264,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
         else update_content();
         update_state(false);
+        if (!IsEditable() && current != previous) validate_input();
     }
 
     void ComboBox::items_changed(Change const& change)
@@ -335,7 +336,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             popupBorder = {};
             headerLayout = {};
         }
-        Selector::replaced(key, old, value);
+        ValidationBase::replaced(key, old, value);
+        if (&key == &TextDescriptor && IsEditable()) validate_input();
         if (&key == &IsDropDownOpenDescriptor) drop_down(IsDropDownOpen());
         else if (&key == &IsEnabledDescriptor || &key == &VisibilityDescriptor)
         {

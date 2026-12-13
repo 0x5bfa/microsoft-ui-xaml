@@ -31,10 +31,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             sync_list();
             return;
         }
-        ItemsControl::replaced(key, old, next);
+        ValidationBase::replaced(key, old, next);
         if (&key == &TextDescriptor)
         {
             if (!editing) edit(Text(), Reason::ProgrammaticChange);
+            validate_input();
         }
         else if (&key == &IsSuggestionListOpenDescriptor)
         {

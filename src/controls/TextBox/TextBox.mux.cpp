@@ -60,7 +60,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void TextBox::replaced(Property const& key, Object const& old, Object const& next)
     {
-        Control::replaced(key, old, next);
+        ValidationBase::replaced(key, old, next);
         if (&key == &TextDescriptor || &key == &IsSpellCheckEnabledDescriptor || &key == &LanguageDescriptor ||
             &key == &InputScopeDescriptor || &key == &IsReadOnlyDescriptor)
             proofingValid = false;
@@ -119,6 +119,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             }
             if (Text() == unbox_value_or<hstring>(next, hstring{}) && anchor == previous.anchor && caret == previous.caret)
                 select(operation.anchor, operation.caret);
+            if (Text() == unbox_value_or<hstring>(next, hstring{})) validate_input();
             return;
         }
         if (&key == &IsReadOnlyDescriptor)

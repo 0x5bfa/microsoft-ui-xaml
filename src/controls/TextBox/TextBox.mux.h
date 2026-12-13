@@ -4,11 +4,13 @@
 #pragma once
 
 #include "Controls.TextBox.mux.g.h"
+#include "controls/InputValidationCommand/InputValidationControl.h"
 #include <dwrite.h>
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
-    struct TextBox : generated::TextBoxT<TextBox>
+    struct TextBox : validation::InputControl<Controls::TextBox,
+        generated::TextBoxT<TextBox, Controls::IInputValidationControl, Controls::IInputValidationControl2>, 483, 2324>
     {
         ~TextBox();
         using Point = winrt::Windows::Foundation::Point;
@@ -22,7 +24,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         static bool DefaultIsTextPredictionEnabled() { return true; }
         static bool DefaultIsColorFontEnabled() { return true; }
 
-        using generated::TextBoxT<TextBox>::Text;
+        using ValidationBase::Text;
         void Text(hstring const&);
         hstring SelectedText();
         void SelectedText(hstring const&);
