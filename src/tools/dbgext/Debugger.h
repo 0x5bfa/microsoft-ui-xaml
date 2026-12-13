@@ -6,6 +6,7 @@
 #define NOMINMAX
 #include <windows.h>
 #include <dbgeng.h>
+#include <new> // DbgModel.h uses std::bad_alloc in ConvertException.
 #include <dbgmodel.h>
 #include <wrl/client.h>
 
