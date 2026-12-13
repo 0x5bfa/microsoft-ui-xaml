@@ -109,6 +109,8 @@ public sealed class GenerationTests
         CollectionAssert.Contains(factories, "Microsoft.UI.Xaml.Media.Animation.Transition");
         StringAssert.Contains(Generated("Controls.Primitives.CornerRadiusToThicknessConverter.mux.g.h"),
             "winrt::box_value(double(float(1)))");
+        if (factories.Contains("Microsoft.UI.Xaml.Controls.WebView2"))
+            StringAssert.Contains(Generated("Controls.WebView2.mux.g.h"), "D::DefaultDefaultBackgroundColor()");
         var symbols = Generated("WinUI.states.g.inl");
         StringAssert.Contains(symbols, "NullExtension = 239;");
         StringAssert.Contains(symbols, "Binding_Path = 493;");

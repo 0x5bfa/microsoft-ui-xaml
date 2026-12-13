@@ -286,6 +286,9 @@ internal sealed partial class Generator(GenerationInput input)
             return $"winrt::box_value({s})";
         // A named C++ constant stays in the owning component. Never paste arbitrary IDL into C++.
         if (s == owner + "::sc_default" + property.Name || s == owner + "::s_default" + property.Name ||
+            (s.StartsWith(owner + "::sc_", StringComparison.Ordinal) &&
+                Regex.IsMatch(s[(owner.Length + 5)..], @"^[a-zA-Z_]\w*$") &&
+                s.EndsWith(property.Name, StringComparison.Ordinal)) ||
             (s == owner + "::s_defaultAnchorRatio" && property.Name is "HorizontalAnchorRatio" or "VerticalAnchorRatio") ||
             Regex.IsMatch(s, @"^c_[A-Za-z_]\w*$"))
             return $"::mux::runtime::box(static_cast<{cpp}>(D::Default{property.Name}()))";
