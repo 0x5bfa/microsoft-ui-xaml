@@ -199,8 +199,6 @@ namespace mux::runtime
         switch (id)
         {
 #include "WinUI.collections.g.inl"
-        case symbols::ItemsControl_GroupStyle:
-            return owner.as<xaml::Controls::ItemsControl>().GroupStyle();
         case symbols::VisualStateManager_VisualStateGroups:
             return xaml::VisualStateManager::GetVisualStateGroups(owner.as<xaml::FrameworkElement>());
         default: return owner.as<xaml::DependencyObject>().GetValue(member(id));

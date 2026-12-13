@@ -493,6 +493,7 @@ internal sealed class Generator(GenerationInput input)
                 if (id != 0 && method.Parameters.Length == 0 && (method.ReturnType.EndsWith("Collection", StringComparison.Ordinal) ||
                     method.ReturnType.StartsWith("winrt::Windows::Foundation::Collections::IMap<", StringComparison.Ordinal) ||
                     method.ReturnType.StartsWith("winrt::Windows::Foundation::Collections::IVector<", StringComparison.Ordinal) ||
+                    method.ReturnType.StartsWith("winrt::Windows::Foundation::Collections::IObservableVector<", StringComparison.Ordinal) ||
                     method.ReturnType.EndsWith("::ResourceDictionary", StringComparison.Ordinal)))
                     collections.AppendLine($"case {id}: return {access}();");
                 if (!model.PublicSetters.Contains(method.Name)) continue;
