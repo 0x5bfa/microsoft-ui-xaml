@@ -36,6 +36,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void StartBringItemIntoView(int32_t, Xaml::BringIntoViewOptions const&);
         Peer OnCreateAutomationPeer() override;
         Visual default_content() override;
+        Xaml::Thickness inset() override { return {}; }
         void OnApplyTemplate() override;
         void OnKeyDown(Input::KeyRoutedEventArgs const&) override;
         void replaced(Property const&, Object const&, Object const&) override;
@@ -75,7 +76,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         bool drain_keys();
         int32_t neighbor(Key, int32_t);
         int32_t nearest(double, double, bool, bool = false, bool = false);
-        Rect bounds(Visual const&);
+        Rect item_bounds(Visual const&);
         void apply_controller();
         void finish_bring();
         void retain_anchor();

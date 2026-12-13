@@ -129,6 +129,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
         Scroll scroll;
         scroll.Name(L"PART_ScrollView");
+        get_self<Xaml::implementation::FrameworkElement>(scroll.as<Element>())->scopeRoot = true;
         scroll.HorizontalAnchorRatio(NAN);
         scroll.TabNavigation(TabNavigation());
         scroll.XYFocusKeyboardNavigation(XYFocusKeyboardNavigation());
@@ -161,23 +162,22 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         items = nullptr;
         if (auto scroll = ScrollView(); scroll && saved)
         {
-            auto original = savedController.get();
-            if (auto presenter = scroll.ScrollPresenter()) presenter.VerticalScrollController(original);
+            if (auto presenter = scroll.ScrollPresenter()) presenter.VerticalScrollController(savedController.get());
             scroll.VerticalScrollBarVisibility(savedVisibility);
-            saved = false;
-            savedController.set(nullptr);
-            if (original && VerticalScrollController() == original)
-                update(VerticalScrollControllerDescriptor, Source::Inherited, std::nullopt);
         }
+        // A controller change can synchronously call apply_controller again.
+        // Clear the old part before dropping its inherited controller.
+        saved = false;
+        savedController.set(nullptr);
         update(ScrollViewDescriptor, Source::Local, Object{ nullptr });
+        update(VerticalScrollControllerDescriptor, Source::Inherited, std::nullopt);
     }
 
     void ItemsView::OnApplyTemplate()
     {
         if (repeater() || ScrollView()) detach();
         Control::OnApplyTemplate();
-        auto scroll = visual.get().try_as<Scroll>();
-        if (!scroll) scroll = GetTemplateChild(L"PART_ScrollView").try_as<Scroll>();
+        auto scroll = GetTemplateChild(L"PART_ScrollView").try_as<Scroll>();
         if (scroll)
         {
             scroll.ApplyTemplate();
@@ -191,7 +191,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             });
             bringing = scroll.BringingIntoView(auto_revoke, [weak = get_weak()](auto const&, auto const& args)
             {
-                if (auto view = weak.get(); view && view->scrolling && args.RequestEventArgs().TargetElement() == view->bringTarget.get())
+                if (auto view = weak.get(); view && view->scrolling && args.RequestEventArgs() &&
+                    args.RequestEventArgs().TargetElement() == view->bringTarget.get())
                     view->scrollId = args.CorrelationId();
             });
             completed = scroll.ScrollCompleted(auto_revoke, [weak = get_weak()](auto const&, auto const& args)
@@ -203,9 +204,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             });
             apply_controller();
         }
-        auto part = visual.get().try_as<Repeater>();
-        if (!part) part = GetTemplateChild(L"PART_ItemsRepeater").try_as<Repeater>();
-        if (!part && scroll) part = scroll.Content().try_as<Repeater>();
+        auto part = GetTemplateChild(L"PART_ItemsRepeater").try_as<Repeater>();
+        if (!part && scroll)
+            if (auto content = scroll.Content().try_as<Repeater>(); content && content.Name() == L"PART_ItemsRepeater") part = content;
         if (!part) return;
         items = part;
         prepared = part.ElementPrepared(auto_revoke, [weak = get_weak()](auto const&, auto const& args)
@@ -238,7 +239,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             savedController.set(presenter.VerticalScrollController());
             savedVisibility = scroll.VerticalScrollBarVisibility();
             saved = true;
-            if (!VerticalScrollController()) update(VerticalScrollControllerDescriptor, Source::Inherited, savedController.get());
+            update(VerticalScrollControllerDescriptor, Source::Inherited, savedController.get());
         }
         auto controller = VerticalScrollController();
         scroll.VerticalScrollBarVisibility(controller == savedController.get() ? savedVisibility :

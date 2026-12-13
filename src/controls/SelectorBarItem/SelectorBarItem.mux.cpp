@@ -30,6 +30,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Controls::StackPanel row;
         row.Orientation(Controls::Orientation::Horizontal);
         row.Spacing(8);
+        template_binding(row, Xaml::FrameworkElement::MarginProperty(), PaddingProperty());
         row.VerticalAlignment(Xaml::VerticalAlignment::Center);
         Controls::Grid::SetColumn(row, 1);
 

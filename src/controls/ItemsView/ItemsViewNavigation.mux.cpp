@@ -20,7 +20,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
     }
 
-    ItemsView::Rect ItemsView::bounds(Visual const& element)
+    ItemsView::Rect ItemsView::item_bounds(Visual const& element)
     {
         auto size = element.RenderSize();
         return element.TransformToVisual(repeater()).TransformBounds({ 0, 0, size.Width, size.Height });
@@ -50,7 +50,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         {
             int32_t index = part.GetElementIndex(child);
             if (index < 0 || (focusable && !focusable_item(child))) continue;
-            auto rect = bounds(child);
+            auto rect = item_bounds(child);
             auto dx = std::abs((rect.X + rect.Width * (railX ? .5 : x <= .5 ? 0. : 1.)) * zoom - targetX);
             auto dy = std::abs((rect.Y + rect.Height * (railY ? .5 : y <= .5 ? 0. : 1.)) * zoom - targetY);
             // Index-based layouts prefer a matching row or column. Free-form
@@ -76,7 +76,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Point next{ -1, -1 };
         if (referenceIndex >= 0)
         {
-            auto rect = bounds(part.TryGetElement(referenceIndex));
+            auto rect = item_bounds(part.TryGetElement(referenceIndex));
             next = { rect.X + rect.Width / 2, rect.Y + rect.Height / 2 };
         }
         if (navigationPoint != next)
@@ -224,7 +224,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
         auto from = part.TryGetElement(index);
         if (!from) return -1;
-        auto here = bounds(from);
+        auto here = item_bounds(from);
         double main = horizontal ? here.X + here.Width / 2. : here.Y + here.Height / 2.;
         double cross = horizontal ? navigationPoint.Y : navigationPoint.X;
         std::pair<double, double> best{ INFINITY, INFINITY };
@@ -232,7 +232,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         for (auto const& child : node(part).children())
         {
             if (child == from || !focusable_item(child)) continue;
-            auto rect = bounds(child);
+            auto rect = item_bounds(child);
             double dx = rect.X + rect.Width / 2., dy = rect.Y + rect.Height / 2.;
             double delta = ((horizontal ? dx : dy) - main) * (previous ? -1 : 1);
             if (delta <= 0) continue;

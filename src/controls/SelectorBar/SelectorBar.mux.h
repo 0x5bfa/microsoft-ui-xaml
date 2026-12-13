@@ -15,6 +15,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         SelectorBar();
         ~SelectorBar();
         Visual default_content() override;
+        Xaml::Thickness inset() override { return {}; }
         void OnApplyTemplate() override;
         void OnGotFocus(Xaml::RoutedEventArgs const&) override;
         void replacing(Property const&, Object const&, Object const&) override;
