@@ -400,7 +400,8 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 
     void CalendarDatePickerAutomationPeer::SetValue(hstring const&)
     {
-        // This provider is read-only. UIA changes the date through the calendar's selection provider.
-        throw hresult_error(HRESULT(0x80131509));
+        // Preserve the read-only CalendarDatePicker provider's HRESULT. Date changes
+        // go through the calendar's selection provider, never through a text setter.
+        throw hresult_error(E_NOTIMPL, L"CalendarDatePicker exposes a read-only automation value.");
     }
 }

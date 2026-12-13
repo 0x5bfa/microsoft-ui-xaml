@@ -163,7 +163,12 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
             return selection.Size() == 1 ? get_self<ViewImpl>(control)->formatted(selection.GetAt(0), L"day month.full year") :
                 control.TemplateSettings().HeaderText();
         }
-        void SetValue(hstring const&) { throw hresult_error(HRESULT(0x80131509)); } // Read-only value
+        void SetValue(hstring const&)
+        {
+            // The calendar reports a date or scope label, not an editable string.
+            // Match the original read-only IValueProvider rejection code.
+            throw hresult_error(E_NOTIMPL, L"CalendarView exposes a read-only automation value.");
+        }
         Automation::RowOrColumnMajor RowOrColumnMajor() { return Automation::RowOrColumnMajor::RowMajor; }
         int32_t ColumnCount() { return get_self<ViewImpl>(view())->columns; }
         int32_t RowCount()
