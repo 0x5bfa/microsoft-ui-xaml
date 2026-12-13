@@ -153,9 +153,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             if (realizationWindowStartWithinExtent + MajorSize(realizationRect) >= 0.0f && realizationWindowStartWithinExtent <= majorSize)
             {
                 const double offset = std::max(0.0f, MajorStart(realizationRect) - MajorStart(lastExtent));
-                const int anchorLineIndex = static_cast<int>(offset / GetMajorItemSizeWithSpacing(context));
-
-                anchorIndex = std::max(0, std::min(itemsCount - 1, static_cast<int>(anchorLineIndex * itemsPerLine)));
+                const auto stride = GetMajorItemSizeWithSpacing(context);
+                const double anchorLineIndex = stride > 0 ? std::floor(offset / stride) : 0;
+                anchorIndex = static_cast<int>(std::min(double(itemsCount - 1), anchorLineIndex * itemsPerLine));
                 bounds = GetLayoutRectForDataIndex(availableSize, anchorIndex, lastExtent, context);
             }
         }
@@ -202,12 +202,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         // Constants
         const int itemsCount = context.ItemCount();
         const float availableSizeMinor = Minor(availableSize);
-        const unsigned int itemsPerLine =
-            std::min( // note use of unsigned ints
-                std::max(1u, std::isfinite(availableSizeMinor)
-                    ? static_cast<unsigned int>((availableSizeMinor + MinItemSpacing()) / GetMinorItemSizeWithSpacing(context))
-                    : itemsCount),
-                std::max(1u, m_maximumRowsOrColumns));
+        const auto itemsPerLine = std::isfinite(availableSizeMinor) ?
+            GetItemsPerLine(availableSize, context) :
+            std::min(std::max(1u, m_maximumRowsOrColumns), static_cast<unsigned int>(std::max(1, itemsCount)));
         const float lineSize = GetMajorItemSizeWithSpacing(context);
 
         if (itemsCount > 0)
@@ -302,13 +299,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
         if (std::isfinite(availableSizeMinor))
         {
-            // Floor the cast result at 1u: when the available minor size is finite but narrower
-            // than one item's minor stride, (availableSizeMinor + MinItemSpacing) /
-            // GetMinorItemSizeWithSpacing evaluates to < 1 and would cast to 0u, producing an
-            // integer divide-by-zero in callers (e.g. GetMajorSize, GetLayoutRectForDataIndex).
-            return std::min(
-                std::max(1u, static_cast<unsigned int>((availableSizeMinor + MinItemSpacing()) / GetMinorItemSizeWithSpacing(context))),
-                maximumRowsOrColumns);
+            // Collapsed items can have zero stride. Do not convert infinity
+            // to an unsigned integer, or allow an empty line at a narrow width.
+            const auto stride = GetMinorItemSizeWithSpacing(context);
+            if (stride <= 0) return std::min(maximumRowsOrColumns, static_cast<unsigned int>(std::max(1, context.ItemCount())));
+            return static_cast<unsigned int>(std::clamp(
+                (availableSizeMinor + MinItemSpacing()) / stride, 1., double(maximumRowsOrColumns)));
         }
 
         return maximumRowsOrColumns;

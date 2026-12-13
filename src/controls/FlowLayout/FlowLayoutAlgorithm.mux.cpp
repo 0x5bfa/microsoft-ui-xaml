@@ -70,7 +70,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Generate(GenerateDirection::Backward, anchorIndex, availableSize, isWrapping, minItemSpacing, lineSpacing, maxItemsPerLine, isVirtualizationEnabled, layoutId);
         if (isWrapping && IsReflowRequired())
         {
-            const auto firstElementBounds = m_elementManager.GetLayoutBoundsForRealizedIndex(0);
+            auto firstElementBounds = m_elementManager.GetLayoutBoundsForRealizedIndex(0);
             MinorStart(firstElementBounds) = 0;
             m_elementManager.SetLayoutBoundsForRealizedIndex(0, firstElementBounds);
             Generate(GenerateDirection::Forward, 0 /*anchorIndex*/, availableSize, isWrapping, minItemSpacing, lineSpacing, maxItemsPerLine, isVirtualizationEnabled, layoutId);
@@ -334,7 +334,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
                 // Lay it out.
                 const auto previousElement = m_elementManager.GetRealizedElement(previousIndex);
-                const winrt::Windows::Foundation::Rect currentBounds = winrt::Windows::Foundation::Rect{ 0, 0, desiredSize.Width, desiredSize.Height };
+                winrt::Windows::Foundation::Rect currentBounds{ 0, 0, desiredSize.Width, desiredSize.Height };
                 const auto previousElementBounds = m_elementManager.GetLayoutBoundsForDataIndex(previousIndex);
 
                 if (direction == GenerateDirection::Forward)
@@ -356,7 +356,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                             for (unsigned int i = 0; i < countInLine; i++)
                             {
                                 const auto dataIndex = currentIndex - 1 - i;
-                                const auto bounds = m_elementManager.GetLayoutBoundsForDataIndex(dataIndex);
+                                auto bounds = m_elementManager.GetLayoutBoundsForDataIndex(dataIndex);
                                 MajorSize(bounds) = lineMajorSize;
                                 m_elementManager.SetLayoutBoundsForDataIndex(dataIndex, bounds);
                             }
@@ -405,7 +405,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                                 const auto dataIndex = currentIndex + 1 + (int)i;
                                 if (dataIndex != anchorIndex)
                                 {
-                                    const auto bounds = m_elementManager.GetLayoutBoundsForDataIndex(dataIndex);
+                                    auto bounds = m_elementManager.GetLayoutBoundsForDataIndex(dataIndex);
                                     MajorStart(bounds) = previousLineOffset - lineMajorSize - static_cast<float>(lineSpacing);
                                     MajorSize(bounds) = lineMajorSize;
                                     m_elementManager.SetLayoutBoundsForDataIndex(dataIndex, bounds);

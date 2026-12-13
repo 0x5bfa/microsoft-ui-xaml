@@ -144,11 +144,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 DoesRealizationWindowOverlapExtent(realizationRect, MinorMajorRect(MinorStart(lastExtent), MajorStart(lastExtent), Minor(availableSize), static_cast<float>(extentMajorSize))))
             {
                 const double realizationWindowStartWithinExtent = static_cast<double>(MajorStart(realizationRect)) - static_cast<double>(MajorStart(lastExtent));
-                const int lineIndex = std::max(0, (int)(realizationWindowStartWithinExtent / averageLineSize));
-                anchorIndex = (int)(lineIndex * averageItemsPerLine);
-
-                // Clamp it to be within valid range
-                anchorIndex = std::max(0, std::min(itemsCount - 1, anchorIndex));
+                const int lineIndex = averageLineSize > 0 ? static_cast<int>(std::clamp(
+                    realizationWindowStartWithinExtent / averageLineSize, 0., double(itemsCount - 1))) : 0;
+                anchorIndex = static_cast<int>(std::min(double(itemsCount - 1), lineIndex * averageItemsPerLine));
                 offset = lineIndex * averageLineSize + MajorStart(lastExtent);
             }
         }
@@ -411,7 +409,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             const auto desiredSize = flowState->FlowAlgorithm().MeasureElement(tmpElement, 0, availableSize, context);
             context.RecycleElement(tmpElement);
 
-            const auto count = Minor(availableSize) / Minor(desiredSize);
+            const auto count = Minor(desiredSize) > 0 ? Minor(availableSize) / Minor(desiredSize) : INFINITY;
             const int estimatedCountInLine = std::isfinite(count) ?
                 static_cast<int>(std::clamp(double(count), 1., double(INT_MAX))) : context.ItemCount();
             flowState->OnLineArranged(0, estimatedCountInLine, Major(desiredSize), context);

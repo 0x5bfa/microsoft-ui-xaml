@@ -115,22 +115,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         const double itemSizeMinor,
         const double minorItemSpacing) const
     {
-        const auto numItemsPerColumn = [](const unsigned int maxItemsPerLine, const float availableSizeMinor, const double itemSizeMinor, const double minorItemSpacing)
-        {
-            const unsigned int numItemsBasedOnSize = static_cast<unsigned int>(std::max(1.0, availableSizeMinor / (itemSizeMinor + minorItemSpacing)));
-            if (numItemsBasedOnSize == 0)
-            {
-                return maxItemsPerLine;
-            }
-            else
-            {
-                return std::min(maxItemsPerLine, numItemsBasedOnSize);
-            }
-        }(maxItemsPerLine,availableSizeMinor,itemSizeMinor,minorItemSpacing);
-
-        const auto usedSpace = (numItemsPerColumn * (itemSizeMinor + minorItemSpacing)) - minorItemSpacing;
-        const auto remainingSpace = static_cast<int>(availableSizeMinor - usedSpace);
-        return remainingSpace / static_cast<int>(numItemsPerColumn);
+        const auto stride = itemSizeMinor + minorItemSpacing;
+        if (stride <= 0) return 0;
+        const auto numItemsPerColumn = std::clamp(std::floor(availableSizeMinor / stride), 1., double(maxItemsPerLine));
+        const auto usedSpace = numItemsPerColumn * stride - minorItemSpacing;
+        return std::trunc((availableSizeMinor - usedSpace) / numItemsPerColumn);
     }
 
     void UniformGridLayoutState::SetSize(
@@ -173,7 +162,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 m_effectiveItemHeight += extraMinorPixelsForEachItem;
             }
         }
-        else if (stretch == Controls::UniformGridLayoutItemsStretch::Uniform)
+        else if (stretch == Controls::UniformGridLayoutItemsStretch::Uniform && itemSizeMinor > 0)
         {
             const auto itemSizeMajor = orientation == Controls::Orientation::Horizontal ? m_effectiveItemHeight : m_effectiveItemWidth;
             const auto extraMajorPixelsForEachItem = itemSizeMajor * (extraMinorPixelsForEachItem / itemSizeMinor);

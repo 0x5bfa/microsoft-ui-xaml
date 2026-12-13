@@ -140,8 +140,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 // in the navigating direction.
                 realizationWindowOffsetInExtent + MajorSize(realizationRect) >= 0 && realizationWindowOffsetInExtent <= majorSize)
             {
-                anchorIndex = static_cast<int>(realizationWindowOffsetInExtent / averageElementSize);
-                anchorIndex = std::max(0, std::min(itemsCount - 1, anchorIndex));
+                anchorIndex = averageElementSize > 0 ? static_cast<int>(std::clamp(
+                    realizationWindowOffsetInExtent / averageElementSize, 0., double(itemsCount - 1))) : 0;
                 offset = anchorIndex * averageElementSize + MajorStart(lastExtent);
             }
         }

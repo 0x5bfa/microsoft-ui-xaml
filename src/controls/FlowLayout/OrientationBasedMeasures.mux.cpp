@@ -7,39 +7,54 @@
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
-    float& OrientationBasedMeasures::Major(const winrt::Windows::Foundation::Size &size)
+    float OrientationBasedMeasures::Major(winrt::Windows::Foundation::Size const& size) const
     {
-        return m_orientation == ScrollOrientation::Vertical ? ((winrt::Windows::Foundation::Size&)size).Height : ((winrt::Windows::Foundation::Size&)size).Width;
+        return m_orientation == ScrollOrientation::Vertical ? size.Height : size.Width;
     }
 
-    float& OrientationBasedMeasures::Minor(const winrt::Windows::Foundation::Size& size)
+    float OrientationBasedMeasures::Minor(winrt::Windows::Foundation::Size const& size) const
     {
-        return m_orientation == ScrollOrientation::Vertical ? ((winrt::Windows::Foundation::Size&)size).Width : ((winrt::Windows::Foundation::Size&)size).Height;
+        return m_orientation == ScrollOrientation::Vertical ? size.Width : size.Height;
     }
 
-    float& OrientationBasedMeasures::Major(const winrt::Windows::Foundation::Point& point)
+    float OrientationBasedMeasures::Major(winrt::Windows::Foundation::Point const& point) const
     {
-        return m_orientation == ScrollOrientation::Vertical ? ((winrt::Windows::Foundation::Point&)point).Y : ((winrt::Windows::Foundation::Point&)point).X;
+        return m_orientation == ScrollOrientation::Vertical ? point.Y : point.X;
     }
 
-    float& OrientationBasedMeasures::Minor(const winrt::Windows::Foundation::Point& point)
+    float OrientationBasedMeasures::Minor(winrt::Windows::Foundation::Point const& point) const
     {
-        return m_orientation == ScrollOrientation::Vertical ? ((winrt::Windows::Foundation::Point&)point).X : ((winrt::Windows::Foundation::Point&)point).Y;
+        return m_orientation == ScrollOrientation::Vertical ? point.X : point.Y;
     }
 
-    float& OrientationBasedMeasures::MajorSize(const winrt::Windows::Foundation::Rect& rect)
+    float OrientationBasedMeasures::MajorSize(winrt::Windows::Foundation::Rect const& rect) const
     {
-        return m_orientation == ScrollOrientation::Vertical ? ((winrt::Windows::Foundation::Rect&)rect).Height : ((winrt::Windows::Foundation::Rect&)rect).Width;
+        return m_orientation == ScrollOrientation::Vertical ? rect.Height : rect.Width;
     }
 
-    float& OrientationBasedMeasures::MinorSize(const winrt::Windows::Foundation::Rect& rect)
+    float& OrientationBasedMeasures::MajorSize(winrt::Windows::Foundation::Rect& rect) const
     {
-        return m_orientation == ScrollOrientation::Vertical ? ((winrt::Windows::Foundation::Rect&)rect).Width : ((winrt::Windows::Foundation::Rect&)rect).Height;
+        return m_orientation == ScrollOrientation::Vertical ? rect.Height : rect.Width;
     }
 
-    float& OrientationBasedMeasures::MajorStart(const winrt::Windows::Foundation::Rect& rect)
+    float OrientationBasedMeasures::MinorSize(winrt::Windows::Foundation::Rect const& rect) const
     {
-        return m_orientation == ScrollOrientation::Vertical ? ((winrt::Windows::Foundation::Rect&)rect).Y : ((winrt::Windows::Foundation::Rect&)rect).X;
+        return m_orientation == ScrollOrientation::Vertical ? rect.Width : rect.Height;
+    }
+
+    float& OrientationBasedMeasures::MinorSize(winrt::Windows::Foundation::Rect& rect) const
+    {
+        return m_orientation == ScrollOrientation::Vertical ? rect.Width : rect.Height;
+    }
+
+    float OrientationBasedMeasures::MajorStart(winrt::Windows::Foundation::Rect const& rect) const
+    {
+        return m_orientation == ScrollOrientation::Vertical ? rect.Y : rect.X;
+    }
+
+    float& OrientationBasedMeasures::MajorStart(winrt::Windows::Foundation::Rect& rect) const
+    {
+        return m_orientation == ScrollOrientation::Vertical ? rect.Y : rect.X;
     }
 
     float OrientationBasedMeasures::MajorEnd(const winrt::Windows::Foundation::Rect& rect) const
@@ -48,9 +63,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             rect.Y + rect.Height : rect.X + rect.Width;
     }
 
-    float& OrientationBasedMeasures::MinorStart(const winrt::Windows::Foundation::Rect& rect)
+    float OrientationBasedMeasures::MinorStart(winrt::Windows::Foundation::Rect const& rect) const
     {
-        return m_orientation == ScrollOrientation::Vertical ? ((winrt::Windows::Foundation::Rect&)rect).X : ((winrt::Windows::Foundation::Rect&)rect).Y;
+        return m_orientation == ScrollOrientation::Vertical ? rect.X : rect.Y;
+    }
+
+    float& OrientationBasedMeasures::MinorStart(winrt::Windows::Foundation::Rect& rect) const
+    {
+        return m_orientation == ScrollOrientation::Vertical ? rect.X : rect.Y;
     }
 
     float OrientationBasedMeasures::MinorEnd(const winrt::Windows::Foundation::Rect& rect) const

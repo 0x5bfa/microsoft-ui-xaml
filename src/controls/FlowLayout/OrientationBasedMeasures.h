@@ -21,16 +21,20 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
         // Major - Scrolling/virtualizing direction
         // Minor - Opposite direction
-        float& Major(const winrt::Windows::Foundation::Size& size);
-        float& Minor(const winrt::Windows::Foundation::Size& size);
-        float& Major(const winrt::Windows::Foundation::Point& point);
-        float& Minor(const winrt::Windows::Foundation::Point& point);
+        float Major(winrt::Windows::Foundation::Size const& size) const;
+        float Minor(winrt::Windows::Foundation::Size const& size) const;
+        float Major(winrt::Windows::Foundation::Point const& point) const;
+        float Minor(winrt::Windows::Foundation::Point const& point) const;
 
-        float& MajorSize(const winrt::Windows::Foundation::Rect& rect);
-        float& MinorSize(const winrt::Windows::Foundation::Rect& rect);
-        float& MajorStart(const winrt::Windows::Foundation::Rect& rect);
+        float MajorSize(winrt::Windows::Foundation::Rect const& rect) const;
+        float& MajorSize(winrt::Windows::Foundation::Rect& rect) const;
+        float MinorSize(winrt::Windows::Foundation::Rect const& rect) const;
+        float& MinorSize(winrt::Windows::Foundation::Rect& rect) const;
+        float MajorStart(winrt::Windows::Foundation::Rect const& rect) const;
+        float& MajorStart(winrt::Windows::Foundation::Rect& rect) const;
         float MajorEnd(const winrt::Windows::Foundation::Rect& rect) const;
-        float& MinorStart(const winrt::Windows::Foundation::Rect& rect);
+        float MinorStart(winrt::Windows::Foundation::Rect const& rect) const;
+        float& MinorStart(winrt::Windows::Foundation::Rect& rect) const;
         float MinorEnd(const winrt::Windows::Foundation::Rect& rect) const;
 
         winrt::Windows::Foundation::Rect MinorMajorRect(float minor, float major, float minorSize, float majorSize);
