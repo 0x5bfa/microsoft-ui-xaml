@@ -1,0 +1,15 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+#pragma once
+
+#include "Media.Animation.PointKeyFrameCollection.g.h"
+#include "runtime/Collections/TrackedVector.h"
+
+namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
+{
+    struct PointKeyFrameCollection : mux::runtime::TrackedVector<PointKeyFrameCollection, Animation::PointKeyFrame,
+        PointKeyFrameCollectionT<PointKeyFrameCollection, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
+    {
+    };
+}
