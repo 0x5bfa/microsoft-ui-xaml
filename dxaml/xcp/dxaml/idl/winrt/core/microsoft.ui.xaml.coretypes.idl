@@ -34,6 +34,12 @@ import "windows.applicationModel.datatransfer.dragdrop.core.idl";
 import "windows.foundation.customattributes.idl";
 import "windows.ui.xaml.interop.idl";
 
+#ifdef MUX_BUILD_METADATA
+#include <WinUI.Authoring.idl>
+#else
+#define MUX_BUILD_DEFAULT(v)
+#endif
+
 cpp_quote("#pragma push_macro(\"GetCurrentTime\")")
 cpp_quote("#undef GetCurrentTime")
 
@@ -2748,6 +2754,7 @@ namespace Microsoft.UI.Xaml.Media
         Microsoft.UI.Composition.IAnimationObject
     {
         [method_name("CreateInstance")] protected Brush();
+        MUX_BUILD_DEFAULT("1.0")
         Double Opacity;
         Microsoft.UI.Xaml.Media.Transform Transform;
         Microsoft.UI.Xaml.Media.Transform RelativeTransform;
