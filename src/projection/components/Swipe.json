@@ -9,5 +9,6 @@
   "Controls.RefreshStateChangedEventArgs": "*",
   "Microsoft.UI.Private.Controls.PullToRefreshHelperTestApi": "*",
   "Microsoft.UI.Private.Controls.ScrollViewerIRefreshInfoProviderAdapter": "*",
-  "Controls.RefreshVisualizer": "RequestRefresh"
+  "Controls.RefreshVisualizer": "RequestRefresh",
+  "Controls.RefreshContainer": "RequestRefresh"
 }
