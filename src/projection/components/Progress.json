@@ -4,5 +4,7 @@
   "Controls.ExpanderExpandingEventArgs": "@auto",
   "Controls.ExpanderCollapsedEventArgs": "@auto",
   "Automation.Peers.ExpanderAutomationPeer": "ExpandCollapseState Expand Collapse",
-  "Automation.Peers.RangeBaseAutomationPeer": "IsReadOnly LargeChange Maximum Minimum SmallChange Value SetValue"
+  "Automation.Peers.RangeBaseAutomationPeer": "IsReadOnly LargeChange Maximum Minimum SmallChange Value SetValue",
+  "Controls.ProgressBar": "@fields",
+  "Automation.Peers.ProgressBarAutomationPeer": ""
 }
