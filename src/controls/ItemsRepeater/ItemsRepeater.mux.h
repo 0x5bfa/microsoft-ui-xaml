@@ -9,6 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct ItemsRepeater : generated::ItemsRepeaterT<ItemsRepeater>
     {
-
+        using Options = Controls::ElementRealizationOptions;
+        Visual realize(int32_t, Options);
+        void recycle(Visual const&);
     };
 }

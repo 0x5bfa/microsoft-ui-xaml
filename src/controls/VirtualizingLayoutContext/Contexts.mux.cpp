@@ -1,0 +1,42 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+#include "Runtime.h"
+
+namespace winrt::Microsoft::UI::Xaml::Controls::implementation
+{
+    NonVirtualizingLayoutContext::Elements NonVirtualizingLayoutContext::ChildrenCore()
+    {
+        auto result = single_threaded_vector<Xaml::UIElement>();
+        if (auto host = repeater.get())
+            if (auto source = host.ItemsSourceView())
+                for (int32_t i = 0; i < source.Count(); ++i) result.Append(host.GetOrCreateElement(i));
+        return result.GetView();
+    }
+
+    int32_t VirtualizingLayoutContext::ItemCountCore()
+    {
+        if (auto host = repeater.get())
+            if (auto source = host.ItemsSourceView()) return source.Count();
+        return 0;
+    }
+
+    VirtualizingLayoutContext::Object VirtualizingLayoutContext::GetItemAtCore(int32_t index)
+    {
+        if (auto host = repeater.get())
+            if (auto source = host.ItemsSourceView()) return source.GetAt(index);
+        throw hresult_out_of_bounds();
+    }
+
+    Xaml::UIElement VirtualizingLayoutContext::GetOrCreateElementAtCore(int32_t index, Options options)
+    {
+        auto host = repeater.get();
+        if (!host) throw hresult_illegal_method_call();
+        return get_self<ItemsRepeater>(host)->realize(index, options);
+    }
+
+    void VirtualizingLayoutContext::RecycleElementCore(Xaml::UIElement const& value)
+    {
+        if (auto host = repeater.get()) get_self<ItemsRepeater>(host)->recycle(value);
+    }
+}
