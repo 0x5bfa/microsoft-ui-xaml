@@ -102,6 +102,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         // Chromium receives WM_MOUSE messages for mouse and WM_POINTER for touch and pen.
         UI::Input::PointerDeviceType deviceType{ args.Pointer().PointerDeviceType() };
         UI::Input::PointerPoint pointerPoint{ args.GetCurrentPoint(self()) };
+        m_lastPointerPoint = pointerPoint;
         UINT message = 0x0;
 
         if (deviceType == UI::Input::PointerDeviceType::Mouse)
@@ -217,31 +218,24 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 // forward this message on to CoreWebView2.
                 return;
             }
-
-            if (m_hasMouseCapture)
-            {
-                this->ReleasePointerCapture(args.Pointer());
-                m_hasMouseCapture = false;
-            }
         }
         else
         {
-            if (m_hasTouchCapture.count(id) > 0)
-            {
-                this->ReleasePointerCapture(args.Pointer());
-                m_hasTouchCapture.erase(id);
-            }
-
-            if (m_hasPenCapture)
-            {
-                this->ReleasePointerCapture(args.Pointer());
-                m_hasPenCapture = false;
-            }
-
             message = WM_POINTERUP;
         }
 
+        // Host::release_capture raises PointerCaptureLost synchronously.
+        // Deliver button-up before that callback can flush a queued mouse leave.
         OnXamlPointerMessage(message, args);
+        bool release{};
+        if (deviceType == UI::Input::PointerDeviceType::Mouse) release = std::exchange(m_hasMouseCapture, false);
+        else if (deviceType == UI::Input::PointerDeviceType::Pen) release = std::exchange(m_hasPenCapture, false);
+        else if (auto it = m_hasTouchCapture.find(id); it != m_hasTouchCapture.end())
+        {
+            release = it->second;
+            m_hasTouchCapture.erase(it);
+        }
+        if (release) ReleasePointerCapture(args.Pointer());
     }
 
     void WebView2::class_PointerMoved(const PointerArgs& args)
@@ -347,13 +341,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
         else if (deviceType == UI::Input::PointerDeviceType::Touch)
         {
-            // Get pointer id for handling multi-touch capture
-            UI::Input::PointerPoint logicalPointerPoint{ args.GetCurrentPoint(self()) };
-            int32_t id = logicalPointerPoint.PointerId();
-            if (m_hasTouchCapture.count(id) > 0)
-            {
-                m_hasTouchCapture.erase(id);
-            }
+            m_hasTouchCapture.erase(args.Pointer().PointerId());
         }
         else if (deviceType == UI::Input::PointerDeviceType::Pen)
         {
