@@ -16,7 +16,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void UninitializeForContext(Context const&);
         Size Measure(Context const&, Size const&);
         Size Arrange(Context const&, Size const&);
-        Order IndexBasedLayoutOrientation() { return order; }
+        hstring LayoutId() const { return layoutId; }
+        void LayoutId(hstring const& value) { layoutId = value; }
+        int32_t logItemIndex{ -1 }, firstRealized{ -1 }, lastRealized{ -1 };
+        Controls::FlowLayoutAnchorInfo anchorInfo{ -1, -1. };
+        std::optional<Order> forcedOrder;
+        void SetLayoutAnchorInfoDbg(int index, double offset) { anchorInfo = { index, offset }; }
+        Order IndexBasedLayoutOrientation() { return forcedOrder.value_or(order); }
         void SetIndexBasedLayoutOrientation(Order value) { order = value; }
         void InvalidateMeasure();
         void InvalidateArrange();
@@ -27,6 +33,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             InvalidateMeasure();
         }
     private:
+        hstring layoutId;
         Order order{ Order::None };
     };
 }

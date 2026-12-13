@@ -234,7 +234,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             collection_changed(Interop::NotifyCollectionChangedEventArgs(
                 Interop::NotifyCollectionChangedAction::Reset, nullptr, nullptr, -1, -1));
         }
-        else if (&key == &ItemTemplateDescriptor) clear();
+        else if (&key == &ItemTemplateDescriptor)
+        {
+            // The layout also holds realized elements. Discard its index map before
+            // the previous factory receives those elements for recycling.
+            if (active.get()) change_layout(Layout());
+            else clear();
+        }
         else if (&key == &LayoutDescriptor) change_layout(Layout());
         InvalidateMeasure();
     }
