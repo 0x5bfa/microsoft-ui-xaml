@@ -10,6 +10,7 @@
 #include "controls/InfoBar/BarResources.h"
 #include "Controls.Primitives.MenuFlyoutItemTemplateSettings.mux.g.h"
 #include "runtime/KeyboardAccelerator/AcceleratorRouting.h"
+#include "runtime/XamlUICommand/CommandBindings.h"
 #include "runtime/AutomationProperty/AutomationProperty.mux.h"
 #include "runtime/MenuFlyoutItemAutomationPeer/MenuFlyoutItemAutomationPeer.mux.h"
 #include "runtime/ToggleMenuFlyoutItemAutomationPeer/ToggleMenuFlyoutItemAutomationPeer.mux.h"
@@ -19,7 +20,6 @@
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     using namespace mux::runtime;
-    using CommandType = Input::XamlUICommand;
 
     Object MenuFlyoutItem::initial(Property const& key)
     {
@@ -36,65 +36,62 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     MenuFlyoutItem::~MenuFlyoutItem()
     {
-        try { disconnect_command(); }
+        try { unsubscribe_command(subscribed.get()); }
         catch (hresult_error const&) { /* The command has disconnected. */ }
     }
 
-    void MenuFlyoutItem::disconnect_command()
+    void MenuFlyoutItem::subscribe_command(Input::ICommand const& cmd)
     {
-        if (auto cmd = subscribed.get())
+        if (!cmd || command_token) return;
+        auto token = cmd.CanExecuteChanged([weak = get_weak()](auto const&, auto const&)
         {
-            cmd.CanExecuteChanged(commandToken);
-            if (auto source = cmd.try_as<CommandType>())
-                for (auto const& [dp, token] : commandProperties) source.UnregisterPropertyChangedCallback(dp, token);
+            if (auto pin = weak.get()) pin->refresh_command();
+        });
+        // A custom event accessor can replace Command while adding the handler.
+        if (Command() != cmd || command_token)
+        {
+            cmd.CanExecuteChanged(token);
+            return;
         }
-        commandProperties.clear();
+        command_token = token;
+        // Only final release needs a weak lookup. Replacement and tree removal
+        // also work for commands that do not implement IWeakReferenceSource.
+        if (cmd.try_as<::IWeakReferenceSource>()) subscribed = cmd;
+    }
+
+    void MenuFlyoutItem::unsubscribe_command(Input::ICommand const& cmd)
+    {
+        auto token = std::exchange(command_token, std::nullopt);
         subscribed = {};
+        if (token && cmd) cmd.CanExecuteChanged(*token);
+    }
+
+    void MenuFlyoutItem::changing_root(bool live)
+    {
+        auto cmd = Command();
+        if (!live)
+        {
+            unsubscribe_command(cmd);
+            return;
+        }
+        commanding::validate_for_tree(cmd);
+        if (cmd && !command_token)
+        {
+            subscribe_command(cmd);
+            // CanExecute may have changed while this item was detached.
+            refresh_command();
+        }
     }
 
     void MenuFlyoutItem::refresh_command()
     {
+        auto revision = ++commandRevision;
         auto cmd = Command();
-        if (cmd && !cmd.CanExecute(CommandParameter()))
-            update(IsEnabledDescriptor, Source::Coercion, box_value(false));
+        bool canExecute = !cmd || cmd.CanExecute(CommandParameter());
+        // A nested Command or CommandParameter change has already updated IsEnabled.
+        if (revision != commandRevision) return;
+        if (!canExecute) update(IsEnabledDescriptor, Source::Coercion, box_value(false));
         else update(IsEnabledDescriptor, Source::Coercion, std::nullopt);
-    }
-
-    void MenuFlyoutItem::command_property(Identifier const& key)
-    {
-        // Publish command defaults below style and local values. Removing a
-        // command leaves application values and bindings intact.
-        auto source = Command().try_as<CommandType>();
-        if (key == CommandType::LabelProperty() || key == CommandType::AccessKeyProperty())
-            update(key == CommandType::LabelProperty() ? TextDescriptor : AccessKeyDescriptor,
-                Source::Inherited, source ? std::optional<Object>(source.GetValue(key)) : std::nullopt);
-        else if (key == CommandType::DescriptionProperty())
-        {
-            auto description = source ? std::optional<Object>(source.GetValue(key)) : std::nullopt;
-            update(descriptor(Automation::AutomationProperties::HelpTextProperty()), Source::Inherited, description);
-            update(descriptor(Controls::ToolTipService::ToolTipProperty()), Source::Inherited, description);
-        }
-        else if (key == CommandType::IconSourceProperty())
-        {
-            auto icon = source ? source.IconSource() : nullptr;
-            if (icon) update(IconDescriptor, Source::Inherited, icon.CreateIconElement());
-            else update(IconDescriptor, Source::Inherited, std::nullopt);
-        }
-        else if (key == CommandType::KeyboardAcceleratorsProperty())
-        {
-            auto dp = accelerators::collection_property();
-            auto& property = descriptor(dp);
-            update(property, Source::Template, std::nullopt);
-            auto local = GetValue(dp).try_as<accelerators::List>();
-            auto keys = source ? source.KeyboardAccelerators() : nullptr;
-            if (keys && keys.Size() && (!local || !local.Size()))
-            {
-                update(property, Source::Template, keys);
-                accelerators::connected(self());
-            }
-            if (auto view = parent_presenter()) get_self<MenuFlyoutPresenter>(view)->refresh_columns();
-            if (auto text = shortcut.get()) text.Text(KeyboardAcceleratorTextOverride());
-        }
     }
 
     void MenuFlyoutItem::replaced(Property const& key, Object const& old, Object const& next)
@@ -102,35 +99,20 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         MenuFlyoutItemBase::replaced(key, old, next);
         if (&key == &CommandDescriptor)
         {
-            disconnect_command();
-            if (auto command = Command())
-            {
-                commandToken = command.CanExecuteChanged([weak = get_weak()](auto const&, auto const&)
-                {
-                    if (auto item = weak.get()) item->refresh_command();
-                });
-                subscribed = command;
-            }
-            auto source = next.try_as<CommandType>();
-            if (source || old.try_as<CommandType>())
-            {
-                for (auto const& dp : { CommandType::LabelProperty(), CommandType::IconSourceProperty(),
-                    CommandType::AccessKeyProperty(), CommandType::DescriptionProperty(), CommandType::KeyboardAcceleratorsProperty() })
-                {
-                    if (Command() != next) break;
-                    if (source)
-                    {
-                        auto token = source.RegisterPropertyChangedCallback(dp, [weak = get_weak()](auto const&, auto const& property)
-                        {
-                            if (auto item = weak.get()) item->command_property(property);
-                        });
-                        commandProperties.emplace_back(dp, token);
-                    }
-                    command_property(dp);
-                }
-            }
+            unsubscribe_command(old.try_as<Input::ICommand>());
+            auto target = element();
+            commanding::update_bindings(target, old, nullptr, TextProperty(), IconProperty());
+            if (Command() != next) return;
+            subscribe_command(next.try_as<Input::ICommand>());
+            if (Command() != next) return;
+            commanding::update_bindings(target, nullptr, next, TextProperty(), IconProperty());
         }
         if (&key == &CommandDescriptor || &key == &CommandParameterDescriptor) refresh_command();
+        if (&key == &descriptor(accelerators::collection_property()))
+        {
+            if (auto text = shortcut.get()) text.Text(KeyboardAcceleratorTextOverride());
+            if (auto view = parent_presenter()) get_self<MenuFlyoutPresenter>(view)->refresh_columns();
+        }
     }
 
     double MenuFlyoutItem::accelerator_width()

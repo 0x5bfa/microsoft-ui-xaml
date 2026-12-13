@@ -18,11 +18,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         double accelerator_width();
         void accelerator_width(double);
     private:
-        void disconnect_command();
+        void changing_root(bool) override;
+        void subscribe_command(Input::ICommand const&);
+        void unsubscribe_command(Input::ICommand const&);
         void refresh_command();
-        void command_property(Identifier const&);
-        event_token commandToken{};
+        std::optional<event_token> command_token;
         weak_ref<Input::ICommand> subscribed;
-        std::vector<std::pair<Identifier, int64_t>> commandProperties;
+        uint64_t commandRevision{};
     };
 }
