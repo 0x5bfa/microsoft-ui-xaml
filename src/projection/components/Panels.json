@@ -2,5 +2,7 @@
   "Controls.Viewbox": "Child",
   "Controls.WrapPanel": "",
   "Controls.RelativePanel": "",
-  "Controls.VariableSizedWrapGrid": ""
+  "Controls.VariableSizedWrapGrid": "",
+  "Controls.ItemsStackPanel": "FirstCacheIndex FirstVisibleIndex LastVisibleIndex LastCacheIndex ScrollingDirection ItemsUpdatingScrollMode",
+  "Controls.ItemsWrapGrid": "FirstCacheIndex FirstVisibleIndex LastVisibleIndex LastCacheIndex ScrollingDirection"
 }
