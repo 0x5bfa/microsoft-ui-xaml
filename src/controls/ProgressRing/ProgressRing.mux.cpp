@@ -6,6 +6,7 @@
 #include "controls/ProgressRing/RingVisual.mux.h"
 #include "Controls.ProgressRingTemplateSettings.mux.g.h"
 #include "controls/InfoBar/BarResources.h"
+#include "controls/ProgressBar/ProgressBrushes.mux.h"
 #include "runtime/ProgressRingAutomationPeer/ProgressRingAutomationPeer.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
@@ -55,16 +56,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     ProgressRing::Visual ProgressRing::default_content()
     {
+        UpdateDefaultBrushes();
         Controls::Grid grid;
         grid.Name(L"LayoutRoot");
         get_self<Xaml::implementation::FrameworkElement>(grid.as<Element>())->scopeRoot = true;
-#if __has_include("controls/AnimatedVisualPlayer/AnimatedVisualPlayer.mux.h")
         Controls::AnimatedVisualPlayer player;
         player.Name(L"LottiePlayer");
         player.AutoPlay(false);
         player.Stretch(Media::Stretch::Fill);
         grid.Children().Append(player);
-#endif
         return grid;
     }
 
@@ -79,7 +79,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         Control::loaded(live, deferred);
         if (live) UpdateStates();
-        else Stop();
+        else if (auto player = m_player.get()) player.Stop();
     }
 
     void ProgressRing::UpdateTemplateSettings(double width)
@@ -96,10 +96,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         if (&key == &TemplateDescriptor)
         {
-            ReleaseVisual();
+            if (auto player = m_player.get()) player.Stop();
+            m_theme = nullptr;
+            m_source.set(nullptr);
             m_player.set(nullptr);
         }
         Control::replaced(key, old, next);
+        if (&key == &ActualThemeDescriptor && applied && !Template()) UpdateDefaultBrushes();
         if (&key == &ForegroundDescriptor || &key == &BackgroundDescriptor) UpdateColors();
         else if (&key == &IsIndeterminateDescriptor || &key == &IsActiveDescriptor
 #ifdef MUX_PRERELEASE
@@ -124,13 +127,19 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         go_to_state(!active ? L"Inactive" : IsIndeterminate() ? L"Active" : L"DeterminateActive", true);
         using View = Automation::Peers::AccessibilityView;
         Automation::AutomationProperties::SetAccessibilityView(self(), active ? View::Content : View::Raw);
-        if (!applied) return;
+        auto player = m_player.get();
+        if (!applied || !player) return;
+        if (!Template())
+        {
+            if (auto root = visual.get()) root.Opacity(active ? 1. : 0.);
+            Automation::AutomationProperties::SetAccessibilityView(player.as<Visual>(), active ? View::Content : View::Raw);
+        }
         if (active)
         {
             UpdateSource();
             UpdateProgress();
         }
-        else Stop();
+        else player.Stop();
     }
 
     void ProgressRing::UpdateSource()
@@ -140,25 +149,27 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 #ifdef MUX_PRERELEASE
         custom = indeterminate ? IndeterminateSource() : DeterminateSource();
 #endif
+        auto player = m_player.get();
         auto current = m_source.get();
-        if (current && indeterminate == m_indeterminate && (custom ? current == custom : !!m_theme)) return;
-        ReleaseVisual();
+        if (current && current == player.Source() && indeterminate == m_indeterminate &&
+            (custom ? current == custom : !!m_theme)) return;
         m_indeterminate = indeterminate;
-        auto compositor = GetVisualInternal().Compositor();
+        m_theme = nullptr;
         if (!custom)
         {
-            m_theme = compositor.CreatePropertySet();
+            m_theme = player.ProgressObject().Compositor().CreatePropertySet();
             UpdateColors();
             custom = make<RingSource>(indeterminate, m_theme);
         }
         m_source.set(custom);
-        if (auto player = m_player.get()) player.Source(custom);
-        else if (!Template())
-        {
-            Object diagnostics{ nullptr };
-            auto animation = custom.TryCreateAnimatedVisual(compositor, diagnostics);
-            if (animation && animation.RootVisual()) m_visual.set(animation);
-        }
+        player.Source(custom);
+    }
+
+    void ProgressRing::UpdateDefaultBrushes()
+    {
+        ProgressBrushes brushes(*this);
+        brushes.set(ForegroundDescriptor, L"ProgressRingForegroundThemeBrush", { 255, 0, 103, 192 }, { 255, 96, 205, 255 });
+        brushes.set(BackgroundDescriptor, L"ProgressRingBackgroundThemeBrush", {}, {});
     }
 
     void ProgressRing::UpdateColors()
@@ -177,26 +188,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         set(L"Background", Background(), L"SystemControlBackgroundBaseLowBrush", {});
     }
 
-    void ProgressRing::Stop()
-    {
-        if (auto player = m_player.get()) player.Stop();
-        if (auto animation = m_visual.get()) animation.RootVisual().Properties().StopAnimation(L"Progress");
-    }
-
-    void ProgressRing::ReleaseVisual()
-    {
-        Stop();
-        if (auto animation = m_visual.get())
-        {
-            auto view = animation.RootVisual();
-            if (auto parent = view.Parent()) parent.Children().Remove(view);
-            animation.Close();
-            m_visual.set(nullptr);
-        }
-        m_source.set(nullptr);
-        m_theme = nullptr;
-    }
-
     void ProgressRing::UpdateProgress()
     {
         auto min = Minimum(), range = Maximum() - min;
@@ -207,46 +198,72 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto loop = IsIndeterminate();
         double from = loop ? 0. : progress(m_oldValue);
         double to = loop ? 1. : progress(Value());
-        if (auto player = m_player.get())
-        {
-            if (from < to) (void)player.PlayAsync(from, to, loop);
-            else player.SetProgress(to);
-        }
-        else if (auto animation = m_visual.get())
-        {
-            auto properties = animation.RootVisual().Properties();
-            properties.StopAnimation(L"Progress");
-            properties.InsertScalar(L"Progress", float(to));
-            auto duration = std::chrono::duration_cast<winrt::Windows::Foundation::TimeSpan>(animation.Duration() * (to - from));
-            if (duration >= std::chrono::milliseconds(1))
-            {
-                auto compositor = properties.Compositor();
-                auto curve = compositor.CreateScalarKeyFrameAnimation();
-                curve.Duration(duration);
-                curve.InsertKeyFrame(0, float(from));
-                curve.InsertKeyFrame(1, float(to), compositor.CreateLinearEasingFunction());
-                if (loop) curve.IterationBehavior(UI::Composition::AnimationIterationBehavior::Forever);
-                properties.StartAnimation(L"Progress", curve);
-            }
-        }
-        else return;
+        auto player = m_player.get();
+        if (!player) return;
+        if (loop) m_started = std::chrono::steady_clock::now();
+        if (from < to) (void)player.PlayAsync(from, to, loop);
+        else player.SetProgress(to);
         if (!loop) m_oldValue = Value();
     }
 
-    void ProgressRing::paint(Surface& surface, Rect const& bounds, double)
+    void ProgressRing::paint(Surface& surface, Rect const& bounds, double opacity)
     {
-        // SolidColorBrush changes also invalidate the owner through UIElement's subscriptions.
+        // The player owns the composition visual. RenderTargetBitmap uses an
+        // offscreen surface with no container, so draw the corresponding frame.
         UpdateColors();
-        if (!surface.container || !IsActive()) return;
-        if (auto animation = m_visual.get())
+        if (surface.container || !m_theme || Template() || !IsActive()) return;
+        auto loop = IsIndeterminate();
+        auto elapsed = std::chrono::duration<double>(std::chrono::steady_clock::now() - m_started).count();
+        double phase = std::fmod(elapsed / 2., 1.);
+        double start = loop ? 2.5 * phase + std::max(0., phase - .5) : 0.;
+        double sweep = loop ? std::max(.0001, std::min(phase, 1. - phase)) :
+            Maximum() > Minimum() && std::isfinite(Value()) ?
+                std::clamp((Value() - Minimum()) / (Maximum() - Minimum()), 0., 1.) : 0.;
+
+        // Geometry, transforms and rounded caps from the two Lottie visuals.
+        float scale = loop ? 5.f / 80 : 1.77f / 32;
+        auto arc = [&](Media::Brush const& brush, double offset, double length)
         {
-            auto size = animation.Size();
-            if (size.x <= 0 || size.y <= 0) return;
-            auto view = animation.RootVisual();
-            view.Scale({ bounds.Width / size.x, bounds.Height / size.y, 1 });
-            if (auto old = view.Parent()) old.Children().Remove(view);
-            surface.container.Children().InsertAtTop(view);
-        }
+            if (!brush || length <= 0.) return;
+            Surface::Fill fill{ bounds };
+            fill.draw = [=](ID2D1RenderTarget* target, ID2D1Brush* ink)
+            {
+                float side = std::min(bounds.Width, bounds.Height);
+                float stroke = side * 1.5f * scale;
+                float radius = (loop ? 7.f : 8.f) * scale;
+                auto size = D2D1::SizeF(bounds.Width * radius, bounds.Height * radius);
+                auto center = D2D1::Point2F(bounds.X + bounds.Width / 2, bounds.Y + bounds.Height / 2);
+                if (length >= 1.)
+                {
+                    target->DrawEllipse(D2D1::Ellipse(center, size.width, size.height), ink, stroke);
+                    return;
+                }
+                auto point = [&](double turn)
+                {
+                    double angle = turn * 6.283185307179586;
+                    return D2D1::Point2F(center.x + size.width * float(std::sin(angle)),
+                        center.y - size.height * float(std::cos(angle)));
+                };
+                com_ptr<ID2D1Factory> factory;
+                target->GetFactory(factory.put());
+                com_ptr<ID2D1PathGeometry> geometry;
+                check_hresult(factory->CreatePathGeometry(geometry.put()));
+                com_ptr<ID2D1GeometrySink> sink;
+                check_hresult(geometry->Open(sink.put()));
+                sink->BeginFigure(point(offset), D2D1_FIGURE_BEGIN_HOLLOW);
+                sink->AddArc(D2D1::ArcSegment(point(offset + length), size, 0, D2D1_SWEEP_DIRECTION_CLOCKWISE,
+                    length > .5 ? D2D1_ARC_SIZE_LARGE : D2D1_ARC_SIZE_SMALL));
+                sink->EndFigure(D2D1_FIGURE_END_OPEN);
+                check_hresult(sink->Close());
+                auto caps = D2D1::StrokeStyleProperties(D2D1_CAP_STYLE_ROUND, D2D1_CAP_STYLE_ROUND);
+                com_ptr<ID2D1StrokeStyle> style;
+                check_hresult(factory->CreateStrokeStyle(&caps, nullptr, 0, style.put()));
+                target->DrawGeometry(geometry.get(), ink, stroke, style.get());
+            };
+            surface.shape(std::move(fill), brush, opacity);
+        };
+        arc(Background(), 0., 1.);
+        arc(Foreground(), start, sweep);
     }
 }
 

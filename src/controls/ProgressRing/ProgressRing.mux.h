@@ -24,14 +24,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void UpdateTemplateSettings(double width);
         void UpdateStates();
         void UpdateSource();
+        void UpdateDefaultBrushes();
         void UpdateColors();
         void UpdateProgress();
-        void Stop();
-        void ReleaseVisual();
         mux::runtime::tracker_ref<Controls::IAnimatedVisualPlayer> m_player{ tracking };
         mux::runtime::tracker_ref<Controls::IAnimatedVisualSource> m_source{ tracking };
-        mux::runtime::tracker_ref<Controls::IAnimatedVisual> m_visual{ tracking };
         UI::Composition::CompositionPropertySet m_theme{ nullptr };
+        std::chrono::steady_clock::time_point m_started{};
         double m_oldValue{};
         bool m_indeterminate{}, m_updatingRange{};
     };
