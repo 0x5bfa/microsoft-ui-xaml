@@ -8,6 +8,7 @@ param(
     [Parameter(Mandatory)][string] $Client,
     [Parameter(Mandatory,ParameterSetName='Compare')][string] $Candidate,
     [Parameter(Mandatory,ParameterSetName='Baseline')][switch] $BaselineOnly,
+    [ValidateSet("All","Functional","Rendering")][string] $Group = "All",
     [Parameter(Mandatory)][string] $Output
 )
 $ErrorActionPreference = 'Stop'
@@ -60,6 +61,15 @@ function Compare-ButtonPixels([string] $Scenario, [string[]] $Lines) {
     Write-Host "$Scenario compared 312 pixels, $rounded rounded edge differences"
 }
 
+# Keep the default comparison complete. An unavailable desktop compositor must
+# not prevent running the independent shutdown, input, XAML and lifetime cases.
+$functional = 'app','metadata','themes','automation','reconnect','keyboard','focus','resources','navigation','selection'
+$rendering = 'hidden','visible','sequential','concurrent','pixels','states','implicit'
+$scenarios = switch ($Group) {
+    'Functional' { $functional }
+    'Rendering' { $rendering }
+    'All' { $functional + $rendering }
+}
 $reference = @{}
 function Invoke-IslandClient([string] $Name, [string[]] $Arguments) {
     $native = 'runtimes/win10-x64/native/'
@@ -95,7 +105,7 @@ function Invoke-IslandClient([string] $Name, [string[]] $Arguments) {
     Push-Location $dir
     try {
         $PSNativeCommandUseErrorActionPreference = $false
-        foreach ($scenario in 'hidden','visible','sequential','concurrent','app','metadata','themes','pixels','automation','reconnect','keyboard','focus','resources','navigation','selection','states','implicit') {
+        foreach ($scenario in $scenarios) {
             $lines = @(& .\IslandApp.exe $scenario @Arguments)
             $status = $LASTEXITCODE
             $lines | Set-Content "$dir\$scenario.log"
@@ -135,4 +145,4 @@ if (!$BaselineOnly) {
     if (($old -join '|') -cne ($actual -join '|')) { throw "Island mismatch. Old [$old], candidate [$actual]" }
 }
 $old
-"Passed $($package.Channel) x64. Baseline only: $BaselineOnly"
+"Passed $($package.Channel) x64. $Group scenarios: $($scenarios.Count). Baseline only: $BaselineOnly"

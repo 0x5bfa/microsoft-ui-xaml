@@ -9,6 +9,7 @@
     <TestAssembly>$(WinUIBin)WinUI.Tests\WinUI.Tests.dll</TestAssembly>
     <Results>$(WinUIOutput)results\</Results>
     <RunId>$([System.Guid]::NewGuid())</RunId>
+    <IslandGroup Condition="'$(IslandGroup)' == ''">All</IslandGroup>
     <TestRunner Condition="'$(TestRunner)' == ''">CI</TestRunner>
     <VSConsole>$(MSBuildExtensionsPath32)\..\Common7\IDE\Extensions\TestPlatform\vstest.console.exe</VSConsole>
     <Runner Condition="'$(TestRunner)' == 'CI'">dotnet vstest</Runner>
@@ -43,8 +44,9 @@
     <MSBuild Projects="$(WinUITests)compatibility\IslandApp\IslandApp.vcxproj"
              Properties="Configuration=$(Configuration);Platform=x64;WinUIReferenceRoot=$(WinUIReferenceRoot)" />
     <ItemGroup>
-      <Scenario Include="LegacyApp;XamlIslands" />
+      <Scenario Include="LegacyApp" />
+      <Scenario Include="XamlIslands" Options="-Group $(IslandGroup)" />
     </ItemGroup>
-    <Exec Command="pwsh -NoProfile -File &quot;$(WinUITests)compatibility\Test-%(Scenario.Identity).ps1&quot; -Snapshot &quot;$(WinUIReferenceRoot)\$(WinUIChannel)&quot; -Client &quot;$(WinUIOutput)comparison&quot; -Candidate &quot;$(WinUICandidate).&quot; -Output &quot;$(Results)$(RunId)\%(Scenario.Identity)&quot;" />
+    <Exec Command="pwsh -NoProfile -File &quot;$(WinUITests)compatibility\Test-%(Scenario.Identity).ps1&quot; %(Scenario.Options) -Snapshot &quot;$(WinUIReferenceRoot)\$(WinUIChannel)&quot; -Client &quot;$(WinUIOutput)comparison&quot; -Candidate &quot;$(WinUICandidate).&quot; -Output &quot;$(Results)$(RunId)\%(Scenario.Identity)&quot;" />
   </Target>
 </Project>
