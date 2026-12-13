@@ -146,6 +146,7 @@ namespace mux::runtime
         using Source = input::InputPointerSource;
         Source source;
         input::InputCursor initialCursor{ nullptr };
+        std::shared_ptr<drag::Connection> drops;
         event_token enter{}, exit{}, down{}, move{}, up{}, lost{}, wheel{};
         ~PointerConnection()
         {
@@ -163,6 +164,7 @@ namespace mux::runtime
         {
             if (!source) throw hresult_error(E_FAIL);
             initialCursor = source.Cursor();
+            drops = drag::listen(owner, island);
             auto dispatch = [owner](PointerAction action)
             {
                 return [owner, action](auto const&, input::PointerEventArgs const& args)
