@@ -166,6 +166,8 @@
   "Controls.Primitives.NavigationViewItemPresenter": "",
   "Controls.FlyoutPresenter": "",
   "Controls.ScrollViewer": "ChangeView ScrollToHorizontalOffset ScrollToVerticalOffset ZoomToFactor CurrentAnchor RegisterAnchorCandidate UnregisterAnchorCandidate InvalidateScrollInfo",
+  "Interop.NotifyCollectionChangedEventArgs": "*",
+  "Controls.ItemsSourceView": "*",
   "Controls.ItemsRepeater": "",
   "Controls.Layout": "",
   "Controls.VirtualizingLayout": "",
