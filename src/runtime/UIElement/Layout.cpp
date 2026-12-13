@@ -92,6 +92,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             bounds = {};
         }
         for (auto const& child : children()) node(child).connect(value);
+        if (compositionState && !compositionState->overlays.empty()) compositionState->connect_transitions(value);
         if (!value || !host() || !host()->composition) loaded(!!value, deferUnload);
     }
 

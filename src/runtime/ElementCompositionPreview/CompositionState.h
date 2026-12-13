@@ -5,6 +5,8 @@
 
 namespace mux::runtime
 {
+    struct LayoutTransition;
+    struct Surface;
     struct CompositionState
     {
         using Animation = winrt::Microsoft::UI::Composition::ICompositionAnimationBase;
@@ -15,6 +17,12 @@ namespace mux::runtime
         Properties scrolling{ nullptr }, pointer{ nullptr };
         bool translating{}, visible{};
         uint64_t revision{};
+
+        std::vector<std::shared_ptr<LayoutTransition>> overlays;
+        std::vector<std::weak_ptr<LayoutTransition>> copies;
+        bool redirected();
+        void draw_transitions(Surface&, double);
+        void connect_transitions(xaml::XamlRoot const&);
 
         void present(xaml::UIElement const&, bool);
     };

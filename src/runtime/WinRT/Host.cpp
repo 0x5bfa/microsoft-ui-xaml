@@ -391,7 +391,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             apply_lights();
             compositionVisual.Children().RemoveAll();
             if (auto old = compositionVisual.Parent()) old.Children().Remove(compositionVisual);
-            container.Children().InsertAtTop(compositionVisual);
+            if (!compositionState || !compositionState->redirected()) container.Children().InsertAtTop(compositionVisual);
             surface.container = compositionVisual;
             surface.originX = r.X;
             surface.originY = r.Y;
@@ -427,6 +427,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         for (auto& child : stacking_order()) node(child).draw(surface, alpha);
         if (compositionState && surface.container)
         {
+            if (!compositionState->overlays.empty()) compositionState->draw_transitions(surface, alpha);
             if (auto child = compositionState->child)
             {
                 if (auto owner = child.Parent()) owner.Children().Remove(child);
