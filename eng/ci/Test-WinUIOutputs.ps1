@@ -73,7 +73,7 @@ function Get-Manifest {
     }
     foreach ($path in 'candidate\mux','candidate\gen','candidate\deps','candidate\stubs',
              'obj\Projection\Generated Files\CsWinRT','bin\WinUI.Compiler\x64\GenXbf.dll',
-             'bin\Candidate\Theme.xbf','client\app\View.xbf','client\app\Scene.xbf','client\app\Custom.xbf') {
+             'bin\Candidate\System\ThemeResources.xbf','client\app\View.xbf','client\app\Scene.xbf','client\app\Custom.xbf') {
         $files = @(Get-ChildItem -LiteralPath "$Build\$path" -Recurse -File)
         if (!$files) { throw "No output at $path" }
         foreach ($file in $files) {

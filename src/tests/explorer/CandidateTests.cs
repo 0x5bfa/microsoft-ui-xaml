@@ -82,7 +82,7 @@ public sealed class CandidateTests
             string[] lines = await File.ReadAllLinesAsync(report);
             string directory = Path.Combine(Root, "bin", "Candidate");
             Assert.AreEqual(Path.Combine(directory, "WinUI.Candidate.dll"), lines[0], true);
-            Assert.AreEqual(Path.Combine(directory, "Theme.xbf"), lines[1], true);
+            Assert.AreEqual(Path.Combine(directory, "System", "ThemeResources.xbf"), lines[1], true);
             CollectionAssert.AreEqual(File.ReadAllBytes(Path.Combine(Root, "candidate", "WinUI.Candidate.dll")),
                 File.ReadAllBytes(lines[0]));
         }

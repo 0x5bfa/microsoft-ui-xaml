@@ -1,5 +1,8 @@
 <!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
 <Project>
+  <PropertyGroup>
+    <AppXbfDir Condition="'$(AppXbfDir)' == ''">$(OutDir)</AppXbfDir>
+  </PropertyGroup>
   <ItemGroup>
     <AppMetadata Include="$(AppMetadataDir)Microsoft.UI.Xaml.winmd;$(AppMetadataDir)Microsoft.UI.winmd;$(AppMetadataDir)Microsoft.Foundation.winmd;$(AppMetadataDir)Microsoft.Graphics.winmd;@(DependencyMetadata)" />
     <AppInput Include="@(AppMetadata);$(CppWinRTExe);$(MSBuildThisFileFullPath);$(MSBuildProjectFullPath)" />
@@ -28,10 +31,10 @@
     <Exec WorkingDirectory="$(AppObj)" Command="&quot;$(WinUITools)XamlCompiler.exe&quot; &quot;$(AppObj)in%(XamlPass.Identity).json&quot; &quot;$(AppObj)out%(XamlPass.Identity).json&quot;" />
   </Target>
   <Target Name="StageAppXaml" AfterTargets="CompileAppXaml">
-    <Copy SourceFiles="@(XamlPage->'$(AppObj)generated\%(Filename).xbf')" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(XamlPage->'$(AppObj)generated\%(Filename).xbf')" DestinationFolder="$(AppXbfDir)" SkipUnchangedFiles="true" />
   </Target>
   <Target Name="CleanAppProjection" AfterTargets="Clean">
     <RemoveDir Directories="$(AppObj)" />
-    <Delete Files="@(XamlPage->'$(OutDir)%(Filename).xbf')" />
+    <Delete Files="@(XamlPage->'$(AppXbfDir)%(Filename).xbf')" />
   </Target>
 </Project>

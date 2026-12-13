@@ -76,7 +76,7 @@ namespace
 
         xaml::ResourceDictionary theme;
         stage = "theme";
-        theme.Source(winrt::Windows::Foundation::Uri(L"ms-appx:///Theme.xaml"));
+        theme.Source(winrt::Windows::Foundation::Uri(L"ms-appx:///System/ThemeResources.xaml"));
         stage = "tile";
         auto tile = theme.Lookup(box_value(L"Tile")).as<xaml::Controls::Border>();
         theme.Remove(box_value(L"Tile"));
@@ -112,7 +112,7 @@ namespace
                 if (GetTickCount64() > deadline) throw hresult_error(HRESULT_FROM_WIN32(ERROR_TIMEOUT));
                 if (tile.IsLoaded() && tile.ActualWidth() > 0 && tile.XamlRoot().ContentIsland().IsConnected())
                 {
-                    auto themeFile = module_path(nullptr).parent_path() / L"Theme.xbf";
+                    auto themeFile = module_path(nullptr).parent_path() / L"System" / L"ThemeResources.xbf";
                     if (GetModuleHandleW(L"Microsoft.UI.Xaml.dll") || !fs::exists(themeFile))
                         throw hresult_error(E_UNEXPECTED);
                     auto color = first.Color();
