@@ -883,7 +883,7 @@ namespace mux::runtime
             if (run(stream(0), component, nullptr, {}, false) != component) throw hresult_invalid_argument();
         }
 
-        Object run(Reader nodes, Object const& component, Control const& parent, Resources const& outer, bool single, Reader* remaining = nullptr)
+        Object run(Reader nodes, Object const& component, Control const& parent, Resources const& outer, bool single, Reader* remaining = nullptr, bool templateScope = false)
         {
             auto connector = component.try_as<xaml::Markup::IComponentConnector>();
             std::vector<Object> stack;
@@ -990,7 +990,7 @@ namespace mux::runtime
                         element.Name(name);
                         // A nested control can reparent this object into its own
                         // template. Lookup still belongs to the declaring scope.
-                        if (parent && stack.front() != element)
+                        if ((parent || templateScope) && stack.front() != element)
                         {
                             auto weak = make_weak(element);
                             if (!scope_root()->namedObjects.emplace(name, [weak, name]() -> Object
@@ -1002,7 +1002,7 @@ namespace mux::runtime
                     }
                     // Named styles and templates in dictionaries are indexed by
                     // their deferred entries and have no FrameworkElement.Name.
-                    else if (!current().try_as<xaml::Controls::ControlTemplate>() && !current().try_as<xaml::Style>())
+                    else if (!current().try_as<xaml::FrameworkTemplate>() && !current().try_as<xaml::Style>())
                     {
                         auto weak = make_weak(current().as<xaml::DependencyObject>());
                         if (!scope_root()->namedObjects.emplace(name, [weak] { return weak.get(); }).second)
@@ -1020,12 +1020,18 @@ namespace mux::runtime
                     nodes.stable();
                     auto index = deferred_stream(nodes);
                     auto scope = dictionaries(stack, outer);
-                    auto templ = current().as<xaml::Controls::ControlTemplate>();
-                    get_self<xaml::Controls::implementation::ControlTemplate>(templ)->build =
-                        [self = shared_from_this(), index, scope](Control const& control)
-                        {
-                            return self->run(self->stream(index), nullptr, control, scope, false).as<Visual>();
-                        };
+                    auto create = [self = shared_from_this(), index, scope](Control const& control)
+                    {
+                        return self->run(self->stream(index), nullptr, control, scope, false, nullptr, true).as<Visual>();
+                    };
+                    if (auto control = current().try_as<xaml::Controls::ControlTemplate>())
+                        get_self<xaml::Controls::implementation::ControlTemplate>(control)->build = create;
+                    else if (auto data = current().try_as<xaml::DataTemplate>())
+                        get_self<xaml::implementation::DataTemplate>(data)->build = [create] { return create(nullptr); };
+                    else if (auto panel = current().try_as<xaml::Controls::ItemsPanelTemplate>())
+                        get_self<xaml::Controls::implementation::ItemsPanelTemplate>(panel)->build =
+                            [create] { return create(nullptr).as<xaml::Controls::Panel>(); };
+                    else throw hresult_invalid_argument(L"Unexpected deferred template owner");
                     break;
                 }
                 case 26: case 27:
