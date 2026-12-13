@@ -5,11 +5,20 @@
 #include "runtime/ImageBrush/ImageBrush.mux.h"
 #include "runtime/ImageSource/ImageSource.mux.h"
 #include "runtime/ExceptionRoutedEventArgs/ExceptionRoutedEventArgs.mux.h"
-#include "runtime/UIElement/UIElement.mux.h"
+#include "runtime/VirtualSurfaceImageSource/VirtualSurfaceImageSource.mux.h"
 #include <d2d1_1.h>
 
 namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {
+    using VirtualImage = Imaging::implementation::VirtualSurfaceImageSource;
+
+    static bool has_pixels(Media::ImageSource const& source)
+    {
+        if (auto image = source.try_as<Imaging::VirtualSurfaceImageSource>())
+            return get_self<VirtualImage>(image)->ready();
+        return !!get_self<implementation::ImageSource>(source)->frame().pixels;
+    }
+
     ImageBrush::~ImageBrush() { detach(); }
 
     void ImageBrush::detach()
@@ -60,13 +69,13 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
         }
         // Animated bitmaps publish a new frame on every tick, but only
         // raise ImageOpened once per load. Other sources use the first frame.
-        bool ready = !!node->frame().pixels;
+        bool ready = has_pixels(source);
         frameToken = node->frameChanged.add([weak, current = observed, ready, hasEvents = !!bitmap || !!vector]() mutable
         {
             auto brush = weak.get();
             auto source = current.get();
             if (!brush || !source || brush->ImageSource() != source) return;
-            bool available = !!get_self<implementation::ImageSource>(source)->frame().pixels;
+            bool available = has_pixels(source);
             bool notify = !hasEvents && !ready && available;
             ready = available;
             brush->invalidated(false);
@@ -93,41 +102,39 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
             owner, args.as<Xaml::ExceptionRoutedEventArgs>());
     }
 
-    static mux::runtime::Rect visible_bounds(mux::runtime::Rect const& bounds)
+    static com_ptr<ID2D1Bitmap> create_bitmap(ID2D1RenderTarget* target, ImageSource::Frame const& frame)
     {
-        auto owner = ImageBrush::PaintScope::current;
-        mux::runtime::Rect area{ 0, 0, bounds.Width, bounds.Height };
-        if (!owner) return area;
-        auto inverse = owner->world_transform();
-        if (!inverse.Invert()) return {};
-        auto intersect = [&](mux::runtime::Rect const& rect, mux::runtime::Affine const& matrix)
+        auto properties = D2D1::BitmapProperties(D2D1::PixelFormat(
+            DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED));
+        com_ptr<ID2D1Bitmap> bitmap;
+        check_hresult(target->CreateBitmap(D2D1::SizeU(frame.width, frame.height), frame.pixels.data(),
+            frame.width * 4, properties, bitmap.put()));
+        return bitmap;
+    }
+
+    static com_ptr<ID2D1Image> tile_image(ID2D1DeviceContext* context, std::vector<VirtualImage::Tile> const& tiles)
+    {
+        // Record the visible tiles as one image without switching the host's
+        // active render target or allocating a bitmap the size of the source.
+        com_ptr<ID2D1Device> device;
+        context->GetDevice(device.put());
+        com_ptr<ID2D1DeviceContext> recorder;
+        check_hresult(device->CreateDeviceContext(D2D1_DEVICE_CONTEXT_OPTIONS_NONE, recorder.put()));
+        com_ptr<ID2D1CommandList> commands;
+        check_hresult(recorder->CreateCommandList(commands.put()));
+        recorder->SetTarget(commands.get());
+        recorder->SetAntialiasMode(D2D1_ANTIALIAS_MODE_ALIASED);
+        recorder->BeginDraw();
+        for (auto const& tile : tiles)
         {
-            float left = INFINITY, top = INFINITY, right = -INFINITY, bottom = -INFINITY;
-            for (auto x : { rect.X, rect.X + rect.Width })
-                for (auto y : { rect.Y, rect.Y + rect.Height })
-                {
-                    auto p = matrix.TransformPoint({ x, y });
-                    left = std::min(left, p.x - bounds.X);
-                    top = std::min(top, p.y - bounds.Y);
-                    right = std::max(right, p.x - bounds.X);
-                    bottom = std::max(bottom, p.y - bounds.Y);
-                }
-            left = std::max(left, area.X);
-            top = std::max(top, area.Y);
-            area = { left, top, std::max(0.f, std::min(right, area.X + area.Width) - left),
-                std::max(0.f, std::min(bottom, area.Y + area.Height) - top) };
-        };
-        if (auto host = owner->host())
-        {
-            auto size = host->root.Size();
-            intersect({ 0, 0, size.Width, size.Height }, inverse);
+            auto bitmap = create_bitmap(recorder.get(), tile.frame);
+            auto rect = D2D1::RectF(float(tile.x), float(tile.y), float(tile.x + tile.frame.width), float(tile.y + tile.frame.height));
+            static_cast<ID2D1RenderTarget*>(recorder.get())->DrawBitmap(bitmap.get(), rect);
         }
-        for (auto current = owner->self(); current; current = owner->node(current).visual_parent())
-        {
-            auto& node = owner->node(current);
-            if (auto clip = node.local_clip()) intersect(*clip, node.world_transform() * inverse);
-        }
-        return area;
+        check_hresult(recorder->EndDraw());
+        recorder->SetTarget(nullptr);
+        check_hresult(commands->Close());
+        return commands.as<ID2D1Image>();
     }
 
     ImageBrush::Paint ImageBrush::paint(winrt::Windows::Foundation::Rect const& bounds, double opacity)
@@ -147,8 +154,9 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
         auto inverse = transform;
         inverse.Invert();
         float left = INFINITY, top = INFINITY, right = -INFINITY, bottom = -INFINITY;
-        auto area = source.try_as<Imaging::VirtualSurfaceImageSource>() ?
-            visible_bounds(bounds) : mux::runtime::Rect{ 0, 0, bounds.Width, bounds.Height };
+        auto tiled = source.try_as<Imaging::VirtualSurfaceImageSource>();
+        auto area = tiled ? VirtualImage::viewport(PaintScope::current, bounds) :
+            mux::runtime::Rect{ 0, 0, bounds.Width, bounds.Height };
         if (area.Width <= 0 || area.Height <= 0)
         {
             node->visible_region({});
@@ -168,19 +176,22 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
                 if (p.y > bitmap.height + .001f) rect.bottom = float(bitmap.height) + 1;
             }
 
-        node->visible_region({ left, top, right - left, bottom - top });
-        if (!bitmap.pixels || bitmap.width > bitmap.pixels.Length() / 4 / bitmap.height) return {};
+        mux::runtime::Rect region{ left, top, right - left, bottom - top };
+        node->visible_region(region);
+        std::vector<VirtualImage::Tile> tiles;
+        if (tiled)
+        {
+            tiles = get_self<VirtualImage>(tiled)->snapshot(region);
+            if (tiles.empty()) return {};
+        }
+        else if (!bitmap.pixels || bitmap.width > bitmap.pixels.Length() / 4 / bitmap.height) return {};
 
         // Drawing may run after the brush and its source have been released.
-        return [bitmap, transform, rect, opacity](ID2D1RenderTarget* target)
+        return [bitmap, tiles = std::move(tiles), transform, rect, opacity](ID2D1RenderTarget* target)
         {
             com_ptr<ID2D1DeviceContext> context;
             check_hresult(target->QueryInterface(__uuidof(ID2D1DeviceContext), context.put_void()));
-            auto properties = D2D1::BitmapProperties(D2D1::PixelFormat(
-                DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED));
-            com_ptr<ID2D1Bitmap> pixels;
-            check_hresult(target->CreateBitmap(D2D1::SizeU(bitmap.width, bitmap.height), bitmap.pixels.data(),
-                bitmap.width * 4, properties, pixels.put()));
+            auto pixels = tiles.empty() ? create_bitmap(target, bitmap).as<ID2D1Image>() : tile_image(context.get(), tiles);
             com_ptr<ID2D1ImageBrush> result;
             D2D1_IMAGE_BRUSH_PROPERTIES image{ rect, D2D1_EXTEND_MODE_CLAMP, D2D1_EXTEND_MODE_CLAMP,
                 D2D1_INTERPOLATION_MODE_LINEAR };

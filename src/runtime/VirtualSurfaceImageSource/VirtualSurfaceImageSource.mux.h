@@ -5,6 +5,9 @@
 
 #include "Media.Imaging.VirtualSurfaceImageSource.g.h"
 #include "runtime/SurfaceImageSource/SurfaceImageSource.mux.h"
+#include <map>
+
+namespace winrt::Microsoft::UI::Xaml::implementation { struct UIElement; }
 
 namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
 {
@@ -15,7 +18,14 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
         int32_t query_interface_tearoff(guid const&, void**) const noexcept override;
         void visible_region(winrt::Windows::Foundation::Rect const&) override;
         void contents_lost() override;
-        void updated(RECT const&) override;
+        struct Tile
+        {
+            LONG x, y;
+            Frame frame;
+        };
+        static mux::runtime::Rect viewport(Xaml::implementation::UIElement*, mux::runtime::Rect const&);
+        std::vector<Tile> snapshot(mux::runtime::Rect const&) const;
+        bool ready() const { return !tiles.empty(); }
 
     private:
         struct Interop final : Legacy<surfaces::Virtual>
@@ -31,6 +41,10 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
         };
         mutable Interop interop{ *this };
 
+        using Tiles = std::map<std::pair<LONG, LONG>, Frame>;
+        Tiles tiles;
+        void store(RECT const&, Frame const&) override;
+        void trim(RECT const&);
         RECT bounds() const;
         void dirty(RECT const&);
         void schedule();

@@ -3,11 +3,14 @@
 
 #include "Runtime.h"
 #include "runtime/VirtualSurfaceImageSource/VirtualSurfaceImageSource.mux.h"
+#include "runtime/UIElement/UIElement.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
 {
     namespace
     {
+        constexpr int64_t tile = 504;
+
         // Subtracting a rectangle leaves at most four disjoint strips.
         // Keep the result in source pixels, including partial edge tiles.
         void subtract(std::vector<RECT>& region, RECT const& rect)
@@ -89,7 +92,6 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
         if (IsRectEmpty(&visible) || invalid.empty() || drawing()) return;
         // Align the viewport to the 504-pixel atlas tiles and prefetch one
         // neighboring tile on each side for scrolling.
-        constexpr int64_t tile = 504;
         auto leading = [](LONG p) { return LONG(std::max<int64_t>(0, (p / tile - 1) * tile)); };
         auto trailing = [](LONG p, uint32_t limit)
         {
@@ -114,13 +116,95 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
         schedule();
     }
 
-    void VirtualSurfaceImageSource::updated(RECT const& rect)
+    mux::runtime::Rect VirtualSurfaceImageSource::viewport(Xaml::implementation::UIElement* owner, mux::runtime::Rect const& bounds)
     {
+        mux::runtime::Rect area{ 0, 0, bounds.Width, bounds.Height };
+        if (!owner) return area;
+        auto inverse = owner->world_transform();
+        if (!inverse.Invert()) return {};
+        auto intersect = [&](mux::runtime::Rect const& rect, mux::runtime::Affine const& matrix)
+        {
+            float left = INFINITY, top = INFINITY, right = -INFINITY, bottom = -INFINITY;
+            for (auto x : { rect.X, rect.X + rect.Width })
+                for (auto y : { rect.Y, rect.Y + rect.Height })
+                {
+                    auto p = matrix.TransformPoint({ x, y });
+                    left = std::min(left, p.x - bounds.X);
+                    top = std::min(top, p.y - bounds.Y);
+                    right = std::max(right, p.x - bounds.X);
+                    bottom = std::max(bottom, p.y - bounds.Y);
+                }
+            left = std::max(left, area.X);
+            top = std::max(top, area.Y);
+            area = { left, top, std::max(0.f, std::min(right, area.X + area.Width) - left),
+                std::max(0.f, std::min(bottom, area.Y + area.Height) - top) };
+        };
+        if (auto host = owner->host())
+        {
+            auto size = host->root.Size();
+            intersect({ 0, 0, size.Width, size.Height }, inverse);
+        }
+        for (auto current = owner->self(); current; current = owner->node(current).visual_parent())
+        {
+            auto& node = owner->node(current);
+            if (auto clip = node.local_clip()) intersect(*clip, node.world_transform() * inverse);
+        }
+        return area;
+    }
+
+    std::vector<VirtualSurfaceImageSource::Tile> VirtualSurfaceImageSource::snapshot(mux::runtime::Rect const& area) const
+    {
+        std::vector<Tile> result;
+        for (auto const& [origin, frame] : tiles)
+        {
+            auto [x, y] = origin;
+            if (x < area.X + area.Width && y < area.Y + area.Height &&
+                x + frame.width > area.X && y + frame.height > area.Y)
+                result.push_back({ x, y, frame });
+        }
+        return result;
+    }
+
+    void VirtualSurfaceImageSource::store(RECT const& rect, Frame const& pixels)
+    {
+        // Use 64-bit tile boundaries so a final partial tile at INT_MAX
+        // cannot wrap. Published snapshots may still be queued for rendering.
+        Tiles next = tiles;
+        for (auto y = rect.top / tile * tile; y < rect.bottom; y += tile)
+            for (auto x = rect.left / tile * tile; x < rect.right; x += tile)
+            {
+                RECT area{ LONG(x), LONG(y), LONG(std::min<int64_t>(x + tile, current.width)),
+                    LONG(std::min<int64_t>(y + tile, current.height)) };
+                auto& frame = next[{ area.left, area.top }];
+                frame = compose(area, frame, rect, pixels);
+            }
         subtract(invalid, rect);
+        tiles.swap(next);
+    }
+
+    void VirtualSurfaceImageSource::trim(RECT const& bounds)
+    {
+        for (auto it = tiles.begin(); it != tiles.end(); )
+        {
+            auto [x, y] = it->first;
+            auto& frame = it->second;
+            if (x >= bounds.right || y >= bounds.bottom)
+            {
+                it = tiles.erase(it);
+                continue;
+            }
+            if (x + LONG(frame.width) > bounds.right || y + LONG(frame.height) > bounds.bottom)
+            {
+                RECT area{ x, y, std::min(bounds.right, x + LONG(frame.width)), std::min(bounds.bottom, y + LONG(frame.height)) };
+                frame = compose(area, frame, {}, {});
+            }
+            ++it;
+        }
     }
 
     void VirtualSurfaceImageSource::contents_lost()
     {
+        tiles.clear();
         SurfaceImageSource::contents_lost();
         dirty(bounds());
     }
@@ -179,6 +263,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
         auto old = image.bounds();
         image.resize(width, height);
         auto bounds = image.bounds();
+        image.trim(bounds);
         auto& invalid = image.invalid;
         for (auto& rect : invalid) IntersectRect(&rect, &rect, &bounds);
         std::erase_if(invalid, [](RECT const& rect) { return IsRectEmpty(&rect); });

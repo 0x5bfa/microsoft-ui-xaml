@@ -40,7 +40,10 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
         void initialize(int32_t width, int32_t height, bool opaque);
         bool drawing();
         void resize(int32_t width, int32_t height);
-        virtual void updated(RECT const&) {}
+        // Drawing yields a snapshot of just the submitted rectangle. Virtual
+        // sources distribute it over tiles, ordinary sources keep one frame.
+        static Frame compose(RECT const& area, Frame const& previous, RECT const& update, Frame const& pixels);
+        virtual void store(RECT const&, Frame const&);
         virtual void contents_lost();
         HRESULT set_device(::IUnknown*, bool d2d) noexcept;
         HRESULT begin(RECT const&, REFIID, void**, POINT*, bool d2d) noexcept;

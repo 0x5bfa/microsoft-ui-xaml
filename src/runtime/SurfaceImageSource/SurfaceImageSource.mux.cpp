@@ -7,6 +7,7 @@
 #include <d3d11.h>
 #include <d3d10.h>
 #include <d2d1_3.h>
+#include <map>
 #include <mutex>
 
 namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
@@ -154,7 +155,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
             else check_hresult(texture->QueryInterface(iid, output));
         }
 
-        void read(Frame& frame)
+        Frame read()
         {
             if (batch)
             {
@@ -172,21 +173,18 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
             device->d3d->GetImmediateContext(immediate.put());
             immediate->CopyResource(staging.get(), texture.get());
 
-            // Preserve previously submitted drawing snapshots while updating
-            // only the requested rectangle of the shared ImageSource frame.
-            auto next = allocate(frame.width, frame.height);
+            auto next = allocate(desc.Width, desc.Height);
             auto pixels = next.pixels.data();
-            if (frame.pixels) std::memcpy(pixels, frame.pixels.data(), next.pixels.Length());
             D3D11_MAPPED_SUBRESOURCE data{};
             check_hresult(immediate->Map(staging.get(), 0, D3D11_MAP_READ, 0, &data));
             for (uint32_t y = 0; y < desc.Height; ++y)
             {
-                auto row = pixels + ((rect.top + y) * frame.width + rect.left) * 4;
+                auto row = pixels + y * desc.Width * 4;
                 std::memcpy(row, static_cast<uint8_t*>(data.pData) + size_t(y) * data.RowPitch, desc.Width * 4);
                 if (opaque) for (uint32_t x = 0; x < desc.Width; ++x) row[x * 4 + 3] = 255;
             }
             immediate->Unmap(staging.get(), 0);
-            frame = std::move(next);
+            return next;
         }
     };
 
@@ -269,11 +267,10 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
             state->select(d2d);
             if (!state->texture || state->suspended) return E_FAIL;
             rect = state->rect;
-            try { state->read(current); }
+            try { store(rect, state->read()); }
             catch (...) { state->reset(); throw; }
             state->reset();
         }
-        updated(rect);
         invalidate();
         return S_OK;
     }
@@ -314,19 +311,43 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
         invalidate();
     }
 
+    SurfaceImageSource::Frame SurfaceImageSource::compose(
+        RECT const& area, Frame const& previous, RECT const& update, Frame const& pixels)
+    {
+        if (EqualRect(&area, &update)) return pixels;
+        auto next = allocate(area.right - area.left, area.bottom - area.top);
+        auto target = next.pixels.data();
+        if (previous.pixels)
+        {
+            auto old = previous.pixels.data();
+            auto bytes = std::min(next.width, previous.width) * 4;
+            for (uint32_t y = 0; y < std::min(next.height, previous.height); ++y)
+                std::memcpy(target + y * next.width * 4, old + y * previous.width * 4, bytes);
+        }
+        RECT overlap{};
+        if (IntersectRect(&overlap, &area, &update))
+        {
+            auto source = pixels.pixels.data();
+            for (LONG y = overlap.top; y < overlap.bottom; ++y)
+            {
+                auto dst = (y - area.top) * next.width + (overlap.left - area.left);
+                auto src = (y - update.top) * pixels.width + (overlap.left - update.left);
+                std::memcpy(target + dst * 4, source + src * 4, (overlap.right - overlap.left) * 4);
+            }
+        }
+        return next;
+    }
+
+    void SurfaceImageSource::store(RECT const& update, Frame const& pixels)
+    {
+        current = compose({ 0, 0, LONG(current.width), LONG(current.height) }, current, update, pixels);
+    }
+
     void SurfaceImageSource::resize(int32_t width, int32_t height)
     {
         if (width < 0 || height < 0) throw hresult_invalid_argument();
         std::scoped_lock lock(state->gate);
         if (state->texture) throw hresult_error(E_FAIL);
-        Frame next{ uint32_t(width), uint32_t(height), nullptr };
-        if (current.pixels && width && height)
-        {
-            next = allocate(width, height);
-            auto bytes = std::min(next.width, current.width) * 4;
-            for (uint32_t y = 0; y < std::min(next.height, current.height); ++y)
-                std::memcpy(next.pixels.data() + y * next.width * 4, current.pixels.data() + y * current.width * 4, bytes);
-        }
-        current = std::move(next);
+        current = { uint32_t(width), uint32_t(height), nullptr };
     }
 }

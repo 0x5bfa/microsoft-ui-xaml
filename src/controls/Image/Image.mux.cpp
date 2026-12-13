@@ -7,7 +7,7 @@
 #include "runtime/FrameworkElement/FrameworkElement.mux.h"
 #include "runtime/ImageSource/ImageSource.mux.h"
 #include "runtime/RoutedEventArgs/RoutedEventArgs.mux.h"
-#include "runtime/WinRT/Host.h"
+#include "runtime/VirtualSurfaceImageSource/VirtualSurfaceImageSource.mux.h"
 #include "runtime/ExceptionRoutedEventArgs/ExceptionRoutedEventArgs.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Media::implementation
@@ -23,6 +23,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
+    using VirtualImage = Media::Imaging::implementation::VirtualSurfaceImageSource;
     using SourceNode = Media::implementation::ImageSource;
 
     void Image::replaced(Property const& key, Object const& old, Object const& next)
@@ -74,7 +75,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     Image::Size Image::ArrangeOverride(Size const& size)
     {
         if (sharing) share_frame();
-        if (!opened && frame().pixels)
+        auto source = Source();
+        auto tiled = source ? source.try_as<Media::Imaging::VirtualSurfaceImageSource>() : nullptr;
+        if (!opened && (tiled ? get_self<VirtualImage>(tiled)->ready() : !!frame().pixels))
         {
             opened = true;
             auto args = make_self<Xaml::implementation::RoutedEventArgs>();
@@ -90,50 +93,25 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto bitmap = frame();
         if (!bitmap.width || !bitmap.height || !rect.Width || !rect.Height) return;
         auto size = scaled(bitmap, { rect.Width, rect.Height });
+        std::vector<VirtualImage::Tile> tiles;
         if (auto source = Source().try_as<Media::Imaging::VirtualSurfaceImageSource>())
         {
-            auto area = rect;
-            if (auto owner = host())
-            {
-                auto inverse = world_transform();
-                if (inverse.Invert())
-                {
-                    auto root = owner->root.Size();
-                    float left = INFINITY, top = INFINITY, right = -INFINITY, bottom = -INFINITY;
-                    for (auto x : { 0.f, root.Width })
-                        for (auto y : { 0.f, root.Height })
-                        {
-                            auto p = inverse.TransformPoint({ x, y });
-                            left = std::min(left, p.x);
-                            top = std::min(top, p.y);
-                            right = std::max(right, p.x);
-                            bottom = std::max(bottom, p.y);
-                        }
-                    left = std::max(0.f, left);
-                    top = std::max(0.f, top);
-                    area = { left, top, std::max(0.f, std::min(right, rect.Width) - left),
-                        std::max(0.f, std::min(bottom, rect.Height) - top) };
-                }
-            }
+            auto image = get_self<VirtualImage>(source);
+            auto area = VirtualImage::viewport(this, rect);
             auto sx = bitmap.width / size.Width, sy = bitmap.height / size.Height;
-            get_self<SourceNode>(source.as<Media::ImageSource>())->visible_region({
-                (area.X - (rect.Width - size.Width) * .5f) * sx,
-                (area.Y - (rect.Height - size.Height) * .5f) * sy,
-                area.Width * sx, area.Height * sy });
+            Rect region{ (area.X - (rect.Width - size.Width) * .5f) * sx,
+                (area.Y - (rect.Height - size.Height) * .5f) * sy, area.Width * sx, area.Height * sy };
+            image->visible_region(region);
+            tiles = image->snapshot(region);
+            if (tiles.empty()) return;
         }
-        if (!bitmap.pixels) return;
+        else if (!bitmap.pixels) return;
         auto grid = NineGrid();
         Surface::Fill fill{ rect };
         auto mask = tint.get();
-        fill.draw = [bitmap, size, rect, grid, opacity, monochrome = bool(mask)](ID2D1RenderTarget* target, ID2D1Brush* brush)
+        fill.draw = [bitmap, tiles = std::move(tiles), size, rect, grid, opacity, monochrome = bool(mask)]
+            (ID2D1RenderTarget* target, ID2D1Brush* brush)
         {
-            auto stride = bitmap.width * 4;
-            if (bitmap.pixels.Length() < stride * bitmap.height) throw hresult_invalid_argument();
-            com_ptr<ID2D1Bitmap> source;
-            auto properties = D2D1::BitmapProperties(D2D1::PixelFormat(
-                DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED));
-            check_hresult(target->CreateBitmap(D2D1::SizeU(bitmap.width, bitmap.height),
-                bitmap.pixels.data(), stride, properties, source.put()));
             auto edges = [](float size, float origin, double leading, double trailing)
             {
                 float start = std::clamp(float(leading), 0.f, size);
@@ -144,26 +122,48 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             auto sy = edges(float(bitmap.height), 0, grid.Top, grid.Bottom);
             auto dx = edges(size.Width, (rect.Width - size.Width) / 2, grid.Left, grid.Right);
             auto dy = edges(size.Height, (rect.Height - size.Height) / 2, grid.Top, grid.Bottom);
-            target->PushAxisAlignedClip(D2D1::RectF(0, 0, rect.Width, rect.Height), D2D1_ANTIALIAS_MODE_ALIASED);
-            for (int y = 0; y < 3; ++y)
+            auto draw = [&](VirtualImage::Tile const& tile)
             {
-                for (int x = 0; x < 3; ++x)
+                auto const& frame = tile.frame;
+                auto stride = frame.width * 4;
+                if (frame.pixels.Length() < stride * frame.height) throw hresult_invalid_argument();
+                com_ptr<ID2D1Bitmap> source;
+                auto properties = D2D1::BitmapProperties(D2D1::PixelFormat(
+                    DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED));
+                check_hresult(target->CreateBitmap(D2D1::SizeU(frame.width, frame.height),
+                    frame.pixels.data(), stride, properties, source.put()));
+                target->PushAxisAlignedClip(D2D1::RectF(0, 0, rect.Width, rect.Height), D2D1_ANTIALIAS_MODE_ALIASED);
+                for (int y = 0; y < 3; ++y)
                 {
-                    if (sx[x] == sx[x + 1] || sy[y] == sy[y + 1]) continue;
-                    auto destination = D2D1::RectF(dx[x], dy[y], dx[x + 1], dy[y + 1]);
-                    auto area = D2D1::RectF(sx[x], sy[y], sx[x + 1], sy[y + 1]);
-                    if (monochrome)
+                    for (int x = 0; x < 3; ++x)
                     {
-                        auto previous = target->GetAntialiasMode();
-                        target->SetAntialiasMode(D2D1_ANTIALIAS_MODE_ALIASED);
-                        target->FillOpacityMask(source.get(), brush, D2D1_OPACITY_MASK_CONTENT_GRAPHICS, &destination, &area);
-                        target->SetAntialiasMode(previous);
+                        if (sx[x] == sx[x + 1] || sy[y] == sy[y + 1]) continue;
+                        auto left = std::max(sx[x], float(tile.x)), top = std::max(sy[y], float(tile.y));
+                        auto right = std::min(sx[x + 1], float(tile.x + frame.width));
+                        auto bottom = std::min(sy[y + 1], float(tile.y + frame.height));
+                        if (right <= left || bottom <= top) continue;
+                        auto project = [](float p, auto const& source, auto const& dest, int i)
+                        {
+                            return dest[i] + (p - source[i]) * (dest[i + 1] - dest[i]) / (source[i + 1] - source[i]);
+                        };
+                        auto destination = D2D1::RectF(project(left, sx, dx, x), project(top, sy, dy, y),
+                            project(right, sx, dx, x), project(bottom, sy, dy, y));
+                        auto area = D2D1::RectF(left - tile.x, top - tile.y, right - tile.x, bottom - tile.y);
+                        if (monochrome)
+                        {
+                            auto previous = target->GetAntialiasMode();
+                            target->SetAntialiasMode(D2D1_ANTIALIAS_MODE_ALIASED);
+                            target->FillOpacityMask(source.get(), brush, D2D1_OPACITY_MASK_CONTENT_GRAPHICS, &destination, &area);
+                            target->SetAntialiasMode(previous);
+                        }
+                        else target->DrawBitmap(source.get(), destination, float(opacity),
+                            D2D1_BITMAP_INTERPOLATION_MODE_LINEAR, area);
                     }
-                    else target->DrawBitmap(source.get(), destination, float(opacity),
-                        D2D1_BITMAP_INTERPOLATION_MODE_LINEAR, area);
                 }
-            }
-            target->PopAxisAlignedClip();
+                target->PopAxisAlignedClip();
+            };
+            if (tiles.empty()) draw({ 0, 0, bitmap });
+            else for (auto const& tile : tiles) draw(tile);
         };
         if (mask) surface.shape(fill, mask, opacity);
         else surface.submit(std::move(fill));
