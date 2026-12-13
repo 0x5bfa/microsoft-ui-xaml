@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/PopupHost/PopupHost.h"
 #include "runtime/AccessKeyManager/AccessKeys.h"
 #include "controls/FlyoutBase/FlyoutBase.mux.h"
 #include "runtime/CharacterReceivedRoutedEventArgs/CharacterReceivedRoutedEventArgs.mux.h"
@@ -54,9 +55,10 @@ namespace mux::runtime
     bool Host::navigate(bool reverse, bool entering)
     {
         if (!root || closing) return false;
-        auto scope = overlays.empty() ? root.Content() : overlays.back().presenter.as<Visual>();
+        auto scope = overlays.empty() ? popups::scope(*this) : overlays.back().presenter.as<Visual>();
+        bool cycle = bool(scope);
+        if (!scope) scope = root.Content();
         auto current = entering ? Visual{ nullptr } : focused.get();
-        bool cycle = !overlays.empty();
         for (auto item = current; item; item = Node::node(item).visual_parent())
         {
             if (item.TabFocusNavigation() != xaml::Input::KeyboardNavigationMode::Cycle) continue;
@@ -84,7 +86,8 @@ namespace mux::runtime
         auto flyout = overlays.empty() ? nullptr : overlays.back().flyout;
         auto initialFocus = focused.get();
         auto target = initialFocus;
-        if (!target) target = flyout ? overlays.back().presenter.as<Visual>() : inputRoot.Content();
+        if (!target) target = flyout ? overlays.back().presenter.as<Visual>() : popups::scope(*this);
+        if (!target) target = inputRoot.Content();
         if (!target) return false;
         auto modifiers = down ? accelerators::current_modifiers() : Modifiers::None;
         if (status.IsMenuKeyDown) modifiers |= Modifiers::Menu;
@@ -129,6 +132,7 @@ namespace mux::runtime
             if (value == Key::Enter && get_self<xaml::Controls::Primitives::implementation::FlyoutBase>(flyout)->confirm())
                 return true;
         }
+        if (!flyout && overlays.empty() && popups::key(*this, value, modifiers)) return true;
         if (value == Key::Tab && focused.get() == initialFocus &&
             (modifiers & (Modifiers::Control | Modifiers::Menu)) == Modifiers::None)
             return navigate((modifiers & Modifiers::Shift) != Modifiers::None);
@@ -150,7 +154,7 @@ namespace mux::runtime
 
     bool Host::focus(Visual value, xaml::FocusState state, xaml::Input::FocusNavigationDirection direction)
     {
-        if (value && (!root || value.XamlRoot() != root || !Node::node(value).enabled() ||
+        if (value && (!root || value.XamlRoot() != root || !popups::allows_focus(*this, value) || !Node::node(value).enabled() ||
             value.Visibility() != xaml::Visibility::Visible)) return false;
         // Each island remembers its logical target while a different input site
         // has keyboard focus. Window activation is a separate notification.

@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/PopupHost/PopupHost.h"
 #include "runtime/AccessKeyManager/AccessKeys.h"
 #include "runtime/Shape/Shape.mux.h"
 #include "runtime/UIElement/UIElement.mux.h"
@@ -123,6 +124,7 @@ namespace mux::runtime
         if (!root || closing) return;
         closing = true;
         requestFrame = {};
+        popups::close(*this);
         access::close(root);
         detach_automation(automation);
         content(nullptr);
@@ -197,6 +199,7 @@ namespace mux::runtime
                 visual.Arrange({ 0, 0, size.Width, size.Height });
                 if (root && root.Content() == visual) Node::node(visual).draw(frame, 1);
             }
+            if (root && !dirty) popups::draw(*this, size);
             if (root && !dirty && !overlays.empty())
             {
                 auto snapshot = overlays;

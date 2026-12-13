@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/PopupHost/PopupHost.h"
 #include <winrt/Microsoft.UI.Xaml.Documents.h>
 #include "runtime/FocusManager/FocusManager.mux.h"
 #include "runtime/FocusManager/FocusNavigation.h"
@@ -152,7 +153,11 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
         auto root = scope ? scope.XamlRoot() : active_root();
         auto host = root ? get_self<Xaml::implementation::XamlRoot>(root)->host : nullptr;
         Element current = host ? host->focused.get() : nullptr;
-        if (!scope && host) scope = host->overlays.empty() ? root.Content() : host->overlays.back().presenter.as<Element>();
+        if (!scope && host)
+        {
+            scope = host->overlays.empty() ? mux::runtime::popups::scope(*host) : host->overlays.back().presenter.as<Element>();
+            if (!scope) scope = root.Content();
+        }
         if (!scope) return nullptr;
         auto list = stops(scope, current);
         auto excluded = options ? options.ExclusionRect() : Rect{};
@@ -317,7 +322,7 @@ namespace mux::runtime
             if (data->Cancel() || host.focused.get() != before) return false;
             if (!target) return true;
             target = data->next.get().template try_as<Visual>();
-            return target && target.XamlRoot() == host.root && !host.closing &&
+            return target && target.XamlRoot() == host.root && !host.closing && popups::allows_focus(host, target) &&
                 Node::node(target).enabled() && target.Visibility() == xaml::Visibility::Visible;
         };
         if (before)

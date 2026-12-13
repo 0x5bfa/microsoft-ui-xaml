@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/PopupHost/PopupHost.h"
 #include "controls/FlyoutBase/FlyoutBase.mux.h"
 #include "runtime/Pointer/Pointer.mux.h"
 #include "runtime/PointerRoutedEventArgs/PointerRoutedEventArgs.mux.h"
@@ -303,6 +304,7 @@ namespace mux::runtime
         state->samples = std::move(samples);
         auto scope = overlays.empty() ? root.Content() : overlays.back().presenter.as<Visual>();
         auto target = action == PointerAction::Exit ? Visual{ nullptr } : Node::node(scope).hit(position.X, position.Y);
+        if (overlays.empty() && popups::pointer(*this, action, position, target)) return true;
         if (!target && !overlays.empty())
         {
             auto flyout = overlays.back().flyout;
