@@ -7,6 +7,15 @@ try
 {
     switch (args)
     {
+        case ["xaml", var project, var directory, var sdk, var version, var tools]:
+            XamlInputs.Write(project, directory, sdk, version, tools);
+            return 0;
+        case ["manifest", var snapshot, var revision, var channel, var manifest]:
+            XamlInputs.Manifest(snapshot, revision, channel, manifest);
+            return 0;
+        case ["client", var client]:
+            XamlInputs.Client(client);
+            return 0;
         case ["prepare", var source, var build]:
             Candidate.Prepare(Path.GetFullPath(source), Path.GetFullPath(build));
             return 0;

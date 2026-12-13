@@ -1,0 +1,24 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project>
+  <PropertyGroup>
+    <WinUIReferenceRevision>f7f32300f405884fe33185f434c151787ed98e3a</WinUIReferenceRevision>
+    <AppMetadataDir>$(WinUIMetadata)public\</AppMetadataDir>
+    <WinUIReference Condition="'$(WinUIReferenceRoot)' != ''">$(WinUIReferenceRoot)\$(WinUIChannel)\</WinUIReference>
+    <AppMetadataDir Condition="'$(WinUIReference)' != ''">$(WinUIReference)layout\lib\uap10.0\</AppMetadataDir>
+    <WinUIClient Condition="'$(WinUIReference)' != ''">$(WinUIOutput)comparison\</WinUIClient>
+    <AppObj>$(WinUIClient)obj\</AppObj>
+    <OutDir>$(WinUIClient)app\</OutDir>
+    <IntDir>$(WinUIClient)native\$(MSBuildProjectName)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(AppObj)generated;$(AppObj)projection;$(MSBuildThisFileDirectory)..\..\src\tests\compatibility\LegacyApp;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <Manifest Condition="'$(WinUIReference)' != ''">
+      <AdditionalManifestFiles>$(AppObj)LegacyApp.manifest;%(AdditionalManifestFiles)</AdditionalManifestFiles>
+    </Manifest>
+  </ItemDefinitionGroup>
+</Project>

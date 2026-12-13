@@ -1,0 +1,35 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project>
+  <ItemGroup>
+    <AppMetadata Include="$(AppMetadataDir)Microsoft.UI.Xaml.winmd;$(AppMetadataDir)Microsoft.UI.winmd;$(AppMetadataDir)Microsoft.Foundation.winmd;$(AppMetadataDir)Microsoft.Graphics.winmd;@(DependencyMetadata)" />
+    <AppInput Include="@(AppMetadata);$(CppWinRTExe);$(MSBuildThisFileFullPath);$(MSBuildProjectFullPath)" />
+    <CompilerInput Include="$(WinUITools)XamlCompiler.exe;$(WinUITools)x64\GenXbf.dll;$(WinUICodeGen)" />
+  </ItemGroup>
+  <Target Name="BuildAppMetadata" Condition="'@(AppIdl)' != ''"
+          Inputs="@(AppIdl);@(AppInput)" Outputs="$(AppObj)$(MSBuildProjectName).winmd">
+    <MakeDir Directories="$(AppObj)" />
+    <Exec WorkingDirectory="$(AppObj)" Command="&quot;$(WinUISdkBin)midlrt.exe&quot; /nologo /winrt /nomidl /metadata_dir &quot;$(WinUIUnion)&quot; /reference &quot;$(WinUIUnion)\Windows.winmd&quot; @(AppMetadata->'/reference &quot;%(Identity)&quot;', ' ') /h $(MSBuildProjectName).h /winmd $(MSBuildProjectName).winmd &quot;%(AppIdl.FullPath)&quot;" />
+  </Target>
+  <Target Name="ProjectAppTypes" DependsOnTargets="BuildAppMetadata" Inputs="@(AppInput);@(AppIdl)" Outputs="$(AppObj)projection.stamp">
+    <MakeDir Directories="$(AppObj)" />
+    <Exec WorkingDirectory="$(AppObj)" Command="&quot;$(CppWinRTExe)&quot; -input sdk -input @(AppMetadata->'&quot;%(Identity)&quot;', ' ') -output projection -base" />
+    <Exec Condition="'@(AppIdl)' != ''" WorkingDirectory="$(AppObj)" Command="&quot;$(CppWinRTExe)&quot; -input $(MSBuildProjectName).winmd -reference sdk -reference @(AppMetadata->'&quot;%(Identity)&quot;', ' ') -output generated -component -optimize -prefix -name $(MSBuildProjectName)" />
+    <Touch Files="$(AppObj)projection.stamp" AlwaysCreate="true" />
+  </Target>
+  <Target Name="CompileAppXaml" BeforeTargets="ClCompile" DependsOnTargets="ProjectAppTypes"
+          Inputs="@(CompilerInput);@(AppInput);@(AppIdl);@(XamlPage);@(ClInclude)"
+          Outputs="@(XamlPage->'$(AppObj)generated\%(Filename).xbf')">
+    <WriteLinesToFile File="$(AppObj)references.txt" Lines="@(AppMetadata)" Overwrite="true" />
+    <WriteLinesToFile File="$(AppObj)pages.txt" Lines="@(XamlPage->'%(FullPath)')" Overwrite="true" />
+    <Exec Command="dotnet &quot;$(WinUICodeGen)&quot; xaml &quot;$(MSBuildProjectFullPath)&quot; &quot;$(AppObj).&quot; &quot;$(WinUISdkRoot).&quot; $(WinUISdkVersion) &quot;$(WinUITools).&quot;" />
+    <ItemGroup>
+      <XamlPass Include="1;2" />
+    </ItemGroup>
+    <Exec WorkingDirectory="$(AppObj)" Command="&quot;$(WinUITools)XamlCompiler.exe&quot; &quot;$(AppObj)in%(XamlPass.Identity).json&quot; &quot;$(AppObj)out%(XamlPass.Identity).json&quot;" />
+    <Copy SourceFiles="@(XamlPage->'$(AppObj)generated\%(Filename).xbf')" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="CleanAppProjection" AfterTargets="Clean">
+    <RemoveDir Directories="$(AppObj)" />
+    <Delete Files="@(XamlPage->'$(OutDir)%(Filename).xbf')" />
+  </Target>
+</Project>

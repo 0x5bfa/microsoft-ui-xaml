@@ -27,5 +27,7 @@
     <Project Path="src/tests/runtime/WinUI.TestHost.vcxproj" />
     <Project Path="src/tests/runtime/CandidateTests.vcxproj" />
     <Project Path="src/tests/runtime/IntegrationTests.vcxproj" />
+    <Project Path="src/tests/compatibility/LegacyApp/LegacyApp.vcxproj" />
+    <Project Path="src/tests/compatibility/IslandApp/IslandApp.vcxproj" />
   </Folder>
 </Solution>
