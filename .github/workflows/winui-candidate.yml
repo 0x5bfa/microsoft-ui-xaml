@@ -29,13 +29,11 @@ jobs:
       - name: Check migration inventory
         run: .\eng\ci\Test-BuildInventory.ps1
       - name: Restore and build the solution
-        run: .\Build.cmd /m:2 /p:Configuration=$env:Configuration /p:Platform=x64
+        run: msbuild WinUI.slnx /restore /m:2 /p:Configuration=$env:Configuration /p:Platform=x64
       - name: Test the solution outputs
         run: msbuild eng\ci\WinUI.proj "/t:Test;NativeAOT" /p:Configuration=$env:Configuration /p:Platform=x64
       - name: Verify contracts and generated files
-        run: |
-          $build = "artifacts\winui\x64\$env:Configuration"
-          .\eng\ci\Test-WinUIOutputs.ps1 -Build $build -Record "$build\results\outputs.txt"
+        run: msbuild eng\ci\WinUI.proj /t:RecordOutputs /p:Configuration=$env:Configuration /p:Platform=x64
       - name: Check unsigned staging
         run: msbuild eng\packaging\WinUI.proj /t:Pack /p:Configuration=$env:Configuration /p:Platform=x64
       - uses: actions/upload-artifact@v6

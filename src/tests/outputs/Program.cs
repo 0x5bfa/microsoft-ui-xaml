@@ -1,0 +1,133 @@
+// Copyright (c) Microsoft Corporation. Licensed under the MIT License.
+using System.Security.Cryptography;
+using System.Text;
+using System.Xml.Linq;
+using WinUI.CodeGen;
+
+try
+{
+    switch (args)
+    {
+        case ["tests", var trx]:
+            CheckRun(trx);
+            break;
+        case ["record" or "compare", var build, var list, .. var reference] when reference.Length <= 1:
+            var results = Entries(Path.GetFullPath(build), reference.SingleOrDefault()).Order(StringComparer.Ordinal).ToArray();
+            if (args[0] == "record") File.WriteAllLines(list, results);
+            else Verify(File.ReadAllLines(list), results);
+            Console.WriteLine($"Verified {results.Length} outputs in {build}.");
+            break;
+        default:
+            throw new ArgumentException("Expected tests <trx> or record|compare <build> <list> [reference].");
+    }
+    return 0;
+}
+catch (Exception error)
+{
+    Console.Error.WriteLine(error.Message);
+    return 1;
+}
+
+static void Verify(IEnumerable<string> expected, IEnumerable<string> actual)
+{
+    var left = expected.Order(StringComparer.Ordinal).ToArray();
+    var right = actual.Order(StringComparer.Ordinal).ToArray();
+    if (left.SequenceEqual(right)) return;
+    var missing = left.Except(right).Take(10);
+    var extra = right.Except(left).Take(10);
+    throw new InvalidDataException($"Expected {left.Length} entries, got {right.Length}. " +
+        $"Missing [{string.Join(", ", missing)}]. Unexpected [{string.Join(", ", extra)}].");
+}
+
+static void CheckRun(string trx)
+{
+    // Discovery by both runners can miss the same case. Keep this list independent.
+    var expected = new List<string>
+    {
+        "Sample", "ManagedIndexes", "ChannelSpecificMembers", "NativeDescriptors", "IncrementalGeneration", "InvalidInputsAreAtomic"
+    };
+    foreach (var name in new[] { "values", "factories", "ownership", "brushes", "tracker", "deferred" })
+        expected.Add($"Core (\"{name}\")");
+    foreach (var name in new[] { "values", "layout", "input", "automation", "controls", "roots" })
+        expected.Add($"Integration (\"{name}\")");
+    foreach (var client in new[] { "LifetimeTests", "LegacyTests" })
+        foreach (var mode in new[] { "managed", "native", "derived" })
+            foreach (var owner in new[] { "managed", "native" })
+                expected.Add($"Lifetime (\"{client}\",\"{mode}\",\"{owner}\")");
+
+    var run = XDocument.Load(trx).Root!;
+    var ns = run.Name.Namespace;
+    var results = run.Element(ns + "Results")!.Elements(ns + "UnitTestResult").ToArray();
+    Verify(expected, results.Select(test => test.Attribute("testName")!.Value));
+    foreach (var test in results)
+        if ((string?)test.Attribute("outcome") != "Passed")
+            throw new InvalidDataException($"Failed or skipped {test.Attribute("testName")} in {trx}.");
+    Console.WriteLine($"Passed all {results.Length} expected tests in {trx}.");
+}
+
+static string Surface(IEnumerable<string> rows)
+{
+    using var digest = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
+    int count = 0;
+    foreach (string row in rows)
+    {
+        digest.AppendData(Encoding.UTF8.GetBytes(row + Environment.NewLine));
+        count++;
+    }
+    if (count == 0) throw new InvalidDataException("Empty contract.");
+    return Convert.ToHexString(digest.GetHashAndReset());
+}
+
+static string Metadata(string file)
+{
+    using var source = new Winmd(file);
+    return Surface(Contract.Describe(source));
+}
+
+static IEnumerable<string> Entries(string root, string? reference)
+{
+    foreach (string path in new[]
+    {
+        @"candidate\CandidateTests.exe", @"candidate\IntegrationTests.exe", @"bin\WinUI.Compiler\XamlCompiler.exe",
+        @"bin\Candidate\Candidate.exe", @"bin\WinUI.Tests\WinUI.Tests.dll", @"bin\LifetimeTests\LifetimeTests.exe",
+        @"bin\LegacyTests\LegacyTests.exe", @"bin\Projection\Microsoft.WinUI.dll", @"client\app\IslandApp.exe", @"client\app\LegacyApp.exe"
+    })
+    {
+        if (!File.Exists(Path.Combine(root, path))) throw new FileNotFoundException($"Missing {path}");
+        yield return path;
+    }
+
+    foreach (string dll in new[] { "WinUI.Candidate.dll", "WinUI.TestHost.dll" })
+        yield return $"{dll} {Surface(Exports.Describe(Path.Combine(root, "candidate", dll)))}";
+    foreach (string set in new[] { "core", "public", "internal" })
+    {
+        string[] files = Directory.GetFiles(Path.Combine(root, "metadata", set), "*.winmd");
+        if (files.Length != (set == "core" ? 5 : 6)) throw new InvalidDataException($"Unexpected {set} WinMD inventory.");
+        foreach (string file in files)
+        {
+            string name = Path.GetFileName(file);
+            string digest = Metadata(file);
+            if (reference != null && set != "core" &&
+                digest != Metadata(Path.Combine(reference, set == "internal" ? "private" : "public", name)))
+                throw new InvalidDataException($"Changed contract in {file}");
+            yield return $@"{set}\{name} {digest}";
+        }
+    }
+
+    foreach (string relative in new[]
+    {
+        @"candidate\mux", @"candidate\gen", @"candidate\deps", @"candidate\stubs",
+        @"obj\Projection\Generated Files\CsWinRT", @"bin\WinUI.Compiler\x64\GenXbf.dll",
+        @"bin\Candidate\System\ThemeResources.xbf", @"client\app\View.xbf", @"client\app\Scene.xbf", @"client\app\Custom.xbf"
+    })
+    {
+        var path = Path.Combine(root, relative);
+        string[] files = File.Exists(path) ? [path] : Directory.GetFiles(path, "*", SearchOption.AllDirectories);
+        if (files.Length == 0) throw new InvalidDataException($"No outputs at {path}.");
+        foreach (var file in files)
+        {
+            using var stream = File.OpenRead(file);
+            yield return $"{Path.GetRelativePath(root, file)} {Convert.ToHexString(SHA256.HashData(stream))}";
+        }
+    }
+}

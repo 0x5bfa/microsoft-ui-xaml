@@ -294,4 +294,4 @@
 "WinUI.slnx","Build.cmd, Visual Studio and CI","x64 Debug/Release, Preview/Final","candidate project graph","DLL, tools, sample and tests","keep as product entry point"
 "eng/scripts/Export-XamlReference.ps1","reference archive producer","Preview/Final x64","M0 snapshot, themes","versioned compatibility inputs","keep for historical comparison through M5"
 "eng/legacy/Build.cmd","BuildTransportPackageCmdWrapper.cmd, initrun.ps1","legacy architectures, Preview/Final","legacy solution graph","product, test and package builds","retain exclusively for legacy through M5"
-"eng/ci/Test-WinUIOutputs.ps1","eng/ci/WinUI.proj; docs/design-notes/m3-5.md","Preview/Final x64","Build; Record/Compare or TestRun; optional Reference","contract and generation hashes or validated TRX results","Keep shared build and test parity checks in eng/ci"
+"eng/ci/Test-WinUIOutputs.ps1","eng/ci/WinUI.proj; docs/design-notes/m3-5.md","Preview/Final x64","Build; Record/Compare or TestRun; optional Reference","contract and generation hashes or validated TRX results","M4: src/tests/outputs/WinUI.Outputs.csproj validates named TRX cases and records or compares contract and generation hashes"

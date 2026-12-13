@@ -82,6 +82,11 @@
       <Build Solution="*|x86" Project="false" />
       <Build Solution="*|ARM64" Project="false" />
     </Project>
+    <Project Path="src/tests/outputs/WinUI.Outputs.csproj">
+      <Platform Project="x64" />
+      <Build Solution="*|x86" Project="false" />
+      <Build Solution="*|ARM64" Project="false" />
+    </Project>
     <Project Path="src/tests/explorer/WinUI.Tests.csproj">
       <Platform Project="x64" />
       <Build Solution="*|x86" Project="false" />

@@ -8,6 +8,7 @@
     <WinUITests>$(WinUIRepository)src\tests\</WinUITests>
     <TestAssembly>$(WinUIBin)WinUI.Tests\WinUI.Tests.dll</TestAssembly>
     <Results>$(WinUIOutput)results\</Results>
+    <OutputVerifier>dotnet &quot;$(WinUIBin)WinUI.Outputs\WinUI.Outputs.dll&quot;</OutputVerifier>
     <RunId>$([System.Guid]::NewGuid())</RunId>
     <IslandGroup Condition="'$(IslandGroup)' == ''">All</IslandGroup>
     <TestRunner Condition="'$(TestRunner)' == ''">CI</TestRunner>
@@ -24,7 +25,10 @@
   <Target Name="Test" DependsOnTargets="CheckBuild">
     <Error Condition="'$(Runner)' == ''" Text="Choose CI or VisualStudio for TestRunner." />
     <Exec Command="$(Runner) &quot;$(TestAssembly)&quot; /ResultsDirectory:&quot;$(Results).&quot; /Logger:&quot;trx;LogFileName=$(TestRunner).trx&quot;" />
-    <Exec Command="pwsh -NoProfile -File &quot;$(MSBuildThisFileDirectory)Test-WinUIOutputs.ps1&quot; -Build &quot;$(WinUIOutput).&quot; -TestRun $(TestRunner)" />
+    <Exec Command="$(OutputVerifier) tests &quot;$(Results)$(TestRunner).trx&quot;" />
+  </Target>
+  <Target Name="RecordOutputs" DependsOnTargets="CheckBuild">
+    <Exec Command="$(OutputVerifier) record &quot;$(WinUIOutput).&quot; &quot;$(Results)outputs.txt&quot;" />
   </Target>
   <Target Name="CodeGen" DependsOnTargets="CheckBuild">
     <Exec Command="dotnet vstest &quot;$(TestAssembly)&quot; /TestCaseFilter:TestCategory=CodeGen" />
