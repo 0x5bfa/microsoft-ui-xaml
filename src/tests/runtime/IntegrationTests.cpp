@@ -165,6 +165,33 @@ namespace
         CHECK(!weak.get());
     }
 
+    void animation_values()
+    {
+        namespace animation = media::Animation;
+        controls::Border target;
+        target.Opacity(.75);
+        auto opacity = ui::UIElement::OpacityProperty();
+        animation::Storyboard story;
+        animation::DoubleAnimation fade;
+        fade.To(.25);
+        fade.Duration(ui::DurationHelper::FromTimeSpan({}));
+        animation::Storyboard::SetTarget(fade, target);
+        animation::Storyboard::SetTargetProperty(fade, L"Opacity");
+        story.Children().Append(fade);
+        int completed{};
+        story.Completed([&](auto const&, auto const&) { ++completed; });
+        story.Begin();
+        CHECK(completed == 1 && target.Opacity() == .25);
+        CHECK(unbox_value<double>(target.GetAnimationBaseValue(opacity)) == .75);
+        CHECK(story.GetCurrentState() == animation::ClockState::Filling);
+        story.Stop();
+        CHECK(target.Opacity() == .75 && story.GetCurrentState() == animation::ClockState::Stopped);
+        animation::TransitionCollection transitions;
+        transitions.Append(animation::EntranceThemeTransition());
+        target.Transitions(transitions);
+        CHECK(target.Transitions().GetAt(0).try_as<animation::EntranceThemeTransition>());
+    }
+
     void coordinate_space()
     {
         controls::Canvas canvas;
@@ -1234,6 +1261,7 @@ int wmain(int argc, wchar_t** argv) try
     run(L"layout", []
     {
         layout();
+        animation_values();
         coordinate_space();
         panel_layout();
         text_layout();

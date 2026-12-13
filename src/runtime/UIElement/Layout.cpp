@@ -96,6 +96,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             old->leaving(self());
         }
         root = value;
+        presented.reset();
         detached = !value;
         if (value)
         {

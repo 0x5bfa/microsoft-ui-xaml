@@ -80,7 +80,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         void StopAnimation(Animation const&);
         void PopulatePropertyInfoOverride(hstring const&, Info const&);
         void PopulatePropertyInfo(hstring const&, Info const&);
-        void sync_visual();
+        void sync_visual(bool presenting = false);
+        std::optional<Rect> presented;
         void visual_changed(std::wstring_view);
         mux::runtime::Container compositionVisual{ nullptr };
         Vector translation{};

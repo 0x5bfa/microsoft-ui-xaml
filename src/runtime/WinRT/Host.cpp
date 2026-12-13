@@ -238,7 +238,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         if (container)
         {
             GetVisualInternal();
-            sync_visual();
+            sync_visual(true);
             compositionVisual.Children().RemoveAll();
             if (auto old = compositionVisual.Parent()) old.Children().Remove(compositionVisual);
             container.Children().InsertAtTop(compositionVisual);
