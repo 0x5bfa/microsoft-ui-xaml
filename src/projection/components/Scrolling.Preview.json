@@ -1,0 +1,4 @@
+{
+  "Controls.ScrollingScrollStartingEventArgs": "*",
+  "Controls.ScrollingZoomStartingEventArgs": "*"
+}

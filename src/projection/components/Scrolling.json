@@ -1,0 +1,22 @@
+{
+  "Controls.ScrollingScrollOptions": "*",
+  "Controls.ScrollingZoomOptions": "*",
+  "Controls.Primitives.SnapPointBase": "*",
+  "Controls.Primitives.ScrollSnapPointBase": "*",
+  "Controls.Primitives.ScrollSnapPoint": "*",
+  "Controls.Primitives.RepeatedScrollSnapPoint": "*",
+  "Controls.Primitives.ZoomSnapPointBase": "*",
+  "Controls.Primitives.ZoomSnapPoint": "*",
+  "Controls.Primitives.RepeatedZoomSnapPoint": "*",
+  "Controls.Primitives.ScrollControllerScrollToRequestedEventArgs": "*",
+  "Controls.Primitives.ScrollControllerScrollByRequestedEventArgs": "*",
+  "Controls.Primitives.ScrollControllerAddScrollVelocityRequestedEventArgs": "*",
+  "Controls.Primitives.ScrollControllerPanRequestedEventArgs": "*",
+  "Controls.ScrollingScrollAnimationStartingEventArgs": "*",
+  "Controls.ScrollingScrollCompletedEventArgs": "*",
+  "Controls.ScrollingZoomAnimationStartingEventArgs": "*",
+  "Controls.ScrollingZoomCompletedEventArgs": "*",
+  "Controls.ScrollingBringingIntoViewEventArgs": "*",
+  "Controls.ScrollingAnchorRequestedEventArgs": "*",
+  "Controls.AnchorRequestedEventArgs": "*"
+}
