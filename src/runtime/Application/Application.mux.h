@@ -66,7 +66,6 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         void OnBackgroundActivated(winrt::Windows::ApplicationModel::Activation::BackgroundActivatedEventArgs const&) {}
 
         Xaml::ApplicationTheme theme{};
-        Xaml::ResourceDictionary resources{ nullptr };
         Xaml::DebugSettings settings{ nullptr };
     };
 }

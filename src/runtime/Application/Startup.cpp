@@ -59,9 +59,37 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             explicit CoreEvents(Queue const&);
         };
 
+        // The last UI thread releases the process application. A worker can
+        // observe Current without joining a UI thread's dispatcher lifetime.
+        std::mutex applicationMutex;
+        std::weak_ptr<Xaml::Application> application;
+        weak_ref<Xaml::Application> previousApplication;
+
+        std::shared_ptr<Xaml::Application> register_application(Xaml::Application const& app, bool island)
+        {
+            auto candidate = std::make_shared<Xaml::Application>(app);
+            auto weak = make_weak(app);
+            std::shared_ptr<Xaml::Application> existing;
+            {
+                std::scoped_lock lock(applicationMutex);
+                existing = application.lock();
+                if (!existing)
+                {
+                    application = candidate;
+                    previousApplication = std::move(weak);
+                    return candidate;
+                }
+            }
+            // Concurrent island initializers share the winner. A second
+            // explicit Application instance would break process identity.
+            if (!island && *existing != app) throw hresult_illegal_method_call();
+            return existing;
+        }
+
         struct ApplicationThread
         {
-            Xaml::Application current{ nullptr };
+            std::shared_ptr<Xaml::Application> current;
+            Xaml::ResourceDictionary resources{ nullptr };
             Xaml::ResourceDictionary system{ nullptr };
             ResourceManagerRequestedEventArgs::Manager manager{ nullptr };
             bool requestingManager{};
@@ -106,13 +134,13 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             {
                 if (queue.HasThreadAccess())
                 {
-                    if (auto app = state.current) notify(app, args);
+                    if (auto app = state.current) notify(*app, args);
                     return;
                 }
                 auto pending = defer(args);
                 queue.TryEnqueue([pending, value = agile_ref(args), notify]
                 {
-                    if (auto app = state.current) notify(app, value.get());
+                    if (auto app = state.current) notify(*app, value.get());
                 });
             };
         }
@@ -145,13 +173,23 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 
     Application::Application()
     {
+        settings = make<implementation::DebugSettings>();
         using namespace winrt::Windows::UI::ViewManagement;
         auto background = UISettings().GetColorValue(UIColorType::Background);
         theme = background.R + background.G + background.B < 384 ?
             Xaml::ApplicationTheme::Dark : Xaml::ApplicationTheme::Light;
     }
 
-    Application::App Application::Current() { return state.current; }
+    Application::App Application::Current()
+    {
+        if (state.current) return *state.current;
+        std::shared_ptr<App> current;
+        {
+            std::scoped_lock lock(applicationMutex);
+            current = application.lock();
+        }
+        return current ? *current : nullptr;
+    }
 
     ResourceManagerRequestedEventArgs::Manager ResourceManagerRequestedEventArgs::request()
     {
@@ -163,7 +201,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         state.requestingManager = true;
         struct Reset { ~Reset() { state.requestingManager = false; } } reset;
         auto args = make<ResourceManagerRequestedEventArgs>();
-        get_self<Application>(app)->m_ResourceManagerRequested(app, args);
+        get_self<Application>(*app)->m_ResourceManagerRequested(*app, args);
         auto manager = args.CustomResourceManager();
         if (!manager) manager = mrt::ResourceManager();
         if (app == state.current) state.manager = manager;
@@ -182,13 +220,22 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     void Application::attach(App const& app)
     {
         if (state.current) throw hresult_illegal_method_call();
-        state.current = app;
+        state.current = register_application(app, false);
     }
 
     void Application::initialize_island()
     {
         if (state.starting || state.current) return;
-        attach(make<Application>());
+        weak_ref<App> previous;
+        {
+            std::scoped_lock lock(applicationMutex);
+            state.current = application.lock();
+            if (state.current) return;
+            previous = previousApplication;
+        }
+        auto app = previous.get();
+        if (!app) app = make<Application>();
+        state.current = register_application(app, true);
     }
 
     Hosting::WindowsXamlManager Application::initialize_view(ViewApplication& source, bool main)
@@ -210,7 +257,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
                 callback(make<ApplicationInitializationCallbackParams>());
                 if (!state.current) throw hresult_illegal_method_call();
                 state.events = std::make_unique<CoreEvents>(Queue::GetForCurrentThread());
-                agile_ref<App> current(state.current);
+                agile_ref<App> current(*state.current);
                 std::scoped_lock lock(source.mutex);
                 source.current = std::move(current);
             }
@@ -283,7 +330,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             if (!state.current) throw hresult_illegal_method_call();
             state.running = true;
             if (!state.exiting)
-                state.current.as<Xaml::IApplicationOverrides>().OnLaunched(make<LaunchActivatedEventArgs>());
+                state.current->as<Xaml::IApplicationOverrides>().OnLaunched(make<LaunchActivatedEventArgs>());
             if (!state.exiting)
             {
                 state.inLoop = true;
@@ -351,19 +398,20 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 
     Xaml::DebugSettings Application::DebugSettings()
     {
-        if (!settings) settings = make<implementation::DebugSettings>();
         return settings;
     }
 
     Xaml::ResourceDictionary Application::Resources()
     {
-        if (!resources) resources = make<ResourceDictionary>();
-        return resources;
+        if (!state.current) throw hresult_wrong_thread();
+        if (!state.resources) state.resources = make<ResourceDictionary>();
+        return state.resources;
     }
 
     void Application::Resources(Xaml::ResourceDictionary const& value)
     {
-        auto old = std::exchange(resources, value);
+        if (!state.current) throw hresult_wrong_thread();
+        auto old = std::exchange(state.resources, value);
         if (old && old != value) get_self<ResourceDictionary>(old)->refresh();
     }
 
