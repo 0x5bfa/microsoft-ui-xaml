@@ -20,6 +20,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         static bool DefaultShouldConstrainToRootBounds() { return true; }
         bool IsConstrainedToRootBounds() { return ShouldConstrainToRootBounds(); }
         virtual Controls::Control CreatePresenter();
+        void TryInvokeKeyboardAccelerator(Input::ProcessKeyboardAcceleratorEventArgs const&);
+        virtual void OnProcessKeyboardAccelerators(Input::ProcessKeyboardAcceleratorEventArgs const&);
         void Hide() { close(false); }
         void close(bool force);
         virtual void dismissed() {}
@@ -27,6 +29,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         weak_ref<Controls::Control> presenter;
     private:
         weak_ref<Xaml::XamlRoot> root;
-        bool opening{}, closing{}, detaching{};
+        bool opening{}, closing{}, detaching{}, processingAccelerators{};
     };
 }
