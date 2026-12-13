@@ -9,10 +9,8 @@
 #include "controls/ScrollingScrollCompletedEventArgs/ScrollingScrollCompletedEventArgs.mux.h"
 #include "controls/ScrollingZoomAnimationStartingEventArgs/ScrollingZoomAnimationStartingEventArgs.mux.h"
 #include "controls/ScrollingZoomCompletedEventArgs/ScrollingZoomCompletedEventArgs.mux.h"
-#if __has_include("Controls.ScrollingScrollStartingEventArgs.g.h")
 #include "controls/ScrollingScrollStartingEventArgs/ScrollingScrollStartingEventArgs.mux.h"
 #include "controls/ScrollingZoomStartingEventArgs/ScrollingZoomStartingEventArgs.mux.h"
-#endif
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
@@ -230,10 +228,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         else
         {
             request = tracker.TryUpdatePosition({ to.x, to.y, 0 });
-#if __has_include("Controls.ScrollingScrollStartingEventArgs.g.h")
             emit(L"Microsoft.UI.Xaml.Controls.Primitives.ScrollPresenter.ScrollStarting",
                 make<Controls::implementation::ScrollingScrollStartingEventArgs>(id, left, top, zoom));
-#endif
         }
         remember(request, { id, false, weak_ref<Controller>(controller) }, from == to);
         return id;
@@ -311,13 +307,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         else
         {
             request = tracker.TryUpdateScale(factor, origin);
-#if __has_include("Controls.ScrollingZoomStartingEventArgs.g.h")
             auto ratio = zoom > 0 ? factor / zoom : 1.f;
             auto left = std::clamp((x + p.x) * ratio - p.x, 0., std::max(0., ExtentWidth() * factor - ViewportWidth()));
             auto top = std::clamp((y + p.y) * ratio - p.y, 0., std::max(0., ExtentHeight() * factor - ViewportHeight()));
             emit(L"Microsoft.UI.Xaml.Controls.Primitives.ScrollPresenter.ZoomStarting",
                 make<Controls::implementation::ScrollingZoomStartingEventArgs>(id, left, top, factor));
-#endif
         }
         remember(request, { id, true, {} }, factor == zoom);
         return id;

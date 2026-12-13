@@ -7,9 +7,7 @@
 #include "controls/InfoBarClosedEventArgs/InfoBarClosedEventArgs.mux.h"
 #include "controls/InfoBarClosingEventArgs/InfoBarClosingEventArgs.mux.h"
 #include "runtime/InfoBarAutomationPeer/InfoBarAutomationPeer.mux.h"
-#ifdef MUX_PRERELEASE
 #include "Controls.InfoBarOpenedEventArgs.mux.g.h"
-#endif
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
@@ -109,10 +107,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         {
             m_lastCloseReason = InfoBarCloseReason::Programmatic;
             UpdateVisibility();
-#ifdef MUX_PRERELEASE
             raise<Handler<Controls::InfoBarOpenedEventArgs>>(L"Microsoft.UI.Xaml.Controls.InfoBar.Opened",
                 sender, make<InfoBarOpenedEventArgs>());
-#endif
             return;
         }
 

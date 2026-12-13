@@ -39,5 +39,7 @@
   "Microsoft.UI.Private.Controls.ScrollPresenterTestHooksAnchorEvaluatedEventArgs": "*",
   "Microsoft.UI.Private.Controls.ScrollPresenterTestHooksInteractionSourcesChangedEventArgs": "*",
   "Microsoft.UI.Private.Controls.ScrollPresenterTestHooksExpressionAnimationStatusChangedEventArgs": "*",
-  "Microsoft.UI.Private.Controls.ScrollPresenterTestHooks": "*"
+  "Microsoft.UI.Private.Controls.ScrollPresenterTestHooks": "*",
+  "Controls.ScrollingScrollStartingEventArgs": "*",
+  "Controls.ScrollingZoomStartingEventArgs": "*"
 }

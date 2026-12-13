@@ -14,5 +14,6 @@
   "Controls.TeachingTipClosedEventArgs": "*",
   "Controls.TeachingTipClosingEventArgs": "*",
   "Controls.TeachingTip": "",
-  "Automation.Peers.TeachingTipAutomationPeer": ""
+  "Automation.Peers.TeachingTipAutomationPeer": "",
+  "Controls.TeachingTipOpenedEventArgs": "@auto"
 }

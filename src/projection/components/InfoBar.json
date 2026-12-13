@@ -8,5 +8,6 @@
   "Controls.BreadcrumbBarItemClickedEventArgs": "*",
   "Controls.BreadcrumbBarItem": "",
   "Controls.BreadcrumbBar": "",
-  "Automation.Peers.BreadcrumbBarItemAutomationPeer": "Invoke"
+  "Automation.Peers.BreadcrumbBarItemAutomationPeer": "Invoke",
+  "Controls.InfoBarOpenedEventArgs": "@auto"
 }

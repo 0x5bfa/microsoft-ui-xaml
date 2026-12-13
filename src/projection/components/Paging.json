@@ -10,5 +10,8 @@
   "Controls.HubSection": "",
   "Controls.Hub": "Sections SectionsInView SectionHeaders ScrollToSection InitializeViewChange CompleteViewChange MakeVisible StartViewChangeFrom StartViewChangeTo CompleteViewChangeFrom CompleteViewChangeTo",
   "Automation.Peers.HubAutomationPeer": "",
-  "Automation.Peers.HubSectionAutomationPeer": "ScrollIntoView"
+  "Automation.Peers.HubSectionAutomationPeer": "ScrollIntoView",
+  "Controls.PagerControlSelectedIndexChangedEventArgs": "*",
+  "Controls.PagerControl": "@fields",
+  "Automation.Peers.PagerControlAutomationPeer": "*"
 }

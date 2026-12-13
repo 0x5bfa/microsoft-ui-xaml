@@ -7,9 +7,7 @@
 #include "controls/TeachingTipClosedEventArgs/TeachingTipClosedEventArgs.mux.h"
 #include "controls/TeachingTipClosingEventArgs/TeachingTipClosingEventArgs.mux.h"
 #include <winrt/Windows.ApplicationModel.h>
-#ifdef MUX_PRERELEASE
 #include "Controls.TeachingTipOpenedEventArgs.mux.g.h"
-#endif
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
@@ -491,13 +489,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         m_animating = false;
         UpdateIdle();
         if (!expanding) FinishClose();
-#ifdef MUX_PRERELEASE
         else if (m_open && IsOpen())
         {
             auto args = make<TeachingTipOpenedEventArgs>();
             raise<TipHandler<Controls::TeachingTipOpenedEventArgs>>(L"Microsoft.UI.Xaml.Controls.TeachingTip.Opened",
                 self().as<Controls::TeachingTip>(), args);
         }
-#endif
     }
 }

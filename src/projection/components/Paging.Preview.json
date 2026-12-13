@@ -1,5 +1,0 @@
-{
-  "Controls.PagerControlSelectedIndexChangedEventArgs": "*",
-  "Controls.PagerControl": "@fields",
-  "Automation.Peers.PagerControlAutomationPeer": "*"
-}

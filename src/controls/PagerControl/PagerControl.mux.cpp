@@ -2,7 +2,6 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#ifdef MUX_PRERELEASE
 #include "controls/PagerControl/PagerControl.mux.h"
 #include "controls/PagerControlSelectedIndexChangedEventArgs/PagerControlSelectedIndexChangedEventArgs.mux.h"
 #include "controls/InfoBar/BarResources.h"
@@ -454,4 +453,3 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         return {};
     }
 }
-#endif

@@ -20,5 +20,6 @@
   "Controls.TabViewItemTemplateSettings": "@auto",
   "Controls.TeachingTipTemplateSettings": "@auto",
   "Controls.TitleBarTemplateSettings": "@auto",
-  "Controls.TreeViewItemTemplateSettings": "@auto"
+  "Controls.TreeViewItemTemplateSettings": "@auto",
+  "Controls.PagerControlTemplateSettings": "@auto @fields"
 }
