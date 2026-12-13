@@ -3,5 +3,12 @@
   "Controls.PipsPager": "@fields",
   "Automation.Peers.PipsPagerAutomationPeer": "*",
   "Controls.RatingControl": "",
-  "Automation.Peers.RatingControlAutomationPeer": "*"
+  "Automation.Peers.RatingControlAutomationPeer": "*",
+  "Controls.HubSectionCollection": "*",
+  "Controls.HubSectionHeaderClickEventArgs": "*",
+  "Controls.SectionsInViewChangedEventArgs": "*",
+  "Controls.HubSection": "",
+  "Controls.Hub": "Sections SectionsInView SectionHeaders ScrollToSection InitializeViewChange CompleteViewChange MakeVisible StartViewChangeFrom StartViewChangeTo CompleteViewChangeFrom CompleteViewChangeTo",
+  "Automation.Peers.HubAutomationPeer": "",
+  "Automation.Peers.HubSectionAutomationPeer": "ScrollIntoView"
 }
