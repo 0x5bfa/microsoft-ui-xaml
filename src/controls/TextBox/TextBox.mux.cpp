@@ -162,6 +162,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         first = std::clamp(first, 0, size);
         last = std::clamp(last, 0, size);
         if (first == anchor && last == caret) return;
+        if (auto rich = richInput; rich && !rich->select(first, last)) return;
         if (!selecting)
         {
             auto args = make<TextBoxSelectionChangingEventArgs>(std::min(first, last), std::abs(last - first));
@@ -222,6 +223,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 if (!insertion.empty() && IS_HIGH_SURROGATE(insertion.back())) insertion.pop_back();
                 if (insertion.empty()) return;
             }
+        }
+        if (auto rich = richInput)
+        {
+            rich->replace(start, length, insertion);
+            return;
         }
         text.replace(start, length, insertion);
         auto end = start + int32_t(insertion.size());

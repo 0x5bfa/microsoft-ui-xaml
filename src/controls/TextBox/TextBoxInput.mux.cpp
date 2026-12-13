@@ -207,7 +207,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         pointer.reset();
         ReleasePointerCapture(args.Pointer());
         if (SelectionLength() && args.Pointer().PointerDeviceType() == UI::Input::PointerDeviceType::Touch)
-            if (auto flyout = SelectionFlyout()) flyout.ShowAt(element());
+            if (auto flyout = SelectionFlyout())
+            {
+                auto rich = richInput ? richInput->owner.get() : nullptr;
+                flyout.ShowAt(rich ? rich.as<Xaml::FrameworkElement>() : element());
+            }
         args.Handled(true);
     }
 

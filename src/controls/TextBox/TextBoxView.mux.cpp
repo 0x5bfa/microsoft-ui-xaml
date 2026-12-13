@@ -117,7 +117,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto text = Text();
         auto view = get_self<TextBlock>(block);
         if (protectedInput) block.Opacity(protectedInput->revealed ? 0. : 1.);
-        if (!view->document || block.Text() != text)
+        if (auto rich = richInput; rich && (rich->dirty || !view->document || block.Text() != text))
+        {
+            rich->dirty = false;
+            rich->format(block);
+        }
+        else if (!view->document || block.Text() != text)
         {
             // A plain run has no element boundaries: text offsets are UTF-16 indices.
             mux::runtime::TextContent content;
@@ -271,7 +276,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void TextBox::update_state(bool transitions)
     {
         auto focused = FocusState() != Xaml::FocusState::Unfocused;
-        auto clear = !protectedInput && ActualWidth() >= 5 * std::max(14., FontSize()) && focused && !Text().empty() &&
+        auto clear = !protectedInput && !richInput && ActualWidth() >= 5 * std::max(14., FontSize()) && focused && !Text().empty() &&
             !IsReadOnly() && TextWrapping() == Xaml::TextWrapping::NoWrap && !AcceptsReturn();
         if (auto button = clearButton.get()) button.Visibility(clear ? VisibilityState::Visible : VisibilityState::Collapsed);
         if (auto viewer = scroller.get(); viewer && !Template()) viewer.Margin({ 0, 0, clear ? 28. : 0., 0 });

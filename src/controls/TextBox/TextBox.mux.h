@@ -81,6 +81,18 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             float offset{};
         };
         std::shared_ptr<ProtectedInput> protectedInput;
+        // A RichEditBox supplies the backing store and formatting. Reuse this
+        // view's hit testing, caret, IME, proofing and text input constraints.
+        struct RichInput
+        {
+            weak_ref<Controls::RichEditBox> owner;
+            std::function<void(int32_t, int32_t, std::wstring_view)> replace;
+            std::function<bool(int32_t, int32_t)> select;
+            std::function<void(Controls::TextBlock const&)> format;
+            bool dirty{ true };
+        };
+        std::shared_ptr<RichInput> richInput;
+        void refresh_rich_text() { if (richInput) { richInput->dirty = true; refresh(); } }
         void reveal_password(bool);
         void paint(Surface&, Rect const&, double) override;
 
