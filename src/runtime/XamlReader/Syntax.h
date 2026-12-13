@@ -56,12 +56,14 @@ namespace mux::runtime::markup::syntax
 
     struct Schema
     {
+        using Localized = std::map<hstring, std::pair<Member, hstring>>;
         Provider provider{ nullptr };
         Type lookup(hstring const& full) const;
         hstring full_name(Scope const& scope, Text name) const;
         Type type(Node const& node, bool extension = false) const;
         Member member(Type const& owner, Scope const& scope, Text name) const;
         Member attribute_member(Type const& owner, Node const& node, Attribute const& attribute) const;
+        Localized localized(Type const& owner, Scope const& scope, hstring const& uid) const;
         bool populate_member(Member const& field, Node const& child) const;
         static hstring member_key(Member const& field);
         static Property const* descriptor_for(Member const& member);

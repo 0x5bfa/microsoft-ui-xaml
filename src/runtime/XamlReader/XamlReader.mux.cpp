@@ -273,7 +273,8 @@ namespace mux::runtime::markup::syntax
                 assign(target, member, value);
             }
 
-            void attributes(Object const& target, Type const& info, Node const& node, std::set<hstring>& written)
+            void attributes(Object const& target, Type const& info, Node const& node, std::set<hstring>& written,
+                Localized const& replacements)
             {
                 // Setter.Value is converted against the selected DP regardless of XML attribute order.
                 Attribute const* deferred{};
@@ -282,7 +283,7 @@ namespace mux::runtime::markup::syntax
                     position = a.position;
                     auto const& scope = *node.scope;
                     auto name = a.name;
-                    if (scope.directive(name, L"Key") || scope.directive(name, L"FieldModifier")) continue;
+                    if (scope.directive(name, L"Key") || scope.directive(name, L"FieldModifier") || scope.directive(name, L"Uid")) continue;
                     if (name == L"Name" || scope.directive(name, L"Name"))
                     {
                         if (!written.insert(L"Name").second) throw hresult_invalid_argument(name);
@@ -290,11 +291,18 @@ namespace mux::runtime::markup::syntax
                         continue;
                     }
                     auto field = attribute_member(info, node, a);
-                    if (!written.insert(member_key(field)).second) throw hresult_invalid_argument(name);
+                    auto key = member_key(field);
+                    if (!written.insert(key).second) throw hresult_invalid_argument(name);
+                    if (replacements.contains(key)) continue;
                     if (target.try_as<xaml::Setter>() && field.Name() == L"Value") deferred = &a;
                     else attribute(target, field, node, a);
                 }
                 if (deferred) attribute(target, info.GetMember(L"Value"), node, *deferred);
+                for (auto const& [key, replacement] : replacements)
+                {
+                    written.insert(key);
+                    write_text(target, replacement.first, node, replacement.second);
+                }
             }
 
             Object read(Node const& node, Object const& target = nullptr, Member const& field = nullptr)
@@ -494,7 +502,13 @@ namespace mux::runtime::markup::syntax
                 }
                 stack.push_back(result);
                 std::set<hstring> written;
-                attributes(result, info, node, written);
+                Localized replacements;
+                if (auto uid = node.directive(L"Uid"))
+                {
+                    position = uid->position;
+                    replacements = localized(info, *node.scope, uid->value);
+                }
+                attributes(result, info, node, written, replacements);
                 std::set<hstring> explicitMembers;
                 for (auto const& child : node.children)
                 {
@@ -512,6 +526,7 @@ namespace mux::runtime::markup::syntax
                             continue;
                         }
                         auto field = member(info, *child->scope, child->name);
+                        if (replacements.contains(member_key(field))) continue;
                         for (auto const& item : child->children) content(result, field, *item, written);
                     }
                     else if (result.try_as<xaml::FrameworkTemplate>())
@@ -520,7 +535,10 @@ namespace mux::runtime::markup::syntax
                         defer_template(result, child);
                     }
                     else if (info.IsCollection() || info.IsDictionary()) add(result, info, *child, result, nullptr);
-                    else if (auto field = info.ContentProperty()) content(result, field, *child, written);
+                    else if (auto field = info.ContentProperty())
+                    {
+                        if (!replacements.contains(member_key(field))) content(result, field, *child, written);
+                    }
                     else throw hresult_invalid_argument(L"No content property on '" + node.name + L"'");
                 }
                 stack.pop_back();

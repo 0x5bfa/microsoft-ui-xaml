@@ -363,23 +363,24 @@ namespace mux::runtime::markup::syntax
 
             void attributes(Program& out, Type const& info, Node const& node, std::set<hstring>& written)
             {
+                if (auto uid = node.directive(L"Uid"))
+                {
+                    position = uid->position;
+                    if (uid->value.empty()) throw hresult_invalid_argument(uid->name);
+                    out.put(Op::GetResourcePropertyBag);
+                    string_value(out, uid->value);
+                }
                 Attribute const* deferred{};
                 for (auto const& a : node.attributes)
                 {
                     position = a.position;
                     auto const& scope = *node.scope;
                     auto name = a.name;
-                    if (scope.directive(name, L"Key") || scope.directive(name, L"FieldModifier")) continue;
+                    if (scope.directive(name, L"Key") || scope.directive(name, L"FieldModifier") || scope.directive(name, L"Uid")) continue;
                     if (scope.directive(name, L"Class"))
                     {
                         out.put(Op::CheckPeerType);
                         out.text(a.value);
-                        continue;
-                    }
-                    if (scope.directive(name, L"Uid"))
-                    {
-                        out.put(Op::GetResourcePropertyBag);
-                        string_value(out, a.value);
                         continue;
                     }
                     if (scope.directive(name, L"Name") || name == L"Name")

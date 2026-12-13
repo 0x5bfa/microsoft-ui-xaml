@@ -5,6 +5,7 @@
 #include "XamlReader.mux.h"
 #include "Syntax.h"
 #include "runtime/XamlBindingHelper/XamlBindingHelper.mux.h"
+#include <winrt/Microsoft.Windows.ApplicationModel.Resources.h>
 #include <winrt/Windows.Foundation.Metadata.h>
 #include <xmllite.h>
 #include <charconv>
@@ -486,6 +487,49 @@ namespace mux::runtime::markup::syntax
         if (field.IsAttachable())
             if (auto owner = field.TargetType()) return owner.FullName() + L"." + field.Name();
         return field.Name();
+    }
+
+    Schema::Localized Schema::localized(Type const& owner, Scope const& scope, hstring const& uid) const
+    {
+        namespace mrt = winrt::Microsoft::Windows::ApplicationModel::Resources;
+        if (uid.empty()) throw hresult_invalid_argument();
+        auto address = winrt::Windows::Foundation::Uri(L"ms-resource:///Resources/", uid);
+        if (address.SchemeName() != L"ms-resource") throw hresult_invalid_argument(uid);
+        mrt::ResourceMap resources{ nullptr };
+        try
+        {
+            resources = mrt::ResourceManager().MainResourceMap().TryGetSubtree(address.AbsoluteUri());
+        }
+        catch (hresult_error const& error)
+        {
+            // Unpackaged hosts can use the XAML defaults without a PRI.
+            if (error.code() == E_OUTOFMEMORY) throw;
+            return {};
+        }
+        Localized values;
+        if (!resources) return values;
+        auto count = resources.ResourceCount();
+        for (uint32_t i = 0; i < count; ++i)
+        {
+            auto item = resources.GetValueByIndex(i);
+            auto key = item.Key();
+            auto name = Text(key);
+            Member field{ nullptr };
+            if (name.starts_with(L'['))
+            {
+                // MakePri can emit [using:Namespace]Owner/Property for an attached member.
+                auto end = name.find(L']');
+                if (end == Text::npos) throw hresult_invalid_argument(key);
+                auto qualified = scope;
+                qualified.prefixes[L"resource"] = hstring(name.substr(1, end - 1));
+                std::wstring suffix(name.substr(end + 1));
+                std::replace(suffix.begin(), suffix.end(), L'/', L'.');
+                field = member(owner, qualified, L"resource:" + suffix);
+            }
+            else field = member(owner, scope, name);
+            values.emplace(member_key(field), std::pair{ field, item.Value().ValueAsString() });
+        }
+        return values;
     }
 
     bool Schema::populate_member(Member const& field, Node const& child) const
