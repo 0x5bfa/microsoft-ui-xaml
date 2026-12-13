@@ -4,6 +4,7 @@
   "UIElement": "DesiredSize RenderSize ActualOffset ActualSize Measure Arrange InvalidateMeasure InvalidateArrange UpdateLayout Focus XamlRoot AddHandler RemoveHandler OnCreateAutomationPeer RasterizationScale CapturePointer ReleasePointerCapture ReleasePointerCaptures GetVisualInternal Translation Rotation Scale TransformMatrix CenterPoint RotationAxis OpacityTransition TranslationTransition RotationTransition ScaleTransition StartAnimation StopAnimation PopulatePropertyInfoOverride PopulatePropertyInfo ProtectedCursor TransformToVisual GetChildrenInTabFocusOrder",
   "FrameworkElement": "Resources Parent IsLoaded FindName SetBinding GetBindingExpression SetThemeResourceBinding MeasureOverride ArrangeOverride OnApplyTemplate GoToElementStateCore",
   "Controls.Control": "ApplyTemplate GetTemplateChild",
+  "Controls.ItemsControl": "Items ItemsPanelRoot GroupStyle ItemFromContainer ContainerFromItem IndexFromContainer ContainerFromIndex GroupHeaderContainerFromItemContainer GetItemsOwner ItemsControlFromItemContainer IsItemItsOwnContainerOverride GetContainerForItemOverride ClearContainerForItemOverride PrepareContainerForItemOverride OnItemsChanged OnItemContainerStyleChanged OnItemContainerStyleSelectorChanged OnItemTemplateChanged OnItemTemplateSelectorChanged OnGroupStyleSelectorChanged",
   "Controls.ContentControl": "ContentTemplateRoot OnContentChanged OnContentTemplateChanged OnContentTemplateSelectorChanged",
   "Controls.Primitives.ButtonBase": "",
   "Controls.Button": "",

@@ -199,6 +199,8 @@ namespace mux::runtime
         switch (id)
         {
 #include "WinUI.collections.g.inl"
+        case symbols::ItemsControl_GroupStyle:
+            return owner.as<xaml::Controls::ItemsControl>().GroupStyle();
         case symbols::VisualStateManager_VisualStateGroups:
             return xaml::VisualStateManager::GetVisualStateGroups(owner.as<xaml::FrameworkElement>());
         default: return owner.as<xaml::DependencyObject>().GetValue(member(id));
@@ -212,6 +214,8 @@ namespace mux::runtime
         else if (auto list = collection.try_as<IVector<xaml::Controls::RowDefinition>>()) list.Append(value.as<xaml::Controls::RowDefinition>());
         else if (auto list = collection.try_as<IVector<xaml::Controls::ColumnDefinition>>()) list.Append(value.as<xaml::Controls::ColumnDefinition>());
         else if (auto list = collection.try_as<IVector<Object>>()) list.Append(value);
+        else if (auto list = collection.try_as<IVector<xaml::Controls::GroupStyle>>())
+            list.Append(value.as<xaml::Controls::GroupStyle>());
         else if (auto list = collection.try_as<IVector<xaml::Media::GradientStop>>()) list.Append(value.as<xaml::Media::GradientStop>());
         else throw hresult_not_implemented(L"XBF collection element type");
     }
