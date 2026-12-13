@@ -4,5 +4,9 @@
   "Controls.InfoBarTemplateSettings": "@auto",
   "Controls.Primitives.InfoBarPanel": "",
   "Controls.InfoBar": "",
-  "Automation.Peers.InfoBarAutomationPeer": ""
+  "Automation.Peers.InfoBarAutomationPeer": "",
+  "Controls.BreadcrumbBarItemClickedEventArgs": "*",
+  "Controls.BreadcrumbBarItem": "",
+  "Controls.BreadcrumbBar": "",
+  "Automation.Peers.BreadcrumbBarItemAutomationPeer": "Invoke"
 }
