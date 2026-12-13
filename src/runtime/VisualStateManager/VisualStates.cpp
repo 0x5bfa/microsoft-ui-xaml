@@ -7,6 +7,7 @@
 #include "runtime/DependencyObject/DependencyObject.mux.h"
 #include "runtime/FrameworkElement/FrameworkElement.mux.h"
 #include "runtime/Storyboard/Storyboard.mux.h"
+#include "runtime/TargetPropertyPath/TargetPropertyPath.mux.h"
 #include "runtime/UIElement/UIElement.mux.h"
 #include "runtime/VisualState/VisualState.mux.h"
 #include "runtime/VisualStateChangedEventArgs/VisualStateChangedEventArgs.mux.h"
@@ -138,6 +139,50 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             catch (...) { next->changes.resize(count); throw; }
             next->readStoryboard = {};
         }
+        if (auto setters = next->setters.get())
+            for (auto const& entry : setters)
+            {
+                auto setter = entry.as<Xaml::Setter>();
+                auto dp = setter.Property();
+                auto target = root.as<Xaml::DependencyObject>();
+                if (auto path = setter.Target())
+                {
+                    auto object = path.Target();
+                    if (object)
+                    {
+                        target = object.try_as<Xaml::DependencyObject>();
+                        if (!target) target = root.FindName(unbox_value<hstring>(object)).try_as<Xaml::DependencyObject>();
+                    }
+                    auto id = get_self<TargetPropertyPath>(path)->property;
+                    if (id) dp = id;
+                    else if (auto propertyPath = path.Path())
+                    {
+                        auto text = propertyPath.Path();
+                        std::wstring_view name = text;
+                        if (auto split = name.find(L'.'); !object && !name.starts_with(L'(') && split != name.npos)
+                        {
+                            target = root.FindName(hstring(name.substr(0, split))).try_as<Xaml::DependencyObject>();
+                            name.remove_prefix(split + 1);
+                        }
+                        if (name.starts_with(L'(') && name.ends_with(L')'))
+                        {
+                            name.remove_prefix(1);
+                            name.remove_suffix(1);
+                            name.remove_prefix(name.find(L':') + 1);
+                            auto split = name.rfind(L'.');
+                            for (auto key : properties)
+                                if (key->name == name.substr(split + 1) &&
+                                    key->owner.substr(key->owner.rfind(L'.') + 1) == name.substr(0, split)) dp = property(*key);
+                        }
+                        else if (target) dp = find_property(target, name);
+                    }
+                }
+                if (!target || !dp) throw hresult_invalid_argument(L"Invalid visual state setter target");
+                auto& key = descriptor(dp);
+                auto value = converted_value(key.xbfProperty, setter.Value());
+                key.validate(value);
+                updates.push_back({ target, &key, value, !!before });
+            }
         for (auto const& change : next->changes)
         {
             auto target = root.FindName(change.target).try_as<Xaml::DependencyObject>();
