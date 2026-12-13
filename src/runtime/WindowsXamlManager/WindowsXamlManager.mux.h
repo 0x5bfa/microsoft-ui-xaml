@@ -34,6 +34,8 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         std::shared_ptr<Xaml::Input::implementation::KeyTips> keyTips;
         Xaml::Media::Animation::ConnectedAnimationService animations{ nullptr };
         std::vector<weak_ref<Hosting::DesktopWindowXamlSource>> roots;
+        // Track all desktop HWNDs, retaining the composed Window only after Activate.
+        std::map<HWND, Xaml::Window> windows;
         event<Handler> completed;
         event_token subscription{};
         bool shuttingDown{};

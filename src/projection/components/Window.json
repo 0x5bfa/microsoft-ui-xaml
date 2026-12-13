@@ -4,5 +4,6 @@
   "WindowEventArgs": "*",
   "WindowSizeChangedEventArgs": "*",
   "WindowVisibilityChangedEventArgs": "*",
-  "XamlIsland": "*"
+  "XamlIsland": "*",
+  "Window": "*"
 }
