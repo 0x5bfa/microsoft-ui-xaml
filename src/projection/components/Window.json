@@ -5,5 +5,7 @@
   "WindowSizeChangedEventArgs": "*",
   "WindowVisibilityChangedEventArgs": "*",
   "XamlIsland": "*",
-  "Window": "*"
+  "Window": "*",
+  "FrameworkView": "*",
+  "FrameworkViewSource": "*"
 }
