@@ -1,0 +1,63 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{01F4232E-27BD-4D0A-BDFB-9A9739F2A4FC}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+  </PropertyGroup>
+  <Import Project="..\..\eng\build\Native.Default.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <Import Project="$(WinUIDirectory)Native.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ItemGroup>
+    <ProjectReference Include="$(WinUIRepository)src\projection\WinUI.Projection.vcxproj" ReferenceOutputAssembly="false" LinkLibraryDependencies="false" />
+  </ItemGroup>
+  <Import Project="$(WinUIDirectory)Native.Code.props" />
+  <PropertyGroup>
+    <OutDir>$(WinUICandidate)</OutDir>
+    <TargetName>WinUI.Candidate</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>Runtime.h</PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile>$(IntDir)Runtime.pch</PrecompiledHeaderOutputFile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <ProcessorNumber>2</ProcessorNumber>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="lifetime\Lifetime.cpp">
+      <PrecompiledHeader>Create</PrecompiledHeader>
+      <MultiProcessorCompilation>false</MultiProcessorCompilation>
+    </ClCompile>
+    <ClCompile Include="DependencyProperty\Property.cpp" />
+    <ClCompile Include="WinRT\Component.cpp" />
+    <ClCompile Include="FrameworkElement\Values.cpp" />
+    <ClCompile Include="UIElement\Layout.cpp" />
+    <ClCompile Include="..\controls\Grid\LayoutControls.cpp" />
+    <ClCompile Include="WinRT\Host.cpp" />
+    <ClCompile Include="WinRT\DrawingDevice.cpp" />
+    <ClCompile Include="WinRT\Island.cpp" />
+    <ClCompile Include="UIElement\Visual.cpp" />
+    <ClCompile Include="RenderTargetBitmap\Bitmap.cpp" />
+    <ClCompile Include="UIElement\Input.cpp" />
+    <ClCompile Include="UIElement\PointerInput.cpp" />
+    <ClCompile Include="..\controls\Control\Interaction.cpp" />
+    <ClCompile Include="VisualStateManager\VisualStates.cpp" />
+    <ClCompile Include="Application\Xbf.cpp" />
+    <ClCompile Include="Application\Startup.cpp" />
+    <ClCompile Include="AutomationPeer\Automation.cpp" />
+    <ClCompile Include="AutomationPeer\Provider.cpp" />
+    <ClCompile Include="*\*.mux.cpp;..\controls\*\*.mux.cpp" />
+    <ClInclude Include="*\*.mux.h;..\controls\*\*.mux.h;WinRT\Runtime.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Target Name="PublishRuntimeObjects" AfterTargets="Build">
+    <WriteLinesToFile File="$(WinUICandidate)runtime.objects"
+                      Lines="@(ClCompile->'$(IntDir)%(Filename).obj')" Overwrite="true" WriteOnlyWhenDifferent="true" />
+  </Target>
+  <Target Name="CleanRuntimeObjects" AfterTargets="Clean">
+    <Delete Files="$(WinUICandidate)runtime.objects" />
+  </Target>
+</Project>

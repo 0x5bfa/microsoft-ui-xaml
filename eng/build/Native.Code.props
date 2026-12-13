@@ -1,0 +1,25 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project>
+  <PropertyGroup>
+    <CandidateDefines Condition="'$(WinUIChannel)' == 'Preview'">MUX_PRERELEASE</CandidateDefines>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <ConformanceMode>true</ConformanceMode>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <AdditionalOptions>/Zc:__cplusplus /bigobj %(AdditionalOptions)</AdditionalOptions>
+      <WarningLevel>Level3</WarningLevel>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <DebugInformationFormat>OldStyle</DebugInformationFormat>
+      <Optimization Condition="'$(WinUIDebug)' == 'true'">Disabled</Optimization>
+      <Optimization Condition="'$(WinUIDebug)' != 'true'">MaxSpeed</Optimization>
+      <PreprocessorDefinitions>$(CandidateDefines);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(WinUICandidate)gen;$(WinUICandidate)deps;$(WinUICandidate)mux;$(WinUIRepository)src;$(WinUIRepository)src\runtime\WinRT;$(WinUIUdk);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>windowsapp.lib;ole32.lib;runtimeobject.lib;user32.lib;gdi32.lib;oleaut32.lib;comctl32.lib;uiautomationcore.lib;d2d1.lib;d3d11.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+</Project>

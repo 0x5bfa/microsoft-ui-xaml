@@ -1,0 +1,22 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <!-- Match the precompiled header produced by the DLL project. -->
+      <PreprocessorDefinitions Condition="'$(ConfigurationType)' == 'Application'">_WINDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>Runtime.h</PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile>$(WinUIOutput)obj\Microsoft.UI.Xaml\Runtime.pch</PrecompiledHeaderOutputFile>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+    </Link>
+  </ItemDefinitionGroup>
+  <!-- Link exactly the implementation objects produced by the selected runtime.
+       A glob here would keep removed components alive in incremental builds. -->
+  <Target Name="IncludeRuntimeObjects" BeforeTargets="Link">
+    <ReadLinesFromFile File="$(WinUICandidate)runtime.objects">
+      <Output TaskParameter="Lines" ItemName="Link" />
+    </ReadLinesFromFile>
+  </Target>
+</Project>

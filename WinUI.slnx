@@ -20,4 +20,12 @@
     <Project Path="src/projection/WinUI.Metadata.vcxproj" />
     <Project Path="src/projection/WinUI.Projection.vcxproj" />
   </Folder>
+  <Folder Name="/Runtime/">
+    <Project Path="src/runtime/Microsoft.UI.Xaml.vcxproj" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="src/tests/runtime/WinUI.TestHost.vcxproj" />
+    <Project Path="src/tests/runtime/CandidateTests.vcxproj" />
+    <Project Path="src/tests/runtime/IntegrationTests.vcxproj" />
+  </Folder>
 </Solution>
