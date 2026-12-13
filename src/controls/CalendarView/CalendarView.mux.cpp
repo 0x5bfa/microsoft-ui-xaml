@@ -224,6 +224,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             }
             viewers = {};
             recycle();
+            process_phases();
         }
         Control::replaced(key, old, next);
         if (&key == &SelectionModeDescriptor)
@@ -325,7 +326,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto value = picking::calendar(CalendarIdentifier());
         auto [low, high] = picking::supported_range(value, MinDate(), MaxDate());
         auto requested = std::exchange(scrollRow, std::nullopt);
-        auto recycled = recycle();
         auto settings = TemplateSettings();
         auto target = get_self<Settings>(settings);
         auto selfView = self().as<Controls::CalendarView>();
@@ -341,6 +341,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto panel = panels[int(mode)].get();
         if (low > high || !panel)
         {
+            recycle();
+            process_phases();
             for (auto& button : buttons) if (auto part = button.get()) part.IsEnabled(false);
             target->update(Settings::HeaderTextDescriptor, Source::Local, box_value(hstring{}));
             return;
@@ -413,6 +415,22 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             value.SetDateTime(start);
             slot = (int(value.DayOfWeek()) - int(FirstDayOfWeek()) + 7) % 7;
         }
+        // Scrolling by one row must not restart every callback or move focus
+        // away from a day that remains inside the viewport.
+        RetainedDays retained;
+        if (requested && mode == Mode::Month)
+        {
+            auto visible = start;
+            for (int index = slot; index < capacity; ++index)
+            {
+                auto found = std::find_if(cells.begin(), cells.end(), [&](Cell const& cell) { return cell.date == visible; });
+                if (found != cells.end())
+                    if (auto day = found->control.get().try_as<Day>()) retained.emplace(visible, day);
+                if (same_entry(value, visible, high, mode)) break;
+                visible = step(value, visible, mode, 1, low, high);
+            }
+        }
+        auto recycled = recycle(retained);
         get_self<Primitives::implementation::CalendarPanel>(panel)->dimensions(columns, rows, slot, rowHeight, topRow, totalRows);
         auto itemFormat = picking::formatter(mode == Mode::Month ? L"day" : mode == Mode::Year ?
             L"month.abbreviated" : L"year", CalendarIdentifier(), Language());
@@ -430,7 +448,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             auto group = IsGroupLabelVisible() && groupStart ? groupFormat.Format(date) : hstring{};
             auto text = itemFormat.Format(date);
             Controls::Control control{ nullptr };
-            if (mode == Mode::Month)
+            auto existing = retained.find(date);
+            if (existing != retained.end()) control = existing->second;
+            else if (mode == Mode::Month)
             {
                 Day item{ nullptr };
                 if (!recycled.empty())
@@ -474,8 +494,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             control.IsTabStop(same_entry(value, date, display, mode));
             Automation::AutomationProperties::SetName(control, accessible.Format(date));
             cells.push_back({ date, make_weak(control), slot, isToday, outside });
-            children.Append(control);
-            if (mode == Mode::Month) changing(control.as<Day>(), false);
+            if (existing == retained.end())
+            {
+                children.InsertAt(uint32_t(cells.size() - 1), control);
+                if (mode == Mode::Month) changing(control.as<Day>(), false);
+            }
             if (again || !applied || same_entry(value, date, high, mode)) break;
             auto next = step(value, date, mode, 1, low, high);
             if (next <= date || same_entry(value, date, next, mode)) break;
@@ -544,10 +567,16 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
     }
 
-    std::vector<CalendarView::Day> CalendarView::recycle()
+    std::vector<CalendarView::Day> CalendarView::recycle(RetainedDays const& retained)
     {
-        for (auto& entry : pending) get_self<CalendarViewDayItemChangingEventArgs>(entry->get())->reset();
-        pending.clear();
+        std::erase_if(pending, [&](auto const& entry)
+        {
+            auto args = entry->get();
+            auto state = get_self<CalendarViewDayItemChangingEventArgs>(args);
+            if (state->InRecycleQueue() || retained.contains(state->Item().Date())) return false;
+            state->reset();
+            return true;
+        });
         std::vector<Day> result;
         ++generation;
         auto previous = std::exchange(cells, {});
@@ -555,28 +584,43 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         {
             if (auto item = cell.control.get().try_as<Day>())
             {
+                if (retained.contains(cell.date)) continue;
                 get_self<CalendarViewDayItem>(item)->calendar = nullptr;
-                changing(item, true);
-                result.push_back(item);
+                // A recycle callback still owns this item's old data. Reuse it
+                // immediately only when no more phases were requested.
+                if (!changing(item, true)) result.push_back(item);
             }
         }
-        for (auto& slot : panels) if (auto panel = slot.get()) panel.Children().Clear();
+        for (auto& slot : panels)
+        {
+            auto panel = slot.get();
+            if (!panel) continue;
+            auto children = panel.Children();
+            if (retained.empty()) children.Clear();
+            else for (auto index = children.Size(); index > 0; --index)
+            {
+                auto day = children.GetAt(index - 1).try_as<Day>();
+                if (!day || !retained.contains(day.Date())) children.RemoveAt(index - 1);
+            }
+        }
         return result;
     }
 
-    void CalendarView::changing(Day const& item, bool recycling)
+    bool CalendarView::changing(Day const& item, bool recycling)
     {
         constexpr auto eventName = L"Microsoft.UI.Xaml.Controls.CalendarView.CalendarViewDayItemChanging";
-        if (!has_handler(eventName)) return;
+        if (!has_handler(eventName)) return false;
         auto args = make_self<CalendarViewDayItemChangingEventArgs>(item, recycling);
         raise<CalendarViewDayItemChangingEventArgs::Handler>(eventName, self().as<Controls::CalendarView>(), args.as<ChangingArgs>());
-        if (args->pending() && !recycling)
+        if (args->pending())
         {
             auto entry = std::make_unique<mux::runtime::tracker_ref<ChangingArgs>>(tracking);
             entry->set(args.as<ChangingArgs>());
             pending.push_back(std::move(entry));
+            return true;
         }
-        else args->reset();
+        args->reset();
+        return false;
     }
 
     void CalendarView::process_phases()
@@ -618,7 +662,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             auto args = entry->get();
             auto state = get_self<CalendarViewDayItemChangingEventArgs>(args);
             auto item = state->Item();
-            auto valid = [&] { return generation == batch && item && get_self<CalendarViewDayItem>(item)->calendar.get() == sender; };
+            auto valid = [&]
+            {
+                return item && (state->InRecycleQueue() ||
+                    (generation == batch && get_self<CalendarViewDayItem>(item)->calendar.get() == sender));
+            };
             if (valid() && state->next_phase() == phase) state->advance(sender);
             if (valid() && state->pending()) pending.push_back(std::move(entry));
             else state->reset();

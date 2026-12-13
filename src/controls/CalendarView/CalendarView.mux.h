@@ -84,8 +84,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void refresh_items();
         void prepare() override;
         void update_weekdays();
-        std::vector<Day> recycle();
-        void changing(Day const&, bool);
+        using RetainedDays = std::map<Date, Day>;
+        std::vector<Day> recycle(RetainedDays const& retained = {});
+        bool changing(Day const&, bool);
         void process_phases();
         void advance_phase();
         uint64_t generation{};
