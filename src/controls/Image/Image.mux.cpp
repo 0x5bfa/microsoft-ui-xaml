@@ -7,6 +7,18 @@
 #include "runtime/ImageSource/ImageSource.mux.h"
 #include "runtime/RoutedEventArgs/RoutedEventArgs.mux.h"
 #include "runtime/WinRT/Host.h"
+#include "runtime/ExceptionRoutedEventArgs/ExceptionRoutedEventArgs.mux.h"
+
+namespace winrt::Microsoft::UI::Xaml::Media::implementation
+{
+    void ImageSource::notify_failure(hstring const& message)
+    {
+        auto snapshot = views;
+        for (auto const& weak : snapshot)
+            if (auto image = weak.get(); image && image.Source() == get_strong().as<Media::ImageSource>())
+                get_self<Controls::implementation::Image>(image)->failed(message);
+    }
+}
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
@@ -20,6 +32,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (old) get_self<SourceNode>(old.as<Media::ImageSource>())->watch(image, false);
         if (next) get_self<SourceNode>(next.as<Media::ImageSource>())->watch(image, true);
         opened = false;
+    }
+
+    void Image::failed(hstring const& message)
+    {
+        opened = false;
+        auto args = make_self<Xaml::implementation::ExceptionRoutedEventArgs>(message);
+        args->original.set(self());
+        raise<Xaml::ExceptionRoutedEventHandler>(L"Microsoft.UI.Xaml.Controls.Image.ImageFailed",
+            self(), args.as<Xaml::ExceptionRoutedEventArgs>());
     }
 
     Image::Frame Image::frame()

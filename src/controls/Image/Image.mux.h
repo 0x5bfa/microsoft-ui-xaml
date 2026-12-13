@@ -16,6 +16,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Size ArrangeOverride(Size const&) override;
         void paint(Surface&, Rect const&, double) override;
         void replaced(Property const&, Object const&, Object const&) override;
+        void failed(hstring const&);
     private:
         using Frame = Media::implementation::ImageSource::Frame;
         Frame frame();

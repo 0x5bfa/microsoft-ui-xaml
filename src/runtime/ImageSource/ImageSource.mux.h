@@ -19,6 +19,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
         void watch(Controls::Image const& image, bool subscribe);
     protected:
         void invalidate();
+        void notify_failure(hstring const&);
         Frame current;
     private:
         std::vector<weak_ref<Controls::Image>> views;
