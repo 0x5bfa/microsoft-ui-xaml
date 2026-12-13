@@ -7,5 +7,6 @@
   "Controls.RefreshInteractionRatioChangedEventArgs": "*",
   "Controls.RefreshRequestedEventArgs": "*",
   "Controls.RefreshStateChangedEventArgs": "*",
-  "Microsoft.UI.Private.Controls.PullToRefreshHelperTestApi": "*"
+  "Microsoft.UI.Private.Controls.PullToRefreshHelperTestApi": "*",
+  "Microsoft.UI.Private.Controls.ScrollViewerIRefreshInfoProviderAdapter": "*"
 }
