@@ -14,5 +14,6 @@
   "Controls.Primitives.TickBar": "",
   "Automation.Peers.SliderAutomationPeer": "",
   "Controls.ToggleSwitch": "TemplateSettings OnToggled OnHeaderChanged OnOnContentChanged OnOffContentChanged",
-  "Automation.Peers.ToggleSwitchAutomationPeer": "Toggle ToggleState"
+  "Automation.Peers.ToggleSwitchAutomationPeer": "Toggle ToggleState",
+  "Controls.Primitives.ColumnMajorUniformToLargestGridLayout": ""
 }
