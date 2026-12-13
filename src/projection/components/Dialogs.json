@@ -4,5 +4,6 @@
   "Controls.ContentDialogClosingDeferral": "*",
   "Controls.ContentDialogClosingEventArgs": "*",
   "Controls.ContentDialogClosedEventArgs": "*",
-  "Controls.ContentDialogOpenedEventArgs": "@auto"
+  "Controls.ContentDialogOpenedEventArgs": "@auto",
+  "Controls.Primitives.Popup": "IsConstrainedToRootBounds ActualPlacement"
 }
