@@ -293,3 +293,4 @@
 "eng/ci/Test-BuildInventory.ps1","eng/ci","all","Git index, build-inventory.csv","migration coverage","keep in CI through M5"
 "WinUI.slnx","Build.cmd, Visual Studio and CI","x64 Debug/Release, Preview/Final","candidate project graph","DLL, tools, sample and tests","keep as product entry point"
 "eng/scripts/Export-XamlReference.ps1","reference archive producer","Preview/Final x64","M0 snapshot, themes","versioned compatibility inputs","keep for historical comparison through M5"
+"eng/legacy/Build.cmd","BuildTransportPackageCmdWrapper.cmd, initrun.ps1","legacy architectures, Preview/Final","legacy solution graph","product, test and package builds","retain exclusively for legacy through M5"
