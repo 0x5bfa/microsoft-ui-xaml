@@ -1,0 +1,12 @@
+{
+  "Controls.InkStrokesCollectedEventArgs": "*",
+  "Controls.InkStrokesErasedEventArgs": "*",
+  "Controls.InkStrokeContainer": "*",
+  "Controls.InkInputProcessingConfiguration": "*",
+  "Controls.InkInputConfiguration": "*",
+  "Controls.InkStrokeInput": "*",
+  "Controls.InkUnprocessedInput": "*",
+  "Controls.InkSynchronizer": "*",
+  "Controls.CoreWetStrokeUpdateSource": "*",
+  "Controls.InkPresenter": "*"
+}
