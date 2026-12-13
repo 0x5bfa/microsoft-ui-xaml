@@ -4,8 +4,17 @@
     <BuildType Name="DebugFinal" />
     <BuildType Name="Release" />
     <BuildType Name="ReleaseFinal" />
+    <!-- MSBuild sorts slnx platforms and prefers Mixed Platforms when no
+         Platform is specified. Keep that full solution build on x64. -->
+    <Platform Name="Mixed Platforms" />
     <Platform Name="x64" />
+    <Platform Name="x86" />
+    <Platform Name="ARM64" />
   </Configurations>
+  <!-- Build on an x64 Windows host with the MSVC tools for the selected target.
+       Compiler, GenXbf and CodeGen run on x64 for all three target platforms.
+       Use the x64 solution platform for F5, tests and compatibility comparisons.
+       Their clients load the x64 runtime and cannot consume a cross-build. -->
   <Folder Name="/Compiler/">
     <Project Path="src/compiler/WinUI.Compiler.csproj">
       <Platform Project="x64" />
@@ -17,32 +26,73 @@
     </Project>
   </Folder>
   <Folder Name="/Projection/">
-    <Project Path="src/projection/WinUI.Metadata.vcxproj" />
-    <Project Path="src/projection/WinUI.Projection.vcxproj" />
+    <Project Path="src/projection/WinUI.Metadata.vcxproj">
+      <Platform Solution="*|Mixed Platforms" Project="x64" />
+      <Platform Solution="*|x86" Project="Win32" />
+    </Project>
+    <Project Path="src/projection/WinUI.Projection.vcxproj">
+      <Platform Solution="*|Mixed Platforms" Project="x64" />
+      <Platform Solution="*|x86" Project="Win32" />
+    </Project>
     <Project Path="src/tests/runtime/managed/Projection.csproj">
       <Platform Project="x64" />
+      <Build Solution="*|x86" Project="false" />
+      <Build Solution="*|ARM64" Project="false" />
     </Project>
   </Folder>
   <Folder Name="/Runtime/">
-    <Project Path="src/runtime/Microsoft.UI.Xaml.vcxproj" />
+    <Project Path="src/runtime/Microsoft.UI.Xaml.vcxproj">
+      <Platform Solution="*|Mixed Platforms" Project="x64" />
+      <Platform Solution="*|x86" Project="Win32" />
+    </Project>
   </Folder>
   <Folder Name="/Tests/">
-    <Project Path="src/tests/runtime/WinUI.TestHost.vcxproj" />
-    <Project Path="src/tests/runtime/CandidateTests.vcxproj" />
-    <Project Path="src/tests/runtime/IntegrationTests.vcxproj" />
-    <Project Path="src/tests/compatibility/LegacyApp/LegacyApp.vcxproj" />
-    <Project Path="src/tests/compatibility/IslandApp/IslandApp.vcxproj" />
+    <Project Path="src/tests/runtime/WinUI.TestHost.vcxproj">
+      <Platform Project="x64" />
+      <Build Solution="*|x86" Project="false" />
+      <Build Solution="*|ARM64" Project="false" />
+    </Project>
+    <Project Path="src/tests/runtime/CandidateTests.vcxproj">
+      <Platform Project="x64" />
+      <Build Solution="*|x86" Project="false" />
+      <Build Solution="*|ARM64" Project="false" />
+    </Project>
+    <Project Path="src/tests/runtime/IntegrationTests.vcxproj">
+      <Platform Project="x64" />
+      <Build Solution="*|x86" Project="false" />
+      <Build Solution="*|ARM64" Project="false" />
+    </Project>
+    <Project Path="src/tests/compatibility/LegacyApp/LegacyApp.vcxproj">
+      <Platform Project="x64" />
+      <Build Solution="*|x86" Project="false" />
+      <Build Solution="*|ARM64" Project="false" />
+    </Project>
+    <Project Path="src/tests/compatibility/IslandApp/IslandApp.vcxproj">
+      <Platform Project="x64" />
+      <Build Solution="*|x86" Project="false" />
+      <Build Solution="*|ARM64" Project="false" />
+    </Project>
     <Project Path="src/tests/runtime/managed/LifetimeTests.csproj">
       <Platform Project="x64" />
+      <Build Solution="*|x86" Project="false" />
+      <Build Solution="*|ARM64" Project="false" />
     </Project>
     <Project Path="src/tests/runtime/managed/LegacyTests.csproj">
       <Platform Project="x64" />
+      <Build Solution="*|x86" Project="false" />
+      <Build Solution="*|ARM64" Project="false" />
     </Project>
     <Project Path="src/tests/explorer/WinUI.Tests.csproj">
       <Platform Project="x64" />
+      <Build Solution="*|x86" Project="false" />
+      <Build Solution="*|ARM64" Project="false" />
     </Project>
   </Folder>
   <Folder Name="/Samples/">
-    <Project Path="src/samples/Candidate/Candidate.vcxproj" />
+    <Project Path="src/samples/Candidate/Candidate.vcxproj">
+      <Platform Project="x64" />
+      <Build Solution="*|x86" Project="false" />
+      <Build Solution="*|ARM64" Project="false" />
+    </Project>
   </Folder>
 </Solution>
