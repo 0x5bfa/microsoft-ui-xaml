@@ -5,5 +5,10 @@
   "Controls.SelectionModel": "*",
   "Controls.ItemContainerInvokedEventArgs": "*",
   "Controls.ItemContainer": "",
-  "Automation.Peers.ItemContainerAutomationPeer": "IsSelected SelectionContainer AddToSelection RemoveFromSelection Select Invoke"
+  "Automation.Peers.ItemContainerAutomationPeer": "IsSelected SelectionContainer AddToSelection RemoveFromSelection Select Invoke",
+  "Controls.ItemsViewItemInvokedEventArgs": "*",
+  "Controls.ItemsViewSelectionChangedEventArgs": "@auto",
+  "Controls.ItemsView": "SelectedItems TryGetItemIndex StartBringItemIntoView Select Deselect IsSelected SelectAll DeselectAll InvertSelection",
+  "Automation.Peers.ItemsViewAutomationPeer": "CanSelectMultiple IsSelectionRequired GetSelection",
+  "Microsoft.UI.Private.Controls.ItemsViewTestHooks": "*"
 }
