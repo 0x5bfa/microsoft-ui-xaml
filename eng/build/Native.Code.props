@@ -15,11 +15,11 @@
       <Optimization Condition="'$(WinUIDebug)' == 'true'">Disabled</Optimization>
       <Optimization Condition="'$(WinUIDebug)' != 'true'">MaxSpeed</Optimization>
       <PreprocessorDefinitions>$(CandidateDefines);%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>$(WinUICandidate)gen;$(WinUICandidate)deps;$(WinUICandidate)mux;$(WinUIRepository)src;$(WinUIRepository)src\runtime\WinRT;$(WinUIUdk);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(WinUICandidate)gen;$(WinUICandidate)deps;$(WinUICandidate)mux;$(WinUIRepository)src;$(WinUIRepository)src\runtime\WinRT;$(WinUIUdk);$(WinUIIXP)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>windowsapp.lib;ole32.lib;runtimeobject.lib;user32.lib;gdi32.lib;oleaut32.lib;comctl32.lib;uiautomationcore.lib;d2d1.lib;d3d11.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>windowsapp.lib;ole32.lib;runtimeobject.lib;user32.lib;gdi32.lib;oleaut32.lib;comctl32.lib;uiautomationcore.lib;d2d1.lib;d3d11.lib;dwrite.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
 </Project>

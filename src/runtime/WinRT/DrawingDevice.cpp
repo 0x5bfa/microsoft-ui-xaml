@@ -6,6 +6,8 @@
 #include <d3d11.h>
 #include <d2d1_1.h>
 #include <windows.graphics.interop.h>
+#include <winrt/Microsoft.Graphics.DirectX.h>
+#include <winrt/Microsoft.UI.Composition.Interop.h>
 
 namespace mux::runtime
 {
@@ -102,7 +104,8 @@ namespace mux::runtime
         using Spread = xaml::Media::GradientSpreadMethod;
         auto compositor = container.Compositor();
         CompositionBrush brush{ nullptr };
-        if (fill.stops.empty()) brush = compositor.CreateColorBrush(fill.color);
+        if (fill.draw) brush = drawing_brush(fill);
+        else if (fill.stops.empty()) brush = compositor.CreateColorBrush(fill.color);
         else
         {
             auto gradient = compositor.CreateLinearGradientBrush();
@@ -144,6 +147,36 @@ namespace mux::runtime
         return D2D1::ColorF(c.R / 255.f, c.G / 255.f, c.B / 255.f, c.A / 255.f);
     }
 
+    static void paint_fill(ID2D1DeviceContext* context, com_ptr<ID2D1SolidColorBrush> const& brush, Surface::Fill const& fill)
+    {
+        com_ptr<ID2D1LinearGradientBrush> gradient;
+        ID2D1Brush* paint = brush.get();
+        if (fill.stops.empty()) brush->SetColor(rgba(fill.color));
+        else
+        {
+            using Spread = xaml::Media::GradientSpreadMethod;
+            auto extend = fill.spread == Spread::Repeat ? D2D1_EXTEND_MODE_WRAP :
+                fill.spread == Spread::Reflect ? D2D1_EXTEND_MODE_MIRROR : D2D1_EXTEND_MODE_CLAMP;
+            std::vector<D2D1_GRADIENT_STOP> stops;
+            for (auto& stop : fill.stops) stops.push_back({ stop.offset, rgba(stop.color) });
+            com_ptr<ID2D1GradientStopCollection> colors;
+            check_hresult(context->CreateGradientStopCollection(stops.data(), UINT32(stops.size()),
+                D2D1_GAMMA_2_2, extend, colors.put()));
+            auto ends = D2D1::LinearGradientBrushProperties({ fill.start.X, fill.start.Y }, { fill.end.X, fill.end.Y });
+            check_hresult(context->CreateLinearGradientBrush(ends, colors.get(), gradient.put()));
+            paint = gradient.get();
+        }
+        if (fill.draw) fill.draw(context, paint);
+        else if (fill.layer == Surface::Layer::Outer && !fill.rounded())
+            context->FillRectangle(D2D1::RectF(0, 0, fill.bounds.Width, fill.bounds.Height), paint);
+        else
+        {
+            com_ptr<ID2D1Factory> factory;
+            context->GetFactory(factory.put());
+            context->FillGeometry(path(factory.get(), fill).get(), paint);
+        }
+    }
+
     // Only the Direct2D device is shared. Each draw has its own context, target and readback.
     struct DrawingDevice
     {
@@ -182,8 +215,6 @@ namespace mux::runtime
             check_hresult(context->CreateSolidColorBrush(D2D1::ColorF(0u), brush.put()));
             context->BeginDraw();
             context->Clear();
-            com_ptr<ID2D1Factory> factory;
-            context->GetFactory(factory.put());
             for (auto const& fill : frame.fills)
             {
                 auto r = fill.bounds;
@@ -198,26 +229,7 @@ namespace mux::runtime
                 auto transform = Affine::Translation(r.X, r.Y) * fill.transform * viewport;
                 context->SetTransform(transform);
                 context->SetAntialiasMode(fill.rounded() ? D2D1_ANTIALIAS_MODE_PER_PRIMITIVE : D2D1_ANTIALIAS_MODE_ALIASED);
-                com_ptr<ID2D1LinearGradientBrush> gradient;
-                ID2D1Brush* paint = brush.get();
-                if (fill.stops.empty()) brush->SetColor(rgba(fill.color));
-                else
-                {
-                    using Spread = xaml::Media::GradientSpreadMethod;
-                    auto extend = fill.spread == Spread::Repeat ? D2D1_EXTEND_MODE_WRAP :
-                        fill.spread == Spread::Reflect ? D2D1_EXTEND_MODE_MIRROR : D2D1_EXTEND_MODE_CLAMP;
-                    std::vector<D2D1_GRADIENT_STOP> stops;
-                    for (auto& stop : fill.stops) stops.push_back({ stop.offset, rgba(stop.color) });
-                    com_ptr<ID2D1GradientStopCollection> colors;
-                    check_hresult(context->CreateGradientStopCollection(stops.data(), UINT32(stops.size()),
-                        D2D1_GAMMA_2_2, extend, colors.put()));
-                    auto ends = D2D1::LinearGradientBrushProperties({ fill.start.X, fill.start.Y }, { fill.end.X, fill.end.Y });
-                    check_hresult(context->CreateLinearGradientBrush(ends, colors.get(), gradient.put()));
-                    paint = gradient.get();
-                }
-                if (fill.layer == Surface::Layer::Outer && !fill.rounded())
-                    context->FillRectangle(D2D1::RectF(0, 0, r.Width, r.Height), paint);
-                else context->FillGeometry(path(factory.get(), fill).get(), paint);
+                paint_fill(context.get(), brush, fill);
                 if (fill.clip) context->PopAxisAlignedClip();
             }
             check_hresult(context->EndDraw());
@@ -236,8 +248,59 @@ namespace mux::runtime
 
     static thread_local std::weak_ptr<DrawingDevice> sharedDevice;
 
+    void Surface::ensure_device()
+    {
+        if (device && device->device) return;
+        graphics = nullptr;
+        device = sharedDevice.lock();
+        if (!device || !device->device)
+        {
+            device = std::make_shared<DrawingDevice>();
+            sharedDevice = device;
+        }
+    }
+
+    winrt::Microsoft::UI::Composition::CompositionBrush Surface::drawing_brush(Fill const& fill)
+    {
+        using namespace winrt::Microsoft::UI::Composition;
+        using namespace winrt::Microsoft::Graphics::DirectX;
+        ensure_device();
+        auto compositor = container.Compositor();
+        if (!graphics || graphics.Compositor() != compositor)
+        {
+            ICompositionGraphicsDevice value{ nullptr };
+            check_hresult(compositor.as<ICompositorInterop>()->CreateGraphicsDevice(device->device.get(), &value));
+            graphics = value.as<CompositionGraphicsDevice>();
+        }
+        auto size = Size{ float(std::ceil(fill.bounds.Width * scale)), float(std::ceil(fill.bounds.Height * scaleY)) };
+        auto surface = graphics.CreateDrawingSurface(size, DirectXPixelFormat::B8G8R8A8UIntNormalized, DirectXAlphaMode::Premultiplied);
+        auto target = surface.as<ICompositionDrawingSurfaceInterop>();
+        com_ptr<ID2D1DeviceContext> context;
+        POINT offset{};
+        check_hresult(target->BeginDraw(nullptr, __uuidof(ID2D1DeviceContext), context.put_void(), &offset));
+        try
+        {
+            context->Clear();
+            context->SetTransform(Affine::Scale(float(scale), float(scaleY)) *
+                Affine::Translation(float(offset.x), float(offset.y)));
+            com_ptr<ID2D1SolidColorBrush> brush;
+            check_hresult(context->CreateSolidColorBrush(D2D1::ColorF(0u), brush.put()));
+            paint_fill(context.get(), brush, fill);
+        }
+        catch (...)
+        {
+            target->EndDraw();
+            throw;
+        }
+        check_hresult(target->EndDraw());
+        auto result = compositor.CreateSurfaceBrush(surface);
+        result.Stretch(CompositionStretch::Fill);
+        return result;
+    }
+
     void Surface::discard_device()
     {
+        graphics = nullptr;
         if (device) device->device = nullptr;
         device.reset();
     }
@@ -248,12 +311,7 @@ namespace mux::runtime
         if (pixels.empty()) return;
         for (int attempt = 0; ; ++attempt)
         {
-            if (!device || !device->device) device = sharedDevice.lock();
-            if (!device || !device->device)
-            {
-                device = std::make_shared<DrawingDevice>();
-                sharedDevice = device;
-            }
+            ensure_device();
             try
             {
                 device->draw(*this);

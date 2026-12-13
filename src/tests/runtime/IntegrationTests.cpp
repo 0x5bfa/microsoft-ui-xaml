@@ -195,6 +195,40 @@ namespace
         host.close();
     }
 
+    void text_layout()
+    {
+        controls::TextBlock text;
+        text.Text(L"WinUI DirectWrite");
+        text.FontSize(18);
+        text.Padding({ 3, 2, 3, 2 });
+        text.Foreground(media::SolidColorBrush({ 255, 0, 90, 160 }));
+        text.TextTrimming(ui::TextTrimming::CharacterEllipsis);
+        std::vector<bool> changes;
+        auto token = text.IsTextTrimmedChanged([&](auto const& sender, auto const& args)
+        {
+            CHECK(sender == text && args);
+            changes.push_back(sender.IsTextTrimmed());
+        });
+        Host host({ 64, 42 });
+        host.content(text);
+        host.render();
+        CHECK(text.BaselineOffset() > 2 && text.DesiredSize().Height > text.BaselineOffset());
+        CHECK(text.IsTextTrimmed() && changes.size() == 1 && changes[0]);
+        CHECK(std::any_of(host.frame.pixels.begin(), host.frame.pixels.end(), [](auto pixel) { return pixel != 0; }));
+        auto single = text.DesiredSize().Height;
+        host.resize({ 300, 42 }, 1);
+        host.render();
+        CHECK(!text.IsTextTrimmed() && changes.size() == 2 && !changes[1]);
+        text.IsTextTrimmedChanged(token);
+        text.TextWrapping(ui::TextWrapping::Wrap);
+        host.resize({ 72, 180 }, 1);
+        host.render();
+        CHECK(text.DesiredSize().Height > single);
+        text.MaxLines(1);
+        host.render();
+        CHECK(text.IsTextTrimmed() && text.DesiredSize().Height <= single);
+    }
+
     void panel_layout()
     {
         controls::StackPanel stack;
@@ -1073,6 +1107,7 @@ int wmain(int argc, wchar_t** argv) try
         layout();
         coordinate_space();
         panel_layout();
+        text_layout();
         device_recreation();
         std::puts("layout passed");
     });

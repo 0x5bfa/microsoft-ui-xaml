@@ -49,6 +49,8 @@ namespace mux::runtime
             Affine transform{ Affine::Identity() };
             std::optional<Rect> clip;
             xaml::Media::GradientSpreadMethod spread{};
+            // Capture only immutable drawing data, never the control or its event handlers.
+            std::function<void(ID2D1RenderTarget*, ID2D1Brush*)> draw;
             bool rounded() const { return corners.TopLeft || corners.TopRight || corners.BottomRight || corners.BottomLeft; }
         };
         Affine transform{ Affine::Identity() };
@@ -57,6 +59,9 @@ namespace mux::runtime
         std::vector<uint32_t> pixels;
         std::shared_ptr<DrawingDevice> device;
         std::shared_ptr<GeometryFactory> geometryFactory;
+        winrt::Microsoft::UI::Composition::CompositionGraphicsDevice graphics{ nullptr };
+        winrt::Microsoft::UI::Composition::CompositionBrush drawing_brush(Fill const&);
+        void ensure_device();
         void discard_device();
         void rasterize();
         Container container{ nullptr };
