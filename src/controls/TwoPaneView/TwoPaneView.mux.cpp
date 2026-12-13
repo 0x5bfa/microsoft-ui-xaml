@@ -65,6 +65,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     TwoPaneView::Visual TwoPaneView::default_content()
     {
         Controls::Grid grid;
+        get_self<Xaml::implementation::FrameworkElement>(grid.as<Element>())->scopeRoot = true;
         grid.Name(L"RootGrid");
         template_binding(grid, Controls::Panel::BackgroundProperty(), BackgroundProperty());
         for (int i = 0; i < 3; ++i)

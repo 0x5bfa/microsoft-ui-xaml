@@ -36,6 +36,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     TitleBar::Visual TitleBar::default_content()
     {
         Controls::Grid grid;
+        get_self<Xaml::implementation::FrameworkElement>(grid.as<Element>())->scopeRoot = true;
         grid.Name(L"PART_LayoutRoot");
         template_binding(grid, Controls::Panel::BackgroundProperty(), BackgroundProperty());
         for (int i = 0; i < 12; ++i)
