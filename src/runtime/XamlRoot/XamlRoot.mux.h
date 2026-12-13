@@ -26,6 +26,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         event<Handler> changed;
         mux::runtime::Host* host{};
         Xaml::UIElement content{ nullptr };
+        std::vector<weak_ref<Controls::Primitives::Popup>> popups;
         Dimensions size{};
         double scale{ 1 };
     };

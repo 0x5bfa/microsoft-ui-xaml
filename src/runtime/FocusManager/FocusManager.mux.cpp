@@ -84,7 +84,7 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
         if (Manager::GetForCurrentThread()) events()->LosingFocus.remove(token);
     }
 
-    static Xaml::XamlRoot active_root()
+    Xaml::XamlRoot FocusManager::active_root()
     {
         if (!Manager::GetForCurrentThread()) return nullptr;
         auto last = events()->lastRoot.get();

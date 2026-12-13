@@ -10,6 +10,7 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
 {
     struct FocusManager : FocusManagerT<FocusManager>
     {
+        static Xaml::XamlRoot active_root();
         using Target = Xaml::DependencyObject;
         using Element = Xaml::UIElement;
         using Options = Input::FindNextElementOptions;
