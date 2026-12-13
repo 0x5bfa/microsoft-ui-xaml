@@ -76,6 +76,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     BreadcrumbBar::BreadcrumbBar()
     {
         initialize(DefaultStyleKeyDescriptor, box_value(hstring(name_of<Controls::BreadcrumbBar>())));
+        initialize(DefaultStyleResourceUriDescriptor, bar_style_uri());
         initialize(IsTabStopDescriptor, box_value(false));
         initialize(TabFocusNavigationDescriptor, box_value(Input::KeyboardNavigationMode::Once));
         // ItemsSourceView uses a tracked vector that disallows null entries.

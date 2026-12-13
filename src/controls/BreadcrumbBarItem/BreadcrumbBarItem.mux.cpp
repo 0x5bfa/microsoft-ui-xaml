@@ -24,6 +24,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     BreadcrumbBarItem::BreadcrumbBarItem()
     {
         initialize(DefaultStyleKeyDescriptor, box_value(hstring(name_of<Controls::BreadcrumbBarItem>())));
+        initialize(DefaultStyleResourceUriDescriptor, bar_style_uri());
     }
 
     BreadcrumbBarItem::~BreadcrumbBarItem()

@@ -60,6 +60,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     InfoBar::InfoBar()
     {
         initialize(DefaultStyleKeyDescriptor, box_value(hstring(name_of<Controls::InfoBar>())));
+        initialize(DefaultStyleResourceUriDescriptor, bar_style_uri());
         initialize(TemplateSettingsDescriptor, Controls::InfoBarTemplateSettings{});
         initialize(IsTabStopDescriptor, box_value(false));
     }
