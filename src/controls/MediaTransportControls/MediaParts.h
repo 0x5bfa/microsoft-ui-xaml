@@ -13,6 +13,25 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct MediaTransportControls::Events : media::Playback
     {
         using Playback::Playback;
+
+        // A template or source change can detach the slider before capture
+        // is released. Restore only the session we actually put in scrub mode.
+        std::optional<double> scrubRate;
+        void end_scrub() noexcept
+        {
+            if (auto previous = std::exchange(scrubRate, std::nullopt))
+            {
+                try
+                {
+                    if (*previous != 0 && session.PlaybackRate() == 0) session.PlaybackRate(*previous);
+                }
+                catch (hresult_error const&) {} // The app may have closed the player.
+            }
+        }
+        ~Events() { end_scrub(); }
+
+        bool audio_only() const { return item && !item.VideoTracks().Size() && item.AudioTracks().Size(); }
+
         using Behavior = media::playback::MediaPlaybackCommandManagerCommandBehavior;
         Player::VolumeChanged_revoker volume;
         Player::IsMutedChanged_revoker muted;

@@ -63,7 +63,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         events.reset();
         *position = {};
         error = {};
-        playing = scrubbing = resume = over = pressed = focused = false;
+        playing = buffering = audioOnly = scrubbing = over = pressed = focused = false;
         shown = true;
         auto owner = parent.get();
         if (!parts || suspended || !owner || !owner.MediaPlayer())
@@ -111,8 +111,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         {
             post([code](MediaTransportControls& target)
             {
-                auto item = target.events->item;
-                bool audio = item && !item.VideoTracks().Size() && item.AudioTracks().Size();
+                bool audio = target.events->audio_only();
                 static constexpr UINT videoIds[]{ 5349, 5350, 5352, 5353, 5354 };
                 static constexpr wchar_t const* videoErrors[]{ L"Error: Video playback was aborted",
                     L"Network Error: Unable to retrieve video", L"Error: Video could not be decoded",
@@ -191,7 +190,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (!binding) return;
         auto state = binding->session.PlaybackState();
         bool previous = playing;
-        playing = state == State::Playing || state == State::Buffering;
+        bool previousBuffering = buffering;
+        bool previousAudio = audioOnly;
+        audioOnly = binding->audio_only();
+        buffering = state == State::Buffering;
+        if (!buffering) playing = state == State::Playing;
         if (playing) binding->position.revoke();
         else if (!binding->position)
         {
@@ -204,15 +207,17 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                     });
                 });
         }
-        if (!playing && !scrubbing) shown = true;
-        if (previous != playing || !transition) schedule_hide();
+        if ((!playing || buffering || audioOnly) && !scrubbing) shown = true;
+        if (previous != playing || previousBuffering != buffering || previousAudio != audioOnly || !transition)
+            schedule_hide();
         update_state(transition);
     }
 
     void MediaTransportControls::schedule_hide()
     {
         if (timeout) timeout.Stop();
-        if (!shown || !playing || !ShowAndHideAutomatically() || over || pressed || focused || scrubbing || !error.empty()) return;
+        if (!shown || !playing || buffering || audioOnly || !ShowAndHideAutomatically() ||
+            over || pressed || focused || scrubbing || !error.empty()) return;
         if (!timeout)
         {
             auto queue = DispatcherQueue();

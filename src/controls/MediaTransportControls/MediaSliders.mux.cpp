@@ -129,22 +129,26 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void MediaTransportControls::scrub(bool start)
     {
         auto binding = events;
-        if (!binding || start == scrubbing || (start && !IsSeekEnabled())) return;
-        scrubbing = start;
+        if (!binding || start == scrubbing) return;
         auto slider = part<SliderPart>(L"ProgressSlider");
         if (start)
         {
-            resume = playing;
+            if (audioOnly || !slider || !slider.IsEnabled() || !IsSeekEnabled() ||
+                position->duration.count() <= 0 || position->duration == Time::max()) return;
+            auto previous = binding->session.PlaybackRate();
+            binding->session.PlaybackRate(0);
+            binding->scrubRate = previous;
+            scrubbing = true;
             if (tick) tick.Stop();
-            if (playing && binding->session.CanPause()) binding->player.Pause();
-            if (slider) thumbnail(slider);
+            thumbnail(slider);
         }
         else
         {
+            scrubbing = false;
+            binding->end_scrub();
             if (slider) slider.IsThumbToolTipEnabled(false);
             ++preview;
-            if (resume) binding->player.Play();
-            resume = false;
+            if (tick && shown && playing) tick.Start();
         }
         schedule_hide();
     }
@@ -243,7 +247,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (!parts || scrubbing) return;
         struct Restore { bool& value; bool before; ~Restore() { value = before; } } restore{ updating, updating };
         updating = true;
-        double download{}, buffering{};
+        double download{}, buffered{};
         try
         {
             if (binding)
@@ -252,7 +256,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 position->current = session.Position();
                 position->duration = session.NaturalDuration();
                 download = session.DownloadProgress();
-                buffering = session.BufferingProgress();
+                buffered = session.BufferingProgress();
             }
         }
         catch (hresult_error const&)
@@ -272,7 +276,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 bar.Value(download * 100);
             }
         }
-        if (auto bar = part<Primitives::RangeBase>(L"BufferingProgressBar")) bar.Value(buffering * 100);
+        if (auto bar = part<Primitives::RangeBase>(L"BufferingProgressBar")) bar.Value(buffered * 100);
 
         // Truncate elapsed and duration first so both readouts change together.
         auto elapsed = position->current.count() / 10000000;

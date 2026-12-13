@@ -62,7 +62,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Timer timeout{ nullptr }, tick{ nullptr };
         uint64_t version{}, preview{};
         bool verticalVolume{};
-        bool shown{ true }, pressed{}, over{}, focused{}, updating{}, scrubbing{}, resume{}, playing{}, suspended{};
+        bool shown{ true }, pressed{}, over{}, focused{}, updating{}, scrubbing{}, playing{}, buffering{}, audioOnly{}, suspended{};
         hstring error;
         double panelWidth{ INFINITY };
         void reset_parts();

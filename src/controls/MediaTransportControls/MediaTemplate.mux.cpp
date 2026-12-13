@@ -136,11 +136,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         seekBar.IsThumbToolTipEnabled(false);
         track.Children().Append(seekBar);
         panel.Children().Append(track);
-        Controls::ProgressBar buffering;
-        buffering.Name(L"BufferingProgressBar");
-        buffering.Height(4);
-        buffering.IsIndeterminate(true);
-        panel.Children().Append(buffering);
+        Controls::ProgressBar progress;
+        progress.Name(L"BufferingProgressBar");
+        progress.Height(4);
+        progress.IsIndeterminate(true);
+        panel.Children().Append(progress);
         Controls::Grid times;
         times.Name(L"TimeTextGrid");
         for (auto name : { L"TimeElapsedElement", L"TimeRemainingElement" })
@@ -281,10 +281,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         try { if (binding) state = binding->session.PlaybackState(); }
         catch (hresult_error const&) { events.reset(); binding.reset(); playing = false; }
         auto loading = state == media::State::Opening;
-        auto buffering = state == media::State::Buffering;
+        auto isBuffering = state == media::State::Buffering;
         auto disabled = !IsEnabled() || !parent.get();
         go_to_state(disabled ? L"Disabled" : !error.empty() ? L"Error" : loading ? L"Loading" :
-            buffering ? L"Buffering" : L"Normal", transition);
+            isBuffering ? L"Buffering" : L"Normal", transition);
         go_to_state(IsCompact() ? L"CompactMode" : L"NormalMode", transition);
         go_to_state(playing ? L"PauseState" : L"PlayState", transition);
         go_to_state(shown ? L"ControlPanelFadeIn" : L"ControlPanelFadeOut", transition);
@@ -299,7 +299,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             message.Text(error);
             visible(message, !error.empty());
         }
-        visible(part<Element>(L"BufferingProgressBar"), buffering || loading);
+        visible(part<Element>(L"BufferingProgressBar"), isBuffering || loading);
         visible(part<Element>(L"TimeTextGrid"), IsSeekBarVisible() && !IsCompact());
         visible(part<Element>(L"LeftSidePlayBorder"), IsCompact());
         if (auto slider = part<SliderPart>(L"ProgressSlider"))
