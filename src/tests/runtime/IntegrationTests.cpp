@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include <winrt/Microsoft.UI.Private.Controls.h>
 #include "controls/Control/Control.mux.h"
 #include "controls/ControlTemplate/ControlTemplate.mux.h"
 #include "runtime/AutomationPeer/AutomationPeer.mux.h"
@@ -608,6 +609,39 @@ namespace
         CHECK(host.navigate(true) && host.focused.get() == last);
         grid.TabFocusNavigation(ui::Input::KeyboardNavigationMode::Local);
         CHECK(!host.navigate(false) && host.focused.get() == last);
+    }
+
+    void attached_interactions()
+    {
+        namespace interactions = winrt::Microsoft::UI::Private::Controls;
+        Host host({ 120, 60 });
+        controls::Button button;
+        host.content(button);
+        host.render();
+        CHECK(button.Focus(ui::FocusState::Keyboard));
+        interactions::SliderInteraction slider;
+        CHECK(slider.try_as<ui::DependencyObject>());
+        int normal{};
+        button.KeyDown([&](auto&&, auto&&) { ++normal; });
+        button.Interactions().Append(slider.as<ui::InteractionBase>());
+        host.key(Key::Right, true);
+        CHECK(slider.Position() == 1 && normal == 0);
+        button.Interactions().Clear();
+        host.key(Key::Right, true);
+        CHECK(slider.Position() == 1 && normal == 1);
+        interactions::ButtonInteraction action;
+        CHECK(action.try_as<ui::DependencyObject>());
+        int invoked{};
+        action.Invoked([&](auto&&, auto const& args)
+        {
+            CHECK(args.Target() == button);
+            ++invoked;
+        });
+        button.Interactions().Append(action.as<ui::InteractionBase>());
+        host.key(Key::Space, true);
+        CHECK(action.IsPressing() && !button.IsPressed() && !invoked);
+        host.key(Key::Space, false);
+        CHECK(!action.IsPressing() && invoked == 1);
     }
 
     void interaction()
@@ -1307,6 +1341,7 @@ int wmain(int argc, wchar_t** argv) try
         reentrant_route();
         tab_navigation();
         interaction();
+        attached_interactions();
         window_messages();
         pointer_history();
         std::puts("input passed");

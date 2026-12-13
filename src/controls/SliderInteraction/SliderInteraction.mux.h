@@ -5,11 +5,14 @@
 
 #include "Microsoft.UI.Private.Controls.SliderInteraction.g.h"
 #include "runtime/InteractionBase/InteractionBase.mux.h"
+#include "runtime/DependencyObject/DependencyObject.mux.h"
 #include "runtime/Collections/CollectionEvent.h"
 
 namespace winrt::Microsoft::UI::Private::Controls::implementation
 {
-    struct SliderInteraction : SliderInteractionT<SliderInteraction, UI::Xaml::implementation::InteractionBase>
+    // Public SDK metadata derives this private class from DependencyObject.
+    struct SliderInteraction : SliderInteractionT<SliderInteraction, UI::Xaml::implementation::DependencyObject,
+        UI::Xaml::IInteractionBase, UI::Xaml::IInteractionBaseOverrides>, UI::Xaml::implementation::InteractionHandlers
     {
         Events GetSupportedEventsCore() override;
         void OnKeyDown(UI::Xaml::UIElement const&, UI::Xaml::Input::KeyRoutedEventArgs const&) override;

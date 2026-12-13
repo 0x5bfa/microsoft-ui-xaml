@@ -7,10 +7,10 @@
 
 namespace winrt::Microsoft::UI::Xaml::implementation
 {
-    struct InteractionBase : mux::runtime::Tracked<InteractionBase, InteractionBaseT<InteractionBase, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
+    struct InteractionHandlers
     {
         using Events = winrt::Windows::Foundation::Collections::IVectorView<Xaml::RoutedEvent>;
-        Events GetSupportedEvents() { return overridable().GetSupportedEventsCore(); }
+        Events GetSupportedEvents() { return GetSupportedEventsCore(); }
         virtual Events GetSupportedEventsCore() { return nullptr; }
         virtual void OnKeyDown(Xaml::UIElement const&, Input::KeyRoutedEventArgs const&) {}
         virtual void OnKeyUp(Xaml::UIElement const&, Input::KeyRoutedEventArgs const&) {}
@@ -30,5 +30,10 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         virtual void OnDragLeave(Xaml::UIElement const&, Xaml::DragEventArgs const&) {}
         virtual void OnDragOver(Xaml::UIElement const&, Xaml::DragEventArgs const&) {}
         virtual void OnDrop(Xaml::UIElement const&, Xaml::DragEventArgs const&) {}
+    };
+
+    struct InteractionBase : mux::runtime::Tracked<InteractionBase, InteractionBaseT<InteractionBase, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>, InteractionHandlers
+    {
+        Events GetSupportedEvents() { return overridable().GetSupportedEventsCore(); }
     };
 }
