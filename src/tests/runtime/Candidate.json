@@ -179,6 +179,7 @@
   "Controls.Layout": "InitializeForContext UninitializeForContext Measure Arrange IndexBasedLayoutOrientation InvalidateMeasure InvalidateArrange SetIndexBasedLayoutOrientation CreateDefaultItemTransitionProvider",
   "Controls.NonVirtualizingLayout": "InitializeForContextCore UninitializeForContextCore MeasureOverride ArrangeOverride",
   "Controls.VirtualizingLayout": "InitializeForContextCore UninitializeForContextCore MeasureOverride ArrangeOverride OnItemsChangedCore",
+  "Controls.UniformGridLayout": "",
   "Controls.StackLayout": "",
   "Input.CharacterReceivedRoutedEventArgs": "*",
   "Controls.ItemsRepeaterScrollHost": "ScrollViewer CurrentAnchor HorizontalAnchorRatio VerticalAnchorRatio",
