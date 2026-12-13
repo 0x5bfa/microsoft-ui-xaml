@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/DebugSettings/DebugSettings.mux.h"
 #include "controls/FlyoutBase/FlyoutBase.mux.h"
 #include "XamlReader.mux.h"
 #include "Syntax.h"
@@ -73,7 +74,9 @@ namespace mux::runtime::markup::syntax
                 using App = xaml::implementation::Application;
                 if (auto app = App::Current(); app && app.Resources().HasKey(key)) return app.Resources().Lookup(key);
                 if (auto system = App::system_resources(); system && system.HasKey(key)) return system.Lookup(key);
-                throw hresult_invalid_argument(L"Missing resource '" + name + L"'");
+                auto message = L"Missing resource '" + name + L"'";
+                xaml::implementation::DebugSettings::resource_failed(message);
+                throw hresult_invalid_argument(message);
             }
 
             void register_name(Object const& target, hstring const& name)

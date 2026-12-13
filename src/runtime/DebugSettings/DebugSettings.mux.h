@@ -14,7 +14,9 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         bool m_EnableFrameRateCounter{};
         bool IsBindingTracingEnabled() { return m_IsBindingTracingEnabled; }
         void IsBindingTracingEnabled(bool value) { m_IsBindingTracingEnabled = value; }
-        bool m_IsBindingTracingEnabled{};
+        bool m_IsBindingTracingEnabled{ true };
+        static void binding_failed(hstring const& path, std::wstring_view member);
+        static void resource_failed(hstring const& message);
         bool IsTextPerformanceVisualizationEnabled() { return m_IsTextPerformanceVisualizationEnabled; }
         void IsTextPerformanceVisualizationEnabled(bool value) { m_IsTextPerformanceVisualizationEnabled = value; }
         bool m_IsTextPerformanceVisualizationEnabled{};

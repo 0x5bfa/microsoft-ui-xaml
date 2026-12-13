@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/DebugSettings/DebugSettings.mux.h"
 #include "runtime/Application/Application.mux.h"
 #include "runtime/Binding/Binding.mux.h"
 #include "runtime/BindingExpression/BindingExpression.mux.h"
@@ -311,6 +312,7 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
             value = converter ? converted_value(descriptor(dp).xbfProperty, value, previous) : binding_value(dp, value, previous);
         if (!found || value == unset_value())
         {
+            Xaml::implementation::DebugSettings::binding_failed(path, descriptor(dp).name);
             value = data->hasFallbackValue ? binding_value(dp, binding.FallbackValue(), previous) : unset_value();
             if (value == unset_value()) { owner.ClearValue(dp); return; }
         }

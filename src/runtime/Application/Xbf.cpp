@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/DebugSettings/DebugSettings.mux.h"
 #include "controls/FlyoutBase/FlyoutBase.mux.h"
 #include <winrt/Windows.Media.Playback.h>
 #include "controls/Control/Control.mux.h"
@@ -671,7 +672,9 @@ namespace mux::runtime
                 return app.Resources().Lookup(key);
             if (auto system = xaml::implementation::Application::system_resources(); system && system.HasKey(key))
                 return system.Lookup(key);
-            throw hresult_out_of_bounds(L"Missing XBF resource " + unbox_value<hstring>(key));
+            auto message = L"Missing XBF resource " + unbox_value<hstring>(key);
+            xaml::implementation::DebugSettings::resource_failed(message);
+            throw hresult_out_of_bounds(message);
         }
 
         void dictionary(Reader& nodes, Dictionary const& value, Resources const& scope, markup::Namespaces const& namespaces)

@@ -300,6 +300,8 @@
   "Data.PropertyChangedEventArgs": "*",
   "ApplicationInitializationCallbackParams": "*",
   "LaunchActivatedEventArgs": "*",
+  "BindingFailedEventArgs": "*",
+  "XamlResourceReferenceFailedEventArgs": "*",
   "DebugSettings": "EnableFrameRateCounter IsBindingTracingEnabled IsTextPerformanceVisualizationEnabled FailFastOnErrors IsXamlResourceReferenceTracingEnabled LayoutCycleTracingLevel LayoutCycleDebugBreakLevel",
   "Controls.XamlControlsResources": "EnsureRevealLights",
   "Controls.NavigationViewDisplayModeChangedEventArgs": "*",
