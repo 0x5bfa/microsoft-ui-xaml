@@ -1,0 +1,7 @@
+{
+  "WindowActivatedEventArgs": "*",
+  "WindowCreatedEventArgs": "*",
+  "WindowEventArgs": "*",
+  "WindowSizeChangedEventArgs": "*",
+  "WindowVisibilityChangedEventArgs": "*"
+}
