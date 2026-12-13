@@ -36,6 +36,8 @@
   "Data.BindingExpressionBase": "*",
   "Data.BindingExpression": "*",
   "DispatcherTimer": "*",
+  "DataTemplateKey": "*",
+  "TargetPropertyPath": "*",
   "PropertyPath": "*",
   "RoutedEvent": "*",
   "CornerRadiusHelper": "*",
