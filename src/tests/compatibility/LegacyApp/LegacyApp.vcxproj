@@ -11,16 +11,19 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ItemGroup>
     <ProjectReference Include="$(WinUIRepository)src\projection\WinUI.Metadata.vcxproj" ReferenceOutputAssembly="false" LinkLibraryDependencies="false" />
-    <ProjectReference Include="$(WinUIRepository)src\compiler\WinUI.Compiler.csproj" ReferenceOutputAssembly="false" LinkLibraryDependencies="false" />
-    <ProjectReference Include="$(WinUIRepository)src\tools\WinUI.CodeGen\WinUI.CodeGen.csproj" ReferenceOutputAssembly="false" LinkLibraryDependencies="false" />
+    <ProjectReference Include="$(WinUIRepository)src\compiler\WinUI.Compiler.csproj" Private="false" ReferenceOutputAssembly="false" LinkLibraryDependencies="false" />
+    <ProjectReference Include="$(WinUIRepository)src\tools\WinUI.CodeGen\WinUI.CodeGen.csproj" Private="false" ReferenceOutputAssembly="false" LinkLibraryDependencies="false" />
   </ItemGroup>
   <Import Project="$(WinUIDirectory)Native.Code.props" />
   <Import Project="$(WinUIDirectory)Client.props" />
   <ItemGroup>
     <ClCompile Include="LegacyApp.cpp" />
-    <ClInclude Include="View.h;pch.h" />
+    <ClInclude Include="View.h" />
+    <ClInclude Include="pch.h" />
     <AppIdl Include="View.idl" />
-    <XamlPage Include="View.xaml;Custom.xaml;Scene.xaml" />
+    <XamlPage Include="View.xaml" />
+    <XamlPage Include="Custom.xaml" />
+    <XamlPage Include="Scene.xaml" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <Import Project="$(WinUIDirectory)Xaml.targets" />

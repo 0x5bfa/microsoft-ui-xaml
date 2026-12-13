@@ -15,7 +15,9 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.Windows.CsWinRT" Version="[$(WinUICsWinRTVersion)]" />
   </ItemGroup>
-  <Target Name="AcquireCsWinRT" BeforeTargets="CollectPackageReferences"
+  <!-- Projection owns acquisition. Its referencing clients join the same restore
+       graph before NuGet resolves packages, so parallel restore downloads once. -->
+  <Target Name="AcquireCsWinRT"
           Condition="!Exists('$(WinUICsWinRTFeed)\$(WinUICsPackage)')">
     <PropertyGroup>
       <ArchiveFolder>$(WinUIObj)download</ArchiveFolder>
@@ -30,7 +32,9 @@
     <Unzip SourceFiles="$(ArchiveFolder)\CsWinRT.zip" DestinationFolder="$(ArchiveFolder)" />
     <Copy SourceFiles="$(ArchiveFolder)\$(WinUICsPackage)" DestinationFolder="$(WinUICsWinRTFeed)" SkipUnchangedFiles="true" />
   </Target>
-  <Target Name="VerifyCsWinRT" BeforeTargets="PrepareForBuild;CollectPackageReferences" DependsOnTargets="AcquireCsWinRT">
+  <Target Name="RestoreCsWinRT" BeforeTargets="CollectPackageReferences" Condition="'$(MSBuildProjectName)' == 'Projection'"
+          DependsOnTargets="VerifyCsWinRT" />
+  <Target Name="VerifyCsWinRT" BeforeTargets="PrepareForBuild" DependsOnTargets="AcquireCsWinRT">
     <GetFileHash Files="$(WinUICsWinRTFeed)\$(WinUICsPackage)">
       <Output TaskParameter="Hash" PropertyName="CsWinRTHash" />
     </GetFileHash>

@@ -1,0 +1,7 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project>
+  <ItemGroup>
+    <ClCompile Include="*\*.mux.cpp;..\controls\*\*.mux.cpp" />
+    <ClInclude Include="*\*.mux.h;..\controls\*\*.mux.h;WinRT\Runtime.h" />
+  </ItemGroup>
+</Project>

@@ -49,9 +49,8 @@
     <ClCompile Include="Application\Startup.cpp" />
     <ClCompile Include="AutomationPeer\Automation.cpp" />
     <ClCompile Include="AutomationPeer\Provider.cpp" />
-    <ClCompile Include="*\*.mux.cpp;..\controls\*\*.mux.cpp" />
-    <ClInclude Include="*\*.mux.h;..\controls\*\*.mux.h;WinRT\Runtime.h" />
   </ItemGroup>
+  <Import Project="$(WinUIDirectory)RuntimeComponents.props" />
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <Target Name="PublishRuntimeObjects" AfterTargets="Build">
     <WriteLinesToFile File="$(WinUICandidate)runtime.objects"

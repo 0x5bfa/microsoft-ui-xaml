@@ -15,7 +15,8 @@
   <Import Project="$(WinUIDirectory)Native.Code.props" />
   <Import Project="$(WinUIDirectory)Client.props" />
   <ItemGroup>
-    <ClCompile Include="IslandApp.cpp;Metadata.cpp" />
+    <ClCompile Include="IslandApp.cpp" />
+    <ClCompile Include="Metadata.cpp" />
     <ClInclude Include="WindowPixels.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
