@@ -1,0 +1,128 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project>
+  <!-- The caller supplies the candidate properties, merged internal WinMDs and compiler tools. -->
+  <Import Project="$(WinUIRepository)Directory.Packages.props" Condition="'$(WinUIWinUIDetailsVersion)' == ''" />
+  <Import Project="$(WinUIDirectory)Dependencies.props" Condition="'$(WinUIIXP)' == ''" />
+  <Import Project="$(WinUIRepository)src\resources\ResourceInputs.props" />
+  <PropertyGroup>
+    <_WinUIResourceRoot>$(WinUIRepository)src\resources\</_WinUIResourceRoot>
+    <_WinUIResourceObj>$(WinUIResources)obj\</_WinUIResourceObj>
+    <_WinUIResourceXaml>$(WinUIResources)xaml\</_WinUIResourceXaml>
+    <_WinUIResourceNative>$(WinUIResources)native\</_WinUIResourceNative>
+    <_WinUIResourceTargets>$(MSBuildThisFileFullPath)</_WinUIResourceTargets>
+  </PropertyGroup>
+  <ItemGroup>
+    <_WinUIResourceMetadata Include="$(WinUIMetadata)internal\Microsoft.UI.Xaml.winmd;$(WinUIMetadata)internal\Microsoft.UI.winmd;$(WinUIMetadata)internal\Microsoft.UI.Private.winmd" />
+    <_WinUIResourceMetadata Include="$(WinUIMetadata)internal\Microsoft.Foundation.winmd;$(WinUIMetadata)internal\Microsoft.Graphics.winmd;$(WinUIMetadata)internal\XamlPrivateDeclarations.winmd;@(DependencyMetadata)" />
+    <_WinUIResourceTools Include="$(WinUICodeGen);$(WinUITools)XamlCompiler.exe;$(WinUITools)x64\GenXbf.dll" />
+    <_WinUIRuntimeSource Include="$(_WinUIResourceRoot)System\generic*.xaml;$(_WinUIControls)*\*.xaml" />
+    <_WinUIDensitySource Include="$(_WinUIResourceRoot)DensityStyles\Compact.xaml;$(_WinUIResourceRoot)DensityStyles\CompactDatePickerTimePickerFlyout.xaml" />
+    <_WinUIThemeName Include="generic;generic_perf2026;themeresources;themeresources_perf2026" />
+    <_WinUIThemeName Include="compact_themeresources" Condition="'$(WinUIChannel)' == 'Preview'" />
+
+    <_WinUIResourcePage Include="$(_WinUIResourceXaml)System\Styles.xaml;$(_WinUIResourceXaml)System\Styles_perf2026.xaml;$(_WinUIResourceXaml)System\ThemeResources.xaml;$(_WinUIResourceXaml)System\ThemeResources_perf2026.xaml" Group="System">
+      <RelativePath>System\%(Filename).xbf</RelativePath>
+    </_WinUIResourcePage>
+    <_WinUIResourcePage Include="@(_WinUIThemeName->'$(_WinUIResourceXaml)Controls\%(Identity).xaml')" Group="Controls">
+      <RelativePath>Microsoft.UI.Xaml\Themes\%(Filename).xbf</RelativePath>
+    </_WinUIResourcePage>
+    <_WinUIResourcePage Include="@(_WinUIDensitySource->'$(_WinUIResourceXaml)Controls\%(Filename).xaml')" Group="Controls">
+      <RelativePath>Microsoft.UI.Xaml\DensityStyles\%(Filename).xbf</RelativePath>
+    </_WinUIResourcePage>
+    <_WinUIResourcePage Include="@(_WinUIThemeName->'$(_WinUIResourceXaml)Tabular\%(Identity).xaml')" Group="Tabular" Condition="'$(WinUIChannel)' == 'Preview'">
+      <RelativePath>Microsoft.UI.Xaml.Controls.Tabular\Themes\%(Filename).xbf</RelativePath>
+    </_WinUIResourcePage>
+    <_WinUIResourceIndex Include="Microsoft.UI.Xaml.Controls.pri" RelativePath="Microsoft.UI.Xaml.Controls.pri" Group="Controls" Map="Microsoft.UI.Xaml" />
+    <_WinUIResourceIndex Include="Microsoft.UI.Xaml.Controls.Tabular.pri" RelativePath="Microsoft.UI.Xaml.Controls.Tabular.pri" Group="Tabular" Map="Microsoft.UI.Xaml.Controls.Tabular" Condition="'$(WinUIChannel)' == 'Preview'" />
+
+    <!-- Public item lists are available even when all targets are up to date. -->
+    <WinUIResourceDesign Include="$(_WinUIResourceXaml)Design\generic.xaml" RelativePath="Themes\generic.xaml" />
+    <_WinUIResourceFiles Include="@(_WinUIResourcePage);@(_WinUIAsset)" />
+    <WinUIResourcePayload Include="@(_WinUIResourceFiles->'$(_WinUIResourceNative)%(RelativePath)');@(_WinUIResourceIndex->'$(_WinUIResourceNative)%(RelativePath)')" />
+  </ItemGroup>
+
+  <UsingTask TaskName="GenerateWinUIThemes" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <Task>
+      <Reference Include="System.Xml" />
+      <Reference Include="System.Xml.Linq" />
+      <Code Type="Class" Language="cs" Source="$(_WinUIResourceRoot)GenerateWinUIThemes.cs" />
+    </Task>
+  </UsingTask>
+  <UsingTask TaskName="GenerateWinUIPriConfig" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <Task>
+      <Reference Include="System.Xml" />
+      <Reference Include="System.Xml.Linq" />
+      <Code Type="Class" Language="cs" Source="$(_WinUIResourceRoot)GenerateWinUIPriConfig.cs" />
+    </Task>
+  </UsingTask>
+
+  <Target Name="_PrepareWinUIResources">
+    <Error Condition="'$(WinUIChannel)' != 'Preview' and '$(WinUIChannel)' != 'Final'" Text="Unsupported resource channel $(WinUIChannel)." />
+    <MakeDir Directories="$(_WinUIResourceObj);$(_WinUIResourceNative)" />
+    <!-- Track additions and removals as well as timestamps of the individual inputs. -->
+    <WriteLinesToFile File="$(_WinUIResourceObj)themes.txt" Lines="$(WinUIChannel);@(_WinUIRuntimeSource);@(_WinUIThemeSource);@(_WinUIDensitySource)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <WriteLinesToFile File="$(_WinUIResourceObj)strings.txt" Lines="@(_WinUIString)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+  </Target>
+
+  <Target Name="GenerateWinUIResourceXaml" DependsOnTargets="_PrepareWinUIResources"
+          Inputs="$(_WinUIResourceTargets);$(_WinUIResourceRoot)GenerateWinUIThemes.cs;$(_WinUIResourceRoot)ResourceInputs.props;$(_WinUIResourceObj)themes.txt;@(_WinUIRuntimeSource);@(_WinUIThemeSource);@(_WinUIDensitySource)"
+          Outputs="@(_WinUIResourcePage);@(WinUIResourceDesign)">
+    <GenerateWinUIThemes ResourceRoot="$(_WinUIResourceRoot)" ControlsRoot="$(_WinUIControls)" OutputRoot="$(_WinUIResourceXaml)" Channel="$(WinUIChannel)" Sources="@(_WinUIThemeSource)" />
+    <Copy SourceFiles="@(_WinUIDensitySource)" DestinationFolder="$(_WinUIResourceXaml)Controls" />
+    <Touch Files="@(_WinUIDensitySource->'$(_WinUIResourceXaml)Controls\%(Filename).xaml')" />
+  </Target>
+
+  <!-- Keep the compiler's two-pass state separate for identically named dictionaries. -->
+  <UsingTask TaskName="PrepareWinUIResourceCompiler" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <DirectoryPath ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        foreach (string pass in new[] { "1", "2" })
+        {
+            string input = System.IO.File.ReadAllText(System.IO.Path.Combine(DirectoryPath, "in" + pass + ".json"));
+            const string flags = "\"CodeGenerationControlFlags\":\"\"";
+            if (!input.Contains(flags))
+            {
+                Log.LogError("Expected the WinUI.CodeGen XAML input flags for pass " + pass);
+                return false;
+            }
+            input = input.Replace(flags, "\"CodeGenerationControlFlags\":\"NoPageCodeGen;NoTypeInfoCodeGen\",\"DisableXbfLineInfo\":true");
+            System.IO.File.WriteAllText(System.IO.Path.Combine(DirectoryPath, "resources" + pass + ".json"), input);
+        }
+      ]]></Code>
+    </Task>
+  </UsingTask>
+  <Target Name="CompileWinUIResourceXbf" DependsOnTargets="GenerateWinUIResourceXaml"
+          Inputs="@(_WinUIResourcePage);@(_WinUIResourceTools);@(_WinUIResourceMetadata);$(_WinUIResourceTargets)"
+          Outputs="$(_WinUIResourceObj)%(_WinUIResourcePage.Group)\compiled.stamp;@(_WinUIResourcePage->'$(_WinUIResourceObj)%(Group)\generated\%(Filename).xbf')">
+    <PropertyGroup>
+      <_WinUICompileDir>$(_WinUIResourceObj)%(_WinUIResourcePage.Group)\</_WinUICompileDir>
+    </PropertyGroup>
+    <MakeDir Directories="$(_WinUICompileDir)" />
+    <WriteLinesToFile File="$(_WinUICompileDir)references.txt" Lines="@(_WinUIResourceMetadata)" Overwrite="true" />
+    <WriteLinesToFile File="$(_WinUICompileDir)pages.txt" Lines="@(_WinUIResourcePage->'%(FullPath)')" Overwrite="true" />
+    <Exec Command="dotnet &quot;$(WinUICodeGen)&quot; xaml &quot;$(_WinUIResourceRoot)WinUI.Resources.proj&quot; &quot;$(_WinUICompileDir).&quot; &quot;$(WinUISdkRoot).&quot; $(WinUISdkVersion) &quot;$(WinUITools).&quot;" />
+    <PrepareWinUIResourceCompiler DirectoryPath="$(_WinUICompileDir)" />
+    <Exec WorkingDirectory="$(_WinUICompileDir)" Command="&quot;$(WinUITools)XamlCompiler.exe&quot; resources1.json out1.json" />
+    <Exec WorkingDirectory="$(_WinUICompileDir)" Command="&quot;$(WinUITools)XamlCompiler.exe&quot; resources2.json out2.json" />
+    <Touch Files="@(_WinUIResourcePage->'$(_WinUICompileDir)generated\%(Filename).xbf')" />
+    <Touch Files="$(_WinUICompileDir)compiled.stamp" AlwaysCreate="true" />
+  </Target>
+
+  <Target Name="StageWinUIResourceFiles" DependsOnTargets="CompileWinUIResourceXbf">
+    <Copy SourceFiles="@(_WinUIResourcePage->'$(_WinUIResourceObj)%(Group)\generated\%(Filename).xbf')"
+          DestinationFiles="@(_WinUIResourcePage->'$(_WinUIResourceNative)%(RelativePath)')" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(_WinUIAsset)" DestinationFiles="@(_WinUIAsset->'$(_WinUIResourceNative)%(RelativePath)')" SkipUnchangedFiles="true" />
+  </Target>
+
+  <Target Name="GenerateWinUIResourcePri" DependsOnTargets="StageWinUIResourceFiles"
+          Inputs="$(_WinUIResourceTargets);$(_WinUIResourceRoot)GenerateWinUIPriConfig.cs;$(_WinUIResourceRoot)ResourceInputs.props;$(WinUISdkBin)makepri.exe;$(_WinUIResourceObj)strings.txt;@(_WinUIString);@(_WinUIResourceFiles->'$(_WinUIResourceNative)%(RelativePath)')"
+          Outputs="@(_WinUIResourceIndex->'$(_WinUIResourceNative)%(RelativePath)')">
+    <GenerateWinUIPriConfig OutputRoot="$(_WinUIResourceObj)" NativeRoot="$(_WinUIResourceNative)" Indexes="@(_WinUIResourceIndex)" Strings="@(_WinUIString)" Pages="@(_WinUIResourcePage)" Assets="@(_WinUIAsset)" />
+    <Exec Command="&quot;$(WinUISdkBin)makepri.exe&quot; new /pr &quot;$(_WinUIResourceNative).&quot; /cf &quot;$(_WinUIResourceObj)%(_WinUIResourceIndex.Group)\priconfig.xml&quot; /in &quot;%(_WinUIResourceIndex.Map)&quot; /of &quot;$(_WinUIResourceNative)%(_WinUIResourceIndex.RelativePath)&quot; /o" />
+  </Target>
+
+  <Target Name="BuildWinUIResources" DependsOnTargets="GenerateWinUIResourcePri" Returns="@(WinUIResourcePayload)" />
+</Project>

@@ -1,0 +1,8 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project DefaultTargets="BuildWinUIResources">
+  <PropertyGroup>
+    <WinUICandidateProject>true</WinUICandidateProject>
+  </PropertyGroup>
+  <Import Project="..\..\Directory.Build.props" />
+  <Import Project="$(WinUIDirectory)Resources.targets" />
+</Project>
