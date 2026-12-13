@@ -1,0 +1,4 @@
+{
+  "Controls.CommandingContainer": "NotifyContextChanged",
+  "Controls.CommandingContextChangedEventArgs": "*"
+}
