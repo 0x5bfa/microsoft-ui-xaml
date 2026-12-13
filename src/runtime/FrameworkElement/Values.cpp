@@ -431,6 +431,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 
     void ResourceDictionary::refresh()
     {
+        if (loading) return;
         std::erase_if(watchers, [](auto& w) { return !w.get(); });
         auto copy = watchers;
         for (auto& w : copy) if (auto fe = w.get()) get_self<FrameworkElement>(fe)->refresh_resources();
@@ -560,7 +561,30 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 
     void ResourceDictionary::Source(Uri const& value)
     {
-        if (value) Xaml::Application::LoadComponent(get_strong().as<Object>(), value);
-        source = value;
+        if (loading) throw hresult_illegal_method_call();
+        auto branches = themes.get();
+        auto map = branches ? get_self<ResourceDictionary>(branches) : nullptr;
+        auto reset = [&]
+        {
+            loading = false;
+            if (map) map->loading = false;
+            refresh();
+        };
+        loading = true;
+        try
+        {
+            if (map)
+            {
+                map->loading = true;
+                map->Clear();
+            }
+            if (merged) merged.Clear();
+            Clear();
+            source = nullptr;
+            if (value) Xaml::Application::LoadComponent(get_strong().as<Object>(), value);
+            source = value;
+        }
+        catch (...) { reset(); throw; }
+        reset();
     }
 }

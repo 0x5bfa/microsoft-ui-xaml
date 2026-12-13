@@ -101,7 +101,37 @@ namespace
 
     struct App : xaml::ApplicationT<App, xaml::Markup::IXamlMetadataProvider>
     {
-        static inline bool custom{}, checkThemes{};
+        static inline std::wstring_view scenario;
+        static void verify_resources()
+        {
+            xaml::Controls::XamlControlsResources resources;
+            auto height = [&] { return unbox_value<double>(resources.Lookup(box_value(L"ListViewItemMinHeight"))); };
+            auto original = resources.Source().AbsoluteUri();
+            CHECK(original == L"ms-appx:///Microsoft.UI.Xaml/Themes/themeresources.xaml");
+            CHECK(!resources.UseCompactResources() && resources.ThemeDictionaries().Size() == 3);
+            auto initial = resources.Size();
+            CHECK(height() == 40);
+            hresult result{};
+            try { resources.UseCompactResources(true); }
+            catch (hresult_error const& error) { result = error.code(); }
+            std::printf("switch %08X %d %u %ls\n", unsigned(result), resources.UseCompactResources(),
+                resources.Size(), resources.Source().AbsoluteUri().c_str());
+            CHECK(result == S_OK || result == E_INVALIDARG);
+            if (result == S_OK)
+            {
+                CHECK(resources.UseCompactResources() && resources.ThemeDictionaries().Size() == 3);
+                CHECK(resources.Source().AbsoluteUri() == L"ms-appx:///Microsoft.UI.Xaml/Themes/compact_themeresources.xaml");
+                CHECK(height() == 32);
+            }
+            else CHECK(resources.Source().AbsoluteUri() == original && height() == 40);
+            auto compact = resources.UseCompactResources();
+            resources.UseCompactResources(false);
+            CHECK(!resources.UseCompactResources() && resources.Source().AbsoluteUri() == original);
+            CHECK(height() == 40 && resources.ThemeDictionaries().Size() == 3);
+            std::printf("restored size %u\n", resources.Size());
+            std::printf("result resources %u %08X %d %g\n", initial, unsigned(result), compact, height());
+        }
+
         static void verify_themes()
         {
             auto resources = xaml::ResourceDictionary();
@@ -149,8 +179,8 @@ namespace
             CHECK(app.DispatcherShutdownMode() == xaml::DispatcherShutdownMode::OnLastWindowClose);
             CHECK(app.Resources() && app.Resources() == app.Resources());
             CHECK(app.DebugSettings() && app.DebugSettings() == app.DebugSettings());
-            if (custom) CHECK(verify_custom_resource());
-            if (checkThemes)
+            if (scenario == L"metadata") CHECK(verify_custom_resource());
+            if (scenario == L"themes")
             {
                 verify_themes();
                 auto parent = xaml::Controls::Grid();
@@ -174,15 +204,16 @@ namespace
             auto queue = Microsoft::UI::Dispatching::DispatcherQueue::GetForCurrentThread();
             CHECK(queue.TryEnqueue([]
             {
+                if (scenario == L"resources") verify_resources();
                 sequence += 'Q';
                 xaml::Application::Current().Exit();
             }));
         }
     };
 
-    void application(bool custom)
+    void application(std::wstring_view scenario)
     {
-        App::custom = custom;
+        App::scenario = scenario;
         CHECK(!xaml::Application::Current());
         xaml::Application::Start([](auto const& args)
         {
@@ -192,15 +223,15 @@ namespace
             CHECK(xaml::Application::Current());
         });
         CHECK(!xaml::Application::Current());
-        if (custom)
+        if (scenario == L"metadata" || scenario == L"resources")
         {
             // The legacy process-wide metadata cache can still own the outer after
             // the queue has stopped. Preserve the release point in the trace.
             std::printf("metadata lifetime %s\n", App::sequence.c_str());
             CHECK(App::sequence == "SCLQR" || (!factory && App::sequence == "SCLQ"));
-            std::puts("result metadata LegacyApp.Metric Label");
+            if (scenario == L"metadata") std::puts("result metadata LegacyApp.Metric Label");
         }
-        else if (App::checkThemes)
+        else if (scenario == L"themes")
         {
             std::printf("theme notifications %s\n", App::sequence.c_str());
             CHECK(App::sequence == "SCLQTTR");
@@ -673,8 +704,7 @@ int wmain(int argc, wchar_t** argv) try
         winrt_activation_handler = activate;
     }
     auto scenario = std::wstring_view(argv[1]);
-    App::checkThemes = scenario == L"themes";
-    if (scenario == L"app" || scenario == L"metadata" || App::checkThemes) application(scenario == L"metadata");
+    if (scenario == L"app" || scenario == L"metadata" || scenario == L"themes" || scenario == L"resources") application(scenario);
     else if (scenario == L"pixels") pixels();
     else if (scenario == L"keyboard") keyboard();
     else if (scenario == L"focus") transfer_focus();

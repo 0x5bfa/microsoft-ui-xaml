@@ -73,7 +73,7 @@ function Write-AuthoringMetadata([string] $Group, [string] $Name) {
         if ((Get-FileHash public.txt).Hash -ne (Get-FileHash original.txt).Hash) {
             throw "Public metadata drift in $Name. Compare original.txt and public.txt in $mid."
         }
-        @{ Contract = "$mid\public.winmd"; Authoring = "$mid\internal.winmd" }
+        @{ Contract = "$mid\public.winmd"; Authoring = "$mid\internal.winmd"; Preview = $flags -contains 'MUX_PRERELEASE' }
     } finally { Pop-Location }
 }
 
@@ -138,6 +138,8 @@ try {
     $cc = @('/nologo','/c','/std:c++20','/EHsc','/permissive-','/Zc:__cplusplus','/bigobj','/MD','/W3','/Od',
         "/I$Output\gen","/I$Output\deps","/I$Output\mux","/I$src","/I$src\runtime\WinRT",
         "/I$(Get-ProductDependency 'microsoft.frameworkudk\*\include')")
+    if (@($pairs.Preview | Select-Object -Unique).Count -ne 1) { throw 'Inconsistent product channels in IDL inputs' }
+    if ($pairs[0].Preview) { $cc += '/DMUX_PRERELEASE' }
     $pch = "/Fp$Output\Runtime.pch"
     $objects = @()
     foreach ($file in 'runtime\lifetime\Lifetime','runtime\DependencyProperty\Property',

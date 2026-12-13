@@ -43,8 +43,11 @@ try {
     foreach ($key in $original.Keys) { [Environment]::SetEnvironmentVariable($key, $original[$key]) }
 }
 
-$theme = "$ProductRoot\BuildOutput\obj\amd64chk\src\controls\dll\generated\Themes\themeresources.xbf"
-$themeHash = (Get-FileHash -LiteralPath $theme).Hash
+$themes = "$ProductRoot\BuildOutput\obj\amd64chk\src\controls\dll\generated\Themes"
+$files = @('themeresources','generic','themeresources_perf2026','generic_perf2026')
+if ($package.Channel -eq 'Preview') { $files += 'compact_themeresources' }
+$hashes = @{}
+foreach ($name in $files) { $hashes[$name] = (Get-FileHash -LiteralPath "$themes\$name.xbf").Hash }
 
 function Invoke-IslandClient([string] $Name, [string[]] $Arguments) {
     $native = 'runtimes/win10-x64/native/'
@@ -65,16 +68,21 @@ function Invoke-IslandClient([string] $Name, [string[]] $Arguments) {
     }
     if ($Name -eq 'old') { Copy-Item "$dir\Microsoft.UI.Xaml.Controls.pri" "$dir\resources.pri" }
     Copy-Item "$Output\IslandApp.exe","$Client\obj\generated\Custom.xbf","$Client\obj\generated\Scene.xbf" $dir
-    Copy-Item -LiteralPath $theme -Destination $dir
-    if ((Get-FileHash "$dir\themeresources.xbf").Hash -cne $themeHash) { throw 'Theme resource mismatch' }
+    $folder = "$dir\Microsoft.UI.Xaml\Themes"
+    [void][IO.Directory]::CreateDirectory($folder)
+    foreach ($item in $hashes.Keys) {
+        Copy-Item -LiteralPath "$themes\$item.xbf" -Destination $folder
+        if ((Get-FileHash "$folder\$item.xbf").Hash -cne $hashes[$item]) { throw "Theme mismatch for $item" }
+    }
+    Copy-Item -LiteralPath "$folder\themeresources.xbf" -Destination $dir
     Push-Location $dir
     try {
         $PSNativeCommandUseErrorActionPreference = $false
-        foreach ($scenario in 'hidden','visible','sequential','concurrent','app','metadata','themes','pixels','automation','keyboard','focus') {
+        foreach ($scenario in 'hidden','visible','sequential','concurrent','app','metadata','themes','pixels','automation','keyboard','focus','resources') {
             $lines = @(& .\IslandApp.exe $scenario @Arguments)
             $status = $LASTEXITCODE
             $lines | Set-Content "$dir\$scenario.log"
-            if ($scenario -eq 'metadata') {
+            if ($scenario -in 'metadata','resources') {
                 $lifetime = @($lines -cmatch '^metadata lifetime ')
                 if ($lifetime.Count -ne 1) { throw "Missing metadata lifetime record for $Name" }
                 Write-Host "$Name $lifetime"
@@ -84,6 +92,14 @@ function Invoke-IslandClient([string] $Name, [string[]] $Arguments) {
             }
             $results = @($lines -cmatch "^result $scenario ")
             if ($status -ne 0 -or $results.Count -ne 1) { throw "$Name/$scenario exited with $status. See $dir\$scenario.log" }
+            if ($scenario -eq 'resources') {
+                $expected = if ($package.Channel -eq 'Preview') { '00000000' } else { '80070057' }
+                if ($results[0] -cne "result resources 716 $expected 1 40") { throw "Unexpected compact resource result for $Name" }
+                if ($lines -cnotcontains 'restored size 716') {
+                    if ($Name -ne 'old') { throw 'Incorrect dictionary size after restoring theme' }
+                    Write-Warning 'Legacy dictionary size reflects previously realized keys after a source change.'
+                }
+            }
             $results[0]
         }
     } finally { Pop-Location }

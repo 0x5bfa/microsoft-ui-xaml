@@ -80,5 +80,6 @@
   "Data.PropertyChangedEventArgs": "*",
   "ApplicationInitializationCallbackParams": "*",
   "LaunchActivatedEventArgs": "*",
-  "DebugSettings": "EnableFrameRateCounter IsBindingTracingEnabled IsTextPerformanceVisualizationEnabled FailFastOnErrors IsXamlResourceReferenceTracingEnabled LayoutCycleTracingLevel LayoutCycleDebugBreakLevel"
+  "DebugSettings": "EnableFrameRateCounter IsBindingTracingEnabled IsTextPerformanceVisualizationEnabled FailFastOnErrors IsXamlResourceReferenceTracingEnabled LayoutCycleTracingLevel LayoutCycleDebugBreakLevel",
+  "Controls.XamlControlsResources": "EnsureRevealLights"
 }

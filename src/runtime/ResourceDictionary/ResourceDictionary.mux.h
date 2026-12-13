@@ -21,7 +21,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         bool HasKey(Object const& key);
         Xaml::ResourceDictionary find(Object const& key, Xaml::FrameworkElement const& target = nullptr);
         Object lookup_local(hstring const& name);
-        bool themeMap{};
+        bool themeMap{}, loading{};
         auto GetView()
         {
             while (!deferred.empty()) Lookup(box_value(deferred.begin()->first));
