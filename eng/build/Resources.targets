@@ -10,8 +10,16 @@
     <_WinUIResourceXaml>$(WinUIResources)xaml\</_WinUIResourceXaml>
     <_WinUIResourceNative>$(WinUIResources)native\</_WinUIResourceNative>
     <_WinUIResourceTargets>$(MSBuildThisFileFullPath)</_WinUIResourceTargets>
+    <WinUILocalizationVersion Condition="'$(WinUILocalizationVersion)' == ''">3.0.0-experimental.261006.0</WinUILocalizationVersion>
+    <WinUILocalizationRoot Condition="'$(WinUILocalizationRoot)' == ''">$(WinUICache)microsoft.internal.winuilocalizationresources\$(WinUILocalizationVersion)</WinUILocalizationRoot>
   </PropertyGroup>
   <ItemGroup>
+    <_WinUILanguageModule Include="$(WinUILocalizationRoot)\**\Microsoft.UI.Xaml.dll.mui" Table="Core" />
+    <_WinUILanguageModule Include="$(WinUILocalizationRoot)\**\Microsoft.UI.Xaml.Phone.dll.mui" Table="Phone" />
+    <_WinUILocaleDir Include="@(_WinUIString->DirectoryName())" />
+    <_WinUILocaleName Include="@(_WinUILocaleDir->'%(Filename)')" />
+    <_WinUILocale Include="@(_WinUILocaleName->Distinct())" />
+    <_WinUIFrameworkString Include="@(_WinUILocale->'$(_WinUIResourceObj)languages\%(Identity)\Resources.resw')" Group="Controls" />
     <_WinUIResourceMetadata Include="$(WinUIMetadata)internal\Microsoft.UI.Xaml.winmd;$(WinUIMetadata)internal\Microsoft.UI.winmd;$(WinUIMetadata)internal\Microsoft.UI.Private.winmd" />
     <_WinUIResourceMetadata Include="$(WinUIMetadata)internal\Microsoft.Foundation.winmd;$(WinUIMetadata)internal\Microsoft.Graphics.winmd;$(WinUIMetadata)internal\XamlPrivateDeclarations.winmd;@(DependencyMetadata)" />
     <_WinUIResourceTools Include="$(WinUICodeGen);$(WinUITools)XamlCompiler.exe;$(WinUITools)x64\GenXbf.dll" />
@@ -55,13 +63,29 @@
       <Code Type="Class" Language="cs" Source="$(_WinUIResourceRoot)GenerateWinUIPriConfig.cs" />
     </Task>
   </UsingTask>
+  <UsingTask TaskName="GenerateWinUILanguages" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <Task>
+      <Reference Include="System.Xml" />
+      <Reference Include="System.Xml.Linq" />
+      <Code Type="Class" Language="cs" Source="$(_WinUIResourceRoot)GenerateWinUILanguages.cs" />
+    </Task>
+  </UsingTask>
 
   <Target Name="_PrepareWinUIResources">
     <Error Condition="'$(WinUIChannel)' != 'Preview' and '$(WinUIChannel)' != 'Final'" Text="Unsupported resource channel $(WinUIChannel)." />
     <MakeDir Directories="$(_WinUIResourceObj);$(_WinUIResourceNative)" />
     <!-- Track additions and removals as well as timestamps of the individual inputs. -->
     <WriteLinesToFile File="$(_WinUIResourceObj)themes.txt" Lines="$(WinUIChannel);@(_WinUIRuntimeSource);@(_WinUIThemeSource);@(_WinUIDensitySource)" Overwrite="true" WriteOnlyWhenDifferent="true" />
-    <WriteLinesToFile File="$(_WinUIResourceObj)strings.txt" Lines="@(_WinUIString)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <WriteLinesToFile File="$(_WinUIResourceObj)strings.txt" Lines="@(_WinUIString);@(_WinUILanguageModule)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+  </Target>
+
+  <Target Name="GenerateWinUIResourceLanguages" DependsOnTargets="_PrepareWinUIResources"
+          Inputs="$(_WinUIResourceTargets);$(_WinUIResourceRoot)GenerateWinUILanguages.cs;$(_WinUIResourceRoot)NativeStrings.xml;$(_WinUIResourceObj)strings.txt;@(_WinUILanguageModule)"
+          Outputs="@(_WinUIFrameworkString)">
+    <Error Condition="'@(_WinUILanguageModule)' == ''"
+           Text="Restore Microsoft.Internal.WinUILocalizationResources $(WinUILocalizationVersion) in $(WinUICache) or set WinUILocalizationRoot to the extracted package directory." />
+    <GenerateWinUILanguages Source="$(_WinUIResourceRoot)NativeStrings.xml" OutputRoot="$(_WinUIResourceObj)languages"
+                            Languages="@(_WinUIString)" Modules="@(_WinUILanguageModule)" />
   </Target>
 
   <Target Name="GenerateWinUIResourceXaml" DependsOnTargets="_PrepareWinUIResources"
@@ -117,10 +141,10 @@
     <Copy SourceFiles="@(_WinUIAsset)" DestinationFiles="@(_WinUIAsset->'$(_WinUIResourceNative)%(RelativePath)')" SkipUnchangedFiles="true" />
   </Target>
 
-  <Target Name="GenerateWinUIResourcePri" DependsOnTargets="StageWinUIResourceFiles"
-          Inputs="$(_WinUIResourceTargets);$(_WinUIResourceRoot)GenerateWinUIPriConfig.cs;$(_WinUIResourceRoot)ResourceInputs.props;$(WinUISdkBin)makepri.exe;$(_WinUIResourceObj)strings.txt;@(_WinUIString);@(_WinUIResourceFiles->'$(_WinUIResourceNative)%(RelativePath)')"
+  <Target Name="GenerateWinUIResourcePri" DependsOnTargets="GenerateWinUIResourceLanguages;StageWinUIResourceFiles"
+          Inputs="$(_WinUIResourceTargets);$(_WinUIResourceRoot)GenerateWinUIPriConfig.cs;$(_WinUIResourceRoot)ResourceInputs.props;$(WinUISdkBin)makepri.exe;$(_WinUIResourceObj)strings.txt;@(_WinUIString);@(_WinUIFrameworkString);@(_WinUIResourceFiles->'$(_WinUIResourceNative)%(RelativePath)')"
           Outputs="@(_WinUIResourceIndex->'$(_WinUIResourceNative)%(RelativePath)')">
-    <GenerateWinUIPriConfig OutputRoot="$(_WinUIResourceObj)" NativeRoot="$(_WinUIResourceNative)" Indexes="@(_WinUIResourceIndex)" Strings="@(_WinUIString)" Pages="@(_WinUIResourcePage)" Assets="@(_WinUIAsset)" />
+    <GenerateWinUIPriConfig OutputRoot="$(_WinUIResourceObj)" NativeRoot="$(_WinUIResourceNative)" Indexes="@(_WinUIResourceIndex)" Strings="@(_WinUIString);@(_WinUIFrameworkString)" Pages="@(_WinUIResourcePage)" Assets="@(_WinUIAsset)" />
     <Exec Command="&quot;$(WinUISdkBin)makepri.exe&quot; new /pr &quot;$(_WinUIResourceNative).&quot; /cf &quot;$(_WinUIResourceObj)%(_WinUIResourceIndex.Group)\priconfig.xml&quot; /in &quot;%(_WinUIResourceIndex.Map)&quot; /of &quot;$(_WinUIResourceNative)%(_WinUIResourceIndex.RelativePath)&quot; /o" />
   </Target>
 
