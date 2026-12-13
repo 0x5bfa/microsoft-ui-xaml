@@ -10,6 +10,7 @@
 #include "runtime/UIElement/UIElement.mux.h"
 #include "runtime/WindowsXamlManager/WindowsXamlManager.mux.h"
 #include "runtime/WinRT/Host.h"
+#include "runtime/XamlOptionalChanges/XamlOptionalChanges.mux.h"
 #include "runtime/XamlRoot/XamlRoot.mux.h"
 #include "runtime/XamlShutdownCompletedOnThreadEventArgs/XamlShutdownCompletedOnThreadEventArgs.mux.h"
 #include "runtime/XamlSourceFocusNavigationRequest/XamlSourceFocusNavigationRequest.mux.h"
@@ -63,6 +64,7 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         }
         auto queue = Queue::GetForCurrentThread();
         if (!queue) throw hresult_wrong_thread();
+        Settings::implementation::XamlOptionalChanges::Lock();
         mux::runtime::attach_dispatcher(queue);
         auto value = make_self<WindowsXamlManager>();
         value->queue = queue;

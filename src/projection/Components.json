@@ -149,6 +149,7 @@
   "Automation.Provider.IRawElementProviderSimple": "",
   "Automation.AutomationElementIdentifiers": "*",
   "Automation.AutomationProperty": "*",
+  "Settings.XamlOptionalChanges": "*",
   "Hosting.WindowsXamlManager": "*",
   "Hosting.DesktopWindowXamlSource": "*",
   "Hosting.DesktopWindowXamlSourceGotFocusEventArgs": "*",
