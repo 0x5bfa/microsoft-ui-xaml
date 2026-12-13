@@ -117,7 +117,7 @@
   "Media.Animation.ExponentialEase": "",
   "Media.Animation.ElasticEase": "",
   "Media.Animation.BounceEase": "",
-  "Media.Animation.KeySpline": "",
+  "Media.Animation.KeySpline": "ControlPoint1 ControlPoint2",
   "Media.Animation.Timeline": "AllowDependentAnimations",
   "Media.Animation.DoubleKeyFrame": "",
   "Media.Animation.DiscreteDoubleKeyFrame": "",
