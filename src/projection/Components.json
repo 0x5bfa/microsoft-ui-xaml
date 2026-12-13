@@ -3,7 +3,7 @@
   "XamlTypeInfo.XamlControlsXamlMetaDataProvider": "*",
   "DependencyProperty": "*",
   "UIElement": "KeyboardAccelerators TryInvokeKeyboardAccelerator OnKeyboardAcceleratorInvoked OnProcessKeyboardAccelerators DesiredSize RenderSize ActualOffset ActualSize Measure Arrange InvalidateMeasure InvalidateArrange UpdateLayout Focus XamlRoot AddHandler RemoveHandler OnCreateAutomationPeer RasterizationScale CapturePointer ReleasePointerCapture ReleasePointerCaptures GetVisualInternal Translation Rotation Scale TransformMatrix CenterPoint RotationAxis OpacityTransition TranslationTransition RotationTransition ScaleTransition StartAnimation StopAnimation PopulatePropertyInfoOverride PopulatePropertyInfo ProtectedCursor TransformToVisual GetChildrenInTabFocusOrder",
-  "FrameworkElement": "Triggers Resources Parent IsLoaded FindName SetBinding GetBindingExpression SetThemeResourceBinding MeasureOverride ArrangeOverride OnApplyTemplate GoToElementStateCore",
+  "FrameworkElement": "BaseUri DeferTree InvalidateViewport Triggers Resources Parent IsLoaded FindName SetBinding GetBindingExpression SetThemeResourceBinding MeasureOverride ArrangeOverride OnApplyTemplate GoToElementStateCore",
   "Controls.Control": "ApplyTemplate GetTemplateChild",
   "Controls.Primitives.ItemsChangedEventArgs": "*",
   "Controls.ItemContainerGenerator": "*",

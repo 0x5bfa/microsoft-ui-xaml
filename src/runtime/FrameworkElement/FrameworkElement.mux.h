@@ -38,6 +38,11 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         void resolve_style(bool refresh);
         mux::runtime::tracker_ref<Xaml::Style> implicitStyle{ tracking };
         bool stylePrepared{};
+        winrt::Windows::Foundation::Uri BaseUri() { tracking.check_thread(); return baseUri; }
+        static void DeferTree(Xaml::DependencyObject const&);
+        void InvalidateViewport() { InvalidateArrange(); }
+        std::function<void()> defer;
+        winrt::Windows::Foundation::Uri baseUri{ nullptr };
         Xaml::TriggerCollection Triggers();
         mux::runtime::tracker_ref<Xaml::TriggerCollection> triggers{ tracking };
         Dictionary Resources();

@@ -307,6 +307,7 @@ namespace mux::runtime
         using Element = xaml::FrameworkElement;
         using Resources = std::vector<weak_ref<Dictionary>>;
 
+        winrt::Windows::Foundation::Uri baseUri{ nullptr };
         std::vector<hstring> strings;
         std::vector<std::vector<uint8_t>> programs;
 
@@ -969,6 +970,8 @@ namespace mux::runtime
                     auto type = nodes.read<uint16_t>();
                     if (op == 23 && stack.empty() && component)
                     {
+                        if (auto element = component.try_as<Element>())
+                            get_self<xaml::implementation::FrameworkElement>(element)->baseUri = baseUri;
                         stack.push_back(component);
                         break;
                     }
@@ -998,20 +1001,35 @@ namespace mux::runtime
                         auto children = current().as<xaml::Controls::UIElementCollection>();
                         auto scope = dictionaries(stack, outer);
                         auto resolve = [self = shared_from_this(), index, scope, items = make_weak(children),
-                            owner = make_weak(parent), position = children.Size(), realized = weak_ref<Visual>{}]() mutable -> Object
+                            owner = make_weak(parent), position = children.Size(), realized = std::make_shared<weak_ref<Visual>>()]() -> Object
                         {
-                            if (auto child = realized.get()) return child;
+                            if (auto child = realized->get()) return child;
                             auto list = items.get();
                             if (!list) return nullptr;
                             auto child = self->run(self->stream(index), nullptr, owner.get(), scope, true).as<Visual>();
-                            list.InsertAt(std::min(position, list.Size()), child);
-                            realized = child;
+                            *realized = child;
+                            if (auto element = child.try_as<Element>())
+                                get_self<xaml::implementation::FrameworkElement>(element)->defer = [items, realized]
+                                {
+                                    auto list = items.get();
+                                    auto child = realized->get();
+                                    uint32_t index{};
+                                    if (!list || !child || !list.IndexOf(child, index)) throw hresult_invalid_argument();
+                                    *realized = {};
+                                    try { list.RemoveAt(index); }
+                                    catch (...) { *realized = child; throw; }
+                                };
+                            try { list.InsertAt(std::min(position, list.Size()), child); }
+                            catch (...) { *realized = {}; throw; }
                             return child;
                         };
                         if (realize == 2) resolve();
                         if (!scope_root()->namedObjects.emplace(name, std::move(resolve)).second) throw hresult_invalid_argument();
                     }
                     else stack.push_back(activate(type & 0x7fff));
+                    if (!stack.empty())
+                        if (auto element = stack.back().try_as<Element>())
+                            get_self<xaml::implementation::FrameworkElement>(element)->baseUri = baseUri;
                     break;
                 }
                 case 21: case 22: case 24: case 25: // Constant or type-converted value
@@ -1213,6 +1231,18 @@ namespace mux::runtime
 
 namespace winrt::Microsoft::UI::Xaml::implementation
 {
+    void FrameworkElement::DeferTree(Xaml::DependencyObject const& value)
+    {
+        auto element = value.try_as<Xaml::FrameworkElement>();
+        if (!element) throw hresult_invalid_argument();
+        auto owner = get_self<FrameworkElement>(element);
+        owner->tracking.check_thread();
+        auto action = std::exchange(owner->defer, {});
+        if (!action) throw hresult_invalid_argument();
+        try { action(); }
+        catch (...) { owner->defer = std::move(action); throw; }
+    }
+
     mux::runtime::Object Setter::resolved_value()
     {
         if (!themeKey.empty()) return fallback.get();
@@ -1241,6 +1271,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         std::vector<uint8_t> bytes(static_cast<size_t>(size));
         stream.seekg(0);
         if (!stream.read(reinterpret_cast<char*>(bytes.data()), bytes.size())) throw hresult_invalid_argument();
-        std::make_shared<mux::runtime::Xbf>()->load(component, { bytes });
+        auto loader = std::make_shared<mux::runtime::Xbf>();
+        loader->baseUri = uri;
+        loader->load(component, { bytes });
     }
 }
