@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "ThemeMotion.h"
 #include <chrono>
 
 namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
@@ -54,6 +55,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
         weak_ref<Target> target;
         Identifier property{ nullptr };
         std::vector<Track> children;
+        Motion::Sample motion;
         double start{}, duration{}, speed{}, length{};
         bool reverse{}, hold{}, completed{}, applied{};
 
@@ -92,6 +94,20 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
                 }
                 ancestors.pop_back();
             }
+            else if (auto effects = theme_motion(item, scope, owner); !effects.empty())
+            {
+                track.duration = data->natural();
+                for (auto& effect : effects)
+                {
+                    auto& child = track.children.emplace_back();
+                    child.timeline = item;
+                    child.target = effect.target;
+                    child.property = effect.property;
+                    child.hold = true;
+                    child.speed = 1;
+                    child.motion = std::move(effect.sample);
+                }
+            }
             else
             {
                 if (!owner) throw hresult_invalid_argument(L"Missing animation target");
@@ -102,6 +118,8 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
             auto duration = item.Duration();
             if (duration.Type == DurationType::TimeSpan) track.duration = Seconds(duration.TimeSpan).count();
             if (duration.Type == DurationType::Forever) track.duration = INFINITY;
+            for (auto& child : track.children)
+                if (child.motion) child.duration = child.length = track.duration;
             auto repeat = item.RepeatBehavior();
             if (repeat.Type == RepeatBehaviorType::Forever) track.length = INFINITY;
             else if (repeat.Type == RepeatBehaviorType::Duration) track.length = Seconds(repeat.Duration).count();
@@ -166,10 +184,11 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
                 auto entry = owners.find(key);
                 if (entry == owners.end() || entry->second != this) return local;
                 double t = duration > 0 ? local / duration : 1;
-                auto value = get_self<Timeline>(item)->sample(local, t, element.GetAnimationBaseValue(property));
+                auto base = element.GetAnimationBaseValue(property);
+                auto value = motion ? motion(t, base) : get_self<Timeline>(item)->sample(local, t, base);
                 get_self<Node>(element)->update(field, Node::Source::Animation, converted_value(field.xbfProperty, value));
             }
-            if (done && !completed) finished.push_back(item);
+            if (done && !completed && !motion) finished.push_back(item);
             completed = done;
             return local;
         }
