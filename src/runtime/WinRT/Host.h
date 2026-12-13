@@ -81,6 +81,7 @@ namespace mux::runtime
         Container composition{ nullptr };
         std::function<void()> requestFrame;
         winrt::weak_ref<Visual> focused;
+        std::vector<winrt::weak_ref<Visual>> entering;
         bool dirty{ true }, rendering{}, closing{};
         std::shared_ptr<AutomationConnection> automation;
     };

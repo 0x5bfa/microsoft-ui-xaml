@@ -21,9 +21,10 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         static Xaml::HorizontalAlignment DefaultHorizontalAlignment() { return Xaml::HorizontalAlignment::Stretch; }
         static Xaml::VerticalAlignment DefaultVerticalAlignment() { return Xaml::VerticalAlignment::Stretch; }
         void context_changed() override;
-        void loaded(bool) override;
-        bool IsLoaded() { return !!root.get(); }
-        Xaml::DependencyObject Parent() { return IsLoaded() ? visual_parent() : nullptr; }
+        Object initial(Property const&) override;
+        void loaded(bool live, bool deferred) override;
+        bool IsLoaded() { return !pendingLoad && !!root.get(); }
+        Xaml::DependencyObject Parent() { return root.get() ? visual_parent() : nullptr; }
         Object FindName(hstring const&);
         Object find_in_scope(hstring const&);
         bool scopeRoot{}, parsingStyle{}, pendingStyle{}, themedStyle{};

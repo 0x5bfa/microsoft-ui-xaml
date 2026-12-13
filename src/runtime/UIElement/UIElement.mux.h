@@ -22,7 +22,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         static UIElement& node(Visual const& value) { return *get_self<UIElement>(value); }
         virtual Visuals children() { return {}; }
         virtual void context_changed() {}
-        virtual void loaded(bool) {}
+        virtual void loaded(bool, bool) {}
         virtual void prepare() {}
         virtual void paint(Surface&, Rect const&, double) {}
         virtual Size measure_core(Size size) { return {}; }
@@ -59,7 +59,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         Size DesiredSize() { return desired; }
         Size RenderSize() { return { bounds.Width, bounds.Height }; }
         winrt::Windows::Foundation::Numerics::float3 ActualOffset() { return { bounds.X, bounds.Y, 0 }; }
-        winrt::Windows::Foundation::Numerics::float2 ActualSize() { return { bounds.Width, bounds.Height }; }
+        winrt::Windows::Foundation::Numerics::float2 ActualSize();
         Xaml::XamlRoot XamlRoot() { return root.get(); }
         void XamlRoot(Xaml::XamlRoot const& value);
         double RasterizationScale();
@@ -162,7 +162,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         mux::runtime::tracker_ref<Peer> peer{ tracking };
         Rect bounds{};
         Size desired{};
-        bool measuring{}, arranging{};
+        bool measuring{}, arranging{}, detached{}, pendingLoad{};
         std::map<int64_t, std::pair<std::wstring_view, void*>> handlers;
     };
 }

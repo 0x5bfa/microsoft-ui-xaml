@@ -134,6 +134,15 @@ namespace mux::runtime
                 visual.Arrange({ 0, 0, size.Width, size.Height });
                 if (root && root.Content() == visual) Node::node(visual).draw(frame, 1);
             }
+            if (root && !dirty && !entering.empty())
+            {
+                for (auto const& weak : std::exchange(entering, {}))
+                {
+                    if (!root) break;
+                    if (auto item = weak.get(); item && item.XamlRoot() == root)
+                        Node::node(item).loaded(true, false);
+                }
+            }
             if (root && !composition && !dirty) frame.rasterize();
         }
         if (window && !frame.pixels.empty())

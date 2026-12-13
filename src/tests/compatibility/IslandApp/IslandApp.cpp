@@ -539,11 +539,68 @@ namespace
             nav.ItemInvoked(invoked);
             island.panel.Child(nullptr);
             until([&] { return !nav.IsLoaded() && !second.IsLoaded(); }, "navigation detach");
+            CHECK(!nav.ActualWidth() && !second.ActualHeight());
             CHECK(nav.SelectedItem() == second && second.IsSelected());
             island.close();
         }
         until([&] { return !owner.get() && !selected.get(); }, "navigation release");
         std::printf("result navigation %s %s released\n", trace.c_str(), modes.c_str());
+    }
+
+    void reconnect()
+    {
+        Thread ui;
+        std::string trace;
+        {
+            Island island(0, { 255, 0, 0, 0 }, true);
+            xaml::Controls::Grid grid;
+            xaml::Controls::Border child;
+            child.Width(28);
+            child.Height(26);
+            grid.Children().Append(child);
+            auto width = xaml::FrameworkElement::ActualWidthProperty();
+            auto token = child.RegisterPropertyChangedCallback(width, [&](auto const&, auto const&) { trace += 'W'; });
+            auto size = child.SizeChanged([&](auto const&, auto const& args)
+            {
+                CHECK(args.PreviousSize().Width == 0 && args.NewSize().Width == 28);
+                trace += 'S';
+            });
+            auto load = child.Loaded([&](auto const&, auto const&)
+            {
+                CHECK(child.IsLoaded() && grid.ActualWidth() == 50 && child.ActualWidth() == 28);
+                CHECK(child.RenderSize().Height == 26 && child.DesiredSize().Width == 28);
+                trace += 'L';
+            });
+            auto unload = child.Unloaded([&](auto const&, auto const&)
+            {
+                CHECK(!child.RenderSize().Width && !grid.ActualWidth());
+                CHECK(!child.IsLoaded() && child.ActualWidth() == (grid.IsLoaded() ? 0 : 28));
+                trace += 'U';
+            });
+            CHECK(!child.ActualWidth());
+            island.panel.Child(grid);
+            CHECK(grid.IsLoaded() && !child.IsLoaded() && !child.ActualWidth() && trace.empty());
+            until([&] { return trace.size() >= 2; }, "first layout");
+            CHECK(trace == "SL");
+            island.panel.Child(nullptr);
+            CHECK(!child.IsLoaded() && !child.RenderSize().Width && !child.DesiredSize().Width);
+            CHECK(!grid.ActualWidth() && child.ActualWidth() == 28 && child.ActualSize().y == 26);
+            CHECK(unbox_value<double>(child.GetValue(width)) == 28);
+            island.panel.Child(grid);
+            CHECK(grid.IsLoaded() && !child.IsLoaded() && !child.ActualWidth() && trace == "SL");
+            until([&] { return trace.size() >= 5; }, "second layout");
+            CHECK(trace == "SLUSL");
+            island.panel.Child(nullptr);
+            until([&] { return trace.size() >= 6; }, "second unload");
+            CHECK(trace == "SLUSLU");
+            child.UnregisterPropertyChangedCallback(width, token);
+            child.SizeChanged(size);
+            child.Loaded(load);
+            child.Unloaded(unload);
+            island.close();
+        }
+        ui.stop();
+        std::printf("result reconnect %s\n", trace.c_str());
     }
 
     void keyboard()
@@ -810,6 +867,7 @@ int wmain(int argc, wchar_t** argv) try
     auto scenario = std::wstring_view(argv[1]);
     if (scenario == L"app" || scenario == L"metadata" || scenario == L"themes" || scenario == L"resources" || scenario == L"navigation") application(scenario);
     else if (scenario == L"pixels") pixels();
+    else if (scenario == L"reconnect") reconnect();
     else if (scenario == L"keyboard") keyboard();
     else if (scenario == L"focus") transfer_focus();
     else if (scenario == L"automation") automation();

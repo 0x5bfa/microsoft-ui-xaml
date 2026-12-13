@@ -56,17 +56,23 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             raise_before<Handler>(name, sender, args, m_token);
         }
 
-        template<class Handler, class Sender, class Args>
-        void queue_event(std::wstring_view name, Sender const& sender, Args const& args)
+        bool has_handler(std::wstring_view name) const
         {
-            if (std::none_of(m_events.begin(), m_events.end(),
-                [&](auto const& entry) { return entry.second->name == name; })) return;
+            return std::any_of(m_events.begin(), m_events.end(),
+                [&](auto const& entry) { return entry.second->name == name; });
+        }
+
+        template<class Handler, class Sender, class Args>
+        void queue_event(std::wstring_view name, Sender const& sender, Args const& args,
+            UI::Dispatching::DispatcherQueuePriority priority = UI::Dispatching::DispatcherQueuePriority::Low)
+        {
+            if (!has_handler(name)) return;
             auto dispatch = [self = get_strong(), name, sender, args, limit = m_token]
             {
                 self->raise_before<Handler>(name, sender, args, limit);
             };
             if (auto queue = DispatcherQueue())
-                queue.TryEnqueue(UI::Dispatching::DispatcherQueuePriority::Low, dispatch);
+                queue.TryEnqueue(priority, dispatch);
             else dispatch();
         }
 

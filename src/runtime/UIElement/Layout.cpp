@@ -78,23 +78,45 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     void UIElement::connect(Xaml::XamlRoot const& value)
     {
         if (root.get() == value) return;
+        bool deferUnload{};
         if (auto old = host())
         {
+            deferUnload = old->composition && !old->closing;
+            if (std::exchange(pendingLoad, false))
+                std::erase_if(old->entering, [target = self()](auto const& item) { return item.get() == target; });
             automation_disconnected(self());
             old->leaving(self());
         }
         root = value;
-        if (value) prepare();
+        detached = !value;
+        if (value)
+        {
+            if (auto owner = host(); owner && owner->composition && has_handler(L"Microsoft.UI.Xaml.FrameworkElement.Loaded"))
+            {
+                pendingLoad = true;
+                owner->entering.emplace_back(self());
+            }
+            prepare();
+        }
+        else
+        {
+            desired = {};
+            bounds = {};
+        }
         for (auto const& child : children()) node(child).connect(value);
-        loaded(!!value);
+        if (!value || !host() || !host()->composition) loaded(!!value, deferUnload);
     }
 
-    void FrameworkElement::loaded(bool live)
+    void FrameworkElement::loaded(bool live, bool deferred)
     {
+        if (live) pendingLoad = false;
         auto args = make_self<RoutedEventArgs>();
         args->original.set(self());
-        raise<Xaml::RoutedEventHandler>(live ? L"Microsoft.UI.Xaml.FrameworkElement.Loaded" :
-            L"Microsoft.UI.Xaml.FrameworkElement.Unloaded", self(), args.as<Xaml::RoutedEventArgs>());
+        auto name = live ? L"Microsoft.UI.Xaml.FrameworkElement.Loaded" : L"Microsoft.UI.Xaml.FrameworkElement.Unloaded";
+        if (deferred)
+            queue_event<Xaml::RoutedEventHandler>(name, self(), args.as<Xaml::RoutedEventArgs>(),
+                UI::Dispatching::DispatcherQueuePriority::High);
+        else raise<Xaml::RoutedEventHandler>(name, self(), args.as<Xaml::RoutedEventArgs>());
     }
 
     Object FrameworkElement::FindName(hstring const& name)
@@ -154,6 +176,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     {
         tracking.check_thread();
         if (measuring || !(size.Width >= 0 && size.Height >= 0)) throw hresult_invalid_argument();
+        detached = false;
         measuring = true;
         try
         {
@@ -169,6 +192,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         tracking.check_thread();
         if (arranging || !(rect.Width >= 0 && rect.Height >= 0) || !std::isfinite(rect.Width + rect.Height))
             throw hresult_invalid_argument();
+        detached = false;
         arranging = true;
         try { arrange_core(Visibility() == Xaml::Visibility::Collapsed ? Rect{} : rect); }
         catch (...) { arranging = false; throw; }
@@ -189,6 +213,25 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     static float dimension(double offered, double requested, double minimum, double maximum)
     {
         return float(std::max(minimum, std::min(maximum, std::isnan(requested) ? offered : requested)));
+    }
+
+    winrt::Windows::Foundation::Numerics::float2 UIElement::ActualSize()
+    {
+        if (detached)
+            if (auto element = self().try_as<Xaml::FrameworkElement>())
+                return { float(element.ActualWidth()), float(element.ActualHeight()) };
+        return { bounds.Width, bounds.Height };
+    }
+
+    Object FrameworkElement::initial(Property const& key)
+    {
+        // Actual dimensions are computed from layout storage. Without it a
+        // detached element falls back to its constrained explicit dimensions.
+        if (&key == &ActualWidthDescriptor)
+            return box_value(double(detached ? dimension(0, Width(), MinWidth(), MaxWidth()) : bounds.Width));
+        if (&key == &ActualHeightDescriptor)
+            return box_value(double(detached ? dimension(0, Height(), MinHeight(), MaxHeight()) : bounds.Height));
+        return UIElement::initial(key);
     }
 
     Size FrameworkElement::measure_core(Size size)
@@ -219,8 +262,6 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             vertical == Xaml::VerticalAlignment::Bottom ? 1.f : .5f);
         auto previous = RenderSize();
         bounds = { rect.X + float(m.Left) + x, rect.Y + float(m.Top) + y, result.Width, result.Height };
-        update(ActualWidthDescriptor, Source::Inherited, box_value(double(result.Width)));
-        update(ActualHeightDescriptor, Source::Inherited, box_value(double(result.Height)));
         if (previous != result)
         {
             auto args = make_self<SizeChangedEventArgs>(previous, result);
