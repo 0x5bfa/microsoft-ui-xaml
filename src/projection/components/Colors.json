@@ -2,5 +2,7 @@
   "ColorPaletteResources": "*",
   "Controls.ColorChangedEventArgs": "*",
   "Microsoft.UI.Private.Controls.SpectrumBrush": "",
-  "ColorDisplayNameHelper": "*"
+  "ColorDisplayNameHelper": "*",
+  "Controls.Primitives.ColorSpectrum": "",
+  "Automation.Peers.ColorSpectrumAutomationPeer": "*"
 }
