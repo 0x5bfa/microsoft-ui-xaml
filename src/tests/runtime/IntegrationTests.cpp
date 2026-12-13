@@ -2,7 +2,10 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "WinUI.types.g.h"
+#include "controls/Control/Control.mux.h"
+#include "controls/ControlTemplate/ControlTemplate.mux.h"
+#include "runtime/AutomationPeer/AutomationPeer.mux.h"
+#include "runtime/UIElement/UIElement.mux.h"
 #include "WinUI.trace.g.h"
 
 #include <cstdio>
