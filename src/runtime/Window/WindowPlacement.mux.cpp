@@ -16,17 +16,19 @@
 #define WINUI_PLACEMENTEX
 #define WINUI_PLACEMENTEX_LIGHTUP
 #if __has_include(<wil/stl.h>)
-#include "../../../external/inc/PlacementEx/User32Utils.h"
+#include <wil/stl.h>
 #else
 #define WI_IsFlagSet(value, flag) (((value) & (flag)) == (flag))
 #define WI_AreAllFlagsClear(value, mask) (((value) & (mask)) == 0)
 #define WI_SetFlag(value, flag) ((value) |= (flag))
 #define WI_SetAllFlags(value, mask) ((value) |= (mask))
 #define WI_ClearFlag(value, flag) ((value) &= ~(flag))
-#include "../../../external/inc/PlacementEx/MonitorData.h"
-#include "../../../external/inc/PlacementEx/MiscUser32.h"
-#include "../../../external/inc/PlacementEx/WindowActions.h"
-#include "../../../external/inc/PlacementEx/PlacementEx.h"
+#endif
+#include "thirdparty/PlacementEx/MonitorData.h"
+#include "thirdparty/PlacementEx/MiscUser32.h"
+#include "thirdparty/PlacementEx/WindowActions.h"
+#include "thirdparty/PlacementEx/PlacementEx.h"
+#if !__has_include(<wil/stl.h>)
 #undef WI_IsFlagSet
 #undef WI_AreAllFlagsClear
 #undef WI_SetFlag
