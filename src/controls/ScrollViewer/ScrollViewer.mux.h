@@ -6,6 +6,8 @@
 #include <winrt/Microsoft.UI.Composition.Interactions.h>
 #include "Controls.ScrollViewer.mux.g.h"
 
+namespace mux::runtime { struct DirectManipulation; }
+
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct ScrollViewer : generated::ScrollViewerT<ScrollViewer>
@@ -58,6 +60,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         weak_ref<Controls::ScrollContentPresenter> presenter;
 
     private:
+        friend struct ::mux::runtime::DirectManipulation;
         using View = Controls::ScrollViewerView;
         using Bar = Primitives::ScrollBar;
         Bar::Scroll_revoker xScroll, yScroll;
@@ -66,6 +69,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         UI::Dispatching::DispatcherQueueTimer timer{ nullptr };
         void apply(View const&, View const&, bool intermediate, bool inertia);
         void sync_bars();
+        View directOrigin{ nullptr };
         struct Interaction;
         UI::Composition::Interactions::InteractionTracker tracker{ nullptr };
         UI::Composition::Interactions::IInteractionTrackerOwner interaction{ nullptr };

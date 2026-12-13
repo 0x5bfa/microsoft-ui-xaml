@@ -10,6 +10,8 @@
 
 namespace winrt::Microsoft::UI::Private::Controls::implementation { struct ScrollPresenterTestHooks; }
 
+namespace mux::runtime { struct DirectManipulation; }
+
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
     struct ScrollPresenter : generated::ScrollPresenterT<ScrollPresenter>
@@ -94,6 +96,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         void UnregisterAnchorCandidate(Visual const&);
 
     private:
+        friend struct ::mux::runtime::DirectManipulation;
         friend struct ScrollTrackerOwner;
         friend struct UI::Private::Controls::implementation::ScrollPresenterTestHooks;
         using Result = UI::Private::Controls::ScrollPresenterViewChangeResult;

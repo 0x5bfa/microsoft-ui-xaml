@@ -139,6 +139,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         input = nullptr;
         tracker = nullptr;
         interaction = nullptr;
+        directOrigin = nullptr;
         boundsData = nullptr;
         dragStart[0].reset();
         dragStart[1].reset();
@@ -203,7 +204,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     bool ScrollViewer::manipulating()
     {
-        return interaction && get_self<Interaction>(interaction)->origin;
+        return directOrigin || (interaction && get_self<Interaction>(interaction)->origin);
     }
 
     void ScrollViewer::OnPointerPressed(Input::PointerRoutedEventArgs const& args)
