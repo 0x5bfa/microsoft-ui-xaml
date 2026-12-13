@@ -5,5 +5,7 @@
   "Controls.AutoSuggestBoxSuggestionChosenEventArgs": "*",
   "Controls.AutoSuggestBoxTextChangedEventArgs": "CheckCurrent",
   "Controls.NumberBox": "",
-  "Automation.Peers.NumberBoxAutomationPeer": "*"
+  "Automation.Peers.NumberBoxAutomationPeer": "*",
+  "Controls.AutoSuggestBox": "",
+  "Automation.Peers.AutoSuggestBoxAutomationPeer": "Invoke"
 }
