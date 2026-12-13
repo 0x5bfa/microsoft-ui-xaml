@@ -6,6 +6,7 @@
 #include "Host.h"
 #include <d3d11.h>
 #include <d2d1_1.h>
+#include "runtime/SvgImageSource/SvgContext.h"
 #include <windows.graphics.interop.h>
 #include <winrt/Microsoft.Graphics.DirectX.h>
 #include <winrt/Microsoft.UI.Composition.Interop.h>
@@ -248,6 +249,14 @@ namespace mux::runtime
     };
 
     static thread_local std::weak_ptr<DrawingDevice> sharedDevice;
+
+    com_ptr<ID2D1DeviceContext> drawing_context(Surface& surface)
+    {
+        surface.ensure_device();
+        com_ptr<ID2D1DeviceContext> context;
+        check_hresult(surface.device->device->CreateDeviceContext(D2D1_DEVICE_CONTEXT_OPTIONS_NONE, context.put()));
+        return context;
+    }
 
     void Surface::ensure_device()
     {
