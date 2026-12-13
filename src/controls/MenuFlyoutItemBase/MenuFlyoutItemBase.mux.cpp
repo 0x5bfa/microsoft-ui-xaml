@@ -108,6 +108,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             if (auto view = parent_presenter()) get_self<MenuFlyoutPresenter>(view)->refresh_columns();
     }
 
+    void MenuFlyoutItemBase::paint(Surface& surface, Rect const& rect, double opacity)
+    {
+        Control::paint(surface, rect, opacity);
+        if (!Template())
+            if (auto brush = stateBrush.get()) surface.box(rect, brush, nullptr, {}, opacity, CornerRadius(), BackgroundSizing());
+    }
+
     void MenuFlyoutItemBase::update_state(bool transitions)
     {
         if (!applied || !actionable()) return;
@@ -128,7 +135,24 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (auto icon = iconPart.get()) icon.Visibility(showIcon ? Xaml::Visibility::Visible : Xaml::Visibility::Collapsed);
         if (auto text = shortcut.get()) text.Visibility(showShortcut ? Xaml::Visibility::Visible : Xaml::Visibility::Collapsed);
         if (auto glyph = arrow.get()) glyph.Text(FlowDirection() == Xaml::FlowDirection::RightToLeft ? L"\u2039" : L"\u203a");
-        if (!Template()) return;
+        if (!Template())
+        {
+            bool down = pressed || pressedKey != Key::None;
+            Media::Brush brush{ nullptr };
+            if (enabled() && (down || over || expanded() || FocusState() == Xaml::FocusState::Keyboard))
+            {
+                if (auto themed = resource(down ? L"MenuFlyoutItemBackgroundPressed" : L"MenuFlyoutItemBackgroundPointerOver"))
+                    brush = themed->try_as<Media::Brush>();
+                if (!brush) brush = Media::SolidColorBrush({ uint8_t(down ? 80 : 48), 128, 128, 128 });
+            }
+            if (stateBrush.get() != brush)
+            {
+                stateBrush.set(brush);
+                InvalidateMeasure();
+            }
+            return;
+        }
+        stateBrush.set(nullptr);
         auto state = [&](wchar_t const* name) { go_to_state(name, transitions); };
         state(!enabled() ? L"Disabled" : expanded() ? L"SubMenuOpened" : pressed || pressedKey != Key::None ?
             L"Pressed" : over ? L"PointerOver" : L"Normal");

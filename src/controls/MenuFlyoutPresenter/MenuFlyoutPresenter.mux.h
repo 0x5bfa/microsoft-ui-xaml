@@ -12,6 +12,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using Point = winrt::Windows::Foundation::Point;
         static bool DefaultIsDefaultShadowEnabled() { return true; }
         Object initial(Property const&) override;
+        Visual default_content() override;
         Peer OnCreateAutomationPeer() override;
         void OnApplyTemplate() override;
         void OnKeyDown(Input::KeyRoutedEventArgs const&) override;
@@ -25,5 +26,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         weak_ref<Controls::MenuFlyout> menu;
         weak_ref<Controls::MenuFlyoutSubItem> expanded;
         std::optional<Point> point;
+    private:
+        weak_ref<Controls::ScrollViewer> scroller;
     };
 }

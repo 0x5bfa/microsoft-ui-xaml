@@ -140,13 +140,37 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         return ItemsControl::initial(key);
     }
 
+    MenuFlyoutPresenter::Visual MenuFlyoutPresenter::default_content()
+    {
+        using Color = winrt::Windows::UI::Color;
+        Media::Brush background{ nullptr };
+        if (auto value = resource(L"MenuFlyoutPresenterBackground")) background = value->try_as<Media::Brush>();
+        if (!background)
+            background = Media::SolidColorBrush(ActualTheme() == Xaml::ElementTheme::Dark ?
+                Color{ 255, 32, 32, 32 } : Color{ 255, 255, 255, 255 });
+        update(BackgroundDescriptor, Source::Inherited, background);
+        Controls::ScrollViewer viewer;
+        viewer.Name(L"MenuFlyoutPresenterScrollViewer");
+        viewer.IsTabStop(false);
+        viewer.HorizontalScrollMode(Controls::ScrollMode::Disabled);
+        viewer.VerticalScrollBarVisibility(Controls::ScrollBarVisibility::Auto);
+        viewer.Content(ItemsControl::default_content());
+        scroller = viewer;
+        get_self<Xaml::implementation::FrameworkElement>(viewer.as<Element>())->scopeRoot = true;
+        return viewer;
+    }
+
     void MenuFlyoutPresenter::OnApplyTemplate()
     {
+        scroller = {};
         if (auto scroll = GetTemplateChild(L"MenuFlyoutPresenterScrollViewer").try_as<Controls::ScrollViewer>())
         {
+            scroller = scroll;
             scroll.IsTabStop(false);
-            if (!ItemsPanelRoot() || !node(ItemsPanelRoot()).visual_parent())
+            if (Template() && (!ItemsPanelRoot() || scroll.Content() != ItemsPanelRoot()))
                 scroll.Content(ItemsControl::default_content());
+            // Attach the item panel before the host computes the initial tab stops.
+            scroll.ApplyTemplate();
         }
         refresh_columns();
     }
@@ -225,8 +249,17 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         {
             index = (index + step + count) % count;
             auto item = list.GetAt(uint32_t(index)).try_as<Controls::MenuFlyoutItemBase>();
-            if (item && item.IsTabStop() && item.IsEnabled() && item.Visibility() == Xaml::Visibility::Visible &&
-                item.Focus(Xaml::FocusState::Keyboard)) return true;
+            if (!item || !item.IsTabStop() || !item.IsEnabled() || item.Visibility() != Xaml::Visibility::Visible ||
+                !item.Focus(Xaml::FocusState::Keyboard)) continue;
+            if (auto scroll = scroller.get(); scroll && item.XamlRoot() && item.XamlRoot() == scroll.XamlRoot())
+            {
+                auto top = item.TransformToVisual(scroll).TransformPoint({}).Y;
+                auto bottom = top + item.ActualHeight();
+                if (top < 0) scroll.ChangeView(nullptr, scroll.VerticalOffset() + top, nullptr, true);
+                else if (bottom > scroll.ViewportHeight())
+                    scroll.ChangeView(nullptr, scroll.VerticalOffset() + bottom - scroll.ViewportHeight(), nullptr, true);
+            }
+            return true;
         }
         return false;
     }

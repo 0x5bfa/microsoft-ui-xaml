@@ -21,6 +21,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void OnLostFocus(Xaml::RoutedEventArgs const&) override;
         void replaced(Property const&, Object const&, Object const&) override;
         void update_state(bool) override;
+        void paint(Surface&, Rect const&, double) override;
         Visual default_content() override;
         Controls::MenuFlyoutPresenter parent_presenter();
         virtual bool actionable() const { return true; }
@@ -33,5 +34,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         mux::runtime::Key pressedKey{};
         weak_ref<Controls::TextBlock> mark, arrow, shortcut;
         weak_ref<Controls::ContentPresenter> iconPart;
+        mux::runtime::tracker_ref<Media::Brush> stateBrush{ tracking };
     };
 }
