@@ -477,6 +477,19 @@ internal sealed partial class Generator(GenerationInput input)
             string prefix = pattern.Groups[1].Value + pattern.Groups[2].Value;
             foreach (var method in methods.ToArray())
             {
+                if (name == "ScrollPatternIdentifiers" && method.Declaration == "static double NoScroll()")
+                {
+                    header.AppendLine($"        {method.Declaration};");
+                    automationIdentifiers.AppendLine("""
+                        template<class D, class... I>
+                        double generated::ScrollPatternIdentifiersT<D, I...>::NoScroll()
+                        {
+                            return UIA_ScrollPatternNoScroll;
+                        }
+                        """);
+                    methods.Remove(method);
+                    continue;
+                }
                 if (!method.Static || method.Parameters.Length != 0 ||
                     method.ReturnType != "winrt::Microsoft::UI::Xaml::Automation::AutomationProperty" ||
                     !method.Name.EndsWith("Property", StringComparison.Ordinal)) continue;
