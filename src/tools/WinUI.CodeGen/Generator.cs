@@ -230,7 +230,10 @@ internal sealed class Generator(GenerationInput input)
             return $"winrt::box_value(std::uint32_t({u.ToString(CultureInfo.InvariantCulture)}u))";
         if (property.Type == "Double" && double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out double d)
             && double.IsFinite(d)) return $"winrt::box_value(double({d:R}))";
-        if (s == owner + "::sc_default" + property.Name)
+        if (property.Type == "Double" && s == "std::numeric_limits<double>::infinity()")
+            return "winrt::box_value(std::numeric_limits<double>::infinity())";
+        // A named C++ constant stays in the owning component. Never paste arbitrary IDL into C++.
+        if (s == owner + "::sc_default" + property.Name || Regex.IsMatch(s, @"^c_[A-Za-z_]\w*$"))
             return $"::mux::runtime::box(static_cast<{cpp}>(D::Default{property.Name}()))";
         string enumPrefix = "winrt::" + property.Type.Split('.')[^1] + "::";
         if (s.StartsWith(enumPrefix, StringComparison.Ordinal) && Regex.IsMatch(s[enumPrefix.Length..], @"^[a-zA-Z_]\w*$"))
@@ -240,6 +243,7 @@ internal sealed class Generator(GenerationInput input)
 
     private string Stem(RuntimeClass model)
     {
+        if (model.Name.StartsWith("Microsoft.UI.Private.Controls.", StringComparison.Ordinal)) return model.Name;
         if (!model.Name.StartsWith(input.Prefix + ".", StringComparison.Ordinal))
             throw new InvalidDataException($"{model.Name} is outside {input.Prefix}");
         return model.Name[(input.Prefix.Length + 1)..];

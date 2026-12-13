@@ -88,6 +88,9 @@ public sealed class GenerationTests
         run.Generate(input);
         if (preview)
         {
+            var gripper = Generated("Microsoft.UI.Private.Controls.ResizeGripper.mux.g.h");
+            StringAssert.Contains(gripper, "D::DefaultKeyboardIncrement()");
+            StringAssert.Contains(gripper, "winrt::Microsoft::UI::Private::Controls::implementation");
             var pool = Generated("Controls.RecyclePool.mux.g.h");
             StringAssert.Contains(pool, "implementation::RecyclePoolT<D, I...>");
             StringAssert.Contains(pool, "PoolInstanceDescriptor");
@@ -114,6 +117,9 @@ public sealed class GenerationTests
         run.Generate(input);
         if (preview)
         {
+            var gripper = Generated("Microsoft.UI.Private.Controls.ResizeGripper.mux.g.h");
+            StringAssert.Contains(gripper, "D::DefaultKeyboardIncrement()");
+            StringAssert.Contains(gripper, "winrt::Microsoft::UI::Private::Controls::implementation");
             var pool = Generated("Controls.RecyclePool.mux.g.h");
             StringAssert.Contains(pool, "implementation::RecyclePoolT<D, I...>");
             StringAssert.Contains(pool, "PoolInstanceDescriptor");

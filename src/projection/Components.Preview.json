@@ -2,5 +2,11 @@
   "Controls.SelectTemplateEventArgs": "*",
   "Controls.RecyclePool": "PutElement TryGetElement PutElementCore TryGetElementCore",
   "Controls.RecyclingElementFactory": "RecyclePool Templates OnSelectTemplateKeyCore",
-  "Controls.LayoutPanel": ""
+  "Controls.LayoutPanel": "",
+  "Microsoft.UI.Private.Controls.ResizeGripperDragDeltaEventArgs": "*",
+  "Microsoft.UI.Private.Controls.ResizeGripperDragCompletedEventArgs": "*",
+  "Microsoft.UI.Private.Controls.ResizeGripper": "BeginDrag TryDrag EndDrag TryKeyboardStep",
+  "Microsoft.UI.Private.Controls.ResizeGripperAutomationPeer": "",
+  "Microsoft.UI.Private.Controls.SortIndicator": "",
+  "Microsoft.UI.Private.Controls.SortIndicatorAutomationPeer": ""
 }

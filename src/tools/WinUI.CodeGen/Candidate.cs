@@ -24,11 +24,12 @@ internal static class Candidate
         var components = types.Select(entry =>
         {
             string name = entry.Key;
-            string folder = name.StartsWith("Controls.", StringComparison.Ordinal) ? "controls" : "runtime";
+            bool isPrivate = name.StartsWith("Microsoft.UI.Private.Controls.", StringComparison.Ordinal);
+            string folder = isPrivate || name.StartsWith("Controls.", StringComparison.Ordinal) ? "controls" : "runtime";
             string leaf = name.Split('.')[^1];
             string header = $"{folder}/{leaf}/{leaf}.mux.h";
             if (!File.Exists(Path.Combine(source, "src", header))) throw new FileNotFoundException(header);
-            return new Component($"{prefix}.{name}", header, entry.Value == "*",
+            return new Component(isPrivate ? name : $"{prefix}.{name}", header, entry.Value == "*",
                 entry.Value.Split(' ', StringSplitOptions.RemoveEmptyEntries));
         }).ToArray();
         var pairs = new[] { "controls.controls", "coretypes" }.Select(name =>
