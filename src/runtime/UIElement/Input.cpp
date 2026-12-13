@@ -4,6 +4,7 @@
 #include "Runtime.h"
 #include "controls/FlyoutBase/FlyoutBase.mux.h"
 #include "runtime/CharacterReceivedRoutedEventArgs/CharacterReceivedRoutedEventArgs.mux.h"
+#include "runtime/KeyboardAccelerator/AcceleratorRouting.h"
 #include "runtime/KeyRoutedEventArgs/KeyRoutedEventArgs.mux.h"
 #include "runtime/RoutedEvent/RoutedEvent.mux.h"
 #include "runtime/RoutedEventArgs/RoutedEventArgs.mux.h"
@@ -75,14 +76,15 @@ namespace mux::runtime
 
     bool Host::key(Key value, bool down, winrt::Windows::UI::Core::CorePhysicalKeyStatus status)
     {
-        if (down && value == Key::Escape && !overlays.empty())
-        {
-            auto flyout = overlays.back().flyout;
-            flyout.Hide();
-            return true;
-        }
-        auto target = focused.get();
-        if (!target || !root) return false;
+        if (!root || closing) return false;
+        auto inputRoot = root;
+        auto flyout = overlays.empty() ? nullptr : overlays.back().flyout;
+        auto initialFocus = focused.get();
+        auto target = initialFocus;
+        if (!target) target = flyout ? overlays.back().presenter.as<Visual>() : inputRoot.Content();
+        if (!target) return false;
+        auto modifiers = down ? accelerators::current_modifiers() : Modifiers::None;
+        if (status.IsMenuKeyDown) modifiers |= Modifiers::Menu;
         auto args = make_self<xaml::Input::implementation::KeyRoutedEventArgs>();
         args->original.set(target);
         args->key = value;
@@ -93,16 +95,38 @@ namespace mux::runtime
             auto path = route(target);
             for (auto it = path.rbegin(); it != path.rend(); ++it) Node::node(*it).dispatch_key(event, down, true);
         }
-        if (root && target.XamlRoot() == root)
-            bubble(target, [&](Node& node) { node.dispatch_key(event, down, false); });
-        if (!event.Handled() && down && value == Key::Enter && !overlays.empty())
+        bool keepTextInput{};
+        if (!closing && root == inputRoot && target.XamlRoot() == inputRoot)
         {
-            auto flyout = overlays.back().flyout;
-            if (get_self<xaml::Controls::Primitives::implementation::FlyoutBase>(flyout)->confirm()) return true;
+            bubble(target, [&](Node& node)
+            {
+                // Each node gets its accelerator opportunity before its class
+                // KeyDown handler. Handled events still reach handledEventsToo.
+                if (down && !event.Handled())
+                {
+                    auto result = accelerators::process(node.self(), value, modifiers);
+                    if (result.handled) event.Handled(true);
+                    keepTextInput |= result.keepTextInput;
+                }
+                node.dispatch_key(event, down, false);
+            });
         }
-        if (!event.Handled() && down && value == Key::Tab && focused.get() == target)
-            return navigate((GetKeyState(VK_SHIFT) & 0x8000) != 0);
-        return event.Handled();
+        if (!down || event.Handled() || keepTextInput) return event.Handled() && !keepTextInput;
+        if (closing || root != inputRoot) return false;
+        if (flyout && !overlays.empty() && overlays.back().flyout == flyout)
+        {
+            if (value == Key::Escape)
+            {
+                flyout.Hide();
+                return true;
+            }
+            if (value == Key::Enter && get_self<xaml::Controls::Primitives::implementation::FlyoutBase>(flyout)->confirm())
+                return true;
+        }
+        if (value == Key::Tab && focused.get() == initialFocus &&
+            (modifiers & (Modifiers::Control | Modifiers::Menu)) == Modifiers::None)
+            return navigate((modifiers & Modifiers::Shift) != Modifiers::None);
+        return !closing && root == inputRoot && accelerators::global(inputRoot, value, modifiers);
     }
 
     bool Host::character(char16_t character, winrt::Windows::UI::Core::CorePhysicalKeyStatus status)
@@ -207,6 +231,32 @@ namespace winrt::Microsoft::UI::Xaml::implementation
                 handlers.erase(it);
                 return;
             }
+    }
+
+    mux::runtime::accelerators::List UIElement::KeyboardAccelerators()
+    {
+        tracking.check_thread();
+        return mux::runtime::accelerators::collection(self());
+    }
+
+    void UIElement::TryInvokeKeyboardAccelerator(Input::ProcessKeyboardAcceleratorEventArgs const& args)
+    {
+        tracking.check_thread();
+        mux::runtime::accelerators::try_invoke(self(), args);
+    }
+
+    void UIElement::OnKeyboardAcceleratorInvoked(Input::KeyboardAcceleratorInvokedEventArgs const& args)
+    {
+        tracking.check_thread();
+        if (!args) throw hresult_invalid_argument();
+        // Leave Handled unchanged so the accelerator can invoke the automation peer.
+    }
+
+    void UIElement::OnProcessKeyboardAccelerators(Input::ProcessKeyboardAcceleratorEventArgs const& args)
+    {
+        tracking.check_thread();
+        if (!args) throw hresult_invalid_argument();
+        mux::runtime::accelerators::on_process(self(), args);
     }
 
     void UIElement::dispatch_key(Input::KeyRoutedEventArgs const& e, bool down, bool preview)
