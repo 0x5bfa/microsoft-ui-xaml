@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/Resources/Strings.h"
 #include "controls/PasswordBox/PasswordBox.mux.h"
 #include "controls/PasswordBoxPasswordChangingEventArgs/PasswordBoxPasswordChangingEventArgs.mux.h"
 #include "controls/TextBox/TextEntry.h"
@@ -218,7 +219,8 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
     {
         auto key = FrameworkElementAutomationPeer::GetAcceleratorKeyCore();
         if (auto box = Owner().try_as<Controls::PasswordBox>(); box && key.empty() &&
-            box.PasswordRevealMode() == Controls::PasswordRevealMode::Peek) key = L"Alt+F8";
+            box.PasswordRevealMode() == Controls::PasswordRevealMode::Peek)
+            key = mux::runtime::localized_string(5334, L"ALT F8 to show password");
         return key;
     }
 

@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/Resources/Strings.h"
 #include "controls/PasswordBox/PasswordBox.mux.h"
 #include "controls/TextBox/TextBox.mux.h"
 #include "controls/TextBox/TextEntry.h"
@@ -49,7 +50,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         glyph.FontFamily(Media::FontFamily(L"Segoe Fluent Icons"));
         glyph.Text(L"\xf78d");
         reveal.Content(glyph);
-        Automation::AutomationProperties::SetName(reveal, L"Reveal password");
         face.Children().Append(reveal);
         auto layout = text_entry::layout(face);
         stack = layout;
@@ -145,6 +145,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         button = GetTemplateChild(L"RevealButton").try_as<Button>();
         if (auto part = button.get())
         {
+            if (Automation::AutomationProperties::GetName(part).empty())
+                Automation::AutomationProperties::SetName(part, mux::runtime::localized_string(5333, L"Show Password"));
+            if (!Controls::ToolTipService::GetToolTip(part))
+                Controls::ToolTipService::SetToolTip(part, box_value(mux::runtime::localized_string(5088, L"Show Password")));
             pressToken = part.RegisterPropertyChangedCallback(Button::IsPressedProperty(), [weak](auto const&, auto const&)
             {
                 if (auto owner = weak.get())
