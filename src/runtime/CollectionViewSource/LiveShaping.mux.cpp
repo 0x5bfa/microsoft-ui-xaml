@@ -82,11 +82,7 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation::views
                 {
                     self->posted = false;
                     try { self->restore(); }
-                    catch (hresult_error const& error)
-                    {
-                        self->stale = true;
-                        OutputDebugStringW(error.message().c_str());
-                    }
+                    catch (hresult_error const& error) { self->recover(error); }
                 }
             });
         }

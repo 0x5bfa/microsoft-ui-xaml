@@ -21,16 +21,29 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
                 !value.try_as<wc::IIterable<Value>>() && !value.try_as<Interop::IBindableIterable>()))
                 throw hresult_invalid_argument(L"CollectionViewSource requires a collection or a view factory.");
         }
-#if __has_include("Data.SortDescription.g.h")
-        if (&key == &CultureDescriptor) validate_culture(unbox_value<hstring>(value));
-#endif
     }
+
+#if __has_include("Data.SortDescription.g.h")
+    void CollectionViewSource::replaced(Property const& key, Object const& old, Object const& next)
+    {
+        if (&key != &CultureDescriptor) return;
+        try { validate_culture(unbox_value<hstring>(next)); }
+        catch (hresult_invalid_argument const&)
+        {
+            // Binding and SetValue bypass the projected setter. Restore the
+            // old effective DP without removing the binding. A callback may
+            // supply a valid replacement, read by changed() after the restore.
+            Flag guard(restoringCulture);
+            update(key, Xaml::implementation::DependencyObject::Source::Local, old);
+        }
+    }
+#endif
 
     void CollectionViewSource::changed(Property const& key)
     {
         if (&key == &SourceDescriptor || &key == &IsSourceGroupedDescriptor || &key == &ItemsPathDescriptor) rebuild();
 #if __has_include("Data.SortDescription.g.h")
-        else if (&key == &CultureDescriptor || &key == &IsLiveSortingRequestedDescriptor ||
+        else if ((&key == &CultureDescriptor && !restoringCulture) || &key == &IsLiveSortingRequestedDescriptor ||
             &key == &IsLiveFilteringRequestedDescriptor || &key == &IsLiveGroupingRequestedDescriptor) rules_changed();
 #endif
     }
@@ -218,7 +231,13 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
         auto sync = [&]<class T>(List<T> const& target, std::vector<T> const& values)
         {
             if (!target) throw hresult_error(E_UNEXPECTED);
-            if (snapshot(target) != values && writing()) target.ReplaceAll(values);
+            if (snapshot(target) == values || !writing()) return;
+            if (target.Size()) target.Clear();
+            for (auto const& value : values)
+            {
+                if (!unchanged()) return;
+                target.Append(value);
+            }
         };
         Failure failure;
         failure.attempt([&]

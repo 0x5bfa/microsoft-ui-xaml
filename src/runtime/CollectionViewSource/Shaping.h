@@ -94,6 +94,7 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation::views
         Order order;
 
         bool writable() const override;
+        void recover(hresult_error const&);
         void source_changed(Change, uint32_t) override;
         void request(bool liveOnly = false);
         void drain();

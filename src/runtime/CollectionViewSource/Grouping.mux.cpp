@@ -86,7 +86,6 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation::views
             Value name{ nullptr };
             Children children;
             Ordered leaves;
-            bool declared{};
             uint32_t oldPosition{ UINT32_MAX };
 
             GroupNode* data() const { return get_self<GroupNode>(node); }
@@ -95,13 +94,12 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation::views
             {
                 if (depth == rule.groups.size()) return;
                 for (auto const& key : snapshot(rule.groups[depth].GroupNames()))
-                    create(rule, depth, key, true);
+                    create(rule, depth, key);
             }
 
-            Branch& create(Rules const& rule, size_t depth, Value const& key, bool explicitName)
+            Branch& create(Rules const& rule, size_t depth, Value const& key)
             {
                 auto child = std::make_shared<Branch>();
-                child->declared = explicitName;
                 child->name = key;
                 child->node = make<GroupNode>(key, true, depth + 1 == rule.groups.size());
                 child->entry = child->node;
@@ -132,7 +130,7 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation::views
                     {
                         return description.NamesMatch(child->name, value);
                     });
-                    auto& child = found == children.end() ? create(rule, depth, value, false) : **found;
+                    auto& child = found == children.end() ? create(rule, depth, value) : **found;
                     child.add(rule, depth + 1, row);
                     // A group CustomSort compares a new empty group against
                     // the counts accumulated so far, including upper levels.
@@ -361,8 +359,11 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation::views
             previous->assign({});
             failure.attempt([&] { previous->notify(Change::Reset, 0); });
         }
-        if (position != target)
+        // A selection cleared by a synchronized Selector is restored. An
+        // explicit move to another item in the Reset handler is respected.
+        if (before && target >= 0)
         {
+            old = currency();
             failure.attempt([&] { begin_move(false); });
             place(target);
         }

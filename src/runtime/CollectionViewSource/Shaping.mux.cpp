@@ -3,11 +3,51 @@
 
 #include "Runtime.h"
 #if __has_include("Data.SortDescription.g.h")
+#include "runtime/Application/Application.mux.h"
 #include "runtime/PropertyGroupDescription/PropertyGroupDescription.mux.h"
 #include "Shaping.h"
 
 namespace winrt::Microsoft::UI::Xaml::Data::implementation::views
 {
+    namespace
+    {
+        struct ShapeError : implements<ShapeError, Xaml::IUnhandledExceptionEventArgs>
+        {
+            explicit ShapeError(hresult_error const& error) : code(error.code()), message(error.message()) {}
+            hstring GetRuntimeClassName() const { return hstring(name_of<Xaml::UnhandledExceptionEventArgs>()); }
+            hresult Exception() const { return code; }
+            hstring Message() const { return message; }
+            bool Handled() const { return handled; }
+            void Handled(bool value) { handled = value; }
+            hresult code;
+            hstring message;
+            bool handled{};
+        };
+
+        void report(hresult_error const& error)
+        {
+            if (error.code() == RPC_E_WRONG_THREAD || error.code() == E_OUTOFMEMORY) throw error;
+            if (auto app = Xaml::implementation::Application::Current())
+            {
+                auto args = make<ShapeError>(error).as<Xaml::UnhandledExceptionEventArgs>();
+                get_self<Xaml::implementation::Application>(app)->m_UnhandledException(app, args);
+                if (args.Handled()) return;
+            }
+            OutputDebugStringW(error.message().c_str());
+        }
+    }
+
+    void ShapedView::recover(hresult_error const& error)
+    {
+        if (error.code() == RPC_E_WRONG_THREAD || error.code() == E_OUTOFMEMORY) throw error;
+        stale = true;
+        Failure failure;
+        failure.attempt([&] { drain(); });
+        report(error);
+        try { failure.check(); }
+        catch (hresult_error const& retry) { report(retry); }
+    }
+
     Watch::~Watch()
     {
         if (!token) return;
@@ -114,7 +154,7 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation::views
     {
         auto sort = sorts.get();
         auto group = descriptions.get();
-        return !busy && !deferred && !stale && !grouped && !filter.get() && !custom.get() &&
+        return (!active || observer.token) && !busy && !deferred && !stale && !grouped && !filter.get() && !custom.get() &&
             (!sort || !sort.Size()) && (!group || !group.Size());
     }
 
@@ -231,13 +271,13 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation::views
     void ShapedView::source_changed(Change action, uint32_t index)
     {
         tracking.check_thread();
-        if (busy || deferred || stale) { request(); return; }
-        if (!active) { View::source_changed(action, index); return; }
+        if (!active && !busy && !stale) { View::source_changed(action, index); return; }
 
         // Do not throw a filter/comparer failure through the source's event
         // dispatcher. Its other subscribers must receive this change too.
         try
         {
+            if (busy || deferred || stale) { request(); return; }
             if (action == Change::Reset) { request(); return; }
             auto source = SourceCollection();
             auto vector = source.try_as<Vector>();
@@ -288,14 +328,7 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation::views
             }
             drain();
         }
-        catch (hresult_error const& error)
-        {
-            if (error.code() == RPC_E_WRONG_THREAD || error.code() == E_OUTOFMEMORY) throw;
-            OutputDebugStringW(error.message().c_str());
-            stale = true;
-            try { drain(); }
-            catch (hresult_error const& retry) { OutputDebugStringW(retry.message().c_str()); }
-        }
+        catch (hresult_error const& error) { recover(error); }
     }
 }
 #endif
