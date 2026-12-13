@@ -35,7 +35,7 @@ namespace winrt::Microsoft::UI::Xaml::Documents::implementation
             for (auto const& value : next)
             {
                 if (!value || !visited.insert(get_abi(value)).second) throw hresult_invalid_argument();
-                auto node = get_self<TextElement>(value);
+                auto node = get_self<TextElement>(value.template as<Element>());
                 if (auto current = node->parent.get(); current && current != owner) throw hresult_illegal_method_call();
                 for (auto item = owner.try_as<Element>(); item; item = get_self<TextElement>(item)->parent.get().try_as<Element>())
                     if (item == value) throw hresult_invalid_argument(L"An inline cannot contain an ancestor");
@@ -45,15 +45,15 @@ namespace winrt::Microsoft::UI::Xaml::Documents::implementation
         validate(values, values);
         auto changed = [weak](auto const& old, auto const& next)
         {
-            for (auto const& value : old) get_self<TextElement>(value)->parent = {};
+            for (auto const& value : old) get_self<TextElement>(value.template as<Element>())->parent = {};
             auto owner = weak.get();
-            for (auto const& value : next) get_self<TextElement>(value)->parent = owner;
+            for (auto const& value : next) get_self<TextElement>(value.template as<Element>())->parent = owner;
             if (owner) invalidate_parent(owner);
         };
         collection.validate = validate;
         collection.changed = changed;
         collection.owner = parent;
-        for (auto const& value : values) get_self<TextElement>(value)->parent = parent;
+        for (auto const& value : values) get_self<TextElement>(value.template as<Element>())->parent = parent;
     }
 
     void InlineCollection::attach(Target const& parent) { attach_children(*this, parent); }
