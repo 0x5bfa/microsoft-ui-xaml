@@ -49,7 +49,7 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         std::shared_ptr<mux::runtime::Host> host;
         UI::Input::InputFocusController focus{ nullptr };
         UI::Input::InputKeyboardSource keyboard{ nullptr };
-        event_token changed{}, gained{}, lost{}, down{}, up{}, systemDown{}, systemUp{};
+        event_token changed{}, gained{}, lost{}, down{}, up{}, systemDown{}, systemUp{}, character{};
         DWORD thread = GetCurrentThreadId();
         bool constrain{ true }, closed{}, pending{};
     };

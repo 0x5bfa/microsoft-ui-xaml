@@ -52,9 +52,19 @@
 
 namespace mux::runtime
 {
+    template<class Args> bool handled(Args const& args)
+    {
+        if constexpr (requires { args.Handled(); }) return args.Handled();
+        return false;
+    }
+
     // Preserve the projected factory unless the implementation supplies a
     // post-composition step that needs the fully initialized outer identity.
     template<class T, class Base> auto select_factory(int) -> typename T::template Factory<Base>;
     template<class, class Base> auto select_factory(...) -> Base;
     template<class T, class Base> using factory_base = decltype(select_factory<T, Base>(0));
 }
+
+// The implementation types are shared by all candidate translation units.
+// Keep their C++/WinRT definitions in the candidate precompiled header.
+#include "WinUI.types.g.h"

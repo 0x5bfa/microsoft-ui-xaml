@@ -32,6 +32,19 @@ namespace mux::runtime
         return event.Handled();
     }
 
+    bool Host::character(char16_t character, winrt::Windows::UI::Core::CorePhysicalKeyStatus status)
+    {
+        auto target = focused.get();
+        if (!target || !root) return false;
+        auto args = make_self<xaml::Input::implementation::CharacterReceivedRoutedEventArgs>();
+        args->original.set(target);
+        args->character = character;
+        args->status = status;
+        auto event = args.as<xaml::Input::CharacterReceivedRoutedEventArgs>();
+        for (auto const& item : route(target)) Node::node(item).dispatch_CharacterReceived(event);
+        return event.Handled();
+    }
+
     bool Host::focus(Visual const& value, xaml::FocusState state)
     {
         if (value && (!root || value.XamlRoot() != root || !Node::node(value).enabled() ||
@@ -85,9 +98,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             for (auto const& item : path)
             {
                 auto& target = node(item);
-                target.on_focus(value, got);
-                target.raise<Xaml::RoutedEventHandler>(got ? L"Microsoft.UI.Xaml.UIElement.GotFocus" :
-                    L"Microsoft.UI.Xaml.UIElement.LostFocus", item, value);
+                if (got) target.dispatch_GotFocus(value);
+                else target.dispatch_LostFocus(value);
             }
         };
         if (auto owner = host(); owner && owner->composition)
@@ -118,21 +130,27 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 
     void UIElement::dispatch_key(Input::KeyRoutedEventArgs const& e, bool down, bool preview)
     {
-        if (!e.Handled()) on_key(e, down, preview);
-        auto name = preview ? (down ? L"Microsoft.UI.Xaml.UIElement.PreviewKeyDown" : L"Microsoft.UI.Xaml.UIElement.PreviewKeyUp") :
-            (down ? L"Microsoft.UI.Xaml.UIElement.KeyDown" : L"Microsoft.UI.Xaml.UIElement.KeyUp");
-        raise<Input::KeyEventHandler>(name, self(), e);
+        if (preview)
+        {
+            if (down) dispatch_PreviewKeyDown(e);
+            else dispatch_PreviewKeyUp(e);
+        }
+        else if (down) dispatch_KeyDown(e);
+        else dispatch_KeyUp(e);
     }
 
     void UIElement::dispatch_pointer(Input::PointerRoutedEventArgs const& e, PointerAction action)
     {
-        if (!e.Handled()) on_pointer(e, action);
-        static constexpr std::wstring_view names[] = {
-            L"Microsoft.UI.Xaml.UIElement.PointerEntered", L"Microsoft.UI.Xaml.UIElement.PointerMoved",
-            L"Microsoft.UI.Xaml.UIElement.PointerPressed", L"Microsoft.UI.Xaml.UIElement.PointerReleased",
-            L"Microsoft.UI.Xaml.UIElement.PointerExited", L"Microsoft.UI.Xaml.UIElement.PointerCanceled",
-            L"Microsoft.UI.Xaml.UIElement.PointerCaptureLost", L"Microsoft.UI.Xaml.UIElement.PointerWheelChanged"
-        };
-        raise<Input::PointerEventHandler>(names[int(action)], self(), e);
+        switch (action)
+        {
+        case PointerAction::Enter: dispatch_PointerEntered(e); break;
+        case PointerAction::Exit: dispatch_PointerExited(e); break;
+        case PointerAction::Down: dispatch_PointerPressed(e); break;
+        case PointerAction::Move: dispatch_PointerMoved(e); break;
+        case PointerAction::Up: dispatch_PointerReleased(e); break;
+        case PointerAction::Cancel: dispatch_PointerCanceled(e); break;
+        case PointerAction::Wheel: dispatch_PointerWheelChanged(e); break;
+        case PointerAction::Lost: dispatch_PointerCaptureLost(e); break;
+        }
     }
 }

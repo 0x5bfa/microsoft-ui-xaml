@@ -280,8 +280,7 @@ namespace mux::runtime
                 for (auto& item : route(target))
                 {
                     auto& node = Node::node(item);
-                    if (!value.Handled()) node.on_tapped(value);
-                    node.raise<xaml::Input::TappedEventHandler>(L"Microsoft.UI.Xaml.UIElement.Tapped", item, value);
+                    node.dispatch_Tapped(value);
                 }
                 handled |= value.Handled();
             }

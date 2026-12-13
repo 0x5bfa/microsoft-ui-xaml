@@ -115,38 +115,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (&key == &ContentTemplateSelectorDescriptor)
             overridable().OnContentTemplateSelectorChanged(old.try_as<DataTemplateSelector>(), next.try_as<DataTemplateSelector>());
     }
-
-    void Control::on_key(Input::KeyRoutedEventArgs const& e, bool down, bool preview)
-    {
-        if (preview)
-        {
-            if (down) overridable().OnPreviewKeyDown(e);
-            else overridable().OnPreviewKeyUp(e);
-        }
-        else if (down) overridable().OnKeyDown(e);
-        else overridable().OnKeyUp(e);
-    }
-
-    void Control::on_focus(Xaml::RoutedEventArgs const& e, bool got)
-    {
-        if (got) overridable().OnGotFocus(e);
-        else overridable().OnLostFocus(e);
-    }
-
-    void Control::on_pointer(Input::PointerRoutedEventArgs const& e, PointerAction action)
-    {
-        switch (action)
-        {
-        case PointerAction::Enter: overridable().OnPointerEntered(e); break;
-        case PointerAction::Exit: overridable().OnPointerExited(e); break;
-        case PointerAction::Down: overridable().OnPointerPressed(e); break;
-        case PointerAction::Move: overridable().OnPointerMoved(e); break;
-        case PointerAction::Up: overridable().OnPointerReleased(e); break;
-        case PointerAction::Cancel: overridable().OnPointerCanceled(e); break;
-        case PointerAction::Wheel: overridable().OnPointerWheelChanged(e); break;
-        case PointerAction::Lost: overridable().OnPointerCaptureLost(e); break;
-        }
-    }
 }
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation

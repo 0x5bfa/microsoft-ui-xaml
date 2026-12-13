@@ -174,6 +174,14 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         up = keyboard.KeyUp(dispatch(false));
         systemDown = keyboard.SystemKeyDown(dispatch(true));
         systemUp = keyboard.SystemKeyUp(dispatch(false));
+        character = keyboard.CharacterReceived([weak = std::weak_ptr(host)](auto const&, UI::Input::CharacterReceivedEventArgs const& args)
+        {
+            auto surface = weak.lock();
+            if (!surface || surface->closing || args.Handled()) return;
+            auto status = args.KeyStatus();
+            if (surface->character(char16_t(args.KeyCode()), { status.RepeatCount, status.ScanCode, status.IsExtendedKey,
+                status.IsMenuKeyDown, status.WasKeyDown, status.IsKeyReleased })) args.Handled(true);
+        });
         get_self<Xaml::implementation::XamlRoot>(host->root)->island = island;
         host->requestFrame = [weak = get_weak()] { if (auto source = weak.get()) source->schedule(); };
         changed = island.StateChanged([weak = get_weak()](auto const&, auto const&)
@@ -256,6 +264,7 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         if (up) keyboard.KeyUp(up);
         if (systemDown) keyboard.SystemKeyDown(systemDown);
         if (systemUp) keyboard.SystemKeyUp(systemUp);
+        if (character) keyboard.CharacterReceived(character);
         keyboard = nullptr;
         focus = nullptr;
         if (host)

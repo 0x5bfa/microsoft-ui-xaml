@@ -328,6 +328,22 @@ namespace
         host.key(Key::A, true);
         CHECK(events == "PKB");
         events.clear();
+        auto characters = button.CharacterReceived([&](auto const&, auto const& args)
+        {
+            CHECK(args.OriginalSource() == button && args.KeyStatus().RepeatCount == 1);
+            events += 'T';
+            if (args.Character() == u'B') args.Handled(true);
+        });
+        auto bubble = grid.CharacterReceived([&](auto const&, auto const& args)
+        {
+            CHECK(args.Character() == u'A');
+            events += 'B';
+        });
+        CHECK(!host.character(u'A', { 1 }) && host.character(u'B', { 1 }));
+        CHECK(events == "TBT");
+        grid.CharacterReceived(bubble);
+        button.CharacterReceived(characters);
+        events.clear();
         auto down = ui::UIElement::KeyDownEvent();
         CHECK(down == ui::UIElement::KeyDownEvent() && down != ui::UIElement::PreviewKeyDownEvent());
         CHECK(ui::UIElement::PointerWheelChangedEvent() != ui::UIElement::DoubleTappedEvent());

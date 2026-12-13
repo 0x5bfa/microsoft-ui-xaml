@@ -25,25 +25,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         bool enabled() override { return IsEnabled(); }
         void paint(Surface&, Rect const&, double) override;
         Xaml::Thickness inset() override;
-        void on_key(Input::KeyRoutedEventArgs const&, bool, bool) override;
-        void on_pointer(Input::PointerRoutedEventArgs const&, PointerAction) override;
-        void on_focus(Xaml::RoutedEventArgs const&, bool) override;
-        virtual void OnPointerWheelChanged(Input::PointerRoutedEventArgs const&) {}
-        virtual void OnPointerEntered(Input::PointerRoutedEventArgs const&) {}
-        virtual void OnPointerExited(Input::PointerRoutedEventArgs const&) {}
-        virtual void OnPointerMoved(Input::PointerRoutedEventArgs const&) {}
-        virtual void OnPointerPressed(Input::PointerRoutedEventArgs const&) {}
-        virtual void OnPointerReleased(Input::PointerRoutedEventArgs const&) {}
-        virtual void OnPointerCanceled(Input::PointerRoutedEventArgs const&) {}
-        virtual void OnPointerCaptureLost(Input::PointerRoutedEventArgs const&) {}
-        virtual void OnKeyDown(Input::KeyRoutedEventArgs const&) {}
-        virtual void OnKeyUp(Input::KeyRoutedEventArgs const&) {}
-        virtual void OnPreviewKeyDown(Input::KeyRoutedEventArgs const&) {}
-        virtual void OnPreviewKeyUp(Input::KeyRoutedEventArgs const&) {}
-        virtual void OnGotFocus(Xaml::RoutedEventArgs const&) {}
-        virtual void OnLostFocus(Xaml::RoutedEventArgs const&) {}
-        void on_tapped(Input::TappedRoutedEventArgs const& e) override { overridable().OnTapped(e); }
-        virtual void OnTapped(Input::TappedRoutedEventArgs const&) {}
         bool applied{};
         mux::runtime::tracker_ref<Visual> visual{ tracking };
     };

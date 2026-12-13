@@ -80,6 +80,7 @@ namespace mux::runtime
         void resize(Size size, double scale = 1);
         void invalidate();
         void render();
+        bool character(char16_t, winrt::Windows::UI::Core::CorePhysicalKeyStatus status = {});
         bool key(Key, bool down, winrt::Windows::UI::Core::CorePhysicalKeyStatus status = {});
         void pointer(PointerAction, float x, float y, int wheel = 0);
         bool pointer(PointerAction, Points, Modifiers = {});

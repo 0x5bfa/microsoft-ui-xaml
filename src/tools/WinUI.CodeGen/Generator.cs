@@ -146,6 +146,24 @@ internal sealed class Generator(GenerationInput input)
         return model.Name[(input.Prefix.Length + 1)..];
     }
 
+    // Connect a class handler only when its routed event and its projected
+    // override both exist. This also handles differences between channels.
+    private readonly Dictionary<string, Method> routedOverrides = new(StringComparer.Ordinal);
+    private void ReadRoutedOverrides()
+    {
+        if (!classes.ContainsKey(input.Prefix + ".Controls.Control")) return;
+        var events = Declarations(Path.Combine(input.Templates, "UIElement.h"))
+            .Where(m => !m.Static && m.ReturnType == "winrt::event_token")
+            .Select(m => m.Name).ToHashSet(StringComparer.Ordinal);
+        foreach (var m in Declarations(Path.Combine(input.Templates, "Controls.Control.h")))
+        {
+            if (m.Static || !m.Name.StartsWith("On", StringComparison.Ordinal) || !events.Contains(m.Name[2..])) continue;
+            if (m.ReturnType != "void" || !m.Parameters.Contains(" const& ", StringComparison.Ordinal) || m.Parameters.Contains(','))
+                throw new InvalidDataException($"Unexpected routed handler {m.Declaration}");
+            routedOverrides.Add(m.Name[2..], m);
+        }
+    }
+
     private void EmitProperties(RuntimeClass model, StringBuilder header, StringBuilder registry)
     {
         bool root = model.Base is "Object" or "System.Object";
@@ -258,6 +276,22 @@ internal sealed class Generator(GenerationInput input)
             if (methods.RemoveAll(m => m.Name == nameOfMethod) == 0)
                 throw new InvalidDataException($"{model.Name}: no matching method {nameOfMethod}");
 
+        if (stem == "Controls.Control")
+        {
+            foreach (var (eventName, callback) in routedOverrides)
+            {
+                if (!methods.Remove(callback)) throw new InvalidDataException($"Missing class handler {callback.Name}");
+                string argument = callback.Parameters.Split(' ')[^1];
+                header.AppendLine($$"""
+                        virtual {{callback.Declaration}} {}
+                        void class_{{eventName}}({{callback.Parameters}}) override
+                        {
+                            this->overridable().{{callback.Name}}({{argument}});
+                        }
+                    """);
+            }
+        }
+
         foreach (var add in methods.Where(m => m.ReturnType == "winrt::event_token" && !m.Static).ToArray())
         {
             var remove = methods.Single(m => m.Name == add.Name && m.Parameters.StartsWith("winrt::event_token ", StringComparison.Ordinal));
@@ -266,6 +300,18 @@ internal sealed class Generator(GenerationInput input)
             var handler = add.Parameters[..add.Parameters.LastIndexOf(" const&", StringComparison.Ordinal)];
             var id = methods.SingleOrDefault(m => m.Static && m.Name == add.Name + "Event" &&
                 m.Parameters.Length == 0 && m.ReturnType == "winrt::" + input.Prefix.Replace(".", "::") + "::RoutedEvent");
+            if (stem == "UIElement" && routedOverrides.TryGetValue(add.Name, out var callback))
+            {
+                string argument = callback.Parameters.Split(' ')[^1];
+                header.AppendLine($$"""
+                        virtual void class_{{add.Name}}({{callback.Parameters}}) {}
+                        void dispatch_{{add.Name}}({{callback.Parameters}})
+                        {
+                            if (!::mux::runtime::handled({{argument}})) class_{{add.Name}}({{argument}});
+                            this->template raise<{{handler}}>(L"{{model.Name}}.{{add.Name}}", static_cast<D*>(this)->self(), {{argument}});
+                        }
+                    """);
+            }
             if (id != null)
             {
                 methods.Remove(id);
@@ -295,6 +341,7 @@ internal sealed class Generator(GenerationInput input)
 
     private void Emit()
     {
+        ReadRoutedOverrides();
         var module = new StringBuilder();
         var includes = new StringBuilder();
         var properties = new StringBuilder();

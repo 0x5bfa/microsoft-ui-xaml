@@ -27,9 +27,6 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         virtual void paint(Surface&, Rect const&, double) {}
         virtual Size measure_core(Size size) { return {}; }
         virtual void arrange_core(Rect const&) {}
-        virtual void on_key(Input::KeyRoutedEventArgs const&, bool, bool) {}
-        virtual void on_pointer(Input::PointerRoutedEventArgs const&, PointerAction) {}
-        virtual void on_focus(Xaml::RoutedEventArgs const&, bool) {}
         Peer create_peer() { return overridable().OnCreateAutomationPeer(); }
         virtual Peer OnCreateAutomationPeer() { return nullptr; }
         virtual bool enabled() { return true; }
@@ -149,7 +146,6 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         bool CapturePointer(Input::Pointer const&);
         void ReleasePointerCapture(Input::Pointer const&);
         void ReleasePointerCaptures();
-        virtual void on_tapped(Input::TappedRoutedEventArgs const&) {}
         void dispatch_key(Input::KeyRoutedEventArgs const&, bool down, bool preview);
         void dispatch_pointer(Input::PointerRoutedEventArgs const&, PointerAction);
         void AddHandler(Xaml::RoutedEvent const&, Object const&, bool);
