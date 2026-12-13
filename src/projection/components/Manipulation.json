@@ -7,5 +7,6 @@
   "Input.ManipulationStartedRoutedEventArgs": "*",
   "Input.ManipulationDeltaRoutedEventArgs": "*",
   "Input.ManipulationCompletedRoutedEventArgs": "*",
-  "Input.ManipulationInertiaStartingRoutedEventArgs": "*"
+  "Input.ManipulationInertiaStartingRoutedEventArgs": "*",
+  "EffectiveViewportChangedEventArgs": "*"
 }
