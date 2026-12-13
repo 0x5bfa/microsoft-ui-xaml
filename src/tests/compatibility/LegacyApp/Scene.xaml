@@ -9,4 +9,25 @@
             <SolidColorBrush Color="#FF987654" />
         </Border.BorderBrush>
     </Border>
+    <Grid x:Key="Cells" Width="64" Height="32">
+        <Grid.Background>
+            <SolidColorBrush Color="#FF987654" />
+        </Grid.Background>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="8" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="2*" />
+            <ColumnDefinition Width="8" />
+        </Grid.ColumnDefinitions>
+        <Border Grid.Row="2" Width="8" Height="8" />
+        <Border Grid.Row="1" Grid.Column="1">
+            <Border.Background>
+                <SolidColorBrush Color="#FF234567" />
+            </Border.Background>
+        </Border>
+    </Grid>
 </ResourceDictionary>

@@ -188,6 +188,8 @@ namespace mux::runtime
     {
         using namespace winrt::Windows::Foundation::Collections;
         if (auto list = collection.try_as<IVector<Visual>>()) list.Append(value.as<Visual>());
+        else if (auto list = collection.try_as<IVector<xaml::Controls::RowDefinition>>()) list.Append(value.as<xaml::Controls::RowDefinition>());
+        else if (auto list = collection.try_as<IVector<xaml::Controls::ColumnDefinition>>()) list.Append(value.as<xaml::Controls::ColumnDefinition>());
         else if (auto list = collection.try_as<IVector<Object>>()) list.Append(value);
         else if (auto list = collection.try_as<IVector<xaml::Media::GradientStop>>()) list.Append(value.as<xaml::Media::GradientStop>());
         else throw hresult_not_implemented(L"XBF collection element type");
@@ -671,6 +673,14 @@ namespace mux::runtime
             case 5: return box_value(string(reader));
             case 6: return box_value(xaml::Thickness{ reader.read<float>(), reader.read<float>(),
                 reader.read<float>(), reader.read<float>() });
+            case 7:
+            {
+                auto unit = reader.read<uint32_t>();
+                auto value = reader.read<float>();
+                if (unit > uint32_t(xaml::GridUnitType::Star) || !std::isfinite(value) || value < 0)
+                    throw hresult_invalid_argument(L"Invalid XBF grid length");
+                return box_value(xaml::GridLength{ value, xaml::GridUnitType(unit) });
+            }
             case 8:
             {
                 auto argb = reader.read<uint32_t>();

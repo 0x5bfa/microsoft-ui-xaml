@@ -911,15 +911,21 @@ namespace
             bind(Border::BorderThicknessProperty(), L"BorderThickness");
             bind(Border::BorderBrushProperty(), L"BorderBrush");
             bind(Border::BackgroundProperty(), L"Background");
-            auto verify = [&](Border const& tile, Color background)
+            auto frame_check = [&](xaml::FrameworkElement const& tile, Color background)
             {
-                CHECK(tile.Width() == 64 && tile.Height() == 32);
-                CHECK(tile.GetValue(Border::BackgroundProperty()) == tile.Background());
-                CHECK(tile.Background().as<Brush>().Color() == background);
-                CHECK(tile.BorderBrush().as<Brush>().Color() == stroke);
-                CHECK((tile.BorderThickness() == xaml::Thickness{ 8, 8, 8, 8 }));
                 island.panel.Child(tile);
                 until([&] { return tile.IsLoaded() && tile.ActualWidth() == 64 && tile.ActualHeight() == 32; }, "tile");
+                if (auto grid = tile.try_as<xaml::Controls::Grid>())
+                {
+                    CHECK(grid.RowDefinitions().Size() == 3 && grid.ColumnDefinitions().Size() == 3);
+                    CHECK(grid.RowDefinitions().GetAt(2).Height().GridUnitType == xaml::GridUnitType::Auto);
+                    CHECK((grid.ColumnDefinitions().GetAt(1).Width() == xaml::GridLength{ 2, xaml::GridUnitType::Star }));
+                    CHECK(grid.RowDefinitions().GetAt(1).ActualHeight() == 16);
+                    CHECK(grid.ColumnDefinitions().GetAt(1).ActualWidth() == 48);
+                    auto center = grid.Children().GetAt(1).as<Border>();
+                    CHECK(center.ActualWidth() == 48 && center.ActualHeight() == 16);
+                    CHECK(xaml::Controls::Grid::GetRow(center) == 1 && xaml::Controls::Grid::GetColumn(center) == 1);
+                }
                 xaml::Media::Imaging::RenderTargetBitmap frame;
                 complete(frame.RenderAsync(tile, 64, 32));
                 auto bytes = complete(frame.GetPixelsAsync());
@@ -941,6 +947,18 @@ namespace
                 until([&] { return !tile.IsLoaded(); }, "tile unload");
                 until([&] { return output.matches(scale, island.color, island.color); }, "composed background");
             };
+            auto verify = [&](Border const& tile, Color background)
+            {
+                CHECK(tile.Width() == 64 && tile.Height() == 32);
+                CHECK(tile.GetValue(Border::BackgroundProperty()) == tile.Background());
+                CHECK(tile.Background().as<Brush>().Color() == background);
+                CHECK(tile.BorderBrush().as<Brush>().Color() == stroke);
+                CHECK((tile.BorderThickness() == xaml::Thickness{ 8, 8, 8, 8 }));
+                frame_check(tile, background);
+            };
+            auto cells = scene.Lookup(box_value(L"Cells")).as<xaml::Controls::Grid>();
+            scene.Remove(box_value(L"Cells"));
+            frame_check(cells, fill);
             for (auto const& tile : { parsed, direct, bound }) verify(tile, fill);
             Color changed{ 255, 201, 19, 31 };
             direct.Background(Brush(changed));
@@ -949,7 +967,7 @@ namespace
             island.close();
         }
         ui.stop();
-        std::puts("result pixels 64 32 5 composed 10");
+        std::puts("result pixels 64 32 6 composed 12");
     }
 
     void concurrent(bool simultaneous)
