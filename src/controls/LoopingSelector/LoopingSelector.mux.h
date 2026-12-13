@@ -9,6 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
     struct LoopingSelector : generated::LoopingSelectorT<LoopingSelector>
     {
+        Peer OnCreateAutomationPeer() override;
         using Observable = winrt::Windows::Foundation::Collections::IObservableVector<Object>;
         ~LoopingSelector();
         static int32_t DefaultSelectedIndex() { return -1; }

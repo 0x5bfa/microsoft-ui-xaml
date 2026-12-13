@@ -9,5 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
     struct LoopingSelectorItem : generated::LoopingSelectorItemT<LoopingSelectorItem>
     {
+        Peer OnCreateAutomationPeer() override;
+        int32_t index{ -1 };
     };
 }

@@ -91,6 +91,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
             if (ItemWidth() > 0) row.Width(ItemWidth());
             if (index == requested || ShouldLoop())
             {
+                get_self<LoopingSelectorItem>(row)->index = index;
                 row.ContentTemplate(ItemTemplate());
                 row.Content(items.GetAt(index));
                 row.Opacity(delta ? 0.55 : 1);
