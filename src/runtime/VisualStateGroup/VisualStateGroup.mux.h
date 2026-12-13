@@ -18,6 +18,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             bool deferred;
         };
         std::vector<Applied> applied;
+        bool triggered{};
         uint64_t revision{};
         mux::runtime::tracker_ref<Xaml::Media::Animation::Storyboard> running{ tracking };
         event_token completion{};

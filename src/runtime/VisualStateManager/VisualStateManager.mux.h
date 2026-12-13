@@ -16,6 +16,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         using Group = Xaml::VisualStateGroup;
         static Groups GetVisualStateGroups(Element const&);
         static bool GoToState(Control const&, hstring const&, bool);
+        static void evaluate(Element const&, mux::runtime::Size);
         static bool change(Control const&, Element const&, hstring const&, bool);
         void RaiseCurrentStateChanging(Group const&, State const&, State const&, Control const&);
         void RaiseCurrentStateChanged(Group const&, State const&, State const&, Control const&);

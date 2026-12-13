@@ -4,6 +4,7 @@
 #include "Runtime.h"
 #include "runtime/PlaneProjection/ProjectionMatrix.h"
 #include "runtime/XamlRoot/XamlRoot.mux.h"
+#include "runtime/VisualStateManager/VisualStateManager.mux.h"
 #include "runtime/FrameworkElement/FrameworkElement.mux.h"
 #include "runtime/KeyboardAccelerator/AcceleratorRouting.h"
 #include "runtime/RoutedEventArgs/RoutedEventArgs.mux.h"
@@ -359,6 +360,11 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 
     void FrameworkElement::arrange_core(Rect const& rect)
     {
+        if (groups.get())
+        {
+            auto owner = XamlRoot();
+            VisualStateManager::evaluate(element(), owner ? owner.Size() : Size{ rect.Width, rect.Height });
+        }
         auto m = Margin();
         auto w = float(m.Left + m.Right), h = float(m.Top + m.Bottom);
         auto x = std::max(0.f, rect.Width - w), y = std::max(0.f, rect.Height - h);

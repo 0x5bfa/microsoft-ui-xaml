@@ -1,0 +1,7 @@
+{
+  "StateTrigger": "@auto",
+  "AdaptiveTrigger": "@auto",
+  "TriggerBase": "@auto",
+  "TriggerAction": "@auto",
+  "Media.Animation.BeginStoryboard": "@auto"
+}

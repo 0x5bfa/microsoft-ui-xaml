@@ -280,6 +280,7 @@
   "Automation.Peers.AnimatedVisualPlayerAutomationPeer": "",
   "Controls.AnimatedIcon": "",
   "Controls.ContentPresenter": "OnContentTemplateChanged OnContentTemplateSelectorChanged BackgroundTransition",
+  "StateTriggerBase": "SetActive",
   "VisualState": "Name Storyboard Setters StateTriggers",
   "VisualStateGroup": "Name States Transitions CurrentState",
   "VisualStateManager": "GetVisualStateGroups GoToState RaiseCurrentStateChanging RaiseCurrentStateChanged GoToStateCore",

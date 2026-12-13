@@ -7,6 +7,7 @@
 #include "runtime/DependencyObject/DependencyObject.mux.h"
 #include "runtime/FrameworkElement/FrameworkElement.mux.h"
 #include "runtime/Storyboard/Storyboard.mux.h"
+#include "runtime/StateTriggerBase/StateTriggerBase.mux.h"
 #include "runtime/TargetPropertyPath/TargetPropertyPath.mux.h"
 #include "runtime/UIElement/UIElement.mux.h"
 #include "runtime/VisualState/VisualState.mux.h"
@@ -27,6 +28,55 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         auto& groups = get_self<FrameworkElement>(element)->groups;
         if (!groups.get()) groups.set(make<ObjectVector<Group>>());
         return groups.get();
+    }
+
+    void Manager::evaluate(Element const& root, Size size)
+    {
+        auto host = get_self<FrameworkElement>(root);
+        auto groups = host->groups.get();
+        if (!groups) return;
+        auto control = host->templatedParent.get().try_as<Control>();
+        if (!control) control = root.try_as<Control>();
+        for (auto const& group : groups)
+        {
+            auto data = get_self<VisualStateGroup>(group);
+            State selected{ nullptr };
+            // Extensible triggers take precedence. Adaptive matches are ranked
+            // by minimum width, then height, then declaration order.
+            std::pair<double, double> best{ -1, -1 };
+            for (auto const& state : group.States())
+            {
+                auto triggers = get_self<VisualState>(state)->triggers.get();
+                if (!triggers) continue;
+                for (auto const& trigger : triggers)
+                {
+                    auto source = get_self<StateTriggerBase>(trigger);
+                    source->observe(root);
+                    std::pair<double, double> score{ INFINITY, INFINITY };
+                    if (auto adaptive = trigger.try_as<Xaml::AdaptiveTrigger>())
+                    {
+                        score = { adaptive.MinWindowWidth(), adaptive.MinWindowHeight() };
+                        if (size.Width < score.first || size.Height < score.second) continue;
+                    }
+                    else if (auto simple = trigger.try_as<Xaml::StateTrigger>())
+                    {
+                        if (!simple.IsActive()) continue;
+                    }
+                    else if (!source->active) continue;
+                    if (score <= best) continue;
+                    best = score;
+                    selected = state;
+                }
+            }
+            if (!selected && !data->triggered) continue;
+            bool transition = data->triggered;
+            data->triggered = !!selected;
+            if (data->CurrentState() == selected) continue;
+            if (auto custom = GetCustomVisualStateManager(root); custom && selected && control)
+                get_self<Manager>(custom)->overridable().GoToStateCore(control, root, selected.Name(), group, selected, transition);
+            else
+                make_self<Manager>()->GoToStateCore(control, root, {}, group, selected, transition);
+        }
     }
 
     bool FrameworkElement::GoToElementStateCore(hstring const& name, bool transitions)
@@ -124,14 +174,15 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     bool Manager::GoToStateCore(Control const& control, Element const& root, hstring const&, Group const& group,
         State const& state, bool transitions)
     {
-        if (!control || !root || !group || !state) throw hresult_invalid_argument();
+        if (!root || !group) throw hresult_invalid_argument();
         auto data = get_self<VisualStateGroup>(group);
         auto before = data->CurrentState();
         if (before == state) return true;
 
         struct Update { Xaml::DependencyObject target; Property const* key; Object value; bool deferred; };
         std::vector<Update> updates;
-        auto next = get_self<VisualState>(state);
+        auto empty = state ? com_ptr<VisualState>{} : make_self<VisualState>();
+        auto next = state ? get_self<VisualState>(state) : empty.get();
         if (next->readStoryboard)
         {
             auto count = next->changes.size();
@@ -206,6 +257,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             if (change.kind == Kind::Literal) value = literal(key, change.text);
             else if (change.kind == Kind::Binding)
             {
+                if (!control) throw hresult_invalid_argument(L"Missing templated control");
                 auto source = find_property(control, change.text);
                 if (!source) throw hresult_invalid_argument(L"Invalid visual state binding path");
                 value = control.GetValue(source);
@@ -259,7 +311,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         using Story = Xaml::Media::Animation::Storyboard;
         using Player = Xaml::Media::Animation::implementation::Storyboard;
         Story transition{ nullptr };
-        if (transitions && data->transitions.get())
+        if (state && transitions && data->transitions.get())
         {
             int best = -1;
             for (auto const& item : data->Transitions())
@@ -273,19 +325,19 @@ namespace winrt::Microsoft::UI::Xaml::implementation
                 transition = item.Storyboard();
             }
         }
-        auto enter = [weak = make_weak(group), host = make_weak(control), scope = make_weak(root),
+        auto enter = [weak = make_weak(group), host = weak_ref<Control>(control), hasControl = !!control, scope = make_weak(root),
             previous = weak_ref<State>(before), revision](auto const&, auto const&)
         {
             auto group = weak.get();
             auto control = host.get();
             auto root = scope.get();
-            if (!group || !control || !root) return;
+            if (!group || (hasControl && !control) || !root) return;
             auto data = get_self<VisualStateGroup>(group);
             if (data->revision != revision) return;
             data->stop();
             if (data->revision != revision) return;
             auto current = data->CurrentState();
-            if (auto story = current.Storyboard())
+            if (auto story = current ? current.Storyboard() : nullptr)
             {
                 data->running.set(story);
                 get_self<Player>(story)->begin(root);
