@@ -168,8 +168,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 float bottom = separator - layout.viewport.Height;
                 if (layout.y + layout.viewport.Height > next - layout.interval) bottom += layout.period;
                 result.leading = 0;
-                result.lines = { { separator - 2 * layout.period, 0 }, { separator - layout.period, 0 },
-                    { bottom, 0 }, { bottom + layout.period, 0 } };
+                result.lines = { { separator - 2 * layout.period, 0.f }, { separator - layout.period, 0.f },
+                    { bottom, 0.f }, { bottom + layout.period, 0.f } };
             }
         }
         else if (!result.regular)
