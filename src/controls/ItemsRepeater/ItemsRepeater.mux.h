@@ -23,6 +23,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             return Automation::Peers::RepeaterAutomationPeer(self().as<Controls::ItemsRepeater>());
         }
         Visuals children() override;
+        void changing_root(bool) override;
+        void replacing(Property const&, Object const&, Object const&) override;
         void replaced(Property const&, Object const&, Object const&) override;
         Size MeasureOverride(Size const&) override;
         Size ArrangeOverride(Size const&) override;
@@ -36,13 +38,28 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             mux::runtime::tracker_ref<Visual> element;
             mux::runtime::tracker_ref<Xaml::IElementFactory> factory;
             int32_t index{};
-            bool requested{}, pinned{};
+            bool requested{}, pinned{}, registered{};
         };
         std::vector<std::unique_ptr<Entry>> entries;
         mux::runtime::tracker_ref<Controls::ItemsSourceView> source{ tracking };
         mux::runtime::tracker_ref<Controls::LayoutContext> context{ tracking };
         mux::runtime::tracker_ref<Controls::Layout> active{ tracking };
         event_token collectionToken{}, measureToken{}, arrangeToken{};
+        struct Scroller
+        {
+            weak_ref<Visual> owner;
+            Controls::ScrollViewer::ViewChanged_revoker viewer;
+            Primitives::ScrollPresenter::ViewChanged_revoker presenter;
+            Xaml::FrameworkElement::SizeChanged_revoker size;
+        };
+        std::vector<Scroller> scrollers;
+        weak_ref<Visual> madeAnchor;
+        bool outside{}, cachePending{};
+        Size cache{};
+        void disconnect_scrollers();
+        void update_viewport(Controls::VirtualizingLayoutContext const&);
+        void after_arrange(Size);
+        Controls::IScrollAnchorProvider anchor_provider();
         void change_layout(Controls::Layout const&);
         void collection_changed(Interop::NotifyCollectionChangedEventArgs const&);
         void clear();

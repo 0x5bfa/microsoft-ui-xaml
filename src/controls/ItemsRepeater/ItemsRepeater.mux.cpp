@@ -7,7 +7,6 @@
 #include "controls/ItemsRepeaterElementIndexChangedEventArgs/ItemsRepeaterElementIndexChangedEventArgs.mux.h"
 #include "controls/ItemsRepeaterElementPreparedEventArgs/ItemsRepeaterElementPreparedEventArgs.mux.h"
 #include "controls/LayoutContext/LayoutContext.mux.h"
-#include "controls/ScrollViewer/ScrollViewer.mux.h"
 #include "controls/VirtualizingLayoutContext/VirtualizingLayoutContext.mux.h"
 #include "runtime/FrameworkElement/FrameworkElement.mux.h"
 #include "runtime/WinRT/Host.h"
@@ -28,6 +27,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         try
         {
             if (collectionToken) source.get().CollectionChanged(collectionToken);
+            disconnect_scrollers();
             disconnect_layout();
         }
         catch (...) { /* Sources can disconnect before the UI thread exits. */ }
@@ -56,9 +56,18 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     Xaml::UIElement ItemsRepeater::GetOrCreateElement(int32_t index)
     {
-        auto value = realize(index, Options::None);
-        if (auto typed = context.get().try_as<Controls::VirtualizingLayoutContext>())
-            get_self<VirtualizingLayoutContext>(typed)->anchor = index;
+        auto value = TryGetElement(index);
+        if (!value)
+        {
+            value = realize(index, Options::None);
+            value.Measure({ INFINITY, INFINITY });
+        }
+        if (!measuring && !arranging)
+        {
+            madeAnchor = value;
+            outside = node(value).bounds == Rect{};
+            InvalidateMeasure();
+        }
         return value;
     }
 
@@ -67,9 +76,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto view = ItemsSourceView();
         if (!view || index < 0 || index >= view.Count()) throw hresult_out_of_bounds();
         bool pinned = (options & Options::SuppressAutoRecycle) != Options::None;
-        if ((options & Options::ForceCreate) == Options::None)
+        if ((options & Options::ForceCreate) == Options::None || madeAnchor.get() || !ItemTemplate())
             for (auto& entry : entries)
-                if (entry->index == index)
+                if (entry->index == index && ((options & Options::ForceCreate) == Options::None ||
+                    entry->element.get() == madeAnchor.get() || !ItemTemplate()))
                 {
                     entry->requested = true;
                     entry->pinned |= pinned;
@@ -120,8 +130,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto found = std::find_if(entries.begin(), entries.end(),
             [&](auto const& entry) { return entry->element.get() == element; });
         if (found == entries.end()) return;
+        if (element == madeAnchor.get()) return;
         auto entry = std::move(*found);
         entries.erase(found);
+        if (entry->registered)
+            if (auto provider = anchor_provider()) provider.UnregisterAnchorCandidate(element);
         using Args = Controls::ItemsRepeaterElementClearingEventArgs;
         raise<RepeaterHandler<Args>>(L"Microsoft.UI.Xaml.Controls.ItemsRepeater.ElementClearing",
             self().as<Controls::ItemsRepeater>(), make<ItemsRepeaterElementClearingEventArgs>(element));
@@ -137,6 +150,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void ItemsRepeater::clear()
     {
+        madeAnchor = nullptr;
         for (auto const& element : children()) recycle(element);
     }
 
@@ -172,7 +186,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 }
             }
             std::stable_sort(entries.begin(), entries.end(), [](auto const& a, auto const& b) { return a->index < b->index; });
-            for (auto const& child : obsolete) recycle(child);
+            for (auto const& child : obsolete)
+            {
+                if (child == madeAnchor.get()) madeAnchor = nullptr;
+                recycle(child);
+            }
             using Args = Controls::ItemsRepeaterElementIndexChangedEventArgs;
             for (auto const& [child, old, next] : shifted)
                 raise<RepeaterHandler<Args>>(L"Microsoft.UI.Xaml.Controls.ItemsRepeater.ElementIndexChanged",
@@ -198,7 +216,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void ItemsRepeater::change_layout(Controls::Layout const& layout)
     {
-        if (active.get()) { disconnect_layout(); clear(); }
+        if (active.get()) { disconnect_scrollers(); disconnect_layout(); clear(); }
         if (!layout) return;
         Controls::LayoutContext next{ nullptr };
         if (layout.try_as<Controls::VirtualizingLayout>()) next = Controls::VirtualizingLayoutContext{};
@@ -242,6 +260,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             else clear();
         }
         else if (&key == &LayoutDescriptor) change_layout(Layout());
+        else if (&key == &HorizontalCacheLengthDescriptor || &key == &VerticalCacheLengthDescriptor) cache = {};
         InvalidateMeasure();
     }
 
@@ -253,27 +272,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         for (auto& entry : entries) entry->requested = false;
         auto ctx = context.get();
         if (auto typed = ctx.try_as<Controls::VirtualizingLayoutContext>())
-        {
-            auto state = get_self<VirtualizingLayoutContext>(typed);
-            Rect rect{ 0, 0, INFINITY, INFINITY };
-            for (auto parent = visual_parent(); parent; parent = node(parent).visual_parent())
-                if (auto scroll = parent.try_as<Controls::ScrollViewer>())
-                {
-                    rect = get_self<ScrollViewer>(scroll)->viewport;
-                    break;
-                }
-            state->viewport = rect;
-            auto expand = [](float& offset, float& length, double cacheLength)
-            {
-                if (!std::isfinite(length)) return;
-                auto cache = std::max(0.f, float(cacheLength) * length / 2);
-                length += cache + std::min(cache, offset);
-                offset = std::max(0.f, offset - cache);
-            };
-            expand(rect.X, rect.Width, HorizontalCacheLength());
-            expand(rect.Y, rect.Height, VerticalCacheLength());
-            state->realization = rect;
-        }
+            update_viewport(typed);
         auto size = layout.Measure(ctx, available);
         Visuals unused;
         for (auto& entry : entries)
@@ -285,7 +284,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     ItemsRepeater::Size ItemsRepeater::ArrangeOverride(Size const& available)
     {
         auto layout = active.get();
-        return layout ? layout.Arrange(context.get(), available) : available;
+        if (!layout) return available;
+        auto size = layout.Arrange(context.get(), available);
+        after_arrange(size);
+        return size;
     }
 
     void ItemsRepeater::paint(Surface& dst, Rect const& bounds, double alpha)
