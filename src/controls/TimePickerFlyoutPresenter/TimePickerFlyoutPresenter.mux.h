@@ -9,6 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct TimePickerFlyoutPresenter : generated::TimePickerFlyoutPresenterT<TimePickerFlyoutPresenter>
     {
+        Peer OnCreateAutomationPeer() override;
         static bool DefaultIsDefaultShadowEnabled() { return true; }
         Visual default_content() override { return panel.get(); }
         mux::runtime::tracker_ref<Visual> panel{ tracking };

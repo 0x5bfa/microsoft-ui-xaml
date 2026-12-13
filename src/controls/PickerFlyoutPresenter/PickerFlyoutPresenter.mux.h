@@ -7,5 +7,8 @@
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
-    struct PickerFlyoutPresenter : generated::PickerFlyoutPresenterT<PickerFlyoutPresenter> {};
+    struct PickerFlyoutPresenter : generated::PickerFlyoutPresenterT<PickerFlyoutPresenter>
+    {
+        Peer OnCreateAutomationPeer() override;
+    };
 }

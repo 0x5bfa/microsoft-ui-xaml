@@ -9,6 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct PivotItem : generated::PivotItemT<PivotItem>
     {
+        Peer OnCreateAutomationPeer() override;
         void replaced(Property const&, Object const&, Object const&) override;
     };
 }
