@@ -146,8 +146,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             template_child(default_content());
         if (&key == &ContentDescriptor) overridable().OnContentChanged(old, next);
         if (&key == &ContentTemplateDescriptor)
-            overridable().OnContentTemplateChanged(old.try_as<DataTemplate>(), next.try_as<DataTemplate>());
+            overridable().OnContentTemplateChanged(old.try_as<Xaml::DataTemplate>(), next.try_as<Xaml::DataTemplate>());
         if (&key == &ContentTemplateSelectorDescriptor)
-            overridable().OnContentTemplateSelectorChanged(old.try_as<DataTemplateSelector>(), next.try_as<DataTemplateSelector>());
+            overridable().OnContentTemplateSelectorChanged(old.try_as<Controls::DataTemplateSelector>(), next.try_as<Controls::DataTemplateSelector>());
     }
 }
