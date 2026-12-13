@@ -157,6 +157,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         mux::runtime::tracker_ref<InteractionVector> interactions{ tracking };
         using InteractionList = winrt::Windows::Foundation::Collections::IVectorView<Xaml::InteractionBase>;
         InteractionList interaction_handlers(Xaml::RoutedEvent const&);
+        winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::ApplicationModel::DataTransfer::DataPackageOperation>
+            StartDragAsync(UI::Input::PointerPoint);
         static bool TryStartDirectManipulation(Input::Pointer const&);
         static void RegisterAsScrollPort(Xaml::UIElement const&);
         bool CancelDirectManipulations();

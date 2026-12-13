@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/DragUI/DragConnection.h"
 #include "runtime/PopupHost/PopupHost.h"
 #include "controls/FlyoutBase/FlyoutBase.mux.h"
 #include "runtime/Pointer/Pointer.mux.h"
@@ -354,6 +355,7 @@ namespace mux::runtime
              std::abs(position.Y - state->start.Y) > GetSystemMetrics(SM_CYDRAG)))
         {
             state->moved = true;
+            if (!state->right && point.IsInContact()) drag::automatic(state->pressed.get(), point);
             if (state->holdTimer) state->holdTimer.Stop();
             if (std::exchange(state->holding, false)) handled = hold(state->pressed.get(), *state, input::HoldingState::Canceled);
         }
