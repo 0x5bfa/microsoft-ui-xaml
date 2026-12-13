@@ -1,24 +1,22 @@
 <!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
 <Project>
   <PropertyGroup>
-    <ImportDirectoryBuildProps>false</ImportDirectoryBuildProps>
-    <ImportDirectoryBuildTargets>false</ImportDirectoryBuildTargets>
-    <ArtifactsPath>$(MSBuildThisFileDirectory)..\..\..\..\artifacts\managed</ArtifactsPath>
+    <WinUICandidateProject>true</WinUICandidateProject>
   </PropertyGroup>
   <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
   <PropertyGroup>
     <TargetFramework>net10.0-windows10.0.26100.1</TargetFramework>
-    <WindowsSdkPackageVersion>10.0.26100.85-preview</WindowsSdkPackageVersion>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <EnableDefaultItems>false</EnableDefaultItems>
     <OutputType>Exe</OutputType>
     <CsWinRTEnableOpaqueRcwMarshalling>true</CsWinRTEnableOpaqueRcwMarshalling>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="..\WinUI.TestHost.vcxproj" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" Private="false" />
     <Compile Include="LifetimeTests.cs" />
-    <PackageReference Include="Microsoft.Windows.CsWinRT" Version="[3.0.0-ci-actions.112.1]" />
     <ProjectReference Include="Projection.csproj" GlobalPropertiesToRemove="PublishAot" />
-    <None Include="$(CandidateDir)\WinUI.TestHost.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="$(WinUICandidate)WinUI.TestHost.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
+  <Import Project="$(WinUIDirectory)CsWinRT.targets" />
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
 </Project>

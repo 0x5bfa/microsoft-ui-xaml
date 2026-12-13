@@ -12,5 +12,12 @@
     <WinUIJsonVersion>10.0.16</WinUIJsonVersion>
     <WinUIReflectionVersion>10.0.2</WinUIReflectionVersion>
     <WinUIBuildVersion>17.14.28</WinUIBuildVersion>
+    <WinUICsWinRTVersion>3.0.0-ci-actions.112.1</WinUICsWinRTVersion>
+    <WinUILegacyCsWinRTVersion>2.3.1</WinUILegacyCsWinRTVersion>
+    <WinUILegacyVersion>1.8.260204000</WinUILegacyVersion>
+    <WinUILegacyIXPVersion>1.8.260125001</WinUILegacyIXPVersion>
+    <WinUIWindowsNetRef>10.0.26100.88-preview</WinUIWindowsNetRef>
+    <WinUIClientNetRef>10.0.26100.85-preview</WinUIClientNetRef>
+    <WinUILegacyNetRef>10.0.26100.87</WinUILegacyNetRef>
   </PropertyGroup>
 </Project>

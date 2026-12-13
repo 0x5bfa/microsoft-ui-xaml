@@ -1,30 +1,31 @@
 <!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
 <Project>
   <PropertyGroup>
-    <ImportDirectoryBuildProps>false</ImportDirectoryBuildProps>
-    <ImportDirectoryBuildTargets>false</ImportDirectoryBuildTargets>
-    <ArtifactsPath>$(MSBuildThisFileDirectory)..\..\..\..\artifacts\managed</ArtifactsPath>
+    <WinUICandidateProject>true</WinUICandidateProject>
   </PropertyGroup>
   <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
   <PropertyGroup>
     <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
-    <WindowsSdkPackageVersion>10.0.26100.87</WindowsSdkPackageVersion>
     <DefineConstants>$(DefineConstants);CSWINRT2</DefineConstants>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <EnableDefaultItems>false</EnableDefaultItems>
     <OutputType>Exe</OutputType>
+    <WindowsSdkPackageVersion>$(WinUILegacyNetRef)</WindowsSdkPackageVersion>
     <CsWinRTEnabled>false</CsWinRTEnabled>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="..\WinUI.TestHost.vcxproj" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" Private="false" />
     <Compile Include="LifetimeTests.cs" />
-    <PackageReference Include="Microsoft.Windows.CsWinRT" Version="[2.3.1]" />
+    <PackageReference Include="Microsoft.Windows.CsWinRT" Version="[$(WinUILegacyCsWinRTVersion)]" />
+    <PackageDownload Include="Microsoft.WindowsAppSDK.WinUI" Version="[$(WinUILegacyVersion)]" />
+    <PackageDownload Include="Microsoft.WindowsAppSDK.InteractiveExperiences" Version="[$(WinUILegacyIXPVersion)]" />
     <Reference Include="Microsoft.InteractiveExperiences.Projection">
-      <HintPath>$(InteractiveExperiencesLibrary)</HintPath>
+      <HintPath>$(WinUICache)microsoft.windowsappsdk.interactiveexperiences\$(WinUILegacyIXPVersion)\lib\net6.0-windows10.0.17763.0\Microsoft.InteractiveExperiences.Projection.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.WinUI">
-      <HintPath>$(WinUILibrary)</HintPath>
+      <HintPath>$(WinUICache)microsoft.windowsappsdk.winui\$(WinUILegacyVersion)\lib\net6.0-windows10.0.17763.0\Microsoft.WinUI.dll</HintPath>
     </Reference>
-    <None Include="$(CandidateDir)\WinUI.TestHost.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="$(WinUICandidate)WinUI.TestHost.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
 </Project>

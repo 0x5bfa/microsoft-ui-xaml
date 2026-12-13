@@ -1,0 +1,40 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project>
+  <!-- The 3.x release preview predates the tracker accounting fix. Restore
+       the verified package from a mirror or acquire the exact upstream run. -->
+  <PropertyGroup>
+    <WinUICachedCsWinRT>$(WinUICache)microsoft.windows.cswinrt\$(WinUICsWinRTVersion)</WinUICachedCsWinRT>
+    <WinUICsWinRTFeed Condition="'$(WinUICsWinRTFeed)' == '' and Exists('$(WinUICachedCsWinRT)\microsoft.windows.cswinrt.$(WinUICsWinRTVersion).nupkg')">$(WinUICachedCsWinRT)</WinUICsWinRTFeed>
+    <WinUICsWinRTFeed Condition="'$(WinUICsWinRTFeed)' == ''">$(WinUIRoot)feed</WinUICsWinRTFeed>
+    <WinUICsPackage>Microsoft.Windows.CsWinRT.$(WinUICsWinRTVersion).nupkg</WinUICsPackage>
+    <RestoreConfigFile>$(WinUIRepository)NuGet.config</RestoreConfigFile>
+    <RestoreSources>$(WinUICsWinRTFeed);https://api.nuget.org/v3/index.json</RestoreSources>
+    <WindowsSdkPackageVersion Condition="'$(MSBuildProjectName)' == 'Projection'">$(WinUIWindowsNetRef)</WindowsSdkPackageVersion>
+    <WindowsSdkPackageVersion Condition="'$(MSBuildProjectName)' == 'LifetimeTests'">$(WinUIClientNetRef)</WindowsSdkPackageVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Windows.CsWinRT" Version="[$(WinUICsWinRTVersion)]" />
+  </ItemGroup>
+  <Target Name="AcquireCsWinRT" BeforeTargets="CollectPackageReferences"
+          Condition="!Exists('$(WinUICsWinRTFeed)\$(WinUICsPackage)')">
+    <PropertyGroup>
+      <ArchiveFolder>$(WinUIObj)download</ArchiveFolder>
+    </PropertyGroup>
+    <DownloadFile SourceUrl="https://nightly.link/microsoft/CsWinRT/actions/runs/48502014688/Microsoft.Windows.CsWinRT.zip"
+                  DestinationFolder="$(ArchiveFolder)" DestinationFileName="CsWinRT.zip" />
+    <GetFileHash Files="$(ArchiveFolder)\CsWinRT.zip">
+      <Output TaskParameter="Hash" PropertyName="ArchiveHash" />
+    </GetFileHash>
+    <Error Condition="'$(ArchiveHash)' != '055B3011BDDCCB44BA4E1BC24BB10A4EA329ABCCD6583F21BF41BC9F8DFD8D77'"
+           Text="Unexpected CsWinRT archive. Supply the pinned package via WinUICsWinRTFeed." />
+    <Unzip SourceFiles="$(ArchiveFolder)\CsWinRT.zip" DestinationFolder="$(ArchiveFolder)" />
+    <Copy SourceFiles="$(ArchiveFolder)\$(WinUICsPackage)" DestinationFolder="$(WinUICsWinRTFeed)" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="VerifyCsWinRT" BeforeTargets="PrepareForBuild;CollectPackageReferences" DependsOnTargets="AcquireCsWinRT">
+    <GetFileHash Files="$(WinUICsWinRTFeed)\$(WinUICsPackage)">
+      <Output TaskParameter="Hash" PropertyName="CsWinRTHash" />
+    </GetFileHash>
+    <Error Condition="'$(CsWinRTHash)' != '9270B76BFCA48E339A08CF47F233704B53DEBB93E2FA6B33FB39CD4BDDE7CA86'"
+           Text="Unexpected C#/WinRT tool package" />
+  </Target>
+</Project>
