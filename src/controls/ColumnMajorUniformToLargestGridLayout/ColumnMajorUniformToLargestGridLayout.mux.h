@@ -9,7 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
     struct ColumnMajorUniformToLargestGridLayout : generated::ColumnMajorUniformToLargestGridLayoutT<ColumnMajorUniformToLargestGridLayout>
     {
-        void replacing(Property const&, Object const&, Object const&) override;
+        static void ValidateGreaterThanZero(int32_t value);
         Size MeasureOverride(TypedContext const&, Size const&) override;
         Size ArrangeOverride(TypedContext const&, Size const&) override;
 

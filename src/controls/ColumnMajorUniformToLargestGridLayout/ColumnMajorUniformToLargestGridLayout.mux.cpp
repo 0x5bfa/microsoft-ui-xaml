@@ -9,10 +9,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
     using ColumnLayout = ColumnMajorUniformToLargestGridLayout;
     using GridMetrics = winrt::Windows::Foundation::Numerics::float3;
 
-    void ColumnLayout::replacing(Property const& key, Object const& old, Object const& next)
+    void ColumnLayout::ValidateGreaterThanZero(int32_t value)
     {
-        if (&key == &MaxColumnsDescriptor && unbox_value<int32_t>(next) <= 0) throw hresult_invalid_argument();
-        NonVirtualizingLayout::replacing(key, old, next);
+        if (value <= 0) throw hresult_invalid_argument();
     }
 
     int32_t ColumnLayout::columns(int32_t count, float width, float available)
