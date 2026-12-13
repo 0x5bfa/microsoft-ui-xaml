@@ -57,15 +57,22 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         popup = GetTemplateChild(L"Popup").try_as<Popup>();
         popupBorder = GetTemplateChild(L"PopupBorder").try_as<Controls::Border>();
         dismissLayer = GetTemplateChild(L"OutsidePopup").try_as<Visual>();
-        auto viewer = GetTemplateChild(L"ScrollViewer").try_as<Controls::ScrollViewer>();
+        Controls::ScrollViewer viewer{ nullptr };
+        if (auto part = popup.get())
+        {
+            viewer = GetTemplateChild(L"ScrollViewer").try_as<Controls::ScrollViewer>();
+            if (!viewer)
+                if (auto child = part.Child().try_as<Element>())
+                    viewer = child.FindName(L"ScrollViewer").try_as<Controls::ScrollViewer>();
+        }
         if (!viewer) viewer = Controls::ScrollViewer{};
         scroller.set(viewer);
         // A popup has its own routed-event root. Forward only unhandled input.
-        viewer.KeyDown([weak = get_weak()](auto const&, KeyArgs const& args)
+        viewerKey = viewer.KeyDown([weak = get_weak()](auto const&, KeyArgs const& args)
         {
             if (auto owner = weak.get()) owner->OnKeyDown(args);
         });
-        viewer.CharacterReceived([weak = get_weak()](auto const&, CharacterArgs const& args)
+        viewerCharacter = viewer.CharacterReceived([weak = get_weak()](auto const&, CharacterArgs const& args)
         {
             if (auto owner = weak.get()) owner->OnCharacterReceived(args);
         });
@@ -78,7 +85,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 auto value = sender.template as<Controls::TextBox>().Text();
                 if (value != owner->Text()) owner->edited(value, value.size() < owner->Text().size());
             });
-            text.PreviewKeyDown([weak = get_weak()](auto const&, KeyArgs const& args)
+            editorKey = text.PreviewKeyDown([weak = get_weak()](auto const&, KeyArgs const& args)
             {
                 if (auto owner = weak.get())
                 {

@@ -83,7 +83,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         weak_ref<Controls::Border> popupBorder;
         weak_ref<Visual> dismissLayer;
         weak_ref<Controls::StackPanel> headerLayout;
-        event_token popupClosed{}, editorChanged{};
+        event_token popupClosed{}, editorChanged{}, editorKey{}, viewerKey{}, viewerCharacter{};
         hstring searchText, originalText;
         uint64_t searchTime{};
         uint32_t caret{}, selectedLength{};

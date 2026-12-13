@@ -290,17 +290,48 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void ComboBox::replaced(Property const& key, Object const& old, Object const& value)
     {
+        if (&key == &ItemsPanelDescriptor)
+        {
+            // ItemsControl normally replaces its entire template child here. The ComboBox
+            // owns a separate drop-down tree and must keep the text editor and focus intact.
+            Control::replaced(key, old, value);
+            if (auto viewer = scroller.get(); viewer && panel.get())
+            {
+                restore_content();
+                clear_slots();
+                viewer.Content(nullptr);
+                panel.set(nullptr);
+                if (showing)
+                {
+                    viewer.Content(ItemsControl::default_content());
+                    layout_popup();
+                }
+                update_content();
+            }
+            return;
+        }
         if (&key == &TemplateDescriptor)
         {
             if (IsDropDownOpen()) IsDropDownOpen(false);
             restore_content();
-            if (auto viewer = scroller.get()) viewer.Content(nullptr);
+            if (auto viewer = scroller.get())
+            {
+                viewer.KeyDown(std::exchange(viewerKey, event_token{}));
+                viewer.CharacterReceived(std::exchange(viewerCharacter, event_token{}));
+                viewer.Content(nullptr);
+            }
+            clear_slots();
+            panel.set(nullptr);
             scroller.set(nullptr);
             popup = {};
             content = {};
-            if (auto text = editor.get(); text && editorChanged)
+            if (auto text = editor.get())
+            {
                 text.TextChanged(std::exchange(editorChanged, event_token{}));
+                text.PreviewKeyDown(std::exchange(editorKey, event_token{}));
+            }
             editor = {};
+            dismissLayer = {};
             popupBorder = {};
             headerLayout = {};
         }
