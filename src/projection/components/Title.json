@@ -1,4 +1,5 @@
 {
+  "Controls.ParallaxView": "RefreshAutomaticHorizontalOffsets RefreshAutomaticVerticalOffsets",
   "Controls.TitleBar": "RecomputeDragRegions",
   "Controls.NavigationViewItemHeader": "",
   "Controls.TitleBarAutomationPeer": "",
