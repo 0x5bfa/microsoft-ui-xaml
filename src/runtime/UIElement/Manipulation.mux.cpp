@@ -42,6 +42,17 @@ namespace mux::runtime
             return value;
         }
 
+        template<class Element>
+        void initialize_mode(Element& node)
+        {
+            // The inherited slot is below styles, templates and local values.
+            // A host projection without a typed default would otherwise treat
+            // a missing mode as an explicit opt-out (None) on every ancestor.
+            if constexpr (!requires { Element::DefaultManipulationMode(); })
+                if (node.ManipulationMode() == Mode::None)
+                    node.initialize(Element::ManipulationModeDescriptor, box_value(Mode::System));
+        }
+
         std::shared_ptr<Gesture> join(Visual const& element, Mode mode, bool system, Device device)
         {
             auto state = storage(element);
@@ -51,7 +62,7 @@ namespace mux::runtime
             {
                 if (!previous->sample.inertial && previous->sample.device == device) return previous;
                 previous->finish();
-                if (slot != previous) return slot;
+                if (slot != previous) return slot ? slot : previous;
             }
             auto gesture = std::make_shared<Gesture>();
             gesture->target = element;
@@ -122,8 +133,8 @@ namespace mux::runtime
                     if (!pressed) continue;
                     // Cancellation during PointerPressed also suppresses the
                     // automatic redirect that would otherwise follow bubbling.
-                    if (pressed == item) contact->canceled = true;
                     if (contact->scroller.get() != item) continue;
+                    handled = true;
                     contact->canceled = true;
                     contact->scroller = {};
                     pending |= std::exchange(contact->redirected, false);
@@ -154,6 +165,13 @@ namespace mux::runtime
         auto source = state.pressed.get();
         if (!source) return;
         auto contact = std::make_shared<Contact>();
+        auto device = state.pointer.PointerDeviceType();
+        for (auto const& item : route(source))
+        {
+            initialize_mode(Node::node(item));
+            if (!contact->scroller.get() && DirectManipulation::modes(item, device) != Mode::None)
+                contact->scroller = item;
+        }
         contact->pressed = source;
         contact->pointer = found->second;
         contact->down = state.pointer;
@@ -189,13 +207,26 @@ namespace mux::runtime
                 }
                 break;
             }
-            if ((mode & Mode::System) != Mode::None && source.XamlRoot() == host.root)
-                redirect(contact, state, false);
+            if (!contact->redirected && contact->direct.expired())
+            {
+                contact->scroller = {};
+                if ((mode & Mode::System) != Mode::None && source.XamlRoot() == host.root)
+                    redirect(contact, state, false);
+            }
         }
         else
         {
             if (auto gesture = contact->custom.lock()) handled |= gesture->feed(action, state, bool(host.connection));
-            if (auto gesture = contact->direct.lock()) handled |= gesture->feed(action, state, false);
+            if (auto gesture = contact->direct.lock())
+            {
+                auto started = gesture->started;
+                handled |= gesture->feed(action, state, false);
+                // A drag takes the press away from a child button. The platform
+                // performs the same capture transfer when redirecting an island.
+                if (!started && gesture->started && action == PointerAction::Move)
+                    if (auto captured = state.captured.get(); captured && captured != contact->scroller.get())
+                        host.release_capture(captured, state.pointer);
+            }
             if (action == PointerAction::Cancel && contact->redirected)
                 if (auto scroller = contact->scroller.get()) handled |= DirectManipulation::cancel(scroller, true);
         }
