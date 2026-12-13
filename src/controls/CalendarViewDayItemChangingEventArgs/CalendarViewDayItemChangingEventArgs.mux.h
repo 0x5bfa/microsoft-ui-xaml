@@ -28,6 +28,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             requested = next;
         }
 
+        uint32_t next_phase() const { return requested; }
         bool pending() const { return !!callback.get(); }
         void advance(Controls::CalendarView const& sender)
         {

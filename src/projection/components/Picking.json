@@ -10,5 +10,7 @@
   "Controls.TimePicker": "",
   "Automation.Peers.DatePickerAutomationPeer": "",
   "Automation.Peers.TimePickerAutomationPeer": "",
-  "Controls.Primitives.CalendarPanel": ""
+  "Controls.Primitives.CalendarPanel": "",
+  "Controls.CalendarView": "SetDisplayDate SetYearDecadeDisplayDimensions",
+  "Controls.CalendarViewDayItem": "SetDensityColors"
 }
