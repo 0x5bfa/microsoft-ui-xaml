@@ -102,6 +102,15 @@ namespace mux::runtime
             }
             return value;
         }
+        if constexpr (std::is_base_of_v<Object, T> && !std::is_same_v<T, xaml::Media::Brush> &&
+            !std::is_same_v<T, xaml::Media::FontFamily>)
+        {
+            if (auto text = value.try_as<hstring>())
+                if (auto converted = markup::from_literal(winrt::name_of<T>(), *text)) return converted;
+            if constexpr (std::is_same_v<T, xaml::Media::ImageSource> || std::is_same_v<T, xaml::Media::Imaging::BitmapImage>)
+                if (auto uri = value.try_as<winrt::Windows::Foundation::Uri>()) return xaml::Media::Imaging::BitmapImage(uri);
+            return value;
+        }
         if constexpr (std::is_same_v<T, xaml::GridLength>)
         {
             if (auto pixels = value.try_as<double>())

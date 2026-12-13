@@ -4,11 +4,26 @@
 #include "Runtime.h"
 #include "WinUI.types.g.h"
 #include "Metadata.h"
+#include "runtime/PathGeometry/PathMarkup.h"
 #include <sstream>
 
 namespace mux::runtime::markup
 {
     using namespace winrt;
+    Object from_literal(std::wstring_view type, hstring const& text)
+    {
+        if (type == L"Microsoft.UI.Xaml.Media.Geometry" || type == L"Microsoft.UI.Xaml.Media.PathGeometry")
+            return geometry::parse_path(text);
+        if (type == L"Microsoft.UI.Xaml.Media.PathFigureCollection") return geometry::parse_figures(text);
+        if (type == L"Microsoft.UI.Xaml.Media.PointCollection") return geometry::parse_points(text);
+        if (type == L"Microsoft.UI.Xaml.Media.DoubleCollection") return geometry::parse_doubles(text);
+        using Uri = winrt::Windows::Foundation::Uri;
+        if (type == L"Windows.Foundation.Uri") return Uri(L"ms-appx:///", text);
+        if (type == L"Microsoft.UI.Xaml.Media.ImageSource" || type == L"Microsoft.UI.Xaml.Media.Imaging.BitmapImage")
+            return xaml::Media::Imaging::BitmapImage(Uri(L"ms-appx:///", text));
+        return nullptr;
+    }
+
     using Member = xaml::Markup::IXamlMember;
     using Name = std::wstring_view;
     using Activate = Object (*)();
@@ -196,7 +211,7 @@ namespace mux::runtime::markup
             if (name == L"UInt32") return number<uint32_t>(text);
             if (name == L"Int64") return number<int64_t>(text);
             if (name == L"UInt64") return number<uint64_t>(text);
-            if (name == L"Windows.Foundation.Uri") return winrt::Windows::Foundation::Uri(text);
+            if (auto literal = from_literal(name, text)) return literal;
             if (name == L"Microsoft.UI.Xaml.PropertyPath") return xaml::PropertyPath(text);
             if (auto boxed = BoxedType()) return boxed.CreateFromString(text);
             for (auto const& entry : constants)

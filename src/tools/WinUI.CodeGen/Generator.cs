@@ -546,7 +546,11 @@ internal sealed partial class Generator(GenerationInput input)
                     localSetters.AppendLine("        throw hresult_invalid_argument(L\"Unknown XAML enum value\");\n    }");
                 }
                 if (p.Type is "Windows.Foundation.Point" or "Windows.UI.Text.FontWeight" or
-                    "Microsoft.UI.Xaml.Media.Brush" or "Microsoft.UI.Xaml.Media.FontFamily" or "Microsoft.UI.Xaml.GridLength" &&
+                    "Microsoft.UI.Xaml.Media.Brush" or "Microsoft.UI.Xaml.Media.FontFamily" or "Microsoft.UI.Xaml.GridLength" or
+                    "Microsoft.UI.Xaml.Media.Geometry" or "Microsoft.UI.Xaml.Media.PathGeometry" or
+                    "Microsoft.UI.Xaml.Media.PathFigureCollection" or "Microsoft.UI.Xaml.Media.PointCollection" or
+                    "Microsoft.UI.Xaml.Media.DoubleCollection" or "Microsoft.UI.Xaml.Media.ImageSource" or
+                    "Microsoft.UI.Xaml.Media.Imaging.BitmapImage" or "Windows.Foundation.Uri" &&
                     propertyIds.TryGetValue(name + "_" + p.Name, out var id) && id != 0)
                     conversions.AppendLine($"case {id}: return scalar<winrt::{p.Type.Replace(".", "::")}>(value, previous);");
             }
@@ -673,7 +677,12 @@ internal sealed partial class Generator(GenerationInput input)
         foreach (var (name, cpp) in new (string, string)[] {
             ("Boolean", "bool"), ("Color", "winrt::Windows::UI::Color"), ("CornerRadius", "xaml::CornerRadius"),
             ("Double", "double"), ("Int32", "int32_t"), ("Point", "winrt::Windows::Foundation::Point"),
-            ("FontFamily", "xaml::Media::FontFamily"), ("String", "hstring"), ("Thickness", "xaml::Thickness") })
+            ("Geometry", "xaml::Media::Geometry"), ("PathGeometry", "xaml::Media::PathGeometry"),
+            ("PathFigureCollection", "xaml::Media::PathFigureCollection"), ("PointCollection", "xaml::Media::PointCollection"),
+            ("DoubleCollection", "xaml::Media::DoubleCollection"), ("ImageSource", "xaml::Media::ImageSource"),
+            ("BitmapImage", "xaml::Media::Imaging::BitmapImage"), ("Uri", "winrt::Windows::Foundation::Uri"),
+            ("GridLength", "xaml::GridLength"), ("FontFamily", "xaml::Media::FontFamily"),
+            ("String", "hstring"), ("Thickness", "xaml::Thickness") })
             scalars.AppendLine($"case {typeIds[name]}: return scalar<{cpp}>(value);");
         files.Add("WinUI.scalars.g.inl", scalars.ToString());
         var constants = new StringBuilder();

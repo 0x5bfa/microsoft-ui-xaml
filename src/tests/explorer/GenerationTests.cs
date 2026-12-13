@@ -67,6 +67,8 @@ public sealed class GenerationTests
         StringAssert.Contains(metadata, "L\"Microsoft.UI.Xaml.Controls.Border\", L\"Microsoft.UI.Xaml.FrameworkElement\", L\"Child\"");
         StringAssert.Contains(metadata, "L\"Microsoft.UI.Xaml.Controls.Button\", L\"Flyout\", L\"Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase\"");
         StringAssert.Contains(metadata, "owner.as<winrt::Microsoft::UI::Xaml::Controls::Border>().Child(");
+        StringAssert.Contains(Generated("WinUI.scalars.g.inl"), "return scalar<xaml::Media::PathGeometry>(value);");
+        StringAssert.Contains(Generated("WinUI.conversions.g.inl"), "scalar<winrt::Microsoft::UI::Xaml::Media::Geometry>");
         var collections = Generated("WinUI.collections.g.inl");
         StringAssert.Contains(collections, "case 880: return owner.as<winrt::Microsoft::UI::Xaml::Controls::ItemsControl>().GroupStyle();");
         StringAssert.Contains(collections, "case 887: return owner.as<winrt::Microsoft::UI::Xaml::Controls::ItemsControl>().Items();");

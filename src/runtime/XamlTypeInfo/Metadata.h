@@ -9,6 +9,7 @@ namespace mux::runtime::markup
     Type resolve(std::wstring_view name);
     bool populate(Object const& collection, Object const& item);
     void initialize();
+    Object from_literal(std::wstring_view type, winrt::hstring const& text);
 
     template<typename Base, bool Tabular>
     struct Provider : Base
