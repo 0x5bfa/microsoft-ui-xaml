@@ -1,0 +1,360 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+#include "Runtime.h"
+#include "runtime/FocusManager/FocusManager.mux.h"
+#include "runtime/FocusManager/FocusNavigation.h"
+#include "runtime/FocusMovementResult/FocusMovementResult.mux.h"
+#include "runtime/NoFocusCandidateFoundEventArgs/NoFocusCandidateFoundEventArgs.mux.h"
+#include "runtime/FocusManagerGotFocusEventArgs/FocusManagerGotFocusEventArgs.mux.h"
+#include "runtime/FocusManagerLostFocusEventArgs/FocusManagerLostFocusEventArgs.mux.h"
+#include "runtime/GettingFocusEventArgs/GettingFocusEventArgs.mux.h"
+#include "runtime/LosingFocusEventArgs/LosingFocusEventArgs.mux.h"
+#include "runtime/WindowsXamlManager/WindowsXamlManager.mux.h"
+#include "runtime/DesktopWindowXamlSource/DesktopWindowXamlSource.mux.h"
+#include "runtime/UIElement/UIElement.mux.h"
+#include "runtime/UIElement/Bubbling.h"
+#include "runtime/XamlRoot/XamlRoot.mux.h"
+
+namespace winrt::Microsoft::UI::Xaml::Input::implementation
+{
+    using Manager = Hosting::implementation::WindowsXamlManager;
+    using Island = Hosting::implementation::DesktopWindowXamlSource;
+    using Node = Xaml::implementation::UIElement;
+    using Target = Xaml::DependencyObject;
+    using Element = Xaml::UIElement;
+    using Direction = Input::FocusNavigationDirection;
+    using Device = Input::FocusInputDeviceKind;
+    using Rect = mux::runtime::Rect;
+
+    struct FocusEvents
+    {
+        event<FocusManager::Handler<Input::FocusManagerGotFocusEventArgs>> GotFocus;
+        event<FocusManager::Handler<Input::FocusManagerLostFocusEventArgs>> LostFocus;
+        event<FocusManager::Handler<Input::GettingFocusEventArgs>> GettingFocus;
+        event<FocusManager::Handler<Input::LosingFocusEventArgs>> LosingFocus;
+        weak_ref<Xaml::XamlRoot> lastRoot;
+    };
+
+    static std::shared_ptr<FocusEvents> events()
+    {
+        auto& source = Manager::current().focusEvents;
+        if (!source) source = std::make_shared<FocusEvents>();
+        return source;
+    }
+
+    event_token FocusManager::GotFocus(Handler<Input::FocusManagerGotFocusEventArgs> const& handler)
+    {
+        return events()->GotFocus.add(handler);
+    }
+
+    void FocusManager::GotFocus(event_token const& token) noexcept
+    {
+        if (Manager::GetForCurrentThread()) events()->GotFocus.remove(token);
+    }
+
+    event_token FocusManager::LostFocus(Handler<Input::FocusManagerLostFocusEventArgs> const& handler)
+    {
+        return events()->LostFocus.add(handler);
+    }
+
+    void FocusManager::LostFocus(event_token const& token) noexcept
+    {
+        if (Manager::GetForCurrentThread()) events()->LostFocus.remove(token);
+    }
+
+    event_token FocusManager::GettingFocus(Handler<Input::GettingFocusEventArgs> const& handler)
+    {
+        return events()->GettingFocus.add(handler);
+    }
+
+    void FocusManager::GettingFocus(event_token const& token) noexcept
+    {
+        if (Manager::GetForCurrentThread()) events()->GettingFocus.remove(token);
+    }
+
+    event_token FocusManager::LosingFocus(Handler<Input::LosingFocusEventArgs> const& handler)
+    {
+        return events()->LosingFocus.add(handler);
+    }
+
+    void FocusManager::LosingFocus(event_token const& token) noexcept
+    {
+        if (Manager::GetForCurrentThread()) events()->LosingFocus.remove(token);
+    }
+
+    static Xaml::XamlRoot active_root()
+    {
+        if (!Manager::GetForCurrentThread()) return nullptr;
+        auto last = events()->lastRoot.get();
+        for (auto& weak : Manager::current().roots)
+            if (auto island = weak.get())
+            {
+                auto surface = get_self<Island>(island)->host;
+                if (!surface || surface->closing) continue;
+                if (island.HasFocus()) return surface->root;
+                if (!last) last = surface->root;
+            }
+        return last;
+    }
+
+    mux::runtime::Object FocusManager::GetFocusedElement()
+    {
+        auto root = active_root();
+        return root ? GetFocusedElement(root) : nullptr;
+    }
+
+    mux::runtime::Object FocusManager::GetFocusedElement(Xaml::XamlRoot const& root)
+    {
+        if (!root) throw hresult_invalid_argument();
+        auto host = get_self<Xaml::implementation::XamlRoot>(root)->host;
+        return host ? host->focused.get() : nullptr;
+    }
+
+    static mux::runtime::Visuals stops(Element const& scope, Element const& current)
+    {
+        mux::runtime::Visuals items;
+        std::set<Element> visited;
+        mux::runtime::tab_stops(scope, current, items, visited);
+        return items;
+    }
+
+    Target FocusManager::FindFirstFocusableElement(Target const& scope)
+    {
+        if (!scope) throw hresult_invalid_argument();
+        auto list = stops(scope.try_as<Element>(), nullptr);
+        return list.empty() ? nullptr : list.front();
+    }
+
+    Target FocusManager::FindLastFocusableElement(Target const& scope)
+    {
+        if (!scope) throw hresult_invalid_argument();
+        auto list = stops(scope.try_as<Element>(), nullptr);
+        return list.empty() ? nullptr : list.back();
+    }
+
+    static Rect bounds(Element const& item)
+    {
+        auto size = item.RenderSize();
+        return item.TransformToVisual(nullptr).TransformBounds({ 0, 0, size.Width, size.Height });
+    }
+
+    Target FocusManager::FindNextElement(Direction direction)
+    {
+        return FindNextElement(direction, nullptr);
+    }
+
+    Target FocusManager::FindNextElement(Direction direction, Options const& options)
+    {
+        if (direction == Direction::None) throw hresult_invalid_argument();
+        Element scope = options ? options.SearchRoot().try_as<Element>() : nullptr;
+        auto root = scope ? scope.XamlRoot() : active_root();
+        auto host = root ? get_self<Xaml::implementation::XamlRoot>(root)->host : nullptr;
+        Element current = host ? host->focused.get() : nullptr;
+        if (!scope && host) scope = host->overlays.empty() ? root.Content() : host->overlays.back().presenter.as<Element>();
+        if (!scope) return nullptr;
+        auto list = stops(scope, current);
+        auto excluded = options ? options.ExclusionRect() : Rect{};
+        if (excluded.Width > 0 && excluded.Height > 0)
+            std::erase_if(list, [&](auto const& candidate)
+            {
+                auto rect = bounds(candidate);
+                return rect.X < excluded.X + excluded.Width && rect.X + rect.Width > excluded.X &&
+                    rect.Y < excluded.Y + excluded.Height && rect.Y + rect.Height > excluded.Y;
+            });
+        if (direction == Direction::Next || direction == Direction::Previous)
+        {
+            if (direction == Direction::Previous) std::reverse(list.begin(), list.end());
+            auto it = std::find(list.begin(), list.end(), current);
+            if (it == list.end()) it = list.begin();
+            else if (++it == list.end() && scope.TabFocusNavigation() == KeyboardNavigationMode::Cycle) it = list.begin();
+            return it == list.end() ? nullptr : *it;
+        }
+
+        Target link{ nullptr };
+        if (current)
+        {
+            switch (direction)
+            {
+            case Direction::Left: link = current.XYFocusLeft(); break;
+            case Direction::Right: link = current.XYFocusRight(); break;
+            case Direction::Up: link = current.XYFocusUp(); break;
+            case Direction::Down: link = current.XYFocusDown(); break;
+            default: throw hresult_invalid_argument();
+            }
+            if (link && std::find(list.begin(), list.end(), link.try_as<Element>()) != list.end()) return link;
+        }
+
+        auto hint = options ? options.HintRect() : Rect{};
+        if (hint.Width <= 0 || hint.Height <= 0)
+        {
+            if (!current) return list.empty() ? nullptr : list.front();
+            hint = bounds(current);
+        }
+        auto strategy = options ? options.XYFocusNavigationStrategyOverride() : XYFocusNavigationStrategyOverride::Auto;
+        bool horizontal = direction == Direction::Left || direction == Direction::Right;
+        bool reverse = direction == Direction::Left || direction == Direction::Up;
+        auto axis = [horizontal](Rect value)
+        {
+            if (!horizontal) return Rect{ value.Y, value.X, value.Height, value.Width };
+            return value;
+        };
+        auto origin = axis(hint);
+        std::pair<float, float> best{ INFINITY, INFINITY };
+        Element result{ nullptr };
+        for (auto const& item : list)
+        {
+            if (item == current) continue;
+            auto rect = axis(bounds(item));
+            float along = rect.X - origin.X + (rect.Width - origin.Width) * .5f;
+            if (reverse) along = -along;
+            if (along <= 0) continue;
+            auto across = std::abs(rect.Y - origin.Y + (rect.Height - origin.Height) * .5f);
+            auto gap = std::max(0.f, across - (origin.Height + rect.Height) * .5f);
+            auto distance = std::max(0.f, along - (rect.Width + origin.Width) * .5f);
+            std::pair<float, float> score;
+            if (strategy == XYFocusNavigationStrategyOverride::NavigationDirectionDistance)
+                score = { distance, across };
+            else if (strategy == XYFocusNavigationStrategyOverride::RectilinearDistance)
+                score = { distance + gap, across };
+            else score = { gap == 0 ? 0.f : 1.f, distance + gap * 2 + across * .1f };
+            if (score >= best) continue;
+            result = item;
+            best = score;
+        }
+        return result;
+    }
+
+    Element FocusManager::FindNextFocusableElement(Direction direction)
+    {
+        return FindNextElement(direction).try_as<Element>();
+    }
+
+    Element FocusManager::FindNextFocusableElement(Direction direction, Rect const& hint)
+    {
+        Options options;
+        options.HintRect(hint);
+        return FindNextElement(direction, options).try_as<Element>();
+    }
+
+    bool FocusManager::TryMoveFocus(Direction direction) { return TryMoveFocus(direction, nullptr); }
+
+    bool FocusManager::TryMoveFocus(Direction direction, Options const& options)
+    {
+        auto item = FindNextElement(direction, options).try_as<Element>();
+        if (!item)
+        {
+            auto current = GetFocusedElement().try_as<Element>();
+            if (current) mux::runtime::focus_missing(current, direction);
+            return false;
+        }
+        auto host = Node::node(item).host();
+        return host && host->focus(item, Xaml::FocusState::Keyboard, direction);
+    }
+
+    FocusManager::Result FocusManager::TryFocusAsync(Target item, Xaml::FocusState state)
+    {
+        if (!item) throw hresult_invalid_argument();
+        auto target = item.try_as<Element>();
+        bool moved = target && target.Focus(state);
+        if (auto link = item.try_as<Documents::Hyperlink>()) moved = link.Focus(state);
+        co_return make<FocusMovementResult>(moved);
+    }
+
+    FocusManager::Result FocusManager::TryMoveFocusAsync(Direction direction)
+    {
+        co_return make<FocusMovementResult>(TryMoveFocus(direction));
+    }
+
+    FocusManager::Result FocusManager::TryMoveFocusAsync(Direction direction, Options options)
+    {
+        co_return make<FocusMovementResult>(TryMoveFocus(direction, options));
+    }
+}
+
+namespace mux::runtime
+{
+    namespace focus = xaml::Input::implementation;
+    using Direction = xaml::Input::FocusNavigationDirection;
+    using Device = xaml::Input::FocusInputDeviceKind;
+    using Node = xaml::implementation::UIElement;
+    using State = xaml::FocusState;
+
+    template<class Args, class Implementation>
+    static void route_focus(Visual const& source, Implementation& data, std::wstring_view name)
+    {
+        data->original.set(source);
+        auto args = data.template as<Args>();
+        using Handler = winrt::Windows::Foundation::TypedEventHandler<Visual, Args>;
+        bubble(source, [&](Node& node) { node.raise<Handler>(name, node.self(), args); });
+    }
+
+    void focus_missing(Visual const& source, Direction direction)
+    {
+        auto data = winrt::make_self<focus::NoFocusCandidateFoundEventArgs>();
+        data->direction = direction;
+        data->device = Device::Keyboard;
+        route_focus<xaml::Input::NoFocusCandidateFoundEventArgs>(source, data, L"Microsoft.UI.Xaml.UIElement.NoFocusCandidateFound");
+    }
+
+    bool focus_request(Host& host, Visual const& before, Visual& target, State state, Direction direction, winrt::guid correlation)
+    {
+        auto events = focus::Manager::GetForCurrentThread() ? focus::events() : nullptr;
+        auto prepare = [&](auto& data)
+        {
+            data->previous.set(before);
+            data->next.set(target);
+            data->device = state == State::Keyboard ? Device::Keyboard : state == State::Pointer ? Device::Mouse : Device::None;
+            data->state = state;
+            data->direction = direction;
+            data->canChange = !!target;
+            data->correlation = correlation;
+        };
+        auto accept = [&](auto& data)
+        {
+            data->canChange = false;
+            if (data->Cancel() || host.focused.get() != before) return false;
+            if (!target) return true;
+            target = data->next.get().template try_as<Visual>();
+            return target && target.XamlRoot() == host.root && !host.closing &&
+                Node::node(target).enabled() && target.Visibility() == xaml::Visibility::Visible;
+        };
+        if (before)
+        {
+            auto data = winrt::make_self<focus::LosingFocusEventArgs>();
+            prepare(data);
+            using Args = xaml::Input::LosingFocusEventArgs;
+            route_focus<Args>(before, data, L"Microsoft.UI.Xaml.UIElement.LosingFocus");
+            if (events) events->LosingFocus(nullptr, data.as<Args>());
+            if (!accept(data)) return false;
+        }
+        std::set<Visual> visited;
+        while (target && target != before)
+        {
+            if (!visited.insert(target).second) return false;
+            auto proposed = target;
+            auto data = winrt::make_self<focus::GettingFocusEventArgs>();
+            prepare(data);
+            using Args = xaml::Input::GettingFocusEventArgs;
+            route_focus<Args>(target, data, L"Microsoft.UI.Xaml.UIElement.GettingFocus");
+            if (events) events->GettingFocus(nullptr, data.as<Args>());
+            if (!accept(data)) return false;
+            if (target == proposed) break;
+        }
+        if (target && events) events->lastRoot = host.root;
+        return target != before;
+    }
+
+    void focus_changed(Visual const& source, bool gained, winrt::guid correlation)
+    {
+        if (!focus::Manager::GetForCurrentThread()) return;
+        auto events = focus::events();
+        if (gained)
+        {
+            events->lastRoot = source.XamlRoot();
+            if (events->GotFocus) events->GotFocus(nullptr, winrt::make<focus::FocusManagerGotFocusEventArgs>(source, correlation));
+        }
+        else if (events->LostFocus)
+            events->LostFocus(nullptr, winrt::make<focus::FocusManagerLostFocusEventArgs>(source, correlation));
+    }
+}

@@ -4,6 +4,7 @@
 #pragma once
 
 namespace winrt::Microsoft::UI::Xaml::Media::implementation { struct FrameClock; }
+namespace winrt::Microsoft::UI::Xaml::Input::implementation { struct FocusEvents; }
 
 #include "Hosting.WindowsXamlManager.g.h"
 
@@ -29,6 +30,7 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         UI::Composition::Compositor compositor{ nullptr };
         Queue queue{ nullptr };
         std::shared_ptr<Xaml::Media::implementation::FrameClock> frames;
+        std::shared_ptr<Xaml::Input::implementation::FocusEvents> focusEvents;
         Xaml::Media::Animation::ConnectedAnimationService animations{ nullptr };
         std::vector<weak_ref<Hosting::DesktopWindowXamlSource>> roots;
         event<Handler> completed;

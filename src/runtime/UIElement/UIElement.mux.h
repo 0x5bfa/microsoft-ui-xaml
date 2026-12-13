@@ -150,8 +150,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         TabChildren tab_children() { return overridable().GetChildrenInTabFocusOrder(); }
         static int32_t DefaultTabIndex() { return INT32_MAX; }
         bool Focus(Xaml::FocusState const& state);
-        void set_focus(Xaml::FocusState state, bool notify);
-        void notify_focus(bool gained);
+        void set_focus(Xaml::FocusState state, bool notify, guid correlation = {});
+        void notify_focus(bool gained, guid correlation = {});
         UI::Input::InputCursor ProtectedCursor() { return cursor; }
         void ProtectedCursor(UI::Input::InputCursor const& value);
         UI::Input::InputCursor cursor{ nullptr };

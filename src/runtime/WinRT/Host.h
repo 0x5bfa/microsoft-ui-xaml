@@ -97,7 +97,9 @@ namespace mux::runtime
         void listen(std::weak_ptr<Host>, winrt::Microsoft::UI::Content::ContentIsland const&);
         void cursor(input::InputCursor const&);
         bool navigate(bool reverse, bool entering = false);
-        bool focus(Visual const&, xaml::FocusState);
+        bool focus(Visual, xaml::FocusState,
+            xaml::Input::FocusNavigationDirection direction = xaml::Input::FocusNavigationDirection::None);
+        bool focusChanging{};
         void leaving(Visual const&);
         bool capture(Visual const&, Pointer const&);
         void release_capture(Visual const&, Pointer const& = nullptr);

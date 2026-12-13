@@ -11,6 +11,7 @@
 #include "runtime/UIElement/UIElement.mux.h"
 #include "runtime/WinRT/Host.h"
 #include "Bubbling.h"
+#include "runtime/FocusManager/FocusNavigation.h"
 
 namespace mux::runtime
 {
@@ -26,7 +27,7 @@ namespace mux::runtime
 
     // The override supplies a logical child order. Sort siblings stably so
     // canvas stacking and drawing optimizations never affect Tab navigation.
-    static void tab_stops(Visual const& item, Visual const& current, Visuals& stops, std::set<Visual>& visited)
+    void tab_stops(Visual const& item, Visual const& current, Visuals& stops, std::set<Visual>& visited)
     {
         if (!item || !visited.insert(item).second || !Node::node(item).enabled() ||
             item.Visibility() != xaml::Visibility::Visible) return;
@@ -69,8 +70,9 @@ namespace mux::runtime
         auto it = std::find(stops.begin(), stops.end(), current);
         if (it == stops.end()) it = stops.begin();
         else if (++it == stops.end() && cycle) it = stops.begin();
-        for (; it != stops.end(); ++it)
-            if (focus(*it, xaml::FocusState::Keyboard)) return true;
+        auto direction = reverse ? xaml::Input::FocusNavigationDirection::Previous : xaml::Input::FocusNavigationDirection::Next;
+        if (it != stops.end()) return focus(*it, xaml::FocusState::Keyboard, direction);
+        if (current) focus_missing(current, direction);
         return false;
     }
 
@@ -142,7 +144,7 @@ namespace mux::runtime
         return event.Handled();
     }
 
-    bool Host::focus(Visual const& value, xaml::FocusState state)
+    bool Host::focus(Visual value, xaml::FocusState state, xaml::Input::FocusNavigationDirection direction)
     {
         if (value && (!root || value.XamlRoot() != root || !Node::node(value).enabled() ||
             value.Visibility() != xaml::Visibility::Visible)) return false;
@@ -153,11 +155,20 @@ namespace mux::runtime
             input::InputFocusController{ nullptr };
         bool active = !controller || controller.HasFocus();
         if (old == value && (!value || active)) return true;
+        guid correlation{};
+        check_hresult(CoCreateGuid(reinterpret_cast<GUID*>(&correlation)));
+        if (old != value && !closing)
+        {
+            if (focusChanging) return false;
+            focusChanging = true;
+            struct Reset { bool& flag; ~Reset() { flag = false; } } reset{ focusChanging };
+            if (!focus_request(*this, old, value, state, direction, correlation)) return false;
+        }
         focused = value;
-        if (old && old != value) Node::node(old).set_focus(xaml::FocusState::Unfocused, active);
+        if (old && old != value) Node::node(old).set_focus(xaml::FocusState::Unfocused, active, correlation);
         if (!value || focused.get() != value) return !value;
         auto& target = Node::node(value);
-        target.set_focus(state, active);
+        target.set_focus(state, active, correlation);
         if (!active && focused.get() == value)
         {
             if (!controller.TrySetFocus())
@@ -165,7 +176,7 @@ namespace mux::runtime
                 if (focused.get() == value) focus(nullptr, xaml::FocusState::Unfocused);
                 return false;
             }
-            if (focused.get() == value) target.notify_focus(true);
+            if (focused.get() == value) target.notify_focus(true, correlation);
         }
         return focused.get() == value;
     }
@@ -187,25 +198,26 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         return host() && state != Xaml::FocusState::Unfocused && host()->focus(self(), state);
     }
 
-    void UIElement::set_focus(Xaml::FocusState state, bool notify)
+    void UIElement::set_focus(Xaml::FocusState state, bool notify, guid correlation)
     {
         update(FocusStateDescriptor, Source::Inherited, box_value(state));
-        if (notify) notify_focus(state != Xaml::FocusState::Unfocused);
+        if (notify) notify_focus(state != Xaml::FocusState::Unfocused, correlation);
     }
 
-    void UIElement::notify_focus(bool got)
+    void UIElement::notify_focus(bool got, guid correlation)
     {
         if (got && peer.get()) peer.get().RaiseAutomationEvent(Automation::Peers::AutomationEvents::AutomationFocusChanged);
         auto args = make_self<RoutedEventArgs>();
         args->original.set(self());
         auto value = args.as<Xaml::RoutedEventArgs>();
-        auto dispatch = [source = self(), value, got]
+        auto dispatch = [source = self(), value, got, correlation]
         {
             mux::runtime::bubble(source, [&](UIElement& target)
             {
                 if (got) target.dispatch_GotFocus(value);
                 else target.dispatch_LostFocus(value);
             });
+            mux::runtime::focus_changed(source, got, correlation);
         };
         if (auto owner = host(); owner && owner->composition)
             DispatcherQueue().TryEnqueue(UI::Dispatching::DispatcherQueuePriority::Low, dispatch);

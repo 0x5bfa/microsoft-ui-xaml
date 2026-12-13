@@ -49,6 +49,7 @@
   "SizeHelper": "*",
   "RectHelper": "*",
   "RoutedEventArgs": "*",
+  "Input.FocusManager": "*",
   "Input.FocusMovementResult": "*",
   "Input.FindNextElementOptions": "*",
   "Input.FocusManagerGotFocusEventArgs": "*",
