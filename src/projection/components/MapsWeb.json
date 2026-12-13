@@ -4,5 +4,8 @@
   "Controls.MapIcon": "@auto",
   "Controls.MapElementsLayer": "",
   "Controls.MapElementClickEventArgs": "*",
-  "Controls.MapControlMapServiceErrorOccurredEventArgs": "*"
+  "Controls.MapControlMapServiceErrorOccurredEventArgs": "*",
+  "Controls.CoreWebView2InitializedEventArgs": "*",
+  "Controls.WebView2": "CoreWebView2 EnsureCoreWebView2Async ExecuteScriptAsync Reload GoForward GoBack NavigateToString Close",
+  "Automation.Peers.WebView2AutomationPeer": ""
 }
