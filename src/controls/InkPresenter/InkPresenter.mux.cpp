@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/InkCanvas/InkTelemetry.mux.h"
 #include "controls/InkStrokesCollectedEventArgs/InkStrokesCollectedEventArgs.mux.h"
 #include "controls/InkStrokesErasedEventArgs/InkStrokesErasedEventArgs.mux.h"
 #include "controls/InkStrokeContainer/InkStrokeContainer.mux.h"
