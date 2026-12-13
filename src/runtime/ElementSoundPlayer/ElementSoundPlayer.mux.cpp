@@ -166,8 +166,18 @@ namespace winrt::Microsoft::UI::Xaml::implementation
                 mode = std::max(mode, link.ElementSoundMode());
             else if (auto flyout = element.try_as<Flyout>())
                 return std::max(mode, flyout.ElementSoundMode());
-            if (auto node = element.try_as<Xaml::UIElement>())
-                element = UIElement::node(node).association.get();
+            if (auto visual = element.try_as<Xaml::UIElement>())
+            {
+                auto& node = UIElement::node(visual);
+                element = node.association.get();
+                // Flyout presenters are hosted in a separate overlay. Their
+                // owning flyout supplies the last mode in this ancestry walk.
+                if (!element)
+                    if (auto host = node.host())
+                        for (auto const& overlay : host->overlays)
+                            if (overlay.presenter == visual)
+                                return std::max(mode, overlay.flyout.ElementSoundMode());
+            }
             else if (auto text = element.try_as<Documents::TextElement>())
                 element = get_self<Documents::implementation::TextElement>(text)->parent.get();
             else break;
