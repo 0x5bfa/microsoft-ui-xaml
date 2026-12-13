@@ -3,6 +3,7 @@
 
 #include "Runtime.h"
 #include "controls/TextBox/TextBox.mux.h"
+#include "controls/TextBox/TextEntry.h"
 #include "controls/TextBlock/TextBlock.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
@@ -36,13 +37,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (auto themed = resource(L"TextControlSelectionHighlightColor"))
             if (auto color = themed->try_as<Media::SolidColorBrush>())
                 update(SelectionHighlightColorDescriptor, Source::Inherited, color);
-        Controls::StackPanel layout;
-        get_self<Xaml::implementation::FrameworkElement>(layout.as<Element>())->scopeRoot = true;
-        stack = layout;
-        Controls::ContentPresenter header;
-        header.Name(L"HeaderContentPresenter");
-        layout.Children().Append(header);
-        Controls::StackPanel body;
         Controls::Grid face;
         if (auto width = resource(L"TextControlThemeMinWidth")) face.MinWidth(width->try_as<double>().value_or(0));
         if (auto height = resource(L"TextControlThemeMinHeight"))
@@ -66,11 +60,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         clear.IsTabStop(false);
         clear.Width(28);
         face.Children().Append(clear);
-        body.Children().Append(face);
-        Controls::ContentPresenter description;
-        description.Name(L"DescriptionPresenter");
-        body.Children().Append(description);
-        layout.Children().Append(body);
+        auto layout = text_entry::layout(face);
+        stack = layout;
         return layout;
     }
 
@@ -173,17 +164,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (auto viewer = scroller.get())
             viewer.HorizontalScrollBarVisibility(TextWrapping() == Xaml::TextWrapping::NoWrap ?
                 Controls::ScrollBarVisibility::Hidden : Controls::ScrollBarVisibility::Disabled);
-        if (auto header = GetTemplateChild(L"HeaderContentPresenter").try_as<Controls::ContentPresenter>())
-        {
-            header.ContentTemplate(HeaderTemplate());
-            header.Content(Header());
-            header.Visibility(Header() || HeaderTemplate() ? VisibilityState::Visible : VisibilityState::Collapsed);
-        }
-        if (auto description = GetTemplateChild(L"DescriptionPresenter").try_as<Controls::ContentPresenter>())
-        {
-            description.Content(Description());
-            description.Visibility(Description() ? VisibilityState::Visible : VisibilityState::Collapsed);
-        }
+        text_entry::labels(*this, Header(), HeaderTemplate(), Description());
 #ifdef MUX_PRERELEASE
         if (auto layout = stack.get())
             layout.Orientation(HeaderPlacement() == Controls::ControlHeaderPlacement::Left ?
