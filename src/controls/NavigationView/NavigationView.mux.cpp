@@ -2,6 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/Resources/Strings.h"
+#include "controls/ItemsControl/ItemValues.h"
 #include "controls/MUXControlsTestHooks/ControlTrace.h"
 #include "controls/ContentControl/ContentControl.mux.h"
 #include "controls/NavigationView/NavigationView.mux.h"
@@ -217,6 +219,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         backClick.revoke();
         closeClick.revoke();
         toggleClick.revoke();
+        paneToggleLabel.clear();
         rootSplit = nullptr;
     }
 
@@ -255,8 +258,28 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                     }
                 });
         }
+        auto describe = [](Controls::Button const& part, hstring const& name, hstring const& tip)
+        {
+            if (Automation::AutomationProperties::GetName(part).empty()) Automation::AutomationProperties::SetName(part, name);
+            if (!Controls::ToolTipService::GetToolTip(part)) Controls::ToolTipService::SetToolTip(part, box_value(tip));
+        };
+        if (auto search = GetTemplateChild(L"PaneAutoSuggestButton").try_as<Controls::Button>())
+        {
+            auto name = localized_string(L"NavigationViewSearchButtonName", L"Click to search");
+            describe(search, name, name);
+        }
+        if (auto more = GetTemplateChild(L"TopNavOverflowButton").try_as<Controls::Button>())
+        {
+            describe(more, localized_string(L"NavigationOverflowButtonName", L"More"),
+                localized_string(L"NavigationOverflowButtonToolTip", L"More"));
+            auto content = more.Content();
+            if (!content || unbox_value_or<hstring>(content, hstring{}) == L"More")
+                more.Content(box_value(localized_string(L"NavigationOverflowButtonText", L"More")));
+        }
         if (auto back = GetTemplateChild(L"NavigationViewBackButton").try_as<Controls::Button>())
         {
+            describe(back, localized_string(L"NavigationBackButtonName", L"Back"),
+                localized_string(L"NavigationBackButtonToolTip", L"Back"));
             backClick = back.Click(auto_revoke, [weak](auto const&, auto const&)
             {
                 if (auto view = weak.get()) view->request_back();
@@ -269,7 +292,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (auto button = GetTemplateChild(L"TogglePaneButton").try_as<Controls::Button>())
             toggleClick = button.Click(auto_revoke, toggle);
         if (auto close = GetTemplateChild(L"NavigationViewCloseButton").try_as<Controls::Button>())
+        {
+            describe(close, localized_string(L"NavigationCloseButtonName", L"Close"),
+                localized_string(L"NavigationButtonOpenName", L"Close Navigation"));
             closeClick = close.Click(auto_revoke, toggle);
+        }
         update_settings();
     }
 
@@ -357,6 +384,17 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         bool close = DisplayMode() == NavigationViewDisplayMode::Minimal && IsPaneOpen();
         if (applied && Template())
         {
+            if (auto toggle = GetTemplateChild(L"TogglePaneButton").try_as<Controls::Button>())
+            {
+                auto name = IsPaneOpen() ? localized_string(L"NavigationButtonOpenName", L"Close Navigation") :
+                    localized_string(L"NavigationButtonClosedName", L"Open Navigation");
+                auto current = Automation::AutomationProperties::GetName(toggle);
+                if (current.empty() || current == paneToggleLabel) Automation::AutomationProperties::SetName(toggle, name);
+                auto tip = Controls::ToolTipService::GetToolTip(toggle);
+                if (!tip || (!paneToggleLabel.empty() && unbox_value_or<hstring>(tip, hstring{}) == paneToggleLabel))
+                    Controls::ToolTipService::SetToolTip(toggle, box_value(name));
+                paneToggleLabel = name;
+            }
             if (auto button = GetTemplateChild(L"NavigationViewCloseButton").try_as<Controls::Button>())
                 button.Visibility(showBack && close ? Xaml::Visibility::Visible : Xaml::Visibility::Collapsed);
         }
@@ -771,6 +809,15 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
     {
         if (pattern == Pattern::Selection && Owner()) return make<Selection>(Owner().as<Controls::NavigationView>());
         return nullptr;
+    }
+
+    hstring NavigationViewItemAutomationPeer::GetNameCore()
+    {
+        auto name = FrameworkElementAutomationPeer::GetNameCore();
+        if (!name.empty()) return name;
+        if (auto item = Owner().try_as<Controls::NavigationViewItem>())
+            if (auto content = item.Content()) name = mux::runtime::item_text(content);
+        return name.empty() ? mux::runtime::localized_string(L"NavigationViewItemDefaultControlName", L"NavigationViewItem") : name;
     }
 
     AutomationPeer::Object NavigationViewItemAutomationPeer::GetPatternCore(Pattern const& pattern)

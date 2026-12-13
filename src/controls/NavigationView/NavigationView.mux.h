@@ -27,6 +27,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Controls::SplitView::PaneClosed_revoker paneClosed;
         Controls::Button::Click_revoker backClick, closeClick, toggleClick;
         bool dismissing{};
+        hstring paneToggleLabel;
         uint64_t paneGeneration{};
         mux::runtime::tracker_ref<Controls::NavigationViewTemplateSettings> settings{ tracking };
         Peer OnCreateAutomationPeer() override;

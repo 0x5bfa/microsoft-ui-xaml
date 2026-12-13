@@ -11,6 +11,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
     {
         explicit NavigationViewItemAutomationPeer(Controls::NavigationViewItem const& value) { owner = value; }
         Type GetAutomationControlTypeCore() override { return Type::ListItem; }
+        hstring GetNameCore() override;
         Object GetPatternCore(Pattern const&) override;
         Automation::ExpandCollapseState ExpandCollapseState();
         void Collapse();
