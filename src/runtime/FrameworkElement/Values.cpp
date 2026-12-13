@@ -205,6 +205,7 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
                 value = get_self<Xaml::implementation::FrameworkElement>(element)->resource(data->themeSource).value_or(nullptr);
             else if (data->hasSource) value = binding.Source();
             else if (element) value = binding.ElementName().empty() ? element.DataContext() : element.FindName(binding.ElementName());
+            value = resolve_collection_source(value, binding.Mode() != Data::BindingMode::OneTime);
             item.set(value);
         }
         auto path = binding.Path() ? binding.Path().Path() : hstring{};
