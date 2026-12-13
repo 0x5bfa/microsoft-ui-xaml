@@ -4,5 +4,6 @@
   "Automation.Peers.MediaPlayerElementAutomationPeer": "",
   "Automation.Peers.MediaTransportControlsAutomationPeer": "",
   "Media.MediaTransportControlsThumbnailRequestedEventArgs": "*",
-  "Controls.MediaTransportControls": "Show Hide"
+  "Controls.MediaTransportControls": "Show Hide",
+  "Controls.MediaPlayerElement": "TransportControls SetMediaPlayer"
 }
