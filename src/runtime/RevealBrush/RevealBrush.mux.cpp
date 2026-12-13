@@ -14,19 +14,18 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
     {
         using Border = UI::Private::Media::implementation::RevealBorderLight;
         using Hover = UI::Private::Media::implementation::RevealHoverLight;
-        using Matrix = std::array<float, 20>;
+        using Matrix = effects::graph::Matrix5x4;
         constexpr auto basePath = L"BaseColorEffect.Color";
         constexpr auto ambientId = L"Microsoft.UI.Xaml.Media.XamlAmbientLight";
 
         effects::Effect matrix(effects::Source const& input, Matrix const& values)
         {
             using namespace effects;
-            return node(CLSID_D2D1ColorMatrix, { input }, {
-                { L"ColorMatrix", Box::CreateSingleArray(values) },
-                { L"AlphaMode", Box::CreateUInt32(D2D1_COLORMATRIX_ALPHA_MODE_STRAIGHT),
-                    interop::GRAPHICS_EFFECT_PROPERTY_MAPPING_COLORMATRIX_ALPHA_MODE },
-                { L"ClampOutput", Box::CreateBoolean(false) }
-            });
+            auto effect = graph::make_color_matrix();
+            effect.Source(input);
+            effect.ColorMatrix(values);
+            effect.AlphaMode(graph::CanvasAlphaMode::Straight);
+            return effect;
         }
 
         effects::Effect reveal_effect(bool border, bool inverted, bool hasBase)
@@ -61,20 +60,25 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
                 0, 0, 0, 0,
                 0, 0, 0, .85f
             });
-            auto masked = node(CLSID_D2D1AlphaMask, { lighting, noiseMask });
+            auto masked = graph::make_alpha_mask();
+            masked.Source(lighting);
+            masked.Mask(noiseMask);
             auto ambient = flood(L"Ambient", { 255, 127, 127, 127 });
-            auto illuminated = matrix(composite(ambient, masked, D2D1_COMPOSITE_MODE_PLUS), {
+            auto illuminated = matrix(composite(ambient, masked, graph::CanvasComposite::Add), {
                 1, 0, 0, .2125f,
                 0, 1, 0, .7154f,
                 0, 0, 1, .0721f,
                 0, 0, 0, 0,
                 0, 0, 0, 0
             });
-            constexpr float coefficients[]{ -2, 2, 2, -1 };
-            return node(CLSID_D2D1ArithmeticComposite, { illuminated, flood(L"BaseColorEffect") }, {
-                { L"Coefficients", Box::CreateSingleArray(coefficients) },
-                { L"ClampOutput", Box::CreateBoolean(false) }
-            });
+            auto result = graph::make_arithmetic_composite();
+            result.Source1(illuminated);
+            result.Source2(flood(L"BaseColorEffect"));
+            result.MultiplyAmount(-2.f);
+            result.Source1Amount(2.f);
+            result.Source2Amount(2.f);
+            result.Offset(-1.f);
+            return result;
         }
 
         MaterialResources::Factory reveal_factory(MaterialResources& resources, bool border, bool inverted, bool hasBase)

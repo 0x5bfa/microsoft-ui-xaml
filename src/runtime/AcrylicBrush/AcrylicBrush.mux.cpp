@@ -43,29 +43,41 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
                 paths.emplace_back(opaquePath);
                 paths.emplace_back(luminosityPath);
                 auto backdrop = composite(flood(L"OpaqueFallbackColor"), Parameter{ L"Backdrop" });
-                auto blur = node(CLSID_D2D1GaussianBlur, { backdrop }, {
-                    { L"BlurAmount", Box::CreateSingle(30.f) },
-                    { L"Optimization", Box::CreateUInt32(D2D1_GAUSSIANBLUR_OPTIMIZATION_BALANCED) },
-                    { L"BorderMode", Box::CreateUInt32(D2D1_BORDER_MODE_HARD) }
-                }, L"Blur");
+                auto blur = graph::make_gaussian_blur();
+                blur.Name(L"Blur");
+                blur.Source(backdrop);
+                blur.BlurAmount(30.f);
+                blur.BorderMode(graph::EffectBorderMode::Hard);
 
                 // Preserve the original recipe's reversed Color/Luminosity
                 // modes for the Direct2D blend implementation.
-                auto luminosity = node(CLSID_D2D1Blend, { blur, flood(L"LuminosityColor") },
-                    { { L"Mode", Box::CreateUInt32(D2D1_BLEND_MODE_COLOR) } });
-                output = node(CLSID_D2D1Blend, { luminosity, output },
-                    { { L"Mode", Box::CreateUInt32(D2D1_BLEND_MODE_LUMINOSITY) } });
+                auto luminosity = graph::make_blend();
+                luminosity.Mode(graph::BlendEffectMode::Color);
+                luminosity.Background(blur);
+                luminosity.Foreground(flood(L"LuminosityColor"));
+
+                auto tint = graph::make_blend();
+                tint.Mode(graph::BlendEffectMode::Luminosity);
+                tint.Background(luminosity);
+                tint.Foreground(output);
+                output = tint;
             }
 
-            auto noise = node(CLSID_D2D1Opacity, { tiled_noise() },
-                { { L"Opacity", Box::CreateSingle(.02f) } }, L"NoiseOpacity");
+            auto noise = graph::make_opacity();
+            noise.Name(L"NoiseOpacity");
+            noise.Source(tiled_noise());
+            noise.Opacity(.02f);
             output = composite(output, noise);
             if (crossFade)
             {
                 paths.emplace_back(fallbackPath);
                 paths.emplace_back(fadePath);
-                output = node(CLSID_D2D1CrossFade, { flood(L"FallbackColor"), output },
-                    { { L"Weight", Box::CreateSingle(1.f) } }, L"FadeInOut");
+                auto fade = graph::make_cross_fade();
+                fade.Name(L"FadeInOut");
+                fade.Source1(flood(L"FallbackColor"));
+                fade.Source2(output);
+                fade.Weight(1.f);
+                output = fade;
             }
             cached = resources.compositor.CreateEffectFactory(output, paths);
             return cached;
