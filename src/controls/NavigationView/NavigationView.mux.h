@@ -25,6 +25,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void update_display_mode(float width);
         float item_height();
         bool modeDirty{ true }, initialized{}, forceClosed{}, adapting{};
+        uint64_t selectionGeneration{};
+        void trace_selection(uint64_t generation, Object const& previous, Object const& next);
         void select(Object const& value, bool invoked);
         void OnKeyDown(Input::KeyRoutedEventArgs const&) override;
         void OnGotFocus(Xaml::RoutedEventArgs const&) override;

@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/MUXControlsTestHooks/ControlTrace.h"
 #include "controls/ScrollView/ScrollView.mux.h"
 #include "controls/ScrollView/ScrollController.h"
 #include "controls/ScrollPresenter/ScrollPresenter.mux.h"
@@ -106,6 +107,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void ScrollView::OnApplyTemplate()
     {
+        mux::runtime::trace_control(*this, L"ScrollView", L"OnApplyTemplate");
         detach();
         auto part = fallback.get();
         if (!part)
@@ -274,6 +276,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void ScrollView::sync()
     {
+        mux::runtime::trace_control(*this, L"ScrollView", L"UpdateScrollControllers", true);
         auto part = ScrollPresenter();
         if (!part) return;
         using Mode = ScrollingScrollBarVisibility;
@@ -312,6 +315,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void ScrollView::replaced(Property const& key, Object const& old, Object const& value)
     {
+        mux::runtime::trace_control(*this, L"ScrollView", L"OnPropertyChanged", true, key.name);
         Control::replaced(key, old, value);
         if (&key == &HorizontalScrollBarVisibilityDescriptor || &key == &VerticalScrollBarVisibilityDescriptor) sync();
         if (&key == &IsEnabledDescriptor) update_state(true);

@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/MUXControlsTestHooks/ControlTrace.h"
 #include "controls/SwipeControl/SwipeControl.mux.h"
 #include "controls/SwipeItem/SwipeItem.mux.h"
 #include "controls/SwipeTestHooks/SwipeTestHooks.mux.h"
@@ -70,6 +71,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void SwipeControl::OnApplyTemplate()
     {
+        mux::runtime::trace_control(*this, L"SwipeControl", L"OnApplyTemplate");
         validate_orientation(true);
         detach_dismissal();
         release_tracker();
@@ -147,6 +149,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     SwipeControl::Size SwipeControl::MeasureOverride(Size const& available)
     {
+        mux::runtime::trace_control(*this, L"SwipeControl", L"MeasureOverride");
         // Fill the list item's slot even when its content alignment isn't Stretch.
         auto desiredSize = ContentControl::MeasureOverride(available);
         if (std::isfinite(available.Width)) desiredSize.Width = available.Width;
@@ -203,6 +206,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void SwipeControl::replaced(Property const& key, Object const& old, Object const& next)
     {
+        mux::runtime::trace_control(*this, L"SwipeControl", L"OnPropertyChanged", true, key.name);
         ContentControl::replaced(key, old, next);
         Side value = &key == &LeftItemsDescriptor ? Side::Left : &key == &RightItemsDescriptor ? Side::Right :
             &key == &TopItemsDescriptor ? Side::Top : &key == &BottomItemsDescriptor ? Side::Bottom : Side::None;
@@ -582,6 +586,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void SwipeControl::update_open(bool value)
     {
+        mux::runtime::trace_control(*this, L"SwipeControl", L"UpdateIsOpen");
         if (open == value) return;
         open = value;
         if (auto eater = inputEater.get())
@@ -606,6 +611,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void SwipeControl::update_idle(bool value)
     {
+        mux::runtime::trace_control(*this, L"SwipeControl", L"UpdateIsIdle", true);
         if (idle == value) return;
         idle = value;
         Hooks::idle(self().as<Controls::SwipeControl>(), nullptr);
@@ -654,6 +660,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void SwipeControl::Close()
     {
+        mux::runtime::trace_control(*this, L"SwipeControl", L"Close");
         tracking.check_thread();
         if (!open || closing || interacting || !tracker) return;
         closing = true;

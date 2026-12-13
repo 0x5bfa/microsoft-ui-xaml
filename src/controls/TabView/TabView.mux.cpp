@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/MUXControlsTestHooks/ControlTrace.h"
 #include "controls/TabView/TabView.mux.h"
 #include "controls/InfoBar/BarResources.h"
 #include "controls/TabViewItem/TabViewItem.mux.h"
@@ -116,6 +117,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void TabView::OnApplyTemplate()
     {
+        mux::runtime::trace_control(*this, L"TabView", L"OnApplyTemplate");
         Control::OnApplyTemplate();
         disconnect();
         auto view = GetTemplateChild(L"TabListView").try_as<Strip>();
@@ -301,6 +303,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void TabView::replaced(Property const& key, Object const& old, Object const& value)
     {
+        mux::runtime::trace_control(*this, L"TabView", L"OnPropertyChanged", true, key.name);
         Control::replaced(key, old, value);
         if (&key == &TemplateDescriptor) disconnect();
         else if (&key == &SelectedIndexDescriptor || &key == &SelectedItemDescriptor)
@@ -352,6 +355,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void TabView::items_changed(Change const& args)
     {
+        mux::runtime::trace_control(*this, L"TabView", L"OnItemsChanged");
         if (preparing) return;
         notify(L"Microsoft.UI.Xaml.Controls.TabView.TabItemsChanged", args);
         auto view = strip.get();
@@ -381,6 +385,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void TabView::selection_changed(Controls::SelectionChangedEventArgs const& args)
     {
+        mux::runtime::trace_control(*this, L"TabView", L"OnSelectionChanged");
         auto view = strip.get();
         if (!view || preparing) return;
         {
@@ -457,6 +462,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void TabView::OnKeyDown(Input::KeyRoutedEventArgs const& args)
     {
+        mux::runtime::trace_control(*this, L"TabView", L"OnKeyDown");
         if (args.Handled()) return;
         auto key = args.Key();
         if ((GetKeyState(VK_CONTROL) & 0x8000) && !(GetKeyState(VK_MENU) & 0x8000))
@@ -519,6 +525,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void TabView::drag_start(Controls::DragItemsStartingEventArgs const& args)
     {
+        mux::runtime::trace_control(*this, L"TabView", L"OnDragItemsStarting");
         if (!args.Items().Size()) return;
         auto item = args.Items().GetAt(0);
         auto tab = tab_for(item);
@@ -531,6 +538,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void TabView::drag_completed(Controls::DragItemsCompletedEventArgs const& args)
     {
+        mux::runtime::trace_control(*this, L"TabView", L"OnDragItemsCompleted");
         auto tab = dragging.get();
         dragging.set(nullptr);
         if (args.Items().Size())

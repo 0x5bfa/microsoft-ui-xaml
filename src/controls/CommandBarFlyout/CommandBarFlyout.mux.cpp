@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/MUXControlsTestHooks/ControlTrace.h"
 #include "controls/CommandBarFlyout/CommandBarFlyout.mux.h"
 #include "controls/CommandBarFlyoutCommandBar/CommandBarFlyoutCommandBar.mux.h"
 #include "controls/CommandBarFlyoutCommandBarAutomationProperties/CommandBarFlyoutCommandBarAutomationProperties.mux.h"
@@ -119,6 +120,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     Controls::Control CommandBarFlyout::CreatePresenter()
     {
+        mux::runtime::trace_control(*this, L"CommandBarFlyout", L"CreatePresenter");
         if (auto old = current.get()) get_self<FlyoutBar>(old)->release_commands();
         auto state = make_self<FlyoutBar>();
         auto bar = state.as<Bar>();
@@ -195,6 +197,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void CommandBarFlyout::replaced(Property const& key, Object const& old, Object const& next)
     {
+        mux::runtime::trace_control(*this, L"CommandBarFlyout", L"OnPropertyChanged", true, key.name);
         FlyoutBase::replaced(key, old, next);
         auto bar = current.get();
         if (!bar) return;
@@ -215,6 +218,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void CommandBarFlyout::dismissed()
     {
+        mux::runtime::trace_control(*this, L"CommandBarFlyout", L"OnClosed");
         completed.revoke();
         closingEvent.revoke();
         animatingClose = false;
@@ -225,6 +229,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void CommandBarFlyout::OnProcessKeyboardAccelerators(Input::ProcessKeyboardAcceleratorEventArgs const& args)
     {
+        mux::runtime::trace_control(*this, L"CommandBarFlyout", L"OnProcessKeyboardAccelerators");
         if (!args) throw hresult_invalid_argument();
         for (auto const& list : { PrimaryCommands(), SecondaryCommands() })
             for (auto const& item : list)

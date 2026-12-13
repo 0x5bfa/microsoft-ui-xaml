@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/MUXControlsTestHooks/ControlTrace.h"
 #include "controls/ContentControl/ContentControl.mux.h"
 #include "controls/NavigationView/NavigationView.mux.h"
 #include "controls/NavigationViewDisplayModeChangedEventArgs/NavigationViewDisplayModeChangedEventArgs.mux.h"
@@ -180,6 +181,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     Size NavigationView::MeasureOverride(Size const& size)
     {
+        mux::runtime::trace_control(*this, L"NavigationView", L"MeasureOverride");
         Size result{};
         float contentHeight{};
         for (auto const& child : children())
@@ -195,6 +197,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     Size NavigationView::ArrangeOverride(Size const& size)
     {
+        mux::runtime::trace_control(*this, L"NavigationView", L"ArrangeOverride", true);
         update_display_mode(size.Width);
         auto hidden = !IsPaneVisible() || (!IsPaneOpen() && DisplayMode() == NavigationViewDisplayMode::Minimal);
         auto width = hidden ? 0.f : std::min(size.Width, float(IsPaneOpen() ? OpenPaneLength() : CompactPaneLength()));
@@ -233,6 +236,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void NavigationView::replaced(Property const& key, Object const& old, Object const& next)
     {
+        mux::runtime::trace_control(*this, L"NavigationView", L"OnPropertyChanged", true, key.name);
         ContentControl::replaced(key, old, next);
         if (&key == &OpenPaneLengthDescriptor || &key == &CompactPaneLengthDescriptor || &key == &PaneDisplayModeDescriptor ||
             &key == &IsPaneToggleButtonVisibleDescriptor || &key == &IsPaneVisibleDescriptor) update_settings();
@@ -248,19 +252,31 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
         if (&key == &SelectedItemDescriptor)
         {
-            if (auto before = old.try_as<Controls::NavigationViewItemBase>()) before.IsSelected(false);
-            auto container = ContainerFromMenuItem(next).try_as<Controls::NavigationViewItemBase>();
-            if (container) container.IsSelected(true);
-            auto args = make_self<NavigationViewSelectionChangedEventArgs>();
-            args->item.set(next);
-            args->container.set(container);
-            args->settings = next && next == SettingsItem();
-            using Arg = Controls::NavigationViewSelectionChangedEventArgs;
-            raise<TypedEventHandler<Controls::NavigationView, Arg>>(
-                L"Microsoft.UI.Xaml.Controls.NavigationView.SelectionChanged", sender, args.as<Arg>());
-            if (auto item = next.try_as<Controls::NavigationViewItem>(); item && SelectedItem() == next &&
-                IsPaneOpen() && DisplayMode() != NavigationViewDisplayMode::Expanded &&
-                !item.HasUnrealizedChildren() && !item.MenuItems().Size()) IsPaneOpen(false);
+            auto generation = ++selectionGeneration;
+            bool observe = control_trace_enabled(L"NavigationView");
+            try
+            {
+                if (auto before = old.try_as<Controls::NavigationViewItemBase>()) before.IsSelected(false);
+                auto container = ContainerFromMenuItem(next).try_as<Controls::NavigationViewItemBase>();
+                if (container) container.IsSelected(true);
+                auto args = make_self<NavigationViewSelectionChangedEventArgs>();
+                args->item.set(next);
+                args->container.set(container);
+                args->settings = next && next == SettingsItem();
+                using Arg = Controls::NavigationViewSelectionChangedEventArgs;
+                raise<TypedEventHandler<Controls::NavigationView, Arg>>(
+                    L"Microsoft.UI.Xaml.Controls.NavigationView.SelectionChanged", sender, args.as<Arg>());
+                if (auto item = next.try_as<Controls::NavigationViewItem>(); item && SelectedItem() == next &&
+                    IsPaneOpen() && DisplayMode() != NavigationViewDisplayMode::Expanded &&
+                    !item.HasUnrealizedChildren() && !item.MenuItems().Size()) IsPaneOpen(false);
+            }
+            catch (...)
+            {
+                if (observe) trace_control(*this, L"NavigationView", {}, false,
+                    L"TiP NavigationViewSelectionTest: Ignored (unwound_by_exception)");
+                throw;
+            }
+            if (observe) trace_selection(generation, old, next);
         }
         if (&key == &IsPaneOpenDescriptor)
         {
@@ -275,8 +291,39 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
     }
 
+    void NavigationView::trace_selection(uint64_t generation, Object const& previous, Object const& next)
+    {
+        // Lookups may call the app's IndexOf, which can start another selection change.
+        auto owned = [&](Object const& value) -> Controls::NavigationViewItemBase
+        {
+            if (!value) return nullptr;
+            if (auto source = MenuItemsSource().try_as<Items>())
+            {
+                uint32_t index{};
+                if (!source.IndexOf(value, index)) return nullptr;
+            }
+            auto item = ContainerFromMenuItem(value).try_as<Controls::NavigationViewItemBase>();
+            return item && node(item).visual_parent() == self() ? item : nullptr;
+        };
+        std::wstring_view outcome = L"Succeeded (scenario_completed)";
+        try
+        {
+            if (!applied) outcome = L"Ignored (not_ready)";
+            else if (SelectedItem() != next) outcome = L"Failed (selected_item_mismatch)";
+            else if (auto current = owned(next); current && !current.IsSelected())
+                outcome = L"Failed (selected_container_not_selected)";
+            else if (auto before = owned(previous); before && before != current && before.IsSelected())
+                outcome = L"Failed (previous_container_still_selected)";
+        }
+        catch (...) { outcome = L"Ignored (unwound_by_exception)"; }
+        if (selectionGeneration != generation) outcome = L"Ignored (superseded)";
+        std::wstring message = L"TiP NavigationViewSelectionTest: ";
+        trace_control(*this, L"NavigationView", {}, false, message.append(outcome));
+    }
+
     void NavigationView::select(Object const& value, bool invoked)
     {
+        mux::runtime::trace_control(*this, L"NavigationView", L"OnSelectionChanged");
         auto item = value.try_as<Controls::NavigationViewItem>();
         if (invoked)
         {
@@ -301,6 +348,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void NavigationView::OnKeyDown(Input::KeyRoutedEventArgs const& e)
     {
+        mux::runtime::trace_control(*this, L"NavigationView", L"OnKeyDown");
         auto key = e.Key();
         auto item = e.OriginalSource().try_as<Controls::NavigationViewItem>();
         auto list = MenuItems();

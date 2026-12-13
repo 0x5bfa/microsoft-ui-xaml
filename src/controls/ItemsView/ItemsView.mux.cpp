@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/MUXControlsTestHooks/ControlTrace.h"
 #include "controls/ItemsView/ItemsView.mux.h"
 #include "controls/ItemCollection/ItemCollection.mux.h"
 #include "controls/ItemsControl/ItemValues.h"
@@ -175,6 +176,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void ItemsView::OnApplyTemplate()
     {
+        mux::runtime::trace_control(*this, L"ItemsView", L"OnApplyTemplate");
         if (repeater() || ScrollView()) detach();
         Control::OnApplyTemplate();
         auto scroll = GetTemplateChild(L"PART_ScrollView").try_as<Scroll>();
@@ -261,6 +263,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     ItemsView::Size ItemsView::ArrangeOverride(Size const& size)
     {
+        mux::runtime::trace_control(*this, L"ItemsView", L"ArrangeOverride", true);
         auto result = Control::ArrangeOverride(size);
         if (!saved) apply_controller();
         update_reference();
@@ -345,6 +348,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void ItemsView::source_changed()
     {
+        mux::runtime::trace_control(*this, L"ItemsView", L"OnItemsSourceChanged");
         if (pendingSelection) sync_selection();
         ensure_template();
         referenceIndex = -1;
@@ -360,6 +364,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void ItemsView::replaced(Property const& key, Object const& old, Object const& next)
     {
+        mux::runtime::trace_control(*this, L"ItemsView", L"OnPropertyChanged", true, key.name);
         if (&key == &TemplateDescriptor) detach();
         Control::replaced(key, old, next);
         if (&key == &ItemsSourceDescriptor) set_source();

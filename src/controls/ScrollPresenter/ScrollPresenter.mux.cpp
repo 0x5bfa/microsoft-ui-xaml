@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/MUXControlsTestHooks/ControlTrace.h"
 #include "controls/ScrollPresenterTestHooks/ScrollPresenterTestHooks.mux.h"
 #include "controls/ScrollPresenter/ScrollPresenter.mux.h"
 #include "controls/ScrollingAnchorRequestedEventArgs/ScrollingAnchorRequestedEventArgs.mux.h"
@@ -64,6 +65,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 
     void ScrollPresenter::replaced(Property const& key, Object const& old, Object const& value)
     {
+        mux::runtime::trace_control(*this, L"ScrollPresenter", L"OnPropertyChanged", true, key.name);
         FrameworkElement::replaced(key, old, value);
         if (&key == &ContentDescriptor)
         {
@@ -99,6 +101,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 
     ScrollPresenter::Size ScrollPresenter::MeasureOverride(Size const& size)
     {
+        mux::runtime::trace_control(*this, L"ScrollPresenter", L"MeasureOverride");
         RegisterAsScrollPort(self());
         auto child = Content();
         if (!child) return {};
@@ -118,6 +121,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 
     ScrollPresenter::Size ScrollPresenter::ArrangeOverride(Size const& size)
     {
+        mux::runtime::trace_control(*this, L"ScrollPresenter", L"ArrangeOverride", true);
         auto child = Content();
         auto before = Metrics::read(presenter());
         auto desired = child ? child.DesiredSize() : Size{};
@@ -232,6 +236,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 
     void ScrollPresenter::RegisterAnchorCandidate(Visual const& value)
     {
+        mux::runtime::trace_control(*this, L"ScrollPresenter", L"RegisterAnchorCandidate");
         if (!value) throw hresult_invalid_argument();
         for (auto& candidate : anchors) if (candidate.get() == value) return;
         anchors.emplace_back(value);
@@ -239,6 +244,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 
     void ScrollPresenter::UnregisterAnchorCandidate(Visual const& value)
     {
+        mux::runtime::trace_control(*this, L"ScrollPresenter", L"UnregisterAnchorCandidate");
         std::erase_if(anchors, [&](auto& item) { return !item.get() || item.get() == value; });
         if (selected.get() == value) selected = nullptr;
     }

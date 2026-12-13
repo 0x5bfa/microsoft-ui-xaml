@@ -5,5 +5,6 @@
   "Microsoft.UI.Private.Controls.TeachingTipTestHooks": "*",
   "Automation.Peers.FlyoutPresenterAutomationPeer": "",
   "Controls.SplitMenuFlyoutItem": "Items",
-  "Automation.Peers.SplitMenuFlyoutItemAutomationPeer": "Invoke ExpandCollapseState Collapse Expand"
+  "Automation.Peers.SplitMenuFlyoutItemAutomationPeer": "Invoke ExpandCollapseState Collapse Expand",
+  "Microsoft.UI.Private.Controls.MUXControlsTestHooks": "*"
 }

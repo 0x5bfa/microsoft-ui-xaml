@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/MUXControlsTestHooks/ControlTrace.h"
 #include "controls/AnnotatedScrollBar/AnnotatedScrollBar.mux.h"
 #include "controls/AnnotatedScrollBarDetailLabelRequestedEventArgs/AnnotatedScrollBarDetailLabelRequestedEventArgs.mux.h"
 #include "controls/AnnotatedScrollBarScrollingEventArgs/AnnotatedScrollBarScrollingEventArgs.mux.h"
@@ -54,6 +55,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void AnnotatedScrollBar::OnApplyTemplate()
     {
+        mux::runtime::trace_control(*this, L"AnnotatedScrollBar", L"OnApplyTemplate");
         decrement.revoke();
         increment.revoke();
         if (Template())
@@ -81,6 +83,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void AnnotatedScrollBar::replaced(Property const& key, Object const& old, Object const& value)
     {
+        mux::runtime::trace_control(*this, L"AnnotatedScrollBar", L"OnPropertyChanged", true, key.name);
         Control::replaced(key, old, value);
         if (&key == &LabelsDescriptor) observe();
         if (&key == &LabelTemplateDescriptor) dirty = true;
@@ -131,12 +134,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     AnnotatedScrollBar::Size AnnotatedScrollBar::MeasureOverride(Size const& size)
     {
+        mux::runtime::trace_control(*this, L"AnnotatedScrollBar", L"MeasureOverride");
         if (dirty) rebuild();
         return Control::MeasureOverride(size);
     }
 
     AnnotatedScrollBar::Size AnnotatedScrollBar::ArrangeOverride(Size const& size)
     {
+        mux::runtime::trace_control(*this, L"AnnotatedScrollBar", L"ArrangeOverride", true);
         auto result = Control::ArrangeOverride(size);
         refresh_position();
         return result;
@@ -256,6 +261,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void AnnotatedScrollBar::OnPointerPressed(PointerArgs const& args)
     {
+        mux::runtime::trace_control(*this, L"AnnotatedScrollBar", L"OnPointerPressed");
         if (!CanScroll() || pointer || !track.get()) return;
         auto point = args.GetCurrentPoint(nullptr);
         bool mouse = args.Pointer().PointerDeviceType() == UI::Input::PointerDeviceType::Mouse;
@@ -277,6 +283,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void AnnotatedScrollBar::OnPointerMoved(PointerArgs const& args)
     {
+        mux::runtime::trace_control(*this, L"AnnotatedScrollBar", L"OnPointerMoved", true);
         if (!IsEnabled() || (pointer && *pointer != args.Pointer().PointerId())) return;
         auto top = coordinate(args);
         detail(top);
@@ -293,6 +300,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void AnnotatedScrollBar::OnPointerReleased(PointerArgs const& args)
     {
+        mux::runtime::trace_control(*this, L"AnnotatedScrollBar", L"OnPointerReleased");
         if (pointer && *pointer == args.Pointer().PointerId()) { end_drag(); args.Handled(true); }
     }
 

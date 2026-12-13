@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/MUXControlsTestHooks/ControlTrace.h"
 #include "controls/ScrollView/ScrollView.mux.h"
 #include "controls/ScrollPresenter/ScrollPresenter.mux.h"
 
@@ -81,36 +82,42 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     int32_t ScrollView::ScrollTo(double x, double y, ScrollingScrollOptions const& options)
     {
+        mux::runtime::trace_control(*this, L"ScrollView", L"ScrollTo");
         auto part = ScrollPresenter();
         return part ? part.ScrollTo(x, y, options) : -1;
     }
 
     int32_t ScrollView::ScrollBy(double dx, double dy, ScrollingScrollOptions const& options)
     {
+        mux::runtime::trace_control(*this, L"ScrollView", L"ScrollBy");
         auto part = ScrollPresenter();
         return part ? part.ScrollBy(dx, dy, options) : -1;
     }
 
     int32_t ScrollView::AddScrollVelocity(Point const& velocity, Center const& decay)
     {
+        mux::runtime::trace_control(*this, L"ScrollView", L"AddScrollVelocity");
         auto part = ScrollPresenter();
         return part ? part.AddScrollVelocity(velocity, decay) : -1;
     }
 
     int32_t ScrollView::ZoomTo(float factor, Center const& center, ScrollingZoomOptions const& options)
     {
+        mux::runtime::trace_control(*this, L"ScrollView", L"ZoomTo");
         auto part = ScrollPresenter();
         return part ? part.ZoomTo(factor, center, options) : -1;
     }
 
     int32_t ScrollView::ZoomBy(float delta, Center const& center, ScrollingZoomOptions const& options)
     {
+        mux::runtime::trace_control(*this, L"ScrollView", L"ZoomBy");
         auto part = ScrollPresenter();
         return part ? part.ZoomBy(delta, center, options) : -1;
     }
 
     int32_t ScrollView::AddZoomVelocity(float velocity, Center const& center, Decay const& decay)
     {
+        mux::runtime::trace_control(*this, L"ScrollView", L"AddZoomVelocity");
         auto part = ScrollPresenter();
         return part ? part.AddZoomVelocity(velocity, center, decay) : -1;
     }
@@ -183,8 +190,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto mode = (!showing && !alwaysVisible) || !IsEnabled() ? Indicator::None :
             touchIndicator ? Indicator::TouchIndicator : Indicator::MouseIndicator;
         auto control = self().as<Controls::Control>();
-        VisualStateManager::GoToState(control, mode == Indicator::None ? L"NoIndicator" :
-            mode == Indicator::TouchIndicator ? L"TouchIndicator" : L"MouseIndicator", transitions);
+        auto name = mode == Indicator::None ? L"NoIndicator" :
+            mode == Indicator::TouchIndicator ? L"TouchIndicator" : L"MouseIndicator";
+        mux::runtime::trace_control(*this, L"ScrollView", L"GoToState", true, name);
+        VisualStateManager::GoToState(control, name, transitions);
         for (auto element : { horizontal.get(), vertical.get() })
             if (auto bar = element.try_as<Bar>()) bar.IndicatorMode(mode);
     }

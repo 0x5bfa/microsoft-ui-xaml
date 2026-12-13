@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/MUXControlsTestHooks/ControlTrace.h"
 #include "controls/LinedFlowLayout/LinedFlowLayout.mux.h"
 #include "controls/LinedFlowLayoutItemsInfoRequestedEventArgs/LinedFlowLayoutItemsInfoRequestedEventArgs.mux.h"
 #include "controls/LinedFlowLayoutItemCollectionTransitionProvider/LinedFlowLayoutItemCollectionTransitionProvider.mux.h"
@@ -40,6 +41,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     int32_t LinedFlowLayout::LockItemToLine(
         int32_t itemIndex)
     {
+        mux::runtime::trace_control(*this, L"LinedFlowLayout", L"LockItemToLine", true);
         if (itemIndex < 0 || itemIndex >= m_itemCount)
         {
             throw winrt::hresult_out_of_bounds();
@@ -177,6 +179,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void LinedFlowLayout::InitializeForContextCore(
         Controls::VirtualizingLayoutContext const& context)
     {
+        mux::runtime::trace_control(*this, L"LinedFlowLayout", L"InitializeForContextCore");
         if (m_wasInitializedForContext)
         {
             throw winrt::hresult_error(HRESULT(0x80131509), s_cannotShareLinedFlowLayout);
@@ -193,6 +196,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void LinedFlowLayout::UninitializeForContextCore(
         Controls::VirtualizingLayoutContext const& context)
     {
+        mux::runtime::trace_control(*this, L"LinedFlowLayout", L"UninitializeForContextCore");
         assert(m_wasInitializedForContext);
         assert(m_isVirtualizingContext == IsVirtualizingContext(context));
 
@@ -225,6 +229,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Controls::VirtualizingLayoutContext const& context,
         winrt::Windows::Foundation::Size const& availableSize)
     {
+        mux::runtime::trace_control(*this, L"LinedFlowLayout", L"MeasureOverride");
         m_elementManager.ResetIsVirtualizingContextCache();
         const float availableWidth = availableSize.Width;
         // The first finite viewport may arrive after InitializeForContextCore.
@@ -443,6 +448,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Controls::VirtualizingLayoutContext const& context,
         winrt::Windows::Foundation::Size const& finalSize)
     {
+        mux::runtime::trace_control(*this, L"LinedFlowLayout", L"ArrangeOverride", true);
         m_elementManager.ResetIsVirtualizingContextCache();
 
         if (std::isinf(m_previousAvailableWidth))
@@ -462,6 +468,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         winrt::Windows::Foundation::IInspectable const& source,
         Interop::NotifyCollectionChangedEventArgs const& args)
     {
+        mux::runtime::trace_control(*this, L"LinedFlowLayout", L"OnItemsChangedCore");
         m_elementManager.ResetIsVirtualizingContextCache();
         m_elementManager.DataSourceChanged(source, args);
 
@@ -6140,6 +6147,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         int itemsRangeStartIndex,
         int itemsRangeRequestedLength)
     {
+        mux::runtime::trace_control(*this, L"LinedFlowLayout", L"RaiseItemsInfoRequested");
         assert(itemsRangeStartIndex >= 0);
         assert(itemsRangeRequestedLength > 0);
         assert(itemsRangeStartIndex + itemsRangeRequestedLength - 1 < m_itemCount);

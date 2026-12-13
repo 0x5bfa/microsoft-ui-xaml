@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/MUXControlsTestHooks/ControlTrace.h"
 #include "controls/ScrollPresenterTestHooks/ScrollPresenterTestHooks.mux.h"
 #include "controls/ScrollPresenter/ScrollPresenter.mux.h"
 #include "controls/ScrollingScrollAnimationStartingEventArgs/ScrollingScrollAnimationStartingEventArgs.mux.h"
@@ -180,11 +181,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 
     int32_t ScrollPresenter::ScrollTo(double left, double top, ScrollingScrollOptions const& options)
     {
+        mux::runtime::trace_control(*this, L"ScrollPresenter", L"ScrollTo");
         return scroll(left, top, options, nullptr, next_id());
     }
 
     int32_t ScrollPresenter::ScrollBy(double dx, double dy, ScrollingScrollOptions const& options)
     {
+        mux::runtime::trace_control(*this, L"ScrollPresenter", L"ScrollBy");
         return ScrollTo(x + dx, y + dy, options);
     }
 
@@ -249,6 +252,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 
     int32_t ScrollPresenter::AddScrollVelocity(Point const& speed, Center const& decay)
     {
+        mux::runtime::trace_control(*this, L"ScrollPresenter", L"AddScrollVelocity");
         return velocity(speed, decay, nullptr);
     }
 
@@ -275,6 +279,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 
     int32_t ScrollPresenter::ZoomTo(float factor, Center const& pivot, ScrollingZoomOptions const& options)
     {
+        mux::runtime::trace_control(*this, L"ScrollPresenter", L"ZoomTo");
         if (!Content()) return -1;
         if (!std::isfinite(factor)) throw hresult_invalid_argument();
         return zoom_to(factor, pivot, options, next_id());
@@ -320,11 +325,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 
     int32_t ScrollPresenter::ZoomBy(float delta, Center const& pivot, ScrollingZoomOptions const& options)
     {
+        mux::runtime::trace_control(*this, L"ScrollPresenter", L"ZoomBy");
         return ZoomTo(zoom + delta, pivot, options);
     }
 
     int32_t ScrollPresenter::AddZoomVelocity(float speed, Center const& pivot, Decay const& decay)
     {
+        mux::runtime::trace_control(*this, L"ScrollPresenter", L"AddZoomVelocity");
         if (!Content()) return -1;
         ensure_tracker();
         if (decay) tracker.ScaleInertiaDecayRate(std::clamp(decay.Value(), 0.f, 1.f));

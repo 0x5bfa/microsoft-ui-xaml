@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/MUXControlsTestHooks/ControlTrace.h"
 #include "controls/SelectorBar/SelectorBar.mux.h"
 #include "controls/SelectorBarTestHooks/SelectorBarTestHooks.mux.h"
 #include "runtime/Collections/TrackedVector.h"
@@ -126,6 +127,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void SelectorBar::OnApplyTemplate()
     {
+        mux::runtime::trace_control(*this, L"SelectorBar", L"OnApplyTemplate");
         detach();
         Control::OnApplyTemplate();
         auto part = GetTemplateChild(L"PART_ItemsView").try_as<View>();
@@ -161,6 +163,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void SelectorBar::replaced(Property const& key, Object const& old, Object const& next)
     {
+        mux::runtime::trace_control(*this, L"SelectorBar", L"OnPropertyChanged", true, key.name);
         if (&key == &TemplateDescriptor) detach();
         Control::replaced(key, old, next);
         if (&key != &SelectedItemDescriptor) return;
@@ -182,6 +185,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void SelectorBar::sync_from_view()
     {
+        mux::runtime::trace_control(*this, L"SelectorBar", L"OnSelectionChanged");
         if (auto part = view.get())
         {
             auto item = part.SelectedItem().try_as<Item>();
@@ -191,6 +195,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void SelectorBar::OnGotFocus(Xaml::RoutedEventArgs const& args)
     {
+        mux::runtime::trace_control(*this, L"SelectorBar", L"OnGotFocus", true);
         Control::OnGotFocus(args);
         if (focusable(SelectedItem())) return;
         if (auto part = view.get(); part && part.CurrentItemIndex() >= 0) part.Select(part.CurrentItemIndex());

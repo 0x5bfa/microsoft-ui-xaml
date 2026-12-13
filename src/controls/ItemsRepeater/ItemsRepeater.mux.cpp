@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/MUXControlsTestHooks/ControlTrace.h"
 #include "controls/ItemsRepeater/ItemsRepeater.mux.h"
 #include "controls/ItemCollectionTransition/ItemCollectionTransition.mux.h"
 #include "controls/RepeaterTestHooks/RepeaterTestHooks.mux.h"
@@ -60,6 +61,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     Xaml::UIElement ItemsRepeater::GetOrCreateElement(int32_t index)
     {
+        mux::runtime::trace_control(*this, L"ItemsRepeater", L"GetOrCreateElement", true);
         auto view = ItemsSourceView();
         if (!view) throw hresult_error(E_FAIL, L"ItemsSource doesn't have a value");
         if (index < 0 || index >= view.Count()) throw hresult_invalid_argument();
@@ -151,6 +153,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void ItemsRepeater::recycle(Visual const& element)
     {
+        mux::runtime::trace_control(*this, L"ItemsRepeater", L"RecycleElement", true);
         auto found = std::find_if(entries.begin(), entries.end(),
             [&](auto const& entry) { return entry->element.get() == element; });
         if (found == entries.end()) return;
@@ -200,6 +203,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void ItemsRepeater::collection_changed(Interop::NotifyCollectionChangedEventArgs const& args)
     {
+        mux::runtime::trace_control(*this, L"ItemsRepeater", L"OnItemsSourceChanged");
         using Action = Interop::NotifyCollectionChangedAction;
         auto action = args.Action();
         switch (action)
@@ -308,6 +312,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void ItemsRepeater::replaced(Property const& key, Object const& old, Object const& next)
     {
+        mux::runtime::trace_control(*this, L"ItemsRepeater", L"OnPropertyChanged", true, key.name);
         FrameworkElement::replaced(key, old, next);
         if (&key == &ItemsSourceDescriptor)
         {
@@ -342,6 +347,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     ItemsRepeater::Size ItemsRepeater::MeasureOverride(Size const& available)
     {
+        mux::runtime::trace_control(*this, L"ItemsRepeater", L"MeasureOverride");
         auto layout = Layout();
         if (!layout) return {};
         if (active.get() != layout) change_layout(layout);
@@ -359,6 +365,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     ItemsRepeater::Size ItemsRepeater::ArrangeOverride(Size const& available)
     {
+        mux::runtime::trace_control(*this, L"ItemsRepeater", L"ArrangeOverride", true);
         auto layout = active.get();
         if (!layout) return available;
         auto size = layout.Arrange(context.get(), available);

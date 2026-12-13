@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/MUXControlsTestHooks/ControlTrace.h"
 #include "controls/ItemContainer/ItemContainer.mux.h"
 #include "controls/ItemContainerInvokedEventArgs/ItemContainerInvokedEventArgs.mux.h"
 #include "runtime/ItemContainerAutomationPeer/ItemContainerAutomationPeer.mux.h"
@@ -75,6 +76,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void ItemContainer::OnApplyTemplate()
     {
+        mux::runtime::trace_control(*this, L"ItemContainer", L"OnApplyTemplate");
         detach();
         itemRoot = GetTemplateChild(L"PART_ContainerRoot").try_as<Controls::Panel>();
         child_changed(nullptr, Child());
@@ -89,6 +91,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void ItemContainer::replaced(Property const& key, Object const& old, Object const& next)
     {
+        mux::runtime::trace_control(*this, L"ItemContainer", L"OnPropertyChanged", true, key.name);
         if (&key == &TemplateDescriptor) detach();
         Control::replaced(key, old, next);
         if (&key == &ChildDescriptor) child_changed(old.try_as<Visual>(), next.try_as<Visual>());
@@ -211,6 +214,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void ItemContainer::OnPointerPressed(PointerArgs const& e)
     {
+        mux::runtime::trace_control(*this, L"ItemContainer", L"OnPointerPressed");
         using Kind = UI::Input::PointerUpdateKind;
         if (e.Handled() || !enabled()) return;
         auto input = e.Pointer();
@@ -236,6 +240,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void ItemContainer::OnPointerReleased(PointerArgs const& e)
     {
+        mux::runtime::trace_control(*this, L"ItemContainer", L"OnPointerReleased");
         using Kind = UI::Input::PointerUpdateKind;
         if (pointer != e.Pointer().PointerId() || !(left || right || contact)) return;
         bool primary = true;
@@ -258,6 +263,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void ItemContainer::OnTapped(Input::TappedRoutedEventArgs const& e)
     {
+        mux::runtime::trace_control(*this, L"ItemContainer", L"OnTapped");
         if (enabled() && !e.Handled() && (can_select() || can_invoke()))
             e.Handled(invoke(Trigger::Tap, e.OriginalSource()));
     }
@@ -270,6 +276,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void ItemContainer::OnKeyDown(Input::KeyRoutedEventArgs const& e)
     {
+        mux::runtime::trace_control(*this, L"ItemContainer", L"OnKeyDown");
         using Key = winrt::Windows::System::VirtualKey;
         if (e.Handled() || !enabled() || !(can_select() || can_invoke())) return;
         if (e.Key() == Key::Enter || e.Key() == Key::Space)
@@ -278,6 +285,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     bool ItemContainer::invoke(Trigger trigger, Object const& source)
     {
+        mux::runtime::trace_control(*this, L"ItemContainer", L"RaiseItemInvoked");
         using Handler = winrt::Windows::Foundation::TypedEventHandler<Controls::ItemContainer, Controls::ItemContainerInvokedEventArgs>;
         auto args = make<ItemContainerInvokedEventArgs>(trigger, source);
         raise<Handler>(L"Microsoft.UI.Xaml.Controls.ItemContainer.ItemInvoked", self().as<Controls::ItemContainer>(), args);
