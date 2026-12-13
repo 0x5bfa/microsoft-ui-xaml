@@ -33,6 +33,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (old) get_self<SourceNode>(old.as<Media::ImageSource>())->watch(image, false);
         if (next) get_self<SourceNode>(next.as<Media::ImageSource>())->watch(image, true);
         opened = false;
+        if (sharing) share_frame();
     }
 
     void Image::failed(hstring const& message)
@@ -72,6 +73,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     Image::Size Image::ArrangeOverride(Size const& size)
     {
+        if (sharing) share_frame();
         if (!opened && frame().pixels)
         {
             opened = true;

@@ -18,6 +18,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Size ArrangeOverride(Size const&) override;
         void paint(Surface&, Rect const&, double) override;
         UI::Composition::CompositionBrush GetAlphaMask();
+        winrt::Windows::Media::Casting::CastingSource GetAsCastingSource();
         void render(Surface&, Rect const&, double);
         std::shared_ptr<mux::runtime::AlphaMask> mask;
         void replaced(Property const&, Object const&, Object const&) override;
@@ -25,6 +26,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         mux::runtime::tracker_ref<Media::Brush> tint{ tracking };
     private:
         using Frame = Media::implementation::ImageSource::Frame;
+        struct Sharing;
+        std::shared_ptr<Sharing> sharing;
+        void share_frame();
         Frame frame();
         Size scaled(Frame const&, Size);
         bool opened{};
