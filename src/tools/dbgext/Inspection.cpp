@@ -18,7 +18,7 @@ namespace mux::diagnostics
         {
             // Graph::get owns a function-local static winrt::com_ptr<Graph>.
             // The spelling of local static names depends on the PDB reader.
-            auto address = debugger.match(L"mux::runtime::*Graph*get*graph");
+            auto address = debugger.match(L"*mux::runtime::Graph*get*graph");
             return debugger.pointer(address);
         }
 
@@ -31,10 +31,91 @@ namespace mux::diagnostics
             return debugger.ptr(wrapper, L"visible._Ptr");
         }
 
+        std::wstring boxedValue(Debugger& debugger, Value value, unsigned depth = 0)
+        {
+            if (depth > 4) return {};
+            TypeKind kind{};
+            check(value.type->GetTypeKind(&kind), L"Boxed type");
+            if (kind == TypeTypedef)
+                return boxedValue(debugger, { value.address, elementType(value.type) }, depth + 1);
+
+            auto name = nameOf(value.type.Get());
+            if (name == L"winrt::hstring")
+            {
+                auto pointer = debugger.pointer(value.address);
+                if (!pointer) return L"\"\"";
+                Value header{ pointer, debugger.type(L"winrt::impl::hstring_header") };
+                auto length = debugger.read<ULONG>(debugger.field(header, L"length").address);
+                return L"\"" + debugger.text(debugger.ptr(header, L"ptr"), length) + L"\"";
+            }
+            if (kind == TypeUDT)
+            {
+                ComPtr<IDebugHostSymbolEnumerator> fields;
+                check(value.type->EnumerateChildren(SymbolField, nullptr, &fields), L"Boxed fields");
+                std::wstring result;
+                for (unsigned index = 0; index < 32; ++index)
+                {
+                    ComPtr<IDebugHostSymbol> symbol;
+                    if (fields->GetNext(&symbol) != S_OK) break;
+                    auto field = nameOf(symbol.Get());
+                    auto member = debugger.find(value, field);
+                    if (!member) continue;
+                    auto text = boxedValue(debugger, member, depth + 1);
+                    if (text.empty()) continue;
+                    if (!result.empty()) result += L", ";
+                    result += field + L"=" + text;
+                }
+                return result.empty() ? result : L"{ " + result + L" }";
+            }
+            if (kind != TypeEnum && kind != TypeIntrinsic) return {};
+            auto bytes = sizeOf(value.type);
+            if (bytes > sizeof(Address)) return {};
+            Address raw{};
+            debugger.read(value.address, &raw, static_cast<ULONG>(bytes));
+            if (kind == TypeEnum)
+            {
+                ULONG id{};
+                wchar_t label[512]{};
+                if (SUCCEEDED(debugger.symbols->GetTypeIdWide(debugger.image, name.c_str(), &id)) &&
+                    debugger.symbols->GetConstantNameWide(debugger.image, id, raw, label, ARRAYSIZE(label), nullptr) == S_OK)
+                    return label;
+                return std::to_wstring(raw);
+            }
+            IntrinsicKind intrinsic{};
+            check(value.type->GetIntrinsicType(&intrinsic, nullptr), L"Boxed scalar type");
+            if (intrinsic == IntrinsicBool) return raw ? L"true" : L"false";
+            if (intrinsic == IntrinsicFloat)
+            {
+                if (bytes == 4) return std::format(L"{}", debugger.read<float>(value.address));
+                if (bytes == 8) return std::format(L"{}", debugger.read<double>(value.address));
+                return {};
+            }
+            if (intrinsic == IntrinsicInt || intrinsic == IntrinsicLong)
+            {
+                auto shift = (8 - bytes) * 8;
+                return std::to_wstring(static_cast<int64_t>(raw << shift) >> shift);
+            }
+            return std::to_wstring(raw);
+        }
+
         std::wstring describe(Debugger& debugger, Address object)
         {
             if (!object) return L"null";
             auto name = debugger.className(object);
+            if (name.starts_with(L"winrt::impl::reference<"))
+            {
+                try
+                {
+                    Value box{ debugger.completeObject(object), debugger.type(name) };
+                    auto text = boxedValue(debugger, debugger.field(box, L"m_value"));
+                    if (!text.empty()) return text;
+                }
+                catch (Error const& error)
+                {
+                    if (error.result == E_ABORT) throw;
+                    // A partial dump can still identify the box by its vtable.
+                }
+            }
             return shortName(name) + L" @ " + hex(object);
         }
 
@@ -141,13 +222,35 @@ namespace mux::diagnostics
         auto property = debugger.type(L"mux::runtime::Property");
         for (size_t layer = 0; layer < maps.size(); ++layer)
         {
-            for (auto const& pair : debugger.entries(maps[layer]))
+            std::vector<Value> pairs;
+            try
             {
-                Value key{ debugger.ptr(pair, L"first"), property };
-                auto owner = debugger.view(debugger.field(key, L"owner"));
-                auto name = debugger.view(debugger.field(key, L"name"));
-                auto full = owner + L"." + name;
-                auto value = edgeValue(debugger, debugger.ptr(pair, L"second.m_handle"));
+                pairs = debugger.entries(maps[layer]);
+            }
+            catch (Error const& error)
+            {
+                if (error.result == E_ABORT) throw;
+                node.properties[std::format(L"Read error [{}]", layers[layer])] = error.message;
+                ++missing;
+                continue;
+            }
+            for (auto const& pair : pairs)
+            {
+                auto full = hex(pair.address);
+                std::wstring value;
+                try
+                {
+                    Value key{ debugger.ptr(pair, L"first"), property };
+                    auto owner = debugger.view(debugger.field(key, L"owner"));
+                    full = owner + L"." + debugger.view(debugger.field(key, L"name"));
+                    value = edgeValue(debugger, debugger.ptr(pair, L"second.m_handle"));
+                }
+                catch (Error const& error)
+                {
+                    if (error.result == E_ABORT) throw;
+                    value = L"<" + error.message + L">";
+                    ++missing;
+                }
                 node.properties[std::format(L"{} [{}]", full, layers[layer])] = value;
                 node.properties[full] = value;
             }
