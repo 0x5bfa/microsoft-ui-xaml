@@ -3,6 +3,7 @@
 
 #include "Runtime.h"
 #include "WinUI.types.g.h"
+#include "Bubbling.h"
 
 namespace mux::runtime
 {
@@ -106,7 +107,7 @@ namespace mux::runtime
             args->samples = state.samples;
             args->modifiers = state.modifiers;
             auto event = args.as<xaml::Input::PointerRoutedEventArgs>();
-            for (auto& element : route(target)) Node::node(element).dispatch_pointer(event, action);
+            bubble(target, [&](Node& node) { node.dispatch_pointer(event, action); });
             return event.Handled();
         }
     }
@@ -283,11 +284,7 @@ namespace mux::runtime
                 args->point = position;
                 args->device = point.PointerDeviceType();
                 auto value = args.as<xaml::Input::TappedRoutedEventArgs>();
-                for (auto& item : route(target))
-                {
-                    auto& node = Node::node(item);
-                    node.dispatch_Tapped(value);
-                }
+                bubble(target, [&](Node& node) { node.dispatch_Tapped(value); });
                 handled |= value.Handled();
             }
             if (point.PointerDeviceType() == Device::Touch || action == PointerAction::Cancel)

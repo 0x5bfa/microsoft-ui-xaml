@@ -3,6 +3,7 @@
 
 #include "Runtime.h"
 #include "WinUI.types.g.h"
+#include "Bubbling.h"
 
 namespace mux::runtime
 {
@@ -76,9 +77,12 @@ namespace mux::runtime
         args->status = status;
         args->status.IsKeyReleased = !down;
         auto event = args.as<xaml::Input::KeyRoutedEventArgs>();
-        auto path = route(target);
-        for (auto it = path.rbegin(); it != path.rend(); ++it) Node::node(*it).dispatch_key(event, down, true);
-        for (auto& node : path) Node::node(node).dispatch_key(event, down, false);
+        {
+            auto path = route(target);
+            for (auto it = path.rbegin(); it != path.rend(); ++it) Node::node(*it).dispatch_key(event, down, true);
+        }
+        if (root && target.XamlRoot() == root)
+            bubble(target, [&](Node& node) { node.dispatch_key(event, down, false); });
         if (!event.Handled() && down && value == Key::Tab && focused.get() == target)
             return navigate((GetKeyState(VK_SHIFT) & 0x8000) != 0);
         return event.Handled();
@@ -93,7 +97,7 @@ namespace mux::runtime
         args->character = character;
         args->status = status;
         auto event = args.as<xaml::Input::CharacterReceivedRoutedEventArgs>();
-        for (auto const& item : route(target)) Node::node(item).dispatch_CharacterReceived(event);
+        bubble(target, [&](Node& node) { node.dispatch_CharacterReceived(event); });
         return event.Handled();
     }
 
@@ -154,14 +158,13 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         auto args = make_self<RoutedEventArgs>();
         args->original.set(self());
         auto value = args.as<Xaml::RoutedEventArgs>();
-        auto dispatch = [path = mux::runtime::route(self()), value, got]
+        auto dispatch = [source = self(), value, got]
         {
-            for (auto const& item : path)
+            mux::runtime::bubble(source, [&](UIElement& target)
             {
-                auto& target = node(item);
                 if (got) target.dispatch_GotFocus(value);
                 else target.dispatch_LostFocus(value);
-            }
+            });
         };
         if (auto owner = host(); owner && owner->composition)
             DispatcherQueue().TryEnqueue(UI::Dispatching::DispatcherQueuePriority::Low, dispatch);

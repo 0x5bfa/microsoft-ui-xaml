@@ -362,6 +362,37 @@ namespace
         bool enabled{ true };
     };
 
+    void reentrant_route()
+    {
+        Host host({ 80, 40 });
+        controls::Grid root;
+        controls::Border oldParent, newParent;
+        controls::Button child;
+        root.Children().Append(oldParent);
+        root.Children().Append(newParent);
+        oldParent.Child(child);
+        host.content(root);
+        host.render();
+        CHECK(child.Focus(ui::FocusState::Keyboard));
+        std::string trace;
+        oldParent.PreviewKeyDown([&](auto const&, auto const&) { trace += 'P'; });
+        child.KeyDown([&](auto const&, auto const&)
+        {
+            trace += 'K';
+            oldParent.Child(nullptr);
+            newParent.Child(child);
+        });
+        oldParent.KeyDown([&](auto const&, auto const&) { trace += 'X'; });
+        newParent.KeyDown([&](auto const&, auto const& args)
+        {
+            CHECK(args.OriginalSource() == child);
+            trace += 'N';
+        });
+        root.KeyDown([&](auto const&, auto const&) { trace += 'R'; });
+        host.key(Key::A, true);
+        CHECK(trace == "PKNR");
+    }
+
     void tab_navigation()
     {
         Host host({ 100, 100 });
@@ -1011,6 +1042,7 @@ int wmain(int argc, wchar_t** argv) try
     });
     run(L"input", []
     {
+        reentrant_route();
         tab_navigation();
         interaction();
         window_messages();
