@@ -15,5 +15,7 @@
   "Automation.Peers.SliderAutomationPeer": "",
   "Controls.ToggleSwitch": "TemplateSettings OnToggled OnHeaderChanged OnOnContentChanged OnOffContentChanged",
   "Automation.Peers.ToggleSwitchAutomationPeer": "Toggle ToggleState",
-  "Controls.Primitives.ColumnMajorUniformToLargestGridLayout": ""
+  "Controls.Primitives.ColumnMajorUniformToLargestGridLayout": "",
+  "Controls.RadioButtons": "ContainerFromIndex",
+  "Automation.Peers.RadioButtonsAutomationPeer": ""
 }
