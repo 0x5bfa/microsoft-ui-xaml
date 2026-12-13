@@ -266,6 +266,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Control::replaced(key, old, value);
         if (&key == &IconSourceDescriptor) icon();
         if (!applied) return;
+        // Turning off automatic discovery keeps the last registered set until
+        // an explicit refresh, even if more content arrives before layout.
+        if (&key == &AutoRefreshDragRegionsDescriptor && !AutoRefreshDragRegions()) return;
         if (&key == &VisibilityDescriptor) regions();
         else if (&key == &FlowDirectionDescriptor) padding();
         else if (&key == &TitleDescriptor) sync_title();
@@ -430,6 +433,27 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         UpdateLayout();
         dirtyRegions = true;
         layout();
+    }
+
+    void TitleBar::SetIsDragRegion(Visual const& element, winrt::Windows::Foundation::IReference<bool> const& value)
+    {
+        if (!element) throw hresult_invalid_argument();
+        auto old = GetIsDragRegion(element);
+        generated::TitleBarT<TitleBar>::SetIsDragRegion(element, value);
+        if ((!old && !value) || (old && value && old.Value() == value.Value())) return;
+        // A newly inserted child may not have participated in a discovery pass.
+        // Existing children have already notified their registered DP observer.
+        for (auto item = element; item; item = node(item).visual_parent())
+        {
+            auto bar = item.try_as<Controls::TitleBar>();
+            if (!bar) continue;
+            auto owner = get_self<TitleBar>(bar);
+            for (auto const& entry : owner->watched)
+                if (entry.first.get() == element) return;
+            owner->dirtyRegions = true;
+            owner->layout();
+            return;
+        }
     }
 
     void TitleBar::regions(bool refreshIcon)

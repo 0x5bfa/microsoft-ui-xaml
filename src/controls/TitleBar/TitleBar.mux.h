@@ -21,6 +21,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void replaced(Property const&, Object const&, Object const&) override;
         void changing_root(bool live) override;
         void RecomputeDragRegions();
+        static void SetIsDragRegion(Visual const&, winrt::Windows::Foundation::IReference<bool> const&);
 
     private:
         using Pixels = winrt::Windows::Graphics::RectInt32;
