@@ -45,6 +45,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
     private:
         struct Spectrum;
         struct Bitmap;
+        template<class Base> struct SpectrumPart;
+        void paint_layers(Surface&, Rect const&, double, std::optional<double> weight);
         Spectrum parameters();
         void UpdateColor(colorpicker::Hsv);
         void UpdateColorFromPoint(PointerArgs const&);

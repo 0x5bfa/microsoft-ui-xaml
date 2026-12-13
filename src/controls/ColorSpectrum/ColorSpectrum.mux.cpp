@@ -7,6 +7,8 @@
 #include "runtime/ColorSpectrumAutomationPeer/ColorSpectrumAutomationPeer.mux.h"
 #include <winrt/Windows.System.Threading.h>
 #include "controls/SpectrumBrush/SpectrumBrush.mux.h"
+#include "runtime/Rectangle/Rectangle.mux.h"
+#include "runtime/Ellipse/Ellipse.mux.h"
 #include <numbers>
 #include <shcore.h>
 #include <shlwapi.h>
@@ -250,6 +252,27 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         if (auto part = ellipse.get()) part.Fill(brush);
     }
 
+    // The software renderer uses the fallback color of a composition brush.
+    // Give the built-in template parts the same cached pixels as Composition
+    // so a RenderTargetBitmap of the individual shape also sees the spectrum.
+    template<class Base>
+    struct ColorSpectrum::SpectrumPart : Base
+    {
+        explicit SpectrumPart(weak_ref<ColorSpectrum> const& owner) : spectrum(owner) {}
+
+        void paint(mux::runtime::Surface& surface, mux::runtime::Rect const& rect, double opacity) override
+        {
+            auto color = spectrum.get();
+            auto brush = this->Fill().template try_as<UI::Private::Controls::SpectrumBrush>();
+            if (color && brush && color->bitmap && color->bitmap->ready)
+                color->paint_layers(surface, rect, opacity * brush.Opacity(), brush.MaxSurfaceOpacity());
+            else
+                Base::paint(surface, rect, opacity);
+        }
+
+        weak_ref<ColorSpectrum> spectrum;
+    };
+
     void ColorSpectrum::paint(Surface& surface, Rect const& rect, double opacity)
     {
         Control::paint(surface, rect, opacity);
@@ -259,15 +282,23 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         auto size = static_cast<uint32_t>(std::clamp(std::round(length * surface.scale), 2., 4096.));
         if (!bitmap || bitmap->size != size || bitmap->map != map) generate(map, size);
 
+        if (Template() || surfaces.empty()) paint_layers(surface, rect, opacity, std::nullopt);
+    }
+
+    void ColorSpectrum::paint_layers(Surface& surface, Rect const& rect, double opacity, std::optional<double> weight)
+    {
+        auto const& map = bitmap->map;
+        auto size = bitmap->size;
+        float length = std::min(rect.Width, rect.Height);
         auto color = HsvColor();
         double amount = map.third == Channel::Hue ? std::clamp(color.x / 60., 0., 6.) :
             map.third == Channel::Saturation ? std::clamp(double(color.y), 0., 1.) : 0.;
         auto [x, y] = map.position(color);
-        auto marker = !selection.get();
+        auto marker = !weight && !selection.get();
         auto light = SelectionEllipseShouldBeLight();
         auto focused = FocusState() == Xaml::FocusState::Keyboard;
         Surface::Fill fill{ rect };
-        fill.draw = [frame = bitmap->ready ? bitmap : nullptr, size, length, rect, opacity, amount, x, y,
+        fill.draw = [frame = bitmap->ready ? bitmap : nullptr, size, length, rect, opacity, amount, weight, x, y,
             marker, light, focused, large = m_shouldShowLargeSelection, over = m_isPointerOver]
             (ID2D1RenderTarget* target, ID2D1Brush*)
         {
@@ -284,10 +315,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
                     check_hresult(target->CreateBitmap(D2D1::SizeU(size, size), pixels.data(), size * 4, properties, image.put()));
                     target->DrawBitmap(image.get(), D2D1::RectF(left, top, left + length, top + length), alpha);
                 };
-                auto first = static_cast<size_t>(amount);
-                float fraction = float(amount - first);
-                drawLayer(first, float(opacity));
-                if (fraction > 0) drawLayer(first + 1, fraction * float(opacity));
+                auto first = frame->layers.size() == 6 ? static_cast<size_t>(amount) : 0;
+                auto fraction = frame->layers.size() == 1 ? 0. : std::clamp(weight.value_or(amount - first), 0., 1.);
+                // Source-over blending must apply the control opacity only once.
+                auto overlay = fraction * opacity;
+                if (fraction < 1.) drawLayer(first, float((opacity - overlay) / (1. - overlay)));
+                if (overlay > 0.) drawLayer(first + 1, float(overlay));
             }
             if (marker)
             {
@@ -319,8 +352,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         root.Children().Append(grid);
         for (auto name : { L"SpectrumRectangle", L"SpectrumOverlayRectangle", L"SpectrumEllipse", L"SpectrumOverlayEllipse" })
         {
-            Shapes::Shape part = std::wstring_view(name).ends_with(L"Ellipse") ?
-                Shapes::Ellipse{}.as<Shapes::Shape>() : Shapes::Rectangle{}.as<Shapes::Shape>();
+            Shapes::Shape part{ nullptr };
+            if (std::wstring_view(name) == L"SpectrumRectangle")
+                part = make<SpectrumPart<Shapes::implementation::Rectangle>>(get_weak());
+            else if (std::wstring_view(name) == L"SpectrumEllipse")
+                part = make<SpectrumPart<Shapes::implementation::Ellipse>>(get_weak());
+            else if (std::wstring_view(name).ends_with(L"Ellipse")) part = Shapes::Ellipse{};
+            else part = Shapes::Rectangle{};
             part.Name(name);
             part.IsHitTestVisible(false);
             grid.Children().Append(part);
