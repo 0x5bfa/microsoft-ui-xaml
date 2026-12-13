@@ -109,6 +109,15 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         virtual Peers::AutomationHeadingLevel GetHeadingLevelCore();
         virtual bool IsDialogCore();
 
+        static bool ListenerExists(AutomationEvents const& eventId);
+        void RaiseAutomationEvent(AutomationEvents const& eventId);
+        void RaisePropertyChangedEvent(Automation::AutomationProperty const&, Object const&, Object const&);
+        void RaiseTextEditTextChangedEvent(Automation::AutomationTextEditChangeType const&, collections::IVectorView<hstring> const&);
+        void RaiseStructureChangedEvent(AutomationStructureChangeType const&, Peer const& child);
+        void RaiseNotificationEvent(AutomationNotificationKind const&, AutomationNotificationProcessing const&, hstring const&, hstring const&);
+        void InvalidatePeer();
+        void ShowContextMenu() { overridable().ShowContextMenuCore(); }
+        virtual void ShowContextMenuCore();
         Peer GetParent();
         void SetParent(Peer const&);
         Peer EventsSource() { return eventSource.get(); }

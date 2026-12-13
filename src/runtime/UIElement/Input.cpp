@@ -152,6 +152,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     {
         update(FocusStateDescriptor, Source::Inherited, box_value(state));
         bool got = state != Xaml::FocusState::Unfocused;
+        if (got && peer.get()) peer.get().RaiseAutomationEvent(Automation::Peers::AutomationEvents::AutomationFocusChanged);
         auto args = make_self<RoutedEventArgs>();
         args->original.set(self());
         auto value = args.as<Xaml::RoutedEventArgs>();

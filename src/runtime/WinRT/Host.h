@@ -21,6 +21,11 @@ namespace mux::runtime
         void box(Rect const&, xaml::Media::Brush const&, xaml::Media::Brush const&, xaml::Thickness const&, double);
     };
 
+    struct AutomationConnection;
+    std::shared_ptr<AutomationConnection> attach_automation(HWND, xaml::XamlRoot const&);
+    void detach_automation(std::shared_ptr<AutomationConnection>&);
+    void automation_disconnected(Visual const&);
+
     // Each window owns its frame, focus and capture. The root never owns its host.
     struct Host
     {
@@ -46,5 +51,6 @@ namespace mux::runtime
         Surface frame;
         winrt::weak_ref<Visual> focused, captured, over, pressed;
         bool dirty{ true }, rendering{}, closing{};
+        std::shared_ptr<AutomationConnection> automation;
     };
 }

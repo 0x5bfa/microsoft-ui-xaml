@@ -48,18 +48,20 @@ namespace mux::runtime
     {
         resize(size, scale);
         get_self<Root>(root)->host = this;
+        if (window) automation = attach_automation(window, root);
     }
 
     Host::~Host()
     {
         try { close(); }
-        catch (...) { if (root) get_self<Root>(root)->host = nullptr; }
+        catch (...) { detach_automation(automation); if (root) get_self<Root>(root)->host = nullptr; }
     }
 
     void Host::close()
     {
         if (!root || closing) return;
         closing = true;
+        detach_automation(automation);
         content(nullptr);
         mouse = nullptr;
         get_self<Root>(root)->host = nullptr;

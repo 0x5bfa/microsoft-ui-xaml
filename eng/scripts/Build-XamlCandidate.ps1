@@ -149,6 +149,7 @@ try {
         'controls\Control\Interaction',
         'runtime\Application\Xbf',
         'runtime\AutomationPeer\Automation',
+        'runtime\AutomationPeer\Provider',
         'tests\runtime\CandidateTests',
         'tests\runtime\IntegrationTests') {
         $name = Split-Path $file -Leaf
@@ -157,7 +158,7 @@ try {
         cl.exe @cc $pch $mode "/Fo$object" "$src\$file.cpp"
         if (!$file.StartsWith('tests\')) { $objects += $object }
     }
-    $libs = @('windowsapp.lib','ole32.lib','runtimeobject.lib','user32.lib','gdi32.lib')
+    $libs = @('windowsapp.lib','ole32.lib','runtimeobject.lib','user32.lib','gdi32.lib','oleaut32.lib','comctl32.lib','uiautomationcore.lib')
     link.exe /nologo /dll "/out:$Output\WinUI.Candidate.dll" @objects @libs
     link.exe /nologo "/out:$Output\CandidateTests.exe" "$Output\CandidateTests.obj" @objects @libs
     & "$Output\CandidateTests.exe"

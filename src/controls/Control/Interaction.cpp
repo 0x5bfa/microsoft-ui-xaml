@@ -54,6 +54,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (&key == &IsEnabledDescriptor)
         {
             if (!IsEnabled() && host()) host()->leaving(self());
+            if (auto current = peer.get())
+                current.RaisePropertyChangedEvent(Automation::AutomationElementIdentifiers::IsEnabledProperty(), old, next);
             raise<Xaml::DependencyPropertyChangedEventHandler>(L"Microsoft.UI.Xaml.Controls.Control.IsEnabledChanged",
                 self(), make<Xaml::implementation::DependencyPropertyChangedEventArgs>(IsEnabledProperty(), old, next));
         }
@@ -417,6 +419,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
             self(), args.as<Xaml::RoutedEventArgs>());
         if (auto cmd = Command(); cmd && cmd.CanExecute(CommandParameter())) cmd.Execute(CommandParameter());
         clicked();
+        if (auto current = peer.get())
+            current.RaiseAutomationEvent(Automation::Peers::AutomationEvents::InvokePatternOnInvoked);
     }
 
     Object ToggleButton::initial(Property const& key)
@@ -501,8 +505,73 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         Node::node(Owner()).invoke();
     }
 
+    struct Selection : implements<Selection, Automation::Provider::ISelectionProvider>
+    {
+        explicit Selection(Controls::NavigationView const& view) : owner(view) {}
+        bool CanSelectMultiple() { return false; }
+        bool IsSelectionRequired() { return false; }
+        com_array<Automation::Provider::IRawElementProviderSimple> GetSelection()
+        {
+            auto view = owner.get();
+            if (!view) throw hresult_error(HRESULT(0x80040201));
+            auto item = view.SelectedItem().try_as<Xaml::UIElement>();
+            if (!item) return {};
+            auto peer = FrameworkElementAutomationPeer::CreatePeerForElement(item);
+            if (!peer) return {};
+            return { get_self<AutomationPeer>(peer)->ProviderFromPeer(peer) };
+        }
+        weak_ref<Controls::NavigationView> owner;
+    };
+
+    struct SelectionItem : implements<SelectionItem, Automation::Provider::ISelectionItemProvider, Automation::Provider::IInvokeProvider>
+    {
+        explicit SelectionItem(Controls::NavigationViewItem const& item) : owner(item) {}
+        auto target()
+        {
+            auto item = owner.get();
+            auto view = item ? Node::node(item).parent.get().try_as<Controls::NavigationView>() : nullptr;
+            if (!view) throw hresult_error(HRESULT(0x80040201));
+            return std::pair{ view, item };
+        }
+        bool IsSelected() { return target().second.IsSelected(); }
+        Automation::Provider::IRawElementProviderSimple SelectionContainer()
+        {
+            auto peer = FrameworkElementAutomationPeer::CreatePeerForElement(target().first);
+            return get_self<AutomationPeer>(peer)->ProviderFromPeer(peer);
+        }
+        void change(bool invoke)
+        {
+            auto [view, item] = target();
+            if (!view.IsEnabled() || !item.IsEnabled()) throw hresult_error(HRESULT(0x80040200));
+            get_self<Controls::implementation::NavigationView>(view)->select(item, invoke);
+        }
+        void Select() { change(false); }
+        void Invoke() { change(true); }
+        void AddToSelection()
+        {
+            auto [view, item] = target();
+            if (view.SelectedItem() && view.SelectedItem() != item) throw hresult_illegal_method_call();
+            Select();
+        }
+        void RemoveFromSelection()
+        {
+            auto [view, item] = target();
+            if (view.SelectedItem() == item) view.SelectedItem(nullptr);
+        }
+        weak_ref<Controls::NavigationViewItem> owner;
+    };
+
+    AutomationPeer::Object NavigationViewAutomationPeer::GetPatternCore(Pattern const& pattern)
+    {
+        if (pattern == Pattern::Selection && Owner()) return make<Selection>(Owner().as<Controls::NavigationView>());
+        return nullptr;
+    }
+
     AutomationPeer::Object NavigationViewItemAutomationPeer::GetPatternCore(Pattern const& pattern)
     {
+        if (!Owner()) return nullptr;
+        if (pattern == Pattern::SelectionItem || pattern == Pattern::Invoke)
+            return make<SelectionItem>(Owner().as<Controls::NavigationViewItem>());
         if (pattern == Pattern::ExpandCollapse && ExpandCollapseState() != Automation::ExpandCollapseState::LeafNode)
             return get_strong().as<Object>();
         return nullptr;

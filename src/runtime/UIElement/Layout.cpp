@@ -78,7 +78,11 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     void UIElement::connect(Xaml::XamlRoot const& value)
     {
         if (root.get() == value) return;
-        if (auto old = host()) old->leaving(self());
+        if (auto old = host())
+        {
+            automation_disconnected(self());
+            old->leaving(self());
+        }
         root = value;
         if (value) prepare();
         for (auto const& child : children()) node(child).connect(value);

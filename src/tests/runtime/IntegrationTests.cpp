@@ -7,6 +7,7 @@
 #include <cstdio>
 #include <thread>
 #include <barrier>
+#include <UIAutomation.h>
 
 namespace
 {
@@ -316,6 +317,12 @@ namespace
         CHECK(group.IsExpanded());
         expand.Collapse();
         CHECK(!group.IsExpanded() && !last.GetPattern(peers::PatternInterface::ExpandCollapse));
+        auto selection = root.GetPattern(peers::PatternInterface::Selection).as<ui::Automation::Provider::ISelectionProvider>();
+        auto select = first.GetPattern(peers::PatternInterface::SelectionItem).as<ui::Automation::Provider::ISelectionItemProvider>();
+        select.Select();
+        CHECK(select.IsSelected() && selection.GetSelection().size() == 1 && !selection.CanSelectMultiple());
+        select.RemoveFromSelection();
+        CHECK(!select.IsSelected() && selection.GetSelection().empty());
         view.MenuItems().RemoveAt(0);
         CHECK(!first.GetParent() && first.IsOffscreen() && root.GetChildren().Size() == 1);
         auto impl = get_self<peers::implementation::AutomationPeer>(first);
@@ -377,6 +384,139 @@ namespace
         CHECK(checked == 1 && !toggle.IsChecked().Value());
     }
 
+    com_ptr<IUIAutomationElement> find_element(IUIAutomation* client, IUIAutomationElement* root, wchar_t const* id)
+    {
+        VARIANT value{};
+        value.vt = VT_BSTR;
+        value.bstrVal = check_pointer(SysAllocString(id));
+        com_ptr<IUIAutomationCondition> condition;
+        auto hr = client->CreatePropertyCondition(UIA_AutomationIdPropertyId, value, condition.put());
+        VariantClear(&value);
+        check_hresult(hr);
+        com_ptr<IUIAutomationElement> result;
+        check_hresult(root->FindFirst(TreeScope_Descendants, condition.get(), result.put()));
+        CHECK(result);
+        return result;
+    }
+
+    struct Invoked : implements<Invoked, IUIAutomationEventHandler>
+    {
+        handle signal{ check_pointer(CreateEventW(nullptr, TRUE, FALSE, nullptr)) };
+        std::atomic<int> calls{};
+        HRESULT STDMETHODCALLTYPE HandleAutomationEvent(IUIAutomationElement*, EVENTID id) noexcept final
+        {
+            if (id == UIA_Invoke_InvokedEventId)
+            {
+                ++calls;
+                SetEvent(signal.get());
+            }
+            return S_OK;
+        }
+    };
+
+    void inspect_window(HWND hwnd)
+    {
+        init_apartment(apartment_type::multi_threaded);
+        {
+            auto client = create_instance<IUIAutomation>(__uuidof(CUIAutomation8));
+            com_ptr<IUIAutomationElement> element;
+            check_hresult(client->ElementFromHandle(hwnd, element.put()));
+            auto command = find_element(client.get(), element.get(), L"inspect");
+            BSTR name{};
+            check_hresult(command->get_CurrentName(&name));
+            bool matches = name && std::wstring_view(name) == L"Inspect";
+            SysFreeString(name);
+            CHECK(matches);
+            RECT bounds{};
+            check_hresult(command->get_CurrentBoundingRectangle(&bounds));
+            CHECK(bounds.right - bounds.left == 160 && bounds.bottom - bounds.top == 40);
+            com_ptr<IUIAutomationInvokePattern> invoke;
+            check_hresult(command->GetCurrentPatternAs(UIA_InvokePatternId, __uuidof(IUIAutomationInvokePattern), invoke.put_void()));
+            CHECK(invoke);
+            auto listener = make_self<Invoked>();
+            check_hresult(client->AddAutomationEventHandler(UIA_Invoke_InvokedEventId,
+                command.get(), TreeScope_Element, nullptr, listener.get()));
+            check_hresult(invoke->Invoke());
+            auto received = WaitForSingleObject(listener->signal.get(), 5000);
+            check_hresult(client->RemoveAutomationEventHandler(UIA_Invoke_InvokedEventId, command.get(), listener.get()));
+            if (received != WAIT_OBJECT_0 || listener->calls != 1)
+                std::fprintf(stderr, "Invoke event wait %lu, callbacks %d\n", received, listener->calls.load());
+            CHECK(received == WAIT_OBJECT_0 && listener->calls == 1);
+            auto item = find_element(client.get(), element.get(), L"switch");
+            com_ptr<IUIAutomationTogglePattern> pattern;
+            check_hresult(item->GetCurrentPatternAs(UIA_TogglePatternId, __uuidof(IUIAutomationTogglePattern), pattern.put_void()));
+            CHECK(pattern);
+            check_hresult(pattern->Toggle());
+            ::ToggleState state{};
+            check_hresult(pattern->get_CurrentToggleState(&state));
+            CHECK(state == ToggleState_On);
+        }
+        uninit_apartment();
+    }
+
+    void automation_client()
+    {
+        WNDCLASSW wc{};
+        wc.hInstance = GetModuleHandleW(nullptr);
+        wc.lpfnWndProc = DefWindowProcW;
+        wc.lpszClassName = L"WinUI.AutomationTest";
+        CHECK(RegisterClassW(&wc));
+        auto hwnd = CreateWindowExW(WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW, wc.lpszClassName, L"WinUI",
+            WS_POPUP, 40, 40, 160, 90, nullptr, nullptr, wc.hInstance, nullptr);
+        CHECK(hwnd);
+        Host host({ 160, 90 }, hwnd);
+        controls::Grid grid;
+        controls::Button button;
+        controls::Primitives::ToggleButton toggle;
+        ui::Automation::AutomationProperties::SetAutomationId(button, L"inspect");
+        ui::Automation::AutomationProperties::SetAutomationId(toggle, L"switch");
+        button.Content(box_value(L"Inspect"));
+        button.Height(40);
+        button.VerticalAlignment(ui::VerticalAlignment::Top);
+        toggle.Height(40);
+        toggle.VerticalAlignment(ui::VerticalAlignment::Bottom);
+        int invoked{};
+        DWORD callbackThread{};
+        button.Click([&](auto const&, auto const&) { ++invoked; callbackThread = GetCurrentThreadId(); });
+        grid.Children().Append(button);
+        grid.Children().Append(toggle);
+        host.content(grid);
+        ShowWindow(hwnd, SW_SHOWNOACTIVATE);
+        host.render();
+        // A real client process avoids duplicate in-process proxy registrations.
+        wchar_t path[32768]{};
+        CHECK(GetModuleFileNameW(nullptr, path, ARRAYSIZE(path)));
+        auto arguments = std::wstring(L"\"") + path + L"\" --automation-client " +
+            std::to_wstring(reinterpret_cast<uintptr_t>(hwnd));
+        STARTUPINFOW startup{ sizeof(startup) };
+        PROCESS_INFORMATION process{};
+        check_bool(CreateProcessW(path, arguments.data(), nullptr, nullptr, FALSE, CREATE_NO_WINDOW,
+            nullptr, nullptr, &startup, &process));
+        handle client{ process.hProcess }, thread{ process.hThread };
+        auto deadline = GetTickCount64() + 20000;
+        while (WaitForSingleObject(client.get(), 0) == WAIT_TIMEOUT)
+        {
+            if (GetTickCount64() > deadline)
+            {
+                std::fprintf(stderr, "UI Automation client timed out\n");
+                std::exit(1);
+            }
+            MsgWaitForMultipleObjectsEx(0, nullptr, 10, QS_ALLINPUT, MWMO_INPUTAVAILABLE);
+            MSG message{};
+            while (PeekMessageW(&message, nullptr, 0, 0, PM_REMOVE))
+            {
+                TranslateMessage(&message);
+                DispatchMessageW(&message);
+            }
+        }
+        DWORD exitCode{};
+        CHECK(GetExitCodeProcess(client.get(), &exitCode) && exitCode == 0);
+        CHECK(invoked == 1 && callbackThread == GetCurrentThreadId() && toggle.IsChecked().Value());
+        host.close();
+        CHECK(DestroyWindow(hwnd));
+        CHECK(UnregisterClassW(wc.lpszClassName, wc.hInstance));
+    }
+
     void window_messages()
     {
         // Dispatch through an HWND with no dependency on a desktop session's focus.
@@ -425,8 +565,13 @@ namespace
     }
 }
 
-int main() try
+int wmain(int argc, wchar_t** argv) try
 {
+    if (argc == 3 && std::wstring_view(argv[1]) == L"--automation-client")
+    {
+        inspect_window(reinterpret_cast<HWND>(std::stoull(argv[2])));
+        return 0;
+    }
     std::setvbuf(stdout, nullptr, _IONBF, 0);
     init_apartment(apartment_type::single_threaded);
     tree();
@@ -436,6 +581,8 @@ int main() try
     interaction();
     window_messages();
     std::puts("template, input, command, flyout and automation passed");
+    automation_client();
+    std::puts("HWND UI Automation client passed");
     accessibility();
     std::puts("automation tree, relationships and patterns passed");
     navigation();
