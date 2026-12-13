@@ -38,7 +38,7 @@ Increment the version number in AssemblyInfo.cs and MUXCustomBuildTasks.nuspec. 
       (DevOps Activity ID: CD1C8317-38A9-4A55-AC3B-1C3A4EE0F86B))., start from the first step and increment the version one more time, because there is no way
       to forcefully overwrite an existing published version.
 
-- Under `controls\tools\CustomTasks\NuSpecs`, run `UpdateReferences.cmd`
+- Under `controls\tools\CustomTasks\NuSpecs`, run `powershell.exe -NoProfile -File .\UpdateReferences.ps1`
       If you get an error :
         ```
         Exception calling "ReadAllText" with "1" argument(s): "Could not find file
@@ -49,7 +49,7 @@ Increment the version number in AssemblyInfo.cs and MUXCustomBuildTasks.nuspec. 
           + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
           + FullyQualifiedErrorId : FileNotFoundException
         ```
-      running UpdateReferences.cmd a second time did not cause the same error for me.
+      running UpdateReferences.ps1 a second time did not cause the same error for me.
 
 - Under `eng`, edit the file `versions.props` and change the `MuxCustomBuildTasksPackageVersion` tag's version from 1.0.80-winui3 to 1.0.81-winui3 for example.
 

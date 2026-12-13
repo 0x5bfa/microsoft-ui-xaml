@@ -678,8 +678,8 @@ To know what themeresource to use, refer to the [Token Mapper](https://www.figma
 
 WinUI controls live under the `controls` directory. These scripts help set-up scaffolding for a new blank 
 control in the repo:
-- [GenerateNewControlInProject.cmd](./controls/tools/GenerateNewControlInProject.cmd)
-- [GenerateNewControlProject.cmd](./controls/tools/GenerateNewControlProject.cmd)
+- [GenerateNewControlInProject.ps1](../../controls/tools/GenerateNewControlInProject.ps1)
+- [GenerateNewControlProject.ps1](../../controls/tools/GenerateNewControlProject.ps1)
 
 _Note: They are quite outdated, and as such a lot of set-up needs to be done manually after running these scripts._
 

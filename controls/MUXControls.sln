@@ -44,7 +44,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tools", "Tools", "{5EF3865D
 		tools\MakeAppxHelper.cmd = tools\MakeAppxHelper.cmd
 		nuget.config = nuget.config
 		tools\NugetWrapper.cmd = tools\NugetWrapper.cmd
-		tools\PowershellWrapper.cmd = tools\PowershellWrapper.cmd
 		tools\ps.bat = tools\ps.bat
 		tools\PSProfile.ps1 = tools\PSProfile.ps1
 		tools\PublishNupkg.cmd = tools\PublishNupkg.cmd

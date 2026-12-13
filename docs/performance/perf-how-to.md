@@ -80,7 +80,7 @@ First, you need to build needed components for testing.  After executing `init <
 * Go to `perf\scenarios` directory and execute `init.cmd <build-version>`.  If you'd like to use local build, don't specify `<build-version>` (but be sure to eng\legacy\Build.cmd & pack.cmd first).
 * Run `msb MeasureMUX-set.sln` or the solution which contains your measurement app.
 * Go to `perf\scripts` directory.
-* **If you want to run tests on dedicated hardware:** run `provision.cmd <directory>`, where `<directory>` is a directory which will receive all necessary files that need to be copied to test machine.  Once the command completes, copy the files to your test machine.
+* **If you want to run tests on dedicated hardware:** run `powershell.exe -NoProfile -File .\provision.ps1 <directory>`, where `<directory>` is a directory which will receive all necessary files that need to be copied to test machine.  Once the command completes, copy the files to your test machine.
 
 ### Quiet OS activity (Optional)
 
@@ -95,7 +95,7 @@ The CPU tests will be more reliable if there's less OS activity.  It is **strong
 #### Deploy and run for UWP / Desktop apps
 
 Go to `scripts` directory and execute:
-```run-set.cmd <scenarioTagsAndProfiles> <appsPath>```
+```powershell.exe -NoProfile -File .\run-set.ps1 <scenarioTagsAndProfiles> <appsPath>```
 
 `<scenarioTagsAndProfiles>` is an argument specifying selection criteria for scenarios and profiles to execute.  It has the following format: ```scenarioTag1[#scenarioTagN]/profileName1[#profileNameN]```.  `scenarioTag` is matched against contents of `Tags` property of scenarios defined in ```perf\profiles\scenarios.json``` and `profileName` is matched against `Name` property of profiles defined in ```perf\profiles\profiles.json```.
 `<appsPath>` is an argument specifying path containing scenario apps.
@@ -108,7 +108,7 @@ From an elevated command prompt, run `wpr -pmcsources` to verify what counters t
 
 ### Process traces
 
-Once all tests are completed they will be placed in `%LOCALAPPDATA%\WinAppPerf\current` directory.  Go to `scripts` directory and run `process.cmd <experiment>` command.  The results will be placed in `%LOCALAPPDATA%\\WinAppPerf\\experiments` directory.  If an experiment already exists the results will be merged, otherwise new experiment directory is created.
+Once all tests are completed they will be placed in `%LOCALAPPDATA%\WinAppPerf\current` directory.  Go to `scripts` directory and run `powershell.exe -NoProfile -File .\process.ps1 <experiment>` command.  The results will be placed in `%LOCALAPPDATA%\\WinAppPerf\\experiments` directory.  If an experiment already exists the results will be merged, otherwise new experiment directory is created.
 
 ### Analyze results
 
