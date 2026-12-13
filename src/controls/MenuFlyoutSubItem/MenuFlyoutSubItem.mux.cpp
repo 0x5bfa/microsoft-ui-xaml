@@ -30,9 +30,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                     item->submenu.get().OverlayInputPassThroughElement(nullptr);
                 }
                 item->update_state(true);
-                if (auto current = item->peer.get())
-                    current.RaisePropertyChangedEvent(Automation::ExpandCollapsePatternIdentifiers::ExpandCollapseStateProperty(),
-                        box_value(int32_t(!open)), box_value(int32_t(open)));
+                if (Peer::ListenerExists(Automation::Peers::AutomationEvents::PropertyChanged))
+                    if (auto current = Automation::Peers::FrameworkElementAutomationPeer::CreatePeerForElement(item->self()))
+                        current.RaisePropertyChangedEvent(Automation::ExpandCollapsePatternIdentifiers::ExpandCollapseStateProperty(),
+                            box_value(int32_t(!open)), box_value(int32_t(open)));
             }
         };
         value.Opened(changed);

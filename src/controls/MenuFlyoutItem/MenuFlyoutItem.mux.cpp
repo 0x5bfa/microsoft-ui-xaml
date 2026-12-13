@@ -138,8 +138,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto args = make_self<Xaml::implementation::RoutedEventArgs>();
         args->original.set(self());
         raise<Xaml::RoutedEventHandler>(L"Microsoft.UI.Xaml.Controls.MenuFlyoutItem.Click", self(), args.as<Xaml::RoutedEventArgs>());
-        if (auto current = peer.get())
-            current.RaiseAutomationEvent(Automation::Peers::AutomationEvents::InvokePatternOnInvoked);
+        constexpr auto invoked = Automation::Peers::AutomationEvents::InvokePatternOnInvoked;
+        if (Peer::ListenerExists(invoked))
+            if (auto current = Automation::Peers::FrameworkElementAutomationPeer::CreatePeerForElement(self()))
+                current.RaiseAutomationEvent(invoked);
         if (auto command = Command())
         {
             auto parameter = CommandParameter();
@@ -173,9 +175,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (&key == &IsCheckedDescriptor)
         {
             update_state(true);
-            if (auto current = peer.get())
-                current.RaisePropertyChangedEvent(Automation::TogglePatternIdentifiers::ToggleStateProperty(),
-                    box_value(int32_t(unbox_value<bool>(old))), box_value(int32_t(unbox_value<bool>(next))));
+            if (Peer::ListenerExists(Automation::Peers::AutomationEvents::PropertyChanged))
+                if (auto current = Automation::Peers::FrameworkElementAutomationPeer::CreatePeerForElement(self()))
+                    current.RaisePropertyChangedEvent(Automation::TogglePatternIdentifiers::ToggleStateProperty(),
+                        box_value(int32_t(unbox_value<bool>(old))), box_value(int32_t(unbox_value<bool>(next))));
         }
     }
 
