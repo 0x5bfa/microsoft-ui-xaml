@@ -7,6 +7,7 @@
 #include "controls/Control/Control.mux.h"
 #include "controls/ItemsControl/ItemsControl.mux.h"
 #include "runtime/WinRT/Host.h"
+#include "runtime/Transition/Transition.mux.h"
 #include "controls/ItemsControl/ItemValues.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
@@ -81,6 +82,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void ItemsControl::items_changed(Change const& change)
     {
+        Media::Animation::implementation::Transition::items_changed(self().as<Controls::ItemsControl>(),
+            change ? change.CollectionChange() : winrt::Windows::Foundation::Collections::CollectionChange::Reset);
         if (auto current = generator.get()) get_self<implementation::ItemContainerGenerator>(current)->notify(change);
         overridable().OnItemsChanged(change);
         refresh_items();
