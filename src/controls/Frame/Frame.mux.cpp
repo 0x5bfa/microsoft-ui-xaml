@@ -429,40 +429,42 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         tracking.check_thread();
         if (state.empty()) throw hresult_error(E_POINTER);
         if (navigating) throw hresult_error(HRESULT_FROM_WIN32(ERROR_INVALID_OPERATION));
-        Flag guard(navigating);
-        Flag lock(pending);
-        auto restored = History::deserialize(state, suppressNavigate);
-        auto before = history();
-        auto old = Content();
-        auto oldType = CurrentSourcePageType();
-        try
         {
-            set_history(before, restored);
-            update(BackStackDepthDescriptor, Source::Inherited, box_value(static_cast<int32_t>(restored.back.size())));
-            if (suppressNavigate) Content(nullptr);
-            else
-            {
-                if (restored.current) Content(load(restored.current));
-                update_availability(restored);
-                if (restored.current) update_source(restored.current.SourcePageType());
-            }
-        }
-        catch (...)
-        {
+            Flag guard(navigating);
+            Flag lock(pending);
+            auto restored = History::deserialize(state, suppressNavigate);
+            auto before = history();
+            auto old = Content();
+            auto oldType = CurrentSourcePageType();
             try
             {
-                set_history(history(), before);
-                Content(old);
-                update_availability(before);
-                update_source(oldType);
-                update(BackStackDepthDescriptor, Source::Inherited, box_value(static_cast<int32_t>(before.back.size())));
+                set_history(before, restored);
+                update(BackStackDepthDescriptor, Source::Inherited, box_value(static_cast<int32_t>(restored.back.size())));
+                if (suppressNavigate) Content(nullptr);
+                else
+                {
+                    if (restored.current) Content(load(restored.current));
+                    update_availability(restored);
+                    if (restored.current) update_source(restored.current.SourcePageType());
+                }
             }
-            catch (...) {}
-            throw;
+            catch (...)
+            {
+                try
+                {
+                    set_history(history(), before);
+                    Content(old);
+                    update_availability(before);
+                    update_source(oldType);
+                    update(BackStackDepthDescriptor, Source::Inherited, box_value(static_cast<int32_t>(before.back.size())));
+                }
+                catch (...) {}
+                throw;
+            }
+            mode = Mode::New;
+            transition.set(restored.current ? restored.current.NavigationTransitionInfo() : nullptr);
         }
-        mode = Mode::New;
-        transition.set(restored.current ? restored.current.NavigationTransitionInfo() : nullptr);
-        pending = false;
+        // The restored page may initiate another navigation in OnNavigatedTo.
         notify_page(false);
     }
 }
