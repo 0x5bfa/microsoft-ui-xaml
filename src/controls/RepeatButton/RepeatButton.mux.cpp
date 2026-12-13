@@ -3,11 +3,21 @@
 
 #include "Runtime.h"
 #include "controls/RepeatButton/RepeatButton.mux.h"
+#include "controls/ProgressBar/ProgressBrushes.mux.h"
 #include "runtime/RepeatButtonAutomationPeer/RepeatButtonAutomationPeer.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
     using namespace mux::runtime;
+
+    RepeatButton::RepeatButton()
+    {
+        initialize(PaddingDescriptor, box_value(Xaml::Thickness{ 11, 5, 11, 6 }));
+        initialize(BorderThicknessDescriptor, box_value(Xaml::Thickness{ 1, 1, 1, 1 }));
+        initialize(BackgroundSizingDescriptor, box_value(Controls::BackgroundSizing::OuterBorderEdge));
+        initialize(HorizontalAlignmentDescriptor, box_value(Xaml::HorizontalAlignment::Left));
+        initialize(VerticalAlignmentDescriptor, box_value(Xaml::VerticalAlignment::Center));
+    }
 
     RepeatButton::Peer RepeatButton::OnCreateAutomationPeer()
     {
@@ -64,11 +74,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         ButtonBase::replaced(key, old, next);
         if (&key == &IsPressedDescriptor || &key == &IsPointerOverDescriptor || &key == &IsEnabledDescriptor)
         {
+            if (!Template()) update_state(true);
             if (!enabled()) m_pointerId.reset();
             if (!repeating()) stop();
             else if (!m_timer || !m_timer.IsRunning()) schedule(Delay());
         }
-        if (&key == &FocusStateDescriptor) update_state(true);
+        if (&key == &FocusStateDescriptor || &key == &ActualThemeDescriptor) update_state(true);
     }
 
     void RepeatButton::OnPointerPressed(Input::PointerRoutedEventArgs const& e)
@@ -90,11 +101,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
     {
         ButtonBase::OnPointerEntered(e);
         if (m_pointerId == e.Pointer().PointerId()) pressed(true);
-    }
-
-    void RepeatButton::OnPointerExited(Input::PointerRoutedEventArgs const& e)
-    {
-        ButtonBase::OnPointerExited(e);
     }
 
     void RepeatButton::OnPointerCaptureLost(Input::PointerRoutedEventArgs const& e)
@@ -129,6 +135,19 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
     {
         ButtonBase::update_state(transitions);
         if (!applied) return;
+        if (!Template())
+        {
+            Controls::implementation::ProgressBrushes brushes(*this);
+            hstring suffix = !enabled() ? L"Disabled" : IsPressed() ? L"Pressed" : IsPointerOver() ? L"PointerOver" : L"";
+            auto alpha = static_cast<uint8_t>(!enabled() ? 77 : IsPressed() ? 110 : IsPointerOver() ? 128 : 179);
+            brushes.set(BackgroundDescriptor, L"RepeatButtonBackground" + suffix,
+                { alpha, 255, 255, 255 }, { static_cast<uint8_t>(alpha / 8), 255, 255, 255 });
+            brushes.set(BorderBrushDescriptor, L"RepeatButtonBorderBrush" + suffix,
+                { 36, 0, 0, 0 }, { 25, 255, 255, 255 });
+            brushes.set(ForegroundDescriptor, L"RepeatButtonForeground" + suffix,
+                { 228, 0, 0, 0 }, { 255, 255, 255, 255 });
+            return;
+        }
         auto focus = FocusState();
         VisualStateManager::GoToState(self().as<Controls::Control>(),
             !enabled() || focus == Xaml::FocusState::Unfocused ? L"Unfocused" :

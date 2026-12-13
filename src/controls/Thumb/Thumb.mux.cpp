@@ -3,6 +3,7 @@
 
 #include "Runtime.h"
 #include "controls/Thumb/Thumb.mux.h"
+#include "controls/ProgressBar/ProgressBrushes.mux.h"
 #include "runtime/ThumbAutomationPeer/ThumbAutomationPeer.mux.h"
 #include "controls/DragStartedEventArgs/DragStartedEventArgs.mux.h"
 #include "controls/DragDeltaEventArgs/DragDeltaEventArgs.mux.h"
@@ -11,6 +12,12 @@
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
     using namespace mux::runtime;
+
+    Thumb::Thumb()
+    {
+        initialize(IsTabStopDescriptor, box_value(false));
+        initialize(BorderThicknessDescriptor, box_value(Xaml::Thickness{ 1, 1, 1, 1 }));
+    }
 
     Thumb::Peer Thumb::OnCreateAutomationPeer()
     {
@@ -129,12 +136,22 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
             if (!enabled()) finish(false);
         }
         if (&key == &IsDraggingDescriptor || &key == &IsEnabledDescriptor ||
-            &key == &FocusStateDescriptor || &key == &VisibilityDescriptor) update_state(true);
+            &key == &FocusStateDescriptor || &key == &VisibilityDescriptor || &key == &ActualThemeDescriptor) update_state(true);
     }
 
     void Thumb::update_state(bool transitions)
     {
         if (!applied) return;
+        if (!Template())
+        {
+            Controls::implementation::ProgressBrushes brushes(*this);
+            hstring suffix = IsDragging() ? L"Pressed" : m_over ? L"PointerOver" : L"";
+            auto alpha = static_cast<uint8_t>(IsDragging() ? 153 : m_over ? 102 : 51);
+            brushes.set(BackgroundDescriptor, L"ThumbBackground" + suffix,
+                { alpha, 0, 0, 0 }, { alpha, 255, 255, 255 });
+            brushes.set(BorderBrushDescriptor, L"ThumbBorderBrush" + suffix, {}, {});
+            return;
+        }
         auto control = self().as<Controls::Control>();
         auto state = !enabled() ? L"Disabled" : IsDragging() ? L"Pressed" : m_over ? L"PointerOver" : L"Normal";
         VisualStateManager::GoToState(control, state, transitions);

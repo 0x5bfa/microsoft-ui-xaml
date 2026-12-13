@@ -9,6 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
     struct RepeatButton : generated::RepeatButtonT<RepeatButton>
     {
+        RepeatButton();
         static int32_t DefaultDelay() { return 500; }
         static int32_t DefaultInterval() { return 33; }
         Object initial(Property const&) override;
@@ -16,7 +17,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         void replaced(Property const&, Object const&, Object const&) override;
         Peer OnCreateAutomationPeer() override;
         void OnPointerEntered(Input::PointerRoutedEventArgs const&) override;
-        void OnPointerExited(Input::PointerRoutedEventArgs const&) override;
         void OnPointerPressed(Input::PointerRoutedEventArgs const&) override;
         void OnPointerReleased(Input::PointerRoutedEventArgs const&) override;
         void OnPointerCaptureLost(Input::PointerRoutedEventArgs const&) override;

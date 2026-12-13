@@ -9,6 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
     struct Thumb : generated::ThumbT<Thumb>
     {
+        Thumb();
         Peer OnCreateAutomationPeer() override;
         void CancelDrag();
         void OnPointerEntered(Input::PointerRoutedEventArgs const&) override;
