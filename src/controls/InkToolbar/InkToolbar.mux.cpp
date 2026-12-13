@@ -1632,6 +1632,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             SelectMostRecentNonEraserTool();
         }
 
+        CloseL3(eraserButton.as<Controls::InkToolbarToolButton>());
+
         // Fire EraseAllClicked before clearing so undo can capture the strokes.
         if (isClearAll)
         {

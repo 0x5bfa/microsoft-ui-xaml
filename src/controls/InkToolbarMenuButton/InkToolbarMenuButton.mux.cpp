@@ -95,6 +95,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             this->self().as<Controls::InkToolbarMenuButton>(), IsExtensionGlyphShown() ? L"ShowExtensionGlyph" : L"HideExtensionGlyph", useTransitions);
 
         const bool isRtl = FlowDirection() == Xaml::FlowDirection::RightToLeft;
+        ink::UpdateExtension(GetTemplateChild(L"InkExtension"), IsExtensionGlyphShown(), m_direction, isRtl);
         Xaml::VisualStateManager::GoToState(this->self().as<Controls::InkToolbarMenuButton>(), isRtl ? L"RightToLeft" : L"LeftToRight", useTransitions);
 
         winrt::hstring directionState;
@@ -222,6 +223,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     InkToolbarMenuButton::Visual InkToolbarMenuButton::default_content()
     {
         if (Content()) return ContentControl::default_content();
-        return ink::Glyph(L"\uECC6");
+        return ink::Glyph(L"\uECC6", true);
     }
 }

@@ -107,6 +107,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             this->self().as<Controls::InkToolbarToolButton>(), isExtensionGlyphShown ? L"ShowExtensionGlyph" : L"HideExtensionGlyph", useTransitions);
 
         const bool isRtl = FlowDirection() == Xaml::FlowDirection::RightToLeft;
+        ink::UpdateExtension(GetTemplateChild(L"InkExtension"), IsExtensionGlyphShown(), m_direction, isRtl);
         Xaml::VisualStateManager::GoToState(this->self().as<Controls::InkToolbarToolButton>(), isRtl ? L"RightToLeft" : L"LeftToRight", useTransitions);
 
         winrt::hstring directionState;
@@ -221,7 +222,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         case InkToolbarTool::Eraser: glyph = L"\uED60"; break;
         default: return ContentControl::default_content();
         }
-        auto root = ink::Glyph(glyph);
+        auto root = ink::Glyph(glyph, true);
         if (fill)
         {
             auto color = ink::GlyphText(fill);
