@@ -12,7 +12,11 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         using PeerBase = AppBarToggleButtonAutomationPeerT<AppBarToggleButtonAutomationPeer, ToggleButtonAutomationPeer>;
         explicit AppBarToggleButtonAutomationPeer(Controls::AppBarToggleButton const& value) : PeerBase(value) {}
         hstring GetClassNameCore() override { return L"AppBarToggleButton"; }
-        Type GetAutomationControlTypeCore() override { return Type::Button; }
+        Type GetAutomationControlTypeCore() override
+        {
+            auto type = FrameworkElementAutomationPeer::GetAutomationControlTypeCore();
+            return type == Type::Custom ? Type::Button : type;
+        }
         hstring GetNameCore() override;
         hstring GetLocalizedControlTypeCore() override;
         hstring GetAcceleratorKeyCore() override;

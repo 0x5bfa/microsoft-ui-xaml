@@ -428,11 +428,15 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 
     hstring AppBarButtonAutomationPeer::GetLocalizedControlTypeCore()
     {
+        auto type = FrameworkElementAutomationPeer::GetLocalizedControlTypeCore();
+        if (!type.empty()) return type;
         return Controls::implementation::bar_resource(L"UIA_AP_APPBAR_BUTTON", L"app bar button");
     }
 
     hstring AppBarToggleButtonAutomationPeer::GetLocalizedControlTypeCore()
     {
+        auto type = FrameworkElementAutomationPeer::GetLocalizedControlTypeCore();
+        if (!type.empty()) return type;
         return Controls::implementation::bar_resource(L"UIA_AP_APPBAR_TOGGLEBUTTON", L"app bar toggle button");
     }
 

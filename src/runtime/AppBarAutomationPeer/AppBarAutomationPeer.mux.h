@@ -11,7 +11,11 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
     {
         explicit AppBarAutomationPeer(Controls::AppBar const& value) { owner = value; }
         hstring GetClassNameCore() override { return L"ApplicationBar"; }
-        Type GetAutomationControlTypeCore() override { return Type::AppBar; }
+        Type GetAutomationControlTypeCore() override
+        {
+            auto type = FrameworkElementAutomationPeer::GetAutomationControlTypeCore();
+            return type == Type::Custom ? Type::AppBar : type;
+        }
         Object GetPatternCore(Pattern const&) override;
         Automation::ExpandCollapseState ExpandCollapseState();
         void Expand();
