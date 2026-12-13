@@ -1,0 +1,8 @@
+{
+  "Controls.InfoBarClosedEventArgs": "*",
+  "Controls.InfoBarClosingEventArgs": "*",
+  "Controls.InfoBarTemplateSettings": "@auto",
+  "Controls.Primitives.InfoBarPanel": "",
+  "Controls.InfoBar": "",
+  "Automation.Peers.InfoBarAutomationPeer": ""
+}
