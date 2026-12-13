@@ -11,7 +11,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         Xaml::Style SelectStyle(IInspectable const& item, Xaml::DependencyObject const& container)
         {
-            return this->as<Controls::IStyleSelectorOverrides>().SelectStyleCore(item, container);
+            return get_strong().as<Controls::IStyleSelectorOverrides>().SelectStyleCore(item, container);
         }
         Xaml::Style SelectStyleCore(IInspectable const&, Xaml::DependencyObject const&) { return nullptr; }
     };

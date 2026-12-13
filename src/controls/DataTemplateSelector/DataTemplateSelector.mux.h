@@ -11,11 +11,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         Xaml::DataTemplate SelectTemplate(IInspectable const& item, Xaml::DependencyObject const& container)
         {
-            return this->as<Controls::IDataTemplateSelectorOverrides>().SelectTemplateCore(item, container);
+            return get_strong().as<Controls::IDataTemplateSelectorOverrides>().SelectTemplateCore(item, container);
         }
         Xaml::DataTemplate SelectTemplate(IInspectable const& item)
         {
-            return this->as<Controls::IDataTemplateSelectorOverrides>().SelectTemplateCore(item);
+            return get_strong().as<Controls::IDataTemplateSelectorOverrides>().SelectTemplateCore(item);
         }
         Xaml::DataTemplate SelectTemplateCore(IInspectable const& item, Xaml::DependencyObject const&)
         {
