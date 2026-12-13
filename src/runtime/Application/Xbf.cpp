@@ -785,8 +785,36 @@ namespace mux::runtime
                 }
                 else if (hasStoryboard != 1) throw hresult_invalid_argument();
                 for (auto n = input.number(); n; --n) state_setter(stream(index, input.number()), *state);
-                for (int vector = 0; vector < 4; ++vector)
-                    if (input.number()) throw hresult_not_implemented(L"State triggers");
+                // The writer stores compact adaptive qualifiers separately
+                // from the object streams used by non-adaptive triggers.
+                for (auto n = input.number(); n; --n)
+                {
+                    xaml::AdaptiveTrigger trigger;
+                    auto fields = input.number();
+                    if (fields % 2) throw hresult_invalid_argument(L"Truncated adaptive trigger");
+                    for (; fields; fields -= 2)
+                    {
+                        auto flag = input.number();
+                        auto minimum = int32_t(input.number());
+                        if (flag == 1) trigger.MinWindowWidth(minimum);
+                        else if (flag == 2) trigger.MinWindowHeight(minimum);
+                        else throw hresult_invalid_argument(L"Invalid adaptive qualifier");
+                    }
+                    state->StateTriggers().Append(trigger);
+                }
+                auto readTriggers = [&]
+                {
+                    for (auto n = input.number(); n; --n)
+                    {
+                        auto value = run(stream(index, input.number()), nullptr, nullptr, scope, true);
+                        state->StateTriggers().Append(value.as<xaml::StateTriggerBase>());
+                    }
+                };
+                readTriggers();
+                // Collection start/end offsets delimit the same objects.
+                for (auto n = input.number(); n; --n) stream(index, input.number());
+                readTriggers(); // StaticResource
+
                 states.push_back(state.as<xaml::VisualState>());
             }
             std::vector<xaml::VisualStateGroup> groups;
