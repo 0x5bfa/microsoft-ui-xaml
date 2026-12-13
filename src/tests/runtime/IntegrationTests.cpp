@@ -1087,7 +1087,7 @@ namespace
         CHECK(date.OldDate() == date.NewDate() && time.OldTime() == time.NewTime());
     }
 
-    void navigation()
+    void navigation_controls()
     {
         controls::NavigationView nav;
         controls::NavigationViewItem a, b;
@@ -1320,7 +1320,7 @@ int wmain(int argc, wchar_t** argv) try
         icon_sources();
         presenter();
         phone_contracts();
-        navigation();
+        navigation_controls();
         std::puts("controls passed");
     });
     run(L"roots", []
