@@ -93,7 +93,10 @@ public sealed class GenerationTests
         StringAssert.Contains(metadata, "L\"Microsoft.UI.Xaml.Controls.Button\", L\"Flyout\", L\"Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase\"");
         StringAssert.Contains(metadata, "owner.as<winrt::Microsoft::UI::Xaml::Controls::Border>().Child(");
         StringAssert.Contains(Generated("WinUI.scalars.g.inl"), "return scalar<xaml::Media::PathGeometry>(value);");
-        StringAssert.Contains(Generated("WinUI.conversions.g.inl"), "scalar<winrt::Microsoft::UI::Xaml::Media::Geometry>");
+        var conversions = Generated("WinUI.conversions.g.inl");
+        StringAssert.Contains(conversions, "scalar<winrt::Microsoft::UI::Xaml::Media::Geometry>");
+        if (factories.Contains("Microsoft.UI.Xaml.Controls.MediaPlayerElement"))
+            StringAssert.Contains(conversions, "case 1859: return scalar<winrt::Windows::Media::Playback::IMediaPlaybackSource>(value, previous);");
         var collections = Generated("WinUI.collections.g.inl");
         StringAssert.Contains(collections, "case 880: return owner.as<winrt::Microsoft::UI::Xaml::Controls::ItemsControl>().GroupStyle();");
         StringAssert.Contains(collections, "case 887: return owner.as<winrt::Microsoft::UI::Xaml::Controls::ItemsControl>().Items();");

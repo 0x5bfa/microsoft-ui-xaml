@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/MediaPlayerElement/MediaSource.h"
 #include "WinUI.types.g.h"
 #include "Metadata.h"
 #include "runtime/PathGeometry/PathMarkup.h"
@@ -18,6 +19,7 @@ namespace mux::runtime::markup
         if (type == L"Microsoft.UI.Xaml.Media.PointCollection") return geometry::parse_points(text);
         if (type == L"Microsoft.UI.Xaml.Media.DoubleCollection") return geometry::parse_doubles(text);
         using Uri = winrt::Windows::Foundation::Uri;
+        if (type == L"Windows.Media.Playback.IMediaPlaybackSource") return media::playback_source(text);
         if (type == L"Windows.Foundation.Uri") return Uri(L"ms-appx:///", text);
         if (type == L"Microsoft.UI.Xaml.Media.ImageSource" || type == L"Microsoft.UI.Xaml.Media.Imaging.BitmapImage")
             return xaml::Media::Imaging::BitmapImage(Uri(L"ms-appx:///", text));

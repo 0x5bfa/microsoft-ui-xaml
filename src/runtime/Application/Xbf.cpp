@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include <winrt/Windows.Media.Playback.h>
 #include "controls/Control/Control.mux.h"
 #include "controls/ControlTemplate/ControlTemplate.mux.h"
 #include "controls/ItemsPanelTemplate/ItemsPanelTemplate.mux.h"
