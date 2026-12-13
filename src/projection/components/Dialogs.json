@@ -1,0 +1,8 @@
+{
+  "Controls.ContentDialogButtonClickDeferral": "*",
+  "Controls.ContentDialogButtonClickEventArgs": "*",
+  "Controls.ContentDialogClosingDeferral": "*",
+  "Controls.ContentDialogClosingEventArgs": "*",
+  "Controls.ContentDialogClosedEventArgs": "*",
+  "Controls.ContentDialogOpenedEventArgs": "@auto"
+}
