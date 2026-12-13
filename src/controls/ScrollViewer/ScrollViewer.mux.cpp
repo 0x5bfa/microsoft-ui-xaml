@@ -43,6 +43,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     ScrollViewer::Size ScrollViewer::measure_content(Visual const& child, Size size, bool horizontal, bool vertical)
     {
         if (!child) return {};
+        auto scale = ZoomFactor();
+        viewport = { float(HorizontalOffset()) / scale, float(VerticalOffset()) / scale,
+            size.Width / scale, size.Height / scale };
         child.Measure({ horizontal ? INFINITY : size.Width, vertical ? INFINITY : size.Height });
         auto desired = child.DesiredSize();
         return { std::min(size.Width, desired.Width * ZoomFactor()), std::min(size.Height, desired.Height * ZoomFactor()) };

@@ -27,6 +27,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void OnApplyTemplate() override;
         Size MeasureOverride(Size const&) override;
         Size ArrangeOverride(Size const&) override;
+        Rect viewport{ 0, 0, INFINITY, INFINITY };
         Size measure_content(Visual const&, Size, bool horizontal, bool vertical);
         Size arrange_content(Visual const&, Size);
         void OnPointerWheelChanged(Input::PointerRoutedEventArgs const&) override;
