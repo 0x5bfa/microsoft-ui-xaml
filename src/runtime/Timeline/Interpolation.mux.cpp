@@ -6,7 +6,7 @@
 #include "runtime/ColorAnimationUsingKeyFrames/ColorAnimationUsingKeyFrames.mux.h"
 #include "runtime/DoubleAnimation/DoubleAnimation.mux.h"
 #include "runtime/DoubleAnimationUsingKeyFrames/DoubleAnimationUsingKeyFrames.mux.h"
-#include "runtime/DoubleKeyFrame/DoubleKeyFrame.mux.h"
+#include "Media.Animation.DoubleKeyFrame.mux.g.h"
 #include "runtime/KeySpline/KeySpline.mux.h"
 #include "runtime/ObjectAnimationUsingKeyFrames/ObjectAnimationUsingKeyFrames.mux.h"
 #include "runtime/PointAnimation/PointAnimation.mux.h"

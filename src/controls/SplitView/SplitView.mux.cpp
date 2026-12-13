@@ -4,7 +4,7 @@
 #include "Runtime.h"
 #include "controls/Control/Control.mux.h"
 #include "controls/SplitView/SplitView.mux.h"
-#include "controls/SplitViewTemplateSettings/SplitViewTemplateSettings.mux.h"
+#include "Controls.Primitives.SplitViewTemplateSettings.mux.g.h"
 #include "runtime/WinRT/Host.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
