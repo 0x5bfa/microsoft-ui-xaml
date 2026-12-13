@@ -29,10 +29,19 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
         mux::runtime::tracker_ref<Value> item{ tracking };
         struct Subscription
         {
-            weak_ref<Source> source;
-            Identifier dp;
-            int64_t token;
+            explicit Subscription(mux::runtime::Lifetime& tracking) : source(tracking), member(tracking) {}
+            mux::runtime::tracker_ref<Value> source;
+            mux::runtime::tracker_ref<Data::ICustomProperty> member;
+            Identifier dp{ nullptr };
+            Value index{ nullptr };
+            event_token token{};
+            bool vector{};
+            Value read();
+            void write(Value const&);
+            void disconnect();
         };
-        std::vector<Subscription> subscriptions;
+        bool step(Value&, std::wstring_view&, bool);
+        bool resolved{};
+        std::vector<std::unique_ptr<Subscription>> subscriptions;
     };
 }

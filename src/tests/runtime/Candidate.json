@@ -76,5 +76,6 @@
   "Vector3Transition": "*",
   "BrushTransition": "*",
   "Media.ImageSource": "",
-  "Media.Imaging.RenderTargetBitmap": "RenderAsync GetPixelsAsync"
+  "Media.Imaging.RenderTargetBitmap": "RenderAsync GetPixelsAsync",
+  "Data.PropertyChangedEventArgs": "*"
 }

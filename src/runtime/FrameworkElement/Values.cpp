@@ -19,18 +19,142 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
 {
     using namespace mux::runtime;
 
+    namespace collections = winrt::Windows::Foundation::Collections;
+    using Items = collections::IVector<Object>;
+    using Observable = collections::IObservableVector<Object>;
+
+    BindingExpression::Value BindingExpression::Subscription::read()
+    {
+        auto owner = source.get();
+        if (dp) return owner.as<Source>().GetValue(dp);
+        if (vector)
+        {
+            auto items = owner.as<Items>();
+            auto i = unbox_value<uint32_t>(index);
+            return i < items.Size() ? items.GetAt(i) : unset_value();
+        }
+        auto property = member.get();
+        return index ? property.GetIndexedValue(owner, index) : property.GetValue(owner);
+    }
+
+    void BindingExpression::Subscription::write(Value const& value)
+    {
+        auto owner = source.get();
+        if (dp) owner.as<Source>().SetValue(dp, value);
+        else if (vector) owner.as<Items>().SetAt(unbox_value<uint32_t>(index), value);
+        else if (auto property = member.get(); property.CanWrite())
+        {
+            if (index) property.SetIndexedValue(owner, value, index);
+            else property.SetValue(owner, value);
+        }
+    }
+
+    void BindingExpression::Subscription::disconnect()
+    {
+        if (!token) return;
+        auto owner = source.get();
+        if (dp) owner.as<Source>().UnregisterPropertyChangedCallback(dp, token.value);
+        else if (vector) owner.as<Observable>().VectorChanged(token);
+        else owner.as<Data::INotifyPropertyChanged>().PropertyChanged(token);
+    }
+
     BindingExpression::~BindingExpression() { disconnect(); }
     void BindingExpression::disconnect() noexcept
     {
+        resolved = false;
         for (auto& s : subscriptions)
         {
-            try
-            {
-                if (auto source = s.source.get()) source.UnregisterPropertyChangedCallback(s.dp, s.token);
-            }
+            try { s->disconnect(); }
             catch (hresult_error const&) { /* The source apartment has closed. */ }
         }
         subscriptions.clear();
+    }
+
+    // Leave the prefix subscribed when a later segment is missing. A null intermediate
+    // or an empty collection may become usable on a subsequent change notification.
+    bool BindingExpression::step(Value& value, std::wstring_view& path, bool observe)
+    {
+        if (!value || value == unset_value()) return false;
+        auto entry = std::make_unique<Subscription>(tracking);
+        entry->source.set(value);
+        auto& part = *entry;
+        auto weak = public_weak<BindingExpression>();
+        auto refresh = [weak](auto const&, auto const&) { if (auto self = weak.get()) self->refresh(); };
+        auto name = path.substr(0, path.find_first_of(L".["));
+        path.remove_prefix(name.size());
+        if (!name.empty() && value.try_as<Source>()) part.dp = find_property(value, name);
+        if (part.dp)
+        {
+            if (observe) part.token.value = value.as<Source>().RegisterPropertyChangedCallback(part.dp, refresh);
+        }
+        else if (name.empty() && path.starts_with(L"[") && value.try_as<Items>())
+        {
+            auto end = path.find(L']');
+            if (end == path.npos || end < 2) return false;
+            uint64_t index{};
+            for (auto ch : path.substr(1, end - 1))
+            {
+                if (ch < L'0' || ch > L'9') return false;
+                index = index * 10 + (ch - L'0');
+                if (index > UINT32_MAX) return false;
+            }
+            part.vector = true;
+            part.index = box_value(uint32_t(index));
+            path.remove_prefix(end + 1);
+            if (observe)
+                if (auto items = value.try_as<Observable>()) part.token = items.VectorChanged(refresh);
+        }
+        else
+        {
+            auto provider = value.try_as<Data::ICustomPropertyProvider>();
+            if (!provider) return false;
+            auto property = name.empty() ? Data::ICustomProperty{ nullptr } : provider.GetCustomProperty(hstring(name));
+            if (!property && path.starts_with(L"["))
+            {
+                auto end = path.find(L']');
+                if (end == path.npos || end < 2) return false;
+                auto text = path.substr(1, end - 1);
+                using Kind = winrt::Windows::UI::Xaml::Interop::TypeKind;
+                if (text.find_first_not_of(L"0123456789") == text.npos)
+                {
+                    uint64_t number{};
+                    for (auto ch : text)
+                    {
+                        number = number * 10 + (ch - L'0');
+                        if (number > INT32_MAX) return false;
+                    }
+                    property = provider.GetIndexedProperty(hstring(name), { L"Int32", Kind::Primitive });
+                    part.index = box_value(int32_t(number));
+                }
+                if (!property)
+                {
+                    property = provider.GetIndexedProperty(hstring(name), { L"String", Kind::Primitive });
+                    part.index = box_value(hstring(text));
+                }
+                path.remove_prefix(end + 1);
+            }
+            if (!property || !property.CanRead()) return false;
+            part.member.set(property);
+            if (observe)
+                if (auto notifier = value.try_as<Data::INotifyPropertyChanged>())
+                {
+                    part.token = notifier.PropertyChanged([weak, key = hstring(name), indexed = bool(part.index)](
+                        auto const&, Data::PropertyChangedEventArgs const& args)
+                    {
+                        auto name = args ? args.PropertyName() : hstring{};
+                        if (name.empty() || name == key || (indexed && name == L"Item[]"))
+                            if (auto self = weak.get()) self->refresh();
+                    });
+                }
+        }
+        subscriptions.push_back(std::move(entry));
+        value = part.read();
+        if (path.starts_with(L"."))
+        {
+            path.remove_prefix(1);
+            if (path.empty() || path.starts_with(L".")) return false;
+        }
+        return value != unset_value();
     }
 
     void BindingExpression::refresh()
@@ -48,24 +172,10 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
         auto path = binding.Path() ? binding.Path().Path() : hstring{};
         std::wstring_view remaining{ path };
         bool found = true;
-        while (!remaining.empty() && remaining != L".")
-        {
-            auto dot = remaining.find(L'.');
-            auto source = value.try_as<Source>();
-            auto key = source ? find_property(source, remaining.substr(0, dot)) : nullptr;
-            if (!key) { found = false; break; }
-            if (binding.Mode() != Data::BindingMode::OneTime)
-            {
-                auto token = source.RegisterPropertyChangedCallback(key, [weak = public_weak<BindingExpression>()](auto&, auto&)
-                {
-                    if (auto self = weak.get()) self->refresh();
-                });
-                subscriptions.push_back({ make_weak(source), key, token });
-            }
-            value = source.GetValue(key);
-            if (dot == std::wstring_view::npos) break;
-            remaining.remove_prefix(dot + 1);
-        }
+        if (remaining != L".")
+            while (found && !remaining.empty())
+                found = step(value, remaining, binding.Mode() != Data::BindingMode::OneTime);
+        resolved = found && !subscriptions.empty();
         if (found && binding.Converter())
             value = binding.Converter().Convert(value, {}, binding.ConverterParameter(), binding.ConverterLanguage());
         if (found && !value && data->hasTargetNullValue) value = binding.TargetNullValue();
@@ -79,16 +189,16 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
 
     void BindingExpression::UpdateSource()
     {
-        if (busy || subscriptions.empty() || definition.get().Mode() != Data::BindingMode::TwoWay) return;
-        auto last = subscriptions.back();
-        auto owner = target.get();
-        auto source = last.source.get();
-        if (!source || !owner) return;
-        auto value = owner.GetValue(dp);
         auto binding = definition.get();
+        if (busy || !resolved || binding.Mode() != Data::BindingMode::TwoWay) return;
+        auto owner = target.get();
+        if (!owner) return;
+        busy = true;
+        struct Reset { bool& value; ~Reset() { value = false; } } reset{ busy };
+        auto value = owner.GetValue(dp);
         if (auto converter = binding.Converter())
             value = converter.ConvertBack(value, {}, binding.ConverterParameter(), binding.ConverterLanguage());
-        source.SetValue(last.dp, value);
+        if (value != unset_value() && resolved) subscriptions.back()->write(value);
     }
 }
 

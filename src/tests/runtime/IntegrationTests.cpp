@@ -162,6 +162,40 @@ namespace
         CHECK(!border.Parent() && !border.XamlRoot() && !border.IsLoaded());
     }
 
+    void binding_path()
+    {
+        auto values = single_threaded_observable_vector<Object>();
+        controls::Border target, a, b;
+        a.Width(10);
+        b.Width(25);
+        ui::Data::Binding binding;
+        binding.Source(values);
+        binding.Mode(ui::Data::BindingMode::TwoWay);
+        binding.Path(ui::PropertyPath(L"[0].Width"));
+        binding.FallbackValue(box_value(13.));
+        auto width = ui::FrameworkElement::WidthProperty();
+        target.SetBinding(width, binding);
+        CHECK(target.Width() == 13);
+        values.Append(a);
+        CHECK(target.Width() == 10);
+        target.Width(21);
+        CHECK(a.Width() == 21);
+        values.SetAt(0, b);
+        a.Width(44);
+        CHECK(target.Width() == 25);
+        b.Width(58);
+        CHECK(target.Width() == 58);
+        values.Clear();
+        CHECK(target.Width() == 13);
+        target.Width(45);
+        CHECK(!values.Size() && b.Width() == 58);
+        values.Append(a);
+        CHECK(target.Width() == 44);
+        target.ClearValue(width);
+        values.Clear();
+        CHECK(std::isnan(target.Width()));
+    }
+
     void device_recreation()
     {
         Host a({ 12, 8 }), b({ 12, 8 });
@@ -681,6 +715,7 @@ int wmain(int argc, wchar_t** argv) try
     std::setvbuf(stdout, nullptr, _IONBF, 0);
     init_apartment(apartment_type::single_threaded);
     tree();
+    binding_path();
     std::puts("tree, styles, resources and binding passed");
     layout();
     std::puts("layout and raster passed");
