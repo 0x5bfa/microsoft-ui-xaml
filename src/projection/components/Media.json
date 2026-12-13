@@ -3,5 +3,6 @@
   "Controls.MediaTransportControlsHelper": "@auto",
   "Automation.Peers.MediaPlayerElementAutomationPeer": "",
   "Automation.Peers.MediaTransportControlsAutomationPeer": "",
-  "Media.MediaTransportControlsThumbnailRequestedEventArgs": "*"
+  "Media.MediaTransportControlsThumbnailRequestedEventArgs": "*",
+  "Controls.MediaTransportControls": "Show Hide"
 }
