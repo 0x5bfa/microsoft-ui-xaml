@@ -156,7 +156,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
         float left = INFINITY, top = INFINITY, right = -INFINITY, bottom = -INFINITY;
         auto tiled = source.try_as<Imaging::VirtualSurfaceImageSource>();
         auto area = tiled ? VirtualImage::viewport(PaintScope::current, bounds) :
-            mux::runtime::Rect{ 0, 0, bounds.Width, bounds.Height };
+            winrt::Windows::Foundation::Rect{ 0, 0, bounds.Width, bounds.Height };
         if (area.Width <= 0 || area.Height <= 0)
         {
             node->visible_region({});
@@ -176,7 +176,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
                 if (p.y > bitmap.height + .001f) rect.bottom = float(bitmap.height) + 1;
             }
 
-        mux::runtime::Rect region{ left, top, right - left, bottom - top };
+        winrt::Windows::Foundation::Rect region{ left, top, right - left, bottom - top };
         node->visible_region(region);
         std::vector<VirtualImage::Tile> tiles;
         if (tiled)

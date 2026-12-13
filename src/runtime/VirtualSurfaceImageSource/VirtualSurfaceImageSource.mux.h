@@ -23,8 +23,8 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
             LONG x, y;
             Frame frame;
         };
-        static mux::runtime::Rect viewport(Xaml::implementation::UIElement*, mux::runtime::Rect const&);
-        std::vector<Tile> snapshot(mux::runtime::Rect const&) const;
+        static winrt::Windows::Foundation::Rect viewport(Xaml::implementation::UIElement*, winrt::Windows::Foundation::Rect const&);
+        std::vector<Tile> snapshot(winrt::Windows::Foundation::Rect const&) const;
         bool ready() const { return !tiles.empty(); }
 
     private:
