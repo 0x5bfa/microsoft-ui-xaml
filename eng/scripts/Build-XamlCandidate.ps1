@@ -148,6 +148,7 @@ try {
         'runtime\UIElement\Input',
         'controls\Control\Interaction',
         'runtime\Application\Xbf',
+        'runtime\AutomationPeer\Automation',
         'tests\runtime\CandidateTests',
         'tests\runtime\IntegrationTests') {
         $name = Split-Path $file -Leaf

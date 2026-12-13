@@ -207,7 +207,16 @@ internal sealed class Generator(GenerationInput input)
             {
                 methods.Remove(get);
                 string receiver = attached ? get.Parameters.Split(' ')[^1] + "." : "this->";
-                header.AppendLine($"        {get.Declaration} {{ return ::mux::runtime::read<{cpp}>({receiver}GetValue({dp})); }}");
+                const string vector = "winrt::Windows::Foundation::Collections::IVector<";
+                if (attached && !p.Writable && cpp.StartsWith(vector, StringComparison.Ordinal))
+                {
+                    string item = cpp[vector.Length..^1];
+                    header.AppendLine($"        {get.Declaration} {{ return ::mux::runtime::attached_list<{item}>({get.Parameters.Split(' ')[^1]}, {descriptor}); }}");
+                }
+                else
+                {
+                    header.AppendLine($"        {get.Declaration} {{ return ::mux::runtime::read<{cpp}>({receiver}GetValue({dp})); }}");
+                }
             }
             if (set != null)
             {

@@ -269,6 +269,70 @@ namespace
         cmd->enable(false);
     }
 
+    void accessibility()
+    {
+        using AP = ui::Automation::AutomationProperties;
+        using FE = peers::FrameworkElementAutomationPeer;
+        using Direction = peers::AutomationNavigationDirection;
+        controls::NavigationView view;
+        controls::NavigationViewItem group, leaf;
+        group.MenuItems().Append(controls::NavigationViewItem{});
+        view.MenuItems().Append(group);
+        view.MenuItems().Append(leaf);
+        Host host({ 220, 160 });
+        host.content(view);
+        host.render();
+        AP::SetName(group, L"Group");
+        AP::SetAutomationId(group, L"group-id");
+        AP::SetHelpText(group, L"Expand to show items");
+        AP::SetLabeledBy(leaf, group);
+        AP::SetPositionInSet(group, 1);
+        AP::SetSizeOfSet(group, 2);
+        auto related = AP::GetControlledPeers(group);
+        related.Append(leaf);
+        CHECK(related == AP::GetControlledPeers(group) && !AP::GetControlledPeers(leaf).Size());
+        CHECK(group.ReadLocalValue(AP::ControlledPeersProperty()) == ui::DependencyProperty::UnsetValue());
+        AP::GetAnnotations(group).Append(ui::Automation::AutomationAnnotation(ui::Automation::AnnotationType::Comment, leaf));
+
+        auto root = FE::CreatePeerForElement(view);
+        auto first = FE::CreatePeerForElement(group);
+        auto last = FE::CreatePeerForElement(leaf);
+        CHECK(root.GetChildren().Size() == 2);
+        CHECK(root.Navigate(Direction::FirstChild) == first && root.Navigate(Direction::LastChild) == last);
+        CHECK(first.GetParent() == root && last.Navigate(Direction::Parent) == root);
+        CHECK(first.Navigate(Direction::NextSibling) == last && last.Navigate(Direction::PreviousSibling) == first);
+        CHECK(!last.Navigate(Direction::NextSibling));
+        CHECK(first.GetName() == L"Group" && first.GetAutomationId() == L"group-id");
+        CHECK(first.GetHelpText() == L"Expand to show items" && first.GetPositionInSet() == 1 && first.GetSizeOfSet() == 2);
+        CHECK(first.GetControlledPeers().GetAt(0) == last && first.GetAnnotations().GetAt(0).Peer() == last);
+        CHECK(last.GetLabeledBy() == first && last.GetName() == first.GetName());
+        CHECK(first.IsControlElement() && first.IsContentElement() && !first.IsOffscreen());
+        auto point = first.GetClickablePoint();
+        CHECK(root.GetElementFromPoint(point) == first);
+        first.SetFocus();
+        CHECK(root.GetFocusedElement() == first && first.HasKeyboardFocus());
+        auto expand = first.GetPattern(peers::PatternInterface::ExpandCollapse).as<ui::Automation::Provider::IExpandCollapseProvider>();
+        expand.Expand();
+        CHECK(group.IsExpanded());
+        expand.Collapse();
+        CHECK(!group.IsExpanded() && !last.GetPattern(peers::PatternInterface::ExpandCollapse));
+        view.MenuItems().RemoveAt(0);
+        CHECK(!first.GetParent() && first.IsOffscreen() && root.GetChildren().Size() == 1);
+        auto impl = get_self<peers::implementation::AutomationPeer>(first);
+        auto raw = impl->ProviderFromPeer(last);
+        CHECK(impl->ProviderFromPeer(last) == raw && impl->PeerFromProvider(raw) == last);
+        AP::GetControlledPeers(group).Clear();
+        AP::GetAnnotations(group).Clear();
+        AP::SetLabeledBy(leaf, nullptr);
+
+        controls::Primitives::ToggleButton toggle;
+        auto provider = FE::CreatePeerForElement(toggle).GetPattern(peers::PatternInterface::Toggle)
+            .as<ui::Automation::Provider::IToggleProvider>();
+        CHECK(provider.ToggleState() == ui::Automation::ToggleState::Off);
+        provider.Toggle();
+        CHECK(provider.ToggleState() == ui::Automation::ToggleState::On && toggle.IsChecked().Value());
+    }
+
     void navigation()
     {
         controls::NavigationView nav;
@@ -372,6 +436,8 @@ int main() try
     interaction();
     window_messages();
     std::puts("template, input, command, flyout and automation passed");
+    accessibility();
+    std::puts("automation tree, relationships and patterns passed");
     navigation();
     std::puts("navigation and toggle passed");
     std::barrier sync(2);

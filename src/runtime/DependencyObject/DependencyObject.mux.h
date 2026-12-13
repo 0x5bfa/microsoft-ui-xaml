@@ -61,6 +61,12 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 
         enum class Source { Inherited, Style, Local, Animation, Coercion };
         void update(Property const&, Source, std::optional<Object> const&);
+        void initialize(Property const& key, Object const& value)
+        {
+            tracking.check_thread();
+            key.validate(value);
+            m_values[int(Source::Inherited)].try_emplace(&key, tracking).first->second.set(value);
+        }
         virtual Object initial(Property const& key) { return mux::runtime::initial_value(key); }
     protected:
         virtual void replacing(Property const&, Object const&, Object const&) {}

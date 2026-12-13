@@ -122,8 +122,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     }
 
     using Items = Collections::IVector<Object>;
-    struct Menu : TrackedVector<Menu, Object, implements<Menu, Items, Collections::IIterable<Object>,
-        ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>> {};
+    using Menu = ObjectVector<Object>;
 
     Object NavigationViewItem::initial(Property const& key)
     {
@@ -453,60 +452,25 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
     }
 }
 
+namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
+{
+    ToggleButton::Peer ToggleButton::OnCreateAutomationPeer()
+    {
+        return Automation::Peers::ToggleButtonAutomationPeer(self().as<Primitives::ToggleButton>());
+    }
+}
+
+namespace winrt::Microsoft::UI::Xaml::Controls::implementation
+{
+    NavigationViewItem::Peer NavigationViewItem::OnCreateAutomationPeer()
+    {
+        return Automation::Peers::NavigationViewItemAutomationPeer(self().as<Controls::NavigationViewItem>());
+    }
+}
+
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     using Node = Xaml::implementation::UIElement;
-
-    Peers::AutomationPeer FrameworkElementAutomationPeer::FromElement(Xaml::UIElement const& value)
-    {
-        return Node::node(value).peer.get();
-    }
-
-    Peers::AutomationPeer FrameworkElementAutomationPeer::CreatePeerForElement(Xaml::UIElement const& value)
-    {
-        if (auto peer = FromElement(value)) return peer;
-        auto& node = Node::node(value);
-        auto result = node.create_peer();
-        node.peer.set(result);
-        return result;
-    }
-
-    AutomationPeer::Rect AutomationPeer::GetBoundingRectangleCore()
-    {
-        auto value = owner.get();
-        return value ? Node::node(value).absolute() : Rect{};
-    }
-
-    bool AutomationPeer::IsEnabledCore() { auto value = owner.get(); return value && Node::node(value).enabled(); }
-    bool AutomationPeer::HasKeyboardFocusCore()
-    {
-        auto value = owner.get();
-        return value && value.FocusState() != Xaml::FocusState::Unfocused;
-    }
-
-    hstring AutomationPeer::GetClassNameCore()
-    {
-        if (auto value = owner.get())
-        {
-            auto name = get_class_name(value);
-            return hstring(std::wstring_view(name).substr(std::wstring_view(name).find_last_of(L'.') + 1));
-        }
-        return {};
-    }
-
-    hstring AutomationPeer::GetNameCore()
-    {
-        auto value = owner.get();
-        if (auto control = value.try_as<Controls::ContentControl>())
-            if (auto text = control.Content().try_as<hstring>()) return *text;
-        if (auto fe = value.try_as<Xaml::FrameworkElement>()) return fe.Name();
-        return {};
-    }
-
-    void AutomationPeer::SetFocusCore()
-    {
-        if (auto value = owner.get()) value.Focus(Xaml::FocusState::Programmatic);
-    }
 
     AutomationPeer::Object ButtonAutomationPeer::GetPatternCore(Pattern const& pattern)
     {
@@ -517,5 +481,49 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
     {
         if (!IsEnabled()) throw hresult_error(HRESULT(0x80040200));
         Node::node(Owner()).invoke();
+    }
+
+    AutomationPeer::Object ToggleButtonAutomationPeer::GetPatternCore(Pattern const& pattern)
+    {
+        return pattern == Pattern::Toggle ? get_strong().as<Object>() : nullptr;
+    }
+
+    Automation::ToggleState ToggleButtonAutomationPeer::ToggleState()
+    {
+        auto checked = Owner().as<Controls::Primitives::ToggleButton>().IsChecked();
+        return !checked ? Automation::ToggleState::Indeterminate :
+            checked.Value() ? Automation::ToggleState::On : Automation::ToggleState::Off;
+    }
+
+    void ToggleButtonAutomationPeer::Toggle()
+    {
+        if (!IsEnabled()) throw hresult_error(HRESULT(0x80040200));
+        Node::node(Owner()).invoke();
+    }
+
+    AutomationPeer::Object NavigationViewItemAutomationPeer::GetPatternCore(Pattern const& pattern)
+    {
+        if (pattern == Pattern::ExpandCollapse && ExpandCollapseState() != Automation::ExpandCollapseState::LeafNode)
+            return get_strong().as<Object>();
+        return nullptr;
+    }
+
+    Automation::ExpandCollapseState NavigationViewItemAutomationPeer::ExpandCollapseState()
+    {
+        auto item = Owner().as<Controls::NavigationViewItem>();
+        if (!item.HasUnrealizedChildren() && !item.MenuItems().Size()) return Automation::ExpandCollapseState::LeafNode;
+        return item.IsExpanded() ? Automation::ExpandCollapseState::Expanded : Automation::ExpandCollapseState::Collapsed;
+    }
+
+    void NavigationViewItemAutomationPeer::Expand()
+    {
+        if (!IsEnabled()) throw hresult_error(HRESULT(0x80040200));
+        Owner().as<Controls::NavigationViewItem>().IsExpanded(true);
+    }
+
+    void NavigationViewItemAutomationPeer::Collapse()
+    {
+        if (!IsEnabled()) throw hresult_error(HRESULT(0x80040200));
+        Owner().as<Controls::NavigationViewItem>().IsExpanded(false);
     }
 }

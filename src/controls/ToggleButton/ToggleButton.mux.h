@@ -9,6 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
     struct ToggleButton : generated::ToggleButtonT<ToggleButton>
     {
+        Peer OnCreateAutomationPeer() override;
         void OnToggle();
         void invoke() override;
         Object initial(Property const&) override;

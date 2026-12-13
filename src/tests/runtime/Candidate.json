@@ -40,7 +40,7 @@
   "Controls.Primitives.ToggleButton": "OnToggle",
   "Controls.NavigationViewItemInvokedEventArgs": "*",
   "Controls.NavigationViewSelectionChangedEventArgs": "*",
-  "Automation.Peers.AutomationPeer": "GetName GetNameCore GetAutomationControlType GetAutomationControlTypeCore GetClassName GetClassNameCore IsEnabled IsEnabledCore GetPattern GetPatternCore SetFocus SetFocusCore GetBoundingRectangle GetBoundingRectangleCore HasKeyboardFocus HasKeyboardFocusCore",
+  "Automation.Peers.AutomationPeer": "GetPatternCore GetPattern GetAcceleratorKeyCore GetAcceleratorKey GetAccessKeyCore GetAccessKey GetAutomationControlTypeCore GetAutomationControlType GetAutomationIdCore GetAutomationId GetBoundingRectangleCore GetBoundingRectangle GetChildrenCore GetChildren NavigateCore Navigate GetClassNameCore GetClassName GetClickablePointCore GetClickablePoint GetHelpTextCore GetHelpText GetItemStatusCore GetItemStatus GetItemTypeCore GetItemType GetLabeledByCore GetLabeledBy GetLocalizedControlTypeCore GetLocalizedControlType GetNameCore GetName GetOrientationCore GetOrientation HasKeyboardFocusCore HasKeyboardFocus IsContentElementCore IsContentElement IsControlElementCore IsControlElement IsEnabledCore IsEnabled IsKeyboardFocusableCore IsKeyboardFocusable IsOffscreenCore IsOffscreen IsPasswordCore IsPassword IsRequiredForFormCore IsRequiredForForm SetFocusCore SetFocus GetPeerFromPointCore GetPeerFromPoint GetElementFromPointCore GetElementFromPoint GetFocusedElementCore GetFocusedElement GetLiveSettingCore GetLiveSetting GetControlledPeersCore GetControlledPeers GetAnnotationsCore GetAnnotations GetPositionInSetCore GetPositionInSet GetSizeOfSetCore GetSizeOfSet GetLevelCore GetLevel GetLandmarkTypeCore GetLandmarkType GetLocalizedLandmarkTypeCore GetLocalizedLandmarkType IsPeripheralCore IsPeripheral IsDataValidForFormCore IsDataValidForForm GetFullDescriptionCore GetFullDescription GetDescribedByCore GetFlowsToCore GetFlowsFromCore GetCultureCore GetCulture GetHeadingLevelCore GetHeadingLevel IsDialogCore IsDialog GetParent SetParent EventsSource PeerFromProvider ProviderFromPeer GenerateRawElementProviderRuntimeId",
   "Automation.Peers.FrameworkElementAutomationPeer": "FromElement CreatePeerForElement Owner",
   "Automation.Peers.ButtonBaseAutomationPeer": "",
   "Automation.Peers.ButtonAutomationPeer": "Invoke",
@@ -55,5 +55,11 @@
   "Controls.NavigationViewItem": "",
   "Input.Pointer": "*",
   "Input.TappedRoutedEventArgs": "*",
-  "XamlRootChangedEventArgs": "*"
+  "XamlRootChangedEventArgs": "*",
+  "Automation.AutomationProperties": "",
+  "Automation.Peers.ToggleButtonAutomationPeer": "Toggle ToggleState",
+  "Automation.Peers.NavigationViewItemAutomationPeer": "Expand Collapse ExpandCollapseState",
+  "Automation.AutomationAnnotation": "",
+  "Automation.Peers.AutomationPeerAnnotation": "",
+  "Automation.Provider.IRawElementProviderSimple": ""
 }

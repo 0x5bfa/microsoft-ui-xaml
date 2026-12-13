@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "runtime/lifetime/Lifetime.h"
+#include "runtime/DependencyObject/DependencyObject.mux.h"
 
 namespace mux::runtime
 {
@@ -86,4 +86,24 @@ namespace mux::runtime
         }
         std::vector<std::unique_ptr<tracker_ref<T>>> items;
     };
+
+    template<class T>
+    struct ObjectVector : TrackedVector<ObjectVector<T>, T, winrt::implements<ObjectVector<T>,
+        winrt::Windows::Foundation::Collections::IVector<T>,
+        winrt::Windows::Foundation::Collections::IIterable<T>,
+        ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>> {};
+
+    // A read-only collection DP owns one list per instance. Materializing the
+    // empty list must not create a local value or notify application code.
+    template<class T>
+    auto attached_list(xaml::DependencyObject const& owner, Property const& key)
+    {
+        using List = winrt::Windows::Foundation::Collections::IVector<T>;
+        auto dp = property(key);
+        if (auto value = owner.GetValue(dp)) return value.as<List>();
+        auto result = winrt::make<ObjectVector<T>>();
+        using Base = xaml::implementation::DependencyObject;
+        winrt::get_self<Base>(owner)->initialize(key, result);
+        return result;
+    }
 }
