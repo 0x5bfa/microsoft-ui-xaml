@@ -4,5 +4,7 @@
   "Controls.AppBarButton": "@fields",
   "Controls.AppBarToggleButton": "@fields",
   "Automation.Peers.AppBarButtonAutomationPeer": "ExpandCollapseState Expand Collapse",
-  "Automation.Peers.AppBarToggleButtonAutomationPeer": ""
+  "Automation.Peers.AppBarToggleButtonAutomationPeer": "",
+  "Controls.AppBar": "TemplateSettings OnOpening OnOpened OnClosing OnClosed",
+  "Automation.Peers.AppBarAutomationPeer": "ToggleState Toggle ExpandCollapseState Collapse Expand IsModal IsTopmost Maximizable Minimizable InteractionState VisualState Close SetVisualState WaitForInputIdle"
 }
