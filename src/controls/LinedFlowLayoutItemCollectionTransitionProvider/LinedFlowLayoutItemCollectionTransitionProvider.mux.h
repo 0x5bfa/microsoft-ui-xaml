@@ -3,14 +3,14 @@
 
 #pragma once
 
-#include "Controls.LinedFlowLayoutItemCollectionTransitionProvider.mux.g.h"
+#include "controls/ItemCollectionTransitionProvider/ItemCollectionTransitionProvider.mux.h"
+#include "Controls.LinedFlowLayoutItemCollectionTransitionProvider.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct LinedFlowLayoutItemCollectionTransitionProvider :
-        generated::LinedFlowLayoutItemCollectionTransitionProviderT<LinedFlowLayoutItemCollectionTransitionProvider>
+        LinedFlowLayoutItemCollectionTransitionProviderT<LinedFlowLayoutItemCollectionTransitionProvider, ItemCollectionTransitionProvider>
     {
-
         void StartTransitions(winrt::Windows::Foundation::Collections::IVector<Controls::ItemCollectionTransition> const& transitions) override;
 
         bool ShouldAnimateCore(Controls::ItemCollectionTransition const& transition) override;
