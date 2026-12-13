@@ -140,6 +140,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
     void ButtonBase::OnPointerPressed(Input::PointerRoutedEventArgs const& e)
     {
         if (!enabled() || ClickMode() == Controls::ClickMode::Hover) return;
+        auto properties = e.GetCurrentPoint(nullptr).Properties();
+        if (properties.IsRightButtonPressed() || properties.IsBarrelButtonPressed()) return;
         e.Handled(true);
         Focus(Xaml::FocusState::Pointer);
         if (!CapturePointer(e.Pointer())) return;

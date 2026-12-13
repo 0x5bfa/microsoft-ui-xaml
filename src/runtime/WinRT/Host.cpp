@@ -210,7 +210,17 @@ namespace mux::runtime
         case WM_PAINT: render(); ValidateRect(window, nullptr); break;
         case WM_SIZE: resize({ float(LOWORD(l) / scale), float(HIWORD(l) / scale) }, scale); break;
         case WM_KEYDOWN: case WM_KEYUP: key(Key(w), msg == WM_KEYDOWN); break;
-        case WM_LBUTTONDOWN: pointer(PointerAction::Down, x, y); break;
+        case WM_LBUTTONDOWN: case WM_LBUTTONDBLCLK: pointer(PointerAction::Down, x, y); break;
+        case WM_RBUTTONDOWN: case WM_RBUTTONDBLCLK: case WM_RBUTTONUP:
+        {
+            auto down = msg != WM_RBUTTONUP;
+            auto action = down ? PointerAction::Down : PointerAction::Up;
+            pointer(action, { pointer_point(1, input::PointerDeviceType::Mouse, { x, y }, down, action, 0, true) });
+            break;
+        }
+        case WM_CONTEXTMENU:
+            if (l == -1) return context(focused.get());
+            return false;
         case WM_LBUTTONUP: pointer(PointerAction::Up, x, y); break;
         case WM_MOUSEWHEEL:
         {

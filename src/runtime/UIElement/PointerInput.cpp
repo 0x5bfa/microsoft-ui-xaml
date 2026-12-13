@@ -6,6 +6,10 @@
 #include "runtime/Pointer/Pointer.mux.h"
 #include "runtime/PointerRoutedEventArgs/PointerRoutedEventArgs.mux.h"
 #include "runtime/TappedRoutedEventArgs/TappedRoutedEventArgs.mux.h"
+#include "runtime/DoubleTappedRoutedEventArgs/DoubleTappedRoutedEventArgs.mux.h"
+#include "runtime/RightTappedRoutedEventArgs/RightTappedRoutedEventArgs.mux.h"
+#include "runtime/HoldingRoutedEventArgs/HoldingRoutedEventArgs.mux.h"
+#include "runtime/ContextRequestedEventArgs/ContextRequestedEventArgs.mux.h"
 #include "runtime/Transform/Transform.mux.h"
 #include "runtime/UIElement/UIElement.mux.h"
 #include "runtime/WinRT/Host.h"
@@ -51,7 +55,7 @@ namespace mux::runtime
             uint32_t id{}, frame{};
             Point position{};
             Device device{};
-            bool down{};
+            bool down{}, right{};
             int wheel{};
             PointerAction action{};
             uint64_t timestamp{};
@@ -73,6 +77,7 @@ namespace mux::runtime
                 copy->action = action;
                 copy->wheel = wheel;
                 copy->down = down;
+                copy->right = right;
                 return copy.as<Sample>();
             }
             Rect ContactRect() { return { position.X, position.Y, 1, 1 }; }
@@ -82,10 +87,10 @@ namespace mux::runtime
             bool IsHorizontalMouseWheel() { return false; }
             bool IsInRange() { return action != PointerAction::Exit; }
             bool IsInverted() { return false; }
-            bool IsLeftButtonPressed() { return down; }
+            bool IsLeftButtonPressed() { return down && !right; }
             bool IsMiddleButtonPressed() { return false; }
             bool IsPrimary() { return true; }
-            bool IsRightButtonPressed() { return false; }
+            bool IsRightButtonPressed() { return down && right; }
             bool IsXButton1Pressed() { return false; }
             bool IsXButton2Pressed() { return false; }
             int MouseWheelDelta() { return wheel; }
@@ -93,8 +98,8 @@ namespace mux::runtime
             input::PointerUpdateKind PointerUpdateKind()
             {
                 using Kind = input::PointerUpdateKind;
-                if (action == PointerAction::Down) return Kind::LeftButtonPressed;
-                if (action == PointerAction::Up) return Kind::LeftButtonReleased;
+                if (action == PointerAction::Down) return right ? Kind::RightButtonPressed : Kind::LeftButtonPressed;
+                if (action == PointerAction::Up) return right ? Kind::RightButtonReleased : Kind::LeftButtonReleased;
                 return Kind::Other;
             }
             float Pressure() { return down ? .5f : 0; }
@@ -118,7 +123,7 @@ namespace mux::runtime
         }
     }
 
-    Sample pointer_point(uint32_t id, Device device, Point position, bool down, PointerAction action, int wheel)
+    Sample pointer_point(uint32_t id, Device device, Point position, bool down, PointerAction action, int wheel, bool right)
     {
         static thread_local uint32_t frame{};
         auto value = make_self<MessagePoint>();
@@ -128,6 +133,7 @@ namespace mux::runtime
         value->device = device;
         value->id = id;
         value->down = down;
+        value->right = right;
         value->action = action;
         value->wheel = wheel;
         return value.as<Sample>();
@@ -233,7 +239,44 @@ namespace mux::runtime
         auto it = pointers.find(1);
         bool down = action == PointerAction::Down || ((action == PointerAction::Move || action == PointerAction::Wheel) &&
             it != pointers.end() && it->second->pointer.IsInContact());
-        pointer(action, { pointer_point(1, Device::Mouse, { x, y }, down, action, wheel) });
+        bool right = down && action != PointerAction::Down && it != pointers.end() && it->second->right;
+        pointer(action, { pointer_point(1, Device::Mouse, { x, y }, down, action, wheel, right) });
+    }
+
+    bool Host::context(Visual const& source, std::optional<Point> const& position)
+    {
+        if (!source || !root || source.XamlRoot() != root) return false;
+        auto args = make_self<xaml::Input::implementation::ContextRequestedEventArgs>();
+        args->original.set(source);
+        args->positioned = position.has_value();
+        if (position) args->point = *position;
+        using Args = xaml::Input::ContextRequestedEventArgs;
+        using Handler = winrt::Windows::Foundation::TypedEventHandler<Visual, Args>;
+        auto value = args.as<Args>();
+        bubble(source, [&](Node& node)
+        {
+            node.raise<Handler>(L"Microsoft.UI.Xaml.UIElement.ContextRequested", node.self(), value);
+            if (value.Handled()) return;
+            if (auto flyout = node.ContextFlyout())
+                if (auto owner = node.self().try_as<xaml::FrameworkElement>())
+                {
+                    flyout.ShowAt(owner);
+                    value.Handled(true);
+                }
+        });
+        return value.Handled();
+    }
+
+    static bool hold(Visual const& target, PointerState& pointer, input::HoldingState state)
+    {
+        auto args = make_self<xaml::Input::implementation::HoldingRoutedEventArgs>();
+        args->original.set(target);
+        args->state = state;
+        args->point = pointer.start;
+        args->device = pointer.pointer.PointerDeviceType();
+        auto value = args.as<xaml::Input::HoldingRoutedEventArgs>();
+        bubble(target, [&](Node& node) { node.dispatch_Holding(value); });
+        return value.Handled();
     }
 
     bool Host::pointer(PointerAction action, Points samples, Modifiers keys)
@@ -258,14 +301,55 @@ namespace mux::runtime
         state->samples = std::move(samples);
         auto scope = overlays.empty() ? root.Content() : overlays.back().presenter.as<Visual>();
         auto target = action == PointerAction::Exit ? Visual{ nullptr } : Node::node(scope).hit(position.X, position.Y);
-        if (!target && !overlays.empty() && action == PointerAction::Down)
+        if (!target && !overlays.empty())
         {
             auto flyout = overlays.back().flyout;
-            flyout.Hide();
-            return true;
+            if (auto pass = flyout.OverlayInputPassThroughElement().try_as<Visual>(); pass && pass.XamlRoot() == root)
+            {
+                auto hit = Node::node(root.Content()).hit(position.X, position.Y);
+                auto path = route(hit);
+                if (std::find(path.begin(), path.end(), pass) != path.end()) target = hit;
+            }
+            if (!target && action == PointerAction::Down)
+            {
+                flyout.Hide();
+                return true;
+            }
         }
-        if (action == PointerAction::Down) state->pressed = target;
         bool handled{};
+        if (action == PointerAction::Down)
+        {
+            state->pressed = target;
+            state->start = position;
+            auto properties = point.Properties();
+            state->right = properties.IsRightButtonPressed() || properties.IsBarrelButtonPressed();
+            state->holding = state->holdHandled = state->moved = false;
+            if (state->holdTimer) state->holdTimer.Stop();
+            if (!state->right && target && target.IsHoldingEnabled() && point.PointerDeviceType() != Device::Mouse)
+            {
+                auto timer = state->holdTimer = target.DispatcherQueue().CreateTimer();
+                timer.IsRepeating(false);
+                timer.Interval(std::chrono::milliseconds(800));
+                timer.Tick([weak = std::weak_ptr(state)](auto const& sender, auto const&)
+                {
+                    auto contact = weak.lock();
+                    if (!contact || contact->moved || sender != contact->holdTimer) return;
+                    auto item = contact->pressed.get();
+                    if (!item || !item.XamlRoot()) return;
+                    contact->holding = true;
+                    contact->holdHandled = hold(item, *contact, input::HoldingState::Started);
+                });
+                timer.Start();
+            }
+        }
+        else if (action == PointerAction::Move && !state->moved && state->pressed.get() &&
+            (std::abs(position.X - state->start.X) > GetSystemMetrics(SM_CXDRAG) ||
+             std::abs(position.Y - state->start.Y) > GetSystemMetrics(SM_CYDRAG)))
+        {
+            state->moved = true;
+            if (state->holdTimer) state->holdTimer.Stop();
+            if (std::exchange(state->holding, false)) handled = hold(state->pressed.get(), *state, input::HoldingState::Canceled);
+        }
         if (auto old = state->over.get(); old != target && action != PointerAction::Lost)
         {
             state->over = target;
@@ -282,22 +366,63 @@ namespace mux::runtime
         if (!root || action == PointerAction::Enter || action == PointerAction::Exit) return handled;
         auto captured = state->captured.get();
         if (action != PointerAction::Lost)
-            handled = send_pointer(captured ? captured : target, action, *state);
+            handled |= send_pointer(captured ? captured : target, action, *state);
         if (action == PointerAction::Up || action == PointerAction::Cancel || action == PointerAction::Lost)
         {
             auto start = state->pressed.get();
             state->pressed = {};
             release_capture(state->captured.get(), state->pointer);
-            if (action == PointerAction::Up && target && root && start == target &&
-                target.XamlRoot() == root && target.IsTapEnabled())
+            if (state->holdTimer) state->holdTimer.Stop();
+            bool tap = action == PointerAction::Up && target && root && start == target && target.XamlRoot() == root && !state->moved;
+            auto held = std::exchange(state->holding, false);
+            if (held && start)
+                handled |= hold(start, *state, tap ? input::HoldingState::Completed : input::HoldingState::Canceled);
+            auto device = point.PointerDeviceType();
+            auto time = point.Timestamp();
+            if (tap && (state->right || held))
             {
-                auto args = make_self<xaml::Input::implementation::TappedRoutedEventArgs>();
+                lastTap = {};
+                if (!state->holdHandled && target.IsRightTapEnabled())
+                {
+                    auto args = make_self<xaml::Input::implementation::RightTappedRoutedEventArgs>();
+                    args->original.set(target);
+                    args->point = position;
+                    args->device = device;
+                    auto value = args.as<xaml::Input::RightTappedRoutedEventArgs>();
+                    bubble(target, [&](Node& node) { node.dispatch_RightTapped(value); });
+                    handled |= value.Handled() || context(target, position);
+                }
+            }
+            else if (tap && target.IsDoubleTapEnabled() && lastTap.get() == target && lastTapDevice == device &&
+                time - lastTapTime <= 1000ull * GetDoubleClickTime() &&
+                std::abs(lastTapPoint.X - position.X) <= GetSystemMetrics(SM_CXDOUBLECLK) &&
+                std::abs(lastTapPoint.Y - position.Y) <= GetSystemMetrics(SM_CYDOUBLECLK))
+            {
+                lastTap = {};
+                auto args = make_self<xaml::Input::implementation::DoubleTappedRoutedEventArgs>();
                 args->original.set(target);
                 args->point = position;
-                args->device = point.PointerDeviceType();
-                auto value = args.as<xaml::Input::TappedRoutedEventArgs>();
-                bubble(target, [&](Node& node) { node.dispatch_Tapped(value); });
+                args->device = device;
+                auto value = args.as<xaml::Input::DoubleTappedRoutedEventArgs>();
+                bubble(target, [&](Node& node) { node.dispatch_DoubleTapped(value); });
                 handled |= value.Handled();
+            }
+            else if (tap)
+            {
+                lastTap = target;
+                lastTapPoint = position;
+                lastTapTime = time;
+                lastTapDevice = device;
+                if (target.IsTapEnabled())
+                {
+                    auto args = make_self<xaml::Input::implementation::TappedRoutedEventArgs>();
+                    args->original.set(target);
+                    args->point = position;
+                    args->device = point.PointerDeviceType();
+                    auto value = args.as<xaml::Input::TappedRoutedEventArgs>();
+                    bubble(target, [&](Node& node) { node.dispatch_Tapped(value); });
+                    handled |= value.Handled();
+                }
             }
             if (point.PointerDeviceType() == Device::Touch || action == PointerAction::Cancel)
             {

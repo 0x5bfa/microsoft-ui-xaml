@@ -37,6 +37,9 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         static double DefaultOpacity() { return 1; }
         static bool DefaultIsHitTestVisible() { return true; }
         static bool DefaultIsTapEnabled() { return true; }
+        static bool DefaultIsDoubleTapEnabled() { return true; }
+        static bool DefaultIsRightTapEnabled() { return true; }
+        static bool DefaultIsHoldingEnabled() { return true; }
         ~UIElement();
         void replaced(Property const&, Object const&, Object const&) override;
         struct BrushSubscription

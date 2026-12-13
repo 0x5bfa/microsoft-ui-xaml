@@ -23,10 +23,13 @@ namespace mux::runtime
         Pointer pointer{ nullptr };
         winrt::weak_ref<Visual> captured, over, pressed;
         Points samples;
+        Point start{};
+        bool right{}, moved{}, holding{}, holdHandled{};
+        winrt::Microsoft::UI::Dispatching::DispatcherQueueTimer holdTimer{ nullptr };
         Modifiers modifiers{};
     };
     struct PointerConnection;
-    input::PointerPoint pointer_point(uint32_t, input::PointerDeviceType, Point, bool, PointerAction, int wheel = 0);
+    input::PointerPoint pointer_point(uint32_t, input::PointerDeviceType, Point, bool, PointerAction, int wheel = 0, bool right = false);
     using Container = winrt::Microsoft::UI::Composition::ContainerVisual;
     struct DrawingDevice;
     struct GeometryFactory;
@@ -113,6 +116,11 @@ namespace mux::runtime
         };
         std::vector<Overlay> overlays;
         std::map<uint32_t, std::shared_ptr<PointerState>> pointers;
+        winrt::weak_ref<Visual> lastTap;
+        input::PointerDeviceType lastTapDevice{};
+        Point lastTapPoint{};
+        uint64_t lastTapTime{};
+        bool context(Visual const&, std::optional<Point> const& = std::nullopt);
         std::shared_ptr<PointerConnection> connection;
         bool message(UINT, WPARAM, LPARAM);
 
