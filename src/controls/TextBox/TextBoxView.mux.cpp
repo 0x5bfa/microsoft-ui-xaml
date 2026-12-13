@@ -1,0 +1,255 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+#include "Runtime.h"
+#include "controls/TextBox/TextBox.mux.h"
+#include "controls/TextBlock/TextBlock.mux.h"
+
+namespace winrt::Microsoft::UI::Xaml::Controls::implementation
+{
+    using VisibilityState = Xaml::Visibility;
+
+    TextBox::Visual TextBox::default_content()
+    {
+        update(PaddingDescriptor, Source::Inherited, box_value(Xaml::Thickness{ 10, 5, 6, 6 }));
+        Controls::StackPanel layout;
+        get_self<Xaml::implementation::FrameworkElement>(layout.as<Element>())->scopeRoot = true;
+        stack = layout;
+        Controls::ContentPresenter header;
+        header.Name(L"HeaderContentPresenter");
+        layout.Children().Append(header);
+        Controls::StackPanel body;
+        Controls::Grid face;
+        Controls::ScrollViewer viewer;
+        viewer.Name(L"ContentElement");
+        viewer.IsTabStop(false);
+        viewer.VerticalScrollBarVisibility(Controls::ScrollBarVisibility::Hidden);
+        face.Children().Append(viewer);
+        Controls::TextBlock hint;
+        hint.Name(L"PlaceholderTextContentPresenter");
+        hint.IsHitTestVisible(false);
+        face.Children().Append(hint);
+        Controls::Button clear;
+        clear.Name(L"DeleteButton");
+        clear.Content(box_value(L"\xd7"));
+        clear.HorizontalAlignment(Xaml::HorizontalAlignment::Right);
+        clear.IsTabStop(false);
+        clear.Width(28);
+        face.Children().Append(clear);
+        body.Children().Append(face);
+        Controls::ContentPresenter description;
+        description.Name(L"DescriptionPresenter");
+        body.Children().Append(description);
+        layout.Children().Append(body);
+        return layout;
+    }
+
+    Controls::TextBlock TextBox::display()
+    {
+        if (auto value = presenter.get()) return value;
+        Controls::TextBlock block;
+        block.IsHitTestVisible(false);
+        presenter.set(block);
+        refresh();
+        return block;
+    }
+
+    void TextBox::OnApplyTemplate()
+    {
+        if (auto button = clearButton.get()) button.Click(clearClick);
+        if (auto old = scroller.get()) old.Content(nullptr);
+        presenter.set(nullptr);
+        scroller = GetTemplateChild(L"ContentElement").try_as<Controls::ScrollViewer>();
+        placeholder = GetTemplateChild(L"PlaceholderTextContentPresenter").try_as<Controls::TextBlock>();
+        clearButton = GetTemplateChild(L"DeleteButton").try_as<Controls::Primitives::ButtonBase>();
+        if (auto button = clearButton.get())
+            clearClick = button.Click([weak = get_weak()](auto const&, auto const&)
+            {
+                if (auto owner = weak.get(); owner && !owner->IsReadOnly())
+                {
+                    owner->replace(0, int32_t(owner->Text().size()), {}, true);
+                    owner->Focus(Xaml::FocusState::Pointer);
+                }
+            });
+        if (auto viewer = scroller.get())
+        {
+            Controls::Grid content;
+            content.Children().Append(display());
+            Controls::Canvas overlay;
+            overlay.IsHitTestVisible(false);
+            Controls::Border bar;
+            cursor = bar;
+            bar.Width(1);
+            overlay.Children().Append(bar);
+            content.Children().Append(overlay);
+            viewer.Content(content);
+        }
+        refresh();
+    }
+
+    void TextBox::refresh()
+    {
+        auto block = presenter.get();
+        if (!block) return;
+        auto text = Text();
+        auto view = get_self<TextBlock>(block);
+        if (!view->document || block.Text() != text)
+        {
+            // A plain run has no element boundaries: text offsets are UTF-16 indices.
+            mux::runtime::TextContent content;
+            content.append(std::wstring_view(text));
+            view->display(std::move(content));
+        }
+        auto flow = FlowDirection();
+        if (TextReadingOrder() == Xaml::TextReadingOrder::DetectFromContent)
+        {
+            for (auto ch : text)
+            {
+                WORD kind{};
+                if (!GetStringTypeW(CT_CTYPE2, &ch, 1, &kind)) break;
+                if (kind == C2_RIGHTTOLEFT || kind == C2_LEFTTORIGHT)
+                {
+                    flow = kind == C2_RIGHTTOLEFT ? Xaml::FlowDirection::RightToLeft : Xaml::FlowDirection::LeftToRight;
+                    break;
+                }
+            }
+        }
+        auto style = [&](Controls::TextBlock const& target)
+        {
+            if (FontFamily()) target.FontFamily(FontFamily());
+            if (FontSize() > 0) target.FontSize(FontSize());
+            if (FontWeight().Weight) target.FontWeight(FontWeight());
+            if (int(FontStretch())) target.FontStretch(FontStretch());
+            target.FontStyle(FontStyle());
+            target.Language(Language());
+            target.FlowDirection(flow);
+            target.CharacterSpacing(CharacterSpacing());
+            target.TextWrapping(TextWrapping());
+            target.TextAlignment(TextAlignment());
+            target.IsColorFontEnabled(IsColorFontEnabled());
+        };
+        style(block);
+        if (Foreground()) block.Foreground(Foreground());
+        if (auto hint = placeholder.get())
+        {
+            style(hint);
+            hint.Text(PlaceholderText());
+            if (PlaceholderForeground()) hint.Foreground(PlaceholderForeground());
+            else if (!Template()) hint.Opacity(.6);
+            hint.Visibility(text.empty() ? VisibilityState::Visible : VisibilityState::Collapsed);
+        }
+        if (auto viewer = scroller.get())
+            viewer.HorizontalScrollBarVisibility(TextWrapping() == Xaml::TextWrapping::NoWrap ?
+                Controls::ScrollBarVisibility::Hidden : Controls::ScrollBarVisibility::Disabled);
+        if (auto header = GetTemplateChild(L"HeaderContentPresenter").try_as<Controls::ContentPresenter>())
+        {
+            header.ContentTemplate(HeaderTemplate());
+            header.Content(Header());
+            header.Visibility(Header() || HeaderTemplate() ? VisibilityState::Visible : VisibilityState::Collapsed);
+        }
+        if (auto description = GetTemplateChild(L"DescriptionPresenter").try_as<Controls::ContentPresenter>())
+        {
+            description.Content(Description());
+            description.Visibility(Description() ? VisibilityState::Visible : VisibilityState::Collapsed);
+        }
+#ifdef MUX_PRERELEASE
+        if (auto layout = stack.get())
+            layout.Orientation(HeaderPlacement() == Controls::ControlHeaderPlacement::Left ?
+                Controls::Orientation::Horizontal : Controls::Orientation::Vertical);
+#endif
+        refresh_selection();
+        update_state(true);
+    }
+
+    void TextBox::refresh_selection()
+    {
+        auto block = presenter.get();
+        if (!block) return;
+        auto focused = FocusState() != Xaml::FocusState::Unfocused;
+        auto brush = focused ? SelectionHighlightColor() : SelectionHighlightColorWhenNotFocused();
+        block.SelectionHighlightColor(brush);
+        auto view = get_self<TextBlock>(block);
+        view->start = SelectionStart();
+        view->end = view->start + (focused || brush ? SelectionLength() : 0);
+        block.InvalidateMeasure();
+        if (auto bar = cursor.get())
+        {
+            bar.Background(block.Foreground());
+            bar.Visibility(focused && !IsReadOnly() && anchor == caret ? VisibilityState::Visible : VisibilityState::Collapsed);
+        }
+        InvalidateArrange();
+    }
+
+    void TextBox::move_caret()
+    {
+        auto block = presenter.get();
+        if (!block) return;
+        auto rect = get_self<TextBlock>(block)->character(caret, Documents::LogicalDirection::Forward);
+        if (auto bar = cursor.get())
+        {
+            bar.Height(rect.Height);
+            Controls::Canvas::SetLeft(bar, std::min(double(rect.X), std::max(0., block.ActualWidth() - 1)));
+            Controls::Canvas::SetTop(bar, rect.Y);
+        }
+        if (auto viewer = scroller.get(); viewer && std::exchange(reveal, false))
+        {
+            auto x = std::clamp(viewer.HorizontalOffset(), rect.X - std::max(0., viewer.ViewportWidth() - 1), double(rect.X));
+            auto y = std::clamp(viewer.VerticalOffset(), rect.Y - std::max(0., viewer.ViewportHeight() - rect.Height), double(rect.Y));
+            viewer.ChangeView(x, y, nullptr, true);
+        }
+    }
+
+    TextBox::Size TextBox::ArrangeOverride(Size const& size)
+    {
+        auto result = Control::ArrangeOverride(size);
+        move_caret();
+        update_state(false);
+        return result;
+    }
+
+    void TextBox::update_state(bool transitions)
+    {
+        auto focused = FocusState() != Xaml::FocusState::Unfocused;
+        auto clear = ActualWidth() >= 5 * std::max(14., FontSize()) && focused && !Text().empty() &&
+            !IsReadOnly() && TextWrapping() == Xaml::TextWrapping::NoWrap && !AcceptsReturn();
+        if (auto button = clearButton.get()) button.Visibility(clear ? VisibilityState::Visible : VisibilityState::Collapsed);
+        if (auto viewer = scroller.get(); viewer && !Template()) viewer.Margin({ 0, 0, clear ? 28. : 0., 0 });
+        if (Template())
+        {
+            go_to_state(!IsEnabled() ? L"Disabled" : focused ? L"Focused" : L"Normal", transitions);
+            go_to_state(clear ? L"ButtonVisible" : L"ButtonCollapsed", transitions);
+#ifdef MUX_PRERELEASE
+            go_to_state(HeaderPlacement() == Controls::ControlHeaderPlacement::Left ? L"LeftHeader" : L"TopHeader", transitions);
+#endif
+        }
+    }
+
+    TextBox::Rect TextBox::character(int32_t index, bool trailing)
+    {
+        auto block = display();
+        auto position = get_self<TextBlock>(block)->character(index + int(trailing),
+            trailing ? Documents::LogicalDirection::Backward : Documents::LogicalDirection::Forward);
+        if (scroller.get())
+        {
+            auto pt = block.TransformToVisual(self()).TransformPoint({ position.X, position.Y });
+            position.X = pt.X;
+            position.Y = pt.Y;
+        }
+        if (trailing) position.X -= float(CharacterSpacing() * block.FontSize() / 1000.);
+        return position;
+    }
+
+    TextBox::Rect TextBox::GetRectFromCharacterIndex(int32_t index, bool trailing)
+    {
+        if (index < 0 || uint32_t(index) >= Text().size()) throw hresult_invalid_argument();
+        return character(index, trailing);
+    }
+
+    int32_t TextBox::hit(Point point)
+    {
+        auto block = display();
+        if (scroller.get()) point = TransformToVisual(block).TransformPoint(point);
+        auto position = get_self<TextBlock>(block)->hit_text(point);
+        return position ? position.Offset() : 0;
+    }
+}

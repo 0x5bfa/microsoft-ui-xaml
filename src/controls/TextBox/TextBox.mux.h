@@ -1,0 +1,92 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+#pragma once
+
+#include "Controls.TextBox.mux.g.h"
+
+namespace winrt::Microsoft::UI::Xaml::Controls::implementation
+{
+    struct TextBox : generated::TextBoxT<TextBox>
+    {
+        using Point = winrt::Windows::Foundation::Point;
+        using Strings = winrt::Windows::Foundation::Collections::IVectorView<hstring>;
+        using PointerArgs = Input::PointerRoutedEventArgs;
+        static auto DefaultTextWrapping() { return Xaml::TextWrapping::NoWrap; }
+        static auto DefaultTextAlignment() { return Xaml::TextAlignment::Left; }
+        static auto DefaultHorizontalTextAlignment() { return Xaml::TextAlignment::Left; }
+        static auto DefaultTextReadingOrder() { return Xaml::TextReadingOrder::DetectFromContent; }
+        static bool DefaultIsSpellCheckEnabled() { return true; }
+        static bool DefaultIsTextPredictionEnabled() { return true; }
+        static bool DefaultIsColorFontEnabled() { return true; }
+
+        using generated::TextBoxT<TextBox>::Text;
+        void Text(hstring const&);
+        hstring SelectedText();
+        void SelectedText(hstring const&);
+        int32_t SelectionStart() { tracking.check_thread(); return std::min(anchor, caret); }
+        int32_t SelectionLength() { tracking.check_thread(); return std::abs(caret - anchor); }
+        void SelectionStart(int32_t value) { Select(value, SelectionLength()); }
+        void SelectionLength(int32_t value) { Select(SelectionStart(), value); }
+        void Select(int32_t, int32_t);
+        void SelectAll() { Select(0, int32_t(Text().size())); }
+        Rect GetRectFromCharacterIndex(int32_t, bool);
+        winrt::Windows::Foundation::IAsyncOperation<Strings> GetLinguisticAlternativesAsync();
+        void Undo();
+        void Redo();
+        void ClearUndoRedoHistory();
+        bool CanPasteClipboardContent();
+        void PasteFromClipboard();
+        void CopySelectionToClipboard();
+        void CutSelectionToClipboard();
+
+        void replacing(Property const&, Object const&, Object const&) override;
+        void replaced(Property const&, Object const&, Object const&) override;
+        Visual default_content() override;
+        void OnApplyTemplate() override;
+        Size ArrangeOverride(Size const&) override;
+        void update_state(bool) override;
+        void OnGotFocus(Xaml::RoutedEventArgs const&) override;
+        void OnLostFocus(Xaml::RoutedEventArgs const&) override;
+        void OnCharacterReceived(Input::CharacterReceivedRoutedEventArgs const&) override;
+        void OnKeyDown(Input::KeyRoutedEventArgs const&) override;
+        void OnPointerPressed(PointerArgs const&) override;
+        void OnPointerMoved(PointerArgs const&) override;
+        void OnPointerReleased(PointerArgs const&) override;
+        void OnPointerCaptureLost(PointerArgs const&) override;
+        void OnPointerCanceled(PointerArgs const& args) override { OnPointerCaptureLost(args); }
+        void OnDoubleTapped(Input::DoubleTappedRoutedEventArgs const&) override;
+        void OnRightTapped(Input::RightTappedRoutedEventArgs const&) override;
+        int32_t hit(Point);
+        Rect character(int32_t, bool);
+
+    private:
+        struct State { hstring text; int32_t anchor{}, caret{}; };
+        enum class Action { Assign, Replace, Undo, Redo };
+        struct Edit { Action action; int32_t anchor, caret; };
+        void apply(State const&, Action);
+        bool allow_text(hstring const&);
+        void select(int32_t, int32_t);
+        void replace(int32_t, int32_t, std::wstring_view, bool);
+        void history_changed();
+        void copy(bool);
+        void context_menu(Point);
+        void refresh();
+        void refresh_selection();
+        void move_caret();
+        Controls::TextBlock display();
+        int32_t anchor{}, caret{};
+        wchar_t surrogate{};
+        bool reverting{}, canceled{}, reveal{}, changing{}, selecting{};
+        std::optional<uint32_t> pointer;
+        std::optional<Edit> edit;
+        std::vector<State> undo, redo;
+        mux::runtime::tracker_ref<Controls::TextBlock> presenter{ tracking };
+        weak_ref<Controls::ScrollViewer> scroller;
+        weak_ref<Controls::Border> cursor;
+        weak_ref<Controls::TextBlock> placeholder;
+        weak_ref<Controls::StackPanel> stack;
+        weak_ref<Controls::Primitives::ButtonBase> clearButton;
+        event_token clearClick{};
+    };
+}

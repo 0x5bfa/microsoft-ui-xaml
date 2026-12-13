@@ -10,5 +10,6 @@
   "Controls.TextCompositionStartedEventArgs": "*",
   "Controls.TextCompositionChangedEventArgs": "*",
   "Controls.TextCompositionEndedEventArgs": "*",
-  "Controls.CandidateWindowBoundsChangedEventArgs": "*"
+  "Controls.CandidateWindowBoundsChangedEventArgs": "*",
+  "Controls.TextBox": "SelectedText SelectionStart SelectionLength Select SelectAll GetRectFromCharacterIndex GetLinguisticAlternativesAsync Undo Redo PasteFromClipboard CopySelectionToClipboard CutSelectionToClipboard ClearUndoRedoHistory"
 }
