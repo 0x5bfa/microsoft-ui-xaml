@@ -576,6 +576,26 @@ namespace
         host.content(grid);
         host.render();
         CHECK(host.navigate(false, true) && host.focused.get() == first);
+        using Manager = ui::Input::FocusManager;
+        ui::Input::FindNextElementOptions options;
+        options.SearchRoot(grid);
+        CHECK(Manager::GetFocusedElement(host.root) == first);
+        CHECK(Manager::FindFirstFocusableElement(grid) == first && Manager::FindLastFocusableElement(grid) == last);
+        CHECK(Manager::FindNextElement(ui::Input::FocusNavigationDirection::Next, options) == second);
+        guid transaction{};
+        auto losing = first.LosingFocus([&](auto const&, auto const& args)
+        {
+            CHECK(args.OldFocusedElement() == first && args.NewFocusedElement() == second);
+            transaction = args.CorrelationId();
+        });
+        auto getting = second.GettingFocus([&](auto const&, auto const& args)
+        {
+            CHECK(args.CorrelationId() == transaction && args.TryCancel());
+        });
+        CHECK(!Manager::TryMoveFocus(ui::Input::FocusNavigationDirection::Next, options));
+        CHECK(host.focused.get() == first && transaction != guid{});
+        first.LosingFocus(losing);
+        second.GettingFocus(getting);
         auto token = first.KeyDown([](auto const&, auto const& args) { args.Handled(true); });
         CHECK(host.key(Key::Tab, true) && host.focused.get() == first);
         first.KeyDown(token);
