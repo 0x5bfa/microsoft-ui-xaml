@@ -12,6 +12,7 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <None Update="Phone\app.manifest" CopyToOutputDirectory="PreserveNewest" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="$(WinUITestSdkVersion)" />
     <PackageReference Include="MSTest.TestAdapter" Version="$(WinUIMSTestVersion)" />
     <PackageReference Include="MSTest.TestFramework" Version="$(WinUIMSTestVersion)" />
