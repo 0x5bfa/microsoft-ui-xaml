@@ -12,6 +12,7 @@
 #include "View.xaml.g.hpp"
 #include "View.g.cpp"
 #include "../DeploymentContext.h"
+#include "../Phone/Phone.h"
 
 using namespace winrt;
 
@@ -318,6 +319,7 @@ namespace
 int wmain(int argc, wchar_t** argv) try
 {
     std::setvbuf(stdout, nullptr, _IONBF, 0);
+    if (argc > 2 && std::wstring_view(argv[1]) == L"--phone") return test::verify_phone(argc - 2, argv + 2);
     bool deployed = argc == 2 && std::wstring_view(argv[1]) == L"--deployment";
     test::DeploymentContext deployment(deployed);
     init_apartment(apartment_type::single_threaded);

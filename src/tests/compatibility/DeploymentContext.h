@@ -42,20 +42,23 @@ namespace test
             ReleaseActCtx(context);
         }
 
+        void verify_registration(wchar_t const* name) const
+        {
+            ACTCTX_SECTION_KEYED_DATA data{ sizeof(data) };
+            winrt::check_bool(FindActCtxSectionStringW(FIND_ACTCTX_SECTION_KEY_RETURN_HACTCTX, nullptr,
+                ACTIVATION_CONTEXT_SECTION_WINRT_ACTIVATABLE_CLASSES, name, &data));
+            bool local = data.hActCtx == context;
+            ReleaseActCtx(data.hActCtx);
+            if (!local) throw winrt::hresult_error(E_FAIL, L"Activation used the embedded client manifest");
+        }
+
         void verify() const
         {
             if (!context) return;
             // An executable can also contain its original M0 manifest. Verify
             // that both a core class and a former Controls class resolve here.
             for (auto name : { L"Microsoft.UI.Xaml.Controls.Button", L"Microsoft.UI.Xaml.Controls.NavigationView" })
-            {
-                ACTCTX_SECTION_KEYED_DATA data{ sizeof(data) };
-                winrt::check_bool(FindActCtxSectionStringW(FIND_ACTCTX_SECTION_KEY_RETURN_HACTCTX, nullptr,
-                    ACTIVATION_CONTEXT_SECTION_WINRT_ACTIVATABLE_CLASSES, name, &data));
-                bool local = data.hActCtx == context;
-                ReleaseActCtx(data.hActCtx);
-                if (!local) throw winrt::hresult_error(E_FAIL, L"Activation used the embedded client manifest");
-            }
+                verify_registration(name);
             winrt::Microsoft::Windows::ApplicationModel::Resources::ResourceManager manager;
             auto language = manager.CreateResourceContext();
             language.QualifierValues().Insert(L"Language", L"en-US");

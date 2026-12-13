@@ -251,6 +251,8 @@ public sealed class DeploymentTests
 
     private static async Task<string> Verify(string app, string phase, bool old)
     {
+        await Phone.Verify(app, phase, old);
+
         async Task<string[]> Invoke(string exe, params string[] args)
         {
             string log = Path.Combine(Path.GetDirectoryName(app)!, $"{phase}-{exe}.log");
