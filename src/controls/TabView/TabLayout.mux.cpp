@@ -22,7 +22,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
         Grid bar;
         bar.Name(L"TabContainerGrid");
-        template_binding(bar, Grid::BackgroundProperty(), BackgroundProperty());
+        template_binding(bar, Controls::Panel::BackgroundProperty(), BackgroundProperty());
         root.Children().Append(bar);
         for (int i = 0; i < 6; ++i)
         {
