@@ -6,9 +6,12 @@
 #include <propsys.h>
 #include <castinginterop.h>
 #include <mfapi.h>
-#include <mfsharingengine.h>
+#include <mfmediaengine.h>
 #include <wincodec.h>
 #include <mutex>
+// MF sharing attributes use DEFINE_GUID and are not exported by mfuuid.lib.
+#include <initguid.h>
+#include <mfsharingengine.h>
 
 #pragma comment(lib, "propsys.lib")
 #pragma comment(lib, "mfuuid.lib")
