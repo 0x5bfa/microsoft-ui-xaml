@@ -49,6 +49,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         event_token frame{};
         POINT origin{};
         Rect pixels{};
+        std::optional<RECT> clip;
         double scale{};
         bool visible{};
         std::optional<std::chrono::steady_clock::time_point> hideAfter;
@@ -68,12 +69,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             visual = output.PlacementVisual();
 #else
             check_hresult(DCompositionCreateDevice3(nullptr, IID_PPV_ARGS(device.put())));
+            // Provide the island with a hit-testable visual even when the
+            // browser has to render through a separate desktop target.
+            visual = compositor.CreateSpriteVisual();
             if (auto splice = compositor.try_as<IExpCompositorInterop2>())
             {
-                visual = compositor.CreateContainerVisual();
                 if (SUCCEEDED(splice->CreateDCompVisualUnderMUCVisual(
                     reinterpret_cast<::IUnknown*>(winrt::get_abi(visual)), device.get(), target.put()))) return;
-                visual = nullptr;
+                target = nullptr;
             }
 
             // Lifted compositor without the native output-link helper. A
@@ -176,8 +179,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void WebView2::update_background()
     {
-#if __has_include(<CppWinrtContentExternalOutputLinkHelper.h>)
-        if (!placement || !placement->output) return;
+        if (!placement) return;
         auto highContrast = placement->accessibility.HighContrast();
         Color color = ActualTheme() == Xaml::ElementTheme::Dark ? Color{ 255, 32, 32, 32 } : Color{ 255, 243, 243, 243 };
         if (highContrast)
@@ -187,7 +189,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
         if (auto value = resource(highContrast ? L"SystemColorWindowColor" : L"SolidBackgroundFillColorBase"))
             color = unbox_value_or<Color>(*value, color);
+#if __has_include(<CppWinrtContentExternalOutputLinkHelper.h>)
         placement->output.BackgroundColor(color);
+#else
+        auto sprite = placement->visual.as<UI::Composition::SpriteVisual>();
+        if (DefaultBackgroundColor().A == 0) color = {};
+        sprite.Brush(sprite.Compositor().CreateColorBrush(color));
 #endif
     }
 
@@ -232,9 +239,40 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 controller.NotifyParentWindowPositionChanged();
             }
 
-            bool visible = current.IsHostVisible() && Visibility() == Xaml::Visibility::Visible;
-            for (auto ancestor = visual_parent(); visible && ancestor; ancestor = node(ancestor).visual_parent())
-                visible = ancestor.Visibility() == Xaml::Visibility::Visible;
+            bool visible = current.IsHostVisible();
+            RECT viewport{ LONG(area.X), LONG(area.Y), LONG(area.X + area.Width), LONG(area.Y + area.Height) };
+            for (auto item = self(); visible && item; item = node(item).visual_parent())
+            {
+                visible = item.Visibility() == Xaml::Visibility::Visible;
+                if (!state->child) continue;
+                // A native target does not inherit the visual tree's clips.
+                // Constrain it to the same viewport when scrolling.
+                if (item.Opacity() <= 0) visible = false;
+                auto& entry = node(item);
+                if (auto clip = entry.local_clip())
+                {
+                    auto transform = entry.world_transform();
+                    auto left = clip->X, right = left + clip->Width;
+                    auto top = clip->Y, bottom = top + clip->Height;
+                    auto a = transform.TransformPoint({ left, top });
+                    auto b = transform.TransformPoint({ left, bottom });
+                    auto c = transform.TransformPoint({ right, top });
+                    auto d = transform.TransformPoint({ right, bottom });
+                    RECT limit{ LONG(px(std::min({ a.x, b.x, c.x, d.x }))), LONG(px(std::min({ a.y, b.y, c.y, d.y }))),
+                        LONG(px(std::max({ a.x, b.x, c.x, d.x }))), LONG(px(std::max({ a.y, b.y, c.y, d.y }))) };
+                    if (!IntersectRect(&viewport, &viewport, &limit)) visible = false;
+                }
+            }
+            if (visible && state->child)
+            {
+                OffsetRect(&viewport, -int(area.X), -int(area.Y));
+                if (!state->clip || !EqualRect(&viewport, &*state->clip))
+                {
+                    auto region = CreateRectRgnIndirect(&viewport);
+                    if (region && SetWindowRgn(state->child, region, TRUE)) state->clip = viewport;
+                    else if (region) DeleteObject(region);
+                }
+            }
             // Keep the browser running briefly during a XAML hide transition.
             if (visible || !current.IsHostVisible()) state->hideAfter.reset();
             else if (state->visible)

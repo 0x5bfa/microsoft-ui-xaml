@@ -100,7 +100,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             }
         }
         else if (&key == &DefaultBackgroundColorDescriptor && controller)
+        {
             while_open([&] { controller.DefaultBackgroundColor(DefaultBackgroundColor()); });
+            update_background();
+        }
         else if (&key == &VisibilityDescriptor) synchronize();
     }
 
