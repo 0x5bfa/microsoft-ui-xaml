@@ -9,6 +9,8 @@
 #include "runtime/RoutedEvent/RoutedEvent.mux.h"
 #include "runtime/Storyboard/Storyboard.mux.h"
 #include "runtime/FrameworkElement/FrameworkElement.mux.h"
+#include "runtime/FrameworkElementEx/FrameworkElementEx.mux.h"
+#include "runtime/PanelEx/PanelEx.mux.h"
 #include "runtime/KeyboardAccelerator/AcceleratorRouting.h"
 #include "runtime/RoutedEventArgs/RoutedEventArgs.mux.h"
 #include "runtime/SizeChangedEventArgs/SizeChangedEventArgs.mux.h"
@@ -329,26 +331,52 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         return { bounds.Width, bounds.Height };
     }
 
-    Object FrameworkElement::initial(Property const& key)
+    template<class Element> static Object initial_dimension(Element& owner, Property const& key)
     {
         // Actual dimensions are computed from layout storage. Without it a
         // detached element falls back to its constrained explicit dimensions.
-        if (&key == &ActualWidthDescriptor)
-            return box_value(double(detached ? dimension(0, Width(), MinWidth(), MaxWidth()) : bounds.Width));
-        if (&key == &ActualHeightDescriptor)
-            return box_value(double(detached ? dimension(0, Height(), MinHeight(), MaxHeight()) : bounds.Height));
-        return UIElement::initial(key);
+        if (&key == &Element::ActualWidthDescriptor)
+            return box_value(double(owner.detached ? dimension(0, owner.Width(), owner.MinWidth(), owner.MaxWidth()) : owner.bounds.Width));
+        if (&key == &Element::ActualHeightDescriptor)
+            return box_value(double(owner.detached ? dimension(0, owner.Height(), owner.MinHeight(), owner.MaxHeight()) : owner.bounds.Height));
+        return owner.UIElement::initial(key);
     }
+
+    template<class Element, class Measure> static Size measure_box(Element& owner, Size size, Measure measure)
+    {
+        auto m = owner.Margin();
+        float x = float(m.Left + m.Right), y = float(m.Top + m.Bottom);
+        auto result = measure({
+            dimension(size.Width - x, owner.Width(), owner.MinWidth(), owner.MaxWidth()),
+            dimension(size.Height - y, owner.Height(), owner.MinHeight(), owner.MaxHeight()) });
+        return { std::clamp(dimension(result.Width, owner.Width(), owner.MinWidth(), owner.MaxWidth()) + x, 0.f, size.Width),
+            std::clamp(dimension(result.Height, owner.Height(), owner.MinHeight(), owner.MaxHeight()) + y, 0.f, size.Height) };
+    }
+
+    template<class Element, class Arrange> static Size arrange_box(Element& owner, Rect const& rect, Arrange arrange)
+    {
+        auto m = owner.Margin();
+        auto w = float(m.Left + m.Right), h = float(m.Top + m.Bottom);
+        auto x = std::max(0.f, rect.Width - w), y = std::max(0.f, rect.Height - h);
+        auto horizontal = owner.HorizontalAlignment();
+        auto vertical = owner.VerticalAlignment();
+        auto result = arrange({
+            dimension(horizontal == Xaml::HorizontalAlignment::Stretch ? x : owner.desired.Width - w, owner.Width(), owner.MinWidth(), owner.MaxWidth()),
+            dimension(vertical == Xaml::VerticalAlignment::Stretch ? y : owner.desired.Height - h, owner.Height(), owner.MinHeight(), owner.MaxHeight()) });
+        if (owner.Visibility() == Xaml::Visibility::Collapsed) result = {};
+        x = (x - result.Width) * (horizontal == Xaml::HorizontalAlignment::Left ? 0.f :
+            horizontal == Xaml::HorizontalAlignment::Right ? 1.f : .5f);
+        y = (y - result.Height) * (vertical == Xaml::VerticalAlignment::Top ? 0.f :
+            vertical == Xaml::VerticalAlignment::Bottom ? 1.f : .5f);
+        owner.bounds = { rect.X + float(m.Left) + x, rect.Y + float(m.Top) + y, result.Width, result.Height };
+        return result;
+    }
+
+    Object FrameworkElement::initial(Property const& key) { return initial_dimension(*this, key); }
 
     Size FrameworkElement::measure_core(Size size)
     {
-        auto m = Margin();
-        float x = float(m.Left + m.Right), y = float(m.Top + m.Bottom);
-        auto result = overridable().MeasureOverride({
-            dimension(size.Width - x, Width(), MinWidth(), MaxWidth()),
-            dimension(size.Height - y, Height(), MinHeight(), MaxHeight()) });
-        return { std::clamp(dimension(result.Width, Width(), MinWidth(), MaxWidth()) + x, 0.f, size.Width),
-            std::clamp(dimension(result.Height, Height(), MinHeight(), MaxHeight()) + y, 0.f, size.Height) };
+        return measure_box(*this, size, [this](Size value) { return overridable().MeasureOverride(value); });
     }
 
     void FrameworkElement::arrange_core(Rect const& rect)
@@ -358,21 +386,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             auto owner = XamlRoot();
             VisualStateManager::evaluate(element(), owner ? owner.Size() : Size{ rect.Width, rect.Height });
         }
-        auto m = Margin();
-        auto w = float(m.Left + m.Right), h = float(m.Top + m.Bottom);
-        auto x = std::max(0.f, rect.Width - w), y = std::max(0.f, rect.Height - h);
-        auto horizontal = HorizontalAlignment();
-        auto vertical = VerticalAlignment();
-        auto result = overridable().ArrangeOverride({
-            dimension(horizontal == Xaml::HorizontalAlignment::Stretch ? x : desired.Width - w, Width(), MinWidth(), MaxWidth()),
-            dimension(vertical == Xaml::VerticalAlignment::Stretch ? y : desired.Height - h, Height(), MinHeight(), MaxHeight()) });
-        if (Visibility() == Xaml::Visibility::Collapsed) result = {};
-        x = (x - result.Width) * (horizontal == Xaml::HorizontalAlignment::Left ? 0.f :
-            horizontal == Xaml::HorizontalAlignment::Right ? 1.f : .5f);
-        y = (y - result.Height) * (vertical == Xaml::VerticalAlignment::Top ? 0.f :
-            vertical == Xaml::VerticalAlignment::Bottom ? 1.f : .5f);
         auto previous = RenderSize();
-        bounds = { rect.X + float(m.Left) + x, rect.Y + float(m.Top) + y, result.Width, result.Height };
+        auto result = arrange_box(*this, rect, [this](Size value) { return overridable().ArrangeOverride(value); });
         if (previous != result)
         {
             auto args = make_self<SizeChangedEventArgs>(previous, result);
@@ -382,6 +397,44 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         }
         raise<winrt::Windows::Foundation::EventHandler<Object>>(
             L"Microsoft.UI.Xaml.FrameworkElement.LayoutUpdated", self(), Object{ nullptr });
+    }
+
+    static Size measure_panel(UIElement& panel, Size available)
+    {
+        Size result{};
+        for (auto const& child : panel.children())
+        {
+            child.Measure(available);
+            result.Width = std::max(result.Width, child.DesiredSize().Width);
+            result.Height = std::max(result.Height, child.DesiredSize().Height);
+        }
+        return result;
+    }
+
+    static Size arrange_panel(UIElement& panel, Size size)
+    {
+        for (auto const& child : panel.children()) child.Arrange({ 0, 0, size.Width, size.Height });
+        return size;
+    }
+
+    Object PanelEx::initial(Property const& key) { return initial_dimension(*this, key); }
+    Size PanelEx::measure_core(Size size)
+    {
+        return measure_box(*this, size, [this](Size value) { return measure_panel(*this, value); });
+    }
+    void PanelEx::arrange_core(Rect const& rect)
+    {
+        arrange_box(*this, rect, [this](Size value) { return arrange_panel(*this, value); });
+    }
+
+    Object FrameworkElementEx::initial(Property const& key) { return initial_dimension(*this, key); }
+    Size FrameworkElementEx::measure_core(Size size)
+    {
+        return measure_box(*this, size, [this](Size value) { return measure_panel(*this, value); });
+    }
+    void FrameworkElementEx::arrange_core(Rect const& rect)
+    {
+        arrange_box(*this, rect, [this](Size value) { return arrange_panel(*this, value); });
     }
 
     Size FrameworkElement::MeasureOverride(Size const& size)
