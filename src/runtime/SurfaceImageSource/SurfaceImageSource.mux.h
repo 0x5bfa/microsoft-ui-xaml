@@ -39,6 +39,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
         SurfaceImageSource();
         void initialize(int32_t width, int32_t height, bool opaque);
         bool drawing();
+        LONG max_texture_size();
         void resize(int32_t width, int32_t height);
         // Drawing yields a snapshot of just the submitted rectangle. Virtual
         // sources distribute it over tiles, ordinary sources keep one frame.

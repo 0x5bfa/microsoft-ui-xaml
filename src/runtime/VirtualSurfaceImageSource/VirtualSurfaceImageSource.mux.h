@@ -41,16 +41,23 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
         };
         mutable Interop interop{ *this };
 
-        using Tiles = std::map<std::pair<LONG, LONG>, Frame>;
+        struct Slot
+        {
+            Frame frame;
+            ULONGLONG used{};
+        };
+        using Tiles = std::map<std::pair<LONG, LONG>, Slot>;
         Tiles tiles;
         void store(RECT const&, Frame const&) override;
         void trim(RECT const&);
+        void release_standby(RECT const&);
+        UI::Dispatching::DispatcherQueueTimer expiry{ nullptr };
         RECT bounds() const;
         void dirty(RECT const&);
         void schedule();
         void dispatch();
         bool queued{};
-        RECT visible{}, pendingVisible{};
+        RECT visible{}, pendingVisible{}, priority{};
         bool collected{};
         std::vector<RECT> invalid, needed;
         com_ptr<surfaces::Updates> callback;

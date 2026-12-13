@@ -83,29 +83,106 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
     void VirtualSurfaceImageSource::dispatch()
     {
         queued = false;
+        auto previous = visible;
         if (collected)
         {
             visible = pendingVisible;
             collected = false;
         }
         needed.clear();
-        if (IsRectEmpty(&visible) || invalid.empty() || drawing()) return;
-        // Align the viewport to the 504-pixel atlas tiles and prefetch one
-        // neighboring tile on each side for scrolling.
-        auto leading = [](LONG p) { return LONG(std::max<int64_t>(0, (p / tile - 1) * tile)); };
-        auto trailing = [](LONG p, uint32_t limit)
+        if (IsRectEmpty(&visible))
         {
-            return LONG(std::min<int64_t>(limit, ((p + tile - 1) / tile + 1) * tile));
-        };
-        RECT desired{ leading(visible.left), leading(visible.top),
-            trailing(visible.right, current.width), trailing(visible.bottom, current.height) };
-        for (auto const& rect : invalid)
-        {
-            RECT intersection{};
-            if (IntersectRect(&intersection, &desired, &rect)) needed.push_back(intersection);
+            priority = {};
+            release_standby({});
+            return;
         }
+        // Request the visible atlas tiles and the leading edge of a scroll
+        // first. The next turn fills the rest of the one-tile guard band.
+        auto leading = [](LONG p, bool expand)
+        {
+            return LONG(std::max<int64_t>(0, (p / tile - int(expand)) * tile));
+        };
+        auto trailing = [](LONG p, uint32_t limit, bool expand)
+        {
+            return LONG(std::min<int64_t>(limit, ((p + tile - 1) / tile + int(expand)) * tile));
+        };
+        RECT desired{ leading(visible.left, true), leading(visible.top, true),
+            trailing(visible.right, current.width, true), trailing(visible.bottom, current.height, true) };
+        bool first = false;
+        if (!EqualRect(&previous, &visible) || IsRectEmpty(&priority))
+        {
+            bool scroll = visible.right - visible.left == previous.right - previous.left &&
+                visible.bottom - visible.top == previous.bottom - previous.top;
+            RECT next{ leading(visible.left, scroll && visible.left < previous.left),
+                leading(visible.top, scroll && visible.top < previous.top),
+                trailing(visible.right, current.width, scroll && visible.right > previous.right),
+                trailing(visible.bottom, current.height, scroll && visible.bottom > previous.bottom) };
+            first = !EqualRect(&priority, &next);
+            priority = next;
+        }
+        release_standby(desired);
+        if (invalid.empty() || drawing()) return;
+        auto limit = max_texture_size();
+        auto collect = [&](RECT const& area)
+        {
+            for (auto const& rect : invalid)
+            {
+                RECT cut{};
+                if (!IntersectRect(&cut, &area, &rect)) continue;
+                for (int64_t y = cut.top; y < cut.bottom; y += limit)
+                    for (int64_t x = cut.left; x < cut.right; x += limit)
+                        needed.push_back({ LONG(x), LONG(y), LONG(std::min<int64_t>(cut.right, x + limit)),
+                            LONG(std::min<int64_t>(cut.bottom, y + limit)) });
+            }
+        };
+        if (first) collect(priority);
+        if (needed.empty()) collect(desired);
+        else schedule();
         auto sink = callback;
         if (sink && !needed.empty()) (void)sink->UpdatesNeeded();
+    }
+
+    void VirtualSurfaceImageSource::release_standby(RECT const& desired)
+    {
+        constexpr ULONGLONG maxAge = 2048;
+        constexpr size_t maxTiles = 150;
+        auto now = GetTickCount64();
+        std::vector<Tiles::iterator> standby;
+        for (auto it = tiles.begin(); it != tiles.end(); ++it)
+        {
+            auto [x, y] = it->first;
+            auto& slot = it->second;
+            RECT area{ x, y, x + LONG(slot.frame.width), y + LONG(slot.frame.height) }, overlap{};
+            if (IntersectRect(&overlap, &area, &desired)) slot.used = now;
+            else standby.push_back(it);
+        }
+        std::sort(standby.begin(), standby.end(), [](auto a, auto b) { return a->second.used < b->second.used; });
+        if (expiry) expiry.Stop();
+        for (auto it : standby)
+        {
+            auto age = now - it->second.used;
+            if (tiles.size() <= maxTiles && age < maxAge)
+            {
+                if (!expiry)
+                {
+                    expiry = DispatcherQueue().CreateTimer();
+                    expiry.IsRepeating(false);
+                    expiry.Tick([weak = public_weak<VirtualSurfaceImageSource>()](auto const&, auto const&)
+                    {
+                        if (auto image = weak.get()) image->schedule();
+                    });
+                }
+                expiry.Interval(std::chrono::milliseconds{ int64_t(maxAge - age) });
+                expiry.Start();
+                break;
+            }
+            auto [x, y] = it->first;
+            auto const& frame = it->second.frame;
+            RECT released{ x, y, x + LONG(frame.width), y + LONG(frame.height) };
+            subtract(invalid, released);
+            invalid.push_back(released);
+            tiles.erase(it);
+        }
     }
 
     void VirtualSurfaceImageSource::dirty(RECT const& rect)
@@ -155,9 +232,10 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
     std::vector<VirtualSurfaceImageSource::Tile> VirtualSurfaceImageSource::snapshot(mux::runtime::Rect const& area) const
     {
         std::vector<Tile> result;
-        for (auto const& [origin, frame] : tiles)
+        for (auto const& [origin, slot] : tiles)
         {
             auto [x, y] = origin;
+            auto const& frame = slot.frame;
             if (x < area.X + area.Width && y < area.Y + area.Height &&
                 x + frame.width > area.X && y + frame.height > area.Y)
                 result.push_back({ x, y, frame });
@@ -175,8 +253,9 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
             {
                 RECT area{ LONG(x), LONG(y), LONG(std::min<int64_t>(x + tile, current.width)),
                     LONG(std::min<int64_t>(y + tile, current.height)) };
-                auto& frame = next[{ area.left, area.top }];
-                frame = compose(area, frame, rect, pixels);
+                auto& slot = next[{ area.left, area.top }];
+                slot.frame = compose(area, slot.frame, rect, pixels);
+                slot.used = GetTickCount64();
             }
         subtract(invalid, rect);
         tiles.swap(next);
@@ -187,7 +266,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
         for (auto it = tiles.begin(); it != tiles.end(); )
         {
             auto [x, y] = it->first;
-            auto& frame = it->second;
+            auto& frame = it->second.frame;
             if (x >= bounds.right || y >= bounds.bottom)
             {
                 it = tiles.erase(it);
@@ -264,6 +343,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
         image.resize(width, height);
         auto bounds = image.bounds();
         image.trim(bounds);
+        image.priority = {};
         auto& invalid = image.invalid;
         for (auto& rect : invalid) IntersectRect(&rect, &rect, &bounds);
         std::erase_if(invalid, [](RECT const& rect) { return IsRectEmpty(&rect); });

@@ -294,6 +294,15 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
     }
     catch (...) { return to_hresult(); }
 
+    LONG SurfaceImageSource::max_texture_size()
+    {
+        std::scoped_lock lock(state->gate);
+        auto level = state->device ? state->device->d3d->GetFeatureLevel() : D3D_FEATURE_LEVEL_11_0;
+        if (level >= D3D_FEATURE_LEVEL_11_0) return D3D11_REQ_TEXTURE2D_U_OR_V_DIMENSION;
+        if (level >= D3D_FEATURE_LEVEL_10_0) return 8192;
+        return level >= D3D_FEATURE_LEVEL_9_3 ? 4096 : 2048;
+    }
+
     bool SurfaceImageSource::drawing()
     {
         std::scoped_lock lock(state->gate);
