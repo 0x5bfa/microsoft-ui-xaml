@@ -251,9 +251,9 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         surface->frame = {};
         host->composition = visual;
         check_bool(SetWindowSubclass(window, input, 1, reinterpret_cast<DWORD_PTR>(this)));
-        bridgeClosed = bridge.FrameworkClosed([weak = get_weak(), identity = get_abi(bridge)]
+        bridgeClosed = bridge.FrameworkClosed([weak = get_weak(), identity = winrt::get_abi(bridge)]
         {
-            if (auto source = weak.get(); source && get_abi(source->bridge) == identity)
+            if (auto source = weak.get(); source && winrt::get_abi(source->bridge) == identity)
             {
                 source->bridgeClosed = {};
                 source->bridge = nullptr;
@@ -361,10 +361,10 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         }
         if (bridge)
         {
-            islandClosed = island.FrameworkClosed([weak = get_weak(), identity = get_abi(island)]
+            islandClosed = island.FrameworkClosed([weak = get_weak(), identity = winrt::get_abi(island)]
             {
                 auto source = weak.get();
-                if (!source || source->closed || get_abi(source->island) != identity) return;
+                if (!source || source->closed || winrt::get_abi(source->island) != identity) return;
                 auto previous = source->island;
                 source->disconnect_site();
                 if (source->closed || source->island != previous) return;
