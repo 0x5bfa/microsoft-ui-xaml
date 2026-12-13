@@ -1,0 +1,5 @@
+{
+  "Markup.MarkupExtension": "*",
+  "Markup.ProvideValueTargetProperty": "*",
+  "Markup.XamlMarkupHelper": "*"
+}
