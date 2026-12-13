@@ -36,7 +36,7 @@ try {
     $env:Lib = "$vc\lib\x64;$kit\Lib\$v\um\x64;$kit\Lib\$v\ucrt\x64"
     cl.exe /nologo /std:c++20 /EHsc /permissive- /Zc:__cplusplus /W3 /bigobj /Od /MD `
         "/I$Client\obj\projection" "/I$Client\obj\generated" "/I$Client\obj" "/I$($interop[0].Directory.Parent.FullName)" `
-        "$PSScriptRoot\IslandApp\IslandApp.cpp" "$PSScriptRoot\IslandApp\Metadata.cpp" /link runtimeobject.lib windowsapp.lib ole32.lib user32.lib
+        "$PSScriptRoot\IslandApp\IslandApp.cpp" "$PSScriptRoot\IslandApp\Metadata.cpp" /link runtimeobject.lib windowsapp.lib ole32.lib user32.lib oleaut32.lib uiautomationcore.lib
     mt.exe -nologo -manifest "$Client\obj\LegacyApp.manifest" "-outputresource:IslandApp.exe;#1"
 } finally {
     Pop-Location
@@ -70,7 +70,7 @@ function Invoke-IslandClient([string] $Name, [string[]] $Arguments) {
     Push-Location $dir
     try {
         $PSNativeCommandUseErrorActionPreference = $false
-        foreach ($scenario in 'hidden','visible','sequential','concurrent','app','metadata','themes','pixels') {
+        foreach ($scenario in 'hidden','visible','sequential','concurrent','app','metadata','themes','pixels','automation') {
             $lines = @(& .\IslandApp.exe $scenario @Arguments)
             $status = $LASTEXITCODE
             $lines | Set-Content "$dir\$scenario.log"

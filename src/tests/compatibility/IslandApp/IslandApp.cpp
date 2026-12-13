@@ -22,6 +22,9 @@
 #include <winrt/Microsoft.UI.Xaml.Hosting.h>
 #include <winrt/Microsoft.UI.Xaml.Controls.h>
 #include <winrt/Microsoft.UI.Xaml.Data.h>
+#include <winrt/Microsoft.UI.Xaml.Controls.Primitives.h>
+#include <winrt/Microsoft.UI.Xaml.Automation.h>
+#include "../../AutomationClient.h"
 #include <winrt/Microsoft.UI.Xaml.Media.h>
 #include <winrt/Microsoft.UI.Xaml.Media.Imaging.h>
 #include <winrt/Microsoft.UI.Xaml.Markup.h>
@@ -298,6 +301,46 @@ namespace
         }
     };
 
+    void automation()
+    {
+        Thread ui;
+        {
+            Island island(0, { 255, 0, 0, 0 }, true);
+            namespace controls = xaml::Controls;
+            using Properties = xaml::Automation::AutomationProperties;
+            auto hwnd = Microsoft::UI::GetWindowFromWindowId(island.source.SiteBridge().WindowId());
+            CHECK(hwnd);
+            island.panel.Width(160);
+            island.panel.Height(88);
+            controls::Grid grid;
+            controls::Button button;
+            controls::Primitives::ToggleButton toggle;
+            Properties::SetAutomationId(button, L"inspect");
+            Properties::SetAutomationId(toggle, L"switch");
+            Properties::SetName(button, L"Inspect");
+            button.Width(160);
+            button.Height(40);
+            button.VerticalAlignment(xaml::VerticalAlignment::Top);
+            toggle.Height(40);
+            toggle.VerticalAlignment(xaml::VerticalAlignment::Bottom);
+            std::string trace;
+            auto threadId = GetCurrentThreadId();
+            auto add = [&](char event) { CHECK(GetCurrentThreadId() == threadId); trace += event; };
+            button.Click([&](auto const&, auto const&) { add('I'); });
+            toggle.Click([&](auto const&, auto const&) { add('C'); });
+            toggle.Checked([&](auto const&, auto const&) { add('T'); });
+            grid.Children().Append(button);
+            grid.Children().Append(toggle);
+            island.panel.Child(grid);
+            until([&] { return button.IsLoaded() && button.ActualWidth() == 160 && toggle.IsLoaded(); }, "controls");
+            test::automation::inspect_process(hwnd);
+            CHECK(trace == "ITC" && toggle.IsChecked().Value());
+            island.close();
+        }
+        ui.stop();
+        std::puts("result automation ITC");
+    }
+
     void pixels()
     {
         Thread ui;
@@ -477,6 +520,11 @@ namespace
 int wmain(int argc, wchar_t** argv) try
 {
     std::setvbuf(stdout, nullptr, _IONBF, 0);
+    if (argc == 3 && std::wstring_view(argv[1]) == L"--automation-client")
+    {
+        test::automation::inspect_window(reinterpret_cast<HWND>(std::stoull(argv[2])));
+        return 0;
+    }
     init_apartment(apartment_type::single_threaded);
     if (argc == 3)
     {
@@ -488,6 +536,7 @@ int wmain(int argc, wchar_t** argv) try
     App::checkThemes = scenario == L"themes";
     if (scenario == L"app" || scenario == L"metadata" || App::checkThemes) application(scenario == L"metadata");
     else if (scenario == L"pixels") pixels();
+    else if (scenario == L"automation") automation();
     else if (scenario == L"sequential" || scenario == L"concurrent") concurrent(scenario == L"concurrent");
     else roots(scenario == L"visible");
     CHECK(!!GetModuleHandleW(L"Microsoft.UI.Xaml.dll") == !factory);
