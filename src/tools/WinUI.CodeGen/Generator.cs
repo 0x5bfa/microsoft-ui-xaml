@@ -307,8 +307,9 @@ internal sealed class Generator(GenerationInput input)
             }
             foreach (var p in model.Properties)
             {
-                if (p.Type == "Windows.Foundation.Point" && propertyIds.TryGetValue(name + "_" + p.Name, out var id) && id != 0)
-                    conversions.AppendLine($"case {id}: return scalar<winrt::Windows::Foundation::Point>(value);");
+                if (p.Type is "Windows.Foundation.Point" or "Windows.UI.Text.FontWeight" &&
+                    propertyIds.TryGetValue(name + "_" + p.Name, out var id) && id != 0)
+                    conversions.AppendLine($"case {id}: return scalar<winrt::{p.Type.Replace(".", "::")}>(value);");
             }
             // Non-DP properties in a node stream use the projected accessor.
             var accessors = Declarations(Path.Combine(input.Templates, stem + ".h")).ToArray();

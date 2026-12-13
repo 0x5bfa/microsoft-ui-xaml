@@ -120,6 +120,18 @@ namespace
             CHECK(!font.Source().empty() && font.Source() == xaml::Media::FontFamily::XamlAutoFontFamily().Source());
             auto style = resources.Lookup(box_value(L"DefaultButtonStyle")).as<xaml::Style>();
             CHECK(style.Setters().Size() == 15 && style.TargetType().Name == L"Microsoft.UI.Xaml.Controls.Button");
+            int expressions{};
+            for (auto const& value : style.Setters())
+            {
+                auto setter = value.as<xaml::Setter>();
+                if (setter.Value().try_as<xaml::Data::BindingExpressionBase>()) ++expressions;
+                if (setter.Property() == xaml::Controls::Control::FontWeightProperty())
+                    CHECK(unbox_value<int32_t>(setter.Value()) == 400);
+            }
+            CHECK(expressions == 7);
+            xaml::Controls::Button button;
+            button.Style(style);
+            CHECK(button.FontWeight().Weight == 400 && button.FontSize() == 14 && button.Padding().Left == 11);
             CHECK(height() == 40);
             hresult result{};
             try { resources.UseCompactResources(true); }

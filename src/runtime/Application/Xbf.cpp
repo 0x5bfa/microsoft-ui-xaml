@@ -69,6 +69,28 @@ namespace mux::runtime
 
     template<class T> static Object scalar(Object const& value)
     {
+        if constexpr (std::is_same_v<T, winrt::Windows::UI::Text::FontWeight>)
+        {
+            if (auto text = value.try_as<winrt::Windows::Foundation::IReference<hstring>>())
+            {
+                constexpr std::pair<std::wstring_view, uint16_t> weights[]{
+                    { L"Thin", 100 }, { L"ExtraLight", 200 }, { L"UltraLight", 200 }, { L"Light", 300 },
+                    { L"SemiLight", 350 }, { L"Normal", 400 }, { L"Regular", 400 }, { L"Medium", 500 },
+                    { L"SemiBold", 600 }, { L"DemiBold", 600 }, { L"Bold", 700 }, { L"ExtraBold", 800 },
+                    { L"UltraBold", 800 }, { L"Black", 900 }, { L"Heavy", 900 },
+                    { L"ExtraBlack", 950 }, { L"UltraBlack", 950 }
+                };
+                for (auto [name, weight] : weights)
+                    if (text.Value() == name) return box_value(T{ weight });
+                throw hresult_invalid_argument(L"Invalid font weight");
+            }
+            if (auto integer = value.try_as<winrt::Windows::Foundation::IReference<int32_t>>())
+            {
+                auto weight = integer.Value();
+                if (weight < 0 || weight > UINT16_MAX) throw hresult_invalid_argument();
+                return box_value(T{ uint16_t(weight) });
+            }
+        }
         if constexpr (std::is_same_v<T, xaml::Media::FontFamily>)
             return xaml::Media::FontFamily(unbox_value<hstring>(value));
         if constexpr (std::is_same_v<T, winrt::Windows::Foundation::Point>)
@@ -433,8 +455,24 @@ namespace mux::runtime
                 }
                 default: throw hresult_invalid_argument();
                 }
-                auto item = make_self<xaml::implementation::Setter>(property, converted_value(descriptor(property).xbfProperty, payload));
-                item->themeKey = theme;
+                auto item = make_self<xaml::implementation::Setter>();
+                item->Property(property);
+                if (!theme.empty())
+                {
+                    item->themeKey = theme;
+                    item->fallback.set(payload);
+                    item->Value(make<xaml::Data::implementation::BindingExpressionBase>());
+                }
+                else
+                {
+                    auto value = converted_value(descriptor(property).xbfProperty, payload);
+                    // Setter.Value is projected as an integer for FontWeight. The
+                    // destination property receives the WinRT value type.
+                    using Weight = winrt::Windows::UI::Text::FontWeight;
+                    if (auto font = value.try_as<winrt::Windows::Foundation::IReference<Weight>>())
+                        value = box_value(int32_t(font.Value().Weight));
+                    item->Value(value);
+                }
                 setters.Append(item.as<xaml::Setter>());
             }
             if (nodes.number()) throw hresult_not_implemented(L"Conditional XBF style");
@@ -657,6 +695,12 @@ namespace mux::runtime
 
 namespace winrt::Microsoft::UI::Xaml::implementation
 {
+    mux::runtime::Object Setter::resolved_value()
+    {
+        if (!themeKey.empty()) return fallback.get();
+        return mux::runtime::converted_value(mux::runtime::descriptor(Property()).xbfProperty, Value());
+    }
+
     void Application::LoadComponent(IInspectable const& component, Uri const& uri,
         Controls::Primitives::ComponentResourceLocation)
     {

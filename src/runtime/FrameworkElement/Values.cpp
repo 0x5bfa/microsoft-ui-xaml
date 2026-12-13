@@ -312,13 +312,14 @@ namespace winrt::Microsoft::UI::Xaml::implementation
                 auto& key = descriptor(setter.Property());
                 if (!key.writable || &key == &StyleDescriptor || !key.applies(self())) throw hresult_invalid_argument();
                 if (next.contains(&key)) continue;
-                auto const& theme = get_self<Setter>(setter)->themeKey;
+                auto itemValue = get_self<Setter>(setter);
+                auto const& theme = itemValue->themeKey;
                 if (!theme.empty())
                 {
                     themedStyle = true;
-                    next.emplace(&key, resource(theme).value_or(setter.Value()));
+                    next.emplace(&key, resource(theme).value_or(itemValue->resolved_value()));
                 }
-                else next.emplace(&key, setter.Value());
+                else next.emplace(&key, itemValue->resolved_value());
             }
         }
         auto old = std::move(styled);

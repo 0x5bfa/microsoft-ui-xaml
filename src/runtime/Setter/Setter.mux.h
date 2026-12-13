@@ -16,7 +16,9 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         Xaml::TargetPropertyPath Target() { return target.get(); }
         void Target(Xaml::TargetPropertyPath const& value) { check(); target.set(value); }
         void replacing(mux::runtime::Property const&, Object const&, Object const&) override { check(); }
+        Object resolved_value();
         hstring themeKey;
+        mux::runtime::tracker_ref<Object> fallback{ tracking };
         Xaml::DependencyProperty property{ nullptr };
         mux::runtime::tracker_ref<Xaml::TargetPropertyPath> target{ tracking };
     };
