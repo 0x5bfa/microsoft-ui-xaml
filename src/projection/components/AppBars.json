@@ -1,0 +1,8 @@
+{
+  "Controls.AppBarElementContainer": "@auto",
+  "Controls.AppBarSeparator": "",
+  "Controls.AppBarButton": "@fields",
+  "Controls.AppBarToggleButton": "@fields",
+  "Automation.Peers.AppBarButtonAutomationPeer": "ExpandCollapseState Expand Collapse",
+  "Automation.Peers.AppBarToggleButtonAutomationPeer": ""
+}
