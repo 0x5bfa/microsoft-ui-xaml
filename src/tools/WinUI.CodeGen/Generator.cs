@@ -787,12 +787,14 @@ internal sealed partial class Generator(GenerationInput input)
         files.Add("WinUI.conversions.g.inl", conversions.ToString());
         var symbols = new StringBuilder();
         foreach (var name in new[] { "Storyboard", "ObjectAnimationUsingKeyFrames", "DiscreteObjectKeyFrame", "Setter",
-            "TemplateBinding", "DeferredElement", "Binding", "CustomResource" })
+            "TemplateBinding", "DeferredElement", "Binding", "CustomResource",
+            "Boolean", "Color", "Double", "Int32", "Point", "String", "Uri", "NullExtension" })
             symbols.AppendLine($"inline constexpr uint16_t {name} = {typeIds[name]};");
         foreach (var name in new[] { "VisualStateManager_VisualStateGroups", "Storyboard_Children",
             "Storyboard_TargetName", "Storyboard_TargetProperty", "ObjectAnimationUsingKeyFrames_KeyFrames",
             "ObjectKeyFrame_KeyTime", "ObjectKeyFrame_Value", "Setter_Target", "Setter_Value",
-            "TemplateBinding_Property", "Binding_Source", "CustomResource_ResourceKey" })
+            "TemplateBinding_Property", "Binding_Source", "CustomResource_ResourceKey",
+            "FrameworkTemplate_Template", "Style_TargetType", "ControlTemplate_TargetType", "Binding_Path" })
             symbols.AppendLine($"inline constexpr uint16_t {name} = {propertyIds[name]};");
         files.Add("WinUI.states.g.inl", symbols.ToString());
         var scalars = new StringBuilder();

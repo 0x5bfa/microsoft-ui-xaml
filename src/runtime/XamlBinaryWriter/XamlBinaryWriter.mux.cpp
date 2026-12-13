@@ -15,11 +15,6 @@ namespace mux::runtime::markup::syntax
         namespace index
         {
 #include "WinUI.states.g.inl"
-            // StableXbfTypeIndexes.csv and StableXbfPropertyIndexes.csv. These
-            // intrinsic records have no DP descriptor in the projection.
-            constexpr uint16_t Uri = 27, Boolean = 36, Color = 42, Double = 52, Int32 = 76, Point = 95, String = 113, NullExtension = 239;
-            constexpr uint16_t FrameworkTemplate_Template = 117, Style_TargetType = 247, ControlTemplate_TargetType = 359;
-            constexpr uint16_t Binding_Path = 493;
         }
 
         enum class Op : uint8_t

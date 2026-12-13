@@ -104,6 +104,8 @@ public sealed class GenerationTests
         StringAssert.Contains(Generated("Controls.TextBox.mux.g.h"),
             "implementation::TextBoxT<D, winrt::Microsoft::UI::Xaml::Controls::implementation::Control, I...>");
         var symbols = Generated("WinUI.states.g.inl");
+        StringAssert.Contains(symbols, "NullExtension = 239;");
+        StringAssert.Contains(symbols, "Binding_Path = 493;");
         StringAssert.Contains(symbols, "CustomResource = 193;");
         StringAssert.Contains(symbols, "CustomResource_ResourceKey = 360;");
         StringAssert.Contains(Generated("WinUI.enumTypes.g.h"), "#include <winrt/Microsoft.UI.Xaml.Media.h>");
