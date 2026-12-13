@@ -347,29 +347,49 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 
     bool ResourceDictionary::Insert(Object const& key, Object const& value)
     {
-        auto [entry, added] = items.try_emplace(unbox_value<hstring>(key), tracking);
+        auto name = unbox_value<hstring>(key);
+        bool replaced = deferred.erase(name) != 0;
+        auto [entry, added] = items.try_emplace(name, tracking);
         entry->second.set(value);
         refresh();
-        return !added;
+        return replaced || !added;
     }
 
     void ResourceDictionary::Remove(Object const& key)
     {
-        if (!items.erase(unbox_value<hstring>(key))) throw hresult_out_of_bounds();
+        auto name = unbox_value<hstring>(key);
+        if (!items.erase(name) && !deferred.erase(name)) throw hresult_out_of_bounds();
         refresh();
     }
 
     bool ResourceDictionary::HasKey(Object const& key)
     {
-        if (items.contains(unbox_value<hstring>(key))) return true;
+        auto name = unbox_value<hstring>(key);
+        if (items.contains(name) || deferred.contains(name)) return true;
         for (auto const& dict : merged) if (dict.HasKey(key)) return true;
         return false;
     }
 
     Object ResourceDictionary::Lookup(Object const& key)
     {
-        auto it = items.find(unbox_value<hstring>(key));
-        if (it != items.end()) return it->second.get();
+        auto name = unbox_value<hstring>(key);
+        if (auto it = items.find(name); it != items.end()) return it->second.get();
+        if (auto it = deferred.find(name); it != deferred.end())
+        {
+            auto create = it->second;
+            if (!realizing.insert(name).second) throw hresult_invalid_argument(L"Circular XBF resource");
+            struct Reset
+            {
+                std::set<hstring>& active;
+                hstring const& key;
+                ~Reset() { active.erase(key); }
+            } reset{ realizing, name };
+            auto value = create(get_strong().as<Xaml::ResourceDictionary>());
+            auto [entry, added] = items.try_emplace(name, tracking);
+            if (added) entry->second.set(value);
+            deferred.erase(name);
+            return entry->second.get();
+        }
         for (auto i = merged.Size(); i > 0; --i)
         {
             auto dict = merged.GetAt(i - 1);

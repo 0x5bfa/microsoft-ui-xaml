@@ -55,6 +55,14 @@ if (!$types.Contains('case 442: return construct<winrt::Microsoft::UI::Xaml::Con
     !$collections.Contains('case 648: return owner.as<winrt::Microsoft::UI::Xaml::Controls::Panel>().Children();')) {
     throw 'Wrong XBF constructor or collection getter'
 }
+$setters = Get-Content "$($settings.Output)\WinUI.objectSetters.g.inl" -Raw
+$typeSetters = Get-Content "$($settings.Output)\WinUI.typeSetters.g.inl" -Raw
+if (!$collections.Contains('case 404: return owner.as<winrt::Microsoft::UI::Xaml::FrameworkElement>().Resources();') -or
+    !$typeSetters.Contains('case 359: owner.as<winrt::Microsoft::UI::Xaml::Controls::ControlTemplate>().TargetType(value);') -or
+    !$setters.Contains('case 506: owner.as<winrt::Microsoft::UI::Xaml::Controls::Border>().Child(') -or
+    $setters.Contains('BorderBrushProtected')) {
+    throw 'Incorrect projection access for XBF resource dictionaries or templates'
+}
 $grid = $settings.Components | Where-Object Name -eq 'Microsoft.UI.Xaml.Controls.Grid'
 $implemented = $grid.Implemented
 $grid.Implemented = @($implemented) + 'UnrecognizedGridMember'

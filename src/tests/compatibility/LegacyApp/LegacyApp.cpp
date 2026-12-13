@@ -268,6 +268,30 @@ namespace
             if (unbox_value<double>(item.GetValue(dp)) != 72 || item.RenderSize().Width != 72 ||
                 item.RenderSize().Height != 18) throw hresult_error(E_FAIL, L"XBF, local and bound sizes disagree");
         }
+        auto grid = view->Content().as<ui::Controls::Grid>();
+        auto other = grid.Children().GetAt(1).as<ui::Controls::Border>();
+        auto ink = grid.Resources().Lookup(box_value(L"Ink")).as<ui::Media::SolidColorBrush>();
+        auto templ = child.Template();
+        auto access = child.as<ui::Controls::IControlProtected>();
+        if (!ink || ink.Color() != winrt::Windows::UI::Color{ 255, 35, 69, 103 } || child.Background() != ink ||
+            other.Background() != ink || view->Other() != other || !templ ||
+            templ.TargetType().Name != L"Microsoft.UI.Xaml.Controls.Button" || child.ApplyTemplate())
+            throw hresult_error(E_FAIL, L"XBF resources or template");
+        auto part = access.GetTemplateChild(L"Part").as<ui::Controls::Border>();
+        if (!part || part.Background() != ink || child.FindName(L"Part") || view->FindName(L"Part") ||
+            part.FindName(L"Part") != part || part.BorderThickness().Top != 1)
+            throw hresult_error(E_FAIL, L"XBF template namescope");
+        auto newer = ui::Media::SolidColorBrush({ 255, 1, 2, 3 });
+        child.Background(newer);
+        if (part.Background() != newer) throw hresult_error(E_FAIL, L"TemplateBinding did not update");
+        child.Template(nullptr);
+        if (access.GetTemplateChild(L"Part") || part.Parent()) throw hresult_error(E_FAIL, L"Retired template part");
+        child.Template(templ);
+        if (!child.ApplyTemplate()) throw hresult_error(E_FAIL, L"Template did not reapply");
+        auto replacement = access.GetTemplateChild(L"Part").as<ui::Controls::Border>();
+        if (!replacement || replacement == part || replacement.Background() != newer)
+            throw hresult_error(E_FAIL, L"Template instance reuse");
+        std::puts("result xbf-template 35 69 103 1 1");
         std::puts("result xbf-layout 72 18");
     }
 }

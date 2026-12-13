@@ -74,32 +74,47 @@ $new = @(Invoke-Client candidate @($Candidate) @($Candidate))
 $expected = @('result flyout 1 1 0 1 1 1 2', 'result content 1 1', 'result derived 1 1 1',
     'result pane 320 0', 'result brush 1 0.5')
 if (!$FrozenM1Client) {
-    $expected += @('result xbf-layout 72 18', 'result tree 1 1 1 1 0 1', 'result binding 22 42 1', 'result layout 29 52 22 48 16 29',
+    $expected += @('result xbf-template 35 69 103 1 1', 'result xbf-layout 72 18', 'result tree 1 1 1 1 0 1', 'result binding 22 42 1', 'result layout 29 52 22 48 16 29',
         'result peer 1 1 1', 'result override 1 1 37 15', 'result leaf 1 0', 'result selection 2 2 1 0 0',
         'result command CE 1 1', 'result toggle 1 0')
 }
 if (($old -join '|') -cne ($expected -join '|') -or ($old -join '|') -cne ($new -join '|')) {
     throw "Behavior mismatch for $($metadata.Channel). Old [$old], candidate [$new]"
 }
-function Test-TruncatedXbf {
+function Test-InvalidXbf {
     $PSNativeCommandUseErrorActionPreference = $false
     $directory = "$Output\truncated"
     [void][IO.Directory]::CreateDirectory($directory)
     Copy-Item -LiteralPath "$Output\candidate\LegacyApp.exe" -Destination $directory
     $bytes = [IO.File]::ReadAllBytes("$Output\candidate\View.xbf")
     $metadataEnd = 12 + [BitConverter]::ToUInt32($bytes, 4)
+    function Assert-Rejected([byte[]] $Invalid, [string] $Name) {
+        [IO.File]::WriteAllBytes("$directory\View.xbf", $Invalid)
+        $lines = @(& "$directory\LegacyApp.exe" $Candidate)
+        $code = $LASTEXITCODE
+        $lines | Set-Content "$directory\$Name.log"
+        if ($code -ne 1 -or $lines[-1] -cnotmatch '^error 80070057 ') {
+            throw "Expected E_INVALIDARG for invalid XBF ($Name). See $directory\$Name.log"
+        }
+    }
     foreach ($size in 0, 7, 19, 128, ($metadataEnd - 1), ($bytes.Length - 1)) {
         $part = [byte[]]::new($size)
         [array]::Copy($bytes, $part, $size)
-        [IO.File]::WriteAllBytes("$directory\View.xbf", $part)
-        $lines = @(& "$directory\LegacyApp.exe" $Candidate)
-        $code = $LASTEXITCODE
-        $lines | Set-Content "$directory\$size.log"
-        if ($code -ne 1 -or $lines[-1] -cnotmatch '^error 80070057 ') {
-            throw "Expected E_INVALIDARG for truncated XBF ($size bytes). See $directory\$size.log"
-        }
+        Assert-Rejected $part "$size"
     }
+    # The legacy compiler must emit a root plus separate dictionary and template streams.
+    $count = [BitConverter]::ToUInt32($bytes, $metadataEnd)
+    if ($count -lt 3) { throw "Expected deferred XBF streams, got $count" }
+    foreach ($index in 0, 1, 2) {
+        $invalid = $bytes.Clone()
+        $record = $metadataEnd + 4 + 8 * $index
+        [BitConverter]::GetBytes([uint32]::MaxValue).CopyTo($invalid, $record + 4)
+        Assert-Rejected $invalid "stream-$index"
+    }
+    $invalid = $bytes.Clone()
+    [BitConverter]::GetBytes([uint32]0).CopyTo($invalid, $metadataEnd + 12)
+    Assert-Rejected $invalid 'overlap'
 }
-if (!$FrozenM1Client) { Test-TruncatedXbf }
+if (!$FrozenM1Client) { Test-InvalidXbf }
 "Passed $($metadata.Channel) x64. Compared $($expected.Count) results from one client in separate processes. Frozen M1 client: $FrozenM1Client"
 $old

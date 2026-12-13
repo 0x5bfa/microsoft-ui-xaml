@@ -13,6 +13,7 @@ namespace mux::runtime
     struct Reader
     {
         std::span<uint8_t const> data;
+        uint32_t streamIndex{};
 
         auto take(size_t n)
         {
@@ -36,6 +37,19 @@ namespace mux::runtime
             std::wstring value(count, L'\0');
             std::memcpy(value.data(), bytes.data(), bytes.size());
             return hstring(value);
+        }
+
+        uint32_t number()
+        {
+            uint32_t value{};
+            for (unsigned shift = 0; shift <= 28; shift += 7)
+            {
+                auto byte = read<uint8_t>();
+                if (shift == 28 && (byte & 0xf0)) throw hresult_invalid_argument();
+                value |= uint32_t(byte & 0x7f) << shift;
+                if (!(byte & 0x80)) return value;
+            }
+            throw hresult_invalid_argument();
         }
 
         uint16_t stable()
@@ -84,9 +98,118 @@ namespace mux::runtime
         else throw hresult_not_implemented(L"XBF collection element type");
     }
 
-    struct Xbf
+    static hstring type_name(uint16_t type)
     {
+        switch (type)
+        {
+#include "WinUI.names.g.inl"
+        default: throw hresult_not_implemented(L"Unknown XBF type name");
+        }
+    }
+
+    static void set_type(Object const& owner, uint16_t id, uint16_t type)
+    {
+        TypeName value{ type_name(type), winrt::Windows::UI::Xaml::Interop::TypeKind::Metadata };
+        switch (id)
+        {
+#include "WinUI.typeSetters.g.inl"
+        default: throw hresult_not_implemented(L"Unknown XBF type property");
+        }
+    }
+
+    static void set_member(Object const& owner, uint16_t id, Object const& value)
+    {
+        switch (id)
+        {
+#include "WinUI.objectSetters.g.inl"
+        default: owner.as<xaml::DependencyObject>().SetValue(member(id), value);
+        }
+    }
+
+    struct Xbf : std::enable_shared_from_this<Xbf>
+    {
+        using Control = xaml::Controls::Control;
+        using Dictionary = xaml::ResourceDictionary;
+        using Element = xaml::FrameworkElement;
+        using Resources = std::vector<weak_ref<Dictionary>>;
+
         std::vector<hstring> strings;
+        std::vector<std::vector<uint8_t>> programs;
+
+        hstring string(Reader& input)
+        {
+            size_t index = input.read<uint16_t>() & 0x7fff;
+            if (index >= strings.size()) throw hresult_invalid_argument();
+            return strings[index];
+        }
+
+        Reader stream(uint32_t index, uint32_t offset = 0) const
+        {
+            if (index >= programs.size() || offset >= programs[index].size()) throw hresult_invalid_argument();
+            return { std::span(programs[index]).subspan(offset), index };
+        }
+
+        uint32_t deferred_stream(Reader& nodes)
+        {
+            auto index = nodes.number();
+            // The writer allocates a child stream after its parent. Reject back edges.
+            if (index <= nodes.streamIndex || index >= programs.size()) throw hresult_invalid_argument();
+            auto statics = nodes.number();
+            auto themes = nodes.number();
+            for (uint64_t count = uint64_t(statics) + themes; count; --count) string(nodes);
+            return index;
+        }
+
+        static Resources dictionaries(std::vector<Object> const& stack, Resources const& outer)
+        {
+            auto result = outer;
+            for (auto const& value : stack)
+            {
+                if (auto dictionary = value.try_as<Dictionary>()) result.emplace_back(dictionary);
+                else if (auto element = value.try_as<Element>()) result.emplace_back(element.Resources());
+            }
+            return result;
+        }
+
+        static Object lookup(Resources const& scope, Object const& key)
+        {
+            for (auto it = scope.rbegin(); it != scope.rend(); ++it)
+                if (auto dict = it->get(); dict && dict.HasKey(key)) return dict.Lookup(key);
+            throw hresult_out_of_bounds(L"Missing XBF resource");
+        }
+
+        void dictionary(Reader& nodes, Dictionary const& value, Resources const& scope)
+        {
+            auto index = deferred_stream(nodes);
+            auto version = nodes.number();
+            if (version != 12 && version != 10) throw hresult_not_implemented(L"XBF dictionary version");
+            auto dict = get_self<xaml::implementation::ResourceDictionary>(value);
+            auto entries = [&]
+            {
+                for (auto count = nodes.number(); count; --count)
+                {
+                    auto key = string(nodes);
+                    if (version == 12) nodes.read<uint64_t>(); // Hash is an optimization of the old reader.
+                    auto offset = nodes.number();
+                    stream(index, offset);
+                    auto create = [self = shared_from_this(), scope, index, offset](Dictionary const& owner)
+                    {
+                        auto resources = scope;
+                        resources.emplace_back(owner);
+                        return self->run(self->stream(index, offset), nullptr, nullptr, resources, true);
+                    };
+                    if (!dict->deferred.emplace(key, create).second) throw hresult_invalid_argument();
+                }
+            };
+            entries();
+            std::vector<hstring> eager;
+            for (auto count = nodes.number(); count; --count) eager.push_back(string(nodes));
+            if (version == 10) entries(); // Older streams keep implicit style keys separately.
+            if (nodes.number() || (version == 10 && nodes.number()) || nodes.number())
+                throw hresult_not_implemented(L"Conditional XBF dictionary entries");
+            for (auto const& key : eager) value.Lookup(box_value(key));
+        }
+
 
         Object constant(Reader& reader)
         {
@@ -96,14 +219,15 @@ namespace mux::runtime
             case 2: return box_value(true);
             case 3: return box_value(double(reader.read<float>()));
             case 4: return box_value(reader.read<int32_t>());
-            case 5:
-            {
-                auto index = reader.read<uint16_t>() & 0x7fff;
-                if (size_t(index) >= strings.size()) throw hresult_invalid_argument();
-                return box_value(strings[index]);
-            }
+            case 5: return box_value(string(reader));
             case 6: return box_value(xaml::Thickness{ reader.read<float>(), reader.read<float>(),
                 reader.read<float>(), reader.read<float>() });
+            case 8:
+            {
+                auto argb = reader.read<uint32_t>();
+                return box_value(winrt::Windows::UI::Color{
+                    uint8_t(argb >> 24), uint8_t(argb >> 16), uint8_t(argb >> 8), uint8_t(argb) });
+            }
             case 9: return box_value(reader.text());
             case 10: return box_value(hstring{});
             default: throw hresult_not_implemented(L"XBF constant");
@@ -131,12 +255,23 @@ namespace mux::runtime
             }
 
             auto count = streams.read<uint32_t>();
-            if (count != 1) throw hresult_not_implemented(L"Deferred XBF streams");
-            auto first = streams.read<uint32_t>();
-            auto lines = streams.read<uint32_t>();
-            if (lines < first) throw hresult_invalid_argument();
-            streams.take(first);
-            Reader nodes{ streams.take(lines - first) };
+            if (!count || count > streams.data.size() / 8) throw hresult_invalid_argument();
+            Reader offsets{ streams.take(size_t(count) * 8) };
+            uint32_t previous{};
+            for (uint32_t i = 0; i < count; ++i)
+            {
+                auto first = offsets.read<uint32_t>();
+                auto lines = offsets.read<uint32_t>();
+                if (first < previous || lines <= first || lines > streams.data.size()) throw hresult_invalid_argument();
+                auto data = streams.data.subspan(first, lines - first);
+                programs.emplace_back(data.begin(), data.end());
+                previous = lines;
+            }
+            if (run(stream(0), component, nullptr, {}, false) != component) throw hresult_invalid_argument();
+        }
+
+        Object run(Reader nodes, Object const& component, Control const& parent, Resources const& outer, bool single)
+        {
             auto connector = component.try_as<xaml::Markup::IComponentConnector>();
             std::vector<Object> stack;
             Object pending{ nullptr };
@@ -175,26 +310,81 @@ namespace mux::runtime
                     break;
                 }
                 case 13: current().as<xaml::FrameworkElement>().Name(unbox_value<hstring>(constant(nodes))); break;
-                case 26:
+                case 15: // SetCustomRuntimeData
+                    dictionary(nodes, current().as<Dictionary>(), dictionaries(stack, outer));
+                    break;
+                case 17: // SetDeferredProperty on a framework template.
                 {
-                    auto dp = member(nodes.stable());
-                    current().as<xaml::DependencyObject>().SetValue(dp, constant(nodes));
+                    nodes.stable();
+                    auto index = deferred_stream(nodes);
+                    auto scope = dictionaries(stack, outer);
+                    auto templ = current().as<xaml::Controls::ControlTemplate>();
+                    get_self<xaml::Controls::implementation::ControlTemplate>(templ)->build =
+                        [self = shared_from_this(), index, scope](Control const& control)
+                        {
+                            return self->run(self->stream(index), nullptr, control, scope, false).as<Visual>();
+                        };
                     break;
                 }
-                case 33: pending = current(); stack.pop_back(); break;
+                case 26: case 27:
+                {
+                    auto id = nodes.stable();
+                    set_member(current(), id, constant(nodes));
+                    break;
+                }
+                case 28:
+                {
+                    auto id = nodes.stable();
+                    set_member(current(), id, member(nodes.stable()));
+                    break;
+                }
+                case 29:
+                {
+                    auto id = nodes.stable();
+                    set_type(current(), id, nodes.stable());
+                    break;
+                }
+                case 30:
+                {
+                    auto id = nodes.stable();
+                    set_member(current(), id, lookup(dictionaries(stack, outer), constant(nodes)));
+                    break;
+                }
+                case 31:
+                {
+                    if (!parent) throw hresult_invalid_argument();
+                    auto target = member(nodes.stable());
+                    auto source = member(nodes.stable());
+                    get_self<xaml::Controls::implementation::Control>(parent)->template_binding(
+                        current().as<Element>(), target, source);
+                    break;
+                }
+                case 36:
+                {
+                    auto dp = member(nodes.stable());
+                    auto key = unbox_value<hstring>(constant(nodes));
+                    get_self<xaml::implementation::FrameworkElement>(current().as<Element>())->SetThemeResourceBinding(dp, key);
+                    break;
+                }
+                case 33:
+                    pending = current();
+                    stack.pop_back();
+                    if (single && stack.empty()) return pending;
+                    break;
                 case 2: current(); stack.pop_back(); break;
                 case 8:
                     append(current(), pending);
                     pending = nullptr;
                     break;
                 case 7:
-                    current().as<xaml::DependencyObject>().SetValue(member(nodes.stable()), pending);
+                    set_member(current(), nodes.stable(), pending);
                     pending = nullptr;
                     break;
                 default: throw hresult_not_implemented(L"Unsupported XBF node");
                 }
             }
-            if (!stack.empty() || pending != component) throw hresult_invalid_argument();
+            if (!stack.empty() || !pending) throw hresult_invalid_argument();
+            return pending;
         }
     };
 }
@@ -223,6 +413,6 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         std::vector<uint8_t> bytes(static_cast<size_t>(size));
         stream.seekg(0);
         if (!stream.read(reinterpret_cast<char*>(bytes.data()), bytes.size())) throw hresult_invalid_argument();
-        mux::runtime::Xbf{}.load(component, { bytes });
+        std::make_shared<mux::runtime::Xbf>()->load(component, { bytes });
     }
 }

@@ -11,7 +11,8 @@ internal sealed record Property(
     string Name, string Type, bool Writable, string? AttachedTarget, bool ExcludeFromVisualTree,
     string? Default, string? Validate, bool HasIdentifier);
 
-internal sealed record RuntimeClass(string Name, string Base, IReadOnlyList<Property> Properties)
+internal sealed record RuntimeClass(string Name, string Base, IReadOnlyList<Property> Properties,
+    IReadOnlySet<string> PublicSetters)
 {
     public string ShortName => Name[(Name.LastIndexOf('.') + 1)..];
     public string Namespace => "winrt::" + Name[..Name.LastIndexOf('.')].Replace(".", "::");
@@ -93,12 +94,16 @@ internal static class Model
         }
 
         var fields = new List<Property>();
+        var setters = new HashSet<string>(StringComparer.Ordinal);
         bool allFields = source.Attributes(handle).Any(a => a.Name == Mux + "NeedsDependencyPropertyFieldAttribute");
         var members = new SortedSet<string>(StringComparer.Ordinal);
         foreach (var (name, ph) in properties)
         {
             var p = md.GetPropertyDefinition(ph);
             var access = p.GetAccessors();
+            if (!access.Setter.IsNil && !IsStatic(access.Setter) &&
+                (md.GetMethodDefinition(access.Setter).Attributes & MethodAttributes.MemberAccessMask) == MethodAttributes.Public)
+                setters.Add(name);
             if (name.EndsWith("Property", StringComparison.Ordinal) && p.DecodeSignature(source, null).ReturnType == Identifier && IsStatic(access.Getter))
             {
                 if (!access.Setter.IsNil) throw new InvalidDataException($"{owner}.{name}: mutable DP identifier");
@@ -165,6 +170,6 @@ internal static class Model
                 !(name.EndsWith("Property", StringComparison.Ordinal) && members.Contains(name[..^8])))
                 throw new InvalidDataException($"{owner}.{name}: authoring attribute on a non-DP");
         }
-        return new RuntimeClass(owner, source.Name(type.BaseType), fields);
+        return new RuntimeClass(owner, source.Name(type.BaseType), fields, setters);
     }
 }

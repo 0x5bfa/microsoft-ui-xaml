@@ -17,10 +17,11 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         List MergedDictionaries() { return merged; }
         Map ThemeDictionaries() { return themes; }
         Object Lookup(Object const& key);
-        uint32_t Size() { return uint32_t(items.size()); }
+        uint32_t Size() { return uint32_t(items.size() + deferred.size()); }
         bool HasKey(Object const& key);
         auto GetView()
         {
+            while (!deferred.empty()) Lookup(box_value(deferred.begin()->first));
             auto map = single_threaded_map<Object, Object>();
             for (auto& [name, item] : items) map.Insert(box_value(name), item.get());
             return map.GetView();
@@ -28,8 +29,11 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         auto First() { return GetView().First(); }
         bool Insert(Object const& key, Object const& value);
         void Remove(Object const& key);
-        void Clear() { items.clear(); refresh(); }
+        void Clear() { items.clear(); deferred.clear(); refresh(); }
         void refresh();
+        using Create = std::function<Object(Xaml::ResourceDictionary const&)>;
+        std::map<hstring, Create> deferred;
+        std::set<hstring> realizing;
         void watch(Xaml::FrameworkElement const&);
         Uri source{ nullptr };
         List merged = single_threaded_vector<Xaml::ResourceDictionary>();

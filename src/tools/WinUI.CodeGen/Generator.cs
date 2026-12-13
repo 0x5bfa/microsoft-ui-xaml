@@ -275,6 +275,9 @@ internal sealed class Generator(GenerationInput input)
         var properties = new StringBuilder();
         var constructors = new StringBuilder();
         var collections = new StringBuilder();
+        var typeNames = new StringBuilder();
+        var typeSetters = new StringBuilder();
+        var objectSetters = new StringBuilder();
         var activators = new StringBuilder();
         var emitted = new HashSet<string>(StringComparer.Ordinal);
         var components = input.Components.ToDictionary(c => c.Name);
@@ -290,14 +293,29 @@ internal sealed class Generator(GenerationInput input)
                 var header = new StringBuilder();
                 EmitProperties(model, header, properties);
                 files.Add($"{stem}.mux.g.h", header.ToString());
-                // XBF also reads non-DP collection properties before AddToCollection.
-                foreach (var getter in Declarations(Path.Combine(input.Templates, stem + ".h")))
+            }
+            if (typeIds.TryGetValue(name, out var typeId) && typeId != 0)
+                typeNames.AppendLine($"case {typeId}: return L\"{model.Name}\";");
+            // Non-DP properties in a node stream use the projected accessor.
+            var accessors = Declarations(Path.Combine(input.Templates, stem + ".h")).ToArray();
+            foreach (var method in accessors)
+            {
+                if (method.Static || (!component.Handwritten && component.Implemented?.Contains(method.Name) != true) ||
+                    !propertyIds.TryGetValue(name + "_" + method.Name, out var id) || id == 0) continue;
+                var access = $"owner.as<{model.Namespace}::{name}>().{method.Name}";
+                if (method.Parameters.Length == 0 && (method.ReturnType.EndsWith("Collection", StringComparison.Ordinal) ||
+                    method.ReturnType.EndsWith("::ResourceDictionary", StringComparison.Ordinal)))
+                    collections.AppendLine($"case {id}: return {access}();");
+                if (!model.PublicSetters.Contains(method.Name)) continue;
+                if (method.Parameters.StartsWith("winrt::Windows::UI::Xaml::Interop::TypeName const& ", StringComparison.Ordinal))
+                    typeSetters.AppendLine($"case {id}: {access}(value); return;");
+                if (method.ReturnType == "void" && method.Parameters.Contains(" const& ", StringComparison.Ordinal))
                 {
-                    if (getter.Static || getter.Parameters.Length != 0 ||
-                        !getter.ReturnType.EndsWith("Collection", StringComparison.Ordinal) ||
-                        component.Implemented?.Contains(getter.Name) != true ||
-                        !propertyIds.TryGetValue(name + "_" + getter.Name, out var id) || id == 0) continue;
-                    collections.AppendLine($"case {id}: return owner.as<{model.Namespace}::{name}>().{getter.Name}();");
+                    string type = method.Parameters.Split(' ')[0];
+                    if (type.StartsWith("winrt::", StringComparison.Ordinal) &&
+                        classes.ContainsKey(type[7..].Replace("::", ".")) &&
+                        accessors.Any(g => g.Name == method.Name && g.Parameters.Length == 0 && g.ReturnType == type))
+                        objectSetters.AppendLine($"case {id}: {access}(value.as<{type}>()); return;");
                 }
             }
             includes.AppendLine($"#include \"{component.Header}\"");
@@ -347,6 +365,9 @@ internal sealed class Generator(GenerationInput input)
             """);
         files.Add("WinUI.xbf.g.inl", constructors.ToString());
         files.Add("WinUI.collections.g.inl", collections.ToString());
+        files.Add("WinUI.names.g.inl", typeNames.ToString());
+        files.Add("WinUI.typeSetters.g.inl", typeSetters.ToString());
+        files.Add("WinUI.objectSetters.g.inl", objectSetters.ToString());
         files.Add("unported.txt", string.Join("\n", pending));
     }
 
