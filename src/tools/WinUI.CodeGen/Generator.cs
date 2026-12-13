@@ -22,6 +22,7 @@ internal sealed class Generator(GenerationInput input)
     private readonly List<string> pending = [];
     private readonly SortedDictionary<ushort, string> typeNamesById = [];
     private readonly HashSet<string> enums = new(StringComparer.Ordinal);
+    private readonly HashSet<string> interfaces = new(StringComparer.Ordinal);
     private readonly Dictionary<string, ushort> typeIds = ReadTable(input.Tables, "Type");
     private readonly Dictionary<string, ushort> propertyIds = ReadTable(input.Tables, "Property");
 
@@ -76,7 +77,9 @@ internal sealed class Generator(GenerationInput input)
             foreach (var handle in source.Reader.TypeDefinitions)
             {
                 string name = source.Name(handle);
-                if (source.Name(source.Reader.GetTypeDefinition(handle).BaseType) == "System.Enum")
+                var definition = source.Reader.GetTypeDefinition(handle);
+                if ((definition.Attributes & System.Reflection.TypeAttributes.Interface) != 0) interfaces.Add(name);
+                if (source.Name(definition.BaseType) == "System.Enum")
                     enums.Add(name);
                 // Deferred template targets can be named before their classes are activated.
                 string shortName = name[(name.LastIndexOf('.') + 1)..];
@@ -291,6 +294,7 @@ internal sealed class Generator(GenerationInput input)
         var objectSetters = new StringBuilder();
         var activators = new StringBuilder();
         var emitted = new HashSet<string>(StringComparer.Ordinal);
+        var setterEnums = new HashSet<string>(StringComparer.Ordinal);
         var components = input.Components.ToDictionary(c => c.Name);
         void Visit(Component component)
         {
@@ -331,10 +335,21 @@ internal sealed class Generator(GenerationInput input)
                 if (method.ReturnType == "void" && method.Parameters.Contains(" const& ", StringComparison.Ordinal))
                 {
                     string type = method.Parameters.Split(' ')[0];
-                    if (type.StartsWith("winrt::", StringComparison.Ordinal) &&
-                        classes.ContainsKey(type[7..].Replace("::", ".")) &&
-                        accessors.Any(g => g.Name == method.Name && g.Parameters.Length == 0 && g.ReturnType == type))
-                        objectSetters.AppendLine($"case {id}: {access}(value.as<{type}>()); return;");
+                    if (!accessors.Any(g => g.Name == method.Name && g.Parameters.Length == 0 && g.ReturnType == type))
+                        continue;
+                    string projected = type.StartsWith("winrt::", StringComparison.Ordinal) ? type[7..].Replace("::", ".") : type;
+                    if (enums.Contains(projected)) setterEnums.Add(projected);
+                    string? argument = projected switch
+                    {
+                        "Windows.Foundation.IInspectable" => "value",
+                        "Microsoft.UI.Xaml.PropertyPath" => "property_path(value)",
+                        "hstring" => "unbox_value<hstring>(value)",
+                        _ when enums.Contains(projected) => $"unbox_value<{type}>(value)",
+                        _ when classes.ContainsKey(projected) || interfaces.Contains(projected) => $"value.as<{type}>()",
+                        _ => null
+                    };
+                    if (argument != null)
+                        objectSetters.AppendLine($"case {id}: {access}({argument}); return;");
                 }
             }
             includes.AppendLine($"#include \"{component.Header}\"");
@@ -390,10 +405,7 @@ internal sealed class Generator(GenerationInput input)
             symbols.AppendLine($"inline constexpr uint16_t {name} = {typeIds[name]};");
         foreach (var name in new[] { "VisualStateManager_VisualStateGroups", "Storyboard_Children",
             "Storyboard_TargetName", "Storyboard_TargetProperty", "ObjectAnimationUsingKeyFrames_KeyFrames",
-            "ObjectKeyFrame_KeyTime", "ObjectKeyFrame_Value", "Setter_Target", "Setter_Value",
-            "RelativeSource_Mode", "Binding_Path", "Binding_Mode", "Binding_RelativeSource", "Binding_ElementName",
-            "Binding_Converter", "Binding_ConverterLanguage", "Binding_ConverterParameter", "Binding_Source",
-            "Binding_FallbackValue", "Binding_TargetNullValue", "Binding_UpdateSourceTrigger" })
+            "ObjectKeyFrame_KeyTime", "ObjectKeyFrame_Value", "Setter_Target", "Setter_Value" })
             symbols.AppendLine($"inline constexpr uint16_t {name} = {propertyIds[name]};");
         files.Add("WinUI.states.g.inl", symbols.ToString());
         var scalars = new StringBuilder();
@@ -405,8 +417,7 @@ internal sealed class Generator(GenerationInput input)
         files.Add("WinUI.scalars.g.inl", scalars.ToString());
         var constants = new StringBuilder();
         foreach (var name in classes.Values.SelectMany(c => c.Properties).Select(p => p.Type)
-            .Concat(new[] { "Microsoft.UI.Xaml.Data.RelativeSourceMode", "Microsoft.UI.Xaml.Data.BindingMode",
-                "Microsoft.UI.Xaml.Data.UpdateSourceTrigger" })
+            .Concat(setterEnums)
             .Where(enums.Contains).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal))
         {
             string shortName = name[(name.LastIndexOf('.') + 1)..];

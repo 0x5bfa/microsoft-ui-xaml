@@ -240,33 +240,17 @@ namespace mux::runtime
         return std::chrono::hours(hours) + std::chrono::minutes(minutes) + Duration(std::llround(seconds * 10000000));
     }
 
+    static xaml::PropertyPath property_path(Object const& value)
+    {
+        if (auto text = value.try_as<hstring>()) return xaml::PropertyPath(*text);
+        return value.as<xaml::PropertyPath>();
+    }
+
     static void set_member(Object const& owner, uint16_t id, Object const& value)
     {
-        if (id == symbols::Binding_Path)
-            if (auto text = value.try_as<hstring>())
-            {
-                owner.as<xaml::Data::Binding>().Path(xaml::PropertyPath(*text));
-                return;
-            }
         switch (id)
         {
 #include "WinUI.objectSetters.g.inl"
-        case symbols::RelativeSource_Mode:
-            owner.as<xaml::Data::RelativeSource>().Mode(unbox_value<xaml::Data::RelativeSourceMode>(value));
-            return;
-        case symbols::Binding_Mode:
-            owner.as<xaml::Data::Binding>().Mode(unbox_value<xaml::Data::BindingMode>(value));
-            return;
-        case symbols::Binding_UpdateSourceTrigger:
-            owner.as<xaml::Data::Binding>().UpdateSourceTrigger(unbox_value<xaml::Data::UpdateSourceTrigger>(value));
-            return;
-        case symbols::Binding_Source: owner.as<xaml::Data::Binding>().Source(value); return;
-        case symbols::Binding_ElementName: owner.as<xaml::Data::Binding>().ElementName(unbox_value<hstring>(value)); return;
-        case symbols::Binding_Converter: owner.as<xaml::Data::Binding>().Converter(value.as<xaml::Data::IValueConverter>()); return;
-        case symbols::Binding_ConverterLanguage: owner.as<xaml::Data::Binding>().ConverterLanguage(unbox_value<hstring>(value)); return;
-        case symbols::Binding_ConverterParameter: owner.as<xaml::Data::Binding>().ConverterParameter(value); return;
-        case symbols::Binding_FallbackValue: owner.as<xaml::Data::Binding>().FallbackValue(value); return;
-        case symbols::Binding_TargetNullValue: owner.as<xaml::Data::Binding>().TargetNullValue(value); return;
         default:
             if (id == xaml::implementation::FrameworkElement::StyleDescriptor.xbfProperty)
                 get_self<xaml::implementation::FrameworkElement>(owner.as<xaml::FrameworkElement>())->set_parsed_style(value);
