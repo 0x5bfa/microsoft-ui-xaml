@@ -16,5 +16,10 @@
   "Media.PathGeometry": "",
   "Media.GeometryGroup": "",
   "Media.EllipseGeometry": "@auto",
-  "Media.LineGeometry": "@auto"
+  "Media.LineGeometry": "@auto",
+  "Shapes.Ellipse": "",
+  "Shapes.Line": "",
+  "Shapes.Path": "",
+  "Shapes.Polygon": "",
+  "Shapes.Polyline": ""
 }

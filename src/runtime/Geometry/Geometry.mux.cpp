@@ -112,7 +112,8 @@ namespace mux::runtime::geometry
                 return result;
             }
             com_ptr<ID2D1RoundedRectangleGeometry> result;
-            auto rounded = D2D1::RoundedRect(rect, std::abs(rx), std::abs(ry));
+            auto rounded = D2D1::RoundedRect(rect, std::min(std::abs(rx), (rect.right - rect.left) / 2),
+                std::min(std::abs(ry), (rect.bottom - rect.top) / 2));
             check_hresult(factory->CreateRoundedRectangleGeometry(rounded, result.put()));
             return result;
         };
@@ -328,7 +329,7 @@ namespace mux::runtime::geometry
 
     Outline polygon(media::PointCollection const& points, bool closed, media::FillRule rule)
     {
-        if (!points || !points.Size()) return {};
+        if (!points || points.Size() < 2) return {};
         Figure figure{ xy(points.GetAt(0)), true, closed };
         for (uint32_t i = 1, count = points.Size(); i < count; ++i)
             figure.segments.emplace_back(xy(points.GetAt(i)));

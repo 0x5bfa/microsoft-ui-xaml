@@ -9,13 +9,10 @@ namespace winrt::Microsoft::UI::Xaml::Shapes::implementation
 {
     struct Rectangle : generated::RectangleT<Rectangle>
     {
-        void paint(Surface& surface, Rect const& rect, double opacity) override
+        bool uses_layout_size() const override { return true; }
+        Outline outline(Size size, Subscriptions&) override
         {
-            auto stroke = Stroke();
-            double t = stroke ? std::max(0., StrokeThickness()) : 0.;
-            double radius = std::max(0., std::min(RadiusX(), RadiusY()));
-            surface.box(rect, Fill(), stroke, Xaml::Thickness{ t, t, t, t }, opacity,
-                Xaml::CornerRadius{ radius, radius, radius, radius }, Controls::BackgroundSizing::OuterBorderEdge);
+            return mux::runtime::geometry::rectangle(outline_rect(size, true), float(RadiusX()), float(RadiusY()));
         }
     };
 }
