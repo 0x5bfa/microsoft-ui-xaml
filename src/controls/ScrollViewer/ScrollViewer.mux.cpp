@@ -312,6 +312,66 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             args.Handled(ChangeView(nullptr, snap(false, y), nullptr, true));
     }
 
+    void ScrollViewer::OnBringIntoViewRequested(Xaml::BringIntoViewRequestedEventArgs const& args)
+    {
+        auto target = args.TargetElement();
+        if (args.Handled() || !target || target == self()) return;
+        Visual port = presenter.get();
+        if (!port) port = self();
+        auto ancestor = target;
+        while (ancestor && ancestor != port)
+        {
+            if (ancestor.Visibility() == Xaml::Visibility::Collapsed) return;
+            ancestor = node(ancestor).visual_parent();
+        }
+        if (!ancestor) return;
+
+        // Transform to the viewport once. This already includes the current zoom
+        // and scroll offsets, even when the target is in a nested scroll viewer.
+        auto rect = target.TransformToVisual(port).TransformBounds(args.TargetRect());
+        auto move = [](float& start, float& length, double page, double ratio, double current, double range,
+            double& extra)
+        {
+            double delta{};
+            if (!std::isnan(ratio)) delta = start + (length - page) * ratio;
+            else
+            {
+                // For an oversized target, expose its nearest edge without
+                // moving a target that already spans the entire viewport.
+                auto end = double(start) + length - page;
+                if (start < 0 && end < 0) delta = std::max(double(start), end);
+                if (start > 0 && end > 0) delta = std::min(double(start), end);
+            }
+            auto aligned = std::clamp(current + delta, 0., range);
+            auto destination = std::clamp(aligned - extra, 0., range);
+            extra -= aligned - destination;
+            start -= float(aligned - current);
+            length = std::min(length, float(page));
+            return destination;
+        };
+        auto dx = args.HorizontalOffset(), dy = args.VerticalOffset();
+        double left = HorizontalOffset(), top = VerticalOffset();
+        if (HorizontalScrollMode() != ScrollMode::Disabled && HorizontalScrollBarVisibility() != ScrollBarVisibility::Disabled)
+            left = move(rect.X, rect.Width, ViewportWidth(), args.HorizontalAlignmentRatio(), left, ScrollableWidth(), dx);
+        if (VerticalScrollMode() != ScrollMode::Disabled && VerticalScrollBarVisibility() != ScrollBarVisibility::Disabled)
+            top = move(rect.Y, rect.Height, ViewportHeight(), args.VerticalAlignmentRatio(), top, ScrollableHeight(), dy);
+        if (left != HorizontalOffset() || top != VerticalOffset())
+            ChangeView(left, top, nullptr, !args.AnimationDesired());
+
+        // The UIElement route continues to the outer scroller. Pass only the
+        // residual offset so nested viewers do not apply the same shift twice.
+        if (rect.X + rect.Width < 0 || rect.Y + rect.Height < 0 || rect.X > ViewportWidth() || rect.Y > ViewportHeight())
+        {
+            args.Handled(true);
+            return;
+        }
+        if (port != self()) rect = port.TransformToVisual(self()).TransformBounds(rect);
+        args.TargetElement(self());
+        args.TargetRect(rect);
+        args.HorizontalOffset(dx);
+        args.VerticalOffset(dy);
+    }
+
     void ScrollViewer::RegisterAnchorCandidate(Visual const& child)
     {
         if (!child) throw hresult_invalid_argument();

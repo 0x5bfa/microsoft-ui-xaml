@@ -36,6 +36,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void ZoomToFactor(float scale) { ChangeView(nullptr, nullptr, scale, true); }
         void InvalidateScrollInfo() { InvalidateMeasure(); }
         void OnApplyTemplate() override;
+        void OnBringIntoViewRequested(Xaml::BringIntoViewRequestedEventArgs const&) override;
         Size MeasureOverride(Size const&) override;
         Size ArrangeOverride(Size const&) override;
         Rect viewport{ 0, 0, INFINITY, INFINITY };
