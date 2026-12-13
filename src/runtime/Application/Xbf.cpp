@@ -20,6 +20,7 @@
 #include "runtime/VisualStateGroup/VisualStateGroup.mux.h"
 #include "runtime/VisualStateManager/VisualStateManager.mux.h"
 #include "runtime/WinRT/Host.h"
+#include "runtime/XamlReader/Syntax.h"
 #include "runtime/XamlTypeInfo/Metadata.h"
 #include "runtime/TextElement/TextElement.mux.h"
 #include "WinUI.projections.g.h"
@@ -218,9 +219,15 @@ namespace mux::runtime
         }
     }
 
+    static Property const* stable_property(uint16_t id)
+    {
+        for (auto key : properties) if (id && key->xbfProperty == id) return key;
+        return nullptr;
+    }
+
     static Identifier member(uint16_t id)
     {
-        for (auto key : properties) if (id && key->xbfProperty == id) return property(*key);
+        if (auto key = stable_property(id)) return property(*key);
         throw hresult_not_implemented(L"Unknown XBF property " + to_hstring(id));
     }
 
@@ -244,6 +251,13 @@ namespace mux::runtime
     {
         switch (type)
         {
+        case symbols::Boolean: return L"Boolean";
+        case symbols::Double: return L"Double";
+        case symbols::Int32: return L"Int32";
+        case symbols::String: return L"String";
+        case symbols::Uri: return L"Windows.Foundation.Uri";
+        case symbols::Color: return L"Windows.UI.Color";
+        case symbols::Point: return L"Windows.Foundation.Point";
 #include "WinUI.names.g.inl"
         default: throw hresult_not_implemented(L"Unknown XBF type name");
         }
@@ -438,6 +452,55 @@ namespace mux::runtime
             return value;
         }
 
+        xaml::Markup::IXamlMember member_info(uint16_t id)
+        {
+            if (!(id & 0x8000)) return local_member(id);
+            if (auto key = stable_property(id & 0x7fff)) return markup::target_member(property(*key));
+            // Projected accessors without a DP have their own generated setters.
+            return nullptr;
+        }
+
+        Object member_value(Object const& owner, xaml::Markup::IXamlMember const& field, Object const& value)
+        {
+            if (!field || !value) return value;
+            auto type = field.Type();
+            if (auto setter = owner.try_as<xaml::Setter>(); setter && setter.Property() && field.Name() == L"Value")
+                type = markup::target_member(setter.Property()).Type();
+            if (auto text = value.try_as<hstring>()) return markup::syntax::typed_literal(type, *text, baseUri);
+            // XBF stores both Single and Double as a 32-bit float. The reader
+            // normally boxes a Double, so restore Single for typed WinRT setters.
+            if (type && (type.FullName() == L"Single" || type.FullName() == L"Windows.Foundation.IReference`1<Single>"))
+                if (auto number = value.try_as<double>()) return box_value(static_cast<float>(*number));
+            return value;
+        }
+
+        Object scalar_value(Reader& nodes)
+        {
+            auto token = nodes.read<uint16_t>();
+            auto stable = uint16_t(token & 0x7fff);
+            if ((token & 0x8000) && !nodes.data.empty() && nodes.data.front() == 11)
+            {
+                nodes.read<uint8_t>();
+                if (nodes.read<uint16_t>() != stable) throw hresult_invalid_argument(L"Mismatched XBF enum type");
+                return enum_value(stable, nodes.read<uint32_t>());
+            }
+            auto value = constant(nodes);
+            if (auto text = value.try_as<hstring>())
+            {
+                auto name = token & 0x8000 ? type_name(stable) : at(types, token);
+                if (name == L"Windows.Foundation.Uri" && baseUri)
+                    return winrt::Windows::Foundation::Uri(baseUri.AbsoluteUri(), *text);
+                if (!(token & 0x8000) && std::wstring_view(name).find(L'.') != std::wstring_view::npos &&
+                    !std::wstring_view(name).starts_with(L"Windows."))
+                    return markup::syntax::typed_literal(local_type(token), *text, baseUri);
+                return markup::syntax::literal(markup::syntax::type_name(name), *text);
+            }
+            if (token & 0x8000) return convert(stable, value);
+            auto const& name = at(types, token);
+            if (name == L"Single") return box_value(static_cast<float>(unbox_value<double>(value)));
+            throw hresult_invalid_argument(L"Invalid XBF scalar " + name);
+        }
+
         hstring type_reference(Reader& nodes) const
         {
             auto type = nodes.read<uint16_t>();
@@ -473,8 +536,7 @@ namespace mux::runtime
                 auto stable = uint16_t(id & 0x7fff);
                 // Members such as Border.Child use the projected setter. They
                 // have no public DP identifier or template value slot.
-                if (std::none_of(std::begin(properties), std::end(properties),
-                    [stable](auto key) { return stable && key->xbfProperty == stable; }))
+                if (!stable_property(stable))
                 {
                     auto apply = [weak = make_weak(target.as<Element>()), stable](
                         xaml::DependencyObject const& owner, Identifier const& key)
@@ -676,6 +738,8 @@ namespace mux::runtime
                 }
                 else
                 {
+                    if (auto text = payload.try_as<hstring>())
+                        payload = markup::syntax::typed_literal(markup::target_member(property).Type(), *text, baseUri);
                     auto value = converted_value(descriptor(property).xbfProperty, payload);
                     // Setter.Value is projected as an integer for FontWeight. The
                     // destination property receives the WinRT value type.
@@ -1111,8 +1175,7 @@ namespace mux::runtime
                 }
                 case 21: case 22: case 24: case 25: // Constant or type-converted value
                 {
-                    auto type = nodes.stable();
-                    stack.push_back(convert(type, constant(nodes)));
+                    stack.push_back(scalar_value(nodes));
                     break;
                 }
                 case 19: // PushScopeGetValue
@@ -1206,7 +1269,11 @@ namespace mux::runtime
                 case 26: case 27:
                 {
                     auto id = nodes.read<uint16_t>();
-                    set(current(), id, constant(nodes));
+                    auto value = constant(nodes);
+                    auto target = current();
+                    if (op == 27 && (value.try_as<hstring>() || value.try_as<double>()))
+                        value = member_value(target, member_info(id), value);
+                    set(target, id, value);
                     break;
                 }
                 case 28:
@@ -1217,8 +1284,10 @@ namespace mux::runtime
                 }
                 case 29:
                 {
-                    auto id = nodes.stable();
-                    set_type(current(), id, type_reference(nodes));
+                    auto id = nodes.read<uint16_t>();
+                    auto name = type_reference(nodes);
+                    if (id & 0x8000) set_type(current(), id & 0x7fff, name);
+                    else set(current(), id, box_value(markup::syntax::type_name(name)));
                     break;
                 }
                 case 30:

@@ -70,6 +70,7 @@ namespace mux::runtime::markup::syntax
     };
 
     Object literal(TypeName const& type, hstring const& value);
+    Object typed_literal(Type const& type, hstring const& value, winrt::Windows::Foundation::Uri const& base);
     TypeName type_name(hstring const& full);
     uint16_t stable_type(Text full);
 }

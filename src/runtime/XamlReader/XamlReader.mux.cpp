@@ -133,16 +133,7 @@ namespace mux::runtime::markup::syntax
                 auto name = type.FullName();
                 if (name == name_of<TypeName>()) return box_value(type_name(full_name(scope, trim(text))));
                 if (name == name_of<Identifier>()) return identifier(property_path(scope, trim(text), style_type()));
-                if (name == name_of<Uri>()) return Uri(base.AbsoluteUri(), text);
-                if (name == name_of<xaml::TargetPropertyPath>())
-                {
-                    xaml::TargetPropertyPath path;
-                    path.Path(xaml::PropertyPath(text));
-                    return path;
-                }
-                if (Text(name).find(L'.') != Text::npos && !Text(name).starts_with(L"Microsoft.UI.") &&
-                    !Text(name).starts_with(L"Windows.")) return type.CreateFromString(text);
-                return literal(type.UnderlyingType(), text);
+                return typed_literal(type, text, base);
             }
 
             void assign(Object const& target, Member const& member, Object const& value)

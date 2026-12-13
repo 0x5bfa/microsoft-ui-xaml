@@ -556,4 +556,21 @@ namespace mux::runtime::markup::syntax
         if (type.Name == L"Double" && value == L"Auto") return box_value(double(NAN));
         return xaml::Markup::implementation::XamlBindingHelper::ConvertValue(type, box_value(value));
     }
+
+    Object typed_literal(Type const& type, hstring const& value, winrt::Windows::Foundation::Uri const& base)
+    {
+        using Uri = winrt::Windows::Foundation::Uri;
+        if (!type) throw hresult_invalid_argument();
+        auto name = type.FullName();
+        if (base && name == name_of<Uri>()) return Uri(base.AbsoluteUri(), value);
+        if (name == name_of<xaml::TargetPropertyPath>())
+        {
+            xaml::TargetPropertyPath path;
+            path.Path(xaml::PropertyPath(value));
+            return path;
+        }
+        if (Text(name).find(L'.') != Text::npos && !Text(name).starts_with(L"Microsoft.UI.") &&
+            !Text(name).starts_with(L"Windows.")) return type.CreateFromString(value);
+        return literal(type.UnderlyingType(), value);
+    }
 }
