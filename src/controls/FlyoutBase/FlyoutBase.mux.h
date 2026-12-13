@@ -9,6 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
     struct FlyoutBase : generated::FlyoutBaseT<FlyoutBase>
     {
+        static bool DefaultAllowFocusOnInteraction() { return true; }
         Xaml::XamlRoot XamlRoot() { return root.get(); }
         void XamlRoot(Xaml::XamlRoot const& value) { root = value; }
         void ShowAt(Xaml::FrameworkElement const&);

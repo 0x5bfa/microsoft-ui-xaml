@@ -177,7 +177,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
             close(true);
             throw;
         }
-        if (IsOpen() && Node::node(value).host() == owner &&
+        if (IsOpen() && AllowFocusOnInteraction() && Node::node(value).host() == owner &&
             (mode == FlyoutShowMode::Auto || mode == FlyoutShowMode::Standard)) owner->navigate(false, true);
         if (IsOpen())
         {

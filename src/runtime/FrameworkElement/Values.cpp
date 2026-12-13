@@ -412,6 +412,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     void FrameworkElement::context_changed()
     {
         auto owner = visual_parent().try_as<Element>();
+        update(AllowFocusOnInteractionDescriptor, Source::Inherited,
+            owner && !owner.AllowFocusOnInteraction() ? std::optional<Object>{ box_value(false) } : std::nullopt);
         update(DataContextDescriptor, Source::Inherited, owner ? std::optional<Object>{ owner.DataContext() } : std::nullopt);
         refresh_resources();
     }
@@ -431,6 +433,13 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             raise<winrt::Windows::Foundation::TypedEventHandler<Element, Xaml::DataContextChangedEventArgs>>(
                 L"Microsoft.UI.Xaml.FrameworkElement.DataContextChanged", element(), args);
             for (auto& child : children()) node(child).context_changed();
+        }
+        if (&key == &AllowFocusOnInteractionDescriptor)
+        {
+            auto inherited = unbox_value<bool>(value) ? std::nullopt : std::optional<Object>{ value };
+            for (auto const& child : children())
+                if (auto target = child.try_as<Element>())
+                    get_self<FrameworkElement>(target)->update(key, Source::Inherited, inherited);
         }
         if (&key == &RequestedThemeDescriptor) refresh_resources();
         if (&key == &ActualThemeDescriptor)

@@ -187,8 +187,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
             if (IsLightDismissEnabled() && !modal())
             {
                 auto element = next.try_as<Element>();
-                bool allowFocus = !element || element.AllowFocusOnInteraction() ||
-                    element.ReadLocalValue(AllowFocusOnInteractionProperty()) == unset_value();
+                bool allowFocus = !element || element.AllowFocusOnInteraction();
                 Visuals stops;
                 std::set<Visual> visited;
                 if (allowFocus) tab_stops(next, nullptr, stops, visited);

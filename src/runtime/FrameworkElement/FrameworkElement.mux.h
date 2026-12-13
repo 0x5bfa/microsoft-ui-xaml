@@ -12,6 +12,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         using Element = Xaml::FrameworkElement;
         using Dictionary = Xaml::ResourceDictionary;
         Element element() { return get_strong().as<Element>(); }
+        static bool DefaultAllowFocusOnInteraction() { return true; }
         static Xaml::ElementTheme DefaultActualTheme();
         static double DefaultWidth() { return NAN; }
         static double DefaultHeight() { return NAN; }
