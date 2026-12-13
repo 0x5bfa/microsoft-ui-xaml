@@ -1008,6 +1008,22 @@ namespace mux::runtime
                 case 20: // PushScopeCreateTypeBeginInit
                 {
                     auto type = nodes.read<uint16_t>();
+                    if (type == (0x8000 | symbols::NullExtension))
+                    {
+                        // x:Null has no projected instance. The consuming member or
+                        // dictionary receives a local null, never an unset value.
+                        auto end = nodes.read<uint8_t>();
+                        if (end != 33 && end != 40) throw hresult_invalid_argument(L"Invalid x:Null");
+                        leave_scope();
+                        if (single && stack.empty())
+                        {
+                            if (remaining) *remaining = nodes;
+                            return nullptr;
+                        }
+                        if (stack.empty()) throw hresult_invalid_argument();
+                        pending = nullptr;
+                        break;
+                    }
                     if (op == 23 && stack.empty() && component)
                     {
                         if (auto element = component.try_as<Element>())

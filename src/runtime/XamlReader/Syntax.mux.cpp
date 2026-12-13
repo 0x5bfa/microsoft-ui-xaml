@@ -538,6 +538,7 @@ namespace mux::runtime::markup::syntax
         if (!target) throw hresult_invalid_argument(field.Name());
         if (!target.IsCollection() && !target.IsDictionary() &&
             !Text(target.FullName()).starts_with(L"Windows.Foundation.Collections.IMap")) return false;
+        if (!field.IsReadOnly() && !child.directive(L"Key") && child.scope->directive(child.name, L"Null")) return false;
         return field.IsReadOnly() || child.is_text() || child.directive(L"Key") ||
             full_name(*child.scope, child.name) != target.FullName();
     }

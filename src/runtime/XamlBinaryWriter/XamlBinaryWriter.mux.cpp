@@ -23,7 +23,8 @@ namespace mux::runtime::markup::syntax
             SetName = 13, GetResourcePropertyBag = 14, CustomRuntimeData = 15, DeferredProperty = 17, PushNamespace = 18,
             GetValue = 19, PushType = 20, PushConstant = 21, PushConverted = 22, CreateType = 23,
             SetConstant = 26, SetConverted = 27, SetProperty = 28,
-            SetType = 29, StaticResource = 30, MarkupExtension = 32, End = 33, ThemeResource = 36
+            SetType = 29, StaticResource = 30, MarkupExtension = 32, End = 33, ThemeResource = 36,
+            EndProvideValue = 40
         };
 
         enum class Value : uint8_t
@@ -396,6 +397,14 @@ namespace mux::runtime::markup::syntax
             void emit(Program& out, Node const& node, Scope const* inherited)
             {
                 position = node.position;
+                if (node.scope->directive(node.name, L"Null"))
+                {
+                    auto keyed = node.directive(L"Key") != nullptr;
+                    if (!node.children.empty() || node.attributes.size() != size_t(keyed)) throw hresult_invalid_argument(node.name);
+                    out.node(Op::PushType, token(index::NullExtension, true));
+                    out.put(keyed ? Op::EndProvideValue : Op::End);
+                    return;
+                }
                 auto full = full_name(*node.scope, node.name);
                 auto info = lookup(full);
                 if (info && info.IsConstructible()) return object(out, node, info, inherited);
@@ -512,8 +521,10 @@ namespace mux::runtime::markup::syntax
                 else
                 {
                     emit(out, child, parent.scope.get());
-                    auto info = lookup(full_name(*child.scope, child.name));
-                    bool extension = info && (info.IsMarkupExtension() || info.FullName() == name_of<xaml::Data::Binding>());
+                    bool extension = child.scope->directive(child.name, L"Null");
+                    if (!extension)
+                        if (auto info = lookup(full_name(*child.scope, child.name)))
+                            extension = info.IsMarkupExtension() || info.FullName() == name_of<xaml::Data::Binding>();
                     out.node(extension ? Op::MarkupExtension : Op::SetValue, id);
                 }
             }
