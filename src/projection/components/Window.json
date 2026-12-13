@@ -3,5 +3,6 @@
   "WindowCreatedEventArgs": "*",
   "WindowEventArgs": "*",
   "WindowSizeChangedEventArgs": "*",
-  "WindowVisibilityChangedEventArgs": "*"
+  "WindowVisibilityChangedEventArgs": "*",
+  "XamlIsland": "*"
 }
