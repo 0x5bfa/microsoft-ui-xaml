@@ -1,4 +1,7 @@
 {
+  "Input.CanExecuteRequestedEventArgs": "*",
+  "Input.ExecuteRequestedEventArgs": "*",
+  "Input.XamlUICommand": "CanExecute Execute NotifyCanExecuteChanged",
   "Controls.CommandingContainer": "NotifyContextChanged",
   "Controls.CommandingContextChangedEventArgs": "*"
 }
