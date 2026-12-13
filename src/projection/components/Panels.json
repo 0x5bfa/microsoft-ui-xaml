@@ -8,5 +8,6 @@
   "Controls.VirtualizingPanel": "ItemContainerGenerator AddInternalChild InsertInternalChild RemoveInternalChildRange OnItemsChanged OnClearChildren BringIndexIntoView",
   "Controls.Primitives.OrientedVirtualizingPanel": "CanVerticallyScroll CanHorizontallyScroll ExtentWidth ExtentHeight ViewportWidth ViewportHeight HorizontalOffset VerticalOffset ScrollOwner LineUp LineDown LineLeft LineRight PageUp PageDown PageLeft PageRight MouseWheelUp MouseWheelDown MouseWheelLeft MouseWheelRight SetHorizontalOffset SetVerticalOffset MakeVisible AreHorizontalSnapPointsRegular AreVerticalSnapPointsRegular GetIrregularSnapPoints GetRegularSnapPoints GetInsertionIndexes",
   "Controls.CleanUpVirtualizedItemEventArgs": "*",
-  "Controls.VirtualizingStackPanel": "OnCleanUpVirtualizedItem"
+  "Controls.VirtualizingStackPanel": "OnCleanUpVirtualizedItem",
+  "Controls.WrapGrid": ""
 }

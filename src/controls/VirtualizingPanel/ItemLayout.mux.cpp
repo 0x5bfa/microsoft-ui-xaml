@@ -347,8 +347,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
         localStart = start;
         auto extra = options.buffer + options.cache * visible.Height / 2;
-        auto lower = virtualizing ? start - extra : -INFINITY;
-        auto upper = virtualizing ? finish + extra : INFINITY;
+        // WrapGrid keeps three lines before the viewport and four after it.
+        bool lineCache = options.requiresScroll && wrapping;
+        auto lower = virtualizing ? start - (lineCache ? 3 * stride : extra) : -INFINITY;
+        auto upper = virtualizing ? finish + (lineCache ? 4 * stride : extra) : INFINITY;
         firstVisible = lastVisible = firstCache = lastCache = -1;
         slots.clear();
         float length{}, breadth{};
