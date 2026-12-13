@@ -444,10 +444,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto scale = compositor.CreateVector3KeyFrameAnimation();
         auto duration = std::chrono::milliseconds(expanding ? 300 : 200);
         scale.Duration(duration);
-        Vector small{ 20.f / std::max(float(grid.ActualWidth()), 1.f), 20.f / std::max(float(grid.ActualHeight()), 1.f), 1 };
+        Vector smallScale{ 20.f / std::max(float(grid.ActualWidth()), 1.f), 20.f / std::max(float(grid.ActualHeight()), 1.f), 1 };
         Vector normal{ 1, 1, 1 };
-        scale.InsertKeyFrame(0, expanding ? Vector{ std::min(.01f, small.x), std::min(.01f, small.y), 1 } : normal);
-        scale.InsertKeyFrame(1, expanding ? normal : small, easing);
+        scale.InsertKeyFrame(0, expanding ? Vector{ std::min(.01f, smallScale.x), std::min(.01f, smallScale.y), 1 } : normal);
+        scale.InsertKeyFrame(1, expanding ? normal : smallScale, easing);
         view.StartAnimation(L"Scale", scale);
         if (auto body = m_contentRootGrid.get())
         {
