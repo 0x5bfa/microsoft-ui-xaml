@@ -1,10 +1,7 @@
 <!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
 <Project>
-  <!-- The compatibility check runs before the product packages are restored. -->
   <PropertyGroup>
-    <ImportDirectoryBuildProps>false</ImportDirectoryBuildProps>
-    <ImportDirectoryBuildTargets>false</ImportDirectoryBuildTargets>
-    <ArtifactsPath>$(MSBuildThisFileDirectory)..\..\..\artifacts\codegen</ArtifactsPath>
+    <WinUICandidateProject>true</WinUICandidateProject>
   </PropertyGroup>
   <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
   <PropertyGroup>

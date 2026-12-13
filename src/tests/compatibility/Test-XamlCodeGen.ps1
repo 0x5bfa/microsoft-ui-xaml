@@ -7,7 +7,7 @@ param([Parameter(Mandatory)] [string] $Candidate)
 $ErrorActionPreference = 'Stop'
 $Candidate = (Resolve-Path -LiteralPath $Candidate).Path
 $root = (Resolve-Path "$PSScriptRoot\..\..\..").Path
-$tool = "$root\artifacts\codegen\bin\WinUI.CodeGen\release\WinUI.CodeGen.dll"
+$tool = "$root\artifacts\winui\x64\Release\bin\WinUI.CodeGen\WinUI.CodeGen.dll"
 $settings = Get-Content "$Candidate\config.json" -Raw | ConvertFrom-Json
 $test = Join-Path $Candidate "validation/$([guid]::NewGuid().ToString('N'))"
 [void][IO.Directory]::CreateDirectory($test)

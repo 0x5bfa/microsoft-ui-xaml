@@ -1,0 +1,38 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project>
+  <PropertyGroup>
+    <Configurations>Debug;DebugFinal;Release;ReleaseFinal</Configurations>
+    <Platforms>x64</Platforms>
+    <Platform Condition="'$(Platform)' == ''">x64</Platform>
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <WinUIChannel>Preview</WinUIChannel>
+    <WinUIChannel Condition="$(Configuration.EndsWith('Final'))">Final</WinUIChannel>
+    <WinUIDebug>$(Configuration.StartsWith('Debug'))</WinUIDebug>
+    <WinUIRoot Condition="'$(WinUIRoot)' == ''">$(WinUIRepository)artifacts\winui\</WinUIRoot>
+    <WinUIOutput>$(WinUIRoot)x64\$(Configuration)\</WinUIOutput>
+    <WinUIBin>$(WinUIOutput)bin\</WinUIBin>
+    <WinUIObj>$(WinUIOutput)obj\$(MSBuildProjectName)\</WinUIObj>
+    <BaseIntermediateOutputPath>$(WinUIObj)</BaseIntermediateOutputPath>
+    <IntermediateOutputPath>$(WinUIObj)</IntermediateOutputPath>
+    <OutputPath>$(WinUIBin)$(MSBuildProjectName)\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
+    <WinUISdkVersion>10.0.26100.0</WinUISdkVersion>
+    <WindowsTargetPlatformVersion>$(WinUISdkVersion)</WindowsTargetPlatformVersion>
+    <WinUISdkRoot>$(MSBuildProgramFiles32)\Windows Kits\10\</WinUISdkRoot>
+    <WinUISdkBin>$(WinUISdkRoot)bin\$(WinUISdkVersion)\x64\</WinUISdkBin>
+    <WinUIUnion>$(WinUISdkRoot)UnionMetadata\$(WinUISdkVersion)</WinUIUnion>
+    <RestorePackagesPath Condition="'$(RestorePackagesPath)' == ''">$(NUGET_PACKAGES)</RestorePackagesPath>
+    <RestorePackagesPath Condition="'$(RestorePackagesPath)' == ''">$(UserProfile)\.nuget\packages</RestorePackagesPath>
+    <RestoreSources>https://api.nuget.org/v3/index.json;https://pkgs.dev.azure.com/shine-oss/microsoft-ui-xaml/_packaging/WinUI-Dependencies/nuget/v3/index.json</RestoreSources>
+    <WinUICache>$([MSBuild]::EnsureTrailingSlash('$(RestorePackagesPath)'))</WinUICache>
+    <WinUIDirectory>$(WinUIRepository)eng\build\</WinUIDirectory>
+    <WinUICandidate>$(WinUIOutput)candidate\</WinUICandidate>
+    <WinUITools>$(WinUIBin)WinUI.Compiler\</WinUITools>
+    <WinUICodeGen>$(WinUIBin)WinUI.CodeGen\WinUI.CodeGen.dll</WinUICodeGen>
+    <WinUIMetadata>$(WinUIOutput)metadata\</WinUIMetadata>
+    <WinUIClient>$(WinUIOutput)client\</WinUIClient>
+    <WinUIResources>$(WinUIOutput)resources\</WinUIResources>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,56 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project>
+    <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+        <Link>
+            <EnableCOMDATFolding>false</EnableCOMDATFolding>
+            <OptimizeReferences>false</OptimizeReferences>
+            <LinkIncremental>true</LinkIncremental>
+        </Link>
+    </ItemDefinitionGroup>
+    <Import Project="$(WinUIRepository)eng\configuration.arm64ec.targets" Condition="'$(Platform)'=='ARM64EC'"/>
+    <Import Project="$(WinUIRepository)eng\sdkconfig.targets" />
+    <Import Project="$(WinUIRepository)eng\crtstl.targets" Condition="('$(UseLocalSDK)' != 'true' and '$(ResourceOnlyDll)' != 'true') and '$(MSBuildProjectExtension)' == '.vcxproj'" />
+    <Import Project="$(WinUIRepository)eng\winuidetails.targets" />
+    <Import Project="$(WinUIRepository)eng\binplace.targets"/>
+    <Import Project="$(WinUIRepository)eng\externalbinaries.targets"/>
+    <Import Project="$(WinUIRepository)eng\midl.targets" Condition="'$(IsWinmdProject)' == 'true'" />
+    <Import Project="$(WinUIRepository)eng\winrtclassregistration.targets" Condition="'$(GenerateWinRTClassRegistration)' == 'true'" />
+    <Import Project="$(WinUIRepository)eng\packaging.targets" />
+    <Import Project="$(WinUIRepository)eng\usexamlcompiler.targets" Condition="'$(UseXamlCompiler)'=='true'" />
+    <Import Project="$(WinUIRepository)eng\testprojects.targets" Condition="'$(TestCode)'=='true'" />
+    <Import Project="$(WinUIRepository)eng\adhocapp.targets" Condition="'$(AdHocApp)'=='true'"/>
+    <Import Project="$(WinUIRepository)eng\graph.targets" Condition="'$(IsGraphBuild)' == 'true'" />
+    <Import Project="$(WinUIRepository)eng\projectcaching.targets" />
+    <Import Project="$(WinUIRepository)eng\lightup.targets" />
+	<Import Project="$(ProjectRoot)\eng\WebView2ProjectionWorkaround.targets" />
+
+    <!--
+      Since in Directory.Build.props we prevented C++/WinRT from automatically injecting /await, we
+      need to add /await:strict in order to allow C++17 projects to use C++20-compliant coroutines.
+
+      While strictly speaking it's overly broad to enable this for _all_ C++17 projects, there is no
+      harm in doing so as all the switch does is _enable_ compiler support for coroutines; if a project
+      doesn't use coroutines then the presence of the switch has no effect.
+    -->
+    <ItemDefinitionGroup Condition="'$(MSBuildProjectExtension)' == '.vcxproj'">
+        <ClCompile>
+            <AdditionalOptions Condition="'%(ClCompile.LanguageStandard)' == 'stdcpp17'">%(AdditionalOptions) /await:strict</AdditionalOptions>
+        </ClCompile>
+    </ItemDefinitionGroup>
+
+    <!--
+      Workaround for CS0016 build failures when CodeQL is active in the pipeline.
+
+      The CodeQL3000Init task sets the MSBuild property EmitCompilerGeneratedFiles=true so that
+      Roslyn writes source-generator output to disk for static analysis. The SDK target
+      CreateCompilerGeneratedFilesOutputPath (in Microsoft.Managed.Core.targets) creates the
+      required '$(CompilerGeneratedFilesOutputPath)' directory (default: $(IntermediateOutputPath)generated),
+      but it is wired only to BeforeTargets="CoreCompile".
+      This is a no-op when CodeQL is not active (EmitCompilerGeneratedFiles is empty/false).
+      Scoped to C# project files only; XamlPreCompile is C#-specific.
+    -->
+    <Target Name="CreateCompilerGeneratedFilesOutputPathBeforeXamlPreCompile"
+            DependsOnTargets="CreateCompilerGeneratedFilesOutputPath"
+            BeforeTargets="XamlPreCompile"
+            Condition="'$(EmitCompilerGeneratedFiles)' == 'true' and '$(MSBuildProjectExtension)' == '.csproj'" />
+</Project>

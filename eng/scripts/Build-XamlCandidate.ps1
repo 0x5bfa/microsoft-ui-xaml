@@ -25,7 +25,7 @@ $merged = "$target\$idlRoot\merged\Merged"
 $controls = "$target\controls\idl\Unmerged\Microsoft.UI.Xaml.Controls.g.winmd"
 $src = "$root\src"
 $author = "$src\tools\WinUI.CodeGen"
-$tool = "$root\artifacts\codegen\bin\WinUI.CodeGen\release\WinUI.CodeGen.dll"
+$tool = "$root\artifacts\winui\x64\Release\bin\WinUI.CodeGen\WinUI.CodeGen.dll"
 if (!$Output) { $Output = "$root\artifacts\candidate\$Configuration" }
 $Output = [IO.Path]::GetFullPath($Output)
 [void][IO.Directory]::CreateDirectory($Output)

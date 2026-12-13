@@ -1,0 +1,7 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project>
+  <Target Name="ValidateWinUIConfiguration" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(Platform)' != 'x64'" Text="Select x64 for the M3 candidate." />
+    <Error Condition="!Exists('$(WinUISdkBin)midlrt.exe')" Text="Install Windows SDK $(WinUISdkVersion)." />
+  </Target>
+</Project>

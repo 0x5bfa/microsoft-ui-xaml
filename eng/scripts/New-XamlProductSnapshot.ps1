@@ -15,7 +15,7 @@ param(
     [Parameter(Mandatory)][string]$Output,
     [Parameter(Mandatory)][ValidateSet('Preview','Final')][string]$Channel,
     [string]$Package,
-    [string]$CodeGen = "$PSScriptRoot/../../artifacts/codegen/bin/WinUI.CodeGen/release/WinUI.CodeGen.dll"
+    [string]$CodeGen = "$PSScriptRoot/../../artifacts/winui/x64/Release/bin/WinUI.CodeGen/WinUI.CodeGen.dll"
 )
 
 $ErrorActionPreference = 'Stop'
