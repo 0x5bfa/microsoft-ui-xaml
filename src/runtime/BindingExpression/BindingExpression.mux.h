@@ -54,6 +54,26 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
             void write(Value const&);
             void disconnect();
         };
+        // CollectionViewSource supplies a view even for a pathless binding.
+        // Keep the prefix subscribed while View is null or has no current item.
+        Value resolve_collection_source(Value const& value, bool observe)
+        {
+            auto source = value.try_as<Data::CollectionViewSource>();
+            if (!source) return value;
+            if (observe)
+            {
+                auto entry = std::make_unique<Subscription>(tracking);
+                entry->source.set(source);
+                entry->dp = Data::CollectionViewSource::ViewProperty();
+                entry->token.value = source.RegisterPropertyChangedCallback(entry->dp,
+                    [weak = public_weak<BindingExpression>()](auto const&, auto const&)
+                    {
+                        if (auto self = weak.get()) self->refresh();
+                    });
+                subscriptions.push_back(std::move(entry));
+            }
+            return source.View();
+        }
         static Value evaluate(Value, std::wstring_view);
         bool step(Value&, std::wstring_view&, bool);
         bool resolved{};
