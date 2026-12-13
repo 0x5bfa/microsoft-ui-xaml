@@ -10,6 +10,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct RichTextBlock : generated::RichTextBlockT<RichTextBlock>
     {
+        Peer OnCreateAutomationPeer() override;
         using Position = Documents::TextPointer;
         using Highlights = winrt::Windows::Foundation::Collections::IVector<Documents::TextHighlighter>;
         static double DefaultFontSize() { return 14; }

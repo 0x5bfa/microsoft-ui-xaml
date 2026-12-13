@@ -10,6 +10,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct TextBlock : generated::TextBlockT<TextBlock>
     {
+        Peer OnCreateAutomationPeer() override;
         static double DefaultFontSize() { return 14; }
         static winrt::Windows::UI::Text::FontWeight DefaultFontWeight() { return { 400 }; }
         static auto DefaultFontStretch() { return winrt::Windows::UI::Text::FontStretch::Normal; }

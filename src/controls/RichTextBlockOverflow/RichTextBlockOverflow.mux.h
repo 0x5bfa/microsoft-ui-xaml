@@ -10,6 +10,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct RichTextBlockOverflow : generated::RichTextBlockOverflowT<RichTextBlockOverflow>
     {
+        Peer OnCreateAutomationPeer() override;
         using Position = Documents::TextPointer;
         Controls::RichTextBlock ContentSource() { return source.get(); }
         Position ContentStart();
