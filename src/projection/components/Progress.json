@@ -1,3 +1,7 @@
 {
-  "Controls.InfoBadge": ""
+  "Controls.InfoBadge": "",
+  "Controls.Expander": "@fields",
+  "Controls.ExpanderExpandingEventArgs": "@auto",
+  "Controls.ExpanderCollapsedEventArgs": "@auto",
+  "Automation.Peers.ExpanderAutomationPeer": "ExpandCollapseState Expand Collapse"
 }
