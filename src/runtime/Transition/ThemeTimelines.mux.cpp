@@ -159,6 +159,9 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
         {
             Media::RectangleGeometry rectangle;
             auto size = proxy.RenderSize();
+            if (!(size.Width > 0 && size.Height > 0))
+                if (auto target = get_self<Timeline>(board.as<Animation::Timeline>())->target.get())
+                    if (auto element = target.try_as<Xaml::UIElement>()) size = element.RenderSize();
             rectangle.Rect({ 0, 0, size.Width, size.Height });
             rectangle.Transform(Media::CompositeTransform());
             proxy.Clip(rectangle);

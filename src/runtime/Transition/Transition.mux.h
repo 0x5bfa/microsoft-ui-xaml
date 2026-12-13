@@ -12,6 +12,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
         using Span = winrt::Windows::Foundation::TimeSpan;
         static void prepare(Animation::Storyboard const&, Xaml::UIElement const& proxy);
         static Span stagger(Animation::Transition const&, uint32_t index);
+        static void items_changed(Controls::ItemsControl const&, winrt::Windows::Foundation::Collections::CollectionChange);
         virtual bool ParticipatesInTransition(Xaml::UIElement const&, Xaml::TransitionTrigger const&)
         {
             throw hresult_not_implemented();

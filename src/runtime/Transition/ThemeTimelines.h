@@ -50,6 +50,13 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation::transiti
         std::map<std::wstring_view, Animation::DoubleAnimationUsingKeyFrames> properties;
     };
 
-    void collection(Animation::Transition const&, Element const&, Rect const&, Rect const&, Trigger, Boards const&, Parent&);
+    struct Context
+    {
+        bool adding{}, deleting{}, reordered{}, reset{}, grid{}, multiple{}, fast{};
+        bool mixed() const { return adding && deleting; }
+        bool known() const { return adding || deleting || reordered || reset; }
+    };
+    Context context(Element const&);
+    void collection(Context, Element const&, Rect const&, Rect const&, Trigger, Boards const&, Parent&);
     void navigate(Animation::NavigationThemeTransition const&, Element const&, Rect const&, Trigger, Boards const&);
 }
