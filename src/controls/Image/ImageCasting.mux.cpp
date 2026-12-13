@@ -17,12 +17,22 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     namespace casting = winrt::Windows::Media::Casting;
 
+    // Event revokers stay with the UI object. A controller call may briefly
+    // keep the media session alive on a worker after the image has gone.
+    struct Image::Sharing
+    {
+        struct Session;
+        struct Controller;
+        std::shared_ptr<Session> session;
+        weak_ref<Media::Imaging::BitmapImage> observed;
+        Media::Imaging::BitmapImage::ImageOpened_revoker opened;
+    };
+
     // The image owns the engine. Both the OS and the engine can retain the
     // casting source after the visual is gone, so the controller only keeps
     // a weak reference back to this session.
-    struct Image::Sharing
+    struct Image::Sharing::Session
     {
-        struct Controller;
         casting::CastingSource source{ nullptr };
         weak_ref<Image> image;
         UI::Dispatching::DispatcherQueue queue{ nullptr };
@@ -38,7 +48,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         bool connected{};
         Frame sent;
 
-        ~Sharing()
+        ~Session()
         {
             disconnect();
             if (shutdown) shutdown();
@@ -158,9 +168,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         using Uri = winrt::Windows::Foundation::Uri;
         using Handler = com_ptr<::ICastingEventHandler>;
-        explicit Controller(std::shared_ptr<Sharing> const& session) : owner(session) {}
+        explicit Controller(std::shared_ptr<Session> const& session) : owner(session) {}
 
-        std::weak_ptr<Sharing> owner;
+        std::weak_ptr<Session> owner;
         std::mutex mutex;
         Uri preferred{ nullptr };
         std::vector<Handler> listeners;
@@ -317,19 +327,36 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         tracking.check_thread();
         if (!sharing)
         {
-            auto session = std::make_shared<Sharing>();
+            auto session = std::make_shared<Sharing::Session>();
             session->image = get_weak();
             session->queue = DispatcherQueue();
             session->source = make_self<Sharing::Controller>(session).as<casting::CastingSource>();
-            sharing = std::move(session);
+            sharing = std::make_shared<Sharing>();
+            sharing->session = std::move(session);
+            share_frame();
         }
-        return sharing->source;
+        return sharing->session->source;
     }
 
     void Image::share_frame()
     {
-        if (auto session = sharing)
+        if (auto state = sharing)
         {
+            // An off-tree image may finish decoding without another layout pass.
+            auto bitmap = Source().try_as<Media::Imaging::BitmapImage>();
+            if (state->observed.get() != bitmap)
+            {
+                state->opened.revoke();
+                state->observed = bitmap;
+                if (bitmap)
+                {
+                    state->opened = bitmap.ImageOpened(auto_revoke, [weak = get_weak()](auto const&, auto const&)
+                    {
+                        if (auto owner = weak.get()) owner->share_frame();
+                    });
+                }
+            }
+            auto session = state->session;
             try { session->publish(frame()); }
             catch (hresult_error const&)
             {
