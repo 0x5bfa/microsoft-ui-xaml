@@ -26,6 +26,7 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         void shutdown(Shutdown const&);
         UI::Composition::Compositor compositor{ nullptr };
         Queue queue{ nullptr };
+        Xaml::Media::Animation::ConnectedAnimationService animations{ nullptr };
         std::vector<weak_ref<Hosting::DesktopWindowXamlSource>> roots;
         event<Handler> completed;
         event_token subscription{};

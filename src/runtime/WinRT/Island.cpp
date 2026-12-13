@@ -86,6 +86,11 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         queue.FrameworkShutdownStarting(subscription);
         auto sources = std::move(roots);
         for (auto& weak : sources) if (auto source = weak.get()) source.Close();
+        if (animations)
+        {
+            get_self<Xaml::Media::Animation::implementation::ConnectedAnimationService>(animations)->close();
+            animations = nullptr;
+        }
         Xaml::implementation::Application::shutdown();
         compositor = nullptr;
         {
