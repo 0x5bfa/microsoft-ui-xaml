@@ -5,5 +5,11 @@
   "Controls.TreeViewItemInvokedEventArgs": "*",
   "Controls.TreeViewSelectionChangedEventArgs": "*",
   "Controls.TreeViewDragItemsStartingEventArgs": "*",
-  "Controls.TreeViewDragItemsCompletedEventArgs": "*"
+  "Controls.TreeViewDragItemsCompletedEventArgs": "*",
+  "Controls.TreeView": "RootNodes SelectedNodes Expand Collapse SelectAll NodeFromContainer ContainerFromNode ItemFromContainer ContainerFromItem SelectedNode SelectedItems",
+  "Controls.TreeViewItem": "",
+  "Controls.TreeViewList": "",
+  "Automation.Peers.TreeViewItemAutomationPeer": "*",
+  "Automation.Peers.TreeViewListAutomationPeer": "*",
+  "Automation.Peers.TreeViewItemDataAutomationPeer": "ExpandCollapseState Collapse Expand"
 }
