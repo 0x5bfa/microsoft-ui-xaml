@@ -22,6 +22,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         face.Name(L"RichEditInput");
         auto root = text_entry::layout(face);
         stack = root;
+        update(TextWrappingDescriptor, Source::Inherited, box_value(Xaml::TextWrapping::Wrap));
         if (ReadLocalValue(ContextFlyoutProperty()) == Xaml::DependencyProperty::UnsetValue() && !ContextFlyout())
             update(ContextFlyoutDescriptor, Source::Inherited, Controls::TextCommandBarFlyout{});
         if (ReadLocalValue(SelectionFlyoutProperty()) == Xaml::DependencyProperty::UnsetValue() && !SelectionFlyout())

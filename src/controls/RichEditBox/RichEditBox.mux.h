@@ -37,6 +37,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void OnLostFocus(Xaml::RoutedEventArgs const&) override;
         void OnPointerEntered(PointerArgs const&) override;
         void OnPointerExited(PointerArgs const&) override;
+        void OnTapped(Input::TappedRoutedEventArgs const&) override;
         void OnPreviewKeyDown(Input::KeyRoutedEventArgs const&) override;
         void update_state(bool) override;
         void changing_root(bool) override;
@@ -61,6 +62,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void attach(Controls::TextBox const&);
         void detach();
         void menu(Controls::ContextMenuEventArgs const&);
+        bool navigate_link(int32_t);
         void hint();
         bool syncing{}, selecting{}, changing{}, editing{}, focused{}, pointerOver{}, grouping{};
         int32_t start{}, length{};

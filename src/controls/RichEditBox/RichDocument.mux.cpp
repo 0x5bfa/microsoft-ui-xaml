@@ -7,9 +7,13 @@
 #include "controls/TextControlCuttingToClipboardEventArgs/TextControlCuttingToClipboardEventArgs.mux.h"
 #include "controls/TextControlPasteEventArgs/TextControlPasteEventArgs.mux.h"
 #include <bit>
+#include <cmath>
 #include <imm.h>
+#include <inputscope.h>
 #include <richedit.h>
 #include <textserv.h>
+
+extern "C" IMAGE_DOS_HEADER __ImageBase;
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
@@ -17,6 +21,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         // WinUIEdit extensions to the SDK windowless RichEdit protocol.
         constexpr UINT setDpi = WM_USER + 328;
+        constexpr UINT setInputScopes = WM_USER + 309;
+        constexpr WPARAM disableAutoFormat = 64;
         constexpr LPARAM copyPlainText = 0x4000;
         constexpr DWORD cutRequested = 0x0721, copyRequested = 0x0722, pasteRequested = 0x0723;
         constexpr GUID textHostId{ 0x13e670f4, 0x1a5a, 0x11cf, { 0xab, 0xeb, 0, 0xaa, 0, 0xb6, 0x5e, 0xa1 } };
@@ -31,7 +37,20 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             {
                 // Ranges and documents handed to applications can outlive the control.
                 // Keep the engine loaded, just as for other in-process WinRT providers.
-                auto module = LoadLibraryExW(L"WinUIEdit.dll", nullptr, LOAD_LIBRARY_SEARCH_DEFAULT_DIRS);
+                // The runtime can live outside the application's directory.
+                HMODULE module{};
+                std::wstring path(32768, L'\0');
+                auto count = GetModuleFileNameW(reinterpret_cast<HMODULE>(&__ImageBase), path.data(), DWORD(path.size()));
+                if (count && count < path.size())
+                {
+                    path.resize(count);
+                    if (auto slash = path.find_last_of(L"\\/"); slash != std::wstring::npos)
+                    {
+                        path.replace(slash + 1, std::wstring::npos, L"WinUIEdit.dll");
+                        module = LoadLibraryExW(path.c_str(), nullptr, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_DEFAULT_DIRS);
+                    }
+                }
+                if (!module) module = LoadLibraryExW(L"WinUIEdit.dll", nullptr, LOAD_LIBRARY_SEARCH_DEFAULT_DIRS);
                 if (!module) throw_last_error();
                 create = std::bit_cast<PCreateTextServices>(GetProcAddress(module, "CreateTextServices"));
                 shutdown = std::bit_cast<PShutdownTextServices>(GetProcAddress(module, "ShutdownTextServices"));
@@ -220,6 +239,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 configure_document();
                 document->start();
                 configure_document(&ClipboardCopyFormatDescriptor);
+                configure_document(&InputScopeDescriptor);
                 document->site->ready = true;
             }
             catch (...) { document.reset(); throw; }
@@ -299,6 +319,16 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             auto options = current->send(EM_GETLANGOPTIONS);
             current->send(EM_SETLANGOPTIONS, 0, ClipboardCopyFormat() == RichEditClipboardFormat::PlainText ?
                 options | copyPlainText : options & ~copyPlainText);
+        }
+        if (services && key == &InputScopeDescriptor)
+        {
+            std::vector<::InputScope> scopes;
+            if (auto scope = InputScope())
+                if (auto names = scope.Names())
+                    for (auto const& name : names) scopes.push_back(static_cast<::InputScope>(name.NameValue()));
+            bool url = !scopes.empty() && scopes.front() == IS_URL;
+            current->send(EM_AUTOURLDETECT, url ? disableAutoFormat | AURL_ENABLEURL | AURL_ENABLEEAURLS : 0);
+            current->send(setInputScopes, scopes.size(), reinterpret_cast<LPARAM>(scopes.data()));
         }
     }
 

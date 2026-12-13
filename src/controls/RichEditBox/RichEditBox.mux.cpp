@@ -87,7 +87,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         text_entry::Guard guard(selecting);
         auto range = Document().Selection();
         auto first = range.StartPosition(), count = range.Length();
-        if (count && plain_text().empty())
+        if (count && range.StoryLength() <= 1)
         {
             range.SetRange(0, 0);
             first = count = 0;
@@ -202,15 +202,55 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         co_return single_threaded_vector<hstring>().GetView();
     }
 
+    bool RichEditBox::navigate_link(int32_t offset)
+    {
+        if (auto scope = InputScope())
+            if (auto names = scope.Names(); names && names.Size() && names.GetAt(0).NameValue() == Input::InputScopeNameValue::Url)
+                return false;
+        auto doc = Document();
+        auto end = doc.Selection().StoryLength() - 1;
+        if (offset < 0 || offset >= end) return false;
+        auto range = doc.GetRange(offset, offset + 1);
+        auto type = range.CharacterFormat().LinkType();
+        if (type == UI::Text::LinkType::NotALink || type == UI::Text::LinkType::Undefined) return false;
+        range.Expand(UI::Text::TextRangeUnit::Link);
+        auto address = range.Link();
+        if (address.empty()) range.GetText(UI::Text::TextGetOptions::None, address);
+        std::wstring_view value(address);
+        // TOM stores friendly link addresses in quotes, separate from their display text.
+        if (value.size() >= 2 && value.front() == L'"' && value.back() == L'"') value = value.substr(1, value.size() - 2);
+        if (value.empty()) return false;
+        try
+        {
+            winrt::Windows::Foundation::Uri uri{ hstring(value) };
+            winrt::Windows::System::Launcher::LaunchUriAsync(uri);
+            return true;
+        }
+        catch (hresult_invalid_argument const&) { return false; }
+    }
+
+    void RichEditBox::OnTapped(Input::TappedRoutedEventArgs const& args)
+    {
+        if (!IsEnabled() || args.Handled() || (!IsReadOnly() && !(GetKeyState(VK_CONTROL) & 0x8000))) return;
+        if (auto view = input.get())
+            if (navigate_link(get_self<TextBox>(view)->hit(args.GetPosition(view)))) args.Handled(true);
+    }
+
     void RichEditBox::OnPreviewKeyDown(Input::KeyRoutedEventArgs const& args)
     {
         using Key = mux::runtime::Key;
         using Format = Controls::DisabledFormattingAccelerators;
         using Effect = UI::Text::FormatEffect;
         using Underline = UI::Text::UnderlineType;
-        if (args.Handled() || !IsEnabled() || IsReadOnly() || !(GetKeyState(VK_CONTROL) & 0x8000) ||
-            (GetKeyState(VK_MENU) & 0x8000)) return;
+        if (args.Handled() || !IsEnabled() || (GetKeyState(VK_MENU) & 0x8000)) return;
         auto key = args.Key();
+        if (key == Key::Enter && !grouping)
+        {
+            auto selection = Document().Selection();
+            if (!selection.Length() && navigate_link(selection.StartPosition())) args.Handled(true);
+            return;
+        }
+        if (IsReadOnly() || !(GetKeyState(VK_CONTROL) & 0x8000)) return;
         if (key == Key::Y || (key == Key::Z && (GetKeyState(VK_SHIFT) & 0x8000)))
         {
             auto doc = Document();
