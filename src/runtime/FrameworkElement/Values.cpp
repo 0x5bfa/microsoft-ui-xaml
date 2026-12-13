@@ -214,7 +214,7 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
         if (remaining != L".")
             while (found && !remaining.empty())
                 found = step(value, remaining, binding.Mode() != Data::BindingMode::OneTime);
-        resolved = found && !subscriptions.empty();
+        resolved = found && !subscriptions.empty() && !subscriptions.back()->viewPrefix;
         if (found && binding.Converter())
             value = binding.Converter().Convert(value, {}, binding.ConverterParameter(), binding.ConverterLanguage());
         if (found && !value && data->hasTargetNullValue) value = binding.TargetNullValue();
