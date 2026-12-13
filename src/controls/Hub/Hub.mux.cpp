@@ -180,7 +180,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         m_size.revoke();
         m_layout.revoke();
         m_viewChanged.revoke();
-        m_panelLoaded = false;
+        m_panelLoaded = m_layoutReady = false;
         if (auto panel = m_panel.get()) panel.Children().Clear();
         m_panel = nullptr;
         m_viewer = nullptr;
@@ -216,17 +216,23 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             for (auto const& section : Sections()) panel.Children().Append(section);
             m_loaded = panel.Loaded(auto_revoke, [weak](auto const&, auto const&)
             {
-                if (auto hub = weak.get()) hub->PanelLoaded();
+                if (auto hub = weak.get(); hub && hub->m_layoutReady) hub->PanelLoaded();
             });
             m_unloaded = panel.Unloaded(auto_revoke, [weak](auto const&, auto const&)
             {
-                if (auto hub = weak.get()) hub->m_panelLoaded = false;
+                if (auto hub = weak.get()) hub->m_panelLoaded = hub->m_layoutReady = false;
             });
-            m_layout = panel.LayoutUpdated(auto_revoke, [weak](auto const&, auto const&)
+            // The panel can already be connected before the first measure.
+            // Apply the initial offset only after ScrollViewer has its extent.
+            m_layout = element().LayoutUpdated(auto_revoke, [weak](auto const&, auto const&)
             {
-                if (auto hub = weak.get()) hub->UpdateVisible();
+                if (auto hub = weak.get())
+                {
+                    hub->m_layoutReady = true;
+                    if (hub->m_panelLoaded) hub->UpdateVisible();
+                    else if (auto current = hub->m_panel.get(); current && current.IsLoaded()) hub->PanelLoaded();
+                }
             });
-            if (panel.IsLoaded()) PanelLoaded();
         }
         RefreshHeaders();
     }

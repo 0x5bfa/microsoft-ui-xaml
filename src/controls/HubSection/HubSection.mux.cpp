@@ -4,8 +4,9 @@
 #include "Runtime.h"
 #include "controls/HubSection/HubSection.mux.h"
 #include "controls/Hub/Hub.mux.h"
-#include "controls/InfoBar/BarResources.h"
 #include "runtime/HubSectionAutomationPeer/HubSectionAutomationPeer.mux.h"
+
+extern "C" IMAGE_DOS_HEADER __ImageBase;
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
@@ -120,7 +121,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
         if (auto more = GetTemplateChild(L"SeeMoreButton").try_as<Controls::Button>())
         {
-            more.Content(box_value(bar_resource(L"HubSeeMore", L"See more")));
+            // TEXT_HUB_SEE_MORE keeps its existing framework MUI resource ID.
+            wchar_t* text{};
+            auto length = LoadStringW(reinterpret_cast<HMODULE>(&__ImageBase), 5102, reinterpret_cast<LPWSTR>(&text), 0);
+            more.Content(box_value(length > 0 ? hstring(text, static_cast<uint32_t>(length)) : hstring(L"See more")));
             m_moreClick = more.Click(auto_revoke, [weak](auto const&, auto const&)
             {
                 if (auto section = weak.get(); section && section->IsHeaderInteractive())

@@ -61,7 +61,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Element::Unloaded_revoker m_unloaded;
         Element::LayoutUpdated_revoker m_layout;
         Controls::ScrollViewer::ViewChanged_revoker m_viewChanged;
-        bool m_defaultContent{}, m_panelLoaded{}, m_zooming{}, m_transferFocus{};
+        bool m_defaultContent{}, m_layoutReady{}, m_panelLoaded{}, m_zooming{}, m_transferFocus{};
         Xaml::FocusState m_focus{ Xaml::FocusState::Programmatic };
         uint64_t m_request{};
     };
