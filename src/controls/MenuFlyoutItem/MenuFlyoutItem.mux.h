@@ -17,8 +17,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         bool has_icon() override { return !!Icon(); }
         double accelerator_width();
         void accelerator_width(double);
-    private:
+    protected:
         void changing_root(bool) override;
+    private:
         void subscribe_command(Input::ICommand const&);
         void unsubscribe_command(Input::ICommand const&);
         void refresh_command();

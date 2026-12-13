@@ -204,11 +204,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (previous && previous != item) previous.IsChecked(false);
     }
 
-    void RadioMenuFlyoutItem::loaded(bool live, bool deferred)
+    void RadioMenuFlyoutItem::changing_root(bool live)
     {
+        MenuFlyoutItem::changing_root(live);
+        // A composition host can skip Loaded when the item has no listeners.
+        // Restore the group even when a flyout reuses an already checked item.
         if (live) select();
         else forget(GroupName());
-        MenuFlyoutItem::loaded(live, deferred);
     }
 
     void RadioMenuFlyoutItem::invoke()
