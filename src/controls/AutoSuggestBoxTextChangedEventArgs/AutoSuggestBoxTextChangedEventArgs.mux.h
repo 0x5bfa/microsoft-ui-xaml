@@ -7,7 +7,7 @@
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
-    struct AutoSuggestBoxTextChangedEventArgs : generated::AutoSuggestBoxTextChangedEventArgsT<AutoSuggestBoxTextChangedEventArgs, Xaml::implementation::DependencyObject>
+    struct AutoSuggestBoxTextChangedEventArgs : generated::AutoSuggestBoxTextChangedEventArgsT<AutoSuggestBoxTextChangedEventArgs>
     {
         using Change = Controls::AutoSuggestionBoxTextChangeReason;
         static Change DefaultReason() { return Change::ProgrammaticChange; }
