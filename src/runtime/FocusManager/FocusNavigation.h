@@ -7,6 +7,7 @@
 
 namespace mux::runtime
 {
+    xaml::Controls::Control engaged_control(Visual);
     void tab_stops(Visual const& item, Visual const& current, Visuals& stops, std::set<Visual>& visited);
     bool focus_request(Host&, Visual const&, Visual&, xaml::FocusState, xaml::Input::FocusNavigationDirection, winrt::guid);
     void focus_missing(Visual const&, xaml::Input::FocusNavigationDirection);

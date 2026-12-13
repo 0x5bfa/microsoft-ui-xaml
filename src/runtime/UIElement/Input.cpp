@@ -56,6 +56,7 @@ namespace mux::runtime
     {
         if (!root || closing) return false;
         auto scope = overlays.empty() ? popups::scope(*this) : overlays.back().presenter.as<Visual>();
+        if (!scope) scope = engaged_control(focused.get());
         bool cycle = bool(scope);
         if (!scope) scope = root.Content();
         auto current = entering ? Visual{ nullptr } : focused.get();
@@ -133,6 +134,23 @@ namespace mux::runtime
                 return true;
         }
         if (!flyout && overlays.empty() && popups::key(*this, value, modifiers)) return true;
+        if (!flyout && value == Key::GamepadA)
+        {
+            if (auto item = target.try_as<xaml::Controls::Control>(); item && item.IsFocusEngagementEnabled() && !item.IsFocusEngaged())
+            {
+                item.IsFocusEngaged(true);
+                return true;
+            }
+        }
+        if (!flyout && (value == Key::GamepadB || value == Key::Escape))
+        {
+            if (auto item = engaged_control(focused.get()))
+            {
+                item.RemoveFocusEngagement();
+                item.Focus(xaml::FocusState::Keyboard);
+                return true;
+            }
+        }
         if (value == Key::Tab && focused.get() == initialFocus &&
             (modifiers & (Modifiers::Control | Modifiers::Menu)) == Modifiers::None)
             return navigate((modifiers & Modifiers::Shift) != Modifiers::None);
@@ -172,6 +190,8 @@ namespace mux::runtime
             struct Reset { bool& flag; ~Reset() { flag = false; } } reset{ focusChanging };
             if (!focus_request(*this, old, value, state, direction, correlation)) return false;
         }
+        if (auto item = engaged_control(old); item && item != engaged_control(value) && overlays.empty())
+            item.RemoveFocusEngagement();
         focused = value;
         if (old && old != value) Node::node(old).set_focus(xaml::FocusState::Unfocused, active, correlation);
         if (!value || focused.get() != value) return !value;

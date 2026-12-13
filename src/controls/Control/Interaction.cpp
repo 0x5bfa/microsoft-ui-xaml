@@ -88,6 +88,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void Control::replaced(Property const& key, Object const& old, Object const& next)
     {
         FrameworkElement::replaced(key, old, next);
+        if (&key == &IsFocusEngagedDescriptor) engagement_changed();
+        if (&key == &IsFocusEngagementEnabledDescriptor && !IsFocusEngagementEnabled()) RemoveFocusEngagement();
         if (&key == &TemplateDescriptor)
         {
             clear_template_bindings();

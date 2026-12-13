@@ -449,6 +449,7 @@ namespace mux::runtime
                 if (layer.flyout.Target() == value)
                     get_self<xaml::Controls::Primitives::implementation::FlyoutBase>(layer.flyout)->close(true);
         }
+        if (auto item = value.try_as<xaml::Controls::Control>(); item && item.IsFocusEngaged()) item.RemoveFocusEngagement();
         if (focused.get() == value) focus(nullptr, xaml::FocusState::Unfocused);
         release_capture(value);
         auto snapshot = pointers;

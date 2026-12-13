@@ -156,6 +156,7 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
         if (!scope && host)
         {
             scope = host->overlays.empty() ? mux::runtime::popups::scope(*host) : host->overlays.back().presenter.as<Element>();
+            if (!scope) scope = mux::runtime::engaged_control(current);
             if (!scope) scope = root.Content();
         }
         if (!scope) return nullptr;

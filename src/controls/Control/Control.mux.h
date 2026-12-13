@@ -9,6 +9,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct Control : generated::ControlT<Control>
     {
+        void RemoveFocusEngagement();
+        void engagement_changed();
+        bool engaged{};
         bool ApplyTemplate();
         void prepare() override
         {
