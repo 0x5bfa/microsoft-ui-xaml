@@ -3,5 +3,7 @@
   "Controls.NumberBoxValueChangedEventArgs": "*",
   "Controls.AutoSuggestBoxQuerySubmittedEventArgs": "*",
   "Controls.AutoSuggestBoxSuggestionChosenEventArgs": "*",
-  "Controls.AutoSuggestBoxTextChangedEventArgs": "CheckCurrent"
+  "Controls.AutoSuggestBoxTextChangedEventArgs": "CheckCurrent",
+  "Controls.NumberBox": "",
+  "Automation.Peers.NumberBoxAutomationPeer": "*"
 }
