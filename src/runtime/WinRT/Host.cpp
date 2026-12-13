@@ -10,6 +10,7 @@
 #include "runtime/UIElement/UIElement.mux.h"
 #include "runtime/WinRT/Host.h"
 #include "runtime/XamlBindingHelper/Rendering.h"
+#include "runtime/XamlCompositionBrushBase/XamlCompositionBrushBase.mux.h"
 #include "runtime/XamlRoot/XamlRoot.mux.h"
 #include "runtime/XamlRootChangedEventArgs/XamlRootChangedEventArgs.mux.h"
 
@@ -75,7 +76,18 @@ namespace mux::runtime
             if (!(fill.radii.X > 0 && fill.radii.Y > 0)) fill.stops = { fill.stops.back() };
         }
         else if (auto composition = brush.try_as<xaml::Media::XamlCompositionBrushBase>())
-            fill.color = tint(composition.FallbackColor());
+        {
+            if (container)
+            {
+                auto source = get_self<xaml::Media::implementation::XamlCompositionBrushBase>(composition)->CompositionBrush();
+                if (source && source.Compositor() == container.Compositor())
+                {
+                    fill.composition = source;
+                    fill.compositionOpacity = float(std::clamp(opacity, 0., 1.));
+                }
+            }
+            if (!fill.composition) fill.color = tint(composition.FallbackColor());
+        }
         else if (auto linear = brush.try_as<xaml::Media::LinearGradientBrush>())
         {
             if (!gradient(linear)) return;

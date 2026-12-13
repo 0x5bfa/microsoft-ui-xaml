@@ -107,7 +107,21 @@ namespace mux::runtime
         using Spread = xaml::Media::GradientSpreadMethod;
         auto compositor = container.Compositor();
         CompositionBrush brush{ nullptr };
-        if (fill.draw || fill.image) brush = drawing_brush(fill);
+        if (fill.composition)
+        {
+            brush = fill.composition;
+            if (fill.draw)
+            {
+                // Preserve the glyph or path coverage while the source remains live on the compositor.
+                auto coverage = fill;
+                coverage.color = { 255, 255, 255, 255 };
+                auto mask = compositor.CreateMaskBrush();
+                mask.Source(brush);
+                mask.Mask(drawing_brush(coverage));
+                brush = mask;
+            }
+        }
+        else if (fill.draw || fill.image) brush = drawing_brush(fill);
         else if (fill.stops.empty()) brush = compositor.CreateColorBrush(fill.color);
         else
         {
@@ -164,6 +178,7 @@ namespace mux::runtime
             visual = shape;
         }
         auto const& r = fill.bounds;
+        if (fill.composition) visual.Opacity(fill.compositionOpacity);
         visual.Offset({ r.X - originX, r.Y - originY, 0 });
         visual.Size({ r.Width, r.Height });
         container.Children().InsertAtTop(visual);
