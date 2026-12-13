@@ -155,6 +155,7 @@ try {
         'runtime\UIElement\Input',
         'runtime\UIElement\PointerInput',
         'controls\Control\Interaction',
+        'runtime\VisualStateManager\VisualStates',
         'runtime\Application\Xbf',
         'runtime\Application\Startup',
         'runtime\AutomationPeer\Automation',

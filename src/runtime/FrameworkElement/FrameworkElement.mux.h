@@ -47,6 +47,10 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         virtual Size MeasureOverride(Size const&);
         virtual Size ArrangeOverride(Size const&);
         virtual void OnApplyTemplate() {}
+        virtual bool GoToElementStateCore(hstring const&, bool);
+        bool go_to_state(hstring const& name, bool transitions) { return overridable().GoToElementStateCore(name, transitions); }
+        using Groups = winrt::Windows::Foundation::Collections::IVector<Xaml::VisualStateGroup>;
+        mux::runtime::tracker_ref<Groups> groups{ tracking };
         virtual Xaml::Thickness inset() { return {}; }
         mux::runtime::tracker_ref<Dictionary> resources{ tracking };
         std::set<Property const*> styled;

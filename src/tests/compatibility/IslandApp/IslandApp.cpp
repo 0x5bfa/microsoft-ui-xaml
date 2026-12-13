@@ -100,6 +100,7 @@ namespace
     }
 
     void navigation();
+    void button_states();
 
     struct App : xaml::ApplicationT<App, xaml::Markup::IXamlMetadataProvider>
     {
@@ -245,6 +246,7 @@ namespace
             {
                 if (scenario == L"resources") verify_resources();
                 if (scenario == L"navigation") navigation();
+                if (scenario == L"states") button_states();
                 sequence += 'Q';
                 xaml::Application::Current().Exit();
             }));
@@ -263,7 +265,7 @@ namespace
             CHECK(xaml::Application::Current());
         });
         CHECK(!xaml::Application::Current());
-        if (scenario == L"metadata" || scenario == L"resources" || scenario == L"navigation")
+        if (scenario == L"metadata" || scenario == L"resources" || scenario == L"navigation" || scenario == L"states")
         {
             // The legacy process-wide metadata cache can still own the outer after
             // the queue has stopped. Preserve the release point in the trace.
@@ -480,6 +482,75 @@ namespace
         ui.stop();
         CHECK(trace == "AAaBBYbAAXa");
         std::printf("result focus %s\n", trace.c_str());
+    }
+
+    void button_states()
+    {
+        namespace c = xaml::Controls;
+        using Vsm = xaml::VisualStateManager;
+        c::XamlControlsResources resources;
+        xaml::Application::Current().Resources().MergedDictionaries().Append(resources);
+        std::string trace;
+        weak_ref<c::ContentPresenter> released;
+        {
+            Island island(0, { 255, 0, 0, 0 }, true);
+            island.panel.Width(120);
+            c::Button button;
+            button.Style(resources.Lookup(box_value(L"DefaultButtonStyle")).as<xaml::Style>());
+            button.Measure({ 120, 40 });
+            CHECK(button.DesiredSize().Width == 24 && button.DesiredSize().Height == 13);
+            island.panel.Child(button);
+            until([&] { return button.IsLoaded() && button.ActualWidth() > 0; }, "button layout");
+            CHECK(button.ActualWidth() == 24 && button.ActualHeight() == 13);
+            auto presenter = button.as<c::IControlProtected>().GetTemplateChild(L"ContentPresenter").as<c::ContentPresenter>();
+            released = presenter;
+            auto groups = Vsm::GetVisualStateGroups(presenter);
+            CHECK(groups.Size() == 1);
+            auto group = groups.GetAt(0);
+            CHECK(group.Name() == L"CommonStates" && group.States().Size() == 4);
+            CHECK(presenter.BackgroundTransition().Duration().count() == 830000);
+            CHECK(group.CurrentState().Name() == L"Normal");
+            auto changing = group.CurrentStateChanging([&](auto const&, auto const& args)
+            {
+                CHECK(args.Control() == button && args.NewState() == group.CurrentState());
+                trace += char(args.OldState().Name()[0]);
+                trace += '>';
+            });
+            auto changed = group.CurrentStateChanged([&](auto const&, auto const& args)
+            {
+                CHECK(args.Control() == button && args.NewState() == group.CurrentState());
+                trace += char(args.NewState().Name()[0]);
+            });
+            auto verify = [&](hstring const& state, hstring const& resource, std::string_view expected)
+            {
+                until([&] { return trace.size() >= expected.size() && c::AnimatedIcon::GetState(presenter) == state; }, "state");
+                CHECK(trace == expected && group.CurrentState().Name() == state);
+                CHECK(presenter.Background() == resources.Lookup(box_value(resource)));
+            };
+            CHECK(Vsm::GoToState(button, L"PointerOver", false));
+            CHECK(trace.empty() && group.CurrentState().Name() == L"PointerOver");
+            CHECK(c::AnimatedIcon::GetState(presenter) == L"Normal");
+            verify(L"PointerOver", L"ButtonBackgroundPointerOver", "N>P");
+            CHECK(Vsm::GoToState(button, L"PointerOver", false));
+            CHECK(Vsm::GoToState(button, L"Pressed", false));
+            verify(L"Pressed", L"ButtonBackgroundPressed", "N>PP>P");
+            CHECK(Vsm::GoToState(button, L"Normal", false));
+            verify(L"Normal", L"ButtonBackground", "N>PP>PP>N");
+            CHECK(!Vsm::GoToState(button, L"Unknown", false));
+            button.IsEnabled(false);
+            CHECK(group.CurrentState().Name() == L"Normal");
+            until([&] { return trace.size() >= 12; }, "disabled");
+            CHECK(group.CurrentState().Name() == L"Disabled");
+            CHECK(presenter.Background() == resources.Lookup(box_value(L"ButtonBackgroundDisabled")));
+            button.IsEnabled(true);
+            verify(L"Normal", L"ButtonBackground", "N>PP>PP>NN>DD>N");
+            group.CurrentStateChanging(changing);
+            group.CurrentStateChanged(changed);
+            island.panel.Child(nullptr);
+            island.close();
+        }
+        until([&] { return !released.get(); }, "presenter release");
+        std::printf("result states 24 13 %s released\n", trace.c_str());
     }
 
     void navigation()
@@ -902,7 +973,7 @@ int wmain(int argc, wchar_t** argv) try
         winrt_activation_handler = activate;
     }
     auto scenario = std::wstring_view(argv[1]);
-    if (scenario == L"app" || scenario == L"metadata" || scenario == L"themes" || scenario == L"resources" || scenario == L"navigation") application(scenario);
+    if (scenario == L"app" || scenario == L"metadata" || scenario == L"themes" || scenario == L"resources" || scenario == L"navigation" || scenario == L"states") application(scenario);
     else if (scenario == L"pixels") pixels();
     else if (scenario == L"reconnect") reconnect();
     else if (scenario == L"keyboard") keyboard();

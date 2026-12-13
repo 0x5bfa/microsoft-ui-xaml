@@ -1,0 +1,154 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+#include "Runtime.h"
+#include "WinUI.types.g.h"
+
+namespace winrt::Microsoft::UI::Xaml::implementation
+{
+    using namespace mux::runtime;
+    using Manager = VisualStateManager;
+
+    Manager::Groups Manager::GetVisualStateGroups(Element const& element)
+    {
+        if (!element) throw hresult_invalid_argument();
+        auto& groups = get_self<FrameworkElement>(element)->groups;
+        if (!groups.get()) groups.set(make<ObjectVector<Group>>());
+        return groups.get();
+    }
+
+    bool FrameworkElement::GoToElementStateCore(hstring const& name, bool transitions)
+    {
+        auto control = self().try_as<Xaml::Controls::Control>();
+        if (!control) return false;
+        auto child = get_self<Controls::implementation::Control>(control)->visual.get().try_as<Xaml::FrameworkElement>();
+        return child && Manager::change(control, child, name, transitions);
+    }
+
+    bool Manager::GoToState(Control const& control, hstring const& name, bool transitions)
+    {
+        if (!control) throw hresult_invalid_argument();
+        return get_self<Controls::implementation::Control>(control)->go_to_state(name, transitions);
+    }
+
+    bool Manager::change(Control const& control, Element const& root, hstring const& name, bool transitions)
+    {
+        auto list = get_self<FrameworkElement>(root)->groups.get();
+        if (!list) return false;
+        for (auto const& group : list)
+            for (auto const& state : group.States())
+                if (state.Name() == name)
+                {
+                    auto manager = GetCustomVisualStateManager(root);
+                    if (manager) return get_self<Manager>(manager)->overridable().GoToStateCore(
+                        control, root, name, group, state, transitions);
+                    return make_self<Manager>()->GoToStateCore(control, root, name, group, state, transitions);
+                }
+        return false;
+    }
+
+    static void notify_state(Manager::Group const& group, Manager::State const& before, Manager::State const& after,
+        Manager::Control const& control, std::wstring_view event)
+    {
+        auto args = make_self<VisualStateChangedEventArgs>();
+        args->previous.set(before);
+        args->next.set(after);
+        args->owner.set(control);
+        get_self<VisualStateGroup>(group)->queue_event<Xaml::VisualStateChangedEventHandler>(
+            event, group, args.as<Xaml::VisualStateChangedEventArgs>());
+    }
+
+    void Manager::RaiseCurrentStateChanging(Group const& group, State const& before, State const& after, Control const& control)
+    {
+        notify_state(group, before, after, control, L"Microsoft.UI.Xaml.VisualStateGroup.CurrentStateChanging");
+    }
+
+    void Manager::RaiseCurrentStateChanged(Group const& group, State const& before, State const& after, Control const& control)
+    {
+        notify_state(group, before, after, control, L"Microsoft.UI.Xaml.VisualStateGroup.CurrentStateChanged");
+    }
+
+    bool Manager::GoToStateCore(Control const& control, Element const& root, hstring const&, Group const& group,
+        State const& state, bool)
+    {
+        if (!control || !root || !group || !state) throw hresult_invalid_argument();
+        auto data = get_self<VisualStateGroup>(group);
+        auto before = data->CurrentState();
+        if (before == state) return true;
+
+        struct Update { Element target; Property const* key; Object value; bool deferred; };
+        std::vector<Update> updates;
+        auto next = get_self<VisualState>(state);
+        for (auto const& change : next->changes)
+        {
+            auto target = root.FindName(change.target).try_as<Element>();
+            if (!target) throw hresult_invalid_argument(L"Unknown visual state target");
+            auto dp = find_property(target, change.property);
+            if (!dp && change.property.size() > 2 && change.property[0] == L'(')
+            {
+                auto path = std::wstring_view(change.property);
+                path.remove_prefix(1);
+                path.remove_suffix(1);
+                path.remove_prefix(path.find(L':') + 1);
+                auto split = path.rfind(L'.');
+                for (auto key : properties)
+                    if (key->attached && key->name == path.substr(split + 1) &&
+                        key->owner.substr(key->owner.rfind(L'.') + 1) == path.substr(0, split)) dp = property(*key);
+            }
+            if (!dp) throw hresult_invalid_argument(L"Unknown visual state member");
+            auto& key = descriptor(dp);
+            Object value{ nullptr };
+            if (change.theme.empty()) value = box_value(change.text);
+            else if (auto resource = get_self<FrameworkElement>(target)->resource(change.theme)) value = *resource;
+            else value = next->resolve(change.theme);
+            key.validate(value);
+            updates.push_back({ target, &key, value, change.theme.empty() });
+        }
+
+        auto revision = ++data->revision;
+        RaiseCurrentStateChanging(group, before, state, control);
+        if (revision != data->revision) return false;
+        data->current.set(state);
+        // Discrete keyframes take effect synchronously. VisualState.Setters
+        // are dispatched before the change events, with removals following them.
+        auto queue = data->DispatcherQueue();
+        std::vector<VisualStateGroup::Applied> removals;
+        auto old = std::exchange(data->applied, {});
+        for (auto const& entry : old)
+        {
+            if (auto target = entry.target.get())
+                if (std::none_of(updates.begin(), updates.end(),
+                    [&](auto const& item) { return item.target == target && item.key == entry.property; }))
+                {
+                    if (entry.deferred && queue) removals.push_back(entry);
+                    else get_self<FrameworkElement>(target)->update(*entry.property, DependencyObject::Source::Animation, std::nullopt);
+                }
+            if (revision != data->revision) return false;
+        }
+        for (auto const& item : updates)
+        {
+            data->applied.push_back({ make_weak(item.target), item.key, item.deferred });
+            auto apply = [item]
+            {
+                get_self<FrameworkElement>(item.target)->update(*item.key, DependencyObject::Source::Animation, item.value);
+            };
+            if (!item.deferred || !queue || !queue.TryEnqueue(apply)) apply();
+            if (revision != data->revision) return false;
+        }
+        RaiseCurrentStateChanged(group, before, state, control);
+        if (!removals.empty())
+        {
+            auto clear = [group, removals = std::move(removals)]
+            {
+                auto& current = get_self<VisualStateGroup>(group)->applied;
+                for (auto& entry : removals)
+                    if (auto target = entry.target.get())
+                        if (std::none_of(current.begin(), current.end(), [&](auto& item)
+                            { return item.target.get() == target && item.property == entry.property; }))
+                            get_self<FrameworkElement>(target)->update(*entry.property, DependencyObject::Source::Animation, std::nullopt);
+            };
+            if (!queue.TryEnqueue(UI::Dispatching::DispatcherQueuePriority::Low, clear)) clear();
+        }
+        return true;
+    }
+}

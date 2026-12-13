@@ -12,6 +12,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         ~ButtonBase();
         void replaced(Property const&, Object const&, Object const&) override;
         void refresh_command();
+        void update_state(bool) override;
         void OnPointerEntered(Input::PointerRoutedEventArgs const&) override;
         void OnPointerExited(Input::PointerRoutedEventArgs const&) override;
         void OnPointerPressed(Input::PointerRoutedEventArgs const&) override;

@@ -9,6 +9,11 @@ namespace mux::runtime
 {
     using namespace winrt;
 
+    namespace symbols
+    {
+#include "WinUI.states.g.inl"
+    }
+
     // XBF v2 uses byte-aligned little-endian records. Bound each table and
     // node stream independently, including unaligned UTF-16 and float values.
     struct Reader
@@ -173,6 +178,8 @@ namespace mux::runtime
         switch (id)
         {
 #include "WinUI.collections.g.inl"
+        case symbols::VisualStateManager_VisualStateGroups:
+            return xaml::VisualStateManager::GetVisualStateGroups(owner.as<xaml::FrameworkElement>());
         default: return owner.as<xaml::DependencyObject>().GetValue(member(id));
         }
     }
@@ -521,6 +528,108 @@ namespace mux::runtime
             if (nodes.number()) throw hresult_not_implemented(L"Conditional XBF style");
         }
 
+        using State = xaml::implementation::VisualState;
+        using Groups = xaml::implementation::VisualStateManager::Groups;
+
+        static void expect(Reader& input, uint8_t tag)
+        {
+            if (input.read<uint8_t>() != tag) throw hresult_not_implemented(L"Unsupported visual state node");
+        }
+
+        static void expect(Reader& input, uint8_t tag, uint16_t id)
+        {
+            expect(input, tag);
+            if (input.stable() != id) throw hresult_not_implemented(L"Unsupported visual state member");
+        }
+
+        // Discrete keyframes at time zero are immediate state changes. Keep
+        // theme keys unresolved until the transition has a target and theme.
+        void storyboard(Reader input, State& state)
+        {
+            expect(input, 20, symbols::Storyboard);
+            expect(input, 19, symbols::Storyboard_Children);
+            while (!input.data.empty() && input.data.front() != 2)
+            {
+                State::Change change;
+                expect(input, 20, symbols::ObjectAnimationUsingKeyFrames);
+                expect(input, 26, symbols::Storyboard_TargetName);
+                change.target = unbox_value<hstring>(constant(input));
+                expect(input, 26, symbols::Storyboard_TargetProperty);
+                change.property = unbox_value<hstring>(constant(input));
+                expect(input, 19, symbols::ObjectAnimationUsingKeyFrames_KeyFrames);
+                expect(input, 20, symbols::DiscreteObjectKeyFrame);
+                expect(input, 27, symbols::ObjectKeyFrame_KeyTime);
+                if (unbox_value<double>(constant(input)) != 0) throw hresult_not_implemented(L"Timed visual state keyframe");
+                expect(input, 36, symbols::ObjectKeyFrame_Value);
+                change.theme = unbox_value<hstring>(constant(input));
+                expect(input, 33);
+                expect(input, 8);
+                expect(input, 2);
+                expect(input, 33);
+                expect(input, 8);
+                state.changes.push_back(std::move(change));
+            }
+            expect(input, 2);
+            expect(input, 33);
+        }
+
+        void state_setter(Reader input, State& state)
+        {
+            expect(input, 20, symbols::Setter);
+            expect(input, 27, symbols::Setter_Target);
+            auto path = unbox_value<hstring>(constant(input));
+            auto text = std::wstring_view(path);
+            auto dot = text.find(L'.');
+            if (dot == text.npos) throw hresult_invalid_argument();
+            State::Change change;
+            change.target = hstring(text.substr(0, dot));
+            change.property = hstring(text.substr(dot + 1));
+            expect(input, 26, symbols::Setter_Value);
+            change.text = unbox_value<hstring>(constant(input));
+            expect(input, 33);
+            state.changes.push_back(std::move(change));
+        }
+
+        void visual_states(Reader& input, Groups const& list, Resources const& scope)
+        {
+            auto index = deferred_stream(input);
+            if (input.number() != 5) throw hresult_not_implemented(L"Visual state collection version");
+            std::vector<uint32_t> owners;
+            for (auto n = input.number(); n; --n) owners.push_back(input.number());
+            std::vector<xaml::VisualState> states;
+            if (input.number() != owners.size()) throw hresult_invalid_argument();
+            for (size_t i = 0; i < owners.size(); ++i)
+            {
+                auto state = make_self<State>();
+                state->name = string(input);
+                state->resolve = [scope](hstring const& key) { return lookup(scope, box_value(key)); };
+                auto offset = input.number();
+                auto hasStoryboard = input.read<uint8_t>();
+                if (hasStoryboard == 2) storyboard(stream(index, offset), *state);
+                else if (hasStoryboard != 1) throw hresult_invalid_argument();
+                for (auto n = input.number(); n; --n) state_setter(stream(index, input.number()), *state);
+                for (int vector = 0; vector < 4; ++vector)
+                    if (input.number()) throw hresult_not_implemented(L"State triggers");
+                states.push_back(state.as<xaml::VisualState>());
+            }
+            std::vector<xaml::VisualStateGroup> groups;
+            for (auto n = input.number(); n; --n)
+            {
+                auto group = make_self<xaml::implementation::VisualStateGroup>();
+                group->name = string(input);
+                expect(input, 1); // no dynamic timelines
+                stream(index, input.number());
+                groups.push_back(group.as<xaml::VisualStateGroup>());
+            }
+            if (input.number()) throw hresult_not_implemented(L"Visual transitions");
+            expect(input, 1); // no unexpected writer tokens
+            if (input.number() || input.number()) throw hresult_not_implemented(L"Transition table");
+            stream(index, input.number());
+            for (auto n = input.number(); n; --n) string(input);
+            for (size_t i = 0; i < states.size(); ++i) at(groups, owners[i]).States().Append(states[i]);
+            for (auto const& group : groups) list.Append(group);
+        }
+
         Object constant(Reader& reader)
         {
             switch (reader.read<uint8_t>())
@@ -650,6 +759,7 @@ namespace mux::runtime
                 }
                 case 15: // SetCustomRuntimeData
                     if (auto owner = current().try_as<xaml::Style>()) style(nodes, owner, dictionaries(stack, outer));
+                    else if (auto groups = current().try_as<Groups>()) visual_states(nodes, groups, dictionaries(stack, outer));
                     else dictionary(nodes, current().as<Dictionary>(), dictionaries(stack, outer));
                     break;
                 case 17: // SetDeferredProperty on a framework template.

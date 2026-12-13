@@ -2,7 +2,7 @@
   "DependencyObject": "*",
   "DependencyProperty": "*",
   "UIElement": "DesiredSize RenderSize ActualOffset ActualSize Measure Arrange InvalidateMeasure InvalidateArrange UpdateLayout Focus XamlRoot AddHandler RemoveHandler OnCreateAutomationPeer RasterizationScale CapturePointer ReleasePointerCapture ReleasePointerCaptures GetVisualInternal Translation Rotation Scale TransformMatrix CenterPoint RotationAxis OpacityTransition TranslationTransition RotationTransition ScaleTransition StartAnimation StopAnimation PopulatePropertyInfoOverride PopulatePropertyInfo ProtectedCursor",
-  "FrameworkElement": "Resources Parent IsLoaded FindName SetBinding GetBindingExpression SetThemeResourceBinding MeasureOverride ArrangeOverride OnApplyTemplate",
+  "FrameworkElement": "Resources Parent IsLoaded FindName SetBinding GetBindingExpression SetThemeResourceBinding MeasureOverride ArrangeOverride OnApplyTemplate GoToElementStateCore",
   "Controls.Control": "ApplyTemplate GetTemplateChild OnPointerEntered OnPointerExited OnPointerMoved OnPointerPressed OnPointerReleased OnPointerCanceled OnPointerCaptureLost OnKeyDown OnKeyUp OnPreviewKeyDown OnPreviewKeyUp OnGotFocus OnLostFocus OnTapped OnPointerWheelChanged",
   "Controls.ContentControl": "ContentTemplateRoot OnContentChanged OnContentTemplateChanged OnContentTemplateSelectorChanged",
   "Controls.Primitives.ButtonBase": "",
@@ -93,5 +93,9 @@
   "Media.FontFamily": "*",
   "Controls.IconElement": "",
   "Controls.AnimatedIcon": "",
-  "Controls.ContentPresenter": "OnContentTemplateChanged OnContentTemplateSelectorChanged BackgroundTransition"
+  "Controls.ContentPresenter": "OnContentTemplateChanged OnContentTemplateSelectorChanged BackgroundTransition",
+  "VisualState": "Name Storyboard Setters StateTriggers",
+  "VisualStateGroup": "Name States Transitions CurrentState",
+  "VisualStateManager": "GetVisualStateGroups GoToState RaiseCurrentStateChanging RaiseCurrentStateChanged GoToStateCore",
+  "VisualStateChangedEventArgs": "*"
 }

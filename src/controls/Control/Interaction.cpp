@@ -59,6 +59,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             auto value = build ? build(self().as<Controls::Control>()) : default_content();
             template_child(value);
             overridable().OnApplyTemplate();
+            update_state(false);
             return !!value;
         }
         catch (...)
@@ -459,6 +460,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
     void ButtonBase::replaced(Property const& key, Object const& old, Object const& next)
     {
         ContentControl::replaced(key, old, next);
+        if (applied && Template() && (&key == &IsPressedDescriptor || &key == &IsPointerOverDescriptor || &key == &IsEnabledDescriptor))
+        {
+            auto queue = DispatcherQueue();
+            if (!queue || !queue.TryEnqueue([weak = get_weak()]
+                {
+                    if (auto button = weak.get(); button && button->applied) button->update_state(true);
+                })) update_state(true);
+        }
         if (&key == &CommandDescriptor)
         {
             if (auto cmd = old.try_as<Input::ICommand>()) cmd.CanExecuteChanged(command_token);
@@ -473,6 +482,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
             }
         }
         if (&key == &CommandDescriptor || &key == &CommandParameterDescriptor) refresh_command();
+    }
+
+    void ButtonBase::update_state(bool transitions)
+    {
+        if (!Template()) return;
+        auto state = !IsEnabled() ? L"Disabled" : IsPressed() ? L"Pressed" : IsPointerOver() ? L"PointerOver" : L"Normal";
+        Xaml::VisualStateManager::GoToState(self().as<Controls::Control>(), state, transitions);
     }
 
     void ButtonBase::refresh_command()

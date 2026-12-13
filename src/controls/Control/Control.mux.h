@@ -12,6 +12,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         bool ApplyTemplate();
         void prepare() override { ApplyTemplate(); }
         Xaml::DependencyObject GetTemplateChild(hstring const&);
+        virtual void update_state(bool) {}
         virtual Visual default_content() { return nullptr; }
         void template_child(Visual const&);
         void template_binding(Element const&, Identifier const&, Identifier const&);

@@ -385,6 +385,14 @@ internal sealed class Generator(GenerationInput input)
         files.Add("WinUI.xbf.g.inl", constructors.ToString());
         files.Add("WinUI.collections.g.inl", collections.ToString());
         files.Add("WinUI.conversions.g.inl", conversions.ToString());
+        var symbols = new StringBuilder();
+        foreach (var name in new[] { "Storyboard", "ObjectAnimationUsingKeyFrames", "DiscreteObjectKeyFrame", "Setter" })
+            symbols.AppendLine($"inline constexpr uint16_t {name} = {typeIds[name]};");
+        foreach (var name in new[] { "VisualStateManager_VisualStateGroups", "Storyboard_Children",
+            "Storyboard_TargetName", "Storyboard_TargetProperty", "ObjectAnimationUsingKeyFrames_KeyFrames",
+            "ObjectKeyFrame_KeyTime", "ObjectKeyFrame_Value", "Setter_Target", "Setter_Value" })
+            symbols.AppendLine($"inline constexpr uint16_t {name} = {propertyIds[name]};");
+        files.Add("WinUI.states.g.inl", symbols.ToString());
         var scalars = new StringBuilder();
         foreach (var (name, cpp) in new (string, string)[] {
             ("Boolean", "bool"), ("Color", "winrt::Windows::UI::Color"), ("CornerRadius", "xaml::CornerRadius"),
