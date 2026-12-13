@@ -89,7 +89,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto size = scaled(bitmap, { rect.Width, rect.Height });
         auto grid = NineGrid();
         Surface::Fill fill{ rect };
-        fill.draw = [bitmap, size, rect, grid, opacity](ID2D1RenderTarget* target, ID2D1Brush*)
+        auto mask = tint.get();
+        fill.draw = [bitmap, size, rect, grid, opacity, monochrome = bool(mask)](ID2D1RenderTarget* target, ID2D1Brush* brush)
         {
             auto stride = bitmap.width * 4;
             if (bitmap.pixels.Length() < stride * bitmap.height) throw hresult_invalid_argument();
@@ -114,13 +115,22 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 for (int x = 0; x < 3; ++x)
                 {
                     if (sx[x] == sx[x + 1] || sy[y] == sy[y + 1]) continue;
-                    target->DrawBitmap(source.get(), D2D1::RectF(dx[x], dy[y], dx[x + 1], dy[y + 1]),
-                        float(opacity), D2D1_BITMAP_INTERPOLATION_MODE_LINEAR,
-                        D2D1::RectF(sx[x], sy[y], sx[x + 1], sy[y + 1]));
+                    auto destination = D2D1::RectF(dx[x], dy[y], dx[x + 1], dy[y + 1]);
+                    auto area = D2D1::RectF(sx[x], sy[y], sx[x + 1], sy[y + 1]);
+                    if (monochrome)
+                    {
+                        auto previous = target->GetAntialiasMode();
+                        target->SetAntialiasMode(D2D1_ANTIALIAS_MODE_ALIASED);
+                        target->FillOpacityMask(source.get(), brush, D2D1_OPACITY_MASK_CONTENT_GRAPHICS, &destination, &area);
+                        target->SetAntialiasMode(previous);
+                    }
+                    else target->DrawBitmap(source.get(), destination, float(opacity),
+                        D2D1_BITMAP_INTERPOLATION_MODE_LINEAR, area);
                 }
             }
             target->PopAxisAlignedClip();
         };
-        surface.submit(std::move(fill));
+        if (mask) surface.shape(fill, mask, opacity);
+        else surface.submit(std::move(fill));
     }
 }

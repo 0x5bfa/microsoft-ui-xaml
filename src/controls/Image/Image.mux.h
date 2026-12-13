@@ -17,6 +17,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void paint(Surface&, Rect const&, double) override;
         void replaced(Property const&, Object const&, Object const&) override;
         void failed(hstring const&);
+        mux::runtime::tracker_ref<Media::Brush> tint{ tracking };
     private:
         using Frame = Media::implementation::ImageSource::Frame;
         Frame frame();

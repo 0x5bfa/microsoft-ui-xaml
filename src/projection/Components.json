@@ -314,6 +314,8 @@
   "Media.AcrylicBrush": "",
   "Controls.IconSourceElement": "",
   "Controls.ImageIcon": "",
+  "Controls.BitmapIcon": "",
+  "Controls.BitmapIconSource": "",
   "Controls.SymbolIcon": "",
   "Controls.SymbolIconSource": "",
   "Controls.AnimatedIconSource": "",
