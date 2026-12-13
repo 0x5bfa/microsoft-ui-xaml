@@ -60,16 +60,24 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     Xaml::UIElement ItemsRepeater::GetOrCreateElement(int32_t index)
     {
+        auto view = ItemsSourceView();
+        if (!view) throw hresult_error(E_FAIL, L"ItemsSource doesn't have a value");
+        if (index < 0 || index >= view.Count()) throw hresult_invalid_argument();
+        // NonVirtualizingLayoutContext uses this path to enumerate its children.
+        if ((measuring || arranging) && context.get().try_as<Controls::VirtualizingLayoutContext>())
+            throw hresult_error(E_FAIL, L"GetOrCreateElement invocation is not allowed during layout.");
         auto value = TryGetElement(index);
+        bool disconnected = !value;
         if (!value)
         {
+            if (!Layout()) throw hresult_error(E_FAIL, L"Cannot make an anchor without a layout.");
             value = realize(index, Options::None);
             value.Measure({ INFINITY, INFINITY });
         }
         if (!measuring && !arranging)
         {
+            outside = disconnected || (outside && madeAnchor.get() == value);
             madeAnchor = value;
-            outside = node(value).bounds == Rect{};
             InvalidateMeasure();
         }
         return value;

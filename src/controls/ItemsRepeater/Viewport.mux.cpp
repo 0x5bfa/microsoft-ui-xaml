@@ -11,6 +11,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void ItemsRepeater::replacing(Property const& key, Object const& old, Object const& next)
     {
         FrameworkElement::replacing(key, old, next);
+        if ((measuring || arranging) &&
+            (&key == &ItemsSourceDescriptor || &key == &ItemTemplateDescriptor || &key == &LayoutDescriptor))
+            throw hresult_error(E_FAIL, L"Cannot change the source, template or layout during layout.");
         if (&key == &HorizontalCacheLengthDescriptor || &key == &VerticalCacheLengthDescriptor)
         {
             auto length = unbox_value<double>(next);
@@ -30,13 +33,69 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             if (std::exchange(item->registered, false) && provider)
                 provider.UnregisterAnchorCandidate(item->element.get());
         scrollers.clear();
+        anchorRendering.revoke();
+        bringTarget = nullptr;
         cache = {};
     }
 
     void ItemsRepeater::changing_root(bool live)
     {
-        if (!live) disconnect_scrollers();
+        if (!live)
+        {
+            disconnect_scrollers();
+            madeAnchor = nullptr;
+            outside = false;
+        }
         FrameworkElement::changing_root(live);
+    }
+
+    void ItemsRepeater::register_candidates()
+    {
+        auto provider = anchor_provider();
+        if (!provider) return;
+        auto target = bringTarget.get();
+        for (auto const& item : entries)
+        {
+            auto element = item->element.get();
+            bool candidate = !target || element == target;
+            if (candidate == item->registered) continue;
+            if (candidate) provider.RegisterAnchorCandidate(element);
+            else provider.UnregisterAnchorCandidate(element);
+            item->registered = candidate;
+        }
+    }
+
+    void ItemsRepeater::release_anchor_on_render()
+    {
+        if (anchorRendering) return;
+        anchorRendering = Media::CompositionTarget::Rendering(auto_revoke, [weak = get_weak()](auto const&, auto const&)
+        {
+            if (auto owner = weak.get())
+            {
+                owner->anchorRendering.revoke();
+                owner->bringTarget = nullptr;
+                owner->madeAnchor = nullptr;
+                // Once the final scroll offset is known, measure again with the
+                // actual viewport instead of positioning the anchor at its origin.
+                if (std::exchange(owner->outside, false)) owner->InvalidateMeasure();
+                owner->register_candidates();
+            }
+        });
+    }
+
+    void ItemsRepeater::OnBringIntoViewRequested(Xaml::BringIntoViewRequestedEventArgs const& args)
+    {
+        if (args.Handled() || scrollers.empty()) return;
+        auto target = args.TargetElement();
+        if (target == self()) return;
+        while (target && node(target).visual_parent() != self()) target = node(target).visual_parent();
+        if (!target || GetElementIndex(target) < 0) return;
+
+        // Animating across disconnected ranges would expose unrealized items.
+        if (outside && target == madeAnchor.get()) args.AnimationDesired(false);
+        bringTarget = target;
+        release_anchor_on_render();
+        register_candidates();
     }
 
     void ItemsRepeater::update_viewport(Controls::VirtualizingLayoutContext const& typed)
@@ -127,23 +186,31 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             }
         state->anchor = anchor ? GetElementIndex(anchor) : -1;
         state->viewport = window;
-        state->realization = { window.X - cache.Width, window.Y - cache.Height,
+        auto previous = state->realization;
+        Rect next{ window.X - cache.Width, window.Y - cache.Height,
             window.Width + 2 * cache.Width, window.Height + 2 * cache.Height };
+        // A distant jump starts with the visible items and grows its own cache.
+        if (previous.Width <= 0 || previous.Height <= 0 || next.Width <= 0 || next.Height <= 0 ||
+            previous.X + previous.Width <= next.X || previous.Y + previous.Height <= next.Y ||
+            next.X + next.Width <= previous.X || next.Y + next.Height <= previous.Y)
+        {
+            cache = {};
+            next = window;
+        }
+        state->realization = next;
     }
 
     void ItemsRepeater::after_arrange(Size extent)
     {
-        madeAnchor = nullptr;
-        outside = false;
         auto typed = context.get().try_as<Controls::VirtualizingLayoutContext>();
-        if (!typed || scrollers.empty()) return;
-        if (auto provider = anchor_provider())
-            for (auto const& item : entries)
-                if (!item->registered)
-                {
-                    provider.RegisterAnchorCandidate(item->element.get());
-                    item->registered = true;
-                }
+        if (!typed || scrollers.empty())
+        {
+            madeAnchor = nullptr;
+            outside = false;
+            return;
+        }
+        if (madeAnchor.get()) release_anchor_on_render();
+        register_candidates();
 
         auto state = get_self<VirtualizingLayoutContext>(typed);
         auto view = state->viewport;

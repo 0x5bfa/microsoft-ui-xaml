@@ -24,6 +24,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
         Visuals children() override;
         void changing_root(bool) override;
+        void OnBringIntoViewRequested(Xaml::BringIntoViewRequestedEventArgs const&) override;
         void replacing(Property const&, Object const&, Object const&) override;
         void replaced(Property const&, Object const&, Object const&) override;
         Size MeasureOverride(Size const&) override;
@@ -78,7 +79,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             Xaml::FrameworkElement::SizeChanged_revoker size;
         };
         std::vector<Scroller> scrollers;
-        weak_ref<Visual> madeAnchor;
+        weak_ref<Visual> madeAnchor, bringTarget;
+        Media::CompositionTarget::Rendering_revoker anchorRendering;
+        void register_candidates();
+        void release_anchor_on_render();
         bool outside{}, cachePending{};
         Size cache{};
         void disconnect_scrollers();
