@@ -121,10 +121,10 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
                 auto point = args.GetCurrentPoint(sender.template as<Element>()).Position();
                 properties.InsertVector3(L"Position", { point.X, point.Y, 0 });
             };
-            element.AddHandler(Xaml::UIElement::PointerEnteredEvent(), handler, true);
-            element.AddHandler(Xaml::UIElement::PointerMovedEvent(), handler, true);
-            element.AddHandler(Xaml::UIElement::PointerPressedEvent(), handler, true);
-            element.AddHandler(Xaml::UIElement::PointerReleasedEvent(), handler, true);
+            checked(element).AddEvent(L"Microsoft.UI.Xaml.UIElement.PointerEntered", handler, true);
+            checked(element).AddEvent(L"Microsoft.UI.Xaml.UIElement.PointerMoved", handler, true);
+            checked(element).AddEvent(L"Microsoft.UI.Xaml.UIElement.PointerPressed", handler, true);
+            checked(element).AddEvent(L"Microsoft.UI.Xaml.UIElement.PointerReleased", handler, true);
         }
         // Each caller may animate or close the returned set independently.
         auto compositor = data.pointer.Compositor();
