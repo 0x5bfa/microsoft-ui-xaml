@@ -12,6 +12,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="$(WinUIRepository)src\tools\WinUI.CodeGen\WinUI.CodeGen.csproj" />
+    <ProjectReference Include="$(WinUIRepository)src\projection\WinUI.Projection.vcxproj" ReferenceOutputAssembly="false" Private="false" SkipGetTargetFrameworkProperties="true" />
+    <Compile Include="$(WinUICandidate)mux\WinUI.XbfIndexes.g.cs" Link="Generated\WinUI.XbfIndexes.g.cs" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="$(WinUITestSdkVersion)" />
     <PackageReference Include="MSTest.TestAdapter" Version="$(WinUIMSTestVersion)" />
     <PackageReference Include="MSTest.TestFramework" Version="$(WinUIMSTestVersion)" />

@@ -1,0 +1,125 @@
+// Copyright (c) Microsoft Corporation. Licensed under the MIT License.
+using System.Security.Cryptography;
+using System.Text.Json;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using WinUI.CodeGen;
+using WinUI.Xaml.Compiler;
+
+namespace WinUI.Tests;
+
+[TestClass, TestCategory("CodeGen")]
+public sealed class GenerationTests
+{
+    private static readonly string Candidate = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "candidate"));
+    private static string Generated(string name) => File.ReadAllText(Path.Combine(Candidate, "mux", name));
+
+    [TestMethod]
+    public void ManagedIndexes()
+    {
+        Assert.AreEqual(540, (int)XbfTypeIndex.Id("Button"));
+        Assert.AreEqual("Button", XbfTypeIndex.Name(540));
+        Assert.AreEqual(0, (int)XbfTypeIndex.Id("DataPackage_Deleted0"));
+        Assert.IsNull(XbfTypeIndex.Name(15));
+        Assert.AreEqual(1156, (int)XbfPropertyIndex.Id("Button_Flyout"));
+        Assert.AreEqual("Button_Flyout", XbfPropertyIndex.Name(1156));
+        Assert.IsNull(XbfPropertyIndex.Name(ushort.MaxValue));
+    }
+
+    [TestMethod]
+    public void NativeDescriptors()
+    {
+        StringAssert.Contains(Generated("Controls.Button.mux.g.h"),
+            """L"Microsoft.UI.Xaml.Controls.Button", L"Flyout", 540, 1156, true, false, true""");
+        var events = Generated("UIElement.mux.g.h");
+        StringAssert.Contains(events, """event_id<winrt::Microsoft::UI::Xaml::Input::KeyEventHandler>(L"Microsoft.UI.Xaml.UIElement.KeyDown")""");
+        StringAssert.Contains(events, """event_id<winrt::Microsoft::UI::Xaml::Input::PointerEventHandler>(L"Microsoft.UI.Xaml.UIElement.PointerWheelChanged")""");
+        StringAssert.DoesNotMatch(events, new System.Text.RegularExpressions.Regex(@"RoutedEvent \w+Event\(\) \{ throw"));
+
+        var types = Generated("WinUI.xbf.g.inl");
+        StringAssert.Contains(types, "case 442: return construct<winrt::Microsoft::UI::Xaml::Controls::Grid>();");
+        StringAssert.Contains(types, "case 540: return construct<winrt::Microsoft::UI::Xaml::Controls::Button>();");
+        var collections = Generated("WinUI.collections.g.inl");
+        StringAssert.Contains(collections, "case 648: return owner.as<winrt::Microsoft::UI::Xaml::Controls::Panel>().Children();");
+        StringAssert.Contains(collections, "case 404: return owner.as<winrt::Microsoft::UI::Xaml::FrameworkElement>().Resources();");
+        StringAssert.Contains(Generated("WinUI.typeSetters.g.inl"), "case 359: owner.as<winrt::Microsoft::UI::Xaml::Controls::ControlTemplate>().TargetType(value);");
+        var setters = Generated("WinUI.objectSetters.g.inl");
+        StringAssert.Contains(setters, "case 506: owner.as<winrt::Microsoft::UI::Xaml::Controls::Border>().Child(");
+        Assert.IsFalse(setters.Contains("BorderBrushProtected", StringComparison.Ordinal));
+    }
+
+    private static string[] Snapshot(string folder, bool times = false) =>
+        Directory.GetFiles(folder).Order(StringComparer.Ordinal)
+            .Select(path => Path.GetFileName(path) + " " + (times
+                ? File.GetLastWriteTimeUtc(path).Ticks.ToString()
+                : Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))))).ToArray();
+
+    [TestMethod]
+    public void IncrementalGeneration()
+    {
+        using var run = new Generation();
+        var input = run.Input;
+        run.Generate(input);
+        var files = Snapshot(input.Output);
+        CollectionAssert.AreEqual(Snapshot(Path.Combine(Candidate, "mux")), files);
+        var times = Snapshot(input.Output, times: true);
+        run.Generate(input);
+        CollectionAssert.AreEqual(times, Snapshot(input.Output, times: true));
+        run.Generate(input with { Components = input.Components.Where(c => c.Name != "Microsoft.UI.Xaml.Controls.NavigationView").ToArray() });
+        Assert.IsFalse(File.Exists(Path.Combine(input.Output, "Controls.NavigationView.mux.g.h")));
+        run.Generate(input);
+        CollectionAssert.AreEqual(files, Snapshot(input.Output));
+    }
+
+    [TestMethod]
+    public void InvalidInputsAreAtomic()
+    {
+        using var run = new Generation();
+        var input = run.Input;
+        run.Generate(input);
+        var files = Snapshot(input.Output);
+        void Reject(GenerationInput invalid, string expected)
+        {
+            var error = Assert.ThrowsExactly<InvalidDataException>(() => run.Generate(invalid));
+            StringAssert.Contains(error.Message, expected);
+            CollectionAssert.AreEqual(files, Snapshot(input.Output));
+        }
+
+        var components = (Component[])input.Components.Clone();
+        int grid = Array.FindIndex(components, c => c.Name == "Microsoft.UI.Xaml.Controls.Grid");
+        components[grid] = components[grid] with { Implemented = [..components[grid].Implemented!, "UnrecognizedGridMember"] };
+        Reject(input with { Components = components }, "no matching method UnrecognizedGridMember");
+
+        var pairs = (MetadataPair[])input.Pairs.Clone();
+        var original = pairs[0];
+        pairs[0] = original with { Contract = original.Authoring };
+        Reject(input with { Pairs = pairs }, "Unexpected authoring type");
+        pairs[0] = original with { Authoring = pairs[1].Authoring };
+        Reject(input with { Pairs = pairs }, "Authoring changes the public contract");
+        Reject(input with { AllowIncompleteSurface = false }, "No implementation for");
+
+        var copy = input with { Tables = run.Directory };
+        foreach (var path in Directory.GetFiles(input.Tables, "*.csv"))
+            File.Copy(path, Path.Combine(copy.Tables, Path.GetFileName(path)));
+        var table = Path.Combine(copy.Tables, "StableXbfPropertyIndexes.g.csv");
+        File.AppendAllText(table, "Button_Flyout,Button_Flyout,1156\n");
+        Reject(copy, "Invalid XBF Property entry");
+        File.WriteAllText(table, "");
+        Reject(copy, "Missing XBF Property sentinel");
+    }
+
+    private sealed class Generation : IDisposable
+    {
+        public string Directory { get; } = System.IO.Directory.CreateTempSubdirectory("WinUI.CodeGen-").FullName;
+        public GenerationInput Input => JsonSerializer.Deserialize<GenerationInput>(
+            File.ReadAllText(Path.Combine(Candidate, "config.json")))! with { Output = Path.Combine(Directory, "generated") };
+
+        public void Generate(GenerationInput input)
+        {
+            string path = Path.Combine(Directory, "config.json");
+            File.WriteAllText(path, JsonSerializer.Serialize(input));
+            Generator.Run(path);
+        }
+
+        public void Dispose() => System.IO.Directory.Delete(Directory, recursive: true);
+    }
+}

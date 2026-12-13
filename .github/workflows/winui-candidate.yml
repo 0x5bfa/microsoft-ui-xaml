@@ -31,7 +31,7 @@ jobs:
       - name: Restore and build the solution
         run: .\Build.cmd /m:2 /p:Configuration=$env:Configuration /p:Platform=x64
       - name: Test the solution outputs
-        run: msbuild eng\ci\WinUI.proj "/t:Test;CodeGen;NativeAOT" /p:Configuration=$env:Configuration /p:Platform=x64
+        run: msbuild eng\ci\WinUI.proj "/t:Test;NativeAOT" /p:Configuration=$env:Configuration /p:Platform=x64
       - name: Verify contracts and generated files
         run: |
           $build = "artifacts\winui\x64\$env:Configuration"

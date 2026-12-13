@@ -21,6 +21,7 @@ if ($TestRun) {
     # Independent of discovery, so a case lost by both runners still fails.
     $expected = @(
         'Sample'
+        'ManagedIndexes','NativeDescriptors','IncrementalGeneration','InvalidInputsAreAtomic'
         foreach ($case in 'values','factories','ownership','brushes','tracker','deferred') { 'Core ("{0}")' -f $case }
         foreach ($case in 'values','layout','input','automation','controls','roots') { 'Integration ("{0}")' -f $case }
         foreach ($client in 'LifetimeTests','LegacyTests') {

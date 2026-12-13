@@ -27,7 +27,7 @@
     <Exec Command="pwsh -NoProfile -File &quot;$(MSBuildThisFileDirectory)Test-WinUIOutputs.ps1&quot; -Build &quot;$(WinUIOutput).&quot; -TestRun $(TestRunner)" />
   </Target>
   <Target Name="CodeGen" DependsOnTargets="CheckBuild">
-    <Exec Command="pwsh -NoProfile -File &quot;$(WinUITests)compatibility\Test-XamlCodeGen.ps1&quot; -Candidate &quot;$(WinUICandidate).&quot;" />
+    <Exec Command="dotnet vstest &quot;$(TestAssembly)&quot; /TestCaseFilter:TestCategory=CodeGen" />
   </Target>
   <Target Name="NativeAOT" DependsOnTargets="CheckBuild">
     <Exec EnvironmentVariables="WinUIRoot=$(WinUIRoot);NUGET_PACKAGES=$(RestorePackagesPath);WinUICsWinRTFeed=$(WinUICsWinRTFeed)"
