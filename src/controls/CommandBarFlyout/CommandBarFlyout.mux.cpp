@@ -62,9 +62,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (&key == &PrimaryCommandsDescriptor || &key == &SecondaryCommandsDescriptor)
         {
             bool primary = &key == &PrimaryCommandsDescriptor;
-            auto value = CommandBar::make_list([weak = get_weak(), primary](auto const&, auto const&)
+            auto value = CommandBar::make_list({});
+            auto& revoker = primary ? primaryChanged : secondaryChanged;
+            revoker = value.VectorChanged(auto_revoke, [weak = get_weak(), primary](Commands const&, ChangeArgs const& args)
             {
-                if (auto flyout = weak.get()) flyout->synchronize(primary);
+                if (auto flyout = weak.get()) flyout->synchronize(primary, args);
             });
             initialize(key, value);
             return value;
@@ -72,15 +74,34 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         return FlyoutBase::initial(key);
     }
 
-    void CommandBarFlyout::synchronize(bool primary)
+    void CommandBarFlyout::synchronize(bool primary, ChangeArgs const& change)
     {
         auto bar = current.get();
         if (!bar) return;
         auto source = primary ? PrimaryCommands() : SecondaryCommands();
         auto target = primary ? bar.PrimaryCommands() : bar.SecondaryCommands();
-        CommandBar::Commands commands;
-        for (auto const& item : source) commands.push_back(item);
-        target.ReplaceAll(commands);
+        // Preserve the change kind and index on the presented command bar.
+        using Change = winrt::Windows::Foundation::Collections::CollectionChange;
+        auto index = change ? change.Index() : 0;
+        switch (change ? change.CollectionChange() : Change::Reset)
+        {
+        case Change::ItemChanged:
+            target.SetAt(index, source.GetAt(index));
+            break;
+        case Change::ItemInserted:
+            target.InsertAt(index, source.GetAt(index));
+            break;
+        case Change::ItemRemoved:
+            target.RemoveAt(index);
+            break;
+        case Change::Reset:
+        {
+            CommandBar::Commands commands;
+            for (auto const& item : source) commands.push_back(item);
+            target.ReplaceAll(commands);
+            break;
+        }
+        }
         if (!bar.PrimaryCommands().Size() && bar.SecondaryCommands().Size()) bar.IsOpen(true);
     }
 
