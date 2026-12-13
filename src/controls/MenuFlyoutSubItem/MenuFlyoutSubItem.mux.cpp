@@ -6,8 +6,6 @@
 #include "controls/MenuFlyoutPresenter/MenuFlyoutPresenter.mux.h"
 #include "controls/MenuFlyoutSubItem/MenuFlyoutSubItem.mux.h"
 #include "controls/RadioMenuFlyoutItem/RadioMenuFlyoutItem.mux.h"
-#include "runtime/AutomationProperty/AutomationProperty.mux.h"
-#include <UIAutomation.h>
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
@@ -33,8 +31,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 }
                 item->update_state(true);
                 if (auto current = item->peer.get())
-                    current.RaisePropertyChangedEvent(make<Automation::implementation::AutomationProperty>(
-                        UIA_ExpandCollapseExpandCollapseStatePropertyId), box_value(int32_t(!open)), box_value(int32_t(open)));
+                    current.RaisePropertyChangedEvent(Automation::ExpandCollapsePatternIdentifiers::ExpandCollapseStateProperty(),
+                        box_value(int32_t(!open)), box_value(int32_t(open)));
             }
         };
         value.Opened(changed);

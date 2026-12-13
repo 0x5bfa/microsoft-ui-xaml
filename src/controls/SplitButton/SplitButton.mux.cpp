@@ -9,11 +9,9 @@
 #include "controls/ToggleSplitButton/ToggleSplitButton.mux.h"
 #include "Controls.SplitButtonClickEventArgs.mux.g.h"
 #include "Controls.ToggleSplitButtonIsCheckedChangedEventArgs.mux.g.h"
-#include "runtime/AutomationProperty/AutomationProperty.mux.h"
 #include "runtime/DropDownButtonAutomationPeer/DropDownButtonAutomationPeer.mux.h"
 #include "runtime/SplitButtonAutomationPeer/SplitButtonAutomationPeer.mux.h"
 #include "runtime/ToggleSplitButtonAutomationPeer/ToggleSplitButtonAutomationPeer.mux.h"
-#include <UIAutomation.h>
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
@@ -30,8 +28,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void expanded(Automation::Peers::AutomationPeer const& peer, bool open)
         {
             if (peer)
-                peer.RaisePropertyChangedEvent(make<Automation::implementation::AutomationProperty>(
-                    UIA_ExpandCollapseExpandCollapseStatePropertyId), box_value(int32_t(!open)), box_value(int32_t(open)));
+                peer.RaisePropertyChangedEvent(Automation::ExpandCollapsePatternIdentifiers::ExpandCollapseStateProperty(),
+                    box_value(int32_t(!open)), box_value(int32_t(open)));
         }
 
         Controls::Grid button_grid()
@@ -426,7 +424,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             raise<Handler>(L"Microsoft.UI.Xaml.Controls.ToggleSplitButton.IsCheckedChanged",
                 self().as<Controls::ToggleSplitButton>(), make<ToggleSplitButtonIsCheckedChangedEventArgs>());
             if (auto current = peer.get())
-                current.RaisePropertyChangedEvent(make<Automation::implementation::AutomationProperty>(UIA_ToggleToggleStatePropertyId),
+                current.RaisePropertyChangedEvent(Automation::TogglePatternIdentifiers::ToggleStateProperty(),
                     box_value(int32_t(unbox_value<bool>(old))), box_value(int32_t(unbox_value<bool>(next))));
         }
         update_state(true);

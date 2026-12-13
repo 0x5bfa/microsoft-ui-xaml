@@ -11,11 +11,9 @@
 #include "Controls.Primitives.MenuFlyoutItemTemplateSettings.mux.g.h"
 #include "runtime/KeyboardAccelerator/AcceleratorRouting.h"
 #include "runtime/XamlUICommand/CommandBindings.h"
-#include "runtime/AutomationProperty/AutomationProperty.mux.h"
 #include "runtime/MenuFlyoutItemAutomationPeer/MenuFlyoutItemAutomationPeer.mux.h"
 #include "runtime/ToggleMenuFlyoutItemAutomationPeer/ToggleMenuFlyoutItemAutomationPeer.mux.h"
 #include "runtime/RoutedEventArgs/RoutedEventArgs.mux.h"
-#include <UIAutomation.h>
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
@@ -176,7 +174,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         {
             update_state(true);
             if (auto current = peer.get())
-                current.RaisePropertyChangedEvent(make<Automation::implementation::AutomationProperty>(UIA_ToggleToggleStatePropertyId),
+                current.RaisePropertyChangedEvent(Automation::TogglePatternIdentifiers::ToggleStateProperty(),
                     box_value(int32_t(unbox_value<bool>(old))), box_value(int32_t(unbox_value<bool>(next))));
         }
     }

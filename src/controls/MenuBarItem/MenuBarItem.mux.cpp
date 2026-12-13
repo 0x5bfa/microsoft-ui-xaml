@@ -7,9 +7,7 @@
 #include "controls/InfoBar/BarResources.h"
 #include "controls/MenuFlyout/MenuFlyout.mux.h"
 #include "Controls.MenuBarItemFlyout.mux.g.h"
-#include "runtime/AutomationProperty/AutomationProperty.mux.h"
 #include "runtime/MenuBarItemAutomationPeer/MenuBarItemAutomationPeer.mux.h"
-#include <UIAutomation.h>
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
@@ -182,8 +180,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         else flyout.OverlayInputPassThroughElement(nullptr);
         update_state(false);
         if (auto current = peer.get())
-            current.RaisePropertyChangedEvent(make<Automation::implementation::AutomationProperty>(
-                UIA_ExpandCollapseExpandCollapseStatePropertyId), box_value(int32_t(!open)), box_value(int32_t(open)));
+            current.RaisePropertyChangedEvent(Automation::ExpandCollapsePatternIdentifiers::ExpandCollapseStateProperty(),
+                box_value(int32_t(!open)), box_value(int32_t(open)));
     }
 
     bool MenuBarItem::is_open()
