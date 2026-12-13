@@ -1,4 +1,5 @@
 {
   "Microsoft.UI.Private.Controls.SplitButtonTestApi": "*",
-  "Microsoft.UI.Private.Controls.RadioButtonsTestHooks": "*"
+  "Microsoft.UI.Private.Controls.RadioButtonsTestHooks": "*",
+  "Microsoft.UI.Private.Controls.AnimatedIconTestHooks": "*"
 }

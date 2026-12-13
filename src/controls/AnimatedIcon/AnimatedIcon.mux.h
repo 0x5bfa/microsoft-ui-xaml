@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include <deque>
+#include <winrt/Microsoft.UI.Private.Controls.h>
 #include "Controls.AnimatedIcon.mux.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
@@ -14,7 +16,21 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void paint(Surface&, Rect const&, double) override;
         void update_fallback();
         void set_progress(hstring const&);
-        hstring current;
+        using Behavior = UI::Private::Controls::AnimatedIconAnimationQueueBehavior;
+        void transition(hstring const&, float);
+        void play(float, float, float);
+        void advance();
+        void cancel_batch();
+
+        Behavior behavior{ Behavior::QueueOne };
+        uint32_t queueLength{ 4 };
+        float durationMultiplier{ 1.f }, speedUpMultiplier{ 7.f };
+        hstring lastSegment, lastStart, lastEnd;
+        hstring current, requested;
+        std::deque<hstring> pending;
+        UI::Composition::CompositionScopedBatch batch{ nullptr };
+        UI::Composition::CompositionScopedBatch::Completed_revoker completed;
+        bool accelerated{};
         float segment{ 1.f };
         bool initialized{};
         mux::runtime::tracker_ref<Controls::IAnimatedVisual> animation{ tracking };

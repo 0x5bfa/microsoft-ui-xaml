@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/AnimatedIconTestHooks/AnimatedIconTestHooks.mux.h"
 #include "controls/AnimatedIcon/AnimatedIcon.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
@@ -12,7 +13,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (&key == &SourceDescriptor)
         {
             initialized = false;
+            cancel_batch();
+            pending.clear();
             current.clear();
+            requested.clear();
+            segment = 1.f;
             if (auto previous = animation.get())
             {
                 animation.set(nullptr);
@@ -81,10 +86,54 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         hstring state;
         for (auto owner = self(); owner && state.empty(); owner = node(owner).visual_parent())
             state = GetState(owner);
-        if (current != state && animation.get() == visual) set_progress(state);
+        if (requested != state && animation.get() == visual) set_progress(state);
+    }
+
+    void AnimatedIcon::cancel_batch()
+    {
+        completed.revoke();
+        batch = nullptr;
+        accelerated = false;
     }
 
     void AnimatedIcon::set_progress(hstring const& state)
+    {
+        requested = state;
+        if (behavior == Behavior::Cut || !queueLength)
+        {
+            pending.clear();
+            transition(state, 1.f);
+            return;
+        }
+
+        pending.push_back(state);
+        if (batch && pending.size() > queueLength)
+        {
+            // Interrupt the active segment with the oldest queued transition.
+            cancel_batch();
+        }
+        else if (batch && behavior == Behavior::SpeedUpQueueOne && !accelerated)
+        {
+            auto markers = Source().Markers();
+            auto end = lastSegment + L"_End";
+            if (markers && markers.HasKey(end))
+                play(NAN, static_cast<float>(markers.Lookup(end)), speedUpMultiplier);
+        }
+        advance();
+    }
+
+    void AnimatedIcon::advance()
+    {
+        // A single marker or a duration below the animation threshold completes synchronously.
+        while (!batch && !pending.empty() && animation.get())
+        {
+            auto state = std::move(pending.front());
+            pending.pop_front();
+            transition(state, behavior == Behavior::SpeedUpQueueOne && !pending.empty() ? speedUpMultiplier : 1.f);
+        }
+    }
+
+    void AnimatedIcon::transition(hstring const& state, float rate)
     {
         auto visual = animation.get();
         auto markers = Source().Markers();
@@ -92,19 +141,17 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         current = state;
         auto start = name + L"_Start";
         auto end = name + L"_End";
-        auto properties = visual.RootVisual().Properties();
-        bool animate = false;
-        float from = NAN, to = 0.f;
+        lastSegment = name;
+        lastStart.clear();
+        lastEnd.clear();
         if (markers && markers.HasKey(start) && markers.HasKey(end))
         {
-            from = float(markers.Lookup(start));
-            to = float(markers.Lookup(end));
-            segment = std::abs(to - from);
-            animate = true;
+            lastStart = start;
+            lastEnd = end;
+            play(float(markers.Lookup(start)), float(markers.Lookup(end)), rate);
         }
         else
         {
-            // Match the original marker precedence, including transitions from another state.
             std::optional<float> frame;
             if (markers)
             {
@@ -112,47 +159,82 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 {
                     if (!markers.HasKey(key)) continue;
                     frame = float(markers.Lookup(key));
+                    if (key == start) lastStart = key;
+                    else lastEnd = key;
                     break;
                 }
                 if (!frame)
                 {
                     auto suffix = L"To" + state + L"_End";
                     for (auto const& pair : markers)
-                        if (std::wstring_view(pair.Key()).ends_with(suffix))
+                        if (std::wstring_view(pair.Key()).find(suffix) != std::wstring_view::npos)
                         {
                             frame = float(pair.Value());
+                            lastEnd = pair.Key();
                             break;
                         }
                 }
             }
-            if (frame) to = *frame;
-            else if (!state.empty())
+            if (!frame)
             {
                 wchar_t* tail{};
                 float value = wcstof(state.c_str(), &tail);
                 if (tail == state.c_str() + state.size() && std::isfinite(value))
                 {
-                    to = value;
-                    animate = true;
+                    lastEnd = state;
+                    play(NAN, value, rate);
+                }
+                else
+                {
+                    lastEnd = L"0.0";
+                    frame = 0.f;
                 }
             }
+            if (frame)
+            {
+                cancel_batch();
+                auto properties = visual.RootVisual().Properties();
+                properties.StopAnimation(L"Progress");
+                properties.InsertScalar(L"Progress", *frame);
+            }
         }
-        auto duration = std::chrono::duration_cast<winrt::Windows::Foundation::TimeSpan>(visual.Duration() * segment);
+        UI::Private::Controls::implementation::AnimatedIconTestHooks::notify(self().as<Controls::AnimatedIcon>());
+    }
+
+    void AnimatedIcon::play(float from, float to, float rate)
+    {
+        cancel_batch();
+        auto visual = animation.get();
+        auto properties = visual.RootVisual().Properties();
+        if (std::isfinite(from)) segment = std::abs(to - from);
+        using TimeSpan = winrt::Windows::Foundation::TimeSpan;
+        double ticks = rate > 0 ? double(visual.Duration().count()) * segment * durationMultiplier / rate : 0.;
+        auto duration = ticks > 0 && ticks < double(TimeSpan::max().count()) ? TimeSpan{ int64_t(ticks) } : TimeSpan{};
         BOOL enabled = TRUE;
-        if (animate) SystemParametersInfoW(SPI_GETCLIENTAREAANIMATION, 0, &enabled, 0);
-        if (animate && enabled && duration >= std::chrono::milliseconds(20))
-        {
-            auto compositor = properties.Compositor();
-            auto curve = compositor.CreateScalarKeyFrameAnimation();
-            curve.Duration(duration);
-            if (std::isfinite(from)) curve.InsertKeyFrame(0, from);
-            curve.InsertKeyFrame(1, to, compositor.CreateLinearEasingFunction());
-            properties.StartAnimation(L"Progress", curve);
-        }
-        else
+        SystemParametersInfoW(SPI_GETCLIENTAREAANIMATION, 0, &enabled, 0);
+        if (!enabled || duration < std::chrono::milliseconds(20))
         {
             properties.StopAnimation(L"Progress");
             properties.InsertScalar(L"Progress", to);
+            return;
         }
+
+        auto compositor = properties.Compositor();
+        auto curve = compositor.CreateScalarKeyFrameAnimation();
+        curve.Duration(duration);
+        if (std::isfinite(from)) curve.InsertKeyFrame(0, from);
+        curve.InsertKeyFrame(1, to, compositor.CreateLinearEasingFunction());
+        accelerated = rate != 1.f;
+        batch = compositor.CreateScopedBatch(UI::Composition::CompositionBatchTypes::Animation);
+        completed = batch.Completed(auto_revoke, [weak = get_weak()](auto const& sender, auto const&)
+        {
+            if (auto owner = weak.get(); owner && sender == owner->batch)
+            {
+                owner->cancel_batch();
+                owner->advance();
+            }
+        });
+        properties.StartAnimation(L"Progress", curve);
+        batch.End();
     }
 }
