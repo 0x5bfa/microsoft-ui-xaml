@@ -134,6 +134,7 @@
   "DataContextChangedEventArgs": "*",
   "Controls.NavigationViewItemBase": "@auto",
   "Controls.NavigationViewItem": "",
+  "Input.InputManager": "*",
   "Input.Pointer": "*",
   "Input.RightTappedRoutedEventArgs": "*",
   "Input.DoubleTappedRoutedEventArgs": "*",

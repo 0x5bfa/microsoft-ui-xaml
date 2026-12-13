@@ -3,6 +3,7 @@
 
 #include "Runtime.h"
 #include "runtime/DragUI/DragConnection.h"
+#include "runtime/InputManager/InputManager.mux.h"
 #include "runtime/PopupHost/PopupHost.h"
 #include "controls/FlyoutBase/FlyoutBase.mux.h"
 #include "runtime/Pointer/Pointer.mux.h"
@@ -302,6 +303,13 @@ namespace mux::runtime
         if (action == PointerAction::Lost && !state->captured.get()) return false;
         for (auto const& sample : samples)
             if (sample.PointerId() != id) throw hresult_invalid_argument();
+        if (action == PointerAction::Down || action == PointerAction::Wheel || action == PointerAction::Move)
+        {
+            using Last = xaml::Input::LastInputDeviceType;
+            auto device = point.PointerDeviceType();
+            xaml::Input::implementation::InputManager::record(device == Device::Pen ? Last::Pen :
+                device == Device::Touch ? Last::Touch : Last::Mouse);
+        }
         state->pointer = make<xaml::Input::implementation::Pointer>(point);
         state->modifiers = keys;
         state->samples = std::move(samples);

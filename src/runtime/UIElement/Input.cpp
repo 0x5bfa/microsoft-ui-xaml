@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/InputManager/InputManager.mux.h"
 #include "runtime/PopupHost/PopupHost.h"
 #include "runtime/AccessKeyManager/AccessKeys.h"
 #include "controls/FlyoutBase/FlyoutBase.mux.h"
@@ -83,6 +84,9 @@ namespace mux::runtime
     bool Host::key(Key value, bool down, winrt::Windows::UI::Core::CorePhysicalKeyStatus status)
     {
         if (!root || closing) return false;
+        using Last = xaml::Input::LastInputDeviceType;
+        if (down) xaml::Input::implementation::InputManager::record(
+            value >= Key::GamepadA && value <= Key::GamepadRightThumbstickLeft ? Last::GamepadOrRemote : Last::Keyboard);
         auto inputRoot = root;
         auto flyout = overlays.empty() ? nullptr : overlays.back().flyout;
         auto initialFocus = focused.get();

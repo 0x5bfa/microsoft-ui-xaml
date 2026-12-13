@@ -38,6 +38,7 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         std::map<HWND, Xaml::Window> windows;
         event<Handler> completed;
         event_token subscription{};
+        Xaml::Input::LastInputDeviceType lastInput{};
         bool shuttingDown{};
     };
 }
