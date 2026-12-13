@@ -1,0 +1,24 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project DefaultTargets="Pack">
+  <PropertyGroup>
+    <WinUICandidateProject>true</WinUICandidateProject>
+  </PropertyGroup>
+  <Import Project="..\..\Directory.Build.props" />
+  <PropertyGroup>
+    <Packages>$(WinUIOutput)packages\</Packages>
+    <Stage>$(Packages)stage\</Stage>
+    <Archive>$(Packages)WinUI.Candidate-$(Configuration)-x64.zip</Archive>
+  </PropertyGroup>
+
+  <!-- Internal, unsigned validation payload. Do not register, sign or publish. -->
+  <Target Name="Pack">
+    <Error Condition="'$(Platform)' != 'x64' or !Exists('$(WinUICandidate)WinUI.Candidate.dll')"
+           Text="Build WinUI.slnx for $(Configuration)|x64 first." />
+    <RemoveDir Directories="$(Stage)" />
+    <Copy SourceFiles="$(WinUICandidate)WinUI.Candidate.dll" DestinationFolder="$(Stage)runtimes\win-x64\native" />
+    <Copy SourceFiles="$(WinUIMetadata)public\Microsoft.UI.Xaml.winmd" DestinationFolder="$(Stage)lib\uap10.0" />
+    <Copy SourceFiles="$(WinUIBin)Candidate\System\ThemeResources.xbf" DestinationFolder="$(Stage)sample\System" />
+    <ZipDirectory SourceDirectory="$(Stage)" DestinationFile="$(Archive)" Overwrite="true" />
+    <RemoveDir Directories="$(Stage)" />
+  </Target>
+</Project>
