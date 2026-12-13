@@ -985,7 +985,21 @@ namespace mux::runtime
                 case 13:
                 {
                     auto name = unbox_value<hstring>(constant(nodes));
-                    if (auto element = current().try_as<xaml::FrameworkElement>()) element.Name(name);
+                    if (auto element = current().try_as<xaml::FrameworkElement>())
+                    {
+                        element.Name(name);
+                        // A nested control can reparent this object into its own
+                        // template. Lookup still belongs to the declaring scope.
+                        if (parent && stack.front() != element)
+                        {
+                            auto weak = make_weak(element);
+                            if (!scope_root()->namedObjects.emplace(name, [weak, name]() -> Object
+                            {
+                                auto item = weak.get();
+                                return item && item.Name() == name ? item : nullptr;
+                            }).second) throw hresult_invalid_argument(L"Duplicate template name " + name);
+                        }
+                    }
                     // Named styles and templates in dictionaries are indexed by
                     // their deferred entries and have no FrameworkElement.Name.
                     else if (!current().try_as<xaml::Controls::ControlTemplate>() && !current().try_as<xaml::Style>())

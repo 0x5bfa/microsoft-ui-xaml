@@ -131,7 +131,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         for (auto const& change : next->changes)
         {
             auto target = root.FindName(change.target).try_as<Xaml::DependencyObject>();
-            if (!target) throw hresult_invalid_argument(L"Unknown visual state target");
+            if (!target) throw hresult_invalid_argument(L"Unknown visual state target " + change.target);
             auto dp = find_property(target, change.property);
             if (!dp && change.property.size() > 2 && change.property[0] == L'(')
             {
@@ -144,7 +144,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
                     if (key->attached && key->name == path.substr(split + 1) &&
                         key->owner.substr(key->owner.rfind(L'.') + 1) == path.substr(0, split)) dp = property(*key);
             }
-            if (!dp) throw hresult_invalid_argument(L"Unknown visual state member");
+            if (!dp) throw hresult_invalid_argument(L"Unknown visual state member " + change.property);
             auto& key = descriptor(dp);
             Object value{ nullptr };
             using Kind = VisualState::Change::Kind;

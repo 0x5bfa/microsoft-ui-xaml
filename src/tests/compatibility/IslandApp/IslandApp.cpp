@@ -244,9 +244,19 @@ namespace
             auto queue = Microsoft::UI::Dispatching::DispatcherQueue::GetForCurrentThread();
             CHECK(queue.TryEnqueue([]
             {
-                if (scenario == L"resources") verify_resources();
-                if (scenario == L"navigation" || scenario == L"selection") navigation(scenario == L"selection");
-                if (scenario == L"states" || scenario == L"implicit") button_states(scenario == L"implicit");
+                try
+                {
+                    if (scenario == L"resources") verify_resources();
+                    if (scenario == L"navigation" || scenario == L"selection") navigation(scenario == L"selection");
+                    if (scenario == L"states" || scenario == L"implicit") button_states(scenario == L"implicit");
+                }
+                catch (hresult_error const& error)
+                {
+                    std::fprintf(stderr, "Island %ls failed %08X %ls\n", scenario.data(),
+                        unsigned(error.code()), error.message().c_str());
+                    std::fflush(stdout);
+                    throw;
+                }
                 sequence += 'Q';
                 xaml::Application::Current().Exit();
             }));
@@ -575,7 +585,7 @@ namespace
         std::printf("result %s 24 13 %s released\n", implicit ? "implicit" : "states", trace.c_str());
     }
 
-    void verify_navigation_styles()
+    xaml::Style verify_navigation_styles()
     {
         namespace interop = winrt::Windows::UI::Xaml::Interop;
         namespace c = xaml::Controls;
@@ -637,6 +647,7 @@ namespace
         CHECK(host == parts.GetTemplateChild(L"NavigationViewItemMenuItemsHost") && root.Children().Size() == 2);
         CHECK(host.Visibility() == xaml::Visibility::Collapsed && c::Grid::GetRow(host) == 1);
         CHECK(host.Layout().as<c::StackLayout>().Orientation() == c::Orientation::Vertical);
+        return nav;
     }
 
     void navigation(bool automation)
@@ -646,7 +657,8 @@ namespace
         weak_ref<c::NavigationView> owner;
         weak_ref<c::NavigationViewItem> selected;
         xaml::Application::Current().Resources().MergedDictionaries().Append(c::XamlControlsResources());
-        verify_navigation_styles();
+        auto style = verify_navigation_styles();
+        weak_ref<c::Grid> templateRoot;
         {
             Island island(0, { 255, 0, 0, 0 }, true);
             island.source.SiteBridge().MoveAndResize({ 0, 0, 680, 400 });
@@ -661,6 +673,7 @@ namespace
                 CHECK(nav.DisplayMode() == args.DisplayMode());
                 modes += char('0' + int(args.DisplayMode()));
             });
+            nav.Style(style);
             nav.IsSettingsVisible(false);
             nav.IsPaneOpen(true);
             nav.PaneDisplayMode(c::NavigationViewPaneDisplayMode::Left);
@@ -698,6 +711,15 @@ namespace
             island.panel.Child(nav);
             until([&] { return first.IsLoaded() && second.IsLoaded() && first.ActualWidth() == 320; }, "items");
             CHECK(first.ActualHeight() == 40 && modes == "2" && nav.IsPaneOpen());
+            {
+                auto parts = nav.as<c::IControlProtected>();
+                auto root = parts.GetTemplateChild(L"RootGrid").as<c::Grid>();
+                templateRoot = root;
+                CHECK(root.IsLoaded() && root.Children().Size() == 2);
+                CHECK(xaml::VisualStateManager::GetVisualStateGroups(root).Size() == 12);
+                auto split = parts.GetTemplateChild(L"RootSplitView").as<c::SplitView>();
+                CHECK(split.IsPaneOpen() && split.CompactPaneLength() == nav.CompactPaneLength());
+            }
             if (automation)
             {
                 auto hwnd = Microsoft::UI::GetWindowFromWindowId(island.source.SiteBridge().WindowId());
@@ -758,7 +780,7 @@ namespace
             else CHECK(nav.SelectedItem() == second && second.IsSelected());
             island.close();
         }
-        until([&] { return !owner.get() && !selected.get(); }, "navigation release");
+        until([&] { return !owner.get() && !selected.get() && !templateRoot.get(); }, "navigation release");
         std::printf("result %s %s %s released\n", automation ? "selection" : "navigation", trace.c_str(), modes.c_str());
     }
 

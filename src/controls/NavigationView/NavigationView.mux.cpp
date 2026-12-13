@@ -131,6 +131,17 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             L"Microsoft.UI.Xaml.Controls.NavigationView.DisplayModeChanged",
             self().as<Controls::NavigationView>(), make<NavigationViewDisplayModeChangedEventArgs>(mode));
         if (modeDirty) return;
+        if (Template())
+        {
+            using SplitMode = Controls::SplitViewDisplayMode;
+            auto split = GetTemplateChild(L"RootSplitView").try_as<Controls::SplitView>();
+            if (split) split.DisplayMode(mode == Mode::Expanded ? SplitMode::CompactInline :
+                mode == Mode::Compact ? SplitMode::CompactOverlay : SplitMode::Overlay);
+            auto name = pane == Pane::Top ? L"TopNavigationMinimal" : mode == Mode::Expanded ? L"Expanded" :
+                mode == Mode::Compact ? L"Compact" : L"Minimal";
+            Xaml::VisualStateManager::GoToState(self().as<Controls::Control>(), name, !first);
+        }
+        if (modeDirty) return;
         auto open = IsPaneOpen();
         if (mode == Mode::Expanded && IsPaneVisible() && !forceClosed) open = true;
         if (mode == Mode::Minimal || (mode == Mode::Compact && (first || previous == Mode::Expanded))) open = false;
@@ -154,12 +165,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     Size NavigationView::MeasureOverride(Size const& size)
     {
         Size result{};
+        float contentHeight{};
         for (auto const& child : children())
         {
             child.Measure(size);
             result.Width = std::max(result.Width, child.DesiredSize().Width);
-            result.Height += child.DesiredSize().Height;
+            if (child == visual.get()) contentHeight = child.DesiredSize().Height;
+            else result.Height += child.DesiredSize().Height;
         }
+        result.Height = std::max(result.Height, contentHeight);
         return result;
     }
 
@@ -176,7 +190,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         for (auto& child : items)
         {
             if (child == visual.get())
-                child.Arrange({ inset, 0, size.Width - inset, size.Height });
+            {
+                // The template's SplitView already reserves space for its pane.
+                auto left = Template() ? 0.f : inset;
+                child.Arrange({ left, 0, size.Width - left, size.Height });
+            }
             else
             {
                 auto height = hidden ? 0.f : std::max(minimum, child.DesiredSize().Height);
@@ -202,6 +220,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         ContentControl::replaced(key, old, next);
         if (&key == &OpenPaneLengthDescriptor || &key == &CompactPaneLengthDescriptor || &key == &PaneDisplayModeDescriptor ||
             &key == &IsPaneToggleButtonVisibleDescriptor || &key == &IsPaneVisibleDescriptor) update_settings();
+        if (&key == &TemplateDescriptor) modeDirty = true;
         auto sender = self().as<Controls::NavigationView>();
         if (&key == &PaneDisplayModeDescriptor)
         {
