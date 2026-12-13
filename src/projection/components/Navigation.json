@@ -1,0 +1,7 @@
+{
+  "Navigation.FrameNavigationOptions": "*",
+  "Navigation.NavigatingCancelEventArgs": "*",
+  "Navigation.NavigationEventArgs": "*",
+  "Navigation.NavigationFailedEventArgs": "*",
+  "Navigation.PageStackEntry": "Parameter NavigationTransitionInfo"
+}
