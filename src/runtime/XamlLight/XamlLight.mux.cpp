@@ -5,6 +5,7 @@
 #include <winrt/Microsoft.UI.Private.Media.h>
 #include "runtime/XamlLight/XamlLight.mux.h"
 #include "runtime/Brush/Brush.mux.h"
+#include "runtime/XamlCompositionBrushBase/XamlCompositionBrushBase.mux.h"
 #include "runtime/UIElement/UIElement.mux.h"
 #include "runtime/Collections/TrackedVector.h"
 
@@ -137,14 +138,34 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         return lightList->get();
     }
 
+    static void connect_brushes(UIElement& node, bool connected)
+    {
+        if (node.brushes.empty()) return;
+        auto element = node.self();
+        // A custom OnConnected can replace a different property. Snapshot
+        // just the composition brushes and check each value before calling out.
+        using Brush = Media::XamlCompositionBrushBase;
+        std::vector<std::pair<mux::runtime::Property const*, Brush>> pending;
+        for (auto const& [key, subscription] : node.brushes)
+            if (auto brush = node.GetValue(mux::runtime::property(*key)).try_as<Brush>())
+                pending.emplace_back(key, brush);
+        for (auto const& [key, brush] : pending)
+            if (!connected || (node.XamlRoot() && node.GetValue(mux::runtime::property(*key)) == brush))
+                get_self<Media::implementation::XamlCompositionBrushBase>(brush)->connect(element, *key, connected);
+    }
+
     void UIElement::connect_lights(bool connected)
     {
+        connect_brushes(*this, connected);
         if (lightList)
             for (auto const& light : lightList->get().GetView()) get_self<LightImpl>(light)->connect(self(), connected);
     }
 
     void UIElement::apply_lights()
     {
+        // Styles, templates and direct assignments can introduce brushes
+        // after the element was first connected to the island.
+        connect_brushes(*this, true);
         if (lightList)
             for (auto const& light : lightList->get().GetView()) get_self<LightImpl>(light)->begin_frame();
         if (lightTargets.empty() && brushes.empty()) return;
