@@ -1,4 +1,5 @@
 {
   "ColorPaletteResources": "*",
-  "Controls.ColorChangedEventArgs": "*"
+  "Controls.ColorChangedEventArgs": "*",
+  "Microsoft.UI.Private.Controls.SpectrumBrush": ""
 }
