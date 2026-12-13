@@ -4,6 +4,22 @@
     <Grid>
         <Grid.Resources>
             <SolidColorBrush x:Key="Ink" Color="#FF234567" />
+            <Style x:Key="Base" TargetType="Button">
+                <Setter Property="MinWidth" Value="16" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="Foreground" Value="{StaticResource Ink}" />
+            </Style>
+            <Style x:Key="Derived" TargetType="Button" BasedOn="{StaticResource Base}">
+                <Setter Property="MinWidth" Value="32" />
+                <Setter Property="Background" Value="{ThemeResource Ink}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Frame" Background="{TemplateBinding Background}" Padding="2,3" />
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
         </Grid.Resources>
         <Button x:Name="Action" Width="72" Content="Inspect" Background="{StaticResource Ink}">
             <Button.Template>
@@ -13,5 +29,6 @@
             </Button.Template>
         </Button>
         <Border x:Name="Other" Background="{ThemeResource Ink}" />
+        <Button Style="{StaticResource Derived}" />
     </Grid>
 </UserControl>

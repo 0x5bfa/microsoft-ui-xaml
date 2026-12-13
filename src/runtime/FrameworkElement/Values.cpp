@@ -280,12 +280,30 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             queue_event<winrt::Windows::Foundation::TypedEventHandler<Element, Object>>(
                 L"Microsoft.UI.Xaml.FrameworkElement.ActualThemeChanged", element(), Object{ nullptr });
         }
-        if (&key == &StyleDescriptor) apply_style(value.try_as<Xaml::Style>());
+        if (&key == &StyleDescriptor)
+        {
+            pendingStyle = parsingStyle && !IsLoaded();
+            if (!pendingStyle) apply_style(value.try_as<Xaml::Style>());
+        }
+    }
+
+    void FrameworkElement::set_parsed_style(Object const& value)
+    {
+        parsingStyle = true;
+        try { SetValue(StyleProperty(), value); }
+        catch (...) { parsingStyle = false; throw; }
+        parsingStyle = false;
+    }
+
+    void FrameworkElement::prepare()
+    {
+        if (std::exchange(pendingStyle, false)) apply_style(Style());
     }
 
     void FrameworkElement::apply_style(Xaml::Style const& style)
     {
         std::map<Property const*, Object> next;
+        themedStyle = false;
         for (auto current = style; current; current = current.BasedOn())
         {
             for (auto const& item : current.Setters())
@@ -293,7 +311,14 @@ namespace winrt::Microsoft::UI::Xaml::implementation
                 auto setter = item.as<Xaml::Setter>();
                 auto& key = descriptor(setter.Property());
                 if (!key.writable || &key == &StyleDescriptor || !key.applies(self())) throw hresult_invalid_argument();
-                next.try_emplace(&key, setter.Value());
+                if (next.contains(&key)) continue;
+                auto const& theme = get_self<Setter>(setter)->themeKey;
+                if (!theme.empty())
+                {
+                    themedStyle = true;
+                    next.emplace(&key, resource(theme).value_or(setter.Value()));
+                }
+                else next.emplace(&key, setter.Value());
             }
         }
         auto old = std::move(styled);
@@ -335,6 +360,21 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             Xaml::ElementTheme::Dark : Xaml::ElementTheme::Light;
     }
 
+    std::optional<Object> FrameworkElement::resource(hstring const& name)
+    {
+        auto key = box_value(name);
+        std::optional<Object> value;
+        auto resolve = [&](Dictionary const& dict)
+        {
+            if (auto found = get_self<ResourceDictionary>(dict)->find(key, element()))
+                value = get_self<ResourceDictionary>(found)->lookup_local(name);
+        };
+        for (auto current = element(); !value && current; current = node(current).parent.get().try_as<Element>())
+            resolve(current.Resources());
+        if (!value) if (auto app = Application::Current()) resolve(app.Resources());
+        return value;
+    }
+
     void FrameworkElement::refresh_resources()
     {
         auto theme = RequestedTheme();
@@ -344,19 +384,11 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             theme = owner ? owner.ActualTheme() : DefaultActualTheme();
         }
         update(ActualThemeDescriptor, Source::Inherited, box_value(theme));
+        if (themedStyle && !pendingStyle) apply_style(Style());
         auto keys = resource_keys;
         for (auto& [property, name] : keys)
         {
-            auto key = box_value(name);
-            std::optional<Object> value;
-            auto resolve = [&](Dictionary const& dict)
-            {
-                if (auto found = get_self<ResourceDictionary>(dict)->find(key, element()))
-                    value = get_self<ResourceDictionary>(found)->lookup_local(name);
-            };
-            for (auto current = element(); !value && current; current = node(current).parent.get().try_as<Element>())
-                resolve(current.Resources());
-            if (!value) if (auto app = Application::Current()) resolve(app.Resources());
+            auto value = resource(name);
             if (auto entry = resource_keys.find(property); entry != resource_keys.end() && entry->second == name)
                 update(*property, Source::Local, value);
         }

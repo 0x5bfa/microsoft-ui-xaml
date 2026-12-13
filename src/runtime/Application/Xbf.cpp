@@ -105,6 +105,15 @@ namespace mux::runtime
         }
     }
 
+    static Object enum_value(uint16_t type, uint32_t value)
+    {
+        switch (type)
+        {
+#include "WinUI.enums.g.inl"
+        default: throw hresult_not_implemented(L"Unknown XBF enum type");
+        }
+    }
+
     static Object activate(uint16_t type)
     {
         switch (type)
@@ -161,7 +170,10 @@ namespace mux::runtime
         switch (id)
         {
 #include "WinUI.objectSetters.g.inl"
-        default: owner.as<xaml::DependencyObject>().SetValue(member(id), value);
+        default:
+            if (id == xaml::implementation::FrameworkElement::StyleDescriptor.xbfProperty)
+                get_self<xaml::implementation::FrameworkElement>(owner.as<xaml::FrameworkElement>())->set_parsed_style(value);
+            else owner.as<xaml::DependencyObject>().SetValue(member(id), value);
         }
     }
 
@@ -350,6 +362,55 @@ namespace mux::runtime
             for (auto const& key : eager) value.Lookup(box_value(key));
         }
 
+        void style(Reader& nodes, xaml::Style const& value, Resources const& scope)
+        {
+            auto index = deferred_stream(nodes);
+            if (nodes.number() != 11) throw hresult_not_implemented(L"XBF style version");
+            auto setters = value.Setters();
+            for (auto count = nodes.number(); count; --count)
+            {
+                // Style_v3 stores a property reference and one payload per setter.
+                // Inline values and offsets into the value stream may be interleaved.
+                auto flags = nodes.number();
+                if (flags > 255) throw hresult_invalid_argument();
+                if (flags & 0x40)
+                {
+                    if (flags & 0xf) throw hresult_invalid_argument();
+                    auto item = run(stream(index, nodes.number()), nullptr, nullptr, scope, true);
+                    setters.Append(item.as<xaml::Setter>());
+                    continue;
+                }
+                if (!(flags & 0x10)) throw hresult_not_implemented(L"Unresolved XBF setter property");
+                auto property = member(nodes.stable());
+                Object payload{ nullptr };
+                hstring theme;
+                switch (flags & 0x2f)
+                {
+                case 0x20: payload = constant(nodes); break;
+                case 0x04: payload = box_value(string(nodes)); break;
+                case 0x08:
+                    payload = run(stream(index, nodes.number()), nullptr, nullptr, scope, true);
+                    break;
+                case 0x01: case 0x02:
+                {
+                    auto resource = stream(index, nodes.number());
+                    auto kind = resource.read<uint8_t>();
+                    if (kind != (flags & 1 ? 36 : 30)) throw hresult_invalid_argument();
+                    if (member(resource.stable()) != xaml::implementation::Setter::ValueProperty()) throw hresult_invalid_argument();
+                    auto key = constant(resource);
+                    if (flags & 1) theme = unbox_value<hstring>(key);
+                    payload = lookup(scope, key);
+                    break;
+                }
+                default: throw hresult_invalid_argument();
+                }
+                auto item = make_self<xaml::implementation::Setter>(property, payload);
+                item->themeKey = theme;
+                setters.Append(item.as<xaml::Setter>());
+            }
+            if (nodes.number()) throw hresult_not_implemented(L"Conditional XBF style");
+        }
+
         Object constant(Reader& reader)
         {
             switch (reader.read<uint8_t>())
@@ -369,6 +430,11 @@ namespace mux::runtime
             }
             case 9: return box_value(reader.text());
             case 10: return box_value(hstring{});
+            case 11:
+            {
+                auto type = reader.read<uint16_t>();
+                return enum_value(type, reader.read<uint32_t>());
+            }
             default: throw hresult_not_implemented(L"XBF constant");
             }
         }
@@ -465,7 +531,8 @@ namespace mux::runtime
                 }
                 case 13: current().as<xaml::FrameworkElement>().Name(unbox_value<hstring>(constant(nodes))); break;
                 case 15: // SetCustomRuntimeData
-                    dictionary(nodes, current().as<Dictionary>(), dictionaries(stack, outer));
+                    if (auto owner = current().try_as<xaml::Style>()) style(nodes, owner, dictionaries(stack, outer));
+                    else dictionary(nodes, current().as<Dictionary>(), dictionaries(stack, outer));
                     break;
                 case 17: // SetDeferredProperty on a framework template.
                 {

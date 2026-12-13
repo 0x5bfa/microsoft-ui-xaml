@@ -20,6 +20,7 @@ internal sealed class Generator(GenerationInput input)
     private readonly Dictionary<string, RuntimeClass> classes = new(StringComparer.Ordinal);
     private readonly Dictionary<string, string> files = new(StringComparer.OrdinalIgnoreCase);
     private readonly List<string> pending = [];
+    private readonly HashSet<string> enums = new(StringComparer.Ordinal);
     private readonly Dictionary<string, ushort> typeIds = ReadTable(input.Tables, "Type");
     private readonly Dictionary<string, ushort> propertyIds = ReadTable(input.Tables, "Property");
 
@@ -74,6 +75,8 @@ internal sealed class Generator(GenerationInput input)
             foreach (var handle in source.Reader.TypeDefinitions)
             {
                 string name = source.Name(handle);
+                if (source.Name(source.Reader.GetTypeDefinition(handle).BaseType) == "System.Enum")
+                    enums.Add(name);
                 if (!requested.ContainsKey(name)) continue;
                 var model = Model.Read(source, handle);
                 if (overrides.TryGetValue(name, out var enriched))
@@ -373,6 +376,15 @@ internal sealed class Generator(GenerationInput input)
             ("Double", "double"), ("Int32", "int32_t"), ("String", "hstring"), ("Thickness", "xaml::Thickness") })
             scalars.AppendLine($"case {typeIds[name]}: return scalar<{cpp}>(value);");
         files.Add("WinUI.scalars.g.inl", scalars.ToString());
+        var constants = new StringBuilder();
+        foreach (var name in classes.Values.SelectMany(c => c.Properties).Select(p => p.Type)
+            .Where(enums.Contains).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal))
+        {
+            string shortName = name[(name.LastIndexOf('.') + 1)..];
+            if (typeIds.TryGetValue(shortName, out var id) && id != 0)
+                constants.AppendLine($"case {id}: return box_value(static_cast<winrt::{name.Replace(".", "::")}>(value));");
+        }
+        files.Add("WinUI.enums.g.inl", constants.ToString());
         files.Add("WinUI.names.g.inl", typeNames.ToString());
         files.Add("WinUI.typeSetters.g.inl", typeSetters.ToString());
         files.Add("WinUI.objectSetters.g.inl", objectSetters.ToString());

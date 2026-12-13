@@ -49,6 +49,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     bool Control::ApplyTemplate()
     {
+        FrameworkElement::prepare();
         if (applied) return false;
         auto blueprint = Template();
         auto build = blueprint ? get_self<ControlTemplate>(blueprint)->build : nullptr;

@@ -291,6 +291,24 @@ namespace
         auto replacement = access.GetTemplateChild(L"Part").as<ui::Controls::Border>();
         if (!replacement || replacement == part || replacement.Background() != newer)
             throw hresult_error(E_FAIL, L"Template instance reuse");
+        auto styled = grid.Children().GetAt(2).as<ui::Controls::Button>();
+        auto style = grid.Resources().Lookup(box_value(L"Derived")).as<ui::Style>();
+        if (styled.Style() != style || !style.IsSealed() || styled.MinWidth() != 0 ||
+            styled.HorizontalAlignment() != ui::HorizontalAlignment::Stretch)
+            throw hresult_error(E_FAIL, L"XBF style applied before initial layout");
+        styled.Measure({ 120, 90 });
+        if (!style.BasedOn() ||
+            style.Setters().Size() != 3 || style.BasedOn().Setters().Size() != 3 ||
+            styled.MinWidth() != 32 || styled.HorizontalAlignment() != ui::HorizontalAlignment::Left ||
+            styled.Foreground() != ink || styled.Background() != ink)
+            throw hresult_error(E_FAIL, L"Deferred style or BasedOn");
+        styled.MinWidth(58);
+        styled.ClearValue(ui::FrameworkElement::MinWidthProperty());
+        styled.Measure({ 120, 90 });
+        auto frame = styled.as<ui::Controls::IControlProtected>().GetTemplateChild(L"Frame").as<ui::Controls::Border>();
+        if (styled.MinWidth() != 32 || !frame || frame.Padding().Top != 3 || frame.Background() != ink)
+            throw hresult_error(E_FAIL, L"Style restoration or template");
+        std::puts("result xbf-style 3 3 32 3");
         std::puts("result xbf-template 35 69 103 1 1");
         std::puts("result xbf-layout 72 18");
     }

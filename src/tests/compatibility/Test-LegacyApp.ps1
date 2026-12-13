@@ -74,7 +74,7 @@ $new = @(Invoke-Client candidate @($Candidate) @($Candidate))
 $expected = @('result flyout 1 1 0 1 1 1 2', 'result content 1 1', 'result derived 1 1 1',
     'result pane 320 0', 'result brush 1 0.5')
 if (!$FrozenM1Client) {
-    $expected += @('result xbf-template 35 69 103 1 1', 'result xbf-layout 72 18', 'result tree 1 1 1 1 0 1', 'result binding 22 42 1', 'result layout 29 52 22 48 16 29',
+    $expected += @('result xbf-style 3 3 32 3', 'result xbf-template 35 69 103 1 1', 'result xbf-layout 72 18', 'result tree 1 1 1 1 0 1', 'result binding 22 42 1', 'result layout 29 52 22 48 16 29',
         'result peer 1 1 1', 'result override 1 1 37 15', 'result leaf 1 0', 'result selection 2 2 1 0 0',
         'result command CE 1 1', 'result toggle 1 0')
 }
@@ -102,10 +102,10 @@ function Test-InvalidXbf {
         [array]::Copy($bytes, $part, $size)
         Assert-Rejected $part "$size"
     }
-    # The legacy compiler must emit a root plus separate dictionary and template streams.
+    # The root, dictionary, two styles and two templates have separate streams.
     $count = [BitConverter]::ToUInt32($bytes, $metadataEnd)
-    if ($count -lt 3) { throw "Expected deferred XBF streams, got $count" }
-    foreach ($index in 0, 1, 2) {
+    if ($count -lt 6) { throw "Expected deferred XBF streams, got $count" }
+    for ($index = 0; $index -lt $count; ++$index) {
         $invalid = $bytes.Clone()
         $record = $metadataEnd + 4 + 8 * $index
         [BitConverter]::GetBytes([uint32]::MaxValue).CopyTo($invalid, $record + 4)
