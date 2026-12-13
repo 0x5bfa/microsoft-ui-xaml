@@ -1,4 +1,5 @@
 {
+  "Controls.MapControl": "",
   "Controls.MapElement": "@auto",
   "Controls.MapLayer": "@auto",
   "Controls.MapIcon": "@auto",
