@@ -24,6 +24,7 @@
     <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
     <LocalDebuggerCommandArguments>MinApp 1 30000 "$(WinUIOutput)results\performance" "$(Configuration)"</LocalDebuggerCommandArguments>
     <PerfResults Condition="'$(PerfResults)' == ''">$(WinUIOutput)results\performance</PerfResults>
+    <PerfScrollTimeoutMs Condition="'$(PerfScrollTimeoutMs)' == ''">120000</PerfScrollTimeoutMs>
     <LaunchCount Condition="'$(LaunchCount)' == ''">1</LaunchCount>
     <PerfTimeoutMs Condition="'$(PerfTimeoutMs)' == '' and '$(WinUIDebug)' != 'true'">3000</PerfTimeoutMs>
     <PerfTimeoutMs Condition="'$(PerfTimeoutMs)' == ''">30000</PerfTimeoutMs>
@@ -47,6 +48,8 @@
     <XamlPage Include="MinApp.xaml;ButtonApp.xaml;TextBlockApp.xaml;HelloWorldApp.xaml;NavApp.xaml" Suite="Lifecycle" />
     <XamlPage Include="BlankUserControl.xaml;ButtonUserControl.xaml;CommandBarUserControl.xaml;ExampleUserControl.xaml;ListViewUserControl.xaml;TextBoxUserControl.xaml;TreeViewUserControl.xaml" Suite="Islands" />
     <XamlPage Include="SimpleIslandApp.xaml;HelloWorldPGO.xaml;CommonControlsPGO.xaml" Suite="PGO" />
+    <XamlPage Include="VerticalItemsRepeater.xaml;HorizontalItemsRepeater.xaml;VerticalListView.xaml;HorizontalListView.xaml;GridView.xaml" Suite="Scrolling" />
+    <None Include="Sightings.tsv" />
     <Image Include="Assets\StoreLogo.png" />
     <None Include="$(WinUIRepository)src\samples\Candidate\Platform.manifest" Link="Platform.manifest" />
   </ItemGroup>
@@ -58,6 +61,7 @@
       <LocalRuntime Include="$(WinUIIXP)runtimes-framework\win-x64\native\*.dll;$(WinUIIXP)runtimes-framework\win-x64\native\*.pri" />
       <LocalRuntime Include="$(WinUIFoundation)runtimes-framework\win-x64\native\Microsoft.WindowsAppRuntime.dll;$(WinUIFoundation)runtimes-framework\win-x64\native\Microsoft.Windows.ApplicationModel.Resources.dll;$(WinUIFoundation)runtimes-framework\win-x64\native\MRM.dll" />
     </ItemGroup>
+    <Copy SourceFiles="Sightings.tsv" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
     <Copy SourceFiles="Assets\StoreLogo.png" DestinationFolder="$(OutDir)Assets" SkipUnchangedFiles="true" />
     <Copy SourceFiles="@(LocalRuntime)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
   </Target>
@@ -81,6 +85,12 @@
       <RunScenario Include="@(XamlPage)" Condition="'%(XamlPage.Suite)' == 'PGO'" />
     </ItemGroup>
   </Target>
+  <Target Name="MeasureScrolling" DependsOnTargets="Build;SelectScrolling;RunMeasurements" />
+  <Target Name="SelectScrolling">
+    <ItemGroup>
+      <RunScenario Include="@(XamlPage)" Condition="'%(XamlPage.Suite)' == 'Scrolling'" />
+    </ItemGroup>
+  </Target>
   <Target Name="SelectAll">
     <ItemGroup>
       <RunScenario Include="@(XamlPage)" />
@@ -88,11 +98,14 @@
   </Target>
   <Target Name="RunMeasurements">
     <ItemGroup>
-      <SelectedScenario Include="@(RunScenario)" Condition="'$(PerfScenario)' == '' or '$(PerfScenario)' == '%(RunScenario.Filename)'" />
+      <SelectedScenario Include="@(RunScenario)" Condition="'$(PerfScenario)' == '' or '$(PerfScenario)' == '%(RunScenario.Filename)'">
+        <Timeout>$(PerfTimeoutMs)</Timeout>
+        <Timeout Condition="'%(RunScenario.Suite)' == 'Scrolling'">$(PerfScrollTimeoutMs)</Timeout>
+      </SelectedScenario>
     </ItemGroup>
     <Error Condition="'@(SelectedScenario)' == ''" Text="No matching performance scenario for '$(PerfScenario)'." />
     <MakeDir Directories="$(PerfResults)" />
     <Exec WorkingDirectory="$(OutDir)"
-          Command="&quot;$(TargetPath)&quot; %(SelectedScenario.Filename) &quot;$(LaunchCount)&quot; &quot;$(PerfTimeoutMs)&quot; &quot;$(PerfResults)\.&quot; &quot;$(Configuration)&quot;" />
+          Command="&quot;$(TargetPath)&quot; %(SelectedScenario.Filename) &quot;$(LaunchCount)&quot; &quot;%(SelectedScenario.Timeout)&quot; &quot;$(PerfResults)\.&quot; &quot;$(Configuration)&quot;" />
   </Target>
 </Project>
