@@ -25,5 +25,6 @@
   "Controls.ScrollViewerView": "*",
   "Controls.ScrollViewerViewChangingEventArgs": "*",
   "Automation.Peers.ScrollPresenterAutomationPeer": "*",
-  "Controls.Primitives.ScrollPresenter": "ExpressionAnimationSources HorizontalOffset VerticalOffset ZoomFactor ExtentWidth ExtentHeight ViewportWidth ViewportHeight ScrollableWidth ScrollableHeight State ScrollTo ScrollBy AddScrollVelocity ZoomTo ZoomBy AddZoomVelocity CurrentAnchor RegisterAnchorCandidate UnregisterAnchorCandidate HorizontalScrollController VerticalScrollController HorizontalSnapPoints VerticalSnapPoints ZoomSnapPoints"
+  "Controls.Primitives.ScrollPresenter": "ExpressionAnimationSources HorizontalOffset VerticalOffset ZoomFactor ExtentWidth ExtentHeight ViewportWidth ViewportHeight ScrollableWidth ScrollableHeight State ScrollTo ScrollBy AddScrollVelocity ZoomTo ZoomBy AddZoomVelocity CurrentAnchor RegisterAnchorCandidate UnregisterAnchorCandidate HorizontalScrollController VerticalScrollController HorizontalSnapPoints VerticalSnapPoints ZoomSnapPoints",
+  "Controls.ScrollView": "ExpressionAnimationSources HorizontalOffset VerticalOffset ZoomFactor ExtentWidth ExtentHeight ViewportWidth ViewportHeight ScrollableWidth ScrollableHeight State ScrollTo ScrollBy AddScrollVelocity ZoomTo ZoomBy AddZoomVelocity CurrentAnchor RegisterAnchorCandidate UnregisterAnchorCandidate"
 }
