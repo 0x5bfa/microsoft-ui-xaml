@@ -20,8 +20,13 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
     hstring FlyoutPresenterAutomationPeer::GetAutomationIdCore()
     {
         auto id = FrameworkElementAutomationPeer::GetAutomationIdCore();
-        if (id.empty())
-            if (auto parent = flyout()) id = Automation::AutomationProperties::GetAutomationId(parent);
+        if (!id.empty()) return id;
+        if (auto parent = flyout())
+        {
+            id = Automation::AutomationProperties::GetAutomationId(parent);
+            if (id.empty())
+                id = unbox_value_or<hstring>(parent.GetValue(Xaml::FrameworkElement::NameProperty()), hstring{});
+        }
         return id;
     }
 
