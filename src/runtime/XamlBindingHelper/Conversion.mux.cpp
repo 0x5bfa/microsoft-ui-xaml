@@ -5,8 +5,8 @@
 #include "XamlBindingHelper.mux.h"
 #include "runtime/Application/Application.mux.h"
 #include "runtime/XamlTypeInfo/Metadata.h"
-#include "WinUI.projections.g.h"
 #include <charconv>
+#include <limits>
 
 namespace mux::runtime::markup
 {
@@ -255,34 +255,6 @@ namespace mux::runtime::markup
             return nullptr;
         }
 
-        // Numeric enum literals must have the same projected enum type as
-        // values read from XBF. Reuse both generated tables, including gaps.
-        Object enum_number(Text target, uint32_t value)
-        {
-            static auto const ids = []
-            {
-                std::map<Text, uint16_t> result;
-                auto name = [](uint16_t id) -> Text
-                {
-                    switch (id)
-                    {
-#include "WinUI.names.g.inl"
-                    default: return {};
-                    }
-                };
-                for (uint16_t id = 1; id < 0x8000; ++id)
-                    if (auto type = name(id); !type.empty()) result.emplace(type, id);
-                return result;
-            }();
-            auto it = ids.find(target);
-            if (it == ids.end()) return nullptr;
-            switch (it->second)
-            {
-#include "WinUI.enums.g.inl"
-            default: return nullptr;
-            }
-        }
-
         Object literal(Text target, hstring const& text)
         {
             if (target == L"String") return box_value(text);
@@ -309,17 +281,10 @@ namespace mux::runtime::markup
                 throw hresult_invalid_argument();
             }
             if (auto result = structure(target, text)) return result;
+            // IXamlType handles generated enum names and values, including types
+            // without a stable XBF index. Platform types use the literal parser.
+            if (auto type = resolve(target)) return type.CreateFromString(text);
             if (auto result = from_literal(target, text)) return result;
-            if (auto type = resolve(target))
-            {
-                auto value = trim(text);
-                if (!value.empty() && value.find_first_not_of(L"0123456789-+") == Text::npos)
-                {
-                    auto n = value.front() == L'-' ? uint32_t(parse<int32_t>(value)) : parse<uint32_t>(value);
-                    if (auto result = enum_number(target, n)) return result;
-                }
-                return type.CreateFromString(text);
-            }
             if (auto app = xaml::implementation::Application::Current().try_as<xaml::Markup::IXamlMetadataProvider>())
                 if (auto type = app.GetXamlType(hstring(target))) return type.CreateFromString(text);
             throw hresult_invalid_argument();
