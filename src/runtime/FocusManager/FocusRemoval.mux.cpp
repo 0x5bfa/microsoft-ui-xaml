@@ -12,8 +12,12 @@ namespace mux::runtime
     namespace
     {
         using Node = xaml::implementation::UIElement;
+        using Manager = xaml::Input::implementation::FocusManager;
         using Direction = xaml::Input::FocusNavigationDirection;
         using State = xaml::FocusState;
+        // An explicit removal can fall back to clearing focus. Do not offer its
+        // replacement a second time when that clear comes through focus_request.
+        thread_local Host* restoring{};
 
         bool contains(Visual const& ancestor, Visual item)
         {
@@ -93,6 +97,21 @@ namespace mux::runtime
             }
             return nullptr;
         }
+
+        xaml::DependencyObject propose(Host& host, Visual const& leaving, Visual const& old, State& state)
+        {
+            auto root = host.root;
+            state = old.FocusState();
+            auto proposed = successor(host, leaving, old);
+            auto replacement = Manager::removed(old, proposed);
+            if (host.root != root || host.closing || host.focused.get() != old) return nullptr;
+            auto next = Manager::focus_visual(replacement);
+            if (!eligible(host, next, leaving)) return nullptr;
+            auto fe = next.try_as<xaml::FrameworkElement>();
+            if (state == State::Unfocused || (state == State::Pointer && fe && !fe.AllowFocusOnInteraction()))
+                state = State::Programmatic;
+            return replacement;
+        }
     }
 
     bool focus_target(Host& host, Visual target, State state, Direction direction, bool requestActivation)
@@ -121,6 +140,40 @@ namespace mux::runtime
         return host.focused.get() == target;
     }
 
+    bool retarget_removal(Host& host, Visual const& old, Visual& target, State& state)
+    {
+        if (restoring == &host || !host.root || host.closing || !host.root.Content()) return false;
+
+        // Host::leaving clears focus before disconnecting the element. A removed
+        // child retains its parent link until orphan() returns, but the parent's
+        // children already reflect the edit. A regular activation loss has no
+        // broken link and must leave the requested clear intact.
+        Visual leaving{ nullptr };
+        for (auto item = old; item; item = Node::node(item).visual_parent())
+        {
+            auto parent = Node::node(item).visual_parent();
+            if (parent)
+            {
+                auto children = Node::node(parent).children();
+                if (parent.XamlRoot() != host.root || std::find(children.begin(), children.end(), item) == children.end())
+                {
+                    leaving = item;
+                    continue;
+                }
+            }
+            if (item.Visibility() != xaml::Visibility::Visible) leaving = item;
+            else if (auto control = item.try_as<xaml::Controls::Control>(); control && !control.IsEnabled())
+            {
+                if (!control.AllowFocusWhenDisabled()) leaving = item;
+                else if (item == old) target = old;
+            }
+        }
+        if (!leaving) return !!target;
+        auto replacement = propose(host, leaving, old, state);
+        target = Manager::focus_visual(replacement);
+        return true;
+    }
+
     void focus_removed(Host& host, Visual const& subtree)
     {
         auto old = host.focused.get();
@@ -143,19 +196,11 @@ namespace mux::runtime
             }
             else if (subtree == host.root.Content()) return;
         }
-        if (host.focusChanging) return;
-        auto root = host.root;
-        auto state = old.FocusState();
-        auto proposed = successor(host, subtree, old);
-        using Manager = xaml::Input::implementation::FocusManager;
-        auto replacement = Manager::removed(old, proposed);
-        if (host.root != root || host.closing || host.focused.get() != old) return;
-        auto next = Manager::focus_visual(replacement);
-        if (eligible(host, next, subtree))
+        if (host.focusChanging || restoring == &host) return;
+        struct Reset { Host* prior; ~Reset() { restoring = prior; } } reset{ std::exchange(restoring, &host) };
+        State state{};
+        if (auto replacement = propose(host, subtree, old, state))
         {
-            auto fe = next.try_as<xaml::FrameworkElement>();
-            if (state == State::Unfocused || (state == State::Pointer && fe && !fe.AllowFocusOnInteraction()))
-                state = State::Programmatic;
             bool activate = subtree.Visibility() == xaml::Visibility::Visible;
             if (Manager::set_focused(replacement, state, false, false, Direction::Next, activate)) return;
         }

@@ -64,6 +64,7 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
             weak_ref<Xaml::XamlRoot> root;
             weak_ref<Element> item;
             int64_t visibility;
+            int64_t enabled;
         };
         std::vector<Subscription> subscriptions;
         weak_ref<Xaml::XamlRoot> lastRoot;
@@ -145,7 +146,11 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
         {
             auto owner = entry.root.get();
             if (owner && owner != root) return false;
-            if (auto item = entry.item.get()) item.UnregisterPropertyChangedCallback(property, entry.visibility);
+            if (auto item = entry.item.get())
+            {
+                item.UnregisterPropertyChangedCallback(property, entry.visibility);
+                if (entry.enabled) item.UnregisterPropertyChangedCallback(Controls::Control::IsEnabledProperty(), entry.enabled);
+            }
             return true;
         });
         for (; target; target = Node::node(target).visual_parent())
@@ -156,7 +161,18 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
                 if (item.Visibility() == Xaml::Visibility::Visible) return;
                 if (auto host = Node::node(item).host()) mux::runtime::focus_removed(*host, item);
             });
-            source.subscriptions.push_back({ make_weak(root), make_weak(target), token });
+            int64_t enabled{};
+            if (auto control = target.try_as<Controls::Control>())
+            {
+                enabled = control.RegisterPropertyChangedCallback(Controls::Control::IsEnabledProperty(),
+                    [](Target const& sender, auto const&)
+                    {
+                        auto item = sender.as<Controls::Control>();
+                        if (item.IsEnabled() || item.AllowFocusWhenDisabled()) return;
+                        if (auto host = Node::node(item).host()) mux::runtime::focus_removed(*host, item);
+                    });
+            }
+            source.subscriptions.push_back({ make_weak(root), make_weak(target), token, enabled });
         }
     }
 
@@ -518,7 +534,7 @@ namespace mux::runtime
         route_focus<xaml::Input::NoFocusCandidateFoundEventArgs>(source, data, L"Microsoft.UI.Xaml.UIElement.NoFocusCandidateFound");
     }
 
-    bool focus_request(Host& host, Visual const& before, Visual& target, State state, Direction direction, winrt::guid correlation)
+    static bool route_request(Host& host, Visual const& before, Visual& target, State state, Direction direction, winrt::guid correlation)
     {
         auto events = focus::Manager::GetForCurrentThread() ? focus::events() : nullptr;
         auto prepare = [&](auto& data)
@@ -568,6 +584,20 @@ namespace mux::runtime
             focus::observe_focus(*events, host.root, target);
         }
         return target != before;
+    }
+
+    bool focus_request(Host& host, Visual const& before, Visual& target, State& state, Direction direction, winrt::guid correlation)
+    {
+        if (!target && before && retarget_removal(host, before, target, state))
+        {
+            if (host.focused.get() != before || host.closing || target == before) return false;
+            if (target && route_request(host, before, target, state, Direction::Next, correlation)) return true;
+            // A canceled or invalid replacement cannot leave focus on the detached visual.
+            if (host.focused.get() != before || host.closing) return false;
+            target = nullptr;
+            state = State::Unfocused;
+        }
+        return route_request(host, before, target, state, direction, correlation);
     }
 
     void focus_changed(Visual const& source, bool gained, winrt::guid correlation)
