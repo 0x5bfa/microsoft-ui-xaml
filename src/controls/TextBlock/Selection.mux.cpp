@@ -126,7 +126,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         return { x + float(pad.Left), y + float(pad.Top), 0, hit.height };
     }
 
-    TextBlock::Position TextBlock::hit_text(winrt::Windows::Foundation::Point pt)
+    TextBlock::Position TextBlock::hit_text(winrt::Windows::Foundation::Point pt, Documents::Hyperlink* link)
     {
         auto const& value = content();
         if (!layout) format(bounds.Width > 0 ? RenderSize() : Size{ INFINITY, INFINITY });
@@ -134,6 +134,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         DWRITE_HIT_TEST_METRICS hit{};
         BOOL trailing{}, inside{};
         check_hresult(layout->HitTestPoint(pt.X - float(pad.Left), pt.Y - float(pad.Top), &trailing, &inside, &hit));
+        if (inside && link)
+        {
+            for (auto const& section : value.sections)
+            {
+                auto range = section.range;
+                if (hit.textPosition >= range.startPosition && hit.textPosition - range.startPosition < range.length)
+                    if (auto target = section.element.get().try_as<Documents::Hyperlink>()) { *link = target; break; }
+            }
+        }
         return pointer(value.position(hit.textPosition + (trailing ? hit.length : 0)),
             trailing ? Affinity::Backward : Affinity::Forward);
     }

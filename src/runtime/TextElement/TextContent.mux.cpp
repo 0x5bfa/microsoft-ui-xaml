@@ -184,6 +184,8 @@ namespace mux::runtime
             if (has(T::FontStretchProperty()))
                 check_hresult(layout->SetFontStretch(DWRITE_FONT_STRETCH(part.FontStretch()), range));
             if (has(T::LanguageProperty())) check_hresult(layout->SetLocaleName(part.Language().c_str(), range));
+            if (auto link = part.try_as<docs::Hyperlink>())
+                check_hresult(layout->SetUnderline(link.UnderlineStyle() == docs::UnderlineStyle::Single, range));
             if (part.try_as<docs::Underline>() || has(T::TextDecorationsProperty()))
             {
                 auto value = part.TextDecorations();

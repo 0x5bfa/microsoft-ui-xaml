@@ -277,6 +277,8 @@
   "Documents.InlineCollection": "*",
   "Documents.BlockCollection": "*",
   "Documents.TextPointer": "*",
+  "Documents.HyperlinkClickEventArgs": "*",
+  "Documents.Hyperlink": "Focus",
   "Documents.TextElement": "Name ContentStart ContentEnd ElementStart ElementEnd FindName XamlRoot OnDisconnectVisualChildren",
   "Documents.Block": "",
   "Documents.Inline": "",

@@ -46,7 +46,18 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         mux::runtime::TextContent const& content();
         Rect character(int32_t, Affinity);
         Position pointer(int32_t, Affinity);
-        Position hit_text(winrt::Windows::Foundation::Point);
+        Position hit_text(winrt::Windows::Foundation::Point, Documents::Hyperlink* = nullptr);
+        void class_PointerPressed(Input::PointerRoutedEventArgs const&) override;
+        void class_PointerMoved(Input::PointerRoutedEventArgs const&) override;
+        void class_PointerReleased(Input::PointerRoutedEventArgs const&) override;
+        void class_PointerCaptureLost(Input::PointerRoutedEventArgs const&) override;
+        void class_PointerCanceled(Input::PointerRoutedEventArgs const& e) override { class_PointerCaptureLost(e); }
+        void class_KeyDown(Input::KeyRoutedEventArgs const&) override;
+        void class_LostFocus(Xaml::RoutedEventArgs const&) override { focus_link(nullptr, Xaml::FocusState::Unfocused); }
+        void focus_link(Documents::Hyperlink const&, Xaml::FocusState);
+        weak_ref<Documents::Hyperlink> focusedLink, pressedLink;
+        std::optional<uint32_t> pointerId;
+        int32_t anchor{};
         weak_ref<Xaml::FrameworkElement> owner;
         Xaml::FrameworkElement view()
         {
