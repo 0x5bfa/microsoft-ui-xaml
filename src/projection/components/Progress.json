@@ -6,5 +6,7 @@
   "Automation.Peers.ExpanderAutomationPeer": "ExpandCollapseState Expand Collapse",
   "Automation.Peers.RangeBaseAutomationPeer": "IsReadOnly LargeChange Maximum Minimum SmallChange Value SetValue",
   "Controls.ProgressBar": "@fields",
-  "Automation.Peers.ProgressBarAutomationPeer": ""
+  "Automation.Peers.ProgressBarAutomationPeer": "",
+  "Controls.ProgressRing": "@fields",
+  "Automation.Peers.ProgressRingAutomationPeer": "IsReadOnly LargeChange Maximum Minimum SmallChange Value SetValue"
 }
