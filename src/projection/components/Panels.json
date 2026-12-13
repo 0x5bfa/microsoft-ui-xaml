@@ -1,5 +1,6 @@
 {
   "Controls.Viewbox": "Child",
   "Controls.WrapPanel": "",
-  "Controls.RelativePanel": ""
+  "Controls.RelativePanel": "",
+  "Controls.VariableSizedWrapGrid": ""
 }
