@@ -371,9 +371,11 @@ namespace mux::runtime
             handled |= send_pointer(target, PointerAction::Enter, *state);
         }
         if (!root || action == PointerAction::Enter || action == PointerAction::Exit) return handled;
+        if (action == PointerAction::Down) manipulation_pressed(*this, *state);
         auto captured = state->captured.get();
         if (action != PointerAction::Lost)
             handled |= send_pointer(captured ? captured : target, action, *state);
+        if (root && !closing) handled |= manipulation_pointer(*this, action, *state);
         if (action == PointerAction::Up || action == PointerAction::Cancel || action == PointerAction::Lost)
         {
             auto start = state->pressed.get();
@@ -442,6 +444,7 @@ namespace mux::runtime
 
     void Host::leaving(Visual const& value)
     {
+        manipulation_leaving(value);
         if (!overlays.empty())
         {
             auto snapshot = overlays;
