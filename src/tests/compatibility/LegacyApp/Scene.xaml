@@ -30,4 +30,11 @@
             </Border.Background>
         </Border>
     </Grid>
+    <Border x:Key="Bound" Width="{Binding Width}" Height="{Binding Height}"
+            BorderThickness="{Binding BorderThickness}" BorderBrush="{Binding BorderBrush}"
+            Background="{Binding Background}" />
+    <ControlTemplate x:Key="Relative" TargetType="Button">
+        <Border x:Name="Body" Background="{Binding Background, RelativeSource={RelativeSource TemplatedParent}}"
+                Height="{Binding Width, RelativeSource={RelativeSource Self}}" Width="16" />
+    </ControlTemplate>
 </ResourceDictionary>

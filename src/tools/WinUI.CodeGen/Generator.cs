@@ -390,7 +390,10 @@ internal sealed class Generator(GenerationInput input)
             symbols.AppendLine($"inline constexpr uint16_t {name} = {typeIds[name]};");
         foreach (var name in new[] { "VisualStateManager_VisualStateGroups", "Storyboard_Children",
             "Storyboard_TargetName", "Storyboard_TargetProperty", "ObjectAnimationUsingKeyFrames_KeyFrames",
-            "ObjectKeyFrame_KeyTime", "ObjectKeyFrame_Value", "Setter_Target", "Setter_Value" })
+            "ObjectKeyFrame_KeyTime", "ObjectKeyFrame_Value", "Setter_Target", "Setter_Value",
+            "RelativeSource_Mode", "Binding_Path", "Binding_Mode", "Binding_RelativeSource", "Binding_ElementName",
+            "Binding_Converter", "Binding_ConverterLanguage", "Binding_ConverterParameter", "Binding_Source",
+            "Binding_FallbackValue", "Binding_TargetNullValue", "Binding_UpdateSourceTrigger" })
             symbols.AppendLine($"inline constexpr uint16_t {name} = {propertyIds[name]};");
         files.Add("WinUI.states.g.inl", symbols.ToString());
         var scalars = new StringBuilder();
@@ -402,6 +405,8 @@ internal sealed class Generator(GenerationInput input)
         files.Add("WinUI.scalars.g.inl", scalars.ToString());
         var constants = new StringBuilder();
         foreach (var name in classes.Values.SelectMany(c => c.Properties).Select(p => p.Type)
+            .Concat(new[] { "Microsoft.UI.Xaml.Data.RelativeSourceMode", "Microsoft.UI.Xaml.Data.BindingMode",
+                "Microsoft.UI.Xaml.Data.UpdateSourceTrigger" })
             .Where(enums.Contains).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal))
         {
             string shortName = name[(name.LastIndexOf('.') + 1)..];

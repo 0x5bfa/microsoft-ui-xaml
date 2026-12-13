@@ -959,15 +959,45 @@ namespace
             auto cells = scene.Lookup(box_value(L"Cells")).as<xaml::Controls::Grid>();
             scene.Remove(box_value(L"Cells"));
             frame_check(cells, fill);
-            for (auto const& tile : { parsed, direct, bound }) verify(tile, fill);
+            auto markup = scene.Lookup(box_value(L"Bound")).as<Border>();
+            scene.Remove(box_value(L"Bound"));
+            markup.DataContext(direct);
+            auto width = markup.GetBindingExpression(xaml::FrameworkElement::WidthProperty());
+            CHECK(width && width.ParentBinding().Path().Path() == L"Width");
+            for (auto const& tile : { parsed, direct, bound, markup }) verify(tile, fill);
             Color changed{ 255, 201, 19, 31 };
             direct.Background(Brush(changed));
             verify(bound, changed);
+            verify(markup, changed);
+            markup.DataContext(parsed);
+            verify(markup, fill);
             verify(parsed, fill);
+            weak_ref<Border> part;
+            weak_ref<xaml::Controls::Button> owner;
+            {
+                xaml::Controls::Button button;
+                owner = button;
+                button.Background(Brush(fill));
+                button.Template(scene.Lookup(box_value(L"Relative")).as<xaml::Controls::ControlTemplate>());
+                island.panel.Child(button);
+                until([&] { return button.IsLoaded() && button.ActualWidth() > 0; }, "relative binding");
+                auto body = button.as<xaml::Controls::IControlProtected>().GetTemplateChild(L"Body").as<Border>();
+                part = body;
+                auto self = body.GetBindingExpression(xaml::FrameworkElement::HeightProperty());
+                auto parent = body.GetBindingExpression(Border::BackgroundProperty());
+                CHECK(self && self.ParentBinding().RelativeSource().Mode() == xaml::Data::RelativeSourceMode::Self);
+                CHECK(parent && parent.ParentBinding().RelativeSource().Mode() == xaml::Data::RelativeSourceMode::TemplatedParent);
+                CHECK(body.Height() == 16 && body.Background() == button.Background());
+                button.Background(Brush(changed));
+                body.Width(24);
+                until([&] { return body.Height() == 24 && body.Background() == button.Background(); }, "binding refresh");
+                island.panel.Child(nullptr);
+            }
+            until([&] { return !owner.get() && !part.get(); }, "relative binding release");
             island.close();
         }
         ui.stop();
-        std::puts("result pixels 64 32 6 composed 12");
+        std::puts("result pixels 64 32 9 composed 18 relative released");
     }
 
     void concurrent(bool simultaneous)

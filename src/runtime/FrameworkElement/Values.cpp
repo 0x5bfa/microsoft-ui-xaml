@@ -25,7 +25,8 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
 
     BindingExpression::Value BindingExpression::Subscription::read()
     {
-        auto owner = source.get();
+        auto owner = current();
+        if (!owner) return unset_value();
         if (dp) return owner.as<Source>().GetValue(dp);
         if (vector)
         {
@@ -39,7 +40,8 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
 
     void BindingExpression::Subscription::write(Value const& value)
     {
-        auto owner = source.get();
+        auto owner = current();
+        if (!owner) return;
         if (dp) owner.as<Source>().SetValue(dp, value);
         else if (vector) owner.as<Items>().SetAt(unbox_value<uint32_t>(index), value);
         else if (auto property = member.get(); property.CanWrite())
@@ -52,7 +54,8 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
     void BindingExpression::Subscription::disconnect()
     {
         if (!token) return;
-        auto owner = source.get();
+        auto owner = current();
+        if (!owner) return;
         if (dp) owner.as<Source>().UnregisterPropertyChangedCallback(dp, token.value);
         else if (vector) owner.as<Observable>().VectorChanged(token);
         else owner.as<Data::INotifyPropertyChanged>().PropertyChanged(token);
@@ -76,7 +79,8 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
     {
         if (!value || value == unset_value()) return false;
         auto entry = std::make_unique<Subscription>(tracking);
-        entry->source.set(value);
+        if (auto element = relative.get(); element && element == value) entry->relative = element;
+        else entry->source.set(value);
         auto& part = *entry;
         auto weak = public_weak<BindingExpression>();
         auto refresh = [weak](auto const&, auto const&) { if (auto self = weak.get()) self->refresh(); };
@@ -166,9 +170,24 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
         disconnect();
         auto binding = definition.get();
         auto data = get_self<Binding>(binding);
-        auto value = data->hasSource ? binding.Source() : binding.ElementName().empty() ?
-            owner.DataContext() : owner.FindName(binding.ElementName());
-        item.set(value);
+        Value value{ nullptr };
+        auto source = binding.RelativeSource();
+        auto mode = source ? source.Mode() : Data::RelativeSourceMode::None;
+        relative = {};
+        if (mode != Data::RelativeSourceMode::None)
+        {
+            auto element = mode == Data::RelativeSourceMode::Self ? owner :
+                get_self<Xaml::implementation::FrameworkElement>(owner)->templatedParent.get();
+            relative = element;
+            value = element;
+            item.set(nullptr);
+        }
+        else
+        {
+            value = data->hasSource ? binding.Source() : binding.ElementName().empty() ?
+                owner.DataContext() : owner.FindName(binding.ElementName());
+            item.set(value);
+        }
         auto path = binding.Path() ? binding.Path().Path() : hstring{};
         std::wstring_view remaining{ path };
         bool found = true;

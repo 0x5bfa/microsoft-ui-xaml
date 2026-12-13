@@ -16,7 +16,12 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
         BindingExpression(Element const& owner, Identifier const& property, Data::Binding const& binding) :
             target(owner), dp(property) { definition.set(binding); }
         ~BindingExpression();
-        Value DataItem() { return item.get(); }
+        Value DataItem()
+        {
+            if (auto source = relative.get()) return source;
+            return item.get();
+        }
+        weak_ref<Element> relative;
         Data::Binding ParentBinding() { return definition.get(); }
         void UpdateSource();
         void refresh();
@@ -30,7 +35,14 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
         struct Subscription
         {
             explicit Subscription(mux::runtime::Lifetime& tracking) : source(tracking), member(tracking) {}
+            // A binding must not keep its own target or its template owner alive.
+            weak_ref<Element> relative;
             mux::runtime::tracker_ref<Value> source;
+            Value current()
+            {
+                if (auto value = relative.get()) return value;
+                return source.get();
+            }
             mux::runtime::tracker_ref<Data::ICustomProperty> member;
             Identifier dp{ nullptr };
             Value index{ nullptr };

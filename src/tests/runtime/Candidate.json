@@ -97,5 +97,6 @@
   "VisualState": "Name Storyboard Setters StateTriggers",
   "VisualStateGroup": "Name States Transitions CurrentState",
   "VisualStateManager": "GetVisualStateGroups GoToState RaiseCurrentStateChanging RaiseCurrentStateChanged GoToStateCore",
-  "VisualStateChangedEventArgs": "*"
+  "VisualStateChangedEventArgs": "*",
+  "Data.RelativeSource": "*"
 }

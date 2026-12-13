@@ -27,6 +27,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         Xaml::DependencyObject Parent() { return root.get() ? visual_parent() : nullptr; }
         Object FindName(hstring const&);
         Object find_in_scope(hstring const&);
+        weak_ref<Element> templatedParent;
         bool scopeRoot{}, parsingStyle{}, pendingStyle{}, themedStyle{};
         void prepare() override;
         void set_parsed_style(Object const&);

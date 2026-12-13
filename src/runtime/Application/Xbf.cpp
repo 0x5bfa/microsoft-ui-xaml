@@ -242,9 +242,31 @@ namespace mux::runtime
 
     static void set_member(Object const& owner, uint16_t id, Object const& value)
     {
+        if (id == symbols::Binding_Path)
+            if (auto text = value.try_as<hstring>())
+            {
+                owner.as<xaml::Data::Binding>().Path(xaml::PropertyPath(*text));
+                return;
+            }
         switch (id)
         {
 #include "WinUI.objectSetters.g.inl"
+        case symbols::RelativeSource_Mode:
+            owner.as<xaml::Data::RelativeSource>().Mode(unbox_value<xaml::Data::RelativeSourceMode>(value));
+            return;
+        case symbols::Binding_Mode:
+            owner.as<xaml::Data::Binding>().Mode(unbox_value<xaml::Data::BindingMode>(value));
+            return;
+        case symbols::Binding_UpdateSourceTrigger:
+            owner.as<xaml::Data::Binding>().UpdateSourceTrigger(unbox_value<xaml::Data::UpdateSourceTrigger>(value));
+            return;
+        case symbols::Binding_Source: owner.as<xaml::Data::Binding>().Source(value); return;
+        case symbols::Binding_ElementName: owner.as<xaml::Data::Binding>().ElementName(unbox_value<hstring>(value)); return;
+        case symbols::Binding_Converter: owner.as<xaml::Data::Binding>().Converter(value.as<xaml::Data::IValueConverter>()); return;
+        case symbols::Binding_ConverterLanguage: owner.as<xaml::Data::Binding>().ConverterLanguage(unbox_value<hstring>(value)); return;
+        case symbols::Binding_ConverterParameter: owner.as<xaml::Data::Binding>().ConverterParameter(value); return;
+        case symbols::Binding_FallbackValue: owner.as<xaml::Data::Binding>().FallbackValue(value); return;
+        case symbols::Binding_TargetNullValue: owner.as<xaml::Data::Binding>().TargetNullValue(value); return;
         default:
             if (id == xaml::implementation::FrameworkElement::StyleDescriptor.xbfProperty)
                 get_self<xaml::implementation::FrameworkElement>(owner.as<xaml::FrameworkElement>())->set_parsed_style(value);
@@ -847,6 +869,18 @@ namespace mux::runtime
                     auto source = property_reference(nodes);
                     get_self<xaml::Controls::implementation::Control>(parent)->template_binding(
                         current().as<Element>(), target, source);
+                    break;
+                }
+                case 32: // SetValueFromMarkupExtension
+                {
+                    if (auto binding = pending.try_as<xaml::Data::BindingBase>())
+                    {
+                        auto target = current().as<Element>();
+                        get_self<xaml::implementation::FrameworkElement>(target)->templatedParent = parent;
+                        target.SetBinding(property_reference(nodes), binding);
+                    }
+                    else set(current(), nodes.read<uint16_t>(), pending);
+                    pending = nullptr;
                     break;
                 }
                 case 34: case 35: // ProvideStaticResourceValue, ProvideThemeResourceValue
