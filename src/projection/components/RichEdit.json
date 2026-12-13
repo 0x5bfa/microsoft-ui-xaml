@@ -1,4 +1,5 @@
 {
   "Controls.RichEditBoxSelectionChangingEventArgs": "*",
-  "Controls.RichEditBoxTextChangingEventArgs": "*"
+  "Controls.RichEditBoxTextChangingEventArgs": "*",
+  "Controls.TextCommandBarFlyout": ""
 }
