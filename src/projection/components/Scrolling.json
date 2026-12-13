@@ -20,5 +20,8 @@
   "Controls.ScrollingAnchorRequestedEventArgs": "*",
   "Controls.AnchorRequestedEventArgs": "*",
   "Controls.Primitives.ScrollEventArgs": "*",
-  "Automation.Peers.ScrollBarAutomationPeer": ""
+  "Automation.Peers.ScrollBarAutomationPeer": "",
+  "Automation.Peers.ScrollViewerAutomationPeer": "HorizontallyScrollable VerticallyScrollable HorizontalScrollPercent VerticalScrollPercent HorizontalViewSize VerticalViewSize Scroll SetScrollPercent",
+  "Controls.ScrollViewerView": "*",
+  "Controls.ScrollViewerViewChangingEventArgs": "*"
 }

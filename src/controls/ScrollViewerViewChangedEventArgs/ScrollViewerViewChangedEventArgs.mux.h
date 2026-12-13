@@ -9,6 +9,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct ScrollViewerViewChangedEventArgs : ScrollViewerViewChangedEventArgsT<ScrollViewerViewChangedEventArgs>
     {
-        bool IsIntermediate() { return false; }
+        explicit ScrollViewerViewChangedEventArgs(bool value = false) : intermediate(value) {}
+        bool IsIntermediate() { return intermediate; }
+
+    private:
+        bool intermediate;
     };
 }

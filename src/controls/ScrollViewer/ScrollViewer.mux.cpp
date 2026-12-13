@@ -2,6 +2,10 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/AnchorRequestedEventArgs/AnchorRequestedEventArgs.mux.h"
+#include "controls/ScrollViewerView/ScrollViewerView.mux.h"
+#include "controls/ScrollViewerViewChangingEventArgs/ScrollViewerViewChangingEventArgs.mux.h"
+#include "runtime/ScrollViewerAutomationPeer/ScrollViewerAutomationPeer.mux.h"
 #include "controls/ContentControl/ContentControl.mux.h"
 #include "controls/ContentPresenter/ContentPresenter.mux.h"
 #include "controls/Control/Control.mux.h"
@@ -15,9 +19,37 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     using namespace mux::runtime;
 
+    using ScrollMetrics = Automation::Peers::implementation::ScrollMetrics;
+
+    ScrollViewer::Peer ScrollViewer::OnCreateAutomationPeer()
+    {
+        return make<Automation::Peers::implementation::ScrollViewerAutomationPeer>(self().as<Controls::ScrollViewer>());
+    }
+
+    ScrollViewer::Object ScrollViewer::initial(Property const& key)
+    {
+        if (&key != &ZoomSnapPointsDescriptor) return ContentControl::initial(key);
+        if (!zoomPoints) zoomPoints = single_threaded_observable_vector<float>();
+        return zoomPoints;
+    }
+
     void ScrollViewer::OnApplyTemplate()
     {
         if (auto old = presenter.get()) old.ScrollOwner(nullptr);
+        auto attach = [&](bool horizontal, weak_ref<Bar>& target, Bar::Scroll_revoker& token)
+        {
+            token.revoke();
+            auto bar = GetTemplateChild(horizontal ? L"HorizontalScrollBar" : L"VerticalScrollBar").try_as<Bar>();
+            target = bar;
+            if (!bar) return;
+            bar.Orientation(horizontal ? Orientation::Horizontal : Orientation::Vertical);
+            token = bar.Scroll(auto_revoke, [weak = get_weak(), horizontal](auto&&, Primitives::ScrollEventArgs const& args)
+            {
+                if (auto view = weak.get()) view->from_bar(horizontal, args);
+            });
+        };
+        attach(true, xBar, xScroll);
+        attach(false, yBar, yScroll);
         auto part = GetTemplateChild(L"ScrollContentPresenter").try_as<Controls::ScrollContentPresenter>();
         presenter = part;
         if (part)
@@ -61,6 +93,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     ScrollViewer::Size ScrollViewer::arrange_content(Visual const& child, Size size)
     {
+        auto before = ScrollMetrics::read(self().as<Controls::ScrollViewer>());
         auto extent = child ? child.DesiredSize() : Size{};
         auto scale = ZoomFactor();
         auto width = std::max(extent.Width * scale, size.Width);
@@ -80,7 +113,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             visibility(HorizontalScrollBarVisibility(), ScrollableWidth()));
         update(ComputedVerticalScrollBarVisibilityDescriptor, Source::Inherited,
             visibility(VerticalScrollBarVisibility(), ScrollableHeight()));
+        before.notify(peer.get(), ScrollMetrics::read(self().as<Controls::ScrollViewer>()));
         ChangeView(nullptr, nullptr, nullptr, true);
+        sync_bars();
         if (child)
         {
             node(child).layoutScale = scale;
@@ -89,7 +124,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         return size;
     }
 
-    bool ScrollViewer::ChangeView(Offset const& horizontal, Offset const& vertical, Zoom const& zoom, bool)
+    bool ScrollViewer::ChangeView(Offset const& horizontal, Offset const& vertical, Zoom const& zoom, bool disableAnimation)
     {
         double x = horizontal ? horizontal.Value() : HorizontalOffset();
         double y = vertical ? vertical.Value() : VerticalOffset();
@@ -100,23 +135,181 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto ratio = scale / ZoomFactor();
         x = std::clamp(x, 0., std::max(0., ExtentWidth() * ratio - ViewportWidth()));
         y = std::clamp(y, 0., std::max(0., ExtentHeight() * ratio - ViewportHeight()));
+        if (horizontal || vertical || zoom)
+        {
+            if (timer) timer.Stop();
+            timer = nullptr;
+        }
         if (HorizontalOffset() == x && VerticalOffset() == y && ZoomFactor() == scale) return false;
-        update(ZoomFactorDescriptor, Source::Inherited, box_value(scale));
-        update(HorizontalOffsetDescriptor, Source::Inherited, box_value(x));
-        update(VerticalOffsetDescriptor, Source::Inherited, box_value(y));
-        using Args = Controls::ScrollViewerViewChangedEventArgs;
-        raise<winrt::Windows::Foundation::EventHandler<Args>>(L"Microsoft.UI.Xaml.Controls.ScrollViewer.ViewChanged",
-            self(), make<ScrollViewerViewChangedEventArgs>());
+        auto target = make<ScrollViewerView>(x, y, scale);
+        if (!disableAnimation && IsLoaded() && DispatcherQueue())
+        {
+            auto from = make<ScrollViewerView>(HorizontalOffset(), VerticalOffset(), ZoomFactor());
+            timer = DispatcherQueue().CreateTimer();
+            timer.Interval(std::chrono::milliseconds(16));
+            timer.IsRepeating(true);
+            timer.Tick([weak = get_weak(), target, from, start = std::chrono::steady_clock::now()]
+                (UI::Dispatching::DispatcherQueueTimer const& tick, auto&&)
+            {
+                auto view = weak.get();
+                if (!view || view->timer != tick) { tick.Stop(); return; }
+                auto elapsed = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
+                if (elapsed >= .25)
+                {
+                    tick.Stop();
+                    view->timer = nullptr;
+                    view->apply(target, target, false, false);
+                    return;
+                }
+                auto t = 1. - std::pow(1. - elapsed / .25, 3.);
+                view->apply(make<ScrollViewerView>(
+                    std::lerp(from.HorizontalOffset(), target.HorizontalOffset(), t),
+                    std::lerp(from.VerticalOffset(), target.VerticalOffset(), t),
+                    std::lerp(from.ZoomFactor(), target.ZoomFactor(), float(t))), target, true, false);
+            });
+            timer.Start();
+        }
+        else apply(target, target, false, false);
         return true;
+    }
+
+    void ScrollViewer::apply(View const& next, View const& target, bool intermediate, bool inertia)
+    {
+        auto view = self().as<Controls::ScrollViewer>();
+        auto before = ScrollMetrics::read(view);
+        using Changing = Controls::ScrollViewerViewChangingEventArgs;
+        raise<winrt::Windows::Foundation::EventHandler<Changing>>(L"Microsoft.UI.Xaml.Controls.ScrollViewer.ViewChanging",
+            view, make<ScrollViewerViewChangingEventArgs>(next, target, inertia));
+        update(ZoomFactorDescriptor, Source::Inherited, box_value(next.ZoomFactor()));
+        update(HorizontalOffsetDescriptor, Source::Inherited, box_value(next.HorizontalOffset()));
+        update(VerticalOffsetDescriptor, Source::Inherited, box_value(next.VerticalOffset()));
+        sync_bars();
+        before.notify(peer.get(), ScrollMetrics::read(view));
+        using Changed = Controls::ScrollViewerViewChangedEventArgs;
+        raise<winrt::Windows::Foundation::EventHandler<Changed>>(L"Microsoft.UI.Xaml.Controls.ScrollViewer.ViewChanged",
+            view, make<ScrollViewerViewChangedEventArgs>(intermediate));
+    }
+
+    void ScrollViewer::sync_bars()
+    {
+        auto sync = [](Bar const& bar, double range, double offset, double page, Xaml::Visibility state)
+        {
+            if (!bar) return;
+            bar.Maximum(range);
+            bar.Value(offset);
+            bar.ViewportSize(page);
+            bar.LargeChange(page);
+            bar.SmallChange(16);
+            bar.Visibility(state);
+        };
+        sync(xBar.get(), ScrollableWidth(), HorizontalOffset(), ViewportWidth(), ComputedHorizontalScrollBarVisibility());
+        sync(yBar.get(), ScrollableHeight(), VerticalOffset(), ViewportHeight(), ComputedVerticalScrollBarVisibility());
+    }
+
+    void ScrollViewer::from_bar(bool horizontal, Primitives::ScrollEventArgs const& args)
+    {
+        auto track = args.ScrollEventType() == Primitives::ScrollEventType::ThumbTrack;
+        if (track && IsDeferredScrollingEnabled()) return;
+        auto value = track ? args.NewValue() : snap(horizontal, args.NewValue());
+        if (horizontal) ChangeView(value, nullptr, nullptr, true);
+        else ChangeView(nullptr, value, nullptr, true);
+    }
+
+    double ScrollViewer::snap(bool horizontal, double position)
+    {
+        auto mode = horizontal ? HorizontalSnapPointsType() : VerticalSnapPointsType();
+        auto info = Content().try_as<Primitives::IScrollSnapPointsInfo>();
+        if (mode == SnapPointsType::None || !info) return position;
+        auto axis = horizontal ? Orientation::Horizontal : Orientation::Vertical;
+        auto alignment = horizontal ? HorizontalSnapPointsAlignment() : VerticalSnapPointsAlignment();
+        auto length = horizontal ? ViewportWidth() : ViewportHeight();
+        auto current = horizontal ? HorizontalOffset() : VerticalOffset();
+        auto shift = alignment == Primitives::SnapPointsAlignment::Far ? length :
+            alignment == Primitives::SnapPointsAlignment::Center ? length / 2 : 0.;
+        auto single = mode == SnapPointsType::MandatorySingle || mode == SnapPointsType::OptionalSingle;
+        double best = INFINITY, result = position;
+        auto consider = [&](double value)
+        {
+            auto point = value * ZoomFactor() - shift;
+            if (single && (point - current) * (position - current) <= 0) return;
+            auto distance = std::abs(point - (single ? current : position));
+            if (distance < best) { best = distance; result = point; }
+        };
+        if (horizontal ? info.AreHorizontalSnapPointsRegular() : info.AreVerticalSnapPointsRegular())
+        {
+            float first{};
+            auto interval = info.GetRegularSnapPoints(axis, alignment, first);
+            if (interval > 0)
+            {
+                auto index = std::floor((((single ? current : position) + shift) / ZoomFactor() - first) / interval);
+                for (int i = -1; i <= 1; ++i) consider(first + std::max(0., index + i) * interval);
+            }
+        }
+        else if (auto points = info.GetIrregularSnapPoints(axis, alignment))
+            for (auto value : points) consider(value);
+        if ((mode == SnapPointsType::Optional || mode == SnapPointsType::OptionalSingle) &&
+            std::abs(position - result) > length * .1) return position;
+        return result;
     }
 
     void ScrollViewer::OnPointerWheelChanged(Input::PointerRoutedEventArgs const& args)
     {
+        if (!IsEnabled()) return;
         auto point = args.GetCurrentPoint(self());
         auto delta = point.Properties().MouseWheelDelta() * .4;
-        if (point.Properties().IsHorizontalMouseWheel())
-            args.Handled(ChangeView(HorizontalOffset() + delta, nullptr, nullptr));
-        else args.Handled(ChangeView(nullptr, VerticalOffset() - delta, nullptr));
+        if ((args.KeyModifiers() & Modifiers::Control) != Modifiers::None && ZoomMode() == Controls::ZoomMode::Enabled)
+        {
+            float factor = ZoomFactor() * float(std::pow(1.1, delta / 48.));
+            if (ZoomSnapPointsType() != SnapPointsType::None)
+            {
+                auto distance = INFINITY;
+                for (auto value : ZoomSnapPoints())
+                    if ((value - ZoomFactor()) * delta > 0 && std::abs(value - ZoomFactor()) < distance)
+                    {
+                        factor = value;
+                        distance = std::abs(value - ZoomFactor());
+                    }
+            }
+            auto ratio = std::clamp(factor, MinZoomFactor(), MaxZoomFactor()) / ZoomFactor();
+            auto p = point.Position();
+            args.Handled(ChangeView((HorizontalOffset() + p.X) * ratio - p.X,
+                (VerticalOffset() + p.Y) * ratio - p.Y, factor, true) || !IsZoomChainingEnabled());
+            return;
+        }
+        bool horizontal = point.Properties().IsHorizontalMouseWheel();
+        if (!horizontal && ((args.KeyModifiers() & Modifiers::Shift) != Modifiers::None || !ScrollableHeight()))
+        {
+            horizontal = true;
+            delta = -delta;
+        }
+        if (horizontal && HorizontalScrollMode() != ScrollMode::Disabled)
+            args.Handled(ChangeView(snap(true, HorizontalOffset() + delta), nullptr, nullptr, true) ||
+                !IsHorizontalScrollChainingEnabled());
+        else if (!horizontal && VerticalScrollMode() != ScrollMode::Disabled)
+            args.Handled(ChangeView(nullptr, snap(false, VerticalOffset() - delta), nullptr, true) ||
+                !IsVerticalScrollChainingEnabled());
+    }
+
+    void ScrollViewer::OnKeyDown(Input::KeyRoutedEventArgs const& args)
+    {
+        if (!IsEnabled()) return;
+        double x = HorizontalOffset(), y = VerticalOffset();
+        switch (args.Key())
+        {
+        case Key::Down: y += 16; break;
+        case Key::Up: y -= 16; break;
+        case Key::Right: x += 16; break;
+        case Key::Left: x -= 16; break;
+        case Key::PageUp: y -= ViewportHeight(); break;
+        case Key::PageDown: y += ViewportHeight(); break;
+        case Key::Home: y = 0; break;
+        case Key::End: y = ScrollableHeight(); break;
+        default: return;
+        }
+        if (x != HorizontalOffset() && HorizontalScrollMode() != ScrollMode::Disabled)
+            args.Handled(ChangeView(snap(true, x), nullptr, nullptr, true));
+        if (y != VerticalOffset() && VerticalScrollMode() != ScrollMode::Disabled)
+            args.Handled(ChangeView(nullptr, snap(false, y), nullptr, true));
     }
 
     void ScrollViewer::RegisterAnchorCandidate(Visual const& child)
@@ -137,9 +330,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto viewport = absolute();
         double best = INFINITY;
         Visual result{ nullptr };
-        for (auto& weak : anchors)
+        auto candidates = single_threaded_vector<Visual>();
+        for (auto& weak : anchors) if (auto child = weak.get()) candidates.Append(child);
+        auto view = self().as<Controls::ScrollViewer>();
+        auto args = make<AnchorRequestedEventArgs>(Content().try_as<Visual>(), candidates);
+        raise<winrt::Windows::Foundation::TypedEventHandler<Controls::ScrollViewer, Controls::AnchorRequestedEventArgs>>(
+            L"Microsoft.UI.Xaml.Controls.ScrollViewer.AnchorRequested", view, args);
+        if (auto anchor = args.Anchor()) return anchor;
+        for (auto child : candidates)
         {
-            auto child = weak.get();
             if (!child || child.Visibility() == Xaml::Visibility::Collapsed) continue;
             auto ancestor = node(child).visual_parent();
             while (ancestor && ancestor != self()) ancestor = node(ancestor).visual_parent();
