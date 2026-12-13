@@ -6,10 +6,13 @@
 #include "runtime/Application/Application.mux.h"
 #include "runtime/ApplicationInitializationCallbackParams/ApplicationInitializationCallbackParams.mux.h"
 #include "runtime/FontFamily/FontFamily.mux.h"
+#include "runtime/FrameworkViewSource/FrameworkViewSource.mux.h"
 #include "runtime/LaunchActivatedEventArgs/LaunchActivatedEventArgs.mux.h"
 #include "runtime/ResourceDictionary/ResourceDictionary.mux.h"
 #include "runtime/WindowsXamlManager/WindowsXamlManager.mux.h"
 
+#include <appmodel.h>
+#include <winrt/Windows.ApplicationModel.Background.h>
 #include <winrt/Windows.UI.ViewManagement.h>
 #include <winrt/Windows.Globalization.h>
 #include <winrt/Windows.Globalization.Fonts.h>
@@ -42,15 +45,82 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     {
         using Queue = UI::Dispatching::DispatcherQueue;
         using Controller = UI::Dispatching::DispatcherQueueController;
+        using CoreApp = winrt::Windows::ApplicationModel::Core::CoreApplication;
+
+        struct CoreEvents
+        {
+            CoreApp::BackgroundActivated_revoker background;
+            CoreApp::Suspending_revoker suspending;
+            CoreApp::Resuming_revoker resuming;
+            CoreApp::EnteredBackground_revoker entered;
+            CoreApp::LeavingBackground_revoker leaving;
+            explicit CoreEvents(Queue const&);
+        };
 
         struct ApplicationThread
         {
             Xaml::Application current{ nullptr };
             Xaml::ResourceDictionary system{ nullptr };
             bool attemptedSystemLoad{};
-            bool starting{}, running{}, exiting{};
+            bool starting{}, running{}, exiting{}, universal{};
+            std::unique_ptr<CoreEvents> events;
         };
         thread_local ApplicationThread state;
+
+        template<class T> struct Deferral
+        {
+            explicit Deferral(T const& value) : operation(value) {}
+            ~Deferral()
+            {
+                try { operation.Complete(); } catch (hresult_error const&) {}
+            }
+            T operation;
+        };
+
+        // Keep the OS operation open until its notification reaches the main
+        // view, including when the queue discards pending work during teardown.
+        template<class GetDeferral, class Notify>
+        auto lifecycle(Queue const& queue, GetDeferral defer, Notify notify)
+        {
+            return [queue, defer, notify](auto const&, auto const& args)
+            {
+                if (queue.HasThreadAccess())
+                {
+                    if (auto app = state.current) notify(app, args);
+                    return;
+                }
+                auto pending = defer(args);
+                queue.TryEnqueue([pending, value = agile_ref(args), notify]
+                {
+                    if (auto app = state.current) notify(app, value.get());
+                });
+            };
+        }
+
+        CoreEvents::CoreEvents(Queue const& queue)
+        {
+            auto hold = [](auto const& operation)
+            {
+                auto token = operation.GetDeferral();
+                return std::make_shared<Deferral<decltype(token)>>(token);
+            };
+            background = CoreApp::BackgroundActivated(auto_revoke, lifecycle(queue,
+                [hold](auto const& args) { return hold(args.TaskInstance()); },
+                [](Xaml::Application const& app, auto const& args)
+                {
+                    app.as<Xaml::IApplicationOverridesFeature_UwpSupportApi>().OnBackgroundActivated(args);
+                }));
+            suspending = CoreApp::Suspending(auto_revoke, lifecycle(queue,
+                [hold](auto const& args) { return hold(args.SuspendingOperation()); },
+                [](auto const& app, auto const& args) { get_self<Application>(app)->m_Suspending(app, args); }));
+            resuming = CoreApp::Resuming(auto_revoke, lifecycle(queue,
+                [](auto const&) { return nullptr; },
+                [](auto const& app, auto const& args) { get_self<Application>(app)->m_Resuming(app, args); }));
+            entered = CoreApp::EnteredBackground(auto_revoke, lifecycle(queue, hold,
+                [](auto const& app, auto const& args) { get_self<Application>(app)->m_EnteredBackground(app, args); }));
+            leaving = CoreApp::LeavingBackground(auto_revoke, lifecycle(queue, hold,
+                [](auto const& app, auto const& args) { get_self<Application>(app)->m_LeavingBackground(app, args); }));
+        }
     }
 
     Application::Application()
@@ -77,6 +147,51 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         attach(app);
     }
 
+    Hosting::WindowsXamlManager Application::initialize_view(ViewApplication& source, bool main)
+    {
+        if (state.current || state.starting) throw hresult_illegal_method_call();
+        state.starting = state.universal = true;
+        try
+        {
+            auto manager = Hosting::implementation::WindowsXamlManager::InitializeForCurrentThread();
+            if (main)
+            {
+                agile_ref<Xaml::ApplicationInitializationCallback> initializer;
+                {
+                    std::scoped_lock lock(source.mutex);
+                    initializer = std::exchange(source.callback, nullptr);
+                }
+                auto callback = initializer.get();
+                if (!callback) throw hresult_illegal_method_call();
+                callback(make<ApplicationInitializationCallbackParams>());
+                if (!state.current) throw hresult_illegal_method_call();
+                state.events = std::make_unique<CoreEvents>(Queue::GetForCurrentThread());
+                agile_ref<App> current(state.current);
+                std::scoped_lock lock(source.mutex);
+                source.current = std::move(current);
+            }
+            else
+            {
+                agile_ref<App> current;
+                {
+                    std::scoped_lock lock(source.mutex);
+                    current = source.current;
+                }
+                auto app = current.get();
+                if (!app) throw hresult_illegal_method_call();
+                attach(app);
+            }
+            state.starting = false;
+            state.running = true;
+            return manager;
+        }
+        catch (...)
+        {
+            shutdown();
+            throw;
+        }
+    }
+
     Xaml::ResourceDictionary Application::system_resources()
     {
         if (!state.current || state.attemptedSystemLoad) return state.system;
@@ -96,6 +211,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 
     void Application::shutdown()
     {
+        state.events.reset();
         state = {};
     }
 
@@ -103,6 +219,14 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     {
         if (!callback) throw hresult_invalid_argument();
         if (state.current || state.starting) throw hresult_illegal_method_call();
+        AppPolicyWindowingModel model{};
+        check_win32(AppPolicyGetWindowingModel(GetCurrentThreadEffectiveToken(), &model));
+        if (model == AppPolicyWindowingModel_Universal)
+        {
+            CoreApp::Run(make<FrameworkViewSource>(callback).as<winrt::Windows::ApplicationModel::Core::IFrameworkViewSource>());
+            return;
+        }
+        if (model != AppPolicyWindowingModel_ClassicDesktop) throw hresult_error(E_FAIL);
         auto controller = Queue::GetForCurrentThread() ? Controller{ nullptr } : Controller::CreateOnCurrentThread();
         auto queue = Queue::GetForCurrentThread();
         state.starting = true;
@@ -132,6 +256,11 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     {
         if (state.exiting) return;
         state.exiting = true;
+        if (state.universal)
+        {
+            CoreApp::Exit();
+            return;
+        }
         if (state.running)
         {
             auto queue = Queue::GetForCurrentThread();

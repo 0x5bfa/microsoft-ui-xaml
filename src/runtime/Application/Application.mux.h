@@ -7,7 +7,9 @@
 
 namespace winrt::Microsoft::UI::Xaml::implementation
 {
-    struct Application : generated::ApplicationT<Application>
+    struct ViewApplication;
+    struct Application : generated::ApplicationT<Application, Xaml::IApplicationFeature_UwpSupportApi,
+        Xaml::IApplicationOverridesFeature_UwpSupportApi>
     {
         using App = Xaml::Application;
         using Uri = winrt::Windows::Foundation::Uri;
@@ -28,6 +30,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         static void LoadComponent(Object const&, Uri const&, Controls::Primitives::ComponentResourceLocation = {});
         static void attach(App const&);
         static void initialize_island();
+        static Hosting::WindowsXamlManager initialize_view(ViewApplication&, bool main);
         static void shutdown();
         static Xaml::ResourceDictionary system_resources();
         Application();

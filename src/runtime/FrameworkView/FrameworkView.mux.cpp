@@ -36,18 +36,16 @@ namespace winrt::Microsoft::UI::Xaml::implementation
                 app.as<Xaml::IApplicationOverrides>().OnLaunched(make<CoreLaunch>(args.as<activation::LaunchActivatedEventArgs>()));
                 return;
             }
-            if (auto overrides = app.try_as<Xaml::IApplicationOverridesFeature_UwpSupportApi>())
+            auto overrides = app.as<Xaml::IApplicationOverridesFeature_UwpSupportApi>();
+            switch (args.Kind())
             {
-                switch (args.Kind())
-                {
-                case Kind::File: overrides.OnFileActivated(args.as<activation::FileActivatedEventArgs>()); break;
-                case Kind::Search: overrides.OnSearchActivated(args.as<activation::SearchActivatedEventArgs>()); break;
-                case Kind::ShareTarget: overrides.OnShareTargetActivated(args.as<activation::ShareTargetActivatedEventArgs>()); break;
-                case Kind::FileOpenPicker: overrides.OnFileOpenPickerActivated(args.as<activation::FileOpenPickerActivatedEventArgs>()); break;
-                case Kind::FileSavePicker: overrides.OnFileSavePickerActivated(args.as<activation::FileSavePickerActivatedEventArgs>()); break;
-                case Kind::CachedFileUpdater: overrides.OnCachedFileUpdaterActivated(args.as<activation::CachedFileUpdaterActivatedEventArgs>()); break;
-                default: overrides.OnActivated(args); break;
-                }
+            case Kind::File: overrides.OnFileActivated(args.as<activation::FileActivatedEventArgs>()); break;
+            case Kind::Search: overrides.OnSearchActivated(args.as<activation::SearchActivatedEventArgs>()); break;
+            case Kind::ShareTarget: overrides.OnShareTargetActivated(args.as<activation::ShareTargetActivatedEventArgs>()); break;
+            case Kind::FileOpenPicker: overrides.OnFileOpenPickerActivated(args.as<activation::FileOpenPickerActivatedEventArgs>()); break;
+            case Kind::FileSavePicker: overrides.OnFileSavePickerActivated(args.as<activation::FileSavePickerActivatedEventArgs>()); break;
+            case Kind::CachedFileUpdater: overrides.OnCachedFileUpdaterActivated(args.as<activation::CachedFileUpdaterActivatedEventArgs>()); break;
+            default: overrides.OnActivated(args); break;
             }
         }
     }
@@ -64,7 +62,9 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         if (!UI::Dispatching::DispatcherQueue::GetForCurrentThread()) controller = Controller::CreateOnCurrentThread();
         try
         {
-            manager = Manager::InitializeForCurrentThread();
+            mainView = application && applicationView.IsMain();
+            manager = application ? Application::initialize_view(*application, mainView) :
+                Manager::InitializeForCurrentThread();
             view = applicationView;
             activated = view.Activated(auto_revoke, [weak = get_weak()](auto const&, auto const& args)
             {
@@ -92,8 +92,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         auto owner = make_self<Window>(value);
         owner->attach_view();
         window = owner;
-        if (auto overrides = Application::Current().try_as<Xaml::IApplicationOverridesFeature_UwpSupportApi>())
-            overrides.OnWindowCreated(make<WindowCreatedEventArgs>(owner.as<Xaml::Window>()));
+        Application::Current().as<Xaml::IApplicationOverridesFeature_UwpSupportApi>().OnWindowCreated(
+            make<WindowCreatedEventArgs>(owner.as<Xaml::Window>()));
     }
 
     void FrameworkView::Load(hstring const&)
@@ -119,7 +119,17 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         activated.revoke();
         view = nullptr;
         if (auto owner = std::exchange(window, {})) owner->shutdown();
-        if (auto current = std::exchange(manager, nullptr)) current.Close();
+        if (auto current = std::exchange(manager, nullptr))
+        {
+            current.Close();
+            if (mainView)
+            {
+                agile_ref<Xaml::Application> released;
+                std::scoped_lock lock(application->mutex);
+                released = std::exchange(application->current, nullptr);
+            }
+            if (application) Application::shutdown();
+        }
         // An embedding host may own the queue and other live islands.
         if (auto owned = std::exchange(controller, nullptr)) owned.ShutdownQueue();
     }

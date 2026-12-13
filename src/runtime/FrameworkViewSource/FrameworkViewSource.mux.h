@@ -10,9 +10,16 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 {
     struct FrameworkViewSource : FrameworkViewSourceT<FrameworkViewSource>
     {
+        FrameworkViewSource() = default;
+        explicit FrameworkViewSource(Xaml::ApplicationInitializationCallback const& callback)
+            : application(std::make_shared<ViewApplication>(callback)) {}
+
         winrt::Windows::ApplicationModel::Core::IFrameworkView CreateView()
         {
-            return make<FrameworkView>().as<winrt::Windows::ApplicationModel::Core::IFrameworkView>();
+            return make<FrameworkView>(application).as<winrt::Windows::ApplicationModel::Core::IFrameworkView>();
         }
+
+    private:
+        std::shared_ptr<ViewApplication> application;
     };
 }
