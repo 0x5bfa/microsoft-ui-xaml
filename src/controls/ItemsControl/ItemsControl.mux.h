@@ -15,6 +15,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using Observable = winrt::Windows::Foundation::Collections::IObservableVector<Object>;
         ~ItemsControl();
         Controls::ItemCollection Items();
+        Controls::ItemContainerGenerator ItemContainerGenerator();
         Groups GroupStyle();
         Controls::Panel ItemsPanelRoot() { return panel.get(); }
         Container GroupHeaderContainerFromItemContainer(Container const&);
@@ -47,10 +48,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             mux::runtime::tracker_ref<Container> container;
             weak_ref<Container> header;
         };
-        std::vector<std::unique_ptr<Slot>> slots;
+        friend struct implementation::ItemContainerGenerator;
+        std::vector<std::unique_ptr<Slot>> slots, recycled;
+        mux::runtime::tracker_ref<Controls::ItemContainerGenerator> generator{ tracking };
         mux::runtime::tracker_ref<Controls::Panel> panel{ tracking };
         void clear_slots();
-        Container realize(uint32_t index);
+        Container realize(uint32_t index, bool prepare = true);
     private:
         void source_changed(Object const&, Object const&);
         void disconnect(Object const&);

@@ -76,6 +76,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void ItemsControl::items_changed(Change const& change)
     {
+        if (auto current = generator.get()) get_self<implementation::ItemContainerGenerator>(current)->notify(change);
         overridable().OnItemsChanged(change);
         refresh_items();
     }
@@ -129,19 +130,25 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             if (slot) overridable().ClearContainerForItemOverride(slot->container.get(), slot->item.get());
     }
 
-    ItemsControl::Container ItemsControl::realize(uint32_t index)
+    ItemsControl::Container ItemsControl::realize(uint32_t index, bool prepare)
     {
         auto item = Items().GetAt(index);
         if (index < slots.size() && slots[index]) return slots[index]->container.get();
-        auto container = overridable().IsItemItsOwnContainerOverride(item) ?
-            item.as<Container>() : overridable().GetContainerForItemOverride();
+        Container container{ nullptr };
+        if (overridable().IsItemItsOwnContainerOverride(item)) container = item.as<Container>();
+        else if (!recycled.empty())
+        {
+            container = recycled.back()->container.get();
+            recycled.pop_back();
+        }
+        else container = overridable().GetContainerForItemOverride();
         if (!container) throw hresult_invalid_argument();
         if (slots.size() <= index) slots.resize(index + 1);
         auto slot = std::make_unique<Slot>(tracking);
         slot->container.set(container);
         slot->item.set(item);
         slots[index] = std::move(slot);
-        overridable().PrepareContainerForItemOverride(container, item);
+        if (prepare) overridable().PrepareContainerForItemOverride(container, item);
         return container;
     }
 
