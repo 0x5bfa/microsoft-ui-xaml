@@ -1,3 +1,5 @@
 {
-  "Controls.SelectTemplateEventArgs": "*"
+  "Controls.SelectTemplateEventArgs": "*",
+  "Controls.RecyclePool": "PutElement TryGetElement PutElementCore TryGetElementCore",
+  "Controls.RecyclingElementFactory": "RecyclePool Templates OnSelectTemplateKeyCore"
 }

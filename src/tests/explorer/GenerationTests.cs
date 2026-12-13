@@ -86,6 +86,12 @@ public sealed class GenerationTests
             Path.GetFileName(path) == "Microsoft.UI.Xaml.Controls.Tabular.g.winmd");
         Assert.AreEqual(preview, input.Components.Any(c => c.Name == "Microsoft.UI.Xaml.Controls.SelectTemplateEventArgs"));
         run.Generate(input);
+        if (preview)
+        {
+            var pool = Generated("Controls.RecyclePool.mux.g.h");
+            StringAssert.Contains(pool, "implementation::RecyclePoolT<D, I...>");
+            StringAssert.Contains(pool, "PoolInstanceDescriptor");
+        }
         var files = Snapshot(input.Output);
         CollectionAssert.AreEqual(Snapshot(Path.Combine(Candidate, "mux")), files);
         var times = Snapshot(input.Output, times: true);
@@ -106,6 +112,12 @@ public sealed class GenerationTests
             Path.GetFileName(path) == "Microsoft.UI.Xaml.Controls.Tabular.g.winmd");
         Assert.AreEqual(preview, input.Components.Any(c => c.Name == "Microsoft.UI.Xaml.Controls.SelectTemplateEventArgs"));
         run.Generate(input);
+        if (preview)
+        {
+            var pool = Generated("Controls.RecyclePool.mux.g.h");
+            StringAssert.Contains(pool, "implementation::RecyclePoolT<D, I...>");
+            StringAssert.Contains(pool, "PoolInstanceDescriptor");
+        }
         var files = Snapshot(input.Output);
         void Reject(GenerationInput invalid, string expected)
         {

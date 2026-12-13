@@ -272,7 +272,10 @@ internal sealed class Generator(GenerationInput input)
         string stem = Stem(model);
         var methods = Declarations(Path.Combine(input.Templates, stem + ".h")).ToList();
         string name = model.ShortName;
-        string inheritance = parent == null ? "" : ", " + parent.Implementation;
+        // Forward additional C++/WinRT interfaces on roots so non-DependencyObject
+        // components can opt into the same lifetime support as handwritten roots.
+        string parameters = root ? "class D, class... I" : "class D";
+        string inheritance = parent == null ? ", I..." : ", " + parent.Implementation;
         string baseType = $"implementation::{name}T<D{inheritance}>";
         string classInfo = "";
         // Some sealed classes repeat a provider already implemented by their runtime base.
@@ -305,7 +308,7 @@ internal sealed class Generator(GenerationInput input)
             #include "{{stem}}.g.h"
             namespace {{model.Namespace}}::implementation::generated
             {
-                template<class D> struct {{name}}T : {{baseType}}
+                template<{{parameters}}> struct {{name}}T : {{baseType}}
                 {
                     {{weak}}{{(classInfo.Length == 0 ? "" : "\n" + classInfo)}}
             """);
