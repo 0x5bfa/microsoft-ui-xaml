@@ -956,6 +956,40 @@ namespace
         CHECK(presenter.DesiredSize().Width == 24 && presenter.DesiredSize().Height == 13);
     }
 
+    void phone_contracts()
+    {
+        namespace animation = media::Animation;
+        using Info = animation::CommonNavigationTransitionInfo;
+        Info common;
+        auto state = common.as<animation::INavigationTransitionInfoOverrides>();
+        CHECK(state.GetNavigationStateCore() == L"0");
+        state.SetNavigationStateCore(L"1");
+        CHECK(common.IsStaggeringEnabled() && state.GetNavigationStateCore() == L"1");
+        state.SetNavigationStateCore(L"0");
+        CHECK(!common.IsStaggeringEnabled());
+
+        controls::Border target;
+        Info::SetIsStaggerElement(target, true);
+        CHECK(Info::GetIsStaggerElement(target));
+        target.ClearValue(Info::IsStaggerElementProperty());
+        CHECK(!Info::GetIsStaggerElement(target));
+        animation::NavigationThemeTransition theme;
+        animation::SlideNavigationTransitionInfo slide;
+        slide.Effect(animation::SlideNavigationTransitionEffect::FromRight);
+        theme.DefaultNavigationTransitionInfo(slide);
+        CHECK(theme.DefaultNavigationTransitionInfo() == slide);
+        CHECK(slide.Effect() == animation::SlideNavigationTransitionEffect::FromRight);
+
+        controls::ItemsPickedEventArgs items;
+        auto added = items.AddedItems();
+        added.Append(target);
+        CHECK(items.AddedItems() == added && items.AddedItems().GetAt(0) == target);
+        CHECK(items.RemovedItems().Size() == 0);
+        controls::DatePickedEventArgs date;
+        controls::TimePickedEventArgs time;
+        CHECK(date.OldDate() == date.NewDate() && time.OldTime() == time.NewTime());
+    }
+
     void navigation()
     {
         controls::NavigationView nav;
@@ -1187,6 +1221,7 @@ int wmain(int argc, wchar_t** argv) try
         scrolling();
         icon_sources();
         presenter();
+        phone_contracts();
         navigation();
         std::puts("controls passed");
     });
