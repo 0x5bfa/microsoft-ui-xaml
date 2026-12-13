@@ -9,5 +9,8 @@
   "Controls.CheckBox": "",
   "Controls.RadioButton": "",
   "Automation.Peers.CheckBoxAutomationPeer": "",
-  "Automation.Peers.RadioButtonAutomationPeer": "IsSelected SelectionContainer Select AddToSelection RemoveFromSelection"
+  "Automation.Peers.RadioButtonAutomationPeer": "IsSelected SelectionContainer Select AddToSelection RemoveFromSelection",
+  "Controls.Slider": "",
+  "Controls.Primitives.TickBar": "",
+  "Automation.Peers.SliderAutomationPeer": ""
 }
