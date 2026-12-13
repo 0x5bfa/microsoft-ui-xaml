@@ -210,6 +210,38 @@ namespace
         CHECK(stack.DesiredSize().Height == 40);
         stack.Arrange({ 0, 0, 120, 100 });
         CHECK(second.ActualOffset().y == 20);
+
+        using Axis = controls::Orientation;
+        using Alignment = controls::Primitives::SnapPointsAlignment;
+        int32_t before{}, after{};
+        stack.GetInsertionIndexes({ 0, 5 }, before, after);
+        CHECK(before == -1 && after == 0);
+        stack.GetInsertionIndexes({ 0, 25 }, before, after);
+        CHECK(before == 1 && after == 2);
+        stack.GetInsertionIndexes({ 0, 65 }, before, after);
+        CHECK(before == 2 && after == -1);
+
+        CHECK(!stack.AreVerticalSnapPointsRegular() && !stack.AreHorizontalSnapPointsRegular());
+        CHECK(stack.GetIrregularSnapPoints(Axis::Horizontal, Alignment::Near).Size() == 0);
+        auto points = stack.GetIrregularSnapPoints(Axis::Vertical, Alignment::Center);
+        CHECK(points.Size() == 3 && points.GetAt(0) == 8 && points.GetAt(1) == 16 && points.GetAt(2) == 26);
+        int changes{};
+        auto token = stack.VerticalSnapPointsChanged([&](Object const& sender, Object const& args)
+        {
+            CHECK(sender == stack && args);
+            ++changes;
+        });
+        stack.AreScrollSnapPointsRegular(true);
+        CHECK(changes == 1 && stack.AreVerticalSnapPointsRegular() && !stack.AreHorizontalSnapPointsRegular());
+        float offset{};
+        CHECK(stack.GetRegularSnapPoints(Axis::Vertical, Alignment::Center, offset) == 16 && offset == 8);
+        first.Height(18);
+        stack.Measure({ 120, 100 });
+        stack.Arrange({ 0, 0, 120, 100 });
+        CHECK(changes == 2);
+        stack.AreScrollSnapPointsRegular(false);
+        CHECK(changes == 2);
+        stack.VerticalSnapPointsChanged(token);
         controls::SplitView split;
         split.Pane(stack);
         controls::Border content;

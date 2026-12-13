@@ -111,7 +111,7 @@
   "Controls.ItemsRepeaterScrollHost": "ScrollViewer CurrentAnchor HorizontalAnchorRatio VerticalAnchorRatio",
   "Controls.ToolTipService": "",
   "Controls.ToolTip": "TemplateSettings",
-  "Controls.StackPanel": "",
+  "Controls.StackPanel": "AreHorizontalSnapPointsRegular AreVerticalSnapPointsRegular GetIrregularSnapPoints GetRegularSnapPoints GetInsertionIndexes",
   "Controls.SplitView": "",
   "Controls.TextBlock": "",
   "Media.CompositeTransform": "",
