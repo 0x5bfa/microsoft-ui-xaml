@@ -3,6 +3,8 @@
 
 #pragma once
 
+namespace winrt::Microsoft::UI::Xaml::implementation { struct UIElement; }
+
 namespace mux::runtime::transitions
 {
     using Node = xaml::implementation::UIElement;
