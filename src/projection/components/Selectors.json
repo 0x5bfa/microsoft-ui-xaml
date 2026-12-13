@@ -1,0 +1,6 @@
+{
+  "Controls.Primitives.Selector": "GetIsSelectionActive",
+  "Controls.Primitives.SelectorItem": "",
+  "Automation.Peers.SelectorAutomationPeer": "CanSelectMultiple IsSelectionRequired GetSelection",
+  "Automation.Peers.SelectorItemAutomationPeer": "IsSelected SelectionContainer AddToSelection RemoveFromSelection Select"
+}
