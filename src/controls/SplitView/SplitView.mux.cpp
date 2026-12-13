@@ -25,6 +25,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void SplitView::loaded(bool live, bool deferred)
     {
+        outerPointer.revoke();
         rootChanged.revoke();
         if (auto current = XamlRoot(); live && current)
         {
@@ -32,6 +33,22 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             {
                 if (auto view = weak.get()) view->try_dismiss();
             });
+            if (auto rootElement = current.Content(); rootElement && rootElement != self())
+            {
+                outerPointer = rootElement.PointerPressed(auto_revoke,
+                    [weak = get_weak()](auto const&, Input::PointerRoutedEventArgs const& args)
+                    {
+                        if (auto view = weak.get(); view && view->can_dismiss())
+                        {
+                            auto point = args.GetCurrentPoint(view->self()).Position();
+                            if (point.X < 0 || point.Y < 0 || point.X >= view->ActualWidth() || point.Y >= view->ActualHeight())
+                            {
+                                args.Handled(true);
+                                view->try_dismiss();
+                            }
+                        }
+                    });
+            }
         }
         Control::loaded(live, deferred);
     }
@@ -74,6 +91,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using Handler = TypedEventHandler<Controls::SplitView, Object>;
         auto sender = self().as<Controls::SplitView>();
         auto generation = ++paneGeneration;
+        stateChanged.revoke();
+        pendingTransition = false;
         if (open)
             raise<Handler>(L"Microsoft.UI.Xaml.Controls.SplitView.PaneOpening", sender, Object{ nullptr });
         else if (!std::exchange(dismissing, false))
@@ -81,8 +100,56 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (generation != paneGeneration) return;
         Xaml::implementation::ElementSoundPlayer::request(open ? Xaml::ElementSoundKind::Show : Xaml::ElementSoundKind::Hide, self());
         if (generation != paneGeneration) return;
-        raise<Handler>(open ? L"Microsoft.UI.Xaml.Controls.SplitView.PaneOpened" :
-            L"Microsoft.UI.Xaml.Controls.SplitView.PaneClosed", sender, Object{ nullptr });
+        pendingTransition = true;
+        update_state(true);
+    }
+
+    void SplitView::finish_transition()
+    {
+        if (!std::exchange(pendingTransition, false)) return;
+        stateChanged.revoke();
+        raise<TypedEventHandler<Controls::SplitView, Object>>(
+            IsPaneOpen() ? L"Microsoft.UI.Xaml.Controls.SplitView.PaneOpened" : L"Microsoft.UI.Xaml.Controls.SplitView.PaneClosed",
+            self().as<Controls::SplitView>(), Object{ nullptr });
+    }
+
+    void SplitView::update_state(bool transitions)
+    {
+        auto frame = visual.get().try_as<Element>();
+        if (!frame || !Template()) { finish_transition(); return; }
+        auto mode = DisplayMode();
+        bool right = PanePlacement() == Controls::SplitViewPanePlacement::Right;
+        bool compact = mode == Mode::CompactInline || mode == Mode::CompactOverlay;
+        hstring name;
+        if (!IsPaneOpen()) name = !compact ? L"Closed" : right ? L"ClosedCompactRight" : L"ClosedCompactLeft";
+        else if (mode == Mode::Overlay) name = right ? L"OpenOverlayRight" : L"OpenOverlayLeft";
+        else if (mode == Mode::CompactOverlay) name = right ? L"OpenCompactOverlayRight" : L"OpenCompactOverlayLeft";
+        else name = right ? L"OpenInlineRight" : L"OpenInlineLeft";
+
+        auto generation = paneGeneration;
+        if (pendingTransition)
+        {
+            for (auto const& group : Xaml::VisualStateManager::GetVisualStateGroups(frame))
+            {
+                if (group.Name() != L"DisplayModeStates") continue;
+                auto current = group.CurrentState();
+                if (!current || current.Name() != name)
+                {
+                    stateChanged = group.CurrentStateChanged(auto_revoke,
+                        [weak = get_weak(), generation](auto const&, auto const&)
+                        {
+                            if (auto view = weak.get(); view && generation == view->paneGeneration) view->finish_transition();
+                        });
+                }
+                break;
+            }
+        }
+        auto changed = go_to_state(name, transitions);
+        if (generation != paneGeneration) return;
+        go_to_state(LightDismissOverlayMode() == Controls::LightDismissOverlayMode::On ?
+            L"OverlayVisible" : L"OverlayNotVisible", transitions);
+        // Custom templates may omit DisplayModeStates or the requested state.
+        if (generation == paneGeneration && (!changed || !stateChanged)) finish_transition();
     }
 
     void SplitView::OnKeyDown(Input::KeyRoutedEventArgs const& args)
@@ -162,10 +229,16 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void SplitView::replaced(Property const& key, Object const& old, Object const& value)
     {
-        if (&key == &TemplateDescriptor && !old)
-            for (auto child : { Content(), Pane() }) if (child) orphan(child);
+        if (&key == &TemplateDescriptor)
+        {
+            finish_transition();
+            if (!old)
+                for (auto child : { Content(), Pane() }) if (child) orphan(child);
+        }
         Control::replaced(key, old, value);
         if (&key == &IsPaneOpenDescriptor) pane_changed(IsPaneOpen());
+        if (&key == &DisplayModeDescriptor || &key == &PanePlacementDescriptor || &key == &LightDismissOverlayModeDescriptor)
+            update_state(true);
         if (&key == &OpenPaneLengthDescriptor || &key == &CompactPaneLengthDescriptor) refresh_lengths();
         if (Template()) return;
         if (&key == &TemplateDescriptor)

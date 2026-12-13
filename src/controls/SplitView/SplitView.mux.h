@@ -14,6 +14,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         SplitView();
         Object initial(Property const&) override;
         void loaded(bool live, bool deferred) override;
+        void update_state(bool transitions) override;
         void OnKeyDown(Input::KeyRoutedEventArgs const&) override;
         void OnPointerReleased(Input::PointerRoutedEventArgs const&) override;
         bool can_dismiss();
@@ -29,7 +30,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     private:
         bool raise_closing();
         void pane_changed(bool open);
-        bool dismissing{};
+        void finish_transition();
+        bool dismissing{}, pendingTransition{};
+        Xaml::VisualStateGroup::CurrentStateChanged_revoker stateChanged;
+        Visual::PointerPressed_revoker outerPointer;
         uint64_t paneGeneration{};
         Xaml::XamlRoot::Changed_revoker rootChanged;
     };
