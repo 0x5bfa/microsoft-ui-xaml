@@ -80,6 +80,29 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 
     Controls::Control FlyoutBase::CreatePresenter() { return Controls::FlyoutPresenter{}; }
 
+    void FlyoutBase::TryInvokeKeyboardAccelerator(Input::ProcessKeyboardAcceleratorEventArgs const& args)
+    {
+        tracking.check_thread();
+        if (!args) throw hresult_invalid_argument();
+        // Content can point back to this flyout through its ContextFlyout.
+        if (processingAccelerators) return;
+        processingAccelerators = true;
+        struct Reset { bool& flag; ~Reset() { flag = false; } } reset{ processingAccelerators };
+        overridable().OnProcessKeyboardAccelerators(args);
+    }
+
+    void FlyoutBase::OnProcessKeyboardAccelerators(Input::ProcessKeyboardAcceleratorEventArgs const& args)
+    {
+        tracking.check_thread();
+        if (!args) throw hresult_invalid_argument();
+        // Closed flyouts have no presenter. Use their logical content without
+        // opening the flyout or moving focus.
+        if (auto flyout = get_strong().try_as<Controls::Flyout>())
+        {
+            if (auto content = flyout.Content()) content.TryInvokeKeyboardAccelerator(args);
+        }
+    }
+
     void FlyoutBase::ShowAttachedFlyout(Xaml::FrameworkElement const& value)
     {
         if (!value) throw hresult_invalid_argument();
