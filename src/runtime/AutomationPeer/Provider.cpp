@@ -95,7 +95,8 @@ namespace mux::runtime
     struct Fragment : implements<Fragment<Root>, ::IRawElementProviderSimple, ::IRawElementProviderFragment,
         std::conditional_t<Root, ::IRawElementProviderFragmentRoot, no_weak_ref>, ::IInvokeProvider, ::IToggleProvider,
         ::IExpandCollapseProvider, ::ISelectionProvider, ::ISelectionItemProvider, ::IScrollProvider,
-        ::IScrollItemProvider, ::IVirtualizedItemProvider, ::IItemContainerProvider, non_agile>
+        ::IScrollItemProvider, ::IVirtualizedItemProvider, ::IItemContainerProvider,
+        ::IGridProvider, ::IGridItemProvider, ::ITableProvider, ::ITableItemProvider, non_agile>
     {
         Fragment(std::shared_ptr<AutomationConnection> const& connection, Peer const& peer) :
             connection(connection), target(peer) {}
@@ -161,6 +162,18 @@ namespace mux::runtime
                     break;
                 case UIA_ItemContainerPatternId:
                     if (peer.GetPattern(Pattern::ItemContainer)) *result = static_cast<::IItemContainerProvider*>(this);
+                    break;
+                case UIA_GridPatternId:
+                    if (peer.GetPattern(Pattern::Grid)) *result = static_cast<::IGridProvider*>(this);
+                    break;
+                case UIA_GridItemPatternId:
+                    if (peer.GetPattern(Pattern::GridItem)) *result = static_cast<::IGridItemProvider*>(this);
+                    break;
+                case UIA_TablePatternId:
+                    if (peer.GetPattern(Pattern::Table)) *result = static_cast<::ITableProvider*>(this);
+                    break;
+                case UIA_TableItemPatternId:
+                    if (peer.GetPattern(Pattern::TableItem)) *result = static_cast<::ITableItemProvider*>(this);
                     break;
                 case UIA_SelectionPatternId:
                     if (peer.GetPattern(Pattern::Selection)) *result = static_cast<::ISelectionProvider*>(this);
@@ -480,16 +493,116 @@ namespace mux::runtime
                 *result = BOOL(value.IsSelectionRequired());
             });
         }
+        static SAFEARRAY* providers(AutomationConnection& live, com_array<patterns::IRawElementProviderSimple> const& items)
+        {
+            Array values(VT_UNKNOWN, items.size());
+            LONG index{};
+            for (auto const& item : items) values.put(index++, live.provider(peer_for(item)).get());
+            return values.detach();
+        }
         HRESULT STDMETHODCALLTYPE GetSelection(SAFEARRAY** result) noexcept final
         {
             *result = nullptr;
-            return pattern<patterns::ISelectionProvider>(Pattern::Selection, [&](auto& live, auto const& pattern)
+            return pattern<patterns::ISelectionProvider>(Pattern::Selection, [&](auto& live, auto const& value)
             {
-                auto selected = pattern.GetSelection();
-                Array values(VT_UNKNOWN, selected.size());
-                LONG index{};
-                for (auto const& item : selected) values.put(index++, live.provider(peer_for(item)).get());
-                *result = values.detach();
+                *result = providers(live, value.GetSelection());
+            });
+        }
+        HRESULT STDMETHODCALLTYPE GetRowHeaders(SAFEARRAY** result) noexcept final
+        {
+            *result = nullptr;
+            return pattern<patterns::ITableProvider>(Pattern::Table, [&](auto& live, auto const& value)
+            {
+                *result = providers(live, value.GetRowHeaders());
+            });
+        }
+        HRESULT STDMETHODCALLTYPE GetColumnHeaders(SAFEARRAY** result) noexcept final
+        {
+            *result = nullptr;
+            return pattern<patterns::ITableProvider>(Pattern::Table, [&](auto& live, auto const& value)
+            {
+                *result = providers(live, value.GetColumnHeaders());
+            });
+        }
+        HRESULT STDMETHODCALLTYPE GetRowHeaderItems(SAFEARRAY** result) noexcept final
+        {
+            *result = nullptr;
+            return pattern<patterns::ITableItemProvider>(Pattern::TableItem, [&](auto& live, auto const& value)
+            {
+                *result = providers(live, value.GetRowHeaderItems());
+            });
+        }
+        HRESULT STDMETHODCALLTYPE GetColumnHeaderItems(SAFEARRAY** result) noexcept final
+        {
+            *result = nullptr;
+            return pattern<patterns::ITableItemProvider>(Pattern::TableItem, [&](auto& live, auto const& value)
+            {
+                *result = providers(live, value.GetColumnHeaderItems());
+            });
+        }
+        HRESULT STDMETHODCALLTYPE get_ColumnCount(int* result) noexcept final
+        {
+            return pattern<patterns::IGridProvider>(Pattern::Grid, [&](auto&, auto const& value)
+            {
+                *result = value.ColumnCount();
+            });
+        }
+        HRESULT STDMETHODCALLTYPE get_RowCount(int* result) noexcept final
+        {
+            return pattern<patterns::IGridProvider>(Pattern::Grid, [&](auto&, auto const& value)
+            {
+                *result = value.RowCount();
+            });
+        }
+        HRESULT STDMETHODCALLTYPE get_Row(int* result) noexcept final
+        {
+            return pattern<patterns::IGridItemProvider>(Pattern::GridItem, [&](auto&, auto const& value)
+            {
+                *result = value.Row();
+            });
+        }
+        HRESULT STDMETHODCALLTYPE get_Column(int* result) noexcept final
+        {
+            return pattern<patterns::IGridItemProvider>(Pattern::GridItem, [&](auto&, auto const& value)
+            {
+                *result = value.Column();
+            });
+        }
+        HRESULT STDMETHODCALLTYPE get_RowSpan(int* result) noexcept final
+        {
+            return pattern<patterns::IGridItemProvider>(Pattern::GridItem, [&](auto&, auto const& value)
+            {
+                *result = value.RowSpan();
+            });
+        }
+        HRESULT STDMETHODCALLTYPE get_ColumnSpan(int* result) noexcept final
+        {
+            return pattern<patterns::IGridItemProvider>(Pattern::GridItem, [&](auto&, auto const& value)
+            {
+                *result = value.ColumnSpan();
+            });
+        }
+        HRESULT STDMETHODCALLTYPE get_RowOrColumnMajor(::RowOrColumnMajor* result) noexcept final
+        {
+            return pattern<patterns::ITableProvider>(Pattern::Table, [&](auto&, auto const& value)
+            {
+                *result = static_cast<::RowOrColumnMajor>(value.RowOrColumnMajor());
+            });
+        }
+        HRESULT STDMETHODCALLTYPE GetItem(int row, int column, ::IRawElementProviderSimple** result) noexcept final
+        {
+            *result = nullptr;
+            return pattern<patterns::IGridProvider>(Pattern::Grid, [&](auto& live, auto const& value)
+            {
+                if (auto item = value.GetItem(row, column)) *result = live.provider(peer_for(item)).detach();
+            });
+        }
+        HRESULT STDMETHODCALLTYPE get_ContainingGrid(::IRawElementProviderSimple** result) noexcept final
+        {
+            *result = nullptr;
+            return pattern<patterns::IGridItemProvider>(Pattern::GridItem, [&](auto& live, auto const& value)
+            {
+                if (auto grid = value.ContainingGrid()) *result = live.provider(peer_for(grid)).detach();
             });
         }
         HRESULT STDMETHODCALLTYPE get_SelectionContainer(::IRawElementProviderSimple** result) noexcept final
