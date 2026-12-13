@@ -1,0 +1,12 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- Imported only in the isolated runtime build requested by InstrumentPGO. -->
+  <ItemDefinitionGroup Condition="'$(MSBuildProjectName)' == 'Microsoft.UI.Xaml' and '$(WinUIPerfInstrument)' == 'true'">
+    <ClCompile>
+      <WholeProgramOptimization>true</WholeProgramOptimization>
+    </ClCompile>
+    <Link>
+      <AdditionalOptions>/LTCG /GENPROFILE /PGD:"$(OutDir)WinUI.Candidate.pgd" %(AdditionalOptions)</AdditionalOptions>
+    </Link>
+  </ItemDefinitionGroup>
+</Project>

@@ -108,4 +108,5 @@
     <Exec WorkingDirectory="$(OutDir)"
           Command="&quot;$(TargetPath)&quot; %(SelectedScenario.Filename) &quot;$(LaunchCount)&quot; &quot;%(SelectedScenario.Timeout)&quot; &quot;$(PerfResults)\.&quot; &quot;$(Configuration)&quot;" />
   </Target>
+  <Import Project="Profiles.targets" />
 </Project>

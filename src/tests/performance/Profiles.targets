@@ -1,0 +1,91 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PerfVCTools>$(VCToolsInstallDir)bin\Hostx64\x64\</PerfVCTools>
+    <PerfPGOBuild>$(WinUIOutput)performance-pgo\</PerfPGOBuild>
+    <PerfPGOResults Condition="'$(PerfPGOResults)' == ''">$(PerfResults)\pgo\$([System.Guid]::NewGuid())</PerfPGOResults>
+    <PerfSession>$([System.IO.Path]::GetFullPath('$(PerfPGOResults)'))</PerfSession>
+    <PerfPGOTimeoutMs Condition="'$(PerfPGOTimeoutMs)' == ''">120000</PerfPGOTimeoutMs>
+    <PerfPGOSeed>$(PerfSession)\seed\WinUI.Candidate.pgd</PerfPGOSeed>
+    <PerfPGOMerged>$(PerfSession)\merged\WinUI.Candidate.pgd</PerfPGOMerged>
+  </PropertyGroup>
+
+  <Target Name="CheckPGO">
+    <Error Condition="'$(WinUIDebug)' == 'true' or '$(Platform)' != 'x64'" Text="Use Release or ReleaseFinal on x64 for PGO." />
+    <Error Condition="!Exists('$(PerfVCTools)pgomgr.exe') or !Exists('$(PerfVCTools)pgort140.dll')"
+           Text="Install the x64 Visual C++ PGO tools for this toolset." />
+  </Target>
+
+  <Target Name="InstrumentPGO" DependsOnTargets="CheckPGO;Build">
+    <!-- Use the same generated surface, with distinct PCH, objects, link output,
+         profile database and runtime.objects. Never stage PGI into the normal app. -->
+    <ItemGroup>
+      <Perf_gen Include="$(WinUICandidate)gen\**\*" />
+      <Perf_deps Include="$(WinUICandidate)deps\**\*" />
+      <Perf_mux Include="$(WinUICandidate)mux\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(Perf_gen)"
+          DestinationFiles="@(Perf_gen->'$(PerfPGOBuild)candidate\gen\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(Perf_deps)"
+          DestinationFiles="@(Perf_deps->'$(PerfPGOBuild)candidate\deps\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(Perf_mux)"
+          DestinationFiles="@(Perf_mux->'$(PerfPGOBuild)candidate\mux\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+    <MSBuild Projects="$(WinUIRepository)src\runtime\Microsoft.UI.Xaml.vcxproj" Targets="Build"
+             Properties="Configuration=$(Configuration);Platform=x64;BuildProjectReferences=false;WinUIPerfInstrument=true;WinUICandidate=$(PerfPGOBuild)candidate\;WinUIObj=$(PerfPGOBuild)obj\;ForceImportBeforeCppTargets=$(MSBuildThisFileDirectory)InstrumentRuntime.targets" />
+    <Error Condition="!Exists('$(PerfPGOBuild)candidate\WinUI.Candidate.pgd') or !Exists('$(PerfPGOBuild)candidate\WinUI.Candidate.dll')"
+           Text="The isolated instrumented runtime build did not produce its DLL and PGD." />
+  </Target>
+
+  <Target Name="CapturePGO" DependsOnTargets="InstrumentPGO;SelectPGO">
+    <Error Condition="Exists('$(PerfSession)')" Text="PGO collection requires a fresh PerfPGOResults directory." />
+    <ItemGroup>
+      <PerfTrainingApp Include="$(OutDir)**\*" Exclude="$(OutDir)WinUI.Candidate.*" />
+      <PerfTrainingDLL Include="$(PerfPGOBuild)candidate\WinUI.Candidate.dll;$(PerfPGOBuild)candidate\WinUI.Candidate.pdb;$(PerfVCTools)pgort140.dll" />
+    </ItemGroup>
+    <Message Importance="high" Text="Collecting WinUI PGO profiles in $(PerfSession)" />
+    <Copy SourceFiles="@(PerfTrainingApp)" DestinationFiles="@(PerfTrainingApp->'$(PerfSession)\app\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(PerfTrainingDLL)" DestinationFolder="$(PerfSession)\app" />
+    <Copy SourceFiles="$(PerfPGOBuild)candidate\WinUI.Candidate.pgd" DestinationFiles="$(PerfPGOSeed)" />
+    <MakeDir Directories="@(RunScenario->'$(PerfSession)\counts\%(Filename)')" />
+    <!-- Each worker closes the candidate DLL and exits normally, allowing the
+         VC profile runtime to flush a distinct PGC for every launch. -->
+    <Exec WorkingDirectory="$(PerfSession)\app"
+          EnvironmentVariables="VCPROFILE_PATH=$(PerfSession)\counts\%(RunScenario.Filename)\"
+          Command="&quot;$(PerfSession)\app\$(TargetFileName)&quot; %(RunScenario.Filename) &quot;$(LaunchCount)&quot; &quot;$(PerfPGOTimeoutMs)&quot; &quot;$(PerfSession)\timings&quot; &quot;$(Configuration)&quot;" />
+    <WriteLinesToFile File="$(PerfSession)\launches.$(Configuration).txt" Overwrite="true" Lines="$(LaunchCount)" />
+  </Target>
+
+  <Target Name="CheckPGOCounts" DependsOnTargets="CheckPGO">
+    <Error Condition="!Exists('$(PerfPGOSeed)') or !Exists('$(PerfSession)\launches.$(Configuration).txt')"
+           Text="Specify the completed PerfPGOResults directory and configuration from CollectPGO." />
+    <ReadLinesFromFile File="$(PerfSession)\launches.$(Configuration).txt">
+      <Output TaskParameter="Lines" PropertyName="PerfExpectedCount" />
+    </ReadLinesFromFile>
+    <ItemGroup>
+      <PerfSimpleIslandApp Include="$(PerfSession)\counts\SimpleIslandApp\*.pgc" />
+      <PerfHelloWorldPGO Include="$(PerfSession)\counts\HelloWorldPGO\*.pgc" />
+      <PerfCommonControlsPGO Include="$(PerfSession)\counts\CommonControlsPGO\*.pgc" />
+      <PerfCounts Include="@(PerfSimpleIslandApp);@(PerfHelloWorldPGO);@(PerfCommonControlsPGO)" />
+    </ItemGroup>
+    <Error Condition="'$(PerfExpectedCount)' == '' or '$(PerfExpectedCount)' == '0'" Text="Missing launch count." />
+    <Error Condition="'@(PerfSimpleIslandApp->Count())' != '$(PerfExpectedCount)'"
+           Text="SimpleIslandApp produced @(PerfSimpleIslandApp->Count()) PGC files for $(PerfExpectedCount) launches." />
+    <Error Condition="'@(PerfHelloWorldPGO->Count())' != '$(PerfExpectedCount)'"
+           Text="HelloWorldPGO produced @(PerfHelloWorldPGO->Count()) PGC files for $(PerfExpectedCount) launches." />
+    <Error Condition="'@(PerfCommonControlsPGO->Count())' != '$(PerfExpectedCount)'"
+           Text="CommonControlsPGO produced @(PerfCommonControlsPGO->Count()) PGC files for $(PerfExpectedCount) launches." />
+  </Target>
+
+  <Target Name="CollectPGO" DependsOnTargets="CapturePGO;CheckPGOCounts" />
+  <Target Name="MergePGO" DependsOnTargets="CheckPGOCounts">
+    <!-- Always start from the untouched seed so a second merge cannot double count. -->
+    <Copy SourceFiles="$(PerfPGOSeed)" DestinationFiles="$(PerfPGOMerged)" />
+    <Exec Command="&quot;$(PerfVCTools)pgomgr.exe&quot; /merge &quot;%(PerfCounts.FullPath)&quot; &quot;$(PerfPGOMerged)&quot;" />
+    <Exec Command="&quot;$(PerfVCTools)pgomgr.exe&quot; /summary &quot;$(PerfPGOMerged)&quot;" />
+    <Message Importance="high" Text="Merged profile database: $(PerfPGOMerged)" />
+  </Target>
+  <Target Name="TrainPGO" DependsOnTargets="CollectPGO;MergePGO" />
+</Project>
