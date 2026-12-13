@@ -10,7 +10,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct UniformGridLayout : generated::UniformGridLayoutT<UniformGridLayout>
     {
         UniformGridLayout() { SetIndexBasedLayoutOrientation(Order::TopToBottom); }
-        static int32_t DefaultMaximumRowsOrColumns() { return -1; }
         Size MeasureOverride(TypedContext const&, Size const&) override;
         Size ArrangeOverride(TypedContext const&, Size const&) override;
         void changed(Property const& key) override

@@ -47,6 +47,7 @@ public sealed class GenerationTests
         StringAssert.Contains(derived, "ISelectionItemProvider");
         StringAssert.Contains(derived, "IScrollItemProvider");
         Assert.IsFalse(derived.Contains("IVirtualizedItemProvider", StringComparison.Ordinal));
+        StringAssert.Contains(Generated("Controls.UniformGridLayout.mux.g.h"), "winrt::box_value(std::int32_t(-1))");
         var trace = Generated("WinUI.trace.g.h");
         StringAssert.Contains(trace, "UIElement_KeyDown = 23,");
         StringAssert.Contains(trace, "VisualStateManager_GoToState = 131,");

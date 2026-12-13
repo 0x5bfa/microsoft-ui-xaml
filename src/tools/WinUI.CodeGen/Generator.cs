@@ -224,6 +224,10 @@ internal sealed class Generator(GenerationInput input)
     {
         if (property.Default is not string s) return $"::mux::runtime::default_value<{cpp}>()";
         if (property.Type == "Boolean" && s is "true" or "false") return $"winrt::box_value({s})";
+        if (property.Type == "Int32" && int.TryParse(s, NumberStyles.Integer, CultureInfo.InvariantCulture, out int i))
+            return $"winrt::box_value(std::int32_t({i.ToString(CultureInfo.InvariantCulture)}))";
+        if (property.Type == "UInt32" && uint.TryParse(s, NumberStyles.Integer, CultureInfo.InvariantCulture, out uint u))
+            return $"winrt::box_value(std::uint32_t({u.ToString(CultureInfo.InvariantCulture)}u))";
         if (property.Type == "Double" && double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out double d)
             && double.IsFinite(d)) return $"winrt::box_value(double({d:R}))";
         if (s == owner + "::sc_default" + property.Name)
