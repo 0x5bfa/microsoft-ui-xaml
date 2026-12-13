@@ -54,6 +54,24 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             auto source = root->source;
             resize_bridge();
             source->bridge.Show();
+            source->onBridgeClosed = [weak = get_weak()]
+            {
+                if (auto owner = weak.get()) owner->shutdown();
+            };
+            source->onIslandReplaced = [weak = get_weak()]
+            {
+                auto owner = weak.get();
+                if (!owner || owner->closed || owner->closing) return;
+                // The controller and its activation listener refer to the old
+                // island, even though the public backdrop target is the Window.
+                if (auto previous = owner->backdrop.value.get())
+                {
+                    auto revision = owner->backdrop.generation;
+                    owner->SystemBackdrop(Media::SystemBackdrop{ nullptr });
+                    if (!owner->closed && owner->backdrop.generation == revision + 1)
+                        owner->SystemBackdrop(previous);
+                }
+            };
             takeFocus = source->TakeFocusRequested([weak = get_weak()](auto const&, auto const& args)
             {
                 auto owner = weak.get();
@@ -422,8 +440,11 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         {
             auto source = root->source;
             auto surface = source->host;
-            source->focus.TrySetFocus();
-            if (!closed && !surface->focused.get()) surface->navigate(false, true);
+            if (source->attached && source->focus)
+            {
+                source->focus.TrySetFocus();
+                if (!closed && !surface->focused.get()) surface->navigate(false, true);
+            }
         }
         if (!closed && !shown)
         {

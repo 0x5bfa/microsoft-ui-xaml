@@ -26,7 +26,14 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         void present();
         void schedule();
         void synchronize();
-        Bridge SiteBridge() { check_open(); return bridge; }
+        void attach_island();
+        void connect_navigation();
+        void disconnect_input() noexcept;
+        void disconnect_site() noexcept;
+        void reconnect();
+        void bind_bridge(Bridge const&, Island const&, mux::runtime::Container const&, HWND);
+        void detach_bridge() noexcept;
+        Bridge SiteBridge() { if (thread != GetCurrentThreadId()) throw hresult_wrong_thread(); return bridge; }
         Visual Content() { check_open(); return content; }
         void Content(Visual const&);
         bool HasFocus();
@@ -52,6 +59,7 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
 
         event<GotFocusHandler> gotFocus;
         event<TakeFocusHandler> takeFocus;
+        std::function<void()> onBridgeClosed, onIslandReplaced;
         Visual content{ nullptr };
         Backdrop backdrop{ nullptr };
         Bridge bridge{ nullptr };
@@ -59,8 +67,10 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         std::shared_ptr<mux::runtime::Host> host;
         UI::Input::InputFocusController focus{ nullptr };
         UI::Input::InputKeyboardSource keyboard{ nullptr };
-        event_token changed{}, gained{}, lost{}, down{}, up{}, systemDown{}, systemUp{}, character{};
+        event_token changed{}, connected{}, disconnected{}, bridgeClosed{}, islandClosed{}, navigation{};
+        event_token gained{}, lost{}, down{}, up{}, systemDown{}, systemUp{}, character{};
         DWORD thread = GetCurrentThreadId();
-        bool constrain{ true }, closed{}, pending{};
+        uint64_t generation{};
+        bool constrain{ true }, closed{}, pending{}, attached{}, initializing{}, detaching{};
     };
 }

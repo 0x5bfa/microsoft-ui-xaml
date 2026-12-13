@@ -22,8 +22,6 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         bool TrySetFocus();
         com_ptr<DesktopWindowXamlSource> source;
 
-    private:
-        void connect_input();
-        event_token navigation{}, connected{}, disconnected{};
+        static void forget(mux::runtime::Host*);
     };
 }

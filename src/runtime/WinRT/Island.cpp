@@ -11,6 +11,7 @@
 #include "runtime/WindowsXamlManager/WindowsXamlManager.mux.h"
 #include "runtime/WinRT/Host.h"
 #include "runtime/XamlIsland/BackdropTarget.h"
+#include "runtime/XamlIslandRoot/XamlIslandRoot.mux.h"
 #include "runtime/XamlOptionalChanges/XamlOptionalChanges.mux.h"
 #include "runtime/XamlRoot/XamlRoot.mux.h"
 #include "runtime/XamlRootChangedEventArgs/XamlRootChangedEventArgs.mux.h"
@@ -43,7 +44,7 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         void source_backdrop(Xaml::XamlRoot root, Xaml::Media::SystemBackdrop next)
         {
             auto state = get_self<Xaml::implementation::XamlRoot>(root);
-            if (state->sourceBackdrop == next || !state->island) return;
+            if ((next && state->sourceBackdrop == next) || !state->island) return;
             Xaml::implementation::replace_backdrop(state->sourceBackdrop, next,
                 state->island.as<Xaml::implementation::BackdropTarget>(), root, state->backdropGeneration,
                 [state](Xaml::Media::SystemBackdrop const& update) { state->sourceBackdrop = update; });
@@ -52,13 +53,13 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         LRESULT CALLBACK input(HWND window, UINT message, WPARAM w, LPARAM l, UINT_PTR id, DWORD_PTR data)
         {
             if (message == WM_NCDESTROY) RemoveWindowSubclass(window, input, id);
-            auto source = reinterpret_cast<DesktopWindowXamlSource*>(data);
-            auto host = source->host;
-            if (host && !source->closed)
+            auto source = reinterpret_cast<DesktopWindowXamlSource*>(data)->get_strong();
+            if (!source->closed && source->host && source->host->window == window)
             {
                 try
                 {
-                    if (message == WM_SIZE) source->synchronize();
+                    if (message == WM_NCDESTROY) source->host->window = nullptr;
+                    else if (message == WM_SIZE) source->synchronize();
                 }
                 catch (...) { return DefSubclassProc(window, message, w, l); }
             }
@@ -177,25 +178,135 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
 
     void DesktopWindowXamlSource::Initialize(UI::WindowId const& parent)
     {
+        if (closed) throw hresult_error(E_UNEXPECTED);
         check_open();
-        if (bridge) throw hresult_illegal_method_call();
+        if (initializing) throw hresult_illegal_method_call();
+        auto parentWindow = UI::GetWindowFromWindowId(parent);
+        if (!parentWindow || GetWindowThreadProcessId(parentWindow, nullptr) != thread)
+            throw hresult_error(E_UNEXPECTED);
+        initializing = true;
+        struct Reset { bool& flag; ~Reset() { flag = false; } } reset{ initializing };
         auto& owner = WindowsXamlManager::current();
         auto visual = owner.compositor.CreateContainerVisual();
-        bridge = Bridge::Create(owner.compositor, parent);
-        island = Island::Create(visual);
-        bridge.Connect(island);
-        auto window = UI::GetWindowFromWindowId(bridge.WindowId());
-        host = std::make_shared<mux::runtime::Host>(mux::runtime::Size{}, window);
+        auto next = Bridge::Create(owner.compositor, parent);
+        Island target{ nullptr };
+        try
+        {
+            // Prepare the replacement before disturbing a live site. In
+            // particular a bad parent must not orphan the original tree.
+            target = Island::Create(visual);
+            next.Connect(target);
+            auto window = UI::GetWindowFromWindowId(next.WindowId());
+            RECT bounds{};
+            check_bool(GetClientRect(parentWindow, &bounds));
+            check_bool(SetWindowPos(window, nullptr, 0, 0, bounds.right, bounds.bottom,
+                SWP_NOACTIVATE | SWP_NOCOPYBITS | SWP_NOZORDER | SWP_SHOWWINDOW));
+            bind_bridge(next, target, visual, window);
+        }
+        catch (...)
+        {
+            if (bridge != next)
+            {
+                try { if (target && !target.IsClosed()) target.Close(); } catch (...) {}
+                try { if (!next.IsClosed()) next.Close(); } catch (...) {}
+            }
+            throw;
+        }
+    }
+
+    void DesktopWindowXamlSource::bind_bridge(Bridge const& next, Island const& target,
+        mux::runtime::Container const& visual, HWND window)
+    {
+        check_open();
+        if (!host)
+        {
+            host = std::make_shared<mux::runtime::Host>(mux::runtime::Size{});
+            WindowsXamlManager::current().roots.emplace_back(get_strong().as<Source>());
+        }
+        auto surface = host;
+        auto automation = surface->window == window ? std::move(surface->automation) :
+            mux::runtime::attach_automation(window, surface->root);
+        detach_bridge();
+        if (closed)
+        {
+            mux::runtime::detach_automation(automation);
+            throw hresult_error(RO_E_CLOSED);
+        }
+        // Old site notifications are revoked. Keep both objects alive until
+        // the new site is published, including across callbacks and failures.
+        struct PreviousSite
+        {
+            Bridge bridge;
+            Island island;
+            ~PreviousSite()
+            {
+                try { if (island && !island.IsClosed()) island.Close(); } catch (...) {}
+                try { if (bridge && !bridge.IsClosed()) bridge.Close(); } catch (...) {}
+            }
+        } previous{ bridge != next ? bridge : nullptr, island };
+        bridge = next;
+        island = target;
+        surface->window = window;
+        surface->automation = std::move(automation);
+        surface->frame = {};
         host->composition = visual;
-        host->listen(host, island);
+        check_bool(SetWindowSubclass(window, input, 1, reinterpret_cast<DWORD_PTR>(this)));
+        bridgeClosed = bridge.FrameworkClosed([weak = get_weak(), identity = get_abi(bridge)]
+        {
+            if (auto source = weak.get(); source && get_abi(source->bridge) == identity)
+            {
+                source->bridgeClosed = {};
+                source->bridge = nullptr;
+                if (auto notify = source->onBridgeClosed) notify();
+                source->Close();
+            }
+        });
+        attach_island();
+        if (!closed && previous.island)
+        {
+            if (auto notify = onIslandReplaced) notify();
+        }
+        if (!closed && content) Content(content);
+    }
+
+    void DesktopWindowXamlSource::reconnect()
+    {
+        // Composition teardown can dispose the island while leaving the
+        // DesktopChildSiteBridge, HWND and XAML element tree alive.
+        if (closed || initializing || !bridge || bridge.IsClosed() || !host || !host->window) return;
+        initializing = true;
+        struct Reset { bool& flag; ~Reset() { flag = false; } } reset{ initializing };
+        auto site = bridge;
+        auto visual = WindowsXamlManager::current().compositor.CreateContainerVisual();
+        auto target = Island::Create(visual);
+        try
+        {
+            site.Connect(target);
+            check_open();
+            bind_bridge(site, target, visual, UI::GetWindowFromWindowId(site.WindowId()));
+        }
+        catch (...)
+        {
+            try { if (island != target && !target.IsClosed()) target.Close(); } catch (...) {}
+            throw;
+        }
+    }
+
+    void DesktopWindowXamlSource::attach_island()
+    {
+        auto state = get_self<Xaml::implementation::XamlRoot>(host->root);
+        state->island = island;
+        state->source = get_strong().as<Source>();
+        host->requestFrame = [weak = get_weak()] { if (auto source = weak.get()) source->schedule(); };
         // The bridge HWND and the island's input site are distinct windows.
         // Moving focus to the input site must not clear logical XAML focus.
         focus = UI::Input::InputFocusController::GetForIsland(island);
+        connect_navigation();
         keyboard = UI::Input::InputKeyboardSource::GetForIsland(island);
         gained = focus.GotFocus([weak = get_weak()](auto const&, auto const& args)
         {
             auto source = weak.get();
-            if (!source || source->closed) return;
+            if (!source || source->closed || !source->attached) return;
             args.Handled(true);
             if (auto target = source->host->focused.get())
             {
@@ -213,12 +324,13 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
             if (auto surface = weak.lock(); surface && !surface->closing)
                 if (auto target = surface->focused.get()) Node::node(target).notify_focus(false);
         });
-        auto dispatch = [weak = std::weak_ptr(host)](bool down)
+        auto dispatch = [weak = get_weak()](bool down)
         {
             return [weak, down](auto const&, UI::Input::KeyEventArgs const& args)
             {
-                auto surface = weak.lock();
-                if (!surface || surface->closing || args.Handled()) return;
+                auto source = weak.get();
+                if (!source || !source->attached || source->closed || args.Handled()) return;
+                auto surface = source->host;
                 auto status = args.KeyStatus();
                 if (surface->key(args.VirtualKey(), down, { status.RepeatCount, status.ScanCode, status.IsExtendedKey,
                     status.IsMenuKeyDown, status.WasKeyDown, status.IsKeyReleased })) args.Handled(true);
@@ -228,38 +340,73 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         up = keyboard.KeyUp(dispatch(false));
         systemDown = keyboard.SystemKeyDown(dispatch(true));
         systemUp = keyboard.SystemKeyUp(dispatch(false));
-        character = keyboard.CharacterReceived([weak = std::weak_ptr(host)](auto const&, UI::Input::CharacterReceivedEventArgs const& args)
+        character = keyboard.CharacterReceived([weak = get_weak()](auto const&, UI::Input::CharacterReceivedEventArgs const& args)
         {
-            auto surface = weak.lock();
-            if (!surface || surface->closing || args.Handled()) return;
+            auto source = weak.get();
+            if (!source || !source->attached || source->closed || args.Handled()) return;
+            auto surface = source->host;
             auto status = args.KeyStatus();
             if (surface->character(char16_t(args.KeyCode()), { status.RepeatCount, status.ScanCode, status.IsExtendedKey,
                 status.IsMenuKeyDown, status.WasKeyDown, status.IsKeyReleased })) args.Handled(true);
         });
-        get_self<Xaml::implementation::XamlRoot>(host->root)->island = island;
-        get_self<Xaml::implementation::XamlRoot>(host->root)->source = get_strong().as<Source>();
-        host->requestFrame = [weak = get_weak()] { if (auto source = weak.get()) source->schedule(); };
-        changed = island.StateChanged([weak = get_weak()](auto const&, auto const&)
+        auto sync = [weak = get_weak()](auto const&, auto const&)
         {
             if (auto source = weak.get()) source->synchronize();
-        });
-        check_bool(SetWindowSubclass(window, input, 1, reinterpret_cast<DWORD_PTR>(this)));
-        owner.roots.emplace_back(get_strong().as<Source>());
+        };
+        changed = island.StateChanged(sync);
+        if (auto events = island.try_as<UI::Content::IContentIslandExperimental>())
+        {
+            connected = events.Connected(sync);
+            disconnected = events.Disconnected(sync);
+        }
+        if (bridge)
+        {
+            islandClosed = island.FrameworkClosed([weak = get_weak(), identity = get_abi(island)]
+            {
+                auto source = weak.get();
+                if (!source || source->closed || get_abi(source->island) != identity) return;
+                auto previous = source->island;
+                source->disconnect_site();
+                if (source->closed || source->island != previous) return;
+                source->disconnect_input();
+                auto owner = WindowsXamlManager::GetForCurrentThread();
+                if (!owner || source->closed) return;
+                // Wait for the old island to finish disconnecting. Closing
+                // the bridge or explicitly reattaching cancels this work.
+                get_self<WindowsXamlManager>(owner)->queue.TryEnqueue([weak, revision = source->generation]
+                {
+                    if (auto current = weak.get(); current && current->generation == revision) current->reconnect();
+                });
+            });
+        }
         synchronize();
-        if (!closed && content) Content(content);
     }
 
     void DesktopWindowXamlSource::synchronize()
     {
-        if (closed || !island || !host || !host->root) return;
+        if (closed || detaching || !island || !host || !host->root) return;
         auto surface = host;
         auto root = surface->root;
-        source_backdrop(root, backdrop);
-        if (closed || !surface->root) return;
+        bool live = !island.IsClosed() && island.IsConnected();
+        bool transition = live != attached;
+        if (transition && live)
+        {
+            surface->listen(surface, island);
+            attached = true;
+            surface->invalidate();
+        }
+        else if (transition)
+        {
+            disconnect_site();
+            if (closed || attached) return;
+        }
+        auto revision = generation;
+        if (attached) source_backdrop(root, backdrop);
+        if (closed || !surface->root || revision != generation) return;
         auto state = get_self<Xaml::implementation::XamlRoot>(root);
         bool visible = state->IsHostVisible();
         bool visibilityChanged = std::exchange(state->siteVisible, visible) != visible;
-        if (island.IsConnected())
+        if (attached)
         {
             auto size = island.ActualSize();
             auto scale = island.RasterizationScale();
@@ -270,11 +417,16 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
                 return; // resize already notified observers, including a simultaneous visibility change.
             }
         }
-        if (visibilityChanged) state->changed(root, make<Xaml::implementation::XamlRootChangedEventArgs>());
+        if (visibilityChanged || transition) state->changed(root, make<Xaml::implementation::XamlRootChangedEventArgs>());
     }
 
     void DesktopWindowXamlSource::Content(Visual const& value)
     {
+        if (closed)
+        {
+            if (!value) return;
+            throw hresult_error(E_UNEXPECTED);
+        }
         check_open();
         auto surface = host;
         // Publish the proposed value before Loaded and XamlRoot.Changed.
@@ -295,32 +447,36 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
 
     void DesktopWindowXamlSource::schedule()
     {
-        if (pending || closed) return;
-        pending = WindowsXamlManager::current().queue.TryEnqueue([weak = get_weak()]
+        if (pending || closed || !attached) return;
+        auto owner = WindowsXamlManager::GetForCurrentThread();
+        if (!owner) return;
+        pending = get_self<WindowsXamlManager>(owner)->queue.TryEnqueue([weak = get_weak(), revision = generation]
         {
-            if (auto source = weak.get()) source->present();
+            if (auto source = weak.get(); source && revision == source->generation) source->present();
         });
     }
 
     void DesktopWindowXamlSource::present()
     {
         pending = false;
-        if (closed) return;
+        if (closed || !attached || !host || !host->root) return;
         auto surface = host;
+        auto revision = generation;
         source_backdrop(surface->root, backdrop);
-        if (!closed) surface->render();
+        if (!closed && revision == generation && attached) surface->render();
     }
 
     bool DesktopWindowXamlSource::HasFocus()
     {
-        check_open();
-        return focus && focus.HasFocus();
+        if (thread != GetCurrentThreadId()) throw hresult_wrong_thread();
+        return !closed && attached && focus && focus.HasFocus();
     }
 
     Hosting::XamlSourceFocusNavigationResult DesktopWindowXamlSource::NavigateFocus(Request const& request)
     {
-        check_open();
-        if (!request || !host) throw hresult_invalid_argument();
+        if (thread != GetCurrentThreadId()) throw hresult_wrong_thread();
+        if (!request) throw hresult_invalid_argument();
+        if (closed || !attached || !host) return make<XamlSourceFocusNavigationResult>(false);
         auto reason = request.Reason();
         auto surface = host;
         bool reverse = reason == Direction::Last || reason == Direction::Left || reason == Direction::Up;
@@ -329,37 +485,107 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         return make<XamlSourceFocusNavigationResult>(moved);
     }
 
+    void DesktopWindowXamlSource::disconnect_site() noexcept
+    {
+        ++generation;
+        pending = attached = false;
+        auto surface = host;
+        if (!surface) return;
+        surface->connection.reset();
+        auto revision = generation;
+        // CaptureLost can synchronously close the host or reattach the source.
+        while (!surface->pointers.empty())
+        {
+            auto [id, pointer] = *surface->pointers.begin();
+            try
+            {
+                if (pointer->holdTimer) pointer->holdTimer.Stop();
+                if (auto target = pointer->captured.get()) surface->release_capture(target, pointer->pointer);
+            }
+            catch (...) {}
+            if (generation != revision || attached) return;
+            surface->pointers.erase(id);
+        }
+        surface->lastTap = {};
+        surface->lastTapTime = 0;
+        if (surface->root)
+        {
+            try { source_backdrop(surface->root, nullptr); } catch (...) {}
+        }
+    }
+
+    void DesktopWindowXamlSource::disconnect_input() noexcept
+    {
+        if (navigation) focus.NavigateFocusRequested(std::exchange(navigation, {}));
+        if (gained) focus.GotFocus(std::exchange(gained, {}));
+        if (lost) focus.LostFocus(std::exchange(lost, {}));
+        if (down) keyboard.KeyDown(std::exchange(down, {}));
+        if (up) keyboard.KeyUp(std::exchange(up, {}));
+        if (systemDown) keyboard.SystemKeyDown(std::exchange(systemDown, {}));
+        if (systemUp) keyboard.SystemKeyUp(std::exchange(systemUp, {}));
+        if (character) keyboard.CharacterReceived(std::exchange(character, {}));
+        keyboard = nullptr;
+        focus = nullptr;
+    }
+
+    void DesktopWindowXamlSource::detach_bridge() noexcept
+    {
+        if (std::exchange(detaching, true)) return;
+        struct Reset { bool& flag; ~Reset() { flag = false; } } reset{ detaching };
+        if (bridgeClosed) bridge.FrameworkClosed(std::exchange(bridgeClosed, {}));
+        if (islandClosed) island.FrameworkClosed(std::exchange(islandClosed, {}));
+        if (changed) island.StateChanged(std::exchange(changed, {}));
+        if (connected) island.Connected(std::exchange(connected, {}));
+        if (disconnected) island.Disconnected(std::exchange(disconnected, {}));
+        disconnect_input();
+        auto surface = host;
+        if (!surface) return;
+        if (surface->window) RemoveWindowSubclass(surface->window, input, 1);
+        disconnect_site();
+        if (!surface->root) return;
+        mux::runtime::detach_automation(surface->automation);
+        surface->window = nullptr;
+    }
+
     void DesktopWindowXamlSource::Close()
     {
         if (closed) return;
         check_open();
         closed = true;
-        if (island && changed) island.StateChanged(changed);
-        if (gained) focus.GotFocus(gained);
-        if (lost) focus.LostFocus(lost);
-        if (down) keyboard.KeyDown(down);
-        if (up) keyboard.KeyUp(up);
-        if (systemDown) keyboard.SystemKeyDown(systemDown);
-        if (systemUp) keyboard.SystemKeyUp(systemUp);
-        if (character) keyboard.CharacterReceived(character);
-        keyboard = nullptr;
-        focus = nullptr;
-        if (host)
+        std::exception_ptr failure;
+        auto finish = [&failure](auto action)
         {
-            if (host->root)
+            try { action(); }
+            catch (...) { if (!failure) failure = std::current_exception(); }
+        };
+        detach_bridge();
+        if (auto surface = std::move(host))
+        {
+            XamlIslandRoot::forget(surface.get());
+            auto root = surface->root;
+            finish([&] { surface->close(); });
+            // Even if an Unloaded handler failed, a retained XamlRoot must
+            // never expose the old HWND or a dangling Host pointer.
+            if (root)
             {
-                // A callback failure cannot leave the bridge connected.
-                try { source_backdrop(host->root, nullptr); } catch (hresult_error const&) {}
+                auto state = get_self<Xaml::implementation::XamlRoot>(root);
+                state->host = nullptr;
+                state->island = nullptr;
+                state->source = {};
+                state->content = nullptr;
+                state->sourceBackdrop = nullptr;
+                state->siteVisible = false;
+                state->changed.clear();
             }
-            if (host->window) RemoveWindowSubclass(host->window, input, 1);
-            host->close();
-            host.reset();
         }
         content = nullptr;
         backdrop = nullptr;
-        if (island) island.Close();
+        gotFocus.clear();
+        takeFocus.clear();
+        onIslandReplaced = onBridgeClosed = {};
+        if (island) finish([&] { if (!island.IsClosed()) island.Close(); });
         island = nullptr;
-        if (bridge) bridge.Close();
+        if (bridge) finish([&] { if (!bridge.IsClosed()) bridge.Close(); });
         bridge = nullptr;
         if (auto owner = manager.get())
         {
@@ -370,5 +596,6 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
                 return !source || get_self<DesktopWindowXamlSource>(source) == this;
             });
         }
+        if (failure) std::rethrow_exception(failure);
     }
 }

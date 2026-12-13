@@ -14,7 +14,6 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
     namespace
     {
         using Host = mux::runtime::Host;
-        using Node = Xaml::implementation::UIElement;
         using Reason = Hosting::XamlSourceFocusNavigationReason;
         thread_local std::map<Host*, weak_ref<Hosting::XamlIslandRoot>> islands;
 
@@ -58,50 +57,23 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
             auto surface = std::make_shared<Host>(mux::runtime::Size{});
             source->host = surface;
             surface->composition = visual;
-            get_self<Xaml::implementation::XamlRoot>(surface->root)->island = island;
-            get_self<Xaml::implementation::XamlRoot>(surface->root)->source = source.as<Hosting::DesktopWindowXamlSource>();
-            surface->requestFrame = [weak = source->get_weak()]
-            {
-                if (auto current = weak.get()) current->schedule();
-            };
-            source->changed = island.StateChanged([weak = source->get_weak()](auto const&, auto const&)
-            {
-                if (auto current = weak.get()) current->synchronize();
-            });
-            connected = island.Connected([weak = source->get_weak()](auto const&, auto const&)
-            {
-                if (auto current = weak.get(); current && !current->closed)
-                {
-                    auto host = current->host;
-                    host->listen(host, current->island);
-                    current->synchronize();
-                }
-            });
-            disconnected = island.Disconnected([weak = source->get_weak()](auto const&, auto const&)
-            {
-                if (auto current = weak.get(); current && !current->closed)
-                {
-                    auto host = current->host;
-                    host->connection.reset();
-                    host->pointers.clear();
-                    current->synchronize();
-                }
-            });
-            connect_input();
+            source->attach_island();
             manager.roots.emplace_back(source.as<Hosting::DesktopWindowXamlSource>());
         }
         islands[source->host.get()] = make_weak(get_strong().as<Hosting::XamlIslandRoot>());
     }
 
-    void XamlIslandRoot::connect_input()
+    void XamlIslandRoot::forget(Host* host)
     {
-        auto const& island = source->island;
-        auto& focus = source->focus;
-        focus = UI::Input::InputFocusController::GetForIsland(island);
-        navigation = focus.NavigateFocusRequested([weak = source->get_weak()](auto const&, UI::Input::FocusNavigationRequestEventArgs const& args)
+        islands.erase(host);
+    }
+
+    void DesktopWindowXamlSource::connect_navigation()
+    {
+        navigation = focus.NavigateFocusRequested([weak = get_weak()](auto const&, UI::Input::FocusNavigationRequestEventArgs const& args)
         {
             auto current = weak.get();
-            if (!current || current->closed) return;
+            if (!current || current->closed || !current->attached) return;
             auto request = args.Request();
             auto hint = request.HintRect();
             auto reason = translate(request.Reason());
@@ -113,46 +85,6 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
                     hint ? hint.Value() : mux::runtime::Rect{}, request.CorrelationId())).WasFocusMoved();
             using Result = UI::Input::FocusNavigationResult;
             args.Result(moved ? Result::Moved : Result::NotMoved);
-        });
-
-        auto weak = std::weak_ptr(source->host);
-        source->gained = focus.GotFocus([weak](auto const&, auto const& args)
-        {
-            if (auto host = weak.lock(); host && !host->closing)
-            {
-                args.Handled(true);
-                if (auto target = host->focused.get()) Node::node(target).notify_focus(true);
-            }
-        });
-        source->lost = focus.LostFocus([weak](auto const&, auto const&)
-        {
-            if (auto host = weak.lock(); host && !host->closing)
-                if (auto target = host->focused.get()) Node::node(target).notify_focus(false);
-        });
-        auto dispatch = [weak](bool down)
-        {
-            return [weak, down](auto const&, UI::Input::KeyEventArgs const& args)
-            {
-                auto host = weak.lock();
-                if (!host || host->closing || args.Handled()) return;
-                auto status = args.KeyStatus();
-                if (host->key(args.VirtualKey(), down, { status.RepeatCount, status.ScanCode, status.IsExtendedKey,
-                    status.IsMenuKeyDown, status.WasKeyDown, status.IsKeyReleased })) args.Handled(true);
-            };
-        };
-        auto& keyboard = source->keyboard;
-        keyboard = UI::Input::InputKeyboardSource::GetForIsland(island);
-        source->down = keyboard.KeyDown(dispatch(true));
-        source->up = keyboard.KeyUp(dispatch(false));
-        source->systemDown = keyboard.SystemKeyDown(dispatch(true));
-        source->systemUp = keyboard.SystemKeyUp(dispatch(false));
-        source->character = keyboard.CharacterReceived([weak](auto const&, UI::Input::CharacterReceivedEventArgs const& args)
-        {
-            auto host = weak.lock();
-            if (!host || host->closing || args.Handled()) return;
-            auto status = args.KeyStatus();
-            if (host->character(char16_t(args.KeyCode()), { status.RepeatCount, status.ScanCode, status.IsExtendedKey,
-                status.IsMenuKeyDown, status.WasKeyDown, status.IsKeyReleased })) args.Handled(true);
         });
     }
 
@@ -166,12 +98,6 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
 
     void XamlIslandRoot::close()
     {
-        if (source->closed) return;
-        source->check_open();
-        islands.erase(source->host.get());
-        if (navigation) source->focus.NavigateFocusRequested(navigation);
-        if (connected) source->island.Connected(connected);
-        if (disconnected) source->island.Disconnected(disconnected);
         source->Close();
     }
 
@@ -213,6 +139,6 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
     bool XamlIslandRoot::TrySetFocus()
     {
         source->check_open();
-        return source->focus.HasFocus() || source->focus.TrySetFocus();
+        return source->attached && (source->focus.HasFocus() || source->focus.TrySetFocus());
     }
 }
