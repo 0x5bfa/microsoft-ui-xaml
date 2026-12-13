@@ -250,6 +250,51 @@ namespace mux::runtime
 
 namespace winrt::Microsoft::UI::Xaml::implementation
 {
+    static void draw_shadow(UIElement& node, mux::runtime::Surface& surface, double opacity)
+    {
+        if (!node.Shadow().try_as<Media::ThemeShadow>()) return;
+        // Keep the elevation thresholds and light/dark opacities of DropShadowRecipe.
+        auto elevation = std::min(64.f, node.Translation().z * .5f);
+        if (elevation < 2) return;
+        auto element = node.self().try_as<Xaml::FrameworkElement>();
+        bool dark = element && element.ActualTheme() == ElementTheme::Dark;
+        auto layer = [&](float blur, float offset, float alpha)
+        {
+            if (surface.container)
+            {
+                auto compositor = surface.container.Compositor();
+                auto caster = compositor.CreateLayerVisual();
+                caster.Size(node.ActualSize());
+                auto shadow = compositor.CreateDropShadow();
+                shadow.SourcePolicy(UI::Composition::CompositionDropShadowSourcePolicy::InheritFromVisualContent);
+                shadow.BlurRadius(blur);
+                shadow.Opacity(alpha);
+                shadow.Offset({ 0, offset, 0 });
+                caster.Shadow(shadow);
+                surface.container.Children().InsertAtTop(caster);
+                surface.container = caster;
+            }
+            else
+            {
+                // The software surface has no composition graph. Accumulate
+                // translucent contours in the element's local coordinates.
+                auto size = node.ActualSize();
+                auto steps = std::clamp(int(std::ceil(blur)), 2, 16);
+                for (int i = 1; i <= steps; ++i)
+                {
+                    float edge = blur * i / steps;
+                    auto shade = uint8_t(std::round(255 * alpha * opacity / steps));
+                    surface.submit({ { -edge, offset - edge, size.x + edge * 2, size.y + edge * 2 },
+                        { shade, 0, 0, 0 }, {}, { edge, edge, edge, edge } });
+                }
+            }
+        };
+        if (elevation > 16) layer(elevation / 3, 2, dark ? .37f : .15f);
+        auto directional = elevation > 16 ? (dark ? .37f : .19f) :
+            (dark ? .26f : std::min(.14f, elevation * .01f + .06f));
+        layer(elevation, elevation * .5f, directional);
+    }
+
     void UIElement::draw(Surface& surface, double alpha)
     {
         if (Visibility() != Xaml::Visibility::Visible) return;
@@ -292,6 +337,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
                 surface.clip = Rect{ left, top, std::max(0.f, right - left), std::max(0.f, bottom - top) };
             }
         }
+        draw_shadow(*this, surface, alpha);
         paint(surface, r, alpha);
         for (auto& child : stacking_order()) node(child).draw(surface, alpha);
         surface.transform = previous;
