@@ -3,6 +3,7 @@
 
 #include "Runtime.h"
 #include "WinUI.types.g.h"
+#include <sstream>
 
 namespace mux::runtime
 {
@@ -64,6 +65,44 @@ namespace mux::runtime
     {
         if constexpr (std::is_default_constructible_v<T>) return T{};
         throw hresult_not_implemented(L"XBF constructor");
+    }
+
+    template<class T> static Object scalar(Object const& value)
+    {
+        if constexpr (std::is_same_v<T, xaml::CornerRadius> || std::is_same_v<T, xaml::Thickness>)
+        {
+            if (value.try_as<winrt::Windows::Foundation::IReference<hstring>>())
+            {
+                std::wistringstream input{ std::wstring(unbox_value<hstring>(value)) };
+                input.imbue(std::locale::classic());
+                double parts[4]{};
+                unsigned count{};
+                for (;;)
+                {
+                    if (count == 4 || !(input >> parts[count]) || !std::isfinite(parts[count]))
+                        throw hresult_invalid_argument();
+                    ++count;
+                    input >> std::ws;
+                    if (input.eof()) break;
+                    if (input.get() != L',') throw hresult_invalid_argument();
+                }
+                if (count == 1) return box_value(T{ parts[0], parts[0], parts[0], parts[0] });
+                if constexpr (std::is_same_v<T, xaml::Thickness>)
+                    if (count == 2) return box_value(T{ parts[0], parts[1], parts[0], parts[1] });
+                if (count != 4) throw hresult_invalid_argument();
+                return box_value(T{ parts[0], parts[1], parts[2], parts[3] });
+            }
+        }
+        return box_value(unbox_value<T>(value));
+    }
+
+    static Object convert(uint16_t type, Object const& value)
+    {
+        switch (type)
+        {
+#include "WinUI.scalars.g.inl"
+        default: throw hresult_not_implemented(L"Unknown XBF scalar type");
+        }
     }
 
     static Object activate(uint16_t type)
@@ -258,7 +297,13 @@ namespace mux::runtime
             auto result = outer;
             for (auto const& value : stack)
             {
-                if (auto dictionary = value.try_as<Dictionary>()) result.emplace_back(dictionary);
+                if (auto dictionary = value.try_as<Dictionary>())
+                {
+                    // A theme branch defers its static references in the containing
+                    // dictionary's scope, including when queried by name directly.
+                    if (get_self<xaml::implementation::ResourceDictionary>(dictionary)->themeMap) break;
+                    result.emplace_back(dictionary);
+                }
                 else if (auto element = value.try_as<Element>()) result.emplace_back(element.Resources());
             }
             return result;
@@ -290,7 +335,7 @@ namespace mux::runtime
                     auto create = [self = shared_from_this(), scope, index, offset](Dictionary const& owner)
                     {
                         auto resources = scope;
-                        resources.emplace_back(owner);
+                        if (resources.empty() || !resources.back().get()) resources.emplace_back(owner);
                         return self->run(self->stream(index, offset), nullptr, nullptr, resources, true);
                     };
                     if (!dict->deferred.emplace(key, create).second) throw hresult_invalid_argument();
@@ -400,6 +445,12 @@ namespace mux::runtime
                     }
                     break;
                 }
+                case 21: case 22: case 24: case 25: // Constant or type-converted value
+                {
+                    auto type = nodes.stable();
+                    stack.push_back(convert(type, constant(nodes)));
+                    break;
+                }
                 case 19: // PushScopeGetValue
                 {
                     stack.push_back(get(current(), nodes.read<uint16_t>()));
@@ -462,6 +513,10 @@ namespace mux::runtime
                         current().as<Element>(), target, source);
                     break;
                 }
+                case 34: case 35: // ProvideStaticResourceValue, ProvideThemeResourceValue
+                    pending = lookup(dictionaries(stack, outer), constant(nodes));
+                    if (single && stack.empty()) return pending;
+                    break;
                 case 36:
                 {
                     auto dp = member(nodes.stable());
@@ -475,6 +530,10 @@ namespace mux::runtime
                     if (single && stack.empty()) return pending;
                     break;
                 case 2: current(); stack.pop_back(); break;
+                case 10: // AddToDictionaryWithKey
+                    current().as<winrt::Windows::Foundation::Collections::IMap<Object, Object>>().Insert(constant(nodes), pending);
+                    pending = nullptr;
+                    break;
                 case 8:
                     append(current(), pending);
                     pending = nullptr;

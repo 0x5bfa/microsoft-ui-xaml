@@ -304,6 +304,8 @@ internal sealed class Generator(GenerationInput input)
                     !propertyIds.TryGetValue(name + "_" + method.Name, out var id) || id == 0) continue;
                 var access = $"owner.as<{model.Namespace}::{name}>().{method.Name}";
                 if (method.Parameters.Length == 0 && (method.ReturnType.EndsWith("Collection", StringComparison.Ordinal) ||
+                    method.ReturnType.StartsWith("winrt::Windows::Foundation::Collections::IMap<", StringComparison.Ordinal) ||
+                    method.ReturnType.StartsWith("winrt::Windows::Foundation::Collections::IVector<", StringComparison.Ordinal) ||
                     method.ReturnType.EndsWith("::ResourceDictionary", StringComparison.Ordinal)))
                     collections.AppendLine($"case {id}: return {access}();");
                 if (!model.PublicSetters.Contains(method.Name)) continue;
@@ -365,6 +367,12 @@ internal sealed class Generator(GenerationInput input)
             """);
         files.Add("WinUI.xbf.g.inl", constructors.ToString());
         files.Add("WinUI.collections.g.inl", collections.ToString());
+        var scalars = new StringBuilder();
+        foreach (var (name, cpp) in new (string, string)[] {
+            ("Boolean", "bool"), ("Color", "winrt::Windows::UI::Color"), ("CornerRadius", "xaml::CornerRadius"),
+            ("Double", "double"), ("Int32", "int32_t"), ("String", "hstring"), ("Thickness", "xaml::Thickness") })
+            scalars.AppendLine($"case {typeIds[name]}: return scalar<{cpp}>(value);");
+        files.Add("WinUI.scalars.g.inl", scalars.ToString());
         files.Add("WinUI.names.g.inl", typeNames.ToString());
         files.Add("WinUI.typeSetters.g.inl", typeSetters.ToString());
         files.Add("WinUI.objectSetters.g.inl", objectSetters.ToString());

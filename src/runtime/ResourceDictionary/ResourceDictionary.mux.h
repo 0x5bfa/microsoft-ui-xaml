@@ -15,10 +15,13 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         Uri Source() { return source; }
         void Source(Uri const& value);
         List MergedDictionaries() { return merged; }
-        Map ThemeDictionaries() { return themes; }
+        Map ThemeDictionaries();
         Object Lookup(Object const& key);
         uint32_t Size() { return uint32_t(items.size() + deferred.size()); }
         bool HasKey(Object const& key);
+        Xaml::ResourceDictionary find(Object const& key, Xaml::FrameworkElement const& target = nullptr);
+        Object lookup_local(hstring const& name);
+        bool themeMap{};
         auto GetView()
         {
             while (!deferred.empty()) Lookup(box_value(deferred.begin()->first));
@@ -37,7 +40,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         void watch(Xaml::FrameworkElement const&);
         Uri source{ nullptr };
         List merged = single_threaded_vector<Xaml::ResourceDictionary>();
-        Map themes = single_threaded_map<Object, Object>();
+        mux::runtime::tracker_ref<Xaml::ResourceDictionary> themes{ tracking };
         std::map<hstring, mux::runtime::tracker_ref<Object>> items;
         std::vector<weak_ref<Xaml::FrameworkElement>> watchers;
     };

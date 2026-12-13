@@ -43,6 +43,9 @@ try {
     foreach ($key in $original.Keys) { [Environment]::SetEnvironmentVariable($key, $original[$key]) }
 }
 
+$theme = "$ProductRoot\BuildOutput\obj\amd64chk\src\controls\dll\generated\Themes\themeresources.xbf"
+$themeHash = (Get-FileHash -LiteralPath $theme).Hash
+
 function Invoke-IslandClient([string] $Name, [string[]] $Arguments) {
     $native = 'runtimes/win10-x64/native/'
     $dir = "$Output\$Name"
@@ -62,10 +65,12 @@ function Invoke-IslandClient([string] $Name, [string[]] $Arguments) {
     }
     if ($Name -eq 'old') { Copy-Item "$dir\Microsoft.UI.Xaml.Controls.pri" "$dir\resources.pri" }
     Copy-Item "$Output\IslandApp.exe","$Client\obj\generated\Custom.xbf" $dir
+    Copy-Item -LiteralPath $theme -Destination $dir
+    if ((Get-FileHash "$dir\themeresources.xbf").Hash -cne $themeHash) { throw 'Theme resource mismatch' }
     Push-Location $dir
     try {
         $PSNativeCommandUseErrorActionPreference = $false
-        foreach ($scenario in 'hidden','visible','sequential','concurrent','app','metadata') {
+        foreach ($scenario in 'hidden','visible','sequential','concurrent','app','metadata','themes') {
             $lines = @(& .\IslandApp.exe $scenario @Arguments)
             $status = $LASTEXITCODE
             $lines | Set-Content "$dir\$scenario.log"

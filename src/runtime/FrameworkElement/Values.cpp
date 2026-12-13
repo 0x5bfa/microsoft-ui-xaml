@@ -341,6 +341,19 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             if (auto fe = child.try_as<Element>()) get_self<FrameworkElement>(fe)->refresh_resources();
     }
 
+    ResourceDictionary::Map ResourceDictionary::ThemeDictionaries()
+    {
+        // Boxed string keys must compare by value, even across ABI calls.
+        if (!themes.get())
+        {
+            auto map = make_self<ResourceDictionary>();
+            map->themeMap = true;
+            map->watchers = watchers;
+            themes.set(map.as<Xaml::ResourceDictionary>());
+        }
+        return themes.get().as<Map>();
+    }
+
     void ResourceDictionary::watch(Xaml::FrameworkElement const& value)
     {
         for (auto& w : watchers) if (w.get() == value) return;
@@ -371,17 +384,67 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         refresh();
     }
 
-    bool ResourceDictionary::HasKey(Object const& key)
+    Xaml::ResourceDictionary ResourceDictionary::find(Object const& key, Xaml::FrameworkElement const& target)
     {
         auto name = unbox_value<hstring>(key);
-        if (items.contains(name) || deferred.contains(name)) return true;
-        for (auto const& dict : merged) if (dict.HasKey(key)) return true;
-        return false;
+        auto theme = target ? target.ActualTheme() : Xaml::ElementTheme::Default;
+        if (theme == Xaml::ElementTheme::Default)
+        {
+            auto app = Application::Current();
+            theme = app && app.RequestedTheme() == Xaml::ApplicationTheme::Dark ?
+                Xaml::ElementTheme::Dark : Xaml::ElementTheme::Light;
+        }
+        HIGHCONTRASTW contrast{ sizeof(HIGHCONTRASTW) };
+        bool highContrast = SystemParametersInfoW(SPI_GETHIGHCONTRAST, sizeof(contrast), &contrast, 0) &&
+            (contrast.dwFlags & HCF_HIGHCONTRASTON);
+        std::set<ResourceDictionary*> visited;
+        auto search = [&](auto&& search, Xaml::ResourceDictionary const& value) -> Xaml::ResourceDictionary
+        {
+            auto dict = get_self<ResourceDictionary>(value);
+            if (!visited.insert(dict).second) return nullptr;
+            if (target) dict->watch(target);
+            if (dict->items.contains(name) || dict->deferred.contains(name)) return value;
+            for (auto i = dict->merged.Size(); i > 0; --i)
+                if (auto found = search(search, dict->merged.GetAt(i - 1))) return found;
+            if (auto map = dict->themes.get())
+            {
+                auto entries = get_self<ResourceDictionary>(map);
+                if (target) entries->watch(target);
+                auto branch = [&](hstring const& key) -> Xaml::ResourceDictionary
+                {
+                    if (!entries->items.contains(key) && !entries->deferred.contains(key)) return nullptr;
+                    return entries->lookup_local(key).try_as<Xaml::ResourceDictionary>();
+                };
+                bool light = theme == Xaml::ElementTheme::Light;
+                Xaml::ResourceDictionary selected{ nullptr };
+                if (highContrast)
+                {
+                    selected = branch(light ? L"HighContrastWhite" : L"HighContrastBlack");
+                    if (!selected) selected = branch(L"HighContrast");
+                }
+                if (!selected) selected = branch(light ? L"Light" : L"Dark");
+                if (!selected) selected = branch(L"Default");
+                if (selected) return search(search, selected);
+            }
+            return nullptr;
+        };
+        return search(search, get_strong().as<Xaml::ResourceDictionary>());
+    }
+
+    bool ResourceDictionary::HasKey(Object const& key)
+    {
+        return !!find(key);
     }
 
     Object ResourceDictionary::Lookup(Object const& key)
     {
-        auto name = unbox_value<hstring>(key);
+        auto dict = find(key);
+        if (!dict) throw hresult_out_of_bounds();
+        return get_self<ResourceDictionary>(dict)->lookup_local(unbox_value<hstring>(key));
+    }
+
+    Object ResourceDictionary::lookup_local(hstring const& name)
+    {
         if (auto it = items.find(name); it != items.end()) return it->second.get();
         if (auto it = deferred.find(name); it != deferred.end())
         {
@@ -398,11 +461,6 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             if (added) entry->second.set(value);
             deferred.erase(name);
             return entry->second.get();
-        }
-        for (auto i = merged.Size(); i > 0; --i)
-        {
-            auto dict = merged.GetAt(i - 1);
-            if (dict.HasKey(key)) return dict.Lookup(key);
         }
         throw hresult_out_of_bounds();
     }

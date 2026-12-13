@@ -94,7 +94,32 @@ namespace
 
     struct App : xaml::ApplicationT<App, xaml::Markup::IXamlMetadataProvider>
     {
-        static inline bool custom{};
+        static inline bool custom{}, checkThemes{};
+        static void verify_themes()
+        {
+            auto resources = xaml::ResourceDictionary();
+            xaml::Application::LoadComponent(resources, winrt::Windows::Foundation::Uri(L"ms-appx:///themeresources.xaml"));
+            auto padding = unbox_value<xaml::Thickness>(resources.Lookup(box_value(L"ButtonPadding")));
+            auto themes = resources.ThemeDictionaries();
+            auto dict = themes.Lookup(box_value(L"Default")).as<xaml::ResourceDictionary>();
+            auto stroke = unbox_value<xaml::Thickness>(dict.Lookup(box_value(L"ButtonBorderThemeThickness")));
+            auto radius = unbox_value<xaml::CornerRadius>(dict.Lookup(box_value(L"ControlCornerRadius")));
+            auto brush = dict.Lookup(box_value(L"ButtonBackground")).as<xaml::Media::SolidColorBrush>();
+            auto light = themes.Lookup(box_value(L"Light")).as<xaml::ResourceDictionary>();
+            auto background = light.Lookup(box_value(L"ButtonBackground")).as<xaml::Media::SolidColorBrush>();
+            CHECK(themes.Size() == 3 && themes.HasKey(box_value(L"HighContrast")));
+            CHECK(padding.Left == 11 && padding.Top == 5 && padding.Right == 11 && padding.Bottom == 6);
+            CHECK(stroke.Left == 1 && radius.TopLeft == 4);
+            auto colorKey = box_value(L"ControlFillColorDefault");
+            CHECK(unbox_value<Color>(dict.Lookup(colorKey)).A == 15);
+            CHECK(unbox_value<Color>(light.Lookup(colorKey)).A == 179);
+            // StaticResource resolves through the enclosing dictionary's active theme.
+            CHECK(brush == background);
+            CHECK(brush.Color() == unbox_value<Color>(resources.Lookup(colorKey)));
+            CHECK(brush == dict.Lookup(box_value(L"ButtonBackground")).as<xaml::Media::SolidColorBrush>());
+            std::printf("result themes %u %u %u %u %g %g %u %u\n", resources.Size(), themes.Size(),
+                dict.Size(), light.Size(), radius.BottomRight, stroke.Bottom, brush.Color().A, background.Color().G);
+        }
         xaml::Markup::IXamlMetadataProvider provider = metadata_provider();
         xaml::Markup::IXamlType GetXamlType(hstring const& name) { return provider.GetXamlType(name); }
         xaml::Markup::IXamlType GetXamlType(winrt::Windows::UI::Xaml::Interop::TypeName const& name)
@@ -118,6 +143,7 @@ namespace
             CHECK(app.Resources() && app.Resources() == app.Resources());
             CHECK(app.DebugSettings() && app.DebugSettings() == app.DebugSettings());
             if (custom) CHECK(verify_custom_resource());
+            if (checkThemes) verify_themes();
             sequence += 'L';
             auto queue = Microsoft::UI::Dispatching::DispatcherQueue::GetForCurrentThread();
             CHECK(queue.TryEnqueue([]
@@ -151,7 +177,7 @@ namespace
         else
         {
             CHECK(App::sequence == "SCLQR");
-            std::printf("result app %s\n", App::sequence.c_str());
+            if (!App::checkThemes) std::printf("result app %s\n", App::sequence.c_str());
         }
     }
 
@@ -342,7 +368,8 @@ int wmain(int argc, wchar_t** argv) try
         winrt_activation_handler = activate;
     }
     auto scenario = std::wstring_view(argv[1]);
-    if (scenario == L"app" || scenario == L"metadata") application(scenario == L"metadata");
+    App::checkThemes = scenario == L"themes";
+    if (scenario == L"app" || scenario == L"metadata" || App::checkThemes) application(scenario == L"metadata");
     else if (scenario == L"sequential" || scenario == L"concurrent") concurrent(scenario == L"concurrent");
     else roots(scenario == L"visible");
     CHECK(!!GetModuleHandleW(L"Microsoft.UI.Xaml.dll") == !factory);
