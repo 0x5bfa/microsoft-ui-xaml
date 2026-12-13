@@ -3,34 +3,19 @@
 
 #include "Runtime.h"
 #include "runtime/WindowChrome/WindowChrome.mux.h"
+#include "runtime/WindowsXamlManager/WindowsXamlManager.mux.h"
 #include "runtime/PopupHost/PopupHost.h"
 #include "runtime/XamlRoot/XamlRoot.mux.h"
 #include "runtime/XamlRootChangedEventArgs/XamlRootChangedEventArgs.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::implementation
 {
-    namespace
+    WindowChrome::WindowChrome(Xaml::Window const& parent)
     {
-        constexpr mux::runtime::Property captionVisibility{
-            L"Microsoft.UI.Xaml.WindowChrome", L"CaptionVisibility", 976, 2429, false, false, false,
-            []() -> mux::runtime::Object { return box_value(Xaml::Visibility::Collapsed); },
-            &mux::runtime::values_equal<Xaml::Visibility>, &mux::runtime::validate_value<Xaml::Visibility>,
-            [](mux::runtime::Object const& owner) { return bool(owner.try_as<IWindowChrome>()); }, nullptr
-        };
+        if (!parent) throw hresult_invalid_argument();
+        if (!Hosting::implementation::WindowsXamlManager::GetForCurrentThread()) throw hresult_wrong_thread();
+        initialize(parent.AppWindow());
     }
-
-    Xaml::DependencyProperty WindowChrome::CaptionVisibilityProperty()
-    {
-        return mux::runtime::property(captionVisibility);
-    }
-
-    HRESULT __stdcall WindowChrome::get_CaptionVisibility(Xaml::Visibility* value) noexcept try
-    {
-        if (!value) return E_POINTER;
-        *value = unbox_value<Xaml::Visibility>(GetValue(CaptionVisibilityProperty()));
-        return S_OK;
-    }
-    catch (...) { return to_hresult(); }
 
     void WindowChrome::initialize(UI::Windowing::AppWindow const& window, std::weak_ptr<mux::runtime::Host> host)
     {
@@ -84,10 +69,9 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         titleBar.set(element);
         if (element)
         {
-            auto changed = [weak = make_weak(get_strong().as<Controls::ContentControl>())](auto const&, auto const&)
+            auto changed = [weak = get_weak()](auto const&, auto const&)
             {
-                if (auto owner = weak.get())
-                    static_cast<WindowChrome*>(get_self<Controls::implementation::ContentControl>(owner))->refresh();
+                if (auto owner = weak.get()) owner->refresh();
             };
             layout = element.LayoutUpdated(changed);
             loaded = element.Loaded(changed);
@@ -102,7 +86,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         auto pin = get_strong();
         auto presenter = appWindow.Presenter().try_as<UI::Windowing::OverlappedPresenter>();
         bool extended = presenter && presenter.HasTitleBar() && appWindow.TitleBar().ExtendsContentIntoTitleBar();
-        update(captionVisibility, Source::Local, box_value(extended ? Xaml::Visibility::Visible : Xaml::Visibility::Collapsed));
+        update(CaptionVisibilityDescriptor, Source::Local, box_value(extended ? Xaml::Visibility::Visible : Xaml::Visibility::Collapsed));
         if (!appWindow) return;
         auto bar = titleBar.get();
         auto root = XamlRoot();

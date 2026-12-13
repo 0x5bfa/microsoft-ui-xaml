@@ -16,7 +16,7 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         using Host = mux::runtime::Host;
         using Node = Xaml::implementation::UIElement;
         using Reason = Hosting::XamlSourceFocusNavigationReason;
-        thread_local std::map<Host*, weak_ref<Controls::Panel>> islands;
+        thread_local std::map<Host*, weak_ref<Hosting::XamlIslandRoot>> islands;
 
         Reason translate(UI::Input::FocusNavigationReason reason)
         {
@@ -35,17 +35,13 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         }
     }
 
-    XamlIslandRoot::XamlIslandRoot() : source(make_self<DesktopWindowXamlSource>()) {}
-
     XamlIslandRoot::~XamlIslandRoot()
     {
         try { close(); } catch (...) {}
     }
 
-    void XamlIslandRoot::initialize(UI::WindowId parent)
+    XamlIslandRoot::XamlIslandRoot(UI::WindowId parent) : source(make_self<DesktopWindowXamlSource>())
     {
-        source->check_open();
-        if (source->host) throw hresult_illegal_method_call();
         auto& manager = WindowsXamlManager::current();
         if (parent.Value)
         {
@@ -94,7 +90,7 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
             connect_input();
             manager.roots.emplace_back(source.as<Hosting::DesktopWindowXamlSource>());
         }
-        islands[source->host.get()] = make_weak(get_strong().as<Controls::Panel>());
+        islands[source->host.get()] = make_weak(get_strong().as<Hosting::XamlIslandRoot>());
     }
 
     void XamlIslandRoot::connect_input()
@@ -160,7 +156,7 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         });
     }
 
-    void XamlIslandRoot::content(Xaml::UIElement const& value)
+    void XamlIslandRoot::Content(Xaml::UIElement const& value)
     {
         source->check_open();
         if (value && !source->bridge && source->island.LayoutDirection() == UI::Content::ContentLayoutDirection::RightToLeft)
@@ -179,80 +175,44 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         source->Close();
     }
 
-    com_ptr<IXamlIslandRoot> XamlIslandRoot::GetIslandFromElement(Xaml::DependencyObject const& element)
+    Hosting::XamlIslandRoot XamlIslandRoot::GetIslandFromElement(Xaml::DependencyObject const& element)
     {
+        if (!element) throw hresult_invalid_argument();
         Xaml::XamlRoot root{ nullptr };
         if (auto visual = element.try_as<Xaml::UIElement>()) root = visual.XamlRoot();
         else if (auto text = element.try_as<Documents::TextElement>()) root = text.XamlRoot();
         if (root)
         {
             auto pos = islands.find(get_self<Xaml::implementation::XamlRoot>(root)->host);
-            if (pos != islands.end())
-                if (auto panel = pos->second.get()) return panel.as<IXamlIslandRoot>();
+            if (pos != islands.end()) return pos->second.get();
         }
-        return {};
+        return nullptr;
     }
 
-    HRESULT __stdcall XamlIslandRoot::get_Content(void** result) noexcept try
+    mux::runtime::Object XamlIslandRoot::FocusController()
     {
-        if (!result) return E_POINTER;
-        *result = nullptr;
-        *result = detach_abi(source->Content());
-        return S_OK;
-    }
-    catch (...) { return to_hresult(); }
-
-    HRESULT __stdcall XamlIslandRoot::put_Content(void* value) noexcept try
-    {
-        Xaml::UIElement element{ nullptr };
-        copy_from_abi(element, value);
-        content(element);
-        return S_OK;
-    }
-    catch (...) { return to_hresult(); }
-
-    HRESULT __stdcall XamlIslandRoot::get_FocusController(void** result) noexcept try
-    {
-        if (!result) return E_POINTER;
-        *result = nullptr;
         source->check_open();
-        *result = detach_abi(source->focus.as<mux::runtime::Object>());
-        return S_OK;
+        return source->focus;
     }
-    catch (...) { return to_hresult(); }
 
-    HRESULT __stdcall XamlIslandRoot::SetScreenOffsetOverride(Point value) noexcept try
+    void XamlIslandRoot::SetScreenOffsetOverride(Point const& value)
     {
         source->check_open();
         if (!std::isfinite(value.X) || !std::isfinite(value.Y) ||
             value.X < double(INT_MIN) || value.X > double(INT_MAX) ||
-            value.Y < double(INT_MIN) || value.Y > double(INT_MAX)) return E_INVALIDARG;
+            value.Y < double(INT_MIN) || value.Y > double(INT_MAX)) throw hresult_invalid_argument();
         auto root = source->host->root;
         auto state = get_self<Xaml::implementation::XamlRoot>(root);
         winrt::Windows::Graphics::PointInt32 origin{ int32_t(std::round(value.X)), int32_t(std::round(value.Y)) };
-        if (state->screenOrigin == origin) return S_OK;
+        if (state->screenOrigin == origin) return;
         state->screenOrigin = origin;
         source->host->invalidate();
         state->changed(root, make<Xaml::implementation::XamlRootChangedEventArgs>());
-        return S_OK;
-    }
-    catch (...) { return to_hresult(); }
-
-    XamlIslandRoot::Point XamlIslandRoot::screen_offset()
-    {
-        source->check_open();
-        auto state = get_self<Xaml::implementation::XamlRoot>(source->host->root);
-        auto origin = state->screenOrigin ? *state->screenOrigin : source->island.CoordinateConverter().ConvertLocalToScreen(Point{});
-        return { float(origin.X), float(origin.Y) };
     }
 
-    HRESULT __stdcall XamlIslandRoot::TrySetFocus(boolean* result) noexcept try
+    bool XamlIslandRoot::TrySetFocus()
     {
-        if (!result) return E_POINTER;
-        *result = false;
         source->check_open();
-        *result = source->focus.HasFocus() || source->focus.TrySetFocus();
-        return S_OK;
+        return source->focus.HasFocus() || source->focus.TrySetFocus();
     }
-    catch (...) { return to_hresult(); }
 }

@@ -46,11 +46,11 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         {
             initialize();
             auto id = UI::GetWindowIdFromWindow(handle);
-            root->initialize(id);
+            root = make_self<Root>(id);
             appWindow = NativeWindow::GetFromWindowId(id);
             chrome = make_self<WindowChrome>();
             chrome->initialize(appWindow, root->source->host);
-            root->content(chrome.as<Visual>());
+            root->Content(chrome.as<Visual>());
             auto source = root->source;
             resize_bridge();
             source->bridge.Show();
@@ -93,14 +93,13 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         auto& manager = Manager::current();
         queue = manager.queue;
         initialize();
-        root->initialize();
+        root = make_self<Root>();
         coreBridge = UI::Content::CoreWindowSiteBridge::Create(manager.compositor, core);
         coreBridge.Connect(root->source->island);
     }
 
     void Window::initialize()
     {
-        root = make_self<Root>();
         stopping = queue.ShutdownStarting(auto_revoke, [weak = get_weak()](auto const&, auto const&)
         {
             if (auto owner = weak.get()) owner->shutdown();
@@ -185,7 +184,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     Window::Visual Window::Content()
     {
         check_open();
-        return chrome ? chrome->Content().try_as<Visual>() : root->source->Content();
+        return chrome ? chrome->Content().try_as<Visual>() : root->Content();
     }
 
     void Window::Content(Visual const& value)
@@ -201,7 +200,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         else
         {
             auto owner = root;
-            owner->content(value);
+            owner->Content(value);
         }
     }
 

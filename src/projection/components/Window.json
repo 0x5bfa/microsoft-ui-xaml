@@ -5,6 +5,8 @@
   "WindowSizeChangedEventArgs": "*",
   "WindowVisibilityChangedEventArgs": "*",
   "XamlIsland": "*",
+  "Hosting.XamlIslandRoot": "GetIslandFromElement Content FocusController SetScreenOffsetOverride TrySetFocus",
+  "WindowChrome": "",
   "Window": "*",
   "FrameworkView": "*",
   "FrameworkViewSource": "*"

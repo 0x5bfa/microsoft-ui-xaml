@@ -11,7 +11,6 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     {
         auto& manager = Hosting::implementation::WindowsXamlManager::current();
         root = make_self<Root>();
-        root->initialize();
         shutdown = manager.queue.ShutdownStarting(auto_revoke, [weak = get_weak()](auto const&, auto const&)
         {
             if (auto owner = weak.get()) owner->Close();
@@ -24,8 +23,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         try { root->close(); } catch (...) {}
     }
 
-    Xaml::UIElement XamlIsland::Content() { return root->source->Content(); }
-    void XamlIsland::Content(Xaml::UIElement const& value) { root->content(value); }
+    Xaml::UIElement XamlIsland::Content() { return root->Content(); }
+    void XamlIsland::Content(Xaml::UIElement const& value) { root->Content(value); }
 
     UI::Content::ContentIsland XamlIsland::ContentIsland()
     {

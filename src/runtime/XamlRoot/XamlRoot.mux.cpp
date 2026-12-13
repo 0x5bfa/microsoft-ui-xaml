@@ -3,7 +3,6 @@
 
 #include "Runtime.h"
 #include "runtime/XamlRoot/XamlRoot.mux.h"
-#include "runtime/WindowChrome/WindowChrome.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::implementation
 {
@@ -88,8 +87,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 
     Xaml::UIElement XamlRoot::Content()
     {
-        if (content && content.try_as<IWindowChrome>())
-            return content.as<Controls::ContentControl>().Content().try_as<Xaml::UIElement>();
+        if (auto chrome = content.try_as<Xaml::WindowChrome>())
+            return chrome.Content().try_as<Xaml::UIElement>();
         return content;
     }
 
