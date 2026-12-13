@@ -32,6 +32,16 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Visual realize(int32_t, Options);
         void recycle(Visual const&);
     private:
+        struct Binding
+        {
+            explicit Binding(mux::runtime::Lifetime& owner) : data(owner), component(owner) {}
+            mux::runtime::tracker_ref<Object> data;
+            mux::runtime::tracker_ref<Markup::IDataTemplateComponent> component;
+            int32_t phase{};
+        };
+        void bind_template(Visual const&, Object const&, int32_t index);
+        bool process_phase();
+        bool phasePending{};
         struct Entry
         {
             explicit Entry(mux::runtime::Lifetime& owner) : element(owner), factory(owner) {}
@@ -40,6 +50,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             int32_t index{};
             bool requested{}, pinned{}, registered{}, prepared{};
             std::optional<Rect> slot;
+            std::unique_ptr<Binding> binding;
             weak_ref<Controls::ItemCollectionTransition> removal;
         };
         std::vector<std::unique_ptr<Entry>> entries;

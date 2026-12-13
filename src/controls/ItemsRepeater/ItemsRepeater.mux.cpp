@@ -4,6 +4,7 @@
 #include "Runtime.h"
 #include "controls/ItemsRepeater/ItemsRepeater.mux.h"
 #include "controls/ItemCollectionTransition/ItemCollectionTransition.mux.h"
+#include "controls/RepeaterTestHooks/RepeaterTestHooks.mux.h"
 #include "controls/ItemsRepeaterElementClearingEventArgs/ItemsRepeaterElementClearingEventArgs.mux.h"
 #include "controls/ItemsRepeaterElementIndexChangedEventArgs/ItemsRepeaterElementIndexChangedEventArgs.mux.h"
 #include "controls/ItemsRepeaterElementPreparedEventArgs/ItemsRepeaterElementPreparedEventArgs.mux.h"
@@ -98,6 +99,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             Xaml::ElementFactoryGetArgs args;
             args.Data(data);
             args.Parent(self());
+            UI::Private::Controls::implementation::RepeaterTestHooks::SetElementFactoryElementIndex(index);
             child = factory.GetElement(args);
             if (auto element = child.try_as<Element>()) element.DataContext(data);
         }
@@ -135,6 +137,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using Args = Controls::ItemsRepeaterElementPreparedEventArgs;
         raise<RepeaterHandler<Args>>(L"Microsoft.UI.Xaml.Controls.ItemsRepeater.ElementPrepared",
             self().as<Controls::ItemsRepeater>(), make<ItemsRepeaterElementPreparedEventArgs>(child, index));
+        if (factory && data != child) bind_template(child, data, index);
         return child;
     }
 
@@ -146,6 +149,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (switchingLayout || element == madeAnchor.get()) return;
         auto entry = std::move(*found);
         entries.erase(found);
+        entry->binding.reset();
         if (entry->registered)
             if (auto provider = anchor_provider()) provider.UnregisterAnchorCandidate(element);
         auto reasons = changes & (Trigger::CollectionChangeRemove | Trigger::CollectionChangeReset);

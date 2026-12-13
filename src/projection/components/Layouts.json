@@ -13,5 +13,6 @@
   "Controls.LinedFlowLayoutItemsInfoRequestedEventArgs": "*",
   "Microsoft.UI.Private.Controls.LayoutsTestHooksLinedFlowLayoutInvalidatedEventArgs": "*",
   "Microsoft.UI.Private.Controls.LayoutsTestHooksLinedFlowLayoutItemLockedEventArgs": "*",
-  "Microsoft.UI.Private.Controls.LayoutsTestHooks": "*"
+  "Microsoft.UI.Private.Controls.LayoutsTestHooks": "*",
+  "Microsoft.UI.Private.Controls.RepeaterTestHooks": "*"
 }
