@@ -168,7 +168,8 @@ internal sealed partial class Generator(GenerationInput input)
                 if ((definition.Attributes & System.Reflection.TypeAttributes.Interface) != 0)
                 {
                     interfaces.Add(name);
-                    if (propertyInterfaces.Contains(name)) ReadXamlDeclaration(source, handle);
+                    if (propertyInterfaces.Contains(name) || name.EndsWith("Protected", StringComparison.Ordinal))
+                        ReadXamlDeclaration(source, handle);
                 }
                 if (source.Name(definition.BaseType) == "System.Enum")
                 {
@@ -678,11 +679,22 @@ internal sealed partial class Generator(GenerationInput input)
             }
             // Non-DP properties in a node stream use the projected accessor.
             var accessors = Declarations(Path.Combine(input.Templates, stem + ".h")).ToArray();
+            var declaredProtected = providers[model.Name].Interfaces
+                .Where(api => api.EndsWith("Protected", StringComparison.Ordinal)).ToArray();
             foreach (var method in accessors)
             {
                 if (method.Static || (!component.Handwritten && component.Implemented?.Contains(method.Name) != true)) continue;
                 propertyIds.TryGetValue(name + "_" + method.Name, out var id);
-                var access = $"owner.as<{model.Namespace}::{name}>().{method.Name}";
+                // Protected collection getters are callable through their interface,
+                // but C++/WinRT deliberately omits them from the projected class.
+                var receiver = $"{model.Namespace}::{name}";
+                if (method.Parameters.Length == 0 && !xamlDeclarations[model.Name].Getters.ContainsKey(method.Name))
+                {
+                    var contract = declaredProtected.FirstOrDefault(api => xamlDeclarations.TryGetValue(api, out var declaration) &&
+                        declaration.Getters.ContainsKey(method.Name));
+                    if (contract != null) receiver = "winrt::" + contract.Replace(".", "::");
+                }
+                var access = $"owner.as<{receiver}>().{method.Name}";
                 if (id != 0 && method.Parameters.Length == 0 && (method.ReturnType.EndsWith("Collection", StringComparison.Ordinal) ||
                     method.ReturnType.StartsWith("winrt::Windows::Foundation::Collections::IMap<", StringComparison.Ordinal) ||
                     method.ReturnType.StartsWith("winrt::Windows::Foundation::Collections::IVector<", StringComparison.Ordinal) ||

@@ -140,6 +140,7 @@ public sealed class GenerationTests
         if (factories.Contains("Microsoft.UI.Xaml.Controls.MediaPlayerElement"))
             StringAssert.Contains(conversions, "case 1859: return scalar<winrt::Windows::Media::Playback::IMediaPlaybackSource>(value, previous);");
         var collections = Generated("WinUI.collections.g.inl");
+        StringAssert.Contains(collections, "case 2037: return owner.as<winrt::Microsoft::UI::Xaml::IFrameworkElementExProtected>().Children();");
         StringAssert.Contains(collections, "case 880: return owner.as<winrt::Microsoft::UI::Xaml::Controls::ItemsControl>().GroupStyle();");
         StringAssert.Contains(collections, "case 887: return owner.as<winrt::Microsoft::UI::Xaml::Controls::ItemsControl>().Items();");
         StringAssert.Contains(collections, "case 648: return owner.as<winrt::Microsoft::UI::Xaml::Controls::Panel>().Children();");
