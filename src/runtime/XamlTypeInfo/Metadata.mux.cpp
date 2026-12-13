@@ -50,8 +50,25 @@ namespace mux::runtime::markup
     struct EnumValue
     {
         Name type, name;
-        Activate box;
+        uint32_t value;
+        Object (*box)(uint32_t);
     };
+
+    template<class T> static Object box_enum(uint32_t value)
+    {
+        return box(static_cast<T>(value));
+    }
+
+    static std::optional<uint32_t> enum_number(hstring const& text)
+    {
+        std::wistringstream input{ std::wstring(text) };
+        input.imbue(std::locale::classic());
+        int64_t value{};
+        if (!(input >> value) || value < INT32_MIN || value > UINT32_MAX) return {};
+        input >> std::ws;
+        if (!input.eof()) return {};
+        return static_cast<uint32_t>(value);
+    }
 
     template<class T> constexpr Activate constructor()
     {
@@ -216,8 +233,10 @@ namespace mux::runtime::markup
             if (auto literal = from_literal(name, text)) return literal;
             if (name == L"Microsoft.UI.Xaml.PropertyPath") return xaml::PropertyPath(text);
             if (auto boxed = BoxedType()) return boxed.CreateFromString(text);
+            auto numeric = enum_number(text);
             for (auto const& entry : constants)
-                if (entry.box && entry.type == name && entry.name == text) return entry.box();
+                if (entry.box && entry.type == name && (entry.name == text || (numeric && entry.value == *numeric)))
+                    return entry.box(entry.value);
             throw hresult_invalid_argument(FullName());
         }
         void AddToVector(Object const& instance, Object const& value)

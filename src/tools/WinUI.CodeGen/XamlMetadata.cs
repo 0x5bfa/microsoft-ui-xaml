@@ -68,7 +68,6 @@ internal sealed partial class Generator
             }
         }
         var members = new StringBuilder();
-        var aliases = new SortedSet<string>(StringComparer.Ordinal);
         foreach (var component in input.Components.OrderBy(c => c.Name, StringComparer.Ordinal))
         {
             var model = classes[component.Name];
@@ -93,7 +92,6 @@ internal sealed partial class Generator
                         continue;
                     }
                     fields.Add(dp.Name);
-                    aliases.Add(dp.Type);
                     var getter = methods.FirstOrDefault(m => m.Name == (dp.AttachedTarget == null ? dp.Name : "Get" + dp.Name)
                         && m.ReturnType != "void");
                     if (getter != null) Vector(dp.Type, getter.ReturnType);
@@ -105,7 +103,6 @@ internal sealed partial class Generator
                     component.Implemented?.Contains(name) != true)) continue;
                 var getter = methods.FirstOrDefault(m => !m.Static && m.Name == name && m.Parameters.Length == 0);
                 if (getter == null || getter.ReturnType == "void" || type.EndsWith("[]", StringComparison.Ordinal)) continue;
-                aliases.Add(type);
                 string getterCode = $"[](Object const& owner) {{ return box(owner.as<{cpp}>().{name}()); }}";
                 string setter = model.PublicSetters.Contains(name) && methods.Any(m =>
                     !m.Static && m.Name == name && m.ReturnType == "void" && m.Parameters.Length > 0)
@@ -116,17 +113,16 @@ internal sealed partial class Generator
             }
         }
         var values = new StringBuilder();
-        foreach (var name in aliases)
-            if (enumMembers.TryGetValue(name, out var constants))
-                foreach (var constant in constants)
-                    values.AppendLine($$"""    { L"{{name}}", L"{{constant}}", [] { return box(winrt::{{name.Replace(".", "::")}}::{{constant}}); } },""");
+        foreach (var (name, constants) in enumMembers)
+            foreach (var (constant, value) in constants)
+                values.AppendLine($$"""    { L"{{name}}", L"{{constant}}", {{value}}u, &box_enum<winrt::{{name.Replace(".", "::")}}> },""");
         files.Add("WinUI.metadata.g.inl", $$"""
             static constexpr ClassInfo classes[] = {
             {{string.Concat(types.Values.Select(line => "    " + line + "," + Environment.NewLine))}}};
             static constexpr MemberInfo members[] = {
             {{members}}};
             static constexpr EnumValue constants[] = {
-            {{values}}    { {}, {}, nullptr }
+            {{values}}    { {}, {}, 0, nullptr }
             };
             """);
     }

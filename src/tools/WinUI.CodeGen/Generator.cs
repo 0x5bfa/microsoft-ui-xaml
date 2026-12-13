@@ -24,7 +24,7 @@ internal sealed partial class Generator(GenerationInput input)
     private readonly StringBuilder automationIdentifiers = new();
     private readonly SortedDictionary<ushort, string> typeNamesById = [];
     private readonly HashSet<string> enums = new(StringComparer.Ordinal);
-    private readonly Dictionary<string, string[]> enumMembers = new(StringComparer.Ordinal);
+    private readonly SortedDictionary<string, (string Name, uint Value)[]> enumMembers = new(StringComparer.Ordinal);
     private readonly HashSet<string> interfaces = new(StringComparer.Ordinal);
     private readonly Dictionary<string, (bool Sealed, string[] Interfaces)> providers = new(StringComparer.Ordinal);
     private readonly IndexTable eventIds = ReadTable(input.Tables, "Event");
@@ -167,9 +167,16 @@ internal sealed partial class Generator(GenerationInput input)
                 if (source.Name(definition.BaseType) == "System.Enum")
                 {
                     enums.Add(name);
-                    if (name.StartsWith(input.Prefix + ".", StringComparison.Ordinal))
+                    if ((definition.Attributes & System.Reflection.TypeAttributes.VisibilityMask) == System.Reflection.TypeAttributes.Public)
                         enumMembers[name] = definition.GetFields().Select(source.Reader.GetFieldDefinition)
-                            .Where(f => !f.GetDefaultValue().IsNil).Select(f => source.Text(f.Name)).ToArray();
+                            .Where(f => !f.GetDefaultValue().IsNil).Select(f =>
+                            {
+                                // WinRT enums use Int32 or UInt32. Preserve the bits for signed and flag values.
+                                var constant = source.Reader.GetConstant(f.GetDefaultValue());
+                                if (constant.TypeCode is not (ConstantTypeCode.Int32 or ConstantTypeCode.UInt32))
+                                    throw new InvalidDataException($"Invalid WinRT enum constant in {name}");
+                                return (source.Text(f.Name), source.Reader.GetBlobReader(constant.Value).ReadUInt32());
+                            }).ToArray();
                 }
                 // Deferred template targets can be named before their classes are activated.
                 string shortName = name[(name.LastIndexOf('.') + 1)..];
@@ -637,7 +644,7 @@ internal sealed partial class Generator(GenerationInput input)
                     // stores their names as strings for conversion by the target.
                     localSetters.AppendLine($"if (name == L\"{model.Name}\" && local.name == L\"{p.Name}\")");
                     localSetters.AppendLine("    if (auto text = value.try_as<hstring>()) {");
-                    foreach (var member in members)
+                    foreach (var (member, _) in members)
                         localSetters.AppendLine($"        if (*text == L\"{member}\") {{ owner.as<{model.Namespace}::{name}>().{p.Name}(winrt::{p.Type.Replace(".", "::")}::{member}); return; }}");
                     localSetters.AppendLine("        throw hresult_invalid_argument(L\"Unknown XAML enum value\");\n    }");
                 }
