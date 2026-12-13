@@ -19,6 +19,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         bool notify_closing(Controls::SplitViewPaneClosingEventArgs const& args);
         bool try_dismiss();
         void pane_changed();
+        void set_pane_for_interaction(bool open);
         weak_ref<Controls::SplitView> rootSplit;
         Controls::SplitView::PaneOpening_revoker paneOpening;
         Controls::SplitView::PaneOpened_revoker paneOpened;

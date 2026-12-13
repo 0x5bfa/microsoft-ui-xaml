@@ -93,7 +93,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void NavigationViewItem::OnApplyTemplate()
     {
-        update_children(false);
+        // The template defers the child repeater until this item can have children.
+        if (MenuItemsSource() || HasUnrealizedChildren() || (menu.get() && menu.get().Size()))
+            update_children(false);
     }
 
     void NavigationViewItem::update_children(bool sourceChanged)
@@ -312,11 +314,27 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         return !IsPaneOpen();
     }
 
+    void NavigationView::set_pane_for_interaction(bool open)
+    {
+        if (IsPaneOpen() == open) return;
+        auto previous = std::exchange(adapting, true);
+        try { IsPaneOpen(open); }
+        catch (...) { adapting = previous; throw; }
+        adapting = previous;
+    }
+
     void NavigationView::pane_changed()
     {
         auto generation = ++paneGeneration;
         auto open = IsPaneOpen();
-        if (!adapting) forceClosed = !open;
+        if (open) forceClosed = false;
+        else if (!adapting && !dismissing)
+        {
+            // A resize or light dismiss closes the SplitView first. Only explicit closes
+            // should keep the pane closed when the view next switches to Expanded.
+            auto split = rootSplit.get();
+            forceClosed = !split || split.IsPaneOpen();
+        }
         update_settings();
         if (generation != paneGeneration) return;
         if (auto split = rootSplit.get())
@@ -403,13 +421,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto open = IsPaneOpen();
         if (mode == Mode::Expanded && IsPaneVisible() && !forceClosed) open = true;
         if (mode == Mode::Minimal || (mode == Mode::Compact && (first || previous == Mode::Expanded))) open = false;
-        if (IsPaneOpen() != open)
-        {
-            adapting = true;
-            try { IsPaneOpen(open); }
-            catch (...) { adapting = false; throw; }
-            adapting = false;
-        }
+        set_pane_for_interaction(open);
     }
 
     float NavigationView::item_height()
@@ -511,7 +523,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                     L"Microsoft.UI.Xaml.Controls.NavigationView.SelectionChanged", sender, args.as<Arg>());
                 if (auto item = next.try_as<Controls::NavigationViewItem>(); item && SelectedItem() == next &&
                     IsPaneOpen() && DisplayMode() != NavigationViewDisplayMode::Expanded &&
-                    !NavigationViewItem::has_children(item)) IsPaneOpen(false);
+                    !NavigationViewItem::has_children(item)) set_pane_for_interaction(false);
             }
             catch (...)
             {
@@ -577,7 +589,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (auto item = value.try_as<Controls::NavigationViewItem>())
         {
             if (NavigationViewItem::has_children(item)) item.IsExpanded(!item.IsExpanded());
-            else if (IsPaneOpen() && DisplayMode() != NavigationViewDisplayMode::Expanded) IsPaneOpen(false);
+            else if (IsPaneOpen() && DisplayMode() != NavigationViewDisplayMode::Expanded) set_pane_for_interaction(false);
         }
     }
 
