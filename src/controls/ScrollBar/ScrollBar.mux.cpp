@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/Resources/Strings.h"
 #include "controls/ScrollBar/ScrollBar.mux.h"
 #include "controls/ScrollEventArgs/ScrollEventArgs.mux.h"
 #include "runtime/ScrollBarAutomationPeer/ScrollBarAutomationPeer.mux.h"
@@ -27,8 +28,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         parts.panning = GetTemplateChild(prefix + L"PanningRoot").try_as<Element>();
         parts.indicator = GetTemplateChild(prefix + L"PanningThumb").try_as<Element>();
         auto weak = get_weak();
+        using AP = Automation::AutomationProperties;
+        bool isHorizontal = &parts == &horizontal;
         if (auto thumb = GetTemplateChild(prefix + L"Thumb").try_as<Primitives::Thumb>())
         {
+            if (AP::GetName(thumb).empty())
+                AP::SetName(thumb, isHorizontal ? mux::runtime::localized_string(5297, L"Horizontal Thumb") :
+                    mux::runtime::localized_string(5302, L"Vertical Thumb"));
             parts.thumb = thumb;
             parts.started = thumb.DragStarted(auto_revoke, [weak](auto&&, auto&&)
             {
@@ -54,6 +60,17 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         {
             auto button = GetTemplateChild(prefix + names[index]).try_as<Primitives::RepeatButton>();
             if (!button) continue;
+            if (AP::GetName(button).empty())
+            {
+                // Same order as the template part names and ScrollEventType.
+                static constexpr uint32_t ids[]{ 5296, 5294, 5295, 5293, 5301, 5299, 5300, 5298 };
+                static constexpr wchar_t const* labels[]{
+                    L"Horizontal Small Decrease", L"Horizontal Small Increase", L"Horizontal Large Decrease", L"Horizontal Large Increase",
+                    L"Vertical Small Decrease", L"Vertical Small Increase", L"Vertical Large Decrease", L"Vertical Large Increase"
+                };
+                auto part = index + (isHorizontal ? 0 : 4);
+                AP::SetName(button, mux::runtime::localized_string(ids[part], labels[part]));
+            }
             parts.buttons[index] = button;
             parts.clicks[index] = button.Click(auto_revoke, [weak, kind = ScrollEventType(index)](auto&&, auto&&)
             {
