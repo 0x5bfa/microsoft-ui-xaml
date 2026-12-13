@@ -60,11 +60,17 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         // does not cause a DP change notification).
         if (&key == &AutoPlayDescriptor || &key == &SourceDescriptor)
         {
-            if (!MediaPlayer()) SetMediaPlayer(Player{});
+            auto player = MediaPlayer();
+            if (!player) SetMediaPlayer(Player{});
             else if (&key == &AutoPlayDescriptor && live)
             {
                 auto value = unbox_value<bool>(GetValue(AutoPlayProperty()));
-                if (MediaPlayer().AutoPlay() != value) MediaPlayer().AutoPlay(value);
+                if (player.AutoPlay() != value) player.AutoPlay(value);
+            }
+            else if (&key == &SourceDescriptor && !GetValue(SourceProperty()) && player.Source())
+            {
+                // An app-supplied player may have a source while the DP is still null.
+                player.Source(nullptr);
             }
         }
     }
