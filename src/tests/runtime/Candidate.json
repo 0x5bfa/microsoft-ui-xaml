@@ -86,6 +86,8 @@
   "Media.Animation.SlideNavigationTransitionInfo": "",
   "Media.Animation.SuppressNavigationTransitionInfo": "",
   "Controls.PickerConfirmedEventArgs": "",
+  "Controls.Primitives.JumpListItemBackgroundConverter": "Convert ConvertBack",
+  "Controls.Primitives.JumpListItemForegroundConverter": "Convert ConvertBack",
   "Controls.Primitives.PickerFlyoutBase": "OnConfirmed ShouldShowConfirmationButtons",
   "Controls.PickerFlyoutPresenter": "",
   "Controls.PickerFlyout": "ShowAtAsync",
