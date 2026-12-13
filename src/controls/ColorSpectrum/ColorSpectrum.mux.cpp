@@ -343,6 +343,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
     ColorSpectrum::Visual ColorSpectrum::default_content()
     {
         Controls::Grid root;
+        auto scope = get_self<Xaml::implementation::FrameworkElement>(root.as<Element>());
+        scope->scopeRoot = true;
         root.Name(L"LayoutRoot");
         Controls::Grid grid;
         grid.Name(L"SizingGrid");
@@ -382,6 +384,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         }
         Controls::ToolTip tooltip;
         tooltip.Name(L"ColorNameToolTip");
+        scope->namedObjects[tooltip.Name()] = [weak = make_weak(tooltip)]() -> Object { return weak.get(); };
         tooltip.VerticalOffset(20);
         Controls::ToolTipService::SetToolTip(panel, tooltip);
         return root;

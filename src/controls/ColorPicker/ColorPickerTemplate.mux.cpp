@@ -15,6 +15,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         using GridPart = Controls::Grid;
         GridPart root;
+        auto scope = get_self<Xaml::implementation::FrameworkElement>(root.as<Element>());
+        scope->scopeRoot = true;
+        // Brushes and content presented by nested controls are outside the visual scope.
+        auto remember = [scope](hstring const& name, Object const& value)
+        {
+            scope->namedObjects[name] = [weak = make_weak(value)] { return weak.get(); };
+        };
         root.Name(L"RootGrid");
         root.Padding({ 0, 4, 0, 4 });
         auto row = [](GridPart const& grid, bool automatic)
@@ -63,7 +70,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             part.RadiusY(CornerRadius().BottomRight);
             GridPart::SetColumnSpan(part, 2);
             GridPart::SetRowSpan(part, 2);
-            if (std::wstring_view(name) == L"ColorPreviewChecker") part.Fill(Media::ImageBrush{});
+            if (std::wstring_view(name) == L"ColorPreviewChecker")
+            {
+                part.Fill(Media::ImageBrush{});
+                remember(L"ColorPreviewRectangleCheckeredBackgroundImageBrush", part.Fill());
+            }
             if (std::wstring_view(name) == L"BorderRectangle")
             {
                 part.Stroke(Media::SolidColorBrush({ 48, 0, 0, 0 }));
@@ -84,6 +95,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 Shapes::Rectangle checkerPart;
                 checkerPart.Name(L"AlphaSliderCheckeredBackgroundRectangle");
                 checkerPart.Fill(Media::ImageBrush{});
+                remember(L"AlphaSliderCheckeredBackgroundImageBrush", checkerPart.Fill());
                 checkerPart.RadiusX(6);
                 checkerPart.RadiusY(6);
                 grid.Children().Append(checkerPart);
@@ -91,6 +103,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             Shapes::Rectangle track;
             track.Name(alpha ? L"AlphaSliderBackgroundRectangle" : L"ThirdDimensionBackgroundRectangle");
             track.Fill(Media::LinearGradientBrush{});
+            remember(alpha ? L"AlphaSliderGradientBrush" : L"ThirdDimensionSliderGradientBrush", track.Fill());
             track.RadiusX(6);
             track.RadiusY(6);
             grid.Children().Append(track);
@@ -110,9 +123,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         content.Orientation(Controls::Orientation::Horizontal);
         Controls::TextBlock label;
         label.Name(L"MoreButtonLabel");
+        remember(label.Name(), label);
         content.Children().Append(label);
         Controls::FontIcon icon;
         icon.Name(L"MoreGlyph");
+        remember(icon.Name(), icon);
         icon.FontSize(12);
         icon.Margin({ 8, 0, 0, 0 });
         content.Children().Append(icon);
@@ -135,6 +150,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         {
             Controls::ComboBoxItem item;
             item.Name(name);
+            remember(name, item);
             mode.Items().Append(item);
         }
         mode.SelectedIndex(0);
@@ -332,23 +348,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
         m_checkerColorBrush.set(GetTemplateChild(L"CheckerColorBrush").try_as<Media::SolidColorBrush>());
 
-        if (!Template())
-        {
-            sync_spectrum();
-            if (auto part = GetTemplateChild(L"ThirdDimensionBackgroundRectangle").try_as<Shapes::Rectangle>())
-                m_thirdDimensionSliderGradientBrush.set(part.Fill().try_as<Media::LinearGradientBrush>());
-            if (auto part = m_alphaSliderBackgroundRectangle.get())
-                m_alphaSliderGradientBrush.set(part.Fill().try_as<Media::LinearGradientBrush>());
-            if (auto part = GetTemplateChild(L"AlphaSliderCheckeredBackgroundRectangle").try_as<Shapes::Rectangle>())
-                m_alphaSliderCheckeredBackgroundImageBrush.set(part.Fill().try_as<Media::ImageBrush>());
-            if (auto part = GetTemplateChild(L"ColorPreviewChecker").try_as<Shapes::Rectangle>())
-                m_colorPreviewRectangleCheckeredBackgroundImageBrush.set(part.Fill().try_as<Media::ImageBrush>());
-            if (auto combo = m_colorRepresentationComboBox.get(); combo && combo.Items().Size() == 2)
-            {
-                m_RgbComboBoxItem.set(combo.Items().GetAt(0).try_as<Controls::ComboBoxItem>());
-                m_HsvComboBoxItem.set(combo.Items().GetAt(1).try_as<Controls::ComboBoxItem>());
-            }
-        }
+        if (!Template()) sync_spectrum();
 
         if (auto&& colorSpectrum = m_colorSpectrum.get())
         {
