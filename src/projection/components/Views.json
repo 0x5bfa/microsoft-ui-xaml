@@ -10,5 +10,7 @@
   "Controls.ItemsViewSelectionChangedEventArgs": "@auto",
   "Controls.ItemsView": "SelectedItems TryGetItemIndex StartBringItemIntoView Select Deselect IsSelected SelectAll DeselectAll InvertSelection",
   "Automation.Peers.ItemsViewAutomationPeer": "CanSelectMultiple IsSelectionRequired GetSelection",
-  "Microsoft.UI.Private.Controls.ItemsViewTestHooks": "*"
+  "Microsoft.UI.Private.Controls.ItemsViewTestHooks": "*",
+  "Controls.SelectorBarItem": "",
+  "Automation.Peers.SelectorBarItemAutomationPeer": ""
 }
