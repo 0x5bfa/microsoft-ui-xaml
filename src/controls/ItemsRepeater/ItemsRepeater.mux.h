@@ -18,6 +18,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Visual TryGetElement(int32_t);
         Visual GetOrCreateElement(int32_t);
         Controls::ItemsSourceView ItemsSourceView() { return source.get(); }
+        Peer OnCreateAutomationPeer() override
+        {
+            return Automation::Peers::RepeaterAutomationPeer(self().as<Controls::ItemsRepeater>());
+        }
         Visuals children() override;
         void replaced(Property const&, Object const&, Object const&) override;
         Size MeasureOverride(Size const&) override;
