@@ -5,6 +5,7 @@
 #include "runtime/PlaneProjection/ProjectionMatrix.h"
 #include "runtime/XamlRoot/XamlRoot.mux.h"
 #include "runtime/FrameworkElement/FrameworkElement.mux.h"
+#include "runtime/KeyboardAccelerator/AcceleratorRouting.h"
 #include "runtime/RoutedEventArgs/RoutedEventArgs.mux.h"
 #include "runtime/SizeChangedEventArgs/SizeChangedEventArgs.mux.h"
 #include "runtime/Transform/Transform.mux.h"
@@ -93,6 +94,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     void UIElement::connect(Xaml::XamlRoot const& value)
     {
         if (root.get() == value) return;
+        // Loaded can be deferred or skipped entirely when there are no listeners.
+        changing_root(!!value);
         bool deferUnload{};
         if (auto old = host())
         {
@@ -107,6 +110,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         detached = !value;
         if (value)
         {
+            accelerators::connected(self());
             if (auto owner = host(); owner && owner->composition && has_handler(L"Microsoft.UI.Xaml.FrameworkElement.Loaded"))
             {
                 pendingLoad = true;
