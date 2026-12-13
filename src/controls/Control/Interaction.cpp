@@ -108,6 +108,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         case PointerAction::Move: overridable().OnPointerMoved(e); break;
         case PointerAction::Up: overridable().OnPointerReleased(e); break;
         case PointerAction::Cancel: overridable().OnPointerCanceled(e); break;
+        case PointerAction::Wheel: overridable().OnPointerWheelChanged(e); break;
         case PointerAction::Lost: overridable().OnPointerCaptureLost(e); break;
         }
     }
@@ -372,7 +373,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         if (!enabled() || ClickMode() == Controls::ClickMode::Hover) return;
         e.Handled(true);
         Focus(Xaml::FocusState::Pointer);
-        if (auto owner = host()) owner->capture(self());
+        if (!CapturePointer(e.Pointer())) return;
         pressed(true);
         if (ClickMode() == Controls::ClickMode::Press) invoke();
     }

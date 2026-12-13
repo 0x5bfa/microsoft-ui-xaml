@@ -24,6 +24,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void on_key(Input::KeyRoutedEventArgs const&, bool, bool) override;
         void on_pointer(Input::PointerRoutedEventArgs const&, PointerAction) override;
         void on_focus(Xaml::RoutedEventArgs const&, bool) override;
+        virtual void OnPointerWheelChanged(Input::PointerRoutedEventArgs const&) {}
         virtual void OnPointerEntered(Input::PointerRoutedEventArgs const&) {}
         virtual void OnPointerExited(Input::PointerRoutedEventArgs const&) {}
         virtual void OnPointerMoved(Input::PointerRoutedEventArgs const&) {}

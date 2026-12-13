@@ -30,7 +30,6 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
                     switch (message)
                     {
                     case WM_SIZE: source->synchronize(); break;
-                    case WM_LBUTTONDOWN: case WM_LBUTTONUP: case WM_MOUSEMOVE: case WM_CAPTURECHANGED:
                     case WM_KEYDOWN: case WM_KEYUP: case WM_KILLFOCUS:
                         host->message(message, w, l);
                         break;
@@ -138,6 +137,7 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         auto window = UI::GetWindowFromWindowId(bridge.WindowId());
         host = std::make_shared<mux::runtime::Host>(mux::runtime::Size{}, window);
         host->composition = visual;
+        host->listen(host, island);
         get_self<Xaml::implementation::XamlRoot>(host->root)->island = island;
         host->requestFrame = [weak = get_weak()] { if (auto source = weak.get()) source->schedule(); };
         changed = island.StateChanged([weak = get_weak()](auto const&, auto const&)

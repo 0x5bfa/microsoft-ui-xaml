@@ -11,18 +11,14 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
     {
         Input::Pointer Pointer() { return pointer; }
         Input::Pointer pointer{ nullptr };
-        winrt::Windows::System::VirtualKeyModifiers KeyModifiers() { return {}; }
+        mux::runtime::Modifiers KeyModifiers() { return modifiers; }
         bool Handled() { return handled; }
         void Handled(bool value) { handled = value; }
         bool IsGenerated() { return false; }
-        UI::Input::PointerPoint GetCurrentPoint(Xaml::UIElement const&) { return point; }
-        auto GetIntermediatePoints(Xaml::UIElement const&)
-        {
-            auto result = single_threaded_vector<UI::Input::PointerPoint>();
-            if (point) result.Append(point);
-            return result;
-        }
-        UI::Input::PointerPoint point{ nullptr };
+        UI::Input::PointerPoint GetCurrentPoint(Xaml::UIElement const&);
+        winrt::Windows::Foundation::Collections::IVector<UI::Input::PointerPoint> GetIntermediatePoints(Xaml::UIElement const&);
+        mux::runtime::Points samples;
+        mux::runtime::Modifiers modifiers{};
         bool handled{};
     };
 }

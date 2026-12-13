@@ -312,11 +312,68 @@ namespace
         CHECK(!flyout.IsOpen());
         host.pointer(PointerAction::Down, 10, 10);
         grid.Children().Clear();
-        CHECK(!button.IsPressed() && !host.captured.get() && !host.focused.get());
+        CHECK(!button.IsPressed() && button.PointerCaptures().Size() == 0 && !host.focused.get());
         auto weak = make_weak(button);
         button = nullptr;
         CHECK(!weak.get() && !peer.IsEnabled());
         cmd->enable(false);
+    }
+
+    void pointer_history()
+    {
+        using Action = PointerAction;
+        using Device = input::PointerDeviceType;
+        Host host({ 100, 100 });
+        controls::Border panel;
+        panel.Margin({ 10, 7, 0, 0 });
+        host.content(panel);
+        host.render();
+        std::vector<uint32_t> lost;
+        ui::Input::PointerRoutedEventArgs saved{ nullptr };
+        int wheel{}, taps{}, cancels{};
+        panel.PointerPressed([&](auto const&, auto const& args)
+        {
+            CHECK(args.Pointer().IsInContact() && args.Pointer().PointerDeviceType() == Device::Touch);
+            CHECK(panel.CapturePointer(args.Pointer()));
+            args.Handled(true);
+        });
+        panel.PointerMoved([&](auto const&, auto const& args) { saved = args; });
+        panel.PointerCaptureLost([&](auto const&, auto const& args) { lost.push_back(args.Pointer().PointerId()); });
+        panel.PointerCanceled([&](auto const&, auto const&) { ++cancels; });
+        panel.Tapped([&](auto const&, auto const& args)
+        {
+            CHECK(args.PointerDeviceType() == Device::Touch && args.GetPosition(panel).X == 10);
+            ++taps;
+        });
+        panel.PointerWheelChanged([&](auto const&, auto const& args)
+        {
+            auto point = args.GetCurrentPoint(panel);
+            CHECK(point.Position().X == 20 && point.Position().Y == 13);
+            CHECK(point.PointerDeviceType() == Device::Mouse);
+            wheel += point.Properties().MouseWheelDelta();
+        });
+        auto contact = [](uint32_t id, float x, Action action)
+        {
+            return pointer_point(id, Device::Touch, { x, 20 }, action == Action::Down || action == Action::Move, action);
+        };
+        CHECK(host.pointer(Action::Down, { contact(7, 20, Action::Down) }));
+        CHECK(host.pointer(Action::Down, { contact(8, 21, Action::Down) }));
+        CHECK(panel.PointerCaptures().Size() == 2);
+        auto first = contact(7, 24, Action::Move);
+        auto last = contact(7, 30, Action::Move);
+        host.pointer(Action::Move, { last, first }, Modifiers::Shift);
+        host.pointer(Action::Up, { contact(7, 20, Action::Up) });
+        CHECK(taps == 1 && lost == std::vector<uint32_t>{ 7 });
+        CHECK(panel.PointerCaptures().Size() == 1 && panel.PointerCaptures().GetAt(0).PointerId() == 8);
+        host.pointer(Action::Cancel, { contact(8, 21, Action::Cancel) });
+        CHECK(panel.PointerCaptures().Size() == 0 && cancels == 1 && taps == 1);
+        CHECK(lost == std::vector<uint32_t>({ 7, 8 }) && host.pointers.empty());
+        CHECK(saved && saved.KeyModifiers() == Modifiers::Shift && saved.Pointer().IsInContact());
+        auto history = saved.GetIntermediatePoints(panel);
+        CHECK(history.Size() == 2 && history.GetAt(0).Position().X == 20 && history.GetAt(1).Position().X == 14);
+        CHECK(history.GetAt(1).FrameId() == first.FrameId() && saved.GetCurrentPoint(nullptr) == last);
+        host.message(WM_MOUSEWHEEL, MAKEWPARAM(0, 120), MAKELPARAM(30, 20));
+        CHECK(wheel == 120);
     }
 
     void accessibility()
@@ -631,6 +688,8 @@ int wmain(int argc, wchar_t** argv) try
     std::puts("shared drawing device recreation passed");
     interaction();
     window_messages();
+    pointer_history();
+    std::puts("pointer history, wheel and simultaneous touches passed");
     std::puts("template, input, command, flyout and automation passed");
     automation_client();
     std::puts("HWND UI Automation client passed");

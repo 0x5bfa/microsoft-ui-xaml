@@ -151,6 +151,7 @@ try {
         'runtime\UIElement\Visual',
         'runtime\RenderTargetBitmap\Bitmap',
         'runtime\UIElement\Input',
+        'runtime\UIElement\PointerInput',
         'controls\Control\Interaction',
         'runtime\Application\Xbf',
         'runtime\AutomationPeer\Automation',

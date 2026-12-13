@@ -11,7 +11,22 @@ namespace mux::runtime
     using Visual = xaml::UIElement;
     using Visuals = std::vector<Visual>;
 
-    enum class PointerAction { Enter, Move, Down, Up, Exit, Cancel, Lost };
+    namespace input = winrt::Microsoft::UI::Input;
+    using Point = winrt::Windows::Foundation::Point;
+    using Modifiers = winrt::Windows::System::VirtualKeyModifiers;
+    using Pointer = xaml::Input::Pointer;
+    using Points = std::vector<input::PointerPoint>;
+    Visuals route(Visual);
+    enum class PointerAction { Enter, Move, Down, Up, Exit, Cancel, Lost, Wheel };
+    struct PointerState
+    {
+        Pointer pointer{ nullptr };
+        winrt::weak_ref<Visual> captured, over, pressed;
+        Points samples;
+        Modifiers modifiers{};
+    };
+    struct PointerConnection;
+    input::PointerPoint pointer_point(uint32_t, input::PointerDeviceType, Point, bool, PointerAction, int wheel = 0);
     using Container = winrt::Microsoft::UI::Composition::ContainerVisual;
     struct DrawingDevice;
     struct Surface
@@ -47,12 +62,17 @@ namespace mux::runtime
         void invalidate();
         void render();
         void key(Key value, bool down);
-        void pointer(PointerAction, float x, float y);
+        void pointer(PointerAction, float x, float y, int wheel = 0);
+        bool pointer(PointerAction, Points, Modifiers = {});
+        void listen(std::weak_ptr<Host>, winrt::Microsoft::UI::Content::ContentIsland const&);
+        void cursor(input::InputCursor const&);
         bool focus(Visual const&, xaml::FocusState);
         void leaving(Visual const&);
-        void capture(Visual const& value);
-        void release_capture();
-        xaml::Input::Pointer mouse{ nullptr };
+        bool capture(Visual const&, Pointer const&);
+        void release_capture(Visual const&, Pointer const& = nullptr);
+        void update_captures(Visual const&);
+        std::map<uint32_t, std::shared_ptr<PointerState>> pointers;
+        std::shared_ptr<PointerConnection> connection;
         bool message(UINT, WPARAM, LPARAM);
 
         HWND window{};
@@ -60,7 +80,7 @@ namespace mux::runtime
         Surface frame;
         Container composition{ nullptr };
         std::function<void()> requestFrame;
-        winrt::weak_ref<Visual> focused, captured, over, pressed;
+        winrt::weak_ref<Visual> focused;
         bool dirty{ true }, rendering{}, closing{};
         std::shared_ptr<AutomationConnection> automation;
     };

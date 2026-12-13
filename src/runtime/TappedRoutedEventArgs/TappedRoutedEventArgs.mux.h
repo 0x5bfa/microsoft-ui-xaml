@@ -9,7 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
 {
     struct TappedRoutedEventArgs : TappedRoutedEventArgsT<TappedRoutedEventArgs, Xaml::implementation::RoutedEventArgs>
     {
-        UI::Input::PointerDeviceType PointerDeviceType() { return UI::Input::PointerDeviceType::Mouse; }
+        UI::Input::PointerDeviceType device{};
+        UI::Input::PointerDeviceType PointerDeviceType() { return device; }
         bool Handled() { return handled; }
         void Handled(bool value) { handled = value; }
         winrt::Windows::Foundation::Point GetPosition(Xaml::UIElement const& relative)

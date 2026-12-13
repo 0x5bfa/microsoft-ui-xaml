@@ -66,7 +66,8 @@ namespace mux::runtime
         if (composition) composition.Children().RemoveAll();
         composition = nullptr;
         get_self<Root>(root)->island = nullptr;
-        mouse = nullptr;
+        connection.reset();
+        pointers.clear();
         get_self<Root>(root)->host = nullptr;
         root = nullptr;
         frame = {};
@@ -156,10 +157,17 @@ namespace mux::runtime
         case WM_PAINT: render(); ValidateRect(window, nullptr); break;
         case WM_SIZE: resize({ float(LOWORD(l) / scale), float(HIWORD(l) / scale) }, scale); break;
         case WM_KEYDOWN: case WM_KEYUP: key(Key(w), msg == WM_KEYDOWN); break;
-        case WM_LBUTTONDOWN: pointer(PointerAction::Down, x, y); if (window && captured.get()) SetCapture(window); break;
-        case WM_LBUTTONUP: pointer(PointerAction::Up, x, y); if (window && GetCapture() == window) ReleaseCapture(); break;
+        case WM_LBUTTONDOWN: pointer(PointerAction::Down, x, y); break;
+        case WM_LBUTTONUP: pointer(PointerAction::Up, x, y); break;
+        case WM_MOUSEWHEEL:
+        {
+            POINT point{ short(LOWORD(l)), short(HIWORD(l)) };
+            if (window) ScreenToClient(window, &point);
+            pointer(PointerAction::Wheel, float(point.x / scale), float(point.y / scale), short(HIWORD(w)));
+            break;
+        }
         case WM_MOUSEMOVE: pointer(PointerAction::Move, x, y); break;
-        case WM_CAPTURECHANGED: if (captured.get()) pointer(PointerAction::Lost, x, y); break;
+        case WM_CAPTURECHANGED: pointer(PointerAction::Lost, x, y); break;
         case WM_KILLFOCUS: focus(nullptr, xaml::FocusState::Unfocused); break;
         case WM_DESTROY: close(); break;
         default: return false;
