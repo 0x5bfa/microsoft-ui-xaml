@@ -4,7 +4,6 @@
 #requires -Version 7.4
 [CmdletBinding(DefaultParameterSetName='Compare')]
 param(
-    [Parameter(Mandatory)][string] $ProductRoot,
     [Parameter(Mandatory)][string] $Snapshot,
     [Parameter(Mandatory)][string] $Client,
     [Parameter(Mandatory,ParameterSetName='Compare')][string] $Candidate,
@@ -20,39 +19,17 @@ if (Test-Path $Output) { throw "Use a new result directory: $Output" }
 if (!$BaselineOnly) { $Candidate = (Resolve-Path "$Candidate\WinUI.Candidate.dll").Path }
 $package = Get-Content "$Snapshot\product.json" -Raw | ConvertFrom-Json
 if ($package.Machine -ne 'Amd64') { throw 'The client requires x64 metadata' }
-$interop = @(Get-ChildItem "$ProductRoot\packages\microsoft.frameworkudk\*\include\winrt\Microsoft.UI.Interop.h")
-if ($interop.Count -ne 1) { throw 'Expected one FrameworkUdk projection' }
-$vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
-$vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
-$vc = "$vs\VC\Tools\MSVC\$(Get-Content "$vs\VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt" -First 1)"
-$kit = "${env:ProgramFiles(x86)}\Windows Kits\10"
-$v = '10.0.26100.0'
-$original = @{Path=$env:Path; Include=$env:Include; Lib=$env:Lib}
-[void][IO.Directory]::CreateDirectory($Output)
-Push-Location $Output
-try {
-    $env:Path = "$vc\bin\Hostx64\x64;$kit\bin\$v\x64;$env:Path"
-    $env:Include = "$vc\include;$kit\Include\$v\ucrt;$kit\Include\$v\um;$kit\Include\$v\shared;$kit\Include\$v\winrt"
-    $env:Lib = "$vc\lib\x64;$kit\Lib\$v\um\x64;$kit\Lib\$v\ucrt\x64"
-    cl.exe /nologo /std:c++20 /EHsc /permissive- /Zc:__cplusplus /W3 /bigobj /Od /MD `
-        "/I$Client\obj\projection" "/I$Client\obj\generated" "/I$Client\obj" "/I$($interop[0].Directory.Parent.FullName)" `
-        "$PSScriptRoot\IslandApp\IslandApp.cpp" "$PSScriptRoot\IslandApp\Metadata.cpp" /link runtimeobject.lib windowsapp.lib ole32.lib user32.lib oleaut32.lib uiautomationcore.lib d3d11.lib
-    mt.exe -nologo -manifest "$Client\obj\LegacyApp.manifest" "-outputresource:IslandApp.exe;#1"
-} finally {
-    Pop-Location
-    foreach ($key in $original.Keys) { [Environment]::SetEnvironmentVariable($key, $original[$key]) }
-}
-
-$themes = "$ProductRoot\BuildOutput\obj\amd64chk\src\controls\dll\generated\Themes"
+$themes = "$Snapshot\themes"
+$expectedThemes = Get-Content -LiteralPath "$Snapshot\themes.json" -Raw | ConvertFrom-Json -AsHashtable
 $files = @('themeresources','generic','themeresources_perf2026','generic_perf2026')
 if ($package.Channel -eq 'Preview') { $files += 'compact_themeresources' }
 $hashes = @{}
-foreach ($name in $files) { $hashes[$name] = (Get-FileHash -LiteralPath "$themes\$name.xbf").Hash }
+foreach ($name in $files) { $hashes[$name] = $expectedThemes[$name] }
 
-$system = "$ProductRoot\BuildOutput\obj\amd64chk\dxaml\xcp\dxaml\themes\autogen"
+$system = "$themes\System"
 $systemHashes = @{}
 foreach ($item in 'ThemeResources','Styles') {
-    $systemHashes[$item] = (Get-FileHash -LiteralPath "$system\$item.xbf").Hash
+    $systemHashes[$item] = $expectedThemes["System/$item"]
 }
 
 function Compare-ButtonPixels([string] $Scenario, [string[]] $Lines) {
@@ -102,7 +79,7 @@ function Invoke-IslandClient([string] $Name, [string[]] $Arguments) {
         if ((Get-FileHash -LiteralPath $path).Hash -cne $file.Sha256) { throw "Hash mismatch for $relative" }
     }
     if ($Name -eq 'old') { Copy-Item "$dir\Microsoft.UI.Xaml.Controls.pri" "$dir\resources.pri" }
-    Copy-Item "$Output\IslandApp.exe","$Client\obj\generated\Custom.xbf","$Client\obj\generated\Scene.xbf" $dir
+    Copy-Item "$Client\app\IslandApp.exe","$Client\app\Custom.xbf","$Client\app\Scene.xbf" $dir
     $folder = "$dir\Microsoft.UI.Xaml\Themes"
     [void][IO.Directory]::CreateDirectory($folder)
     foreach ($item in $hashes.Keys) {
