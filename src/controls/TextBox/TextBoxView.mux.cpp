@@ -203,6 +203,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         auto result = Control::ArrangeOverride(size);
         move_caret();
+        if (inputWindow) position_ime();
         update_state(false);
         return result;
     }

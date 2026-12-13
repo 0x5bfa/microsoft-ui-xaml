@@ -36,7 +36,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             return;
         }
         // BeforeTextChanging observes the old public value. A nested edit supersedes this one.
-        if (!allow_text(state.text) || Text() != old) return;
+        if (action != Action::Compose && (!allow_text(state.text) || Text() != old)) return;
         if ((action == Action::Undo && undo.empty()) || (action == Action::Redo && redo.empty())) return;
         edit = Edit{ action, state.anchor, state.caret };
         struct Reset { std::optional<Edit>& value; ~Reset() { value.reset(); } } reset{ edit };
@@ -73,7 +73,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             State previous{ unbox_value_or<hstring>(old, hstring{}), anchor, caret };
             switch (operation.action)
             {
+            case Action::Compose:
+                break;
             case Action::Assign:
+                composition.reset();
                 undo.clear();
                 redo.clear();
                 break;
@@ -104,11 +107,21 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             queue_event<Controls::TextChangedEventHandler>(L"Microsoft.UI.Xaml.Controls.TextBox.TextChanged",
                 self(), make<TextChangedEventArgs>(self()));
             if (auto current = peer.get())
+            {
                 current.RaiseAutomationEvent(Automation::Peers::AutomationEvents::TextPatternOnTextChanged);
+                current.RaisePropertyChangedEvent(Automation::ValuePatternIdentifiers::ValueProperty(), old, next);
+            }
             if (Text() == unbox_value_or<hstring>(next, hstring{}) && anchor == previous.anchor && caret == previous.caret)
                 select(operation.anchor, operation.caret);
             return;
         }
+        if (&key == &IsReadOnlyDescriptor)
+        {
+            if (auto current = peer.get())
+                current.RaisePropertyChangedEvent(Automation::ValuePatternIdentifiers::IsReadOnlyProperty(), old, next);
+            if (IsReadOnly()) end_composition();
+        }
+        if (&key == &InputScopeDescriptor && inputWindow) input_scope();
         if (&key == &TextAlignmentDescriptor)
             update(HorizontalTextAlignmentDescriptor, Source::Local, next);
         else if (&key == &HorizontalTextAlignmentDescriptor)

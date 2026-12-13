@@ -55,6 +55,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void TextBox::OnGotFocus(Xaml::RoutedEventArgs const&)
     {
+        attach_input();
         reveal = true;
         refresh_selection();
         update_state(true);
@@ -63,6 +64,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void TextBox::OnLostFocus(Xaml::RoutedEventArgs const&)
     {
+        detach_input();
+        end_composition();
+        candidate_changed(false);
         surrogate = 0;
         refresh_selection();
         update_state(true);
@@ -83,7 +87,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void TextBox::OnKeyDown(Input::KeyRoutedEventArgs const& args)
     {
-        if (args.Handled() || !IsEnabled() || (GetKeyState(VK_MENU) & 0x8000)) return;
+        if (args.Handled() || !IsEnabled() || composition || (GetKeyState(VK_MENU) & 0x8000)) return;
         auto key = args.Key();
         bool ctrl = (GetKeyState(VK_CONTROL) & 0x8000) != 0;
         bool shift = (GetKeyState(VK_SHIFT) & 0x8000) != 0;

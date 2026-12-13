@@ -9,6 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct TextBox : generated::TextBoxT<TextBox>
     {
+        ~TextBox();
         using Point = winrt::Windows::Foundation::Point;
         using Strings = winrt::Windows::Foundation::Collections::IVectorView<hstring>;
         using PointerArgs = Input::PointerRoutedEventArgs;
@@ -59,10 +60,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void OnRightTapped(Input::RightTappedRoutedEventArgs const&) override;
         int32_t hit(Point);
         Rect character(int32_t, bool);
+        int32_t insertion_point() const { return caret; }
+        std::optional<std::pair<int32_t, int32_t>> composition_range(bool target);
 
     private:
         struct State { hstring text; int32_t anchor{}, caret{}; };
-        enum class Action { Assign, Replace, Undo, Redo };
+        enum class Action { Assign, Replace, Undo, Redo, Compose };
         struct Edit { Action action; int32_t anchor, caret; };
         void apply(State const&, Action);
         bool allow_text(hstring const&);
@@ -74,12 +77,26 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void refresh();
         void refresh_selection();
         void move_caret();
+        void attach_input();
+        void detach_input() noexcept;
+        void position_ime();
+        void input_scope();
+        void start_composition();
+        void compose(hstring const&, int32_t, bool);
+        void end_composition();
+        void candidate_changed(bool);
+        bool input_message(UINT, WPARAM, LPARAM);
+        static LRESULT CALLBACK input_proc(HWND, UINT, WPARAM, LPARAM, UINT_PTR, DWORD_PTR) noexcept;
         Controls::TextBlock display();
         int32_t anchor{}, caret{};
         wchar_t surrogate{};
         bool reverting{}, canceled{}, reveal{}, changing{}, selecting{};
         std::optional<uint32_t> pointer;
         std::optional<Edit> edit;
+        HWND inputWindow{};
+        std::optional<State> composition;
+        int32_t compositionStart{}, compositionLength{};
+        Rect candidateBounds{};
         std::vector<State> undo, redo;
         mux::runtime::tracker_ref<Controls::TextBlock> presenter{ tracking };
         weak_ref<Controls::ScrollViewer> scroller;
