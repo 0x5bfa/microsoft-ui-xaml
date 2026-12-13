@@ -11,6 +11,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
     struct ScrollPresenter : generated::ScrollPresenterT<ScrollPresenter>
     {
         static auto DefaultContentOrientation() { return ScrollingContentOrientation::Both; }
+        static auto DefaultHorizontalScrollChainMode() { return ScrollingChainMode::Auto; }
+        static auto DefaultVerticalScrollChainMode() { return ScrollingChainMode::Auto; }
+        static auto DefaultHorizontalScrollRailMode() { return ScrollingRailMode::Enabled; }
+        static auto DefaultVerticalScrollRailMode() { return ScrollingRailMode::Enabled; }
+        static auto DefaultZoomChainMode() { return ScrollingChainMode::Auto; }
+        static auto DefaultIgnoredInputKinds() { return ScrollingInputKinds::None; }
+        static double DefaultHorizontalAnchorRatio() { return 0.; }
+        static double DefaultVerticalAnchorRatio() { return 0.; }
+        static bool DefaultCanContentRenderOutsideBounds() { return false; }
         static auto DefaultHorizontalScrollMode() { return ScrollingScrollMode::Auto; }
         static auto DefaultVerticalScrollMode() { return ScrollingScrollMode::Auto; }
         static auto DefaultComputedHorizontalScrollMode() { return ScrollingScrollMode::Disabled; }
