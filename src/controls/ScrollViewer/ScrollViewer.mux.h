@@ -33,6 +33,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         static bool DefaultBringIntoViewOnFocusChange() { return true; }
         static auto DefaultZoomMode() { return Controls::ZoomMode::Enabled; }
         ~ScrollViewer();
+        void changing_root(bool) override;
         Peer OnCreateAutomationPeer() override;
         Object initial(Property const&) override;
         void OnKeyDown(Input::KeyRoutedEventArgs const&) override;
@@ -71,6 +72,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         UI::Composition::Interactions::VisualInteractionSource input{ nullptr };
         UI::Composition::CompositionPropertySet boundsData{ nullptr };
         void sync_input();
+        void release_input() noexcept;
         bool manipulating();
         std::optional<double> dragStart[2];
         double snap(bool horizontal, double position, std::optional<double> origin = std::nullopt, float scale = 0);

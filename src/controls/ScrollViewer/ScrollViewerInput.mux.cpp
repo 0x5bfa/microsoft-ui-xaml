@@ -4,6 +4,7 @@
 #include "Runtime.h"
 #include "controls/ScrollViewer/ScrollViewer.mux.h"
 #include "controls/ScrollViewerView/ScrollViewerView.mux.h"
+#include "controls/ScrollViewerViewChangedEventArgs/ScrollViewerViewChangedEventArgs.mux.h"
 #include "runtime/WinRT/Host.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
@@ -69,6 +70,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void RequestIgnored(InteractionTracker const&, InteractionTrackerRequestIgnoredArgs const&) {}
         void CustomAnimationStateEntered(InteractionTracker const&, InteractionTrackerCustomAnimationStateEnteredArgs const&) {}
 
+        void detach()
+        {
+            owner = {};
+            origin = nullptr;
+            prediction = nullptr;
+        }
+
         View origin{ nullptr };
 
     private:
@@ -94,12 +102,46 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     ScrollViewer::~ScrollViewer()
     {
+        release_input();
+    }
+
+    void ScrollViewer::changing_root(bool connected)
+    {
+        ContentControl::changing_root(connected);
+        if (connected) return;
+        bool active = manipulating();
+        bool intermediate = active || timer || dragStart[0] || dragStart[1];
+        release_input();
+        if (intermediate)
+        {
+            auto view = self().as<Controls::ScrollViewer>();
+            using Changed = Controls::ScrollViewerViewChangedEventArgs;
+            raise<winrt::Windows::Foundation::EventHandler<Changed>>(L"Microsoft.UI.Xaml.Controls.ScrollViewer.ViewChanged",
+                view, make<ScrollViewerViewChangedEventArgs>(false));
+            if (active)
+                raise<winrt::Windows::Foundation::EventHandler<Object>>(
+                    L"Microsoft.UI.Xaml.Controls.ScrollViewer.DirectManipulationCompleted", view, Object{ nullptr });
+        }
+    }
+
+    void ScrollViewer::release_input() noexcept
+    {
+        // Tracker callbacks can outlive their island. Disconnect the old owner
+        // before another root can provide a visual for the same ScrollViewer.
+        if (interaction) get_self<Interaction>(interaction)->detach();
         try
         {
             if (timer) timer.Stop();
             if (tracker) tracker.InteractionSources().RemoveAll();
         }
         catch (hresult_error const&) { /* The island may already be closed. */ }
+        timer = nullptr;
+        input = nullptr;
+        tracker = nullptr;
+        interaction = nullptr;
+        boundsData = nullptr;
+        dragStart[0].reset();
+        dragStart[1].reset();
     }
 
     void ScrollViewer::sync_input()
