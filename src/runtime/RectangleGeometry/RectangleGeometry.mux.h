@@ -9,10 +9,5 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {
     struct RectangleGeometry : generated::RectangleGeometryT<RectangleGeometry>
     {
-        Geometry::Rect Bounds() override
-        {
-            if (auto transform = Transform()) return transform.TransformBounds(Rect());
-            return Rect();
-        }
     };
 }

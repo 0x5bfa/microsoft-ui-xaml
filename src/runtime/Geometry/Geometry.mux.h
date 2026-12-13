@@ -10,8 +10,8 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
     struct Geometry : generated::GeometryT<Geometry>
     {
         using Rect = winrt::Windows::Foundation::Rect;
-        static Media::Geometry Empty() { return Media::RectangleGeometry(); }
-        static double StandardFlatteningTolerance() { return .25; }
-        virtual Rect Bounds() { return {}; }
+        static Media::Geometry Empty() { return Media::PathGeometry(); }
+        static double StandardFlatteningTolerance() { return D2D1_DEFAULT_FLATTENING_TOLERANCE; }
+        Rect Bounds();
     };
 }
