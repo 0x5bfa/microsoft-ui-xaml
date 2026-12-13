@@ -1,0 +1,228 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+#include "Runtime.h"
+#include "WinUI.types.g.h"
+
+namespace winrt::Microsoft::UI::Xaml::implementation
+{
+    using namespace mux::runtime;
+
+    void UIElement::BrushSubscription::disconnect() noexcept
+    {
+        try
+        {
+            if (auto value = brush.get())
+            {
+                value.UnregisterPropertyChangedCallback(Media::Brush::OpacityProperty(), opacity);
+                if (color) value.UnregisterPropertyChangedCallback(Media::SolidColorBrush::ColorProperty(), color);
+            }
+        }
+        catch (hresult_error const&) { /* The brush has disconnected. */ }
+    }
+
+    UIElement::~UIElement()
+    {
+        for (auto& [key, entry] : brushes) entry.disconnect();
+    }
+
+    void UIElement::replaced(Property const& key, Object const&, Object const& next)
+    {
+        if (auto it = brushes.find(&key); it != brushes.end())
+        {
+            it->second.disconnect();
+            brushes.erase(it);
+        }
+        if (key.excludedFromVisualTree || !next) return;
+        if (auto brush = next.try_as<Media::Brush>())
+        {
+            auto& entry = brushes[&key];
+            entry.brush = brush;
+            Xaml::DependencyPropertyChangedCallback invalidate = [weak = get_weak()](auto&, auto&)
+            {
+                if (auto target = weak.get()) target->InvalidateMeasure();
+            };
+            entry.opacity = brush.RegisterPropertyChangedCallback(Media::Brush::OpacityProperty(), invalidate);
+            if (brush.try_as<Media::SolidColorBrush>())
+                entry.color = brush.RegisterPropertyChangedCallback(Media::SolidColorBrush::ColorProperty(), invalidate);
+        }
+    }
+
+    void UIElement::changed(Property const&) { InvalidateMeasure(); }
+
+    void UIElement::validate_child(Visual const& value)
+    {
+        if (!value || node(value).parent.get() || value.XamlRoot()) throw hresult_invalid_argument();
+        for (auto current = self(); current; current = node(current).parent.get())
+            if (current == value) throw hresult_invalid_argument();
+    }
+
+    void UIElement::adopt(Visual const& value)
+    {
+        auto& child = node(value);
+        child.parent = self();
+        child.context_changed();
+        child.connect(root.get());
+        InvalidateMeasure();
+    }
+
+    void UIElement::orphan(Visual const& value)
+    {
+        auto& child = node(value);
+        child.connect(nullptr);
+        child.parent = {};
+        child.context_changed();
+        InvalidateMeasure();
+    }
+
+    void UIElement::connect(Xaml::XamlRoot const& value)
+    {
+        if (root.get() == value) return;
+        if (auto old = host()) old->leaving(self());
+        root = value;
+        if (value) prepare();
+        for (auto const& child : children()) node(child).connect(value);
+        loaded(!!value);
+    }
+
+    void FrameworkElement::loaded(bool live)
+    {
+        auto args = make_self<RoutedEventArgs>();
+        args->original.set(self());
+        raise<Xaml::RoutedEventHandler>(live ? L"Microsoft.UI.Xaml.FrameworkElement.Loaded" :
+            L"Microsoft.UI.Xaml.FrameworkElement.Unloaded", self(), args.as<Xaml::RoutedEventArgs>());
+    }
+
+    Object FrameworkElement::FindName(hstring const& name)
+    {
+        if (Name() == name && !name.empty()) return self();
+        for (auto& child : children())
+            if (auto fe = child.try_as<Element>())
+                if (auto result = fe.FindName(name)) return result;
+        return nullptr;
+    }
+
+    Host* UIElement::host()
+    {
+        auto value = root.get();
+        return value ? get_self<implementation::XamlRoot>(value)->host : nullptr;
+    }
+
+    void UIElement::XamlRoot(Xaml::XamlRoot const& value)
+    {
+        if (parent.get() || (root.get() && value && root.get() != value)) throw hresult_invalid_argument();
+        connect(value);
+    }
+
+    double UIElement::RasterizationScale() { return root.get() ? root.get().RasterizationScale() : 1; }
+    void UIElement::RasterizationScale(double scale)
+    {
+        if (!host()) throw hresult_illegal_method_call();
+        host()->resize(root.get().Size(), scale);
+    }
+
+    void UIElement::InvalidateMeasure()
+    {
+        tracking.check_thread();
+        if (auto owner = host()) owner->invalidate();
+    }
+
+    void UIElement::UpdateLayout() { if (auto owner = host()) owner->render(); }
+
+    void UIElement::Measure(Size const& size)
+    {
+        tracking.check_thread();
+        if (measuring || !(size.Width >= 0 && size.Height >= 0)) throw hresult_invalid_argument();
+        measuring = true;
+        try
+        {
+            prepare();
+            desired = Visibility() == Xaml::Visibility::Collapsed ? Size{} : measure_core(size);
+        }
+        catch (...) { measuring = false; throw; }
+        measuring = false;
+    }
+
+    void UIElement::Arrange(Rect const& rect)
+    {
+        tracking.check_thread();
+        if (arranging || !(rect.Width >= 0 && rect.Height >= 0) || !std::isfinite(rect.Width + rect.Height))
+            throw hresult_invalid_argument();
+        arranging = true;
+        try { arrange_core(Visibility() == Xaml::Visibility::Collapsed ? Rect{} : rect); }
+        catch (...) { arranging = false; throw; }
+        arranging = false;
+    }
+
+    Rect UIElement::absolute()
+    {
+        auto rect = bounds;
+        for (auto value = parent.get(); value; value = node(value).parent.get())
+        {
+            rect.X += node(value).bounds.X;
+            rect.Y += node(value).bounds.Y;
+        }
+        return rect;
+    }
+
+    static float dimension(double offered, double requested, double minimum, double maximum)
+    {
+        return float(std::max(minimum, std::min(maximum, std::isnan(requested) ? offered : requested)));
+    }
+
+    Size FrameworkElement::measure_core(Size size)
+    {
+        auto m = Margin();
+        float x = float(m.Left + m.Right), y = float(m.Top + m.Bottom);
+        auto result = overridable().MeasureOverride({
+            dimension(size.Width - x, Width(), MinWidth(), MaxWidth()),
+            dimension(size.Height - y, Height(), MinHeight(), MaxHeight()) });
+        return { std::clamp(dimension(result.Width, Width(), MinWidth(), MaxWidth()) + x, 0.f, size.Width),
+            std::clamp(dimension(result.Height, Height(), MinHeight(), MaxHeight()) + y, 0.f, size.Height) };
+    }
+
+    void FrameworkElement::arrange_core(Rect const& rect)
+    {
+        auto m = Margin();
+        auto w = float(m.Left + m.Right), h = float(m.Top + m.Bottom);
+        auto x = std::max(0.f, rect.Width - w), y = std::max(0.f, rect.Height - h);
+        auto horizontal = HorizontalAlignment();
+        auto vertical = VerticalAlignment();
+        auto result = overridable().ArrangeOverride({
+            dimension(horizontal == Xaml::HorizontalAlignment::Stretch ? x : desired.Width - w, Width(), MinWidth(), MaxWidth()),
+            dimension(vertical == Xaml::VerticalAlignment::Stretch ? y : desired.Height - h, Height(), MinHeight(), MaxHeight()) });
+        if (Visibility() == Xaml::Visibility::Collapsed) result = {};
+        x = (x - result.Width) * (horizontal == Xaml::HorizontalAlignment::Left ? 0.f :
+            horizontal == Xaml::HorizontalAlignment::Right ? 1.f : .5f);
+        y = (y - result.Height) * (vertical == Xaml::VerticalAlignment::Top ? 0.f :
+            vertical == Xaml::VerticalAlignment::Bottom ? 1.f : .5f);
+        bounds = { rect.X + float(m.Left) + x, rect.Y + float(m.Top) + y, result.Width, result.Height };
+        update(ActualWidthDescriptor, Source::Inherited, box_value(double(result.Width)));
+        update(ActualHeightDescriptor, Source::Inherited, box_value(double(result.Height)));
+        raise<winrt::Windows::Foundation::EventHandler<Object>>(
+            L"Microsoft.UI.Xaml.FrameworkElement.LayoutUpdated", self(), Object{ nullptr });
+    }
+
+    Size FrameworkElement::MeasureOverride(Size const& size)
+    {
+        auto m = inset();
+        Size result{};
+        auto w = float(m.Left + m.Right), h = float(m.Top + m.Bottom);
+        for (auto const& child : children())
+        {
+            child.Measure({ std::max(0.f, size.Width - w), std::max(0.f, size.Height - h) });
+            result.Width = std::max(result.Width, child.DesiredSize().Width);
+            result.Height = std::max(result.Height, child.DesiredSize().Height);
+        }
+        return { result.Width + w, result.Height + h };
+    }
+
+    Size FrameworkElement::ArrangeOverride(Size const& size)
+    {
+        auto m = inset();
+        for (auto& child : children())
+            child.Arrange({ float(m.Left), float(m.Top), std::max(0.f, size.Width - float(m.Left + m.Right)),
+                std::max(0.f, size.Height - float(m.Top + m.Bottom)) });
+        return size;
+    }
+}

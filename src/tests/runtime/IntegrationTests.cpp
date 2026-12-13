@@ -1,0 +1,424 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+#include "Runtime.h"
+#include "WinUI.types.g.h"
+
+#include <cstdio>
+#include <thread>
+#include <barrier>
+
+namespace
+{
+    using namespace winrt;
+    using namespace mux::runtime;
+    namespace ui = winrt::Microsoft::UI::Xaml;
+    namespace controls = ui::Controls;
+    namespace peers = ui::Automation::Peers;
+    namespace media = ui::Media;
+    using Handler = winrt::Windows::Foundation::EventHandler<Object>;
+
+    void check(bool result, int line)
+    {
+        if (!result)
+        {
+            std::fprintf(stderr, "Integration check failed at line %d\n", line);
+            throw hresult_error(E_FAIL);
+        }
+    }
+#define CHECK(...) check(!!(__VA_ARGS__), __LINE__)
+
+    void tree()
+    {
+        controls::Grid a, b;
+        controls::Border first, second, container;
+        controls::Button button;
+        first.Width(28);
+        second.Width(64);
+        a.DataContext(first);
+        b.DataContext(second);
+        a.Children().Append(container);
+        container.Child(button);
+        CHECK(button.DataContext() == first && !button.Parent());
+        auto context = ui::FrameworkElement::DataContextProperty();
+        button.DataContext(nullptr);
+        CHECK(!button.ReadLocalValue(context) && !button.DataContext());
+        button.ClearValue(context);
+        CHECK(button.DataContext() == first && button.ReadLocalValue(context) == ui::DependencyProperty::UnsetValue());
+
+        auto width = ui::FrameworkElement::WidthProperty();
+        ui::Data::Binding binding;
+        binding.Path(ui::PropertyPath(L"Width"));
+        binding.Mode(ui::Data::BindingMode::TwoWay);
+        binding.FallbackValue(box_value(7.));
+        button.SetBinding(width, binding);
+        CHECK(button.Width() == 28);
+        first.Width(30);
+        CHECK(button.Width() == 30);
+        button.Width(39);
+        CHECK(first.Width() == 39);
+        a.Children().Clear();
+        CHECK(button.Width() == 7 && !button.DataContext());
+        b.Children().Append(container);
+        first.Width(84);
+        CHECK(button.Width() == 64);
+        second.Width(55);
+        CHECK(button.Width() == 55);
+        button.ClearValue(width);
+        second.Width(40);
+        CHECK(!button.GetBindingExpression(width) && std::isnan(button.Width()));
+        ui::Style style({ L"Microsoft.UI.Xaml.Controls.Button", winrt::Windows::UI::Xaml::Interop::TypeKind::Metadata });
+        style.Setters().Append(ui::Setter(width, box_value(24.)));
+        button.Style(style);
+        CHECK(style.IsSealed() && button.Width() == 24);
+        button.Width(48);
+        CHECK(button.Width() == 48);
+        button.ClearValue(width);
+        CHECK(button.Width() == 24);
+        auto& node = ui::implementation::UIElement::node(button);
+        node.update(descriptor(width), ui::implementation::DependencyObject::Source::Animation, box_value(72.));
+        CHECK(button.Width() == 72 && unbox_value<double>(button.GetAnimationBaseValue(width)) == 24);
+        node.update(descriptor(width), ui::implementation::DependencyObject::Source::Animation, std::nullopt);
+        CHECK(button.Width() == 24);
+
+        auto key = box_value(L"spacing");
+        b.Resources().Insert(key, box_value(12.));
+        auto height = ui::FrameworkElement::HeightProperty();
+        if (auto feature = button.try_as<ui::IFrameworkElementFeature_ExperimentalApi>())
+        {
+            feature.SetThemeResourceBinding(height, L"spacing");
+            std::puts("theme resources via experimental WinRT interface");
+        }
+        else
+        {
+            // The Final component deliberately omits the experimental interface.
+            // Drive the same resource resolver without exposing it in the ABI.
+            get_self<ui::implementation::FrameworkElement>(button.as<ui::FrameworkElement>())->SetThemeResourceBinding(height, L"spacing");
+            std::puts("theme resources via internal resolver");
+        }
+        CHECK(button.Height() == 12);
+        b.Resources().Insert(box_value(L"spacing"), box_value(18.));
+        CHECK(button.Height() == 18);
+        b.Resources().Remove(key);
+        CHECK(std::isnan(button.Height()));
+        try { a.Children().Append(button); CHECK(false); }
+        catch (hresult_invalid_argument const&) {}
+        CHECK(!a.Children().Size() && container.Child() == button);
+        auto weak = make_weak(button);
+        container.Child(nullptr);
+        button = nullptr;
+        CHECK(!weak.get());
+    }
+
+    void layout()
+    {
+        controls::Grid grid;
+        controls::ColumnDefinition fixed, rest;
+        fixed.Width({ 20, ui::GridUnitType::Pixel });
+        grid.ColumnDefinitions().Append(fixed);
+        grid.ColumnDefinitions().Append(rest);
+        grid.ColumnSpacing(4);
+        controls::Border border;
+        border.BorderThickness({ 1, 1, 1, 1 });
+        border.BorderBrush(media::SolidColorBrush({ 255, 255, 0, 0 }));
+        border.Background(media::SolidColorBrush({ 255, 0, 150, 0 }));
+        grid.Children().Append(border);
+        controls::Grid::SetColumn(border, 1);
+        CHECK(controls::Grid::GetColumnSpan(border) == 1 && controls::Grid::GetRowSpan(border) == 1);
+        Host host({ 80, 50 });
+        host.content(grid);
+        host.render();
+        CHECK(border.Parent() == grid && border.XamlRoot() == host.root && border.IsLoaded());
+        CHECK(fixed.ActualWidth() == 20 && rest.ActualWidth() == 56);
+        CHECK(border.ActualWidth() == 56 && border.ActualOffset().x == 24);
+        CHECK(host.frame.pixels[23] == 0 && host.frame.pixels[24] == 0xffff0000);
+        CHECK(host.frame.pixels[80 + 25] == 0xff009600);
+        auto brush = border.Background().as<media::SolidColorBrush>();
+        brush.Color({ 255, 0, 0, 240 });
+        CHECK(host.dirty);
+        host.render();
+        CHECK(host.frame.pixels[80 + 25] == 0xff0000f0);
+        border.Background(nullptr);
+        host.render();
+        brush.Opacity(.3);
+        CHECK(!host.dirty);
+        fixed.Width({ 30, ui::GridUnitType::Pixel });
+        CHECK(host.dirty);
+        host.render();
+        CHECK(border.ActualWidth() == 46);
+        int changes{};
+        auto token = host.root.Changed([&](auto const& root, auto const& args)
+        {
+            CHECK(root == host.root && args);
+            ++changes;
+        });
+        host.resize({ 100, 60 }, 1.5);
+        host.root.Changed(token);
+        CHECK(changes == 1);
+        host.render();
+        CHECK(host.frame.width == 150 && host.frame.height == 90 && border.ActualWidth() == 66);
+        host.close();
+        CHECK(!border.Parent() && !border.XamlRoot() && !border.IsLoaded());
+    }
+
+    struct Command : implements<Command, ui::Input::ICommand>
+    {
+        explicit Command(std::string& log) : log(log) {}
+        bool CanExecute(Object const&) { return enabled; }
+        void Execute(Object const& arg) { CHECK(unbox_value<int>(arg) == 42); log += 'E'; }
+        event_token CanExecuteChanged(Handler const& value) { return changed.add(value); }
+        void CanExecuteChanged(event_token const& token) noexcept { changed.remove(token); }
+        void enable(bool value) { enabled = value; changed(nullptr, nullptr); }
+        std::string& log;
+        event<Handler> changed;
+        bool enabled{ true };
+    };
+
+    void interaction()
+    {
+        std::string events;
+        auto cmd = make_self<Command>(events);
+        controls::Button button;
+        button.CommandParameter(box_value(42));
+        button.Command(cmd.as<ui::Input::ICommand>());
+        button.Content(box_value(L"Inspect"));
+        controls::ControlTemplate blueprint;
+        int builds{};
+        get_self<controls::implementation::ControlTemplate>(blueprint)->build = [&](auto const&)
+        {
+            ++builds;
+            controls::Border child;
+            child.Name(L"part");
+            return child;
+        };
+        button.Template(blueprint);
+        CHECK(button.ApplyTemplate() && !button.ApplyTemplate() && builds == 1);
+        auto part = button.FindName(L"part").as<controls::Border>();
+        CHECK(part == button.ContentTemplateRoot());
+        button.Template(nullptr);
+        CHECK(!button.FindName(L"part") && !part.Parent());
+
+        controls::Grid grid;
+        grid.Children().Append(button);
+        Host host({ 120, 60 });
+        host.content(grid);
+        host.render();
+        button.Click([&](auto const&, auto const& args)
+        {
+            CHECK(args.OriginalSource() == button);
+            events += 'C';
+        });
+        grid.PreviewKeyDown([&](auto const&, auto const& args)
+        {
+            CHECK(args.OriginalSource() == button);
+            events += 'P';
+        });
+        grid.KeyDown([&](auto const&, auto const&) { events += 'B'; });
+        button.KeyDown([&](auto const&, auto const&) { events += 'K'; });
+        CHECK(button.Focus(ui::FocusState::Keyboard));
+        host.key(Key::A, true);
+        CHECK(events == "PKB");
+        events.clear();
+        host.key(Key::Space, true);
+        CHECK(button.IsPressed() && events == "P");
+        host.key(Key::Space, false);
+        CHECK(!button.IsPressed() && events == "PCE");
+        events.clear();
+        int taps{}, lost{};
+        auto tapped = grid.Tapped([&](auto const&, auto const& args)
+        {
+            auto point = args.GetPosition(button);
+            CHECK(args.OriginalSource() == button && point.X == 20 && point.Y == 10);
+            ++taps;
+        });
+        button.PointerCaptureLost([&](auto const&, auto const& args)
+        {
+            CHECK(args.Pointer().PointerId() == 1);
+            ++lost;
+        });
+        host.message(WM_LBUTTONDOWN, 0, MAKELPARAM(20, 10));
+        CHECK(button.PointerCaptures().Size() == 1 && button.PointerCaptures().GetAt(0).IsInContact());
+        CHECK(button.IsPointerOver() && button.IsPressed());
+        host.message(WM_LBUTTONUP, 0, MAKELPARAM(20, 10));
+        CHECK(!button.IsPressed() && events == "CE" && taps == 1 && lost == 1);
+        grid.Tapped(tapped);
+        cmd->enable(false);
+        CHECK(!button.IsEnabled());
+        host.pointer(PointerAction::Down, 10, 10);
+        host.pointer(PointerAction::Up, 10, 10);
+        CHECK(events == "CE");
+        cmd->enable(true);
+        auto peer = peers::FrameworkElementAutomationPeer::CreatePeerForElement(button);
+        CHECK(peer && peer == peers::FrameworkElementAutomationPeer::FromElement(button));
+        CHECK(peer.GetName() == L"Inspect" && peer.GetClassName() == L"Button" && peer.IsEnabled());
+        auto provider = peer.GetPattern(peers::PatternInterface::Invoke).as<ui::Automation::Provider::IInvokeProvider>();
+        provider.Invoke();
+        CHECK(events == "CECE");
+        controls::Flyout flyout;
+        button.Flyout(flyout);
+        provider.Invoke();
+        CHECK(flyout.IsOpen() && flyout.XamlRoot() == host.root);
+        flyout.Hide();
+        CHECK(!flyout.IsOpen());
+        host.pointer(PointerAction::Down, 10, 10);
+        grid.Children().Clear();
+        CHECK(!button.IsPressed() && !host.captured.get() && !host.focused.get());
+        auto weak = make_weak(button);
+        button = nullptr;
+        CHECK(!weak.get() && !peer.IsEnabled());
+        cmd->enable(false);
+    }
+
+    void navigation()
+    {
+        controls::NavigationView nav;
+        controls::NavigationViewItem a, b;
+        a.Content(box_value(L"A"));
+        b.Content(box_value(L"B"));
+        nav.MenuItems().Append(a);
+        nav.MenuItems().Append(b);
+        std::string log;
+        nav.ItemInvoked([&](auto const&, auto const& args)
+        {
+            CHECK(args.InvokedItemContainer() == a && unbox_value<hstring>(args.InvokedItem()) == L"A");
+            log += 'I';
+        });
+        nav.SelectionChanged([&](auto const&, auto const& args)
+        {
+            CHECK(args.SelectedItem() == nav.SelectedItem());
+            log += 'S';
+        });
+        Host host({ 120, 90 });
+        host.content(nav);
+        CHECK(nav.Focus(ui::FocusState::Keyboard));
+        host.key(Key::Enter, true);
+        CHECK(log == "IS" && nav.SelectedItem() == a && a.IsSelected());
+        host.key(Key::Enter, true);
+        CHECK(log == "ISI");
+        host.key(Key::Down, true);
+        CHECK(log == "ISIS" && nav.SelectedItem() == b && !a.IsSelected() && b.IsSelected());
+        host.pointer(PointerAction::Down, 10, 10);
+        host.pointer(PointerAction::Up, 10, 10);
+        CHECK(log == "ISISIS" && nav.SelectedItem() == a && !nav.IsPaneOpen());
+        auto peer = peers::FrameworkElementAutomationPeer::CreatePeerForElement(nav);
+        CHECK(peer && peer.GetClassName() == L"NavigationView");
+        controls::Primitives::ToggleButton toggle;
+        host.content(toggle);
+        int checked{};
+        toggle.Checked([&](auto const&, auto const&) { ++checked; });
+        toggle.Focus(ui::FocusState::Keyboard);
+        host.key(Key::Enter, true);
+        CHECK(checked == 1 && toggle.IsChecked().Value());
+        host.key(Key::Enter, true);
+        CHECK(checked == 1 && !toggle.IsChecked().Value());
+    }
+
+    void window_messages()
+    {
+        // Dispatch through an HWND with no dependency on a desktop session's focus.
+        auto hwnd = CreateWindowExW(0, L"STATIC", L"WinUI test", WS_POPUP, 0, 0, 80, 48,
+            nullptr, nullptr, GetModuleHandleW(nullptr), nullptr);
+        CHECK(hwnd);
+        Host host({ 80, 48 }, hwnd);
+        controls::Button action;
+        int clicks{};
+        action.Click([&](auto const&, auto const&) { ++clicks; });
+        host.content(action);
+        CHECK(host.message(WM_SIZE, 0, MAKELPARAM(100, 55)));
+        CHECK(host.message(WM_PAINT, 0, 0));
+        CHECK(action.ActualWidth() == 100 && host.frame.height == 55);
+        host.message(WM_LBUTTONDOWN, 0, MAKELPARAM(12, 6));
+        host.message(WM_LBUTTONUP, 0, MAKELPARAM(12, 6));
+        CHECK(clicks == 1);
+        host.message(WM_DESTROY, 0, 0);
+        CHECK(!action.XamlRoot() && !host.root);
+        CHECK(DestroyWindow(hwnd));
+    }
+
+    void windows()
+    {
+        Host a({ 64, 32 }), b({ 64, 32 });
+        controls::Border first, second;
+        a.content(first);
+        b.content(second);
+        a.render();
+        b.render();
+        first.Width(20);
+        CHECK(a.dirty && !b.dirty);
+        a.close();
+        second.Width(32);
+        b.render();
+        CHECK(second.ActualWidth() == 32 && !first.XamlRoot());
+        b.close();
+        Host c({ 64, 32 });
+        c.content(first);
+        c.render();
+        CHECK(first.XamlRoot() == c.root && first.ActualWidth() == 20);
+        int unloaded{};
+        first.Unloaded([&](auto const&, auto const&) { ++unloaded; c.close(); });
+        c.close();
+        CHECK(unloaded == 1 && !first.XamlRoot());
+    }
+}
+
+int main() try
+{
+    std::setvbuf(stdout, nullptr, _IONBF, 0);
+    init_apartment(apartment_type::single_threaded);
+    tree();
+    std::puts("tree, styles, resources and binding passed");
+    layout();
+    std::puts("layout and raster passed");
+    interaction();
+    window_messages();
+    std::puts("template, input, command, flyout and automation passed");
+    navigation();
+    std::puts("navigation and toggle passed");
+    std::barrier sync(2);
+    std::exception_ptr error;
+    std::thread other([&]
+    {
+        init_apartment(apartment_type::single_threaded);
+        try
+        {
+            Host d({ 40, 30 });
+            controls::Border border;
+            d.content(border);
+            sync.arrive_and_wait();
+            d.render();
+            CHECK(border.ActualWidth() == 40);
+            sync.arrive_and_wait();
+        }
+        catch (...) { error = std::current_exception(); sync.arrive_and_drop(); }
+        shutdown_thread();
+        uninit_apartment();
+    });
+    sync.arrive_and_wait();
+    windows();
+    sync.arrive_and_wait();
+    other.join();
+    if (error) std::rethrow_exception(error);
+    windows();
+    // Exercise concurrent final release on two additional UI apartments.
+    auto closeTogether = [&]
+    {
+        init_apartment(apartment_type::single_threaded);
+        windows();
+        sync.arrive_and_wait();
+        shutdown_thread();
+        uninit_apartment();
+    };
+    std::thread left(closeTogether), right(closeTogether);
+    left.join();
+    right.join();
+    std::puts("independent roots and UI threads passed");
+    shutdown_thread();
+    release_identifiers();
+    uninit_apartment();
+    return 0;
+}
+catch (winrt::hresult_error const& error)
+{
+    std::fprintf(stderr, "HRESULT %08X %ls\n", unsigned(error.code()), error.message().c_str());
+    return 1;
+}

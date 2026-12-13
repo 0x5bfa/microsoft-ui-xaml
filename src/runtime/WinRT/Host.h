@@ -1,0 +1,50 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+#pragma once
+
+namespace mux::runtime
+{
+    using Size = winrt::Windows::Foundation::Size;
+    using Rect = winrt::Windows::Foundation::Rect;
+    using Key = winrt::Windows::System::VirtualKey;
+    using Visual = xaml::UIElement;
+    using Visuals = std::vector<Visual>;
+
+    enum class PointerAction { Enter, Move, Down, Up, Exit, Cancel, Lost };
+    struct Surface
+    {
+        int width{}, height{};
+        double scale{ 1 };
+        std::vector<uint32_t> pixels;
+        void fill(Rect const&, xaml::Media::Brush const&, double opacity);
+        void box(Rect const&, xaml::Media::Brush const&, xaml::Media::Brush const&, xaml::Thickness const&, double);
+    };
+
+    // Each window owns its frame, focus and capture. The root never owns its host.
+    struct Host
+    {
+        explicit Host(Size size, HWND window = nullptr, double scale = 1);
+        Host(Host const&) = delete;
+        ~Host();
+        void close();
+        void content(Visual const&);
+        void resize(Size size, double scale = 1);
+        void invalidate();
+        void render();
+        void key(Key value, bool down);
+        void pointer(PointerAction, float x, float y);
+        bool focus(Visual const&, xaml::FocusState);
+        void leaving(Visual const&);
+        void capture(Visual const& value);
+        void release_capture();
+        xaml::Input::Pointer mouse{ nullptr };
+        bool message(UINT, WPARAM, LPARAM);
+
+        HWND window{};
+        xaml::XamlRoot root{ nullptr };
+        Surface frame;
+        winrt::weak_ref<Visual> focused, captured, over, pressed;
+        bool dirty{ true }, rendering{}, closing{};
+    };
+}

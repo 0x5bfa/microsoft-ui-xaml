@@ -1,0 +1,24 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+#pragma once
+
+#include "Input.TappedRoutedEventArgs.g.h"
+
+namespace winrt::Microsoft::UI::Xaml::Input::implementation
+{
+    struct TappedRoutedEventArgs : TappedRoutedEventArgsT<TappedRoutedEventArgs, Xaml::implementation::RoutedEventArgs>
+    {
+        UI::Input::PointerDeviceType PointerDeviceType() { return UI::Input::PointerDeviceType::Mouse; }
+        bool Handled() { return handled; }
+        void Handled(bool value) { handled = value; }
+        winrt::Windows::Foundation::Point GetPosition(Xaml::UIElement const& relative)
+        {
+            if (!relative) return point;
+            auto bounds = Xaml::implementation::UIElement::node(relative).absolute();
+            return { point.X - bounds.X, point.Y - bounds.Y };
+        }
+        winrt::Windows::Foundation::Point point{};
+        bool handled{};
+    };
+}

@@ -1,0 +1,15 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+#pragma once
+
+#include "Controls.NavigationViewItem.mux.g.h"
+
+namespace winrt::Microsoft::UI::Xaml::Controls::implementation
+{
+    struct NavigationViewItem : generated::NavigationViewItemT<NavigationViewItem>
+    {
+        Object initial(Property const&) override;
+        mux::runtime::tracker_ref<winrt::Windows::Foundation::Collections::IVector<Object>> menu{ tracking };
+    };
+}

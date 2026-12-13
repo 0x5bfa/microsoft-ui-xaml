@@ -1,0 +1,30 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project>
+  <PropertyGroup>
+    <ImportDirectoryBuildProps>false</ImportDirectoryBuildProps>
+    <ImportDirectoryBuildTargets>false</ImportDirectoryBuildTargets>
+    <ArtifactsPath>$(MSBuildThisFileDirectory)..\..\..\..\artifacts\managed</ArtifactsPath>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <WindowsSdkPackageVersion>10.0.26100.87</WindowsSdkPackageVersion>
+    <DefineConstants>$(DefineConstants);CSWINRT2</DefineConstants>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <OutputType>Exe</OutputType>
+    <CsWinRTEnabled>false</CsWinRTEnabled>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="LifetimeTests.cs" />
+    <PackageReference Include="Microsoft.Windows.CsWinRT" Version="[2.3.1]" />
+    <Reference Include="Microsoft.InteractiveExperiences.Projection">
+      <HintPath>$(InteractiveExperiencesLibrary)</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.WinUI">
+      <HintPath>$(WinUILibrary)</HintPath>
+    </Reference>
+    <None Include="$(CandidateDir)\WinUI.TestHost.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

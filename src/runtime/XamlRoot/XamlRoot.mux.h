@@ -1,0 +1,29 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+#pragma once
+
+#include "XamlRoot.g.h"
+
+namespace winrt::Microsoft::UI::Xaml::implementation
+{
+    struct XamlRoot : XamlRootT<XamlRoot>
+    {
+        using Dimensions = mux::runtime::Size;
+        using Handler = winrt::Windows::Foundation::TypedEventHandler<Xaml::XamlRoot, Xaml::XamlRootChangedEventArgs>;
+        Xaml::UIElement Content() { return content; }
+        Dimensions Size() { return size; }
+        double RasterizationScale() { return scale; }
+        bool IsHostVisible() { return host && (!host->window || IsWindowVisible(host->window)); }
+        event_token Changed(Handler const& handler) { return changed.add(handler); }
+        void Changed(event_token const& token) noexcept { changed.remove(token); }
+        UI::Content::ContentIslandEnvironment ContentIslandEnvironment() { return nullptr; }
+        UI::Content::ContentCoordinateConverter CoordinateConverter() { return nullptr; }
+        UI::Content::ContentIsland ContentIsland() { return nullptr; }
+        event<Handler> changed;
+        mux::runtime::Host* host{};
+        Xaml::UIElement content{ nullptr };
+        Dimensions size{};
+        double scale{ 1 };
+    };
+}

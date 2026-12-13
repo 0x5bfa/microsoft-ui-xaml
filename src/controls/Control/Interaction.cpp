@@ -1,0 +1,521 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+#include "Runtime.h"
+#include "WinUI.types.g.h"
+
+namespace winrt::Microsoft::UI::Xaml::Controls::implementation
+{
+    using namespace mux::runtime;
+    using namespace winrt::Windows::Foundation;
+
+    Object Control::initial(Property const& key)
+    {
+        if (&key == &IsEnabledDescriptor || &key == &IsTabStopDescriptor) return box_value(true);
+        return FrameworkElement::initial(key);
+    }
+
+    void Control::template_child(Visual const& value)
+    {
+        auto old = visual.get();
+        if (old == value) return;
+        if (value) validate_child(value);
+        visual.set(value);
+        if (old) orphan(old);
+        if (value) adopt(value);
+    }
+
+    bool Control::ApplyTemplate()
+    {
+        if (applied) return false;
+        auto blueprint = Template();
+        auto build = blueprint ? get_self<ControlTemplate>(blueprint)->build : nullptr;
+        auto value = build ? build(self().as<Controls::Control>()) : default_content();
+        template_child(value);
+        applied = true;
+        overridable().OnApplyTemplate();
+        return !!value;
+    }
+
+    Xaml::DependencyObject Control::GetTemplateChild(hstring const& name)
+    {
+        auto fe = visual.get().try_as<Xaml::FrameworkElement>();
+        return fe ? fe.FindName(name).try_as<Xaml::DependencyObject>() : nullptr;
+    }
+
+    void Control::replaced(Property const& key, Object const& old, Object const& next)
+    {
+        FrameworkElement::replaced(key, old, next);
+        if (&key == &TemplateDescriptor)
+        {
+            template_child(nullptr);
+            applied = false;
+        }
+        if (&key == &IsEnabledDescriptor)
+        {
+            if (!IsEnabled() && host()) host()->leaving(self());
+            raise<Xaml::DependencyPropertyChangedEventHandler>(L"Microsoft.UI.Xaml.Controls.Control.IsEnabledChanged",
+                self(), make<Xaml::implementation::DependencyPropertyChangedEventArgs>(IsEnabledProperty(), old, next));
+        }
+    }
+
+    void UserControl::replaced(Property const& key, Object const& old, Object const& next)
+    {
+        Control::replaced(key, old, next);
+        if (&key == &ContentDescriptor) template_child(Content());
+    }
+
+    void ContentControl::replaced(Property const& key, Object const& old, Object const& next)
+    {
+        Control::replaced(key, old, next);
+        if (&key == &ContentDescriptor)
+        {
+            if (applied && !Template()) template_child(default_content());
+            overridable().OnContentChanged(old, next);
+        }
+        if (&key == &ContentTemplateDescriptor)
+            overridable().OnContentTemplateChanged(old.try_as<DataTemplate>(), next.try_as<DataTemplate>());
+        if (&key == &ContentTemplateSelectorDescriptor)
+            overridable().OnContentTemplateSelectorChanged(old.try_as<DataTemplateSelector>(), next.try_as<DataTemplateSelector>());
+    }
+
+    void Control::on_key(Input::KeyRoutedEventArgs const& e, bool down, bool preview)
+    {
+        if (preview)
+        {
+            if (down) overridable().OnPreviewKeyDown(e);
+            else overridable().OnPreviewKeyUp(e);
+        }
+        else if (down) overridable().OnKeyDown(e);
+        else overridable().OnKeyUp(e);
+    }
+
+    void Control::on_focus(Xaml::RoutedEventArgs const& e, bool got)
+    {
+        if (got) overridable().OnGotFocus(e);
+        else overridable().OnLostFocus(e);
+    }
+
+    void Control::on_pointer(Input::PointerRoutedEventArgs const& e, PointerAction action)
+    {
+        switch (action)
+        {
+        case PointerAction::Enter: overridable().OnPointerEntered(e); break;
+        case PointerAction::Exit: overridable().OnPointerExited(e); break;
+        case PointerAction::Down: overridable().OnPointerPressed(e); break;
+        case PointerAction::Move: overridable().OnPointerMoved(e); break;
+        case PointerAction::Up: overridable().OnPointerReleased(e); break;
+        case PointerAction::Cancel: overridable().OnPointerCanceled(e); break;
+        case PointerAction::Lost: overridable().OnPointerCaptureLost(e); break;
+        }
+    }
+
+    void Button::clicked() { if (auto flyout = Flyout()) flyout.ShowAt(element()); }
+    Button::Peer Button::OnCreateAutomationPeer()
+    {
+        return Automation::Peers::ButtonAutomationPeer(self().as<Controls::Button>());
+    }
+
+    NavigationView::Peer NavigationView::OnCreateAutomationPeer()
+    {
+        return Automation::Peers::NavigationViewAutomationPeer(self().as<Controls::NavigationView>());
+    }
+
+    using Items = Collections::IVector<Object>;
+    struct Menu : TrackedVector<Menu, Object, implements<Menu, Items, Collections::IIterable<Object>,
+        ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>> {};
+
+    Object NavigationViewItem::initial(Property const& key)
+    {
+        if (&key != &MenuItemsDescriptor) return NavigationViewItemBase::initial(key);
+        if (!menu.get()) menu.set(make<Menu>());
+        return menu.get();
+    }
+
+    Object NavigationView::initial(Property const& key)
+    {
+        if (&key != &MenuItemsDescriptor && &key != &FooterMenuItemsDescriptor) return ContentControl::initial(key);
+        auto& list = &key == &MenuItemsDescriptor ? menu : footer;
+        if (!list.get())
+        {
+            auto items = make_self<Menu>();
+            items->validate = [weak = get_weak()](auto const& old, auto const& next)
+            {
+                if (auto owner = weak.get())
+                {
+                    std::set<Visual> seen;
+                    for (auto& item : next)
+                    {
+                        if (auto child = item.template try_as<Controls::NavigationViewItemBase>())
+                        {
+                            if (!seen.insert(child).second) throw hresult_invalid_argument();
+                            if (std::find(old.begin(), old.end(), item) == old.end()) owner->validate_child(child);
+                        }
+                    }
+                }
+            };
+            items->changed = [weak = get_weak()](auto const& old, auto const& next)
+            {
+                if (auto owner = weak.get())
+                {
+                    for (auto& item : old)
+                        if (std::find(next.begin(), next.end(), item) == next.end())
+                        {
+                            if (auto child = item.template try_as<Controls::NavigationViewItemBase>()) owner->orphan(child);
+                            if (owner->SelectedItem() == item) owner->SelectedItem(nullptr);
+                        }
+                    for (auto& item : next)
+                        if (std::find(old.begin(), old.end(), item) == old.end())
+                            if (auto child = item.template try_as<Controls::NavigationViewItemBase>()) owner->adopt(child);
+                }
+            };
+            list.set(items.as<Items>());
+        }
+        return list.get();
+    }
+
+    Visuals NavigationView::children()
+    {
+        auto result = ContentControl::children();
+        for (auto const& list : { menu.get(), footer.get() })
+            if (list) for (auto const& item : list)
+                if (auto child = item.try_as<Controls::NavigationViewItemBase>()) result.push_back(child);
+        return result;
+    }
+
+    Size NavigationView::MeasureOverride(Size const& size)
+    {
+        Size result{};
+        for (auto const& child : children())
+        {
+            child.Measure(size);
+            result.Width = std::max(result.Width, child.DesiredSize().Width);
+            result.Height += child.DesiredSize().Height;
+        }
+        return result;
+    }
+
+    Size NavigationView::ArrangeOverride(Size const& size)
+    {
+        auto width = IsPaneVisible() ? std::min(size.Width, float(IsPaneOpen() ? OpenPaneLength() : CompactPaneLength())) : 0.f;
+        float top{};
+        auto items = children();
+        for (auto& child : items)
+        {
+            if (child == visual.get())
+                child.Arrange({ width, 0, size.Width - width, size.Height });
+            else
+            {
+                auto height = std::max(36.f, child.DesiredSize().Height);
+                child.Arrange({ 0, top, width, height });
+                top += height;
+            }
+        }
+        return size;
+    }
+
+    Xaml::DependencyObject NavigationView::ContainerFromMenuItem(Object const& item)
+    {
+        return item.try_as<Controls::NavigationViewItemBase>();
+    }
+
+    Object NavigationView::MenuItemFromContainer(Xaml::DependencyObject const& value)
+    {
+        return value.try_as<Controls::NavigationViewItemBase>();
+    }
+
+    void NavigationView::replaced(Property const& key, Object const& old, Object const& next)
+    {
+        ContentControl::replaced(key, old, next);
+        auto sender = self().as<Controls::NavigationView>();
+        if (&key == &SelectedItemDescriptor)
+        {
+            if (auto before = old.try_as<Controls::NavigationViewItemBase>()) before.IsSelected(false);
+            auto container = ContainerFromMenuItem(next).try_as<Controls::NavigationViewItemBase>();
+            if (container) container.IsSelected(true);
+            auto args = make_self<NavigationViewSelectionChangedEventArgs>();
+            args->item.set(next);
+            args->container.set(container);
+            args->settings = next && next == SettingsItem();
+            using Arg = Controls::NavigationViewSelectionChangedEventArgs;
+            raise<TypedEventHandler<Controls::NavigationView, Arg>>(
+                L"Microsoft.UI.Xaml.Controls.NavigationView.SelectionChanged", sender, args.as<Arg>());
+            if (auto item = next.try_as<Controls::NavigationViewItem>(); item && SelectedItem() == next &&
+                IsPaneOpen() && DisplayMode() != NavigationViewDisplayMode::Expanded &&
+                !item.HasUnrealizedChildren() && !item.MenuItems().Size()) IsPaneOpen(false);
+        }
+        if (&key == &IsPaneOpenDescriptor)
+        {
+            using Handler = TypedEventHandler<Controls::NavigationView, Object>;
+            if (IsPaneOpen())
+            {
+                raise<Handler>(L"Microsoft.UI.Xaml.Controls.NavigationView.PaneOpening", sender, Object{ nullptr });
+                raise<Handler>(L"Microsoft.UI.Xaml.Controls.NavigationView.PaneOpened", sender, Object{ nullptr });
+            }
+            else raise<Handler>(L"Microsoft.UI.Xaml.Controls.NavigationView.PaneClosed", sender, Object{ nullptr });
+        }
+    }
+
+    void NavigationView::select(Object const& value, bool invoked)
+    {
+        auto item = value.try_as<Controls::NavigationViewItem>();
+        if (invoked)
+        {
+            auto args = make_self<NavigationViewItemInvokedEventArgs>();
+            args->item.set(item ? item.Content() : value);
+            args->container.set(value.try_as<Controls::NavigationViewItemBase>());
+            args->settings = value && value == SettingsItem();
+            using Arg = Controls::NavigationViewItemInvokedEventArgs;
+            raise<TypedEventHandler<Controls::NavigationView, Arg>>(
+                L"Microsoft.UI.Xaml.Controls.NavigationView.ItemInvoked", self().as<Controls::NavigationView>(), args.as<Arg>());
+        }
+        if (!item || !invoked || item.SelectsOnInvoked()) SelectedItem(value);
+    }
+
+    void NavigationView::OnKeyDown(Input::KeyRoutedEventArgs const& e)
+    {
+        auto list = MenuItems();
+        if (!list.Size()) return;
+        uint32_t i{};
+        bool found = list.IndexOf(SelectedItem(), i);
+        if (!found) i = 0;
+        if (e.Key() == Key::Down || e.Key() == Key::Up)
+        {
+            if (found) i = (i + (e.Key() == Key::Down ? 1 : list.Size() - 1)) % list.Size();
+            select(list.GetAt(i), false);
+        }
+        else if (e.Key() == Key::Enter || e.Key() == Key::Space) select(list.GetAt(i), true);
+        else return;
+        e.Handled(true);
+    }
+
+    void NavigationView::OnPointerReleased(Input::PointerRoutedEventArgs const& e)
+    {
+        if (auto item = e.OriginalSource().try_as<Controls::NavigationViewItemBase>())
+        {
+            select(item, true);
+            e.Handled(true);
+        }
+    }
+}
+
+namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
+{
+    using namespace mux::runtime;
+    using Handler = winrt::Windows::Foundation::EventHandler<Object>;
+
+    void FlyoutBase::ShowAt(Xaml::FrameworkElement const& value)
+    {
+        if (!value) throw hresult_invalid_argument();
+        if (IsOpen()) return;
+        root = value.XamlRoot();
+        auto sender = get_strong().as<Object>();
+        raise<Handler>(L"Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase.Opening", sender, Object{ nullptr });
+        update(IsOpenDescriptor, Source::Inherited, box_value(true));
+        raise<Handler>(L"Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase.Opened", sender, Object{ nullptr });
+    }
+
+    void FlyoutBase::Hide()
+    {
+        if (!IsOpen()) return;
+        update(IsOpenDescriptor, Source::Inherited, box_value(false));
+        root = {};
+        raise<Handler>(L"Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase.Closed", get_strong().as<Object>(), Object{ nullptr });
+    }
+
+    ButtonBase::~ButtonBase()
+    {
+        try { if (auto cmd = subscribed.get()) cmd.CanExecuteChanged(command_token); }
+        catch (hresult_error const&) { /* The command has disconnected. */ }
+    }
+
+    void ButtonBase::replaced(Property const& key, Object const& old, Object const& next)
+    {
+        ContentControl::replaced(key, old, next);
+        if (&key == &CommandDescriptor)
+        {
+            if (auto cmd = old.try_as<Input::ICommand>()) cmd.CanExecuteChanged(command_token);
+            subscribed = {};
+            if (auto cmd = Command())
+            {
+                command_token = cmd.CanExecuteChanged([weak = get_weak()](auto&, auto&)
+                {
+                    if (auto pin = weak.get()) pin->refresh_command();
+                });
+                subscribed = cmd;
+            }
+        }
+        if (&key == &CommandDescriptor || &key == &CommandParameterDescriptor) refresh_command();
+    }
+
+    void ButtonBase::refresh_command()
+    {
+        auto cmd = Command();
+        if (cmd && !cmd.CanExecute(CommandParameter())) update(IsEnabledDescriptor, Source::Coercion, box_value(false));
+        else update(IsEnabledDescriptor, Source::Coercion, std::nullopt);
+    }
+
+    void ButtonBase::pressed(bool value) { update(IsPressedDescriptor, Source::Inherited, box_value(value)); }
+    void ButtonBase::OnPointerEntered(Input::PointerRoutedEventArgs const&)
+    {
+        update(IsPointerOverDescriptor, Source::Inherited, box_value(true));
+        if (ClickMode() == Controls::ClickMode::Hover) { pressed(true); invoke(); }
+    }
+    void ButtonBase::OnPointerExited(Input::PointerRoutedEventArgs const&)
+    {
+        update(IsPointerOverDescriptor, Source::Inherited, box_value(false));
+        if (!space) pressed(false);
+    }
+    void ButtonBase::OnPointerPressed(Input::PointerRoutedEventArgs const& e)
+    {
+        if (!enabled() || ClickMode() == Controls::ClickMode::Hover) return;
+        e.Handled(true);
+        Focus(Xaml::FocusState::Pointer);
+        if (auto owner = host()) owner->capture(self());
+        pressed(true);
+        if (ClickMode() == Controls::ClickMode::Press) invoke();
+    }
+    void ButtonBase::OnPointerReleased(Input::PointerRoutedEventArgs const& e)
+    {
+        if (!IsPressed() || ClickMode() == Controls::ClickMode::Hover) return;
+        e.Handled(true);
+        pressed(false);
+        if (ClickMode() == Controls::ClickMode::Release) invoke();
+    }
+    void ButtonBase::OnPointerCaptureLost(Input::PointerRoutedEventArgs const&) { if (!space) pressed(false); }
+    void ButtonBase::OnLostFocus(Xaml::RoutedEventArgs const&) { space = false; pressed(false); }
+    void ButtonBase::OnKeyDown(Input::KeyRoutedEventArgs const& e)
+    {
+        if (!enabled()) return;
+        if (e.Key() == Key::Enter) invoke();
+        else if (e.Key() == Key::Space)
+        {
+            if (!space)
+            {
+                space = true;
+                pressed(true);
+                if (ClickMode() == Controls::ClickMode::Press) invoke();
+            }
+        }
+        else return;
+        e.Handled(true);
+    }
+    void ButtonBase::OnKeyUp(Input::KeyRoutedEventArgs const& e)
+    {
+        if (!space || e.Key() != Key::Space) return;
+        e.Handled(true);
+        space = false;
+        pressed(false);
+        if (ClickMode() == Controls::ClickMode::Release) invoke();
+    }
+
+    void ButtonBase::invoke()
+    {
+        if (!enabled()) return;
+        auto args = make_self<Xaml::implementation::RoutedEventArgs>();
+        args->original.set(self());
+        raise<Xaml::RoutedEventHandler>(L"Microsoft.UI.Xaml.Controls.Primitives.ButtonBase.Click",
+            self(), args.as<Xaml::RoutedEventArgs>());
+        if (auto cmd = Command(); cmd && cmd.CanExecute(CommandParameter())) cmd.Execute(CommandParameter());
+        clicked();
+    }
+
+    Object ToggleButton::initial(Property const& key)
+    {
+        if (&key == &IsCheckedDescriptor) return box_value(false);
+        return ButtonBase::initial(key);
+    }
+
+    void ToggleButton::OnToggle()
+    {
+        auto current = IsChecked();
+        if (current && current.Value() && IsThreeState()) IsChecked(nullptr);
+        else IsChecked(current && !current.Value());
+    }
+
+    void ToggleButton::invoke()
+    {
+        if (!enabled()) return;
+        overridable().OnToggle();
+        ButtonBase::invoke();
+    }
+
+    void ToggleButton::replaced(Property const& key, Object const& old, Object const& next)
+    {
+        ButtonBase::replaced(key, old, next);
+        if (&key != &IsCheckedDescriptor) return;
+        auto value = IsChecked();
+        auto args = make_self<Xaml::implementation::RoutedEventArgs>();
+        args->original.set(self());
+        raise<Xaml::RoutedEventHandler>(!value ? L"Microsoft.UI.Xaml.Controls.Primitives.ToggleButton.Indeterminate" :
+            value.Value() ? L"Microsoft.UI.Xaml.Controls.Primitives.ToggleButton.Checked" :
+            L"Microsoft.UI.Xaml.Controls.Primitives.ToggleButton.Unchecked", self(), args.as<Xaml::RoutedEventArgs>());
+    }
+}
+
+namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
+{
+    using Node = Xaml::implementation::UIElement;
+
+    Peers::AutomationPeer FrameworkElementAutomationPeer::FromElement(Xaml::UIElement const& value)
+    {
+        return Node::node(value).peer.get();
+    }
+
+    Peers::AutomationPeer FrameworkElementAutomationPeer::CreatePeerForElement(Xaml::UIElement const& value)
+    {
+        if (auto peer = FromElement(value)) return peer;
+        auto& node = Node::node(value);
+        auto result = node.create_peer();
+        node.peer.set(result);
+        return result;
+    }
+
+    AutomationPeer::Rect AutomationPeer::GetBoundingRectangleCore()
+    {
+        auto value = owner.get();
+        return value ? Node::node(value).absolute() : Rect{};
+    }
+
+    bool AutomationPeer::IsEnabledCore() { auto value = owner.get(); return value && Node::node(value).enabled(); }
+    bool AutomationPeer::HasKeyboardFocusCore()
+    {
+        auto value = owner.get();
+        return value && value.FocusState() != Xaml::FocusState::Unfocused;
+    }
+
+    hstring AutomationPeer::GetClassNameCore()
+    {
+        if (auto value = owner.get())
+        {
+            auto name = get_class_name(value);
+            return hstring(std::wstring_view(name).substr(std::wstring_view(name).find_last_of(L'.') + 1));
+        }
+        return {};
+    }
+
+    hstring AutomationPeer::GetNameCore()
+    {
+        auto value = owner.get();
+        if (auto control = value.try_as<Controls::ContentControl>())
+            if (auto text = control.Content().try_as<hstring>()) return *text;
+        if (auto fe = value.try_as<Xaml::FrameworkElement>()) return fe.Name();
+        return {};
+    }
+
+    void AutomationPeer::SetFocusCore()
+    {
+        if (auto value = owner.get()) value.Focus(Xaml::FocusState::Programmatic);
+    }
+
+    AutomationPeer::Object ButtonAutomationPeer::GetPatternCore(Pattern const& pattern)
+    {
+        return pattern == Pattern::Invoke ? get_strong().as<Object>() : nullptr;
+    }
+
+    void ButtonAutomationPeer::Invoke()
+    {
+        if (!IsEnabled()) throw hresult_error(HRESULT(0x80040200));
+        Node::node(Owner()).invoke();
+    }
+}

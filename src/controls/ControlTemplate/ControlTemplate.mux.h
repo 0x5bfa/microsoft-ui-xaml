@@ -1,0 +1,18 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+#pragma once
+
+#include "Controls.ControlTemplate.g.h"
+
+namespace winrt::Microsoft::UI::Xaml::Controls::implementation
+{
+    struct ControlTemplate : ControlTemplateT<ControlTemplate, Xaml::implementation::FrameworkTemplate>
+    {
+        using TypeName = mux::runtime::TypeName;
+        TypeName TargetType() { return target; }
+        void TargetType(TypeName const& value) { target = value; }
+        TypeName target{};
+        std::function<Xaml::UIElement(Controls::Control const&)> build;
+    };
+}
