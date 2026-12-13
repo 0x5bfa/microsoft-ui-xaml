@@ -2,7 +2,7 @@
 <Project>
   <Import Project="Controls.props" />
   <PropertyGroup>
-    <IdlRoot>$(WinUIRepository)dxaml\xcp\dxaml\idl\winrt\</IdlRoot>
+    <IdlRoot>$(WinUIRepository)src\projection\idl\</IdlRoot>
     <SourceMetadata>$(WinUIMetadata)source\</SourceMetadata>
     <GeneratedIdl>$(WinUIObj)imports</GeneratedIdl>
     <ControlContract>$(WinUIMetadata)Microsoft.UI.Xaml.Controls.g.winmd</ControlContract>
@@ -10,17 +10,17 @@
     <ControlFlags Condition="'$(WinUIDebug)' == 'true'">/D DEBUG /D DBG</ControlFlags>
     <SdkInclude>$(WinUISdkRoot)Include\$(WinUISdkVersion)</SdkInclude>
     <MidlOptions>/nologo /winrt /nomidl /target NT100 /env x64 /char unsigned /W1 /lcid 1033 $(FeatureFlags) /metadata_dir "$(WinUIContracts)" /I"$(SdkInclude)\um" /I"$(SdkInclude)\shared" /I"$(SdkInclude)\winrt"</MidlOptions>
-    <CoreOptions>$(MidlOptions) /D WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION=0x70000 /D NTDDI_VERSION=NTDDI_WIN10_RS5 /D WINVER=_WIN32_WINNT_WIN10 /D _WIN32_WINNT=_WIN32_WINNT_WIN10 /D ENABLE_WINRT_EXPERIMENTAL_TYPES=1 /D XAML_USE_PUBLIC_SDK /I"$(WinUIRepository)dxaml\xcp\inc" /I"$(GeneratedIdl)" /I"$(IdlRoot)controls" /I"$(IdlRoot)core" /I"$(IdlRoot)main" /I"$(WinUIDetails)build\native\include\abi" /I"$(WinUIRepository)src\tools\WinUI.CodeGen" /no_stamp /no_settings_comment /sal /Zp8 /ms_ext /enable_true_async true /ns_prefix optional</CoreOptions>
+    <CoreOptions>$(MidlOptions) /D WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION=0x70000 /D NTDDI_VERSION=NTDDI_WIN10_RS5 /D WINVER=_WIN32_WINNT_WIN10 /D _WIN32_WINNT=_WIN32_WINNT_WIN10 /D ENABLE_WINRT_EXPERIMENTAL_TYPES=1 /D XAML_USE_PUBLIC_SDK /I"$(IdlRoot)." /I"$(GeneratedIdl)" /I"$(WinUIDetails)build\native\include\abi" /I"$(WinUIRepository)src\tools\WinUI.CodeGen" /no_stamp /no_settings_comment /sal /Zp8 /ms_ext /enable_true_async true /ns_prefix optional</CoreOptions>
     <MergeOptions>-n:2 -n:Microsoft.UI.Xaml:3 -n:Microsoft.UI.Private:3 -metadata_dir "$(WinUIContracts)" -metadata_dir "$(WinUIObj)references" -partial -rejectDuplicateTypes</MergeOptions>
   </PropertyGroup>
   <ItemGroup>
-    <CoreIdl Include="$(IdlRoot)core\*.idl;$(IdlRoot)controls\*.idl" Options="/noattributename" />
-    <CoreIdl Include="$(IdlRoot)main\microsoft.ui.xaml.idl;$(IdlRoot)main\windows.foundation.declarations.idl;$(WinUIRepository)dxaml\phone\idl\Microsoft.UI.Xaml.Phone.idl" />
+    <CoreIdl Include="$(IdlRoot)microsoft.ui.xaml.coretypes*.idl;$(IdlRoot)microsoft.ui.xaml.controls.controls*.idl" Options="/noattributename" />
+    <CoreIdl Include="$(IdlRoot)microsoft.ui.xaml.idl;$(IdlRoot)windows.foundation.declarations.idl;$(IdlRoot)Microsoft.UI.Xaml.Phone.idl" />
     <!-- Phone-private.idl is import-only and produces no WinMD. -->
-    <PrivateIdl Include="$(IdlRoot)main\microsoft.ui.xaml.private.idl" />
-    <AuthoringIdl Include="$(IdlRoot)core\microsoft.ui.xaml.coretypes.idl" Define="MUX_BUILD_CORE_METADATA" />
-    <AuthoringIdl Include="$(IdlRoot)controls\microsoft.ui.xaml.controls.controls.idl" Define="MUX_BUILD_METADATA" />
-    <ContractInputs Include="@(CoreIdl);@(PrivateIdl);$(IdlRoot)main\Windows.UI.Xaml.CustomAttributes.idl;$(WinUIRepository)dxaml\xcp\inc\FeatureFlags.h;$(WinUIRepository)src\tools\WinUI.CodeGen\WinUI.Authoring.idl" />
+    <PrivateIdl Include="$(IdlRoot)microsoft.ui.xaml.private.idl" />
+    <AuthoringIdl Include="$(IdlRoot)microsoft.ui.xaml.coretypes.idl" Define="MUX_BUILD_CORE_METADATA" />
+    <AuthoringIdl Include="$(IdlRoot)microsoft.ui.xaml.controls.controls.idl" Define="MUX_BUILD_METADATA" />
+    <ContractInputs Include="@(CoreIdl);@(PrivateIdl);$(IdlRoot)Windows.UI.Xaml.CustomAttributes.idl;$(IdlRoot)FeatureFlags.h;$(WinUIRepository)src\tools\WinUI.CodeGen\WinUI.Authoring.idl" />
     <ContractInputs Include="$(MSBuildThisFileFullPath);$(WinUIDirectory)Dependencies.props;$(WinUIRepository)Directory.Packages.props" />
     <PlatformInputs Include="@(PlatformMetadata);@(FoundationMetadata)" />
   </ItemGroup>

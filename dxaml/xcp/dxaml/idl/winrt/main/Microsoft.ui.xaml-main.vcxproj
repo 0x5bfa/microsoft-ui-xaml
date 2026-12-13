@@ -10,9 +10,9 @@
   <Import Project="$([MSBuild]::GetPathOfFileAbove(Xaml.Cpp.props))" />
   <Import Project="$(XamlSourcePath)\xcp\project-lift.props" />
   <ItemGroup>
-    <Midl Include="windows.foundation.declarations.idl" CopyToPublicHeadersPath="true" />
-    <Midl Include="microsoft.ui.xaml.idl" CopyToPublicHeadersPath="true" />
-    <Midl Include="microsoft.ui.xaml.private.idl" CopyToPublicHeadersPath="true" />
+    <Midl Include="$(ProjectRoot)\src\projection\idl\windows.foundation.declarations.idl" CopyToPublicHeadersPath="true" />
+    <Midl Include="$(ProjectRoot)\src\projection\idl\microsoft.ui.xaml.idl" CopyToPublicHeadersPath="true" />
+    <Midl Include="$(ProjectRoot)\src\projection\idl\microsoft.ui.xaml.private.idl" CopyToPublicHeadersPath="true" />
   </ItemGroup>
   <Import Project="$([MSBuild]::GetPathOfFileAbove(Microsoft.UI.Xaml.Build.targets))" />
 </Project>

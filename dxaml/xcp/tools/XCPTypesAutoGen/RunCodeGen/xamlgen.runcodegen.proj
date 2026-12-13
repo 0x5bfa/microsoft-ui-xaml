@@ -135,11 +135,6 @@
       <Destination>xcp\core\Parser</Destination>
     </FileInfo>
 
-    <!-- xcp\dxaml\idl\winrt\main-->
-    <FileInfo Include="$(XamlGenOutputPath)core\microsoft.ui.xaml.private.idl">
-      <Destination>xcp\dxaml\idl\winrt\main</Destination>
-    </FileInfo>
-
     <!-- xcp\dxaml\idl\winrt\lib-->
     <FileInfo Include="$(XamlGenOutputPath)core\Factories.g.cpp">
       <Destination>xcp\dxaml\lib</Destination>
@@ -154,12 +149,6 @@
     </FileInfo>
 
     <!-- Phone : phone -->
-    <FileInfo Include="$(XamlGenOutputPath)phone\Microsoft.UI.Xaml.Phone.idl">
-      <Destination>phone\idl</Destination>
-    </FileInfo>
-    <FileInfo Include="$(XamlGenOutputPath)phone\Microsoft.UI.Xaml.Phone-private.idl">
-      <Destination>phone\idl</Destination>
-    </FileInfo>
     <FileInfo Include="$(XamlGenOutputPath)phone\PhoneTypes.g.h">
       <Destination>phone\lib</Destination>
     </FileInfo>

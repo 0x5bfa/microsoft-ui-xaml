@@ -16,8 +16,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Midl Include="microsoft.ui.xaml.coretypes.idl" CopyToPublicHeadersPath="true" />
-    <Midl Include="microsoft.ui.xaml.coretypes2.idl" CopyToPublicHeadersPath="true" />
+    <Midl Include="$(ProjectRoot)\src\projection\idl\microsoft.ui.xaml.coretypes.idl" CopyToPublicHeadersPath="true" />
+    <Midl Include="$(ProjectRoot)\src\projection\idl\microsoft.ui.xaml.coretypes2.idl" CopyToPublicHeadersPath="true" />
   </ItemGroup>
   <Import Project="$([MSBuild]::GetPathOfFileAbove(Microsoft.UI.Xaml.Build.targets))" />
 </Project>

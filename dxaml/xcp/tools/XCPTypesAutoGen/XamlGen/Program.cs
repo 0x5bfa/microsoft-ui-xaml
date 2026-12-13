@@ -12,15 +12,11 @@ namespace XamlGen
 {
     class Program
     {
-        const string PublishedIdlFileName = "microsoft.ui.xaml.idl";
         const string MainIdlGroupName = "Main";
         const string Core2IdlGroupName = "coretypes2";
-        const string PrivateIdlGroupFileName = "microsoft.ui.xaml.private.idl";
         const string ControlsIdlGroupName = "Controls";
         const string Controls2IdlGroupName = "Controls2";
         const string PhoneIdlGroupName = "Phone";
-        const string ExtensionIdlGroupFileName = "microsoft.ui.xaml.{0}.idl";
-        const string ExtensionPrivateIdlGroupFileName = "microsoft.ui.xaml.{0}-private.idl";
         const string IndexesFileName = "Indexes.g.h";
         const string StableXbfIndexesFileName = "StableXbfIndexes.g.h";
         const string TypeTableHeaderFileName = "TypeTable.g.h";
@@ -162,26 +158,12 @@ namespace XamlGen
             Func<TypeDefinition, bool> includeInControlsIdlGroup = (type) => generateInPublicIdl(type) && !includeInCoreTypesIdlGroup(type) && !includeInControls2IdlGroup(type) && !includeInCoreTypes2IdlGroup(type);
             Func<TypeDefinition, bool> includeInPrivateIdlGroup = (type) => generateInIdl(type) && !generateInPublicIdl(type);
 
-            // Phone IDL.
-            Func<TypeDefinition, bool> generateInPhoneIdl = (type) => !type.IdlTypeInfo.IsExcluded && !type.IsGenericType && !type.IsImported && !type.IdlTypeInfo.IsImported && justPhoneTypes(type);
-            Func<TypeDefinition, bool> generateInPublicPhoneIdl = (type) => !type.IdlTypeInfo.IsPrivateIdlOnly && generateInPhoneIdl(type);
-            Func<TypeDefinition, bool> includeInPhoneIdlGroup = (type) => generateInPublicPhoneIdl(type);
-            Func<TypeDefinition, bool> includeInPrivatePhoneIdlGroup = (type) => type.IdlTypeInfo.IsPrivateIdlOnly && generateInPhoneIdl(type);
-
             OMContextView defaultView = context.GetView(excludePhoneTypes);
 
             if (!parameters.IsExtension)
             {
                 StableXbfIndexGenerator stableIndexes = new StableXbfIndexGenerator(defaultView, parameters.InputDirectory, parameters.OutputDirectory, parameters.PartialXbfGen);
                 stableIndexes.Run();
-
-                // microsoft.ui.xaml.private.idl
-                yield return new Templates.ModernIDL.Group()
-                {
-                    Model = context.GetView(includeInPrivateIdlGroup).WithCustomIdlFileNameImport(PublishedIdlFileName),
-                    OutputPath = ResolveOutputPath(PrivateIdlGroupFileName),
-                    StableIndexes = stableIndexes,
-                };
 
                 // Indexes.g.h
                 yield return new Templates.Metadata.Indexes()
@@ -533,35 +515,7 @@ namespace XamlGen
                     Model = context.GetView(justPhoneTypes),
                     OutputPath = ResolveOutputPath(PhoneXamlTypeInfoBodyFileName)
                 };
-
-                if (context.Module != null)
-                {
-                    // microsoft.ui.xaml.[Extension].g.idl.
-                    yield return new Templates.ModernIDL.Group()
-                    {
-                        Model = context.GetView(includeInPhoneIdlGroup, PhoneIdlGroupName).WithCustomIdlFileNameImport(PublishedIdlFileName),
-                        OutputPath = ResolveExtensionOutputPath(ExtensionIdlGroupFileName),
-                    };
-
-                    // microsoft.ui.xaml.[Extension]-private.g.idl.
-                    yield return new Templates.ModernIDL.Group()
-                    {
-                        Model = context.GetView(includeInPrivatePhoneIdlGroup).WithCustomIdlFileNameImport(PrivateIdlGroupFileName).WithCustomIdlFileNameImport(GetPhoneIdlGroupFileName(context)),
-                        OutputPath = ResolveExtensionOutputPath(ExtensionPrivateIdlGroupFileName),
-                    };
-                }
             }
-        }
-
-        private static string GetPhoneIdlGroupFileName(OMContext context)
-        {
-            var module = context.Module;
-            if (module != null)
-            {
-                return module.IdlGroupFileName;
-            }
-
-            return String.Format(ExtensionIdlGroupFileName, "Phone");
         }
 
         private static void PrepareModel(OMContext context)

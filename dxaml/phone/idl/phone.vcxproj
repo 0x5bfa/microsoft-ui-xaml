@@ -25,15 +25,15 @@
     </ItemDefinitionGroup>
 
     <ItemGroup>
-        <Midl Include="Microsoft.UI.Xaml.Phone.idl" CopyToPublicHeadersPath="true"/>
+        <Midl Include="$(ProjectRoot)\src\projection\idl\Microsoft.UI.Xaml.Phone.idl" CopyToPublicHeadersPath="true"/>
         <!--
-        <Midl Include="Microsoft.UI.Xaml.Phone-private.idl"/>
+        <Midl Include="$(ProjectRoot)\src\projection\idl\Microsoft.UI.Xaml.Phone-private.idl"/>
         -->
     </ItemGroup>
 
     <PropertyGroup>
         <ProjectIncludeDirectories>
-            $(ProjectRoot)\dxaml\xcp\inc;
+            $(ProjectRoot)\src\projection\idl;
             $(LiftedIXPGeneratedIdlPath);
             $(LiftedMRTGeneratedIdlPath);
         </ProjectIncludeDirectories>
