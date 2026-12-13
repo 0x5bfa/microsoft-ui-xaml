@@ -33,6 +33,26 @@ Invoke-Generation
 $clean = Get-Outputs $settings.Output
 $stamp = Get-Outputs $settings.Output -Timestamps
 if ($clean -cne (Get-Outputs "$Candidate\mux")) { throw 'Non-reproducible clean output' }
+$indexSource = Get-Content "$($settings.Output)\WinUI.XbfIndexes.g.cs" -Raw
+$probe = @'
+namespace WinUI.Xaml.Compiler
+{
+    public static class XbfIndexTest
+    {
+        public static void Verify()
+        {
+            if (XbfTypeIndex.Id("Button") != 540 || XbfTypeIndex.Name(540) != "Button" ||
+                XbfTypeIndex.Id("DataPackage_Deleted0") != 0 || XbfTypeIndex.Name(15) != null ||
+                XbfPropertyIndex.Id("Button_Flyout") != 1156 || XbfPropertyIndex.Name(1156) != "Button_Flyout" ||
+                XbfPropertyIndex.Name(ushort.MaxValue) != null)
+                throw new System.InvalidOperationException("Inconsistent managed stable indexes");
+        }
+    }
+}
+'@
+$type = Add-Type -TypeDefinition ($indexSource + [Environment]::NewLine + $probe) -PassThru |
+    Where-Object Name -eq XbfIndexTest
+$type::Verify()
 Invoke-Generation
 if ($stamp -cne (Get-Outputs $settings.Output -Timestamps)) { throw 'Unchanged outputs were rewritten' }
 
