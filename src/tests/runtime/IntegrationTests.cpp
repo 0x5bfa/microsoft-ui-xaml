@@ -220,6 +220,16 @@ namespace
         CHECK(point.X == 14 && point.Y == 2);
         CHECK(relative.Inverse().TransformPoint(point).X == 5);
         CHECK(root.hit(10, 8) == front && root.hit(48, 8) == back);
+        media::Media3D::CompositeTransform3D spatial;
+        CHECK(spatial.ScaleX() == 1 && spatial.ScaleY() == 1 && spatial.ScaleZ() == 1);
+        spatial.TranslateX(3);
+        back.Transform3D(spatial);
+        CHECK(back.TransformToVisual(front).TransformPoint({ 5, 2 }).X == 17);
+        media::PlaneProjection projection;
+        projection.GlobalOffsetX(2);
+        back.Projection(projection);
+        CHECK(back.TransformToVisual(front).TransformPoint({ 5, 2 }).X == 19);
+        CHECK(projection.ProjectionMatrix().OffsetX == 2);
         host.close();
     }
 

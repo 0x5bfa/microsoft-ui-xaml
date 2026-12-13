@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/PlaneProjection/ProjectionMatrix.h"
 #include "runtime/XamlRoot/XamlRoot.mux.h"
 #include "runtime/FrameworkElement/FrameworkElement.mux.h"
 #include "runtime/RoutedEventArgs/RoutedEventArgs.mux.h"
@@ -283,7 +284,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             auto offset = item.ActualOffset() + item.Translation();
             auto center = item.CenterPoint();
             auto scale = item.Scale();
-            auto m = item.TransformMatrix();
+            auto m = mux::runtime::element_matrix(element, item.bounds.Width, item.bounds.Height);
             result = result * item.render_transform() * Affine(m.m11, m.m12, m.m21, m.m22, m.m41, m.m42) *
                 Affine::Scale(scale.x, scale.y, { center.x, center.y }) *
                 Affine::Rotation(item.Rotation(), { center.x, center.y }) *

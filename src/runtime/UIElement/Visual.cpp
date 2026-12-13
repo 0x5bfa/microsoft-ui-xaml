@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/PlaneProjection/ProjectionMatrix.h"
 #include "runtime/UIElement/UIElement.mux.h"
 #include "runtime/WindowsXamlManager/WindowsXamlManager.mux.h"
 #include "runtime/WinRT/Host.h"
@@ -177,7 +178,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             v.RotationAngleInDegrees(Rotation());
             if (presented && rotationTransition) animate(v, L"RotationAngleInDegrees", old, Rotation(), rotationTransition.Duration());
         }
-        auto matrix = TransformMatrix();
+        auto matrix = mux::runtime::element_matrix(self(), bounds.Width, bounds.Height);
         if (RenderTransform())
         {
             auto m = render_transform();
