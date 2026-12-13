@@ -107,22 +107,22 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         {
             if (auto part = source.get()) part.UnregisterPropertyChangedCallback(engagement, token);
         });
-        auto hook = [&](Xaml::RoutedEvent const& id, bool start)
+        auto hook = [&](std::wstring_view name, bool start)
         {
             Input::PointerEventHandler handler{ [weak, start](auto const&, auto const&)
             {
                 if (auto target = weak.get()) target->scrub(start);
             } };
-            slider.AddHandler(id, handler, true);
-            parts->remove.push_back([source, id, handler]
+            auto eventToken = node(slider).AddEvent(name, handler, true);
+            parts->remove.push_back([source, name, eventToken]
             {
-                if (auto part = source.get()) part.RemoveHandler(id, handler);
+                if (auto part = source.get()) node(part).RemoveEvent(name, eventToken);
             });
         };
-        hook(Visual::PointerPressedEvent(), true);
-        hook(Visual::PointerReleasedEvent(), false);
-        hook(Visual::PointerCaptureLostEvent(), false);
-        hook(Visual::PointerCanceledEvent(), false);
+        hook(L"Microsoft.UI.Xaml.UIElement.PointerPressed", true);
+        hook(L"Microsoft.UI.Xaml.UIElement.PointerReleased", false);
+        hook(L"Microsoft.UI.Xaml.UIElement.PointerCaptureLost", false);
+        hook(L"Microsoft.UI.Xaml.UIElement.PointerCanceled", false);
         slider.ApplyTemplate();
     }
 

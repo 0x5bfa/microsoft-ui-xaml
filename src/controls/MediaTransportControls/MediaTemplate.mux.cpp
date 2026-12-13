@@ -450,7 +450,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             if (show) required += width;
         }
         auto available = panelWidth;
-        if (!Template() && visual.get()) available = std::min(panelWidth, float(visual.get().as<Element>().MaxWidth()));
+        if (!Template() && visual.get()) available = std::min(panelWidth, visual.get().as<Element>().MaxWidth());
         while (required > available)
         {
             auto candidate = entries.end();
