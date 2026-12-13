@@ -118,12 +118,12 @@ function Invoke-IslandClient([string] $Name, [string[]] $Arguments) {
     Push-Location $dir
     try {
         $PSNativeCommandUseErrorActionPreference = $false
-        foreach ($scenario in 'hidden','visible','sequential','concurrent','app','metadata','themes','pixels','automation','reconnect','keyboard','focus','resources','navigation','states','implicit') {
+        foreach ($scenario in 'hidden','visible','sequential','concurrent','app','metadata','themes','pixels','automation','reconnect','keyboard','focus','resources','navigation','selection','states','implicit') {
             $lines = @(& .\IslandApp.exe $scenario @Arguments)
             $status = $LASTEXITCODE
             $lines | Set-Content "$dir\$scenario.log"
             if ($status -ne 0) { throw "$Name/$scenario exited with $status. See $dir\$scenario.log" }
-            if ($scenario -in 'metadata','resources','navigation','states','implicit') {
+            if ($scenario -in 'metadata','resources','navigation','selection','states','implicit') {
                 $lifetime = @($lines -cmatch '^metadata lifetime ')
                 if ($lifetime.Count -ne 1) { throw "Missing metadata lifetime record for $Name" }
                 Write-Host "$Name $lifetime"

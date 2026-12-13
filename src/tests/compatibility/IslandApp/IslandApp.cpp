@@ -99,7 +99,7 @@ namespace
         return operation.GetResults();
     }
 
-    void navigation();
+    void navigation(bool automation);
     void button_states(bool implicit);
 
     struct App : xaml::ApplicationT<App, xaml::Markup::IXamlMetadataProvider>
@@ -245,7 +245,7 @@ namespace
             CHECK(queue.TryEnqueue([]
             {
                 if (scenario == L"resources") verify_resources();
-                if (scenario == L"navigation") navigation();
+                if (scenario == L"navigation" || scenario == L"selection") navigation(scenario == L"selection");
                 if (scenario == L"states" || scenario == L"implicit") button_states(scenario == L"implicit");
                 sequence += 'Q';
                 xaml::Application::Current().Exit();
@@ -265,7 +265,7 @@ namespace
             CHECK(xaml::Application::Current());
         });
         CHECK(!xaml::Application::Current());
-        if (scenario == L"metadata" || scenario == L"resources" || scenario == L"navigation" || scenario == L"states" || scenario == L"implicit")
+        if (scenario == L"metadata" || scenario == L"resources" || scenario == L"navigation" || scenario == L"selection" || scenario == L"states" || scenario == L"implicit")
         {
             // The legacy process-wide metadata cache can still own the outer after
             // the queue has stopped. Preserve the release point in the trace.
@@ -575,7 +575,7 @@ namespace
         std::printf("result %s 24 13 %s released\n", implicit ? "implicit" : "states", trace.c_str());
     }
 
-    void navigation()
+    void navigation(bool automation)
     {
         namespace c = xaml::Controls;
         std::string trace, modes;
@@ -601,12 +601,16 @@ namespace
             nav.PaneDisplayMode(c::NavigationViewPaneDisplayMode::Left);
             first.Content(box_value(L"First"));
             second.Content(box_value(L"Second"));
+            using Properties = xaml::Automation::AutomationProperties;
+            Properties::SetAutomationId(nav, L"navigation");
+            Properties::SetAutomationId(first, L"first");
+            Properties::SetAutomationId(second, L"second");
             nav.MenuItems().Append(first);
             nav.MenuItems().Append(second);
             auto selection = nav.SelectionChanged([&](auto const&, auto const& args)
             {
                 CHECK(nav.SelectedItem() == args.SelectedItem() && args.SelectedItem() == args.SelectedItemContainer());
-                trace += args.SelectedItem() == first ? 'A' : args.SelectedItem() == second ? 'B' : '?';
+                trace += args.SelectedItem() == first ? 'A' : args.SelectedItem() == second ? 'B' : !args.SelectedItem() ? '-' : '?';
             });
             auto invoked = nav.ItemInvoked([&](auto const&, auto const& args)
             {
@@ -629,39 +633,54 @@ namespace
             island.panel.Child(nav);
             until([&] { return first.IsLoaded() && second.IsLoaded() && first.ActualWidth() == 320; }, "items");
             CHECK(first.ActualHeight() == 40 && modes == "2" && nav.IsPaneOpen());
-            CHECK(first.Focus(xaml::FocusState::Keyboard));
-            expect("FF");
-            press(VK_RETURN, 0x001c0001);
-            expect("FFIA");
-            press(VK_RETURN, 0x001c0001);
-            expect("FFIAI");
-            press(VK_DOWN, 0x01500001);
-            expect("FFIAIG");
-            CHECK(first.IsSelected() && !second.IsSelected() && second.FocusState() == xaml::FocusState::Keyboard);
-            press(VK_SPACE, 0x00390001);
-            expect("FFIAIGJB");
-            CHECK(!first.IsSelected() && second.IsSelected() && nav.IsPaneOpen());
+            if (automation)
+            {
+                auto hwnd = Microsoft::UI::GetWindowFromWindowId(island.source.SiteBridge().WindowId());
+                CHECK(hwnd);
+                test::automation::inspect_process(hwnd, true);
+                std::printf("selection trace %s\n", trace.c_str());
+                CHECK(!nav.SelectedItem() && !first.IsSelected() && !second.IsSelected());
+                expect("IAIJB-");
+            }
+            else
+            {
+                CHECK(first.Focus(xaml::FocusState::Keyboard));
+                expect("FF");
+                press(VK_RETURN, 0x001c0001);
+                expect("FFIA");
+                press(VK_RETURN, 0x001c0001);
+                expect("FFIAI");
+                press(VK_DOWN, 0x01500001);
+                expect("FFIAIG");
+                CHECK(first.IsSelected() && !second.IsSelected() && second.FocusState() == xaml::FocusState::Keyboard);
+                press(VK_SPACE, 0x00390001);
+                expect("FFIAIGJB");
+                CHECK(!first.IsSelected() && second.IsSelected() && nav.IsPaneOpen());
+            }
 
             // Keep dispatching until the legacy selection indicator's 600 ms
             // composition batch has delivered its completion callback.
             auto deadline = GetTickCount64() + 1000;
             until([&] { return GetTickCount64() >= deadline; }, "selection indicator");
-            using Pane = c::NavigationViewPaneDisplayMode;
-            nav.PaneDisplayMode(Pane::LeftCompact);
-            until([&] { return first.ActualWidth() == 48 && !nav.IsPaneOpen(); }, "compact");
-            CHECK(second.FocusState() == xaml::FocusState::Unfocused);
-            nav.PaneDisplayMode(Pane::LeftMinimal);
-            until([&] { return modes.size() >= 3; }, "minimal");
-            nav.PaneDisplayMode(Pane::Auto);
-            until([&] { return modes.size() >= 4; }, "auto");
-            for (auto width : { 641., 1008., 640., 641. })
+            if (!automation)
             {
-                auto count = modes.size();
-                island.panel.Width(width);
-                until([&] { return nav.ActualWidth() == width && modes.size() > count; }, "adaptive mode");
-                CHECK(nav.IsPaneOpen() == (width == 1008));
+                using Pane = c::NavigationViewPaneDisplayMode;
+                nav.PaneDisplayMode(Pane::LeftCompact);
+                until([&] { return first.ActualWidth() == 48 && !nav.IsPaneOpen(); }, "compact");
+                CHECK(second.FocusState() == xaml::FocusState::Unfocused);
+                nav.PaneDisplayMode(Pane::LeftMinimal);
+                until([&] { return modes.size() >= 3; }, "minimal");
+                nav.PaneDisplayMode(Pane::Auto);
+                until([&] { return modes.size() >= 4; }, "auto");
+                for (auto width : { 641., 1008., 640., 641. })
+                {
+                    auto count = modes.size();
+                    island.panel.Width(width);
+                    until([&] { return nav.ActualWidth() == width && modes.size() > count; }, "adaptive mode");
+                    CHECK(nav.IsPaneOpen() == (width == 1008));
+                }
+                CHECK(modes == "21001201" && trace == "FFIAIGJB");
             }
-            CHECK(modes == "21001201" && trace == "FFIAIGJB");
             first.GotFocus(fg);
             second.GotFocus(sg);
             nav.DisplayModeChanged(mode);
@@ -670,11 +689,12 @@ namespace
             island.panel.Child(nullptr);
             until([&] { return !nav.IsLoaded() && !second.IsLoaded(); }, "navigation detach");
             CHECK(!nav.ActualWidth() && !second.ActualHeight());
-            CHECK(nav.SelectedItem() == second && second.IsSelected());
+            if (automation) CHECK(!nav.SelectedItem() && !second.IsSelected());
+            else CHECK(nav.SelectedItem() == second && second.IsSelected());
             island.close();
         }
         until([&] { return !owner.get() && !selected.get(); }, "navigation release");
-        std::printf("result navigation %s %s released\n", trace.c_str(), modes.c_str());
+        std::printf("result %s %s %s released\n", automation ? "selection" : "navigation", trace.c_str(), modes.c_str());
     }
 
     void reconnect()
@@ -982,6 +1002,11 @@ namespace
 int wmain(int argc, wchar_t** argv) try
 {
     std::setvbuf(stdout, nullptr, _IONBF, 0);
+    if (argc == 3 && std::wstring_view(argv[1]) == L"--navigation-client")
+    {
+        test::automation::inspect_navigation(reinterpret_cast<HWND>(std::stoull(argv[2])));
+        return 0;
+    }
     if (argc == 3 && std::wstring_view(argv[1]) == L"--automation-client")
     {
         test::automation::inspect_window(reinterpret_cast<HWND>(std::stoull(argv[2])));
@@ -995,7 +1020,7 @@ int wmain(int argc, wchar_t** argv) try
         winrt_activation_handler = activate;
     }
     auto scenario = std::wstring_view(argv[1]);
-    if (scenario == L"app" || scenario == L"metadata" || scenario == L"themes" || scenario == L"resources" || scenario == L"navigation" || scenario == L"states" || scenario == L"implicit") application(scenario);
+    if (scenario == L"app" || scenario == L"metadata" || scenario == L"themes" || scenario == L"resources" || scenario == L"navigation" || scenario == L"selection" || scenario == L"states" || scenario == L"implicit") application(scenario);
     else if (scenario == L"pixels") pixels();
     else if (scenario == L"reconnect") reconnect();
     else if (scenario == L"keyboard") keyboard();

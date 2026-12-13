@@ -669,7 +669,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         weak_ref<Controls::NavigationView> owner;
     };
 
-    struct SelectionItem : implements<SelectionItem, Automation::Provider::ISelectionItemProvider, Automation::Provider::IInvokeProvider>
+    struct SelectionItem : implements<SelectionItem, Automation::Provider::ISelectionItemProvider>
     {
         explicit SelectionItem(Controls::NavigationViewItem const& item) : owner(item) {}
         auto target()
@@ -685,20 +685,14 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
             auto peer = FrameworkElementAutomationPeer::CreatePeerForElement(target().first);
             return get_self<AutomationPeer>(peer)->ProviderFromPeer(peer);
         }
-        void change(bool invoke)
+        void Select()
         {
             auto [view, item] = target();
             if (!view.IsEnabled() || !item.IsEnabled()) throw hresult_error(HRESULT(0x80040200));
-            get_self<Controls::implementation::NavigationView>(view)->select(item, invoke);
+            // Selecting from UIA goes through the same invocation path as a click.
+            get_self<Controls::implementation::NavigationView>(view)->select(item, true);
         }
-        void Select() { change(false); }
-        void Invoke() { change(true); }
-        void AddToSelection()
-        {
-            auto [view, item] = target();
-            if (view.SelectedItem() && view.SelectedItem() != item) throw hresult_illegal_method_call();
-            Select();
-        }
+        void AddToSelection() { Select(); }
         void RemoveFromSelection()
         {
             auto [view, item] = target();
@@ -716,7 +710,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
     AutomationPeer::Object NavigationViewItemAutomationPeer::GetPatternCore(Pattern const& pattern)
     {
         if (!Owner()) return nullptr;
-        if (pattern == Pattern::SelectionItem || pattern == Pattern::Invoke)
+        if (pattern == Pattern::SelectionItem)
             return make<SelectionItem>(Owner().as<Controls::NavigationViewItem>());
         if (pattern == Pattern::ExpandCollapse && ExpandCollapseState() != Automation::ExpandCollapseState::LeafNode)
             return get_strong().as<Object>();

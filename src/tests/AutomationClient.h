@@ -92,12 +92,87 @@ namespace test::automation
         uninit_apartment();
     }
 
+    inline void inspect_navigation(HWND hwnd)
+    {
+        init_apartment(apartment_type::multi_threaded);
+        {
+            auto client = create_instance<IUIAutomation>(__uuidof(CUIAutomation8));
+            com_ptr<IUIAutomationElement> root;
+            check_hresult(client->ElementFromHandle(hwnd, root.put()));
+            auto nav = find_element(client.get(), root.get(), L"navigation");
+            auto first = find_element(client.get(), nav.get(), L"first");
+            auto second = find_element(client.get(), nav.get(), L"second");
+            com_ptr<IUIAutomationSelectionPattern> selection;
+            check_hresult(nav->GetCurrentPatternAs(UIA_SelectionPatternId, __uuidof(IUIAutomationSelectionPattern), selection.put_void()));
+            require(selection);
+            BOOL flag{};
+            check_hresult(selection->get_CurrentCanSelectMultiple(&flag));
+            require(!flag);
+            check_hresult(selection->get_CurrentIsSelectionRequired(&flag));
+            require(!flag);
+            auto pattern = [&](auto const& element, std::wstring_view text)
+            {
+                BSTR name{};
+                check_hresult(element->get_CurrentName(&name));
+                bool matches = name && text == name;
+                SysFreeString(name);
+                require(matches);
+                CONTROLTYPEID type{};
+                check_hresult(element->get_CurrentControlType(&type));
+                require(type == UIA_ListItemControlTypeId);
+                com_ptr<IUnknown> invoke;
+                check_hresult(element->GetCurrentPattern(UIA_InvokePatternId, invoke.put()));
+                require(!invoke);
+                com_ptr<IUIAutomationSelectionItemPattern> item;
+                check_hresult(element->GetCurrentPatternAs(UIA_SelectionItemPatternId,
+                    __uuidof(IUIAutomationSelectionItemPattern), item.put_void()));
+                require(item);
+                com_ptr<IUIAutomationElement> parent;
+                check_hresult(item->get_CurrentSelectionContainer(parent.put()));
+                check_hresult(client->CompareElements(parent.get(), nav.get(), &flag));
+                require(flag);
+                return item;
+            };
+            auto a = pattern(first, L"First");
+            auto b = pattern(second, L"Second");
+            auto verify = [&](IUIAutomationElement* target)
+            {
+                com_ptr<IUIAutomationElementArray> items;
+                check_hresult(selection->GetCurrentSelection(items.put()));
+                int size{};
+                if (items) check_hresult(items->get_Length(&size));
+                require(size == (target ? 1 : 0));
+                if (target)
+                {
+                    com_ptr<IUIAutomationElement> current;
+                    check_hresult(items->GetElement(0, current.put()));
+                    check_hresult(client->CompareElements(current.get(), target, &flag));
+                    require(flag);
+                }
+                check_hresult(a->get_CurrentIsSelected(&flag));
+                require(!!flag == (target == first.get()));
+                check_hresult(b->get_CurrentIsSelected(&flag));
+                require(!!flag == (target == second.get()));
+            };
+            verify(nullptr);
+            check_hresult(a->Select());
+            verify(first.get());
+            check_hresult(a->Select());
+            verify(first.get());
+            check_hresult(b->AddToSelection());
+            verify(second.get());
+            check_hresult(b->RemoveFromSelection());
+            verify(nullptr);
+        }
+        uninit_apartment();
+    }
+
     // A second process keeps UI Automation's client proxies separate from the provider.
-    inline void inspect_process(HWND hwnd)
+    inline void inspect_process(HWND hwnd, bool navigation = false)
     {
         wchar_t path[32768]{};
         require(GetModuleFileNameW(nullptr, path, ARRAYSIZE(path)));
-        auto arguments = std::wstring(L"\"") + path + L"\" --automation-client " +
+        auto arguments = std::wstring(L"\"") + path + (navigation ? L"\" --navigation-client " : L"\" --automation-client ") +
             std::to_wstring(reinterpret_cast<uintptr_t>(hwnd));
         STARTUPINFOW startup{ sizeof(startup) };
         PROCESS_INFORMATION process{};

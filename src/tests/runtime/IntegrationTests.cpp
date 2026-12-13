@@ -505,7 +505,21 @@ namespace
         CHECK(!group.IsExpanded() && !last.GetPattern(peers::PatternInterface::ExpandCollapse));
         auto selection = root.GetPattern(peers::PatternInterface::Selection).as<ui::Automation::Provider::ISelectionProvider>();
         auto select = first.GetPattern(peers::PatternInterface::SelectionItem).as<ui::Automation::Provider::ISelectionItemProvider>();
+        CHECK(!first.GetPattern(peers::PatternInterface::Invoke));
+        int calls{};
+        auto invoked = view.ItemInvoked([&](auto const&, auto const& args)
+        {
+            CHECK(args.InvokedItemContainer() == group);
+            ++calls;
+        });
+        group.SelectsOnInvoked(false);
         select.Select();
+        CHECK(calls == 1 && !select.IsSelected() && selection.GetSelection().empty());
+        group.SelectsOnInvoked(true);
+        select.AddToSelection();
+        select.Select();
+        CHECK(calls == 3);
+        view.ItemInvoked(invoked);
         CHECK(select.IsSelected() && selection.GetSelection().size() == 1 && !selection.CanSelectMultiple());
         select.RemoveFromSelection();
         CHECK(!select.IsSelected() && selection.GetSelection().empty());
