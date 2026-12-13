@@ -21,5 +21,7 @@
   "Shapes.Line": "",
   "Shapes.Path": "",
   "Shapes.Polygon": "",
-  "Shapes.Polyline": ""
+  "Shapes.Polyline": "",
+  "Controls.PathIcon": "",
+  "Controls.PathIconSource": ""
 }
