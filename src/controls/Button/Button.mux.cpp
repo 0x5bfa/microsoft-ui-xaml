@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/ElementSoundPlayer/ElementSoundPlayer.mux.h"
 #include "controls/Button/Button.mux.h"
 #include "controls/ButtonBase/ButtonBase.mux.h"
 #include "controls/ContentControl/ContentControl.mux.h"
@@ -199,6 +200,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
             if (cmd.CanExecute(parameter)) cmd.Execute(parameter);
         }
         clicked();
+        Xaml::implementation::ElementSoundPlayer::request(Xaml::ElementSoundKind::Invoke, self());
         if (auto current = peer.get())
             current.RaiseAutomationEvent(Automation::Peers::AutomationEvents::InvokePatternOnInvoked);
     }

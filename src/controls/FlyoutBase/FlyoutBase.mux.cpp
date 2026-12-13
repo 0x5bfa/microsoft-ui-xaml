@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/ElementSoundPlayer/ElementSoundPlayer.mux.h"
 #include "controls/Flyout/Flyout.mux.h"
 #include "controls/FlyoutBase/FlyoutBase.mux.h"
 #include "controls/FlyoutBaseClosingEventArgs/FlyoutBaseClosingEventArgs.mux.h"
@@ -178,7 +179,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         }
         if (IsOpen() && Node::node(value).host() == owner &&
             (mode == FlyoutShowMode::Auto || mode == FlyoutShowMode::Standard)) owner->navigate(false, true);
-        if (IsOpen()) raise<Handler>(L"Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase.Opened", sender, Object{ nullptr });
+        if (IsOpen())
+        {
+            Xaml::implementation::ElementSoundPlayer::request(Xaml::ElementSoundKind::Show, sender);
+            raise<Handler>(L"Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase.Opened", sender, Object{ nullptr });
+        }
     }
 
     void FlyoutBase::close(bool force)
@@ -220,6 +225,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
             if (auto owner = Node::node(previous).host(); owner && !owner->closing && !owner->focused.get())
                 owner->focus(previous, Xaml::FocusState::Programmatic);
         update(IsOpenDescriptor, Source::Inherited, box_value(false));
+        if (wasOpen) Xaml::implementation::ElementSoundPlayer::request(Xaml::ElementSoundKind::Hide, sender);
         update(TargetDescriptor, Source::Inherited, std::nullopt);
         root = {};
         closing = false;

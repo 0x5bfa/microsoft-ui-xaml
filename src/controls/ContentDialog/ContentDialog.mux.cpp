@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/ElementSoundPlayer/ElementSoundPlayer.mux.h"
 #include "controls/ContentDialog/ContentDialog.mux.h"
 #include "controls/ContentDialogButtonClickEventArgs/ContentDialogButtonClickEventArgs.mux.h"
 #include "controls/ContentDialogClosingEventArgs/ContentDialogClosingEventArgs.mux.h"
@@ -205,9 +206,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         focus_initial();
         if (pending != request) return;
         opened = true;
-#if __has_include("runtime/ElementSoundPlayer/ElementSoundPlayer.mux.h")
-        Xaml::ElementSoundPlayer::Play(Xaml::ElementSoundKind::Show);
-#endif
+        Xaml::implementation::ElementSoundPlayer::request(Xaml::ElementSoundKind::Show, self());
         if (inPlace) announce(true);
         if (pending != request) return;
         raise<DialogHandler<Controls::ContentDialogOpenedEventArgs>>(L"Microsoft.UI.Xaml.Controls.ContentDialog.Opened",
@@ -417,9 +416,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         previousFocus = {};
         ownerRoot = {};
         InvalidateMeasure();
-#if __has_include("runtime/ElementSoundPlayer/ElementSoundPlayer.mux.h")
-        if (opened) attempt([] { Xaml::ElementSoundPlayer::Play(Xaml::ElementSoundKind::Hide); });
-#endif
+        if (opened) attempt([&] { Xaml::implementation::ElementSoundPlayer::request(Xaml::ElementSoundKind::Hide, self()); });
         if (!error)
         {
             attempt([&]

@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/ElementSoundPlayer/ElementSoundPlayer.mux.h"
 #include "controls/MenuFlyout/MenuFlyout.mux.h"
 #include "controls/MenuFlyoutItem/MenuFlyoutItem.mux.h"
 #include "controls/MenuFlyoutPresenter/MenuFlyoutPresenter.mux.h"
@@ -137,6 +138,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (!enabled()) return;
         auto args = make_self<Xaml::implementation::RoutedEventArgs>();
         args->original.set(self());
+        Xaml::implementation::ElementSoundPlayer::request(Xaml::ElementSoundKind::Invoke, self());
         raise<Xaml::RoutedEventHandler>(L"Microsoft.UI.Xaml.Controls.MenuFlyoutItem.Click", self(), args.as<Xaml::RoutedEventArgs>());
         constexpr auto invoked = Automation::Peers::AutomationEvents::InvokePatternOnInvoked;
         if (Peer::ListenerExists(invoked))

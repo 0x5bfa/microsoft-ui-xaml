@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/ElementSoundPlayer/ElementSoundPlayer.mux.h"
 #include "runtime/InputManager/InputManager.mux.h"
 #include "runtime/PopupHost/PopupHost.h"
 #include "runtime/AccessKeyManager/AccessKeys.h"
@@ -210,6 +211,8 @@ namespace mux::runtime
             }
             if (focused.get() == value) target.notify_focus(true, correlation);
         }
+        if (value != old && focused.get() == value)
+            xaml::implementation::ElementSoundPlayer::request(xaml::ElementSoundKind::Focus, value);
         return focused.get() == value;
     }
 }

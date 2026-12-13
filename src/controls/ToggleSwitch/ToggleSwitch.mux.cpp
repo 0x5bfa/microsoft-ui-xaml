@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/ElementSoundPlayer/ElementSoundPlayer.mux.h"
 #include "Controls.Primitives.ToggleSwitchTemplateSettings.mux.g.h"
 #include "controls/ToggleSwitch/ToggleSwitch.mux.h"
 #include "runtime/ToggleSwitchAutomationPeer/ToggleSwitchAutomationPeer.mux.h"
@@ -253,9 +254,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         if (!enabled()) return;
         IsOn(!IsOn());
-#if __has_include("runtime/ElementSoundPlayer/ElementSoundPlayer.mux.h")
-        Xaml::ElementSoundPlayer::Play(Xaml::ElementSoundKind::Invoke);
-#endif
+        Xaml::implementation::ElementSoundPlayer::request(Xaml::ElementSoundKind::Invoke, self());
     }
 
     void ToggleSwitch::OnToggled()
