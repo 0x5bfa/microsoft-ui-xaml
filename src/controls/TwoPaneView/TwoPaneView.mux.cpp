@@ -5,6 +5,8 @@
 #include "controls/TwoPaneView/TwoPaneView.mux.h"
 #include "controls/DisplayRegionHelperTestApi/DisplayRegionHelperTestApi.mux.h"
 #include "controls/ScrollViewer/ScrollViewer.mux.h"
+#include "runtime/VisualState/VisualState.mux.h"
+#include "runtime/VisualStateGroup/VisualStateGroup.mux.h"
 #include <winrt/Windows.UI.ViewManagement.h>
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
@@ -16,6 +18,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using Wide = Controls::TwoPaneViewWideModeConfiguration;
         using Tall = Controls::TwoPaneViewTallModeConfiguration;
         using Rect = mux::runtime::Rect;
+        constexpr wchar_t const* columnNames[]{ L"PART_ColumnLeft", L"PART_ColumnMiddle", L"PART_ColumnRight" };
+        constexpr wchar_t const* rowNames[]{ L"PART_RowTop", L"PART_RowMiddle", L"PART_RowBottom" };
+        constexpr wchar_t const* modeNames[]{ L"", L"ViewMode_OneOnly", L"ViewMode_TwoOnly", L"ViewMode_LeftRight",
+            L"ViewMode_RightLeft", L"ViewMode_TopBottom", L"ViewMode_BottomTop" };
         struct Regions
         {
             Orientation mode{};
@@ -65,13 +71,28 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     TwoPaneView::Visual TwoPaneView::default_content()
     {
         Controls::Grid grid;
-        get_self<Xaml::implementation::FrameworkElement>(grid.as<Element>())->scopeRoot = true;
+        auto scope = get_self<Xaml::implementation::FrameworkElement>(grid.as<Element>());
+        scope->scopeRoot = true;
         grid.Name(L"RootGrid");
         template_binding(grid, Controls::Panel::BackgroundProperty(), BackgroundProperty());
+        Xaml::VisualStateGroup states;
+        get_self<Xaml::implementation::VisualStateGroup>(states)->name = L"ModeStates";
+        for (auto mode : { Layout::LeftRight, Layout::RightLeft, Layout::TopBottom, Layout::BottomTop,
+            Layout::OneOnly, Layout::TwoOnly })
+        {
+            Xaml::VisualState state;
+            get_self<Xaml::implementation::VisualState>(state)->name = modeNames[int(mode)];
+            states.States().Append(state);
+        }
+        Xaml::VisualStateManager::GetVisualStateGroups(grid).Append(states);
         for (int i = 0; i < 3; ++i)
         {
-            grid.ColumnDefinitions().Append(Controls::ColumnDefinition());
-            grid.RowDefinitions().Append(Controls::RowDefinition());
+            Controls::ColumnDefinition column;
+            Controls::RowDefinition row;
+            grid.ColumnDefinitions().Append(column);
+            grid.RowDefinitions().Append(row);
+            scope->namedObjects[columnNames[i]] = [weak = make_weak(column)]() -> Object { return weak.get(); };
+            scope->namedObjects[rowNames[i]] = [weak = make_weak(row)]() -> Object { return weak.get(); };
         }
         for (int i = 0; i < 2; ++i)
         {
@@ -90,8 +111,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         layout = Layout::None;
         auto grid = visual.get().try_as<Controls::Grid>();
-        constexpr wchar_t const* columnNames[]{ L"PART_ColumnLeft", L"PART_ColumnMiddle", L"PART_ColumnRight" };
-        constexpr wchar_t const* rowNames[]{ L"PART_RowTop", L"PART_RowMiddle", L"PART_RowBottom" };
         for (uint32_t i = 0; i < 3; ++i)
         {
             auto column = GetTemplateChild(columnNames[i]).try_as<Controls::ColumnDefinition>();
@@ -218,9 +237,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
         if (layout == next) return;
         layout = next;
-        constexpr wchar_t const* names[]{ L"", L"ViewMode_OneOnly", L"ViewMode_TwoOnly", L"ViewMode_LeftRight",
-            L"ViewMode_RightLeft", L"ViewMode_TopBottom", L"ViewMode_BottomTop" };
-        if (!go_to_state(names[int(next)], true))
+        bool changed = go_to_state(modeNames[int(next)], true);
+        if (layout != next) return;
+        if (!Template() || !changed)
         {
             for (int i = 0; i < 2; ++i)
             {
