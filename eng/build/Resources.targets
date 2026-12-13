@@ -92,31 +92,12 @@
 
   <!-- Keep the compiler's two-pass state separate for identically named dictionaries. -->
   <UsingTask TaskName="PrepareWinUIResourceCompiler" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
-    <ParameterGroup>
-      <DirectoryPath ParameterType="System.String" Required="true" />
-    </ParameterGroup>
     <Task>
-      <Code Type="Fragment" Language="cs"><![CDATA[
-        foreach (string pass in new[] { "1", "2" })
-        {
-            string input = System.IO.File.ReadAllText(System.IO.Path.Combine(DirectoryPath, "in" + pass + ".json"));
-            const string flags = "\"CodeGenerationControlFlags\":\"\"";
-            if (!input.Contains(flags))
-            {
-                Log.LogError("Expected the WinUI.CodeGen XAML input flags for pass " + pass);
-                return false;
-            }
-            // Native dictionaries use Color, FontWeight and IReference<T> from the SDK contracts.
-            // Keep these contracts in the compiler's initial schema lookup set.
-            input = input.Replace("\"IsSystemReference\":true", "\"IsSystemReference\":false")
-                         .Replace(flags, "\"CodeGenerationControlFlags\":\"NoPageCodeGen;NoTypeInfoCodeGen\",\"DisableXbfLineInfo\":true");
-            System.IO.File.WriteAllText(System.IO.Path.Combine(DirectoryPath, "resources" + pass + ".json"), input);
-        }
-      ]]></Code>
+      <Code Type="Class" Language="cs" Source="$(_WinUIResourceRoot)PrepareWinUIResourceCompiler.cs" />
     </Task>
   </UsingTask>
   <Target Name="CompileWinUIResourceXbf" DependsOnTargets="GenerateWinUIResourceXaml"
-          Inputs="@(_WinUIResourcePage);@(_WinUIResourceTools);@(_WinUIResourceMetadata);$(_WinUIResourceTargets)"
+          Inputs="$(_WinUIResourceRoot)PrepareWinUIResourceCompiler.cs;@(_WinUIResourcePage);@(_WinUIResourceTools);@(_WinUIResourceMetadata);$(_WinUIResourceTargets)"
           Outputs="$(_WinUIResourceObj)%(_WinUIResourcePage.Group)\compiled.stamp;@(_WinUIResourcePage->'$(_WinUIResourceObj)%(Group)\generated\%(Filename).xbf')">
     <PropertyGroup>
       <_WinUICompileDir>$(_WinUIResourceObj)%(_WinUIResourcePage.Group)\</_WinUICompileDir>
