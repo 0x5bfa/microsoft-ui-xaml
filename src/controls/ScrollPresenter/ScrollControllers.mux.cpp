@@ -2,10 +2,12 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/ScrollPresenterTestHooks/ScrollPresenterTestHooks.mux.h"
 #include "controls/ScrollPresenter/ScrollPresenter.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
+    using Hooks = UI::Private::Controls::implementation::ScrollPresenterTestHooks;
     void ScrollPresenter::attach(Axis& axis, Controller const& controller, bool across)
     {
         auto old = axis.controller.get();
@@ -79,7 +81,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
     {
         using namespace UI::Composition::Interactions;
         auto& other = across ? vertical : horizontal;
-        if (axis.input && axis.input != other.input) tracker.InteractionSources().Remove(axis.input);
+        if (axis.input && axis.input != other.input)
+        {
+            tracker.InteractionSources().Remove(axis.input);
+            Hooks::sources(presenter());
+        }
         axis.input = nullptr;
         axis.sources = nullptr;
         auto controller = axis.controller.get();
@@ -93,6 +99,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         {
             axis.input = InputSource::Create(visual);
             tracker.InteractionSources().Add(axis.input);
+            Hooks::sources(presenter());
         }
         auto panX = info.PanOrientation() == Controls::Orientation::Horizontal;
         if (panX)

@@ -3,13 +3,17 @@
 
 #pragma once
 
+#include <winrt/Microsoft.UI.Private.Controls.h>
 #include "Controls.ScrollingZoomCompletedEventArgs.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct ScrollingZoomCompletedEventArgs : ScrollingZoomCompletedEventArgsT<ScrollingZoomCompletedEventArgs>
     {
-        explicit ScrollingZoomCompletedEventArgs(int32_t correlation) : id(correlation) {}
+        using Result = UI::Private::Controls::ScrollPresenterViewChangeResult;
+        Result result;
+        explicit ScrollingZoomCompletedEventArgs(int32_t correlation, Result status = Result::Completed) :
+            result(status), id(correlation) {}
         int32_t CorrelationId() { return id; }
 
     private:

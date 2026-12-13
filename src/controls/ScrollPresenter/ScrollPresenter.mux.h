@@ -6,6 +6,10 @@
 #include <winrt/Microsoft.UI.Composition.Interactions.h>
 #include "Controls.Primitives.ScrollPresenter.mux.g.h"
 
+#include <winrt/Microsoft.UI.Private.Controls.h>
+
+namespace winrt::Microsoft::UI::Private::Controls::implementation { struct ScrollPresenterTestHooks; }
+
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
     struct ScrollPresenter : generated::ScrollPresenterT<ScrollPresenter>
@@ -91,6 +95,17 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 
     private:
         friend struct ScrollTrackerOwner;
+        friend struct UI::Private::Controls::implementation::ScrollPresenterTestHooks;
+        using Result = UI::Private::Controls::ScrollPresenterViewChangeResult;
+        void start_expression(int index);
+        Point layoutOffset{};
+        Point limits[2]{ { NAN, NAN }, { NAN, NAN } };
+        hstring expressions[3]{
+            L"Vector3(-it.Position.X + (it.Scale - 1.0) * adjustment.X, -it.Position.Y + (it.Scale - 1.0) * adjustment.Y, 0.0)",
+            L"Vector3(0.0, 0.0, 0.0)",
+            L"Vector3(Max(0.0, data.Extent.X * this.Target.Scale - data.Viewport.X), "
+            L"Max(0.0, data.Extent.Y * this.Target.Scale - data.Viewport.Y), 0.0)"
+        };
         struct Axis
         {
             mux::runtime::tracker_ref<Controller> controller;
@@ -123,7 +138,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         void ensure_tracker();
         void apply(double, double, float);
         void transition(Interaction);
-        void finish(int32_t request, bool through);
+        void finish(int32_t request, bool through, Result result = Result::Completed);
         int32_t next_id() { return correlation = correlation == INT32_MAX ? 0 : correlation + 1; }
         int32_t scroll(double, double, ScrollingScrollOptions const&, Controller const&, int32_t id);
         int32_t velocity(Point const&, Center const&, Controller const&);

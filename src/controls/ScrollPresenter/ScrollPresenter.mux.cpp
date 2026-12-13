@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/ScrollPresenterTestHooks/ScrollPresenterTestHooks.mux.h"
 #include "controls/ScrollPresenter/ScrollPresenter.mux.h"
 #include "controls/ScrollingAnchorRequestedEventArgs/ScrollingAnchorRequestedEventArgs.mux.h"
 #include "controls/ScrollingBringingIntoViewEventArgs/ScrollingBringingIntoViewEventArgs.mux.h"
@@ -10,6 +11,7 @@
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
+    using Hooks = UI::Private::Controls::implementation::ScrollPresenterTestHooks;
     using Metrics = Automation::Peers::implementation::ScrollMetrics;
     using namespace winrt::Windows::Foundation::Collections;
 
@@ -66,9 +68,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         if (&key == &ContentDescriptor)
         {
             selected = nullptr;
+            if (old && tracker)
+            {
+                node(old.as<Visual>()).GetVisualInternal().StopAnimation(L"Offset");
+                Hooks::expression(presenter(), false, L"Offset");
+            }
             if (old) orphan(old.as<Visual>());
             if (value) adopt(value.as<Visual>());
             ready = false;
+            if (tracker && value) start_expression(0);
         }
         if (&key == &HorizontalScrollModeDescriptor || &key == &VerticalScrollModeDescriptor ||
             &key == &ZoomModeDescriptor || &key == &HorizontalScrollRailModeDescriptor ||
@@ -154,6 +162,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         {
             auto anchor = CurrentAnchor();
             selected = anchor;
+            Hooks::anchor(presenter(), anchor, x + HorizontalAnchorRatio() * viewport.Width,
+                y + VerticalAnchorRatio() * viewport.Height);
             if (anchor)
                 previousAnchor = anchor.TransformToVisual(child).TransformBounds({ 0, 0, node(anchor).bounds.Width, node(anchor).bounds.Height });
         }
@@ -182,10 +192,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         {
             sources.InsertVector2(L"Extent", { extent.Width, extent.Height });
             sources.InsertVector2(L"Viewport", { viewport.Width, viewport.Height });
-            sources.InsertVector2(L"Offset", { 0, 0 });
+            sources.InsertVector2(L"Offset", layoutOffset);
             sources.InsertVector2(L"Position", { float(x), float(y) });
-            sources.InsertVector2(L"MinPosition", { 0, 0 });
-            sources.InsertVector2(L"MaxPosition", { float(ScrollableWidth()), float(ScrollableHeight()) });
+            sources.InsertVector2(L"MinPosition", Hooks::GetMinPosition(presenter()));
+            sources.InsertVector2(L"MaxPosition", Hooks::GetMaxPosition(presenter()));
             sources.InsertScalar(L"ZoomFactor", zoom);
         }
         if (tracker) sync_tracker();

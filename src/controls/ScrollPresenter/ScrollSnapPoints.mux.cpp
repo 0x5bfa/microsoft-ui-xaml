@@ -2,16 +2,19 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/ScrollPresenterTestHooks/ScrollPresenterTestHooks.mux.h"
 #include "controls/ScrollPresenter/ScrollPresenter.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
+    using Hooks = UI::Private::Controls::implementation::ScrollPresenterTestHooks;
     namespace
     {
         struct SnapRange
         {
             double start, end, first, last, interval;
             double low{}, high{};
+            std::vector<Primitives::SnapPointBase> points;
         };
 
         // A repeated sequence owns only its declared interval. Adjacent single
@@ -47,6 +50,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
                         auto last = offset + std::floor((end - offset) / step) * step;
                         ranges.push_back({ start, end, first, last, step });
                     }
+                    ranges.back().points.push_back(item);
                 }
             };
             if (dimension == 2)
@@ -55,14 +59,18 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
                 add.operator()<Primitives::ScrollSnapPoint, Primitives::RepeatedScrollSnapPoint>(
                     dimension ? view.VerticalSnapPoints() : view.HorizontalSnapPoints(),
                     dimension ? view.ViewportHeight() : view.ViewportWidth());
-            std::sort(ranges.begin(), ranges.end(), [](auto& a, auto& b)
+            std::stable_sort(ranges.begin(), ranges.end(), [](auto& a, auto& b)
             {
                 return a.start == b.start ? a.end < b.end : a.start < b.start;
             });
-            ranges.erase(std::unique(ranges.begin(), ranges.end(), [](auto& a, auto& b)
+            std::vector<SnapRange> distinct;
+            for (auto& range : ranges)
             {
-                return !a.interval && !b.interval && a.start == b.start;
-            }), ranges.end());
+                if (!distinct.empty() && !range.interval && !distinct.back().interval && distinct.back().start == range.start)
+                    distinct.back().points.push_back(range.points.front());
+                else distinct.push_back(std::move(range));
+            }
+            ranges = std::move(distinct);
             for (size_t i = 0; i < ranges.size(); ++i)
             {
                 auto& current = ranges[i];
@@ -78,6 +86,25 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
             }
             return ranges;
         }
+    }
+
+    template<class T>
+    static auto points_for(Primitives::ScrollPresenter const& view, int dimension)
+    {
+        auto result = single_threaded_vector<T>();
+        if (view)
+            for (auto const& range : consolidate(*get_self<ScrollPresenter>(view), dimension))
+                result.Append(range.points.front().as<T>());
+        return result;
+    }
+
+    static SnapRange range_for(Primitives::ScrollPresenter const& view, int dimension, Primitives::SnapPointBase const& point)
+    {
+        if (view && point)
+            for (auto const& range : consolidate(*get_self<ScrollPresenter>(view), dimension))
+                for (auto const& item : range.points)
+                    if (item == point) return range;
+        return {};
     }
 
     double ScrollPresenter::snapped(double offset, int dimension)
@@ -136,5 +163,61 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         tracker.ConfigurePositionYInertiaModifiers(modifiers(1));
         tracker.ConfigureScaleInertiaModifiers(modifiers(2));
         snapDirty = false;
+    }
+}
+
+namespace winrt::Microsoft::UI::Private::Controls::implementation
+{
+    namespace presenter_impl = Xaml::Controls::Primitives::implementation;
+    using Hooks = ScrollPresenterTestHooks;
+    Hooks::Presenter::ScrollPoints Hooks::GetConsolidatedHorizontalScrollSnapPoints(View const& view)
+    {
+        return presenter_impl::points_for<ScrollPoint>(view, 0);
+    }
+
+    Hooks::Point Hooks::GetHorizontalSnapPointActualApplicableZone(View const& view, ScrollPoint const& point)
+    {
+        auto range = presenter_impl::range_for(view, 0, point);
+        return { float(range.low), float(range.high) };
+    }
+
+    int32_t Hooks::GetHorizontalSnapPointCombinationCount(View const& view, ScrollPoint const& point)
+    {
+        auto range = presenter_impl::range_for(view, 0, point);
+        return range.points.empty() ? 0 : int32_t(range.points.size() - 1);
+    }
+
+    Hooks::Presenter::ScrollPoints Hooks::GetConsolidatedVerticalScrollSnapPoints(View const& view)
+    {
+        return presenter_impl::points_for<ScrollPoint>(view, 1);
+    }
+
+    Hooks::Point Hooks::GetVerticalSnapPointActualApplicableZone(View const& view, ScrollPoint const& point)
+    {
+        auto range = presenter_impl::range_for(view, 1, point);
+        return { float(range.low), float(range.high) };
+    }
+
+    int32_t Hooks::GetVerticalSnapPointCombinationCount(View const& view, ScrollPoint const& point)
+    {
+        auto range = presenter_impl::range_for(view, 1, point);
+        return range.points.empty() ? 0 : int32_t(range.points.size() - 1);
+    }
+
+    Hooks::Presenter::ZoomPoints Hooks::GetConsolidatedZoomSnapPoints(View const& view)
+    {
+        return presenter_impl::points_for<ZoomPoint>(view, 2);
+    }
+
+    Hooks::Point Hooks::GetZoomSnapPointActualApplicableZone(View const& view, ZoomPoint const& point)
+    {
+        auto range = presenter_impl::range_for(view, 2, point);
+        return { float(range.low), float(range.high) };
+    }
+
+    int32_t Hooks::GetZoomSnapPointCombinationCount(View const& view, ZoomPoint const& point)
+    {
+        auto range = presenter_impl::range_for(view, 2, point);
+        return range.points.empty() ? 0 : int32_t(range.points.size() - 1);
     }
 }

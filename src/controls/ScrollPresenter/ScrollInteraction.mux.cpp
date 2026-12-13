@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/ScrollPresenterTestHooks/ScrollPresenterTestHooks.mux.h"
 #include "controls/ScrollPresenter/ScrollPresenter.mux.h"
 #include "controls/ScrollingScrollAnimationStartingEventArgs/ScrollingScrollAnimationStartingEventArgs.mux.h"
 #include "controls/ScrollingScrollCompletedEventArgs/ScrollingScrollCompletedEventArgs.mux.h"
@@ -14,10 +15,10 @@
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
+    using Hooks = UI::Private::Controls::implementation::ScrollPresenterTestHooks;
     namespace interactions = UI::Composition::Interactions;
     using namespace interactions;
     using State = ScrollingInteractionState;
-    using Float2 = winrt::Windows::Foundation::Numerics::float2;
     using Float3 = winrt::Windows::Foundation::Numerics::float3;
 
     // InteractionTracker owns its callbacks. The visual tree owns the presenter.
@@ -35,13 +36,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         }
         void RequestIgnored(InteractionTracker const&, InteractionTrackerRequestIgnoredArgs const& args)
         {
-            if (auto view = owner.get()) view->finish(args.RequestId(), false);
+            if (auto view = owner.get()) view->finish(args.RequestId(), false, ScrollPresenter::Result::Ignored);
         }
         void InteractingStateEntered(InteractionTracker const&, InteractionTrackerInteractingStateEnteredArgs const&)
         {
             if (auto view = owner.get())
             {
-                view->finish(INT32_MAX, true);
+                view->finish(INT32_MAX, true, ScrollPresenter::Result::Interrupted);
                 view->transition(State::Interaction);
             }
         }
@@ -74,27 +75,27 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         emit(L"Microsoft.UI.Xaml.Controls.Primitives.ScrollPresenter.StateChanged", Object{ nullptr });
     }
 
-    void ScrollPresenter::finish(int32_t request, bool through)
+    void ScrollPresenter::finish(int32_t request, bool through, Result result)
     {
-        std::vector<Request> completed;
+        std::vector<std::pair<Request, Result>> completed;
         for (auto it = requests.begin(); it != requests.end() && it->first <= request;)
         {
             if (through || request == it->first)
             {
-                completed.push_back(it->second);
+                completed.emplace_back(it->second, request == it->first ? result : Result::Interrupted);
                 it = requests.erase(it);
             }
             else ++it;
         }
-        for (auto const& item : completed)
+        for (auto const& [item, status] : completed)
         {
             if (auto controller = item.source.get()) controller.NotifyRequestedScrollCompleted(item.id);
             else if (item.scale)
                 emit(L"Microsoft.UI.Xaml.Controls.Primitives.ScrollPresenter.ZoomCompleted",
-                    make<Controls::implementation::ScrollingZoomCompletedEventArgs>(item.id));
+                    make<Controls::implementation::ScrollingZoomCompletedEventArgs>(item.id, status));
             else
                 emit(L"Microsoft.UI.Xaml.Controls.Primitives.ScrollPresenter.ScrollCompleted",
-                    make<Controls::implementation::ScrollingScrollCompletedEventArgs>(item.id));
+                    make<Controls::implementation::ScrollingScrollCompletedEventArgs>(item.id, status));
         }
     }
 
@@ -105,14 +106,45 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         tracker = Tracker::CreateWithOwner(visual.Compositor(), make<ScrollTrackerOwner>(get_weak()));
         input = InputSource::Create(visual);
         tracker.InteractionSources().Add(input);
-        auto limits = visual.Compositor().CreateExpressionAnimation(
-            L"Vector3(Max(0.0, data.Extent.X * this.Target.Scale - data.Viewport.X), "
-            L"Max(0.0, data.Extent.Y * this.Target.Scale - data.Viewport.Y), 0.0)");
-        limits.SetReferenceParameter(L"data", ExpressionAnimationSources());
-        tracker.StartAnimation(L"MaxPosition", limits);
+        Hooks::sources(presenter());
+        start_expression(1);
+        start_expression(2);
+        start_expression(0);
         sync_tracker();
         if (zoom != 1) tracker.TryUpdateScale(zoom, {});
         if (x || y) tracker.TryUpdatePosition({ float(x), float(y), 0 });
+    }
+
+    void ScrollPresenter::start_expression(int index)
+    {
+        if (!index && !Content()) return;
+        hstring property = index == 0 ? L"Offset" : index == 1 ? L"MinPosition" : L"MaxPosition";
+        UI::Composition::CompositionObject target = tracker;
+        if (!index) target = node(Content()).GetVisualInternal();
+        target.StopAnimation(property);
+        if (expressions[index].empty())
+        {
+            Hooks::expression(presenter(), false, property);
+            return;
+        }
+        if (index)
+        {
+            auto point = limits[index - 1];
+            if (!std::isnan(point.x) || !std::isnan(point.y))
+            {
+                auto value = index == 1 ? Hooks::GetMinPosition(presenter()) : Hooks::GetMaxPosition(presenter());
+                if (index == 1) tracker.MinPosition({ value.x, value.y, 0 });
+                else tracker.MaxPosition({ value.x, value.y, 0 });
+                Hooks::expression(presenter(), false, property);
+                return;
+            }
+        }
+        auto expression = tracker.Compositor().CreateExpressionAnimation(expressions[index]);
+        expression.SetReferenceParameter(L"data", ExpressionAnimationSources());
+        expression.SetReferenceParameter(L"it", tracker);
+        expression.SetVector2Parameter(L"adjustment", Hooks::GetArrangeRenderSizesDelta(presenter()));
+        target.StartAnimation(property, expression);
+        Hooks::expression(presenter(), true, property);
     }
 
     void ScrollPresenter::sync_tracker()
@@ -140,6 +172,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
     static bool animated(ScrollingAnimationMode mode)
     {
         if (mode != ScrollingAnimationMode::Auto) return mode == ScrollingAnimationMode::Enabled;
+        if (auto value = Hooks::IsAnimationsEnabledOverride()) return value.Value();
         BOOL enabled = TRUE;
         SystemParametersInfoW(SPI_GETCLIENTAREAANIMATION, 0, &enabled, 0);
         return enabled != FALSE;
@@ -180,8 +213,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         {
             auto animation = tracker.Compositor().CreateVector3KeyFrameAnimation();
             animation.InsertKeyFrame(1, Float3{ to.x, to.y, 0 });
-            auto distance = int64_t(std::hypot(left - x, top - y));
-            animation.Duration(std::chrono::milliseconds(std::clamp<int64_t>(distance * 5, 50, 1000)));
+            animation.Duration(Hooks::offsets.duration(std::hypot(left - x, top - y)));
             UI::Composition::CompositionAnimation custom{ nullptr };
             if (controller) custom = controller.GetScrollAnimation(id, from, to, animation);
             else
@@ -266,7 +298,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         {
             auto animation = tracker.Compositor().CreateScalarKeyFrameAnimation();
             animation.InsertKeyFrame(1, factor);
-            animation.Duration(std::chrono::milliseconds(std::clamp<int64_t>(int64_t(std::abs(factor - zoom)) * 250, 50, 1000)));
+            animation.Duration(Hooks::zoom.duration(std::abs(factor - zoom)));
             auto args = make<Controls::implementation::ScrollingZoomAnimationStartingEventArgs>(id, animation, p, zoom, factor);
             emit(L"Microsoft.UI.Xaml.Controls.Primitives.ScrollPresenter.ZoomAnimationStarting", args);
             request = tracker.TryUpdateScaleWithAnimation(args.Animation(), origin);

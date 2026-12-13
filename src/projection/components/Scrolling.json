@@ -35,5 +35,9 @@
   "Controls.SemanticZoomLocation": "*",
   "Controls.SemanticZoomViewChangedEventArgs": "*",
   "Automation.Peers.SemanticZoomAutomationPeer": "ToggleState Toggle",
-  "Controls.SemanticZoom": "ToggleActiveView"
+  "Controls.SemanticZoom": "ToggleActiveView",
+  "Microsoft.UI.Private.Controls.ScrollPresenterTestHooksAnchorEvaluatedEventArgs": "*",
+  "Microsoft.UI.Private.Controls.ScrollPresenterTestHooksInteractionSourcesChangedEventArgs": "*",
+  "Microsoft.UI.Private.Controls.ScrollPresenterTestHooksExpressionAnimationStatusChangedEventArgs": "*",
+  "Microsoft.UI.Private.Controls.ScrollPresenterTestHooks": "*"
 }

@@ -11,6 +11,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
     // allocates that identity on the root even though it has no factory.
     struct SnapPointBase : SnapPointBaseT<SnapPointBase, winrt::composable>
     {
+        winrt::Windows::UI::Color color{ 255, 0, 0, 0 };
+
     protected:
         static void validate(double offset, double interval, double start, double end)
         {
