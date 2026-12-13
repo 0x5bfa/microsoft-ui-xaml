@@ -3,7 +3,7 @@
 
 #include "Runtime.h"
 #include "controls/ColorPicker/ColorHelpers.mux.h"
-#include <winrt/Microsoft.Windows.ApplicationModel.Resources.h>
+#include "runtime/Resources/Strings.h"
 #include <strsafe.h>
 #include <cerrno>
 
@@ -613,15 +613,6 @@ namespace winrt::Microsoft::UI::Xaml::colorpicker
 
     hstring resource(std::wstring_view key)
     {
-        try
-        {
-            using Loader = winrt::Microsoft::Windows::ApplicationModel::Resources::ResourceLoader;
-            auto text = Loader().GetString(hstring(key));
-            if (!text.empty()) return text;
-        }
-        catch (hresult_error const&) {}
-
-        // A standalone host can run without the controls PRI.
         static constexpr std::pair<std::wstring_view, std::wstring_view> fallback[] = {
             { L"TextAlphaLabel", L"Opacity" },
             { L"AutomationNameAlphaSlider", L"Opacity" },
@@ -671,8 +662,8 @@ namespace winrt::Microsoft::UI::Xaml::colorpicker
             { L"AutomationNameHSVHexTextBox", L"HSV hex" },
         };
         for (auto [name, text] : fallback)
-            if (key == name) return hstring(text);
-        return {};
+            if (key == name) return mux::runtime::localized_string(hstring(key), text);
+        return mux::runtime::localized_string(hstring(key), {});
     }
 
     hstring format(hstring const& pattern, std::initializer_list<hstring> arguments)

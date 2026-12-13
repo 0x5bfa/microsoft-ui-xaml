@@ -3,21 +3,12 @@
 
 #include "Runtime.h"
 #include "controls/InkToolbar/InkToolbarResources.h"
-#include <winrt/Microsoft.Windows.ApplicationModel.Resources.h>
+#include "runtime/Resources/Strings.h"
 
 namespace winrt::Microsoft::UI::Xaml::ink
 {
     hstring String(std::wstring_view key)
     {
-        // Use the packaged language first. Standalone hosts can run without a PRI.
-        try
-        {
-            using Loader = winrt::Microsoft::Windows::ApplicationModel::Resources::ResourceLoader;
-            auto text = Loader().GetString(hstring(key));
-            if (!text.empty()) return text;
-        }
-        catch (hresult_error const&) {}
-
         static constexpr std::pair<std::wstring_view, std::wstring_view> fallback[] = {
             { L"InkToolbarBallpointPenButtonName", L"Ballpoint pen" },
             { L"InkToolbarPencilButtonName", L"Pencil" },
@@ -82,8 +73,8 @@ namespace winrt::Microsoft::UI::Xaml::ink
             { L"InkToolbarStencilFlyoutName", L"Stencil flyout" },
         };
         for (auto const& [name, value] : fallback)
-            if (name == key) return hstring(value);
-        return {};
+            if (name == key) return mux::runtime::localized_string(hstring(key), value);
+        return mux::runtime::localized_string(hstring(key), {});
     }
 
     void Log(HRESULT error, wchar_t const* area) noexcept

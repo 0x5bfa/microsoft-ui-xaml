@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include <winrt/Microsoft.Windows.ApplicationModel.Resources.h>
+#include "runtime/Resources/Strings.h"
 #include <winrt/Microsoft.UI.Xaml.Settings.h>
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
@@ -26,14 +26,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     inline hstring bar_resource(hstring const& key, hstring const& fallback)
     {
-        // Unpackaged hosts may run before the framework PRI is available.
-        try
-        {
-            Microsoft::Windows::ApplicationModel::Resources::ResourceManager manager;
-            if (auto map = manager.MainResourceMap().TryGetSubtree(L"Microsoft.UI.Xaml/Resources"))
-                if (auto resource = map.TryGetValue(key)) return resource.ValueAsString();
-        }
-        catch (hresult_error const&) {}
-        return fallback;
+        return mux::runtime::localized_string(key, fallback);
     }
 }

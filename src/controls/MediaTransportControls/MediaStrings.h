@@ -3,15 +3,13 @@
 
 #pragma once
 
-extern "C" IMAGE_DOS_HEADER __ImageBase;
+#include "runtime/Resources/Strings.h"
 
 namespace mux::runtime::media
 {
     inline winrt::hstring resource(UINT id, wchar_t const* fallback)
     {
-        wchar_t* text{};
-        auto count = LoadStringW(reinterpret_cast<HMODULE>(&__ImageBase), id, reinterpret_cast<LPWSTR>(&text), 0);
-        return count > 0 ? winrt::hstring(text, static_cast<uint32_t>(count)) : winrt::hstring(fallback);
+        return localized_string(id, fallback);
     }
 
     inline winrt::hstring position_text(winrt::Windows::Foundation::TimeSpan time)
