@@ -38,6 +38,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         void resolve_style(bool refresh);
         mux::runtime::tracker_ref<Xaml::Style> implicitStyle{ tracking };
         bool stylePrepared{};
+        Xaml::TriggerCollection Triggers();
+        mux::runtime::tracker_ref<Xaml::TriggerCollection> triggers{ tracking };
         Dictionary Resources();
         void Resources(Dictionary const&);
         void SetThemeResourceBinding(Identifier const&, hstring const&);

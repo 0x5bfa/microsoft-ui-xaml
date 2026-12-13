@@ -5,6 +5,9 @@
 #include "runtime/PlaneProjection/ProjectionMatrix.h"
 #include "runtime/XamlRoot/XamlRoot.mux.h"
 #include "runtime/VisualStateManager/VisualStateManager.mux.h"
+#include "runtime/TriggerCollection/TriggerCollection.mux.h"
+#include "runtime/RoutedEvent/RoutedEvent.mux.h"
+#include "runtime/Storyboard/Storyboard.mux.h"
 #include "runtime/FrameworkElement/FrameworkElement.mux.h"
 #include "runtime/KeyboardAccelerator/AcceleratorRouting.h"
 #include "runtime/RoutedEventArgs/RoutedEventArgs.mux.h"
@@ -131,9 +134,28 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         if (!value || !host() || !host()->composition) loaded(!!value, deferUnload);
     }
 
+    Xaml::TriggerCollection FrameworkElement::Triggers()
+    {
+        if (!triggers.get()) triggers.set(make<TriggerCollection>());
+        return triggers.get();
+    }
+
     void FrameworkElement::loaded(bool live, bool deferred)
     {
         if (live) pendingLoad = false;
+        if (live && triggers.get())
+        {
+            for (auto const& trigger : triggers.get())
+                if (auto onLoad = trigger.try_as<Xaml::EventTrigger>())
+                {
+                    auto id = onLoad.RoutedEvent();
+                    if (id && get_self<RoutedEvent>(id)->name != L"Microsoft.UI.Xaml.FrameworkElement.Loaded") continue;
+                    for (auto const& action : onLoad.Actions())
+                        if (auto begin = action.try_as<Media::Animation::BeginStoryboard>())
+                            if (auto story = begin.Storyboard())
+                                get_self<Media::Animation::implementation::Storyboard>(story)->begin(element());
+                }
+        }
         auto args = make_self<RoutedEventArgs>();
         args->original.set(self());
         auto name = live ? L"Microsoft.UI.Xaml.FrameworkElement.Loaded" : L"Microsoft.UI.Xaml.FrameworkElement.Unloaded";
