@@ -15,6 +15,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         static hstring DefaultClockIdentifier();
         static int32_t DefaultMinuteIncrement() { return 1; }
         static Value DefaultTime() { return Value{ -1 }; }
+        void loaded(bool, bool) override;
         Visual default_content() override;
         void OnApplyTemplate() override;
         Peer OnCreateAutomationPeer() override;
@@ -28,6 +29,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void select(int field, int index);
         void show();
         picking::Parts parts;
-        mux::runtime::tracker_ref<Controls::TimePickerFlyout> flyout{ tracking };
+        void cancel_selection();
+        mux::runtime::tracker_ref<winrt::Windows::Foundation::IAsyncOperation<Reference>> selection{ tracking };
     };
 }

@@ -23,6 +23,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         static bool DefaultMonthVisible() { return true; }
         static bool DefaultYearVisible() { return true; }
         static Controls::Orientation DefaultOrientation() { return Controls::Orientation::Horizontal; }
+        void loaded(bool, bool) override;
         Visual default_content() override;
         void OnApplyTemplate() override;
         Peer OnCreateAutomationPeer() override;
@@ -36,6 +37,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void select(int field, int index);
         void show();
         picking::Parts parts;
-        mux::runtime::tracker_ref<Controls::DatePickerFlyout> flyout{ tracking };
+        void cancel_selection();
+        mux::runtime::tracker_ref<winrt::Windows::Foundation::IAsyncOperation<Reference>> selection{ tracking };
     };
 }

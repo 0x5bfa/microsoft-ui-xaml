@@ -2,7 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Resources/Strings.h"
+#include "runtime/Phone/Phone.mux.h"
 #include "controls/DatePicker/DatePicker.mux.h"
 #include "controls/DatePicker/PickerCalendar.h"
 #include "controls/DatePickerValueChangedEventArgs/DatePickerValueChangedEventArgs.mux.h"
@@ -67,7 +67,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void DatePicker::replaced(Property const& key, Object const& old, Object const& next)
     {
-        if (&key == &TemplateDescriptor) parts.detach();
+        if (&key == &TemplateDescriptor)
+        {
+            cancel_selection();
+            parts.detach();
+        }
         Control::replaced(key, old, next);
         if (&key == &SelectedDateDescriptor)
         {
@@ -214,38 +218,36 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         SelectedDate(picking::nullable(value.GetDateTime(), Value{}));
     }
 
+    void DatePicker::loaded(bool live, bool deferred)
+    {
+        if (!live) cancel_selection();
+        Control::loaded(live, deferred);
+    }
+
+    void DatePicker::cancel_selection()
+    {
+        if (auto operation = selection.get())
+        {
+            selection.set(nullptr);
+            operation.Cancel();
+        }
+    }
+
     void DatePicker::show()
     {
-        if (!IsEnabled()) return;
-        auto picker = flyout.get();
-        if (picker && picker.IsOpen()) return;
-        auto [low, high] = picking::year_range(picking::calendar(CalendarIdentifier()), MinYear(), MaxYear());
-        if (low > high) return;
-        if (!picker)
+        auto target = parts.button.get();
+        if (!target || !IsEnabled() || selection.get()) return;
+        auto operation = mux::runtime::phone::XamlControlsGetDatePickerSelection(self().as<Controls::DatePicker>(), target);
+        if (!operation) return;
+        selection.set(operation);
+        operation.Completed([weak = get_weak()](auto const& sender, winrt::Windows::Foundation::AsyncStatus status)
         {
-            picker = Controls::DatePickerFlyout{};
-            picker.DatePicked([weak = get_weak()](auto const&, Controls::DatePickedEventArgs const& args)
-            {
-                if (auto owner = weak.get()) owner->SelectedDate(picking::nullable(args.NewDate(), Value{}));
-            });
-            flyout.set(picker);
-        }
-        picker.CalendarIdentifier(CalendarIdentifier());
-        picker.MinYear(low);
-        picker.MaxYear(high);
-        picker.DayVisible(DayVisible());
-        picker.MonthVisible(MonthVisible());
-        picker.YearVisible(YearVisible());
-        picker.DayFormat(DayFormat());
-        picker.MonthFormat(MonthFormat());
-        picker.YearFormat(YearFormat());
-        auto title = Primitives::PickerFlyoutBase::GetTitle(self());
-        if (title.empty()) title = mux::runtime::localized_string(5030, L"CHOOSE A DATE", mux::runtime::StringTable::Phone);
-        Primitives::PickerFlyoutBase::SetTitle(picker, title);
-        picker.LightDismissOverlayMode(LightDismissOverlayMode());
-        auto selected = SelectedDate();
-        picker.Date(std::clamp(selected ? selected.Value() : winrt::clock::now(), low, high));
-        picker.ShowAt(parts.button.get());
+            auto owner = weak.get();
+            if (!owner || owner->selection.get() != sender) return;
+            owner->selection.set(nullptr);
+            if (status == winrt::Windows::Foundation::AsyncStatus::Completed)
+                if (auto result = sender.GetResults()) owner->SelectedDate(result);
+        });
     }
 }
 

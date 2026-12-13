@@ -2,7 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Resources/Strings.h"
+#include "runtime/Phone/Phone.mux.h"
 #include "controls/TimePicker/TimePicker.mux.h"
 #include "controls/TimePickerFlyout/TimePickerFlyout.mux.h"
 #include "controls/DatePicker/PickerCalendar.h"
@@ -66,7 +66,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void TimePicker::replaced(Property const& key, Object const& old, Object const& next)
     {
-        if (&key == &TemplateDescriptor) parts.detach();
+        if (&key == &TemplateDescriptor)
+        {
+            cancel_selection();
+            parts.detach();
+        }
         Control::replaced(key, old, next);
         if (&key == &SelectedTimeDescriptor)
         {
@@ -166,29 +170,36 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         SelectedTime(picking::nullable(Value{ minutes(total) }, DefaultTime()));
     }
 
+    void TimePicker::loaded(bool live, bool deferred)
+    {
+        if (!live) cancel_selection();
+        Control::loaded(live, deferred);
+    }
+
+    void TimePicker::cancel_selection()
+    {
+        if (auto operation = selection.get())
+        {
+            selection.set(nullptr);
+            operation.Cancel();
+        }
+    }
+
     void TimePicker::show()
     {
-        if (!IsEnabled()) return;
-        auto picker = flyout.get();
-        if (picker && picker.IsOpen()) return;
-        if (!picker)
+        auto target = parts.button.get();
+        if (!target || !IsEnabled() || selection.get()) return;
+        auto operation = mux::runtime::phone::XamlControlsGetTimePickerSelection(self().as<Controls::TimePicker>(), target);
+        if (!operation) return;
+        selection.set(operation);
+        operation.Completed([weak = get_weak()](auto const& sender, winrt::Windows::Foundation::AsyncStatus status)
         {
-            picker = Controls::TimePickerFlyout{};
-            picker.TimePicked([weak = get_weak()](auto const&, Controls::TimePickedEventArgs const& args)
-            {
-                if (auto owner = weak.get()) owner->SelectedTime(picking::nullable(args.NewTime(), DefaultTime()));
-            });
-            flyout.set(picker);
-        }
-        picker.ClockIdentifier(ClockIdentifier());
-        picker.MinuteIncrement(MinuteIncrement());
-        auto title = Primitives::PickerFlyoutBase::GetTitle(self());
-        if (title.empty()) title = mux::runtime::localized_string(5031, L"CHOOSE A TIME", mux::runtime::StringTable::Phone);
-        Primitives::PickerFlyoutBase::SetTitle(picker, title);
-        picker.LightDismissOverlayMode(LightDismissOverlayMode());
-        auto selected = SelectedTime();
-        picker.Time(selected ? selected.Value() : TimePickerFlyout::DefaultTime());
-        picker.ShowAt(parts.button.get());
+            auto owner = weak.get();
+            if (!owner || owner->selection.get() != sender) return;
+            owner->selection.set(nullptr);
+            if (status == winrt::Windows::Foundation::AsyncStatus::Completed)
+                if (auto result = sender.GetResults()) owner->SelectedTime(result);
+        });
     }
 }
 
