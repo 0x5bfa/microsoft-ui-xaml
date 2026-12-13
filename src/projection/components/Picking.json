@@ -9,5 +9,6 @@
   "Controls.DatePicker": "",
   "Controls.TimePicker": "",
   "Automation.Peers.DatePickerAutomationPeer": "",
-  "Automation.Peers.TimePickerAutomationPeer": ""
+  "Automation.Peers.TimePickerAutomationPeer": "",
+  "Controls.Primitives.CalendarPanel": ""
 }
