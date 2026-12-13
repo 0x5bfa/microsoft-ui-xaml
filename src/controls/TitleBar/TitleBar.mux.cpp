@@ -2,9 +2,12 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "controls/MUXControlsTestHooks/ControlTrace.h"
 #include "controls/TitleBar/TitleBar.mux.h"
 #include "controls/TitleBarAutomationPeer/TitleBarAutomationPeer.mux.h"
 #include "controls/InfoBar/BarResources.h"
+#include "runtime/VisualState/VisualState.mux.h"
+#include "runtime/VisualStateGroup/VisualStateGroup.mux.h"
 #include "Controls.TitleBarTemplateSettings.mux.g.h"
 #include <winrt/Microsoft.UI.Content.h>
 
@@ -36,9 +39,28 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     TitleBar::Visual TitleBar::default_content()
     {
         Controls::Grid grid;
-        get_self<Xaml::implementation::FrameworkElement>(grid.as<Element>())->scopeRoot = true;
+        auto scope = get_self<Xaml::implementation::FrameworkElement>(grid.as<Element>());
+        scope->scopeRoot = true;
         grid.Name(L"PART_LayoutRoot");
         template_binding(grid, Controls::Panel::BackgroundProperty(), BackgroundProperty());
+        auto group = [&](hstring const& name, std::initializer_list<hstring> names)
+        {
+            Xaml::VisualStateGroup states;
+            get_self<Xaml::implementation::VisualStateGroup>(states)->name = name;
+            for (auto const& entry : names)
+            {
+                Xaml::VisualState state;
+                get_self<Xaml::implementation::VisualState>(state)->name = entry;
+                states.States().Append(state);
+            }
+            Xaml::VisualStateManager::GetVisualStateGroups(grid).Append(states);
+        };
+        for (hstring prefix : { L"BackButton", L"PaneToggleButton", L"LeftHeader", L"Icon",
+            L"TitleText", L"SubtitleText", L"Content", L"RightHeader" })
+            group(prefix + L"Group", { prefix + L"Collapsed", prefix + L"Visible", prefix + L"Deactivated" });
+        group(L"HeightGroup", { L"CompactHeight", L"ExpandedHeight" });
+        group(L"DisplayModeGroup", { L"Expanded", L"Compact" });
+        group(L"LeftHeaderSpacingGroup", { L"DefaultSpacing", L"NegativeInsetSpacing" });
         for (int i = 0; i < 12; ++i)
         {
             Controls::ColumnDefinition column;
@@ -46,6 +68,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 column.Width({ i == 0 ? 2. : i == 4 ? 14. : i == 10 ? 48. : 0., GridUnitType::Pixel });
             else column.Width({ 1, i == 8 ? GridUnitType::Star : GridUnitType::Auto });
             grid.ColumnDefinitions().Append(column);
+            if (i == 0 || i == 4 || i == 11)
+            {
+                auto name = i == 0 ? L"LeftPaddingColumn" : i == 4 ? L"LeftHeaderPaddingColumn" : L"RightPaddingColumn";
+                scope->namedObjects[name] = [weak = make_weak(column)]() -> Object { return weak.get(); };
+            }
         }
         auto add = [&](Element const& part, hstring const& name, int index)
         {
@@ -53,19 +80,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             Controls::Grid::SetColumn(part, index);
             grid.Children().Append(part);
         };
-        for (int i = 0; i < 2; ++i)
-        {
-            Controls::Button part;
-            part.Width(40);
-            Controls::FontIcon glyph;
-            glyph.Glyph(i ? L"\xE700" : L"\xE72B");
-            glyph.FontSize(16);
-            glyph.MirroredWhenRightToLeft(true);
-            part.Content(glyph);
-            if (!i) template_binding(part, Controls::Control::IsEnabledProperty(), IsBackButtonEnabledProperty());
-            add(part, i ? L"PART_PaneToggleButton" : L"PART_BackButton", i + 1);
-        }
-
         Controls::Viewbox box;
         box.MaxWidth(16);
         box.MaxHeight(16);
@@ -107,9 +121,26 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void TitleBar::button(bool back)
     {
-        auto part = GetTemplateChild(back ? L"PART_BackButton" : L"PART_PaneToggleButton").try_as<Controls::Button>();
         auto& click = back ? backClick : paneClick;
-        if (!part || click) return;
+        if (click) return;
+        auto partName = back ? L"PART_BackButton" : L"PART_PaneToggleButton";
+        auto part = GetTemplateChild(partName).try_as<Controls::Button>();
+        if (!part && !Template())
+        {
+            auto grid = visual.get().as<Controls::Grid>();
+            part = Controls::Button();
+            part.Name(partName);
+            part.Width(40);
+            Controls::FontIcon glyph;
+            glyph.Glyph(back ? L"\xE72B" : L"\xE700");
+            glyph.FontSize(16);
+            glyph.MirroredWhenRightToLeft(true);
+            part.Content(glyph);
+            if (back) template_binding(part, Controls::Control::IsEnabledProperty(), IsBackButtonEnabledProperty());
+            Controls::Grid::SetColumn(part, back ? 1 : 2);
+            grid.Children().InsertAt(!back && backClick ? 1 : 0, part);
+        }
+        if (!part) return;
 
         click = part.Click(auto_revoke, [weak = get_weak(), back](auto const&, auto const&)
         {
@@ -140,6 +171,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void TitleBar::OnApplyTemplate()
     {
+        mux::runtime::trace_control(*this, L"TitleBar", L"OnApplyTemplate");
         backClick.revoke();
         paneClick.revoke();
         compactWidth = 0;
@@ -176,7 +208,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         state(L"TitleText", L"PART_TitleText", !compactWidth && !Title().empty());
         state(L"SubtitleText", L"PART_SubtitleText", !compactWidth && !Subtitle().empty());
         state(L"LeftHeader", L"PART_LeftHeaderPresenter", !!LeftHeader());
-        state(L"Content", L"PART_ContentPresenter", !!Content());
+        state(L"Content", L"PART_ContentPresenterGrid", !!Content());
         state(L"RightHeader", L"PART_RightHeaderPresenter", !!RightHeader());
         go_to_state(expanded ? L"ExpandedHeight" : L"CompactHeight", transitions);
         go_to_state(inset ? L"NegativeInsetSpacing" : L"DefaultSpacing", transitions);
@@ -201,7 +233,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (!window) return;
         auto bar = window.TitleBar();
         if (!bar) return;
-        auto left = bar.LeftInset(), right = bar.RightInset();
+        auto scale = XamlRoot().RasterizationScale();
+        auto left = bar.LeftInset() / scale, right = bar.RightInset() / scale;
         if (FlowDirection() == Xaml::FlowDirection::RightToLeft) std::swap(left, right);
         auto adjust = [&](wchar_t const* name, int index, double width)
         {
@@ -229,14 +262,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void TitleBar::replaced(Property const& key, Object const& old, Object const& value)
     {
+        mux::runtime::trace_control(*this, L"TitleBar", L"OnPropertyChanged", true, key.name);
         Control::replaced(key, old, value);
+        if (&key == &IconSourceDescriptor) icon();
         if (!applied) return;
         if (&key == &VisibilityDescriptor) regions();
         else if (&key == &FlowDirectionDescriptor) padding();
         else if (&key == &TitleDescriptor) sync_title();
-        else if (&key == &IconSourceDescriptor) icon();
         else if (&key == &ContentDescriptor) compactWidth = 0;
-        else if (&key != &SubtitleDescriptor && &key != &LeftHeaderDescriptor && &key != &RightHeaderDescriptor &&
+        else if (&key != &IconSourceDescriptor && &key != &SubtitleDescriptor && &key != &LeftHeaderDescriptor && &key != &RightHeaderDescriptor &&
             &key != &IsBackButtonVisibleDescriptor && &key != &IsBackButtonEnabledDescriptor &&
             &key != &IsPaneToggleButtonVisibleDescriptor && &key != &AutoRefreshDragRegionsDescriptor) return;
         dirtyRegions = true;
@@ -256,6 +290,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto title = Title();
         if (!title.empty())
         {
+            if (appliedTitle.empty()) originalTitle = window.Title();
             if (window.Title() != title) window.Title(title);
         }
         else if (!appliedTitle.empty() && window.Title() == appliedTitle) window.Title(originalTitle);
@@ -274,7 +309,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (!id.Value) return;
         window = UI::Windowing::AppWindow::GetFromWindowId(id);
         if (!window) return;
-        originalTitle = window.Title();
         sync_title();
         pointer = UI::Input::InputNonClientPointerSource::GetForWindowId(id);
         activation = UI::Input::InputActivationListener::GetForWindowId(id);
@@ -392,6 +426,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void TitleBar::RecomputeDragRegions()
     {
+        mux::runtime::trace_control(*this, L"TitleBar", L"RecomputeDragRegions");
         UpdateLayout();
         dirtyRegions = true;
         layout();
