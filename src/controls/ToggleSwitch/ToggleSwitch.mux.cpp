@@ -124,6 +124,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             m_boundsResized = boundsPart.SizeChanged(auto_revoke, resized);
         if (auto thumb = GetTemplateChild(L"SwitchThumb").try_as<Primitives::Thumb>())
         {
+            m_tapped = thumb.Tapped(auto_revoke, [weak = get_weak()](auto const&, Input::TappedRoutedEventArgs const& e)
+            {
+                if (auto control = weak.get(); control && control->enabled() && !e.Handled() && !control->m_dragging)
+                {
+                    // The host can also raise Tapped for a drag that ends over the same thumb.
+                    if (!std::exchange(control->m_moved, false)) control->invoke();
+                    e.Handled(true);
+                }
+            });
             m_started = thumb.DragStarted(auto_revoke, [weak = get_weak()](auto const&, auto const&)
             {
                 if (auto control = weak.get(); control && control->enabled())
@@ -218,13 +227,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         else update_state(true);
     }
 
-    void ToggleSwitch::OnTapped(Input::TappedRoutedEventArgs const& e)
-    {
-        if (!enabled() || e.Handled() || m_dragging) return;
-        if (!std::exchange(m_moved, false)) invoke();
-        e.Handled(true);
-    }
-
     void ToggleSwitch::OnKeyDown(Input::KeyRoutedEventArgs const& e)
     {
         if (!enabled() || m_dragging || e.Handled()) return;
@@ -272,6 +274,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         if (&key == &TemplateDescriptor)
         {
+            m_tapped.revoke();
             m_started.revoke();
             m_delta.revoke();
             m_completed.revoke();

@@ -19,6 +19,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
         Controls::StackPanel panel;
         panel.Name(L"RootGrid");
+        get_self<Xaml::implementation::FrameworkElement>(panel.as<Xaml::FrameworkElement>())->scopeRoot = true;
         panel.Orientation(Controls::Orientation::Horizontal);
         panel.Spacing(8);
         panel.VerticalAlignment(Xaml::VerticalAlignment::Center);

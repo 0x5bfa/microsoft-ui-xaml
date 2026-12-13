@@ -18,7 +18,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void OnKeyUp(Input::KeyRoutedEventArgs const&) override;
         void OnPointerEntered(Input::PointerRoutedEventArgs const&) override;
         void OnPointerExited(Input::PointerRoutedEventArgs const&) override;
-        void OnTapped(Input::TappedRoutedEventArgs const&) override;
         void invoke() override;
         void OnToggled();
         void OnHeaderChanged(Object const&, Object const&);
@@ -29,6 +28,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     private:
         mux::runtime::tracker_ref<Primitives::ToggleSwitchTemplateSettings> m_settings{ tracking };
+        Visual::Tapped_revoker m_tapped;
         Primitives::Thumb::DragStarted_revoker m_started;
         Primitives::Thumb::DragDelta_revoker m_delta;
         Primitives::Thumb::DragCompleted_revoker m_completed;
