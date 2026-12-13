@@ -82,6 +82,17 @@ public sealed class GenerationTests
             .Select(entry => entry.Attribute("name")!.Value).ToArray();
         CollectionAssert.AllItemsAreUnique(factories);
         VerifyServers(factories);
+        // Feature-gated classes can be declared in the projection while their
+        // factory interfaces and optimized constructors are silently omitted.
+        string Projection(string file) => File.ReadAllText(Path.Combine(Candidate, "gen", file));
+        StringAssert.Contains(Projection("PanelEx.g.cpp"), "PanelEx::PanelEx()");
+        foreach (string name in new[] { "PanelEx", "FrameworkElementEx", "Controls.CommandingContainer" })
+        {
+            string header = Projection(name + ".g.h");
+            string leaf = name.Split('.')[^1];
+            StringAssert.Contains(header, $"I{leaf}Factory");
+            StringAssert.Contains(header, $"I{leaf}Statics");
+        }
         CollectionAssert.Contains(factories, "Microsoft.UI.Xaml.Controls.Button");
         CollectionAssert.Contains(factories, "Microsoft.UI.Xaml.Controls.NavigationView");
         var module = Generated("WinUI.module.g.h");

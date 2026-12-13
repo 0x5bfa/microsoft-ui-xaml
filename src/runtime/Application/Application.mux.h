@@ -8,8 +8,7 @@
 namespace winrt::Microsoft::UI::Xaml::implementation
 {
     struct ViewApplication;
-    struct Application : generated::ApplicationT<Application, Xaml::IApplicationFeature_UwpSupportApi,
-        Xaml::IApplicationOverridesFeature_UwpSupportApi>
+    struct Application : generated::ApplicationT<Application>
     {
         using App = Xaml::Application;
         using Uri = winrt::Windows::Foundation::Uri;

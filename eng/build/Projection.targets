@@ -45,7 +45,9 @@
       <Output TaskParameter="Hash" PropertyName="CppWinRTHash" />
     </GetFileHash>
     <Error Condition="'$(CppWinRTHash)' != '5779330B2E07D4A2C77BDB7AE39022FE76B561400CBCCE95FE0E16194BB178BA'" Text="Unexpected C++/WinRT tool hash" />
-    <Exec WorkingDirectory="$(WinUICandidate)" Command="&quot;$(CppWinRTExe)&quot; -input @(ProjectionInput->'&quot;%(Identity)&quot;', ' ') -reference sdk -reference @(ProjectionReference->'&quot;%(Identity)&quot;', ' ') -name Microsoft.UI.Xaml -prefix -component stubs -output gen -optimize -base" />
+    <!-- Implement every factory in the selected WinMD, including feature-gated classes.
+         The public contract and the SDK dependency projection remain unchanged. -->
+    <Exec WorkingDirectory="$(WinUICandidate)" Command="&quot;$(CppWinRTExe)&quot; -ignore_velocity -input @(ProjectionInput->'&quot;%(Identity)&quot;', ' ') -reference sdk -reference @(ProjectionReference->'&quot;%(Identity)&quot;', ' ') -name Microsoft.UI.Xaml -prefix -component stubs -output gen -optimize -base" />
     <Exec WorkingDirectory="$(WinUICandidate)" Command="&quot;$(CppWinRTExe)&quot; -input sdk -input @(ProjectionReference->'&quot;%(Identity)&quot;', ' ') -reference @(ProjectionInput->'&quot;%(Identity)&quot;', ' ') -output deps -base" />
     <Touch Files="$(WinUIObj)projection.stamp" AlwaysCreate="true" />
   </Target>
