@@ -12,6 +12,7 @@
 #include "controls/Panel/Panel.mux.h"
 #include "controls/RowDefinition/RowDefinition.mux.h"
 #include "controls/UIElementCollection/UIElementCollection.mux.h"
+#include "controls/UIElementCollection/PanelChildren.h"
 #include "runtime/DependencyObject/DependencyObject.mux.h"
 #include "runtime/WinRT/Host.h"
 
@@ -56,11 +57,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         dst.box(r, Background(), BorderBrushProtected(), BorderThicknessProtected(), alpha, CornerRadiusProtected(), sizing());
     }
 
-    Controls::UIElementCollection Panel::Children()
+    Controls::UIElementCollection panel_children(Xaml::implementation::UIElement& owner,
+        tracker_ref<Controls::UIElementCollection>& collection)
     {
         if (auto value = collection.get()) return value;
         auto list = make_self<UIElementCollection>();
-        list->validate = [weak = get_weak()](Visuals const& old, Visuals const& next)
+        list->validate = [weak = owner.get_weak()](Visuals const& old, Visuals const& next)
         {
             auto pin = weak.get();
             if (!pin) throw hresult_error(RO_E_CLOSED);
@@ -71,7 +73,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 if (std::find(old.begin(), old.end(), child) == old.end()) pin->validate_child(child);
             }
         };
-        list->changed = [weak = get_weak()](Visuals const& old, Visuals const& next)
+        list->changed = [weak = owner.get_weak()](Visuals const& old, Visuals const& next)
         {
             if (auto pin = weak.get())
             {
@@ -86,11 +88,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         return collection.get();
     }
 
-    Visuals Panel::children()
+    Visuals panel_snapshot(tracker_ref<Controls::UIElementCollection> const& collection)
     {
         auto value = collection.get();
         return value ? get_self<UIElementCollection>(value)->snapshot() : Visuals{};
     }
+
+    Controls::UIElementCollection Panel::Children() { return panel_children(*this, collection); }
+    Visuals Panel::children() { return panel_snapshot(collection); }
 
     template<class List, class Definition, class T>
     static T definitions(tracker_ref<T>& storage, weak_ref<Grid> weak)
