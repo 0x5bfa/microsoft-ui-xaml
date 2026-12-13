@@ -53,7 +53,26 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         template<class Handler, class Sender, class Args>
         void raise(std::wstring_view name, Sender const& sender, Args const& args)
         {
-            auto limit = m_token;
+            raise_before<Handler>(name, sender, args, m_token);
+        }
+
+        template<class Handler, class Sender, class Args>
+        void queue_event(std::wstring_view name, Sender const& sender, Args const& args)
+        {
+            if (std::none_of(m_events.begin(), m_events.end(),
+                [&](auto const& entry) { return entry.second->name == name; })) return;
+            auto dispatch = [self = get_strong(), name, sender, args, limit = m_token]
+            {
+                self->raise_before<Handler>(name, sender, args, limit);
+            };
+            if (auto queue = DispatcherQueue())
+                queue.TryEnqueue(UI::Dispatching::DispatcherQueuePriority::Low, dispatch);
+            else dispatch();
+        }
+
+        template<class Handler, class Sender, class Args>
+        void raise_before(std::wstring_view name, Sender const& sender, Args const& args, int64_t limit)
+        {
             int64_t last{};
             for (;;)
             {

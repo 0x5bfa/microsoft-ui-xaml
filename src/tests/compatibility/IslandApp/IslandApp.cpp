@@ -143,7 +143,26 @@ namespace
             CHECK(app.Resources() && app.Resources() == app.Resources());
             CHECK(app.DebugSettings() && app.DebugSettings() == app.DebugSettings());
             if (custom) CHECK(verify_custom_resource());
-            if (checkThemes) verify_themes();
+            if (checkThemes)
+            {
+                verify_themes();
+                auto parent = xaml::Controls::Grid();
+                auto child = xaml::Controls::Border();
+                parent.Children().Append(child);
+                auto initial = app.RequestedTheme() == xaml::ApplicationTheme::Light ? xaml::ElementTheme::Light : xaml::ElementTheme::Dark;
+                auto alternate = initial == xaml::ElementTheme::Dark ? xaml::ElementTheme::Light : xaml::ElementTheme::Dark;
+                CHECK(parent.ActualTheme() == initial && child.ActualTheme() == initial);
+                child.ActualThemeChanged([](auto const&, auto const&)
+                {
+                    sequence += 'T';
+                });
+                parent.RequestedTheme(alternate);
+                CHECK(child.ActualTheme() == alternate);
+                parent.RequestedTheme(alternate);
+                parent.ClearValue(xaml::FrameworkElement::RequestedThemeProperty());
+                CHECK(child.ActualTheme() == initial);
+                CHECK(sequence == "SC");
+            }
             sequence += 'L';
             auto queue = Microsoft::UI::Dispatching::DispatcherQueue::GetForCurrentThread();
             CHECK(queue.TryEnqueue([]
@@ -174,10 +193,15 @@ namespace
             CHECK(App::sequence == "SCLQR" || (!factory && App::sequence == "SCLQ"));
             std::puts("result metadata LegacyApp.Metric Label");
         }
+        else if (App::checkThemes)
+        {
+            std::printf("theme notifications %s\n", App::sequence.c_str());
+            CHECK(App::sequence == "SCLQTTR");
+        }
         else
         {
             CHECK(App::sequence == "SCLQR");
-            if (!App::checkThemes) std::printf("result app %s\n", App::sequence.c_str());
+            std::printf("result app %s\n", App::sequence.c_str());
         }
     }
 

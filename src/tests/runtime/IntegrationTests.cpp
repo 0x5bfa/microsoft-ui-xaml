@@ -102,6 +102,36 @@ namespace
         CHECK(button.Height() == 18);
         b.Resources().Remove(key);
         CHECK(std::isnan(button.Height()));
+
+        ui::ResourceDictionary dark, light, merged;
+        dark.Insert(key, box_value(20.));
+        light.Insert(key, box_value(30.));
+        auto themes = b.Resources().ThemeDictionaries();
+        b.RequestedTheme(ui::ElementTheme::Dark);
+        themes.Insert(box_value(L"Default"), dark);
+        CHECK(button.ActualTheme() == ui::ElementTheme::Dark && button.Height() == 20);
+        themes.Insert(box_value(L"Light"), light);
+        b.RequestedTheme(ui::ElementTheme::Light);
+        CHECK(button.ActualTheme() == ui::ElementTheme::Light && button.Height() == 30);
+        dark.Insert(key, box_value(22.));
+        CHECK(button.Height() == 30);
+        container.RequestedTheme(ui::ElementTheme::Dark);
+        CHECK(button.ActualTheme() == ui::ElementTheme::Dark && button.Height() == 22);
+        merged.Insert(key, box_value(41.));
+        b.Resources().MergedDictionaries().Append(merged);
+        CHECK(button.Height() == 41);
+        merged.Insert(key, box_value(44.));
+        CHECK(button.Height() == 44);
+        b.Resources().MergedDictionaries().Clear();
+        CHECK(button.Height() == 22);
+        container.ClearValue(ui::FrameworkElement::RequestedThemeProperty());
+        CHECK(button.Height() == 30);
+        button.Height(30);
+        light.Insert(key, box_value(36.));
+        CHECK(button.Height() == 30);
+        button.ClearValue(height);
+        b.RequestedTheme(ui::ElementTheme::Dark);
+        CHECK(std::isnan(button.Height()));
         try { a.Children().Append(button); CHECK(false); }
         catch (hresult_invalid_argument const&) {}
         CHECK(!a.Children().Size() && container.Child() == button);

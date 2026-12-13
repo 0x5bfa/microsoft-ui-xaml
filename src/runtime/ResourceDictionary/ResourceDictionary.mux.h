@@ -14,7 +14,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         using List = winrt::Windows::Foundation::Collections::IVector<Xaml::ResourceDictionary>;
         Uri Source() { return source; }
         void Source(Uri const& value);
-        List MergedDictionaries() { return merged; }
+        List MergedDictionaries();
         Map ThemeDictionaries();
         Object Lookup(Object const& key);
         uint32_t Size() { return uint32_t(items.size() + deferred.size()); }
@@ -39,7 +39,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         std::set<hstring> realizing;
         void watch(Xaml::FrameworkElement const&);
         Uri source{ nullptr };
-        List merged = single_threaded_vector<Xaml::ResourceDictionary>();
+        List merged{ nullptr };
         mux::runtime::tracker_ref<Xaml::ResourceDictionary> themes{ tracking };
         std::map<hstring, mux::runtime::tracker_ref<Object>> items;
         std::vector<weak_ref<Xaml::FrameworkElement>> watchers;

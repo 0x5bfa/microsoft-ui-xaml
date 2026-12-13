@@ -214,6 +214,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         if (!binding || !key.writable || !key.applies(self())) throw hresult_invalid_argument();
         auto expr = make_self<Expr>(element(), dp, binding);
         if (auto previous = GetBindingExpression(dp)) get_self<Expr>(previous)->detach();
+        resource_keys.erase(&key);
         bindings.try_emplace(&key, tracking).first->second.set(expr.as<Expression>());
         expr->refresh();
     }
@@ -226,6 +227,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 
     void FrameworkElement::local_write(Property const& key, bool clear)
     {
+        resource_keys.erase(&key);
         auto it = bindings.find(&key);
         if (it == bindings.end()) return;
         auto expression = it->second.get();
@@ -272,6 +274,12 @@ namespace winrt::Microsoft::UI::Xaml::implementation
                 L"Microsoft.UI.Xaml.FrameworkElement.DataContextChanged", element(), args);
             for (auto& child : children()) node(child).context_changed();
         }
+        if (&key == &RequestedThemeDescriptor) refresh_resources();
+        if (&key == &ActualThemeDescriptor)
+        {
+            queue_event<winrt::Windows::Foundation::TypedEventHandler<Element, Object>>(
+                L"Microsoft.UI.Xaml.FrameworkElement.ActualThemeChanged", element(), Object{ nullptr });
+        }
         if (&key == &StyleDescriptor) apply_style(value.try_as<Xaml::Style>());
     }
 
@@ -309,36 +317,65 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 
     void FrameworkElement::SetThemeResourceBinding(Identifier const& dp, hstring const& name)
     {
-        resource_keys[&descriptor(dp)] = name;
+        auto& key = descriptor(dp);
+        if (!key.writable || !key.applies(self()) || name.empty()) throw hresult_invalid_argument();
+        if (auto previous = GetBindingExpression(dp))
+        {
+            get_self<Expr>(previous)->detach();
+            bindings.erase(&key);
+        }
+        resource_keys[&key] = name;
         refresh_resources();
+    }
+
+    Xaml::ElementTheme FrameworkElement::DefaultActualTheme()
+    {
+        auto app = Application::Current();
+        return app && app.RequestedTheme() == Xaml::ApplicationTheme::Dark ?
+            Xaml::ElementTheme::Dark : Xaml::ElementTheme::Light;
     }
 
     void FrameworkElement::refresh_resources()
     {
+        auto theme = RequestedTheme();
+        if (theme == Xaml::ElementTheme::Default)
+        {
+            auto owner = parent.get().try_as<Element>();
+            theme = owner ? owner.ActualTheme() : DefaultActualTheme();
+        }
+        update(ActualThemeDescriptor, Source::Inherited, box_value(theme));
         auto keys = resource_keys;
         for (auto& [property, name] : keys)
         {
             auto key = box_value(name);
             std::optional<Object> value;
-            for (auto current = element(); current; current = node(current).parent.get().try_as<Element>())
+            auto resolve = [&](Dictionary const& dict)
             {
-                auto dict = current.Resources();
-                get_self<ResourceDictionary>(dict)->watch(element());
-                if (dict.HasKey(key)) { value = dict.Lookup(key); break; }
-            }
-            if (!value)
-            {
-                if (auto app = Application::Current())
-                {
-                    auto dict = app.Resources();
-                    get_self<ResourceDictionary>(dict)->watch(element());
-                    if (dict.HasKey(key)) value = dict.Lookup(key);
-                }
-            }
-            update(*property, Source::Local, value);
+                if (auto found = get_self<ResourceDictionary>(dict)->find(key, element()))
+                    value = get_self<ResourceDictionary>(found)->lookup_local(name);
+            };
+            for (auto current = element(); !value && current; current = node(current).parent.get().try_as<Element>())
+                resolve(current.Resources());
+            if (!value) if (auto app = Application::Current()) resolve(app.Resources());
+            if (auto entry = resource_keys.find(property); entry != resource_keys.end() && entry->second == name)
+                update(*property, Source::Local, value);
         }
         for (auto& child : children())
             if (auto fe = child.try_as<Element>()) get_self<FrameworkElement>(fe)->refresh_resources();
+    }
+
+    ResourceDictionary::List ResourceDictionary::MergedDictionaries()
+    {
+        if (!merged)
+        {
+            auto list = single_threaded_observable_vector<Xaml::ResourceDictionary>();
+            list.VectorChanged([weak = public_weak<ResourceDictionary>()](auto const&, auto const&)
+            {
+                if (auto self = weak.get()) self->refresh();
+            });
+            merged = list.as<List>();
+        }
+        return merged;
     }
 
     ResourceDictionary::Map ResourceDictionary::ThemeDictionaries()
@@ -388,12 +425,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     {
         auto name = unbox_value<hstring>(key);
         auto theme = target ? target.ActualTheme() : Xaml::ElementTheme::Default;
-        if (theme == Xaml::ElementTheme::Default)
-        {
-            auto app = Application::Current();
-            theme = app && app.RequestedTheme() == Xaml::ApplicationTheme::Dark ?
-                Xaml::ElementTheme::Dark : Xaml::ElementTheme::Light;
-        }
+        if (theme == Xaml::ElementTheme::Default) theme = FrameworkElement::DefaultActualTheme();
         HIGHCONTRASTW contrast{ sizeof(HIGHCONTRASTW) };
         bool highContrast = SystemParametersInfoW(SPI_GETHIGHCONTRAST, sizeof(contrast), &contrast, 0) &&
             (contrast.dwFlags & HCF_HIGHCONTRASTON);
@@ -404,7 +436,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             if (!visited.insert(dict).second) return nullptr;
             if (target) dict->watch(target);
             if (dict->items.contains(name) || dict->deferred.contains(name)) return value;
-            for (auto i = dict->merged.Size(); i > 0; --i)
+            for (auto i = dict->merged ? dict->merged.Size() : 0; i > 0; --i)
                 if (auto found = search(search, dict->merged.GetAt(i - 1))) return found;
             if (auto map = dict->themes.get())
             {
