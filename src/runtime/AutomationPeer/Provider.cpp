@@ -4,9 +4,11 @@
 #include "Runtime.h"
 #include "PatternProviders.h"
 #include "TextProviders.h"
+#include "runtime/WebView2AutomationPeer/HwndInterop.h"
 #include <array>
 #include <cmath>
 #include <commctrl.h>
+#include <unordered_set>
 #include "WinUI.automation.g.inl"
 
 namespace mux::runtime
@@ -324,13 +326,53 @@ namespace mux::runtime
         }
     }
 
+    using HwndInterop = peers::implementation::IAutomationPeerHwndInterop;
+
+    // A child HWND may be queried before UIA has navigated to its XAML peer.
+    // Walk the live automation tree, including the root itself, and stop at
+    // native hosts. Custom GetChildren implementations can return cycles.
+    static Peer peer_for_window(Peer const& root, HWND window)
+    {
+        std::vector<Peer> pending{ root };
+        std::unordered_set<Peer> visited;
+        while (!pending.empty())
+        {
+            auto peer = std::move(pending.back());
+            pending.pop_back();
+            if (!peer || !visited.insert(peer).second) continue;
+            if (auto interop = peer.try_as<HwndInterop>())
+            {
+                bool matches{};
+                check_hresult(interop->IsCorrectPeerForHwnd(window, &matches));
+                if (matches) return peer;
+            }
+            else if (auto children = peer.GetChildren())
+            {
+                for (auto const& child : children) pending.push_back(child);
+            }
+        }
+        return nullptr;
+    }
+
     template<bool Root>
     struct Fragment : implements<Fragment<Root>, ::IRawElementProviderSimple2, ::IRawElementProviderFragment,
-        std::conditional_t<Root, ::IRawElementProviderFragmentRoot, no_weak_ref>, IProjectionSource, non_agile>,
+        std::conditional_t<Root, ::IRawElementProviderFragmentRoot, no_weak_ref>,
+        std::conditional_t<Root, ::IRawElementProviderHwndOverride, no_weak_ref>, IProjectionSource, non_agile>,
         ProviderTarget
     {
         Fragment(std::shared_ptr<AutomationConnection> const& connection, Peer const& peer) :
-            ProviderTarget{ connection, peer } {}
+            ProviderTarget{ connection, peer }, hostsWindow(bool(peer.try_as<HwndInterop>())) {}
+
+        // Only the peer's interface set is stable. The browser provider can
+        // appear after initialization or change after a process restart.
+        bool const hostsWindow;
+
+        Simple window_provider(Peer const& peer) const
+        {
+            Simple provider;
+            if (hostsWindow) check_hresult(peer.as<HwndInterop>()->GetRawElementProviderSimple(provider.put()));
+            return provider;
+        }
 
         void* find_interface(guid const& id) const noexcept override
         {
@@ -356,16 +398,36 @@ namespace mux::runtime
         {
             if (!value) return E_POINTER;
             *value = ProviderOptions(ProviderOptions_ServerSideProvider | ProviderOptions_UseComThreading);
-            return S_OK;
+            if (!hostsWindow) return S_OK;
+            return with_peer([&](auto&, Peer const& peer)
+            {
+                if (auto provider = window_provider(peer)) check_hresult(provider->get_ProviderOptions(value));
+            });
         }
 
         HRESULT STDMETHODCALLTYPE get_HostRawElementProvider(::IRawElementProviderSimple** result) noexcept final
         {
             if (!result) return E_POINTER;
             *result = nullptr;
-            return with_peer([&](auto& live, auto const&)
+            return with_peer([&](auto& live, Peer const& peer)
             {
-                if constexpr (Root) check_hresult(UiaHostProviderFromHwnd(live.window, result));
+                if (auto provider = window_provider(peer)) check_hresult(provider->get_HostRawElementProvider(result));
+                else if constexpr (Root) check_hresult(UiaHostProviderFromHwnd(live.window, result));
+            });
+        }
+
+        HRESULT STDMETHODCALLTYPE GetOverrideProviderForHwnd(HWND window, ::IRawElementProviderSimple** result) noexcept
+        {
+            if (!result) return E_POINTER;
+            *result = nullptr;
+            return with_peer([&](AutomationConnection& live, Peer const& root)
+            {
+                if (!window || window == live.window) return;
+                if (auto peer = peer_for_window(root, window))
+                {
+                    auto owner = peer_owner(peer);
+                    if (owner && owner.XamlRoot() == live.root.get()) *result = live.provider(peer).detach();
+                }
             });
         }
 
@@ -375,6 +437,11 @@ namespace mux::runtime
             *result = nullptr;
             return with_peer([&](auto&, Peer const& peer)
             {
+                if (auto provider = window_provider(peer))
+                {
+                    check_hresult(provider->GetPatternProvider(id, result));
+                    return;
+                }
                 for (auto const& entry : pattern_entries)
                 {
                     if (entry.id == id)
@@ -392,6 +459,31 @@ namespace mux::runtime
             VariantInit(result);
             return with_peer([&](auto& live, Peer const& peer)
             {
+                if (auto provider = window_provider(peer))
+                {
+                    Variant native;
+                    auto hr = provider->GetPropertyValue(id, &native);
+                    if (hr != E_NOTIMPL)
+                    {
+                        check_hresult(hr);
+                        native.detach_to(result);
+                        return;
+                    }
+                    // Only XAML-owned properties fall back to the peer. Leave
+                    // other properties empty for the default HWND provider.
+                    switch (id)
+                    {
+                    case UIA_ClassNamePropertyId:
+                    case UIA_IsOffscreenPropertyId:
+                    case UIA_AutomationIdPropertyId:
+                    case UIA_ControllerForPropertyId:
+                    case UIA_ClickablePointPropertyId:
+                    case UIA_IsControlElementPropertyId:
+                    case UIA_IsContentElementPropertyId:
+                    case UIA_NamePropertyId: break;
+                    default: return;
+                    }
+                }
                 Variant value;
                 switch (id)
                 {
@@ -520,6 +612,8 @@ namespace mux::runtime
             {
                 if constexpr (!Root)
                 {
+                    // The default HWND provider supplies the native runtime ID.
+                    if (window_provider(peer)) return;
                     Array ids(VT_I4, 2);
                     int prefix = UiaAppendRuntimeId;
                     int id = runtime_id(peer);

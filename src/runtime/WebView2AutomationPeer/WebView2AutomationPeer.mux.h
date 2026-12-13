@@ -4,17 +4,10 @@
 #pragma once
 
 #include "Automation.Peers.WebView2AutomationPeer.mux.g.h"
-
-struct IRawElementProviderSimple;
+#include "HwndInterop.h"
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
-    struct __declspec(uuid("865F5B88-6506-4E64-A4C5-4B7723650731")) IAutomationPeerHwndInterop : ::IUnknown
-    {
-        virtual HRESULT STDMETHODCALLTYPE GetRawElementProviderSimple(::IRawElementProviderSimple**) noexcept = 0;
-        virtual HRESULT STDMETHODCALLTYPE IsCorrectPeerForHwnd(HWND, bool*) noexcept = 0;
-    };
-
     struct WebView2AutomationPeer : generated::WebView2AutomationPeerT<WebView2AutomationPeer, IAutomationPeerHwndInterop>
     {
         explicit WebView2AutomationPeer(Controls::WebView2 const& value) { owner = value; }
