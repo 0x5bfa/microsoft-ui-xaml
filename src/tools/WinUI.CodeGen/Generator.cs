@@ -371,23 +371,25 @@ internal sealed partial class Generator(GenerationInput input)
                 methods.Remove(marker);
                 header.AppendLine($"        {marker.Declaration} {{ return ::mux::runtime::property({descriptor}); }}");
             }
+            // A component without a runtime base supplies its own property store.
+            string instance = root ? "static_cast<D*>(this)->" : "this->";
             string dp = p.HasIdentifier ? identifier + "()" : $"::mux::runtime::property({descriptor})";
             if (attached && p.HasInstance)
             {
                 var read = methods.Single(m => !m.Static && m.Name == p.Name && m.ReturnType == cpp);
                 methods.Remove(read);
-                header.AppendLine($"        {read.Declaration} {{ return ::mux::runtime::read<{cpp}>(this->GetValue({dp})); }}");
+                header.AppendLine($"        {read.Declaration} {{ return ::mux::runtime::read<{cpp}>({instance}GetValue({dp})); }}");
                 if (p.Writable)
                 {
                     var write = methods.Single(m => !m.Static && m.Name == p.Name && m.ReturnType == "void");
                     methods.Remove(write);
-                    header.AppendLine($"        {write.Declaration} {{ this->SetValue({dp}, ::mux::runtime::box({write.Parameters.Split(' ')[^1]})); }}");
+                    header.AppendLine($"        {write.Declaration} {{ {instance}SetValue({dp}, ::mux::runtime::box({write.Parameters.Split(' ')[^1]})); }}");
                 }
             }
             if (get != null)
             {
                 methods.Remove(get);
-                string receiver = attached ? get.Parameters.Split(' ')[^1] + "." : "this->";
+                string receiver = attached ? get.Parameters.Split(' ')[^1] + "." : instance;
                 const string vector = "winrt::Windows::Foundation::Collections::IVector<";
                 if (attached && !p.Writable && cpp.StartsWith(vector, StringComparison.Ordinal))
                 {
@@ -402,7 +404,7 @@ internal sealed partial class Generator(GenerationInput input)
             if (set != null)
             {
                 methods.Remove(set);
-                string receiver = attached ? set.Parameters.Split(',')[0].Split(' ')[^1] + "." : "this->";
+                string receiver = attached ? set.Parameters.Split(',')[0].Split(' ')[^1] + "." : instance;
                 string argument = set.Parameters.Split(' ')[^1];
 
                 header.AppendLine($"        {set.Declaration} {{ {receiver}SetValue({dp}, ::mux::runtime::box({argument})); }}");

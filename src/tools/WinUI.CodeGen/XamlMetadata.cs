@@ -81,9 +81,17 @@ internal sealed partial class Generator
             string parent = model.Base is "System.Object" or "-" ? "Object" : model.Base;
             types.Add(owner, $$"""{ L"{{owner}}", L"{{parent}}", L"{{declaration.Content}}", L"{{declaration.Item}}", {{dictionary}}, constructor<{{cpp}}>(), {{append}} }""");
             var fields = new HashSet<string>(StringComparer.Ordinal);
+            var projected = new HashSet<string>(StringComparer.Ordinal);
             if (!component.Handwritten)
                 foreach (var dp in model.Properties)
                 {
+                    // A static property identifier does not imply that the
+                    // declaring class implements DependencyObject.
+                    if (parent == "Object" && dp.AttachedTarget == null)
+                    {
+                        projected.Add(dp.Name);
+                        continue;
+                    }
                     fields.Add(dp.Name);
                     aliases.Add(dp.Type);
                     var getter = methods.FirstOrDefault(m => m.Name == (dp.AttachedTarget == null ? dp.Name : "Get" + dp.Name)
@@ -93,7 +101,8 @@ internal sealed partial class Generator
                 }
             foreach (var (name, type) in declaration.Getters.OrderBy(kv => kv.Key, StringComparer.Ordinal))
             {
-                if (fields.Contains(name) || (!component.Handwritten && component.Implemented?.Contains(name) != true)) continue;
+                if (fields.Contains(name) || (!component.Handwritten && !projected.Contains(name) &&
+                    component.Implemented?.Contains(name) != true)) continue;
                 var getter = methods.FirstOrDefault(m => !m.Static && m.Name == name && m.Parameters.Length == 0);
                 if (getter == null || getter.ReturnType == "void" || type.EndsWith("[]", StringComparison.Ordinal)) continue;
                 aliases.Add(type);
