@@ -21,6 +21,9 @@
     </Project>
   </Folder>
   <Folder Name="/Tools/">
+    <Project Path="src/tools/dbgext/WinUI.DbgExt.vcxproj">
+      <Platform Project="x64" />
+    </Project>
     <Project Path="src/tools/WinUI.CodeGen/WinUI.CodeGen.csproj">
       <Platform Project="x64" />
     </Project>
