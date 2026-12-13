@@ -447,6 +447,7 @@ internal sealed class Generator(GenerationInput input)
         var objectSetters = new StringBuilder();
         var localSetters = new StringBuilder();
         var activators = new StringBuilder();
+        var factoryNames = new SortedSet<string>(StringComparer.Ordinal);
         var emitted = new HashSet<string>(StringComparer.Ordinal);
         var setterEnums = new HashSet<string>(StringComparer.Ordinal);
         var components = input.Components.ToDictionary(c => c.Name);
@@ -541,6 +542,7 @@ internal sealed class Generator(GenerationInput input)
                 constructors.AppendLine($"case {stable}: return construct<{model.Namespace}::{name}>();");
             else
                 localConstructors.AppendLine($"if (name == L\"{model.Name}\") return construct<{model.Namespace}::{name}>();");
+            if (!factoryNames.Add(model.Name)) throw new InvalidDataException($"Duplicate factory for {model.Name}");
             activators.AppendLine($$"""
                     { L"{{model.Name}}", {{typeIds.GetValueOrDefault(name)}}, []() -> winrt::Windows::Foundation::IActivationFactory {
                         return winrt::make<{{model.Namespace}}::factory_implementation::{{name}}>();
@@ -559,6 +561,7 @@ internal sealed class Generator(GenerationInput input)
             }
             """;
         files.Add("WinUI.types.g.h", code);
+        files.Add("WinUI.factories.txt", string.Join("\n", factoryNames));
         files.Add("WinUI.module.g.h", $$"""
             #include "WinUI.types.g.h"
             {{module}}

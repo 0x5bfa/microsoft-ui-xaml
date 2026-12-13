@@ -38,10 +38,17 @@
     <Exec Timeout="60000" Command="&quot;$(WinUIBin)AOT\LifetimeTests.exe&quot; %(Construction.Identity) managed" />
     <Exec Timeout="60000" Command="&quot;$(WinUIBin)AOT\LifetimeTests.exe&quot; %(Construction.Identity) native" />
   </Target>
-  <Target Name="Compare" DependsOnTargets="CheckBuild">
+  <Target Name="Compare" DependsOnTargets="CheckBuild;RunCompatibilityTests" />
+  <Target Name="Registration" DependsOnTargets="CheckBuild;SelectRegistration;RunCompatibilityTests" />
+  <Target Name="SelectRegistration">
+    <PropertyGroup>
+      <RegistrationOnly>true</RegistrationOnly>
+    </PropertyGroup>
+  </Target>
+  <Target Name="RunCompatibilityTests">
     <Error Condition="'$(WinUIReferenceRoot)' == '' or !Exists('$(WinUIReferenceRoot)\$(WinUIChannel)\product.json')"
            Text="Provide WinUIReferenceRoot pointing to the archived revision directory." />
-    <MSBuild Projects="$(WinUITests)compatibility\IslandApp\IslandApp.vcxproj"
+    <MSBuild Condition="'$(RegistrationOnly)' != 'true'" Projects="$(WinUITests)compatibility\IslandApp\IslandApp.vcxproj"
              Properties="Configuration=$(Configuration);Platform=x64;WinUIReferenceRoot=$(WinUIReferenceRoot)" />
     <Error Condition="'$(IslandGroup)' != 'All' and '$(IslandGroup)' != 'Functional' and '$(IslandGroup)' != 'Rendering'"
            Text="Choose All, Functional or Rendering for IslandGroup." />
@@ -54,8 +61,8 @@
       <IslandCount>17</IslandCount>
       <IslandCount Condition="'$(IslandGroup)' == 'Functional'">10</IslandCount>
       <IslandCount Condition="'$(IslandGroup)' == 'Rendering'">7</IslandCount>
-      <ComparisonFilter>TestCategory=LegacyApp|$(IslandFilter)</ComparisonFilter>
-      <ExpectedCount>$([MSBuild]::Add($(IslandCount), 2))</ExpectedCount>
+      <ComparisonFilter>TestCategory=Registration|TestCategory=LegacyApp|$(IslandFilter)</ComparisonFilter>
+      <ExpectedCount>$([MSBuild]::Add($(IslandCount), 3))</ExpectedCount>
     </PropertyGroup>
     <PropertyGroup Condition="'$(BaselineOnly)' == 'true'">
       <ComparisonFilter>$(IslandFilter)</ComparisonFilter>
@@ -66,10 +73,17 @@
       <ComparisonFilter>Name=SameClient</ComparisonFilter>
       <ExpectedCount>1</ExpectedCount>
     </PropertyGroup>
+    <PropertyGroup Condition="'$(RegistrationOnly)' == 'true'">
+      <ComparisonFilter>TestCategory=Registration</ComparisonFilter>
+      <ExpectedCount>1</ExpectedCount>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(RequireComplete)' == 'true'">
+      <CheckComplete>true</CheckComplete>
+    </PropertyGroup>
     <!-- Evaluate the build separately so a first restore imports the test SDK's generated targets. -->
     <MSBuild Projects="$(ComparisonProject)" Targets="Restore" Properties="MSBuildRestoreSessionId=$(RunId)" />
     <MSBuild Projects="$(ComparisonProject)" Targets="Build" />
-    <Exec EnvironmentVariables="WINUI_REFERENCE=$(WinUIReferenceRoot)\$(WinUIChannel);WINUI_COMPARISON_RESULTS=$(ComparisonOutput);WINUI_BASELINE_ONLY=$(IsBaseline);WINUI_FROZEN_CLIENT=$(FrozenM1Client)"
+    <Exec EnvironmentVariables="WINUI_REFERENCE=$(WinUIReferenceRoot)\$(WinUIChannel);WINUI_COMPARISON_RESULTS=$(ComparisonOutput);WINUI_BASELINE_ONLY=$(IsBaseline);WINUI_FROZEN_CLIENT=$(FrozenM1Client);WINUI_REQUIRE_COMPLETE=$(CheckComplete)"
           Command="dotnet vstest &quot;$(WinUIBin)WinUI.Compatibility.Tests\WinUI.Compatibility.Tests.dll&quot; /TestCaseFilter:&quot;$(ComparisonFilter)&quot; /ResultsDirectory:&quot;$(ComparisonOutput)&quot; /Logger:&quot;trx;LogFileName=Comparison.trx&quot;" />
     <XmlPeek XmlInputPath="$(ComparisonOutput)\Comparison.trx" Query="//*[local-name()='Counters']/@passed">
       <Output TaskParameter="Result" PropertyName="PassedCount" />

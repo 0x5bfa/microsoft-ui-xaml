@@ -35,6 +35,10 @@ public sealed class GenerationTests
     {
         StringAssert.Contains(Generated("Controls.Button.mux.g.h"),
             """L"Microsoft.UI.Xaml.Controls.Button", L"Flyout", 540, 1156, true, false, true""");
+        var factories = Generated("WinUI.factories.txt").Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries);
+        CollectionAssert.AllItemsAreUnique(factories);
+        CollectionAssert.Contains(factories, "Microsoft.UI.Xaml.Controls.Button");
+        CollectionAssert.Contains(factories, "Microsoft.UI.Xaml.Controls.NavigationView");
         var trace = Generated("WinUI.trace.g.h");
         StringAssert.Contains(trace, "UIElement_KeyDown = 23,");
         StringAssert.Contains(trace, "VisualStateManager_GoToState = 131,");

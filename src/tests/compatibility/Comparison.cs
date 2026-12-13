@@ -15,7 +15,7 @@ internal static class Comparison
     private sealed record Package(string Machine, string Channel, Payload[] Files);
     private const string Native = "runtimes/win10-x64/native/";
     private static readonly string Root = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", ".."));
-    private static readonly string Reference = Required("WINUI_REFERENCE");
+    public static readonly string Reference = Required("WINUI_REFERENCE");
     private static readonly Package Product = Read<Package>(Path.Combine(Reference, "product.json"));
     public static readonly string Output = Required("WINUI_COMPARISON_RESULTS");
     public static readonly string Client = Path.Combine(Root, "comparison");
