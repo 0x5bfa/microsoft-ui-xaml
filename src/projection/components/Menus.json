@@ -1,0 +1,13 @@
+{
+  "Controls.MenuFlyout": "Items ShowAt",
+  "Controls.MenuFlyoutItemBase": "",
+  "Controls.MenuFlyoutItem": "@fields",
+  "Controls.MenuFlyoutPresenter": "@fields",
+  "Controls.MenuFlyoutSeparator": "",
+  "Controls.MenuFlyoutSubItem": "Items",
+  "Controls.ToggleMenuFlyoutItem": "",
+  "Controls.RadioMenuFlyoutItem": "",
+  "Automation.Peers.MenuFlyoutItemAutomationPeer": "Invoke",
+  "Automation.Peers.MenuFlyoutPresenterAutomationPeer": "",
+  "Automation.Peers.ToggleMenuFlyoutItemAutomationPeer": "Toggle ToggleState"
+}
