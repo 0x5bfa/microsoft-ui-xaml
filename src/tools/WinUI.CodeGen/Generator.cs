@@ -232,8 +232,10 @@ internal sealed partial class Generator(GenerationInput input)
             return $"winrt::box_value(std::uint32_t({u.ToString(CultureInfo.InvariantCulture)}u))";
         if (property.Type == "Double" && double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out double d)
             && double.IsFinite(d)) return $"winrt::box_value(double({d:R}))";
-        if (property.Type == "Double" && s == "std::numeric_limits<double>::infinity()")
-            return "winrt::box_value(std::numeric_limits<double>::infinity())";
+        if (property.Type == "Double" && s is "std::numeric_limits<double>::infinity()"
+            or "std::numeric_limits<double>::max()" or "-std::numeric_limits<double>::max()"
+            or "std::numeric_limits<double>::quiet_NaN()")
+            return $"winrt::box_value({s})";
         // A named C++ constant stays in the owning component. Never paste arbitrary IDL into C++.
         if (s == owner + "::sc_default" + property.Name || Regex.IsMatch(s, @"^c_[A-Za-z_]\w*$"))
             return $"::mux::runtime::box(static_cast<{cpp}>(D::Default{property.Name}()))";
