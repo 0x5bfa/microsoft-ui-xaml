@@ -407,7 +407,10 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             }
         }
         draw_shadow(*this, surface, alpha);
-        paint(surface, r, alpha);
+        {
+            Media::implementation::ImageBrush::PaintScope scope(*this);
+            paint(surface, r, alpha);
+        }
         for (auto& child : stacking_order()) node(child).draw(surface, alpha);
         if (compositionState && surface.container)
         {
