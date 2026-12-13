@@ -55,7 +55,7 @@ namespace System.Reflection.Adds
 
             public override int GetHashCode()
             {
-                return (Runtime.CompilerServices.RuntimeHelpers.GetHashCode(m_module) * 397) ^ m_handle.GetHashCode();
+                return (global::System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(m_module) * 397) ^ m_handle.GetHashCode();
             }
         }
 

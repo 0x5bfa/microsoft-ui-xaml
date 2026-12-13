@@ -5,9 +5,27 @@
   </PropertyGroup>
   <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net472</TargetFramework>
+    <GenerateAssemblyTitleAttribute>false</GenerateAssemblyTitleAttribute>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>XamlCompiler</AssemblyName>
+    <RootNamespace>Microsoft.UI.Xaml.Markup.Compiler</RootNamespace>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <DefineConstants>$(DefineConstants);USE_CLR_V4;NET40PLUS;Debug;SYSTEM_XAML</DefineConstants>
+    <BuildTasksDir>$(WinUIRepository)src\XamlCompiler\BuildTasks\</BuildTasksDir>
+    <SystemXamlPathRoot>$(BuildTasksDir)System.Xaml</SystemXamlPathRoot>
+    <AppConfig>$(BuildTasksDir)app.config</AppConfig>
+    <NoWarn>$(NoWarn);CS0108;CS0618;CS0672;CS0436;CS3021</NoWarn>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
   </PropertyGroup>
+  <Import Project="..\XamlCompiler\Exe\XamlCompiler.projitems" />
   <ItemGroup>
+    <Compile Include="..\XamlCompiler\Exe\Microsoft.UI.Xaml.Markup.Compiler.IO\XamlCompiler\*.cs" />
+    <Compile Include="..\XamlCompiler\Exe\Microsoft.UI.Xaml.Markup.Compiler.MSBuildInterop\*.cs" />
+    <PackageReference Include="Microsoft.Build" Version="$(WinUIBuildVersion)" />
+    <PackageReference Include="Microsoft.Build.Utilities.Core" Version="$(WinUIBuildVersion)" />
+    <PackageReference Include="System.Reflection.Metadata" Version="$(WinUIReflectionVersion)" />
+    <PackageReference Include="System.Text.Json" Version="$(WinUIJsonVersion)" />
     <PackageDownload Include="Microsoft.Windows.CppWinRT" Version="[$(WinUICppWinRTVersion)]" />
     <PackageDownload Include="Microsoft.WindowsAppSDK.InteractiveExperiences" Version="[$(WinUIInteractiveExperiencesVersion)]" />
     <PackageDownload Include="Microsoft.WindowsAppSDK.Foundation" Version="[$(WinUIFoundationVersion)]" />
@@ -15,7 +33,12 @@
     <PackageDownload Include="Microsoft.FrameworkUdk" Version="[$(WinUIFrameworkUdkVersion)]" />
     <PackageDownload Include="Microsoft.Web.WebView2" Version="[$(WinUIWebView2Version)]" />
     <PackageDownload Include="Microsoft.Windows.SDK.Contracts" Version="[$(WinUIContractsVersion)]" />
-    <PackageDownload Include="Microsoft.WindowsAppSDK.WinUI" Version="[$(WinUIWinUIVersion)]" />
+    <PackageDownload Include="Microsoft.WindowsAppSDK.WinUI" Version="[$(WinUIGenXbfVersion)]" />
   </ItemGroup>
+  <!-- Pin the native XBF writer separately from the product DLL under test. -->
+  <Target Name="StageGenXbf" AfterTargets="Build">
+    <Copy SourceFiles="$(WinUICache)microsoft.windowsappsdk.winui\$(WinUIGenXbfVersion)\tools\x64\GenXbf.dll"
+          DestinationFolder="$(TargetDir)x64" SkipUnchangedFiles="true" />
+  </Target>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
 </Project>
