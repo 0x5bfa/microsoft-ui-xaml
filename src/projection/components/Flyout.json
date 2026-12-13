@@ -2,5 +2,6 @@
   "Microsoft.UI.Private.Controls.SplitButtonTestApi": "*",
   "Microsoft.UI.Private.Controls.RadioButtonsTestHooks": "*",
   "Microsoft.UI.Private.Controls.AnimatedIconTestHooks": "*",
-  "Microsoft.UI.Private.Controls.TeachingTipTestHooks": "*"
+  "Microsoft.UI.Private.Controls.TeachingTipTestHooks": "*",
+  "Automation.Peers.FlyoutPresenterAutomationPeer": ""
 }
