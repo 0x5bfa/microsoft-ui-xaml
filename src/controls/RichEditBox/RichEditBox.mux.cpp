@@ -1,0 +1,237 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+#include "Runtime.h"
+#include "controls/RichEditBox/RichEditBox.mux.h"
+#include "controls/RichEditBoxSelectionChangingEventArgs/RichEditBoxSelectionChangingEventArgs.mux.h"
+#include "controls/RichEditBoxTextChangingEventArgs/RichEditBoxTextChangingEventArgs.mux.h"
+#include "controls/TextBox/TextBox.mux.h"
+#include "controls/TextBox/TextEntry.h"
+#include "runtime/RoutedEventArgs/RoutedEventArgs.mux.h"
+
+namespace winrt::Microsoft::UI::Xaml::Controls::implementation
+{
+    namespace
+    {
+        template<class Args>
+        using Handler = winrt::Windows::Foundation::TypedEventHandler<Controls::RichEditBox, Args>;
+
+        Xaml::RoutedEventArgs routed(Xaml::UIElement const& sender)
+        {
+            auto args = make_self<Xaml::implementation::RoutedEventArgs>();
+            args->original.set(sender);
+            return args.as<Xaml::RoutedEventArgs>();
+        }
+    }
+
+    RichEditBox::Object RichEditBox::initial(Property const& property)
+    {
+        if (&property == &ProofingMenuFlyoutDescriptor) return ProofingMenuFlyout();
+        if (&property == &IsSpellCheckEnabledDescriptor || &property == &IsTextPredictionEnabledDescriptor)
+        {
+            if (auto scope = InputScope())
+                if (auto names = scope.Names(); names && names.Size() &&
+                    names.GetAt(0).NameValue() == Input::InputScopeNameValue::PersonalFullName)
+                    return box_value(false);
+        }
+        return Control::initial(property);
+    }
+
+    void RichEditBox::replacing(Property const& property, Object const& old, Object const& next)
+    {
+        Control::replacing(property, old, next);
+        if (&property == &MaxLengthDescriptor && unbox_value<int32_t>(next) < 0) throw hresult_invalid_argument();
+        if (&property == &TextWrappingDescriptor && unbox_value<Xaml::TextWrapping>(next) == Xaml::TextWrapping::WrapWholeWords)
+            throw hresult_invalid_argument();
+    }
+
+    void RichEditBox::replaced(Property const& property, Object const& old, Object const& next)
+    {
+        Control::replaced(property, old, next);
+        if (&property == &TextAlignmentDescriptor) update(HorizontalTextAlignmentDescriptor, Source::Local, next);
+        else if (&property == &HorizontalTextAlignmentDescriptor) update(TextAlignmentDescriptor, Source::Local, next);
+        configure_document(&property);
+        if (input.get()) sync_properties();
+    }
+
+    hstring RichEditBox::plain_text()
+    {
+        hstring text;
+        Document().GetText(UI::Text::TextGetOptions::None, text);
+        // RichEdit always includes the final (non-editable) paragraph mark.
+        if (!text.empty() && text[text.size() - 1] == L'\r')
+            return hstring(std::wstring_view(text).substr(0, text.size() - 1));
+        return text;
+    }
+
+    void RichEditBox::notify_text(bool content)
+    {
+        if (content)
+            if (auto flyout = SelectionFlyout(); flyout && flyout.IsOpen()) flyout.Hide();
+        sync_text();
+        auto sender = self().as<Controls::RichEditBox>();
+        if (!changing)
+        {
+            text_entry::Guard guard(changing);
+            raise<Handler<Controls::RichEditBoxTextChangingEventArgs>>(
+                L"Microsoft.UI.Xaml.Controls.RichEditBox.TextChanging", sender, make<RichEditBoxTextChangingEventArgs>(content));
+        }
+        queue_event<Xaml::RoutedEventHandler>(L"Microsoft.UI.Xaml.Controls.RichEditBox.TextChanged", sender, routed(sender));
+        if (auto current = peer.get())
+            current.RaiseAutomationEvent(Automation::Peers::AutomationEvents::TextPatternOnTextChanged);
+    }
+
+    void RichEditBox::notify_selection()
+    {
+        if (selecting) return;
+        text_entry::Guard guard(selecting);
+        auto range = Document().Selection();
+        auto first = range.StartPosition(), count = range.Length();
+        if (count && plain_text().empty())
+        {
+            range.SetRange(0, 0);
+            first = count = 0;
+        }
+        auto sender = self().as<Controls::RichEditBox>();
+        auto args = make<RichEditBoxSelectionChangingEventArgs>(first, count);
+        raise<Handler<Controls::RichEditBoxSelectionChangingEventArgs>>(
+            L"Microsoft.UI.Xaml.Controls.RichEditBox.SelectionChanging", sender, args);
+        if (args.Cancel())
+        {
+            range.SetRange(start, start + length);
+            start = range.StartPosition();
+            length = range.Length();
+            sync_selection();
+            return;
+        }
+        // Handlers can change the range again while SelectionChanging is running.
+        start = range.StartPosition();
+        length = range.Length();
+        if (!editing) sync_selection();
+        queue_event<Xaml::RoutedEventHandler>(L"Microsoft.UI.Xaml.Controls.RichEditBox.SelectionChanged", sender, routed(sender));
+        if (auto current = peer.get())
+            current.RaiseAutomationEvent(Automation::Peers::AutomationEvents::TextPatternOnTextSelectionChanged);
+    }
+
+    void RichEditBox::sync_selection()
+    {
+        auto view = input.get();
+        if (!view) return;
+        text_entry::Guard guard(syncing);
+        auto range = Document().Selection();
+        if (view.SelectionStart() != range.StartPosition() || view.SelectionLength() != range.Length())
+            view.Select(range.StartPosition(), range.Length());
+    }
+
+    void RichEditBox::sync_text()
+    {
+        auto view = input.get();
+        if (!view) return;
+        text_entry::Guard guard(syncing);
+        auto text = plain_text();
+        if (view.Text() != text) text_entry::text(view, text);
+        else get_self<TextBox>(view)->refresh_rich_text();
+        if (!editing) sync_selection();
+        hint();
+    }
+
+    bool RichEditBox::select(int32_t anchor, int32_t caret)
+    {
+        if (syncing) return true;
+        text_entry::Guard guard(editing);
+        auto range = Document().Selection();
+        auto low = std::min(anchor, caret), high = std::max(anchor, caret);
+        if (range.StartPosition() != low || range.EndPosition() != high) range.SetRange(anchor, caret);
+        return range.StartPosition() == low && range.EndPosition() == high;
+    }
+
+    void RichEditBox::replace(int32_t first, int32_t count, std::wstring_view value)
+    {
+        if (IsReadOnly() || !IsEnabled()) return;
+        auto doc = Document();
+        auto selection = doc.Selection();
+        // Typing through the selection preserves the insertion point's formatting.
+        // Backspace, delete and spelling corrections can target a different range.
+        if (!value.empty() && selection.StartPosition() == first && selection.Length() == count)
+            selection.TypeText(hstring(value));
+        else
+        {
+            auto range = doc.GetRange(first, first + count);
+            range.SetText(UI::Text::TextSetOptions::CheckTextLimit, hstring(value));
+            auto end = range.EndPosition();
+            selection.SetRange(end, end);
+        }
+        sync_selection();
+    }
+
+    void RichEditBox::composing(hstring const& next)
+    {
+        if (syncing) return;
+        // IMM replaces the in-progress string in the input view. Keep runs on
+        // both sides intact, including on cancellation and reconversion.
+        auto previous = plain_text();
+        if (next == previous) return;
+        uint32_t first{}, tail{};
+        auto shared = std::min(previous.size(), next.size());
+        while (first < shared && previous[first] == next[first]) ++first;
+        if (first && first < shared && IS_LOW_SURROGATE(previous[first])) --first;
+        while (tail < shared - first && previous[previous.size() - 1 - tail] == next[next.size() - 1 - tail]) ++tail;
+        if (tail && IS_LOW_SURROGATE(previous[previous.size() - tail])) --tail;
+        text_entry::Guard guard(editing);
+        auto range = Document().GetRange(int32_t(first), int32_t(previous.size() - tail));
+        range.SetText(UI::Text::TextSetOptions::CheckTextLimit, hstring(std::wstring_view(next).substr(first, next.size() - first - tail)));
+    }
+
+    Primitives::FlyoutBase RichEditBox::ProofingMenuFlyout()
+    {
+        tracking.check_thread();
+        if (auto view = input.get()) return view.ProofingMenuFlyout();
+        auto menu = proofing.get();
+        if (!menu)
+        {
+            menu = Controls::MenuFlyout{};
+            proofing.set(menu);
+        }
+        return menu;
+    }
+
+    winrt::Windows::Foundation::IAsyncOperation<RichEditBox::Strings> RichEditBox::GetLinguisticAlternativesAsync()
+    {
+        tracking.check_thread();
+        if (auto view = editor()) co_return co_await view.GetLinguisticAlternativesAsync();
+        co_return single_threaded_vector<hstring>().GetView();
+    }
+
+    void RichEditBox::OnPreviewKeyDown(Input::KeyRoutedEventArgs const& args)
+    {
+        using Key = mux::runtime::Key;
+        using Format = Controls::DisabledFormattingAccelerators;
+        using Effect = UI::Text::FormatEffect;
+        using Underline = UI::Text::UnderlineType;
+        if (args.Handled() || !IsEnabled() || IsReadOnly() || !(GetKeyState(VK_CONTROL) & 0x8000) ||
+            (GetKeyState(VK_MENU) & 0x8000)) return;
+        auto key = args.Key();
+        if (key == Key::Y || (key == Key::Z && (GetKeyState(VK_SHIFT) & 0x8000)))
+        {
+            auto doc = Document();
+            if (doc.CanRedo()) doc.Redo();
+        }
+        else if (key == Key::Z)
+        {
+            auto doc = Document();
+            if (doc.CanUndo()) doc.Undo();
+        }
+        else if (key == Key::B || key == Key::I || key == Key::U)
+        {
+            auto style = key == Key::B ? Format::Bold : key == Key::I ? Format::Italic : Format::Underline;
+            if ((DisabledFormattingAccelerators() & style) != Format::None) return;
+            auto font = Document().Selection().CharacterFormat();
+            if (style == Format::Bold) font.Bold(font.Bold() == Effect::On ? Effect::Off : Effect::On);
+            else if (style == Format::Italic) font.Italic(font.Italic() == Effect::On ? Effect::Off : Effect::On);
+            else font.Underline(font.Underline() == Underline::None || font.Underline() == Underline::Undefined ?
+                Underline::Single : Underline::None);
+        }
+        else return;
+        args.Handled(true);
+    }
+}

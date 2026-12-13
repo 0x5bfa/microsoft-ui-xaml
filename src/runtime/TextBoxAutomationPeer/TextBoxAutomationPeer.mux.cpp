@@ -5,6 +5,7 @@
 #include "controls/TextBox/TextBox.mux.h"
 #include "controls/ItemsControl/ItemValues.h"
 #include "runtime/TextBoxAutomationPeer/TextBoxAutomationPeer.mux.h"
+#include <winrt/Microsoft.UI.Text.h>
 #include <UIAutomation.h>
 #include <cwctype>
 
@@ -144,6 +145,19 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
                 auto count = int32_t(value.size());
                 std::vector<int32_t> result{ 0 };
                 auto view = get_self<Editor>(control);
+                if (unit == Unit::Format && view->richInput)
+                    if (auto rich = view->richInput->owner.get())
+                    {
+                        auto doc = rich.Document();
+                        for (int32_t at = 0; at < count;)
+                        {
+                            auto run = doc.GetRange(at, at + 1);
+                            run.Expand(UI::Text::TextRangeUnit::CharacterFormat);
+                            at = std::clamp(run.EndPosition(), at + 1, count);
+                            result.push_back(at);
+                        }
+                        return result;
+                    }
                 float y{};
                 if (unit == Unit::Line && count) y = view->character(0, false).Y;
                 for (int32_t i = 1; i < count; ++i)
@@ -213,6 +227,34 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
             mux::runtime::Object GetAttributeValue(int32_t id)
             {
                 auto value = editor();
+                if (auto sink = get_self<Editor>(value)->richInput)
+                    if (auto rich = sink->owner.get())
+                    {
+                        using Effect = UI::Text::FormatEffect;
+                        auto font = rich.Document().GetRange(first, last).CharacterFormat();
+                        switch (id)
+                        {
+                        case UIA_FontNameAttributeId: return box_value(font.Name());
+                        case UIA_FontWeightAttributeId: return box_value(font.Weight());
+                        case UIA_FontSizeAttributeId: return box_value(double(font.Size()));
+                        case UIA_IsItalicAttributeId: return box_value(font.Italic() == Effect::On);
+                        case UIA_IsHiddenAttributeId: return box_value(font.Hidden() == Effect::On || rich.Visibility() != Xaml::Visibility::Visible);
+                        case UIA_IsSubscriptAttributeId: return box_value(font.Subscript() == Effect::On);
+                        case UIA_IsSuperscriptAttributeId: return box_value(font.Superscript() == Effect::On);
+                        case UIA_IsReadOnlyAttributeId: return box_value(rich.IsReadOnly() || font.ProtectedText() == Effect::On);
+                        case UIA_StrikethroughStyleAttributeId:
+                            return box_value(int32_t(font.Strikethrough() == Effect::On ? TextDecorationLineStyle_Single : TextDecorationLineStyle_None));
+                        case UIA_UnderlineStyleAttributeId:
+                            return box_value(int32_t(font.Underline() > UI::Text::UnderlineType::None ?
+                                TextDecorationLineStyle_Single : TextDecorationLineStyle_None));
+                        case UIA_ForegroundColorAttributeId:
+                        case UIA_BackgroundColorAttributeId:
+                        {
+                            auto c = id == UIA_ForegroundColorAttributeId ? font.ForegroundColor() : font.BackgroundColor();
+                            return box_value(int32_t(RGB(c.R, c.G, c.B)));
+                        }
+                        }
+                    }
                 switch (id)
                 {
                 case UIA_IsReadOnlyAttributeId: return box_value(value.IsReadOnly());
@@ -236,8 +278,28 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
                 return nullptr;
             }
 
-            Range FindAttribute(int32_t id, mux::runtime::Object const& value, bool)
+            Range FindAttribute(int32_t id, mux::runtime::Object const& value, bool backward)
             {
+                if (get_self<Editor>(editor())->richInput && first < last)
+                {
+                    auto stops = boundaries(Unit::Format);
+                    auto low = last, high = first;
+                    for (size_t i = 1; i < stops.size(); ++i)
+                    {
+                        auto index = backward ? stops.size() - i : i;
+                        auto begin = std::max(first, stops[index - 1]);
+                        auto end = std::min(last, stops[index]);
+                        if (begin >= end) continue;
+                        auto actual = range(begin, end).GetAttributeValue(id);
+                        if (actual && mux::runtime::same_item(actual, value))
+                        {
+                            low = std::min(low, begin);
+                            high = std::max(high, end);
+                        }
+                        else if (low < high) break;
+                    }
+                    return low < high ? range(low, high) : nullptr;
+                }
                 auto actual = GetAttributeValue(id);
                 return actual && mux::runtime::same_item(actual, value) ? Clone() : nullptr;
             }
@@ -382,7 +444,9 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 
     TextBoxAutomationPeer::Range TextBoxAutomationPeer::range(int32_t first, int32_t last)
     {
-        return make<TextBoxRange>(editor(), ProviderFromPeer(get_strong().as<Peer>()), first, last);
+        auto control = editor();
+        auto source = get_self<Editor>(control)->richInput ? EventsSource() : nullptr;
+        return make<TextBoxRange>(control, ProviderFromPeer(source ? source : get_strong().as<Peer>()), first, last);
     }
 
     TextBoxAutomationPeer::Range TextBoxAutomationPeer::DocumentRange()
