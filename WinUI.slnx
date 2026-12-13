@@ -30,4 +30,7 @@
     <Project Path="src/tests/compatibility/LegacyApp/LegacyApp.vcxproj" />
     <Project Path="src/tests/compatibility/IslandApp/IslandApp.vcxproj" />
   </Folder>
+  <Folder Name="/Samples/">
+    <Project Path="src/samples/Candidate/Candidate.vcxproj" />
+  </Folder>
 </Solution>

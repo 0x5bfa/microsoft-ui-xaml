@@ -26,6 +26,8 @@
       <XamlPass Include="1;2" />
     </ItemGroup>
     <Exec WorkingDirectory="$(AppObj)" Command="&quot;$(WinUITools)XamlCompiler.exe&quot; &quot;$(AppObj)in%(XamlPass.Identity).json&quot; &quot;$(AppObj)out%(XamlPass.Identity).json&quot;" />
+  </Target>
+  <Target Name="StageAppXaml" AfterTargets="CompileAppXaml">
     <Copy SourceFiles="@(XamlPage->'$(AppObj)generated\%(Filename).xbf')" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
   </Target>
   <Target Name="CleanAppProjection" AfterTargets="Clean">

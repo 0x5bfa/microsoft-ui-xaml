@@ -1,0 +1,11 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="Accent" Color="#FF117B76" />
+    <SolidColorBrush x:Key="Alternate" Color="#FFD75D37" />
+    <Border x:Key="Tile" Width="240" Height="140" BorderThickness="8">
+        <Border.BorderBrush>
+            <SolidColorBrush Color="#FF203848" />
+        </Border.BorderBrush>
+    </Border>
+</ResourceDictionary>
