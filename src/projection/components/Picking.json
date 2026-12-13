@@ -1,0 +1,9 @@
+{
+  "Controls.DatePickerValueChangedEventArgs": "*",
+  "Controls.DatePickerSelectedValueChangedEventArgs": "*",
+  "Controls.TimePickerValueChangedEventArgs": "*",
+  "Controls.TimePickerSelectedValueChangedEventArgs": "*",
+  "Controls.CalendarDatePickerDateChangedEventArgs": "*",
+  "Controls.CalendarViewSelectedDatesChangedEventArgs": "*",
+  "Controls.CalendarViewDayItemChangingEventArgs": "*"
+}
