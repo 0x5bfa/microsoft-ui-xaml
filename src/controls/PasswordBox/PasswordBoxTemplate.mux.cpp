@@ -302,11 +302,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         update_state(true);
     }
 
-    void PasswordBox::OnLostFocus(Xaml::RoutedEventArgs const&)
+    void PasswordBox::OnLostFocus(Xaml::RoutedEventArgs const& args)
     {
-        if (auto root = host())
-            for (auto next = root->focused.get(); next; next = node(next).visual_parent())
-                if (next == self()) return;
+        if (text_entry::focus_moved_within(*this, args)) return;
         focused = entered = false;
         update_state(true);
     }

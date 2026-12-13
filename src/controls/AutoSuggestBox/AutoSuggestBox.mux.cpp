@@ -205,11 +205,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
     }
 
-    void AutoSuggestBox::OnLostFocus(Xaml::RoutedEventArgs const&)
+    void AutoSuggestBox::OnLostFocus(Xaml::RoutedEventArgs const& args)
     {
-        if (auto surface = host())
-            for (auto current = surface->focused.get(); current; current = node(current).visual_parent())
-                if (current == self() || current == list.get()) return;
+        if (text_entry::focus_moved_within(*this, args, list.get())) return;
         IsSuggestionListOpen(false);
     }
 

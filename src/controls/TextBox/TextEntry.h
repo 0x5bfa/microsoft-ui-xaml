@@ -41,6 +41,20 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation::text_entry
         }
     }
 
+    inline bool focus_moved_within(Control& owner, Xaml::RoutedEventArgs const& args,
+        Xaml::UIElement const& companion = nullptr)
+    {
+        auto host = owner.host();
+        auto target = host ? host->focused.get() : nullptr;
+        // An island losing keyboard focus retains its logical target. Only a move to
+        // a different part of the control should preserve the active editing session.
+        if (!target || target == args.OriginalSource()) return false;
+        auto control = owner.self();
+        for (; target; target = Control::node(target).visual_parent())
+            if (target == control || target == companion) return true;
+        return false;
+    }
+
     inline void editor_style(Control& owner, Controls::TextBox const& input)
     {
         input.IsEnabled(owner.IsEnabled());

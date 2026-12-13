@@ -369,11 +369,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         show_spin(true);
     }
 
-    void NumberBox::OnLostFocus(Xaml::RoutedEventArgs const&)
+    void NumberBox::OnLostFocus(Xaml::RoutedEventArgs const& args)
     {
-        if (auto root = host())
-            for (auto next = root->focused.get(); next; next = node(next).visual_parent())
-                if (next == self()) return;
+        if (text_entry::focus_moved_within(*this, args)) return;
         focused = false;
         validate();
         show_spin(false);
