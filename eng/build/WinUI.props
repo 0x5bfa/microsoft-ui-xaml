@@ -46,5 +46,6 @@
     <WinUIMetadata>$(WinUIOutput)metadata\</WinUIMetadata>
     <WinUIClient>$(WinUIOutput)client\</WinUIClient>
     <WinUIResources>$(WinUIOutput)resources\</WinUIResources>
+    <WinUIPackage>$(WinUIOutput)packages\WinUI.Candidate-$(Configuration)-$(WinUIArchitecture).zip</WinUIPackage>
   </PropertyGroup>
 </Project>

@@ -10,6 +10,7 @@
     <Results>$(WinUIOutput)results\</Results>
     <OutputVerifier>dotnet &quot;$(WinUIBin)WinUI.Outputs\WinUI.Outputs.dll&quot;</OutputVerifier>
     <RunId>$([System.Guid]::NewGuid())</RunId>
+    <RequireComplete Condition="'$(RequireComplete)' == ''">true</RequireComplete>
     <IslandGroup Condition="'$(IslandGroup)' == ''">All</IslandGroup>
     <TestRunner Condition="'$(TestRunner)' == ''">CI</TestRunner>
     <VSConsole>$(MSBuildExtensionsPath32)\..\Common7\IDE\Extensions\TestPlatform\vstest.console.exe</VSConsole>
@@ -44,6 +45,11 @@
   </Target>
   <Target Name="Compare" DependsOnTargets="CheckBuild;RunCompatibilityTests" />
   <Target Name="Registration" DependsOnTargets="CheckBuild;SelectRegistration;RunCompatibilityTests" />
+  <Target Name="Deployment" DependsOnTargets="CheckBuild">
+    <Error Condition="!Exists('$(WinUIPackage)')" Text="Run the Pack target for $(Configuration)|$(Platform) first." />
+    <!-- A separate evaluation allows Compare and Deployment to run in the same invocation. -->
+    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="RunCompatibilityTests" Properties="DeploymentOnly=true" />
+  </Target>
   <Target Name="SelectRegistration">
     <PropertyGroup>
       <RegistrationOnly>true</RegistrationOnly>
@@ -81,13 +87,17 @@
       <ComparisonFilter>TestCategory=Registration</ComparisonFilter>
       <ExpectedCount>1</ExpectedCount>
     </PropertyGroup>
+    <PropertyGroup Condition="'$(DeploymentOnly)' == 'true'">
+      <ComparisonFilter>TestCategory=Deployment</ComparisonFilter>
+      <ExpectedCount>2</ExpectedCount>
+    </PropertyGroup>
     <PropertyGroup Condition="'$(RequireComplete)' == 'true'">
       <CheckComplete>true</CheckComplete>
     </PropertyGroup>
     <!-- Evaluate the build separately so a first restore imports the test SDK's generated targets. -->
     <MSBuild Projects="$(ComparisonProject)" Targets="Restore" Properties="MSBuildRestoreSessionId=$(RunId)" />
     <MSBuild Projects="$(ComparisonProject)" Targets="Build" />
-    <Exec EnvironmentVariables="WINUI_REFERENCE=$(WinUIReferenceRoot)\$(WinUIChannel);WINUI_COMPARISON_RESULTS=$(ComparisonOutput);WINUI_BASELINE_ONLY=$(IsBaseline);WINUI_FROZEN_CLIENT=$(FrozenM1Client);WINUI_REQUIRE_COMPLETE=$(CheckComplete)"
+    <Exec EnvironmentVariables="WINUI_REFERENCE=$(WinUIReferenceRoot)\$(WinUIChannel);WINUI_COMPARISON_RESULTS=$(ComparisonOutput);WINUI_BASELINE_ONLY=$(IsBaseline);WINUI_FROZEN_CLIENT=$(FrozenM1Client);WINUI_REQUIRE_COMPLETE=$(CheckComplete);WINUI_DEPLOYMENT_ZIP=$(WinUIPackage)"
           Command="dotnet vstest &quot;$(WinUIBin)WinUI.Compatibility.Tests\WinUI.Compatibility.Tests.dll&quot; /TestCaseFilter:&quot;$(ComparisonFilter)&quot; /ResultsDirectory:&quot;$(ComparisonOutput)&quot; /Logger:&quot;trx;LogFileName=Comparison.trx&quot;" />
     <XmlPeek XmlInputPath="$(ComparisonOutput)\Comparison.trx" Query="//*[local-name()='Counters']/@passed">
       <Output TaskParameter="Result" PropertyName="PassedCount" />
