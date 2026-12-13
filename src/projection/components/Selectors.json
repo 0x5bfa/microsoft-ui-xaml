@@ -7,5 +7,11 @@
   "Controls.ListBoxItem": "",
   "Automation.Peers.ListBoxAutomationPeer": "",
   "Automation.Peers.ListBoxItemAutomationPeer": "",
-  "Automation.Peers.ListBoxItemDataAutomationPeer": "ScrollIntoView"
+  "Automation.Peers.ListBoxItemDataAutomationPeer": "ScrollIntoView",
+  "Controls.ComboBox": "IsSelectionBoxHighlighted SelectionBoxItem SelectionBoxItemTemplate TemplateSettings OnDropDownClosed OnDropDownOpened",
+  "Controls.ComboBoxItem": "",
+  "Controls.ComboBoxTextSubmittedEventArgs": "*",
+  "Automation.Peers.ComboBoxAutomationPeer": "IsReadOnly Value SetValue ExpandCollapseState Collapse Expand IsModal IsTopmost Maximizable Minimizable InteractionState VisualState Close SetVisualState WaitForInputIdle",
+  "Automation.Peers.ComboBoxItemAutomationPeer": "",
+  "Automation.Peers.ComboBoxItemDataAutomationPeer": "ScrollIntoView"
 }

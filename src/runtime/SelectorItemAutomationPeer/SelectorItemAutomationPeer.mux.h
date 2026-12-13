@@ -19,8 +19,8 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         int32_t GetPositionInSetCore() override;
         Provider SelectionContainer();
         bool IsSelected();
-        void Select();
-        void AddToSelection();
+        virtual void Select();
+        virtual void AddToSelection();
         void RemoveFromSelection();
     protected:
         void scroll_into_view();

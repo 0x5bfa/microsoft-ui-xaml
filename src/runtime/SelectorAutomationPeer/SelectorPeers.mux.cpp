@@ -161,6 +161,9 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 
     void SelectorItemAutomationPeer::RemoveFromSelection()
     {
+        // ComboBox does not allow UI Automation to deselect the current item.
+        auto provider = ItemsControlAutomationPeer().try_as<Automation::Provider::ISelectionProvider>();
+        if (provider && provider.IsSelectionRequired() && !provider.CanSelectMultiple()) return;
         auto control = selector();
         auto index = item_index(control);
         if (index < 0) throw hresult_error(HRESULT(0x80040201));

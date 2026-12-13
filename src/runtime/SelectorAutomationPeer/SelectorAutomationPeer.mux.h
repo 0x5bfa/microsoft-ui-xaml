@@ -14,7 +14,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         Object GetPatternCore(Pattern const&) override;
         Peers::ItemAutomationPeer OnCreateItemAutomationPeer(Object const&) override;
         bool CanSelectMultiple();
-        bool IsSelectionRequired() { return false; }
+        virtual bool IsSelectionRequired() { return false; }
         com_array<Provider> GetSelection();
         void selection_events(Controls::SelectionChangedEventArgs const&);
     };
