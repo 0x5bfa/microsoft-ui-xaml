@@ -18,7 +18,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     {
         using Pixels = winrt::Windows::Graphics::RectInt32;
         hstring GetRuntimeClassName() const override { return L"Microsoft.UI.Xaml.WindowChrome"; }
-        void initialize(UI::Windowing::AppWindow const&);
+        void initialize(UI::Windowing::AppWindow const&, std::weak_ptr<mux::runtime::Host> = {});
+        void extend(bool);
         void disconnect();
         void OnContentChanged(Object const&, Object const&) override;
         void SetTitleBar(Xaml::UIElement const&);
@@ -32,6 +33,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         mux::runtime::tracker_ref<Xaml::FrameworkElement> titleBar{ tracking };
         std::optional<Pixels> caption;
         event_token layout{}, loaded{}, unloaded{};
+        bool styled{};
     };
 }
 

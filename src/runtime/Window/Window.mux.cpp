@@ -49,10 +49,9 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             root->initialize(id);
             appWindow = NativeWindow::GetFromWindowId(id);
             chrome = make_self<WindowChrome>();
-            chrome->initialize(appWindow);
+            chrome->initialize(appWindow, root->source->host);
             root->content(chrome.as<Visual>());
             auto source = root->source;
-            source->bridge.ResizePolicy(UI::Content::ContentSizePolicy::ResizeContentToParentWindow);
             resize_bridge();
             source->bridge.Show();
             takeFocus = source->TakeFocusRequested([weak = get_weak()](auto const&, auto const& args)
@@ -240,7 +239,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         if (value == ExtendsContentIntoTitleBar()) return;
         bool preserve = explicitHeight && shown && overlapped() && !IsIconic(handle) && !IsZoomed(handle);
         auto height = Bounds().Height;
-        appWindow.TitleBar().ExtendsContentIntoTitleBar(value);
+        auto owner = chrome;
+        owner->extend(value);
         if (closed) return;
         chrome->refresh();
         if (closed) return;
@@ -418,8 +418,9 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         else
         {
             auto source = root->source;
+            auto surface = source->host;
             source->focus.TrySetFocus();
-            if (!closed && !source->host->focused.get()) source->host->navigate(false, true);
+            if (!closed && !surface->focused.get()) surface->navigate(false, true);
         }
         if (!closed && !shown)
         {

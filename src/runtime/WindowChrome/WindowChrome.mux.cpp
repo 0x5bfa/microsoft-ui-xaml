@@ -32,14 +32,38 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     }
     catch (...) { return to_hresult(); }
 
-    void WindowChrome::initialize(UI::Windowing::AppWindow const& window)
+    void WindowChrome::initialize(UI::Windowing::AppWindow const& window, std::weak_ptr<mux::runtime::Host> host)
     {
         appWindow = window;
         IsTabStop(false);
+        TabFocusNavigation(Xaml::Input::KeyboardNavigationMode::Cycle);
         HorizontalContentAlignment(Xaml::HorizontalAlignment::Stretch);
         VerticalContentAlignment(Xaml::VerticalAlignment::Stretch);
+        if (!host.expired()) Loaded([host](Object const&, Xaml::RoutedEventArgs const&)
+        {
+            // Activation may precede the first layout of a templated child.
+            auto surface = host.lock();
+            if (surface && !surface->closing && !surface->focused.get() && surface->root &&
+                UI::Input::InputFocusController::GetForIsland(surface->root.ContentIsland()).HasFocus())
+                surface->navigate(false, true);
+        });
         ApplyTemplate();
         refresh();
+    }
+
+    void WindowChrome::extend(bool value)
+    {
+        auto title = appWindow.TitleBar();
+        title.ExtendsContentIntoTitleBar(value);
+        if (value && appWindow && !styled)
+        {
+            // Apply the default once. Later toggles retain custom button colors.
+            using Color = winrt::Windows::UI::Color;
+            auto clear = box_value(Color{ 0, 255, 255, 255 }).as<winrt::Windows::Foundation::IReference<Color>>();
+            title.ButtonBackgroundColor(clear);
+            title.ButtonInactiveBackgroundColor(clear);
+            styled = true;
+        }
     }
 
     void WindowChrome::OnContentChanged(Object const&, Object const&)
