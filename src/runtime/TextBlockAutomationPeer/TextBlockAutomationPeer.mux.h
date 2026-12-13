@@ -4,10 +4,11 @@
 #pragma once
 
 #include "Automation.Peers.TextBlockAutomationPeer.mux.g.h"
+#include "runtime/TextBlockAutomationPeer/TextDocumentPeer.h"
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
-    struct TextBlockAutomationPeer : generated::TextBlockAutomationPeerT<TextBlockAutomationPeer>
+    struct TextBlockAutomationPeer : TextDocumentPeer<generated::TextBlockAutomationPeerT<TextBlockAutomationPeer>>
     {
         explicit TextBlockAutomationPeer(Controls::TextBlock const& value) { owner = value; }
         Type GetAutomationControlTypeCore() override { return Type::Text; }

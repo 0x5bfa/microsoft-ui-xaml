@@ -4,10 +4,11 @@
 #pragma once
 
 #include "Automation.Peers.RichTextBlockAutomationPeer.mux.g.h"
+#include "runtime/TextBlockAutomationPeer/TextDocumentPeer.h"
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
-    struct RichTextBlockAutomationPeer : generated::RichTextBlockAutomationPeerT<RichTextBlockAutomationPeer>
+    struct RichTextBlockAutomationPeer : TextDocumentPeer<generated::RichTextBlockAutomationPeerT<RichTextBlockAutomationPeer>>
     {
         explicit RichTextBlockAutomationPeer(Controls::RichTextBlock const& value) { owner = value; }
         Type GetAutomationControlTypeCore() override { return Type::Text; }

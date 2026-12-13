@@ -3,6 +3,7 @@
 
 #include "Runtime.h"
 #include "controls/RichTextBlock/RichTextBlock.mux.h"
+#include "controls/RichTextBlockOverflow/RichTextBlockOverflow.mux.h"
 #include "controls/TextBlock/TextBlock.mux.h"
 #include "runtime/InlineCollection/InlineCollection.mux.h"
 #include "runtime/RoutedEventArgs/RoutedEventArgs.mux.h"
@@ -117,11 +118,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     TextBlock::Rect TextBlock::character(int32_t symbol, Affinity affinity)
     {
         auto position = content().index(symbol);
-        if (!layout) format(bounds.Width > 0 ? RenderSize() : Size{ INFINITY, INFINITY });
         BOOL trailing = affinity == Affinity::Backward && position;
         DWRITE_HIT_TEST_METRICS hit{};
         float x{}, y{};
-        check_hresult(layout->HitTestTextPosition(position - trailing, trailing, &x, &y, &hit));
+        check_hresult(text_layout()->HitTestTextPosition(position - trailing, trailing, &x, &y, &hit));
         auto pad = Padding();
         return { x + float(pad.Left), y + float(pad.Top), 0, hit.height };
     }
@@ -129,11 +129,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     TextBlock::Position TextBlock::hit_text(winrt::Windows::Foundation::Point pt, Documents::Hyperlink* link)
     {
         auto const& value = content();
-        if (!layout) format(bounds.Width > 0 ? RenderSize() : Size{ INFINITY, INFINITY });
         auto pad = Padding();
         DWRITE_HIT_TEST_METRICS hit{};
         BOOL trailing{}, inside{};
-        check_hresult(layout->HitTestPoint(pt.X - float(pad.Left), pt.Y - float(pad.Top), &trailing, &inside, &hit));
+        check_hresult(text_layout()->HitTestPoint(pt.X - float(pad.Left), pt.Y - float(pad.Top), &trailing, &inside, &hit));
         if (inside && link)
         {
             for (auto const& section : value.sections)
@@ -153,7 +152,49 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto const& value = content();
         auto low = std::min(a.Offset(), b.Offset()), high = std::max(a.Offset(), b.Offset());
         if (low < 0 || high > value.end()) throw hresult_invalid_argument();
+
+        // The source stores the document selection, including selections made
+        // with the pointer or keyboard inside an overflow presenter.
+        if (auto overflow = visual_parent().try_as<Controls::RichTextBlockOverflow>())
+        {
+            auto part = get_self<RichTextBlockOverflow>(overflow);
+            if (auto source = part->source.get(); source && !part->dirty)
+            {
+                auto primary = get_self<RichTextBlock>(source)->presenter();
+                auto text = get_self<TextBlock>(primary);
+                auto const& document = text->content();
+                auto limit = overflow.OverflowContentTarget() ? part->last : uint32_t(document.text.size());
+                auto first = document.position(std::min(limit, part->first + value.index(low)));
+                auto last = document.position(std::min(limit, part->first + value.index(high)));
+                text->Select(text->pointer(first, Affinity::Forward), text->pointer(last, Affinity::Backward));
+                return;
+            }
+        }
+
+        select_local(low, high);
+        auto source = owner.get().try_as<Controls::RichTextBlock>();
+        if (!source) return;
+        for (auto next = source.OverflowContentTarget(); next; next = next.OverflowContentTarget())
+        {
+            auto part = get_self<RichTextBlockOverflow>(next);
+            auto current = part->body.get();
+            if (!current || part->dirty) continue;
+            auto page = get_self<TextBlock>(current);
+            auto const& local = page->content();
+            auto limit = next.OverflowContentTarget() ? part->last : part->first + uint32_t(local.text.size());
+            auto translate = [&](int32_t symbol)
+            {
+                auto index = std::clamp(content().index(symbol), part->first, limit);
+                return local.position(index - part->first);
+            };
+            page->select_local(translate(start), translate(end));
+        }
+    }
+
+    void TextBlock::select_local(int32_t low, int32_t high)
+    {
         if (low == start && high == end) return;
+        auto const& value = content();
         start = low;
         end = high;
         auto offset = value.index(start);
@@ -164,6 +205,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         args->original.set(self());
         raise<Xaml::RoutedEventHandler>(L"Microsoft.UI.Xaml.Controls.TextBlock.SelectionChanged",
             self(), args.as<Xaml::RoutedEventArgs>());
+        raise_text_event(Automation::Peers::AutomationEvents::TextPatternOnTextSelectionChanged);
     }
 
     void TextBlock::CopySelectionToClipboard()

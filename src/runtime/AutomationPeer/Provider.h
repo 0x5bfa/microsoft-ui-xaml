@@ -271,13 +271,14 @@ namespace mux::runtime
         }
     }
 
-    // An unrealized item may have only a parent peer until Realize is called.
+    // Unrealized items and embedded inline elements can be connected through
+    // their explicit parent without an independent visual root.
     inline Visual peer_owner(Peer peer)
     {
         while (peer)
         {
             auto impl = get_self<PeerImpl>(peer);
-            if (auto owner = impl->owner.get()) return owner;
+            if (auto owner = impl->owner.get(); owner && owner.XamlRoot()) return owner;
             peer = impl->explicitParent.get();
         }
         return nullptr;

@@ -41,6 +41,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
     }
 
+    void TextBlock::raise_text_event(Automation::Peers::AutomationEvents event)
+    {
+        // Only notify a peer that has already been requested. Rich text views
+        // render through a private TextBlock but own the public text pattern.
+        Xaml::UIElement target = view();
+        if (auto overflow = visual_parent().try_as<Controls::RichTextBlockOverflow>()) target = overflow;
+        if (auto current = node(target).peer.get()) current.RaiseAutomationEvent(event);
+    }
+
     void TextBlock::changed(Property const& property)
     {
         if (&property == &IsTextTrimmedDescriptor || &property == &SelectedTextDescriptor) return;
@@ -60,6 +69,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
         layout = nullptr;
         FrameworkElement::changed(property);
+        if (&property == &TextDescriptor) raise_text_event(Automation::Peers::AutomationEvents::TextPatternOnTextChanged);
     }
 
     TextBlock::Size TextBlock::format(Size limit)

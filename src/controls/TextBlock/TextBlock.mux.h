@@ -46,9 +46,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void SelectAll() { Select(ContentStart(), ContentEnd()); }
         void Select(Position const&, Position const&);
         void CopySelectionToClipboard();
+        void raise_text_event(Automation::Peers::AutomationEvents);
         void refresh_text();
         void display(mux::runtime::TextContent&&);
         mux::runtime::TextContent const& content();
+        com_ptr<IDWriteTextLayout> text_layout()
+        {
+            if (!layout) format(bounds.Width > 0 ? RenderSize() : Size{ INFINITY, INFINITY });
+            return layout;
+        }
         Rect character(int32_t, Affinity);
         Position pointer(int32_t, Affinity);
         Position hit_text(winrt::Windows::Foundation::Point, Documents::Hyperlink* = nullptr);
@@ -75,6 +81,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         uint32_t visible{};
         bool synchronizing{};
     private:
+        void select_local(int32_t low, int32_t high);
         Size format(Size);
         com_ptr<IDWriteTextLayout> layout;
         Size constraint{}, desired{};
