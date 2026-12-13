@@ -1,0 +1,12 @@
+{
+  "Controls.Primitives.AutoSuggestBoxHelper": "@auto",
+  "Controls.Primitives.ComboBoxHelper": "@auto",
+  "Controls.RatingItemInfo": "@auto",
+  "Controls.RatingItemFontInfo": "@auto",
+  "Controls.RatingItemImageInfo": "@auto",
+  "Documents.Typography": "@auto",
+  "Media.CacheMode": "@auto",
+  "Media.BitmapCache": "@auto",
+  "Media.Projection": "@auto",
+  "Media.Media3D.Transform3D": "@auto"
+}
