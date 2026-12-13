@@ -163,8 +163,16 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
             if (!x || !y) return !x && !!y;
             using winrt::Windows::Foundation::IPropertyValue;
             auto first = x.try_as<IPropertyValue>(), second = y.try_as<IPropertyValue>();
-            if (first && second && first.IsNumericScalar() && second.IsNumericScalar())
-                return first.GetDouble() < second.GetDouble();
+            // Compare each value by category first to keep the ordering transitive
+            // even when a binding returns mixed numbers, strings and NaNs.
+            bool numeric = first && first.IsNumericScalar();
+            if (numeric != bool(second && second.IsNumericScalar())) return numeric;
+            if (numeric)
+            {
+                auto l = first.GetDouble(), r = second.GetDouble();
+                if (std::isnan(l) || std::isnan(r)) return std::isnan(l) && !std::isnan(r);
+                return l < r;
+            }
             return item_text(x) < item_text(y);
         });
     }

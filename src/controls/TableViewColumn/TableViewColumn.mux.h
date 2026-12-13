@@ -14,6 +14,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
         void DisplayMemberBinding(Data::Binding const& value);
         Data::Binding CellToolTipBinding() { return tip.get(); }
         void CellToolTipBinding(Data::Binding const& value);
+        Tabular::ITableViewSortComparer CustomSortComparer() { return comparer.get(); }
+        void CustomSortComparer(Tabular::ITableViewSortComparer const& value)
+        {
+            if (value == comparer.get()) return;
+            comparer.set(value);
+            NotifyCellContentChanged();
+        }
         virtual hstring GetSortMemberPathCore();
         virtual Xaml::FrameworkElement GenerateElementCore(Object const&);
         void NotifyCellContentChanged();
@@ -22,6 +29,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
         std::function<void()> refresh;
         weak_ref<Tabular::TableView> table;
     private:
+        mux::runtime::tracker_ref<Tabular::ITableViewSortComparer> comparer{ tracking };
         mux::runtime::tracker_ref<Data::Binding> display{ tracking }, tip{ tracking };
     };
 }

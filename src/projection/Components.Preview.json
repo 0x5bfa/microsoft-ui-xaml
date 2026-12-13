@@ -9,7 +9,7 @@
   "Microsoft.UI.Private.Controls.ResizeGripperAutomationPeer": "",
   "Microsoft.UI.Private.Controls.SortIndicator": "",
   "Microsoft.UI.Private.Controls.SortIndicatorAutomationPeer": "",
-  "Controls.Tabular.TableViewColumn": "DisplayMemberBinding CellToolTipBinding NotifyCellContentChanged GetSortMemberPathCore GenerateElementCore",
+  "Controls.Tabular.TableViewColumn": "DisplayMemberBinding CellToolTipBinding CustomSortComparer NotifyCellContentChanged GetSortMemberPathCore GenerateElementCore",
   "Controls.Tabular.TableViewTemplateColumn": "",
   "Controls.Tabular.TableViewCellsPanel": "",
   "Controls.Tabular.TableViewColumnHeader": "Column",
