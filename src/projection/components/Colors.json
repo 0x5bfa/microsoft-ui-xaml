@@ -4,5 +4,7 @@
   "Microsoft.UI.Private.Controls.SpectrumBrush": "",
   "ColorDisplayNameHelper": "*",
   "Controls.Primitives.ColorSpectrum": "",
-  "Automation.Peers.ColorSpectrumAutomationPeer": "*"
+  "Automation.Peers.ColorSpectrumAutomationPeer": "*",
+  "Controls.Primitives.ColorPickerSlider": "",
+  "Automation.Peers.ColorPickerSliderAutomationPeer": "*"
 }
