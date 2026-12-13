@@ -9,7 +9,7 @@ namespace WinUI.CodeGen;
 
 internal sealed record Property(
     string Name, string Type, bool Writable, string? AttachedTarget, bool ExcludeFromVisualTree,
-    string? Default, string? Validate, bool HasIdentifier);
+    string? Default, string? Validate, bool HasIdentifier, bool HasInstance);
 
 internal sealed record RuntimeClass(string Name, string Base, IReadOnlyList<Property> Properties,
     IReadOnlySet<string> PublicSetters)
@@ -123,16 +123,7 @@ internal static class Model
             string? target = null;
             string valueType;
             bool writable;
-            if (hasValue)
-            {
-                var p = md.GetPropertyDefinition(value);
-                var access = p.GetAccessors();
-                if (access.Getter.IsNil || IsStatic(access.Getter) || get.Length != 0)
-                    throw new InvalidDataException($"{member}: ambiguous property");
-                valueType = p.DecodeSignature(source, null).ReturnType;
-                writable = !access.Setter.IsNil;
-            }
-            else if (get.Length == 1)
+            if (get.Length == 1)
             {
                 var signature = get[0].DecodeSignature(source, null);
                 if (signature.ParameterTypes.Length != 1 || signature.ReturnType == "Void" || set.Length > 1)
@@ -147,6 +138,14 @@ internal static class Model
                         throw new InvalidDataException($"{member}: attached setter does not match getter");
                 }
             }
+            else if (hasValue && get.Length == 0 && set.Length == 0)
+            {
+                var p = md.GetPropertyDefinition(value);
+                var access = p.GetAccessors();
+                if (access.Getter.IsNil || IsStatic(access.Getter)) throw new InvalidDataException($"{member}: ambiguous property");
+                valueType = p.DecodeSignature(source, null).ReturnType;
+                writable = !access.Setter.IsNil;
+            }
             else if (get.Length == 0 && set.Length == 0 && Value(attrs, Mux + "TypeAttribute", member) == "winrt::IInspectable")
             {
                 valueType = "Object";
@@ -154,6 +153,16 @@ internal static class Model
             }
             else throw new InvalidDataException($"{member}: missing or ambiguous property type");
 
+            // An attached property can also expose the same identifier through
+            // instance accessors. Both surfaces must describe the same value.
+            if (target != null && hasValue)
+            {
+                var instance = md.GetPropertyDefinition(value);
+                var access = instance.GetAccessors();
+                if (access.Getter.IsNil || IsStatic(access.Getter) || access.Setter.IsNil == writable ||
+                    instance.DecodeSignature(source, null).ReturnType != valueType)
+                    throw new InvalidDataException($"{member}: attached and instance accessors disagree");
+            }
             var legacy = Value(attrs, Mux + "DefaultValueAttribute", member);
             var initial = Value(attrs, Default, member);
             if (legacy != null && initial != null && legacy != initial)
@@ -162,7 +171,7 @@ internal static class Model
             if (validation != null && !Regex.IsMatch(validation, @"^[A-Za-z_]\w*$"))
                 throw new InvalidDataException($"{member}: invalid validation callback");
             fields.Add(new Property(name, valueType, writable, target, Value(attrs, Excluded, member) != null,
-                initial ?? legacy, validation, identifier));
+                initial ?? legacy, validation, identifier, hasValue));
         }
         foreach (var (name, ph) in properties)
         {

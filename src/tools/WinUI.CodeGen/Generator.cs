@@ -93,8 +93,8 @@ internal sealed class Generator(GenerationInput input)
                 {
                     // Merging can remove build-only attributes, but cannot change a property's identity.
                     if (model.Base != enriched.Base ||
-                        !model.Properties.Select(p => (p.Name, p.Type, p.Writable, p.AttachedTarget)).SequenceEqual(
-                            enriched.Properties.Select(p => (p.Name, p.Type, p.Writable, p.AttachedTarget))))
+                        !model.Properties.Select(p => (p.Name, p.Type, p.Writable, p.AttachedTarget, p.HasInstance)).SequenceEqual(
+                            enriched.Properties.Select(p => (p.Name, p.Type, p.Writable, p.AttachedTarget, p.HasInstance))))
                         throw new InvalidDataException($"Mismatched authoring metadata for {name}");
                     model = enriched;
                 }
@@ -216,6 +216,18 @@ internal sealed class Generator(GenerationInput input)
                 header.AppendLine($"        {marker.Declaration} {{ return ::mux::runtime::property({descriptor}); }}");
             }
             string dp = p.HasIdentifier ? identifier + "()" : $"::mux::runtime::property({descriptor})";
+            if (attached && p.HasInstance)
+            {
+                var read = methods.Single(m => !m.Static && m.Name == p.Name && m.ReturnType == cpp);
+                methods.Remove(read);
+                header.AppendLine($"        {read.Declaration} {{ return ::mux::runtime::read<{cpp}>(this->GetValue({dp})); }}");
+                if (p.Writable)
+                {
+                    var write = methods.Single(m => !m.Static && m.Name == p.Name && m.ReturnType == "void");
+                    methods.Remove(write);
+                    header.AppendLine($"        {write.Declaration} {{ this->SetValue({dp}, ::mux::runtime::box({write.Parameters.Split(' ')[^1]})); }}");
+                }
+            }
             if (get != null)
             {
                 methods.Remove(get);
