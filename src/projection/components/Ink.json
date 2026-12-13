@@ -8,5 +8,7 @@
   "Controls.InkUnprocessedInput": "*",
   "Controls.InkSynchronizer": "*",
   "Controls.CoreWetStrokeUpdateSource": "*",
-  "Controls.InkPresenter": "*"
+  "Controls.InkPresenter": "*",
+  "Controls.InkCanvas": "InkPresenter",
+  "Automation.Peers.InkCanvasAutomationPeer": ""
 }
