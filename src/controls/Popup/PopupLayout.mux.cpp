@@ -3,6 +3,7 @@
 
 #include "Runtime.h"
 #include "controls/Popup/Popup.mux.h"
+#include "runtime/XamlRoot/XamlRoot.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
@@ -37,6 +38,26 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         {
             return std::max(0.f, -start) + std::max(0.f, start + length - limit);
         }
+
+        Rect placement_area(Popup& popup, Size size)
+        {
+            if (popup.IsConstrainedToRootBounds() || popup.modal()) return { 0, 0, size.Width, size.Height };
+            auto root = popup.XamlRoot();
+            auto target = popup.PlacementTarget();
+            Point point{};
+            if (target && target.XamlRoot() == root && popup.DesiredPlacement() != Mode::Auto)
+            {
+                auto anchor = popup.node(target).absolute();
+                point = { anchor.X + anchor.Width / 2, anchor.Y + anchor.Height / 2 };
+            }
+            else
+            {
+                auto origin = popup.world_transform().TransformPoint({ 0, 0 });
+                float sign = popup.FlowDirection() == Xaml::FlowDirection::RightToLeft ? -1.f : 1.f;
+                point = { origin.x + sign * float(popup.HorizontalOffset()), origin.y + float(popup.VerticalOffset()) };
+            }
+            return get_self<Xaml::implementation::XamlRoot>(root)->popup_area(point);
+        }
     }
 
     Popup::Rect Popup::place(Size available, Size extent)
@@ -45,12 +66,17 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         auto target = PlacementTarget();
         auto matrix = world_transform();
         auto origin = matrix.TransformPoint({ 0, 0 });
+        auto area = placement_area(*this, available);
         float x = origin.x, y = origin.y;
         bool rtl = FlowDirection() == Xaml::FlowDirection::RightToLeft;
         if (rtl) x -= extent.Width;
         if (target && target.XamlRoot() == XamlRoot() && mode != Mode::Auto)
         {
             auto anchor = node(target).absolute();
+            // Work in coordinates relative to the selected monitor's available
+            // area. Its origin can lie outside the window on either axis.
+            anchor.X -= area.X;
+            anchor.Y -= area.Y;
             auto entry = std::find_if(std::begin(placements), std::end(placements),
                 [mode](auto const& item) { return item.mode == mode; });
             if (entry == std::end(placements)) throw hresult_invalid_argument();
@@ -60,30 +86,29 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
             float start = vertical ? anchor.Y : anchor.X;
             float end = start + (vertical ? anchor.Height : anchor.Width);
             float length = vertical ? extent.Height : extent.Width;
-            float limit = vertical ? available.Height : available.Width;
+            float limit = vertical ? area.Height : area.Width;
             float cross = vertical ? anchor.X : anchor.Y;
             float span = vertical ? anchor.Width : anchor.Height;
             float width = vertical ? extent.Width : extent.Height;
-            float bound = vertical ? available.Width : available.Height;
-            if (IsConstrainedToRootBounds())
-            {
-                if (overflow(after ? start - length : end, length, limit) <
-                    overflow(after ? end : start - length, length, limit)) after = !after;
-                if (overflow(aligned(cross, span, width, -align), width, bound) <
-                    overflow(aligned(cross, span, width, align), width, bound)) align = -align;
-            }
+            float bound = vertical ? area.Width : area.Height;
+            if (overflow(after ? start - length : end, length, limit) <
+                overflow(after ? end : start - length, length, limit)) after = !after;
+            if (overflow(aligned(cross, span, width, -align), width, bound) <
+                overflow(aligned(cross, span, width, align), width, bound)) align = -align;
             (vertical ? y : x) = after ? end : start - length;
             (vertical ? x : y) = aligned(cross, span, width, align);
+            x += area.X;
+            y += area.Y;
             for (auto const& option : placements)
                 if (option.vertical == vertical && option.after == (after != (rtl && !vertical)) &&
                     option.align == (rtl && vertical ? -align : align)) mode = option.mode;
         }
         x += float(HorizontalOffset()) * (rtl ? -1.f : 1.f);
         y += float(VerticalOffset());
-        if (IsConstrainedToRootBounds() && target && mode != Mode::Auto)
+        if ((target && mode != Mode::Auto) || (!IsConstrainedToRootBounds() && !modal()))
         {
-            x = std::clamp(x, 0.f, std::max(0.f, available.Width - extent.Width));
-            y = std::clamp(y, 0.f, std::max(0.f, available.Height - extent.Height));
+            x = std::clamp(x, area.X, area.X + std::max(0.f, area.Width - extent.Width));
+            y = std::clamp(y, area.Y, area.Y + std::max(0.f, area.Height - extent.Height));
         }
         if (actual != mode)
         {
@@ -106,8 +131,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         auto root = XamlRoot();
         if (!child || !root || Visibility() != Xaml::Visibility::Visible) return;
         auto current = [&] { return IsOpen() && XamlRoot() == root && attached.get() == child; };
-        auto available = IsConstrainedToRootBounds() || modal() ? size : Size{ INFINITY, INFINITY };
-        child.Measure(available);
+        auto area = placement_area(*this, size);
+        child.Measure({ area.Width, area.Height });
         if (!current()) return;
         auto slot = place(size, modal() ? size : child.DesiredSize());
         if (!current()) return;

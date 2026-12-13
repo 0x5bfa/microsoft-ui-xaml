@@ -30,10 +30,20 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         Visual Content() { check_open(); return content; }
         void Content(Visual const&);
         bool HasFocus();
-        Backdrop SystemBackdrop() { return backdrop; }
-        void SystemBackdrop(Backdrop const& value) { backdrop = value; }
+        Backdrop SystemBackdrop() { check_open(); return backdrop; }
+        void SystemBackdrop(Backdrop const& value)
+        {
+            check_open();
+            if (backdrop == value) return;
+            backdrop = value;
+            synchronize();
+        }
         bool ShouldConstrainPopupsToWorkArea() { return constrain; }
-        void ShouldConstrainPopupsToWorkArea(bool value) { constrain = value; }
+        void ShouldConstrainPopupsToWorkArea(bool value)
+        {
+            check_open();
+            if (std::exchange(constrain, value) != value && host) host->invalidate();
+        }
         Hosting::XamlSourceFocusNavigationResult NavigateFocus(Request const&);
         event_token TakeFocusRequested(TakeFocusHandler const& value) { return takeFocus.add(value); }
         void TakeFocusRequested(event_token const& token) noexcept { takeFocus.remove(token); }
