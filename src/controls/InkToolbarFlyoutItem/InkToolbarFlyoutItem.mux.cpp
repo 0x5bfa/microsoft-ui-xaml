@@ -24,30 +24,19 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         m_parentButton = winrt::make_weak(parentButton);
         if (m_clickRegistrationToken) return false;
 
-        auto self = this->self();
-
-        // Click.
-        if (auto buttonBase = this->self().try_as<Controls::Primitives::ButtonBase>())
-        {
-            m_clickRegistrationToken = buttonBase.Click(
-                Xaml::RoutedEventHandler([weak = get_weak()](winrt::Windows::Foundation::IInspectable const& s, Xaml::RoutedEventArgs const& e) { if (auto live = weak.get()) live->OnItemClick(s, e); }));
-        }
-
-        // Keyboard events (handledEventsToo = true).
-        m_itemKeyDownEventHandler = winrt::box_value(Xaml::Input::KeyEventHandler([weak = get_weak()](winrt::Windows::Foundation::IInspectable const& s, Xaml::Input::KeyRoutedEventArgs const& e) { if (auto live = weak.get()) live->OnItemKeyDown(s, e); }));
-        self.AddHandler(Xaml::UIElement::KeyDownEvent(), m_itemKeyDownEventHandler, true);
-        m_itemKeyUpEventHandler = winrt::box_value(Xaml::Input::KeyEventHandler([weak = get_weak()](winrt::Windows::Foundation::IInspectable const& s, Xaml::Input::KeyRoutedEventArgs const& e) { if (auto live = weak.get()) live->OnItemKeyUp(s, e); }));
-        self.AddHandler(Xaml::UIElement::KeyUpEvent(), m_itemKeyUpEventHandler, true);
-
-        // Pointer events (handledEventsToo = true).
-        m_itemPointerEnteredEventHandler = winrt::box_value(Xaml::Input::PointerEventHandler([weak = get_weak()](winrt::Windows::Foundation::IInspectable const& s, Xaml::Input::PointerRoutedEventArgs const& e) { if (auto live = weak.get()) live->OnItemPointerEntered(s, e); }));
-        self.AddHandler(Xaml::UIElement::PointerEnteredEvent(), m_itemPointerEnteredEventHandler, true);
-        m_itemPointerExitedEventHandler = winrt::box_value(Xaml::Input::PointerEventHandler([weak = get_weak()](winrt::Windows::Foundation::IInspectable const& s, Xaml::Input::PointerRoutedEventArgs const& e) { if (auto live = weak.get()) live->OnItemPointerExited(s, e); }));
-        self.AddHandler(Xaml::UIElement::PointerExitedEvent(), m_itemPointerExitedEventHandler, true);
-        m_itemPointerPressedEventHandler = winrt::box_value(Xaml::Input::PointerEventHandler([weak = get_weak()](winrt::Windows::Foundation::IInspectable const& s, Xaml::Input::PointerRoutedEventArgs const& e) { if (auto live = weak.get()) live->OnItemPointerPressed(s, e); }));
-        self.AddHandler(Xaml::UIElement::PointerPressedEvent(), m_itemPointerPressedEventHandler, true);
-        m_itemPointerReleasedEventHandler = winrt::box_value(Xaml::Input::PointerEventHandler([weak = get_weak()](winrt::Windows::Foundation::IInspectable const& s, Xaml::Input::PointerRoutedEventArgs const& e) { if (auto live = weak.get()) live->OnItemPointerReleased(s, e); }));
-        self.AddHandler(Xaml::UIElement::PointerReleasedEvent(), m_itemPointerReleasedEventHandler, true);
+        m_clickRegistrationToken = Click({ get_weak(), &InkToolbarFlyoutItem::OnItemClick });
+        AddEvent(L"Microsoft.UI.Xaml.UIElement.KeyDown",
+            Xaml::Input::KeyEventHandler{ get_weak(), &InkToolbarFlyoutItem::OnItemKeyDown }, true);
+        AddEvent(L"Microsoft.UI.Xaml.UIElement.KeyUp",
+            Xaml::Input::KeyEventHandler{ get_weak(), &InkToolbarFlyoutItem::OnItemKeyUp }, true);
+        AddEvent(L"Microsoft.UI.Xaml.UIElement.PointerEntered",
+            Xaml::Input::PointerEventHandler{ get_weak(), &InkToolbarFlyoutItem::OnItemPointerEntered }, true);
+        AddEvent(L"Microsoft.UI.Xaml.UIElement.PointerExited",
+            Xaml::Input::PointerEventHandler{ get_weak(), &InkToolbarFlyoutItem::OnItemPointerExited }, true);
+        AddEvent(L"Microsoft.UI.Xaml.UIElement.PointerPressed",
+            Xaml::Input::PointerEventHandler{ get_weak(), &InkToolbarFlyoutItem::OnItemPointerPressed }, true);
+        AddEvent(L"Microsoft.UI.Xaml.UIElement.PointerReleased",
+            Xaml::Input::PointerEventHandler{ get_weak(), &InkToolbarFlyoutItem::OnItemPointerReleased }, true);
         return true;
     }
 

@@ -50,9 +50,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             m_colorButtons.clear();
             if (auto colorPicker = m_colorPicker.get())
             {
-                if (m_colorPickerPointerPressedEventHandler) { colorPicker.RemoveHandler(Xaml::UIElement::PointerPressedEvent(), m_colorPickerPointerPressedEventHandler); m_colorPickerPointerPressedEventHandler = nullptr; }
-                if (m_colorPickerPointerReleasedEventHandler) { colorPicker.RemoveHandler(Xaml::UIElement::PointerReleasedEvent(), m_colorPickerPointerReleasedEventHandler); m_colorPickerPointerReleasedEventHandler = nullptr; }
-                if (m_colorPickerKeyDownEventHandler) { colorPicker.RemoveHandler(Xaml::UIElement::KeyDownEvent(), m_colorPickerKeyDownEventHandler); m_colorPickerKeyDownEventHandler = nullptr; }
+                if (m_colorPickerPointerPressedToken) node(colorPicker).RemoveEvent(L"Microsoft.UI.Xaml.UIElement.PointerPressed", std::exchange(m_colorPickerPointerPressedToken, {}));
+                if (m_colorPickerPointerReleasedToken) node(colorPicker).RemoveEvent(L"Microsoft.UI.Xaml.UIElement.PointerReleased", std::exchange(m_colorPickerPointerReleasedToken, {}));
+                if (m_colorPickerKeyDownToken) node(colorPicker).RemoveEvent(L"Microsoft.UI.Xaml.UIElement.KeyDown", std::exchange(m_colorPickerKeyDownToken, {}));
                 if (m_colorPickerGotFocusToken) { colorPicker.GotFocus(m_colorPickerGotFocusToken); m_colorPickerGotFocusToken = {}; }
                 if (m_containerContentChangingToken) { colorPicker.ContainerContentChanging(m_containerContentChangingToken); m_containerContentChangingToken = {}; }
                 if (m_selectionChangedToken)
@@ -69,9 +69,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             if (auto slider = m_strokeWidthSlider.get())
             {
                 auto sliderUI = slider.as<Xaml::UIElement>();
-                if (m_widthSliderPointerPressedEventHandler) { sliderUI.RemoveHandler(Xaml::UIElement::PointerPressedEvent(), m_widthSliderPointerPressedEventHandler); m_widthSliderPointerPressedEventHandler = nullptr; }
-                if (m_widthSliderPointerReleasedEventHandler) { sliderUI.RemoveHandler(Xaml::UIElement::PointerReleasedEvent(), m_widthSliderPointerReleasedEventHandler); m_widthSliderPointerReleasedEventHandler = nullptr; }
-                if (m_widthSliderKeyDownEventHandler) { sliderUI.RemoveHandler(Xaml::UIElement::KeyDownEvent(), m_widthSliderKeyDownEventHandler); m_widthSliderKeyDownEventHandler = nullptr; }
+                if (m_widthSliderPointerPressedToken) node(sliderUI).RemoveEvent(L"Microsoft.UI.Xaml.UIElement.PointerPressed", std::exchange(m_widthSliderPointerPressedToken, {}));
+                if (m_widthSliderPointerReleasedToken) node(sliderUI).RemoveEvent(L"Microsoft.UI.Xaml.UIElement.PointerReleased", std::exchange(m_widthSliderPointerReleasedToken, {}));
+                if (m_widthSliderKeyDownToken) node(sliderUI).RemoveEvent(L"Microsoft.UI.Xaml.UIElement.KeyDown", std::exchange(m_widthSliderKeyDownToken, {}));
                 if (m_widthSliderValueChangedToken) { slider.ValueChanged(m_widthSliderValueChangedToken); m_widthSliderValueChangedToken = {}; }
                 if (m_widthSliderGotFocusToken) { slider.as<Xaml::FrameworkElement>().GotFocus(m_widthSliderGotFocusToken); m_widthSliderGotFocusToken = {}; }
             }
@@ -172,12 +172,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         m_colorPickerGotFocusToken = colorPicker.GotFocus(
             Xaml::RoutedEventHandler([weak = get_weak()](winrt::Windows::Foundation::IInspectable const& s, Xaml::RoutedEventArgs const& e) { if (auto live = weak.get()) live->OnColorPickerGotFocus(s, e); }));
 
-        m_colorPickerPointerPressedEventHandler = winrt::box_value(Xaml::Input::PointerEventHandler([weak = get_weak()](winrt::Windows::Foundation::IInspectable const& s, Xaml::Input::PointerRoutedEventArgs const& e) { if (auto live = weak.get()) live->OnColorPickerPointerPressed(s, e); }));
-        colorPicker.AddHandler(Xaml::UIElement::PointerPressedEvent(), m_colorPickerPointerPressedEventHandler, true);
-        m_colorPickerPointerReleasedEventHandler = winrt::box_value(Xaml::Input::PointerEventHandler([weak = get_weak()](winrt::Windows::Foundation::IInspectable const& s, Xaml::Input::PointerRoutedEventArgs const& e) { if (auto live = weak.get()) live->OnColorPickerPointerReleased(s, e); }));
-        colorPicker.AddHandler(Xaml::UIElement::PointerReleasedEvent(), m_colorPickerPointerReleasedEventHandler, true);
-        m_colorPickerKeyDownEventHandler = winrt::box_value(Xaml::Input::KeyEventHandler([weak = get_weak()](winrt::Windows::Foundation::IInspectable const& s, Xaml::Input::KeyRoutedEventArgs const& e) { if (auto live = weak.get()) live->OnColorPickerKeyDown(s, e); }));
-        colorPicker.AddHandler(Xaml::UIElement::KeyDownEvent(), m_colorPickerKeyDownEventHandler, true);
+        m_colorPickerPointerPressedToken = node(colorPicker).AddEvent(L"Microsoft.UI.Xaml.UIElement.PointerPressed",
+            Xaml::Input::PointerEventHandler{ get_weak(), &InkToolbarPenConfigurationControl::OnColorPickerPointerPressed }, true);
+        m_colorPickerPointerReleasedToken = node(colorPicker).AddEvent(L"Microsoft.UI.Xaml.UIElement.PointerReleased",
+            Xaml::Input::PointerEventHandler{ get_weak(), &InkToolbarPenConfigurationControl::OnColorPickerPointerReleased }, true);
+        m_colorPickerKeyDownToken = node(colorPicker).AddEvent(L"Microsoft.UI.Xaml.UIElement.KeyDown",
+            Xaml::Input::KeyEventHandler{ get_weak(), &InkToolbarPenConfigurationControl::OnColorPickerKeyDown }, true);
 
         RegenerateItemSource();
     }
@@ -211,12 +211,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         m_widthSliderGotFocusToken = slider.as<Xaml::FrameworkElement>().GotFocus(
             Xaml::RoutedEventHandler([weak = get_weak()](winrt::Windows::Foundation::IInspectable const& s, Xaml::RoutedEventArgs const& e) { if (auto live = weak.get()) live->OnStrokeWidthSliderGotFocus(s, e); }));
 
-        m_widthSliderPointerPressedEventHandler = winrt::box_value(Xaml::Input::PointerEventHandler([weak = get_weak()](winrt::Windows::Foundation::IInspectable const& s, Xaml::Input::PointerRoutedEventArgs const& e) { if (auto live = weak.get()) live->OnStrokeWidthSliderPointerPressed(s, e); }));
-        sliderUI.AddHandler(Xaml::UIElement::PointerPressedEvent(), m_widthSliderPointerPressedEventHandler, true);
-        m_widthSliderPointerReleasedEventHandler = winrt::box_value(Xaml::Input::PointerEventHandler([weak = get_weak()](winrt::Windows::Foundation::IInspectable const& s, Xaml::Input::PointerRoutedEventArgs const& e) { if (auto live = weak.get()) live->OnStrokeWidthSliderPointerReleased(s, e); }));
-        sliderUI.AddHandler(Xaml::UIElement::PointerReleasedEvent(), m_widthSliderPointerReleasedEventHandler, true);
-        m_widthSliderKeyDownEventHandler = winrt::box_value(Xaml::Input::KeyEventHandler([weak = get_weak()](winrt::Windows::Foundation::IInspectable const& s, Xaml::Input::KeyRoutedEventArgs const& e) { if (auto live = weak.get()) live->OnStrokeWidthKeyDown(s, e); }));
-        sliderUI.AddHandler(Xaml::UIElement::KeyDownEvent(), m_widthSliderKeyDownEventHandler, true);
+        m_widthSliderPointerPressedToken = node(sliderUI).AddEvent(L"Microsoft.UI.Xaml.UIElement.PointerPressed",
+            Xaml::Input::PointerEventHandler{ get_weak(), &InkToolbarPenConfigurationControl::OnStrokeWidthSliderPointerPressed }, true);
+        m_widthSliderPointerReleasedToken = node(sliderUI).AddEvent(L"Microsoft.UI.Xaml.UIElement.PointerReleased",
+            Xaml::Input::PointerEventHandler{ get_weak(), &InkToolbarPenConfigurationControl::OnStrokeWidthSliderPointerReleased }, true);
+        m_widthSliderKeyDownToken = node(sliderUI).AddEvent(L"Microsoft.UI.Xaml.UIElement.KeyDown",
+            Xaml::Input::KeyEventHandler{ get_weak(), &InkToolbarPenConfigurationControl::OnStrokeWidthKeyDown }, true);
 
         // Remove the other slider from the root grid.
         auto sliderToRemoveName = (!penButton) ? L"PenStrokeWidthSlider" : L"EraserStrokeWidthSlider";

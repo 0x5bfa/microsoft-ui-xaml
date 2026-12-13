@@ -18,20 +18,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     InkButtonManager::InkButtonManager(winrt::weak_ref<InkToolbar> const& inkToolbar) : m_inkToolbar(inkToolbar)
     {
-        // Shared routed events used to hook class handlers on each button.
-        m_buttonRightTappedEvent = Xaml::UIElement::RightTappedEvent();
-        m_buttonDoubleTappedEvent = Xaml::UIElement::DoubleTappedEvent();
-        m_buttonHoldingEvent = Xaml::UIElement::HoldingEvent();
-        m_buttonKeyDownEvent = Xaml::UIElement::KeyDownEvent();
-
-        m_buttonRightTappedEventHandler = winrt::box_value(Xaml::Input::RightTappedEventHandler(
-            [weak = m_inkToolbar](winrt::Windows::Foundation::IInspectable const& s, Xaml::Input::RightTappedRoutedEventArgs const& e) { if (auto live = weak.get()) live->m_buttonManager->OnButtonRightTapped(s, e); }));
-        m_buttonDoubleTappedEventHandler = winrt::box_value(Xaml::Input::DoubleTappedEventHandler(
-            [weak = m_inkToolbar](winrt::Windows::Foundation::IInspectable const& s, Xaml::Input::DoubleTappedRoutedEventArgs const& e) { if (auto live = weak.get()) live->m_buttonManager->OnButtonDoubleTapped(s, e); }));
-        m_buttonHoldingEventHandler = winrt::box_value(Xaml::Input::HoldingEventHandler(
-            [weak = m_inkToolbar](winrt::Windows::Foundation::IInspectable const& s, Xaml::Input::HoldingRoutedEventArgs const& e) { if (auto live = weak.get()) live->m_buttonManager->OnButtonHolding(s, e); }));
-        m_buttonKeyDownEventHandler = winrt::box_value(Xaml::Input::KeyEventHandler(
-            [weak = m_inkToolbar](winrt::Windows::Foundation::IInspectable const& s, Xaml::Input::KeyRoutedEventArgs const& e) { if (auto live = weak.get()) live->m_buttonManager->OnButtonKeyDown(s, e); }));
+        m_buttonRightTappedEventHandler = Xaml::Input::RightTappedEventHandler(
+            [weak = m_inkToolbar](winrt::Windows::Foundation::IInspectable const& s, Xaml::Input::RightTappedRoutedEventArgs const& e) { if (auto live = weak.get()) live->m_buttonManager->OnButtonRightTapped(s, e); });
+        m_buttonDoubleTappedEventHandler = Xaml::Input::DoubleTappedEventHandler(
+            [weak = m_inkToolbar](winrt::Windows::Foundation::IInspectable const& s, Xaml::Input::DoubleTappedRoutedEventArgs const& e) { if (auto live = weak.get()) live->m_buttonManager->OnButtonDoubleTapped(s, e); });
+        m_buttonHoldingEventHandler = Xaml::Input::HoldingEventHandler(
+            [weak = m_inkToolbar](winrt::Windows::Foundation::IInspectable const& s, Xaml::Input::HoldingRoutedEventArgs const& e) { if (auto live = weak.get()) live->m_buttonManager->OnButtonHolding(s, e); });
+        m_buttonKeyDownEventHandler = Xaml::Input::KeyEventHandler(
+            [weak = m_inkToolbar](winrt::Windows::Foundation::IInspectable const& s, Xaml::Input::KeyRoutedEventArgs const& e) { if (auto live = weak.get()) live->m_buttonManager->OnButtonKeyDown(s, e); });
 
         m_buttonCheckedHandler = Xaml::RoutedEventHandler(
             [weak = m_inkToolbar](winrt::Windows::Foundation::IInspectable const& s, Xaml::RoutedEventArgs const& e) { if (auto live = weak.get()) live->m_buttonManager->OnButtonChecked(s, e); });
@@ -430,10 +424,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     // because a button can become selected without a Tapped event.
     void InkButtonManager::AddHandlers(Xaml::UIElement const& button, ManagedButtonEventTokens* managed)
     {
-        button.AddHandler(m_buttonRightTappedEvent, m_buttonRightTappedEventHandler, true);
-        button.AddHandler(m_buttonDoubleTappedEvent, m_buttonDoubleTappedEventHandler, true);
-        button.AddHandler(m_buttonHoldingEvent, m_buttonHoldingEventHandler, true);
-        button.AddHandler(m_buttonKeyDownEvent, m_buttonKeyDownEventHandler, true);
+        // Keep handledEventsToo without boxing delegates into IReference<T>.
+        auto& target = Xaml::implementation::UIElement::node(button);
+        managed->RightTappedRegistrationToken = target.AddEvent(L"Microsoft.UI.Xaml.UIElement.RightTapped", m_buttonRightTappedEventHandler, true);
+        managed->DoubleTappedRegistrationToken = target.AddEvent(L"Microsoft.UI.Xaml.UIElement.DoubleTapped", m_buttonDoubleTappedEventHandler, true);
+        managed->HoldingRegistrationToken = target.AddEvent(L"Microsoft.UI.Xaml.UIElement.Holding", m_buttonHoldingEventHandler, true);
+        managed->KeyDownRegistrationToken = target.AddEvent(L"Microsoft.UI.Xaml.UIElement.KeyDown", m_buttonKeyDownEventHandler, true);
 
         auto buttonAsToggleButton = button.as<Controls::Primitives::ToggleButton>();
         auto buttonAsButtonBase = button.as<Controls::Primitives::ButtonBase>();
@@ -448,10 +444,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         if (safeButton)
         {
-            safeButton.RemoveHandler(m_buttonRightTappedEvent, m_buttonRightTappedEventHandler);
-            safeButton.RemoveHandler(m_buttonDoubleTappedEvent, m_buttonDoubleTappedEventHandler);
-            safeButton.RemoveHandler(m_buttonHoldingEvent, m_buttonHoldingEventHandler);
-            safeButton.RemoveHandler(m_buttonKeyDownEvent, m_buttonKeyDownEventHandler);
+            auto& target = Xaml::implementation::UIElement::node(safeButton);
+            target.RemoveEvent(L"Microsoft.UI.Xaml.UIElement.RightTapped", button->RightTappedRegistrationToken);
+            target.RemoveEvent(L"Microsoft.UI.Xaml.UIElement.DoubleTapped", button->DoubleTappedRegistrationToken);
+            target.RemoveEvent(L"Microsoft.UI.Xaml.UIElement.Holding", button->HoldingRegistrationToken);
+            target.RemoveEvent(L"Microsoft.UI.Xaml.UIElement.KeyDown", button->KeyDownRegistrationToken);
 
             auto buttonAsToggleButton = safeButton.as<Controls::Primitives::ToggleButton>();
             buttonAsToggleButton.Checked(button->CheckedRegistrationToken);

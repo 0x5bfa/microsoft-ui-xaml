@@ -79,17 +79,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     private:
         winrt::weak_ref<InkToolbar> m_inkToolbar;
 
-        // Shared routed events (from UIElement statics) used to add/remove class handlers.
-        Xaml::RoutedEvent m_buttonRightTappedEvent{ nullptr };
-        Xaml::RoutedEvent m_buttonDoubleTappedEvent{ nullptr };
-        Xaml::RoutedEvent m_buttonHoldingEvent{ nullptr };
-        Xaml::RoutedEvent m_buttonKeyDownEvent{ nullptr };
-
-        // Handler delegates (stored so we can AddHandler/RemoveHandler with the same instance).
-        winrt::Windows::Foundation::IInspectable m_buttonRightTappedEventHandler{ nullptr };
-        winrt::Windows::Foundation::IInspectable m_buttonDoubleTappedEventHandler{ nullptr };
-        winrt::Windows::Foundation::IInspectable m_buttonHoldingEventHandler{ nullptr };
-        winrt::Windows::Foundation::IInspectable m_buttonKeyDownEventHandler{ nullptr };
+        Xaml::Input::RightTappedEventHandler m_buttonRightTappedEventHandler{ nullptr };
+        Xaml::Input::DoubleTappedEventHandler m_buttonDoubleTappedEventHandler{ nullptr };
+        Xaml::Input::HoldingEventHandler m_buttonHoldingEventHandler{ nullptr };
+        Xaml::Input::KeyEventHandler m_buttonKeyDownEventHandler{ nullptr };
         Xaml::RoutedEventHandler m_buttonCheckedHandler{ nullptr };
         Xaml::RoutedEventHandler m_buttonUncheckedHandler{ nullptr };
         Xaml::RoutedEventHandler m_buttonIndeterminateHandler{ nullptr };
@@ -97,6 +90,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
         struct ManagedButtonEventTokens
         {
+            winrt::event_token RightTappedRegistrationToken{};
+            winrt::event_token DoubleTappedRegistrationToken{};
+            winrt::event_token HoldingRegistrationToken{};
+            winrt::event_token KeyDownRegistrationToken{};
             winrt::event_token CheckedRegistrationToken{};
             winrt::event_token UncheckedRegistrationToken{};
             winrt::event_token IndeterminateRegistrationToken{};

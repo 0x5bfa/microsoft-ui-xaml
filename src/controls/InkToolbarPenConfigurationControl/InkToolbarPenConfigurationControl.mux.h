@@ -88,12 +88,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         winrt::event_token m_itemsChangedToken{};
         winrt::event_token m_containerContentChangingToken{};
 
-        winrt::Windows::Foundation::IInspectable m_colorPickerPointerPressedEventHandler{ nullptr };
-        winrt::Windows::Foundation::IInspectable m_colorPickerPointerReleasedEventHandler{ nullptr };
-        winrt::Windows::Foundation::IInspectable m_colorPickerKeyDownEventHandler{ nullptr };
-        winrt::Windows::Foundation::IInspectable m_widthSliderPointerPressedEventHandler{ nullptr };
-        winrt::Windows::Foundation::IInspectable m_widthSliderPointerReleasedEventHandler{ nullptr };
-        winrt::Windows::Foundation::IInspectable m_widthSliderKeyDownEventHandler{ nullptr };
+        winrt::event_token m_colorPickerPointerPressedToken{};
+        winrt::event_token m_colorPickerPointerReleasedToken{};
+        winrt::event_token m_colorPickerKeyDownToken{};
+        winrt::event_token m_widthSliderPointerPressedToken{};
+        winrt::event_token m_widthSliderPointerReleasedToken{};
+        winrt::event_token m_widthSliderKeyDownToken{};
 
         // Lightweight 2D pen-flyout preview (the UWP live wincomp preview is not portable to the lift).
         winrt::weak_ref<Controls::Grid> m_strokePreviewGrid;

@@ -74,12 +74,5 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         winrt::weak_ref<Controls::Primitives::ButtonBase> m_parentButton;
 
         winrt::event_token m_clickRegistrationToken{};
-
-        winrt::Windows::Foundation::IInspectable m_itemPointerEnteredEventHandler{ nullptr };
-        winrt::Windows::Foundation::IInspectable m_itemPointerExitedEventHandler{ nullptr };
-        winrt::Windows::Foundation::IInspectable m_itemPointerPressedEventHandler{ nullptr };
-        winrt::Windows::Foundation::IInspectable m_itemPointerReleasedEventHandler{ nullptr };
-        winrt::Windows::Foundation::IInspectable m_itemKeyDownEventHandler{ nullptr };
-        winrt::Windows::Foundation::IInspectable m_itemKeyUpEventHandler{ nullptr };
     };
 }
