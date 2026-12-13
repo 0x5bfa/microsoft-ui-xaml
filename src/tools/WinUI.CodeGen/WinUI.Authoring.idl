@@ -1,0 +1,19 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+// Only included in the authoring pass. This namespace must never ship.
+namespace Microsoft.UI.Xaml.Build
+{
+    [attributeusage(target_property, target_method)]
+    [version(0x00000001)]
+    [webhosthidden]
+    attribute ExcludeFromVisualTreeAttribute {}
+
+    [attributeusage(target_property, target_method)]
+    [version(0x00000001)]
+    [webhosthidden]
+    attribute DefaultValueAttribute { String value; }
+}
+
+#define MUX_EXCLUDE_FROM_VISUAL_TREE [Microsoft.UI.Xaml.Build.ExcludeFromVisualTree]
+#define MUX_BUILD_DEFAULT(v) [Microsoft.UI.Xaml.Build.DefaultValue(v)]

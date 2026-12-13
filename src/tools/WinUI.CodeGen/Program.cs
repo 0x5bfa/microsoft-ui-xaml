@@ -1,0 +1,39 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+using WinUI.CodeGen;
+
+try
+{
+    switch (args)
+    {
+        case ["generate", var settings]:
+            Generator.Run(settings);
+            return 0;
+        case ["contract", var input, var output]:
+        {
+            using var metadata = new Winmd(input);
+            var lines = Contract.Describe(metadata).ToArray();
+            if (lines.Length == 0) throw new InvalidDataException($"{input} has no declarations");
+            File.WriteAllLines(output, lines);
+            return 0;
+        }
+        case ["exports", var dll, var file]:
+        {
+            var rows = Exports.Describe(dll).ToArray();
+            if (rows.Length < 2) throw new InvalidDataException($"{dll} has no exports");
+            File.WriteAllLines(file, rows);
+            return 0;
+        }
+        default:
+            Console.Error.WriteLine("Usage: WinUI.CodeGen generate <settings.json>");
+            Console.Error.WriteLine("Usage: WinUI.CodeGen exports <input.dll> <output.txt>");
+            Console.Error.WriteLine("Usage: WinUI.CodeGen contract <input.winmd> <output.txt>");
+            return 2;
+    }
+}
+catch (Exception error) when (error is IOException or BadImageFormatException or InvalidDataException)
+{
+    Console.Error.WriteLine(error.Message);
+    return 1;
+}
