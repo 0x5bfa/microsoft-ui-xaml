@@ -11,6 +11,7 @@
 #include "View.h"
 #include "View.xaml.g.hpp"
 #include "View.g.cpp"
+#include "../DeploymentContext.h"
 
 using namespace winrt;
 
@@ -317,8 +318,10 @@ namespace
 int wmain(int argc, wchar_t** argv) try
 {
     std::setvbuf(stdout, nullptr, _IONBF, 0);
+    bool deployed = argc == 2 && std::wstring_view(argv[1]) == L"--deployment";
+    test::DeploymentContext deployment(deployed);
     init_apartment(apartment_type::single_threaded);
-    if (argc == 2)
+    if (argc == 2 && !deployed)
     {
         auto module = check_pointer(LoadLibraryW(argv[1]));
         candidate = reinterpret_cast<Factory>(check_pointer(GetProcAddress(module, "DllGetActivationFactory")));
@@ -337,13 +340,14 @@ int wmain(int argc, wchar_t** argv) try
     {
         auto controller = Microsoft::UI::Dispatching::DispatcherQueueController::CreateOnCurrentThread();
         auto manager = ui::Hosting::WindowsXamlManager::InitializeForCurrentThread();
-        record(L"Microsoft.UI.Xaml.dll");
+        if (!deployed) record(L"Microsoft.UI.Xaml.dll");
         compare();
-        record(L"Microsoft.UI.Xaml.Controls.dll");
+        if (!deployed) record(L"Microsoft.UI.Xaml.Controls.dll");
         loadXbf();
         LegacyApp::implementation::View::registered = nullptr;
         compareTree();
         compareControls();
+        deployment.verify();
         manager.Close();
         manager = nullptr;
         controller.ShutdownQueue();

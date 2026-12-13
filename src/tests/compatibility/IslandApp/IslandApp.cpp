@@ -35,6 +35,7 @@
 #include <thread>
 #include <atomic>
 #include <cstdio>
+#include "../DeploymentContext.h"
 
 using namespace winrt;
 namespace xaml = Microsoft::UI::Xaml;
@@ -1168,8 +1169,10 @@ int wmain(int argc, wchar_t** argv) try
         test::automation::inspect_window(reinterpret_cast<HWND>(std::stoull(argv[2])));
         return 0;
     }
+    bool deployed = argc == 3 && std::wstring_view(argv[2]) == L"--deployment";
+    test::DeploymentContext deployment(deployed);
     init_apartment(apartment_type::single_threaded);
-    if (argc == 3)
+    if (argc == 3 && !deployed)
     {
         auto module = check_pointer(LoadLibraryW(argv[2]));
         factory = reinterpret_cast<GetFactory>(check_pointer(GetProcAddress(module, "DllGetActivationFactory")));
@@ -1185,6 +1188,7 @@ int wmain(int argc, wchar_t** argv) try
     else if (scenario == L"sequential" || scenario == L"concurrent") concurrent(scenario == L"concurrent");
     else roots(scenario == L"visible");
     CHECK(!!GetModuleHandleW(L"Microsoft.UI.Xaml.dll") == !factory);
+    deployment.verify();
     clear_factory_cache();
     winrt_activation_handler = nullptr;
     uninit_apartment();
