@@ -38,13 +38,27 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             mux::runtime::tracker_ref<Visual> element;
             mux::runtime::tracker_ref<Xaml::IElementFactory> factory;
             int32_t index{};
-            bool requested{}, pinned{}, registered{};
+            bool requested{}, pinned{}, registered{}, prepared{};
+            std::optional<Rect> slot;
+            weak_ref<Controls::ItemCollectionTransition> removal;
         };
         std::vector<std::unique_ptr<Entry>> entries;
         mux::runtime::tracker_ref<Controls::ItemsSourceView> source{ tracking };
         mux::runtime::tracker_ref<Controls::LayoutContext> context{ tracking };
         mux::runtime::tracker_ref<Controls::Layout> active{ tracking };
         event_token collectionToken{}, measureToken{}, arrangeToken{};
+        using Provider = Controls::ItemCollectionTransitionProvider;
+        using Trigger = Controls::ItemCollectionTransitionTriggers;
+        using Operation = Controls::ItemCollectionTransitionOperation;
+        mux::runtime::tracker_ref<Provider> transitions{ tracking };
+        Provider::TransitionCompleted_revoker completed;
+        std::vector<std::unique_ptr<Entry>> removing;
+        Trigger changes{};
+        bool explicitProvider{}, switchingLayout{};
+        void set_provider(Provider const&);
+        void queue_transitions();
+        void finish_removal(Controls::ItemCollectionTransition const&);
+        void release_element(std::unique_ptr<Entry>);
         struct Scroller
         {
             weak_ref<Visual> owner;

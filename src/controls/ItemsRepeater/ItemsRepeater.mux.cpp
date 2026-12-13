@@ -3,6 +3,7 @@
 
 #include "Runtime.h"
 #include "controls/ItemsRepeater/ItemsRepeater.mux.h"
+#include "controls/ItemCollectionTransition/ItemCollectionTransition.mux.h"
 #include "controls/ItemsRepeaterElementClearingEventArgs/ItemsRepeaterElementClearingEventArgs.mux.h"
 #include "controls/ItemsRepeaterElementIndexChangedEventArgs/ItemsRepeaterElementIndexChangedEventArgs.mux.h"
 #include "controls/ItemsRepeaterElementPreparedEventArgs/ItemsRepeaterElementPreparedEventArgs.mux.h"
@@ -27,6 +28,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         try
         {
             if (collectionToken) source.get().CollectionChanged(collectionToken);
+            completed.revoke();
             disconnect_scrollers();
             disconnect_layout();
         }
@@ -37,6 +39,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         Visuals result;
         for (auto& entry : entries) result.push_back(entry->element.get());
+        for (auto& entry : removing) result.push_back(entry->element.get());
         return result;
     }
 
@@ -108,12 +111,22 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             child = text;
         }
         if (!child) throw hresult_illegal_method_call(L"The item factory returned no element.");
+        // A reset may immediately reuse an item that supplies its own UIElement.
+        for (auto it = removing.begin(); it != removing.end(); ++it)
+            if ((*it)->element.get() == child)
+            {
+                auto previous = std::move(*it);
+                removing.erase(it);
+                release_element(std::move(previous));
+                break;
+            }
         validate_child(child);
         auto entry = std::make_unique<Entry>(tracking);
         entry->element.set(child);
         entry->factory.set(factory);
         entry->index = index;
         entry->requested = true;
+        entry->prepared = true;
         entry->pinned = pinned;
         auto position = std::upper_bound(entries.begin(), entries.end(), index,
             [](int32_t key, auto const& element) { return key < element->index; });
@@ -130,11 +143,30 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto found = std::find_if(entries.begin(), entries.end(),
             [&](auto const& entry) { return entry->element.get() == element; });
         if (found == entries.end()) return;
-        if (element == madeAnchor.get()) return;
+        if (switchingLayout || element == madeAnchor.get()) return;
         auto entry = std::move(*found);
         entries.erase(found);
         if (entry->registered)
             if (auto provider = anchor_provider()) provider.UnregisterAnchorCandidate(element);
+        auto reasons = changes & (Trigger::CollectionChangeRemove | Trigger::CollectionChangeReset);
+        if (auto provider = transitions.get(); provider && entry->slot && reasons != Trigger{})
+        {
+            auto transition = make<ItemCollectionTransition>(provider, element, Operation::Remove, reasons);
+            if (provider.ShouldAnimate(transition))
+            {
+                entry->removal = transition;
+                removing.push_back(std::move(entry));
+                try { provider.QueueTransition(transition); }
+                catch (...) { finish_removal(transition); throw; }
+                return;
+            }
+        }
+        release_element(std::move(entry));
+    }
+
+    void ItemsRepeater::release_element(std::unique_ptr<Entry> entry)
+    {
+        auto element = entry->element.get();
         using Args = Controls::ItemsRepeaterElementClearingEventArgs;
         raise<RepeaterHandler<Args>>(L"Microsoft.UI.Xaml.Controls.ItemsRepeater.ElementClearing",
             self().as<Controls::ItemsRepeater>(), make<ItemsRepeaterElementClearingEventArgs>(element));
@@ -158,6 +190,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         using Action = Interop::NotifyCollectionChangedAction;
         auto action = args.Action();
+        switch (action)
+        {
+        case Action::Add: changes |= Trigger::CollectionChangeAdd; break;
+        case Action::Remove: changes |= Trigger::CollectionChangeRemove; break;
+        case Action::Reset: changes |= Trigger::CollectionChangeReset; break;
+        case Action::Replace: changes |= Trigger::CollectionChangeAdd | Trigger::CollectionChangeRemove; break;
+        default: break;
+        }
         if (action == Action::Reset) clear();
         else
         {
@@ -216,8 +256,26 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void ItemsRepeater::change_layout(Controls::Layout const& layout)
     {
-        if (active.get()) { disconnect_scrollers(); disconnect_layout(); clear(); }
-        if (!layout) return;
+        if (active.get())
+        {
+            disconnect_scrollers();
+            // A new layout may reuse the same containers. Recycle the ones it
+            // does not request after measure, retaining previous slots for moves.
+            switchingLayout = !!layout && active.get() != layout;
+            try { disconnect_layout(); }
+            catch (...) { switchingLayout = false; throw; }
+            if (std::exchange(switchingLayout, false))
+            {
+                for (auto& entry : entries) entry->pinned = false;
+                changes |= Trigger::LayoutTransition;
+            }
+            else clear();
+        }
+        if (!layout)
+        {
+            if (!explicitProvider) set_provider(nullptr);
+            return;
+        }
         Controls::LayoutContext next{ nullptr };
         if (layout.try_as<Controls::VirtualizingLayout>()) next = Controls::VirtualizingLayoutContext{};
         else next = Controls::NonVirtualizingLayoutContext{};
@@ -233,6 +291,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             if (auto owner = weak.get()) owner->InvalidateArrange();
         });
         layout.InitializeForContext(next);
+        if (!explicitProvider) set_provider(layout.as<Controls::ILayoutOverrides>().CreateDefaultItemTransitionProvider());
     }
 
     void ItemsRepeater::replaced(Property const& key, Object const& old, Object const& next)
@@ -260,6 +319,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             else clear();
         }
         else if (&key == &LayoutDescriptor) change_layout(Layout());
+        else if (&key == &ItemTransitionProviderDescriptor)
+        {
+            explicitProvider = true;
+            set_provider(ItemTransitionProvider());
+        }
         else if (&key == &HorizontalCacheLengthDescriptor || &key == &VerticalCacheLengthDescriptor) cache = {};
         InvalidateMeasure();
     }
@@ -286,6 +350,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto layout = active.get();
         if (!layout) return available;
         auto size = layout.Arrange(context.get(), available);
+        queue_transitions();
         after_arrange(size);
         return size;
     }
