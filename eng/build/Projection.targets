@@ -10,7 +10,7 @@
     <StableIndex Include="$(WinUIRepository)src\projection\indexes\Stable*Indexes.csv" />
     <AuthoringInput Include="$(WinUIMetadata)authoring\microsoft.ui.xaml.coretypes.winmd;$(WinUIMetadata)authoring\microsoft.ui.xaml.controls.controls.winmd" />
   </ItemGroup>
-  <Target Name="PrepareCandidate" Inputs="@(GenerationInput)" Outputs="$(WinUICandidate)config.json;$(WinUICandidate)types.txt">
+  <Target Name="PrepareCandidate" Inputs="@(GenerationInput)" Outputs="$(WinUICandidate)config.json">
     <Exec Command="dotnet &quot;$(WinUICodeGen)&quot; prepare &quot;$(WinUIRepository).&quot; &quot;$(WinUIOutput).&quot; $(WinUIChannel)" />
   </Target>
   <Target Name="CheckProjectionOutputs" DependsOnTargets="PrepareCandidate">
@@ -24,17 +24,18 @@
     </ReadLinesFromFile>
     <Delete Files="$(WinUIObj)candidate.stamp" Condition="!Exists('$(WinUICandidate)mux\WinUI.outputs') or !Exists('$(WinUICandidate)mux\%(GeneratedName.Identity)')" />
   </Target>
+  <!-- Optimized projections move constructors out of namespace headers for
+       authored classes. Project the complete contracts once so adding an
+       implementation to Components.json never changes PCH inputs. CodeGen
+       selects the factories and .g.cpp files linked into the candidate. -->
   <Target Name="GenerateCppProjection" DependsOnTargets="CheckProjectionOutputs"
-          Inputs="@(ProjectionInputs);$(WinUICandidate)types.txt"
+          Inputs="@(ProjectionInputs)"
           Outputs="$(WinUIObj)projection.stamp">
-    <ReadLinesFromFile File="$(WinUICandidate)types.txt">
-      <Output TaskParameter="Lines" ItemName="ComponentName" />
-    </ReadLinesFromFile>
     <GetFileHash Files="$(CppWinRTExe)">
       <Output TaskParameter="Hash" PropertyName="CppWinRTHash" />
     </GetFileHash>
     <Error Condition="'$(CppWinRTHash)' != '5779330B2E07D4A2C77BDB7AE39022FE76B561400CBCCE95FE0E16194BB178BA'" Text="Unexpected C++/WinRT tool hash" />
-    <Exec WorkingDirectory="$(WinUICandidate)" Command="&quot;$(CppWinRTExe)&quot; -input @(ProjectionInput->'&quot;%(Identity)&quot;', ' ') -reference sdk -reference @(ProjectionReference->'&quot;%(Identity)&quot;', ' ') -include @(ComponentName, ' ') -name Microsoft.UI.Xaml -prefix -component stubs -output gen -optimize -base" />
+    <Exec WorkingDirectory="$(WinUICandidate)" Command="&quot;$(CppWinRTExe)&quot; -input @(ProjectionInput->'&quot;%(Identity)&quot;', ' ') -reference sdk -reference @(ProjectionReference->'&quot;%(Identity)&quot;', ' ') -name Microsoft.UI.Xaml -prefix -component stubs -output gen -optimize -base" />
     <Exec WorkingDirectory="$(WinUICandidate)" Command="&quot;$(CppWinRTExe)&quot; -input sdk -input @(ProjectionReference->'&quot;%(Identity)&quot;', ' ') -reference @(ProjectionInput->'&quot;%(Identity)&quot;', ' ') -output deps -base" />
     <Touch Files="$(WinUIObj)projection.stamp" AlwaysCreate="true" />
   </Target>
@@ -46,6 +47,6 @@
   </Target>
   <Target Name="CleanProjection" AfterTargets="Clean">
     <RemoveDir Directories="$(WinUICandidate)gen;$(WinUICandidate)deps;$(WinUICandidate)stubs;$(WinUICandidate)mux;$(WinUIObj)" />
-    <Delete Files="$(WinUICandidate)types.txt;$(WinUICandidate)config.json" />
+    <Delete Files="$(WinUICandidate)config.json" />
   </Target>
 </Project>

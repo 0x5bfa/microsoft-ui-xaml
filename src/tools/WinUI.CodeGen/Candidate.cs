@@ -47,6 +47,5 @@ internal static class Candidate
             pairs, Path.Combine(source, @"src\projection\indexes"), Path.Combine(output, "stubs"),
             prefix, components, Path.Combine(output, "mux"), AllowIncompleteSurface: true);
         File.WriteAllText(Path.Combine(output, "config.json"), JsonSerializer.Serialize(settings));
-        File.WriteAllLines(Path.Combine(output, "types.txt"), components.Select(c => c.Name));
     }
 }
