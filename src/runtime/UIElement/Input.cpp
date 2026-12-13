@@ -16,18 +16,20 @@ namespace mux::runtime
         return path;
     }
 
-    void Host::key(Key value, bool down)
+    bool Host::key(Key value, bool down, winrt::Windows::UI::Core::CorePhysicalKeyStatus status)
     {
         auto target = focused.get();
-        if (!target || !root) return;
+        if (!target || !root) return false;
         auto args = make_self<xaml::Input::implementation::KeyRoutedEventArgs>();
         args->original.set(target);
         args->key = value;
+        args->status = status;
         args->status.IsKeyReleased = !down;
         auto event = args.as<xaml::Input::KeyRoutedEventArgs>();
         auto path = route(target);
         for (auto it = path.rbegin(); it != path.rend(); ++it) Node::node(*it).dispatch_key(event, down, true);
         for (auto& node : path) Node::node(node).dispatch_key(event, down, false);
+        return event.Handled();
     }
 
     bool Host::focus(Visual const& value, xaml::FocusState state)
@@ -38,7 +40,19 @@ namespace mux::runtime
         if (old == value) return true;
         focused = value;
         if (old) Node::node(old).set_focus(xaml::FocusState::Unfocused);
-        if (value && focused.get() == value) Node::node(value).set_focus(state);
+        if (value && focused.get() == value)
+        {
+            Node::node(value).set_focus(state);
+            if (composition && root && focused.get() == value)
+            {
+                auto controller = input::InputFocusController::GetForIsland(root.ContentIsland());
+                if (!controller.HasFocus() && !controller.TrySetFocus())
+                {
+                    focus(nullptr, xaml::FocusState::Unfocused);
+                    return false;
+                }
+            }
+        }
         return true;
     }
 }
@@ -58,13 +72,19 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         auto args = make_self<RoutedEventArgs>();
         args->original.set(self());
         auto value = args.as<Xaml::RoutedEventArgs>();
-        for (auto& item : mux::runtime::route(self()))
+        auto dispatch = [path = mux::runtime::route(self()), value, got]
         {
-            auto& target = node(item);
-            target.on_focus(value, got);
-            target.raise<Xaml::RoutedEventHandler>(got ? L"Microsoft.UI.Xaml.UIElement.GotFocus" :
-                L"Microsoft.UI.Xaml.UIElement.LostFocus", item, value);
-        }
+            for (auto const& item : path)
+            {
+                auto& target = node(item);
+                target.on_focus(value, got);
+                target.raise<Xaml::RoutedEventHandler>(got ? L"Microsoft.UI.Xaml.UIElement.GotFocus" :
+                    L"Microsoft.UI.Xaml.UIElement.LostFocus", item, value);
+            }
+        };
+        if (auto owner = host(); owner && owner->composition)
+            DispatcherQueue().TryEnqueue(UI::Dispatching::DispatcherQueuePriority::Low, dispatch);
+        else dispatch();
     }
 
     void UIElement::AddHandler(Xaml::RoutedEvent const& id, Object const& handler, bool too)

@@ -61,7 +61,7 @@ namespace mux::runtime
         void resize(Size size, double scale = 1);
         void invalidate();
         void render();
-        void key(Key value, bool down);
+        bool key(Key, bool down, winrt::Windows::UI::Core::CorePhysicalKeyStatus status = {});
         void pointer(PointerAction, float x, float y, int wheel = 0);
         bool pointer(PointerAction, Points, Modifiers = {});
         void listen(std::weak_ptr<Host>, winrt::Microsoft::UI::Content::ContentIsland const&);

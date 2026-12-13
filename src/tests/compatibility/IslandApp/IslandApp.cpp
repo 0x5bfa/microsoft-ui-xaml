@@ -22,6 +22,8 @@
 #include <winrt/Microsoft.UI.Xaml.Hosting.h>
 #include <winrt/Microsoft.UI.Xaml.Controls.h>
 #include <winrt/Microsoft.UI.Xaml.Data.h>
+#include <winrt/Microsoft.UI.Xaml.Input.h>
+#include <winrt/Windows.System.h>
 #include <winrt/Microsoft.UI.Xaml.Controls.Primitives.h>
 #include <winrt/Microsoft.UI.Xaml.Automation.h>
 #include "../../AutomationClient.h"
@@ -341,6 +343,86 @@ namespace
         std::puts("result automation ITC");
     }
 
+    void keyboard()
+    {
+        Thread ui;
+        std::string trace;
+        {
+            Island island(0, { 255, 0, 0, 0 }, true);
+            xaml::Controls::Button button;
+            auto source = island.source;
+            button.GotFocus([&](auto const&, auto const&) { trace += 'G'; });
+            button.LostFocus([&](auto const&, auto const&) { trace += 'L'; });
+            button.PreviewKeyDown([&](auto const&, auto const& args)
+            {
+                CHECK(!args.KeyStatus().IsKeyReleased && args.KeyStatus().RepeatCount == 1);
+                trace += 'D';
+            });
+            button.PreviewKeyUp([&](auto const&, auto const& args)
+            {
+                CHECK(args.KeyStatus().IsKeyReleased && args.KeyStatus().WasKeyDown);
+                trace += 'U';
+            });
+            button.KeyDown([&](auto const&, auto const&) { trace += 'd'; });
+            button.KeyUp([&](auto const&, auto const&) { trace += 'u'; });
+            button.Click([&](auto const&, auto const&) { trace += 'C'; });
+            island.panel.PreviewKeyDown([&](auto const&, auto const&) { trace += 'P'; });
+            island.panel.PreviewKeyUp([&](auto const&, auto const&) { trace += 'Q'; });
+            auto pressed = xaml::Controls::Primitives::ButtonBase::IsPressedProperty();
+            auto token = button.RegisterPropertyChangedCallback(pressed,
+                [&](auto const&, auto const&) { trace += button.IsPressed() ? '+' : '-'; });
+            source.GotFocus([&](auto const&, auto const&) { trace += 'F'; });
+            auto expect = [&](std::string const& expected)
+            {
+                until([&] { return trace.size() >= expected.size(); }, "keyboard route");
+                if (trace != expected) std::printf("expected %s, received %s\n", expected.c_str(), trace.c_str());
+                CHECK(trace == expected);
+            };
+
+            island.panel.Child(button);
+            until([&] { return button.IsLoaded() && button.ActualWidth() > 0; }, "button layout");
+            auto focus = [&]
+            {
+                hosting::XamlSourceFocusNavigationRequest request(hosting::XamlSourceFocusNavigationReason::First);
+                CHECK(source.NavigateFocus(request).WasFocusMoved());
+                CHECK(source.HasFocus() && button.FocusState() == xaml::FocusState::Keyboard);
+            };
+            focus();
+            CHECK(trace.empty());
+            expect("GG");
+            // Only post to this test island's focused input site on this UI thread.
+            auto key = [&](UINT message, WPARAM key, LPARAM status)
+            {
+                auto target = GetFocus();
+                CHECK(target && IsChild(island.hwnd, target));
+                CHECK(GetWindowThreadProcessId(target, nullptr) == GetCurrentThreadId());
+                check_bool(PostMessageW(target, message, key, status));
+            };
+            key(WM_KEYDOWN, VK_SPACE, 0x00390001);
+            expect("GGPD+");
+            key(WM_KEYUP, VK_SPACE, 0xc0390001);
+            expect("GGPD+QUC-");
+            key(WM_KEYDOWN, VK_RETURN, 0x001c0001);
+            expect("GGPD+QUC-PD+");
+            key(WM_KEYUP, VK_RETURN, 0xc01c0001);
+            expect("GGPD+QUC-PD+QUC-");
+
+            island.panel.Child(nullptr);
+            expect("GGPD+QUC-PD+QUC-L");
+            CHECK(button.FocusState() == xaml::FocusState::Unfocused && source.HasFocus());
+            island.panel.Child(button);
+            until([&] { return button.IsLoaded(); }, "reattach");
+            focus();
+            expect("GGPD+QUC-PD+QUC-LG");
+            button.UnregisterPropertyChangedCallback(pressed, token);
+            island.panel.Child(nullptr);
+            expect("GGPD+QUC-PD+QUC-LGL");
+            island.close();
+        }
+        ui.stop();
+        std::printf("result keyboard %s\n", trace.c_str());
+    }
+
     void pixels()
     {
         Thread ui;
@@ -536,6 +618,7 @@ int wmain(int argc, wchar_t** argv) try
     App::checkThemes = scenario == L"themes";
     if (scenario == L"app" || scenario == L"metadata" || App::checkThemes) application(scenario == L"metadata");
     else if (scenario == L"pixels") pixels();
+    else if (scenario == L"keyboard") keyboard();
     else if (scenario == L"automation") automation();
     else if (scenario == L"sequential" || scenario == L"concurrent") concurrent(scenario == L"concurrent");
     else roots(scenario == L"visible");

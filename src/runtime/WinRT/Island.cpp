@@ -27,13 +27,7 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
             {
                 try
                 {
-                    switch (message)
-                    {
-                    case WM_SIZE: source->synchronize(); break;
-                    case WM_KEYDOWN: case WM_KEYUP: case WM_KILLFOCUS:
-                        host->message(message, w, l);
-                        break;
-                    }
+                    if (message == WM_SIZE) source->synchronize();
                 }
                 catch (...) { return DefSubclassProc(window, message, w, l); }
             }
@@ -140,6 +134,46 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         host = std::make_shared<mux::runtime::Host>(mux::runtime::Size{}, window);
         host->composition = visual;
         host->listen(host, island);
+        // The bridge HWND and the island's input site are distinct windows.
+        // Moving focus to the input site must not clear logical XAML focus.
+        focus = UI::Input::InputFocusController::GetForIsland(island);
+        keyboard = UI::Input::InputKeyboardSource::GetForIsland(island);
+        gained = focus.GotFocus([weak = get_weak()](auto const&, auto const& args)
+        {
+            auto source = weak.get();
+            if (!source || source->closed) return;
+            args.Handled(true);
+            if (auto target = source->host->focused.get())
+            {
+                // Activating the island and moving focus within it each raise a routed event.
+                Node::node(target).set_focus(target.FocusState());
+            }
+            else
+            {
+                auto request = make<XamlSourceFocusNavigationRequest>(Direction::Restore);
+                source->gotFocus(source.as<Source>(), make<DesktopWindowXamlSourceGotFocusEventArgs>(request));
+            }
+        });
+        lost = focus.LostFocus([weak = std::weak_ptr(host)](auto const&, auto const&)
+        {
+            if (auto surface = weak.lock(); surface && !surface->closing)
+                surface->focus(nullptr, Xaml::FocusState::Unfocused);
+        });
+        auto dispatch = [weak = std::weak_ptr(host)](bool down)
+        {
+            return [weak, down](auto const&, UI::Input::KeyEventArgs const& args)
+            {
+                auto surface = weak.lock();
+                if (!surface || surface->closing || args.Handled()) return;
+                auto status = args.KeyStatus();
+                if (surface->key(args.VirtualKey(), down, { status.RepeatCount, status.ScanCode, status.IsExtendedKey,
+                    status.IsMenuKeyDown, status.WasKeyDown, status.IsKeyReleased })) args.Handled(true);
+            };
+        };
+        down = keyboard.KeyDown(dispatch(true));
+        up = keyboard.KeyUp(dispatch(false));
+        systemDown = keyboard.SystemKeyDown(dispatch(true));
+        systemUp = keyboard.SystemKeyUp(dispatch(false));
         get_self<Xaml::implementation::XamlRoot>(host->root)->island = island;
         host->requestFrame = [weak = get_weak()] { if (auto source = weak.get()) source->schedule(); };
         changed = island.StateChanged([weak = get_weak()](auto const&, auto const&)
@@ -195,7 +229,7 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
     bool DesktopWindowXamlSource::HasFocus()
     {
         check_open();
-        return host && (GetFocus() == host->window || host->focused.get());
+        return focus && focus.HasFocus();
     }
 
     Hosting::XamlSourceFocusNavigationResult DesktopWindowXamlSource::NavigateFocus(Request const& request)
@@ -206,12 +240,7 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         auto surface = host;
         bool reverse = reason == Direction::Last || reason == Direction::Left || reason == Direction::Up;
         bool moved = navigate(*surface, content, reverse);
-        if (moved && !closed)
-        {
-            SetFocus(surface->window);
-            gotFocus(get_strong().as<Source>(), make<DesktopWindowXamlSourceGotFocusEventArgs>(request));
-        }
-        else if (!closed) takeFocus(get_strong().as<Source>(), make<DesktopWindowXamlSourceTakeFocusRequestedEventArgs>(request));
+        if (!moved && !closed) takeFocus(get_strong().as<Source>(), make<DesktopWindowXamlSourceTakeFocusRequestedEventArgs>(request));
         return make<XamlSourceFocusNavigationResult>(moved);
     }
 
@@ -221,6 +250,14 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         check_open();
         closed = true;
         if (island && changed) island.StateChanged(changed);
+        if (gained) focus.GotFocus(gained);
+        if (lost) focus.LostFocus(lost);
+        if (down) keyboard.KeyDown(down);
+        if (up) keyboard.KeyUp(up);
+        if (systemDown) keyboard.SystemKeyDown(systemDown);
+        if (systemUp) keyboard.SystemKeyUp(systemUp);
+        keyboard = nullptr;
+        focus = nullptr;
         if (host)
         {
             RemoveWindowSubclass(host->window, input, 1);

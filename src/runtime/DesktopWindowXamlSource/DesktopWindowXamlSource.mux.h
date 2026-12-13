@@ -47,7 +47,9 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         Bridge bridge{ nullptr };
         Island island{ nullptr };
         std::shared_ptr<mux::runtime::Host> host;
-        event_token changed{};
+        UI::Input::InputFocusController focus{ nullptr };
+        UI::Input::InputKeyboardSource keyboard{ nullptr };
+        event_token changed{}, gained{}, lost{}, down{}, up{}, systemDown{}, systemUp{};
         DWORD thread = GetCurrentThreadId();
         bool constrain{ true }, closed{}, pending{};
     };
