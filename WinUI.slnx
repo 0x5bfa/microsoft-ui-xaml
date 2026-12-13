@@ -104,6 +104,11 @@
     </Project>
   </Folder>
   <Folder Name="/Samples/">
+    <Project Path="src/samples/WinUICppIslands/WinUICppIslands.vcxproj">
+      <Platform Project="x64" />
+      <Build Solution="*|x86" Project="false" />
+      <Build Solution="*|ARM64" Project="false" />
+    </Project>
     <Project Path="src/samples/Candidate/Candidate.vcxproj">
       <Platform Project="x64" />
       <Build Solution="*|x86" Project="false" />
