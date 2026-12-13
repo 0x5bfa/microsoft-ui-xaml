@@ -43,6 +43,12 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         static bool DefaultIsHoldingEnabled() { return true; }
         ~UIElement();
         void replaced(Property const&, Object const&, Object const&) override;
+        using LightVector = winrt::Windows::Foundation::Collections::IVector<Media::XamlLight>;
+        std::unique_ptr<mux::runtime::tracker_ref<LightVector>> lightList;
+        std::set<hstring> lightTargets;
+        Object initial(Property const&) override;
+        void connect_lights(bool);
+        void apply_lights();
         struct BrushSubscription;
         std::map<Property const*, std::shared_ptr<BrushSubscription>> brushes;
         void changed(Property const&) override;

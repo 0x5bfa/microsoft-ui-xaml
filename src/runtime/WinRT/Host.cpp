@@ -364,6 +364,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         {
             GetVisualInternal();
             sync_visual(true);
+            apply_lights();
             compositionVisual.Children().RemoveAll();
             if (auto old = compositionVisual.Parent()) old.Children().Remove(compositionVisual);
             container.Children().InsertAtTop(compositionVisual);

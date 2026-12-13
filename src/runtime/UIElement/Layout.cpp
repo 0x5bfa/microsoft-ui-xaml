@@ -59,6 +59,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             deferUnload = old->composition && !old->closing;
             if (std::exchange(pendingLoad, false))
                 std::erase_if(old->entering, [target = self()](auto const& item) { return item.get() == target; });
+            connect_lights(false);
             automation_disconnected(self());
             old->leaving(self());
         }
@@ -67,6 +68,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         detached = !value;
         if (value)
         {
+            connect_lights(true);
             accelerators::connected(self());
             // Resolve inherited and implicit styles when connected. Realize a
             // control's template only if layout actually visits that branch.

@@ -15,6 +15,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
         void StopAnimation(Animation const&);
         void PopulatePropertyInfo(hstring const&, Info const&);
         virtual void PopulatePropertyInfoOverride(hstring const&, Info const&);
+        std::set<hstring> lightTargets;
         event<delegate<bool>> invalidated;
 
         void changed(Property const& property) override
