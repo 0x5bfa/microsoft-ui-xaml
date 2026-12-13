@@ -115,15 +115,19 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         if (value)
         {
             accelerators::connected(self());
-            if (auto owner = host(); owner && owner->composition && has_handler(L"Microsoft.UI.Xaml.FrameworkElement.Loaded"))
-            {
-                pendingLoad = true;
-                owner->entering.emplace_back(self());
-            }
             // Resolve inherited and implicit styles when connected. Realize a
             // control's template only if layout actually visits that branch.
             if (auto element = self().try_as<Xaml::FrameworkElement>())
-                get_self<FrameworkElement>(element)->FrameworkElement::prepare();
+            {
+                auto framework = get_self<FrameworkElement>(element);
+                framework->FrameworkElement::prepare();
+                if (auto owner = host(); owner && owner->composition &&
+                    (framework->triggers.get() || has_handler(L"Microsoft.UI.Xaml.FrameworkElement.Loaded")))
+                {
+                    pendingLoad = true;
+                    owner->entering.emplace_back(self());
+                }
+            }
         }
         else
         {
