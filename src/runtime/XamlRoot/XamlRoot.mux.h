@@ -14,20 +14,30 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         using Dimensions = mux::runtime::Size;
         using Handler = winrt::Windows::Foundation::TypedEventHandler<Xaml::XamlRoot, Xaml::XamlRootChangedEventArgs>;
         Xaml::UIElement Content();
-        Dimensions Size() { return size; }
-        double RasterizationScale() { return scale; }
+        void check_thread() const
+        {
+            if (thread != GetCurrentThreadId()) throw hresult_wrong_thread();
+        }
+        Dimensions Size() { check_thread(); return size; }
+        double RasterizationScale() { check_thread(); return scale; }
         bool IsHostVisible()
         {
+            check_thread();
             if (!host || host->closing) return false;
-            if (island) return island.IsConnected() && island.IsSiteVisible();
+            if (island) return !island.IsClosed() && island.IsConnected() && island.IsSiteVisible();
             return !host->window || IsWindowVisible(host->window);
         }
-        event_token Changed(Handler const& handler) { return changed.add(handler); }
+        event_token Changed(Handler const& handler) { check_thread(); return changed.add(handler); }
         void Changed(event_token const& token) noexcept { changed.remove(token); }
-        UI::Content::ContentIslandEnvironment ContentIslandEnvironment() { return island ? island.Environment() : nullptr; }
+        UI::Content::ContentIslandEnvironment ContentIslandEnvironment() { return ContentIsland() ? island.Environment() : nullptr; }
         UI::Content::ContentCoordinateConverter CoordinateConverter();
         mux::runtime::Rect popup_area(mux::runtime::Point);
-        UI::Content::ContentIsland ContentIsland() { return island; }
+        UI::Content::ContentIsland ContentIsland()
+        {
+            check_thread();
+            return island && !island.IsClosed() ? island : nullptr;
+        }
+        DWORD const thread{ GetCurrentThreadId() };
         UI::Content::ContentIsland island{ nullptr };
         weak_ref<Hosting::DesktopWindowXamlSource> source;
         Media::SystemBackdrop sourceBackdrop{ nullptr };

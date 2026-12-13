@@ -29,6 +29,12 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         thread_local weak_ref<Hosting::WindowsXamlManager> manager;
         std::mutex managerMutex;
         size_t activeManagers{};
+        void release_manager()
+        {
+            std::scoped_lock lock(managerMutex);
+            if (--activeManagers == 0) mux::runtime::release_identifiers();
+        }
+
         using Node = Xaml::implementation::UIElement;
         using Direction = Hosting::XamlSourceFocusNavigationReason;
 
@@ -79,19 +85,37 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         if (!queue) throw hresult_wrong_thread();
         Settings::implementation::XamlOptionalChanges::Lock();
         mux::runtime::attach_dispatcher(queue);
-        auto value = make_self<WindowsXamlManager>();
-        value->queue = queue;
-        value->compositor = UI::Composition::Compositor();
-        Xaml::implementation::Application::initialize_island();
-        auto result = value.as<Manager>();
-        manager = result;
-        value->subscription = queue.FrameworkShutdownStarting([value](auto const&, Shutdown const& args)
+        // Count initialization as well as live queues. The previous UI thread
+        // can shut down while this thread is activating XAML types.
         {
-            value->shutdown(args);
-        });
-        std::scoped_lock lock(managerMutex);
-        ++activeManagers;
-        return result;
+            std::scoped_lock lock(managerMutex);
+            ++activeManagers;
+        }
+        try
+        {
+            auto value = make_self<WindowsXamlManager>();
+            value->queue = queue;
+            value->compositor = UI::Composition::Compositor();
+            auto result = value.as<Manager>();
+            manager = result;
+            value->subscription = queue.FrameworkShutdownStarting([value](auto const&, Shutdown const& args)
+            {
+                value->shutdown(args);
+            });
+            try { Xaml::implementation::Application::initialize_island(); }
+            catch (...)
+            {
+                queue.FrameworkShutdownStarting(value->subscription);
+                throw;
+            }
+            return result;
+        }
+        catch (...)
+        {
+            manager = {};
+            release_manager();
+            throw;
+        }
     }
 
     WindowsXamlManager& WindowsXamlManager::current()
@@ -108,27 +132,36 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
     void WindowsXamlManager::shutdown(Shutdown const& args)
     {
         if (shuttingDown) return;
+        auto pin = get_strong().as<Manager>();
         shuttingDown = true;
         queue.FrameworkShutdownStarting(subscription);
         frames.reset();
+        std::exception_ptr failure;
+        auto finish = [&failure](auto action)
+        {
+            try { action(); }
+            catch (...) { if (!failure) failure = std::current_exception(); }
+        };
         auto sources = std::move(roots);
-        for (auto& weak : sources) if (auto source = weak.get()) source.Close();
+        for (auto& weak : sources)
+            if (auto source = weak.get()) finish([&] { source.Close(); });
         if (animations)
         {
-            get_self<Xaml::Media::Animation::implementation::ConnectedAnimationService>(animations)->close();
+            finish([&] { get_self<Xaml::Media::Animation::implementation::ConnectedAnimationService>(animations)->close(); });
             animations = nullptr;
         }
+        focusEvents.reset();
+        keyTips.reset();
+        testHooks = nullptr;
         Xaml::implementation::Application::shutdown();
         compositor = nullptr;
-        {
-            std::scoped_lock lock(managerMutex);
-            if (--activeManagers == 0) mux::runtime::release_identifiers();
-        }
-        mux::runtime::shutdown_thread();
-        completed(get_strong().as<Manager>(), make<XamlShutdownCompletedOnThreadEventArgs>(args));
+        release_manager();
+        finish([] { mux::runtime::shutdown_thread(); });
+        finish([&] { completed(pin, make<XamlShutdownCompletedOnThreadEventArgs>(args)); });
         completed.clear();
         manager = {};
         queue = nullptr;
+        if (failure) std::rethrow_exception(failure);
     }
 
     DesktopWindowXamlSource::~DesktopWindowXamlSource()

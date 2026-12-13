@@ -87,6 +87,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 
     Xaml::UIElement XamlRoot::Content()
     {
+        check_thread();
         if (auto chrome = content.try_as<Xaml::WindowChrome>())
             return chrome.Content().try_as<Xaml::UIElement>();
         return content;
@@ -94,7 +95,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 
     UI::Content::ContentCoordinateConverter XamlRoot::CoordinateConverter()
     {
-        if (!island) return nullptr;
+        if (!ContentIsland()) return nullptr;
         auto converter = island.CoordinateConverter();
         if (!screenOrigin || !converter) return converter;
         return make<OffsetConverter>(converter, *screenOrigin).as<Converter>();
@@ -102,9 +103,10 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 
     mux::runtime::Rect XamlRoot::popup_area(mux::runtime::Point target)
     {
-        if (island && island.IsConnected())
+        if (ContentIsland() && island.IsConnected())
         {
             auto converter = CoordinateConverter();
+            if (!converter) return { 0, 0, size.Width, size.Height };
             auto screen = converter.ConvertLocalToScreen(target);
             MONITORINFO monitor{ sizeof(monitor) };
             if (GetMonitorInfoW(MonitorFromPoint({ screen.X, screen.Y }, MONITOR_DEFAULTTONEAREST), &monitor))
