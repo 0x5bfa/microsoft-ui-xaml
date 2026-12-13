@@ -149,7 +149,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         if (view)
         {
             Node::node(view).connect(nullptr);
-            if (auto content = view.try_as<Controls::FlyoutPresenter>()) content.Content(nullptr);
+            if (auto content = view.try_as<Controls::ContentControl>()) content.Content(nullptr);
         }
         if (auto previous = restore.get(); !detaching && previous && previous.XamlRoot() == root.get())
             if (auto owner = Node::node(previous).host(); owner && !owner->closing && !owner->focused.get())
@@ -158,6 +158,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         update(TargetDescriptor, Source::Inherited, std::nullopt);
         root = {};
         closing = false;
+        dismissed();
         if (wasOpen) raise<Handler>(L"Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase.Closed", sender, Object{ nullptr });
     }
 }

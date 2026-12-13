@@ -694,6 +694,25 @@ namespace
         CHECK(flyout.IsOpen());
         flyout.Hide();
         Base::SetAttachedFlyout(button, nullptr);
+
+        controls::PickerFlyout picker;
+        picker.ConfirmationButtonsVisible(true);
+        picker.Content(popup);
+        auto result = picker.ShowAtAsync(button);
+        std::string order;
+        auto confirmed = picker.Confirmed([&](auto const&, auto const&)
+        {
+            CHECK(result.Status() == winrt::Windows::Foundation::AsyncStatus::Completed);
+            order += 'C';
+        });
+        auto closed = picker.Closed([&](auto const&, auto const&) { order += 'X'; });
+        picker.as<controls::Primitives::IPickerFlyoutBaseOverrides>().OnConfirmed();
+        CHECK(result.GetResults() && order == "CX");
+        auto canceled = picker.ShowAtAsync(button);
+        picker.Hide();
+        CHECK(!canceled.GetResults() && order == "CXX");
+        picker.Confirmed(confirmed);
+        picker.Closed(closed);
         host.pointer(PointerAction::Down, 10, 10);
         grid.Children().Clear();
         CHECK(!button.IsPressed() && button.PointerCaptures().Size() == 0 && !host.focused.get());

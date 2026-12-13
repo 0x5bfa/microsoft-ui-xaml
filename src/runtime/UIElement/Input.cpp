@@ -89,6 +89,11 @@ namespace mux::runtime
         }
         if (root && target.XamlRoot() == root)
             bubble(target, [&](Node& node) { node.dispatch_key(event, down, false); });
+        if (!event.Handled() && down && value == Key::Enter && !overlays.empty())
+        {
+            auto flyout = overlays.back().flyout;
+            if (get_self<xaml::Controls::Primitives::implementation::FlyoutBase>(flyout)->confirm()) return true;
+        }
         if (!event.Handled() && down && value == Key::Tab && focused.get() == target)
             return navigate((GetKeyState(VK_SHIFT) & 0x8000) != 0);
         return event.Handled();

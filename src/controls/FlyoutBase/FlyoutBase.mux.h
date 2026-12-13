@@ -22,6 +22,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         virtual Controls::Control CreatePresenter();
         void Hide() { close(false); }
         void close(bool force);
+        virtual void dismissed() {}
+        virtual bool confirm() { return false; }
         weak_ref<Controls::Control> presenter;
     private:
         weak_ref<Xaml::XamlRoot> root;
