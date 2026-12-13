@@ -16,7 +16,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
     {
         if (!stream || !stream.CanRead()) throw hresult_invalid_argument();
         com_ptr<IStream> input;
-        check_hresult(CreateStreamOverRandomAccessStream(get_unknown(stream), __uuidof(IStream), input.put_void()));
+        check_hresult(CreateStreamOverRandomAccessStream(winrt::get_unknown(stream), __uuidof(IStream), input.put_void()));
         mux::runtime::Surface surface;
         auto context = mux::runtime::drawing_context(surface).as<ID2D1DeviceContext5>();
         com_ptr<ID2D1SvgDocument> svg;
