@@ -11,5 +11,13 @@
   "Controls.TreeViewList": "",
   "Automation.Peers.TreeViewItemAutomationPeer": "*",
   "Automation.Peers.TreeViewListAutomationPeer": "*",
-  "Automation.Peers.TreeViewItemDataAutomationPeer": "ExpandCollapseState Collapse Expand"
+  "Automation.Peers.TreeViewItemDataAutomationPeer": "ExpandCollapseState Collapse Expand",
+  "Controls.TabViewTabCloseRequestedEventArgs": "*",
+  "Controls.TabViewTabDroppedOutsideEventArgs": "*",
+  "Controls.TabViewTabDragStartingEventArgs": "*",
+  "Controls.TabViewTabDragCompletedEventArgs": "*",
+  "Controls.TabViewTabTearOutWindowRequestedEventArgs": "*",
+  "Controls.TabViewTabTearOutRequestedEventArgs": "*",
+  "Controls.TabViewExternalTornOutTabsDroppingEventArgs": "*",
+  "Controls.TabViewExternalTornOutTabsDroppedEventArgs": "*"
 }
