@@ -1,0 +1,275 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+#define NOMINMAX
+#include <windows.h>
+#include <activation.h>
+#include <roapi.h>
+#include <winstring.h>
+#undef GetCurrentTime
+#include <winrt/Windows.Foundation.h>
+#include <winrt/Windows.Foundation.Collections.h>
+#include <winrt/Windows.Foundation.Numerics.h>
+#include <winrt/Windows.Graphics.h>
+#include <winrt/Windows.Storage.Streams.h>
+#include <winrt/Windows.UI.h>
+#include <winrt/Microsoft.UI.Interop.h>
+#include <winrt/Microsoft.UI.Composition.h>
+#include <winrt/Microsoft.UI.Content.h>
+#include <winrt/Microsoft.UI.Dispatching.h>
+#include <winrt/Microsoft.UI.Xaml.h>
+#include <winrt/Microsoft.UI.Xaml.Hosting.h>
+#include <winrt/Microsoft.UI.Xaml.Controls.h>
+#include <winrt/Microsoft.UI.Xaml.Media.h>
+#include <winrt/Microsoft.UI.Xaml.Media.Imaging.h>
+#include <thread>
+#include <atomic>
+#include <cstdio>
+
+using namespace winrt;
+namespace xaml = Microsoft::UI::Xaml;
+namespace hosting = xaml::Hosting;
+using Manager = hosting::WindowsXamlManager;
+using Controller = Microsoft::UI::Dispatching::DispatcherQueueController;
+using Color = winrt::Windows::UI::Color;
+
+namespace
+{
+    using GetFactory = HRESULT(__stdcall*)(HSTRING, ::IActivationFactory**);
+    GetFactory factory{};
+    int32_t __stdcall activate(void* id, guid const& iid, void** result) noexcept
+    {
+        *result = nullptr;
+        uint32_t count{};
+        auto name = WindowsGetStringRawBuffer(static_cast<HSTRING>(id), &count);
+        if (!std::wstring_view(name, count).starts_with(L"Microsoft.UI.Xaml."))
+            return RoGetActivationFactory(static_cast<HSTRING>(id), iid, result);
+        com_ptr<::IActivationFactory> value;
+        auto hr = factory(static_cast<HSTRING>(id), value.put());
+        return FAILED(hr) ? hr : value->QueryInterface(iid, result);
+    }
+
+    void require(bool success, int line)
+    {
+        if (!success)
+        {
+            std::printf("failed at line %d\n", line);
+            throw hresult_error(E_FAIL);
+        }
+    }
+#define CHECK(...) require(bool(__VA_ARGS__), __LINE__)
+
+    template<class F>
+    void until(F predicate, char const* operation)
+    {
+        auto deadline = GetTickCount64() + 15000;
+        while (!predicate())
+        {
+            if (GetTickCount64() > deadline)
+            {
+                std::printf("timeout %s\n", operation);
+                throw hresult_error(HRESULT_FROM_WIN32(ERROR_TIMEOUT));
+            }
+            MsgWaitForMultipleObjectsEx(0, nullptr, 10, QS_ALLINPUT, MWMO_INPUTAVAILABLE);
+            MSG msg{};
+            while (PeekMessageW(&msg, nullptr, 0, 0, PM_REMOVE))
+            {
+                TranslateMessage(&msg);
+                DispatchMessageW(&msg);
+            }
+        }
+    }
+
+    template<class T>
+    auto complete(T const& operation)
+    {
+        until([&] { return operation.Status() != winrt::Windows::Foundation::AsyncStatus::Started; }, "render");
+        return operation.GetResults();
+    }
+
+    struct Island
+    {
+        HWND hwnd{};
+        hosting::DesktopWindowXamlSource source;
+        xaml::Controls::Border panel;
+        Color color{};
+        int measured{}, unloaded{};
+        winrt::event_token resized{}, detached{};
+
+        Island(int slot, Color fill, bool visible) : color(fill)
+        {
+            hwnd = check_pointer(CreateWindowExW(WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE, L"STATIC", L"XAML test",
+                WS_POPUP, 20 + slot * 170, 30, 160, 100, nullptr, nullptr, GetModuleHandleW(nullptr), nullptr));
+            source.Initialize(Microsoft::UI::GetWindowIdFromWindow(hwnd));
+            panel.Background(xaml::Media::SolidColorBrush(fill));
+            panel.Width(50);
+            panel.Height(40);
+            panel.HorizontalAlignment(xaml::HorizontalAlignment::Left);
+            panel.VerticalAlignment(xaml::VerticalAlignment::Top);
+            resized = panel.SizeChanged([this](auto const&, auto const&) { ++measured; });
+            detached = panel.Unloaded([this](auto const&, auto const&) { ++unloaded; });
+            source.Content(panel);
+            source.SiteBridge().MoveAndResize({ 0, 0, 160, 100 });
+            source.SiteBridge().Show();
+            if (visible) ShowWindow(hwnd, SW_SHOWNOACTIVATE);
+            until([&] { return panel.XamlRoot() && panel.IsLoaded() && panel.ActualWidth() == 50; }, "initial layout");
+            CHECK(panel.XamlRoot().ContentIsland() && panel.XamlRoot().ContentIsland().IsConnected());
+        }
+
+        void verify(int width)
+        {
+            panel.Width(width);
+            until([&] { return panel.ActualWidth() == width; }, "resize");
+            xaml::Media::Imaging::RenderTargetBitmap frame;
+            complete(frame.RenderAsync(panel, 16, 16));
+            auto pixels = complete(frame.GetPixelsAsync());
+            CHECK(frame.PixelWidth() == 16 && frame.PixelHeight() == 16 && pixels.Length() == 1024);
+            auto middle = pixels.data() + (8 * 16 + 8) * 4;
+            CHECK(middle[0] == color.B && middle[1] == color.G && middle[2] == color.R && middle[3] == color.A);
+        }
+
+        void close()
+        {
+            if (!hwnd) return;
+            source.Content(nullptr);
+            until([&] { return !panel.IsLoaded() && unloaded == 1; }, "unload");
+            panel.SizeChanged(resized);
+            panel.Unloaded(detached);
+            source.Close();
+            source = nullptr;
+            DestroyWindow(std::exchange(hwnd, nullptr));
+        }
+
+        ~Island() { if (hwnd) DestroyWindow(hwnd); }
+    };
+
+    struct Thread
+    {
+        Controller controller = Controller::CreateOnCurrentThread();
+        Manager manager = Manager::InitializeForCurrentThread();
+        int shutdown{};
+        Thread()
+        {
+            CHECK(Manager::GetForCurrentThread() == manager);
+            manager.XamlShutdownCompletedOnThread([this](auto const&, auto const&) { ++shutdown; });
+        }
+
+        void stop()
+        {
+            manager.Close();
+            CHECK(!shutdown);
+            controller.ShutdownQueue();
+            CHECK(shutdown == 1);
+            manager = nullptr;
+            controller = nullptr;
+        }
+    };
+
+    void concurrent(bool simultaneous)
+    {
+        std::atomic<int> phase{};
+        std::exception_ptr failure;
+        std::thread second([&]
+        {
+            try
+            {
+                init_apartment(apartment_type::single_threaded);
+                Thread ui;
+                {
+                    Island d(2, { 255, 245, 128, 7 }, true);
+                    d.verify(60);
+                    phase = 1;
+                    until([&] { return phase >= 2; }, "first thread");
+                    if (phase == 4) throw hresult_error(E_ABORT);
+                    d.verify(100);
+                    d.close();
+                }
+                phase = 3;
+                if (simultaneous) until([&] { return phase == 4; }, "simultaneous shutdown");
+                ui.stop();
+                uninit_apartment();
+            }
+            catch (...) { failure = std::current_exception(); phase = 5; }
+        });
+        try
+        {
+            Thread ui;
+            {
+                Island c(0, { 255, 12, 45, 200 }, true);
+                until([&] { return phase >= 1; }, "second thread");
+                if (phase == 5) throw hresult_error(E_FAIL);
+                c.verify(80);
+                c.close();
+            }
+            if (!simultaneous) ui.stop();
+            phase = 2;
+            until([&] { return phase >= 3; }, "remaining root");
+            if (simultaneous)
+            {
+                phase = 4;
+                ui.stop();
+            }
+        }
+        catch (...)
+        {
+            phase = 4;
+            second.join();
+            if (failure) std::rethrow_exception(failure);
+            throw;
+        }
+        second.join();
+        if (failure) std::rethrow_exception(failure);
+        std::printf("result %s 60 80 100 shutdown 1 1\n", simultaneous ? "concurrent" : "sequential");
+    }
+
+    void roots(bool visible)
+    {
+        Thread ui;
+        {
+            Island a(0, { 255, 191, 33, 56 }, visible);
+            Island b(1, { 255, 10, 152, 40 }, visible);
+            CHECK(a.panel.XamlRoot() != b.panel.XamlRoot());
+            b.verify(50);
+            auto before = b.measured;
+            a.verify(70);
+            CHECK(b.panel.ActualWidth() == 50 && before > 0 && b.measured == before);
+            b.verify(60);
+            a.close();
+            b.verify(90);
+            b.close();
+            CHECK(!ui.shutdown);
+        }
+        {
+            Island c(0, { 255, 11, 45, 202 }, visible);
+            c.verify(64);
+            c.close();
+        }
+        ui.stop();
+        std::printf("result %s 70 50 60 90 64 shutdown %d\n", visible ? "visible" : "hidden", ui.shutdown);
+    }
+}
+
+int wmain(int argc, wchar_t** argv) try
+{
+    std::setvbuf(stdout, nullptr, _IONBF, 0);
+    init_apartment(apartment_type::single_threaded);
+    if (argc == 3)
+    {
+        auto module = check_pointer(LoadLibraryW(argv[2]));
+        factory = reinterpret_cast<GetFactory>(check_pointer(GetProcAddress(module, "DllGetActivationFactory")));
+        winrt_activation_handler = activate;
+    }
+    auto scenario = std::wstring_view(argv[1]);
+    if (scenario == L"sequential" || scenario == L"concurrent") concurrent(scenario == L"concurrent");
+    else roots(scenario == L"visible");
+    CHECK(!!GetModuleHandleW(L"Microsoft.UI.Xaml.dll") == !factory);
+    clear_factory_cache();
+    winrt_activation_handler = nullptr;
+    uninit_apartment();
+    return 0;
+}
+catch (hresult_error const& error)
+{
+    std::printf("error %08X %ls\n", unsigned(error.code()), error.message().c_str());
+    return 1;
+}
