@@ -9,5 +9,8 @@
   "Automation.Peers.AppBarAutomationPeer": "ToggleState Toggle ExpandCollapseState Collapse Expand IsModal IsTopmost Maximizable Minimizable InteractionState VisualState Close SetVisualState WaitForInputIdle",
   "Controls.DynamicOverflowItemsChangingEventArgs": "Action",
   "Controls.CommandBarOverflowPresenter": "",
-  "Controls.CommandBar": "@fields"
+  "Controls.CommandBar": "@fields",
+  "Controls.CommandBarFlyout": "@fields",
+  "Controls.Primitives.CommandBarFlyoutCommandBar": "@fields",
+  "Controls.Primitives.CommandBarFlyoutCommandBarAutomationProperties": "*"
 }
