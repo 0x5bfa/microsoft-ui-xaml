@@ -10,5 +10,7 @@
   "Controls.CoreWetStrokeUpdateSource": "*",
   "Controls.InkPresenter": "*",
   "Controls.InkCanvas": "InkPresenter",
-  "Automation.Peers.InkCanvasAutomationPeer": ""
+  "Automation.Peers.InkCanvasAutomationPeer": "",
+  "Controls.InkToolbarCustomPen": "CreateInkDrawingAttributes CreateInkDrawingAttributesCore",
+  "Controls.InkToolbarIsStencilButtonCheckedChangedEventArgs": "StencilButton StencilKind"
 }
