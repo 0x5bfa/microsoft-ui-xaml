@@ -13,11 +13,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     // The public contract lists IVector. The control also observes mutations
     // through IObservableVector on the same composable object.
-    template<class D>
-    struct SwipeItems_base<D, Xaml::implementation::DependencyObject> :
-        SwipeItems_base<D, Xaml::implementation::DependencyObject, swipe_collections::IObservableVector<Controls::SwipeItem>> {};
-
-    struct SwipeItems : generated::SwipeItemsT<SwipeItems>
+    struct SwipeItems : generated::SwipeItemsT<SwipeItems, swipe_collections::IObservableVector<Controls::SwipeItem>>
     {
         using Item = Controls::SwipeItem;
         using Handler = swipe_collections::VectorChangedEventHandler<Item>;

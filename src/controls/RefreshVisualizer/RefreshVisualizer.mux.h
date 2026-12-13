@@ -9,11 +9,7 @@
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     // The provider is a private interface on the same public visualizer.
-    template<class D>
-    struct RefreshVisualizer_base<D, Control> :
-        RefreshVisualizer_base<D, Control, UI::Private::Controls::IRefreshVisualizerPrivate> {};
-
-    struct RefreshVisualizer : generated::RefreshVisualizerT<RefreshVisualizer>
+    struct RefreshVisualizer : generated::RefreshVisualizerT<RefreshVisualizer, UI::Private::Controls::IRefreshVisualizerPrivate>
     {
         using Provider = UI::Private::Controls::IRefreshInfoProvider;
         using Status = Controls::RefreshVisualizerState;
