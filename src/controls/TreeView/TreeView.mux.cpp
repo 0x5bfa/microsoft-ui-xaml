@@ -19,8 +19,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     namespace
     {
         template<class Args> using Handler = winrt::Windows::Foundation::TypedEventHandler<Controls::TreeView, Args>;
-        using Object = mux::runtime::Object;
-        using Vector = tree_collections::IVector<Object>;
         struct Flag
         {
             bool& flag;
@@ -29,21 +27,19 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             ~Flag() { flag = previous; }
         };
 
-        // Reordering a flattened array would lose the hierarchy. Expose only
-        // an iterable to the list and perform moves on the actual sibling lists.
-        struct Rows : mux::runtime::Tracked<Rows, winrt::implements<Rows, tree_collections::IIterable<Object>,
-            ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
-        {
-            explicit Rows(Vector const& values) { data.set(values); }
-            auto First() { return data.get().First(); }
-            mux::runtime::tracker_ref<Vector> data{ tracking };
-        };
     }
 
     TreeView::TreeView()
     {
         initialize(AllowDropDescriptor, box_value(true));
         initialize(IsTabStopDescriptor, box_value(false));
+        Media::Animation::TransitionCollection transitions;
+        transitions.Append(Media::Animation::ContentThemeTransition{});
+        transitions.Append(Media::Animation::ReorderThemeTransition{});
+        Media::Animation::EntranceThemeTransition entrance;
+        entrance.IsStaggeringEnabled(false);
+        transitions.Append(entrance);
+        initialize(ItemContainerTransitionsDescriptor, transitions);
     }
 
     TreeView::Node TreeView::origin()
@@ -163,8 +159,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (auto view = list.get())
         {
             Flag guard(syncing);
-            view.SelectionMode(SelectionMode() == Mode::Single ? ListViewSelectionMode::Single :
-                SelectionMode() == Mode::Multiple ? ListViewSelectionMode::Multiple : ListViewSelectionMode::None);
+            // Multiple selection belongs to the hierarchy, including collapsed
+            // descendants. The flattened list only owns single selection.
+            view.SelectionMode(SelectionMode() == Mode::Single ? ListViewSelectionMode::Single : ListViewSelectionMode::None);
             view.IsMultiSelectCheckBoxEnabled(false);
             view.IsItemClickEnabled(true);
             view.AllowDrop(AllowDrop());
@@ -188,10 +185,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         else if (&key == &SelectionModeDescriptor)
         {
             configure();
-            auto first = SelectedNode();
-            if (SelectionMode() != Mode::Multiple) SelectedNode(SelectionMode() == Mode::None ? nullptr : first);
-            else if (first) select(first, true);
-            redraw();
+            if (SelectionMode() == Mode::Single) SelectedNode(SelectedNode());
+            else update_list_selection();
         }
         else if (&key == &CanDragItemsDescriptor || &key == &CanReorderItemsDescriptor || &key == &AllowDropDescriptor)
             configure();
@@ -200,7 +195,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void TreeView::node_changed(Node const& node, TreeViewNode::Update kind)
     {
         if (moving) return;
-        if (kind == TreeViewNode::Update::Structure && SelectionMode() == Mode::Multiple && node != origin())
+        if (kind == TreeViewNode::Update::Reset) resetting = true;
+        if ((kind == TreeViewNode::Update::Structure || kind == TreeViewNode::Update::Reset) &&
+            SelectionMode() == Mode::Multiple && node != origin())
         {
             if (get_self<TreeViewNode>(node)->selection == State::Full) set_branch(node, true);
             else derive_parent(node);
@@ -236,30 +233,81 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         do
         {
             repeat = false;
-            if (auto view = list.get())
-            {
-                auto rows = all_nodes(true);
-                bool changed = !view.ItemsSource() || rows.size() != visible.size() || rows.size() != view.Items().Size();
-                if (!changed)
-                    for (uint32_t i = 0; i < rows.size(); ++i)
-                        if (rows[i] != at(i) || item(rows[i]) != view.Items().GetAt(i)) { changed = true; break; }
-                if (changed)
-                {
-                    auto objects = make<mux::runtime::ObjectVector<Object>>();
-                    std::vector<Object> data;
-                    visible.clear();
-                    for (auto const& node : rows)
-                    {
-                        visible.emplace_back(node);
-                        data.push_back(item(node));
-                    }
-                    objects.ReplaceAll(data);
-                    Flag lock(syncing);
-                    view.ItemsSource(make<Rows>(objects));
-                }
-            }
+            if (auto view = list.get()) refresh_rows(view, all_nodes(true));
             if (!repeat) publish();
         } while (repeat);
+    }
+
+    void TreeView::refresh_rows(Controls::TreeViewList const& view, List const& rows)
+    {
+        Flag guard(syncing);
+        bool clear = std::exchange(resetting, false);
+        auto data = view.ItemsSource().try_as<Controls::ItemCollection>();
+        if (!data)
+        {
+            // Keep a stable observable view so consumers can retain it and
+            // listen for row edits across expansion, collapse and source resets.
+            auto collection = make_self<ItemCollection>();
+            std::vector<Object> initial;
+            visible.clear();
+            levels.clear();
+            for (auto const& node : rows)
+            {
+                visible.emplace_back(node);
+                levels.push_back(node.Depth());
+                initial.push_back(item(node));
+            }
+            collection->ReplaceAll(initial);
+            view.ItemsSource(collection.as<Controls::ItemCollection>());
+            return;
+        }
+
+        size_t first{}, last = visible.size(), end = rows.size();
+        auto matches = [&](size_t old, size_t next)
+        {
+            return visible[old].get() == rows[next] && data.GetAt(uint32_t(old)) == item(rows[next]);
+        };
+        while (first < last && first < end && matches(first, first)) ++first;
+        while (last > first && end > first && matches(last - 1, end - 1)) { --last; --end; }
+        if (first == last && first == end) return;
+        auto focused = XamlRoot() ? Input::FocusManager::GetFocusedElement(XamlRoot()).try_as<Visual>() : nullptr;
+        bool restore{};
+        for (auto current = focused; current; current = node(current).visual_parent())
+        {
+            auto i = view.IndexFromContainer(current);
+            if (i >= 0) { restore = size_t(i) >= first && size_t(i) < last; break; }
+        }
+        auto remove = [&](size_t i)
+        {
+            // Update the node map before the vector notification. Preparing
+            // a recycled row can synchronously query the new mapping.
+            visible.erase(visible.begin() + i);
+            levels.erase(levels.begin() + i);
+            --last;
+            data.RemoveAt(uint32_t(i));
+        };
+        if (clear)
+        {
+            while (last > first && !repeat) remove(last - 1);
+        }
+        else
+        {
+            // Remove descendants before their parent. Siblings slide into
+            // the same slot, so a collapse can notify the same index twice.
+            auto removeSubtree = [&](auto&& recurse, size_t pos) -> void
+            {
+                while (!repeat && pos + 1 < last && levels[pos + 1] > levels[pos]) recurse(recurse, pos + 1);
+                if (!repeat) remove(pos);
+            };
+            while (last > first && !repeat) removeSubtree(removeSubtree, first);
+        }
+        for (size_t i = first; i < end && !repeat; ++i)
+        {
+            visible.insert(visible.begin() + i, make_weak(rows[i]));
+            levels.insert(levels.begin() + i, rows[i].Depth());
+            data.InsertAt(uint32_t(i), item(rows[i]));
+        }
+        if (restore && !repeat && !rows.empty()) focus(rows[std::min(first, rows.size() - 1)]);
     }
 
     void TreeView::redraw()
@@ -286,6 +334,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     TreeView::Items TreeView::SelectedItems()
     {
+        if (!list.get()) return nullptr;
         if (!values.get())
         {
             auto items = make_self<ItemCollection>();
@@ -394,11 +443,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void TreeView::from_list(std::vector<int32_t> const& indices)
     {
-        if (syncing) return;
+        if (syncing || SelectionMode() != Mode::Single) return;
         List next;
-        if (SelectionMode() == Mode::Multiple)
-            for (auto const& entry : selected)
-                if (auto node = entry.get(); node && index(node) < 0) next.push_back(node);
         for (auto pos : indices) if (auto node = at(pos)) next.push_back(node);
         apply(next, true);
     }
@@ -409,8 +455,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         {
             Flag lock(syncing);
             TreeViewList::Indices indices;
-            for (auto const& entry : selected)
-                if (auto i = index(entry.get()); i >= 0 && uint32_t(i) < view.Items().Size()) indices.push_back(i);
+            if (SelectionMode() == Mode::Single)
+                if (auto i = index(SelectedNode()); i >= 0 && uint32_t(i) < view.Items().Size()) indices.push_back(i);
             auto impl = get_self<TreeViewList>(view);
             if (impl->selected_indices() != indices) impl->sync(std::move(indices));
             redraw();
@@ -448,7 +494,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 Flag lock(syncing);
                 get_self<TreeNodeVector>(SelectedNodes())->synchronize(next);
                 auto items = SelectedItems();
-                if (mux::runtime::item_snapshot(items) != data) items.ReplaceAll(data);
+                if (items && mux::runtime::item_snapshot(items) != data) items.ReplaceAll(data);
             }
             if (auto first = item(SelectedNode()); SelectedItem() != first) SelectedItem(first);
             if (!redirected) update_list_selection();

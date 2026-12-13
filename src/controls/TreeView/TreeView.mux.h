@@ -56,6 +56,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         List all_nodes(bool visible);
         void node_changed(Node const&, TreeViewNode::Update);
         void refresh();
+        void refresh_rows(Controls::TreeViewList const&, List const&);
         void configure();
         void redraw();
         void set_branch(Node const&, bool);
@@ -69,6 +70,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         mux::runtime::tracker_ref<Items> values{ tracking };
         weak_ref<Controls::TreeViewList> list;
         std::vector<weak_ref<Node>> visible, selected;
+        std::vector<int32_t> levels;
+        bool resetting{};
         bool refreshing{}, repeat{}, moving{}, publishing{}, redirected{};
     };
 }

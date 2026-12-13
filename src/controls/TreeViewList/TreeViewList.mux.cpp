@@ -107,7 +107,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (owner && !args.Handled() && (GetKeyState(VK_CONTROL) & 0x8000) && args.Key() == Key::A &&
             owner.SelectionMode() == TreeViewSelectionMode::Multiple)
         {
-            if (owner.SelectedNodes().Size() && selected_indices().size() == Items().Size()) owner.SelectedNodes().Clear();
+            bool all = owner.RootNodes().Size() != 0;
+            for (auto const& root : owner.RootNodes())
+                all &= get_self<TreeViewNode>(root)->selection == TreeViewNode::Selection::Full;
+            if (all) owner.SelectedNodes().Clear();
             else owner.SelectAll();
             args.Handled(true);
             return;
@@ -189,8 +192,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void TreeViewList::OnPointerReleased(Input::PointerRoutedEventArgs const& args)
     {
-        if (IsDragSource()) target(args.GetCurrentPoint(self()).Position(), true);
-        ListView::OnPointerReleased(args);
+        if (!IsDragSource() || !tree.get()) { ListView::OnPointerReleased(args); return; }
+        target(args.GetCurrentPoint(self()).Position(), true);
+        // End the flat ListView drag without replacing the flat vector.
+        // completed() inserts the dragged subtrees into their new parent.
+        ListView::OnPointerCanceled(args);
+        ReleasePointerCapture(args.Pointer());
+        args.Handled(true);
     }
 
     void TreeViewList::OnDragOver(Xaml::DragEventArgs const& args)
@@ -203,9 +211,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void TreeViewList::OnDrop(Xaml::DragEventArgs const& args)
     {
-        bool valid = IsDragSource() && target(args.GetPosition(self()), true);
-        ListView::OnDrop(args);
-        if (valid) args.AcceptedOperation(Operation::Move);
+        if (!IsDragSource() || !tree.get()) { ListView::OnDrop(args); return; }
+        bool valid = target(args.GetPosition(self()), true);
+        ListView::OnPointerCanceled(nullptr);
+        args.AcceptedOperation(valid ? Operation::Move : Operation::None);
+        args.Handled(true);
     }
 
     void TreeViewList::completed(Controls::DragItemsCompletedEventArgs const& args)

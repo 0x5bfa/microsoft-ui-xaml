@@ -48,6 +48,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void RemoveAtEnd() { RemoveAt(Size() - 1); }
         void Clear()
         {
+            if (!Size()) return;
             Base::Clear();
             notify(Change::Reset, 0);
         }
@@ -87,7 +88,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using Vector = tree_collections::IVector<Node>;
         using Change = tree_collections::CollectionChange;
         using List = TreeNodeVector::List;
-        enum class Update { Structure, Expansion, Content, Glyph };
+        enum class Update { Structure, Reset, Expansion, Content, Glyph };
         enum class Selection { None, Partial, Full };
 
         weak_ref<TreeViewNode> get_weak() { return public_weak<TreeViewNode>(); }

@@ -14,7 +14,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
             initialize_item(value, parent);
         }
         Type GetAutomationControlTypeCore() override { return Type::TreeItem; }
-        hstring GetClassNameCore() override { return L"TreeViewItem"; }
+        hstring GetClassNameCore() override { return L"Microsoft.UI.Xaml.Controls.TreeViewItem"; }
         Object GetPatternCore(Pattern const&) override;
         int32_t GetPositionInSetCore() override;
         int32_t GetSizeOfSetCore() override;

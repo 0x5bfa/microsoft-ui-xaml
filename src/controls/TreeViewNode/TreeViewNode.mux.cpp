@@ -135,8 +135,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             }
             writing = false;
         }
+        changed_tree(action == Change::Reset ? Update::Reset : Update::Structure);
         if (!list.Size() && Parent()) IsExpanded(false);
-        changed_tree(Update::Structure);
     }
 
     void TreeViewNode::items_source(Object const& value)
@@ -187,7 +187,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
         if (old == result) return;
         impl->synchronize(result);
-        changed_tree(Update::Structure);
+        changed_tree(result.empty() ? Update::Reset : Update::Structure);
     }
 
     mux::runtime::TypeName TreeViewNode::Type()

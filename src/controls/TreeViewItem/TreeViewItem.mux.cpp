@@ -5,6 +5,8 @@
 #include "controls/TreeViewItem/TreeViewItem.mux.h"
 #include "controls/TreeView/TreeView.mux.h"
 #include "controls/TreeViewList/TreeViewList.mux.h"
+#include "runtime/VisualState/VisualState.mux.h"
+#include "runtime/VisualStateGroup/VisualStateGroup.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
@@ -87,7 +89,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             if (state == TreeViewNode::Selection::Partial) box.IsChecked(nullptr);
             else box.IsChecked(full);
         }
-        if (Template() && applied)
+        if (applied && visual.get())
             Xaml::VisualStateManager::GoToState(self().as<Controls::Control>(), !multi ? L"TreeViewMultiSelectDisabled" :
                 full ? L"TreeViewMultiSelectEnabledSelected" : L"TreeViewMultiSelectEnabledUnselected", false);
     }
@@ -107,7 +109,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
         auto target = current.get();
         if (updating || !target) return;
-        if (&key == &IsExpandedDescriptor && IsExpanded() != target.IsExpanded()) sync_to_node();
+        if (&key == &IsSelectedDescriptor)
+        {
+            if (auto owner = tree.get(); owner && owner.SelectionMode() == TreeViewSelectionMode::Multiple)
+                if (auto impl = get_self<TreeView>(owner); !impl->syncing) impl->select(target, IsSelected());
+        }
+        else if (&key == &IsExpandedDescriptor && IsExpanded() != target.IsExpanded()) sync_to_node();
         else if (&key == &HasUnrealizedChildrenDescriptor) target.HasUnrealizedChildren(HasUnrealizedChildren());
         else if (&key == &ItemsSourceDescriptor) get_self<TreeViewNode>(target)->items_source(value);
         else if (&key == &ExpandedGlyphDescriptor || &key == &CollapsedGlyphDescriptor || &key == &GlyphBrushDescriptor ||
@@ -119,6 +126,16 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Controls::StackPanel root;
         root.Orientation(Orientation::Horizontal);
         root.MinHeight(44);
+        Xaml::VisualStateGroup group;
+        get_self<Xaml::implementation::VisualStateGroup>(group)->name = L"TreeViewMultiSelectStates";
+        for (auto name : { L"TreeViewMultiSelectDisabled", L"TreeViewMultiSelectEnabledSelected",
+            L"TreeViewMultiSelectEnabledUnselected" })
+        {
+            Xaml::VisualState state;
+            get_self<Xaml::implementation::VisualState>(state)->name = name;
+            group.States().Append(state);
+        }
+        Xaml::VisualStateManager::GetVisualStateGroups(root).Append(group);
         panel = root;
         Controls::CheckBox box;
         box.Name(L"MultiSelectCheckBox");
