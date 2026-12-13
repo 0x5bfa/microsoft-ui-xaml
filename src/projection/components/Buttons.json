@@ -12,5 +12,7 @@
   "Automation.Peers.RadioButtonAutomationPeer": "IsSelected SelectionContainer Select AddToSelection RemoveFromSelection",
   "Controls.Slider": "",
   "Controls.Primitives.TickBar": "",
-  "Automation.Peers.SliderAutomationPeer": ""
+  "Automation.Peers.SliderAutomationPeer": "",
+  "Controls.ToggleSwitch": "TemplateSettings OnToggled OnHeaderChanged OnOnContentChanged OnOffContentChanged",
+  "Automation.Peers.ToggleSwitchAutomationPeer": "Toggle ToggleState"
 }
