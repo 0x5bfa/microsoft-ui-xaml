@@ -24,10 +24,21 @@ internal static class Candidate
         string metadata = Path.Combine(build, "metadata");
         string output = Directory.CreateDirectory(Path.Combine(build, "candidate")).FullName;
         var types = new Dictionary<string, string>(StringComparer.Ordinal);
+        var propertyInterfaces = new Dictionary<string, string[]>(StringComparer.Ordinal);
         void Include(string file)
         {
             string manifest = Path.Combine(source, "src", "projection", file);
             using var document = JsonDocument.Parse(File.ReadAllText(manifest));
+            if (file.EndsWith(".properties.json", StringComparison.OrdinalIgnoreCase))
+            {
+                foreach (var entry in document.RootElement.EnumerateObject())
+                {
+                    var names = entry.Value.EnumerateArray().Select(value => $"{prefix}.{value.GetString()}").ToArray();
+                    if (names.Length == 0 || !propertyInterfaces.TryAdd(entry.Name, names))
+                        throw new InvalidDataException($"Invalid or duplicate property interfaces for {entry.Name}");
+                }
+                return;
+            }
             foreach (var entry in document.RootElement.EnumerateObject())
                 if (entry.Value.GetString() is not string methods || !types.TryAdd(entry.Name, methods))
                     throw new InvalidDataException($"Invalid or duplicate component {entry.Name} in {file}");
@@ -43,6 +54,8 @@ internal static class Candidate
                     Include(file);
             }
         }
+        foreach (var name in propertyInterfaces.Keys)
+            if (!types.ContainsKey(name)) throw new InvalidDataException($"Unknown property owner {name}");
         var components = types.Select(entry =>
         {
             string name = entry.Key;
@@ -54,7 +67,7 @@ internal static class Candidate
             if (entry.Value is "@auto" or "@auto @fields") header = $"{name}.mux.g.h";
             else if (!File.Exists(Path.Combine(source, "src", header))) throw new FileNotFoundException(header);
             return new Component(isPrivate ? name : $"{prefix}.{name}", header, entry.Value == "*",
-                Methods(entry.Value, preview));
+                Methods(entry.Value, preview), propertyInterfaces.GetValueOrDefault(name));
         }).ToArray();
         var pairs = new[] { "controls.controls", "coretypes" }.Select(name =>
         {

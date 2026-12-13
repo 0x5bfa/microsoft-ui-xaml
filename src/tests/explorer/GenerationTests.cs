@@ -210,6 +210,8 @@ public sealed class GenerationTests
         components[grid] = components[grid] with { Implemented = [..components[grid].Implemented!, "UnrecognizedGridMember"] };
         Reject(input with { Components = components }, "no matching method UnrecognizedGridMember");
 
+        components[grid] = input.Components[grid] with { PropertyInterfaces = ["Unknown.PropertyContract"] };
+        Reject(input with { Components = components }, "Missing property interface");
         var pairs = (MetadataPair[])input.Pairs.Clone();
         var original = pairs[0];
         pairs[0] = original with { Contract = original.Authoring };

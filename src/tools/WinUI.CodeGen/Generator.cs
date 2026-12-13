@@ -10,7 +10,8 @@ using System.Xml.Linq;
 
 namespace WinUI.CodeGen;
 
-internal sealed record Component(string Name, string Header, bool Handwritten = false, string[]? Implemented = null);
+internal sealed record Component(string Name, string Header, bool Handwritten = false, string[]? Implemented = null,
+    string[]? PropertyInterfaces = null);
 internal sealed record MetadataPair(string Contract, string Authoring);
 internal sealed record GenerationInput(
     string[] Metadata, MetadataPair[] Pairs, string Tables, string Templates,
@@ -141,6 +142,7 @@ internal sealed partial class Generator(GenerationInput input)
     private void ReadClasses()
     {
         var requested = input.Components.ToDictionary(c => c.Name, StringComparer.Ordinal);
+        var propertyInterfaces = input.Components.SelectMany(c => c.PropertyInterfaces ?? []).ToHashSet(StringComparer.Ordinal);
         bool InternalFields(string name) => requested[name].Implemented is ["@fields"] or ["@auto", "@fields"];
         var overrides = new Dictionary<string, RuntimeClass>(StringComparer.Ordinal);
         if (input.Pairs.Length == 0) throw new InvalidDataException("Missing authoring inputs");
@@ -163,7 +165,11 @@ internal sealed partial class Generator(GenerationInput input)
             {
                 string name = source.Name(handle);
                 var definition = source.Reader.GetTypeDefinition(handle);
-                if ((definition.Attributes & System.Reflection.TypeAttributes.Interface) != 0) interfaces.Add(name);
+                if ((definition.Attributes & System.Reflection.TypeAttributes.Interface) != 0)
+                {
+                    interfaces.Add(name);
+                    if (propertyInterfaces.Contains(name)) ReadXamlDeclaration(source, handle);
+                }
                 if (source.Name(definition.BaseType) == "System.Enum")
                 {
                     enums.Add(name);
@@ -634,6 +640,8 @@ internal sealed partial class Generator(GenerationInput input)
                 EmitProperties(model, header, properties);
                 files.Add($"{stem}.mux.g.h", header.ToString());
             }
+            foreach (var (property, _) in AdditionalProperties(component, model))
+                properties.AppendLine($"    &{model.Implementation}::{property}Descriptor,");
             foreach (var p in model.Properties)
             {
                 if (model.PublicSetters.Contains(p.Name) && propertyIds.GetValueOrDefault(name + "_" + p.Name) == 0 &&

@@ -55,6 +55,24 @@ internal sealed partial class Generator
         xamlDeclarations.Add(source.Name(handle), new(content, item, dictionary, getters));
     }
 
+    // Private interfaces can add dependency properties without changing the
+    // public class declaration. The implementation owns their descriptors.
+    private IEnumerable<(string Name, string Type)> AdditionalProperties(Component component, RuntimeClass model)
+    {
+        if (component.PropertyInterfaces == null) yield break;
+        var names = model.Properties.Select(dp => dp.Name).ToHashSet(StringComparer.Ordinal);
+        foreach (string contract in component.PropertyInterfaces)
+        {
+            if (!interfaces.Contains(contract) || !xamlDeclarations.TryGetValue(contract, out var info) || info.Getters.Count == 0)
+                throw new InvalidDataException($"Missing property interface {contract} for {model.Name}");
+            foreach (var (name, type) in info.Getters.OrderBy(p => p.Key, StringComparer.Ordinal))
+            {
+                if (!names.Add(name)) throw new InvalidDataException($"Duplicate property {model.Name}.{name}");
+                yield return (name, type);
+            }
+        }
+    }
+
     private void EmitXamlMetadata()
     {
         var types = new SortedDictionary<string, string>(StringComparer.Ordinal);
@@ -97,6 +115,15 @@ internal sealed partial class Generator
                     if (getter != null) Vector(dp.Type, getter.ReturnType);
                     members.AppendLine($$"""    { L"{{owner}}", L"{{dp.Name}}", L"{{dp.Type}}", &{{model.Implementation}}::{{dp.Name}}Descriptor, nullptr, nullptr },""");
                 }
+            foreach (var (name, declaredType) in AdditionalProperties(component, model))
+            {
+                fields.Add(name);
+                // The binding view of private observable lists exposes boxed values.
+                string type = declaredType.StartsWith("Windows.Foundation.Collections.IObservableVector`1<", StringComparison.Ordinal)
+                    ? "Windows.Foundation.Collections.IObservableVector`1<Object>" : declaredType;
+                Vector(type, "winrt::Windows::Foundation::Collections::IObservableVector<Object>");
+                members.AppendLine($$"""    { L"{{owner}}", L"{{name}}", L"{{type}}", &{{model.Implementation}}::{{name}}Descriptor, nullptr, nullptr },""");
+            }
             foreach (var (name, type) in declaration.Getters.OrderBy(kv => kv.Key, StringComparer.Ordinal))
             {
                 if (fields.Contains(name) || (!component.Handwritten && !projected.Contains(name) &&
