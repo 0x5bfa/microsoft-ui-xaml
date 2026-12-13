@@ -4,12 +4,21 @@
 #include "Runtime.h"
 #include "controls/ItemsRepeater/ItemsRepeater.mux.h"
 #include "controls/RepeaterTestHooks/RepeaterTestHooks.mux.h"
+#include "runtime/XamlBindingHelper/XamlBindingHelper.mux.h"
 #include <deque>
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     namespace
     {
+        Markup::IDataTemplateComponent template_component(Xaml::UIElement const& element)
+        {
+            // Compiled templates attach the bindings to the template root.
+            // A custom factory may supply a root implementing the interface itself.
+            auto attached = Markup::implementation::XamlBindingHelper::GetDataTemplateComponent(element);
+            return attached ? attached : element.try_as<Markup::IDataTemplateComponent>();
+        }
+
         struct BuildQueue
         {
             std::deque<std::function<bool()>> pending;
@@ -43,18 +52,16 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void ItemsRepeater::bind_template(Visual const& child, Object const& data, int32_t index)
     {
-        auto component = child.try_as<Markup::IDataTemplateComponent>();
-        if (auto helper = try_get_activation_factory<Markup::XamlBindingHelper, Markup::IXamlBindingHelperStatics>())
-            if (auto attached = helper.GetDataTemplateComponent(child)) component = attached;
+        auto component = template_component(child);
         if (!component) return;
         component.Recycle();
         int32_t next = -1;
         component.ProcessBindings(data, index, 0, next);
-        if (next <= 0) return;
+        if (next <= 0 || template_component(child) != component) return;
 
         for (auto& entry : entries)
         {
-            if (entry->element.get() != child) continue;
+            if (entry->element.get() != child || entry->binding) continue;
             auto binding = std::make_unique<Binding>(tracking);
             binding->component.set(component);
             binding->data.set(data);
@@ -109,6 +116,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto child = selected->element.get();
         auto binding = std::move(selected->binding);
         auto component = binding->component.get();
+        if (template_component(child) != component) return true;
         int32_t next = -1;
         component.ProcessBindings(binding->data.get(), -1, binding->phase, next);
         if (next > 0 && next <= binding->phase)
