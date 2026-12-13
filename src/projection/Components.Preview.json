@@ -1,8 +1,4 @@
 {
-  "Controls.SelectTemplateEventArgs": "*",
-  "Controls.RecyclePool": "PutElement TryGetElement PutElementCore TryGetElementCore",
-  "Controls.RecyclingElementFactory": "RecyclePool Templates OnSelectTemplateKeyCore",
-  "Controls.LayoutPanel": "",
   "Microsoft.UI.Private.Controls.ResizeGripperDragDeltaEventArgs": "*",
   "Microsoft.UI.Private.Controls.ResizeGripperDragCompletedEventArgs": "*",
   "Microsoft.UI.Private.Controls.ResizeGripper": "BeginDrag TryDrag EndDrag TryKeyboardStep",

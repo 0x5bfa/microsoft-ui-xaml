@@ -146,11 +146,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto source = ItemsSource();
         auto values = source ? source.try_as<Vector>() : Items().as<Vector>();
         if (!values || values.Size() != uint32_t(count)) return false;
-#if __has_include("Data.SortDescription.g.h")
         if (auto shape = source.try_as<Data::ICollectionViewShaping>())
             if (shape.Filter() || shape.CustomSort() || (shape.SortDescriptions() && shape.SortDescriptions().Size()) ||
                 (shape.GroupDescriptions() && shape.GroupDescriptions().Size())) return false;
-#endif
         std::sort(moving.begin(), moving.end());
         if (moving.front() < 0 || moving.back() >= count) return false;
         Indices order;

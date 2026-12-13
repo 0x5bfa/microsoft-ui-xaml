@@ -4,9 +4,7 @@
 #pragma once
 
 #include "runtime/Collections/CollectionEvent.h"
-#if __has_include("Data.SortDescription.g.h")
 #include "runtime/SortDescription/SortDescription.mux.h"
-#endif
 
 namespace winrt::Microsoft::UI::Xaml::Data::implementation::views
 {
@@ -145,10 +143,8 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation::views
             else
             {
                 if constexpr (!std::is_same_v<T, Value>) if (!value) throw hresult_invalid_argument();
-#if __has_include("Data.SortDescription.g.h")
                 if constexpr (std::is_same_v<T, Data::SortDescription>)
                     get_self<implementation::SortDescription>(value)->seal();
-#endif
                 return hold(this->tracking, value);
             }
         }

@@ -54,9 +54,7 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation::views
     // A group is a vector of all its leaves. GroupItems on the computed group
     // itself exposes its immediate children. The outer wrapper exposes leaves.
     struct GroupNode : implements<GroupNode, Node,
-#if __has_include("Data.SortDescription.g.h")
         Data::ICollectionViewGroup2,
-#endif
         Data::ICustomPropertyProvider, Data::INotifyPropertyChanged, ViewList<Value>>
     {
         GroupNode(Value const& key, bool computed, bool bottom);

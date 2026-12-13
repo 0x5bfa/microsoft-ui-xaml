@@ -2,7 +2,6 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#if __has_include("Data.SortDescription.g.h")
 #include "runtime/Application/Application.mux.h"
 #include "runtime/PropertyGroupDescription/PropertyGroupDescription.mux.h"
 #include "Shaping.h"
@@ -330,4 +329,3 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation::views
         catch (hresult_error const& error) { recover(error); }
     }
 }
-#endif

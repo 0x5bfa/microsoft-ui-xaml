@@ -4,10 +4,8 @@
 #include "Runtime.h"
 #include "CollectionViewSource.mux.h"
 #include "CollectionView.h"
-#if __has_include("Data.SortDescription.g.h")
 #include "runtime/FilterEventArgs/FilterEventArgs.mux.h"
 #include "Shaping.h"
-#endif
 
 namespace winrt::Microsoft::UI::Xaml::Data::implementation
 {
@@ -23,7 +21,6 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
         }
     }
 
-#if __has_include("Data.SortDescription.g.h")
     void CollectionViewSource::replaced(Property const& key, Object const& old, Object const& next)
     {
         if (&key != &CultureDescriptor) return;
@@ -37,29 +34,24 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
             update(key, Xaml::implementation::DependencyObject::Source::Local, old);
         }
     }
-#endif
 
     void CollectionViewSource::changed(Property const& key)
     {
         if (&key == &SourceDescriptor || &key == &IsSourceGroupedDescriptor || &key == &ItemsPathDescriptor) rebuild();
-#if __has_include("Data.SortDescription.g.h")
         else if ((&key == &CultureDescriptor && !restoringCulture) || &key == &IsLiveSortingRequestedDescriptor ||
             &key == &IsLiveFilteringRequestedDescriptor || &key == &IsLiveGroupingRequestedDescriptor) rules_changed();
-#endif
     }
 
     void CollectionViewSource::rebuild()
     {
         auto epoch = ++generation;
         bool shape{};
-#if __has_include("Data.SortDescription.g.h")
         if (deferred) { pendingView = true; return; }
         pendingView = false;
         pendingRules = false;
         shape = requested();
         forwarded.set(nullptr);
         forwardedCulture.clear();
-#endif
         auto source = Source();
         Data::ICollectionView view{ nullptr };
         if (source)
@@ -70,7 +62,6 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
             else
             {
                 if (shape && IsSourceGrouped()) throw hresult_illegal_method_call(L"A pre-grouped source cannot be shaped.");
-#if __has_include("Data.SortDescription.g.h")
                 if (!IsSourceGrouped() && (shape || source.try_as<Vector>() || source.try_as<Interop::IBindableVector>()))
                 {
                     auto value = make_self<ShapedView>();
@@ -78,7 +69,6 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
                     view = value.as<Data::ICollectionView>();
                 }
                 else
-#endif
                 {
                     auto value = make_self<views::View>();
                     value->initialize(source, IsSourceGrouped(), path ? path.Path() : hstring{});
@@ -87,18 +77,15 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
             }
             if (generation != epoch) return;
             if (!view) throw hresult_error(E_UNEXPECTED);
-#if __has_include("Data.SortDescription.g.h")
             pendingRules = true;
             flush(view, epoch);
             if (generation != epoch) return;
-#endif
             view.MoveCurrentToFirst();
             if (generation != epoch) return;
         }
         update(ViewDescriptor, Xaml::implementation::DependencyObject::Source::Local, view);
     }
 
-#if __has_include("Data.SortDescription.g.h")
     SortList CollectionViewSource::SortDescriptions()
     {
         return ensure(sorts, [weak = get_weak()]
@@ -343,5 +330,4 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
         if (batch) failure.attempt([&] { batch.Close(); });
         failure.check();
     }
-#endif
 }

@@ -1,4 +1,4 @@
 {
   "Data.CurrentChangingEventArgs": "*",
-  "Data.CollectionViewSource": "@preview SortDescriptions GroupDescriptions CustomSort LiveSortingProperties LiveFilteringProperties LiveGroupingProperties Filter Refresh DeferRefresh"
+  "Data.CollectionViewSource": "SortDescriptions GroupDescriptions CustomSort LiveSortingProperties LiveFilteringProperties LiveGroupingProperties Filter Refresh DeferRefresh"
 }

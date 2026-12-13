@@ -164,7 +164,9 @@ public sealed class GenerationTests
         var input = run.Input;
         var preview = input.Metadata.Any(path =>
             Path.GetFileName(path) == "Microsoft.UI.Xaml.Controls.Tabular.g.winmd");
-        Assert.AreEqual(preview, input.Components.Any(c => c.Name == "Microsoft.UI.Xaml.Controls.SelectTemplateEventArgs"));
+        Assert.AreEqual(preview, input.Components.Any(c => c.Name == "Microsoft.UI.Xaml.Controls.Tabular.TableView"));
+        Assert.IsTrue(input.Components.Any(c => c.Name == "Microsoft.UI.Xaml.Controls.SelectTemplateEventArgs"));
+        Assert.IsTrue(input.Components.Any(c => c.Name == "Microsoft.UI.Xaml.Data.SortDescription"));
         run.Generate(input);
         if (preview)
         {
@@ -204,7 +206,9 @@ public sealed class GenerationTests
         var input = run.Input;
         var preview = input.Metadata.Any(path =>
             Path.GetFileName(path) == "Microsoft.UI.Xaml.Controls.Tabular.g.winmd");
-        Assert.AreEqual(preview, input.Components.Any(c => c.Name == "Microsoft.UI.Xaml.Controls.SelectTemplateEventArgs"));
+        Assert.AreEqual(preview, input.Components.Any(c => c.Name == "Microsoft.UI.Xaml.Controls.Tabular.TableView"));
+        Assert.IsTrue(input.Components.Any(c => c.Name == "Microsoft.UI.Xaml.Controls.SelectTemplateEventArgs"));
+        Assert.IsTrue(input.Components.Any(c => c.Name == "Microsoft.UI.Xaml.Data.SortDescription"));
         run.Generate(input);
         if (preview)
         {

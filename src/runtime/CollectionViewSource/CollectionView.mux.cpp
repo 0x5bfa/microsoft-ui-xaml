@@ -87,12 +87,10 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation::views
             return make<Member>(name, [](Value const& v) -> Value { return v.as<Node>().GroupItems(); });
         if (computed && (name == L"Key" || name == L"Name"))
             return make<Member>(name, [](Value const& v) { return get_self<GroupNode>(v.as<Node>())->key.get(); });
-#if __has_include("Data.SortDescription.g.h")
         if (name == L"ItemCount")
             return make<Member>(name, [](Value const& v) { return box_value(v.as<Data::ICollectionViewGroup2>().ItemCount()); }, L"Int32");
         if (name == L"IsBottomLevel")
             return make<Member>(name, [](Value const& v) { return box_value(v.as<Data::ICollectionViewGroup2>().IsBottomLevel()); }, L"Boolean");
-#endif
         return nullptr;
     }
 

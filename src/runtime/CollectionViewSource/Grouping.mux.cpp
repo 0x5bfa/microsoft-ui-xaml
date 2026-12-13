@@ -2,7 +2,6 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#if __has_include("Data.SortDescription.g.h")
 #include "runtime/GroupDescription/GroupDescription.mux.h"
 #include "Shaping.h"
 #include <unordered_map>
@@ -371,4 +370,3 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation::views
         failure.check();
     }
 }
-#endif

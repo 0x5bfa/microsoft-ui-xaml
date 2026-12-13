@@ -4,15 +4,12 @@
 #pragma once
 
 #include "Data.CollectionViewSource.mux.g.h"
-#if __has_include("Data.SortDescription.g.h")
 #include "Refresh.h"
-#endif
 
 namespace winrt::Microsoft::UI::Xaml::Data::implementation
 {
     struct CollectionViewSource : generated::CollectionViewSourceT<CollectionViewSource>
     {
-#if __has_include("Data.SortDescription.g.h")
         using Base = generated::CollectionViewSourceT<CollectionViewSource>;
         using Base::Culture;
         void Culture(hstring const& value) { views::validate_culture(value); Base::Culture(value); }
@@ -27,14 +24,12 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
         void Filter(event_token const&) noexcept;
         void Refresh();
         views::wf::IClosable DeferRefresh();
-#endif
 
     private:
         void replacing(Property const&, Object const&, Object const&) override;
         void changed(Property const&) override;
         void rebuild();
         uint64_t generation{};
-#if __has_include("Data.SortDescription.g.h")
         views::Ref<views::SortList> sorts{ tracking };
         views::Ref<views::GroupList> groups{ tracking };
         views::Ref<views::Paths> sortPaths{ tracking }, filterPaths{ tracking }, groupPaths{ tracking };
@@ -51,6 +46,5 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
         void flush(Data::ICollectionView const&, uint64_t epoch);
         void copy(views::Shape const&, uint64_t epoch);
         void end_defer();
-#endif
     };
 }
