@@ -5,6 +5,7 @@
 
 #include <winrt/Windows.Graphics.Effects.h>
 #include <windows.graphics.effects.interop.h>
+#include <d2d1_1.h>
 #include <d2d1effects_2.h>
 
 namespace winrt::Microsoft::UI::Xaml::Media::implementation::effects
