@@ -141,6 +141,10 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         Xaml::Vector3Transition scaleTransition{ nullptr };
         Xaml::Vector3Transition ScaleTransition() { return scaleTransition; }
         void ScaleTransition(Xaml::Vector3Transition const& value) { scaleTransition = value; }
+        using TabChildren = winrt::Windows::Foundation::Collections::IIterable<Xaml::DependencyObject>;
+        TabChildren GetChildrenInTabFocusOrder();
+        TabChildren tab_children() { return overridable().GetChildrenInTabFocusOrder(); }
+        static int32_t DefaultTabIndex() { return INT32_MAX; }
         bool Focus(Xaml::FocusState const& state);
         void set_focus(Xaml::FocusState state, bool notify);
         void notify_focus(bool gained);

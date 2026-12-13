@@ -16,6 +16,56 @@ namespace mux::runtime
         return path;
     }
 
+    // The override supplies a logical child order. Sort siblings stably so
+    // canvas stacking and drawing optimizations never affect Tab navigation.
+    static void tab_stops(Visual const& item, Visual const& current, Visuals& stops, std::set<Visual>& visited)
+    {
+        if (!item || !visited.insert(item).second || !Node::node(item).enabled() ||
+            item.Visibility() != xaml::Visibility::Visible) return;
+        auto start = stops.size();
+        if (item.IsTabStop()) stops.push_back(item);
+        auto range = Node::node(item).tab_children();
+        if (!range) return;
+        Visuals children;
+        for (auto const& child : range)
+            if (auto visual = child.try_as<Visual>()) children.push_back(visual);
+        std::stable_sort(children.begin(), children.end(), [](auto const& a, auto const& b)
+        {
+            return a.TabIndex() < b.TabIndex();
+        });
+        for (auto& child : children) tab_stops(child, current, stops, visited);
+        if (item.TabFocusNavigation() == xaml::Input::KeyboardNavigationMode::Once && stops.size() > start)
+        {
+            if (std::find(stops.begin() + start, stops.end(), current) != stops.end()) stops[start] = current;
+            stops.erase(stops.begin() + start + 1, stops.end());
+        }
+    }
+
+    bool Host::navigate(bool reverse, bool entering)
+    {
+        if (!root || closing) return false;
+        auto scope = root.Content();
+        auto current = entering ? Visual{ nullptr } : focused.get();
+        bool cycle{};
+        for (auto item = current; item; item = Node::node(item).visual_parent())
+        {
+            if (item.TabFocusNavigation() != xaml::Input::KeyboardNavigationMode::Cycle) continue;
+            scope = item;
+            cycle = true;
+            break;
+        }
+        Visuals stops;
+        std::set<Visual> visited;
+        tab_stops(scope, current, stops, visited);
+        if (reverse) std::reverse(stops.begin(), stops.end());
+        auto it = std::find(stops.begin(), stops.end(), current);
+        if (it == stops.end()) it = stops.begin();
+        else if (++it == stops.end() && cycle) it = stops.begin();
+        for (; it != stops.end(); ++it)
+            if (focus(*it, xaml::FocusState::Keyboard)) return true;
+        return false;
+    }
+
     bool Host::key(Key value, bool down, winrt::Windows::UI::Core::CorePhysicalKeyStatus status)
     {
         auto target = focused.get();
@@ -29,6 +79,8 @@ namespace mux::runtime
         auto path = route(target);
         for (auto it = path.rbegin(); it != path.rend(); ++it) Node::node(*it).dispatch_key(event, down, true);
         for (auto& node : path) Node::node(node).dispatch_key(event, down, false);
+        if (!event.Handled() && down && value == Key::Tab && focused.get() == target)
+            return navigate((GetKeyState(VK_SHIFT) & 0x8000) != 0);
         return event.Handled();
     }
 
@@ -76,6 +128,15 @@ namespace mux::runtime
 
 namespace winrt::Microsoft::UI::Xaml::implementation
 {
+    UIElement::TabChildren UIElement::GetChildrenInTabFocusOrder()
+    {
+        tracking.check_thread();
+        auto list = children();
+        if (list.empty()) return nullptr;
+        std::vector<Xaml::DependencyObject> items(list.begin(), list.end());
+        return single_threaded_vector<Xaml::DependencyObject>(std::move(items));
+    }
+
     bool UIElement::Focus(Xaml::FocusState const& state)
     {
         return host() && state != Xaml::FocusState::Unfocused && host()->focus(self(), state);

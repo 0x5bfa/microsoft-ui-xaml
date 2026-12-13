@@ -362,6 +362,34 @@ namespace
         bool enabled{ true };
     };
 
+    void tab_navigation()
+    {
+        Host host({ 100, 100 });
+        controls::Grid grid;
+        controls::Button first, skipped, second, last;
+        last.TabIndex(2);
+        first.TabIndex(1);
+        second.TabIndex(1);
+        skipped.IsEnabled(false);
+        grid.Children().Append(last);
+        grid.Children().Append(first);
+        grid.Children().Append(skipped);
+        grid.Children().Append(second);
+        grid.TabFocusNavigation(ui::Input::KeyboardNavigationMode::Cycle);
+        host.content(grid);
+        host.render();
+        CHECK(host.navigate(false, true) && host.focused.get() == first);
+        auto token = first.KeyDown([](auto const&, auto const& args) { args.Handled(true); });
+        CHECK(host.key(Key::Tab, true) && host.focused.get() == first);
+        first.KeyDown(token);
+        CHECK(host.key(Key::Tab, true) && host.focused.get() == second);
+        CHECK(host.key(Key::Tab, true) && host.focused.get() == last);
+        CHECK(host.key(Key::Tab, true) && host.focused.get() == first);
+        CHECK(host.navigate(true) && host.focused.get() == last);
+        grid.TabFocusNavigation(ui::Input::KeyboardNavigationMode::Local);
+        CHECK(!host.navigate(false) && host.focused.get() == last);
+    }
+
     void interaction()
     {
         std::string events;
@@ -922,6 +950,7 @@ int wmain(int argc, wchar_t** argv) try
     });
     run(L"input", []
     {
+        tab_navigation();
         interaction();
         window_messages();
         pointer_history();

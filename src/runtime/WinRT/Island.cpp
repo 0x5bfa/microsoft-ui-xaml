@@ -33,17 +33,6 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
             }
             return DefSubclassProc(window, message, w, l);
         }
-
-        bool navigate(mux::runtime::Host& host, Xaml::UIElement const& element, bool reverse)
-        {
-            if (!element || element.Visibility() != Visibility::Visible || !Node::node(element).enabled()) return false;
-            auto focus = [&] { return element.IsTabStop() && host.focus(element, Xaml::FocusState::Keyboard); };
-            if (!reverse && focus()) return true;
-            auto children = Node::node(element).children();
-            if (reverse) std::reverse(children.begin(), children.end());
-            for (auto& child : children) if (navigate(host, child, reverse)) return true;
-            return reverse && focus();
-        }
     }
 
     WindowsXamlManager::Manager WindowsXamlManager::GetForCurrentThread()
@@ -247,7 +236,7 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         auto reason = request.Reason();
         auto surface = host;
         bool reverse = reason == Direction::Last || reason == Direction::Left || reason == Direction::Up;
-        bool moved = navigate(*surface, content, reverse);
+        bool moved = surface->navigate(reverse, true);
         if (!moved && !closed) takeFocus(get_strong().as<Source>(), make<DesktopWindowXamlSourceTakeFocusRequestedEventArgs>(request));
         return make<XamlSourceFocusNavigationResult>(moved);
     }
