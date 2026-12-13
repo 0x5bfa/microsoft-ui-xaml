@@ -77,9 +77,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             Controls::ScrollViewer viewer;
             viewer.Name(i ? L"PART_Pane2ScrollViewer" : L"PART_Pane1ScrollViewer");
             viewer.VerticalScrollBarVisibility(ScrollBarVisibility::Auto);
-            Controls::Border border;
-            template_binding(border, Controls::Border::ChildProperty(), i ? Pane2Property() : Pane1Property());
-            viewer.Content(border);
+            Controls::ContentPresenter presenter;
+            template_binding(presenter, Controls::ContentPresenter::ContentProperty(), i ? Pane2Property() : Pane1Property());
+            viewer.Content(presenter);
             grid.Children().Append(viewer);
         }
         return grid;
