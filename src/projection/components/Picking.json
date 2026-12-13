@@ -12,5 +12,7 @@
   "Automation.Peers.TimePickerAutomationPeer": "",
   "Controls.Primitives.CalendarPanel": "",
   "Controls.CalendarView": "SetDisplayDate SetYearDecadeDisplayDimensions",
-  "Controls.CalendarViewDayItem": "SetDensityColors"
+  "Controls.CalendarViewDayItem": "SetDensityColors",
+  "Controls.CalendarDatePicker": "SetDisplayDate SetYearDecadeDisplayDimensions",
+  "Automation.Peers.CalendarDatePickerAutomationPeer": "Invoke IsReadOnly Value SetValue"
 }
