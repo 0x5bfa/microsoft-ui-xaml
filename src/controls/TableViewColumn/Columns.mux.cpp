@@ -27,7 +27,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
 
     void TableViewColumn::changed(Property const& key)
     {
-        if (&key != &ActualWidthDescriptor && &key != &SortDirectionDescriptor) NotifyCellContentChanged();
+        if (&key == &WidthDescriptor || &key == &MinWidthDescriptor || &key == &MaxWidthDescriptor)
+        {
+            if (auto owner = table.get()) get_self<TableView>(owner)->update_columns();
+        }
+        else if (&key != &ActualWidthDescriptor && &key != &SortDirectionDescriptor) NotifyCellContentChanged();
     }
 
     void TableViewColumn::set_width(double value)

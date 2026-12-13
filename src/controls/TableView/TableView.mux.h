@@ -40,6 +40,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
         weak_ref<Controls::ItemsRepeater> repeater;
         weak_ref<Tabular::TableViewCellsPanel> headers;
         weak_ref<Controls::ScrollViewer> viewer;
+        weak_ref<Controls::ContentPresenter> empty;
+        std::vector<Column> visible_columns();
     private:
         template<class Args> void emit(std::wstring_view name, Args const& args)
         {
@@ -57,6 +59,5 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
         event_token sourceToken{};
         bool sorting{}, refreshing{}, pending{};
         double availableWidth{};
-        int32_t bringIndex{ -1 };
     };
 }
