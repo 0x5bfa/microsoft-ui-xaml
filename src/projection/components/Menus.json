@@ -14,5 +14,13 @@
   "Controls.MenuBarItem": "",
   "Controls.MenuBarItemFlyout": "@auto",
   "Automation.Peers.MenuBarAutomationPeer": "",
-  "Automation.Peers.MenuBarItemAutomationPeer": "ExpandCollapseState Expand Collapse Invoke"
+  "Automation.Peers.MenuBarItemAutomationPeer": "ExpandCollapseState Expand Collapse Invoke",
+  "Controls.DropDownButton": "",
+  "Automation.Peers.DropDownButtonAutomationPeer": "*",
+  "Controls.SplitButtonClickEventArgs": "@auto",
+  "Controls.ToggleSplitButtonIsCheckedChangedEventArgs": "@auto",
+  "Controls.SplitButton": "",
+  "Controls.ToggleSplitButton": "",
+  "Automation.Peers.SplitButtonAutomationPeer": "ExpandCollapseState Expand Collapse Invoke",
+  "Automation.Peers.ToggleSplitButtonAutomationPeer": "ExpandCollapseState Expand Collapse ToggleState Toggle"
 }
