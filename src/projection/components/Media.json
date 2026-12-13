@@ -1,4 +1,7 @@
 {
   "Controls.MediaPlayerPresenter": "",
-  "Controls.MediaTransportControlsHelper": "@auto"
+  "Controls.MediaTransportControlsHelper": "@auto",
+  "Automation.Peers.MediaPlayerElementAutomationPeer": "",
+  "Automation.Peers.MediaTransportControlsAutomationPeer": "",
+  "Media.MediaTransportControlsThumbnailRequestedEventArgs": "*"
 }
