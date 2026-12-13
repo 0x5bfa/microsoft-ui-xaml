@@ -1,0 +1,8 @@
+{
+  "Controls.MapElement": "@auto",
+  "Controls.MapLayer": "@auto",
+  "Controls.MapIcon": "@auto",
+  "Controls.MapElementsLayer": "",
+  "Controls.MapElementClickEventArgs": "*",
+  "Controls.MapControlMapServiceErrorOccurredEventArgs": "*"
+}
