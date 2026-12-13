@@ -9,6 +9,8 @@
 #include "controls/TextControlPasteEventArgs/TextControlPasteEventArgs.mux.h"
 #include <imm.h>
 #include <cwctype>
+#include <inputpaneinterop.h>
+#include <winrt/Windows.UI.ViewManagement.h>
 
 #pragma comment(lib, "imm32.lib")
 
@@ -19,6 +21,18 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     namespace
     {
+        void show_input_pane(HWND window)
+        {
+            if (!window) return;
+            using Pane = winrt::Windows::UI::ViewManagement::InputPane;
+            if (auto factory = try_get_activation_factory<Pane, ::IInputPaneInterop>())
+            {
+                Pane pane{ nullptr };
+                if (SUCCEEDED(factory->GetForWindow(GetAncestor(window, GA_ROOT), guid_of<Pane>(), put_abi(pane))) && pane)
+                    pane.TryShow();
+            }
+        }
+
         int32_t boundary(std::wstring_view text, int32_t pos, bool forward, bool word)
         {
             auto length = int32_t(text.size());
@@ -57,6 +71,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         attach_input();
         proofingValid = false;
+        if (FocusState() == Xaml::FocusState::Programmatic && !PreventKeyboardDisplayOnProgrammaticFocus() &&
+            !IsReadOnly() && (GetSystemMetrics(SM_DIGITIZER) & NID_INTEGRATED_TOUCH))
+            show_input_pane(inputWindow);
         reveal = true;
         refresh_selection();
         update_state(true);
@@ -143,8 +160,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         if (!IsEnabled() || args.Handled()) return;
         auto pt = args.GetCurrentPoint(self());
-        if (!pt.Properties().IsLeftButtonPressed()) return;
+        bool touch = pt.PointerDeviceType() == UI::Input::PointerDeviceType::Touch;
+        if (!touch && !pt.Properties().IsLeftButtonPressed()) return;
         Focus(Xaml::FocusState::Pointer);
+        if (touch && !IsReadOnly()) show_input_pane(inputWindow);
         auto index = hit(pt.Position());
         select(GetKeyState(VK_SHIFT) & 0x8000 ? anchor : index, index);
         if (CapturePointer(args.Pointer())) pointer = args.Pointer().PointerId();
@@ -163,6 +182,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (pointer != args.Pointer().PointerId()) return;
         pointer.reset();
         ReleasePointerCapture(args.Pointer());
+        if (SelectionLength() && args.Pointer().PointerDeviceType() == UI::Input::PointerDeviceType::Touch)
+            if (auto flyout = SelectionFlyout()) flyout.ShowAt(element());
         args.Handled(true);
     }
 

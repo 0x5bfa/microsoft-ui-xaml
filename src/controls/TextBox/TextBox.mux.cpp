@@ -19,7 +19,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto args = make<TextBoxBeforeTextChangingEventArgs>(value);
         raise<TextHandler<Controls::TextBoxBeforeTextChangingEventArgs>>(
             L"Microsoft.UI.Xaml.Controls.TextBox.BeforeTextChanging", self().as<Controls::TextBox>(), args);
-        return !args.Cancel();
+        if (!args.Cancel()) return true;
+        // RichEdit restores its previous buffer and discards the undo stack on cancellation.
+        ClearUndoRedoHistory();
+        return false;
     }
 
     void TextBox::Text(hstring const& value)
@@ -188,7 +191,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         std::wstring text{ Text() };
         start = std::min(start, int32_t(text.size()));
         length = std::min(length, int32_t(text.size()) - start);
-        if (user && !AcceptsReturn()) value = value.substr(0, value.find_first_of(L"\r\n"));
+        if (user && !AcceptsReturn())
+        {
+            if (value.find_first_of(L"\r\n") == 0) return;
+            value = value.substr(0, value.find_first_of(L"\r\n"));
+        }
         std::wstring insertion(value);
         if (user && !insertion.empty() && CharacterCasing() != Controls::CharacterCasing::Normal)
         {

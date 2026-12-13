@@ -30,6 +30,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     TextBox::Object TextBox::initial(Property const& key)
     {
         if (&key == &ProofingMenuFlyoutDescriptor) return ProofingMenuFlyout();
+        if (&key == &IsSpellCheckEnabledDescriptor || &key == &IsTextPredictionEnabledDescriptor)
+        {
+            if (auto scope = InputScope())
+            {
+                auto names = scope.Names();
+                if (names && names.Size() && names.GetAt(0).NameValue() == Input::InputScopeNameValue::PersonalFullName)
+                    return box_value(false);
+            }
+        }
         return Control::initial(key);
     }
 
@@ -72,7 +81,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             if (FAILED(error->get_StartIndex(&start)) || FAILED(error->get_Length(&length)) ||
                 FAILED(error->get_CorrectiveAction(&action))) continue;
             if (start > position) return;
-            if (length > value.size() - start || position > start + length || action == CORRECTIVE_ACTION_NONE) continue;
+            if (start > value.size() || length > value.size() - start || position > start + length ||
+                action == CORRECTIVE_ACTION_NONE) continue;
             if (proofing->ignored && proofing->ignored->first == value && proofing->ignored->second == start) return;
 
             auto word = hstring(std::wstring_view(value).substr(start, length));
