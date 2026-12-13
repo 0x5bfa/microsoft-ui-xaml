@@ -4,14 +4,15 @@
     <ProjectGuid>{557A09D8-86B9-4487-A4E1-29EECAF487C4}</ProjectGuid>
     <Keyword>Win32Proj</Keyword>
     <ConfigurationType>Utility</ConfigurationType>
+    <WinUINativeProduct>true</WinUINativeProduct>
   </PropertyGroup>
   <Import Project="..\..\eng\build\Native.Default.props" />
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <Import Project="$(WinUIDirectory)Native.props" />
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ItemGroup>
-    <ProjectReference Include="$(WinUIRepository)src\compiler\WinUI.Compiler.csproj" Private="false" ReferenceOutputAssembly="false" LinkLibraryDependencies="false" />
-    <ProjectReference Include="$(WinUIRepository)src\tools\WinUI.CodeGen\WinUI.CodeGen.csproj" Private="false" ReferenceOutputAssembly="false" LinkLibraryDependencies="false" />
+    <ProjectReference Include="$(WinUIRepository)src\compiler\WinUI.Compiler.csproj" SetPlatform="Platform=x64" Private="false" ReferenceOutputAssembly="false" LinkLibraryDependencies="false" />
+    <ProjectReference Include="$(WinUIRepository)src\tools\WinUI.CodeGen\WinUI.CodeGen.csproj" SetPlatform="Platform=x64" Private="false" ReferenceOutputAssembly="false" LinkLibraryDependencies="false" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <Import Project="$(WinUIDirectory)Metadata.targets" />

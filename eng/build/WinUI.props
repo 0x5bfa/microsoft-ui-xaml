@@ -3,14 +3,22 @@
   <PropertyGroup>
     <Configurations>Debug;DebugFinal;Release;ReleaseFinal</Configurations>
     <Platforms>x64</Platforms>
+    <Platforms Condition="'$(WinUINativeProduct)' == 'true'">x64;Win32;ARM64</Platforms>
     <Platform Condition="'$(Platform)' == ''">x64</Platform>
     <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
     <WinUIChannel>Preview</WinUIChannel>
     <WinUIChannel Condition="$(Configuration.EndsWith('Final'))">Final</WinUIChannel>
     <WinUIDebug>$(Configuration.StartsWith('Debug'))</WinUIDebug>
     <WinUIRoot Condition="'$(WinUIRoot)' == ''">$(WinUIRepository)artifacts\winui\</WinUIRoot>
-    <WinUIOutput>$(WinUIRoot)x64\$(Configuration)\</WinUIOutput>
-    <WinUIOutput Condition="'$(WinUILifetimePublish)' == 'true'">$(WinUIRoot)x64\$(WinUILifetimeConfiguration)\</WinUIOutput>
+    <!-- NuGet may walk project references using the solution platform before
+         MSBuild applies the x64 mappings for managed tools and test clients. -->
+    <WinUIArchitecture>$(Platform.ToLowerInvariant())</WinUIArchitecture>
+    <WinUIArchitecture Condition="'$(Platform)' == 'Win32'">x86</WinUIArchitecture>
+    <WinUIArchitecture Condition="'$(MSBuildProjectExtension)' == '.csproj'">x64</WinUIArchitecture>
+    <WinUIOutputConfiguration>$(Configuration)</WinUIOutputConfiguration>
+    <WinUIOutputConfiguration Condition="'$(WinUILifetimePublish)' == 'true'">$(WinUILifetimeConfiguration)</WinUIOutputConfiguration>
+    <WinUIOutput>$(WinUIRoot)$(WinUIArchitecture)\$(WinUIOutputConfiguration)\</WinUIOutput>
+    <WinUIHostBin>$(WinUIRoot)x64\$(WinUIOutputConfiguration)\bin\</WinUIHostBin>
     <WinUIBin>$(WinUIOutput)bin\</WinUIBin>
     <WinUIObj>$(WinUIOutput)obj\$(MSBuildProjectName)\</WinUIObj>
     <!-- Publish the NativeAOT client without replacing the JIT restore or outputs. -->
@@ -33,8 +41,8 @@
     <WinUICache>$([MSBuild]::EnsureTrailingSlash('$(RestorePackagesPath)'))</WinUICache>
     <WinUIDirectory>$(WinUIRepository)eng\build\</WinUIDirectory>
     <WinUICandidate>$(WinUIOutput)candidate\</WinUICandidate>
-    <WinUITools>$(WinUIBin)WinUI.Compiler\</WinUITools>
-    <WinUICodeGen>$(WinUIBin)WinUI.CodeGen\WinUI.CodeGen.dll</WinUICodeGen>
+    <WinUITools>$(WinUIHostBin)WinUI.Compiler\</WinUITools>
+    <WinUICodeGen>$(WinUIHostBin)WinUI.CodeGen\WinUI.CodeGen.dll</WinUICodeGen>
     <WinUIMetadata>$(WinUIOutput)metadata\</WinUIMetadata>
     <WinUIClient>$(WinUIOutput)client\</WinUIClient>
     <WinUIResources>$(WinUIOutput)resources\</WinUIResources>

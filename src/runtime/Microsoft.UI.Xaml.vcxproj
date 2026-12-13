@@ -4,6 +4,7 @@
     <ProjectGuid>{01F4232E-27BD-4D0A-BDFB-9A9739F2A4FC}</ProjectGuid>
     <Keyword>Win32Proj</Keyword>
     <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <WinUINativeProduct>true</WinUINativeProduct>
   </PropertyGroup>
   <Import Project="..\..\eng\build\Native.Default.props" />
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
@@ -26,6 +27,10 @@
       <ProcessorNumber Condition="'$(WinUICompileProcesses)' == ''">4</ProcessorNumber>
       <ProcessorNumber Condition="'$(WinUICompileProcesses)' != ''">$(WinUICompileProcesses)</ProcessorNumber>
     </ClCompile>
+    <Link Condition="'$(Platform)' == 'Win32'">
+      <!-- The loader looks up the undecorated entry point even on x86 (__stdcall). -->
+      <AdditionalOptions>/EXPORT:DllGetActivationFactory=_DllGetActivationFactory@8 %(AdditionalOptions)</AdditionalOptions>
+    </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="lifetime\Lifetime.cpp">

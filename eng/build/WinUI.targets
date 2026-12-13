@@ -1,7 +1,10 @@
 <!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
 <Project>
   <Target Name="ValidateWinUIConfiguration" BeforeTargets="PrepareForBuild">
-    <Error Condition="'$(Platform)' != 'x64'" Text="Select x64 for the M3 candidate." />
+    <Error Condition="'$(WinUINativeProduct)' == 'true' and '$(Platform)' != 'x64' and '$(Platform)' != 'Win32' and '$(Platform)' != 'ARM64'"
+           Text="Select x64, x86 (Win32 in VC++), or ARM64 in WinUI.slnx." />
+    <Error Condition="'$(WinUINativeProduct)' != 'true' and '$(Platform)' != 'x64'"
+           Text="$(MSBuildProjectName) runs on x64. Use WinUI.slnx for cross-compilation and the x64 solution platform to run tests or samples." />
     <Error Condition="!Exists('$(WinUISdkBin)midlrt.exe')" Text="Install Windows SDK $(WinUISdkVersion)." />
   </Target>
   <!-- Keep NuGet's restore inputs for Rebuild. Standard Clean does not know

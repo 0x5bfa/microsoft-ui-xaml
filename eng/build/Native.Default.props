@@ -6,6 +6,18 @@
     <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
     <ProjectConfiguration Include="ReleaseFinal|x64"><Configuration>ReleaseFinal</Configuration><Platform>x64</Platform></ProjectConfiguration>
   </ItemGroup>
+  <!-- Only the native product and its metadata/projection projects cross-compile.
+       VC++ names the x86 solution platform Win32. Keep x64 first as the default. -->
+  <ItemGroup Label="ProjectConfigurations" Condition="'$(WinUINativeProduct)' == 'true'">
+    <ProjectConfiguration Include="Debug|Win32"><Configuration>Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="DebugFinal|Win32"><Configuration>DebugFinal</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="ReleaseFinal|Win32"><Configuration>ReleaseFinal</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|ARM64"><Configuration>Debug</Configuration><Platform>ARM64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="DebugFinal|ARM64"><Configuration>DebugFinal</Configuration><Platform>ARM64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64"><Configuration>Release</Configuration><Platform>ARM64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="ReleaseFinal|ARM64"><Configuration>ReleaseFinal</Configuration><Platform>ARM64</Platform></ProjectConfiguration>
+  </ItemGroup>
   <PropertyGroup>
     <WinUICandidateProject>true</WinUICandidateProject>
     <DirectoryBuildPropsPath>$(MSBuildThisFileDirectory)..\..\Directory.Build.props</DirectoryBuildPropsPath>
