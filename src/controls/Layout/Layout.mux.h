@@ -21,7 +21,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         int32_t logItemIndex{ -1 }, firstRealized{ -1 }, lastRealized{ -1 };
         Controls::FlowLayoutAnchorInfo anchorInfo{ -1, -1. };
         std::optional<Order> forcedOrder;
-        void SetLayoutAnchorInfoDbg(int index, double offset) { anchorInfo = { index, offset }; }
+        void SetLayoutAnchorInfoDbg(int index, double offset);
         Order IndexBasedLayoutOrientation() { return forcedOrder.value_or(order); }
         void SetIndexBasedLayoutOrientation(Order value) { order = value; }
         void InvalidateMeasure();

@@ -3,6 +3,7 @@
 
 #include "Runtime.h"
 #include "controls/Layout/Layout.mux.h"
+#include "controls/LayoutsTestHooks/LayoutsTestHooks.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
@@ -52,5 +53,16 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         raise<winrt::Windows::Foundation::TypedEventHandler<Controls::Layout, Object>>(
             L"Microsoft.UI.Xaml.Controls.Layout.ArrangeInvalidated", get_strong().as<Controls::Layout>(), Object{ nullptr });
+    }
+
+    void Layout::SetLayoutAnchorInfoDbg(int index, double offset)
+    {
+        using Hooks = UI::Private::Controls::implementation::LayoutsTestHooks;
+        auto previous = anchorInfo;
+        anchorInfo = { index, offset };
+        if (previous.Index != index && Hooks::onLayoutAnchorIndexChanged)
+            Hooks::onLayoutAnchorIndexChanged(get_strong().as<Controls::Layout>(), nullptr);
+        if (previous.Offset != offset && Hooks::onLayoutAnchorOffsetChanged)
+            Hooks::onLayoutAnchorOffsetChanged(get_strong().as<Controls::Layout>(), nullptr);
     }
 }

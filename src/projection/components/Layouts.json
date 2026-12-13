@@ -8,5 +8,10 @@
   "Controls.ItemCollectionTransitionProgress": "*",
   "Controls.ItemCollectionTransitionCompletedEventArgs": "*",
   "Controls.ItemCollectionTransitionProvider": "*",
-  "Controls.LinedFlowLayoutItemCollectionTransitionProvider": "*"
+  "Controls.LinedFlowLayoutItemCollectionTransitionProvider": "*",
+  "Controls.LinedFlowLayout": "RequestedRangeStartIndex RequestedRangeLength InvalidateItemsInfo LockItemToLine",
+  "Controls.LinedFlowLayoutItemsInfoRequestedEventArgs": "*",
+  "Microsoft.UI.Private.Controls.LayoutsTestHooksLinedFlowLayoutInvalidatedEventArgs": "*",
+  "Microsoft.UI.Private.Controls.LayoutsTestHooksLinedFlowLayoutItemLockedEventArgs": "*",
+  "Microsoft.UI.Private.Controls.LayoutsTestHooks": "*"
 }

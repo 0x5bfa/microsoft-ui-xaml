@@ -18,7 +18,20 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void ElementManager::ResetIsVirtualizingContextCache()
     {
+        // A context initialized off-tree may acquire a finite viewport later.
+        // Drop the old bounds before switching between direct and indexed access.
+        auto previous = m_isVirtualizingContext;
         m_isVirtualizingContext.reset();
+        if (previous && IsVirtualizingContext() != *previous)
+        {
+            if (*previous)
+            {
+                m_isVirtualizingContext = true;
+                ClearRealizedRange();
+                m_isVirtualizingContext = false;
+            }
+            m_realizedElementLayoutBounds.clear();
+        }
     }
 
     void ElementManager::OnBeginMeasure(const ScrollOrientation& orientation)
