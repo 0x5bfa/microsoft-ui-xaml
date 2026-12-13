@@ -87,10 +87,19 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
                 if (!owner) throw hresult_invalid_argument(name);
             }
             if (auto value = Animation::Storyboard::GetTargetProperty(item); !value.empty()) path = value;
-            if (auto group = item.try_as<Animation::Storyboard>())
+            Animation::TimelineCollection generated{ nullptr };
+            if (auto group = item.try_as<Animation::Storyboard>()) generated = group.Children();
+            else if (auto custom = item.try_as<Animation::IThemeAnimationBaseOverrides>())
+            {
+                BOOL animate = TRUE;
+                SystemParametersInfoW(SPI_GETCLIENTAREAANIMATION, 0, &animate, 0);
+                generated = Animation::TimelineCollection();
+                custom.CreateTimelinesInternal(!animate, generated);
+            }
+            if (generated)
             {
                 ancestors.push_back(item);
-                for (auto const& child : group.Children())
+                for (auto const& child : generated)
                 {
                     track.children.push_back(build(child, scope, owner, path, ancestors));
                     track.duration = std::max(track.duration, track.children.back().end());

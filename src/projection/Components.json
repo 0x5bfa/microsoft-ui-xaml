@@ -209,6 +209,7 @@
   "Media.Animation.ObjectKeyFrameCollection": "*",
   "Media.Animation.TimelineCollection": "*",
   "Media.Animation.Storyboard": "Children Seek Stop Begin Pause Resume GetCurrentState GetCurrentTime SeekAlignedToLastTick SkipToFill SetTarget",
+  "Media.Animation.ThemeAnimationBase": "CreateTimelinesInternal",
   "Media.Animation.TransitionCollection": "*",
   "Media.Animation.AddDeleteThemeTransition": "@auto",
   "Media.Animation.RepositionThemeTransition": "",
