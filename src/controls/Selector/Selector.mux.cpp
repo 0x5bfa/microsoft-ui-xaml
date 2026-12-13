@@ -25,7 +25,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 
         auto event_items(Selector::Values const& values)
         {
-            auto list = make<mux::runtime::ObjectVector<IInspectable>>();
+            auto list = make<mux::runtime::ObjectVector<mux::runtime::Object>>();
             list.ReplaceAll(values);
             return list;
         }
