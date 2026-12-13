@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include <winrt/Microsoft.UI.Composition.Interactions.h>
 #include "Controls.ScrollViewer.mux.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
@@ -31,6 +32,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         static bool DefaultIsZoomInertiaEnabled() { return true; }
         static bool DefaultBringIntoViewOnFocusChange() { return true; }
         static auto DefaultZoomMode() { return Controls::ZoomMode::Enabled; }
+        ~ScrollViewer();
         Peer OnCreateAutomationPeer() override;
         Object initial(Property const&) override;
         void OnKeyDown(Input::KeyRoutedEventArgs const&) override;
@@ -46,6 +48,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Rect viewport{ 0, 0, INFINITY, INFINITY };
         Size measure_content(Visual const&, Size, bool horizontal, bool vertical);
         Size arrange_content(Visual const&, Size);
+        void OnPointerPressed(Input::PointerRoutedEventArgs const&) override;
         void OnPointerWheelChanged(Input::PointerRoutedEventArgs const&) override;
         Visual CurrentAnchor();
         void RegisterAnchorCandidate(Visual const&);
@@ -62,8 +65,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         UI::Dispatching::DispatcherQueueTimer timer{ nullptr };
         void apply(View const&, View const&, bool intermediate, bool inertia);
         void sync_bars();
+        struct Interaction;
+        UI::Composition::Interactions::InteractionTracker tracker{ nullptr };
+        UI::Composition::Interactions::IInteractionTrackerOwner interaction{ nullptr };
+        UI::Composition::Interactions::VisualInteractionSource input{ nullptr };
+        UI::Composition::CompositionPropertySet boundsData{ nullptr };
+        void sync_input();
+        bool manipulating();
         std::optional<double> dragStart[2];
-        double snap(bool horizontal, double position, std::optional<double> origin = std::nullopt);
+        double snap(bool horizontal, double position, std::optional<double> origin = std::nullopt, float scale = 0);
         float snap_zoom(float factor, float origin);
         bool zoom_at(float factor, double x, double y);
         void from_bar(bool horizontal, Primitives::ScrollEventArgs const&);

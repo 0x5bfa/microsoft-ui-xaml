@@ -121,6 +121,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             node(child).layoutScale = scale;
             child.Arrange({ -float(HorizontalOffset()), -float(VerticalOffset()), width / scale, height / scale });
         }
+        sync_input();
         return size;
     }
 
@@ -231,8 +232,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
     }
 
-    double ScrollViewer::snap(bool horizontal, double position, std::optional<double> origin)
+    double ScrollViewer::snap(bool horizontal, double position, std::optional<double> origin, float scale)
     {
+        if (!scale) scale = ZoomFactor();
         auto mode = horizontal ? HorizontalSnapPointsType() : VerticalSnapPointsType();
         auto info = Content().try_as<Primitives::IScrollSnapPointsInfo>();
         if (mode == SnapPointsType::None || !info) return position;
@@ -246,7 +248,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         double best = INFINITY, result = position;
         auto consider = [&](double value)
         {
-            auto point = value * ZoomFactor() - shift;
+            auto point = value * scale - shift;
             if (single && (point - current) * (position - current) <= 0) return;
             auto distance = std::abs(point - (single ? current : position));
             if (distance < best) { best = distance; result = point; }
@@ -257,7 +259,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             auto interval = info.GetRegularSnapPoints(axis, alignment, first);
             if (interval > 0)
             {
-                auto index = std::floor((((single ? current : position) + shift) / ZoomFactor() - first) / interval);
+                auto index = std::floor((((single ? current : position) + shift) / scale - first) / interval);
                 for (int i = -1; i <= 1; ++i) consider(first + std::max(0., index + i) * interval);
             }
         }
