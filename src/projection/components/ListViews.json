@@ -20,5 +20,11 @@
   "Controls.GridViewItem": "TemplateSettings",
   "Controls.Primitives.GridViewItemPresenter": "",
   "Automation.Peers.GridViewItemAutomationPeer": "",
-  "Controls.RevealListViewItemPresenter": ""
+  "Controls.RevealListViewItemPresenter": "",
+  "Controls.ListViewBaseHeaderItem": "",
+  "Automation.Peers.ListViewBaseHeaderItemAutomationPeer": "",
+  "Controls.ListViewHeaderItem": "",
+  "Automation.Peers.ListViewHeaderItemAutomationPeer": "",
+  "Controls.GridViewHeaderItem": "",
+  "Automation.Peers.GridViewHeaderItemAutomationPeer": ""
 }
