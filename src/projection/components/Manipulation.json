@@ -1,0 +1,11 @@
+{
+  "Input.InertiaExpansionBehavior": "*",
+  "Input.InertiaRotationBehavior": "*",
+  "Input.InertiaTranslationBehavior": "*",
+  "Input.ManipulationPivot": "*",
+  "Input.ManipulationStartingRoutedEventArgs": "*",
+  "Input.ManipulationStartedRoutedEventArgs": "*",
+  "Input.ManipulationDeltaRoutedEventArgs": "*",
+  "Input.ManipulationCompletedRoutedEventArgs": "*",
+  "Input.ManipulationInertiaStartingRoutedEventArgs": "*"
+}
