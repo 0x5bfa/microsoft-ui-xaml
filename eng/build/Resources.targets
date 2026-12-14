@@ -122,7 +122,8 @@
   <Target Name="GenerateWinUIResourcePri" DependsOnTargets="GenerateWinUIResourceLanguages;StageWinUIResourceFiles"
           Inputs="$(_WinUIResourceTargets);$(_WinUIResourceRoot)GenerateWinUIPriConfig.cs;$(_WinUIResourceRoot)ResourceInputs.props;$(WinUISdkBin)makepri.exe;$(_WinUIResourceObj)strings.txt;@(_WinUIString);@(_WinUIFrameworkString);@(_WinUIResourceFiles->'$(_WinUIResourceNative)%(RelativePath)')"
           Outputs="@(_WinUIResourceIndex->'$(_WinUIResourceNative)%(RelativePath)')">
-    <GenerateWinUIPriConfig OutputRoot="$(_WinUIResourceObj)" NativeRoot="$(_WinUIResourceNative)" Indexes="@(_WinUIResourceIndex)" Strings="@(_WinUIString);@(_WinUIFrameworkString)" Pages="@(_WinUIResourcePage)" Assets="@(_WinUIAsset)" />
+    <GenerateWinUIPriConfig OutputRoot="$(_WinUIResourceObj)" NativeRoot="$(_WinUIResourceNative)" SourceRoot="$(_WinUIControls)"
+                            Indexes="@(_WinUIResourceIndex)" Strings="@(_WinUIString);@(_WinUIFrameworkString)" Pages="@(_WinUIResourcePage)" Assets="@(_WinUIAsset)" />
     <Exec Command="&quot;$(WinUISdkBin)makepri.exe&quot; new /pr &quot;$(_WinUIResourceNative).&quot; /cf &quot;$(_WinUIResourceObj)%(_WinUIResourceIndex.Group)\priconfig.xml&quot; /in &quot;%(_WinUIResourceIndex.Map)&quot; /of &quot;$(_WinUIResourceNative)%(_WinUIResourceIndex.RelativePath)&quot; /o" />
   </Target>
 

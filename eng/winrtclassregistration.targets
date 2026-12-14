@@ -51,7 +51,7 @@
     <GenerateWinRTClassRegistrations
       WinMDs="@(WinMdsForClassRegistration)"
       DefaultImplementationDll="Microsoft.UI.Xaml.dll"
-      Metadata_Dirs="$(WindowsSDK_MetadataPathVersioned);$(LiftedIxpWinmdPath)"
+      Metadata_Dirs="$(WindowsSDK_MetadataPathVersioned);$(LiftedIxpWinmdPath);$(MergedWinmdOutputLocation)"
       OutputFilename="$(OutDir)LiftedWinRTClassRegistrations.xml">
       <Output TaskParameter="MSBuildProcessId" ItemName="MSBuildProcessIdsToKill"/>
     </GenerateWinRTClassRegistrations>

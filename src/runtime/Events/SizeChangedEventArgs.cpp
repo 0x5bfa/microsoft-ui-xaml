@@ -5,7 +5,7 @@
 #include "SizeChangedEventArgs.h"
 #include "RoutedEventArgs.g.h"
 
-#undef WINRT_LEAN_AND_MEAN
+#include "WinRT/RuntimeInterface.h"
 #include <winrt/Microsoft.UI.Xaml.h>
 #include "RuntimeEventInterface.h"
 
@@ -15,7 +15,7 @@ namespace DirectUI
     {
         using ProjectedEvent = winrt::Microsoft::UI::Xaml::SizeChangedEventArgs;
         using ProjectedInterface = winrt::Microsoft::UI::Xaml::ISizeChangedEventArgs;
-        static_assert(winrt::guid_of<ProjectedEvent>() == winrt::guid{ __uuidof(xaml::ISizeChangedEventArgs) });
+        static_assert(MatchesRuntimeInterface<ProjectedEvent, xaml::ISizeChangedEventArgs>());
 
         class SizeChangedEventArgs : public RoutedEventArgs
         {

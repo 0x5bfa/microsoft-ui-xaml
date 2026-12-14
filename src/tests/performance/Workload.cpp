@@ -1,7 +1,7 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
-#include "Workload.h"
+#include "ScrollInput.h"
 #include <psapi.h>
 #include <fstream>
 #include <winrt/Windows.Foundation.h>
@@ -12,6 +12,7 @@
 #include <winrt/Microsoft.UI.Dispatching.h>
 #include <winrt/Microsoft.UI.Xaml.h>
 #include <winrt/Microsoft.UI.Xaml.Controls.h>
+#include <winrt/Microsoft.UI.Xaml.Controls.Primitives.h>
 #include <winrt/Microsoft.UI.Xaml.Hosting.h>
 
 using namespace winrt;
@@ -74,7 +75,8 @@ namespace
         return rows;
     }
 
-    void scroll(xaml::FrameworkElement const& root, Items const& rows, bool horizontal)
+    void scroll(xaml::FrameworkElement const& root, Items const& rows, bool horizontal,
+        HWND window, std::wstring const& input)
     {
         auto control = root.as<controls::Grid>().Children().GetAt(0);
         auto viewer = control.try_as<controls::ScrollViewer>();
@@ -101,6 +103,7 @@ namespace
         // Match ScrollingScenario's three activations, then five line and ten page
         // operations in both directions, starting at each end of the data set.
         auto row = rows.GetAt(0).as<Items>();
+        if (input != L"Direct") return scroll_input(window, input, horizontal, root, viewer, row);
         for (int i = 1; i <= 3; ++i)
         {
             row.SetAt(3, box_value(to_hstring(i)));
@@ -175,7 +178,7 @@ namespace
         }
     }
 
-    void measure(std::wstring const& scenario, Measurement& result)
+    void measure(std::wstring const& scenario, Measurement& result, std::wstring const& input)
     {
         WNDCLASSW type{};
         type.hInstance = GetModuleHandleW(nullptr);
@@ -201,12 +204,13 @@ namespace
                 viewer.Content().as<controls::ItemsRepeater>().ItemsSource(rows);
             else control.as<controls::ListViewBase>().ItemsSource(rows);
         }
+        if (!rows && input != L"Direct") throw hresult_invalid_argument(L"Input requires a scrolling scenario.");
         source.Content(root);
         check_bool(GetClientRect(window, &bounds));
         auto bridge = source.SiteBridge();
         bridge.MoveAndResize({ 0, 0, bounds.right, bounds.bottom });
         bridge.Show();
-        ShowWindow(window, SW_SHOWNOACTIVATE);
+        ShowWindow(window, input == L"Direct" ? SW_SHOWNOACTIVATE : SW_SHOW);
         // No polling timer: the first completed layout may arrive during ShowWindow.
         while (!root.IsLoaded() || root.ActualWidth() <= 0 || root.ActualHeight() <= 0 ||
             !root.XamlRoot() || !root.XamlRoot().ContentIsland().IsConnected()) dispatch();
@@ -215,7 +219,7 @@ namespace
         if (rows)
         {
             auto start = tick();
-            scroll(root, rows, !scenario.starts_with(L"Vertical"));
+            scroll(root, rows, !scenario.starts_with(L"Vertical"), window, input);
             result.work = tick() - start;
         }
 
@@ -229,14 +233,14 @@ namespace
     }
 }
 
-void execute(std::wstring const& scenario, Measurement& result)
+void execute(std::wstring const& scenario, Measurement& result, std::wstring const& input)
 {
     init_apartment(apartment_type::single_threaded);
     {
         auto queue = Microsoft::UI::Dispatching::DispatcherQueueController::CreateOnCurrentThread();
         {
             auto manager = xaml::Hosting::WindowsXamlManager::InitializeForCurrentThread();
-            measure(scenario, result);
+            measure(scenario, result, input);
             manager.Close();
         }
         queue.ShutdownQueue();

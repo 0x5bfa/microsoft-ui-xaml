@@ -10,14 +10,12 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     struct DataTemplate : generated::DataTemplateT<DataTemplate>
     {
         DataTemplate() = default;
-#ifdef MUX_PRERELEASE
         explicit DataTemplate(Xaml::DataTemplateElementFactory const& factory)
         {
             if (!factory) throw hresult_invalid_argument();
             callback.set(factory);
         }
         mux::runtime::tracker_ref<Xaml::DataTemplateElementFactory> callback{ tracking };
-#endif
         std::function<Xaml::UIElement()> build;
         Xaml::DependencyObject LoadContent();
         Xaml::UIElement GetElement(Xaml::ElementFactoryGetArgs const&);

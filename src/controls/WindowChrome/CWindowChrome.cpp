@@ -602,7 +602,7 @@ _Check_return_ HRESULT CWindowChrome::SetDragRegion(RECT rf)
 
     captionRegions.push_back(m_scaledDragRegionCached);
 
-    IFC_RETURN(m_nonClientPointerSource->SetRegionRects(mui::NonClientRegionKind_Caption, captionRegions.size(), captionRegions.data()));
+    IFC_RETURN(m_nonClientPointerSource->SetRegionRects(mui::NonClientRegionKind_Caption, static_cast<UINT32>(captionRegions.size()), captionRegions.data()));
     
     m_dragRegionCached = rf;
     m_enabledDragCached = m_enabledDrag;

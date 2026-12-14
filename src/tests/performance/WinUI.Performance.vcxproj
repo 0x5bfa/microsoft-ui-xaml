@@ -24,6 +24,7 @@
     <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
     <LocalDebuggerCommandArguments>MinApp 1 30000 "$(WinUIOutput)results\performance" "$(Configuration)"</LocalDebuggerCommandArguments>
     <PerfResults Condition="'$(PerfResults)' == ''">$(WinUIOutput)results\performance</PerfResults>
+    <PerfInput Condition="'$(PerfInput)' == ''">Direct</PerfInput>
     <PerfScrollTimeoutMs Condition="'$(PerfScrollTimeoutMs)' == ''">120000</PerfScrollTimeoutMs>
     <LaunchCount Condition="'$(LaunchCount)' == ''">1</LaunchCount>
     <PerfTimeoutMs Condition="'$(PerfTimeoutMs)' == '' and '$(WinUIDebug)' != 'true'">3000</PerfTimeoutMs>
@@ -44,6 +45,8 @@
   <ItemGroup>
     <ClCompile Include="Main.cpp" />
     <ClCompile Include="Workload.cpp" />
+    <ClCompile Include="ScrollInput.cpp" />
+    <ClInclude Include="ScrollInput.h" />
     <ClInclude Include="Workload.h" />
     <XamlPage Include="MinApp.xaml;ButtonApp.xaml;TextBlockApp.xaml;HelloWorldApp.xaml;NavApp.xaml" Suite="Lifecycle" />
     <XamlPage Include="BlankUserControl.xaml;ButtonUserControl.xaml;CommandBarUserControl.xaml;ExampleUserControl.xaml;ListViewUserControl.xaml;TextBoxUserControl.xaml;TreeViewUserControl.xaml" Suite="Islands" />
@@ -99,14 +102,18 @@
   <Target Name="RunMeasurements">
     <ItemGroup>
       <SelectedScenario Include="@(RunScenario)" Condition="'$(PerfScenario)' == '' or '$(PerfScenario)' == '%(RunScenario.Filename)'">
+        <Input>Direct</Input>
+        <Input Condition="'%(RunScenario.Suite)' == 'Scrolling'">$(PerfInput)</Input>
         <Timeout>$(PerfTimeoutMs)</Timeout>
         <Timeout Condition="'%(RunScenario.Suite)' == 'Scrolling'">$(PerfScrollTimeoutMs)</Timeout>
       </SelectedScenario>
     </ItemGroup>
     <Error Condition="'@(SelectedScenario)' == ''" Text="No matching performance scenario for '$(PerfScenario)'." />
+    <Error Condition="'$(PerfInput)' != 'Direct' and '@(SelectedScenario->WithMetadataValue('Suite', 'Scrolling'))' == ''"
+           Text="PerfInput requires a scrolling scenario." />
     <MakeDir Directories="$(PerfResults)" />
     <Exec WorkingDirectory="$(OutDir)"
-          Command="&quot;$(TargetPath)&quot; %(SelectedScenario.Filename) &quot;$(LaunchCount)&quot; &quot;%(SelectedScenario.Timeout)&quot; &quot;$(PerfResults)\.&quot; &quot;$(Configuration)&quot;" />
+          Command="&quot;$(TargetPath)&quot; %(SelectedScenario.Filename) &quot;$(LaunchCount)&quot; &quot;%(SelectedScenario.Timeout)&quot; &quot;$(PerfResults)\.&quot; &quot;$(Configuration)&quot; &quot;%(SelectedScenario.Input)&quot;" />
   </Target>
   <Import Project="Profiles.targets" />
 </Project>

@@ -205,6 +205,16 @@ namespace mux::runtime::markup
                 return box_value(xaml::GridLength{ length, star ? xaml::GridUnitType::Star : xaml::GridUnitType::Pixel });
             }
             if (target == name_of<wf::TimeSpan>() || target == L"TimeSpan") return box_value(time_span(text));
+            if (target == name_of<xaml::Media::Animation::KeySpline>())
+            {
+                auto values = components(text);
+                if (values.size() != 4 || std::any_of(values.begin(), values.end(), [](double v) { return v < 0 || v > 1; }))
+                    throw hresult_invalid_argument();
+                xaml::Media::Animation::KeySpline spline;
+                spline.ControlPoint1({ float(values[0]), float(values[1]) });
+                spline.ControlPoint2({ float(values[2]), float(values[3]) });
+                return spline;
+            }
             if (target == name_of<xaml::Media::Animation::KeyTime>())
                 return box_value(xaml::Media::Animation::KeyTime{ time_span(text) });
             if (target == name_of<xaml::Duration>())

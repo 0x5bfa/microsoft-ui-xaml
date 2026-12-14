@@ -473,6 +473,21 @@ namespace mux::runtime
             if (auto setter = owner.try_as<xaml::Setter>(); setter && setter.Property() && field.Name() == L"Value")
                 type = markup::target_member(setter.Property()).Type();
             if (auto text = value.try_as<hstring>()) return markup::syntax::typed_literal(type, *text, baseUri);
+            if (type && type.FullName() == name_of<xaml::Duration>())
+                if (auto span = value.try_as<winrt::Windows::Foundation::TimeSpan>())
+                    return box_value(xaml::Duration{ *span, xaml::DurationType::TimeSpan });
+            if (type && type.FullName() == name_of<xaml::Media::Animation::KeyTime>())
+            {
+                using Duration = winrt::Windows::Foundation::TimeSpan;
+                if (auto span = value.try_as<Duration>()) return box_value(xaml::Media::Animation::KeyTime{ *span });
+                if (auto number = value.try_as<double>())
+                {
+                    auto ticks = std::chrono::duration<double, Duration::period>(std::chrono::duration<double>(*number)).count();
+                    if (!(ticks >= 0 && ticks < double(std::numeric_limits<int64_t>::max())))
+                        throw hresult_invalid_argument(L"Invalid XBF key time");
+                    return box_value(xaml::Media::Animation::KeyTime{ Duration(static_cast<int64_t>(ticks)) });
+                }
+            }
             // XBF stores both Single and Double as a 32-bit float. The reader
             // normally boxes a Double, so restore Single for typed WinRT setters.
             if (type && (type.FullName() == L"Single" || type.FullName() == L"Windows.Foundation.IReference`1<Single>"))
@@ -892,9 +907,15 @@ namespace mux::runtime
                 {
                     // Validate the offset now, but expand only a selected state.
                     auto start = stream(index, offset);
-                    state->readStoryboard = [self = shared_from_this(), start](State& owner)
+                    state->readStoryboard = [self = shared_from_this(), start, scope](State& owner, Control const& control)
                     {
-                        self->storyboard(start, owner);
+                        auto original = owner.changes.size();
+                        try { self->storyboard(start, owner); }
+                        catch (hresult_not_implemented const&)
+                        {
+                            owner.changes.resize(original);
+                            owner.Storyboard(self->run(start, nullptr, control, scope, true).as<xaml::Media::Animation::Storyboard>());
+                        }
                     };
                 }
                 else if (hasStoryboard != 1) throw hresult_invalid_argument();
@@ -1392,7 +1413,17 @@ namespace mux::runtime
                 {
                     auto id = nodes.read<uint16_t>();
                     auto key = constant(nodes);
-                    if (!replaced(id)) set(current(), id, lookup(dictionaries(stack, outer), key));
+                    if (!replaced(id))
+                    {
+                        auto target = current();
+                        auto field = member_info(id);
+                        auto value = lookup(dictionaries(stack, outer), key);
+                        auto type = field ? field.Type() : nullptr;
+                        if (type && (type.FullName() == name_of<xaml::Duration>() ||
+                            type.FullName() == name_of<xaml::Media::Animation::KeyTime>()))
+                            value = member_value(target, field, value);
+                        set(target, id, value);
+                    }
                     break;
                 }
                 case 31:

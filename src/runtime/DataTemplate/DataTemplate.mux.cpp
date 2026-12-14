@@ -12,11 +12,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     {
         tracking.check_thread();
         Xaml::UIElement root{ nullptr };
-#ifdef MUX_PRERELEASE
         if (auto factory = callback.get()) root = factory();
-        else
-#endif
-        if (build) root = build();
+        else if (build) root = build();
         if (auto element = root.try_as<Xaml::FrameworkElement>()) get_self<FrameworkElement>(element)->scopeRoot = true;
         return root;
     }

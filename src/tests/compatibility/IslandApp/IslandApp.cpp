@@ -21,6 +21,10 @@
 #include <winrt/Microsoft.UI.Xaml.h>
 #include <winrt/Microsoft.UI.Xaml.Hosting.h>
 #include <winrt/Microsoft.UI.Xaml.Controls.h>
+#include <winrt/Microsoft.UI.Xaml.Controls.Charts.h>
+#ifdef MUX_PRERELEASE
+#include <winrt/Microsoft.UI.Xaml.Controls.Tabular.h>
+#endif
 #include <winrt/Microsoft.UI.Xaml.Data.h>
 #include <winrt/Microsoft.UI.Xaml.Input.h>
 #include <winrt/Windows.System.h>
@@ -31,11 +35,12 @@
 #include <winrt/Microsoft.UI.Xaml.Media.h>
 #include <winrt/Microsoft.UI.Xaml.Media.Imaging.h>
 #include <winrt/Microsoft.UI.Xaml.Markup.h>
+#include <winrt/Microsoft.UI.Xaml.XamlTypeInfo.h>
 #include <winrt/Windows.UI.Xaml.Interop.h>
 #include <thread>
 #include <atomic>
 #include <cstdio>
-#include "../DeploymentContext.h"
+#include "DeploymentComponents.h"
 
 using namespace winrt;
 namespace xaml = Microsoft::UI::Xaml;
@@ -102,6 +107,8 @@ namespace
 
     void navigation(bool automation);
     void button_states(bool implicit);
+    void deployment_charts();
+    void deployment_tabular();
 
     struct App : xaml::ApplicationT<App, xaml::Markup::IXamlMetadataProvider>
     {
@@ -248,6 +255,8 @@ namespace
                 try
                 {
                     if (scenario == L"resources") verify_resources();
+                    if (scenario == L"charts") deployment_charts();
+                    if (scenario == L"tabular") deployment_tabular();
                     if (scenario == L"navigation" || scenario == L"selection") navigation(scenario == L"selection");
                     if (scenario == L"states" || scenario == L"implicit") button_states(scenario == L"implicit");
                 }
@@ -276,7 +285,8 @@ namespace
             CHECK(xaml::Application::Current());
         });
         CHECK(!xaml::Application::Current());
-        if (scenario == L"metadata" || scenario == L"resources" || scenario == L"navigation" || scenario == L"selection" || scenario == L"states" || scenario == L"implicit")
+        if (scenario == L"metadata" || scenario == L"resources" || scenario == L"charts" || scenario == L"tabular" ||
+            scenario == L"navigation" || scenario == L"selection" || scenario == L"states" || scenario == L"implicit")
         {
             // The legacy process-wide metadata cache can still own the outer after
             // the queue has stopped. Preserve the release point in the trace.
@@ -354,6 +364,8 @@ namespace
 
         ~Island() { if (hwnd) DestroyWindow(hwnd); }
     };
+
+#include "DeploymentViews.inl"
 
     struct Thread
     {
@@ -1169,9 +1181,21 @@ int wmain(int argc, wchar_t** argv) try
         test::automation::inspect_window(reinterpret_cast<HWND>(std::stoull(argv[2])));
         return 0;
     }
-    bool deployed = argc == 3 && std::wstring_view(argv[2]) == L"--deployment";
+    bool component = argc > 4 && std::wstring_view(argv[1]) == L"--component";
+    bool deployed = component || (argc == 3 && std::wstring_view(argv[2]) == L"--deployment");
     test::DeploymentContext deployment(deployed);
     init_apartment(apartment_type::single_threaded);
+    if (component)
+    {
+        test::component_factories(deployment, argv[3], argc - 4, argv + 4);
+        if (std::wstring_view(argv[3]) != L"absent")
+            test::component_themes(std::wstring_view(argv[2]) == L"charts" ?
+                L"Microsoft.UI.Xaml.Controls.Charts" : L"Microsoft.UI.Xaml.Controls.Tabular");
+        deployment.verify();
+        clear_factory_cache();
+        uninit_apartment();
+        return 0;
+    }
     if (argc == 3 && !deployed)
     {
         auto module = check_pointer(LoadLibraryW(argv[2]));
@@ -1179,7 +1203,9 @@ int wmain(int argc, wchar_t** argv) try
         winrt_activation_handler = activate;
     }
     auto scenario = std::wstring_view(argv[1]);
-    if (scenario == L"app" || scenario == L"metadata" || scenario == L"themes" || scenario == L"resources" || scenario == L"navigation" || scenario == L"selection" || scenario == L"states" || scenario == L"implicit") application(scenario);
+    if (scenario == L"app" || scenario == L"metadata" || scenario == L"themes" || scenario == L"resources" ||
+        scenario == L"navigation" || scenario == L"selection" || scenario == L"states" || scenario == L"implicit" ||
+        (deployed && (scenario == L"charts" || scenario == L"tabular"))) application(scenario);
     else if (scenario == L"pixels") pixels();
     else if (scenario == L"reconnect") reconnect();
     else if (scenario == L"keyboard") keyboard();

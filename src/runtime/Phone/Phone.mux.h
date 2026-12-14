@@ -14,4 +14,5 @@ namespace mux::runtime::phone
         xaml::Controls::DatePicker const& source, xaml::FrameworkElement const& target);
     wf::IAsyncOperation<wf::IReference<wf::TimeSpan>> XamlControlsGetTimePickerSelection(
         xaml::Controls::TimePicker const& source, xaml::FrameworkElement const& target);
+    wf::IAsyncOperation<int32_t> XamlControlsGetListPickerSelection(xaml::Controls::ComboBox const& source);
 }

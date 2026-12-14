@@ -305,7 +305,7 @@ Cleanup:
 
 _Check_return_ HRESULT CRichTextBlock::RaiseContextMenuOpening(_In_ XFLOAT cursorLeft, _In_ XFLOAT cursorTop, _Out_ bool& handled)
 {
-    return (TextControlHelper::OnContextMenuOpeningHandler<IRichTextBlock, RichTextBlock>(this, cursorLeft, cursorTop, handled));
+    return (TextControlHelper::OnContextMenuOpeningHandler<xaml_controls::IRichTextBlock, RichTextBlock>(this, cursorLeft, cursorTop, handled));
 }
 
 _Check_return_ HRESULT CRichTextBlock::EnqueueSelectionFlyoutUpdate()

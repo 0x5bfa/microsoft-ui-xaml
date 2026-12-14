@@ -159,18 +159,24 @@ namespace mux::runtime
                 gradient.ColorStops().Append(compositor.CreateColorGradientStop(stop.offset, stop.color));
             brush = gradient;
         }
-        winrt::Microsoft::UI::Composition::Visual visual{ nullptr };
-        if (fill.layer == Layer::Outer && !fill.rounded())
+        CompositionPathGeometry geometry{ nullptr };
+        if (fill.layer != Layer::Outer || fill.rounded())
         {
+            if (!geometryFactory) geometryFactory = std::make_shared<GeometryFactory>();
+            auto source = make<GeometrySource>(path(geometryFactory->instance.get(), fill));
+            geometry = compositor.CreatePathGeometry(CompositionPath(source));
+        }
+        winrt::Microsoft::UI::Composition::Visual visual{ nullptr };
+        if (!geometry || fill.composition)
+        {
+            // Live XAML effects require a SpriteVisual. Keep the original shape as its clip.
             auto sprite = compositor.CreateSpriteVisual();
             sprite.Brush(brush);
+            if (geometry) sprite.Clip(compositor.CreateGeometricClip(geometry));
             visual = sprite;
         }
         else
         {
-            if (!geometryFactory) geometryFactory = std::make_shared<GeometryFactory>();
-            auto source = make<GeometrySource>(path(geometryFactory->instance.get(), fill));
-            auto geometry = compositor.CreatePathGeometry(CompositionPath(source));
             auto sprite = compositor.CreateSpriteShape(geometry);
             sprite.FillBrush(brush);
             auto shape = compositor.CreateShapeVisual();

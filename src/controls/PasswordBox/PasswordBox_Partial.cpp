@@ -540,7 +540,7 @@ _Check_return_ HRESULT CPasswordBox::ApplyTextTemplateParts()
 {
     HRESULT hr = S_OK;
     ctl::ComPtr<DependencyObject> spPeer;
-    ctl::ComPtr<IDependencyObject> spObject;
+    ctl::ComPtr<xaml::IDependencyObject> spObject;
     ctl::ComPtr<IButtonBase> spButton;
     ctl::ComPtr<IDPChangedEventSource> spDPChangedEventSource;
     ctl::ComPtr<IUIElement> spPlaceholderTextPresenter;

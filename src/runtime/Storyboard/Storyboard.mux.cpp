@@ -3,8 +3,10 @@
 
 #include "Runtime.h"
 #include "runtime/DependencyObject/DependencyObject.mux.h"
+#include "runtime/MarkupExtension/MarkupServices.h"
 #include "runtime/Storyboard/Storyboard.mux.h"
 #include "runtime/Timeline/Timeline.mux.h"
+#include "runtime/XamlReader/Syntax.h"
 #include "ThemeMotion.h"
 #include <chrono>
 
@@ -198,7 +200,12 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
                 double t = duration > 0 ? local / duration : 1;
                 auto base = element.GetAnimationBaseValue(property);
                 auto value = motion ? motion(t, base) : get_self<Timeline>(item)->sample(local, t, base);
-                get_self<Node>(element)->update(field, Node::Source::Animation, converted_value(field.xbfProperty, value));
+                value = converted_value(field.xbfProperty, value);
+                // A discrete Object keyframe can carry a XAML literal. Convert it using the animated property.
+                if (field.initial)
+                    if (auto text = value.try_as<hstring>())
+                        value = markup::syntax::typed_literal(markup::target_member(property).Type(), *text, nullptr);
+                get_self<Node>(element)->update(field, Node::Source::Animation, value);
             }
             if (done && !completed && !motion) finished.push_back(item);
             completed = done;

@@ -18,6 +18,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         {
             return show<Result>(target);
         }
+        winrt::Windows::Foundation::IAsyncOperation<int32_t> show_index(Controls::ComboBox const& owner);
         bool ShouldShowConfirmationButtons() override
         {
             return SelectionMode() == ListPickerFlyoutSelectionMode::Multiple;
@@ -26,7 +27,16 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void OnConfirmed() override;
         void replaced(Property const&, Object const&, Object const&) override;
     private:
-        void synchronize(std::vector<Object> const&, bool replace);
+        void synchronize(std::vector<Object> const&, bool replace, int32_t preferred = -1);
+        struct VisualRow
+        {
+            weak_ref<Controls::StackPanel> row;
+            weak_ref<Controls::ComboBoxItem> container;
+            uint32_t index;
+        };
+        std::vector<VisualRow> visuals;
+        weak_ref<Controls::ComboBox> itemsOwner;
+        bool indexRequest{};
         void choose(size_t);
         std::vector<weak_ref<Controls::TextBlock>> checks;
         mux::runtime::tracker_ref<List> rows{ tracking }, selectionList{ tracking };

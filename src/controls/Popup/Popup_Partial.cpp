@@ -95,7 +95,7 @@ _Check_return_ HRESULT CPopup::NotifyClosed()
 
     if (spPopupAsDO)
     {
-        ctl::ComPtr<IPopup> spThisPopup;
+        ctl::ComPtr<xaml_primitives::IPopup> spThisPopup;
 
         IFC_RETURN(spPopupAsDO.As(&spThisPopup));
 

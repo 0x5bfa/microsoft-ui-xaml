@@ -3,7 +3,6 @@
 
 #include "precomp.h"
 
-#include <XamlTextEditing.h>
 #include "NativeEventArgsFactory.h"
 #include "XamlTelemetry.h"
 #include "PasswordBox.h"
@@ -641,7 +640,7 @@ _Check_return_ HRESULT CPasswordBox::OnCharacterReceived(_In_ CEventArgs* pEvent
 
     // TextBox in the XAML layer needs to be notified when pText is changed so it can
     // update Placeholder Text visiblity.
-    IFC_RETURN(XamlTextEditing::PasswordBox_ShowPlaceholderTextHandler(this, IsEmpty()));
+    IFC_RETURN(UpdatePlaceholderVisibility(IsEmpty()));
 
     return S_OK;
 }
@@ -662,7 +661,7 @@ _Check_return_ HRESULT CPasswordBox::SetTextServicesBuffer(_In_ const xstring_pt
 
     // TextBox in the XAML layer needs to be notified when pText is changed so it can
     // update Placeholder Text visiblity.
-    IFC_RETURN(XamlTextEditing::PasswordBox_ShowPlaceholderTextHandler(this, strText.IsNullOrEmpty()));
+    IFC_RETURN(UpdatePlaceholderVisibility(strText.IsNullOrEmpty()));
 
     return S_OK;
 }

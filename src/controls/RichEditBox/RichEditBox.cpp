@@ -3,7 +3,6 @@
 
 #include "precomp.h"
 
-#include <XamlTextEditing.h>
 #include "NativeEventArgsFactory.h"
 #include "RichEditBox.h"
 #include "Indexes.g.h"
@@ -676,7 +675,7 @@ _Check_return_ HRESULT CRichEditBox::OnCharacterReceived(_In_ CEventArgs* pEvent
 
     // TextBox in the XAML layer needs to be notified when pText is changed so it can
     // update Placeholder Text visiblity.
-    IFC_RETURN(XamlTextEditing::RichEditBox_ShowPlaceholderTextHandler(this, IsEmpty()));
+    IFC_RETURN(UpdatePlaceholderVisibility(IsEmpty()));
 
     return S_OK;
 }
@@ -701,7 +700,7 @@ _Check_return_ HRESULT CRichEditBox::SetTextServicesBuffer(
 
     // TextBox in the XAML layer needs to be notified when pText is changed so it can
     // update Placeholder Text visiblity.
-    IFC_RETURN(XamlTextEditing::RichEditBox_ShowPlaceholderTextHandler(this, strText.IsNull()));
+    IFC_RETURN(UpdatePlaceholderVisibility(strText.IsNull()));
 
     return S_OK;
 }

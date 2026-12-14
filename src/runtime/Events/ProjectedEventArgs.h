@@ -16,7 +16,7 @@ namespace DirectUI
         using Interface = winrt::default_interface<RuntimeClass>;
 
     private:
-        static_assert(winrt::guid_of<Interface>() == winrt::guid{ __uuidof(AbiInterface) });
+        static_assert(MatchesRuntimeInterface<Interface, AbiInterface>());
 
         BEGIN_INTERFACE_MAP(ProjectedEventArgs, ctl::WeakReferenceSource)
             INTERFACE_ENTRY(ProjectedEventArgs, AbiInterface)

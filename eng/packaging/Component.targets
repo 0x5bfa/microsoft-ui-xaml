@@ -1,0 +1,86 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project>
+  <PropertyGroup>
+    <WinUISdkPackage>$(WinUICache)microsoft.windowsappsdk.winui\$(WinUIGenXbfVersion)\</WinUISdkPackage>
+    <ComponentInputStage>$(Packages)stage-component-input\</ComponentInputStage>
+    <ComponentInputNative>$(ComponentInputStage)runtimes\win-$(WinUIArchitecture)\native\</ComponentInputNative>
+    <ComponentStage>$(Packages)stage-component\</ComponentStage>
+    <ComponentOutput>$(Packages)component\</ComponentOutput>
+    <ComponentNative>$(ComponentStage)runtimes-framework\win-$(WinUIArchitecture)\native\</ComponentNative>
+    <ComponentProjectionProject>$(MSBuildThisFileDirectory)ComponentProjection.csproj</ComponentProjectionProject>
+    <ComponentNuspec>$(Packages)Microsoft.WindowsAppSDK.WinUI.nuspec</ComponentNuspec>
+    <ComponentProject>$(MSBuildThisFileDirectory)ComponentPackage.csproj</ComponentProject>
+  </PropertyGroup>
+
+  <Target Name="CheckComponentInputs">
+    <Error Condition="'$(WinUIComponentVersion)' == ''" Text="Set WinUIComponentVersion for the local NuGet package." />
+    <Error Condition="!Exists('$(WinUISdkPackage)include\microsoft.ui.xaml.window.h') or !Exists('$(WinUISdkPackage)build\Microsoft.WindowsAppSDK.WinUI.targets')"
+           Text="Restore WinUI.slnx to obtain the SDK headers and build tools." />
+  </Target>
+
+  <Target Name="StageComponentRuntime">
+    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="StageWinUICandidate" Properties="Stage=$(ComponentInputStage)" />
+    <GetFileHash Files="$(WinUICandidate)mux\Microsoft.UI.Xaml.registrations.xml">
+      <Output TaskParameter="Hash" PropertyName="_ComponentArchitectureRegistrations" />
+    </GetFileHash>
+    <Error Condition="'$(_ComponentArchitectureRegistrations)' != '$(ComponentRegistrationsHash)'"
+           Text="WinRT registrations for $(Configuration)|$(Platform) differ from the primary architecture." />
+    <ItemGroup>
+      <_ComponentRuntime Include="$(ComponentInputNative)**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_ComponentRuntime)" DestinationFiles="@(_ComponentRuntime->'$(ComponentNative)%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="$(WinUISdkPackage)runtimes-framework\win-$(WinUIArchitecture)\native\WinUIEdit.dll" DestinationFolder="$(ComponentNative)" />
+    <RemoveDir Directories="$(ComponentInputStage)" />
+  </Target>
+
+  <Target Name="PackComponent" DependsOnTargets="CheckComponentInputs;CheckPackageInputs">
+    <RemoveDir Directories="$(ComponentStage)" />
+    <GetFileHash Files="$(WinUICandidate)mux\Microsoft.UI.Xaml.registrations.xml">
+      <Output TaskParameter="Hash" PropertyName="_ComponentRegistrationsHash" />
+    </GetFileHash>
+    <ItemGroup>
+      <_ComponentPlatform Include="$(Platform)" />
+      <_ComponentPlatform Include="x64;x86;ARM64" Exclude="$(Platform)" Condition="'$(WinUIComponentAllArchitectures)' == 'true'" />
+    </ItemGroup>
+    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="StageComponentRuntime"
+             Properties="Platform=%(_ComponentPlatform.Identity);ComponentStage=$(ComponentStage);ComponentRegistrationsHash=$(_ComponentRegistrationsHash)" />
+    <!-- Evaluate the build after restore has written the C#/WinRT imports. -->
+    <MSBuild Projects="$(ComponentProjectionProject)" Targets="Restore"
+             Properties="Platform=x64;WinUIArchitecture=$(WinUIArchitecture);MSBuildRestoreSessionId=$(WinUIComponentVersion)" />
+    <MSBuild Projects="$(ComponentProjectionProject)" Targets="Build" Properties="Platform=x64;WinUIArchitecture=$(WinUIArchitecture)">
+      <Output TaskParameter="TargetOutputs" ItemName="_ComponentProjection" />
+    </MSBuild>
+    <ItemGroup>
+      <_ComponentBuild Include="$(WinUISdkPackage)build\**\*" Exclude="$(WinUISdkPackage)build\**\LiftedWinRTClassRegistrations.xml" />
+      <_ComponentHeaders Include="$(WinUISdkPackage)include\**\*" />
+      <_ComponentTools Include="$(WinUISdkPackage)tools\**\*" />
+      <_CandidateCompiler Include="$(WinUITools)*.dll;$(WinUITools)XamlCompiler.exe;$(WinUITools)XamlCompiler.exe.config" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_ComponentBuild)" DestinationFiles="@(_ComponentBuild->'$(ComponentStage)build\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(_ComponentBuild)" DestinationFiles="@(_ComponentBuild->'$(ComponentStage)buildTransitive\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(_ComponentHeaders)" DestinationFiles="@(_ComponentHeaders->'$(ComponentStage)include\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(_ComponentTools)" DestinationFiles="@(_ComponentTools->'$(ComponentStage)tools\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(_CandidateCompiler)" DestinationFolder="$(ComponentStage)tools\net472\" />
+    <Copy SourceFiles="@(DeploymentMetadata)" DestinationFolder="$(ComponentStage)build\native\" />
+    <Copy SourceFiles="@(DeploymentMetadata)" DestinationFolder="$(ComponentStage)buildTransitive\native\" />
+    <Copy SourceFiles="$(WinUICandidate)mux\Microsoft.UI.Xaml.registrations.xml" DestinationFiles="$(ComponentStage)build\native\LiftedWinRTClassRegistrations.xml" />
+    <Copy SourceFiles="$(WinUICandidate)mux\Microsoft.UI.Xaml.registrations.xml" DestinationFiles="$(ComponentStage)buildTransitive\native\LiftedWinRTClassRegistrations.xml" />
+    <Copy SourceFiles="$(WinUIMetadata)public\Microsoft.UI.Xaml.winmd;$(WinUIDetails)lib\uap10.0\Microsoft.UI.Text.winmd"
+          DestinationFolder="$(ComponentStage)metadata\" />
+    <Copy SourceFiles="@(WinUIResourceDesign)" DestinationFiles="@(WinUIResourceDesign->'$(ComponentStage)lib\native\%(RelativePath)')" />
+    <Copy SourceFiles="@(_ComponentProjection)" DestinationFolder="$(ComponentStage)lib\net10.0-windows10.0.26100\" />
+    <Copy SourceFiles="$(WinUISdkPackage)license.txt;$(WinUISdkPackage)NOTICE.txt" DestinationFolder="$(ComponentStage)" />
+    <Copy SourceFiles="$(WinUIRepository)LICENSE;$(WinUIRepository)NOTICE.md"
+          DestinationFiles="$(ComponentStage)licenses\WinUI-MIT.txt;$(ComponentStage)licenses\WinUI-NOTICE.md" />
+    <XslTransformation XmlInputPaths="$(WinUICandidate)mux\Microsoft.UI.Xaml.registrations.xml"
+                       XslInputPath="$(MSBuildThisFileDirectory)AppxFragment.xslt" OutputPaths="$(ComponentStage)runtimes-framework\package.appxfragment" />
+    <XslTransformation XmlInputPaths="$(WinUIRepository)build\nuspecs\Microsoft.WindowsAppSDK.WinUI.nuspec"
+                       XslInputPath="$(MSBuildThisFileDirectory)StagedComponent.xslt" OutputPaths="$(ComponentNuspec)" />
+    <PropertyGroup>
+      <_ComponentPackProperties>WinUIRoot=$(WinUIRoot);Platform=x64;WinUIArchitecture=$(WinUIArchitecture);ComponentStage=$(ComponentStage);NuspecFile=$(ComponentNuspec);PackageOutputPath=$(ComponentOutput);WinUIComponentVersion=$(WinUIComponentVersion)</_ComponentPackProperties>
+    </PropertyGroup>
+    <MSBuild Projects="$(ComponentProject)" Targets="Restore" Properties="$(_ComponentPackProperties);MSBuildRestoreSessionId=$(WinUIComponentVersion)" />
+    <MSBuild Projects="$(ComponentProject)" Targets="Pack" Properties="$(_ComponentPackProperties)" />
+    <RemoveDir Directories="$(ComponentStage)" />
+  </Target>
+</Project>

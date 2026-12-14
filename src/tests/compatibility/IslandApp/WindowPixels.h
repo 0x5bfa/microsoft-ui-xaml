@@ -51,6 +51,49 @@ namespace test
 
         bool matches(double scale, winrt::Windows::UI::Color fill, winrt::Windows::UI::Color border)
         {
+            return inspect([&](auto const&, auto const& mapped) noexcept
+            {
+                for (auto y : { 4, 16, 28 })
+                    for (auto x : { 4, 32, 60 })
+                    {
+                        auto expected = (x == 32 && y == 16) ? fill : border;
+                        auto pixel = static_cast<uint8_t*>(mapped.pData) + UINT(y * scale) * mapped.RowPitch + UINT(x * scale) * 4;
+                        if (pixel[0] != expected.B || pixel[1] != expected.G || pixel[2] != expected.R) return false;
+                    }
+                return true;
+            }, 64 * scale, 32 * scale);
+        }
+
+        // Read the series from the composed window, including any drawing
+        // surfaces that RenderTargetBitmap would omit. Ignore antialiased edges.
+        bool series(bool rising)
+        {
+            return inspect([&](auto const& desc, auto const& mapped) noexcept
+            {
+                unsigned count[2]{};
+                double sum[2]{};
+                for (UINT y = 0; y < desc.Height; ++y)
+                {
+                    auto row = static_cast<uint8_t const*>(mapped.pData) + y * mapped.RowPitch;
+                    for (UINT x = 0; x < desc.Width; ++x)
+                    {
+                        auto p = row + 4 * x;
+                        if (p[0] < 200 || p[1] > 55 || p[2] < 200 || p[3] < 220) continue;
+                        auto side = x < desc.Width / 2 ? 0 : 1;
+                        ++count[side];
+                        sum[side] += y;
+                    }
+                }
+                if (count[0] < 64 || count[1] < 64) return false;
+                auto delta = sum[0] / count[0] - sum[1] / count[1];
+                return (rising ? delta : -delta) > desc.Height * 0.12;
+            });
+        }
+
+    private:
+        template<class Predicate>
+        bool inspect(Predicate predicate, double minWidth = 0, double minHeight = 0)
+        {
             using Access = ::Windows::Graphics::DirectX::Direct3D11::IDirect3DDxgiInterfaceAccess;
             auto frame = pool.TryGetNextFrame();
             if (!frame) return false;
@@ -58,7 +101,7 @@ namespace test
             winrt::check_hresult(frame.Surface().as<Access>()->GetInterface(IID_PPV_ARGS(texture.put())));
             D3D11_TEXTURE2D_DESC desc{};
             texture->GetDesc(&desc);
-            if (desc.Width < 64 * scale || desc.Height < 32 * scale) throw winrt::hresult_invalid_argument();
+            if (desc.Width < minWidth || desc.Height < minHeight) throw winrt::hresult_invalid_argument();
             if (readback)
             {
                 D3D11_TEXTURE2D_DESC previous{};
@@ -75,19 +118,11 @@ namespace test
             context->CopyResource(readback.get(), texture.get());
             D3D11_MAPPED_SUBRESOURCE mapped{};
             winrt::check_hresult(context->Map(readback.get(), 0, D3D11_MAP_READ, 0, &mapped));
-            bool ok = true;
-            for (auto y : { 4, 16, 28 })
-                for (auto x : { 4, 32, 60 })
-                {
-                    auto expected = (x == 32 && y == 16) ? fill : border;
-                    auto pixel = static_cast<uint8_t*>(mapped.pData) + UINT(y * scale) * mapped.RowPitch + UINT(x * scale) * 4;
-                    if (pixel[0] != expected.B || pixel[1] != expected.G || pixel[2] != expected.R) ok = false;
-                }
+            bool ok = predicate(desc, mapped);
             context->Unmap(readback.get(), 0);
             return ok;
         }
 
-    private:
         winrt::com_ptr<ID3D11Device> device;
         winrt::com_ptr<ID3D11DeviceContext> context;
         winrt::com_ptr<ID3D11Texture2D> readback;

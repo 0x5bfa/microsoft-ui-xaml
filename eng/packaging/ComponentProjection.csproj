@@ -1,0 +1,34 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project>
+  <PropertyGroup>
+    <WinUICandidateProject>true</WinUICandidateProject>
+    <BuildWinUISourceRevisionHeader>false</BuildWinUISourceRevisionHeader>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <Import Project="$(WinUIDirectory)Dependencies.props" />
+  <Import Project="$(WinUIRepository)eng\winui-version.props" />
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <WindowsSdkPackageVersion>$(WinUILegacyNetRef)</WindowsSdkPackageVersion>
+    <AssemblyName>Microsoft.WinUI</AssemblyName>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>$(WinUIRepository)eng\key.snk</AssemblyOriginatorKeyFile>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <CsWinRTIncludes>Microsoft.UI.Xaml;Microsoft.UI.Text</CsWinRTIncludes>
+    <WebView2Package>$(WinUICache)microsoft.web.webview2\$(WinUIWebView2Version)\</WebView2Package>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Windows.CsWinRT" Version="$(WinUILegacyCsWinRTVersion)" />
+    <Reference Include="Microsoft.Windows.ApplicationModel.Resources.Projection" HintPath="$(WinUIFoundation)lib\net6.0-windows10.0.17763.0\Microsoft.Windows.ApplicationModel.Resources.Projection.dll" />
+    <Reference Include="Microsoft.InteractiveExperiences.Projection" HintPath="$(WinUIIXP)lib\net6.0-windows10.0.17763.0\Microsoft.InteractiveExperiences.Projection.dll" />
+    <Reference Include="Microsoft.Web.WebView2.Core.Projection" HintPath="$(WebView2Package)lib_manual\net8.0-windows10.0.17763.0\Microsoft.Web.WebView2.Core.Projection.dll" />
+    <CsWinRTInputs Include="$(WinUIMetadata)public\Microsoft.UI.Xaml.winmd;@(PlatformMetadata);@(DependencyMetadata)" />
+  </ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+  <Target Name="CheckComponentProjection" BeforeTargets="CoreCompile">
+    <Error Condition="'$(CsWinRTGeneratedFilesDir)' == '' or !Exists('$(CsWinRTGeneratedFilesDir)Microsoft.UI.Xaml.Controls.cs')"
+           Text="C#/WinRT did not generate the WinUI projection. Restore ComponentProjection.csproj before building." />
+  </Target>
+</Project>

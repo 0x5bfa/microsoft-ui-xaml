@@ -31,6 +31,7 @@
 #include "IsTextTrimmedChangedEventArgs.h"
 #include "KeyboardEventArgs.h"
 #include "LosingFocusEventArgs.h"
+#include "ManipulationEventArgs.h"
 #include "ManipulationCompletedEventArgs.h"
 #include "ManipulationDeltaEventArgs.h"
 #include "ManipulationInertiaStartingEventArgs.h"

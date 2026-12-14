@@ -9,6 +9,7 @@
 #include "Callback.h"
 
 class CTextBoxView;
+enum class CTextBoxView_ScrollCommand;
 
 namespace DirectUI
 {

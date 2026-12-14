@@ -9,10 +9,9 @@
 #include "FlyoutBase.h"
 #include "RuntimeControlObject.h"
 
-#undef WINRT_LEAN_AND_MEAN
+#include "WinRT/RuntimeInterface.h"
 #include <winrt/Microsoft.UI.Xaml.Controls.h>
 #include <winrt/Microsoft.UI.Xaml.Controls.Primitives.h>
-#include "WinRT/RuntimeInterface.h"
 
 using namespace DirectUI;
 using namespace DirectUISynonyms;
@@ -21,7 +20,7 @@ namespace
 {
     namespace controls = winrt::Microsoft::UI::Xaml::Controls;
     namespace primitives = winrt::Microsoft::UI::Xaml::Controls::Primitives;
-    static_assert(winrt::guid_of<controls::Button>() == winrt::guid{ __uuidof(xaml_controls::IButton) });
+    static_assert(MatchesRuntimeInterface<controls::Button, xaml_controls::IButton>());
 
     class ButtonInterface final : public RuntimeInterface<ButtonInterface, controls::IButton, Button>
     {

@@ -4,11 +4,8 @@
 #include "Runtime.h"
 #include "controls/LayoutContext/LayoutContext.mux.h"
 #include "controls/Panel/Panel.mux.h"
-#ifdef MUX_PRERELEASE
 #include "controls/LayoutPanel/LayoutPanel.mux.h"
-#endif
 
-#ifdef MUX_PRERELEASE
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     LayoutPanel::~LayoutPanel()
@@ -101,4 +98,3 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         return size;
     }
 }
-#endif

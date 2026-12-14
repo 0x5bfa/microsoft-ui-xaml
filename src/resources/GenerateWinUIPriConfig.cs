@@ -12,6 +12,7 @@ public sealed class GenerateWinUIPriConfig : Task
 {
     [Required] public string OutputRoot { get; set; }
     [Required] public string NativeRoot { get; set; }
+    [Required] public string SourceRoot { get; set; }
     [Required] public ITaskItem[] Indexes { get; set; }
     [Required] public ITaskItem[] Strings { get; set; }
     [Required] public ITaskItem[] Pages { get; set; }
@@ -45,7 +46,16 @@ public sealed class GenerateWinUIPriConfig : Task
                 var resw = new XElement("indexer-config", new XAttribute("type", "RESW"),
                     new XAttribute("convertDotsToSlashes", "true"), new XAttribute("initialPath", map));
                 var generated = translations.Where(p => p.StartsWith(languageRoot + "\\", StringComparison.OrdinalIgnoreCase));
-                resources.Add(Index(@"\", directory, "strings", translations.Except(generated), resw));
+                // Keep checkout path components out of MakePRI's RESFILES qualifier parsing.
+                string sourceRoot = Path.GetFullPath(SourceRoot).TrimEnd(Path.DirectorySeparatorChar);
+                string sourcePrefix = sourceRoot + Path.DirectorySeparatorChar;
+                var sourceStrings = translations.Except(generated).Select(path =>
+                {
+                    if (!path.StartsWith(sourcePrefix, StringComparison.OrdinalIgnoreCase))
+                        throw new InvalidDataException("PRI source string is outside " + sourceRoot + ": " + path);
+                    return path.Substring(sourcePrefix.Length);
+                });
+                resources.Add(Index(sourceRoot, directory, "strings", sourceStrings, resw));
                 if (generated.Any())
                     resources.Add(Index(languageRoot, directory, "framework", generated.Select(p => p.Substring(languageRoot.Length + 1)), resw));
 

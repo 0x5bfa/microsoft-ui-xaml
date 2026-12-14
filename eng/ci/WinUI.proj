@@ -47,7 +47,7 @@
   <Target Name="Compare" DependsOnTargets="CheckBuild;RunCompatibilityTests" />
   <Target Name="Registration" DependsOnTargets="CheckBuild;SelectRegistration;RunCompatibilityTests" />
   <Target Name="Deployment" DependsOnTargets="CheckBuild">
-    <Error Condition="!Exists('$(WinUIPackage)')" Text="Run the Pack target for $(Configuration)|$(Platform) first." />
+    <Error Condition="!Exists('$(WinUIPackage)')" Text="Run Pack for $(Configuration)|$(Platform), or set WinUIPackage to a local component NuGet package." />
     <!-- A separate evaluation allows Compare and Deployment to run in the same invocation. -->
     <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="RunCompatibilityTests" Properties="DeploymentOnly=true" />
   </Target>

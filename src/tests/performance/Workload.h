@@ -24,4 +24,4 @@ inline int64_t tick()
 }
 
 std::filesystem::path module_path(HMODULE module);
-void execute(std::wstring const& scenario, Measurement& result);
+void execute(std::wstring const& scenario, Measurement& result, std::wstring const& input);

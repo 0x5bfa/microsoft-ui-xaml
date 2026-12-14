@@ -71,6 +71,8 @@ namespace DirectUI
             }
         }
 
+        // The active union member is explicitly destroyed according to its publication state.
+#pragma warning(suppress: 4583)
         ~UnifiedFrameworkObject() override
         {
             auto state = m_frameworkState.load(std::memory_order_relaxed);

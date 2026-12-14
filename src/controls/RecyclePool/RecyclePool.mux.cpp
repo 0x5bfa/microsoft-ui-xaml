@@ -3,13 +3,10 @@
 
 #include "Runtime.h"
 #include "runtime/DataTemplate/DataTemplate.mux.h"
-#ifdef MUX_PRERELEASE
 #include "controls/RecyclePool/RecyclePool.mux.h"
 #include "controls/RecyclingElementFactory/RecyclingElementFactory.mux.h"
 #include "controls/SelectTemplateEventArgs/SelectTemplateEventArgs.mux.h"
-#endif
 
-#ifdef MUX_PRERELEASE
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     static Controls::Panel owner_panel(Xaml::UIElement const& owner)
@@ -103,4 +100,3 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         RecyclePool().PutElement(child, key, args.Parent().try_as<Controls::Panel>());
     }
 }
-#endif

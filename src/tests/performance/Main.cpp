@@ -34,7 +34,7 @@ namespace
         Measurement* data;
     };
 
-    Measurement launch(std::wstring const& scenario, unsigned timeout)
+    Measurement launch(std::wstring const& scenario, unsigned timeout, std::wstring const& input)
     {
         GUID id{};
         check_hresult(CoCreateGuid(&id));
@@ -44,7 +44,7 @@ namespace
             0, sizeof(Measurement), name)) };
         Results results(mapping.get());
         auto executable = module_path(nullptr);
-        auto command = L"\"" + executable.native() + L"\" --worker " + scenario + L" " + name;
+        auto command = L"\"" + executable.native() + L"\" --worker " + scenario + L" " + name + L" " + input;
         STARTUPINFOW startup{ sizeof(STARTUPINFOW) };
         PROCESS_INFORMATION process{};
         auto start = tick();
@@ -76,15 +76,16 @@ namespace
     }
 
     int run(std::wstring const& scenario, unsigned count, unsigned timeout, std::filesystem::path const& directory,
-        std::wstring const& configuration)
+        std::wstring const& configuration, std::wstring const& input)
     {
         std::filesystem::create_directories(directory);
-        auto file = directory / (scenario + L".csv");
-        auto pending = directory / (scenario + L"." + std::to_wstring(GetCurrentProcessId()) + L".partial");
+        auto stem = input == L"Direct" ? scenario : scenario + L"." + input;
+        auto file = directory / (stem + L".csv");
+        auto pending = directory / (stem + L"." + std::to_wstring(GetCurrentProcessId()) + L".partial");
         std::ofstream csv;
         csv.exceptions(std::ios::badbit | std::ios::failbit);
         csv.open(pending);
-        csv << "scenario,configuration,iteration,ready_ms,lifecycle_ms,cpu_ms,workload_ms,peak_working_set_bytes,private_bytes\n"
+        csv << "scenario,configuration,iteration,ready_ms,lifecycle_ms,cpu_ms,workload_ms,peak_working_set_bytes,private_bytes,input\n"
             << std::fixed << std::setprecision(3);
         LARGE_INTEGER frequency{};
         check_bool(QueryPerformanceFrequency(&frequency));
@@ -92,11 +93,11 @@ namespace
         std::vector<double> startup;
         for (unsigned i = 0; i < count; ++i)
         {
-            auto sample = launch(scenario, timeout);
+            auto sample = launch(scenario, timeout, input);
             startup.push_back(ms(sample.ready));
             csv << to_string(scenario) << ',' << to_string(configuration) << ',' << i + 1 << ',' << startup.back()
                 << ',' << ms(sample.elapsed) << ',' << double(sample.cpu) / 10000.0 << ',' << ms(sample.work)
-                << ',' << sample.peakWorkingSet << ',' << sample.privateBytes << std::endl;
+                << ',' << sample.peakWorkingSet << ',' << sample.privateBytes << ',' << to_string(input) << std::endl;
         }
         csv.close();
         check_bool(MoveFileExW(pending.c_str(), file.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH));
@@ -111,23 +112,26 @@ namespace
 
 int wmain(int argc, wchar_t** argv) try
 {
-    bool worker = argc == 4 && std::wstring_view(argv[1]) == L"--worker";
-    if (!worker && argc != 6)
+    bool worker = argc == 5 && std::wstring_view(argv[1]) == L"--worker";
+    if (!worker && argc != 6 && argc != 7)
     {
-        std::fwprintf(stderr, L"Usage: WinUI.Performance scenario launchCount timeoutMs outputDirectory configuration\n");
+        std::fwprintf(stderr, L"Usage: WinUI.Performance scenario launchCount timeoutMs outputDirectory configuration [Direct|Keyboard|Mouse|Touch|Gamepad]\n");
         return 2;
     }
     std::wstring scenario = argv[worker ? 2 : 1];
     if (scenario.empty() || scenario.find_first_not_of(L"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789") != std::wstring::npos)
         throw winrt::hresult_invalid_argument();
+    std::wstring input = worker ? argv[4] : argc == 7 ? argv[6] : L"Direct";
+    if (input != L"Direct" && input != L"Keyboard" && input != L"Mouse" && input != L"Touch" && input != L"Gamepad")
+        throw winrt::hresult_invalid_argument(L"Unknown performance input.");
     if (worker)
     {
         winrt::handle mapping{ winrt::check_pointer(OpenFileMappingW(FILE_MAP_WRITE, FALSE, argv[3])) };
         Results results(mapping.get());
-        execute(scenario, *results.data);
+        execute(scenario, *results.data, input);
         return 0;
     }
-    return run(scenario, positive(argv[2]), positive(argv[3]), argv[4], argv[5]);
+    return run(scenario, positive(argv[2]), positive(argv[3]), argv[4], argv[5], input);
 }
 catch (...)
 {

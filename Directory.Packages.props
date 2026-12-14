@@ -2,6 +2,7 @@
 <Project>
   <PropertyGroup Condition="'$(WinUICandidateProject)' == 'true'">
     <WinUICppWinRTVersion>3.1.261203.4</WinUICppWinRTVersion>
+    <WinUIBaseVersion>2.7.0</WinUIBaseVersion>
     <WinUIInteractiveExperiencesVersion>2.6.6-experimental</WinUIInteractiveExperiencesVersion>
     <WinUIFoundationVersion>2.6.6-experimental</WinUIFoundationVersion>
     <WinUIWinUIDetailsVersion>2.6.6-experimentalm2</WinUIWinUIDetailsVersion>

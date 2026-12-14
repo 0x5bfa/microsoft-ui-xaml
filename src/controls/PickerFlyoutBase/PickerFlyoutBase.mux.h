@@ -53,11 +53,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
                     if (GetCurrentThreadId() == thread) stop();
                     else if (queue) queue.TryEnqueue(stop);
                 });
-                ShowAt(target);
+                // The coroutine frame can outlive completion through IAsyncOperation.
+                // FlyoutBase owns the target only while the flyout is open.
+                ShowAt(std::exchange(target, nullptr));
                 if (!request->ready && !IsOpen()) throw hresult_illegal_method_call();
                 co_await Wait{ *request };
                 if (cancel()) throw hresult_canceled();
                 if constexpr (std::is_same_v<T, bool>) co_return !!request->result;
+                else if constexpr (std::is_same_v<T, int32_t>) co_return unbox_value<int32_t>(request->result);
                 else co_return request->result.template try_as<T>();
             }
             catch (...)

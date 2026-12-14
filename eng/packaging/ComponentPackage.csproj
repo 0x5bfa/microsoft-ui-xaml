@@ -1,0 +1,18 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project>
+  <PropertyGroup>
+    <WinUICandidateProject>true</WinUICandidateProject>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <NoBuild>true</NoBuild>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <PackageId>Microsoft.WindowsAppSDK.WinUI</PackageId>
+    <PackageVersion>$(WinUIComponentVersion)</PackageVersion>
+    <NuspecBasePath>$(ComponentStage)</NuspecBasePath>
+    <NuspecProperties>VERSION=$(PackageVersion);WEBVIEW2_VERSION=$(WinUIWebView2Version);BASE_COMPONENT_VERSION=$(WinUIBaseVersion);FOUNDATION_COMPONENT_VERSION=$(WinUIFoundationVersion);IXP_COMPONENT_VERSION=$(WinUIInteractiveExperiencesVersion)</NuspecProperties>
+  </PropertyGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

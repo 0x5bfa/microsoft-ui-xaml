@@ -70,13 +70,14 @@ namespace DirectUI
             construct(&m_native, arguments)->m_allocation = this;
         }
 
-        ~UnifiedEventArgs() {} // Both subobjects are released before their storage.
+#pragma warning(suppress: 4583) // Both subobjects are released before their storage.
+        ~UnifiedEventArgs() {}
 
         _Check_return_ HRESULT QueryInterface(REFIID iid, _Outptr_ void** result) override
         {
             ctl::ComPtr<IInspectable> instance;
             IFC_RETURN(GetProjection(&instance));
-            IFC_RETURN(instance->QueryInterface(iid, result));
+            IFC_RETURN(instance.CopyTo(iid, result));
             return S_OK;
         }
 
@@ -167,7 +168,10 @@ namespace DirectUI
             }
         }
 
+        // The native member is placement-constructed and the projection is lazy.
+#pragma warning(suppress: 4582)
         union { TNative m_native; };
+#pragma warning(suppress: 4582)
         union { Projection m_projection; };
         IInspectable* const m_outer;
         SRWLOCK m_lock = SRWLOCK_INIT;

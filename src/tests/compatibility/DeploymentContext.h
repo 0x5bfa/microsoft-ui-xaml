@@ -66,7 +66,7 @@ namespace test
             auto value = strings.GetValue(L"InfoBarIconSeveritySuccessName", language).ValueAsString();
             std::printf("deployment string %s\n", winrt::to_string(value).c_str());
 
-            for (auto name : { L"Microsoft.UI.Xaml.dll", L"Microsoft.UI.Xaml.Controls.dll",
+            for (auto name : { L"Microsoft.UI.Xaml.dll", L"Microsoft.UI.Xaml.Controls.dll", L"Microsoft.UI.Xaml.Controls.Charts.dll",
                 L"Microsoft.UI.Xaml.Phone.dll", L"Microsoft.UI.Xaml.Controls.Tabular.dll", L"WinUI.Candidate.dll" })
             {
                 if (auto module = GetModuleHandleW(name))

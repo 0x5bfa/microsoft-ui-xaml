@@ -270,7 +270,7 @@ bool CTextBlock::HasDataBoundText()
     if (textBlockAsDO)
     {
         const CDependencyProperty* textPropertyNoRef = MetadataAPI::GetDependencyPropertyByIndex(KnownPropertyIndex::TextBlock_Text);
-        ctl::ComPtr<ITextBlock> textBlock;
+        ctl::ComPtr<xaml_controls::ITextBlock> textBlock;
         ctl::ComPtr<xaml_data::IBindingExpression> bindingExpression;
 
         IFCFAILFAST(textBlockAsDO.As(&textBlock));
@@ -283,7 +283,7 @@ bool CTextBlock::HasDataBoundText()
 
 _Check_return_ HRESULT CTextBlock::RaiseContextMenuOpening(_In_ XFLOAT cursorLeft, _In_ XFLOAT cursorTop, _Out_ bool& handled)
 {
-    return (TextControlHelper::OnContextMenuOpeningHandler<ITextBlock, TextBlock>(this, cursorLeft, cursorTop, handled));
+    return (TextControlHelper::OnContextMenuOpeningHandler<xaml_controls::ITextBlock, TextBlock>(this, cursorLeft, cursorTop, handled));
 }
 
 _Check_return_ HRESULT CTextBlock::EnqueueSelectionFlyoutUpdate()

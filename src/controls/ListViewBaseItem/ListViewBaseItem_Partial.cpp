@@ -2377,7 +2377,6 @@ _Check_return_ HRESULT ListViewBaseItem::GetItemChrome(
         }
     }
 
-Cleanup:
     RRETURN(hr);
 }
 

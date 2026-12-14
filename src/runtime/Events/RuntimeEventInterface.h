@@ -4,7 +4,7 @@
 #pragma once
 
 #include "ComObject.h"
-#include "../WinRT/RuntimeInterface.h"
+#include "WinRT/RuntimeInterface.h"
 
 namespace DirectUI
 {

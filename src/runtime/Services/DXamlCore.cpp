@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "precomp.h"
+#include "cdeployment.h"
 #include "CompositionTargetEventArgs.h"
 #include "SizeChangedEventArgs.h"
 #include <CoreWindow.h>
@@ -728,7 +729,7 @@ Cleanup:
     return hr;
 }
 
-bool DXamlCore::ShouldTryLoadAppXaml(const xstring_ptr& appXamlLocation) const
+bool DXamlCore::ShouldTryLoadAppXaml(const xstring_ptr& appXamlLocation)
 {
     if (appXamlLocation.IsNullOrEmpty() || IsInBackgroundTask())
     {

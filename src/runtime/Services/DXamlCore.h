@@ -109,7 +109,7 @@ namespace DirectUI
         _Check_return_ HRESULT ReleaseVectorChangedEventArgsToPool(_In_ VectorChangedEventArgs* pValue);
 
         _Check_return_ HRESULT EnsureCoreApplicationInitialized();
-        bool ShouldTryLoadAppXaml(const xstring_ptr& appXamlLocation) const;
+        bool ShouldTryLoadAppXaml(const xstring_ptr& appXamlLocation);
         _Check_return_ HRESULT ClearCaches();
 
         _Check_return_ HRESULT NotifyImmersiveColorsChanged();

@@ -16,9 +16,22 @@
   <PropertyGroup>
     <OutDir>$(WinUICandidate)</OutDir>
   </PropertyGroup>
+  <ItemDefinitionGroup>
+    <Manifest>
+      <AdditionalManifestFiles>$(WinUIRepository)src\samples\Candidate\Platform.manifest;%(AdditionalManifestFiles)</AdditionalManifestFiles>
+    </Manifest>
+  </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="IntegrationTests.cpp" />
+    <None Include="$(WinUIRepository)src\samples\Candidate\Platform.manifest" Link="Platform.manifest" />
   </ItemGroup>
   <Import Project="$(WinUIDirectory)Native.Tests.targets" />
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Target Name="StageTestPlatform" AfterTargets="Build">
+    <ItemGroup>
+      <TestPlatform Include="$(WinUIIXP)runtimes-framework\win-$(WinUIArchitecture)\native\*.dll;$(WinUIIXP)runtimes-framework\win-$(WinUIArchitecture)\native\*.pri" />
+      <TestPlatform Include="$(WinUIFoundation)runtimes-framework\win-$(WinUIArchitecture)\native\Microsoft.WindowsAppRuntime.dll;$(WinUIFoundation)runtimes-framework\win-$(WinUIArchitecture)\native\Microsoft.Windows.ApplicationModel.Resources.dll;$(WinUIFoundation)runtimes-framework\win-$(WinUIArchitecture)\native\MRM.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(TestPlatform)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
 </Project>

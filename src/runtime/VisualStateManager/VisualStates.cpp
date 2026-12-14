@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/BindingExpression/BindingExpression.mux.h"
 #include "runtime/Collections/TrackedVector.h"
 #include "runtime/DependencyObject/DependencyObject.mux.h"
 #include "runtime/FrameworkElement/FrameworkElement.mux.h"
@@ -14,6 +15,7 @@
 #include "runtime/VisualStateGroup/VisualStateGroup.mux.h"
 #include "runtime/VisualStateManager/VisualStateManager.mux.h"
 #include "runtime/WinRT/Host.h"
+#include "runtime/XamlReader/Syntax.h"
 #include <sstream>
 
 namespace winrt::Microsoft::UI::Xaml::implementation
@@ -137,7 +139,19 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             if (text == L"Right") return box_value(Xaml::HorizontalAlignment::Right);
             if (text == L"Stretch") return box_value(Xaml::HorizontalAlignment::Stretch);
         }
-        if (key.validate == &validate_value<double> || key.validate == &validate_value<GridLength>)
+        if (key.validate == &validate_value<int32_t>)
+        {
+            std::wistringstream input{ std::wstring(text) };
+            input.imbue(std::locale::classic());
+            int32_t value{};
+            if (!(input >> value)) throw hresult_invalid_argument();
+            input >> std::ws;
+            if (!input.eof()) throw hresult_invalid_argument();
+            return box_value(value);
+        }
+        if (key.validate == &validate_value<GridLength>)
+            return markup::syntax::literal(markup::syntax::type_name(hstring(name_of<GridLength>())), text);
+        if (key.validate == &validate_value<double>)
         {
             std::wistringstream input{ std::wstring(text) };
             input.imbue(std::locale::classic());
@@ -145,7 +159,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             if (!(input >> value)) throw hresult_invalid_argument();
             input >> std::ws;
             if (!input.eof()) throw hresult_invalid_argument();
-            return key.validate == &validate_value<GridLength> ? box_value(GridLength{ value, GridUnitType::Pixel }) : box_value(value);
+            return box_value(value);
         }
         if (key.validate == &validate_value<Thickness>)
         {
@@ -179,7 +193,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         if (next->readStoryboard)
         {
             auto count = next->changes.size();
-            try { next->readStoryboard(*next); }
+            try { next->readStoryboard(*next, control); }
             catch (...) { next->changes.resize(count); throw; }
             next->readStoryboard = {};
         }
@@ -232,16 +246,17 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             auto target = root.FindName(change.target).try_as<Xaml::DependencyObject>();
             if (!target) throw hresult_invalid_argument(L"Unknown visual state target " + change.target);
             auto dp = find_property(target, change.property);
-            if (!dp && change.property.size() > 2 && change.property[0] == L'(')
+            if (!dp)
             {
+                // XBF can store attached property paths without the XAML parentheses.
                 auto path = std::wstring_view(change.property);
-                path.remove_prefix(1);
-                path.remove_suffix(1);
-                path.remove_prefix(path.find(L':') + 1);
-                auto split = path.rfind(L'.');
-                for (auto key : properties)
-                    if (key->attached && key->name == path.substr(split + 1) &&
-                        key->owner.substr(key->owner.rfind(L'.') + 1) == path.substr(0, split)) dp = property(*key);
+                if (path.size() > 2 && path.starts_with(L'(') && path.ends_with(L')'))
+                    path = path.substr(1, path.size() - 2);
+                if (auto prefix = path.find(L':'); prefix != path.npos) path.remove_prefix(prefix + 1);
+                if (auto split = path.rfind(L'.'); split != path.npos)
+                    for (auto key : properties)
+                        if (key->attached && key->name == path.substr(split + 1) &&
+                            key->owner.substr(key->owner.rfind(L'.') + 1) == path.substr(0, split)) dp = property(*key);
             }
             if (!dp) throw hresult_invalid_argument(L"Unknown visual state member " + change.property);
             auto& key = descriptor(dp);
@@ -251,9 +266,12 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             else if (change.kind == Kind::Binding)
             {
                 if (!control) throw hresult_invalid_argument(L"Missing templated control");
-                auto source = find_property(control, change.text);
-                if (!source) throw hresult_invalid_argument(L"Invalid visual state binding path");
-                value = control.GetValue(source);
+                if (auto source = find_property(control, change.text)) value = control.GetValue(source);
+                else
+                {
+                    value = Data::implementation::BindingExpression::evaluate(control, change.text);
+                    if (!value) throw hresult_invalid_argument(L"Invalid visual state binding path");
+                }
             }
             else if (change.kind == Kind::Static) value = next->resolve(change.text);
             else

@@ -31,9 +31,14 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
             Settings settings{ nullptr };
             Capabilities capabilities{ nullptr };
             Settings::AdvancedEffectsEnabledChanged_revoker transparency;
-            Capabilities::Changed_revoker capability;
+            std::optional<event_token> capability;
             Power::EnergySaverStatusChanged_revoker power;
             Xaml::XamlRoot::Changed_revoker resized;
+
+            ~Resources()
+            {
+                if (capability) capabilities.Changed(*capability);
+            }
 
             void initialize(Manager& manager, std::weak_ptr<Resources> weak)
             {
@@ -48,7 +53,9 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
                     settings = Settings();
                     transparency = settings.AdvancedEffectsEnabledChanged(auto_revoke, refresh);
                     capabilities = Capabilities();
-                    capability = capabilities.Changed(auto_revoke, refresh);
+                    // Lifted CompositionCapabilities does not support IWeakReferenceSource.
+                    try { capability = capabilities.Changed(refresh); }
+                    catch (hresult_error const&) { /* Change notifications may be unavailable. */ }
                     power = Power::EnergySaverStatusChanged(auto_revoke, refresh);
                     update();
                 }

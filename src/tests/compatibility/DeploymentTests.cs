@@ -14,6 +14,7 @@ public sealed class DeploymentTests
     private const string Core = "Microsoft.UI.Xaml.dll";
     private const string Controls = "Microsoft.UI.Xaml.Controls.dll";
     private const string Charts = "Microsoft.UI.Xaml.Controls.Charts.dll";
+    private const string Editor = "WinUIEdit.dll";
     private const string Pri = "Microsoft.UI.Xaml.Controls.pri";
     private const string Winmd = "lib/uap10.0/Microsoft.UI.Xaml.winmd";
     private const string Manifest = "build/native/Microsoft.UI.Xaml.manifest";
@@ -35,6 +36,7 @@ public sealed class DeploymentTests
     {
         Assert.AreEqual(Architecture.X64, RuntimeInformation.ProcessArchitecture);
         string zip = Required("WINUI_DEPLOYMENT_ZIP");
+        bool component = Paths.Equals(Path.GetExtension(zip), ".nupkg");
         var temp = Directory.CreateTempSubdirectory("WinUI-Deployment-");
         try
         {
@@ -62,9 +64,11 @@ public sealed class DeploymentTests
             Assert.AreEqual(16, expected.Count(r => r.Dll == Charts));
 
             var client = Inventory(app);
-            string candidate = ExtractPackage(zip, package, expected);
+            string candidate = ExtractPackage(zip, package, expected, component);
             Prepare(candidate, platform);
             var next = Inventory(candidate);
+            // Use the archived platform's editor in both phases of the comparison.
+            if (component) next.Remove(Editor);
             if (!update)
             {
                 Install(app, candidate, next, client);
@@ -130,28 +134,30 @@ public sealed class DeploymentTests
         Copy(Path.Combine(image, Pri), Path.Combine(image, "resources.pri"));
     }
 
-    private static string ExtractPackage(string zip, string package, Registration[] reference)
+    private static string ExtractPackage(string zip, string package, Registration[] reference, bool component)
     {
         // ExtractToDirectory rejects entries outside the staging directory.
         using var archive = ZipFile.OpenRead(zip);
         foreach (var entry in archive.Entries)
             Assert.IsFalse(entry.FullName.Contains(':'), entry.FullName);
         archive.ExtractToDirectory(package);
-        string native = Path.Combine(package, "runtimes", "win-x64", "native");
-        var dlls = Directory.GetFiles(package, "*.dll", SearchOption.AllDirectories);
-        CollectionAssert.AreEquivalent(new[] { Path.Combine(native, Core), Path.Combine(native, Charts) }, dlls);
+        string native = Path.Combine(package, component ? "runtimes-framework" : "runtimes", "win-x64", "native");
+        string[] nativeDlls = component ? [Core, Charts, Editor] : [Core, Charts];
+        var dlls = Directory.GetFiles(component ? native : package, "*.dll", SearchOption.AllDirectories);
+        CollectionAssert.AreEquivalent(nativeDlls.Select(dll => Path.Combine(native, dll)).ToArray(), dlls);
         foreach (string dll in dlls)
         {
             using var pe = new PEReader(File.OpenRead(dll));
             Assert.AreEqual(Machine.Amd64, pe.PEHeaders.CoffHeader.Machine, dll);
         }
         Assert.AreEqual(Hash(Candidate), Hash(Path.Combine(native, Core)), zip);
-        CheckResources(native);
+        CheckResources(native, nativeDlls);
         foreach (string item in new[] { Manifest, Registrations, Props, Winmd })
         {
             string built = item == Winmd ? Path.Combine(Root, "metadata", "public", Path.GetFileName(item))
                 : Path.Combine(Root, "candidate", "mux", Path.GetFileName(item));
-            Copy(Path.Combine(package, item), Path.Combine(native, item), Hash(built));
+            string packagedItem = component && item == Winmd ? Path.Combine("metadata", Path.GetFileName(Winmd)) : item;
+            Copy(Path.Combine(package, packagedItem), Path.Combine(native, item), Hash(built));
         }
 
         var manifest = XElement.Load(Path.Combine(native, Manifest));
@@ -168,12 +174,18 @@ public sealed class DeploymentTests
         CollectionAssert.AreEquivalent(expected, metadata.ToArray(), Props);
         CollectionAssert.AreEquivalent(expected, Servers(Path.Combine(native, Registrations))
             .SelectMany(s => s.Classes).ToArray(), Registrations);
+        if (component)
+        {
+            string fragment = Path.Combine(package, "runtimes-framework", "package.appxfragment");
+            Assert.AreEqual(Appx + "Fragment", XDocument.Load(fragment).Root!.Name);
+            CollectionAssert.AreEquivalent(expected, Servers(fragment).SelectMany(s => s.Classes).ToArray(), fragment);
+        }
 
         Copy(Path.Combine(native, Themes, "themeresources.xbf"), Path.Combine(native, "themeresources.xbf"));
         return native;
     }
 
-    private static void CheckResources(string native)
+    private static void CheckResources(string native, string[] nativeDlls)
     {
         // Match the Pack inputs for this channel. In particular a left-over
         // Preview dictionary or an M0 satellite must not enter a Final ZIP.
@@ -192,7 +204,7 @@ public sealed class DeploymentTests
         const string chartPri = "Microsoft.UI.Xaml.Controls.Charts.pri";
         var actual = Directory.EnumerateFiles(native, "*", SearchOption.AllDirectories)
             .Select(p => Path.GetRelativePath(native, p).Replace('\\', '/')).ToArray();
-        CollectionAssert.AreEquivalent(files.Concat([Core, Charts, chartPri]).ToArray(), actual, Channel);
+        CollectionAssert.AreEquivalent(files.Concat(nativeDlls).Append(chartPri).ToArray(), actual, Channel);
         Assert.IsTrue(new FileInfo(Path.Combine(native, chartPri)).Length > 0, chartPri);
         foreach (var file in files)
         {
@@ -263,7 +275,14 @@ public sealed class DeploymentTests
                 const string prefix = "deployment module ";
                 var loaded = lines.Where(s => s.StartsWith(prefix, StringComparison.Ordinal))
                     .Select(s => s[prefix.Length..].ToUpperInvariant()).ToArray();
-                string[] modules = old ? [Core, Controls] : [Core];
+                List<string> modules = old ? [Core, Controls] : [Core];
+                // Baseline controls and themes can load these app-local servers on demand.
+                if (old)
+                {
+                    string[] optional = Channel == "Preview" ? ["Microsoft.UI.Xaml.Phone.dll", Charts,
+                        "Microsoft.UI.Xaml.Controls.Tabular.dll"] : ["Microsoft.UI.Xaml.Phone.dll", Charts];
+                    modules.AddRange(optional.Where(name => loaded.Contains(Path.Combine(app, name).ToUpperInvariant())));
+                }
                 CollectionAssert.AreEquivalent(modules.Select(name => Path.Combine(app, name).ToUpperInvariant()).ToArray(),
                     loaded, phase);
                 return lines;

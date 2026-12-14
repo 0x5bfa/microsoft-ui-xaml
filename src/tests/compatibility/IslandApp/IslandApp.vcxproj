@@ -17,6 +17,8 @@
   <ItemGroup>
     <ClCompile Include="IslandApp.cpp" />
     <ClCompile Include="Metadata.cpp" />
+    <ClInclude Include="DeploymentComponents.h" />
+    <ClInclude Include="DeploymentViews.inl" />
     <ClInclude Include="WindowPixels.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

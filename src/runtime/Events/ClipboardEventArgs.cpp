@@ -5,7 +5,7 @@
 #include "ClipboardEventArgs.h"
 #include "eventmgr.h"
 
-#undef WINRT_LEAN_AND_MEAN
+#include "WinRT/RuntimeInterface.h"
 #include <winrt/Microsoft.UI.Xaml.Controls.h>
 #include "ProjectedEventArgs.h"
 

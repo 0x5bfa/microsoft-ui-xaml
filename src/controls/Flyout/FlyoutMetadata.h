@@ -7,6 +7,8 @@
 
 #pragma once
 
+class CFlyoutBase;
+
 namespace DirectUI
 {
     class FlyoutBase;
@@ -30,6 +32,7 @@ namespace DirectUI
     private:
         // Grant access to Flyout storage methods.
         friend class DirectUI::FlyoutBase;
+        friend class ::CFlyoutBase;
 
         void SetOpenFlyout(
             _In_ xaml_primitives::IFlyoutBase* pFlyout,

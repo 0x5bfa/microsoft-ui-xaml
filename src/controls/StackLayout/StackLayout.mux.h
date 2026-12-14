@@ -13,9 +13,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         StackLayout();
         static auto DefaultOrientation() { return Controls::Orientation::Vertical; }
         static bool DefaultIsVirtualizationEnabled() { return true; }
-    #ifndef MUX_PRERELEASE
-        bool IsVirtualizationEnabled() { return true; }
-    #endif
 
         void InitializeForContextCore(
             Controls::VirtualizingLayoutContext const& context) override;

@@ -860,8 +860,8 @@ namespace
         CHECK(host.pointer(Action::Down, { contact(7, 20, Action::Down) }));
         CHECK(host.pointer(Action::Down, { contact(8, 21, Action::Down) }));
         CHECK(panel.PointerCaptures().Size() == 2);
-        auto first = contact(7, 24, Action::Move);
-        auto last = contact(7, 30, Action::Move);
+        auto first = contact(7, 20, Action::Move);
+        auto last = contact(7, 21, Action::Move);
         host.pointer(Action::Move, { last, first }, Modifiers::Shift);
         host.pointer(Action::Up, { contact(7, 20, Action::Up) });
         CHECK(taps == 1 && lost == std::vector<uint32_t>{ 7 });
@@ -871,7 +871,7 @@ namespace
         CHECK(lost == std::vector<uint32_t>({ 7, 8 }) && host.pointers.empty());
         CHECK(saved && saved.KeyModifiers() == Modifiers::Shift && saved.Pointer().IsInContact());
         auto history = saved.GetIntermediatePoints(panel);
-        CHECK(history.Size() == 2 && history.GetAt(0).Position().X == 20 && history.GetAt(1).Position().X == 14);
+        CHECK(history.Size() == 2 && history.GetAt(0).Position().X == 11 && history.GetAt(1).Position().X == 10);
         CHECK(history.GetAt(1).FrameId() == first.FrameId() && saved.GetCurrentPoint(nullptr) == last);
         host.message(WM_MOUSEWHEEL, MAKEWPARAM(0, 120), MAKELPARAM(30, 20));
         CHECK(wheel == 120);
@@ -1306,8 +1306,10 @@ int wmain(int argc, wchar_t** argv) try
         return 0;
     }
     std::setvbuf(stdout, nullptr, _IONBF, 0);
-    init_apartment(apartment_type::single_threaded);
     if (argc > 2) return 2;
+    init_apartment(apartment_type::single_threaded);
+    auto queue = winrt::Microsoft::UI::Dispatching::DispatcherQueueController::CreateOnCurrentThread();
+    attach_dispatcher(queue.DispatcherQueue());
     std::wstring_view group = argc == 2 ? argv[1] : L"all";
     bool ran{};
     auto run = [&](std::wstring_view name, auto test)
@@ -1402,8 +1404,11 @@ int wmain(int argc, wchar_t** argv) try
         right.join();
         std::puts("independent roots and UI threads passed");
     });
+    queue.ShutdownQueue();
+    queue = nullptr;
     shutdown_thread();
     release_identifiers();
+    clear_factory_cache();
     uninit_apartment();
     if (!ran) std::fprintf(stderr, "Unknown integration test group\n");
     return ran ? 0 : 2;

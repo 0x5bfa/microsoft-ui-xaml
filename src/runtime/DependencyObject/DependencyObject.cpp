@@ -577,7 +577,7 @@ _Check_return_ HRESULT CDependencyObject::RaiseRuntimeInheritanceContextChanged(
 {
     auto runtime = GetContext()->GetRuntimeContext();
     IFCEXPECT_RETURN(runtime);
-    IFC_RETURN(runtime->RaiseEvent(this, nullptr, ManagedEvent::ManagedEventInheritanceContextChanged));
+    IFC_RETURN(runtime->RaiseEvent(this, ManagedEvent::ManagedEventInheritanceContextChanged, nullptr));
     return S_OK;
 }
 

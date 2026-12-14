@@ -5,7 +5,7 @@
 #include "CompositionTargetEventArgs.h"
 #include "WeakReferenceSource.h"
 
-#undef WINRT_LEAN_AND_MEAN
+#include "WinRT/RuntimeInterface.h"
 #include <winrt/Microsoft.UI.Xaml.Media.h>
 #include "RuntimeEventInterface.h"
 
@@ -76,7 +76,7 @@ namespace DirectUI
         {
             using AbiInterface = typename Abi::AbiInterface;
             using Interface = typename Abi::InterfaceType;
-            static_assert(winrt::guid_of<Interface>() == winrt::guid{ __uuidof(AbiInterface) });
+            static_assert(MatchesRuntimeInterface<Interface, AbiInterface>());
 
             BEGIN_INTERFACE_MAP(CompositionTargetEventArgs, FrameEventArgs)
                 INTERFACE_ENTRY(CompositionTargetEventArgs, AbiInterface)

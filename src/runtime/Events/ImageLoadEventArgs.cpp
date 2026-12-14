@@ -4,7 +4,7 @@
 #include "precomp.h"
 #include "ImageLoadEventArgs.h"
 
-#undef WINRT_LEAN_AND_MEAN
+#include "WinRT/RuntimeInterface.h"
 #include <winrt/Microsoft.UI.Xaml.Media.Imaging.h>
 #include "ProjectedEventArgs.h"
 

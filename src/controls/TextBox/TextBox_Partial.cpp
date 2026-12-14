@@ -836,7 +836,7 @@ _Check_return_ HRESULT CTextBox::ApplyTextTemplateParts()
 {
     HRESULT hr = S_OK;
     ctl::ComPtr<DependencyObject> spPeer;
-    ctl::ComPtr<IDependencyObject> spObject;
+    ctl::ComPtr<xaml::IDependencyObject> spObject;
     ctl::ComPtr<IUIElement> spPlaceholderTextPresenter;
     TextBox* pTextBoxNoRef = NULL;
     EventRegistrationToken deleteButtonClickToken;

@@ -7,40 +7,6 @@
 #include "runtime/XamlRoot/XamlRoot.mux.h"
 #include "projection/idl/FeatureFlags.h"
 
-#if !WI_IS_FEATURE_PRESENT(Feature_CommandingImprovements)
-// The private contract keeps these declarations for XBF, but cppwinrt
-// omits their optimized definitions when the public feature is disabled.
-namespace winrt::Microsoft::UI::Xaml::Controls
-{
-    CommandingContainer::CommandingContainer() :
-        CommandingContainer(make<implementation::CommandingContainer>()) {}
-
-    Xaml::DependencyProperty CommandingContainer::CommandingTargetProperty()
-    {
-        return implementation::CommandingContainer::CommandingTargetProperty();
-    }
-
-    Xaml::DependencyProperty CommandingContainer::CommandingContainerProperty()
-    {
-        return implementation::CommandingContainer::CommandingContainerProperty();
-    }
-
-    CommandingContainer CommandingContainer::GetCommandingContainer(Xaml::DependencyObject const& element)
-    {
-        return implementation::CommandingContainer::GetCommandingContainer(element);
-    }
-
-    void CommandingContainer::SetCommandingContainer(Xaml::DependencyObject const& element, Controls::CommandingContainer const& value)
-    {
-        implementation::CommandingContainer::SetCommandingContainer(element, value);
-    }
-
-    void CommandingContainer::NotifyContextChanged(Xaml::DependencyObject const& target)
-    {
-        implementation::CommandingContainer::NotifyContextChanged(target);
-    }
-}
-#endif
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
