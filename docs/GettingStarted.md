@@ -1,6 +1,6 @@
 # Getting started with building WinUI from GitHub
 
-For the x64 candidate, open `WinUI.slnx` in Visual Studio 2026 or run `msbuild WinUI.slnx /restore /p:Configuration=Debug /p:Platform=x64` from Developer PowerShell. See the [candidate build and test guide](docs/design-notes/m3-5.md). The legacy product instructions below describe the archived, pre-retirement checkout.
+For the x64 candidate, open `WinUI.slnx` in Visual Studio 2026 or run `msbuild WinUI.slnx /restore /p:Configuration=Debug /p:Platform=x64` from Developer PowerShell. See the [candidate build and test guide](design-notes/m3-5.md). The legacy product instructions below describe the archived, pre-retirement checkout.
 
 > [!IMPORTANT]  
 > The WinUI OSS effort is still in progress. See the [WinUI OSS Update post](https://github.com/microsoft/microsoft-ui-xaml/discussions/10700) to check the latest status. Also see [Current limitations](#current-limitations).

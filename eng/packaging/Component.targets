@@ -70,7 +70,7 @@
     <Copy SourceFiles="@(WinUIResourceDesign)" DestinationFiles="@(WinUIResourceDesign->'$(ComponentStage)lib\native\%(RelativePath)')" />
     <Copy SourceFiles="@(_ComponentProjection)" DestinationFolder="$(ComponentStage)lib\net10.0-windows10.0.26100\" />
     <Copy SourceFiles="$(WinUISdkPackage)license.txt;$(WinUISdkPackage)NOTICE.txt" DestinationFolder="$(ComponentStage)" />
-    <Copy SourceFiles="$(WinUIRepository)LICENSE;$(WinUIRepository)NOTICE.md"
+    <Copy SourceFiles="$(WinUIRepository)LICENSE;$(WinUIRepository)docs\NOTICE.md"
           DestinationFiles="$(ComponentStage)licenses\WinUI-MIT.txt;$(ComponentStage)licenses\WinUI-NOTICE.md" />
     <XslTransformation XmlInputPaths="$(WinUICandidate)mux\Microsoft.UI.Xaml.registrations.xml"
                        XslInputPath="$(MSBuildThisFileDirectory)AppxFragment.xslt" OutputPaths="$(ComponentStage)runtimes-framework\package.appxfragment" />
