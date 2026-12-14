@@ -607,6 +607,45 @@ namespace
 #include "EasingSamples.inl"
     }
 
+    void archived_xbf()
+    {
+        controls::Canvas canvas;
+        ui::Application::LoadComponent(canvas, Windows::Foundation::Uri(L"ms-appx:///fixtures/SampleWithChecksum.xaml"),
+            controls::Primitives::ComponentResourceLocation::Application);
+        auto background = canvas.Background().as<media::SolidColorBrush>();
+        CHECK(background.Color() == Windows::UI::Color{ 255, 0, 128, 0 });
+    }
+
+    void tab_selection_with_tear_out()
+    {
+        controls::TabView tabs;
+        tabs.CanTearOutTabs(true);
+        controls::TabViewItem first, second, third;
+        first.Header(box_value(L"Document 1"));
+        second.Header(box_value(L"Document 2"));
+        third.Header(box_value(L"Document 3"));
+        for (auto const& tab : { first, second, third }) tabs.TabItems().Append(tab);
+
+        Host host({ 640, 360 });
+        host.content(tabs);
+        host.render();
+        CHECK(tabs.SelectedItem() == first && first.IsSelected() && !second.IsSelected() && !third.IsSelected());
+        auto select = [&](controls::TabViewItem const& item)
+        {
+            auto peer = ui::Automation::Peers::FrameworkElementAutomationPeer::CreatePeerForElement(item);
+            auto selection = peer.GetPattern(peers::PatternInterface::SelectionItem)
+                .as<ui::Automation::Provider::ISelectionItemProvider>();
+            selection.Select();
+            CHECK(tabs.SelectedItem() == item && selection.IsSelected());
+        };
+        select(second);
+        CHECK(!first.IsSelected() && !third.IsSelected());
+        select(third);
+        CHECK(!first.IsSelected() && !second.IsSelected());
+        CHECK(tabs.TabItems().Size() == 3 && tabs.TabItems().GetAt(0) == first &&
+            tabs.TabItems().GetAt(1) == second && tabs.TabItems().GetAt(2) == third);
+    }
+
     struct Command : implements<Command, ui::Input::ICommand>
     {
         explicit Command(std::string& log) : log(log) {}
@@ -1455,6 +1494,8 @@ int wmain(int argc, wchar_t** argv) try
     run(L"nested-style-fixture", nested_style_fixture);
     run(L"hit-test-fixture", hit_test_fixture);
     run(L"easing-samples", easing_samples);
+    run(L"archived-xbf", archived_xbf);
+    run(L"tab-selection", tab_selection_with_tear_out);
     run(L"roots", []
     {
         std::barrier sync(2);

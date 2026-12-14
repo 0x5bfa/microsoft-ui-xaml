@@ -59,6 +59,8 @@ public sealed class CandidateTests
     [DataRow("nested-style-fixture")]
     [DataRow("hit-test-fixture")]
     [DataRow("easing-samples")]
+    [DataRow("archived-xbf")]
+    [DataRow("tab-selection")]
     public Task Integration(string group) => Run(@"candidate\IntegrationTests.exe", group);
 
     [TestMethod]
@@ -89,6 +91,19 @@ public sealed class CandidateTests
         StringAssert.Contains(output, "XBF 2.1");
         StringAssert.Contains(output, "Microsoft.UI.Xaml.ResourceDictionary");
         StringAssert.Contains(output, "Microsoft.UI.Xaml.Controls.ScrollViewer");
+    }
+
+    [TestMethod, TestCategory("Xbf")]
+    [DataRow("SampleWithChecksum", "XBF 2.0", "Microsoft.UI.Xaml.Controls.Canvas")]
+    [DataRow("SampleXbf2", "XBF 2.1", "Microsoft.UI.Xaml.Controls.RowDefinition")]
+    [DataRow("PageWithConditionalXaml", "XBF 2.1", "Microsoft.UI.Xaml.Markup.IsApiContractPresent")]
+    public async Task DumpArchivedXbf(string file, string version, string expectedNode)
+    {
+        var xbf = Path.Combine(Root, "candidate", "fixtures", file + ".xbf");
+        var generator = Path.Combine(Root, @"bin\WinUI.Compiler\x64\GenXbf.dll");
+        var output = await Run(@"bin\DumpXbf\DumpXbf.exe", $"\"{xbf}\" --compiler \"{generator}\"");
+        StringAssert.StartsWith(output, version);
+        StringAssert.Contains(output, expectedNode);
     }
 
     [TestMethod, TestCategory("Desktop")]

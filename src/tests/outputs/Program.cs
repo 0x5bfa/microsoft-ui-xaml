@@ -48,8 +48,12 @@ static void CheckRun(string trx)
     };
     foreach (var name in new[] { "values", "factories", "ownership", "brushes", "tracker", "deferred" })
         expected.Add($"Core (\"{name}\")");
-    foreach (var name in new[] { "values", "layout", "input", "automation", "controls", "roots", "path-fixture", "nested-style-fixture", "hit-test-fixture", "easing-samples" })
+    foreach (var name in new[] { "values", "layout", "input", "automation", "controls", "roots", "path-fixture",
+        "nested-style-fixture", "hit-test-fixture", "easing-samples", "archived-xbf", "tab-selection" })
         expected.Add($"Integration (\"{name}\")");
+    expected.Add("DumpArchivedXbf (\"SampleWithChecksum\",\"XBF 2.0\",\"Microsoft.UI.Xaml.Controls.Canvas\")");
+    expected.Add("DumpArchivedXbf (\"SampleXbf2\",\"XBF 2.1\",\"Microsoft.UI.Xaml.Controls.RowDefinition\")");
+    expected.Add("DumpArchivedXbf (\"PageWithConditionalXaml\",\"XBF 2.1\",\"Microsoft.UI.Xaml.Markup.IsApiContractPresent\")");
     foreach (var client in new[] { "LifetimeTests", "LegacyTests" })
         foreach (var mode in new[] { "managed", "native", "derived" })
             foreach (var owner in new[] { "managed", "native" })
