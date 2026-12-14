@@ -160,7 +160,7 @@ initialize the build to target .NET 6, `init.cmd x86fre net7` will initialize th
 variable with the same argument (e.g. setting `dotNetFrameworkVersion` to `net6` will target .NET 6).
 
 To control the .NET version being targeted, `init.cmd` calls the
-[SetupDotNetFiles.cmd](../../scripts/init/SetupDotNetFiles.cmd) script to deploy relevant files for targeting either .NET 6 or .NET 7.
+[SetupDotNetFiles.cmd](../../eng/scripts/legacy/init/SetupDotNetFiles.cmd) script to deploy relevant files for targeting either .NET 6 or .NET 7.
 
 Additionally, even when targeting .NET 6, the `Microsoft.WinUI` projection dll
 produced by CSWinRT will always target .NET 6, since it ships with the Windows

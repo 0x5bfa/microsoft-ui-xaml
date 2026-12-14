@@ -5,7 +5,7 @@ easily configure the WinUI window so that it opens where the user left it.
 
 - [API spec](https://github.com/microsoft/microsoft-ui-xaml/pull/12371) currently in progress.
 
-This feature is built on [PlacementEx](../../external/inc/PlacementEx/RememberingWindowPositions.md), a C++
+This feature is built on [PlacementEx](../../src/thirdparty/external/inc/PlacementEx/RememberingWindowPositions.md), a C++
 header library to support this scenario.  We expect to update PlacementEx occasionally if there are new changes,
 there's no roadmap for that yet.  Note that PlacementEx uses an API that's on Win11 but not Win10 (ApplyWindowAction),
 so it uses a different codepath for Win10. The app might observe slight differences between Win10/Win11.
@@ -111,7 +111,7 @@ visibility, activation, or Z-order. It derives sizing policy from the destinatio
 
 ## Implementation guide
 
-The WinUI files below live in `dxaml\xcp\dxaml\lib`; PlacementEx is under `external\inc\PlacementEx`.
+The WinUI files below live in `dxaml\xcp\dxaml\lib`; PlacementEx is under `src\thirdparty\external\inc\PlacementEx`.
 
 | Code | Responsibility |
 |---|---|

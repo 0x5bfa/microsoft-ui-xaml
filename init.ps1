@@ -16,7 +16,7 @@ function is-admin
 }
 
 $rootDir = $PSScriptRoot
-$initScriptsDir = join-path $rootDir "scripts\init"
+$initScriptsDir = join-path $rootDir "eng\scripts\legacy\init"
 
 ## Command line options that are specific to PowerShell init (init.ps1)
 $arguments = New-Object Collections.ArrayList (,$args)

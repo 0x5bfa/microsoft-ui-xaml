@@ -250,7 +250,7 @@ flowchart TD
 - `f7f32300f` 時点で、Button 系など11型は `RuntimeControlObject` で公開と最終破棄を管理する。依然としてネイティブ側と WinRT 側の二つの基底を継承し、共通の初期化と終了処理は `OnManagedPeerCreated` と `DisconnectFrameworkPeerCore` を通る。 [共通オブジェクト](../../src/runtime/DependencyObject/RuntimeControlObject.h) · [公開処理と終了処理](../../src/runtime/DependencyObject/DependencyObject.cpp)
 - 入力状態は `ButtonBase`、Flyout の再表示抑止は `Button` の手書き実装に移った。`IButton` は C++/WinRT のアダプターから `DirectUI::Button` に転送し、`IButtonFactory` と `IButtonStatics` は手書きの ABI 実装が担当する。最終解放を待つ間の参照取得には `4c868a7c1` で回帰テストを追加した。このリポジトリの `Button` の回帰テストは今回実行していない。 [Button の実装](../../src/controls/Button/Button.cpp) · [入力状態](../../src/controls/ButtonBase/ButtonBase_Partial.h) · [弱参照テスト](../../dxaml/xcp/components/lifetime/unittests/WeakReferenceUnitTests.cpp)
 - コピー・切り取り・貼り付けと画像読み込みのイベント引数6型を単一実装に移した。WinRT 引数をそのまま配信する経路は非ルーティングイベント向けで、バブリングとトンネリングは旧経路に依存している。 [イベント配信](../../dxaml/xcp/core/inc/eventmgr.h)
-- 旧テンプレートで確認できるネイティブ型と WinRT 実装型の組は486件、イベント引数の組は48件。手動登録や別のアダプターを含む残存箇所は調査対象に含める。 [棚卸しスクリプト](../../tools/Get-XamlSplitImplementations.ps1)
+- 旧テンプレートで確認できるネイティブ型と WinRT 実装型の組は486件、イベント引数の組は48件。手動登録や別のアダプターを含む残存箇所は調査対象に含める。 [棚卸しスクリプト](../../eng/legacy/tools/Get-XamlSplitImplementations.ps1)
 
 ## 実装の移行順
 
@@ -297,7 +297,7 @@ flowchart TD
 - **出力名を個別に扱う。** `$(MUXTargetName)` と `$(MUXTabularTargetName)` はそれぞれ DLL、PRI、IDL、未結合 WinMD で共用される。メタデータとリソースの識別名を保ち、実装 DLL の出力と登録先を切り替える。 [共通の名前](../../controls/environment.props) · [MIDL の出力](../../controls/MidlShared.targets) · [PRI の出力](../../src/controls/dll/Microsoft.UI.Xaml.Controls.vcxproj)
 - **生成とリンクの実装案。** ランタイムの組み込み型を含む WinMD、Controls の未結合 WinMD、対象構成の Tabular の未結合 WinMD を共通の生成処理に渡す。`module.g.cpp` と `Microsoft.UI.Xaml.XamlTypeInfo.h` の出力先をそれぞれ一つにする。これで同名のファクトリ検索関数の重複と投影ヘッダーの上書きを防ぐ。XAML メタデータと依存関係プロパティの生成後、実装を静的ライブラリにまとめ、本体から検索関数を参照する。 [Controls のターゲット](../../src/controls/dll/Microsoft.UI.Xaml.Common.targets) · [Tabular のターゲット](../../src/controls/dll-tabular/Microsoft.UI.Xaml.Common.targets) · [投影の依存関係](../../src/controls/dll-tabular/Microsoft.UI.Xaml.Controls.Tabular.vcxproj) · [本体のリンク対象](../../dxaml/xcp/dxaml/dllsrv/winrt/sources.props) · [プロジェクト間の依存関係](../../eng/GraphAugmentation/Microsoft.UI.Xaml/GraphAugmentation.csproj)
 - **DLL ごとに異なる処理を保つ。** 共有コードは一度だけコンパイルする。同名の `MUXControlsFactory`、`XamlMetadataProvider`、`SetDefaultStyleKeyWorker` を整理し、型に応じて正しいメタデータとテーマを選ぶ。`MUXCONTROLS_TABULAR` で切り替えている計測用プロバイダーは既存の GUID を保ち、別々の内部名で登録する。 [Controls のテーマ](../../src/controls/dll/XamlControlsResources.cpp) · [Tabular のテーマ](../../src/controls/dll-tabular/TabularControlsResources.cpp) · [計測の登録](../../src/controls/Telemetry/MuxcTraceLogging.cpp)
-- **以前の出力の再配布を防ぐ。** `$(TargetName).dll` の明示的な配布に加え、NuGet の `Microsoft.UI.Xaml.*` と開発用コピーの `*.dll` を確認する。旧 DLL が以前の出力先に残っている場合でも、製品とアプリに混入しないようにする。 [NuGet パッケージ](../../build/nuspecs/Microsoft.WindowsAppSDK.WinUI.nuspec) · [開発用コピー](../../eng/consumebinaries.targets)
+- **以前の出力の再配布を防ぐ。** `$(TargetName).dll` の明示的な配布に加え、NuGet の `Microsoft.UI.Xaml.*` と開発用コピーの `*.dll` を確認する。旧 DLL が以前の出力先に残っている場合でも、製品とアプリに混入しないようにする。 [NuGet パッケージ](../../eng/packaging/Microsoft.WindowsAppSDK.WinUI.nuspec) · [開発用コピー](../../eng/consumebinaries.targets)
 
 ### 旧 DLL の直接参照を移す箇所
 
@@ -306,14 +306,14 @@ flowchart TD
 | 対象 | 移行内容と確認方法 |
 |---|---|
 | ランタイムのファクトリ検索 | `m_muxcModule` と DLL 間の探索を撤去し、本体内で直接解決する。ファクトリを持たない型の照会でエラー情報が残らず、再帰や二重登録が起きないことを確認する。 [検索処理](../../src/runtime/Services/xcpcore.cpp) · [既存の回帰テスト](../../dxaml/test/native/external/foundation/stowed/StowedExceptionTests.cpp) |
-| 終了と再初期化 | `DeinitializeMUXC` と `DeinitializeTabular` が担う型・依存関係プロパティ・静的状態の解放を本体に統合する。共有状態を一度だけ解放し、同じプロセスで XAML を再初期化できることを確認する。 [Controls の解放処理](../../src/controls/dll/dllmain.cpp) · [Tabular の解放処理](../../src/controls/dll-tabular/dllmain.cpp) · [サンプル](../../Samples/WinUICppIsland2SampleApp/WinUICppIsland2SampleApp/MainWindow.cpp) · [テスト基盤](../../dxaml/test/infra/client/lib/WindowHelper.cpp) |
+| 終了と再初期化 | `DeinitializeMUXC` と `DeinitializeTabular` が担う型・依存関係プロパティ・静的状態の解放を本体に統合する。共有状態を一度だけ解放し、同じプロセスで XAML を再初期化できることを確認する。 [Controls の解放処理](../../src/controls/dll/dllmain.cpp) · [Tabular の解放処理](../../src/controls/dll-tabular/dllmain.cpp) · [サンプル](../../src/samples/legacy/WinUICppIsland2SampleApp/WinUICppIsland2SampleApp/MainWindow.cpp) · [テスト基盤](../../dxaml/test/infra/client/lib/WindowHelper.cpp) |
 | XBF とアクティベーション | XBF テストツールと ABI テストが本体の `DllGetActivationFactory` を使うようにする。既存の型名、取得できるインターフェイス、生成失敗時の HRESULT と出力を照合する。 [XBF テストツール](../../dxaml/test/native/isolated/tools/XbfGenerator/SampleXbfMetadataProvider.cpp) · [ABI テスト](../../src/controls/AnimatedVisualPlayer/APITests/AnimatedVisualPlayerTests.cs) |
 | 配布とテスト環境 | マニフェスト、アプリの依存ファイル、インストール時のハッシュ比較を本体にそろえる。新規配布と上書き更新の両方で、旧 DLL がなくても全対象型を生成できることを確認する。 [テストアプリ](../../controls/test/MUXControlsTestApp/Common.targets) · [インストール判定](../../controls/test/testinfra/MUXTestInfra/TestAppInstallHelper.cs) · [アクティベーションテスト](../../dxaml/test/native/external/activation/ActivationTests.cpp) |
-| 計測・開発ツール | WinUIProfiler の `-MuxcPath` 必須指定、別 DLL のコピーとハッシュ検査、ランチャーの個別転送を解消する。PGO、カバレッジ、デバッガー、関連手順も本体を一度だけ扱うように更新する。 [プロファイラー](../../tools/WinUIProfiler/scripts/Profile-App.ps1) · [ランチャー](../../tools/WinUIProfiler/WinUIProfiler.Launcher/Redirect.cpp) · [PGO](../../Helix/scripts/RunPGOWorkitems.cmd) · [カバレッジ](../../docs/testing/code-coverage.md) |
+| 計測・開発ツール | WinUIProfiler の `-MuxcPath` 必須指定、別 DLL のコピーとハッシュ検査、ランチャーの個別転送を解消する。PGO、カバレッジ、デバッガー、関連手順も本体を一度だけ扱うように更新する。 [プロファイラー](../../eng/legacy/tools/WinUIProfiler/scripts/Profile-App.ps1) · [ランチャー](../../eng/legacy/tools/WinUIProfiler/WinUIProfiler.Launcher/Redirect.cpp) · [PGO](../../eng/legacy/helix/scripts/RunPGOWorkitems.cmd) · [カバレッジ](../../docs/testing/code-coverage.md) |
 
 ### Tabular の配布条件
 
-公開 API は現在の構成ごとに比較する。プレビュー属性を決める `MUX_PRERELEASE`、配布を制御する `MUXFinalRelease`、TableView の取り込みを制御する `FeatureTableViewEnabled` をそれぞれ維持する。 [Tabular の IDL](../../src/controls/dll-tabular/Microsoft.UI.Xaml.Controls.Tabular.idl) · [型の取り込み条件](../../controls/Tabular.ProjectImports.targets) · [製品メタデータ](../../eng/productmetadata.props) · [パッケージの条件](../../packaging/Microsoft.WinUI.csproj)
+公開 API は現在の構成ごとに比較する。プレビュー属性を決める `MUX_PRERELEASE`、配布を制御する `MUXFinalRelease`、TableView の取り込みを制御する `FeatureTableViewEnabled` をそれぞれ維持する。 [Tabular の IDL](../../src/controls/dll-tabular/Microsoft.UI.Xaml.Controls.Tabular.idl) · [型の取り込み条件](../../controls/Tabular.ProjectImports.targets) · [製品メタデータ](../../eng/productmetadata.props) · [パッケージの条件](../../eng/packaging/sdk/Microsoft.WinUI.csproj)
 
 | 構成 | 公開と配布の条件 | 確認すること |
 |---|---|---|
@@ -323,7 +323,7 @@ flowchart TD
 
 - **正式版の生成入力を限定する。** `FeatureTableViewEnabled` は既定で `true` であり、C++/WinRT は `-ignore_velocity` を使う。`$(MUXFinalRelease) != 'true'` を Tabular の本体向けコード生成、リンク、登録、リソースの取り込みに適用する。対象の判定には `Microsoft.UI.Xaml.XamlTypeInfo` に属する Tabular のプロバイダーも含める。 [機能の既定値](../../controls/FeatureAreas.props) · [C++/WinRT の設定](../../controls/CppWinRT.props)
 - **生成順を確保する。** `MU_XC_NAMESPACE` の定義が異なるため、Controls と Tabular の MIDL 処理は分ける。Controls の未結合 WinMD を先に生成し、Tabular の IDL が共有属性を参照できるようにする。旧 DLL プロジェクトの生成先を前提とするテストアプリ、ビルドコマンド、パッケージ参照も更新する。 [Controls の IDL](../../controls/idl/Microsoft.UI.Xaml.Controls.idl) · [IDL の依存関係](../../controls/idl-tabular/Microsoft.UI.Xaml.Controls.Tabular.idl.vcxproj) · [テストアプリ](../../controls/test/MUXControlsTestApp/MUXControlsTestApp.csproj) · [ビルドコマンド](../../controls/Build.cmd)
-- **リソースの配置を保つ。** テーマの `ms-appx:///Microsoft.UI.Xaml.Controls.Tabular/Themes/` と文字列の `Microsoft.UI.Xaml.Controls.Tabular/Resources` を維持する。通常の辞書と Tabular の辞書を同時に読み込むサンプルで、列ヘッダーのスタイルとローカライズ文字列を確認する。 [テーマの解決](../../src/controls/dll-tabular/TabularControlsResources.cpp) · [文字列の解決](../../src/controls/ResourceHelper/ResourceAccessor.cpp) · [TableView サンプル](../../Samples/TableViewSampleApp/App.xaml)
+- **リソースの配置を保つ。** テーマの `ms-appx:///Microsoft.UI.Xaml.Controls.Tabular/Themes/` と文字列の `Microsoft.UI.Xaml.Controls.Tabular/Resources` を維持する。通常の辞書と Tabular の辞書を同時に読み込むサンプルで、列ヘッダーのスタイルとローカライズ文字列を確認する。 [テーマの解決](../../src/controls/dll-tabular/TabularControlsResources.cpp) · [文字列の解決](../../src/controls/ResourceHelper/ResourceAccessor.cpp) · [TableView サンプル](../../src/samples/legacy/TableViewSampleApp/App.xaml)
 
 ### 外部から提供される実装
 

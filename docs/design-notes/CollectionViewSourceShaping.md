@@ -1050,7 +1050,7 @@ Generated outputs come from `dxaml\xcp\runcodegen.cmd`; rerun it after a model c
 | `dxaml/xcp/dxaml/lib/winrtgeneratedclasses/Aggregate.g.cpp` | 2 includes | Yes |
 | `dxaml/xcp/components/metadata/*`, `dxaml/xcp/core/metadata/*`, XBF indexes | None expected (PropertyOnly members, `IsCreateableFromXAML = false` classes, enum excluded from type tables) | Verify no diff |
 | `dxaml/xcp/dxaml/idl/winrt/main/microsoft.ui.xaml.idl` | None | Add `declare` entries only if MIDL does not emit `IVector`/`IIterable` of the descriptor types |
-| `packaging/Intellisense/*` | None | Regenerate docs XML when promoting |
+| `eng/packaging/sdk/Intellisense/*` | None | Regenerate docs XML when promoting |
 
 Hand-written files: `CollectionViewSource_Partial.h/.cpp` (`EnsureView`), `CollectionViewSource_Shaping.cpp`
 (the CVS proxy: rule properties, `ApplyPropertiesToView`, `DeferRefresh`, descriptor factories),
@@ -1238,7 +1238,7 @@ holds `CollectionViewPerfBenchmarks`
 - API review of the final shape, including `ICollectionViewShaping` as a capability name (see "Known risks").
 - Recalibrating the live restore's `c_nsPerShiftedItem` and the move-versus-`Reset` item counts from
   `CollectionViewPerfBenchmarks` on amd64fre (see "Optimizations without benchmark numbers").
-- Reference documentation (`packaging/Intellisense`) when the API is promoted (see "Regeneration").
+- Reference documentation (`eng/packaging/sdk/Intellisense`) when the API is promoted (see "Regeneration").
 - Controls that depend on the API leave experimental with it (see "Consumers").
 
 ## Appendix: API review history

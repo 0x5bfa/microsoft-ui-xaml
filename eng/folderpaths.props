@@ -163,7 +163,7 @@
 
   <!-- TestInProduction paths -->
   <PropertyGroup>
-    <TIPPackagesConfig>$(MSBuildThisFileDirectory)..\build\packages.TestInProduction.config</TIPPackagesConfig>
+    <TIPPackagesConfig>$(MSBuildThisFileDirectory)legacy\build\packages.TestInProduction.config</TIPPackagesConfig>
     <TIPPackagesConfigContents Condition="Exists('$(TIPPackagesConfig)')">$([System.IO.File]::ReadAllText('$(TIPPackagesConfig)'))</TIPPackagesConfigContents>
     <TestInProductionPackageVersion>$([System.Text.RegularExpressions.Regex]::Match('$(TIPPackagesConfigContents)', 'Microsoft.Windows.TestInProduction.*?version="(.*?)"').Groups[1].Value)</TestInProductionPackageVersion>
     <TestInProductionPkgDirectory>$(NugetPackageDirectory)\Microsoft.Windows.TestInProduction.$(TestInProductionPackageVersion)</TestInProductionPkgDirectory>

@@ -74,7 +74,7 @@
           DestinationFiles="$(ComponentStage)licenses\WinUI-MIT.txt;$(ComponentStage)licenses\WinUI-NOTICE.md" />
     <XslTransformation XmlInputPaths="$(WinUICandidate)mux\Microsoft.UI.Xaml.registrations.xml"
                        XslInputPath="$(MSBuildThisFileDirectory)AppxFragment.xslt" OutputPaths="$(ComponentStage)runtimes-framework\package.appxfragment" />
-    <XslTransformation XmlInputPaths="$(WinUIRepository)build\nuspecs\Microsoft.WindowsAppSDK.WinUI.nuspec"
+    <XslTransformation XmlInputPaths="$(MSBuildThisFileDirectory)Microsoft.WindowsAppSDK.WinUI.nuspec"
                        XslInputPath="$(MSBuildThisFileDirectory)StagedComponent.xslt" OutputPaths="$(ComponentNuspec)" />
     <PropertyGroup>
       <_ComponentPackProperties>WinUIRoot=$(WinUIRoot);Platform=x64;WinUIArchitecture=$(WinUIArchitecture);ComponentStage=$(ComponentStage);NuspecFile=$(ComponentNuspec);PackageOutputPath=$(ComponentOutput);WinUIComponentVersion=$(WinUIComponentVersion)</_ComponentPackProperties>

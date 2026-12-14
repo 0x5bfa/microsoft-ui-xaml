@@ -1,6 +1,6 @@
 # Getting started with building WinUI from GitHub
 
-For the x64 candidate, open `WinUI.slnx` in Visual Studio 2026 or run `.\Build.cmd /p:Configuration=Debug /p:Platform=x64`. See the [candidate build and test guide](docs/design-notes/m3-5.md). The instructions below cover the legacy product.
+For the x64 candidate, open `WinUI.slnx` in Visual Studio 2026 or run `.\Build.cmd /p:Configuration=Debug /p:Platform=x64`. See the [candidate build and test guide](docs/design-notes/m3-5.md). The legacy product instructions below describe the archived, pre-retirement checkout.
 
 > [!IMPORTANT]  
 > The WinUI OSS effort is still in progress. See the [WinUI OSS Update post](https://github.com/microsoft/microsoft-ui-xaml/discussions/10700) to check the latest status. Also see [Current limitations](#current-limitations).
@@ -148,14 +148,14 @@ this `nuget.config` file to the root of your app project (next to your `.csproj`
     <add key="repositoryPath" value="$\..\packages" />
   </config>
   <packageSources>
-    <add key="packagestore" value="C:\winui3\PackageStore" />
+    <add key="packagestore" value="C:\winui3\artifacts/package-store" />
   </packageSources>
 </configuration>
 ```
 
-Update the path in the `packagestore` value to point to the PackageStore folder in your WinUI repo.
+Update the path in the `packagestore` value to point to the artifacts/package-store folder in your WinUI repo.
 
-Adding this config does two things. First, it adds the location of the 'PackageStore' directory from
+Adding this config does two things. First, it adds the location of the 'artifacts/package-store' directory from
 your local WinUI repo to the list of locations that nuget.exe will search for packages. This will
 allow the Visual Studio project to target this local build.
 

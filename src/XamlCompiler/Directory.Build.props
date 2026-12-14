@@ -5,7 +5,7 @@
   <Import Project="$(ProjectRoot)eng\winui-version.props" />
   <PropertyGroup>
     <GenerateProjectSpecificOutputFolder>True</GenerateProjectSpecificOutputFolder>
-    <TestCertificatePath>$(ProjectRoot)build\WinUITest.pfx</TestCertificatePath>
+    <TestCertificatePath>$(ProjectRoot)artifacts\test-signing\WinUITest.pfx</TestCertificatePath>
     <XamlCompilerTargetsPath>$(ObjectPathRoot)\src\XamlCompiler\BuildTasks\Microsoft.UI.Xaml.Markup.Compiler\Targets</XamlCompilerTargetsPath>
     <DebugSymbols>true</DebugSymbols>
     <SignAssembly>true</SignAssembly>

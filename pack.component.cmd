@@ -25,9 +25,9 @@ goto :parseArgs
 
 :main
 if EXIST "%_root%.azuredevops\" (
-    call %_root%\tools\PowershellWrapper.cmd %_root%\build\nuspecs\build-nupkg.ps1 -Nuspec Microsoft.WindowsAppSDK.WinUI.nuspec %_versionOption% -PackageRoot %_root%BuildOutput\packaging\%Configuration% -InstallPackage
+    call "%_root%eng\legacy\tools\PowershellWrapper.cmd" "%_root%eng\legacy\build\nuspecs\build-nupkg.ps1" -Nuspec "%_root%eng\packaging\Microsoft.WindowsAppSDK.WinUI.nuspec" %_versionOption% -PackageRoot "%_root%BuildOutput\packaging\%Configuration%" -InstallPackage
 ) else (
-    call %_root%\tools\PowershellWrapper.cmd %_root%\build\nuspecs\build-nupkg.ps1 -Nuspec Microsoft.WindowsAppSDK.WinUI.nuspec %_versionOption% -PackageRoot %_root%BuildOutput\packaging\%Configuration% -InstallPackage -UseDependencyOverrides
+    call "%_root%eng\legacy\tools\PowershellWrapper.cmd" "%_root%eng\legacy\build\nuspecs\build-nupkg.ps1" -Nuspec "%_root%eng\packaging\Microsoft.WindowsAppSDK.WinUI.nuspec" %_versionOption% -PackageRoot "%_root%BuildOutput\packaging\%Configuration%" -InstallPackage -UseDependencyOverrides
 )
 if ERRORLEVEL 1 (
     echo ---
@@ -37,7 +37,7 @@ if ERRORLEVEL 1 (
 exit /b 0
 
 :usage
-echo Builds the Microsoft.WindowsAppSDK.WinUI component nuget package into the PackageStore directory.
+echo Builds the Microsoft.WindowsAppSDK.WinUI component NuGet package into artifacts\package-store.
 echo This only packs whatever architectures have been built and are in the packaging directory.
 echo.
 echo Requires Configuration environment variable to be set, e.g. via init.cmd

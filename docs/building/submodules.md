@@ -2,7 +2,7 @@
 
 The WinUI repo references the following git submodule:
 
-* Samples\WinUIGallery from github, for validating the WinUI build
+* src\samples\legacy\WinUIGallery from github, for validating the WinUI build
 
 ## Overview
 
@@ -39,14 +39,14 @@ If the host's submodule commit-id is out of sync with the submodule's **HEAD** p
 ```shell
 >git status
     ...
-    modified:   Samples/WinUIGallery (new commits)
+    modified:   src/samples/legacy/WinUIGallery (new commits)
 ```
 
 This can also be seen with a leading '+' sign in the submodule status:
 
 ```shell
 >git submodule status
-+6e236c641d62238ebf5a04d5ea27cb630482ac3f Samples/WinUIGallery
++6e236c641d62238ebf5a04d5ea27cb630482ac3f src/samples/legacy/WinUIGallery
 ```
 
 This state is not typically a sign of uncommitted submodule modifications. Rather, it's the result of a git clone, pull, or checkout that updates the submodule commit-id, but without updating the submodule itself, as described above. Again, a 'git submodule update' will resolve.
@@ -56,7 +56,7 @@ If there are uncommitted changes in a submodule, the host repo will report that 
 ```shell
 >git status
     ...
-    modified:   Samples/WinUIGallery (modified content)
+    modified:   src/samples/legacy/WinUIGallery (modified content)
 ```
 
 One downside of submodules is that it's not immediately obvious from the status above what the modified content is. To see that, it's necessary to change into the submodule directory (again, a separate repo) and run a 'git status'.
@@ -84,7 +84,7 @@ When coordinated changes are required between the host repo and a submodule, the
 For example:
 
 ```shell
->cd Samples\WinUIGallery
+>cd src\samples\legacy\WinUIGallery
 >git checkout -b user/username/gallery_update
 >git commit -a -m"My changes to gallery
 >git push

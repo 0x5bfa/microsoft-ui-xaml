@@ -22,7 +22,7 @@
     <AppxPrependPriInitialPath>true</AppxPrependPriInitialPath>
     <AppxPriInitialPath>$(MUXTabularTargetName)</AppxPriInitialPath>
   </PropertyGroup>
-  <Import Project="$(ProjectRoot)\perf\pgo\Microsoft.WinUI.PGO.props" />
+  <Import Project="$(ProjectRoot)\src\tests\performance\legacy\pgo\Microsoft.WinUI.PGO.props" />
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <Import Project="$(MUXCProjectRoot)MidlShared.props" />
   <Import Project="$(MUXCProjectRoot)Tabular.ProjectImports.targets" />
@@ -30,7 +30,7 @@
     <ProjectReference Include="$(MSBuildThisFileDirectory)..\Lightup\Microsoft.UI.Xaml.Controls.Lightup.vcxproj" />
     <!-- Ordering only: XamlCompile consumes MergedWinMD's output on disk. Not a cycle, because
          MergedWinMD depends on Tabular's idl project, never this one. -->
-    <ProjectReference Include="$(ProjectRoot)MergedWinMD\MergedWinMD.vcxproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="$(ProjectRoot)src\projection\mergedwinmd\MergedWinMD.vcxproj" ReferenceOutputAssembly="false" />
     <!-- Ordering only: EnsureMuxcComponentWinMDBuilt needs MUXC's component winmd on disk, and
          MergedWinMD sequences only MUXC's idl project, not the DLL that emits it. -->
     <ProjectReference Include="$(MSBuildThisFileDirectory)..\dll\Microsoft.UI.Xaml.Controls.vcxproj" ReferenceOutputAssembly="false" />

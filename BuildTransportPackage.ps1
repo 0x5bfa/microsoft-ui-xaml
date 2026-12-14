@@ -26,5 +26,5 @@ foreach ($plat in $Platform.Split(","))
 }
 
 $packageName = "Microsoft.ProjectReunion.WinUI.TransportPackage"
-Copy-Item -Path "PackageStore\$packageName.$packageVersion.nupkg" -Destination $LocalPackagesPath
+Copy-Item -Path "artifacts\package-store\$packageName.$packageVersion.nupkg" -Destination $LocalPackagesPath
 &"$UpdateVersionDetailsPath" -dependencyName $packageName -dependencyVersion $packageVersion

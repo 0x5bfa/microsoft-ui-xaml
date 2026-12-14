@@ -153,7 +153,7 @@ C++ から外部派生させた `FrameworkElement` では、単独で `Measure` 
 | 本体・Controls | [エクスポート](../../dxaml/xcp/dxaml/dllsrv/winrt/Microsoft.UI.Xaml.def)、[登録生成](../../controls/tools/CustomTasks/GenerateWinRTClassRegistrations.cs#L45)、[製品メタデータ](../../eng/productmetadata.props) | 旧 WinMD との契約差分を確認。旧アプリを再コンパイルせずに生成、外部派生、旧 XBF、テーマ、UI Automation を確認する |
 | Phone の製品コード | [GetPhoneModule](../../dxaml/xcp/components/dependencyLocator/PhoneImports.cpp#L7) が DLL 名を指定。[DatePicker](../../src/controls/DatePicker/DatePicker_Partial.cpp#L824)、[TimePicker](../../src/controls/TimePicker/TimePicker_Partial.cpp#L560)、[ComboBox](../../src/controls/ComboBox/ComboBox_Partial.cpp#L1983) は `GetProcAddress` で関数を取得 | [選択処理](../../dxaml/phone/lib/SelectionExports.cpp) を本体から直接呼べるようにする。公開・プライベート登録と `.mui` を同時に移す |
 | Phone のその他の入口 | [定義ファイル](../../dxaml/xcp/dxaml/dllsrv/exts/phone/Microsoft.UI.Xaml.Phone.def) に COM の入口 3 件、選択関数 3 件、[テスト用](../../dxaml/xcp/dxaml/lib/DxamlCoreTestHooks_Partial.cpp#L733) 2 件、[テレメトリ](../../dxaml/xcp/dxaml/lib/PLMIntegration.cpp#L469) 1 件 | テスト用関数とリソース解放、休止時の集計も移行。リポジトリ外で旧 DLL 名を指定する利用元の有無は別途確認する |
-| Tabular | [IDL](../../src/controls/dll-tabular/Microsoft.UI.Xaml.Controls.Tabular.idl#L12) の `MUX_PRERELEASE`、[製品メタデータ](../../eng/productmetadata.props#L58) と [パッケージ](../../packaging/Microsoft.WinUI.csproj#L97) の `MUXFinalRelease`、[TableView の取り込み](../../controls/Tabular.ProjectImports.targets#L38) の `FeatureTableViewEnabled` | 公開範囲、ビルド対象、配布物をそれぞれ比較。[名前空間外の型](../../src/controls/dll-tabular/dllmain.cpp#L60) とリソースも確認し、正式版にプレビュー型を追加しない |
+| Tabular | [IDL](../../src/controls/dll-tabular/Microsoft.UI.Xaml.Controls.Tabular.idl#L12) の `MUX_PRERELEASE`、[製品メタデータ](../../eng/productmetadata.props#L58) と [パッケージ](../../eng/packaging/sdk/Microsoft.WinUI.csproj#L97) の `MUXFinalRelease`、[TableView の取り込み](../../controls/Tabular.ProjectImports.targets#L38) の `FeatureTableViewEnabled` | 公開範囲、ビルド対象、配布物をそれぞれ比較。[名前空間外の型](../../src/controls/dll-tabular/dllmain.cpp#L60) とリソースも確認し、正式版にプレビュー型を追加しない |
 | Charts | [外部から供給される WinMD と DLL](../../eng/productmetadata.props#L51) を存在時に取り込む | 本体にリンクするには提供元のソースか静的ライブラリが必要。外部バイナリを含む構成まで単一 DLL にできるかは未確定 |
 
 Phone のエクスポートが `PRIVATE` でも、名前を指定した動的呼び出しは存在する。旧 DLL 名を必要とするサポート対象が残る場合、登録先の変更だけでは解決しない。利用元を移行するか、互換性を維持する範囲を決めるまで旧 DLL の削除を確定しない。
@@ -284,7 +284,7 @@ Windows App Runtime 1.8（`8000.994.2142.0`）のインストール済み `Micro
 
 指定版の nupkg の SHA-256 は `c5dcf7db9bed0a0ff76fcff9c029d9020ca01a5d2573bb2a47b1acc4502762c0`。同梱の `Microsoft.UI.Xaml.Controls.Charts.targets` は実装先に DLL を指定し、DLL と PRI をコピーする。x64 のリンク試験では `__declspec(dllimport)` で宣言した `DllGetActivationFactory` の `__imp_DllGetActivationFactory` を同梱 LIB で解決でき、LIB を外すと `LNK2019` になった。これで確認できるのは DLL のインポートに使えることまでで、本体に実装を収録できる静的ライブラリの提供は確認できない。
 
-[サンプルの説明](../../Samples/ChartApp/README.md#L17) には公開版に未収録との記載があるが、今回調べた指定版には収録されていた。サンプルが要求する全 API がこの版に存在するかは未確認。[FeatureChartsEnabled](../../controls/FeatureAreas.props#L292) は非正式版かつ WinMD が存在する場合のテスト条件で、[製品への取り込み](../../eng/productmetadata.props#L54) と DLL の存在条件も別途確認する。
+[サンプルの説明](../../src/samples/legacy/ChartApp/README.md#L17) には公開版に未収録との記載があるが、今回調べた指定版には収録されていた。サンプルが要求する全 API がこの版に存在するかは未確認。[FeatureChartsEnabled](../../controls/FeatureAreas.props#L292) は非正式版かつ WinMD が存在する場合のテスト条件で、[製品への取り込み](../../eng/productmetadata.props#L54) と DLL の存在条件も別途確認する。
 
 [WinUIDetailsRepoLocation](../../eng/folderpaths.props#L183) は別リポジトリのビルド済み出力を指定できる。公開 GitHub で Microsoft 所有の同名リポジトリは確認できなかった。提供元の意思や再配布の可否は公開情報から確定できない。ソースまたは静的リンク用成果物と利用条件が確認できるまでは、Charts を含む構成の単一 DLL 化を完了扱いにしない。
 
@@ -294,7 +294,7 @@ Windows App Runtime 1.8（`8000.994.2142.0`）のインストール済み `Micro
 
 ### 現行実装の規模と移行先
 
-[Get-XamlSplitImplementations.ps1](../../tools/Get-XamlSplitImplementations.ps1) を実行し、テンプレートの種類、ネイティブ型、WinRT 実装型の組で集計した。生成コードや手動の生成・クローン処理にある明示的な使用箇所が対象。
+[Get-XamlSplitImplementations.ps1](../../eng/legacy/tools/Get-XamlSplitImplementations.ps1) を実行し、テンプレートの種類、ネイティブ型、WinRT 実装型の組で集計した。生成コードや手動の生成・クローン処理にある明示的な使用箇所が対象。
 
 | テンプレート | 型の組 | 使用箇所 | 移行時に確認すること |
 |---|---:|---:|---|
@@ -307,7 +307,7 @@ Windows App Runtime 1.8（`8000.994.2142.0`）のインストール済み `Micro
 
 [Button の生成](../../src/controls/Button/Button.cpp#L116) は [RuntimeControlObject](../../src/runtime/DependencyObject/RuntimeControlObject.h#L109) で一つのオブジェクトにまとめている。ネイティブ基底と COM 基底が残り、[公開](../../src/runtime/DependencyObject/DependencyObject.cpp#L292) と [切断](../../src/runtime/DependencyObject/DependencyObject.cpp#L1125) は既存のピア処理を通る。一方、[NavigationView](../../src/controls/NavigationView/NavigationView.h#L35) は `ReferenceTracker` と `NavigationViewProperties` を継承する。先行 2 型の完了判定では、共通の基底に加えて旧処理を呼ばなくなったことを確認する。
 
-`git -c core.quotePath=false ls-files` の集計で `dxaml/` 以下は 13,259 項目。うち `test/` が 6,879、`xcp/` が 6,310、残りが 70。目標のルート 4 ディレクトリと `dxaml/` を除くと、ほかの 13 ディレクトリにも 2,752 項目ある。サブモジュールは 1 項目として数えた。テスト、リソース、ビルド定義も各機能と一緒に移し、段階 4 で [最終配置](./new-arch.md#リポジトリ構成) と照合する。
+`git -c core.quotePath=false ls-files` の集計で `dxaml/` 以下は 13,259 項目。うち `eng/legacy/test/` が 6,879、`xcp/` が 6,310、残りが 70。目標のルート 4 ディレクトリと `dxaml/` を除くと、ほかの 13 ディレクトリにも 2,752 項目ある。サブモジュールは 1 項目として数えた。テスト、リソース、ビルド定義も各機能と一緒に移し、段階 4 で [最終配置](./new-arch.md#リポジトリ構成) と照合する。
 
 ### 比較基準に使えるデータ
 

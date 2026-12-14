@@ -571,7 +571,7 @@ these tests are compiled into MUXControls.Test.dll.
 
 ### How is the WinUI Gallery test data produced?
 WinUI Gallery test data is generated entirely from public repository content. Initialize the
-`Samples\WinUIGallery` submodule before building:
+`src\samples\legacy\WinUIGallery` submodule before building:
 
 ```shell
 git submodule update --init --recursive
@@ -587,13 +587,13 @@ runs after the test project builds when that JSON file is present. It invokes
 The generated XML contains a table for each Gallery group and a row for each page. Each row provides
 the section name, page name, and expected page description used by
 `controls\test\MUXControls.Test\ScenarioAppTests\WinUIGalleryDesktopTests.cs`. When a scenario test payload is created,
-`test\CreateTestPayload.ps1` copies the XML next to the test binaries.
+`eng\legacy\test\CreateTestPayload.ps1` copies the XML next to the test binaries.
 
 The standalone WinUI Gallery tests also consume the same public JSON directly:
 
-* `Samples\WinUIGallery\tests\WinUIGallery.UnitTests` verifies that the Gallery data source loads
+* `src\samples\legacy\WinUIGallery\tests\WinUIGallery.UnitTests` verifies that the Gallery data source loads
   the expected groups.
-* `Samples\WinUIGallery\tests\WinUIGallery.UITests` copies the JSON to its output and uses it to
+* `src\samples\legacy\WinUIGallery\tests\WinUIGallery.UITests` copies the JSON to its output and uses it to
   generate accessibility test cases for Gallery pages.
 
 No private test-data source or private storage location is required. If the submodule is not
@@ -616,7 +616,7 @@ Microsoft.UI.Xaml/Microsoft.UI.Xaml.Controls. You may encounter failures when ad
 ### How do I run static tests locally?
 
 See the
-RunStaticTests section in the [build pipelines doc](../publishing/build-pipelines.md). TL;DR is to run build\PipelineScripts\VerifyWinMDCompat.ps1.
+RunStaticTests section in the [build pipelines doc](../publishing/build-pipelines.md). TL;DR is to run eng\legacy\build\PipelineScripts\VerifyWinMDCompat.ps1.
 
 ## Experimental
 

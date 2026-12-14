@@ -11,7 +11,7 @@
   <PropertyGroup Condition="('$(ExperimentalAnalysis)'=='true') OR ('$(Configuration)'=='Debug' AND '$(IntelliSenseBuild)'=='1')">
     <RunCodeAnalysis>true</RunCodeAnalysis>
     <CodeAnalysisTreatWarningsAsErrors>true</CodeAnalysisTreatWarningsAsErrors>
-    <CodeAnalysisRuleSet>$(MUXProjectRoot)build\PrefastWarnings.ruleset</CodeAnalysisRuleSet>
+    <CodeAnalysisRuleSet>$(MUXProjectRoot)eng\legacy\build\PrefastWarnings.ruleset</CodeAnalysisRuleSet>
   </PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile>

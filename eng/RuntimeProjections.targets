@@ -27,7 +27,7 @@
     </Target>
 
     <ItemGroup>
-        <ProjectReference Include="$(ProjectRoot)MergedWinMD\private\MergedWinMD.vcxproj"
+        <ProjectReference Include="$(ProjectRoot)src\projection\mergedwinmd\private\MergedWinMD.vcxproj"
                           Project="{52B2ED64-1CFC-401B-8C5B-6D1E1DEADF98}"
                           ReferenceOutputAssembly="false" LinkLibraryDependencies="false" />
     </ItemGroup>

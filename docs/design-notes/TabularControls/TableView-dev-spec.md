@@ -306,7 +306,7 @@ cvs.Refresh();                                                                  
   group by its key **value** (the group's `Key` property, else `ICollectionViewGroup.Group`; scalars compare by type
   and value, losslessly: floating-point keys at round-trip precision, strings length-prefixed, so distinct keys and subgroup paths never share an identity), not by the group object's address. Expansion state therefore survives a recompute: a collapsed group
   stays collapsed after a source change or `Refresh()`.
-- **Sample.** `Samples\TableViewSampleApp`, page "CollectionViewSource shaping" (`CollectionViewShapingPage`):
+- **Sample.** `src\samples\legacy\TableViewSampleApp`, page "CollectionViewSource shaping" (`CollectionViewShapingPage`):
   Task Manager-style flat data; the `CollectionViewSource`, its `PropertyGroupDescription` and its `Filter` handler
   are declared in the page's markup, the filter box calls `Refresh()`, and a header click sorts through the view. The "Task Manager" page (`TaskManagerPage`) sets
   `IsLiveSortingRequested`, `IsLiveGroupingRequested` and `IsLiveFilteringRequested` (with `LiveFilteringProperties`

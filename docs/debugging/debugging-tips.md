@@ -45,7 +45,7 @@ can also print the value of variables in this output to determine a set of condi
 
 ### Debugger Visualizations
 
-To visualize XAML types, such as xstring_ptr_view, install [Scripts\winui.natvis](../../Scripts/winui.natvis) by copying it 
+To visualize XAML types, such as xstring_ptr_view, install [Scripts\winui.natvis](../../eng/scripts/legacy/winui.natvis) by copying it
 to "%USERPROFILE%\My Documents\Visual Studio 2019\Visualizers" and restarting your debug session.
 
 ### Loader Snaps
@@ -393,7 +393,7 @@ either the test process or the app process. These are /p:WaitForDebugger and /p:
 
 ## Debugger Visualizations
 
-To visualize XAML types, such as `xstring_ptr_view`, install [Scripts\winui.natvis](../../Scripts/winui.natvis) by copying 
+To visualize XAML types, such as `xstring_ptr_view`, install [Scripts\winui.natvis](../../eng/scripts/legacy/winui.natvis) by copying
 it to `%USERPROFILE%\My Documents\Visual Studio 2019\Visualizers` and restarting your debug session.
 
 ## Working with .NET

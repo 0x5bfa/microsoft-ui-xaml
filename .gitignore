@@ -159,8 +159,6 @@ publish/
 !**/packages/build/
 # Uncomment if necessary however generally it will be regenerated when needed
 #!**/packages/repositories.config
-# Local NuGet test feed declared in NuGet.config
-packagestore/
 *.nuget.props
 *.nuget.targets
 
@@ -248,7 +246,7 @@ Generated Files/
 !TrexDefs/*
 
 # Localization sources dynamically downloaded from the Reach localization platform
-build/Localization/LocRepo/**/*.lcl
+eng/legacy/build/Localization/LocRepo/**/*.lcl
 
 # Local code coverage run output
 CodeCoverageOutput/

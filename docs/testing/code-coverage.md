@@ -1,5 +1,7 @@
 # Code coverage for WinUI tests (focused pass)
 
+This document describes the retired Azure Pipelines coverage workflow. Pipeline helpers and templates are available in the parent of commit `3f03134b3`. Paths under `Helix/` and `build/` refer to that revision.
+
 EXPERIMENTAL. This is a minimal, focused code-coverage pass - not the full nightly-wide flow.
 
 We use Visual Studio **static instrumentation** (the `Microsoft.CodeCoverage.Console` /
@@ -193,10 +195,10 @@ behavior additively - every other pipeline that doesn't pass it sees no change a
 | `build\WinUI-CodeCoverage.yml` | Pipeline entry point; turns `collectCodeCoverage` on for the shared stages and exposes `CoverageModules`, `CoverageModuleStems` and `CoverageTabLayout` |
 | `build\AzurePipelinesTemplates\WinUI-BuildWinUI-Stage.yml` | `collectCodeCoverage: true` collapses the build matrix to a single x86 chk leg for every `pipelineKind` |
 | `build\AzurePipelinesTemplates\WinUI-CreateTestPayload-Job.yml` | `collectCodeCoverage: true` collapses the payload matrix to a single OS leg, downloads product PDBs, and calls `CreateTestPayload.ps1 -CodeCoverage -CoverageModules ...` |
-| `test\CreateTestPayload.ps1` | `-CodeCoverage` instruments the payload after building it (calls `Instrument-CoveragePayload.ps1`) |
+| `eng\legacy\test\CreateTestPayload.ps1` | `-CodeCoverage` instruments the payload after building it (calls `Instrument-CoveragePayload.ps1`) |
 | `Helix\common\pipeline\coverage\Instrument-CoveragePayload.ps1` | Instruments every copy of each configured module, one independent session id per module, and records each in its own discovery file |
 | `build\AzurePipelinesTemplates\WinUI-RunTestPassOnPipeline-Job.yml` | `collectCodeCoverage: true` appends `-CollectCodeCoverage` to the slice runner and stages every module's raw `.coverage`/collector logs inside the job's existing artifact, under `CodeCoverage\Attempt<N>\` |
-| `Helix\common\pipeline\RunTestPassSliceOnBuildAgent.ps1` | `-CollectCodeCoverage` auto-discovers every module's session from the payload and stands up one independent collector per module around the slice's `te.exe` runs |
+| `eng\legacy\helix\common\pipeline\RunTestPassSliceOnBuildAgent.ps1` | `-CollectCodeCoverage` auto-discovers every module's session from the payload and stands up one independent collector per module around the slice's `te.exe` runs |
 | `Helix\common\pipeline\coverage\Set-CoveragePipeAcl.ps1` | Opens each collector's pipe (NULL DACL) so low-integrity `te.processhost` can connect; retries for ~15s if the pipe can't be opened yet |
 | `build\AzurePipelinesTemplates\WinUI-RunTests-Stage.yml` | `collectCodeCoverage: true` runs a single test job on `coverageTestOS` (default `Win10-RS5` -> `RunTestsRS5`) instead of the regular OS jobs and appends the merge job; threads `coverageModuleStems` |
 | `build\AzurePipelinesTemplates\WinUI-MergeCodeCoverage-Job.yml` + `Helix\common\pipeline\coverage\Merge-CodeCoverage.ps1` | Downloads every module's slice `.coverage` files, keeps the latest attempt of each slice (`Select-LatestCoverageAttempt.ps1`), merges them in one pass, lists the files tracked in git, and publishes to the Code Coverage tab (one folder per DLL by default) |

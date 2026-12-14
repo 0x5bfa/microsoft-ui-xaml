@@ -67,7 +67,7 @@ error WMC0605: Failure Generating XAML Binary Format: Exception=External compone
 [<repo>\dxaml\test\native\external\tools\customTypes\customTypes.vcxproj]
 ```
 
-Running the build under the debugger was far more helpful.  `tools/msb.cmd` was modified as follows:
+Running the build under the debugger was far more helpful.  `eng/legacy/tools/msb.cmd` was modified as follows:
 
 ```shell
 :buildIt

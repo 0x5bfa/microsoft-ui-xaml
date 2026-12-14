@@ -6,15 +6,15 @@
   - [Building apps against a WinUI component package or a published Microsoft.WindowsAppSDK nuget package](#building-apps-against-a-winui-component-package-or-a-published-microsoftwindowsappsdk-nuget-package)
 - [WinUIGallery](#winuigallery)
 
-We have a number of Sample Apps in this repo under the 'Samples' directory.
+The samples are under [`src/samples/`](../../src/samples/). `WinUI.slnx` includes the candidate app and C++ XAML Islands sample. The standalone SDK samples are in [`src/samples/legacy/`](../../src/samples/legacy/).
 
 The WinUIGallery (XCG) project is maintained in [a public GitHub repo](https://github.com/microsoft/WinUI-Gallery),
-where it can be built standalone. It is also included as a submodule in the current repo, under the Samples directory.
+where it can be built standalone. Initialize it here with `git submodule update --init src/samples/legacy/WinUIGallery`.
 
 There are also a number of simple apps that cover the different types of projects that we ship Visual Studio templates
 for (e.g. WinUICsDesktopSampleApp, etc.).
 
-There are some apps under the Samples directory that are not building regularly in the build Pipelines. What is said in
+Some standalone samples are outside the candidate build. What is said in
 this doc does not apply to them. This doc covers:
 
 * WinUIGallery
@@ -27,7 +27,7 @@ the Sample App Tests section of [testing-FAQ.md](../testing/testing-FAQ.md) for 
 
 ## Building
 
-The easiest way to build these apps is to run buildsamples.cmd after doing a full local build (eng\legacy\Build.cmd)
+Build the candidate samples with [`WinUI.slnx`](../../WinUI.slnx). For the standalone samples, build the app's project with its matching Windows App SDK package. `buildsamples.cmd` lists the project and packaging entry points and can print their commands with `/fake`.
 
 These apps are configured to be able to build in multiple different ways:
 
@@ -50,14 +50,14 @@ In any case, the procedure is the same, supplying the package version to the bui
 
 ```shell
 init.cmd 
-scripts\buildSample WinUIGallery 3.0.0-dev
+eng\scripts\legacy\buildSample WinUIGallery 3.0.0-dev
 ```
 
 **WinUI component package from a pipeline run:**
 
 ```shell
 init.cmd 
-scripts\buildSample WinUIGallery 3.0.0-zmain.230101.1-CI
+eng\scripts\legacy\buildSample WinUIGallery 3.0.0-zmain.230101.1-CI
 ```
 
 When building the Sample Apps with this method, you do not need to build WinUI locally.
@@ -69,13 +69,13 @@ The WinUI-CI and WinUI-Nightly pipelines use this approach to build the Sample A
 
 ```shell
 init.cmd 
-scripts\buildSample WinUIGallery 1.2-stable
+eng\scripts\legacy\buildSample WinUIGallery 1.2-stable
 ```
 
 There are also switches to create unpackaged or self-contained apps, for example
 
 ```shell
-scripts\buildSample WinUIGallery 1.2-stable -unpackaged -selfcontained
+eng\scripts\legacy\buildSample WinUIGallery 1.2-stable -unpackaged -selfcontained
 ```
 
 Note, there is no guarantee that a particular version of WindowsAppSDK is in sync with the WinUI repo, so a matching
@@ -93,4 +93,4 @@ WinUIGallery.slnx builds WinUIGallery as a Desktop app with Single-project MSIX 
 As mentioned above, the default way to build this is to build it against your local build with buildsamples.cmd.
 
 Like other samples, it also supports using a NuGet instead of a local build.  Just modify the WinUITransportPackageVersion
-property in [Directory.Build.props](../../Samples/Directory.Build.props) under the Samples folder.
+property in the sample's build props.

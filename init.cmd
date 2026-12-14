@@ -276,7 +276,7 @@ goto :SkipDevCmd
 
 if "%VisualStudioVersion%" == "16.0" (echo Visual Studio 2019 is not supported. && exit /b /1)
 
-set PATH=%RepoRoot%\.buildtools\MSBuild\Current\Bin\amd64;%RepoRoot%\.tools;%RepoRoot%\.tools\VSS.NuGet.AuthHelper;%RepoRoot%\tools;%RepoRoot%\dxaml\scripts;%PATH%
+set PATH=%RepoRoot%\.buildtools\MSBuild\Current\Bin\amd64;%RepoRoot%\.tools;%RepoRoot%\.tools\VSS.NuGet.AuthHelper;%RepoRoot%\eng/legacy/tools;%RepoRoot%\dxaml\scripts;%PATH%
 
 rem If we have init'd from a VS developer command prompt, we should use its tooling instead of the VS build tools installed with the repo
 call :AddPathIfExists "%VSINSTALLDIR%\MSBuild\Current\Bin\amd64"
@@ -303,30 +303,30 @@ call :SetEnviromentVariable DOTNET_MULTILEVEL_LOOKUP 0
 
 set PATH=%DOTNET_ROOT%;%DOTNET_ROOT_x86%;%PATH%
 
-call %RepoRoot%\scripts\init\SetupDotNetFiles.cmd %RepoRoot%
+call %RepoRoot%\eng\scripts\legacy\init\SetupDotNetFiles.cmd %RepoRoot%
 
-powershell -ExecutionPolicy Bypass -NoProfile %RepoRoot%\scripts\GenerateTestPfx.ps1 %RepoRoot%\build\WinUITest.pfx
+powershell -ExecutionPolicy Bypass -NoProfile %RepoRoot%\eng\scripts\legacy\GenerateTestPfx.ps1 %RepoRoot%\artifacts\test-signing\WinUITest.pfx
 
 if "%EnvOnly%"=="" (
     rem For pipeline builds, submodules are checked out with authentication elsewhere
     rem For dev builds, ensure that submodules are populated with latest commits
     git submodule update --init --recursive
-    powershell -ExecutionPolicy Bypass -NoProfile -File %RepoRoot%\scripts\init\Initialize-Restore.ps1 -RepoRoot %RepoRoot% %Verbose%
+    powershell -ExecutionPolicy Bypass -NoProfile -File %RepoRoot%\eng\scripts\legacy\init\Initialize-Restore.ps1 -RepoRoot %RepoRoot% %Verbose%
 )
 
 if "%ARM64EC%"=="1" (
-    if exist %RepoRoot%\scripts\MockArm64ECFolder.ps1 (
-        powershell -ExecutionPolicy Bypass -NoProfile -File %RepoRoot%\scripts\MockArm64ECFolder.ps1
+    if exist %RepoRoot%\eng\scripts\legacy\MockArm64ECFolder.ps1 (
+        powershell -ExecutionPolicy Bypass -NoProfile -File %RepoRoot%\eng\scripts\legacy\MockArm64ECFolder.ps1
     )
 )
 
-xcopy /d /y %RepoRoot%\scripts\winui.natvis "%USERPROFILE%\My Documents\Visual Studio 2022\Visualizers\" >nul 2>&1
+xcopy /d /y %RepoRoot%\eng\scripts\legacy\winui.natvis "%USERPROFILE%\My Documents\Visual Studio 2022\Visualizers\" >nul 2>&1
 
 set EnvironmentInitialized=1
 
 if "%NoTitle%"=="" (
    title DCPP %RepoRoot% - %_BuildArch%%_BuildType%
 )
-doskey /macrofile=%RepoRoot%\scripts\aliases
+doskey /macrofile=%RepoRoot%\eng\scripts\legacy\aliases
 
 exit /b 0

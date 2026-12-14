@@ -228,14 +228,14 @@ We require all Xaml Compiler fixes to be accompanied by a regression test.
 However, our regression tests do not consume from a NuGet package, instead importing
 the usexamlcompiler.props file to consume the Xaml compiler and WinUI binaries directly
 from the build for quick inner loop development.  Before checking in a change, you should also validate
-the real-world NuGet scenario works by building perf/scenarios/MeasureMUX-set.sln.  To do this:
+the real-world NuGet scenario works by building src/tests/performance/legacy/scenarios/MeasureMUX-set.sln.  To do this:
 
 1. Build the mock Microsoft.WindowsAppSdk NuGet package by running **pack.cmd**.
-2. Clear the WindowsAppSdk and WinUI packages used by NuGet cache used by perf/scenarios/MeasureMUX-set.sln,
-located under perf\scenarios\packages.  
+2. Clear the WindowsAppSdk and WinUI packages used by NuGet cache used by src/tests/performance/legacy/scenarios/MeasureMUX-set.sln,
+located under src\tests\performance\legacy\scenarios\packages.\
     "Microsoft.WindowsAppSDK.999.0.0-mock-3.0.0-dev.nupkg"
     "Microsoft.WinAppSDK.WinUI.3.0.0-dev.nupkg"
-If in doubt, you can delete the entire perf\scenarios\packages folder.
+If in doubt, you can delete the entire src\tests\performance\legacy\scenarios\packages folder.
 3. Run **nuget restore** on MeasureMUX-set.sln to restore the newly built WinUI packages.
 4. Build MeasureMUX-set.sln.  If you get errors about "Debug|Win32" being invalid,
 **set Platform=x86** from your command line.

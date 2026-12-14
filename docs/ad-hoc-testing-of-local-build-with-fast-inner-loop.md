@@ -55,13 +55,13 @@ Add the following text to that file:
     <add key="repositoryPath" value="$\..\packages" />
   </config>
   <packageSources>
-    <add key="packagestore" value="<repo-root>\PackageStore" />
+    <add key="packagestore" value="<repo-root>\artifacts/package-store" />
   </packageSources>
 </configuration>
 ```
-Update the path to PackageStore so that it points to the PackageStore directory in your local WinUI repo.
+Update the path to artifacts/package-store so that it points to the artifacts/package-store directory in your local WinUI repo.
 
-Adding this config does two things. First, it adds the location of the 'PackageStore' directory from your local WinUI
+Adding this config does two things. First, it adds the location of the 'artifacts/package-store' directory from your local WinUI
 git repo to the list of locations that nuget.exe will search for packages. This will allow the Visual Studio project
 to target this local build. 
 
@@ -113,7 +113,7 @@ Neither fix suggested by that error applies here: the local package's version is
 `WindowsAppSDKSelfContained` hides the symptom without correcting the package graph. Remove the meta-package instead.
 
 Note that the `nuget.config` above does not clear the default package sources, and nuget.org must remain reachable.
-Only the WinUI component package comes from your local `PackageStore`; its dependencies (`Microsoft.WindowsAppSDK.Base`,
+Only the WinUI component package comes from your local `artifacts/package-store`; its dependencies (`Microsoft.WindowsAppSDK.Base`,
 `.Foundation`, `.InteractiveExperiences` and `Microsoft.Web.WebView2`) are restored from nuget.org.
 
 Rebuild and launch your app with F5. 
@@ -206,7 +206,7 @@ cache. Go to that directory now in Explorer and delete `microsoft.windowsappsdk.
 
 Note that the folder is named after the component package you referenced above, not the `Microsoft.WindowsAppSDK`
 meta-package. `<version>` is the version your local build produced - the same one in your `<PackageReference>`, which
-you can confirm from the .nupkg filename in `<repo-root>\PackageStore`. Deleting only that subfolder leaves any other
+you can confirm from the .nupkg filename in `<repo-root>\artifacts/package-store`. Deleting only that subfolder leaves any other
 cached versions of the package intact.
 
 Now when you build, Visual Studio will pick up the new local WinUI component package from your local repo and unpack it into the local

@@ -28,7 +28,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\MergedWinMD\private\MergedWinMD.vcxproj" />
+    <ProjectReference Include="..\mergedwinmd\private\MergedWinMD.vcxproj" />
   </ItemGroup>
 
   <ItemGroup>

@@ -287,7 +287,7 @@ flowchart TD
 
 ## リポジトリ構成
 
-移行後、Git で管理するルート直下のディレクトリは `.github/`、`docs/`、`eng/`、`src/` の四つに絞る。`src/` 直下ではコントロールとランタイムを分け、描画、入力、レイアウトなどの内部機能は `src/runtime/` 配下にまとめる。
+Git で管理するルート直下のディレクトリは `.github/`、`docs/`、`eng/`、`src/` の四つに絞っている。`src/` 直下ではコントロールとランタイムを分け、描画、入力、レイアウトなどの内部機能は `src/runtime/` 配下にまとめる。
 
 ```text
 /
@@ -322,6 +322,14 @@ flowchart TD
 ```
 
 ディレクトリ名は原則として小文字に統一する。ルートには製品開発用のソリューションを一つ置き、共通設定、`global.json`、`NuGet.config`、`README.md`、ライセンスを置く。ビルドの中間生成物と出力は Git 管理外の `artifacts/` に構成・アーキテクチャ別に集約する。
+
+| 旧ルート | 現在の配置 |
+|---|---|
+| `build/`、`packaging/` | `eng/packaging/` に製品 NuGet の nuspec と SDK 統合ファイルを置き、旧ビルド資産は `eng/legacy/build/` に置く。 |
+| `Helix/`、`test/`、`tools/`、`scripts/` | 現行の CI は `eng/ci/` を使用する。旧スクリプトは `eng/legacy/` と `eng/scripts/legacy/` に移した。 |
+| `Samples/`、`perf/`、`dbgext/` | サンプルは `src/samples/legacy/`、性能測定は `src/tests/performance/legacy/`、デバッガー拡張の補助ファイルは `src/tools/dbgext/extensions/` に置く。 |
+| `external/`、`MergedWinMD/`、`winrt/` | 外部ソースは `src/thirdparty/external/`、旧 WinMD プロジェクトと生成ヘッダーは `src/projection/` に置く。 |
+| `PackageStore/` | ローカル NuGet フィードは `artifacts/package-store/` に置く。[利用手順](../package-store.md) |
 
 ### Visual Studio と MSBuild
 
@@ -370,7 +378,7 @@ flowchart TD
 | `src/runtime/` | XAML の共通基底と、コントロールやホストが共有する実行時の機能 |
 | `src/compiler/` | アプリ用 XAML コンパイラとビルドタスク。現在の `src/XamlCompiler/` をここに統合する。 |
 | `src/projection/` | 各言語向けの WinRT 投影に必要なソースとプロジェクト |
-| `src/samples/` | 利用例とサンプルアプリ。`Samples/WinUIGallery` の移行時には [.gitmodules](../../.gitmodules) のパスも更新する。 |
+| `src/samples/` | 利用例とサンプルアプリ。WinUI Gallery の取得先は [.gitmodules](../../.gitmodules) に定義する。 |
 | `src/tests/` | 共通テスト基盤、複数の機能にまたがる統合テスト、性能テスト、検証用アプリと期待値を記録した XML や画像 |
 | `src/thirdparty/` | パッケージで取得できず、同梱する必要がある外部ソース。出所、バージョン、ライセンス、変更内容を記録する。 |
 | `src/tools/` | WinUI のコード生成器、XBF ツール、プロファイラー、デバッガー拡張などのツール本体 |

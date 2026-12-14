@@ -233,7 +233,7 @@ The build skill handles init, flavor selection, troubleshooting (PCH errors, sta
 The test payload aggregates all built test binaries, TAEF infrastructure, and dependencies into a single directory.
 
 ```powershell
-.\initrun.ps1 powershell -ExecutionPolicy Bypass -File test\CreateTestPayload.ps1 -Platform x64 -Configuration chk
+.\initrun.ps1 powershell -ExecutionPolicy Bypass -File eng\legacy\test\CreateTestPayload.ps1 -Platform x64 -Configuration chk
 ```
 
 **Parameters:**
@@ -388,7 +388,7 @@ Write-Host "=== Step 2: Building repository (product + tests) ===" -ForegroundCo
 
 # --- Step 3: Create Test Payload ---
 Write-Host "=== Step 3: Creating test payload ===" -ForegroundColor Cyan
-.\initrun.ps1 powershell -ExecutionPolicy Bypass -File test\CreateTestPayload.ps1 -Platform $platform -Configuration $config -Clean
+.\initrun.ps1 powershell -ExecutionPolicy Bypass -File eng\legacy\test\CreateTestPayload.ps1 -Platform $platform -Configuration $config -Clean
 
 # --- Step 4: Machine Setup ---
 Write-Host "=== Step 4: One-time machine setup ===" -ForegroundColor Cyan
@@ -638,7 +638,7 @@ The mirror uses `targetRepositorySubdirectory: "src"`. A file at ADO `eng/Versio
 
 ### Exclusions
 
-`build/PipelineScripts/WinUISourceMirroringExclusions.txt` controls what does NOT mirror.
+`eng/legacy/build/PipelineScripts/WinUISourceMirroringExclusions.txt` controls what does NOT mirror.
 
 | Syntax | Meaning |
 |---|---|
@@ -652,7 +652,7 @@ Useful when re-enabling a small subset of an excluded tree (e.g., excluding `:/t
 
 - **File exists in ADO under any mirrored path** (most product/test source, this skill, etc.) → edit in **ADO**, create an ADO PR. Editing the GitHub copy will be silently overwritten on the next mirror sync.
 - **File exists only on GitHub** (rare — typically OSS-only docs or samples added directly to the GitHub repo) → edit on GitHub.
-- **Submodules** — `Samples/WinUIGallery` is a submodule pointer to a separate repo. The submodule contents are **not** mirrored as plain files; only the pointer commit is.
+- **Submodules** — `src/samples/legacy/WinUIGallery` is a submodule pointer to a separate repo. The submodule contents are **not** mirrored as plain files; only the pointer commit is.
 
 ## Cross-Category Pass-Rate Reference
 
@@ -700,7 +700,7 @@ For build-related issues (PCH virtual memory exhaustion, stale precompiled heade
 ```
 Then recreate the payload:
 ```powershell
-.\initrun.ps1 powershell -ExecutionPolicy Bypass -File test\CreateTestPayload.ps1 -Platform x64 -Configuration chk -Clean
+.\initrun.ps1 powershell -ExecutionPolicy Bypass -File eng\legacy\test\CreateTestPayload.ps1 -Platform x64 -Configuration chk -Clean
 ```
 
 ### Machine Setup Errors

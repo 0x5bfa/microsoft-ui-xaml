@@ -136,7 +136,7 @@
            alongside UnitTests.dll or every test fails in TestHelper's constructor. -->
       <Private>true</Private>
     </ProjectReference>
-    <ProjectReference Include="$(ProjectRoot)MergedWinMD\MergedWinMD.vcxproj">
+    <ProjectReference Include="$(ProjectRoot)src\projection\mergedwinmd\MergedWinMD.vcxproj">
       <Project>{52b2ed64-1cfc-401b-8c5b-6d1e1deadf98}</Project>
       <Name>MergedWinMD</Name>
       <ReferenceOutputAssembly>false</ReferenceOutputAssembly>

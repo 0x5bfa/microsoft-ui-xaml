@@ -39,7 +39,7 @@ namespace Microsoft.UI.Xaml.Tests.MUXControls.ApiTests
     // Shared fixtures for the TableView API test suite. 
     // A custom column written the way TableView.idl:198-201 requires: it binds reactively against
     // the inherited DataContext and never assigns a local DataContext or bakes dataItem in as
-    // static content. Mirrors Samples\TableViewSampleApp\ScoreBarColumn.cs.
+    // static content. Mirrors src\samples\legacy\TableViewSampleApp\ScoreBarColumn.cs.
     internal partial class ProbeColumn : TableViewColumn
     {
         internal const string CellName = "ProbeCell";

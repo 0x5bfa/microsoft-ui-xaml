@@ -5,7 +5,7 @@ description: EXPERIMENTAL. Run locally built WinUI interaction tests on a Hyper-
 
 # Run WinUI Tests on a Hyper-V VM
 
-Run `tools\run-tests-on-vm.ps1` through `initrun.ps1`. It refreshes the local
+Run `eng\legacy\tools\run-tests-on-vm.ps1` through `initrun.ps1`. It refreshes the local
 test payload, deploys it to the VM, performs required machine setup, and runs
 tests on the VM's interactive desktop.
 
@@ -62,7 +62,7 @@ encrypted under `~\.winui-test`. Use `-ResetCredential` to replace them.
 
 ## Payload Rules
 
-By default, the script runs `test\CreateTestPayload.ps1` to refresh
+By default, the script runs `eng\legacy\test\CreateTestPayload.ps1` to refresh
 `TestPayload\<flavor>` from the current build outputs, then deploys changed
 files incrementally.
 

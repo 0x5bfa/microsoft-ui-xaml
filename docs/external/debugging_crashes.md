@@ -60,7 +60,7 @@ But if it is a stowed exception crash, which has exception code: 0xc000027b, the
 Stowed exception crashes save away a possible error, which gets used later if no one handles the exception.
 XAML sometimes decides the error is fatal immediately, in which case the direct crash stack may be good, but more frequently the stack has unwound before it was determined to be fatal.
 For stowed exception crashes, use the
-[WinUI JavaScript debugger extension](../../dbgext/xamlthread/winui-dbgext.js) to recover the
+[WinUI JavaScript debugger extension](../../src/tools/dbgext/extensions/xamlthread/winui-dbgext.js) to recover the
 original error codes, messages, and callstacks:
 
 1. Install the public [WinDbg](https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/)
