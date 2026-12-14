@@ -61,6 +61,8 @@ public sealed class CandidateTests
     [DataRow("easing-samples")]
     [DataRow("archived-xbf")]
     [DataRow("tab-selection")]
+    [DataRow("flyout-light-dismiss")]
+    [DataRow("navigation-overflow")]
     public Task Integration(string group) => Run(@"candidate\IntegrationTests.exe", group);
 
     [TestMethod]

@@ -119,6 +119,7 @@ namespace mux::runtime
             args->original.set(target);
             args->pointer = state.pointer;
             args->samples = state.samples;
+            args->dismissedFlyout = state.dismissedFlyout;
             args->modifiers = state.modifiers;
             auto event = args.as<xaml::Input::PointerRoutedEventArgs>();
             bubble(target, [&](Node& node) { node.dispatch_pointer(event, action); });
@@ -301,6 +302,7 @@ namespace mux::runtime
             state = pointers[id] = std::make_shared<PointerState>();
         }
         if (action == PointerAction::Lost && !state->captured.get()) return false;
+        if (action == PointerAction::Down) state->dismissedFlyout = {};
         for (auto const& sample : samples)
             if (sample.PointerId() != id) throw hresult_invalid_argument();
         if (action == PointerAction::Down || action == PointerAction::Wheel || action == PointerAction::Move)
@@ -323,7 +325,18 @@ namespace mux::runtime
             {
                 auto hit = Node::node(root.Content()).hit(position.X, position.Y);
                 auto path = route(hit);
-                if (std::find(path.begin(), path.end(), pass) != path.end()) target = hit;
+                if (std::find(path.begin(), path.end(), pass) != path.end())
+                {
+                    target = hit;
+                    if (action == PointerAction::Down)
+                    {
+                        auto button = flyout.Target().try_as<xaml::Controls::Button>();
+                        if (button && button.Flyout() == flyout && std::find(path.begin(), path.end(), button) != path.end())
+                            state->dismissedFlyout = make_weak(flyout);
+                        flyout.Hide();
+                        if (!root || !target.XamlRoot() || target.XamlRoot() != root) return true;
+                    }
+                }
             }
             auto mode = get_self<xaml::Controls::Primitives::implementation::FlyoutBase>(flyout)->mode;
             if (!target && (action == PointerAction::Down || (action == PointerAction::Move &&
@@ -390,6 +403,7 @@ namespace mux::runtime
         if (root && !closing) handled |= manipulation_pointer(*this, action, *state);
         if (action == PointerAction::Up || action == PointerAction::Cancel || action == PointerAction::Lost)
         {
+            state->dismissedFlyout = {};
             auto start = state->pressed.get();
             state->pressed = {};
             release_capture(state->captured.get(), state->pointer);

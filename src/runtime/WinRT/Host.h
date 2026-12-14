@@ -22,6 +22,7 @@ namespace mux::runtime
     {
         Pointer pointer{ nullptr };
         winrt::weak_ref<Visual> captured, over, pressed;
+        winrt::weak_ref<xaml::Controls::Primitives::FlyoutBase> dismissedFlyout;
         Points samples;
         Point start{};
         bool right{}, moved{}, holding{}, holdHandled{};

@@ -9,6 +9,7 @@
 #include "runtime/AppBarButtonAutomationPeer/AppBarButtonAutomationPeer.mux.h"
 #include "runtime/AppBarToggleButtonAutomationPeer/AppBarToggleButtonAutomationPeer.mux.h"
 #include "runtime/KeyboardAccelerator/AcceleratorRouting.h"
+#include "runtime/PointerRoutedEventArgs/PointerRoutedEventArgs.mux.h"
 #include "runtime/XamlUICommand/CommandBindings.h"
 #include "Controls.Primitives.AppBarButtonTemplateSettings.mux.g.h"
 #include "Controls.Primitives.AppBarToggleButtonTemplateSettings.mux.g.h"
@@ -320,7 +321,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void AppBarButton::clicked()
     {
         auto flyout = Flyout();
-        if (!flyout || flyout.IsOpen()) return;
+        if (!flyout || flyout.IsOpen() || flyout == dismissedFlyout.get()) return;
         if (IsInOverflow())
         {
             Primitives::FlyoutShowOptions options;
@@ -335,7 +336,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void AppBarButton::OnPointerEntered(Input::PointerRoutedEventArgs const& args)
     {
         Button::OnPointerEntered(args);
-        if (enabled() && IsInOverflow() && Flyout() && args.Pointer().PointerDeviceType() == UI::Input::PointerDeviceType::Mouse)
+        if (enabled() && IsInOverflow() && Flyout() && args.Pointer().PointerDeviceType() == UI::Input::PointerDeviceType::Mouse &&
+            Flyout() != get_self<Input::implementation::PointerRoutedEventArgs>(args)->dismissedFlyout.get())
             clicked();
     }
 

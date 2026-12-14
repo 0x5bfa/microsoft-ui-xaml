@@ -21,6 +21,7 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
         UI::Input::PointerPoint GetCurrentPoint(Xaml::UIElement const&);
         winrt::Windows::Foundation::Collections::IVector<UI::Input::PointerPoint> GetIntermediatePoints(Xaml::UIElement const&);
         mux::runtime::Points samples;
+        winrt::weak_ref<Xaml::Controls::Primitives::FlyoutBase> dismissedFlyout;
         mux::runtime::Modifiers modifiers{};
         bool handled{};
     };

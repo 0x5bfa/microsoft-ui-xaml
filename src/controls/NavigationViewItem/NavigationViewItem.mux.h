@@ -16,6 +16,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void replaced(Property const&, Object const&, Object const&) override;
         static bool has_children(Controls::NavigationViewItem const&);
         Controls::NavigationView navigation_view();
+        weak_ref<Controls::NavigationView> topOwner;
+        bool inTopOverflow{};
         void update_children(bool sourceChanged);
         uint64_t expansionGeneration{};
         mux::runtime::tracker_ref<winrt::Windows::Foundation::Collections::IVector<Object>> menu{ tracking };

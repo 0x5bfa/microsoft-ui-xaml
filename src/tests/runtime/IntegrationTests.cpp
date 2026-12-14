@@ -6,8 +6,10 @@
 #include <winrt/Microsoft.UI.Xaml.Markup.h>
 #include "controls/Control/Control.mux.h"
 #include "controls/ControlTemplate/ControlTemplate.mux.h"
+#include "controls/NavigationView/NavigationView.mux.h"
 #include "runtime/AutomationPeer/AutomationPeer.mux.h"
 #include "runtime/UIElement/UIElement.mux.h"
+#include "runtime/KeyboardAccelerator/AcceleratorRouting.h"
 #include "WinUI.trace.g.h"
 
 #include <cstdio>
@@ -614,6 +616,130 @@ namespace
             controls::Primitives::ComponentResourceLocation::Application);
         auto background = canvas.Background().as<media::SolidColorBrush>();
         CHECK(background.Color() == Windows::UI::Color{ 255, 0, 128, 0 });
+    }
+
+    void flyout_light_dismiss()
+    {
+        controls::Canvas canvas;
+        controls::Button button;
+        button.Width(80);
+        button.Height(30);
+        button.Content(box_value(L"Open"));
+        controls::Canvas::SetLeft(button, 10);
+        controls::Canvas::SetTop(button, 10);
+        canvas.Children().Append(button);
+        controls::Flyout flyout;
+        flyout.Placement(controls::Primitives::FlyoutPlacementMode::Bottom);
+        flyout.OverlayInputPassThroughElement(button);
+        controls::Border popup;
+        popup.Width(20);
+        popup.Height(20);
+        flyout.Content(popup);
+        button.Flyout(flyout);
+
+        int clicks{}, opened{}, closed{};
+        button.Click([&](auto const&, auto const&) { ++clicks; });
+        flyout.Opened([&](auto const&, auto const&) { ++opened; });
+        flyout.Closed([&](auto const&, auto const&) { ++closed; });
+        Host host({ 240, 200 });
+        host.content(canvas);
+        host.render();
+        auto click = [&]
+        {
+            host.pointer(PointerAction::Down, 20, 20);
+            host.pointer(PointerAction::Up, 20, 20);
+        };
+        click();
+        CHECK(flyout.IsOpen() && clicks == 1 && opened == 1);
+        click();
+        CHECK(!flyout.IsOpen() && clicks == 2 && opened == 1 && closed == 1);
+        click();
+        CHECK(flyout.IsOpen() && clicks == 3 && opened == 2);
+        button.ClickMode(controls::ClickMode::Press);
+        click();
+        CHECK(!flyout.IsOpen() && clicks == 4 && opened == 2 && closed == 2);
+        click();
+        CHECK(flyout.IsOpen() && clicks == 5 && opened == 3);
+        flyout.Hide();
+
+        ui::Input::KeyboardAccelerator accelerator;
+        accelerator.Key(Key::K);
+        accelerator.Modifiers(Modifiers::Control);
+        int invoked{};
+        accelerator.Invoked([&](auto const&, auto const& args) { ++invoked; args.Handled(true); });
+        popup.KeyboardAccelerators().Append(accelerator);
+        CHECK(accelerators::process(button, Key::K, Modifiers::Control).handled);
+        CHECK(invoked == 1 && !flyout.IsOpen() && opened == 3);
+    }
+
+    void navigation_overflow()
+    {
+        controls::NavigationView nav;
+        nav.Template(ui::Markup::XamlReader::Load(LR"(
+            <ControlTemplate xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" TargetType="NavigationView">
+              <Grid x:Name="TopNavGrid">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <ItemsRepeater x:Name="TopNavMenuItemsHost">
+                  <ItemsRepeater.Layout><StackLayout Orientation="Horizontal"/></ItemsRepeater.Layout>
+                </ItemsRepeater>
+                <Button x:Name="TopNavOverflowButton" Grid.Column="1" Width="32" Height="30" Content="More"
+                    Visibility="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TemplateSettings.OverflowButtonVisibility}">
+                  <Button.Flyout>
+                    <Flyout><ItemsRepeater x:Name="TopNavMenuItemsOverflowHost"/></Flyout>
+                  </Button.Flyout>
+                </Button>
+              </Grid>
+            </ControlTemplate>)").as<controls::ControlTemplate>());
+        nav.PaneDisplayMode(controls::NavigationViewPaneDisplayMode::Top);
+        controls::NavigationViewItem first, second, third;
+        for (auto const& item : { first, second, third })
+        {
+            item.Width(60);
+            item.Height(30);
+            nav.MenuItems().Append(item);
+        }
+        Host host({ 210, 160 });
+        host.content(nav);
+        host.render();
+        auto impl = get_self<controls::implementation::NavigationView>(nav);
+        auto primary = impl->GetTemplateChild(L"TopNavMenuItemsHost").as<controls::ItemsRepeater>();
+        auto overflow = impl->GetTemplateChild(L"TopNavMenuItemsOverflowHost").as<controls::ItemsRepeater>();
+        auto button = impl->GetTemplateChild(L"TopNavOverflowButton").as<controls::Button>();
+        CHECK(primary.ItemsSourceView().Count() == 3 && button.Visibility() == ui::Visibility::Collapsed);
+        host.resize({ 130, 160 }, 1);
+        host.render();
+        CHECK(primary.ItemsSourceView().Count() == 1 && primary.ItemsSourceView().GetAt(0) == first);
+        CHECK(overflow.ItemsSourceView().Count() == 2 && button.Visibility() == ui::Visibility::Visible);
+        button.Flyout().ShowAt(button);
+        host.render();
+        CHECK(second.Focus(ui::FocusState::Keyboard));
+        CHECK(host.key(Key::Enter, true) && nav.SelectedItem() == second && !button.Flyout().IsOpen());
+        host.render();
+        CHECK(primary.ItemsSourceView().GetAt(0) == second && primary.ItemsSourceView().Count() == 1);
+        host.resize({ 210, 160 }, 1);
+        host.render();
+        CHECK(primary.ItemsSourceView().Count() == 3 && primary.ItemsSourceView().GetAt(0) == first);
+        CHECK(primary.ItemsSourceView().GetAt(1) == second && second.IsSelected());
+        CHECK(overflow.ItemsSourceView().Count() == 0 && button.Visibility() == ui::Visibility::Collapsed);
+        auto data = single_threaded_observable_vector<Windows::Foundation::IInspectable>(
+            { box_value(L"Home"), box_value(L"Settings") });
+        nav.MenuItemsSource(data);
+        host.render();
+        auto model = data.GetAt(0);
+        auto container = nav.ContainerFromMenuItem(model).as<controls::NavigationViewItem>();
+        CHECK(unbox_value<hstring>(container.Content()) == L"Home" && nav.MenuItemFromContainer(container) == model);
+        CHECK(primary.ItemsSourceView().Count() == 2);
+        data.Append(box_value(L"About"));
+        host.render();
+        CHECK(primary.ItemsSourceView().Count() == 3);
+        nav.MenuItemsSource(nullptr);
+        host.render();
+        nav.PaneDisplayMode(controls::NavigationViewPaneDisplayMode::Left);
+        host.render();
+        CHECK(nav.ContainerFromMenuItem(second) == second);
     }
 
     void tab_selection_with_tear_out()
@@ -1496,6 +1622,8 @@ int wmain(int argc, wchar_t** argv) try
     run(L"easing-samples", easing_samples);
     run(L"archived-xbf", archived_xbf);
     run(L"tab-selection", tab_selection_with_tear_out);
+    run(L"flyout-light-dismiss", flyout_light_dismiss);
+    run(L"navigation-overflow", navigation_overflow);
     run(L"roots", []
     {
         std::barrier sync(2);

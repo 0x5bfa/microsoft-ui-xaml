@@ -43,6 +43,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     Controls::NavigationView NavigationViewItem::navigation_view()
     {
+        if (auto owner = topOwner.get()) return owner;
         for (auto parent = visual_parent(); parent; parent = node(parent).visual_parent())
             if (auto view = parent.try_as<Controls::NavigationView>()) return view;
         return nullptr;
@@ -75,7 +76,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto owner = navigation_view();
         auto top = owner && owner.PaneDisplayMode() == NavigationViewPaneDisplayMode::Top;
         Xaml::VisualStateManager::GoToState(self().as<Controls::Control>(),
-            top ? L"OnTopNavigationPrimary" : L"OnLeftNavigation", transitions);
+            top ? (inTopOverflow ? L"OnTopNavigationOverflow" : L"OnTopNavigationPrimary") : L"OnLeftNavigation", transitions);
     }
 
     Object NavigationViewItem::initial(Property const& key)
@@ -190,10 +191,17 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                     }
                 }
             };
-            items->changed = [weak = get_weak()](auto const& old, auto const& next)
+            items->changed = [weak = get_weak(), isMenu = &key == &MenuItemsDescriptor](auto const& old, auto const& next)
             {
                 if (auto owner = weak.get())
                 {
+                    if (isMenu && owner->topActive)
+                    {
+                        owner->invalidate_top_menu();
+                        if (!owner->MenuItemsSource() && std::find(next.begin(), next.end(), owner->SelectedItem()) == next.end())
+                            owner->SelectedItem(nullptr);
+                        return;
+                    }
                     for (auto& item : old)
                         if (std::find(next.begin(), next.end(), item) == next.end())
                         {
@@ -212,6 +220,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void NavigationView::disconnect_pane()
     {
+        disconnect_top_navigation();
         paneOpening.revoke();
         paneOpened.revoke();
         paneClosing.revoke();
@@ -297,6 +306,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 localized_string(L"NavigationButtonOpenName", L"Close Navigation"));
             closeClick = close.Click(auto_revoke, toggle);
         }
+        connect_top_navigation();
         update_settings();
     }
 
@@ -384,6 +394,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         bool close = DisplayMode() == NavigationViewDisplayMode::Minimal && IsPaneOpen();
         if (applied && Template())
         {
+            if (PaneDisplayMode() == NavigationViewPaneDisplayMode::Top)
+            {
+                Xaml::VisualStateManager::GoToState(self().as<Controls::Control>(),
+                    OverflowLabelMode() == NavigationViewOverflowLabelMode::MoreLabel ?
+                        L"OverflowButtonWithLabel" : L"OverflowButtonNoLabel", false);
+                if (auto area = GetTemplateChild(L"TopPaneAutoSuggestArea").try_as<Visual>())
+                    area.Visibility(AutoSuggestBox() ? Xaml::Visibility::Visible : Xaml::Visibility::Collapsed);
+            }
             if (auto toggle = GetTemplateChild(L"TogglePaneButton").try_as<Controls::Button>())
             {
                 auto name = IsPaneOpen() ? localized_string(L"NavigationButtonOpenName", L"Close Navigation") :
@@ -416,7 +434,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     Visuals NavigationView::children()
     {
         auto result = ContentControl::children();
-        for (auto const& list : { menu.get(), footer.get() })
+        for (auto const& list : { topActive ? Items{ nullptr } : menu.get(), footer.get() })
             if (list) for (auto const& item : list)
                 if (auto child = item.try_as<Controls::NavigationViewItemBase>()) result.push_back(child);
         return result;
@@ -473,6 +491,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     Size NavigationView::MeasureOverride(Size const& size)
     {
         mux::runtime::trace_control(*this, L"NavigationView", L"MeasureOverride");
+        measure_top_navigation(size);
         Size result{};
         float contentHeight{};
         for (auto const& child : children())
@@ -517,12 +536,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     Xaml::DependencyObject NavigationView::ContainerFromMenuItem(Object const& item)
     {
+        if (topActive)
+            for (auto const& entry : topItems)
+                if (entry->model.get() == item) return entry->container.get();
         return item.try_as<Controls::NavigationViewItemBase>();
     }
 
     Object NavigationView::MenuItemFromContainer(Xaml::DependencyObject const& value)
     {
-        return value.try_as<Controls::NavigationViewItemBase>();
+        return model_from_top_container(value.try_as<Controls::NavigationViewItemBase>());
     }
 
     void NavigationView::replaced(Property const& key, Object const& old, Object const& next)
@@ -532,12 +554,17 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         ContentControl::replaced(key, old, next);
         if (&key == &IsBackButtonVisibleDescriptor || &key == &DisplayModeDescriptor ||
             &key == &OpenPaneLengthDescriptor || &key == &CompactPaneLengthDescriptor || &key == &PaneDisplayModeDescriptor ||
-            &key == &IsPaneToggleButtonVisibleDescriptor || &key == &IsPaneVisibleDescriptor) update_settings();
+            &key == &IsPaneToggleButtonVisibleDescriptor || &key == &IsPaneVisibleDescriptor ||
+            &key == &OverflowLabelModeDescriptor || &key == &AutoSuggestBoxDescriptor) update_settings();
         if (&key == &TemplateDescriptor) modeDirty = true;
+        if (&key == &MenuItemsSourceDescriptor) watch_menu_source();
+        if (&key == &MenuItemTemplateDescriptor || &key == &MenuItemTemplateSelectorDescriptor) invalidate_top_menu();
         auto sender = self().as<Controls::NavigationView>();
         if (&key == &PaneDisplayModeDescriptor)
         {
             modeDirty = true;
+            if (PaneDisplayMode() != NavigationViewPaneDisplayMode::Top) disconnect_top_navigation();
+            if (applied && Template()) connect_top_navigation();
             // Switching pane presenters releases focus on the outgoing item.
             if (auto owner = host())
                 if (auto item = owner->focused.get(); item && item.try_as<Controls::NavigationViewItemBase>() &&
@@ -545,11 +572,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
         if (&key == &SelectedItemDescriptor)
         {
+            if (topActive) InvalidateMeasure();
             auto generation = ++selectionGeneration;
             bool observe = control_trace_enabled(L"NavigationView");
             try
             {
-                if (auto before = old.try_as<Controls::NavigationViewItemBase>()) before.IsSelected(false);
+                if (auto before = ContainerFromMenuItem(old).try_as<Controls::NavigationViewItemBase>()) before.IsSelected(false);
                 auto container = ContainerFromMenuItem(next).try_as<Controls::NavigationViewItemBase>();
                 if (container) container.IsSelected(true);
                 auto args = make_self<NavigationViewSelectionChangedEventArgs>();
@@ -607,12 +635,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void NavigationView::select(Object const& value, bool invoked)
     {
         mux::runtime::trace_control(*this, L"NavigationView", L"OnSelectionChanged");
-        auto item = value.try_as<Controls::NavigationViewItem>();
+        auto container = ContainerFromMenuItem(value).try_as<Controls::NavigationViewItemBase>();
+        auto item = container.try_as<Controls::NavigationViewItem>();
         if (invoked)
         {
             auto args = make_self<NavigationViewItemInvokedEventArgs>();
-            args->item.set(item ? item.Content() : value);
-            args->container.set(value.try_as<Controls::NavigationViewItemBase>());
+            args->item.set(item && item == value ? item.Content() : value);
+            args->container.set(container);
             args->settings = value && value == SettingsItem();
             using Arg = Controls::NavigationViewItemInvokedEventArgs;
             raise<TypedEventHandler<Controls::NavigationView, Arg>>(
@@ -623,11 +652,17 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void NavigationView::invoke_item(Object const& value)
     {
-        select(value, true);
+        auto input = value.try_as<Controls::NavigationViewItemBase>();
+        select(input ? model_from_top_container(input) : value, true);
         if (auto item = value.try_as<Controls::NavigationViewItem>())
         {
             if (NavigationViewItem::has_children(item)) item.IsExpanded(!item.IsExpanded());
-            else if (IsPaneOpen() && DisplayMode() != NavigationViewDisplayMode::Expanded) set_pane_for_interaction(false);
+            else
+            {
+                if (get_self<NavigationViewItem>(item)->inTopOverflow)
+                    if (auto button = overflowButton.get(); button && button.Flyout()) button.Flyout().Hide();
+                if (IsPaneOpen() && DisplayMode() != NavigationViewDisplayMode::Expanded) set_pane_for_interaction(false);
+            }
         }
     }
 
@@ -635,8 +670,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         if (SelectionFollowsFocus() != NavigationViewSelectionFollowsFocus::Enabled) return;
         auto item = args.OriginalSource().try_as<Controls::NavigationViewItem>();
-        if (item && item.SelectsOnInvoked() && !item.IsSelected() && node(item).visual_parent() == self())
-            select(item, true);
+        if (item && item.SelectsOnInvoked() && !item.IsSelected() && get_self<NavigationViewItem>(item)->navigation_view() == self())
+            select(model_from_top_container(item), true);
     }
 
     void NavigationView::OnKeyDown(Input::KeyRoutedEventArgs const& e)

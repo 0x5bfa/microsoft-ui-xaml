@@ -14,6 +14,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void update_settings();
         void OnApplyTemplate() override;
         void disconnect_pane();
+        void connect_top_navigation();
+        void disconnect_top_navigation();
+        void watch_menu_source();
+        void measure_top_navigation(Size const&);
+        void invalidate_top_menu();
+        Object model_from_top_container(Controls::NavigationViewItemBase const&);
         void request_back();
         void notify_pane(std::wstring_view name);
         bool notify_closing(Controls::SplitViewPaneClosingEventArgs const& args);
@@ -50,5 +56,20 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void OnGotFocus(Xaml::RoutedEventArgs const&) override;
         void OnPointerReleased(Input::PointerRoutedEventArgs const&) override;
         mux::runtime::tracker_ref<winrt::Windows::Foundation::Collections::IVector<Object>> menu{ tracking }, footer{ tracking };
+        struct TopEntry
+        {
+            explicit TopEntry(mux::runtime::Lifetime& owner) : model(owner), container(owner) {}
+            mux::runtime::tracker_ref<Object> model;
+            mux::runtime::tracker_ref<Controls::NavigationViewItemBase> container;
+        };
+        std::vector<std::unique_ptr<TopEntry>> topItems;
+        std::vector<bool> topPrimary;
+        weak_ref<Controls::ItemsRepeater> primaryHost, overflowHost;
+        weak_ref<Controls::Button> overflowButton;
+        Xaml::UIElement::PointerReleased_revoker overflowPointer;
+        Xaml::UIElement::KeyDown_revoker overflowKey;
+        mux::runtime::tracker_ref<Controls::ItemsSourceView> topSource{ tracking };
+        Controls::ItemsSourceView::CollectionChanged_revoker topSourceChanged;
+        bool topActive{}, topItemsDirty{ true };
     };
 }
