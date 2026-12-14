@@ -48,37 +48,14 @@ Follow these steps:
 
 ## Building WinUI
 
-Starting with a command prompt or PowerShell at the root of your WinUI repo:
+Run these commands from Visual Studio Developer PowerShell at the repository root.
 
-1. Initialize to build ([details](#initialize-cmd-or-powershell-with-support-for-vs-build-tools)):
-   ```
-   eng\scripts\init.cmd
-   ```
-   Or, for PowerShell:
-   ```
-   .\eng\scripts\init.ps1
-   ```
+```powershell
+msbuild WinUI.slnx /restore /m:2 /p:Platform=x64 /p:Configuration=Debug
+msbuild eng\ci\WinUI.proj /t:Test /p:Platform=x64 /p:Configuration=Debug
+```
 
-2. Build the project:
-   ```
-   eng\build\Build.cmd
-   ```
-
-If the build was successful, the output should show this at the end:
-   ```
-   ---
-   BUILD SUCCEEDED.
-   ---
-   ```
-
-See [below](#build-failures) for more information on investigating build failures.
-
-To do a clean build, you can run add a `/c` parameter:
-   ```
-   eng\build\Build.cmd /c
-   ```
-
-## Build output
+## Archived product build output
 
 After a successful build, you can find the product binaries in the output packaging
 folder `%BuildArtifactsDir%\packaging\%Configuration%\runtimes\win10-%Platform%\native`.
@@ -250,7 +227,7 @@ error C1076: compiler limit: internal heap limit reached
 error C1060: compiler is out of heap space
 ```
 
-One option is to simply retry an incremental build by running `eng\build\Build.cmd` again. This simple
+One option is to simply retry an incremental build by running `Build.cmd` again. This simple
 approach often works, but it may take multiple attempts.
 
 Another option, which is more reliable, is to limit the number of parallel compiler processes
@@ -258,7 +235,7 @@ by setting the `CL` environment variable before building. For example, in CMD:
 ```
 set CL=/MP2
 ```
-And then run the build again with `eng\build\Build.cmd`.
+And then run the build again with `Build.cmd`.
 
 ### Install MSBuild Log Viewer
 

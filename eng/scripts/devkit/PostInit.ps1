@@ -62,15 +62,8 @@ msbuild -nologo -t:Restore $repoRoot\eng\RestoreComponentDependencies.csproj -v:
 Write-Host "Restoring additional packages..."
 $projectPackages = @(
     'src\tests\performance\benchmarks\packages.config',
-    'eng\BuildGenXbfForMSBuild\BuildGenXbfForMSBuild.csproj',
-    # Also restored above, but that honours NUGET_PACKAGES; this pass is what lands the
-    # components under $(NugetPackageDirectory), where the raw-path Imports look for them.
+    # This NuGet pass lands components under $(NugetPackageDirectory).
     'eng\RestoreComponentDependencies.csproj',
-    'src\controls\dll\packages.config',
-    'XamlCompilerPrerequisites.sln',
-    'dxaml\Microsoft.UI.Xaml.sln',
-    'dxaml\xcp\tools\XbfParser\XbfParser.sln',
-    'src\XamlCompiler\XamlCompiler.sln',
     'src\XamlCompiler\Tests\packages.config'
 )
 

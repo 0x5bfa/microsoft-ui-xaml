@@ -1,10 +1,12 @@
 # Controls Developer Guide
 
+> These steps are for a checkout before the DirectUI retirement. Use the archived source and build outputs for these commands.
+
 This guide provides instructions on how to build, run and debug the controls product and test code. This is an addendum to the [developer-guide](./developer-guide.md). Any common issues/gotchas are called out where possible.
 
 Once you have your environment and build setup per the [developer-guide](./developer-guide.md), you can follow these steps to work in the controls code base.
 
-1. From the same command prompt where you ran eng\scripts\init.cmd and eng\build\Build.cmd, navigate to controls folder and launch muxcontrols.sln file. This will open the controls solution which includes the WinUI controls project and tests in visual studio with the appropriate environment variables setup.
+1. From the same command prompt where you ran eng\scripts\init.cmd and Build.cmd, navigate to controls folder and launch muxcontrols.sln file. This will open the controls solution which includes the WinUI controls project and tests in visual studio with the appropriate environment variables setup.
 
 2. Switch the build configuration in visual studio to match how you ran init.cmd. By default, eng\scripts\init.cmd uses x86 chk, so choose x86 and debug configuration in visual studio.
 

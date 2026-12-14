@@ -15,8 +15,6 @@
     The command and arguments to run after initialization.
 
 .EXAMPLE
-    .\eng\scripts\initrun.ps1 eng\build\Build.cmd mux /q
-    .\eng\scripts\initrun.ps1 -Flavor arm64fre eng\build\Build.cmd mux /q
     .\eng\scripts\initrun.ps1 eng\scripts\tools\run-tests-on-vm.ps1 *CommandBar*
 #>
 param(

@@ -74,13 +74,12 @@ Those are separate paths and either can fail alone, so a conformance check wants
 
 ## Build and run
 
-`TableView` is not in any published `Microsoft.WindowsAppSDK.WinUI` package yet, so these apps only
-compile against a locally packed component — `eng\build\Build.cmd samples` packs it and passes the matching
-version:
+These apps use TableView from a locally packed Preview component. Build and pack from a Visual Studio developer prompt.
 
-```
-.\eng\build\Build.cmd product
-.\eng\build\Build.cmd samples
+```powershell
+msbuild WinUI.slnx /restore /p:Platform=x64 /p:Configuration=Debug
+.\eng\packaging\pack.component.cmd /version 3.0.0-dev
+.\eng\build\buildsamples.cmd /p:WinUIVersion=3.0.0-dev
 ```
 
 Building one project on its own resolves the package from the feed instead and fails with

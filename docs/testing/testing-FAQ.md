@@ -1,5 +1,7 @@
 # Testing in WinUI - FAQ
 
+> These steps are for a checkout before the DirectUI retirement. Use the archived source and build outputs for these commands.
+
 ## Table of Contents
 
 - [Workflow](#workflow)
@@ -138,7 +140,7 @@ Add the following line before the test implementation.
 
 ### How do I run tests locally?
 Follow these steps:
-1. Build the product and tests as normal using **eng\build\Build.cmd**
+1. Build the product and tests as normal using **Build.cmd**
 2. Run **test\CreateTestPayload.ps1** This will produce a TestPayload directory at the repo root.
 3. Connect to a to the machine you wish to run tests on (recommendation: an amd64 VM running Windows 20H2). DO NOT
 connect via an Enhanced connection (use a basic connection instead). An Enhanced connection will cause some test
@@ -333,7 +335,7 @@ connection modes.
 ## Tests in CI/PR builds
 
 ### How do I locally run tests using a build from Azure Pipelines?
-The steps are the same as for local builds, except instead of running `eng\build\Build.cmd` and `CreateTestPayload.ps1`, you can
+The steps are the same as for local builds, except instead of running `Build.cmd` and `CreateTestPayload.ps1`, you can
 download the TestPayload from the build. Go to the build report page. Click 'published' and download the 'TestPayload'
 folder or the 'ScenarioTestSuitePayload' folder (for Tests or Scenario App Tests). Unzip this file and use it the same
 way as described above (`testmachine-setup.cmd` and the `runtests.cmd`).
@@ -549,7 +551,7 @@ is important that we include this kind of coverage.
 For more details on these apps see [building-sample-apps.md](../building/building-sample-apps.md).
 
 ### How do I build the Sample Apps?
-When calling eng\build\Build.cmd you can pass `samples` to also build the sample apps. You can also invoke msbuild directly
+When calling Build.cmd you can pass `samples` to also build the sample apps. You can also invoke msbuild directly
 against the .sln files under the 'Samples' dir.
 
 ### What scenarios are covered by these Sample Apps?
@@ -600,7 +602,7 @@ No private test-data source or private storage location is required. If the subm
 initialized, the MUX test-data generation target is skipped instead of failing the build.
 
 ### How do I run the Sample App Tests?
-First you need to build the sample apps. They do not build by default. Run "eng\build\Build.cmd samples" from the root of the repo.
+First you need to build the sample apps. They do not build by default. Run "Build.cmd samples" from the root of the repo.
 
 The tests get run the same way as the functional tests. The only difference is when you call `CreateTestPayload.ps1`,
 you pass `-Mode ScenarioTestSuite`. This will create a test payload to run the Sample App Tests. From there, the
@@ -630,7 +632,7 @@ experimental workflow to run tests against your locally built binaries. You will
 from Azure DevOps (navigate to User Settings > Personal Access Tokens).
 
 The steps are:
-1. Build the product and test binaries as normal (eng\build\Build.cmd without args is generally sufficient)
+1. Build the product and test binaries as normal (Build.cmd without args is generally sufficient)
 2. Create and push your test payload as a nuget package using this script:
 `test\experimental\CreateAndPushTestPayloadPackages.cmd -AzureDevOpsToken YOUR-ACCESS-TOKEN`
 

@@ -153,7 +153,7 @@ C++ から外部派生させた `FrameworkElement` では、単独で `Measure` 
 | 本体・Controls | [エクスポート](../../dxaml/xcp/dxaml/dllsrv/winrt/Microsoft.UI.Xaml.def)、[登録生成](../../controls/tools/CustomTasks/GenerateWinRTClassRegistrations.cs#L45)、[製品メタデータ](../../eng/productmetadata.props) | 旧 WinMD との契約差分を確認。旧アプリを再コンパイルせずに生成、外部派生、旧 XBF、テーマ、UI Automation を確認する |
 | Phone の製品コード | [GetPhoneModule](../../dxaml/xcp/components/dependencyLocator/PhoneImports.cpp#L7) が DLL 名を指定。[DatePicker](../../src/controls/DatePicker/DatePicker_Partial.cpp#L824)、[TimePicker](../../src/controls/TimePicker/TimePicker_Partial.cpp#L560)、[ComboBox](../../src/controls/ComboBox/ComboBox_Partial.cpp#L1983) は `GetProcAddress` で関数を取得 | [選択処理](../../dxaml/phone/lib/SelectionExports.cpp) を本体から直接呼べるようにする。公開・プライベート登録と `.mui` を同時に移す |
 | Phone のその他の入口 | [定義ファイル](../../dxaml/xcp/dxaml/dllsrv/exts/phone/Microsoft.UI.Xaml.Phone.def) に COM の入口 3 件、選択関数 3 件、[テスト用](../../dxaml/xcp/dxaml/lib/DxamlCoreTestHooks_Partial.cpp#L733) 2 件、[テレメトリ](../../dxaml/xcp/dxaml/lib/PLMIntegration.cpp#L469) 1 件 | テスト用関数とリソース解放、休止時の集計も移行。リポジトリ外で旧 DLL 名を指定する利用元の有無は別途確認する |
-| Tabular | [IDL](../../src/controls/dll-tabular/Microsoft.UI.Xaml.Controls.Tabular.idl#L12) の `MUX_PRERELEASE`、[製品メタデータ](../../eng/productmetadata.props#L58) と [パッケージ](../../eng/packaging/sdk/Microsoft.WinUI.csproj#L97) の `MUXFinalRelease`、[TableView の取り込み](../../controls/Tabular.ProjectImports.targets#L38) の `FeatureTableViewEnabled` | 公開範囲、ビルド対象、配布物をそれぞれ比較。[名前空間外の型](../../src/controls/dll-tabular/dllmain.cpp#L60) とリソースも確認し、正式版にプレビュー型を追加しない |
+| Tabular | [IDL](../../src/projection/Microsoft.UI.Xaml.Controls.Tabular.idl#L12) の `MUX_PRERELEASE`、[製品メタデータ](../../eng/productmetadata.props#L58) と [パッケージ](../../eng/packaging/sdk/Microsoft.WinUI.csproj#L97) の `MUXFinalRelease`、[TableView の取り込み](../../controls/Tabular.ProjectImports.targets#L38) の `FeatureTableViewEnabled` | 公開範囲、ビルド対象、配布物をそれぞれ比較。名前空間外の型 とリソースも確認し、正式版にプレビュー型を追加しない |
 | Charts | [外部から供給される WinMD と DLL](../../eng/productmetadata.props#L51) を存在時に取り込む | 本体にリンクするには提供元のソースか静的ライブラリが必要。外部バイナリを含む構成まで単一 DLL にできるかは未確定 |
 
 Phone のエクスポートが `PRIVATE` でも、名前を指定した動的呼び出しは存在する。旧 DLL 名を必要とするサポート対象が残る場合、登録先の変更だけでは解決しない。利用元を移行するか、互換性を維持する範囲を決めるまで旧 DLL の削除を確定しない。
@@ -227,7 +227,7 @@ Windows App Runtime 1.8（`8000.994.2142.0`）のインストール済み `Micro
 
 #### 生成器の試作と自動判定の範囲
 
-**既存の入力。** [NavigationView の IDL](../../src/controls/NavigationView/NavigationView.idl#L198) は `OpenPaneLength` の既定値 320 と補正関数を宣言している。[現行のビルド](../../src/controls/dll/Microsoft.UI.Xaml.Common.targets#L574) は DP の生成に加工前の WinMD を渡し、型情報の生成には別の WinMD を使う。一方、[Button.Flyout](../../dxaml/xcp/tools/XCPTypesAutoGen/XamlOM/Model/Microsoft.UI.Xaml.Controls.cs#L1095) をビジュアルツリーから除外する指定は C# モデルにある。この指定を IDL の内部属性に移せるかを調べた。
+**既存の入力。** [NavigationView の IDL](../../src/controls/NavigationView/NavigationView.idl#L198) は `OpenPaneLength` の既定値 320 と補正関数を宣言している。現行のビルド は DP の生成に加工前の WinMD を渡し、型情報の生成には別の WinMD を使う。一方、[Button.Flyout](../../dxaml/xcp/tools/XCPTypesAutoGen/XamlOM/Model/Microsoft.UI.Xaml.Controls.cs#L1095) をビジュアルツリーから除外する指定は C# モデルにある。この指定を IDL の内部属性に移せるかを調べた。
 
 上記の Windows App Runtime 1.8 の `Microsoft.UI.Xaml.winmd` を `System.Reflection.Metadata` で読んだ。WinRT クラス上の静的な `DependencyProperty` 型の `XProperty` は 1,847 件あり、すべて getter のみだった。インターフェイス上の同じ宣言は重複計上していない。
 

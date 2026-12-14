@@ -5,6 +5,8 @@ description: Complete end-to-end setup and execution of the WinUI3 test suite lo
 
 # WinUI3 Full Test Suite Setup & Execution
 
+> These steps are for a checkout before the DirectUI retirement. Use the archived source and build outputs for these commands.
+
 This skill performs a complete end-to-end test run of the WinUI3 repository on the local machine.
 It covers every step from environment initialization through running all ~8000 tests.
 
@@ -220,9 +222,9 @@ When this skill is invoked:
 Before creating the test payload, the repo must be initialized and built (product + tests).
 
 **Invoke the `build` skill** to handle this. When delegating, request:
-- A **full repo build** (product + tests): `.\eng\scripts\initrun.ps1 .\eng\build\Build.cmd /q /b`
+- A **full repo build** (product + tests): `.\eng\scripts\initrun.ps1 .\Build.cmd /q /b`
 - The `/b` flag is recommended for test-suite prep to avoid PCH memory exhaustion on limited-memory machines.
-- For a clean first-time build, use `/c` as well: `.\eng\scripts\initrun.ps1 .\eng\build\Build.cmd /q /c /b`
+- For a clean first-time build, use `/c` as well: `.\eng\scripts\initrun.ps1 .\Build.cmd /q /c /b`
 
 The build skill handles init, flavor selection, troubleshooting (PCH errors, stale PCH, missing Spectre libs, etc.).
 
@@ -384,7 +386,7 @@ Write-Host "=== Step 1: Initializing build environment ===" -ForegroundColor Cya
 
 # --- Step 2: Build (clean, reduced parallelism) ---
 Write-Host "=== Step 2: Building repository (product + tests) ===" -ForegroundColor Cyan
-.\eng\scripts\initrun.ps1 .\eng\build\Build.cmd /q /c /b
+.\eng\scripts\initrun.ps1 .\Build.cmd /q /c /b
 
 # --- Step 3: Create Test Payload ---
 Write-Host "=== Step 3: Creating test payload ===" -ForegroundColor Cyan
@@ -696,7 +698,7 @@ For build-related issues (PCH virtual memory exhaustion, stale precompiled heade
 
 **Fix:** Ensure you ran a full build (not just `product` or `mux`):
 ```powershell
-.\eng\scripts\initrun.ps1 .\eng\build\Build.cmd /q /b   # builds product + tests
+.\eng\scripts\initrun.ps1 .\Build.cmd /q /b   # builds product + tests
 ```
 Then recreate the payload:
 ```powershell

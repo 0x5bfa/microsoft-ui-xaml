@@ -5,6 +5,8 @@ description: EXPERIMENTAL. Run locally built WinUI interaction tests on a Hyper-
 
 # Run WinUI Tests on a Hyper-V VM
 
+> These steps are for a checkout before the DirectUI retirement. Use the archived source and build outputs for these commands.
+
 Run `eng\scripts\tools\run-tests-on-vm.ps1` through `eng\scripts\initrun.ps1`. It refreshes the local
 test payload, deploys it to the VM, performs required machine setup, and runs
 tests on the VM's interactive desktop.
@@ -16,7 +18,7 @@ This skill and script are experimental and may not be stable.
 Build the repository first. Follow the **build** skill:
 
 ```powershell
-.\eng\scripts\initrun.ps1 .\eng\build\Build.cmd /q
+.\eng\scripts\initrun.ps1 .\Build.cmd /q
 ```
 
 Also verify:

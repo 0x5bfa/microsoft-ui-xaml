@@ -25,11 +25,12 @@ special, exactly like the [ChartApp](../ChartApp) samples.
 only build against a **locally packed** component. Building the project on its own resolves the
 package from the feed and fails with `CS0234: The type or namespace name 'Tabular' does not exist`.
 
-The supported flow packs the component and passes the matching version for you:
+Build and pack the Preview component before building the sample.
 
-```
-.\eng\build\Build.cmd product
-.\eng\build\Build.cmd samples
+```powershell
+msbuild WinUI.slnx /restore /p:Platform=x64 /p:Configuration=Debug
+.\eng\packaging\pack.component.cmd /version 3.0.0-dev
+.\eng\build\buildsamples.cmd /p:WinUIVersion=3.0.0-dev
 ```
 
 To iterate on just this app, pack once and point the build at that version:

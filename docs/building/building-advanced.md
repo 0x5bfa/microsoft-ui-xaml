@@ -1,5 +1,7 @@
 # Advanced build topics
 
+> These steps are for a checkout before the DirectUI retirement. Use the archived source and build outputs for these commands.
+
 For basic build information, see the [developer guide](developer-guide.md)
 For more information about the build system, see the [build system how-to guide](./build-system-howto.md)
 
@@ -34,7 +36,7 @@ components within Visual Studio is very trivial but it cannot be used for this p
 saving them in Visual Studio introduces unwanted changes. A good workflow trick will be making a copy of solution file
 and then making changes to the copied solution file by opening it in Visual Studio. Afterwards, using a diff between
 original sln and copied sln, only necessary needed changes can be made to the original sln file. A final verification
-would be starting a full build by issuing eng\build\Build.cmd. If all the changes are correct, the build will proceed just fine.
+would be starting a full build by issuing Build.cmd. If all the changes are correct, the build will proceed just fine.
 
 ## WinUI components from other repos
 

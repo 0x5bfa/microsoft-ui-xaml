@@ -1,5 +1,7 @@
 # Understanding all the Versions in the Xaml Build
 
+> These steps are for a checkout before the DirectUI retirement. Use the archived source and build outputs for these commands.
+
 ## Table of Contents
 
 - [Package configuration](#package-configuration)
@@ -38,7 +40,7 @@ There are also per-architecture packages.*.config files. For example packages.x6
 The complete list of all package dependency lists (restore files):
 * [packages.config](../../packages.config)
 * packages.[arch].config ([x86](../packages.x86.config), [x64](../../packages.x64.config), [arm64](../../packages.arm64.config))
-* [src/controls/dll/packages.config](../../src/controls/dll/packages.config) (contains reference to Microsoft.Web.WebView2)
+* src/controls/dll/packages.config (contains reference to Microsoft.Web.WebView2)
 * [src\BuildTools.sln](../../src/BuildTools.sln)
 
 There are scripts in the scripts directory to update the reference to IXP and to CSWinRT:
@@ -47,7 +49,7 @@ There are scripts in the scripts directory to update the reference to IXP and to
 
 There is also a script in the scripts directory to update the reference to the WebView2 SDK and Edge version:
 * [UpdateWebView2](../../src/controls/WebView2/WebView2-update.md)
-    * Updates SDK reference in [src\controls\dll\packages.config](../../src/controls/dll/packages.config) and
+    * Updates SDK reference in src\controls\dll\packages.config and
     [eng\versions.props](../../eng/versions.props)
     * Updates Edge version in [packages.config](../../packages.config), 
     [Microsoft.UI.DCPP.Dependencies.Edge.nuspec](../../dxaml/external/Microsoft.UI.DCPP.Dependencies.Edge.nuspec), and 

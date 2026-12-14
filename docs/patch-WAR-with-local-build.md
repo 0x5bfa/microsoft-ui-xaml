@@ -1,5 +1,7 @@
 # Patching Windows App Runtime with a Local Build
 
+> These steps are for a checkout before the DirectUI retirement. Use the archived source and build outputs for these commands.
+
 ## Table of Contents
 
 - [Rebase against matching commit](#rebase-against-matching-commit)
@@ -11,7 +13,7 @@
 - [Patch and Repack](#patch-and-repack)
 
 Normally when testing changes to WinUI, it is sufficient to test your changes using one of the Sample Apps in the repo
-or by running `eng\build\Build.cmd /pack` to create the mock Microsoft.WindowsAppSdk nuget package.
+or by running `Build.cmd /pack` to create the mock Microsoft.WindowsAppSdk nuget package.
 
 However, sometimes it is necessary to test the true end-user scenario which is to use the WindowsAppSDK (which contains
 WinUI). Getting a build of the Windows App Runtime that contains your changes (without merging your changes to main)
@@ -33,7 +35,7 @@ used for the WindowsAppSDK. For official releases of the WindowsAppSDK, this is 
 
 WinUI can be built with experimental features enabled or disabled. By default they are enabled, but for official
 non-preview releases they are turned off. So you want the dll that you build to match the version of the WindowsAppSDK
-that you are patching. To build WinUI with experimental features turned off, pass `/muxfinal` when you call `eng\build\Build.cmd`.
+that you are patching. To build WinUI with experimental features turned off, pass `/muxfinal` when you call `Build.cmd`.
 
 ### x86 or x64?
 

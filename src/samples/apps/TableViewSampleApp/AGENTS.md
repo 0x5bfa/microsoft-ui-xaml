@@ -27,13 +27,12 @@ regressed. Check, in order:
 
 ## How it builds
 
-`TableView` is not in any published `Microsoft.WindowsAppSDK.WinUI` package yet, so the sample only
-compiles against a locally packed component. `eng\build\Build.cmd samples` handles that — it runs
-`eng\packaging\pack.component.cmd` and then builds every sample with the matching `/p:WinUIVersion`:
+This sample uses TableView from a locally packed Preview component. Build and pack before running the sample build.
 
-```
-.\eng\build\Build.cmd product
-.\eng\build\Build.cmd samples
+```powershell
+msbuild WinUI.slnx /restore /p:Platform=x64 /p:Configuration=Debug
+.\eng\packaging\pack.component.cmd /version 3.0.0-dev
+.\eng\build\buildsamples.cmd /p:WinUIVersion=3.0.0-dev
 ```
 
 Building the project on its own resolves `Microsoft.WindowsAppSDK.WinUI` from the feed instead, and

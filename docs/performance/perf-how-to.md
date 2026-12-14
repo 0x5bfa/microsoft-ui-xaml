@@ -1,5 +1,7 @@
 # Perf How-To
 
+> These steps are for a checkout before the DirectUI retirement. Use the archived source and build outputs for these commands.
+
 ## Table of Contents
 
 - [Overview](#overview)
@@ -77,7 +79,7 @@ The results will be found on the perf analysis network share under `experiments\
 
 First, you need to build needed components for testing.  After executing `init <arch><flavor>` on VS Dev Command Prompt:
 
-* Go to `src\tests\performance\benchmarks\scenarios` directory and execute `init.cmd <build-version>`.  If you'd like to use local build, don't specify `<build-version>` (but be sure to eng\build\Build.cmd & pack.cmd first).
+* Go to `src\tests\performance\benchmarks\scenarios` directory and execute `init.cmd <build-version>`.  If you'd like to use local build, don't specify `<build-version>` (but be sure to Build.cmd & pack.cmd first).
 * Run `msb MeasureMUX-set.sln` or the solution which contains your measurement app.
 * Go to `src\tests\performance\benchmarks\scripts` directory.
 * **If you want to run tests on dedicated hardware:** run `powershell.exe -NoProfile -File .\provision.ps1 <directory>`, where `<directory>` is a directory which will receive all necessary files that need to be copied to test machine.  Once the command completes, copy the files to your test machine.

@@ -1,5 +1,7 @@
 # Intellisense
 
+> These steps are for a checkout before the DirectUI retirement. Use the archived source and build outputs for these commands.
+
 We get xml files from the docs team for our WinRT APIs.  But, there are some problems with them we must resolve:
 * For C#, Visual Studio looks for an Intellisense xml file next to the managed assembly with the same name (e.g.,
 for Microsoft.WinUI.dll, VS will look for Microsoft.WinUI.xml).  Since WinAppSDK clients use CsWinRT, the DLLs
@@ -16,6 +18,6 @@ in Visual Studio. We'll clean the strings before including them.
 3. Run `powershell GenerateIntellisenseFiles.ps1`.  This will read the files in the **drop** subdir and update
 the files in the **Intellisense\generated** dir.  The build will pick up these files and include them in the
 nuget package, alongside the dll/winmd it describes.
-    * Note: This step requires outputs from a build, so be sure to run `eng\scripts\init.cmd` and `eng\build\Build.cmd` first.
+    * Note: This step requires outputs from a build, so be sure to run `eng\scripts\init.cmd` and `Build.cmd` first.
 4. Create a topic branch, add the files in **Intellisense\generated**, and create a PR. Have a look at the
 changes in `Coverage.txt` to see how the Intellisense coverage of the API surface may have changed.
