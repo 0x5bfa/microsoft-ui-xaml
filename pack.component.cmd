@@ -25,9 +25,9 @@ goto :parseArgs
 
 :main
 if EXIST "%_root%.azuredevops\" (
-    call "%_root%eng\legacy\tools\PowershellWrapper.cmd" "%_root%eng\legacy\build\nuspecs\build-nupkg.ps1" -Nuspec "%_root%eng\packaging\Microsoft.WindowsAppSDK.WinUI.nuspec" %_versionOption% -PackageRoot "%_root%BuildOutput\packaging\%Configuration%" -InstallPackage
+    call "%_root%eng\scripts\tools\PowershellWrapper.cmd" "%_root%eng\build\desktop\nuspecs\build-nupkg.ps1" -Nuspec "%_root%eng\packaging\Microsoft.WindowsAppSDK.WinUI.nuspec" %_versionOption% -PackageRoot "%_root%BuildOutput\packaging\%Configuration%" -InstallPackage
 ) else (
-    call "%_root%eng\legacy\tools\PowershellWrapper.cmd" "%_root%eng\legacy\build\nuspecs\build-nupkg.ps1" -Nuspec "%_root%eng\packaging\Microsoft.WindowsAppSDK.WinUI.nuspec" %_versionOption% -PackageRoot "%_root%BuildOutput\packaging\%Configuration%" -InstallPackage -UseDependencyOverrides
+    call "%_root%eng\scripts\tools\PowershellWrapper.cmd" "%_root%eng\build\desktop\nuspecs\build-nupkg.ps1" -Nuspec "%_root%eng\packaging\Microsoft.WindowsAppSDK.WinUI.nuspec" %_versionOption% -PackageRoot "%_root%BuildOutput\packaging\%Configuration%" -InstallPackage -UseDependencyOverrides
 )
 if ERRORLEVEL 1 (
     echo ---

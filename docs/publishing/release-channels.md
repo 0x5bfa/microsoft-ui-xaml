@@ -35,7 +35,7 @@ the nature of both flavors:
 When you build locally, by default you'll build experimental.  If you want to build a release build
 locally, run the following command from the repository root.
 
-`eng\legacy\Build.cmd /muxfinal`
+`eng\build\Build.cmd /muxfinal`
 
 Or if you're not building the whole repo:
 

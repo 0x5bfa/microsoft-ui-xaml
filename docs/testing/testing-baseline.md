@@ -20,7 +20,7 @@ A mismatch fails verification and preserves the available comparison files for r
 1. Generate output with the current product and the intended test host. Review each difference and accept only changes
    attributable to the intended product or test change.
 2. Replace the corresponding source master while preserving its full master filename. For bulk updates, point
-   `eng\scripts\legacy\UpdateMasterFiles.ps1` at a directory containing the reviewed output/master pairs:
+   `eng\scripts\devkit\UpdateMasterFiles.ps1` at a directory containing the reviewed output/master pairs:
 
    ```powershell
    .\scripts\UpdateMasterFiles.ps1 -NewMastersDirectory "<reviewed-output-directory>"

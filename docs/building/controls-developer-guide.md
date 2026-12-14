@@ -4,7 +4,7 @@ This guide provides instructions on how to build, run and debug the controls pro
 
 Once you have your environment and build setup per the [developer-guide](./developer-guide.md), you can follow these steps to work in the controls code base.
 
-1. From the same command prompt where you ran init.cmd and eng\legacy\Build.cmd, navigate to controls folder and launch muxcontrols.sln file. This will open the controls solution which includes the WinUI controls project and tests in visual studio with the appropriate environment variables setup.
+1. From the same command prompt where you ran init.cmd and eng\build\Build.cmd, navigate to controls folder and launch muxcontrols.sln file. This will open the controls solution which includes the WinUI controls project and tests in visual studio with the appropriate environment variables setup.
 
 2. Switch the build configuration in visual studio to match how you ran init.cmd. By default, init.cmd uses x86 chk, so choose x86 and debug configuration in visual studio.
 

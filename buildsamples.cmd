@@ -16,63 +16,63 @@ REM will just use that
 
 REM Build the packaged C++ samples through their packaging project.
 REM Publish the single-project C# MSIX app to emit its package.
-call :buildSamplesSolution "%reporoot%\src\samples\legacy\WinUICsDesktopSampleApp\WinUICsDesktopSampleApp\WinUICsDesktopSampleApp\WinUICsDesktopSampleApp.csproj" /m /t:Publish
+call :buildSamplesSolution "%reporoot%\src\samples\apps\WinUICsDesktopSampleApp\WinUICsDesktopSampleApp\WinUICsDesktopSampleApp\WinUICsDesktopSampleApp.csproj" /m /t:Publish
 if ERRORLEVEL 1 goto:eof
 
-call :buildSamplesSolution "%reporoot%\src\samples\legacy\WinUICsDesktopSampleApp\WinUICsUnitTestApp\WinUICsUnitTestApp.csproj"
+call :buildSamplesSolution "%reporoot%\src\samples\apps\WinUICsDesktopSampleApp\WinUICsUnitTestApp\WinUICsUnitTestApp.csproj"
 if ERRORLEVEL 1 goto:eof
-call :buildSamplesSolution "%reporoot%\src\samples\legacy\WinUICppDesktopSampleApp\WinUICppDesktopSampleApp\WinUICppDesktopSampleApp (Package)\WinUICppDesktopSampleApp (Package).wapproj"
+call :buildSamplesSolution "%reporoot%\src\samples\apps\WinUICppDesktopSampleApp\WinUICppDesktopSampleApp\WinUICppDesktopSampleApp (Package)\WinUICppDesktopSampleApp (Package).wapproj"
 if ERRORLEVEL 1 goto:eof
-call :buildSamplesSolution "%reporoot%\src\samples\legacy\WinUICppIsland2SampleApp\WinUICppIsland2SampleApp.Package\WinUICppIsland2SampleApp.Package.wapproj"
+call :buildSamplesSolution "%reporoot%\src\samples\apps\WinUICppIsland2SampleApp\WinUICppIsland2SampleApp.Package\WinUICppIsland2SampleApp.Package.wapproj"
 if ERRORLEVEL 1 goto:eof
-call :buildSamplesSolution "%reporoot%\src\samples\legacy\WinUICppIslandsSampleApp\WinUICppIslandsSampleApp.Package\WinUICppIslandsSampleApp.Package.wapproj"
+call :buildSamplesSolution "%reporoot%\src\samples\apps\WinUICppIslandsSampleApp\WinUICppIslandsSampleApp.Package\WinUICppIslandsSampleApp.Package.wapproj"
 if ERRORLEVEL 1 goto:eof
-call :buildSamplesSolution "%reporoot%\src\samples\legacy\WinUICsIslandsSampleApp\WinUICsIslandsSampleApp\WinUICsIslandsSampleApp.csproj" /m
+call :buildSamplesSolution "%reporoot%\src\samples\apps\WinUICsIslandsSampleApp\WinUICsIslandsSampleApp\WinUICsIslandsSampleApp.csproj" /m
 if ERRORLEVEL 1 goto:eof
-call :buildSamplesSolution "%reporoot%\src\samples\legacy\DisableXamlGeneratedMain\Cpp\DisableXamlGeneratedMainCpp.vcxproj"
+call :buildSamplesSolution "%reporoot%\src\samples\apps\DisableXamlGeneratedMain\Cpp\DisableXamlGeneratedMainCpp.vcxproj"
 if ERRORLEVEL 1 goto:eof
 
-call :buildSamplesSolution "%reporoot%\src\samples\legacy\DisableXamlGeneratedMain\CppNoCtor\DisableXamlGeneratedMainNoCtorCpp.vcxproj"
+call :buildSamplesSolution "%reporoot%\src\samples\apps\DisableXamlGeneratedMain\CppNoCtor\DisableXamlGeneratedMainNoCtorCpp.vcxproj"
 if ERRORLEVEL 1 goto:eof
 REM Publish the C# single-project MSIX samples to emit their packages.
-call :buildSamplesSolution "%reporoot%\src\samples\legacy\DisableXamlGeneratedMain\Cs\DisableXamlGeneratedMainCs.csproj" /t:Publish /p:PublishProfile=win-%BUILDPLATFORM%.pubxml
+call :buildSamplesSolution "%reporoot%\src\samples\apps\DisableXamlGeneratedMain\Cs\DisableXamlGeneratedMainCs.csproj" /t:Publish /p:PublishProfile=win-%BUILDPLATFORM%.pubxml
 if ERRORLEVEL 1 goto:eof
-call :buildSamplesSolution "%reporoot%\src\samples\legacy\DisableXamlGeneratedMain\CsNoCtor\DisableXamlGeneratedMainNoCtorCs.csproj" /t:Publish /p:PublishProfile=win-%BUILDPLATFORM%.pubxml
+call :buildSamplesSolution "%reporoot%\src\samples\apps\DisableXamlGeneratedMain\CsNoCtor\DisableXamlGeneratedMainNoCtorCs.csproj" /t:Publish /p:PublishProfile=win-%BUILDPLATFORM%.pubxml
 if ERRORLEVEL 1 goto:eof
 if "%Configuration%"=="Release" (
     REM PublishAot must be specified at restore, as it conditionally generates nuget.g.* imports
     set _publishAot=/p:PublishAot=true
 )
-call :buildSamplesSolution "%reporoot%\src\samples\legacy\WinUIGallery\WinUIGallery.slnx" /m /p:PublishProfile=win-%BUILDPLATFORM%.pubxml /t:Publish %_publishAot%
+call :buildSamplesSolution "%reporoot%\src\samples\apps\WinUIGallery\WinUIGallery.slnx" /m /p:PublishProfile=win-%BUILDPLATFORM%.pubxml /t:Publish %_publishAot%
 if ERRORLEVEL 1 goto:eof
-call :buildSamplesSolution "%reporoot%\src\samples\legacy\WinUIDesktop\NativeDX12DesktopSample.Package\NativeDX12DesktopSample.Package.wapproj"
+call :buildSamplesSolution "%reporoot%\src\samples\apps\WinUIDesktop\NativeDX12DesktopSample.Package\NativeDX12DesktopSample.Package.wapproj"
 if ERRORLEVEL 1 goto:eof
 REM Match CI (WinUI-BuildSampleApps-Steps.yml): the WinUIDetails package pinned for public builds does not include Charts.
 if /i "%IsInternalWinUIBuild%"=="true" (
-    call :buildSamplesSolution "%reporoot%\src\samples\legacy\ChartApp\ChartAppCppUnpackaged\ChartAppCppUnpackaged.vcxproj"
+    call :buildSamplesSolution "%reporoot%\src\samples\apps\ChartApp\ChartAppCppUnpackaged\ChartAppCppUnpackaged.vcxproj"
     if ERRORLEVEL 1 goto:eof
 
-    call :buildSamplesSolution "%reporoot%\src\samples\legacy\ChartApp\ChartAppCppPackaged\ChartAppCppPackaged.vcxproj"
+    call :buildSamplesSolution "%reporoot%\src\samples\apps\ChartApp\ChartAppCppPackaged\ChartAppCppPackaged.vcxproj"
     if ERRORLEVEL 1 goto:eof
-    call :buildSamplesSolution "%reporoot%\src\samples\legacy\ChartApp\ChartAppCsUnpackaged\ChartAppCsUnpackaged.csproj" /t:Publish /p:PublishProfile=win-%BUILDPLATFORM%.pubxml
+    call :buildSamplesSolution "%reporoot%\src\samples\apps\ChartApp\ChartAppCsUnpackaged\ChartAppCsUnpackaged.csproj" /t:Publish /p:PublishProfile=win-%BUILDPLATFORM%.pubxml
     if ERRORLEVEL 1 goto:eof
     REM The C# packaged Chart app is a single-project MSIX app, so it only emits its .msix when published.
-    call :buildSamplesSolution "%reporoot%\src\samples\legacy\ChartApp\ChartAppCsPackaged\ChartAppCsPackaged.csproj" /t:Publish /p:PublishProfile=win-%BUILDPLATFORM%.pubxml
+    call :buildSamplesSolution "%reporoot%\src\samples\apps\ChartApp\ChartAppCsPackaged\ChartAppCsPackaged.csproj" /t:Publish /p:PublishProfile=win-%BUILDPLATFORM%.pubxml
     if ERRORLEVEL 1 goto:eof
 ) else (
     echo Skipping ChartApp: the WinUIDetails package pinned for public builds does not include Charts.
 )
-call :buildSamplesSolution "%reporoot%\src\samples\legacy\TableViewSampleApp\TableViewSampleApp.csproj"
+call :buildSamplesSolution "%reporoot%\src\samples\apps\TableViewSampleApp\TableViewSampleApp.csproj"
 if ERRORLEVEL 1 goto:eof
-call :buildSamplesSolution "%reporoot%\src\samples\legacy\TableViewApp\TableViewAppCppUnpackaged\TableViewAppCppUnpackaged.vcxproj"
+call :buildSamplesSolution "%reporoot%\src\samples\apps\TableViewApp\TableViewAppCppUnpackaged\TableViewAppCppUnpackaged.vcxproj"
 if ERRORLEVEL 1 goto:eof
 
-call :buildSamplesSolution "%reporoot%\src\samples\legacy\TableViewApp\TableViewAppCppPackaged\TableViewAppCppPackaged.vcxproj"
+call :buildSamplesSolution "%reporoot%\src\samples\apps\TableViewApp\TableViewAppCppPackaged\TableViewAppCppPackaged.vcxproj"
 if ERRORLEVEL 1 goto:eof
-call :buildSamplesSolution "%reporoot%\src\samples\legacy\TableViewApp\TableViewAppCsUnpackaged\TableViewAppCsUnpackaged.csproj" /t:Publish /p:PublishProfile=win-%BUILDPLATFORM%.pubxml
+call :buildSamplesSolution "%reporoot%\src\samples\apps\TableViewApp\TableViewAppCsUnpackaged\TableViewAppCsUnpackaged.csproj" /t:Publish /p:PublishProfile=win-%BUILDPLATFORM%.pubxml
 if ERRORLEVEL 1 goto:eof
 REM The C# packaged TableView app is a single-project MSIX app, so it only emits its .msix when published.
-call :buildSamplesSolution "%reporoot%\src\samples\legacy\TableViewApp\TableViewAppCsPackaged\TableViewAppCsPackaged.csproj" /t:Publish /p:PublishProfile=win-%BUILDPLATFORM%.pubxml
+call :buildSamplesSolution "%reporoot%\src\samples\apps\TableViewApp\TableViewAppCsPackaged\TableViewAppCsPackaged.csproj" /t:Publish /p:PublishProfile=win-%BUILDPLATFORM%.pubxml
 if ERRORLEVEL 1 goto:eof
 
 exit /b 0

@@ -413,7 +413,7 @@ use the existing
 MSBuild SDK that gives us the same experience.
 
 For an example of how this works, see
-[NetCoreDesktopSample.csproj](../../src/samples/legacy/WinUIDesktop/NetCoreDesktopSample/NetCoreDesktopSample.csproj)
+[NetCoreDesktopSample.csproj](../../src/samples/apps/WinUIDesktop/NetCoreDesktopSample/NetCoreDesktopSample.csproj)
 
 ## Building the VSIX
 

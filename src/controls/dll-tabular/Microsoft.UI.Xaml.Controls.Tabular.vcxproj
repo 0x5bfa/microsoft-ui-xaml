@@ -22,7 +22,7 @@
     <AppxPrependPriInitialPath>true</AppxPrependPriInitialPath>
     <AppxPriInitialPath>$(MUXTabularTargetName)</AppxPriInitialPath>
   </PropertyGroup>
-  <Import Project="$(ProjectRoot)\src\tests\performance\legacy\pgo\Microsoft.WinUI.PGO.props" />
+  <Import Project="$(ProjectRoot)\src\tests\performance\benchmarks\pgo\Microsoft.WinUI.PGO.props" />
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <Import Project="$(MUXCProjectRoot)MidlShared.props" />
   <Import Project="$(MUXCProjectRoot)Tabular.ProjectImports.targets" />

@@ -61,7 +61,7 @@ Starting with a command prompt or PowerShell at the root of your WinUI repo:
 
 2. Build the project:
    ```
-   .\eng\legacy\Build.cmd
+   eng\build\Build.cmd
    ```
 
 If the build was successful, the output should show this at the end:
@@ -75,7 +75,7 @@ See [below](#build-failures) for more information on investigating build failure
 
 To do a clean build, you can run add a `/c` parameter:
    ```
-   .\eng\legacy\Build.cmd /c
+   eng\build\Build.cmd /c
    ```
 
 ## Build output
@@ -250,7 +250,7 @@ error C1076: compiler limit: internal heap limit reached
 error C1060: compiler is out of heap space
 ```
 
-One option is to simply retry an incremental build by running `eng\legacy\Build.cmd` again. This simple
+One option is to simply retry an incremental build by running `eng\build\Build.cmd` again. This simple
 approach often works, but it may take multiple attempts.
 
 Another option, which is more reliable, is to limit the number of parallel compiler processes
@@ -258,7 +258,7 @@ by setting the `CL` environment variable before building. For example, in CMD:
 ```
 set CL=/MP2
 ```
-And then run the build again with `eng\legacy\Build.cmd`.
+And then run the build again with `eng\build\Build.cmd`.
 
 ### Install MSBuild Log Viewer
 

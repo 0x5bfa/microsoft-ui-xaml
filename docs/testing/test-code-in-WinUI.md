@@ -273,7 +273,7 @@ Test\UnpackagedApps\MUXControlsTestApp\te.exe Test\UnpackagedApps\MUXControlsTes
 and application manifest provide WinRT activation, including on RS5. The desktop API app does not require TAEF's
 `RunAs=UAP` package registration, activation, or removal. Using that host for this app can leave RS5 waiting indefinitely
 in package removal even after XAML has exited.
-The work-item runner and `eng\legacy\test\scripts\runtests.ps1` use the app-local TAEF executable so its host has the app's
+The work-item runner and `eng\ci\test-payload\scripts\runtests.ps1` use the app-local TAEF executable so its host has the app's
 embedded WinRT manifest and resolves unpackaged `ms-appx` resources relative to the app directory, not the shared
 test-payload directory. `runtests.ps1` discovers and runs controls API tests separately from the other modules,
 which retain the payload-root launcher. Helix binary lists may contain multiple quoted or unquoted paths, but
@@ -380,7 +380,7 @@ and compiles into `MUXControls.Test.dll`.
 
 ### DisableXamlGeneratedMain tests
 
-`src\samples\legacy\DisableXamlGeneratedMain` contains four minimal apps that define
+`src\samples\apps\DisableXamlGeneratedMain` contains four minimal apps that define
 `DISABLE_XAML_GENERATED_MAIN` and supply their own entry point. They exist to prove such apps
 still compile; `DisableXamlGeneratedMainSampleAppTests.cs` additionally proves that they
 *launch*. Each app records a marker in its entry point (`CustomMain`, or `CustomMain:42` for

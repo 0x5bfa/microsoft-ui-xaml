@@ -1,5 +1,5 @@
 <!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
 <Project>
   <Import Project="eng\build\WinUI.targets" Condition="'$(WinUICandidateProject)' == 'true'" />
-  <Import Project="eng\legacy\Directory.targets" Condition="'$(WinUICandidateProject)' != 'true'" />
+  <Import Project="eng\build\Directory.targets" Condition="'$(WinUICandidateProject)' != 'true'" />
 </Project>

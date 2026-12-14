@@ -220,9 +220,9 @@ When this skill is invoked:
 Before creating the test payload, the repo must be initialized and built (product + tests).
 
 **Invoke the `build` skill** to handle this. When delegating, request:
-- A **full repo build** (product + tests): `.\initrun.ps1 .\eng\legacy\Build.cmd /q /b`
+- A **full repo build** (product + tests): `.\initrun.ps1 .\eng\build\Build.cmd /q /b`
 - The `/b` flag is recommended for test-suite prep to avoid PCH memory exhaustion on limited-memory machines.
-- For a clean first-time build, use `/c` as well: `.\initrun.ps1 .\eng\legacy\Build.cmd /q /c /b`
+- For a clean first-time build, use `/c` as well: `.\initrun.ps1 .\eng\build\Build.cmd /q /c /b`
 
 The build skill handles init, flavor selection, troubleshooting (PCH errors, stale PCH, missing Spectre libs, etc.).
 
@@ -233,7 +233,7 @@ The build skill handles init, flavor selection, troubleshooting (PCH errors, sta
 The test payload aggregates all built test binaries, TAEF infrastructure, and dependencies into a single directory.
 
 ```powershell
-.\initrun.ps1 powershell -ExecutionPolicy Bypass -File eng\legacy\test\CreateTestPayload.ps1 -Platform x64 -Configuration chk
+.\initrun.ps1 powershell -ExecutionPolicy Bypass -File eng\ci\test-payload\CreateTestPayload.ps1 -Platform x64 -Configuration chk
 ```
 
 **Parameters:**
@@ -384,11 +384,11 @@ Write-Host "=== Step 1: Initializing build environment ===" -ForegroundColor Cya
 
 # --- Step 2: Build (clean, reduced parallelism) ---
 Write-Host "=== Step 2: Building repository (product + tests) ===" -ForegroundColor Cyan
-.\initrun.ps1 .\eng\legacy\Build.cmd /q /c /b
+.\initrun.ps1 .\eng\build\Build.cmd /q /c /b
 
 # --- Step 3: Create Test Payload ---
 Write-Host "=== Step 3: Creating test payload ===" -ForegroundColor Cyan
-.\initrun.ps1 powershell -ExecutionPolicy Bypass -File eng\legacy\test\CreateTestPayload.ps1 -Platform $platform -Configuration $config -Clean
+.\initrun.ps1 powershell -ExecutionPolicy Bypass -File eng\ci\test-payload\CreateTestPayload.ps1 -Platform $platform -Configuration $config -Clean
 
 # --- Step 4: Machine Setup ---
 Write-Host "=== Step 4: One-time machine setup ===" -ForegroundColor Cyan
@@ -638,7 +638,7 @@ The mirror uses `targetRepositorySubdirectory: "src"`. A file at ADO `eng/Versio
 
 ### Exclusions
 
-`eng/legacy/build/PipelineScripts/WinUISourceMirroringExclusions.txt` controls what does NOT mirror.
+`eng/build/desktop/PipelineScripts/WinUISourceMirroringExclusions.txt` controls what does NOT mirror.
 
 | Syntax | Meaning |
 |---|---|
@@ -652,7 +652,7 @@ Useful when re-enabling a small subset of an excluded tree (e.g., excluding `:/t
 
 - **File exists in ADO under any mirrored path** (most product/test source, this skill, etc.) → edit in **ADO**, create an ADO PR. Editing the GitHub copy will be silently overwritten on the next mirror sync.
 - **File exists only on GitHub** (rare — typically OSS-only docs or samples added directly to the GitHub repo) → edit on GitHub.
-- **Submodules** — `src/samples/legacy/WinUIGallery` is a submodule pointer to a separate repo. The submodule contents are **not** mirrored as plain files; only the pointer commit is.
+- **Submodules** — `src/samples/apps/WinUIGallery` is a submodule pointer to a separate repo. The submodule contents are **not** mirrored as plain files; only the pointer commit is.
 
 ## Cross-Category Pass-Rate Reference
 
@@ -696,11 +696,11 @@ For build-related issues (PCH virtual memory exhaustion, stale precompiled heade
 
 **Fix:** Ensure you ran a full build (not just `product` or `mux`):
 ```powershell
-.\initrun.ps1 .\eng\legacy\Build.cmd /q /b   # builds product + tests
+.\initrun.ps1 .\eng\build\Build.cmd /q /b   # builds product + tests
 ```
 Then recreate the payload:
 ```powershell
-.\initrun.ps1 powershell -ExecutionPolicy Bypass -File eng\legacy\test\CreateTestPayload.ps1 -Platform x64 -Configuration chk -Clean
+.\initrun.ps1 powershell -ExecutionPolicy Bypass -File eng\ci\test-payload\CreateTestPayload.ps1 -Platform x64 -Configuration chk -Clean
 ```
 
 ### Machine Setup Errors

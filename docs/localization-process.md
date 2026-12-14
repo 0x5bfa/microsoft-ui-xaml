@@ -49,7 +49,7 @@ If you want to manually schedule a pipeline run, use the following steps:
     1. The place holder files without localized data get immediately created with successful run. However, it takes couple of days 
        for Touchdown to localize new strings. Once files are generated, the next localization pipeline run will pick up the changes.
 4. The pipeline will automatically detect when there are changes to localization files and create a Pull Request titled 'Localization Update YYYYMMDD'. 
-   This is done by the script `eng\legacy\build\PipelineScripts\ApplyLocalizationUpdates.ps1`.
+   This is done by the script `eng\build\desktop\PipelineScripts\ApplyLocalizationUpdates.ps1`.
 
 ## More Info
 

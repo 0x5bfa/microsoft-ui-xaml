@@ -4,7 +4,7 @@
   <!-- Selects the production TiP (Test in Production) library when it is restored, else the public stub. eng\folderpaths.props
        tests an unversioned package folder, which packages.config restores do not create. Imported by the MUXC dlls that run TiP tests. -->
   <PropertyGroup>
-    <MuxcTIPPackagesConfig>$(ProjectRoot)eng\legacy\build\packages.TestInProduction.config</MuxcTIPPackagesConfig>
+    <MuxcTIPPackagesConfig>$(ProjectRoot)eng\build\desktop\packages.TestInProduction.config</MuxcTIPPackagesConfig>
     <MuxcTIPPackagesConfigContents Condition="Exists('$(MuxcTIPPackagesConfig)')">$([System.IO.File]::ReadAllText('$(MuxcTIPPackagesConfig)'))</MuxcTIPPackagesConfigContents>
     <TestInProductionPackageVersion>$([System.Text.RegularExpressions.Regex]::Match('$(MuxcTIPPackagesConfigContents)', 'Microsoft.Windows.TestInProduction.*?version="(.*?)"').Groups[1].Value)</TestInProductionPackageVersion>
     <TestInProductionPkgDirectory>$(NugetPackageDirectory)\Microsoft.Windows.TestInProduction.$(TestInProductionPackageVersion)</TestInProductionPkgDirectory>

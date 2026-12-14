@@ -35,7 +35,7 @@ Source: [`controls/test/MUXControlsTestApp/LifetimeStressTests.cs`](../../contro
 
 Each test carries `[TestProperty("TestSuite", "LifetimeStressTestSuite")]` and the class is
 `[TestProperty("Classification", "Integration")]`, so the existing Helix work-item generation
-(`eng/legacy/helix/common/pipeline/GenerateHelixWorkItems.ps1`) produces an **isolated** work item for the suite on every
+(`eng/ci/helix/common/pipeline/GenerateHelixWorkItems.ps1`) produces an **isolated** work item for the suite on every
 DevTestSuite test pass. Isolation means a lifetime crash cannot cascade into unrelated tests.
 
 **Reports in the PR run, but never gates it.** The suite runs its create/teardown/GC workload on **every** test
@@ -59,10 +59,10 @@ the host deterministically, quarantine it the same way.
 **Native crash/warning totals (PostTestRun).** Each native host crash, each non-gating native scenario warning
 (a thrown-exception/COMException report), and each managed leak warning (a surviving `WeakReference` from
 `VerifyCollected`) is recorded per work item in `LifetimeNativeCrashReport.json` by
-[`RunHelixWorkItem.ps1`](../../eng/legacy/helix/common/test/RunHelixWorkItem.ps1) (`Report-LifetimeNativeCrash`). After the
+[`RunHelixWorkItem.ps1`](../../eng/ci/helix/common/test/RunHelixWorkItem.ps1) (`Report-LifetimeNativeCrash`). After the
 test run, the **PostTestRun** step in
 [`WinUI-RunTestPassOnPipeline-Job.yml`](../../build/AzurePipelinesTemplates/WinUI-RunTestPassOnPipeline-Job.yml)
-runs [`Report-LifetimeNativeCrashTotals.ps1`](../../eng/legacy/helix/common/pipeline/Report-LifetimeNativeCrashTotals.ps1),
+runs [`Report-LifetimeNativeCrashTotals.ps1`](../../eng/ci/helix/common/pipeline/Report-LifetimeNativeCrashTotals.ps1),
 which totals those records across every lifetime work item on the shard and surfaces a single count — printed to
 the log, emitted as a non-gating warning, published as the `LifetimeNativeCrashTotal` pipeline variable, and
 written to `LifetimeNativeCrashSummary.json`. The suite runs as one isolated work item in the **checked (chk)

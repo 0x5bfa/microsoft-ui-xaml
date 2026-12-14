@@ -6,10 +6,10 @@
   - [Building apps against a WinUI component package or a published Microsoft.WindowsAppSDK nuget package](#building-apps-against-a-winui-component-package-or-a-published-microsoftwindowsappsdk-nuget-package)
 - [WinUIGallery](#winuigallery)
 
-The samples are under [`src/samples/`](../../src/samples/). `WinUI.slnx` includes the candidate app and C++ XAML Islands sample. The standalone SDK samples are in [`src/samples/legacy/`](../../src/samples/legacy/).
+The samples are under [`src/samples/`](../../src/samples/). `WinUI.slnx` includes the candidate app and C++ XAML Islands sample. The standalone SDK samples are in [`src/samples/apps/`](../../src/samples/apps/).
 
 The WinUIGallery (XCG) project is maintained in [a public GitHub repo](https://github.com/microsoft/WinUI-Gallery),
-where it can be built standalone. Initialize it here with `git submodule update --init src/samples/legacy/WinUIGallery`.
+where it can be built standalone. Initialize it here with `git submodule update --init src/samples/apps/WinUIGallery`.
 
 There are also a number of simple apps that cover the different types of projects that we ship Visual Studio templates
 for (e.g. WinUICsDesktopSampleApp, etc.).
@@ -50,14 +50,14 @@ In any case, the procedure is the same, supplying the package version to the bui
 
 ```shell
 init.cmd 
-eng\scripts\legacy\buildSample WinUIGallery 3.0.0-dev
+eng\scripts\devkit\buildSample WinUIGallery 3.0.0-dev
 ```
 
 **WinUI component package from a pipeline run:**
 
 ```shell
 init.cmd 
-eng\scripts\legacy\buildSample WinUIGallery 3.0.0-zmain.230101.1-CI
+eng\scripts\devkit\buildSample WinUIGallery 3.0.0-zmain.230101.1-CI
 ```
 
 When building the Sample Apps with this method, you do not need to build WinUI locally.
@@ -69,13 +69,13 @@ The WinUI-CI and WinUI-Nightly pipelines use this approach to build the Sample A
 
 ```shell
 init.cmd 
-eng\scripts\legacy\buildSample WinUIGallery 1.2-stable
+eng\scripts\devkit\buildSample WinUIGallery 1.2-stable
 ```
 
 There are also switches to create unpackaged or self-contained apps, for example
 
 ```shell
-eng\scripts\legacy\buildSample WinUIGallery 1.2-stable -unpackaged -selfcontained
+eng\scripts\devkit\buildSample WinUIGallery 1.2-stable -unpackaged -selfcontained
 ```
 
 Note, there is no guarantee that a particular version of WindowsAppSDK is in sync with the WinUI repo, so a matching

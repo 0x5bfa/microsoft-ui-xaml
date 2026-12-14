@@ -21,7 +21,7 @@ these docs if you have anything to add or amend.
 
 ## Manual Testing
 
-You first need to perform a full build using `eng\legacy\Build.cmd` from the repository root.
+You first need to perform a full build using `eng\build\Build.cmd` from the repository root.
 
 To build and test any of the sample apps in the repo, including the WinUI Gallery, see 
 [building sample apps](../building/building-sample-apps.md)

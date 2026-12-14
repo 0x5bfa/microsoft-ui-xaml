@@ -105,7 +105,7 @@ WinUI-RunTests-Stage.yml
 Runs runtime tests: unit tests, API tests, and interaction tests. Can also be used to run scenario tests
 if ScenarioTestSuite is passed in as the test suite.
 
-To run tests from this stage locally locally, you can use eng\legacy\test\CreateTestPayload.cmd to generate a test payload directory, and then either
+To run tests from this stage locally locally, you can use eng\ci\test-payload\CreateTestPayload.cmd to generate a test payload directory, and then either
 locally or on a VM, run testmachine-prerun.cmd once and then use runtests.cmd thereafter to specify what tests to run.
 Microsoft.UI.Xaml.Controls.dll tests can also be run by opening controls\MUXControls.sln in Visual Studio, building within Visual Studio,
 and then selecting the tests to run via Test Explorer.
@@ -124,5 +124,5 @@ codegen's `[Platform]` and `[Version]` tags do not need to match the version of 
 
 #### Running WinMD Compat tests locally (VerifyWinMDCompat.ps1)
 
-To run these tests yourself locally, you can run the script `eng\legacy\build\PipelineScripts\VerifyWinMDCompat.ps1`. After fixing
+To run these tests yourself locally, you can run the script `eng\build\desktop\PipelineScripts\VerifyWinMDCompat.ps1`. After fixing
 issues as above and rebuilding the IDL files, you should run this to ensure that compat issues have been fixed.

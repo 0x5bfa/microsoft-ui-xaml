@@ -4,5 +4,5 @@
     <WinUIRepository>$(MSBuildThisFileDirectory)</WinUIRepository>
   </PropertyGroup>
   <Import Project="eng\build\WinUI.props" Condition="'$(WinUICandidateProject)' == 'true'" />
-  <Import Project="eng\legacy\Directory.props" Condition="'$(WinUICandidateProject)' != 'true'" />
+  <Import Project="eng\build\Directory.props" Condition="'$(WinUICandidateProject)' != 'true'" />
 </Project>

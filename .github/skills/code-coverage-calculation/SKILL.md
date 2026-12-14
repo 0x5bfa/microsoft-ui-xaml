@@ -20,7 +20,7 @@ All commands run from the repo root. `<skill>` = `.github\skills\code-coverage-c
 
 | Check | How | If missing |
 |---|---|---|
-| Local build of the flavor (default `amd64chk`), from the current branch | The module DLL exists under `BuildOutput\bin\amd64chk\Product\`, and for MUXC/Tabular the link log `BuildOutput\obj\amd64chk\src\controls\dll` (or `dll-tabular`) `\**\link.command.1.tlog` exists | Ask before building (10+ min), then run `.\initrun.ps1 .\eng\legacy\Build.cmd /q` from the repo root. |
+| Local build of the flavor (default `amd64chk`), from the current branch | The module DLL exists under `BuildOutput\bin\amd64chk\Product\`, and for MUXC/Tabular the link log `BuildOutput\obj\amd64chk\src\controls\dll` (or `dll-tabular`) `\**\link.command.1.tlog` exists | Ask before building (10+ min), then run `.\initrun.ps1 .\eng\build\Build.cmd /q` from the repo root. |
 | VS Enterprise code coverage | `Microsoft.CodeCoverage.Console.exe` under `%ProgramFiles%\Microsoft Visual Studio` | Stop; the user must install it. |
 | `dotnet-coverage` | `Get-Command dotnet-coverage` | Tell the user: `dotnet tool install --global dotnet-coverage` |
 | Hyper-V rights | `Get-VM` succeeds | Stop. Ask the user to add their account (from `whoami`) to **Hyper-V Administrators** in an elevated PowerShell window, then sign out and back in. Never elevate or add group members yourself. |
@@ -48,10 +48,10 @@ username or password from memory, an earlier session, or an earlier run without 
    - **No cache, or the user chooses different details:** ask for the **VM name** and **VM username**
      (the plain account name as shown on the VM, with no `.\` or `VM\` prefix).
    - If the user declines or cancels, stop. Do not continue with a default.
-3. Run `eng\legacy\tools\Set-VmCredential.ps1 -VMName <vm> -UserName <user>` (a shared repo tool):
+3. Run `eng\scripts\tools\Set-VmCredential.ps1 -VMName <vm> -UserName <user>` (a shared repo tool):
    - For new details, add `-Force`. The script asks for the **password in a separate window** (never in
      chat; chat text is kept in session history) and writes the encrypted per-user cache
-     `%USERPROFILE%\.winui-test\vmcred-<vm>.xml`. This is the cache `eng\legacy\tools\run-tests-on-vm.ps1` and Steps 3-4 read;
+     `%USERPROFILE%\.winui-test\vmcred-<vm>.xml`. This is the cache `eng\scripts\tools\run-tests-on-vm.ps1` and Steps 3-4 read;
      Step 3 does not pass `-Credential` to the runner, so the cache must exist.
    - For a confirmed cached VM, run it without `-Force`. It validates without prompting.
    - Either way it checks that the VM exists and is Running, that the logon works, and that the user has an
@@ -88,7 +88,7 @@ username or password from memory, an earlier session, or an earlier run without 
 5. The build must contain those tests. Before instrumenting, the orchestrator lists the matching tests in
    `TestPayload\<flavor>` with TAEF (the same selection `runtests` uses on the VM) and stops in seconds if a
    filter matches none. That usually means `BuildOutput` was built from an older commit or another branch.
-   Tell the user, ask before rebuilding (`.\initrun.ps1 .\eng\legacy\Build.cmd /q`), then rerun with `-RefreshPayload`.
+   Tell the user, ask before rebuilding (`.\initrun.ps1 .\eng\build\Build.cmd /q`), then rerun with `-RefreshPayload`.
 
 **B. Not in `src\controls`: investigate `dxaml` (MUX, `Microsoft.ui.xaml.dll`) and get approval**
 
@@ -154,7 +154,7 @@ Run from the repo root in PowerShell, invoking the script directly. Don't use `p
 # Reference
 
 Measures **which lines of one component your selected tests execute**. It doesn't need a pipeline
-run: it uses your local build and the same Hyper-V VM and runner (`eng\legacy\tools\run-tests-on-vm.ps1`) you
+run: it uses your local build and the same Hyper-V VM and runner (`eng\scripts\tools\run-tests-on-vm.ps1`) you
 already use for WinUI tests. Everything it needs is in this folder.
 
 ## How it works
@@ -197,7 +197,7 @@ Open `<OutputDir>\report-<timestamp>\coverage-summary.md`. Other outputs in that
 
 ## Prerequisites
 
-- **Local build:** a full local build of the flavor you test (default `amd64chk`), so that `BuildOutput\obj\...\link.command.1.tlog`, the objs and the PDB exist. Also an existing `TestPayload\x64chk`, created by any earlier `eng\legacy\tools\run-tests-on-vm.ps1` run, or pass `-RefreshPayload`.
+- **Local build:** a full local build of the flavor you test (default `amd64chk`), so that `BuildOutput\obj\...\link.command.1.tlog`, the objs and the PDB exist. Also an existing `TestPayload\x64chk`, created by any earlier `eng\scripts\tools\run-tests-on-vm.ps1` run, or pass `-RefreshPayload`.
 - **Visual Studio Enterprise (host):** supplies `Microsoft.CodeCoverage.Console.exe` for instrument, collect and shutdown, and the MSVC toolset that built the objs.
 - **`dotnet-coverage`:** `dotnet tool install --global dotnet-coverage`, used for the merge.
 - **VM access:**
@@ -245,7 +245,7 @@ Of 45 functions in the TitleBar `.cpp` files, 40 are fully covered, 4 partially,
 - **Host session disconnects (Cloud PC / RDP):** if the host's session disconnects, the Hyper-V *enhanced session* stops delivering input. UI tests then fail with `InjectMouseInput ... Access is denied` and "Test window lost focus". Use `-MoveSessionToConsole`, which runs `tscon <id> /dest:console` as SYSTEM inside the VM, so the VM desktop stays interactive. Reconnecting with vmconnect moves the session back.
 - **Instrumenting is slow:** about 20-50 min and about 3 GB RAM for chk MUXC. Don't interrupt it; later runs reuse the cache. Use `-ForceReinstrument` after a rebuild if the hash didn't change but you want a new session id.
 - **Stale build:** if `BuildOutput` comes from another branch or an older commit, the payload may not contain the component's tests. The test check before Step 1 catches this; without it, TAEF reports "The selection criteria did not match any tests" on the VM and Step 3 fails after the long instrumentation.
-- **Incremental deploy manifest:** `eng\legacy\tools\run-tests-on-vm.ps1` only copies files whose size or timestamp changed since its last deploy (`TestPayload\.deploy-manifest-<VM>-<flavor>.json`). Step 4 restores the VM behind its back, and `static_covrun*.dll` always keep the tool's timestamp, so Step 3 removes the instrumented files from that manifest before every run. Without that, a rerun silently tests the original DLL (empty coverage), or the instrumented DLL is deployed without `static_covrun64.dll` and the test app crashes with "ClassFactory cannot supply requested class".
+- **Incremental deploy manifest:** `eng\scripts\tools\run-tests-on-vm.ps1` only copies files whose size or timestamp changed since its last deploy (`TestPayload\.deploy-manifest-<VM>-<flavor>.json`). Step 4 restores the VM behind its back, and `static_covrun*.dll` always keep the tool's timestamp, so Step 3 removes the instrumented files from that manifest before every run. Without that, a rerun silently tests the original DLL (empty coverage), or the instrumented DLL is deployed without `static_covrun64.dll` and the test app crashes with "ClassFactory cannot supply requested class".
 - **Session id must match:** the DLL the test process loads must carry the collector's session id. If the coverage file is tiny or empty, check `work\raw\<run>\collector.log` and confirm the app-local copy (`MUXControlsTestApp\Microsoft.UI.Xaml.Controls.dll`) is the instrumented one.
 - **Rebuilds overwrite the instrumented copy:** rebuilding `MUXControlsTestApp` re-stages an older Controls DLL into `BuildOutput\...\UnpackagedApps\MUXControlsTestApp`. That doesn't matter here because Step 2 overwrites the *payload* copies, but don't run `run-tests-on-vm.ps1` **without** `-SkipPayload` in between, because that recreates the payload.
 - **Expected failures still count toward coverage:** failing or ignored tests still execute product code until they fail, and Ignored tests don't run at all.
@@ -271,7 +271,7 @@ Of 45 functions in the TitleBar `.cpp` files, 40 are fully covered, 4 partially,
 | `-Flavor` | `amd64chk` | Build flavor; payload `x64chk` |
 | `-BaselinePerFileCsv` / `-BaselineLabel` / `-BaselineRepoRoot` | none | A `corrected-per-file.csv` from another coverage run to compare with, e.g. `PerModule\<Module>\corrected-per-file.csv` from an earlier run of this skill, or `lib\Split-CoverageByModule.ps1` run over a CI build's merged Cobertura file |
 | `-MoveSessionToConsole` | off | Recommended on Cloud PC / RDP hosts |
-| `-RefreshPayload` | off | Run `eng\legacy\test\CreateTestPayload.ps1` first; stops if it fails |
+| `-RefreshPayload` | off | Run `eng\ci\test-payload\CreateTestPayload.ps1` first; stops if it fails |
 | `-ForceReinstrument` | off | Ignore the instrumented-DLL cache |
 | `-SkipTestCheck` | off | Skip listing the matching tests in the payload (same test files and selection as `runtests`) before instrumenting |
 | `-SkipFunctionCoverage` | off | Skip the function-level merge |
@@ -283,7 +283,7 @@ Of 45 functions in the TitleBar `.cpp` files, 40 are fully covered, 4 partially,
 | `scripts\Invoke-WinUIVmCoverage.ps1` | One-command orchestrator for Steps 1-5. Step 3 runs once per `-TestFilter`. The payload and VM are restored in `finally` (and at the start of the next run if a run was killed). |
 | `scripts\Step1-New-InstrumentableDll.ps1` | Relinks MUXC or Tabular with `/DEBUGTYPE:CV,FIXUP` from the recorded link command, outside BuildOutput. |
 | `scripts\Step2-Instrument-Payload.ps1` | Static instrumentation (cached) and broadcast into `TestPayload\<flavor>`, with backups. |
-| `scripts\Step3-Invoke-VmCoverageRun.ps1` | Starts the collector on the VM, runs the tests through `eng\legacy\tools\run-tests-on-vm.ps1 -SkipPayload`, shuts the collector down and downloads the coverage file. |
+| `scripts\Step3-Invoke-VmCoverageRun.ps1` | Starts the collector on the VM, runs the tests through `eng\scripts\tools\run-tests-on-vm.ps1 -SkipPayload`, shuts the collector down and downloads the coverage file. |
 | `scripts\Step4-Restore-Payload.ps1` | Restores the payload and the VM copies, hash-verified. |
 | `scripts\Step5-Get-ComponentCoverage.ps1` | Merge, per-module dedup, component filter, baseline comparison, function coverage, HTML tree and `coverage-summary.md`. |
 | `scripts\lib\Set-CoveragePipeAcl.ps1` | Puts a NULL DACL on the collector's named pipe so low-integrity TAEF test processes can connect. |
@@ -291,4 +291,4 @@ Of 45 functions in the TitleBar `.cpp` files, 40 are fully covered, 4 partially,
 | `scripts\lib\Get-FunctionCoverage.ps1` | Per-function coverage from the native XML merge. |
 | `scripts\lib\Build-CoverageTreeReport.ps1`, `Build-FunctionCoverageTreeReport.ps1` | Single-file HTML folder/file (and function) tree reports. |
 
-Shared repo tool used by Gate 1: `eng\legacy\tools\Set-VmCredential.ps1` validates the VM, takes the password in a separate window, writes the encrypted credential cache (only after every check passes), and checks the logon and the active desktop.
+Shared repo tool used by Gate 1: `eng\scripts\tools\Set-VmCredential.ps1` validates the VM, takes the password in a separate window, writes the encrypted credential cache (only after every check passes), and checks the logon and the active desktop.

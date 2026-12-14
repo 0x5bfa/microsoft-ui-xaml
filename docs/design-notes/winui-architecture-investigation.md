@@ -284,7 +284,7 @@ Windows App Runtime 1.8（`8000.994.2142.0`）のインストール済み `Micro
 
 指定版の nupkg の SHA-256 は `c5dcf7db9bed0a0ff76fcff9c029d9020ca01a5d2573bb2a47b1acc4502762c0`。同梱の `Microsoft.UI.Xaml.Controls.Charts.targets` は実装先に DLL を指定し、DLL と PRI をコピーする。x64 のリンク試験では `__declspec(dllimport)` で宣言した `DllGetActivationFactory` の `__imp_DllGetActivationFactory` を同梱 LIB で解決でき、LIB を外すと `LNK2019` になった。これで確認できるのは DLL のインポートに使えることまでで、本体に実装を収録できる静的ライブラリの提供は確認できない。
 
-[サンプルの説明](../../src/samples/legacy/ChartApp/README.md#L17) には公開版に未収録との記載があるが、今回調べた指定版には収録されていた。サンプルが要求する全 API がこの版に存在するかは未確認。[FeatureChartsEnabled](../../controls/FeatureAreas.props#L292) は非正式版かつ WinMD が存在する場合のテスト条件で、[製品への取り込み](../../eng/productmetadata.props#L54) と DLL の存在条件も別途確認する。
+[サンプルの説明](../../src/samples/apps/ChartApp/README.md#L17) には公開版に未収録との記載があるが、今回調べた指定版には収録されていた。サンプルが要求する全 API がこの版に存在するかは未確認。[FeatureChartsEnabled](../../controls/FeatureAreas.props#L292) は非正式版かつ WinMD が存在する場合のテスト条件で、[製品への取り込み](../../eng/productmetadata.props#L54) と DLL の存在条件も別途確認する。
 
 [WinUIDetailsRepoLocation](../../eng/folderpaths.props#L183) は別リポジトリのビルド済み出力を指定できる。公開 GitHub で Microsoft 所有の同名リポジトリは確認できなかった。提供元の意思や再配布の可否は公開情報から確定できない。ソースまたは静的リンク用成果物と利用条件が確認できるまでは、Charts を含む構成の単一 DLL 化を完了扱いにしない。
 
@@ -294,7 +294,7 @@ Windows App Runtime 1.8（`8000.994.2142.0`）のインストール済み `Micro
 
 ### 現行実装の規模と移行先
 
-[Get-XamlSplitImplementations.ps1](../../eng/legacy/tools/Get-XamlSplitImplementations.ps1) を実行し、テンプレートの種類、ネイティブ型、WinRT 実装型の組で集計した。生成コードや手動の生成・クローン処理にある明示的な使用箇所が対象。
+[Get-XamlSplitImplementations.ps1](../../eng/scripts/tools/Get-XamlSplitImplementations.ps1) を実行し、テンプレートの種類、ネイティブ型、WinRT 実装型の組で集計した。生成コードや手動の生成・クローン処理にある明示的な使用箇所が対象。
 
 | テンプレート | 型の組 | 使用箇所 | 移行時に確認すること |
 |---|---:|---:|---|
@@ -307,7 +307,7 @@ Windows App Runtime 1.8（`8000.994.2142.0`）のインストール済み `Micro
 
 [Button の生成](../../src/controls/Button/Button.cpp#L116) は [RuntimeControlObject](../../src/runtime/DependencyObject/RuntimeControlObject.h#L109) で一つのオブジェクトにまとめている。ネイティブ基底と COM 基底が残り、[公開](../../src/runtime/DependencyObject/DependencyObject.cpp#L292) と [切断](../../src/runtime/DependencyObject/DependencyObject.cpp#L1125) は既存のピア処理を通る。一方、[NavigationView](../../src/controls/NavigationView/NavigationView.h#L35) は `ReferenceTracker` と `NavigationViewProperties` を継承する。先行 2 型の完了判定では、共通の基底に加えて旧処理を呼ばなくなったことを確認する。
 
-`git -c core.quotePath=false ls-files` の集計で `dxaml/` 以下は 13,259 項目。うち `eng/legacy/test/` が 6,879、`xcp/` が 6,310、残りが 70。目標のルート 4 ディレクトリと `dxaml/` を除くと、ほかの 13 ディレクトリにも 2,752 項目ある。サブモジュールは 1 項目として数えた。テスト、リソース、ビルド定義も各機能と一緒に移し、段階 4 で [最終配置](./new-arch.md#リポジトリ構成) と照合する。
+`git -c core.quotePath=false ls-files` の集計で `dxaml/` 以下は 13,259 項目。うち `eng/ci/test-payload/` が 6,879、`xcp/` が 6,310、残りが 70。目標のルート 4 ディレクトリと `dxaml/` を除くと、ほかの 13 ディレクトリにも 2,752 項目ある。サブモジュールは 1 項目として数えた。テスト、リソース、ビルド定義も各機能と一緒に移し、段階 4 で [最終配置](./new-arch.md#リポジトリ構成) と照合する。
 
 ### 比較基準に使えるデータ
 

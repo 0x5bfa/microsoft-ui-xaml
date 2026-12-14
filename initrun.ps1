@@ -15,9 +15,9 @@
     The command and arguments to run after initialization.
 
 .EXAMPLE
-    .\initrun.ps1 eng\legacy\Build.cmd mux /q
+    .\initrun.ps1 eng\build\Build.cmd mux /q
     .\initrun.ps1 msb "dxaml\xcp\dxaml\dllsrv\winrt\native\Microsoft.ui.xaml.vcxproj" /q
-    .\initrun.ps1 -Flavor arm64fre eng\legacy\Build.cmd mux /q
+    .\initrun.ps1 -Flavor arm64fre eng\build\Build.cmd mux /q
     .\initrun.ps1 run-tests-vm.ps1 *CommandBar*
 #>
 param(

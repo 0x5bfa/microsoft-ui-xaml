@@ -246,7 +246,7 @@ Generated Files/
 !TrexDefs/*
 
 # Localization sources dynamically downloaded from the Reach localization platform
-eng/legacy/build/Localization/LocRepo/**/*.lcl
+eng/build/desktop/Localization/LocRepo/**/*.lcl
 
 # Local code coverage run output
 CodeCoverageOutput/

@@ -56,11 +56,11 @@ When the Pipeline runs, the following takes place.
 
 1. Runs the Build stage (this builds both product and test binaries)
 2. The Run Tests Stage starts. [**WinUI-RunTests-Stage.yml**](../../build/AzurePipelinesTemplates/WinUI-RunTests-Stage.yml)
-3. The output of the Build job is downloaded. [**CreateTestPayload.ps1**](../../eng/legacy/test/CreateTestPayload.ps1) is run to produce the TestPayload.
-4. We discover the tests from the build and generate the HelixWorkItems. This is done by [**GenerateHelixWorkItems.ps1**](../../eng/legacy/helix/common/pipeline/GenerateHelixWorkItems.ps1).
+3. The output of the Build job is downloaded. [**CreateTestPayload.ps1**](../../eng/ci/test-payload/CreateTestPayload.ps1) is run to produce the TestPayload.
+4. We discover the tests from the build and generate the HelixWorkItems. This is done by [**GenerateHelixWorkItems.ps1**](../../eng/ci/helix/common/pipeline/GenerateHelixWorkItems.ps1).
 5. The TestPayload and the work items xml is published to the Pipeline as an artifact.
-6. We execute batches of the test work items in parallel on agent VMs that are running the version of Windows that we want to target. We execute [**RunTestPassSliceOnBuildAgent.ps1**](../../eng/legacy/helix/common/pipeline/RunTestPassSliceOnBuildAgent.ps1) on these test machines.
-7. Test machine setup ([**testmachine-prerun.cmd**](../../eng/legacy/test/scripts/testmachine-prerun.cmd))
+6. We execute batches of the test work items in parallel on agent VMs that are running the version of Windows that we want to target. We execute [**RunTestPassSliceOnBuildAgent.ps1**](../../eng/ci/helix/common/pipeline/RunTestPassSliceOnBuildAgent.ps1) on these test machines.
+7. Test machine setup ([**testmachine-prerun.cmd**](../../eng/ci/test-payload/scripts/testmachine-prerun.cmd))
 8. Failing tests are re-tried as needed
 9. Test results are published to the Pipeline.
 10. In the case of failing or unreliable tests, we upload supporting files to the HelixTestOutput artifact.
@@ -106,7 +106,7 @@ execute the tests in a reasonable amount of time.
 We could define a hard-coded set of work items, however this does not scale very well as the list of work items must 
 always be kept in sync with the test code as tests get added/removed/etc.  
 Instead, we generate the set of Work Items dynamically. This is done by 
-[**GenerateHelixWorkItems.ps1**](../../eng/legacy/helix/common/pipeline/GenerateHelixWorkItems.ps1).\
+[**GenerateHelixWorkItems.ps1**](../../eng/ci/helix/common/pipeline/GenerateHelixWorkItems.ps1).\
 This script runs `te.exe /listproperties` against a set of test binaries and parses the output. It produces a set of 
 work items from this.  
 There are two strategies the script uses to generate work items:
@@ -131,17 +131,17 @@ The values for this property can be any string. All test methods with the same v
 for example, you could split a test class into suites "A", "B" and "C".
 
 You can see the generated Helix Work Items by examining the build artifact 'HelixWorkItems'. 
-Each work item executes [`RunHelixWorkItem.cmd`](../../eng/legacy/helix/common/test/RunHelixWorkItem.cmd) with a set of arguments.
+Each work item executes [`RunHelixWorkItem.cmd`](../../eng/ci/helix/common/test/RunHelixWorkItem.cmd) with a set of arguments.
 
 ### Machine setup: testmachine-prerun.cmd
 
-[**testmachine-prerun.cmd**](../../eng/legacy/test/scripts/testmachine-prerun.cmd) is a one-time script that needs to be run on the
+[**testmachine-prerun.cmd**](../../eng/ci/test-payload/scripts/testmachine-prerun.cmd) is a one-time script that needs to be run on the
 test machines. It configures the machines as needed and installs any required components. Most of the logic is contained 
 in these scripts:  
-* [TestPass-OneTimeMachineSetupCore.ps1](../../eng/legacy/helix/common/test/TestPass-OneTimeMachineSetupCore.ps1)\
-* [TestPass-EnsureMachineStateCore.ps1](../../eng/legacy/helix/common/test/TestPass-EnsureMachineStateCore.ps1)\
-* [TestPass-OneTimeMachineSetup.ps1](../../eng/legacy/helix/scripts/TestPass-OneTimeMachineSetup.ps1)\
-* [TestPass-EnsureMachineState.ps1](../../eng/legacy/helix/scripts/TestPass-EnsureMachineState.ps1)\
+* [TestPass-OneTimeMachineSetupCore.ps1](../../eng/ci/helix/common/test/TestPass-OneTimeMachineSetupCore.ps1)\
+* [TestPass-EnsureMachineStateCore.ps1](../../eng/ci/helix/common/test/TestPass-EnsureMachineStateCore.ps1)\
+* [TestPass-OneTimeMachineSetup.ps1](../../eng/ci/helix/scripts/TestPass-OneTimeMachineSetup.ps1)\
+* [TestPass-EnsureMachineState.ps1](../../eng/ci/helix/scripts/TestPass-EnsureMachineState.ps1)\
 
 ### Test Re-try logic
 
@@ -152,7 +152,7 @@ In the case where a test fails, we re-run it 10 more times. If it passes 5/10 ti
 
 On the pipeline agents, each te.exe run has a time limit, set by `-TeHangTimeoutMinutes` on
 **RunTestPassSliceOnBuildAgent.ps1** (60 minutes by default). If te.exe is still running when it expires,
-[TaefHangWatchdog.ps1](../../eng/legacy/helix/common/test/TaefHangWatchdog.ps1) writes dumps of te.exe and its test hosts to the
+[TaefHangWatchdog.ps1](../../eng/ci/helix/common/test/TaefHangWatchdog.ps1) writes dumps of te.exe and its test hosts to the
 work item's upload folder, ends them along with any surviving descendant processes, and records the hang as a failed
 `<work item>.TaefHang` test. After an isolated hang the rest of the slice still runs and then the job fails; if
 `-MaxConsecutiveHangs` consecutive work items hang (2 by default), the slice stops early instead of burning the full
@@ -186,8 +186,8 @@ These xml files are in xUnit format. We use the PublishTestResults Azure Pipelin
 the Pipeline. 
 
 Note, TAEF produces test results in its own format that Azure Pipelines does not understand. For this reason we convert
-the TAEF result into xUnit format. This is done by [ConvertWttLogToXUnit.ps1](../../eng/legacy/helix/common/test/ConvertWttLogToXUnit.ps1)
-which is primarily implemented in [HelixTestHelpers.cs](../../eng/legacy/helix/common/test/HelixTestHelpers.cs).
+the TAEF result into xUnit format. This is done by [ConvertWttLogToXUnit.ps1](../../eng/ci/helix/common/test/ConvertWttLogToXUnit.ps1)
+which is primarily implemented in [HelixTestHelpers.cs](../../eng/ci/helix/common/test/HelixTestHelpers.cs).
 
 ### Result analysis
 
@@ -200,7 +200,7 @@ the data about the multiple runs. For each test that is re-run, we create and up
 includes information about the results of re-running the test. In the Azure Pipeline, we download this json file and 
 use it to update the test results in the Pipeline with the extra information. Tests that failed initially. but have a 
 sufficiently high pass-rate are marked as "Warning" instead of "Failed".   
-Implementation: [**UpdateUnreliableTests-Pipeline.ps1**](../../eng/legacy/helix/common/pipeline/UpdateUnreliableTests-Pipeline.ps1)\
+Implementation: [**UpdateUnreliableTests-Pipeline.ps1**](../../eng/ci/helix/common/pipeline/UpdateUnreliableTests-Pipeline.ps1)\
 The implementation of this script uses the Azure DevOps api. This is documented here:
 * Azure DevOps REST API: https://docs.microsoft.com/en-us/rest/api/azure/devops/
 

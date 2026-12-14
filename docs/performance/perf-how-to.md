@@ -58,14 +58,14 @@ If you would like to understand performance implications of your change, there i
     Nightly - 51598
     ```
   * userExperimentName - short name for what you're testing.  Use filename legal characters only and do not use spaces.
-  * userPerfProfiles - what you'd like to measure.  Note, that all available profiles are defined in ```src\tests\performance\legacy\profiles\profiles.json```.  You can specify multiple profiles by concatenating them with `#`.  E.g. `cpu#refset`.
+  * userPerfProfiles - what you'd like to measure.  Note, that all available profiles are defined in ```src\tests\performance\benchmarks\profiles\profiles.json```.  You can specify multiple profiles by concatenating them with `#`.  E.g. `cpu#refset`.
      ```
     cpu           - CPU measurements, more iterations makes it more precise and useful in relative comparisons between versions.
     refset        - Reference Set measurements.
     cpu-stacks    - CPU measurements with stack information.  Less number of runs, used for detailed investigations.
     refset-stacks - Reference Set measurements with stack information.  Used for detailed investigations.
      ```
-  * userPerfTestSet - set of scenarios to execute is calculated by matching provided value of this property agains set of `Tags` of all scenarios.  A good starting point is - `xamlperf`.  All available scenarios are defined in ```src\tests\performance\legacy\profiles\scenarios.json```
+  * userPerfTestSet - set of scenarios to execute is calculated by matching provided value of this property agains set of `Tags` of all scenarios.  A good starting point is - `xamlperf`.  All available scenarios are defined in ```src\tests\performance\benchmarks\profiles\scenarios.json```
 4. Click `Run`.  It should take less than 45 minutes.
 5. Repeat steps 1-4 for what you are comparing to baseline (trial).  Use a new Build Id and keep all the other fields **exactly the same**.
 
@@ -77,9 +77,9 @@ The results will be found on the perf analysis network share under `experiments\
 
 First, you need to build needed components for testing.  After executing `init <arch><flavor>` on VS Dev Command Prompt:
 
-* Go to `src\tests\performance\legacy\scenarios` directory and execute `init.cmd <build-version>`.  If you'd like to use local build, don't specify `<build-version>` (but be sure to eng\legacy\Build.cmd & pack.cmd first).
+* Go to `src\tests\performance\benchmarks\scenarios` directory and execute `init.cmd <build-version>`.  If you'd like to use local build, don't specify `<build-version>` (but be sure to eng\build\Build.cmd & pack.cmd first).
 * Run `msb MeasureMUX-set.sln` or the solution which contains your measurement app.
-* Go to `src\tests\performance\legacy\scripts` directory.
+* Go to `src\tests\performance\benchmarks\scripts` directory.
 * **If you want to run tests on dedicated hardware:** run `powershell.exe -NoProfile -File .\provision.ps1 <directory>`, where `<directory>` is a directory which will receive all necessary files that need to be copied to test machine.  Once the command completes, copy the files to your test machine.
 
 ### Quiet OS activity (Optional)
@@ -97,7 +97,7 @@ The CPU tests will be more reliable if there's less OS activity.  It is **strong
 Go to `scripts` directory and execute:
 ```powershell.exe -NoProfile -File .\run-set.ps1 <scenarioTagsAndProfiles> <appsPath>```
 
-`<scenarioTagsAndProfiles>` is an argument specifying selection criteria for scenarios and profiles to execute.  It has the following format: ```scenarioTag1[#scenarioTagN]/profileName1[#profileNameN]```.  `scenarioTag` is matched against contents of `Tags` property of scenarios defined in ```src\tests\performance\legacy\profiles\scenarios.json``` and `profileName` is matched against `Name` property of profiles defined in ```src\tests\performance\legacy\profiles\profiles.json```.
+`<scenarioTagsAndProfiles>` is an argument specifying selection criteria for scenarios and profiles to execute.  It has the following format: ```scenarioTag1[#scenarioTagN]/profileName1[#profileNameN]```.  `scenarioTag` is matched against contents of `Tags` property of scenarios defined in ```src\tests\performance\benchmarks\profiles\scenarios.json``` and `profileName` is matched against `Name` property of profiles defined in ```src\tests\performance\benchmarks\profiles\profiles.json```.
 `<appsPath>` is an argument specifying path containing scenario apps.
 
 **Note**: The `XAML.wprp` file used by the infrastructure declares several hardware counters; if the device where the tests are running does not fully support all of those counters, the execution will fail with a generic error message like the one below:
@@ -189,7 +189,7 @@ Below are equivalent applications using system XAML.  They are used for comparis
 6. Compile and deploy perf infrastructure.
 
     * On Dev box, open and initialize dev environment to `x64fre`.
-    * Go to `src\tests\performance\legacy\scripts` directory and execute `provision <network-share-path>`.  Use a share name that the perf box has access to.
+    * Go to `src\tests\performance\benchmarks\scripts` directory and execute `provision <network-share-path>`.  Use a share name that the perf box has access to.
     * On perf box copy quieting TAEF test from the perf analysis share:
       ```
       xcopy <perf-share>\bin\Microsoft.PerfGates.Test.Config.dll c:\perf\test /y
