@@ -5,7 +5,7 @@ description: EXPERIMENTAL. Run locally built WinUI interaction tests on a Hyper-
 
 # Run WinUI Tests on a Hyper-V VM
 
-Run `eng\scripts\tools\run-tests-on-vm.ps1` through `initrun.ps1`. It refreshes the local
+Run `eng\scripts\tools\run-tests-on-vm.ps1` through `eng\scripts\initrun.ps1`. It refreshes the local
 test payload, deploys it to the VM, performs required machine setup, and runs
 tests on the VM's interactive desktop.
 
@@ -16,7 +16,7 @@ This skill and script are experimental and may not be stable.
 Build the repository first. Follow the **build** skill:
 
 ```powershell
-.\initrun.ps1 .\eng\build\Build.cmd /q
+.\eng\scripts\initrun.ps1 .\eng\build\Build.cmd /q
 ```
 
 Also verify:
@@ -48,16 +48,16 @@ encrypted under `~\.winui-test`. Use `-ResetCredential` to replace them.
 
 ```powershell
 # Run a specific test
-.\initrun.ps1 .\tools\run-tests-on-vm.ps1 -VMName <vm> <testname>
+.\eng\scripts\initrun.ps1 .\tools\run-tests-on-vm.ps1 -VMName <vm> <testname>
 
 # Wildcard match
-.\initrun.ps1 .\tools\run-tests-on-vm.ps1 -VMName <vm> *CommandBar*
+.\eng\scripts\initrun.ps1 .\tools\run-tests-on-vm.ps1 -VMName <vm> *CommandBar*
 
 # Force full copy instead of incremental
-.\initrun.ps1 .\tools\run-tests-on-vm.ps1 -VMName <vm> -FullCopy <testname>
+.\eng\scripts\initrun.ps1 .\tools\run-tests-on-vm.ps1 -VMName <vm> -FullCopy <testname>
 
 # Stop a stuck test run
-.\initrun.ps1 .\tools\run-tests-on-vm.ps1 -VMName <vm> -Stop
+.\eng\scripts\initrun.ps1 .\tools\run-tests-on-vm.ps1 -VMName <vm> -Stop
 ```
 
 ## Payload Rules

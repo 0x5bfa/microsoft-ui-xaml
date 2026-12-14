@@ -1,6 +1,6 @@
 # Getting started with building WinUI from GitHub
 
-For the x64 candidate, open `WinUI.slnx` in Visual Studio 2026 or run `.\Build.cmd /p:Configuration=Debug /p:Platform=x64`. See the [candidate build and test guide](docs/design-notes/m3-5.md). The legacy product instructions below describe the archived, pre-retirement checkout.
+For the x64 candidate, open `WinUI.slnx` in Visual Studio 2026 or run `msbuild WinUI.slnx /restore /p:Configuration=Debug /p:Platform=x64` from Developer PowerShell. See the [candidate build and test guide](docs/design-notes/m3-5.md). The legacy product instructions below describe the archived, pre-retirement checkout.
 
 > [!IMPORTANT]  
 > The WinUI OSS effort is still in progress. See the [WinUI OSS Update post](https://github.com/microsoft/microsoft-ui-xaml/discussions/10700) to check the latest status. Also see [Current limitations](#current-limitations).
@@ -30,7 +30,7 @@ Follow these steps:
 
    ```
    cd C:\winui3
-   .\OneTimeSetup.cmd -Install MSBuild
+   .\eng\scripts\OneTimeSetup.cmd -Install MSBuild
    ```
 
    Setup uses `vswhere` to find an existing Visual Studio 2022 or newer installation
@@ -52,11 +52,11 @@ Starting with a command prompt or PowerShell at the root of your WinUI repo:
 
 1. Initialize to build ([details](#initialize-cmd-or-powershell-with-support-for-vs-build-tools)):
    ```
-   init.cmd
+   eng\scripts\init.cmd
    ```
    Or, for PowerShell:
    ```
-   .\init.ps1
+   .\eng\scripts\init.ps1
    ```
 
 2. Build the project:
@@ -207,12 +207,12 @@ excluding `Microsoft.UI.Xaml.Internal.dll` (which will not be OSS).
 
 At the CMD prompt, from the root of the repo, run (for an x64chk build):
 ```
-init.cmd
+eng\scripts\init.cmd
 ```
 
 Or in PowerShell, run:
 ```
-.\init.ps1
+.\eng\scripts\init.ps1
 ```
 
 > Note:  If you get an error saying it can't find msbuild, this is likely due to a pending Visual Studio update. To see
@@ -222,20 +222,20 @@ If so, try that first, then retry the init command.
 This script restores NuGet packages and initializes your build environment with the proper environment variables for
 specifying which platform and configuration you are building.
 
-> Any time you do a `git pull` you also need to re-run init.cmd
+> Any time you do a `git pull` you also need to re-run eng\scripts\init.cmd
 
 The default environment is `x64` `Debug`. Below is a list of other possible Platform/Configuration combinations and the
 init command that sets them up.
 
 | Platform  | Configuration | Init command       |
 | :-------- | :----------   | :----------------- |
-| x86       | Debug         | init.cmd  x86chk   |
-| x86       | Release       | init.cmd  x86fre   |
-| x64       | Debug         | init.cmd           |
-| x64       | Debug         | init.cmd  x64chk   |
-| x64       | Release       | init.cmd  x64fre   |
-| arm64     | Debug         | init.cmd  arm64chk |
-| arm64     | Release       | init.cmd  arm64fre |
+| x86       | Debug         | eng\scripts\init.cmd  x86chk   |
+| x86       | Release       | eng\scripts\init.cmd  x86fre   |
+| x64       | Debug         | eng\scripts\init.cmd           |
+| x64       | Debug         | eng\scripts\init.cmd  x64chk   |
+| x64       | Release       | eng\scripts\init.cmd  x64fre   |
+| arm64     | Debug         | eng\scripts\init.cmd  arm64chk |
+| arm64     | Release       | eng\scripts\init.cmd  arm64fre |
 
 ### Build failures
 
@@ -268,11 +268,11 @@ the `.binlog` produced by the build in a human readable way. The link above prov
 as well as some basics of how to use the tool. Or you can install the tool by running the following
 command at the root of the repo:
 ```
-.\OneTimeSetup.cmd -Install LogViewer
+.\eng\scripts\OneTimeSetup.cmd -Install LogViewer
 ```
 
 ### Other notes
 
-* `OneTimeSetup.cmd -Install MSBuild` installs Visual Studio 2022 Build Tools or modifies an
+* `eng\scripts\OneTimeSetup.cmd -Install MSBuild` installs Visual Studio 2022 Build Tools or modifies an
 existing Visual Studio install by importing the appropriate `.vsconfig` file into that installation.
-* `init.cmd` sets up the build environment and can install or update build tools when required.
+* `eng\scripts\init.cmd` sets up the build environment and can install or update build tools when required.

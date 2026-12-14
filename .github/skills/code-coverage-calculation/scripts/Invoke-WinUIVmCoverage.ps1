@@ -85,7 +85,7 @@ try {
             Write-Host "== Refreshing TestPayload\$payloadFlavor from BuildOutput"
             Push-Location $RepoRoot
             try {
-                & .\initrun.ps1 -Flavor $Flavor .\test\CreateTestPayload.ps1 -Platform $plat -Configuration $cfg -Mode DevTestSuite -SkipSymbols -Quiet
+                & .\eng\scripts\initrun.ps1 -Flavor $Flavor .\eng\ci\test-payload\CreateTestPayload.ps1 -Platform $plat -Configuration $cfg -Mode DevTestSuite -SkipSymbols -Quiet
                 $code = $LASTEXITCODE
             } finally { Pop-Location }
             if ($code -ne 0) {

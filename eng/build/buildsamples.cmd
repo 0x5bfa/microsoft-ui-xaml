@@ -3,6 +3,7 @@
 @echo off
 if not "%winui_echo%" == "" @echo on
 setlocal enabledelayedexpansion enableextensions
+for %%i in ("%~dp0..\..") do set "reporoot=%%~fi"
 
 set _samplesFake=
 set _scriptArgs=%*

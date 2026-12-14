@@ -15,15 +15,14 @@ function is-admin
     return $currentPrincipal.IsInRole( [Security.Principal.WindowsBuiltInRole]::Administrator )
 }
 
-$rootDir = $PSScriptRoot
-$initScriptsDir = join-path $rootDir "eng\scripts\devkit\init"
+$initScriptsDir = Join-Path $PSScriptRoot "devkit\init"
 
 ## Command line options that are specific to PowerShell init (init.ps1)
 $arguments = New-Object Collections.ArrayList (,$args)
 
 ## Invoke-CmdScript will grab the env. vars. that init.cmd sets, and apply them to
 ## the PS environment.
-. (join-path $initScriptsDir Invoke-CmdScript) (join-path $rootDir "init.cmd") $arguments.ToArray()
+. (Join-Path $initScriptsDir Invoke-CmdScript) (Join-Path $PSScriptRoot "init.cmd") $arguments.ToArray()
 
 # Invoke-CmdScript propagates variables that remain set, but not variables removed by init.cmd.
 Remove-Item Env:\NUGET_PACKAGES -ErrorAction SilentlyContinue

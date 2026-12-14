@@ -34,7 +34,7 @@ A mismatch fails verification and preserves the available comparison files for r
 4. Rebuild the resource project so packaged tests receive the updated masters. For x64 Debug:
 
    ```powershell
-   .\initrun.ps1 -Flavor amd64chk msbuild dxaml\test\resources\masters\Private.Infrastructure.Resources.vcxproj /p:Configuration=Debug /p:Platform=x64
+   .\eng\scripts\initrun.ps1 -Flavor amd64chk msbuild dxaml\test\resources\masters\Private.Infrastructure.Resources.vcxproj /p:Configuration=Debug /p:Platform=x64
    ```
 
    When validating final-release masters, also pass `/p:MUXFinalRelease=true`.

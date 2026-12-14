@@ -1,1 +1,0 @@
-@%systemroot%\system32\WindowsPowerShell\v1.0\Powershell -NoProfile -ExecutionPolicy Unrestricted -File "%~dp0eng\scripts\devkit\dev\OneTimeSetup.ps1" %*

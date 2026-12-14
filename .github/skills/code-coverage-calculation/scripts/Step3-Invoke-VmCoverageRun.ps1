@@ -173,7 +173,7 @@ try {
     Info "running tests: run-tests-on-vm.ps1 -SkipPayload $TestFilter (log: $testLog)"
     Push-Location $RepoRoot
     try {
-        & (Join-Path $RepoRoot 'initrun.ps1') -Flavor $Flavor .\tools\run-tests-on-vm.ps1 -VMName $VMName -SkipPayload $TestFilter *>&1 |
+        & (Join-Path $RepoRoot 'eng\scripts\initrun.ps1') -Flavor $Flavor .\eng\scripts\tools\run-tests-on-vm.ps1 -VMName $VMName -SkipPayload $TestFilter *>&1 |
             Tee-Object -FilePath $testLog | Where-Object { "$_" -match 'Summary:|EndGroup:|Tests (PASSED|FAILED)|Error|\[\d/3\]' } | ForEach-Object { Write-Host "    $_" }
     } finally { Pop-Location }
     $summary = Select-String $testLog -Pattern 'Summary:\s+Total=' | Select-Object -Last 1

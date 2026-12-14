@@ -8,7 +8,7 @@ current WinUI build environment.
 Use the same command prompt for all four steps:
 
 ```cmd
-init.cmd <flavor>
+eng\scripts\init.cmd <flavor>
 msbuild src\XamlCompiler\XamlCompiler.sln /restore
 msbuild src\XamlCompiler\XamlCompilerTests.sln /restore
 src\XamlCompiler\runtests.cmd
@@ -18,7 +18,7 @@ src\XamlCompiler\runtests.cmd
 `XamlCompilerTests.sln` builds the regression projects, unit-test support
 projects, and runnable test payload.
 
-`runtests.cmd` assumes that `init.cmd` initialized the prompt and that the
+`runtests.cmd` assumes that `eng\scripts\init.cmd` initialized the prompt and that the
 solution build completed for that flavor. It does not initialize tools, build
 projects, modify project files, or copy test binaries.
 
@@ -76,7 +76,7 @@ version or edition. It checks, in order:
 3. `DevEnvDir` and `VSINSTALLDIR` from the Visual Studio developer environment.
 4. A version-independent `vswhere` lookup.
 
-If VSTest still cannot be found, rerun `init.cmd <flavor>` and ensure the Visual
+If VSTest still cannot be found, rerun `eng\scripts\init.cmd <flavor>` and ensure the Visual
 Studio Test Platform is installed.
 
 ## Test settings

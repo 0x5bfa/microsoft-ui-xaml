@@ -27,7 +27,7 @@ the Sample App Tests section of [testing-FAQ.md](../testing/testing-FAQ.md) for 
 
 ## Building
 
-Build the candidate samples with [`WinUI.slnx`](../../WinUI.slnx). For the standalone samples, build the app's project with its matching Windows App SDK package. `buildsamples.cmd` lists the project and packaging entry points and can print their commands with `/fake`.
+Build the candidate samples with [`WinUI.slnx`](../../WinUI.slnx). For the standalone samples, build the app's project with its matching Windows App SDK package. `eng\build\buildsamples.cmd` lists the project and packaging entry points and can print their commands with `/fake`.
 
 These apps are configured to be able to build in multiple different ways:
 
@@ -49,14 +49,14 @@ In any case, the procedure is the same, supplying the package version to the bui
 **WinUI component package from a local build:**
 
 ```shell
-init.cmd 
+eng\scripts\init.cmd
 eng\scripts\devkit\buildSample WinUIGallery 3.0.0-dev
 ```
 
 **WinUI component package from a pipeline run:**
 
 ```shell
-init.cmd 
+eng\scripts\init.cmd
 eng\scripts\devkit\buildSample WinUIGallery 3.0.0-zmain.230101.1-CI
 ```
 
@@ -68,7 +68,7 @@ The WinUI-CI and WinUI-Nightly pipelines use this approach to build the Sample A
 **Published WindowsAppSDK:**
 
 ```shell
-init.cmd 
+eng\scripts\init.cmd
 eng\scripts\devkit\buildSample WinUIGallery 1.2-stable
 ```
 

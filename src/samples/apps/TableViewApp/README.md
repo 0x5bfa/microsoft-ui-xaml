@@ -88,8 +88,8 @@ Building one project on its own resolves the package from the feed instead and f
 and override the version:
 
 ```
-.\pack.component.cmd /version 3.0.0-mylocal
-.\initrun.ps1 msb /restore src\samples\apps\TableViewApp\TableViewAppCsPackaged\TableViewAppCsPackaged.csproj /p:Platform=x64 /p:WinUIVersion=3.0.0-mylocal
+.\eng\packaging\pack.component.cmd /version 3.0.0-mylocal
+.\eng\scripts\initrun.ps1 msb /restore src\samples\apps\TableViewApp\TableViewAppCsPackaged\TableViewAppCsPackaged.csproj /p:Platform=x64 /p:WinUIVersion=3.0.0-mylocal
 ```
 
 NuGet caches by version, so re-pack under a fresh version string after changing the control.

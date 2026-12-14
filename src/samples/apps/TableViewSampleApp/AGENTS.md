@@ -29,7 +29,7 @@ regressed. Check, in order:
 
 `TableView` is not in any published `Microsoft.WindowsAppSDK.WinUI` package yet, so the sample only
 compiles against a locally packed component. `eng\build\Build.cmd samples` handles that — it runs
-`pack.component.cmd` and then builds every sample with the matching `/p:WinUIVersion`:
+`eng\packaging\pack.component.cmd` and then builds every sample with the matching `/p:WinUIVersion`:
 
 ```
 .\eng\build\Build.cmd product
@@ -41,8 +41,8 @@ fails with `CS0234: The type or namespace name 'Tabular' does not exist` — the
 just predates Tabular in the public winmd. To iterate on this app alone, pack and override:
 
 ```
-.\pack.component.cmd /version 3.0.0-mylocal
-.\initrun.ps1 msb /q /restore src\samples\apps\TableViewSampleApp\TableViewSampleApp.csproj /p:Platform=x64 /p:WinUIVersion=3.0.0-mylocal
+.\eng\packaging\pack.component.cmd /version 3.0.0-mylocal
+.\eng\scripts\initrun.ps1 msb /q /restore src\samples\apps\TableViewSampleApp\TableViewSampleApp.csproj /p:Platform=x64 /p:WinUIVersion=3.0.0-mylocal
 ```
 
 NuGet caches by version under `packages\microsoft.windowsappsdk.winui\`, so re-packing the same

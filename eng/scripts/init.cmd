@@ -37,9 +37,7 @@ echo Could not find path: %~1
 exit /b 4
 
 :begin
-set RepoRoot=%~dp0
-rem Remove the trailing backslash
-set RepoRoot=%RepoRoot:~0,-1%
+for %%i in ("%~dp0..\..") do set "RepoRoot=%%~fi"
 
 set EnvOnly=
 set EnvCheck=
@@ -147,7 +145,7 @@ rem See top of file for reasoning
 call :SetEnviromentVariable _DotNetMoniker %_DotNetMoniker%
 call :SetEnviromentVariable RepoRoot "%RepoRoot%"
 
-shift
+shift /1
 goto:parseArgs
 
 :doneParsingArgs
@@ -265,18 +263,18 @@ goto :SkipDevCmd
 :NeedDevCmd
     echo DevEnvDir environment variable not set or msbuild unavailable. Running DevCmd.cmd to get a developer command prompt...
     if "%ARM64EC%"=="1" (
-        call %RepoRoot%\DevCmd.cmd /PreserveContext /prerelease -arch=amd64 -host_arch=amd64
+        call "%~dp0DevCmd.cmd" /PreserveContext /prerelease -arch=amd64 -host_arch=amd64
     ) else if "%ARM64%"=="1" (
-        call %RepoRoot%\DevCmd.cmd /PreserveContext /prerelease -arch=arm64 -host_arch=amd64
+        call "%~dp0DevCmd.cmd" /PreserveContext /prerelease -arch=arm64 -host_arch=amd64
     ) else (
-        call %RepoRoot%\DevCmd.cmd /PreserveContext /prerelease -arch=%_BuildArch% -host_arch=amd64
+        call "%~dp0DevCmd.cmd" /PreserveContext /prerelease -arch=%_BuildArch% -host_arch=amd64
     )
     if errorlevel 1 (echo Could not set up a developer command prompt && exit /b %ERRORLEVEL%)
 :SkipDevCmd
 
 if "%VisualStudioVersion%" == "16.0" (echo Visual Studio 2019 is not supported. && exit /b /1)
 
-set PATH=%RepoRoot%\.buildtools\MSBuild\Current\Bin\amd64;%RepoRoot%\.tools;%RepoRoot%\.tools\VSS.NuGet.AuthHelper;%RepoRoot%\eng/scripts/tools;%RepoRoot%\dxaml\scripts;%PATH%
+set "PATH=%RepoRoot%\.buildtools\MSBuild\Current\Bin\amd64;%RepoRoot%\.tools;%RepoRoot%\.tools\VSS.NuGet.AuthHelper;%~dp0tools;%PATH%"
 
 rem If we have init'd from a VS developer command prompt, we should use its tooling instead of the VS build tools installed with the repo
 call :AddPathIfExists "%VSINSTALLDIR%\MSBuild\Current\Bin\amd64"
@@ -303,24 +301,26 @@ call :SetEnviromentVariable DOTNET_MULTILEVEL_LOOKUP 0
 
 set PATH=%DOTNET_ROOT%;%DOTNET_ROOT_x86%;%PATH%
 
-call %RepoRoot%\eng\scripts\devkit\init\SetupDotNetFiles.cmd %RepoRoot%
+if exist "%RepoRoot%\dxaml\test\infra\taefhostappnetcore\" (
+    call "%~dp0devkit\init\SetupDotNetFiles.cmd" "%RepoRoot%"
+)
 
-powershell -ExecutionPolicy Bypass -NoProfile %RepoRoot%\eng\scripts\devkit\GenerateTestPfx.ps1 %RepoRoot%\artifacts\test-signing\WinUITest.pfx
+powershell -ExecutionPolicy Bypass -NoProfile -File "%~dp0devkit\GenerateTestPfx.ps1" "%RepoRoot%\artifacts\test-signing\WinUITest.pfx"
 
 if "%EnvOnly%"=="" (
     rem For pipeline builds, submodules are checked out with authentication elsewhere
     rem For dev builds, ensure that submodules are populated with latest commits
-    git submodule update --init --recursive
-    powershell -ExecutionPolicy Bypass -NoProfile -File %RepoRoot%\eng\scripts\devkit\init\Initialize-Restore.ps1 -RepoRoot %RepoRoot% %Verbose%
+    git -C "%RepoRoot%" submodule update --init --recursive
+    powershell -ExecutionPolicy Bypass -NoProfile -File "%~dp0devkit\init\Initialize-Restore.ps1" -RepoRoot "%RepoRoot%" %Verbose%
 )
 
 if "%ARM64EC%"=="1" (
-    if exist %RepoRoot%\eng\scripts\devkit\MockArm64ECFolder.ps1 (
-        powershell -ExecutionPolicy Bypass -NoProfile -File %RepoRoot%\eng\scripts\devkit\MockArm64ECFolder.ps1
+    if exist "%~dp0devkit\MockArm64ECFolder.ps1" (
+        powershell -ExecutionPolicy Bypass -NoProfile -File "%~dp0devkit\MockArm64ECFolder.ps1"
     )
 )
 
-xcopy /d /y %RepoRoot%\eng\scripts\devkit\winui.natvis "%USERPROFILE%\My Documents\Visual Studio 2022\Visualizers\" >nul 2>&1
+xcopy /d /y "%~dp0devkit\winui.natvis" "%USERPROFILE%\My Documents\Visual Studio 2022\Visualizers\" >nul 2>&1
 
 set EnvironmentInitialized=1
 

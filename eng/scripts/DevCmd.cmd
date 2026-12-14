@@ -28,13 +28,13 @@ set _varValue=
 exit /b 0
 
 :begin
-pushd %~dp0
+for %%i in ("%~dp0..\..") do set "RepoRoot=%%~fi"
 
 rem VsDevCmd.bat changes to the Visual Studio Installer directory and expects to
 rem run vswhere.exe by name from there. Agents set NoDefaultCurrentDirectoryInExePath=1,
 rem which disables current-directory executable lookup. Add the Installer directory
 rem to PATH so that lookup still works.
-set "PATH=%PATH%;%~dp0eng\scripts\tools;%ProgramFiles(x86)%\Microsoft Visual Studio\Installer"
+set "PATH=%PATH%;%~dp0tools;%ProgramFiles(x86)%\Microsoft Visual Studio\Installer"
 set PrereleaseArg=
 
 setlocal enableextensions enabledelayedexpansion
@@ -82,9 +82,9 @@ if "%MSBuildInstallPath%" EQU "" (
 rem In the pipeline, vswhere cannot locate VS build tools installed as part of the pipeline run without a restart.  If the .buildtools directory exists,
 rem implying the pipeline installed VS build tools, use them instead.
 
-if exist %~dp0.buildtools (
+if exist "%RepoRoot%\.buildtools\" (
   echo Using MSBuild from .buildtools directory...
-  set MSBuildInstallPath=%~dp0.buildtools
+  set "MSBuildInstallPath=%RepoRoot%\.buildtools"
 ) else (
   echo .buildtools directory not found, using msbuild from vswhere...
 )
@@ -102,7 +102,7 @@ call :SetEnviromentVariable ExtensionSdkDir "%ExtensionSdkDir%"
 
 if not "%_PreserveContext%"=="1" (
     echo Starting cmd /k
-    cmd /k "cd /d %RepoRoot%"
+    "%ComSpec%" /k cd /d "%RepoRoot%"
 )
 
 set "_PreserveContext="

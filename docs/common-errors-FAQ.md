@@ -77,7 +77,7 @@ After a successful build and launch of MuxControlsTestApp, if you get errors rel
  and avoid using the NUGET_PACKAGES environment variable.
 ```
 Close the solution and build the solution using the following command.
-`buildsamples.cmd`
+`eng\build\buildsamples.cmd`
 After the build is successful, launch MuxControlsTestApp again.
 
 ## Building WinUI Gallery

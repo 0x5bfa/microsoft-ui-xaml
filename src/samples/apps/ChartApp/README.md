@@ -20,11 +20,11 @@ WinUIDetails build that includes the Charts types it uses, such as
 `WinUIDetailsNugetVersion` in [`eng/Versions.props`](../../../../eng/Versions.props).
 Maestro no longer updates it, so it is bumped manually. The version pinned for
 public builds does not include Charts yet, so the GitHub pull-request build and
-public runs of `buildsamples.cmd` skip this sample.
+public runs of `eng\build\buildsamples.cmd` skip this sample.
 
 ## Building
 
-`buildsamples.cmd` builds all four hosts and publishes the C# hosts on internal
+`eng\build\buildsamples.cmd` builds all four hosts and publishes the C# hosts on internal
 builds. To build directly from an initialized developer command prompt:
 
 ```cmd

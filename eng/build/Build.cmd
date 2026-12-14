@@ -131,10 +131,10 @@ if "%_targetTest%" == "1" if "%_targetProdTest%" == "1" (
 
 if not "%_initFlavor%" == "" (
     if "%_quiet%"=="1" (
-        call "%_scriptDir%init.cmd" %_initFlavor% /envcheck /notitle >nul
+        call "%_scriptDir%eng\scripts\init.cmd" %_initFlavor% /envcheck /notitle >nul
     ) else (
         echo Initializing build environment for %_initFlavor%...
-        call "%_scriptDir%init.cmd" %_initFlavor% /envcheck /notitle
+        call "%_scriptDir%eng\scripts\init.cmd" %_initFlavor% /envcheck /notitle
     )
     if ERRORLEVEL 1 (
         echo ERROR: init.cmd %_initFlavor% /envcheck failed
@@ -194,11 +194,11 @@ if "%_targetSamples%" == "1" (
     if ERRORLEVEL 1 goto:showDurationAndExit
 
     rem Note that buildsamples.cmd does it's own check for "fake", so we just call it directly.
-    call :callScript buildsamples.cmd %_versionOption%
+    call :callScript "%~dp0buildsamples.cmd" %_versionOption%
 
     if "%_fake%"=="1" (
         rem buildsamples.cmd has its own /fake support, so we call it here to show the user what it will do.
-        call buildsamples.cmd /fake %_versionOption%
+        call "%~dp0buildsamples.cmd" /fake %_versionOption%
     )
     if ERRORLEVEL 1 goto :showDurationAndExit
 )
@@ -331,11 +331,11 @@ exit /b %_exitCode%
 
 :buildMockPackage
 if "%_fake%"=="1" (
-    echo COMMAND: call %RepoRoot%\pack.component.cmd /version %_version%
+    echo COMMAND: call "%RepoRoot%\eng\packaging\pack.component.cmd" /version %_version%
     goto :eof
 )
 echo Building mock package...
-call %RepoRoot%\pack.component.cmd /version %_version%
+call "%RepoRoot%\eng\packaging\pack.component.cmd" /version %_version%
 if ERRORLEVEL 1 set _exitCode=%ERRORLEVEL%
 exit /b %_exitCode%
 

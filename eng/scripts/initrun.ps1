@@ -15,10 +15,9 @@
     The command and arguments to run after initialization.
 
 .EXAMPLE
-    .\initrun.ps1 eng\build\Build.cmd mux /q
-    .\initrun.ps1 msb "dxaml\xcp\dxaml\dllsrv\winrt\native\Microsoft.ui.xaml.vcxproj" /q
-    .\initrun.ps1 -Flavor arm64fre eng\build\Build.cmd mux /q
-    .\initrun.ps1 run-tests-vm.ps1 *CommandBar*
+    .\eng\scripts\initrun.ps1 eng\build\Build.cmd mux /q
+    .\eng\scripts\initrun.ps1 -Flavor arm64fre eng\build\Build.cmd mux /q
+    .\eng\scripts\initrun.ps1 eng\scripts\tools\run-tests-on-vm.ps1 *CommandBar*
 #>
 param(
     [Alias("i")]
@@ -30,6 +29,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 $scriptDir = $PSScriptRoot
+$repoRoot = (Resolve-Path -LiteralPath (Join-Path $scriptDir '..\..')).Path
 
 if (-not $Command -or $Command.Count -eq 0) {
     Get-Help $MyInvocation.MyCommand.Path -Detailed
@@ -42,7 +42,7 @@ try {
     & (Join-Path $scriptDir "init.ps1") $Flavor /envcheck /notitle
 } catch {
     Write-Host "ERROR: init.ps1 $Flavor /envcheck failed: $_" -ForegroundColor Red
-    Write-Host "Run a full init first: .\init.ps1 $Flavor" -ForegroundColor Red
+    Write-Host "Run a full init first: .\eng\scripts\init.ps1 $Flavor" -ForegroundColor Red
     exit 1
 }
 
@@ -57,8 +57,8 @@ if ($Command.Count -gt 1) {
 $resolved = Get-Command $cmd -ErrorAction SilentlyContinue
 if ($resolved) {
     $cmd = $resolved.Source
-} elseif (Test-Path (Join-Path $scriptDir $cmd)) {
-    $cmd = Join-Path $scriptDir $cmd
+} elseif (Test-Path -LiteralPath (Join-Path $repoRoot $cmd)) {
+    $cmd = Join-Path $repoRoot $cmd
 }
 
 # Use Invoke-Expression to preserve named parameters like -IPAddress

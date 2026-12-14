@@ -18,7 +18,7 @@ You should also be able to build this repo. See [developer guide](./building/dev
 
 ## Initial Build
 Build the repo as normal. See the [developer guide](./building/developer-guide.md) for more information.
-In short, run `init.cmd` and then run `eng\build\Build.cmd`. If you want you can skip building the test code by running `eng\build\Build.cmd product`.
+In short, run `eng\scripts\init.cmd` and then run `eng\build\Build.cmd`. If you want you can skip building the test code by running `eng\build\Build.cmd product`.
 The test code is not necessary for this scenario.
 
 Assuming the build completes sucessfully it will create a local WinUI component package.
@@ -80,7 +80,7 @@ will get cached here, which is a little redundant, but it is a worthwhile trade-
 Open the .sln in Visual Studio again. 
 
 Update the build Configuration to match the Platform for your local build. The target platform that you build your app for 
-must match the platform that you built winui for locally. By default `init.cmd` targets x64, so update your test app project to build 
+must match the platform that you built winui for locally. By default `eng\scripts\init.cmd` targets x64, so update your test app project to build
 for x64 by changing the drop down from x86 to x64.
 
 This is important because the local WinUI component package only supports a single target platform unlike the real WinAppSDK package which supports
@@ -191,7 +191,7 @@ The above steps work well when you are just making code changes to one of the pr
 If you are making broader changes it might not be sufficient to just replace the dll. In that case you should fallback to
 running eng\build\Build.cmd to build. This will build everything and re-create the local WinUI component package.
 
-If you want to manually build the required pieces but still update the local WinUI component package you can use `pack.component.cmd` to recreate it.
+If you want to manually build the required pieces but still update the local WinUI component package you can use `eng\packaging\pack.component.cmd` to recreate it.
 
 ### Updating the Local WinUI Component Package
 

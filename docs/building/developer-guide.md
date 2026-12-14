@@ -1,6 +1,6 @@
 # Developer Guide
 
-For the x64 candidate, open `WinUI.slnx` in Visual Studio 2026 or run `.\Build.cmd /p:Configuration=Debug /p:Platform=x64`. See the [candidate build and test guide](../design-notes/m3-5.md). The instructions below cover the legacy product.
+For the x64 candidate, open `WinUI.slnx` in Visual Studio 2026 or run `msbuild WinUI.slnx /restore /p:Configuration=Debug /p:Platform=x64`. See the [candidate build and test guide](../design-notes/m3-5.md). The instructions below cover the legacy product.
 
 This guide provides instructions on how to build the repo. If you encouter any errors in building WinUI or the WinUI Gallery, refer to [common errors FAQ](../common-errors-FAQ.md)
 <!-- test comment 3 -->
@@ -32,7 +32,7 @@ coding related information to help get started with the repository.
 
 * Install the latest Visual Studio, then the .vsconfig file [(details)](#install-visual-studio)
 * Clone the repo [(details)](#clone-the-winui-repo)
-* In cmd, from the repo directory, run `init.cmd`. Or in PowerShell, run `init.ps1`. [(details)](#initialize-cmd-or-powershell-with-support-for-vs-build-tools)
+* In cmd, from the repo directory, run `eng\scripts\init.cmd`. Or in PowerShell, run `eng\scripts\init.ps1`. [(details)](#initialize-cmd-or-powershell-with-support-for-vs-build-tools)
 * Run `eng\build\Build.cmd` [(details)](#building-winui)
 
 ## Preparing the machine for building
@@ -119,12 +119,12 @@ Microsoft credentials.
 
 At the CMD prompt, in the root of the repo, run (for an x64chk build):
 ```
-init.cmd
+eng\scripts\init.cmd
 ```
 
 Or in PowerShell, run:
 ```
-init.ps1
+eng\scripts\init.ps1
 ```
 
 > Note:  If you get an error saying it can't find msbuild, this is likely due to a pending Visual Studio update. To see
@@ -134,32 +134,32 @@ If so, try that first, then retry the init command.
 This script restores NuGet packages and initializes your build environment with the proper environment variables for
 specifying which platform and configuration you are building.
 
-> Any time you do a `git pull` you also need to re-run init.cmd
+> Any time you do a `git pull` you also need to re-run eng\scripts\init.cmd
 
 The default environment is `x64` `Debug`. Below is a list of other possible Platform/Configuration combinations and the
 init command that sets them up.
 
 | Platform  | Configuration | Init command       |
 | :-------- | :----------   | :----------------- |
-| x86       | Debug         | init.cmd  x86chk   |
-| x86       | Release       | init.cmd  x86fre   |
-| x64       | Debug         | init.cmd           |
-| x64       | Debug         | init.cmd  x64chk   |
-| x64       | Release       | init.cmd  x64fre   |
-| arm64     | Debug         | init.cmd  arm64chk |
-| arm64     | Release       | init.cmd  arm64fre |
+| x86       | Debug         | eng\scripts\init.cmd  x86chk   |
+| x86       | Release       | eng\scripts\init.cmd  x86fre   |
+| x64       | Debug         | eng\scripts\init.cmd           |
+| x64       | Debug         | eng\scripts\init.cmd  x64chk   |
+| x64       | Release       | eng\scripts\init.cmd  x64fre   |
+| arm64     | Debug         | eng\scripts\init.cmd  arm64chk |
+| arm64     | Release       | eng\scripts\init.cmd  arm64fre |
 
 Note that the terms `chk` and `fre` are  currently used throughout the build to refer to `Debug` and `Release`
 configurations, respectively.
 
 #### Configuring the .NET version
-`init.cmd` is also responsible for controlling what .NET version the build targets. By default, it is .NET 6.
-However, it can be controlled by passing in either `net6` or `net7` as an argument (e.g. `init.cmd net6` will
-initialize the build to target .NET 6, `init.cmd x86fre net7` will initialize the build for x86fre targeting
+`eng\scripts\init.cmd` is also responsible for controlling what .NET version the build targets. By default, it is .NET 6.
+However, it can be controlled by passing in either `net6` or `net7` as an argument (e.g. `eng\scripts\init.cmd net6` will
+initialize the build to target .NET 6, `eng\scripts\init.cmd x86fre net7` will initialize the build for x86fre targeting
 .NET 7, etc.). In the pipeline, this behavior is controlled using the `dotNetFrameworkVersion` pipeline
 variable with the same argument (e.g. setting `dotNetFrameworkVersion` to `net6` will target .NET 6).
 
-To control the .NET version being targeted, `init.cmd` calls the
+To control the .NET version being targeted, `eng\scripts\init.cmd` calls the
 [SetupDotNetFiles.cmd](../../eng/scripts/devkit/init/SetupDotNetFiles.cmd) script to deploy relevant files for targeting either .NET 6 or .NET 7.
 
 Additionally, even when targeting .NET 6, the `Microsoft.WinUI` projection dll

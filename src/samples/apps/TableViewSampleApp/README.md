@@ -16,7 +16,7 @@ special, exactly like the [ChartApp](../ChartApp) samples.
 - A full repo initialization has been run once from the repo root:
 
   ```
-  .\init.cmd
+  .\eng\scripts\init.cmd
   ```
 
 ## Build
@@ -35,11 +35,11 @@ The supported flow packs the component and passes the matching version for you:
 To iterate on just this app, pack once and point the build at that version:
 
 ```
-.\pack.component.cmd /version 3.0.0-mylocal
-.\initrun.ps1 msb /q /restore src\samples\apps\TableViewSampleApp\TableViewSampleApp.csproj /p:Platform=x64 /p:WinUIVersion=3.0.0-mylocal
+.\eng\packaging\pack.component.cmd /version 3.0.0-mylocal
+.\eng\scripts\initrun.ps1 msb /q /restore src\samples\apps\TableViewSampleApp\TableViewSampleApp.csproj /p:Platform=x64 /p:WinUIVersion=3.0.0-mylocal
 ```
 
-Re-run `pack.component.cmd` after every control change — NuGet caches by version, so reuse the
+Re-run `eng\packaging\pack.component.cmd` after every control change — NuGet caches by version, so reuse the
 version only if you also clear `packages\microsoft.windowsappsdk.winui\`, and prefer a fresh version
 string when in doubt.
 

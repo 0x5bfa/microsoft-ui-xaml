@@ -28,4 +28,4 @@ If you encounter issues while creating app packages, you can use the following c
 
 `msbuild /p:AppxBundlePlatforms=x86 /p:Platform=x86 /p:Configuration=Release /p:BuildAppxUploadPackageForUap=true /bl`
 
-In case of investigating build failures with the WinUI source code, please run the `devcmd.cmd` script at the root of the repository first.
+In case of investigating build failures with the WinUI source code, please run `eng\scripts\DevCmd.cmd` first.
