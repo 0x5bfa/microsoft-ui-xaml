@@ -11,7 +11,7 @@ public sealed class CandidateTests
 {
     private static readonly string Root = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", ".."));
 
-    private static async Task Run(string file, string arguments = "", string? report = null)
+    private static async Task<string> Run(string file, string arguments = "", string? report = null)
     {
         string path = Path.Combine(Root, file);
         var start = new ProcessStartInfo(path, arguments)
@@ -36,6 +36,7 @@ public sealed class CandidateTests
         string details = await output + await errors;
         if (report != null && File.Exists(report)) details += await File.ReadAllTextAsync(report);
         Assert.AreEqual(0, process.ExitCode, $"{file} {arguments}: {details}");
+        return details;
     }
 
     [TestMethod]
@@ -54,6 +55,10 @@ public sealed class CandidateTests
     [DataRow("automation")]
     [DataRow("controls")]
     [DataRow("roots")]
+    [DataRow("path-fixture")]
+    [DataRow("nested-style-fixture")]
+    [DataRow("hit-test-fixture")]
+    [DataRow("easing-samples")]
     public Task Integration(string group) => Run(@"candidate\IntegrationTests.exe", group);
 
     [TestMethod]
@@ -71,6 +76,20 @@ public sealed class CandidateTests
     [DataRow("LegacyTests", "derived", "native")]
     public Task Lifetime(string client, string construction, string owner) =>
         Run(Path.Combine("bin", client, client + ".exe"), $"{construction} {owner}");
+
+    [TestMethod, TestCategory("Desktop")]
+    public Task IslandsSample() => Run(@"bin\WinUICppIslands\WinUICppIslands.exe", "--smoke-test");
+
+    [TestMethod, TestCategory("Xbf")]
+    public async Task DumpIslandXbf()
+    {
+        var xbf = Path.Combine(Root, @"bin\WinUICppIslands\System\IslandCard.xbf");
+        var generator = Path.Combine(Root, @"bin\WinUI.Compiler\x64\GenXbf.dll");
+        var output = await Run(@"bin\DumpXbf\DumpXbf.exe", $"\"{xbf}\" --compiler \"{generator}\"");
+        StringAssert.Contains(output, "XBF 2.1");
+        StringAssert.Contains(output, "Microsoft.UI.Xaml.ResourceDictionary");
+        StringAssert.Contains(output, "Microsoft.UI.Xaml.Controls.ScrollViewer");
+    }
 
     [TestMethod, TestCategory("Desktop")]
     public async Task Sample()

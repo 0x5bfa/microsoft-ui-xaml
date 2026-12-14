@@ -23,6 +23,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="IntegrationTests.cpp" />
+    <RegressionFixture Include="fixtures\GridAndStackPanel.xaml;fixtures\Path.xaml;fixtures\StyleNestedInStyle.xaml" />
     <None Include="$(WinUIRepository)src\samples\Candidate\Platform.manifest" Link="Platform.manifest" />
   </ItemGroup>
   <Import Project="$(WinUIDirectory)Native.Tests.targets" />
@@ -33,5 +34,6 @@
       <TestPlatform Include="$(WinUIFoundation)runtimes-framework\win-$(WinUIArchitecture)\native\Microsoft.WindowsAppRuntime.dll;$(WinUIFoundation)runtimes-framework\win-$(WinUIArchitecture)\native\Microsoft.Windows.ApplicationModel.Resources.dll;$(WinUIFoundation)runtimes-framework\win-$(WinUIArchitecture)\native\MRM.dll" />
     </ItemGroup>
     <Copy SourceFiles="@(TestPlatform)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(RegressionFixture)" DestinationFolder="$(OutDir)fixtures\" SkipUnchangedFiles="true" />
   </Target>
 </Project>

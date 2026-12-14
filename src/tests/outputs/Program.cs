@@ -44,11 +44,11 @@ static void CheckRun(string trx)
     // Discovery by both runners can miss the same case. Keep this list independent.
     var expected = new List<string>
     {
-        "Sample", "ManagedIndexes", "ChannelSpecificMembers", "NativeDescriptors", "IncrementalGeneration", "InvalidInputsAreAtomic"
+        "Sample", "IslandsSample", "DumpIslandXbf", "ManagedIndexes", "ChannelSpecificMembers", "NativeDescriptors", "IncrementalGeneration", "InvalidInputsAreAtomic"
     };
     foreach (var name in new[] { "values", "factories", "ownership", "brushes", "tracker", "deferred" })
         expected.Add($"Core (\"{name}\")");
-    foreach (var name in new[] { "values", "layout", "input", "automation", "controls", "roots" })
+    foreach (var name in new[] { "values", "layout", "input", "automation", "controls", "roots", "path-fixture", "nested-style-fixture", "hit-test-fixture", "easing-samples" })
         expected.Add($"Integration (\"{name}\")");
     foreach (var client in new[] { "LifetimeTests", "LegacyTests" })
         foreach (var mode in new[] { "managed", "native", "derived" })

@@ -13,6 +13,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="$(WinUIRepository)src\tools\WinUI.CodeGen\WinUI.CodeGen.csproj" />
+    <ProjectReference Include="$(WinUIRepository)src\tools\DumpXbf\DumpXbf.csproj" ReferenceOutputAssembly="false" Private="false" SkipGetTargetFrameworkProperties="true" />
     <ProjectReference Include="$(WinUIRepository)src\projection\WinUI.Projection.vcxproj" ReferenceOutputAssembly="false" Private="false" SkipGetTargetFrameworkProperties="true" />
     <Compile Include="$(WinUICandidate)mux\WinUI.XbfIndexes.g.cs" Link="Generated\WinUI.XbfIndexes.g.cs" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="$(WinUITestSdkVersion)" />
@@ -23,6 +24,7 @@
     <ProjectReference Include="$(WinUIRepository)src\tests\runtime\managed\LegacyTests.csproj" ReferenceOutputAssembly="false" Private="false" SkipGetTargetFrameworkProperties="true" />
     <ProjectReference Include="$(WinUIRepository)src\tests\runtime\managed\LifetimeTests.csproj" ReferenceOutputAssembly="false" Private="false" SkipGetTargetFrameworkProperties="true" />
     <ProjectReference Include="$(WinUIRepository)src\samples\Candidate\Candidate.vcxproj" ReferenceOutputAssembly="false" Private="false" SkipGetTargetFrameworkProperties="true" />
+    <ProjectReference Include="$(WinUIRepository)src\samples\WinUICppIslands\WinUICppIslands.vcxproj" ReferenceOutputAssembly="false" Private="false" SkipGetTargetFrameworkProperties="true" />
   </ItemGroup>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
 </Project>

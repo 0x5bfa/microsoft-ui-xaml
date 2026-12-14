@@ -3,6 +3,7 @@
 
 #include "Runtime.h"
 #include <winrt/Microsoft.UI.Private.Controls.h>
+#include <winrt/Microsoft.UI.Xaml.Markup.h>
 #include "controls/Control/Control.mux.h"
 #include "controls/ControlTemplate/ControlTemplate.mux.h"
 #include "runtime/AutomationPeer/AutomationPeer.mux.h"
@@ -10,6 +11,8 @@
 #include "WinUI.trace.g.h"
 
 #include <cstdio>
+#include <fstream>
+#include <iterator>
 #include <thread>
 #include <barrier>
 #include <shcore.h>
@@ -517,6 +520,91 @@ namespace
         CHECK(!a.dirty && b.dirty);
         left.SizeChanged(sizeToken);
         color.UnregisterPropertyChangedCallback(media::SolidColorBrush::ColorProperty(), changeToken);
+    }
+
+    ui::FrameworkElement load_fixture(char const* file)
+    {
+        std::ifstream stream(file, std::ios::binary);
+        CHECK(stream.is_open());
+        std::string markup(std::istreambuf_iterator<char>{ stream }, {});
+        if (markup.starts_with("\xef\xbb\xbf")) markup.erase(0, 3);
+        return ui::Markup::XamlReader::Load(to_hstring(markup)).as<ui::FrameworkElement>();
+    }
+
+    void path_fixture()
+    {
+        auto panel = load_fixture("fixtures/Path.xaml").as<controls::StackPanel>();
+        auto shape = panel.Children().GetAt(0).as<ui::Shapes::Path>();
+        auto bounds = shape.Data().Bounds();
+        CHECK(bounds.X == 0 && bounds.Y == 0 && bounds.Width == 1 && bounds.Height == 1);
+
+        Host host({ 64, 64 });
+        host.content(panel);
+        host.render();
+        auto pixel = [&](size_t x, size_t y) { return host.frame.pixels.at(y * 64 + x); };
+        CHECK(pixel(27, 20) == 0xffff0000 && pixel(36, 29) == 0xffff0000);
+        CHECK(pixel(26, 20) != 0xffff0000 && pixel(37, 29) != 0xffff0000);
+    }
+
+    void nested_style_fixture()
+    {
+        auto panel = load_fixture("fixtures/StyleNestedInStyle.xaml").as<controls::StackPanel>();
+        CHECK(panel.Children().Size() == 2);
+        Host host({ 200, 200 });
+        host.content(panel);
+        host.render();
+        auto check_container_style = [&](uint32_t index, Windows::UI::Color expected)
+        {
+            auto list = panel.Children().GetAt(index).as<controls::ListView>();
+            auto style = list.ItemContainerStyle();
+            CHECK(style && style.Setters().Size() == 1);
+            auto setter = style.Setters().GetAt(0).as<ui::Setter>();
+            CHECK(setter.Property() == controls::Control::BackgroundProperty());
+            CHECK(setter.Value().as<media::SolidColorBrush>().Color() == expected);
+        };
+        check_container_style(0, { 255, 0, 0, 255 });
+        check_container_style(1, { 255, 255, 0, 0 });
+    }
+
+    void hit_test_fixture()
+    {
+        auto grid = load_fixture("fixtures/GridAndStackPanel.xaml").as<controls::Grid>();
+        auto child = grid.FindName(L"ChildStackPanel").as<controls::StackPanel>();
+        Host host({ 500, 500 });
+        host.content(grid);
+        host.render();
+
+        auto hits = media::VisualTreeHelper::FindElementsInHostCoordinates(Point{ 51, 51 }, grid);
+        CHECK(std::find(hits.begin(), hits.end(), child) != hits.end());
+        auto outside = media::VisualTreeHelper::FindElementsInHostCoordinates(Point{ 49, 49 }, grid);
+        CHECK(std::find(outside.begin(), outside.end(), child) == outside.end());
+    }
+
+    void easing_samples()
+    {
+        namespace animation = media::Animation;
+        using animation::EasingMode;
+        struct Sample { double time, in, out, inOut; };
+        auto verify = [](char const* name, auto const& easing, std::initializer_list<Sample> samples)
+        {
+            CHECK(easing.EasingMode() == EasingMode::EaseOut);
+            for (auto const& sample : samples)
+            {
+                for (auto [mode, expected] : { std::pair{ EasingMode::EaseIn, sample.in },
+                    std::pair{ EasingMode::EaseOut, sample.out }, std::pair{ EasingMode::EaseInOut, sample.inOut } })
+                {
+                    easing.EasingMode(mode);
+                    auto actual = easing.Ease(sample.time);
+                    if (!(std::abs(expected - actual) < 0.00001))
+                    {
+                        std::fprintf(stderr, "%s at %.8g in mode %d: expected %.8g, got %.8g\n",
+                            name, sample.time, static_cast<int>(mode), expected, actual);
+                        CHECK(false);
+                    }
+                }
+            }
+        };
+#include "EasingSamples.inl"
     }
 
     struct Command : implements<Command, ui::Input::ICommand>
@@ -1363,6 +1451,10 @@ int wmain(int argc, wchar_t** argv) try
         navigation_controls();
         std::puts("controls passed");
     });
+    run(L"path-fixture", path_fixture);
+    run(L"nested-style-fixture", nested_style_fixture);
+    run(L"hit-test-fixture", hit_test_fixture);
+    run(L"easing-samples", easing_samples);
     run(L"roots", []
     {
         std::barrier sync(2);

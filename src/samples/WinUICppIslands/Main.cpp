@@ -5,8 +5,10 @@
 #include <windows.h>
 #undef GetCurrentTime
 #include <algorithm>
+#include <cstdio>
 #include <filesystem>
 #include <string>
+#include <string_view>
 #include <vector>
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.Foundation.Collections.h>
@@ -228,7 +230,35 @@ namespace
             return DefWindowProcW(hwnd, message, wparam, lparam);
         }
 
-        void run(HINSTANCE instance, int show)
+        void exercise_sources()
+        {
+            auto verify = [&](unsigned id, xaml::FlowDirection direction)
+            {
+                auto const& island = islands.back();
+                auto scroll = island.source.Content().as<controls::Border>().Child().as<controls::ScrollViewer>();
+                auto panel = scroll.Content().as<controls::StackPanel>();
+                auto title = panel.Children().GetAt(panel.Children().Size() - 5).as<controls::TextBlock>();
+                if (island.id != id || !IsWindow(island.window) || panel.FlowDirection() != direction ||
+                    !std::wstring_view(title.Text()).starts_with(L"XAML Island " + std::to_wstring(id)))
+                {
+                    throw hresult_error(E_FAIL, L"The island content was not recreated from the sample resources.");
+                }
+            };
+            verify(1, xaml::FlowDirection::LeftToRight);
+            add_source();
+            verify(2, xaml::FlowDirection::RightToLeft);
+            auto closed = islands.front().window;
+            remove(1);
+            if (islands.size() != 1 || IsWindow(closed))
+                throw hresult_error(E_FAIL, L"Removing an island did not close its child window.");
+            clear_sources();
+            if (!islands.empty())
+                throw hresult_error(E_FAIL, L"Clearing the window left an island attached.");
+            add_source();
+            verify(3, xaml::FlowDirection::LeftToRight);
+        }
+
+        void run(HINSTANCE instance, int show, bool smoke)
         {
             WNDCLASSW type{};
             type.hInstance = instance;
@@ -241,33 +271,43 @@ namespace
                 WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN, CW_USEDEFAULT, CW_USEDEFAULT, 940, 580, nullptr, nullptr, instance, this));
             create_toolbar();
             add_source();
-            ShowWindow(window, show);
-            SetFocus(add);
-            MSG message{};
-            while (auto result = GetMessageW(&message, nullptr, 0, 0))
+            if (smoke)
             {
-                if (result == -1) throw_last_error();
-                auto focused = GetFocus();
-                if (focused == add || focused == clear)
+                exercise_sources();
+            }
+            else
+            {
+                ShowWindow(window, show);
+                SetFocus(add);
+                MSG message{};
+                while (auto result = GetMessageW(&message, nullptr, 0, 0))
                 {
-                    if (message.message == WM_KEYDOWN && message.wParam == VK_TAB &&
-                        move_focus(focused, (GetKeyState(VK_SHIFT) & 0x8000) != 0)) continue;
-                    if (IsDialogMessageW(window, &message)) continue;
+                    if (result == -1) throw_last_error();
+                    auto focused = GetFocus();
+                    if (focused == add || focused == clear)
+                    {
+                        if (message.message == WM_KEYDOWN && message.wParam == VK_TAB &&
+                            move_focus(focused, (GetKeyState(VK_SHIFT) & 0x8000) != 0)) continue;
+                        if (IsDialogMessageW(window, &message)) continue;
+                    }
+                    TranslateMessage(&message);
+                    DispatchMessageW(&message);
                 }
-                TranslateMessage(&message);
-                DispatchMessageW(&message);
             }
             clear_sources();
             check_bool(DestroyWindow(window));
+            check_bool(UnregisterClassW(type.lpszClassName, instance));
         }
     };
 }
 
-int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int show) try
+int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR command, int show) try
 {
+    bool smoke = std::wstring_view(command) == L"--smoke-test";
     winrt::init_apartment(winrt::apartment_type::single_threaded);
     {
         auto queue = winrt::Microsoft::UI::Dispatching::DispatcherQueueController::CreateOnCurrentThread();
+        for (int iteration = 0; iteration < (smoke ? 2 : 1); ++iteration)
         {
             auto manager = winrt::Microsoft::UI::Xaml::Hosting::WindowsXamlManager::InitializeForCurrentThread();
             auto runtime = winrt::check_pointer(GetModuleHandleW(L"WinUI.Candidate.dll"));
@@ -275,7 +315,7 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int show) try
             if (GetModuleHandleW(L"Microsoft.UI.Xaml.dll") || module_path(runtime) != directory / L"WinUI.Candidate.dll" ||
                 !std::filesystem::exists(directory / L"System" / L"IslandCard.xbf"))
                 throw winrt::hresult_error(E_UNEXPECTED, L"Expected the local runtime and IslandCard.xbf.");
-            DesktopWindow{}.run(instance, show);
+            DesktopWindow{}.run(instance, show, smoke);
             manager.Close();
         }
         queue.ShutdownQueue();
@@ -287,6 +327,9 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int show) try
 catch (...)
 {
     auto code = winrt::to_hresult();
-    MessageBoxW(nullptr, winrt::to_message().c_str(), L"XAML Islands", MB_OK | MB_ICONERROR);
+    if (std::wstring_view(command) == L"--smoke-test")
+        std::fwprintf(stderr, L"%ls\n", winrt::to_message().c_str());
+    else
+        MessageBoxW(nullptr, winrt::to_message().c_str(), L"XAML Islands", MB_OK | MB_ICONERROR);
     return code.value;
 }
