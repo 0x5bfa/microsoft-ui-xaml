@@ -4,12 +4,12 @@
 #include "Runtime.h"
 #include <winrt/Microsoft.UI.Private.Controls.h>
 #include <winrt/Microsoft.UI.Xaml.Markup.h>
-#include "controls/Control/Control.mux.h"
-#include "controls/ControlTemplate/ControlTemplate.mux.h"
-#include "controls/NavigationView/NavigationView.mux.h"
-#include "runtime/AutomationPeer/AutomationPeer.mux.h"
-#include "runtime/UIElement/UIElement.mux.h"
-#include "runtime/KeyboardAccelerator/AcceleratorRouting.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Control/Control.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ControlTemplate/ControlTemplate.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/NavigationView/NavigationView.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/AutomationPeer/AutomationPeer.mux.h"
+#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Input/KeyboardAccelerator/AcceleratorRouting.h"
 #include "WinUI.trace.g.h"
 
 #include <cstdio>

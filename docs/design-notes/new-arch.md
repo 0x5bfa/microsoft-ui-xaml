@@ -43,9 +43,9 @@ classDiagram
 | `DependencyObject` | `src/runtime/` | 依存関係プロパティの値と変更通知、所有する参照の追跡。ブラシにも使うため、ビジュアルツリーや入力の状態は持たせない。 |
 | `UIElement` | `src/runtime/` | ビジュアルツリーへの接続、入力イベントの経路、計測・配置・描画の無効化。 |
 | `FrameworkElement` | `src/runtime/` | 幅や余白などの共通レイアウト規則、スタイルとリソースの適用、`MeasureOverride`、`ArrangeOverride`、`OnApplyTemplate` の呼び出し。 |
-| `Control` | `src/controls/` | 既定スタイルの選択、コントロールテンプレート、視覚状態、`OnPointerPressed` などの既定の入力処理。 |
-| `ContentControl`、`ButtonBase`、`Button` | `src/controls/` | 順に、コンテンツの表示、押下とクリック・コマンドの処理、関連する Flyout の表示を担う。 |
-| `Panel`、`Grid`、`Border` | `src/controls/` | 子要素の管理、行と列の計算、枠と余白の処理など、要素固有の動作を実装する。 |
+| `Control` | `src/runtime/Microsoft.UI.Xaml.Controls/` | 既定スタイルの選択、コントロールテンプレート、視覚状態、`OnPointerPressed` などの既定の入力処理。 |
+| `ContentControl`、`ButtonBase`、`Button` | `src/runtime/Microsoft.UI.Xaml.Controls/` | 順に、コンテンツの表示、押下とクリック・コマンドの処理、関連する Flyout の表示を担う。 |
+| `Panel`、`Grid`、`Border` | `src/runtime/Microsoft.UI.Xaml.Controls/` | 子要素の管理、行と列の計算、枠と余白の処理など、要素固有の動作を実装する。 |
 
 `Control` を継承しない `Grid` や `Border` も `controls/` に置く。例えば `runtime/layout/` はいつどの要素を計測するかを決め、`Grid` 自身が列幅を計算する。`FrameworkElement` から直接派生するアプリの要素も同じ計測経路を使う。
 
@@ -61,7 +61,7 @@ classDiagram
 
 ### 既存の逆方向の依存をどう外すか
 
-**スタイルから値を取得する場合。** 現在は [DependencyObject](../../src/runtime/DependencyObject/DependencyObject.cpp) が [Control::GetAsControlNoRef](../../src/controls/Control/Control_Partial.h) で型を調べ、[XamlProperties](../../src/runtime/Services/XamlPropertiesOperations.cpp) を介して組み込みスタイルを読む。移行後は `Control` が既定スタイルの選択・変更時に、その参照を `FrameworkElement` のスタイル情報に設定する。プロパティの評価時は `DependencyObject` の内部仮想関数 `FindStyleValue` で候補を取得する。基底は `std::nullopt` を返し、`FrameworkElement` がこの関数をオーバーライドする。最終的な値の優先順位は共通のプロパティ処理で解決する。
+**スタイルから値を取得する場合。** 現在は [DependencyObject](../../src/runtime/Microsoft.UI.Xaml/DependencyObject/DependencyObject.cpp) が [Control::GetAsControlNoRef](../../src/controls/Control/Control_Partial.h) で型を調べ、[XamlProperties](../../src/runtime/Services/XamlPropertiesOperations.cpp) を介して組み込みスタイルを読む。移行後は `Control` が既定スタイルの選択・変更時に、その参照を `FrameworkElement` のスタイル情報に設定する。プロパティの評価時は `DependencyObject` の内部仮想関数 `FindStyleValue` で候補を取得する。基底は `std::nullopt` を返し、`FrameworkElement` がこの関数をオーバーライドする。最終的な値の優先順位は共通のプロパティ処理で解決する。
 
 ```cpp
 // FrameworkElement がスタイル由来の候補を返す部分だけを示す。
@@ -132,7 +132,7 @@ XAML のコードビハインドを持たない型では、WinUI の `generated:
 
 ## ランタイムが共有する状態
 
-現在の [DXamlCore](../../src/runtime/Services/DXamlCore.h) と [CCoreServices](../../src/runtime/Services/corep.h) が担う処理を、状態を共有する範囲に応じて分ける。例えば、フレームの実行を予約するのは UI スレッドごとのランタイムで、どの要素を再計測するかは各ビジュアルツリーのルートが管理する。
+現在の [DXamlCore](../../src/runtime/Services/DXamlCore.h) と [CCoreServices](../../src/runtime/Microsoft.UI.Xaml/Services/corep.h) が担う処理を、状態を共有する範囲に応じて分ける。例えば、フレームの実行を予約するのは UI スレッドごとのランタイムで、どの要素を再計測するかは各ビジュアルツリーのルートが管理する。
 
 | 所有者 | 管理する状態 | 境界を確認する例 |
 |---|---|---|
@@ -374,7 +374,7 @@ Git で管理するルート直下のディレクトリは `.github/`、`docs/`�
 | `.github/` | GitHub Actions のワークフロー、Issue やプルリクエストのテンプレートなど、GitHub 固有の設定 |
 | `docs/` | 技術ドキュメント、設計資料、移行計画。`new-arch.md` と `plan.md` は `docs/design-notes/` に置く。 |
 | `eng/` | 依存関係の復元、共通ビルド定義、CI、パッケージング、リリース。環境の準備や外部サービスとの連携に必要なスクリプトだけを残す。 |
-| `src/controls/` | `Control` や `Panel` などの基底と各要素の実装、型ごとの IDL、テンプレート、テーマ、AutomationPeer、型固有のテスト |
+| `src/runtime/Microsoft.UI.Xaml.Controls/` | `Control` や `Panel` などの基底と各要素の実装、型ごとの IDL、テンプレート、テーマ、AutomationPeer、型固有のテスト |
 | `src/runtime/` | XAML の共通基底と、コントロールやホストが共有する実行時の機能 |
 | `src/compiler/` | アプリ用 XAML コンパイラとビルドタスク。現在の `src/XamlCompiler/` をここに統合する。 |
 | `src/projection/` | 各言語向けの WinRT 投影に必要なソースとプロジェクト |
@@ -387,7 +387,7 @@ Git で管理するルート直下のディレクトリは `.github/`、`docs/`�
 
 ### ランタイム内部の分け方
 
-以下は `src/runtime/` 内の配置案。実行時に使う機能は、`src/controls/` とともに本体 DLL にリンクする。ディレクトリの境界と DLL の境界は独立して決める。
+以下は `src/runtime/` 内の配置案。実行時に使う機能は、`src/runtime/Microsoft.UI.Xaml.Controls/` とともに本体 DLL にリンクする。ディレクトリの境界と DLL の境界は独立して決める。
 
 | `src/runtime/` からの相対パス | 担当する機能 |
 |---|---|
@@ -398,7 +398,7 @@ Git で管理するルート直下のディレクトリは `.github/`、`docs/`�
 | `rendering/`、`composition/`、`animation/`、`text/`、`imaging/` | 描画、Composition との同期、アニメーション、テキスト、画像、印刷、キャプチャ |
 | `hosting/`、`platform/`、`diagnostics/` | UI スレッドの初期化と終了、ウィンドウ、XAML Islands、Windows API との接続、診断と計測 |
 
-同じ C++ 継承関係がディレクトリをまたぐ。例えば `src/runtime/layout/` が計測を開始すると、`FrameworkElement` の共通処理を経て `src/controls/` の `NavigationView::MeasureOverride` が呼ばれる。
+同じ C++ 継承関係がディレクトリをまたぐ。例えば `src/runtime/layout/` が計測を開始すると、`FrameworkElement` の共通処理を経て `src/runtime/Microsoft.UI.Xaml.Controls/` の `NavigationView::MeasureOverride` が呼ばれる。
 
 `dxaml/msbuild/` や旧ソリューションの必要な設定は `src/` の各プロジェクトと `eng/` の共通ビルド定義に引き継ぐ。ビルド、テスト、パッケージ作成のいずれも旧ディレクトリを参照・再作成しない。
 

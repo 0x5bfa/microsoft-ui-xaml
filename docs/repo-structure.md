@@ -3,7 +3,7 @@
 ## Table of Contents
 
 - [/build, /tools](#build-tools)
-- [/controls](#controls)
+- [/src/runtime](#srcruntime)
 - [/docs](#docs)
 - [/dxaml](#dxaml)
 - [/eng](#eng)
@@ -16,11 +16,11 @@ need to edit for most changes.
 
 In particular: /build/NuSpecs enables .nupkg generation
 
-## /controls
-This folder contains the build configuration, IDL entry points, and test infrastructure for Microsoft.UI.Xaml.Controls.dll
-(formerly all WinUI2.x code).
+## /src/runtime
 
-The control implementation is under [src/controls](../src/controls).
+The WinUI runtime implementation is grouped by XAML namespace. Each control folder keeps its native implementation, control-specific event arguments, IDL, styles, and test assets together where applicable. Event arguments shared by multiple controls stay with their declaring namespace. The lifetime and WinRT infrastructure live in the lowercase lifetime and winrt folders.
+
+Controls, control primitives, and Tabular controls have their own namespace folders. The layout organizes source files for the unified runtime project.
 
 ## /docs
 This is where the repo documentation lives, including this document.

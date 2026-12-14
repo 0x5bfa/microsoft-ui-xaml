@@ -68,7 +68,7 @@ C# 外部派生で `Amount = 73` を読み戻せた。この方式は標準生�
 
 ## 3. 依存関係プロパティ（DP）
 
-[基底値と有効値の評価](../../dxaml/xcp/components/DependencyObject/PropertySystem.cpp#L1230) は、ローカル値やテンプレートバインディング、スタイル、組み込みスタイル、既定値の経路を区別し、その上にアニメーションなどの変更を反映する。[式とバインディング](../../src/runtime/DependencyObject/DependencyObject.cpp#L1931) や継承値には固有の処理がある。値の供給元を失うと `ClearValue` やアニメーション終了時に戻る値を決められない。
+[基底値と有効値の評価](../../dxaml/xcp/components/DependencyObject/PropertySystem.cpp#L1230) は、ローカル値やテンプレートバインディング、スタイル、組み込みスタイル、既定値の経路を区別し、その上にアニメーションなどの変更を反映する。[式とバインディング](../../src/runtime/Microsoft.UI.Xaml/DependencyObject/DependencyObject.cpp#L1931) や継承値には固有の処理がある。値の供給元を失うと `ClearValue` やアニメーション終了時に戻る値を決められない。
 
 インストール済みの WinUI で、`Grid` の `DataContext` を 33 にし、子の `Border` にスタイルを適用した。
 
@@ -227,7 +227,7 @@ Windows App Runtime 1.8（`8000.994.2142.0`）のインストール済み `Micro
 
 #### 生成器の試作と自動判定の範囲
 
-**既存の入力。** [NavigationView の IDL](../../src/controls/NavigationView/NavigationView.idl#L198) は `OpenPaneLength` の既定値 320 と補正関数を宣言している。現行のビルド は DP の生成に加工前の WinMD を渡し、型情報の生成には別の WinMD を使う。一方、[Button.Flyout](../../dxaml/xcp/tools/XCPTypesAutoGen/XamlOM/Model/Microsoft.UI.Xaml.Controls.cs#L1095) をビジュアルツリーから除外する指定は C# モデルにある。この指定を IDL の内部属性に移せるかを調べた。
+**既存の入力。** [NavigationView の IDL](../../src/runtime/Microsoft.UI.Xaml.Controls/NavigationView/NavigationView.idl#L198) は `OpenPaneLength` の既定値 320 と補正関数を宣言している。現行のビルド は DP の生成に加工前の WinMD を渡し、型情報の生成には別の WinMD を使う。一方、[Button.Flyout](../../dxaml/xcp/tools/XCPTypesAutoGen/XamlOM/Model/Microsoft.UI.Xaml.Controls.cs#L1095) をビジュアルツリーから除外する指定は C# モデルにある。この指定を IDL の内部属性に移せるかを調べた。
 
 上記の Windows App Runtime 1.8 の `Microsoft.UI.Xaml.winmd` を `System.Reflection.Metadata` で読んだ。WinRT クラス上の静的な `DependencyProperty` 型の `XProperty` は 1,847 件あり、すべて getter のみだった。インターフェイス上の同じ宣言は重複計上していない。
 
@@ -235,9 +235,9 @@ Windows App Runtime 1.8（`8000.994.2142.0`）のインストール済み `Micro
 |---|---:|---|
 | インスタンスプロパティ `X` | 1,721 | うち 125 件は `X` 自体にも公開 setter がない。 |
 | 静的な `GetX(target)` | 125 | 119 件で対象型と値の型が `SetX` と一致。残る 6 件には `SetX` がない。対象の宣言型は `DependencyObject` のほか `UIElement` や個別のコントロールなどもある。 |
-| どちらもない | 1 | [RefreshVisualizer.InfoProviderProperty](../../src/controls/PullToRefresh/RefreshVisualizer/RefreshVisualizer.idl#L64) は `MUX_PROPERTY_TYPE` で型を指定し、[実装側](../../src/controls/PullToRefresh/RefreshVisualizer/RefreshVisualizer.h#L27) にアクセサーを持つ。 |
+| どちらもない | 1 | [RefreshVisualizer.InfoProviderProperty](../../src/runtime/Microsoft.UI.Xaml.Controls/PullToRefresh/RefreshVisualizer/RefreshVisualizer.idl#L64) は `MUX_PROPERTY_TYPE` で型を指定し、[実装側](../../src/controls/PullToRefresh/RefreshVisualizer/RefreshVisualizer.h#L27) にアクセサーを持つ。 |
 
-これは公開シグネチャの集計であり、全 DP の件数や自動生成できた件数を示すものではない。集計外にも [Expander.TemplateSettings](../../src/controls/Expander/Expander.idl#L33) など、対応する公開 `XProperty` を持たず、個々のプロパティに `MUX_PROPERTY_NEEDS_DP_FIELD` が付いたものが 6 件あった。型全体への指定もあるため、[既存の生成規則](../../controls/tools/CustomTasks/DependencyPropertyCodeGen.cs#L186) と属性を突き合わせる必要がある。インストール済みの WinMD に `Microsoft.UI.Xaml.CustomAttributes` の 8 型も含まれていた。既存の公開属性を一律には削除できない。
+これは公開シグネチャの集計であり、全 DP の件数や自動生成できた件数を示すものではない。集計外にも [Expander.TemplateSettings](../../src/runtime/Microsoft.UI.Xaml.Controls/Expander/Expander.idl#L33) など、対応する公開 `XProperty` を持たず、個々のプロパティに `MUX_PROPERTY_NEEDS_DP_FIELD` が付いたものが 6 件あった。型全体への指定もあるため、[既存の生成規則](../../controls/tools/CustomTasks/DependencyPropertyCodeGen.cs#L186) と属性を突き合わせる必要がある。インストール済みの WinMD に `Microsoft.UI.Xaml.CustomAttributes` の 8 型も含まれていた。既存の公開属性を一律には削除できない。
 
 **手書きしたテンプレートを生成コードに交換した試験。** 前の外部基底の例に `Amount`、`Step`、`Flyout` の 3 個の DP を宣言し、同じツール構成で再ビルドした。
 
@@ -305,7 +305,7 @@ Windows App Runtime 1.8（`8000.994.2142.0`）のインストール済み `Micro
 
 `Canvas`、`DoubleCollection`、`EventArgs`、`Popup`、`Rectangle`、`SolidColorBrush` の 6 型には複数のネイティブ型が対応する。例えばブラシは通常の `CSolidColorBrush` に 2 箇所、`CTransparentUnoptimizedBrush` に 1 箇所ある。型を一つ移したときも、対応するすべての生成経路を確認する。棚卸し対象外の手動登録や別のアダプターもあるため、上の数を全製品の進捗率の分母には使わない。
 
-[Button の生成](../../src/controls/Button/Button.cpp#L116) は [RuntimeControlObject](../../src/runtime/DependencyObject/RuntimeControlObject.h#L109) で一つのオブジェクトにまとめている。ネイティブ基底と COM 基底が残り、[公開](../../src/runtime/DependencyObject/DependencyObject.cpp#L292) と [切断](../../src/runtime/DependencyObject/DependencyObject.cpp#L1125) は既存のピア処理を通る。一方、[NavigationView](../../src/controls/NavigationView/NavigationView.h#L35) は `ReferenceTracker` と `NavigationViewProperties` を継承する。先行 2 型の完了判定では、共通の基底に加えて旧処理を呼ばなくなったことを確認する。
+[Button の生成](../../src/runtime/Microsoft.UI.Xaml.Controls/Button/Button.cpp#L116) は [RuntimeControlObject](../../src/runtime/Microsoft.UI.Xaml/DependencyObject/RuntimeControlObject.h#L109) で一つのオブジェクトにまとめている。ネイティブ基底と COM 基底が残り、[公開](../../src/runtime/Microsoft.UI.Xaml/DependencyObject/DependencyObject.cpp#L292) と [切断](../../src/runtime/Microsoft.UI.Xaml/DependencyObject/DependencyObject.cpp#L1125) は既存のピア処理を通る。一方、[NavigationView](../../src/controls/NavigationView/NavigationView.h#L35) は `ReferenceTracker` と `NavigationViewProperties` を継承する。先行 2 型の完了判定では、共通の基底に加えて旧処理を呼ばなくなったことを確認する。
 
 `git -c core.quotePath=false ls-files` の集計で `dxaml/` 以下は 13,259 項目。うち `eng/ci/test-payload/` が 6,879、`xcp/` が 6,310、残りが 70。目標のルート 4 ディレクトリと `dxaml/` を除くと、ほかの 13 ディレクトリにも 2,752 項目ある。サブモジュールは 1 項目として数えた。テスト、リソース、ビルド定義も各機能と一緒に移し、段階 4 で [最終配置](./new-arch.md#リポジトリ構成) と照合する。
 
@@ -320,4 +320,4 @@ Windows App Runtime 1.8（`8000.994.2142.0`）のインストール済み `Micro
 - **事前確認。** `Build.cmd product /i amd64chk /fake` を実行すると、[初期化の確認](../../eng/scripts/init.cmd#L170) で終了コード 1 になった。この作業先には `.tools/` がなく `packages/` も空だった。確認時の D ドライブの空きは約 19 GiB、C ドライブは約 422 GiB。[開発ガイド](../building/developer-guide.md#disk-space) はリポジトリを含む 1 構成の目安を約 80 GB としている。最初の製品ビルドには C ドライブ上の短いパスに同じコミットの作業先を用意する案が現実的。調査では初期化、製品ビルド、製品テストを実行していない。
 - **旧版の再現。** 初回は [初期化](../building/developer-guide.md#initialize-cmd-or-powershell-with-support-for-vs-build-tools) に従い、同じコマンドプロンプトで `eng\scripts\init.cmd amd64chk` を実行してから [Build.cmd](../../Build.cmd#L163) を使う。`mux` は本体の早期確認用。`product` で本体と Controls をビルドし、`prodtest` でテストもビルドする。テストの実行は別途必要。通常設定と [`/muxfinal`](../../Build.cmd#L261) は出力とログを分ける。後者は正式版の条件を模擬するため、実際の配布物は別途検証する。
 - **旧版と候補版のツール。** [製品の指定](../../eng/Versions.props#L104) は C++/WinRT `2.0.230706.1`、C#/WinRT `2.1.1`。調査日に NuGet.org で確認した [C++/WinRT](https://api.nuget.org/v3-flatcontainer/microsoft.windows.cppwinrt/index.json) には `3.1.261203.4` があり、[C#/WinRT](https://api.nuget.org/v3-flatcontainer/microsoft.windows.cswinrt/index.json) の公開 3.x は `3.0.0-preview.261104.1` までだった。[参照計上の修正を含む版](./winui-runtime-unification-plan.md#投影ツールの採用条件) で候補版の検証を進める。製品採用前に、修正を含むツールとランタイムを再現可能な形で固定する。
-- **先に実行する既存試験。** [Button の別スレッド解放と親による保持](../../dxaml/test/native/external/controls/button/ButtonIntegrationTests.h#L28)、[弱参照を実装しない外部派生](../../dxaml/test/native/external/controls/button/ButtonIntegrationTests.h#L85)、[最終解放待ちの弱参照](../../dxaml/xcp/components/lifetime/unittests/WeakReferenceUnitTests.h#L23)、[追跡ハンドル](../../dxaml/test/native/external/framework/lifetime/abi_tests/TrackerHandleIntegrationTests.h#L28) を旧版と候補版で比較する。段階 2 以降は [NavigationView の視覚ツリー](../../src/controls/NavigationView/NavigationView_ApiTests/NavigationViewTests.cs#L250) と [管理側の寿命](../../dxaml/test/managed/Lifetime/LifetimeTests.cs#L93) も使う。
+- **先に実行する既存試験。** [Button の別スレッド解放と親による保持](../../dxaml/test/native/external/controls/button/ButtonIntegrationTests.h#L28)、[弱参照を実装しない外部派生](../../dxaml/test/native/external/controls/button/ButtonIntegrationTests.h#L85)、[最終解放待ちの弱参照](../../dxaml/xcp/components/lifetime/unittests/WeakReferenceUnitTests.h#L23)、[追跡ハンドル](../../dxaml/test/native/external/framework/lifetime/abi_tests/TrackerHandleIntegrationTests.h#L28) を旧版と候補版で比較する。段階 2 以降は [NavigationView の視覚ツリー](../../src/runtime/Microsoft.UI.Xaml.Controls/NavigationView/NavigationView_ApiTests/NavigationViewTests.cs#L250) と [管理側の寿命](../../dxaml/test/managed/Lifetime/LifetimeTests.cs#L93) も使う。

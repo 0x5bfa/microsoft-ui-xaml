@@ -16,7 +16,7 @@
 
 All of Xaml’s dependencies are listed in package config files or solutions.
 
-> Note: several of the versions in [packages.config](../../packages.config) must be kept in sync with [eng\versions.props](../../eng/versions.props)
+> Note: several of the versions in [packages.config](../../packages.config) must be kept in sync with [eng\versions.props](../../eng/Versions.props)
 
 This is mostly in the [packages.config](../../packages.config) file:
 
@@ -48,9 +48,9 @@ There are scripts in the scripts directory to update the reference to IXP and to
 * UpdateCSWinRT (updates packages.config and eng\versions.props)
 
 There is also a script in the scripts directory to update the reference to the WebView2 SDK and Edge version:
-* [UpdateWebView2](../../src/controls/WebView2/WebView2-update.md)
+* [UpdateWebView2](../../src/runtime/Microsoft.UI.Xaml.Controls/WebView2/WebView2-update.md)
     * Updates SDK reference in src\controls\dll\packages.config and
-    [eng\versions.props](../../eng/versions.props)
+    [eng\versions.props](../../eng/Versions.props)
     * Updates Edge version in [packages.config](../../packages.config), 
     [Microsoft.UI.DCPP.Dependencies.Edge.nuspec](../../dxaml/external/Microsoft.UI.DCPP.Dependencies.Edge.nuspec), and 
     [TaefHostAppManaged.csproj](../../dxaml/test/infra/taefhostappmanaged/TaefHostAppManaged.csproj)
@@ -86,7 +86,7 @@ and only in isolated source files that are clearly identified as light-up code.
 
 ## Versions.props
 
-> Note: several of the versions in [eng\versions.props](../../eng/versions.props) must be kept in sync with [packages.config](../../packages.config)
+> Note: several of the versions in [eng\versions.props](../../eng/Versions.props) must be kept in sync with [packages.config](../../packages.config)
 
 TBD
 
@@ -114,7 +114,7 @@ In the lifted repo, the FrameworkReference override mechanism is used as follows
 * In the root of the lifted repo is a `Directory.Build.Targets` that gets included by all projects in the repo, 
 * this imports `eng\sdkconfig.targets`, 
 * and this sets the `<FrameworkReference>` overrides to 10.0.`TargetPlatformVersion`.`MicrosoftWindowsSDKNetRefPackVersionSuffixOverride`. 
-* That value is defined in [eng\versions.props](../../eng/versions.props), for example
+* That value is defined in [eng\versions.props](../../eng/Versions.props), for example
 
 ```xml
 <MicrosoftWindowsSDKNetRefPackVersionSuffixOverride>8-preview</MicrosoftWindowsSDKNetRefPackVersionSuffixOverride>

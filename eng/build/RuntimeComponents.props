@@ -1,7 +1,7 @@
 <!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
 <Project>
   <ItemGroup>
-    <ClCompile Include="*\*.cpp;..\controls\*\*.cpp" Exclude="@(ClCompile)" />
-    <ClInclude Include="*\*.mux.h;..\controls\*\*.mux.h;WinRT\Runtime.h" />
+    <ClCompile Include="Microsoft.UI.Xaml*\**\*.cpp;winrt\*.cpp" Exclude="@(ClCompile)" />
+    <ClInclude Include="Microsoft.UI.Xaml*\**\*.h;winrt\*.h;lifetime\*.h" />
   </ItemGroup>
 </Project>

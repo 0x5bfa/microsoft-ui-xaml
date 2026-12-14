@@ -56,16 +56,18 @@ internal static class Candidate
         }
         foreach (var name in propertyInterfaces.Keys)
             if (!types.ContainsKey(name)) throw new InvalidDataException($"Unknown property owner {name}");
+        string sourceDirectory = Path.Combine(source, "src");
+        var implementationHeaders = Directory.EnumerateFiles(Path.Combine(sourceDirectory, "runtime"), "*.mux.h", SearchOption.AllDirectories)
+            .ToDictionary(file => Path.GetFileName(file), file => Path.GetRelativePath(sourceDirectory, file).Replace('\\', '/'), StringComparer.Ordinal);
         var components = types.Select(entry =>
         {
             string name = entry.Key;
             bool privateControl = name.StartsWith("Microsoft.UI.Private.Controls.", StringComparison.Ordinal);
             bool isPrivate = privateControl || name.StartsWith("Microsoft.UI.Private.Media.", StringComparison.Ordinal);
-            string folder = privateControl || name.StartsWith("Controls.", StringComparison.Ordinal) ? "controls" : "runtime";
-            string leaf = name.Split('.')[^1];
-            string header = $"{folder}/{leaf}/{leaf}.mux.h";
+            string header;
             if (entry.Value is "@auto" or "@auto @fields") header = $"{name}.mux.g.h";
-            else if (!File.Exists(Path.Combine(source, "src", header))) throw new FileNotFoundException(header);
+            else if (!implementationHeaders.TryGetValue($"{name.Split('.')[^1]}.mux.h", out header!))
+                throw new FileNotFoundException($"Runtime implementation header for {name}");
             return new Component(isPrivate ? name : $"{prefix}.{name}", header, entry.Value == "*",
                 Methods(entry.Value, preview), propertyInterfaces.GetValueOrDefault(name));
         }).ToArray();

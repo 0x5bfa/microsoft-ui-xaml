@@ -249,7 +249,7 @@ this will call `ContentPreTranslateMessage` automatically.
 
 Accessibility doesn't require any new work for WinUI3 islands <mark>??</mark>
 For more info on accessibility see this
-[UIA design note](../uia.md).
+[UIA design note](../Uia.md).
 
 Xaml uses the StateChanged, ThemeChanged, and SettingsChanged events from the IXP TopLevelHost
 to avoid relying on messages from the top-level HWND.

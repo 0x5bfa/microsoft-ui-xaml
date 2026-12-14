@@ -2,13 +2,13 @@
 <Project>
   <ItemGroup Condition="'$(WinUIChannel)' == 'Preview'">
     <TabularIdl Include="$(WinUIRepository)src\projection\Microsoft.UI.Xaml.Controls.Tabular.idl" />
-    <TabularIdl Include="$(WinUIRepository)src\controls\ResizeGripper\ResizeGripper.idl" />
-    <TabularIdl Include="$(WinUIRepository)src\controls\ResizeGripper\ResizeGripperAutomationPeer.idl" />
-    <TabularIdl Include="$(WinUIRepository)src\controls\TabularShaping\SortDirection.idl" />
-    <TabularIdl Include="$(WinUIRepository)src\controls\SortIndicator\SortIndicator.idl" />
-    <TabularIdl Include="$(WinUIRepository)src\controls\SortIndicator\SortIndicatorAutomationPeer.idl" />
-    <TabularIdl Include="$(WinUIRepository)src\controls\TableView\TableViewTestHooks.idl" />
-    <TabularIdl Include="$(WinUIRepository)src\controls\TableView\TableView.idl" />
+    <TabularIdl Include="$(WinUIRepository)src\runtime\Microsoft.UI.Xaml.Controls.Tabular\ResizeGripper\ResizeGripper.idl" />
+    <TabularIdl Include="$(WinUIRepository)src\runtime\Microsoft.UI.Xaml.Controls.Tabular\ResizeGripper\ResizeGripperAutomationPeer.idl" />
+    <TabularIdl Include="$(WinUIRepository)src\runtime\Microsoft.UI.Xaml.Controls.Tabular\TabularShaping\SortDirection.idl" />
+    <TabularIdl Include="$(WinUIRepository)src\runtime\Microsoft.UI.Xaml.Controls.Tabular\SortIndicator\SortIndicator.idl" />
+    <TabularIdl Include="$(WinUIRepository)src\runtime\Microsoft.UI.Xaml.Controls.Tabular\SortIndicator\SortIndicatorAutomationPeer.idl" />
+    <TabularIdl Include="$(WinUIRepository)src\runtime\Microsoft.UI.Xaml.Controls.Tabular\TableView\TableViewTestHooks.idl" />
+    <TabularIdl Include="$(WinUIRepository)src\runtime\Microsoft.UI.Xaml.Controls.Tabular\TableView\TableView.idl" />
     <TabularContract Include="$(WinUIMetadata)Microsoft.UI.Xaml.Controls.Tabular.g.winmd" />
   </ItemGroup>
   <ItemGroup>
@@ -17,10 +17,10 @@
     <PublicControls Include="$(ControlContract);@(TabularContract);$(WinUIDetails)lib\uap10.0\Microsoft.UI.Xaml.Controls.Charts.winmd" />
   </ItemGroup>
   <PropertyGroup>
-    <ControlsOptions>$(MidlOptions) $(ControlFlags) /I"$(WinUIRepository)src\controls" /I"$(WinUIIXP)include" /I"$(WinUIUdk)" /ns_prefix /noattributename @Controls.rsp</ControlsOptions>
+    <ControlsOptions>$(MidlOptions) $(ControlFlags) /I"$(WinUIRepository)src\runtime\Microsoft.UI.Xaml.Controls" /I"$(WinUIIXP)include" /I"$(WinUIUdk)" /ns_prefix /noattributename @Controls.rsp</ControlsOptions>
   </PropertyGroup>
   <Target Name="CompileControlIdl" DependsOnTargets="CompileCoreIdl"
-          Inputs="$(MSBuildThisFileFullPath);@(ControlIdl);$(WinUIDirectory)Controls.props;@(CoreIdl->'$(SourceMetadata)%(Filename).winmd');@(DependencyMetadata);$(WinUIRepository)src\controls\DPCodeGenAttributes.idl"
+          Inputs="$(MSBuildThisFileFullPath);@(ControlIdl);$(WinUIDirectory)Controls.props;@(CoreIdl->'$(SourceMetadata)%(Filename).winmd');@(DependencyMetadata);$(WinUIRepository)src\runtime\Microsoft.UI.Xaml.Controls\DPCodeGenAttributes.idl"
           Outputs="$(ControlContract)">
     <ItemGroup>
       <ControlReference Include="@(PlatformMetadata);@(DependencyMetadata);$(SourceMetadata)*.controls*.winmd;$(SourceMetadata)*.coretypes*.winmd;$(WinUIContracts)\*.winmd" />

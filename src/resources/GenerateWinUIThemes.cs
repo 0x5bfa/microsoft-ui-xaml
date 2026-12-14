@@ -12,7 +12,7 @@ using Microsoft.Build.Utilities;
 public sealed class GenerateWinUIThemes : Task
 {
     [Required] public string ResourceRoot { get; set; }
-    [Required] public string ControlsRoot { get; set; }
+    [Required] public string RuntimeRoot { get; set; }
     [Required] public string OutputRoot { get; set; }
     [Required] public string Channel { get; set; }
     [Required] public ITaskItem[] Sources { get; set; }
@@ -96,7 +96,7 @@ public sealed class GenerateWinUIThemes : Task
 
     private string Expand(string template)
     {
-        const string include = @"(?m)^    <!-- Include src/controls/(?<file>[\w]+/[\w.-]+\.xaml)#(?<style>[\w.-]+) -->";
+        const string include = @"(?m)^    <!-- Include src/runtime/(?<file>[\w.-]+(?:/[\w.-]+)+\.xaml)#(?<style>[\w.-]+) -->";
         const string section = @"(?ms)^    <!-- Style: (?<style>[\w.-]+) -->\r?\n(?<body>.*?)(?=\r?\n(?:    <!-- Style: |</ResourceDictionary>))";
         var source = File.ReadAllText(Path.Combine(ResourceRoot, "System", template));
         return Regex.Replace(source, include, match =>
@@ -106,7 +106,7 @@ public sealed class GenerateWinUIThemes : Task
             Dictionary<string, string> styles;
             if (!sections.TryGetValue(file, out styles))
             {
-                string contents = File.ReadAllText(Path.Combine(ControlsRoot, file));
+                string contents = File.ReadAllText(Path.Combine(RuntimeRoot, file));
                 styles = Regex.Matches(contents, section).Cast<Match>().ToDictionary(
                     entry => entry.Groups["style"].Value, entry => entry.Groups["body"].Value.TrimEnd('\r', '\n'));
                 sections.Add(file, styles);

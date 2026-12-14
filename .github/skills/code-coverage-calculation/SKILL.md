@@ -63,24 +63,24 @@ username or password from memory, an earlier session, or an earlier run without 
 
 ### Gate 2 - Resolve the component and its tests
 
-**A. `src\controls` (`Microsoft.UI.Xaml.Controls.dll` or `Microsoft.UI.Xaml.Controls.Tabular.dll`)**
+**A. `src\runtime\Microsoft.UI.Xaml.Controls` (`Microsoft.UI.Xaml.Controls.dll` or `Microsoft.UI.Xaml.Controls.Tabular.dll`)**
 
-1. Folder: match the name case-insensitively against `src\controls\*` folders. If there's no match,
-   search `src\controls\*\*.idl` for `runtimeclass <Name>` and use that folder (for example
+1. Folder: match the name case-insensitively against `src\runtime\Microsoft.UI.Xaml.Controls\*` folders. If there's no match,
+   search `src\runtime\Microsoft.UI.Xaml.Controls\*\*.idl` for `runtimeclass <Name>` and use that folder (for example
    `ItemsRepeater` resolves to `Repeater`). If there are zero or several candidates, ask the user and offer the candidates.
    **Module:** if `controls\Tabular.ProjectImports.targets` imports `dev\<F>\<F>.vcxitems` (today: TableView,
    TabularShaping, SortIndicator,
    ResizeGripper), the code is in `Microsoft.UI.Xaml.Controls.Tabular.dll`: pass
    `-Module Microsoft.UI.Xaml.Controls.Tabular.dll`. Otherwise it's `Microsoft.UI.Xaml.Controls.dll` (the default).
-2. Tests: list the `[TestClass]` classes (with their namespaces) in `src\controls\<F>\APITests\**\*.cs`
-   and `src\controls\<F>\InteractionTests\**\*.cs`. TAEF test names are `<namespace>.<class>.<method>`,
+2. Tests: list the `[TestClass]` classes (with their namespaces) in `src\runtime\Microsoft.UI.Xaml.Controls\<F>\APITests\**\*.cs`
+   and `src\runtime\Microsoft.UI.Xaml.Controls\<F>\InteractionTests\**\*.cs`. TAEF test names are `<namespace>.<class>.<method>`,
    and `runtests` selects `@Name='*<filter>'`.
    - Prefer one wildcard that covers every class, usually `*.<F>Tests.*`. It covers both the `ApiTests`
      and `InteractionTests` classes, and namespaces such as `...ApiTests.RepeaterTests.*`.
    - If no single wildcard covers them all, pass several filters (`-TestFilter 'a','b'`). Each runs
      with its own collector, and the results are merged and deduplicated in the report.
    - If the folder has no tests, tell the user and ask which tests to run.
-3. `-ComponentPathRegex`: take every `runtimeclass` `<RC>` declared in `src\controls\<F>\*.idl` and match
+3. `-ComponentPathRegex`: take every `runtimeclass` `<RC>` declared in `src\runtime\Microsoft.UI.Xaml.Controls\<F>\*.idl` and match
    the folder plus both kinds of generated sources:
    `\\controls\\dev\\<F>\\|\\controls\\dev\\Generated\\(<RC1>|<RC2>|...)\.|\\dll(-tabular)?\\generated\\(.+\\)?(<RC1>|<RC2>|...)\.g\.`
    The second part covers `src\controls\Generated\<RC>.properties.*` and the third covers the build-generated
@@ -92,7 +92,7 @@ username or password from memory, an earlier session, or an earlier run without 
    filter matches none. That usually means `BuildOutput` was built from an older commit or another branch.
    Tell the user, ask before rebuilding (`.\eng\scripts\initrun.ps1 .\Build.cmd /q`), then rerun with `-RefreshPayload`.
 
-**B. Not in `src\controls`: investigate `dxaml` (MUX, `Microsoft.ui.xaml.dll`) and get approval**
+**B. Not in `src\runtime\Microsoft.UI.Xaml.Controls`: investigate `dxaml` (MUX, `Microsoft.ui.xaml.dll`) and get approval**
 
 1. Sources: search `dxaml\xcp` for the type, for example `core\core\elements\<Name>.cpp`, `core\inc\<Name>.h`,
    `dxaml\lib\<Name>_Partial.*`, `dxaml\lib\winrtgeneratedclasses\<Name>.g.*`, `components\**`, and
@@ -233,7 +233,7 @@ You can run the steps one at a time. Each writes its state or results under `<Ou
 
 | File | TitleBar tests only (this skill) | CI coverage run (all tests) |
 |---|---|---|
-| `src\controls\TitleBar\TitleBar.cpp` | **98.07 %** (507/517) | 10.64 % (55/517) |
+| `src\runtime\Microsoft.UI.Xaml.Controls\TitleBar\TitleBar.cpp` | **98.07 %** (507/517) | 10.64 % (55/517) |
 | `src\controls\TitleBar\TitleBarAutomationPeer.cpp` | **100 %** (17/17) | 0 % (0/17) |
 | `src\controls\Generated\TitleBar.properties.cpp` | **90.23 %** (157/174) | 28.74 % (50/174) |
 | All 15 TitleBar source files | **81.03 %** (773/954) | 23.69 % (226/954) |

@@ -37,26 +37,26 @@
       <PrecompiledHeader>Create</PrecompiledHeader>
       <MultiProcessorCompilation>false</MultiProcessorCompilation>
     </ClCompile>
-    <ClCompile Include="DependencyProperty\Property.cpp" />
-    <ClCompile Include="WinRT\Component.cpp" />
+    <ClCompile Include="Microsoft.UI.Xaml\DependencyProperty\Property.cpp" />
+    <ClCompile Include="winrt\Component.cpp" />
     <WinUIFactoryUnit Include="0;1;2;3;4;5;6;7" />
     <ClCompile Include="@(WinUIFactoryUnit->'$(WinUICandidate)mux\WinUI.factories.%(Identity).g.cpp')" />
-    <ClCompile Include="FrameworkElement\Values.cpp" />
-    <ClCompile Include="UIElement\UIElementLayout.cpp" />
-    <ClCompile Include="..\controls\Grid\LayoutControls.cpp" />
-    <ClCompile Include="WinRT\Host.cpp" />
-    <ClCompile Include="WinRT\DrawingDevice.cpp" />
-    <ClCompile Include="WinRT\Island.cpp" />
-    <ClCompile Include="UIElement\Visual.cpp" />
-    <ClCompile Include="RenderTargetBitmap\Bitmap.cpp" />
-    <ClCompile Include="UIElement\Input.cpp" />
-    <ClCompile Include="UIElement\PointerInput.cpp" />
-    <ClCompile Include="..\controls\Control\Interaction.cpp" />
-    <ClCompile Include="VisualStateManager\VisualStates.cpp" />
-    <ClCompile Include="Application\Xbf.cpp" />
-    <ClCompile Include="Application\Startup.cpp" />
-    <ClCompile Include="AutomationPeer\Automation.cpp" />
-    <ClCompile Include="AutomationPeer\Provider.cpp" />
+    <ClCompile Include="Microsoft.UI.Xaml\FrameworkElement\Values.cpp" />
+    <ClCompile Include="Microsoft.UI.Xaml\UIElement\UIElementLayout.cpp" />
+    <ClCompile Include="Microsoft.UI.Xaml.Controls\Grid\LayoutControls.cpp" />
+    <ClCompile Include="winrt\Host.cpp" />
+    <ClCompile Include="winrt\DrawingDevice.cpp" />
+    <ClCompile Include="winrt\Island.cpp" />
+    <ClCompile Include="Microsoft.UI.Xaml\UIElement\Visual.cpp" />
+    <ClCompile Include="Microsoft.UI.Xaml.Media.Imaging\RenderTargetBitmap\Bitmap.cpp" />
+    <ClCompile Include="Microsoft.UI.Xaml\UIElement\Input.cpp" />
+    <ClCompile Include="Microsoft.UI.Xaml\UIElement\PointerInput.cpp" />
+    <ClCompile Include="Microsoft.UI.Xaml.Controls\Control\Interaction.cpp" />
+    <ClCompile Include="Microsoft.UI.Xaml\VisualStateManager\VisualStates.cpp" />
+    <ClCompile Include="Microsoft.UI.Xaml\Application\Xbf.cpp" />
+    <ClCompile Include="Microsoft.UI.Xaml\Application\Startup.cpp" />
+    <ClCompile Include="Microsoft.UI.Xaml.Automation.Peers\AutomationPeer\Automation.cpp" />
+    <ClCompile Include="Microsoft.UI.Xaml.Automation.Peers\AutomationPeer\Provider.cpp" />
   </ItemGroup>
   <Import Project="$(WinUIDirectory)RuntimeComponents.props" />
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

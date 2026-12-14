@@ -106,7 +106,7 @@ Input Manager code:
 
 Core control code:
 - src/controls/ScrollViewer/ScrollViewer.h
-- src/controls/ScrollViewer/ScrollViewer.cpp
+- src/runtime/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewer.cpp
 - src/controls/ScrollContentControl/ScrollContentControl.cpp
 
 Compositor code:
@@ -133,13 +133,13 @@ Test code:
 - dxaml/test/native/external/foundation/input/DManip
 - dxaml/test/native/external/enterprise/CalendarView  GridView  ListView  SemanticZoom  StickyHeaders
 
-- src/controls/CommonStyles/TestUI/ScrollViewerPage.xaml
-- src/controls/CommonStyles/TestUI/ScrollViewerPage.xaml.cs
+- src/runtime/Microsoft.UI.Xaml.Controls/CommonStyles/TestUI/ScrollViewerPage.xaml
+- src/runtime/Microsoft.UI.Xaml.Controls/CommonStyles/TestUI/ScrollViewerPage.xaml.cs
 
 
 # ScrollViewer XAML markup resources
 
-Style resources, including the control template, are located under src/controls/ScrollViewer/ScrollViewer_themeresources.xaml for WinUI 3.
+Style resources, including the control template, are located under src/runtime/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewer_themeresources.xaml for WinUI 3.
 
 
 # Key methods when debugging

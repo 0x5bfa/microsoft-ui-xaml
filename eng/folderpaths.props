@@ -28,7 +28,7 @@
     <TestPath>$(XamlSourcePath)\test</TestPath>
 
     <MuxControlsPath>$(ProjectRoot)controls</MuxControlsPath>
-    <ControlsSourcePath>$(ProjectRoot)src\controls</ControlsSourcePath>
+    <ControlsSourcePath>$(ProjectRoot)src\runtime\Microsoft.UI.Xaml.Controls</ControlsSourcePath>
     <RuntimeSourcePath>$(ProjectRoot)src\runtime</RuntimeSourcePath>
   </PropertyGroup>
 

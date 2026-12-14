@@ -156,7 +156,7 @@ foreach ($c in $comp) {
     [void]$md.AppendLine("| ``$($c.File)`` | $($c.CoveredLines) / $($c.TotalLines) | **$($c.LineCoverage) %** | $bp |")
 }
 if ($funcRows) {
-    # Hand-written .cpp files of the component (works for src\controls and dxaml components alike).
+    # Hand-written .cpp files of the component (works for src\runtime\Microsoft.UI.Xaml.Controls and dxaml components alike).
     $hand = $funcRows | Where-Object { $_.File -match '\.cpp$' -and $_.File -notmatch '\\generated\\|\\winrtgeneratedclasses\\|\.g\.cpp$' }
     $unc = @($hand | Where-Object { [int]$_.CoveredLines -eq 0 })
     $part = @($hand | Where-Object { [int]$_.CoveredLines -gt 0 -and [int]$_.CoveredLines -lt [int]$_.TotalLines })
