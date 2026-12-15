@@ -219,7 +219,7 @@ Windows App Runtime 1.8（`8000.994.2142.0`）のインストール済み `Micro
 | 同上、生成した型情報をアプリの `IXamlMetadataProvider` から返す | 子のボタンを幅 72 で生成できた。`Shell` に接続処理がないと `Action()` は子を参照しなかった |
 | 同上、`Shell` で `IComponentConnector` を実装 | 仮想の `Connect` と `GetBindingConnector` を経て、`Action()` が実際の子と一致 |
 
-[Pass 1 のテンプレート](../../src/XamlCompiler/BuildTasks/Microsoft/Xaml/XamlCompiler/CodeGenerators/CppWinRT/CppWinRT_PagePass1.tt#L32) が `HasInComponentBase` でこの 2 通りを選ぶ。[Pass 2](../../src/XamlCompiler/BuildTasks/Microsoft/Xaml/XamlCompiler/CodeGenerators/CppWinRT/CppWinRT_PagePass2.tt#L94) は型引数を固定して明示的にインスタンス化する。試作で派生側だけに追加のインターフェイス引数を渡すと、C++/WinRT の静的検査が `C2338` で失敗した。生成済みヘッダーを直接編集せず、基底が提供する接続機能と派生側が必要とする機能を生成時に照合する。
+[Pass 1 のテンプレート](../../src/tools/xamlcompiler/BuildTasks/Microsoft/Xaml/XamlCompiler/CodeGenerators/CppWinRT/CppWinRT_PagePass1.tt#L32) が `HasInComponentBase` でこの 2 通りを選ぶ。[Pass 2](../../src/tools/xamlcompiler/BuildTasks/Microsoft/Xaml/XamlCompiler/CodeGenerators/CppWinRT/CppWinRT_PagePass2.tt#L94) は型引数を固定して明示的にインスタンス化する。試作で派生側だけに追加のインターフェイス引数を渡すと、C++/WinRT の静的検査が `C2338` で失敗した。生成済みヘッダーを直接編集せず、基底が提供する接続機能と派生側が必要とする機能を生成時に照合する。
 
 外部基底と同一コンポーネント内の基底を使う成功例をそれぞれ 3 回実行した。後者は基底・派生の `IUnknown` が一致し、型プロバイダーが呼ばれた。両構成で `Amount(73)` を `GetValue` から、`SetValue(84)` を `Amount()` から読み戻せた。通知は 2 回。XBF の生成成功だけでは名前が接続されたか分からないため、名前で取得した要素とツリー上の要素の同一性をチェックする。
 

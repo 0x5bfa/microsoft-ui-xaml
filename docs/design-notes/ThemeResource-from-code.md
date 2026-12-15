@@ -38,7 +38,7 @@ currently construct or reference any of them.
   internal COM interface `IThemeResourceExpression`, derived from `BindingExpressionBase`).
   - Wraps a `CThemeResource*`.
   - This is the `EffectiveValueEntry` expression stored on a `DependencyObject` when a theme-resource binding is live.
-- **`ThemeResourceExtension`** (proxy) (`src/XamlCompiler/.../TypeProxyMetadata.cs`) - a build-time XAML-compiler proxy,
+- **`ThemeResourceExtension`** (proxy) (`src/tools/xamlcompiler/.../TypeProxyMetadata.cs`) - a build-time XAML-compiler proxy,
   not a runtime object.
 
 The natural candidate to expose to code is `CThemeResourceExtension` (precedent: `MarkupExtension` is already a public,

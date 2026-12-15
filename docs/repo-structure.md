@@ -40,4 +40,4 @@ This folder contains scripts as it pertains to running tests in Helix. You shoul
 need to edit these for most changes, unless you are doing test infrastructure work.
 
 ## /src
-This is where source code for the Xaml Compiler and VSIX are located.
+The [XAML compiler](../src/tools/xamlcompiler/) lives under `src/tools/`, together with its MSBuild tasks, tests, and the command-line project used by `WinUI.slnx`.

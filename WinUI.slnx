@@ -16,7 +16,7 @@
        Use the x64 solution platform for F5, tests and compatibility comparisons.
        Their clients load the x64 runtime and cannot consume a cross-build. -->
   <Folder Name="/Compiler/">
-    <Project Path="src/compiler/WinUI.Compiler.csproj">
+    <Project Path="src/tools/xamlcompiler/WinUI.Compiler.csproj">
       <Platform Project="x64" />
     </Project>
   </Folder>

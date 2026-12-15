@@ -355,7 +355,7 @@ Git で管理するルート直下のディレクトリは `.github/`、`docs/`�
 |---|---|
 | 依存パッケージの取得とバージョン指定 | NuGet の復元と `Directory.Packages.props` |
 | 生成順序、差分判定、成果物の配置、パッケージ作成 | MSBuild のプロジェクト参照、入力・出力、標準タスクと `Pack` ターゲット |
-| IDL や XAML の解析、コード生成、複雑な変換 | `src/tools/` や `src/compiler/` のツール、または単体テスト可能な C# の MSBuild タスク |
+| IDL や XAML の解析、コード生成、複雑な変換 | `src/tools/` や `src/tools/xamlcompiler/` のツール、または単体テスト可能な C# の MSBuild タスク |
 | 契約の照合、回帰試験、合否の判定 | `src/tests/` のテストプロジェクト。テスト エクスプローラーと CI で同じテストを実行する。 |
 | テストマシンの準備、Helix への投入、署名サービスとの連携 | 環境や外部サービスに依存する操作に限り、`eng/` 配下のスクリプトを使う。 |
 
@@ -376,7 +376,7 @@ Git で管理するルート直下のディレクトリは `.github/`、`docs/`�
 | `eng/` | 依存関係の復元、共通ビルド定義、CI、パッケージング、リリース。環境の準備や外部サービスとの連携に必要なスクリプトだけを残す。 |
 | `src/runtime/Microsoft.UI.Xaml.Controls/` | `Control` や `Panel` などの基底と各要素の実装、型ごとの IDL、テンプレート、テーマ、AutomationPeer、型固有のテスト |
 | `src/runtime/` | XAML の共通基底と、コントロールやホストが共有する実行時の機能 |
-| `src/compiler/` | アプリ用 XAML コンパイラとビルドタスク。現在の `src/XamlCompiler/` をここに統合する。 |
+| `src/tools/xamlcompiler/` | アプリ用 XAML コンパイラとビルドタスク。現在の `src/tools/xamlcompiler/` をここに統合する。 |
 | `src/projection/` | 各言語向けの WinRT 投影に必要なソースとプロジェクト |
 | `src/samples/` | 利用例とサンプルアプリ。WinUI Gallery の取得先は [.gitmodules](../../.gitmodules) に定義する。 |
 | `src/tests/` | 共通テスト基盤、複数の機能にまたがる統合テスト、性能テスト、検証用アプリと期待値を記録した XML や画像 |

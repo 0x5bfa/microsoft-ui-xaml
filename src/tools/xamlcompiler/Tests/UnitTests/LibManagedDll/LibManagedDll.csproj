@@ -7,7 +7,7 @@
     <RootNamespace>LibManagedDll</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\..\projection\Microsoft.WinUI.csproj">
+    <ProjectReference Include="..\..\..\..\..\projection\Microsoft.WinUI.csproj">
       <ReferenceOutputAssembly>True</ReferenceOutputAssembly>
       <ExcludeAssets>All</ExcludeAssets>
     </ProjectReference>

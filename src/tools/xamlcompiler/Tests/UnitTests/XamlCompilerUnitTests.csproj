@@ -177,7 +177,7 @@
       <_GenXbfPlatform Condition="'$(_GenXbfPlatform)' == ''">x64</_GenXbfPlatform>
       <_RequiresGenXbf Condition="'$(Platform)' != 'x64'">true</_RequiresGenXbf>
       <GenXbfSourceDir>$(ToolsPackageLocation)\$(_GenXbfPlatform)\</GenXbfSourceDir>
-      <LibManagedOutputRoot>$(ArtifactsObjDir)src\XamlCompiler\Tests\UnitTests\</LibManagedOutputRoot>
+      <LibManagedOutputRoot>$(ArtifactsObjDir)src\tools\xamlcompiler\Tests\UnitTests\</LibManagedOutputRoot>
       <!-- Use ArtifactsBinDir from the repo build system, or derive platform/config from MSBuild properties -->
       <CompilerSourceDir Condition="'$(ArtifactsBinDir)' != ''">$(ArtifactsBinDir)Product\Microsoft.UI.Xaml.Markup.Compiler\net472\</CompilerSourceDir>
 

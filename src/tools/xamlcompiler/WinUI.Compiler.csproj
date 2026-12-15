@@ -2,6 +2,8 @@
 <Project>
   <PropertyGroup>
     <WinUICandidateProject>true</WinUICandidateProject>
+    <DirectoryBuildPropsPath>$(MSBuildThisFileDirectory)..\..\..\Directory.Build.props</DirectoryBuildPropsPath>
+    <DirectoryBuildTargetsPath>$(MSBuildThisFileDirectory)..\..\..\Directory.Build.targets</DirectoryBuildTargetsPath>
   </PropertyGroup>
   <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
   <PropertyGroup>
@@ -12,16 +14,16 @@
     <RootNamespace>Microsoft.UI.Xaml.Markup.Compiler</RootNamespace>
     <EnableDefaultItems>false</EnableDefaultItems>
     <DefineConstants>$(DefineConstants);USE_CLR_V4;NET40PLUS;Debug;SYSTEM_XAML</DefineConstants>
-    <BuildTasksDir>$(WinUIRepository)src\XamlCompiler\BuildTasks\</BuildTasksDir>
+    <BuildTasksDir>$(MSBuildThisFileDirectory)BuildTasks\</BuildTasksDir>
     <SystemXamlPathRoot>$(BuildTasksDir)System.Xaml</SystemXamlPathRoot>
     <AppConfig>$(BuildTasksDir)app.config</AppConfig>
     <NoWarn>$(NoWarn);CS0108;CS0618;CS0672;CS0436;CS3021</NoWarn>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
   </PropertyGroup>
-  <Import Project="..\XamlCompiler\Exe\XamlCompiler.projitems" />
+  <Import Project="Exe\XamlCompiler.projitems" />
   <ItemGroup>
-    <Compile Include="..\XamlCompiler\Exe\Microsoft.UI.Xaml.Markup.Compiler.IO\XamlCompiler\*.cs" />
-    <Compile Include="..\XamlCompiler\Exe\Microsoft.UI.Xaml.Markup.Compiler.MSBuildInterop\*.cs" />
+    <Compile Include="Exe\Microsoft.UI.Xaml.Markup.Compiler.IO\XamlCompiler\*.cs" />
+    <Compile Include="Exe\Microsoft.UI.Xaml.Markup.Compiler.MSBuildInterop\*.cs" />
     <PackageReference Include="Microsoft.Build" Version="$(WinUIBuildVersion)" />
     <PackageReference Include="Microsoft.Build.Utilities.Core" Version="$(WinUIBuildVersion)" />
     <PackageReference Include="System.Reflection.Metadata" Version="$(WinUIReflectionVersion)" />
