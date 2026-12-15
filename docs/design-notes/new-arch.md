@@ -328,7 +328,7 @@ Git で管理するルート直下のディレクトリは `.github/`、`docs/`�
 | `build/`、`packaging/` | `eng/packaging/` に製品 NuGet の nuspec と SDK 統合ファイルを置き、旧ビルド資産は `eng/build/desktop/` に置く。 |
 | `Helix/`、`test/`、`tools/`、`scripts/` | 現行の CI は `eng/ci/` を使用する。Helix とテストペイロードは `eng/ci/`、開発用コマンドは `eng/scripts/` に置く。 |
 | `Samples/`、`perf/`、`dbgext/` | サンプルは `src/samples/apps/`、性能測定は `src/tests/performance/benchmarks/`、デバッガー拡張の補助ファイルは `src/tools/dbgext/extensions/` に置く。 |
-| `external/`、`MergedWinMD/`、`winrt/` | 外部ソースは `src/thirdparty/external/`、旧 WinMD プロジェクトと生成ヘッダーは `src/projection/` に置く。 |
+| `external/`、`MergedWinMD/`、`winrt/` | 外部ソースは `src/thirdparty/`、旧 WinMD プロジェクトと生成ヘッダーは `src/projection/` に置く。 |
 | `PackageStore/` | ローカル NuGet フィードは `artifacts/package-store/` に置く。[利用手順](../package-store.md) |
 
 ### Visual Studio と MSBuild

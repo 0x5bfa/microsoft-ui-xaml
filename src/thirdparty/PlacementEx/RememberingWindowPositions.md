@@ -14,7 +14,7 @@ This README is paired with the header files in this directory.
 - [MonitorData.h](MonitorData.h)
 - [CurrentMonitorTopology.h](CurrentMonitorTopology.h)
 - [VirtualDesktopIds.h](VirtualDesktopIds.h)
-- [WindowActions.h](VirtualDesktopIds.h)
+- [WindowActions.h](WindowActions.h)
 
 The intended audience of this file is developers who are using or modifying
 these headers in apps or frameworks.
