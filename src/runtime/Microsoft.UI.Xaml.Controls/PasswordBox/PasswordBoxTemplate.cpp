@@ -6,7 +6,7 @@
 #include "runtime/Microsoft.UI.Xaml.Controls/PasswordBox/PasswordBox.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextBox.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextEntry.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ContextMenuEventArgs/ContextMenuEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/ContextMenuEventArgs.mux.h"
 #include "runtime/winrt/Host.h"
 
 #pragma comment(lib, "advapi32.lib")

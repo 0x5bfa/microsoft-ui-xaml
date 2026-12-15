@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "runtime/Microsoft.UI.Xaml.Controls/ContentDialogClosingDeferral/ContentDialogClosingDeferral.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ContentDialog/ContentDialogClosingDeferral.mux.h"
 #include "Controls.ContentDialogClosingEventArgs.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

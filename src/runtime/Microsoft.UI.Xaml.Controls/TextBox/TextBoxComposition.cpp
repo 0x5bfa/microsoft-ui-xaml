@@ -3,10 +3,10 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextBox.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/CandidateWindowBoundsChangedEventArgs/CandidateWindowBoundsChangedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TextCompositionStartedEventArgs/TextCompositionStartedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TextCompositionChangedEventArgs/TextCompositionChangedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TextCompositionEndedEventArgs/TextCompositionEndedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/CandidateWindowBoundsChangedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextCompositionStartedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextCompositionChangedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextCompositionEndedEventArgs.mux.h"
 #include "runtime/Microsoft.UI.Xaml/XamlRoot/XamlRoot.mux.h"
 
 #include <bit>

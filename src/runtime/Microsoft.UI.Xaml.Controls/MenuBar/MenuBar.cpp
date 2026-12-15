@@ -3,7 +3,7 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/MenuBar/MenuBar.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/MenuBarItem/MenuBarItem.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/MenuBar/MenuBarItem.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InfoBar/BarResources.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemCollection/ItemCollection.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsPanelTemplate/ItemsPanelTemplate.mux.h"

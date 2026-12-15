@@ -2,11 +2,11 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/DatePickerFlyoutPresenter/DatePickerFlyoutPresenter.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ListPickerFlyoutPresenter/ListPickerFlyoutPresenter.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/PickerFlyoutPresenter/PickerFlyoutPresenter.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/PivotItem/PivotItem.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TimePickerFlyoutPresenter/TimePickerFlyoutPresenter.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/DatePicker/DatePickerFlyoutPresenter.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ListPickerFlyout/ListPickerFlyoutPresenter.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/PickerFlyout/PickerFlyoutPresenter.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Pivot/PivotItem.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TimePicker/TimePickerFlyoutPresenter.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Automation.Peers/DatePickerFlyoutPresenterAutomationPeer/DatePickerFlyoutPresenterAutomationPeer.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Automation.Peers/ListPickerFlyoutPresenterAutomationPeer/ListPickerFlyoutPresenterAutomationPeer.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Automation.Peers/PickerFlyoutPresenterAutomationPeer/PickerFlyoutPresenterAutomationPeer.mux.h"

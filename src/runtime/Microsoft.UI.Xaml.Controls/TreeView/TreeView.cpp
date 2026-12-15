@@ -3,8 +3,8 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/TreeView/TreeView.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TreeViewList/TreeViewList.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TreeViewItem/TreeViewItem.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TreeView/TreeViewList.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TreeView/TreeViewItem.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/TreeView/TreeViewExpandingEventArgs.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/TreeView/TreeViewCollapsedEventArgs.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/TreeView/TreeViewItemInvokedEventArgs.mux.h"

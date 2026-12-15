@@ -3,8 +3,8 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/Hub/Hub.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/HubSection/HubSection.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/HubSectionCollection/HubSectionCollection.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Hub/HubSection.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Hub/HubSectionCollection.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/Hub/HubSectionHeaderClickEventArgs.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/Hub/SectionsInViewChangedEventArgs.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemValues.h"

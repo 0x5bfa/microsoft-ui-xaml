@@ -7,7 +7,7 @@
 #include "runtime/Microsoft.UI.Xaml.Automation.Peers/TextBlockAutomationPeer/TextBlockAutomationPeer.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/RichTextBlock/RichTextBlock.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Automation.Peers/RichTextBlockAutomationPeer/RichTextBlockAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/RichTextBlockOverflow/RichTextBlockOverflow.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/RichTextBlock/RichTextBlockOverflow.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Automation.Peers/RichTextBlockOverflowAutomationPeer/RichTextBlockOverflowAutomationPeer.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/Image/Image.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Automation.Peers/ImageAutomationPeer/ImageAutomationPeer.mux.h"

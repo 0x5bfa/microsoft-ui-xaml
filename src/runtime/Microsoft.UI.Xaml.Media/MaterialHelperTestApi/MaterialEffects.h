@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "runtime/Microsoft.UI.Xaml/CompositionEffects/CompositionEffects.mux.h"
+#include "runtime/Microsoft.UI.Private.Composition.Effects/CompositionEffects/CompositionEffects.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Media::implementation::effects
 {

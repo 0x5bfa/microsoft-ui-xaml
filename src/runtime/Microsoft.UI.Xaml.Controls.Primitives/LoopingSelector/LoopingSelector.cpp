@@ -6,7 +6,7 @@
 #include "runtime/Microsoft.UI.Xaml.Controls.Primitives/LoopingSelector/LoopingSelector.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls.Primitives/LoopingSelectorItem/LoopingSelectorItem.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls.Primitives/LoopingSelectorPanel/LoopingSelectorPanel.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/SelectionChangedEventArgs/SelectionChangedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/Selector/SelectionChangedEventArgs.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemValues.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation

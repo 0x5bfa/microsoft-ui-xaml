@@ -5,7 +5,7 @@
 #include "runtime/Microsoft.UI.Xaml/DataTemplate/DataTemplate.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/RecyclePool/RecyclePool.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/RecyclingElementFactory/RecyclingElementFactory.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/SelectTemplateEventArgs/SelectTemplateEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/RecyclePool/SelectTemplateEventArgs.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

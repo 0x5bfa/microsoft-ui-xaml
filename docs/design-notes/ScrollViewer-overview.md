@@ -133,8 +133,8 @@ Test code:
 - dxaml/test/native/external/foundation/input/DManip
 - dxaml/test/native/external/enterprise/CalendarView  GridView  ListView  SemanticZoom  StickyHeaders
 
-- src/runtime/Microsoft.UI.Xaml.Controls/CommonStyles/TestUI/ScrollViewerPage.xaml
-- src/runtime/Microsoft.UI.Xaml.Controls/CommonStyles/TestUI/ScrollViewerPage.xaml.cs
+- src/tests/CommonStyles/TestUI/ScrollViewerPage.xaml
+- src/tests/CommonStyles/TestUI/ScrollViewerPage.xaml.cs
 
 
 # ScrollViewer XAML markup resources

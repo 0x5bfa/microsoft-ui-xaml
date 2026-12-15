@@ -3,7 +3,7 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InkCanvas/InkCanvas.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InkPresenter/InkPresenter.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkCanvas/InkPresenter.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Automation.Peers/InkCanvasAutomationPeer/InkCanvasAutomationPeer.mux.h"
 #include <winrt/Windows.UI.Composition.h>
 #if __has_include(<CppWinrtContentExternalOutputLinkHelper.h>)

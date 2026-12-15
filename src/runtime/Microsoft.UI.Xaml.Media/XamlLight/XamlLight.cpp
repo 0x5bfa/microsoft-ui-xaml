@@ -7,7 +7,7 @@
 #include "runtime/Microsoft.UI.Xaml.Media/Brush/Brush.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Media/XamlCompositionBrushBase/XamlCompositionBrushBase.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Media/RevealBrush/RevealBrush.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/RevealHoverLight/RevealHoverLight.mux.h"
+#include "runtime/Microsoft.UI.Private.Media/RevealHoverLight/RevealHoverLight.mux.h"
 #include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.mux.h"
 #include "runtime/Microsoft.UI.Xaml/Collections/TrackedVector.h"
 

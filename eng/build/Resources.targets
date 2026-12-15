@@ -5,7 +5,6 @@
   <Import Project="$(WinUIDirectory)Dependencies.props" Condition="'$(WinUIIXP)' == ''" />
   <Import Project="$(WinUIRepository)src\resources\ResourceInputs.props" />
   <PropertyGroup>
-    <_WinUIResourceRoot>$(WinUIRepository)src\resources\</_WinUIResourceRoot>
     <_WinUIResourceObj>$(WinUIResources)obj\</_WinUIResourceObj>
     <_WinUIResourceXaml>$(WinUIResources)xaml\</_WinUIResourceXaml>
     <_WinUIResourceNative>$(WinUIResources)native\</_WinUIResourceNative>
@@ -23,7 +22,7 @@
     <_WinUIResourceMetadata Include="$(WinUIMetadata)internal\Microsoft.UI.Xaml.winmd;$(WinUIMetadata)internal\Microsoft.UI.winmd;$(WinUIMetadata)internal\Microsoft.UI.Private.winmd" />
     <_WinUIResourceMetadata Include="$(WinUIMetadata)internal\Microsoft.Foundation.winmd;$(WinUIMetadata)internal\Microsoft.Graphics.winmd;$(WinUIMetadata)internal\XamlPrivateDeclarations.winmd;@(DependencyMetadata)" />
     <_WinUIResourceTools Include="$(WinUICodeGen);$(WinUITools)XamlCompiler.exe;$(WinUITools)x64\GenXbf.dll" />
-    <_WinUIRuntimeSource Include="$(_WinUIResourceRoot)System\generic*.xaml;$(_WinUIRuntimeRoot)Microsoft.UI.Xaml*\*\*.xaml" />
+    <_WinUIRuntimeSource Include="$(_WinUIResourceRoot)System\generic*.xaml;$(_WinUIResourceRoot)System\WindowChrome.xaml;$(_WinUIResourceRoot)Controls\*.xaml;$(_WinUIRuntimeRoot)Microsoft.UI.Xaml*\*\*.xaml;$(_WinUIRuntimeRoot)Microsoft.UI.Private.*\*\*.xaml" />
     <_WinUIDensitySource Include="$(_WinUIResourceRoot)DensityStyles\Compact.xaml;$(_WinUIResourceRoot)DensityStyles\CompactDatePickerTimePickerFlyout.xaml" />
     <_WinUIThemeName Include="generic;generic_perf2026;themeresources;themeresources_perf2026" />
     <_WinUIThemeName Include="compact_themeresources" Condition="'$(WinUIChannel)' == 'Preview'" />

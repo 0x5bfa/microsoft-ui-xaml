@@ -3,8 +3,8 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ScrollViewerView/ScrollViewerView.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ScrollViewerView/ScrollViewerViewChangedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewerView.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewerViewChangedEventArgs.mux.h"
 #include "runtime/winrt/Host.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

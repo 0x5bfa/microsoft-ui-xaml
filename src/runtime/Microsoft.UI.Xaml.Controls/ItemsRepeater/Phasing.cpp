@@ -3,8 +3,8 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsRepeater/ItemsRepeater.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/RepeaterTestHooks/RepeaterTestHooks.mux.h"
-#include "runtime/Microsoft.UI.Xaml/XamlBindingHelper/XamlBindingHelper.mux.h"
+#include "runtime/Microsoft.UI.Private.Controls/RepeaterTestHooks/RepeaterTestHooks.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Markup/XamlBindingHelper/XamlBindingHelper.mux.h"
 #include <deque>
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "runtime/Microsoft.UI.Xaml.Controls/ItemContainerGenerator/ItemContainerGenerator.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemContainerGenerator.mux.h"
 
 #include "Controls.ItemsControl.mux.g.h"
 

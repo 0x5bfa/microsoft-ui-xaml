@@ -15,7 +15,7 @@
 #include "runtime/Microsoft.UI.Xaml/VisualStateGroup/VisualStateGroup.mux.h"
 #include "runtime/Microsoft.UI.Xaml/VisualStateManager/VisualStateManager.mux.h"
 #include "runtime/winrt/Host.h"
-#include "runtime/Microsoft.UI.Xaml/XamlReader/Syntax.h"
+#include "runtime/Microsoft.UI.Xaml.Markup/XamlReader/Syntax.h"
 #include <sstream>
 
 namespace winrt::Microsoft::UI::Xaml::implementation

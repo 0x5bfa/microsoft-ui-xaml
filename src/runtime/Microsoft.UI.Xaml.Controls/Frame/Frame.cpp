@@ -6,10 +6,10 @@
 #include "Frame.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/Page/Page.mux.h"
 #include "runtime/Microsoft.UI.Xaml/Application/Application.mux.h"
-#include "runtime/Microsoft.UI.Xaml/NavigatingCancelEventArgs/NavigatingCancelEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml/NavigationEventArgs/NavigationEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml/NavigationFailedEventArgs/NavigationFailedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml/PageStackEntry/PageStackEntry.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Navigation/NavigatingCancelEventArgs/NavigatingCancelEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Navigation/NavigationEventArgs/NavigationEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Navigation/NavigationFailedEventArgs/NavigationFailedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Navigation/PageStackEntry/PageStackEntry.mux.h"
 #include "runtime/Microsoft.UI.Xaml/Collections/TrackedVector.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

@@ -3,7 +3,7 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/TwoPaneView/TwoPaneView.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/DisplayRegionHelperTestApi/DisplayRegionHelperTestApi.mux.h"
+#include "runtime/Microsoft.UI.Private.Controls/DisplayRegionHelperTestApi/DisplayRegionHelperTestApi.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewer.mux.h"
 #include "runtime/Microsoft.UI.Xaml/VisualState/VisualState.mux.h"
 #include "runtime/Microsoft.UI.Xaml/VisualStateGroup/VisualStateGroup.mux.h"

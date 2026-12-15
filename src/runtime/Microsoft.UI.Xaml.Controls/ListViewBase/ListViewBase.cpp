@@ -8,7 +8,7 @@
 #include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/ChoosingItemContainerEventArgs.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/ChoosingGroupHeaderContainerEventArgs.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/ContainerContentChangingEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ListViewBaseHeaderItem/ListViewBaseHeaderItem.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/ListViewBaseHeaderItem.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls.Primitives/SelectorItem/SelectorItem.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemValues.h"
 

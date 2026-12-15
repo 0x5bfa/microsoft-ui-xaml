@@ -3,8 +3,8 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/Control/Control.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/FocusEngagedEventArgs/FocusEngagedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/FocusDisengagedEventArgs/FocusDisengagedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Control/FocusEngagedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Control/FocusDisengagedEventArgs.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Input/FocusManager/FocusNavigation.h"
 
 namespace mux::runtime

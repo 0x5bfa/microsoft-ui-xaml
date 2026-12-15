@@ -5,11 +5,11 @@
 #include "runtime/Microsoft.UI.Xaml.Automation.Peers/TextBlockAutomationPeer/TextBlockAutomationPeer.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Automation.Peers/RichTextBlockAutomationPeer/RichTextBlockAutomationPeer.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Automation.Peers/RichTextBlockOverflowAutomationPeer/RichTextBlockOverflowAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml/Hyperlink/Hyperlink.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Documents/Hyperlink/Hyperlink.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemValues.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/TextBlock/TextBlock.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/RichTextBlock/RichTextBlock.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/RichTextBlockOverflow/RichTextBlockOverflow.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/RichTextBlock/RichTextBlockOverflow.mux.h"
 #include <UIAutomation.h>
 #include <cwctype>
 

@@ -3,7 +3,7 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsView/ItemsView.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ItemsViewTestHooks/ItemsViewTestHooks.mux.h"
+#include "runtime/Microsoft.UI.Private.Controls/ItemsViewTestHooks/ItemsViewTestHooks.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

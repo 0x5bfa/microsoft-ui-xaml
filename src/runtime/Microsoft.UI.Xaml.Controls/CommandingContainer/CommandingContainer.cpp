@@ -3,7 +3,7 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/CommandingContainer/CommandingContainer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/CommandingContextChangedEventArgs/CommandingContextChangedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/CommandingContainer/CommandingContextChangedEventArgs.mux.h"
 #include "runtime/Microsoft.UI.Xaml/XamlRoot/XamlRoot.mux.h"
 #include "projection/idl/FeatureFlags.h"
 

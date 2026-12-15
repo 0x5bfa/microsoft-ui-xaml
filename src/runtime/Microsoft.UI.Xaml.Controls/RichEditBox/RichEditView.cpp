@@ -6,7 +6,7 @@
 #include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextBox.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextEntry.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/TextBlock/TextBlock.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ContextMenuEventArgs/ContextMenuEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/ContextMenuEventArgs.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

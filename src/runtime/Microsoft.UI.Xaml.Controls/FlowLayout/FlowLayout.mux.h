@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "runtime/Microsoft.UI.Xaml.Controls/FlowLayoutState/FlowLayoutState.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/FlowLayout/FlowLayoutState.mux.h"
 #include "Controls.FlowLayout.mux.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

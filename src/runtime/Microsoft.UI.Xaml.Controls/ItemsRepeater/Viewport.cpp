@@ -4,7 +4,7 @@
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsRepeater/ItemsRepeater.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/VirtualizingLayoutContext/VirtualizingLayoutContext.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/VirtualizingLayout/VirtualizingLayoutContext.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

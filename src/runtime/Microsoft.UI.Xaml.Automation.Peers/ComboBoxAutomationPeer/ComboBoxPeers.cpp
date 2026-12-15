@@ -3,7 +3,7 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ComboBox/ComboBox.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ComboBoxItem/ComboBoxItem.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ComboBox/ComboBoxItem.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemValues.h"
 #include "runtime/Microsoft.UI.Xaml.Automation.Peers/ComboBoxAutomationPeer/ComboBoxAutomationPeer.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Automation.Peers/ComboBoxItemAutomationPeer/ComboBoxItemAutomationPeer.mux.h"

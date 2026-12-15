@@ -3,7 +3,7 @@
 
 #include "Runtime.h"
 #include "MonochromaticOverlayPresenter.mux.h"
-#include "runtime/Microsoft.UI.Xaml/CompositionEffects/CompositionEffects.mux.h"
+#include "runtime/Microsoft.UI.Private.Composition.Effects/CompositionEffects/CompositionEffects.mux.h"
 #include "runtime/winrt/Host.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation

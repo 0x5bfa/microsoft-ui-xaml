@@ -4,7 +4,7 @@
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml/Phone/Phone.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/TimePicker/TimePicker.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TimePickerFlyout/TimePickerFlyout.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TimePicker/TimePickerFlyout.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/DatePicker/PickerCalendar.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/TimePicker/TimePickerValueChangedEventArgs.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/TimePicker/TimePickerSelectedValueChangedEventArgs.mux.h"

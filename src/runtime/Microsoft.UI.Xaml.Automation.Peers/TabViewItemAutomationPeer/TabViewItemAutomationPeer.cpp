@@ -3,7 +3,7 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Automation.Peers/TabViewItemAutomationPeer/TabViewItemAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TabViewItem/TabViewItem.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TabView/TabViewItem.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemValues.h"
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation

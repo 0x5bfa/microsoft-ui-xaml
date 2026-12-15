@@ -16,7 +16,7 @@
 #include "runtime/Microsoft.UI.Xaml/SizeChangedEventArgs/SizeChangedEventArgs.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Media/Transform/Transform.mux.h"
 #include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.mux.h"
-#include "runtime/Microsoft.UI.Xaml/LayoutTransitionElementUtilities/Transitions.h"
+#include "runtime/Microsoft.UI.Xaml.Internal/LayoutTransitionElementUtilities/Transitions.h"
 #include "runtime/winrt/Host.h"
 
 namespace winrt::Microsoft::UI::Xaml::implementation

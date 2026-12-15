@@ -4,7 +4,7 @@
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml/ElementSoundPlayer/ElementSoundPlayer.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ListBox/ListBox.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ListBoxItem/ListBoxItem.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ListBox/ListBoxItem.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

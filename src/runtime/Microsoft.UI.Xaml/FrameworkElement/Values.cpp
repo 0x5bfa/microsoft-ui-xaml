@@ -9,11 +9,11 @@
 #include "runtime/Microsoft.UI.Xaml/DataContextChangedEventArgs/DataContextChangedEventArgs.mux.h"
 #include "runtime/Microsoft.UI.Xaml/DependencyObject/DependencyObject.mux.h"
 #include "runtime/Microsoft.UI.Xaml/FrameworkElement/FrameworkElement.mux.h"
-#include "runtime/Microsoft.UI.Xaml/MarkupExtension/MarkupServices.h"
+#include "runtime/Microsoft.UI.Xaml.Markup/MarkupExtension/MarkupServices.h"
 #include "runtime/Microsoft.UI.Xaml/ResourceDictionary/ResourceDictionary.mux.h"
 #include "runtime/Microsoft.UI.Xaml/Setter/Setter.mux.h"
 #include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.mux.h"
-#include "runtime/Microsoft.UI.Xaml/XamlBindingHelper/XamlBindingHelper.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Markup/XamlBindingHelper/XamlBindingHelper.mux.h"
 
 namespace mux::runtime
 {

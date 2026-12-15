@@ -5989,9 +5989,9 @@
     <!-- Default style for Windows.UI.Xaml.Controls.Primitives.HyperlinkButton -->
     <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/HyperlinkButton/HyperlinkButton.xaml#Default -->
     <!-- Default style for Windows.UI.Xaml.Controls.AppBarSeparator -->
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/AppBarSeparator/AppBarSeparator.xaml#Default -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/AppBar/AppBarSeparator.xaml#Default -->
     <!-- Default style for Windows.UI.Xaml.Controls.AppBarElementContainer -->
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/AppBarElementContainer/AppBarElementContainer.xaml#Default -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/AppBar/AppBarElementContainer.xaml#Default -->
     <!-- Default style for Windows.UI.Xaml.Controls.RadioButton -->
     <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/RadioButton/RadioButton.xaml#Default -->
     <!-- Default style for Windows.UI.Xaml.Controls.CheckBox -->
@@ -6026,11 +6026,11 @@
     <!-- Default style for Windows.UI.Xaml.Controls.GridView -->
     <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/GridView/GridView.xaml#Default -->
     <!-- Default style for Windows.UI.Xaml.Controls.GridViewHeaderItem -->
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/GridViewHeaderItem/GridViewHeaderItem.xaml#Default -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/GridView/GridViewHeaderItem.xaml#Default -->
     <!-- Default style for Windows.UI.Xaml.Controls.ListViewHeaderItem -->
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/ListViewHeaderItem/ListViewHeaderItem.xaml#Default -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/ListView/ListViewHeaderItem.xaml#Default -->
     <!-- Style for Windows.UI.Xaml.Controls.GridViewItem -->
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/GridViewItem/GridViewItem.xaml#GridViewItemExpanded -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/GridView/GridViewItem.xaml#GridViewItemExpanded -->
     <!-- Default style for Windows.UI.Xaml.Controls.SemanticZoom -->
     <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/SemanticZoom/SemanticZoom.xaml#Default -->
     <!-- Ellipsis button style for use in Windows.UI.Xaml.Controls.AppBar and Windows.UI.Xaml.Controls.CommandBar -->
@@ -6052,37 +6052,37 @@
     <!-- Default style for Windows.UI.Xaml.Controls.FlipView -->
     <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/FlipView/FlipView.xaml#Default -->
     <!-- Default style for Windows.UI.Xaml.Controls.FlipViewItem -->
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/FlipViewItem/FlipViewItem.xaml#Default -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/FlipView/FlipViewItem.xaml#Default -->
     <!-- Default style for Windows.UI.Xaml.Controls.GroupItem -->
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/GroupItem/GroupItem.xaml#Default -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/ItemsControl/GroupItem.xaml#Default -->
     <!-- Default style for Windows.UI.Xaml.Controls.Frame -->
     <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/Frame/Frame.xaml#Default -->
     <!-- Default style for Windows.UI.Xaml.Controls.FlyoutPresenter -->
     <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/FlyoutPresenter/FlyoutPresenter.xaml#Default -->
     <!-- Default style for Windows.UI.Xaml.Controls.ToggleMenuFlyoutItem -->
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/ToggleMenuFlyoutItem/ToggleMenuFlyoutItem.xaml#Default -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/ToggleMenuFlyoutItem.xaml#Default -->
     <!-- Default style for Hub -->
     <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/Hub/Hub.xaml#Default -->
     <!-- Default style for HubSection -->
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/HubSection/HubSection.xaml#Default -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/Hub/HubSection.xaml#Default -->
     <!-- Default style for Windows.UI.Xaml.Controls.Pivot -->
     <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/Pivot/Pivot.xaml#Default -->
     <!-- Default style for Windows.UI.Xaml.Controls.PivotItem -->
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/PivotItem/PivotItem.xaml#Default -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/Pivot/PivotItem.xaml#Default -->
     <!-- Default style for Windows.UI.Xaml.Controls.Primitives.PivotHeaderItem -->
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/PivotHeaderItem/PivotHeaderItem.xaml#Default -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/Pivot/PivotHeaderItem.xaml#Default -->
 
     <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/PickerFlyout/PickerFlyout.xaml#DateTimePickerFlyoutButtonStyle -->
     <!-- Default style for Windows.UI.Xaml.Controls.DatePickerFlyoutPresenter -->
 
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/DatePickerFlyoutPresenter/DatePickerFlyoutPresenter.xaml#Default -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/DatePicker/DatePickerFlyoutPresenter.xaml#Default -->
     <!-- Default style for Windows.UI.Xaml.Controls.ListPickerFlyoutPresenter -->
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/ListPickerFlyoutPresenter/ListPickerFlyoutPresenter.xaml#Default -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/ListPickerFlyout/ListPickerFlyoutPresenter.xaml#Default -->
     <!-- Default style for Windows.UI.Xaml.Controls.PickerFlyoutPresenter -->
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/PickerFlyoutPresenter/PickerFlyoutPresenter.xaml#Default -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/PickerFlyout/PickerFlyoutPresenter.xaml#Default -->
     <!-- Default style for Windows.UI.Xaml.Controls.TimePickerFlyoutPresenter -->
 
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/TimePickerFlyoutPresenter/TimePickerFlyoutPresenter.xaml#Default -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/TimePicker/TimePickerFlyoutPresenter.xaml#Default -->
     <!-- Default style for Windows.UI.Xaml.Controls.Primitives.LoopingSelector -->
     <!-- Include src/runtime/Microsoft.UI.Xaml.Controls.Primitives/LoopingSelector/LoopingSelector.xaml#Default -->
     <!-- Default style for Windows.UI.Xaml.Controls.Primitives.LoopingSelectorItem -->
@@ -6105,12 +6105,12 @@
 
     <!-- Default style for MediaTransportControls -->
     <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/MediaTransportControls/MediaTransportControls.xaml#Default -->
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/ListPickerFlyoutPresenter/ListPickerFlyoutPresenter.xaml#FlyoutPickerListViewItemContentPresenterStyle -->
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/ListPickerFlyoutPresenter/ListPickerFlyoutPresenter.xaml#FlyoutPickerTitleTextBlockStyle -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/ListPickerFlyout/ListPickerFlyoutPresenter.xaml#FlyoutPickerListViewItemContentPresenterStyle -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/ListPickerFlyout/ListPickerFlyoutPresenter.xaml#FlyoutPickerTitleTextBlockStyle -->
     <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/Pivot/Pivot.xaml#PivotTitleContentControlStyle -->
     <!-- Default style for CalendarViewDayItem -->
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/CalendarViewDayItem/CalendarViewDayItem.xaml#Default -->
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/CalendarViewDayItem/CalendarViewDayItem.xaml#CalendarViewDayItemRevealStyle -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/CalendarView/CalendarViewDayItem.xaml#Default -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/CalendarView/CalendarViewDayItem.xaml#CalendarViewDayItemRevealStyle -->
     <!-- Default style for CalendarView -->
     <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/CalendarView/CalendarView.xaml#Default -->
     <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/CalendarView/CalendarView.xaml#CalendarViewRevealStyle -->
@@ -6119,9 +6119,9 @@
     <!-- Default style for Windows.UI.Xaml.Controls.SplitView -->
     <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/SplitView/SplitView.xaml#Default -->
     <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/MediaPlayerElement/MediaPlayerElement.xaml#Default -->
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/WindowChrome/WindowChrome.xaml#WindowCaptionButton -->
+    <!-- Include src/resources/System/WindowChrome.xaml#WindowCaptionButton -->
 
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/WindowChrome/WindowChrome.xaml#WindowChromeStyle -->
+    <!-- Include src/resources/System/WindowChrome.xaml#WindowChromeStyle -->
 
     <!-- END FRAMEWORK STYLES -->
 
@@ -6155,42 +6155,42 @@
 
     <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/CommandBar/CommandBar.xaml#CommandBarRevealStyle -->
 
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/AppBarButton/AppBarButton.xaml#AppBarButtonRevealStyle -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/AppBar/AppBarButton.xaml#AppBarButtonRevealStyle -->
 
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/AppBarButton/AppBarButton.xaml#AppBarButtonRevealOverflowStyle -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/AppBar/AppBarButton.xaml#AppBarButtonRevealOverflowStyle -->
 
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/AppBarButton/AppBarButton.xaml#AppBarButtonRevealLabelsOnRightStyle -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/AppBar/AppBarButton.xaml#AppBarButtonRevealLabelsOnRightStyle -->
 
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/AppBarToggleButton/AppBarToggleButton.xaml#AppBarToggleButtonRevealStyle -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/AppBar/AppBarToggleButton.xaml#AppBarToggleButtonRevealStyle -->
 
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/AppBarToggleButton/AppBarToggleButton.xaml#AppBarToggleButtonRevealOverflowStyle -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/AppBar/AppBarToggleButton.xaml#AppBarToggleButtonRevealOverflowStyle -->
 
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/AppBarToggleButton/AppBarToggleButton.xaml#AppBarToggleButtonRevealLabelsOnRightStyle -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/AppBar/AppBarToggleButton.xaml#AppBarToggleButtonRevealLabelsOnRightStyle -->
 
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/ListViewItem/ListViewItem.xaml#ListViewItemRevealStyle -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/ListView/ListViewItem.xaml#ListViewItemRevealStyle -->
 
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/GridViewItem/GridViewItem.xaml#GridViewItemRevealStyle -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/GridView/GridViewItem.xaml#GridViewItemRevealStyle -->
 
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/ComboBoxItem/ComboBoxItem.xaml#ComboBoxItemRevealStyle -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/ComboBox/ComboBoxItem.xaml#ComboBoxItemRevealStyle -->
 
     <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/SemanticZoom/SemanticZoom.xaml#SemanticZoomRevealStyle -->
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/ListViewItem/ListViewItem.xaml#ListViewItemRevealBackgroundShowsAboveContentStyle -->
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/GridViewItem/GridViewItem.xaml#GridViewItemRevealBackgroundShowsAboveContentStyle -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/ListView/ListViewItem.xaml#ListViewItemRevealBackgroundShowsAboveContentStyle -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/GridView/GridViewItem.xaml#GridViewItemRevealBackgroundShowsAboveContentStyle -->
 
     <Thickness x:Key="MenuFlyoutScrollerMargin">0,4,0,4</Thickness>
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/MenuFlyoutPresenter/MenuFlyoutPresenter.xaml#Default -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutPresenter.xaml#Default -->
 
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/MenuFlyoutSeparator/MenuFlyoutSeparator.xaml#Default -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutSeparator.xaml#Default -->
 
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/MenuFlyoutItem/MenuFlyoutItem.xaml#Default -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutItem.xaml#Default -->
 
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/MenuFlyoutSubItem/MenuFlyoutSubItem.xaml#Default -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutSubItem.xaml#Default -->
 
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/MenuFlyoutItem/MenuFlyoutItem.xaml#MenuFlyoutItemRevealStyle -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutItem.xaml#MenuFlyoutItemRevealStyle -->
 
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/ToggleMenuFlyoutItem/ToggleMenuFlyoutItem.xaml#ToggleMenuFlyoutItemRevealStyle -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/ToggleMenuFlyoutItem.xaml#ToggleMenuFlyoutItemRevealStyle -->
 
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/MenuFlyoutSubItem/MenuFlyoutSubItem.xaml#MenuFlyoutSubItemRevealStyle -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutSubItem.xaml#MenuFlyoutSubItemRevealStyle -->
 
     <DataTemplate x:Key="BackgroundGlyphDefaultTemplate">
         <!-- -8, -8 are to compensate for the default scale down, plus factoring in margins -->
@@ -6242,7 +6242,7 @@
     <Thickness x:Key="AppBarButtonTextLabelMargin">2,0,2,8</Thickness>
     <Thickness x:Key="AppBarButtonOverflowTextLabelPadding">0,5,0,8</Thickness>
 
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/AppBarButton/AppBarButton.xaml#Default -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/AppBar/AppBarButton.xaml#Default -->
 
     <Thickness x:Key="AppBarButtonContentViewboxMargin">12,10,0,10</Thickness>
     <Thickness x:Key="AppBarToggleButtonTextLabelOnRightMargin">8,11,12,13</Thickness>
@@ -6256,9 +6256,9 @@
     <Thickness x:Key="AppBarToggleButtonOverflowCheckMargin">12,4,12,4</Thickness>
     <Thickness x:Key="AppBarToggleButtonOverflowTextLabelPadding">0,5,0,8</Thickness>
 
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/AppBarToggleButton/AppBarToggleButton.xaml#Default -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/AppBar/AppBarToggleButton.xaml#Default -->
 
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/ListBoxItem/ListBoxItem.xaml#Default -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/ListBox/ListBoxItem.xaml#Default -->
 
     <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/ListBox/ListBox.xaml#Default -->
 
@@ -6268,23 +6268,23 @@
     <x:Int32 x:Key="ComboBoxPopupMaxNumberOfItems">15</x:Int32>
     <x:Int32 x:Key="ComboBoxPopupMaxNumberOfItemsThatCanBeShownOnOneSide">7</x:Int32>
 
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/ComboBoxItem/ComboBoxItem.xaml#Default -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/ComboBox/ComboBoxItem.xaml#Default -->
     <Thickness x:Key="CommandBarMoreButtonMargin">14,19,14,0</Thickness>
     <x:Double x:Key="AppBarThemeCompactHeight">40</x:Double>
 
     <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/CommandBar/CommandBar.xaml#Default -->
 
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/CommandBarOverflowPresenter/CommandBarOverflowPresenter.xaml#Default -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/CommandBar/CommandBarOverflowPresenter.xaml#Default -->
 
     <Thickness x:Key="PasswordBoxTopHeaderMargin">0,0,0,4</Thickness>
 
     <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/PasswordBox/PasswordBox.xaml#Default -->
 
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/ListViewItem/ListViewItem.xaml#Default -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/ListView/ListViewItem.xaml#Default -->
 
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/ListViewItem/ListViewItem.xaml#ListViewItemExpanded -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/ListView/ListViewItem.xaml#ListViewItemExpanded -->
 
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/ListPickerFlyoutPresenter/ListPickerFlyoutPresenter.xaml#ListPickerFlyoutPresenterItemStyle -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/ListPickerFlyout/ListPickerFlyoutPresenter.xaml#ListPickerFlyoutPresenterItemStyle -->
 
     <Thickness x:Key="TextBoxTopHeaderMargin">0,0,0,4</Thickness>
 
@@ -6314,7 +6314,7 @@
 
     <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/CommandBarFlyout/CommandBarFlyout.Styles.xaml#CommandBarFlyoutEllipsisButtonStyle -->
 
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/GridViewItem/GridViewItem.xaml#Default -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/GridView/GridViewItem.xaml#Default -->
 
     <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/CommandBar/CommandBar.xaml#CommandBarWithoutRevealStyle -->
 
@@ -6340,7 +6340,7 @@
     <Thickness x:Key="AutoSuggestBoxLeftHeaderMargin">0,5,32,0</Thickness>
     <x:Double x:Key="AutoSuggestBoxLeftHeaderMaxWidth">296</x:Double>
 
-    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/MenuFlyoutPresenter/MenuFlyoutPresenter.xaml#DefaultMenuFlyoutPresenterStyle -->
+    <!-- Include src/runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutPresenter.xaml#DefaultMenuFlyoutPresenterStyle -->
     <!-- End Windows.UI.Xaml.Controls.dll resources - DO NOT MANUALLY EDIT ABOVE THIS LINE! -->
 
 </ResourceDictionary>

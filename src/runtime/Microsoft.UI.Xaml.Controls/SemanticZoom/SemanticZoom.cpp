@@ -3,7 +3,7 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/SemanticZoom/SemanticZoom.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/SemanticZoomLocation/SemanticZoomLocation.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/SemanticZoom/SemanticZoomLocation.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/SemanticZoom/SemanticZoomViewChangedEventArgs.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Automation.Peers/SemanticZoomAutomationPeer/SemanticZoomAutomationPeer.mux.h"
 

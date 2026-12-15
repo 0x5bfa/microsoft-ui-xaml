@@ -5,7 +5,7 @@
 #include "runtime/Microsoft.UI.Xaml/ElementSoundPlayer/ElementSoundPlayer.mux.h"
 #include "InteractionAudio.h"
 #include "runtime/Microsoft.UI.Xaml.Media/WindowsXamlManager/WindowsXamlManager.mux.h"
-#include "runtime/Microsoft.UI.Xaml/TextElement/TextElement.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Documents/TextElement/TextElement.mux.h"
 #include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.mux.h"
 #include <winrt/Windows.System.Profile.h>
 

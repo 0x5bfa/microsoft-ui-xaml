@@ -2,11 +2,11 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/MUXControlsTestHooks/ControlTrace.h"
+#include "runtime/Microsoft.UI.Private.Controls/MUXControlsTestHooks/ControlTrace.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/LinedFlowLayout/LinedFlowLayout.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/LinedFlowLayout/LinedFlowLayoutItemsInfoRequestedEventArgs.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/LinedFlowLayoutItemCollectionTransitionProvider/LinedFlowLayoutItemCollectionTransitionProvider.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/LayoutsTestHooks/LayoutsTestHooks.mux.h"
+#include "runtime/Microsoft.UI.Private.Controls/LayoutsTestHooks/LayoutsTestHooks.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

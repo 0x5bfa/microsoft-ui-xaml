@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "runtime/Microsoft.UI.Xaml.Controls/InkPresenter/InkInput.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkCanvas/InkInput.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InkCanvas/InkCommitScheduler.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InkCanvas/InkTelemetry.mux.h"
 #include "Controls.InkCanvas.mux.g.h"

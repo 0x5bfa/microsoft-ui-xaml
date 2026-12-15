@@ -4,8 +4,8 @@
 #include "Runtime.h"
 #include "NavigationState.h"
 #include "runtime/Microsoft.UI.Xaml/Application/Application.mux.h"
-#include "runtime/Microsoft.UI.Xaml/PageStackEntry/PageStackEntry.mux.h"
-#include "runtime/Microsoft.UI.Xaml/XamlTypeInfo/Metadata.h"
+#include "runtime/Microsoft.UI.Xaml.Navigation/PageStackEntry/PageStackEntry.mux.h"
+#include "runtime/Microsoft.UI.Xaml.XamlTypeInfo/Metadata/Metadata.h"
 #include <charconv>
 
 namespace mux::runtime::navigation

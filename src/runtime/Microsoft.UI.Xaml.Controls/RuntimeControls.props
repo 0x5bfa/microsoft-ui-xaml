@@ -146,7 +146,7 @@
       $(WinUIRepository)src\runtime\Microsoft.UI.Xaml.Controls\Viewbox;
       $(WinUIRepository)src\runtime\Microsoft.UI.Xaml.Controls\VirtualizingPanel;
       $(WinUIRepository)src\runtime\Microsoft.UI.Xaml.Controls\VirtualizingStackPanel;
-      $(WinUIRepository)src\runtime\Microsoft.UI.Xaml.Controls\WindowChrome;
+      $(WinUIRepository)src\runtime\winrt;
       $(WinUIRepository)src\runtime\Microsoft.UI.Xaml.Controls\WrapGrid;
     </RuntimeControlIncludePaths>
   </PropertyGroup>

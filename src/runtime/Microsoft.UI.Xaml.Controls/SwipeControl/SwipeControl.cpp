@@ -2,10 +2,10 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/MUXControlsTestHooks/ControlTrace.h"
+#include "runtime/Microsoft.UI.Private.Controls/MUXControlsTestHooks/ControlTrace.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/SwipeControl/SwipeControl.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/SwipeItem/SwipeItem.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/SwipeTestHooks/SwipeTestHooks.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/SwipeControl/SwipeItem.mux.h"
+#include "runtime/Microsoft.UI.Private.Controls/SwipeTestHooks/SwipeTestHooks.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InfoBar/BarResources.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

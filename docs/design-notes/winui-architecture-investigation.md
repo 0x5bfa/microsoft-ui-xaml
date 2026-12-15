@@ -235,7 +235,7 @@ Windows App Runtime 1.8（`8000.994.2142.0`）のインストール済み `Micro
 |---|---:|---|
 | インスタンスプロパティ `X` | 1,721 | うち 125 件は `X` 自体にも公開 setter がない。 |
 | 静的な `GetX(target)` | 125 | 119 件で対象型と値の型が `SetX` と一致。残る 6 件には `SetX` がない。対象の宣言型は `DependencyObject` のほか `UIElement` や個別のコントロールなどもある。 |
-| どちらもない | 1 | [RefreshVisualizer.InfoProviderProperty](../../src/runtime/Microsoft.UI.Xaml.Controls/PullToRefresh/RefreshVisualizer/RefreshVisualizer.idl#L64) は `MUX_PROPERTY_TYPE` で型を指定し、[実装側](../../src/controls/PullToRefresh/RefreshVisualizer/RefreshVisualizer.h#L27) にアクセサーを持つ。 |
+| どちらもない | 1 | [RefreshVisualizer.InfoProviderProperty](../../src/runtime/Microsoft.UI.Xaml.Controls/PullToRefresh/RefreshVisualizer.idl#L64) は `MUX_PROPERTY_TYPE` で型を指定し、[実装側](../../src/controls/PullToRefresh/RefreshVisualizer/RefreshVisualizer.h#L27) にアクセサーを持つ。 |
 
 これは公開シグネチャの集計であり、全 DP の件数や自動生成できた件数を示すものではない。集計外にも [Expander.TemplateSettings](../../src/runtime/Microsoft.UI.Xaml.Controls/Expander/Expander.idl#L33) など、対応する公開 `XProperty` を持たず、個々のプロパティに `MUX_PROPERTY_NEEDS_DP_FIELD` が付いたものが 6 件あった。型全体への指定もあるため、[既存の生成規則](../../controls/tools/CustomTasks/DependencyPropertyCodeGen.cs#L186) と属性を突き合わせる必要がある。インストール済みの WinMD に `Microsoft.UI.Xaml.CustomAttributes` の 8 型も含まれていた。既存の公開属性を一律には削除できない。
 

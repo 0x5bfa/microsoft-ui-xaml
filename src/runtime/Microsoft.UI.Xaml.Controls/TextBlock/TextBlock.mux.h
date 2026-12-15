@@ -6,7 +6,7 @@
 namespace mux::runtime { struct AlphaMask; }
 
 #include "Controls.TextBlock.mux.g.h"
-#include "runtime/Microsoft.UI.Xaml/TextElement/TextContent.h"
+#include "runtime/Microsoft.UI.Xaml.Documents/TextElement/TextContent.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

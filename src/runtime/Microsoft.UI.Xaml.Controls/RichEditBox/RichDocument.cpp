@@ -3,9 +3,9 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/RichEditBox/RichEditBox.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TextControlCopyingToClipboardEventArgs/TextControlCopyingToClipboardEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TextControlCuttingToClipboardEventArgs/TextControlCuttingToClipboardEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TextControlPasteEventArgs/TextControlPasteEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextControlCopyingToClipboardEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextControlCuttingToClipboardEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextControlPasteEventArgs.mux.h"
 #include <bit>
 #include <cmath>
 #include <imm.h>

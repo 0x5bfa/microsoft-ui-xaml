@@ -5,7 +5,7 @@
 #include "runtime/Microsoft.UI.Xaml.Controls.Primitives/CommandBarFlyoutCommandBar/CommandBarFlyoutCommandBar.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/CommandBarFlyout/CommandBarFlyout.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls.Primitives/CommandBarFlyoutCommandBarAutomationProperties/CommandBarFlyoutCommandBarAutomationProperties.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/CommandBarOverflowPresenter/CommandBarOverflowPresenter.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/CommandBar/CommandBarOverflowPresenter.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InfoBar/BarResources.h"
 #include "runtime/Microsoft.UI.Xaml.Media.Animation/Storyboard/Storyboard.mux.h"
 #include "Controls.Primitives.CommandBarFlyoutCommandBarTemplateSettings.mux.g.h"

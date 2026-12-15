@@ -4,7 +4,7 @@
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml/Resources/Strings.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/CalendarView/CalendarView.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/CalendarViewDayItem/CalendarViewDayItem.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/CalendarView/CalendarViewDayItem.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Automation.Peers/FrameworkElementAutomationPeer/FrameworkElementAutomationPeer.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation

@@ -2,11 +2,11 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/AppBarButton/AppBarButton.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/AppBarSeparator/AppBarSeparator.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/AppBarToggleButton/AppBarToggleButton.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/AppBar/AppBarButton.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/AppBar/AppBarSeparator.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/AppBar/AppBarToggleButton.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/CommandBar/CommandBar.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/CommandBarOverflowPresenter/CommandBarOverflowPresenter.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/CommandBar/CommandBarOverflowPresenter.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/CommandBar/DynamicOverflowItemsChangingEventArgs.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsPanelTemplate/ItemsPanelTemplate.mux.h"
 #include "runtime/Microsoft.UI.Xaml/Collections/CollectionEvent.h"

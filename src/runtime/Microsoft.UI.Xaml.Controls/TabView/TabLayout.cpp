@@ -4,7 +4,7 @@
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/TabView/TabView.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InfoBar/BarResources.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TabViewItem/TabViewItem.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TabView/TabViewItem.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/ListViewBase.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

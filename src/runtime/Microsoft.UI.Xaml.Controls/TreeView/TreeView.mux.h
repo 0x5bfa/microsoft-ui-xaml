@@ -4,7 +4,7 @@
 #pragma once
 
 #include "Controls.TreeView.mux.g.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TreeViewNode/TreeViewNode.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TreeView/TreeViewNode.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

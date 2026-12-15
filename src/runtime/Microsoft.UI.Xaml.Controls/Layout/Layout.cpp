@@ -3,7 +3,7 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/Layout/Layout.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/LayoutsTestHooks/LayoutsTestHooks.mux.h"
+#include "runtime/Microsoft.UI.Private.Controls/LayoutsTestHooks/LayoutsTestHooks.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

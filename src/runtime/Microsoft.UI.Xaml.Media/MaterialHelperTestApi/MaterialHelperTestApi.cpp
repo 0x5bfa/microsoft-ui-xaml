@@ -2,7 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Media/MaterialHelperTestApi/MaterialHelperTestApi.mux.h"
+#include "runtime/Microsoft.UI.Private.Media/MaterialHelperTestApi/MaterialHelperTestApi.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Media/MaterialHelperTestApi/MaterialResources.h"
 #include "runtime/Microsoft.UI.Xaml.Media/MaterialHelperTestApi/NoiseTexture.h"
 #include "runtime/Microsoft.UI.Xaml.Hosting/DesktopWindowXamlSource/DesktopWindowXamlSource.mux.h"

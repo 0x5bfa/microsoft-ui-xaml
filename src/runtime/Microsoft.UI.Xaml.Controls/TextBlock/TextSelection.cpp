@@ -3,12 +3,12 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/RichTextBlock/RichTextBlock.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/RichTextBlockOverflow/RichTextBlockOverflow.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/RichTextBlock/RichTextBlockOverflow.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/TextBlock/TextBlock.mux.h"
-#include "runtime/Microsoft.UI.Xaml/InlineCollection/InlineCollection.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Documents/InlineCollection/InlineCollection.mux.h"
 #include "runtime/Microsoft.UI.Xaml/RoutedEventArgs/RoutedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml/TextElement/TextElement.mux.h"
-#include "runtime/Microsoft.UI.Xaml/TextPointer/TextPointer.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Documents/TextElement/TextElement.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Documents/TextPointer/TextPointer.mux.h"
 
 namespace mux::runtime
 {

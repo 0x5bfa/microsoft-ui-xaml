@@ -12,7 +12,7 @@
 #include "runtime/winrt/Host.h"
 #include "runtime/Microsoft.UI.Xaml/XamlIsland/BackdropTarget.h"
 #include "runtime/Microsoft.UI.Xaml.Hosting/XamlIslandRoot/XamlIslandRoot.mux.h"
-#include "runtime/Microsoft.UI.Xaml/XamlOptionalChanges/XamlOptionalChanges.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Settings/XamlOptionalChanges/XamlOptionalChanges.mux.h"
 #include "runtime/Microsoft.UI.Xaml/XamlRoot/XamlRoot.mux.h"
 #include "runtime/Microsoft.UI.Xaml/XamlRootChangedEventArgs/XamlRootChangedEventArgs.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Hosting/XamlShutdownCompletedOnThreadEventArgs/XamlShutdownCompletedOnThreadEventArgs.mux.h"

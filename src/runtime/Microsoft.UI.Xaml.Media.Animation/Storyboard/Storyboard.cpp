@@ -3,10 +3,10 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml/DependencyObject/DependencyObject.mux.h"
-#include "runtime/Microsoft.UI.Xaml/MarkupExtension/MarkupServices.h"
+#include "runtime/Microsoft.UI.Xaml.Markup/MarkupExtension/MarkupServices.h"
 #include "runtime/Microsoft.UI.Xaml.Media.Animation/Storyboard/Storyboard.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Media.Animation/Timeline/Timeline.mux.h"
-#include "runtime/Microsoft.UI.Xaml/XamlReader/Syntax.h"
+#include "runtime/Microsoft.UI.Xaml.Markup/XamlReader/Syntax.h"
 #include "ThemeMotion.h"
 #include <chrono>
 

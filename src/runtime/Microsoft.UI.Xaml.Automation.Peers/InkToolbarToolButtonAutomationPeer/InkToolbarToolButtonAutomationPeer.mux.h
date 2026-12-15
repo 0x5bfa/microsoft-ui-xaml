@@ -5,7 +5,7 @@
 
 #include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarResources.h"
 #include "runtime/Microsoft.UI.Xaml.Automation.Peers/RadioButtonAutomationPeer/RadioButtonAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbarToolButton/InkToolbarToolButton.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarToolButton.mux.h"
 #include "Automation.Peers.InkToolbarToolButtonAutomationPeer.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation

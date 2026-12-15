@@ -3,6 +3,7 @@
   <!-- Preserve merge order. Later entries replace earlier resources with the same key in place. -->
   <PropertyGroup>
     <_WinUIRuntimeRoot>$(WinUIRepository)src\runtime\</_WinUIRuntimeRoot>
+    <_WinUIResourceRoot>$(WinUIRepository)src\resources\</_WinUIResourceRoot>
   </PropertyGroup>
   <ItemGroup>
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\RatingControl\RatingControl.xaml" Group="Controls" Kind="DefaultStyle" />
@@ -13,8 +14,8 @@
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\ColorPicker\ColorSpectrum.xaml" Group="Controls" Kind="DefaultStyle" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\CommandBarFlyout\CommandBarFlyout.xaml" Group="Controls" Kind="DefaultStyle" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\PersonPicture\PersonPicture.xaml" Group="Controls" Kind="DefaultStyle" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\PullToRefresh\RefreshContainer\RefreshContainer.xaml" Group="Controls" Kind="DefaultStyle" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\PullToRefresh\RefreshVisualizer\RefreshVisualizer.xaml" Group="Controls" Kind="DefaultStyle" />
+    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\PullToRefresh\RefreshContainer.xaml" Group="Controls" Kind="DefaultStyle" />
+    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\PullToRefresh\RefreshVisualizer.xaml" Group="Controls" Kind="DefaultStyle" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\MenuBar\MenuBar.xaml" Group="Controls" Kind="DefaultStyle" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\MenuBar\MenuBarItem.xaml" Group="Controls" Kind="DefaultStyle" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\TreeView\TreeView.xaml" Group="Controls" Kind="DefaultStyle" />
@@ -35,7 +36,7 @@
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\Expander\Expander.xaml" Group="Controls" Kind="DefaultStyle" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\PagerControl\PagerControl.xaml" Group="Controls" Kind="DefaultStyle" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\InfoBar\InfoBar.xaml" Group="Controls" Kind="DefaultStyle" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\Breadcrumb\BreadcrumbBar.xaml" Group="Controls" Kind="DefaultStyle" />
+    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\BreadcrumbBar\BreadcrumbBar.xaml" Group="Controls" Kind="DefaultStyle" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\PipsPager\PipsPager.xaml" Group="Controls" Kind="DefaultStyle" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\ImageIcon\ImageIcon.xaml" Group="Controls" Kind="DefaultStyle" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\ItemContainer\ItemContainer.xaml" Group="Controls" Kind="DefaultStyle" />
@@ -44,33 +45,33 @@
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\SelectorBar\SelectorBar.xaml" Group="Controls" Kind="DefaultStyle" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\TitleBar\TitleBar.xaml" Group="Controls" Kind="DefaultStyle" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\InkToolbar\InkToolbar.xaml" Group="Controls" Kind="DefaultStyle" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\CommonStyles\Common_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\CommonStyles\Common_themeresources_any.xaml" Group="Controls" Kind="ThemeResources" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\CommonStyles\Deprecated_themeresources_any.xaml" Group="Controls" Kind="ThemeResources" />
+    <_WinUIThemeSource Include="$(_WinUIResourceRoot)Controls\Common_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
+    <_WinUIThemeSource Include="$(_WinUIResourceRoot)Controls\Common_themeresources_any.xaml" Group="Controls" Kind="ThemeResources" />
+    <_WinUIThemeSource Include="$(_WinUIResourceRoot)Controls\Deprecated_themeresources_any.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\RichEditBox\RichEditBox_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\PasswordBox\PasswordBox_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\TextBox\TextBox_themeresources.xaml" Group="Controls" Kind="ThemeResources" FinalExclude="ErrorTemplate" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\MenuFlyout\MenuFlyout_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Media\Materials\Acrylic\AcrylicBrush_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Media\Materials\Reveal\RevealBrush_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\CommonStyles\Deprecated_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
+    <_WinUIThemeSource Include="$(_WinUIResourceRoot)Controls\Deprecated_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\Hyperlink\Hyperlink_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\HyperlinkButton\HyperlinkButton_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\RadioButton\RadioButton_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\AppBarButton\AppBarButton_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\AppBarSeparator\AppBarSeparator_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\AppBarToggleButton\AppBarToggleButton_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
+    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\AppBar\AppBarButton_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
+    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\AppBar\AppBarSeparator_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
+    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\AppBar\AppBarToggleButton_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\ListBox\ListBox_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\ToggleSwitch\ToggleSwitch_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\CommandBar\CommandBar_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\GridViewItem\GridViewItem_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\ListViewItem\ListViewItem_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
+    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\GridView\GridViewItem_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
+    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\ListView\ListViewItem_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\TextBlock\TextBlock_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\TextBlock\TextBlock_themeresources_v2.5.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\FlyoutPresenter\FlyoutPresenter_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\Button\Button_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls.Primitives\ToggleButton\ToggleButton_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\CommonStyles\CornerRadius_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
+    <_WinUIThemeSource Include="$(_WinUIResourceRoot)Controls\CornerRadius_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\MediaTransportControls\MediaTransportControls_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls.Primitives\RepeatButton\RepeatButton_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\CalendarDatePicker\CalendarDatePicker_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
@@ -80,7 +81,7 @@
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\DatePicker\DatePicker_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\PickerFlyout\DateTimePickerFlyout_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\FlipView\FlipView_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\FlipViewItem\FlipViewItem_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
+    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\FlipView\FlipViewItem_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\Pivot\Pivot_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls.Primitives\ScrollBar\ScrollBar_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\ScrollViewer\ScrollViewer_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
@@ -95,8 +96,8 @@
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\ColorPicker\ColorPicker_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\CommandBarFlyout\CommandBarFlyout_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\PersonPicture\PersonPicture_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\PullToRefresh\RefreshContainer\RefreshContainer_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\PullToRefresh\RefreshVisualizer\RefreshVisualizer_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
+    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\PullToRefresh\RefreshContainer_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
+    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\PullToRefresh\RefreshVisualizer_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\MenuBar\MenuBar_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\TreeView\TreeView_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\ScrollView\ScrollView_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
@@ -117,7 +118,7 @@
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\Expander\Expander_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\PagerControl\PagerControl_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\InfoBar\InfoBar_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\Breadcrumb\BreadcrumbBar_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
+    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\BreadcrumbBar\BreadcrumbBar_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\PipsPager\PipsPager_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\ImageIcon\ImageIcon_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\ItemContainer\ItemContainer_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
@@ -133,8 +134,8 @@
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\ColorPicker\ColorSpectrum.xaml" Group="Controls" Kind="StylePerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\CommandBarFlyout\CommandBarFlyout.xaml" Group="Controls" Kind="StylePerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\PersonPicture\PersonPicture.xaml" Group="Controls" Kind="StylePerf2026" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\PullToRefresh\RefreshContainer\RefreshContainer.xaml" Group="Controls" Kind="StylePerf2026" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\PullToRefresh\RefreshVisualizer\RefreshVisualizer.xaml" Group="Controls" Kind="StylePerf2026" />
+    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\PullToRefresh\RefreshContainer.xaml" Group="Controls" Kind="StylePerf2026" />
+    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\PullToRefresh\RefreshVisualizer.xaml" Group="Controls" Kind="StylePerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\MenuBar\MenuBar.xaml" Group="Controls" Kind="StylePerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\MenuBar\MenuBarItem.xaml" Group="Controls" Kind="StylePerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\TreeView\TreeView.xaml" Group="Controls" Kind="StylePerf2026" />
@@ -155,7 +156,7 @@
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\Expander\Expander_perf2026.xaml" Group="Controls" Kind="StylePerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\PagerControl\PagerControl.xaml" Group="Controls" Kind="StylePerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\InfoBar\InfoBar.xaml" Group="Controls" Kind="StylePerf2026" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\Breadcrumb\BreadcrumbBar_perf2026.xaml" Group="Controls" Kind="StylePerf2026" />
+    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\BreadcrumbBar\BreadcrumbBar_perf2026.xaml" Group="Controls" Kind="StylePerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\PipsPager\PipsPager.xaml" Group="Controls" Kind="StylePerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\ImageIcon\ImageIcon.xaml" Group="Controls" Kind="StylePerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\ItemContainer\ItemContainer_perf2026.xaml" Group="Controls" Kind="StylePerf2026" />
@@ -164,33 +165,33 @@
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\SelectorBar\SelectorBar_perf2026.xaml" Group="Controls" Kind="StylePerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\TitleBar\TitleBar.xaml" Group="Controls" Kind="StylePerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\InkToolbar\InkToolbar.xaml" Group="Controls" Kind="StylePerf2026" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\CommonStyles\Common_themeresources.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\CommonStyles\Common_themeresources_any.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\CommonStyles\Deprecated_themeresources_any.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
+    <_WinUIThemeSource Include="$(_WinUIResourceRoot)Controls\Common_themeresources.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
+    <_WinUIThemeSource Include="$(_WinUIResourceRoot)Controls\Common_themeresources_any.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
+    <_WinUIThemeSource Include="$(_WinUIResourceRoot)Controls\Deprecated_themeresources_any.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\RichEditBox\RichEditBox_themeresources_perf2026.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\PasswordBox\PasswordBox_themeresources_perf2026.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\TextBox\TextBox_themeresources_perf2026.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" FinalExclude="ErrorTemplate" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\MenuFlyout\MenuFlyout_themeresources_perf2026.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Media\Materials\Acrylic\AcrylicBrush_themeresources.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Media\Materials\Reveal\RevealBrush_themeresources_perf2026.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\CommonStyles\Deprecated_themeresources.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
+    <_WinUIThemeSource Include="$(_WinUIResourceRoot)Controls\Deprecated_themeresources.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\Hyperlink\Hyperlink_themeresources.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\HyperlinkButton\HyperlinkButton_themeresources_perf2026.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\RadioButton\RadioButton_themeresources_perf2026.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\AppBarButton\AppBarButton_themeresources_perf2026.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\AppBarSeparator\AppBarSeparator_themeresources.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\AppBarToggleButton\AppBarToggleButton_themeresources_perf2026.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
+    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\AppBar\AppBarButton_themeresources_perf2026.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
+    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\AppBar\AppBarSeparator_themeresources.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
+    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\AppBar\AppBarToggleButton_themeresources_perf2026.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\ListBox\ListBox_themeresources_perf2026.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\ToggleSwitch\ToggleSwitch_themeresources_perf2026.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\CommandBar\CommandBar_themeresources_perf2026.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\GridViewItem\GridViewItem_themeresources.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\ListViewItem\ListViewItem_themeresources_perf2026.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
+    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\GridView\GridViewItem_themeresources.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
+    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\ListView\ListViewItem_themeresources_perf2026.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\TextBlock\TextBlock_themeresources.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\TextBlock\TextBlock_themeresources_v2.5.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\FlyoutPresenter\FlyoutPresenter_themeresources.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\Button\Button_themeresources_perf2026.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls.Primitives\ToggleButton\ToggleButton_themeresources_perf2026.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\CommonStyles\CornerRadius_themeresources.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
+    <_WinUIThemeSource Include="$(_WinUIResourceRoot)Controls\CornerRadius_themeresources.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\MediaTransportControls\MediaTransportControls_themeresources_perf2026.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls.Primitives\RepeatButton\RepeatButton_themeresources_perf2026.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\CalendarDatePicker\CalendarDatePicker_themeresources_perf2026.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
@@ -200,7 +201,7 @@
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\DatePicker\DatePicker_themeresources_perf2026.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\PickerFlyout\DateTimePickerFlyout_themeresources_perf2026.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\FlipView\FlipView_themeresources_perf2026.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\FlipViewItem\FlipViewItem_themeresources.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
+    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\FlipView\FlipViewItem_themeresources.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\Pivot\Pivot_themeresources_perf2026.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls.Primitives\ScrollBar\ScrollBar_themeresources_perf2026.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\ScrollViewer\ScrollViewer_themeresources_perf2026.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
@@ -215,8 +216,8 @@
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\ColorPicker\ColorPicker_themeresources.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\CommandBarFlyout\CommandBarFlyout_themeresources_perf2026.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\PersonPicture\PersonPicture_themeresources.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\PullToRefresh\RefreshContainer\RefreshContainer_themeresources.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\PullToRefresh\RefreshVisualizer\RefreshVisualizer_themeresources.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
+    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\PullToRefresh\RefreshContainer_themeresources.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
+    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\PullToRefresh\RefreshVisualizer_themeresources.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\MenuBar\MenuBar_themeresources.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\TreeView\TreeView_themeresources.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\ScrollView\ScrollView_themeresources.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
@@ -237,7 +238,7 @@
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\Expander\Expander_themeresources_perf2026.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\PagerControl\PagerControl_themeresources_perf2026.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\InfoBar\InfoBar_themeresources.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\Breadcrumb\BreadcrumbBar_themeresources.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
+    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\BreadcrumbBar\BreadcrumbBar_themeresources.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\PipsPager\PipsPager_themeresources_perf2026.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\ImageIcon\ImageIcon_themeresources.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\ItemContainer\ItemContainer_themeresources_perf2026.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
@@ -259,7 +260,7 @@
     <_WinUIString Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\NumberBox\Strings\*\Resources.resw" Group="Controls" />
     <_WinUIString Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\PagerControl\Strings\*\Resources.resw" Group="Controls" />
     <_WinUIString Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\InfoBar\Strings\*\Resources.resw" Group="Controls" />
-    <_WinUIString Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\Breadcrumb\Strings\*\Resources.resw" Group="Controls" />
+    <_WinUIString Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\BreadcrumbBar\Strings\*\Resources.resw" Group="Controls" />
     <_WinUIString Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\PipsPager\Strings\*\Resources.resw" Group="Controls" />
     <_WinUIString Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\WebView2\Strings\*\Resources.resw" Group="Controls" />
     <_WinUIString Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\ItemContainer\Strings\*\Resources.resw" Group="Controls" />
@@ -269,16 +270,16 @@
     <_WinUIString Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls\InkToolbar\Strings\*\Resources.resw" Group="Controls" />
   </ItemGroup>
   <ItemGroup Condition="'$(WinUIChannel)' == 'Preview'">
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls.Tabular\ResizeGripper\ResizeGripper.xaml" Group="Tabular" Kind="DefaultStyle" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls.Tabular\SortIndicator\SortIndicator.xaml" Group="Tabular" Kind="DefaultStyle" />
+    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Private.Controls\ResizeGripper\ResizeGripper.xaml" Group="Tabular" Kind="DefaultStyle" />
+    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Private.Controls\SortIndicator\SortIndicator.xaml" Group="Tabular" Kind="DefaultStyle" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls.Tabular\TableView\TableView.xaml" Group="Tabular" Kind="DefaultStyle" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls.Tabular\ResizeGripper\ResizeGripper_themeresources.xaml" Group="Tabular" Kind="ThemeResources" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls.Tabular\SortIndicator\SortIndicator_themeresources.xaml" Group="Tabular" Kind="ThemeResources" />
+    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Private.Controls\ResizeGripper\ResizeGripper_themeresources.xaml" Group="Tabular" Kind="ThemeResources" />
+    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Private.Controls\SortIndicator\SortIndicator_themeresources.xaml" Group="Tabular" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls.Tabular\TableView\TableView_themeresources.xaml" Group="Tabular" Kind="ThemeResources" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls.Tabular\ResizeGripper\ResizeGripper.xaml" Group="Tabular" Kind="StylePerf2026" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls.Tabular\SortIndicator\SortIndicator.xaml" Group="Tabular" Kind="StylePerf2026" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls.Tabular\SortIndicator\SortIndicator_themeresources.xaml" Group="Tabular" Kind="ThemeResourcesPerf2026" />
-    <_WinUIString Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls.Tabular\ResizeGripper\Strings\*\Resources.resw" Group="Tabular" />
+    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Private.Controls\ResizeGripper\ResizeGripper.xaml" Group="Tabular" Kind="StylePerf2026" />
+    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Private.Controls\SortIndicator\SortIndicator.xaml" Group="Tabular" Kind="StylePerf2026" />
+    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)Microsoft.UI.Private.Controls\SortIndicator\SortIndicator_themeresources.xaml" Group="Tabular" Kind="ThemeResourcesPerf2026" />
+    <_WinUIString Include="$(_WinUIRuntimeRoot)Microsoft.UI.Private.Controls\ResizeGripper\Strings\*\Resources.resw" Group="Tabular" />
     <_WinUIString Include="$(_WinUIRuntimeRoot)Microsoft.UI.Xaml.Controls.Tabular\TableView\Strings\*\Resources.resw" Group="Tabular" />
   </ItemGroup>
   <ItemGroup>

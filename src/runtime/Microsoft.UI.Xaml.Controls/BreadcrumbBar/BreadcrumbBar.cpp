@@ -4,7 +4,7 @@
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/BreadcrumbBar/BreadcrumbBar.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/BreadcrumbBar/BreadcrumbLayout.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/BreadcrumbBarItem/BreadcrumbBarItem.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/BreadcrumbBar/BreadcrumbBarItem.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/BreadcrumbBar/BreadcrumbBarItemClickedEventArgs.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InfoBar/BarResources.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemValues.h"

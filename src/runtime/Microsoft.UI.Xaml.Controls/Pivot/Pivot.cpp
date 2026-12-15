@@ -5,8 +5,8 @@
 #include "runtime/Microsoft.UI.Xaml.Controls/ContentControl/ContentControl.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemsControl.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/Pivot/Pivot.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/PivotItem/PivotItem.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/SelectionChangedEventArgs/SelectionChangedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Pivot/PivotItem.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/Selector/SelectionChangedEventArgs.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemValues.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

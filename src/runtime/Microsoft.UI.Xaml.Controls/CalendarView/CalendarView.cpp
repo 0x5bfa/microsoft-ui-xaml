@@ -4,7 +4,7 @@
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/CalendarView/CalendarView.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls.Primitives/CalendarPanel/CalendarPanel.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/CalendarViewDayItem/CalendarViewDayItem.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/CalendarView/CalendarViewDayItem.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/CalendarView/CalendarViewDayItemChangingEventArgs.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/DatePicker/PickerCalendar.h"
 #include "Controls.Primitives.CalendarViewTemplateSettings.mux.g.h"

@@ -2,9 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/MUXControlsTestHooks/ControlTrace.h"
+#include "runtime/Microsoft.UI.Private.Controls/MUXControlsTestHooks/ControlTrace.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/TitleBar/TitleBar.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TitleBarAutomationPeer/TitleBarAutomationPeer.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TitleBar/TitleBarAutomationPeer.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InfoBar/BarResources.h"
 #include "runtime/Microsoft.UI.Xaml/VisualState/VisualState.mux.h"
 #include "runtime/Microsoft.UI.Xaml/VisualStateGroup/VisualStateGroup.mux.h"

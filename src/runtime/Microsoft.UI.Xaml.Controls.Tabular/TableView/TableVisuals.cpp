@@ -11,7 +11,7 @@
 #include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewColumnHeader/TableViewColumnHeader.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewGroupHeader/TableViewGroupHeader.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewRow/TableViewRow.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TableViewTestHooks/TableViewTestHooks.mux.h"
+#include "runtime/Microsoft.UI.Private.Controls/TableViewTestHooks/TableViewTestHooks.mux.h"
 #endif
 
 #ifdef MUX_PRERELEASE

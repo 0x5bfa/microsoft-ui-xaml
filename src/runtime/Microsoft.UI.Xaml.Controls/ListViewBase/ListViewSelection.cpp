@@ -5,8 +5,8 @@
 #include "runtime/Microsoft.UI.Xaml/ElementSoundPlayer/ElementSoundPlayer.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/ListViewBase.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/ItemClickEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ListViewItem/ListViewItem.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/GridViewItem/GridViewItem.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ListView/ListViewItem.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/GridView/GridViewItem.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

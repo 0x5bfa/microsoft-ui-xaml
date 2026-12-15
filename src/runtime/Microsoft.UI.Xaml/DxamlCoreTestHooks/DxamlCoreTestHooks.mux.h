@@ -5,7 +5,7 @@
 
 #include "DxamlCoreTestHooks.g.h"
 #include "runtime/Microsoft.UI.Xaml.Media/WindowsXamlManager/WindowsXamlManager.mux.h"
-#include "runtime/Microsoft.UI.Xaml/XamlOptionalChanges/XamlOptionalChanges.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Settings/XamlOptionalChanges/XamlOptionalChanges.mux.h"
 #include "runtime/lifetime/Diagnostics.h"
 
 namespace winrt::Microsoft::UI::Xaml::implementation

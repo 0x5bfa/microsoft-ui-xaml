@@ -3,8 +3,8 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsRepeater/AnchorRequestedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ScrollViewerView/ScrollViewerView.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ScrollViewerView/ScrollViewerViewChangingEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewerView.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewerViewChangingEventArgs.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Automation.Peers/ScrollViewerAutomationPeer/ScrollViewerAutomationPeer.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ContentControl/ContentControl.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ContentPresenter/ContentPresenter.mux.h"
@@ -13,7 +13,7 @@
 #include "runtime/Microsoft.UI.Xaml.Controls.Primitives/RangeBase/RangeBaseValueChangedEventArgs.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ScrollContentPresenter/ScrollContentPresenter.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ScrollViewerView/ScrollViewerViewChangedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewerViewChangedEventArgs.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

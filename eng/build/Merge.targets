@@ -2,12 +2,12 @@
 <Project>
   <ItemGroup Condition="'$(WinUIChannel)' == 'Preview'">
     <TabularIdl Include="$(WinUIRepository)src\projection\Microsoft.UI.Xaml.Controls.Tabular.idl" />
-    <TabularIdl Include="$(WinUIRepository)src\runtime\Microsoft.UI.Xaml.Controls.Tabular\ResizeGripper\ResizeGripper.idl" />
-    <TabularIdl Include="$(WinUIRepository)src\runtime\Microsoft.UI.Xaml.Controls.Tabular\ResizeGripper\ResizeGripperAutomationPeer.idl" />
+    <TabularIdl Include="$(WinUIRepository)src\runtime\Microsoft.UI.Private.Controls\ResizeGripper\ResizeGripper.idl" />
+    <TabularIdl Include="$(WinUIRepository)src\runtime\Microsoft.UI.Private.Controls\ResizeGripper\ResizeGripperAutomationPeer.idl" />
     <TabularIdl Include="$(WinUIRepository)src\runtime\Microsoft.UI.Xaml.Controls.Tabular\TabularShaping\SortDirection.idl" />
-    <TabularIdl Include="$(WinUIRepository)src\runtime\Microsoft.UI.Xaml.Controls.Tabular\SortIndicator\SortIndicator.idl" />
-    <TabularIdl Include="$(WinUIRepository)src\runtime\Microsoft.UI.Xaml.Controls.Tabular\SortIndicator\SortIndicatorAutomationPeer.idl" />
-    <TabularIdl Include="$(WinUIRepository)src\runtime\Microsoft.UI.Xaml.Controls.Tabular\TableView\TableViewTestHooks.idl" />
+    <TabularIdl Include="$(WinUIRepository)src\runtime\Microsoft.UI.Private.Controls\SortIndicator\SortIndicator.idl" />
+    <TabularIdl Include="$(WinUIRepository)src\runtime\Microsoft.UI.Private.Controls\SortIndicator\SortIndicatorAutomationPeer.idl" />
+    <TabularIdl Include="$(WinUIRepository)src\runtime\Microsoft.UI.Private.Controls\TableViewTestHooks\TableViewTestHooks.idl" />
     <TabularIdl Include="$(WinUIRepository)src\runtime\Microsoft.UI.Xaml.Controls.Tabular\TableView\TableView.idl" />
     <TabularContract Include="$(WinUIMetadata)Microsoft.UI.Xaml.Controls.Tabular.g.winmd" />
   </ItemGroup>

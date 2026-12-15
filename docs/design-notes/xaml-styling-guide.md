@@ -488,7 +488,7 @@ for more info.
 ```
 
 - `TitleBarForegroundBrush` is set for `Default` (dark), `Light`, and `HighContrast` resource dictionaries.
-- `Default` and `Light` references resource keys defined in [Common_themeresources_any.xaml](..\..\src\runtime\Microsoft.UI.Xaml.Controls\CommonStyles\Common_themeresources_any.xaml).
+- `Default` and `Light` references resource keys defined in [Common_themeresources_any.xaml](..\..\src\resources\Controls\Common_themeresources_any.xaml).
 - `HighContrast` resources are defined in System Xaml. 
 
 - Setting a `TitleBarForegroundBrush` in the resource dictionary also **exposes it as an overridable resource for the end developers.** 
@@ -533,7 +533,7 @@ Common_themeresources_any.xaml contains all the brushes set by design during the
 [Color in Windows Page](https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/color),
 or Color page in WinUI 3 Gallery for more info.
 
-For example, looking at `TextFillColor*` in [Common_themeresources_any.xaml](..\..\src\runtime\Microsoft.UI.Xaml.Controls\CommonStyles\Common_themeresources_any.xaml):
+For example, looking at `TextFillColor*` in [Common_themeresources_any.xaml](..\..\src\resources\Controls\Common_themeresources_any.xaml):
 
 ```xml
 <ResourceDictionary.ThemeDictionaries>

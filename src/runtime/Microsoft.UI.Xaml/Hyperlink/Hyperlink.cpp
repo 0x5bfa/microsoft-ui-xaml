@@ -2,8 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml/Hyperlink/Hyperlink.mux.h"
-#include "runtime/Microsoft.UI.Xaml/HyperlinkClickEventArgs/HyperlinkClickEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Documents/Hyperlink/Hyperlink.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Documents/HyperlinkClickEventArgs/HyperlinkClickEventArgs.mux.h"
 #include "runtime/winrt/Host.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/TextBlock/TextBlock.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/RichTextBlock/RichTextBlock.mux.h"

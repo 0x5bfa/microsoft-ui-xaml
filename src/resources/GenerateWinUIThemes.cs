@@ -96,17 +96,18 @@ public sealed class GenerateWinUIThemes : Task
 
     private string Expand(string template)
     {
-        const string include = @"(?m)^    <!-- Include src/runtime/(?<file>[\w.-]+(?:/[\w.-]+)+\.xaml)#(?<style>[\w.-]+) -->";
+        const string include = @"(?m)^    <!-- Include src/(?<root>runtime|resources)/(?<file>[\w.-]+(?:/[\w.-]+)+\.xaml)#(?<style>[\w.-]+) -->";
         const string section = @"(?ms)^    <!-- Style: (?<style>[\w.-]+) -->\r?\n(?<body>.*?)(?=\r?\n(?:    <!-- Style: |</ResourceDictionary>))";
         var source = File.ReadAllText(Path.Combine(ResourceRoot, "System", template));
         return Regex.Replace(source, include, match =>
         {
-            string file = match.Groups["file"].Value;
+            string root = match.Groups["root"].Value == "runtime" ? RuntimeRoot : ResourceRoot;
+            string file = Path.Combine(root, match.Groups["file"].Value);
             string style = match.Groups["style"].Value;
             Dictionary<string, string> styles;
             if (!sections.TryGetValue(file, out styles))
             {
-                string contents = File.ReadAllText(Path.Combine(RuntimeRoot, file));
+                string contents = File.ReadAllText(file);
                 styles = Regex.Matches(contents, section).Cast<Match>().ToDictionary(
                     entry => entry.Groups["style"].Value, entry => entry.Groups["body"].Value.TrimEnd('\r', '\n'));
                 sections.Add(file, styles);

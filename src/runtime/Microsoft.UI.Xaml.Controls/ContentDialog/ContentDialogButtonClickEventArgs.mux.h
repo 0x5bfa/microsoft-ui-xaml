@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "runtime/Microsoft.UI.Xaml.Controls/ContentDialogButtonClickDeferral/ContentDialogButtonClickDeferral.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ContentDialog/ContentDialogButtonClickDeferral.mux.h"
 #include "Controls.ContentDialogButtonClickEventArgs.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

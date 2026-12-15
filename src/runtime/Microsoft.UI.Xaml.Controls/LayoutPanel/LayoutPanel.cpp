@@ -2,7 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/LayoutContext/LayoutContext.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Layout/LayoutContext.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/Panel/Panel.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/LayoutPanel/LayoutPanel.mux.h"
 

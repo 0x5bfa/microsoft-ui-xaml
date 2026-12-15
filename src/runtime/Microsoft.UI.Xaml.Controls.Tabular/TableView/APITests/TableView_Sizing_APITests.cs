@@ -975,8 +975,8 @@ namespace Microsoft.UI.Xaml.Tests.MUXControls.ApiTests
     // programmatically - BeginDrag / TryDrag(totalDelta) / EndDrag(canceled) / TryKeyboardStep(key) -
     // and ResizeGripper.idl states the intent outright: "Raise the same events a pointer drag would,
     // so a keyboard step is indistinguishable from the gesture." Repo precedent for testing an
-    // interaction primitive this way is exact: Interactions\ButtonInteraction\APITests and
-    // Interactions\SliderInteraction\APITests both drive Microsoft.UI.Private.Controls types directly.
+    // interaction primitive this way is exact: Microsoft.UI.Private.Controls\ButtonInteraction\APITests and
+    // Microsoft.UI.Private.Controls\SliderInteraction\APITests both drive Microsoft.UI.Private.Controls types directly.
     //
     // The anchoring contract (TableView::AppendResizeGripperVisual): DragStarted captures
     // startValue = column.ActualWidth() and startWidth = column.Width(); DragDelta writes

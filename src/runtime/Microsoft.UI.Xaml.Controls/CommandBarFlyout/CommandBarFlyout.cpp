@@ -2,7 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/MUXControlsTestHooks/ControlTrace.h"
+#include "runtime/Microsoft.UI.Private.Controls/MUXControlsTestHooks/ControlTrace.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/CommandBarFlyout/CommandBarFlyout.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls.Primitives/CommandBarFlyoutCommandBar/CommandBarFlyoutCommandBar.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls.Primitives/CommandBarFlyoutCommandBarAutomationProperties/CommandBarFlyoutCommandBarAutomationProperties.mux.h"

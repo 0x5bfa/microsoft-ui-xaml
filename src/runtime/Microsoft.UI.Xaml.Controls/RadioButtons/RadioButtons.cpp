@@ -2,11 +2,11 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/RadioButtonsTestHooks/RadioButtonsTestHooks.mux.h"
+#include "runtime/Microsoft.UI.Private.Controls/RadioButtonsTestHooks/RadioButtonsTestHooks.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ColumnMajorUniformToLargestGridLayout/ColumnMajorUniformToLargestGridLayout.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/RadioButtons/RadioButtons.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemCollection/ItemCollection.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/SelectionChangedEventArgs/SelectionChangedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/Selector/SelectionChangedEventArgs.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Automation.Peers/RadioButtonsAutomationPeer/RadioButtonsAutomationPeer.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemValues.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InfoBar/BarResources.h"

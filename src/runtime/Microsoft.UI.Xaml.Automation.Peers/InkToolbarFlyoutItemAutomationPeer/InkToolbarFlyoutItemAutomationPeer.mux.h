@@ -4,7 +4,7 @@
 #pragma once
 
 #include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarResources.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbarFlyoutItem/InkToolbarFlyoutItem.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarFlyoutItem.mux.h"
 #include "Automation.Peers.InkToolbarFlyoutItemAutomationPeer.mux.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation

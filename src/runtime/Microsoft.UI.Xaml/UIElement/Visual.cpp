@@ -4,7 +4,7 @@
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Media/PlaneProjection/ProjectionMatrix.h"
 #include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.mux.h"
-#include "runtime/Microsoft.UI.Xaml/LayoutTransitionElementUtilities/Transitions.h"
+#include "runtime/Microsoft.UI.Xaml.Internal/LayoutTransitionElementUtilities/Transitions.h"
 #include "runtime/Microsoft.UI.Xaml.Media/WindowsXamlManager/WindowsXamlManager.mux.h"
 #include "runtime/winrt/Host.h"
 

@@ -2,7 +2,7 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/NavigationView/NavigationView.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/NavigationViewItem/NavigationViewItem.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/NavigationView/NavigationViewItem.mux.h"
 #include "Controls.NavigationViewTemplateSettings.mux.g.h"
 #include <winrt/Microsoft.UI.Xaml.Interop.h>
 #include <numeric>

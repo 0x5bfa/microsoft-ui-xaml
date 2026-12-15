@@ -6,7 +6,7 @@
 #include "runtime/Microsoft.UI.Xaml.Controls/ColorPicker/ColorChangedEventArgs.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Automation.Peers/ColorSpectrumAutomationPeer/ColorSpectrumAutomationPeer.mux.h"
 #include <winrt/Windows.System.Threading.h>
-#include "runtime/Microsoft.UI.Xaml.Controls/SpectrumBrush/SpectrumBrush.mux.h"
+#include "runtime/Microsoft.UI.Private.Controls/SpectrumBrush/SpectrumBrush.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Shapes/Rectangle/Rectangle.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Shapes/Ellipse/Ellipse.mux.h"
 #include <numbers>

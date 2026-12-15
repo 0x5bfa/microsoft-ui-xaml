@@ -4,7 +4,7 @@
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml/ElementSoundPlayer/ElementSoundPlayer.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/FlipView/FlipView.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/FlipViewItem/FlipViewItem.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/FlipView/FlipViewItem.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsPresenter/ItemsPresenter.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

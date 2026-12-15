@@ -3,8 +3,8 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Media/RevealBrush/RevealBrush.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/RevealBorderLight/RevealBorderLight.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/RevealHoverLight/RevealHoverLight.mux.h"
+#include "runtime/Microsoft.UI.Private.Media/RevealBorderLight/RevealBorderLight.mux.h"
+#include "runtime/Microsoft.UI.Private.Media/RevealHoverLight/RevealHoverLight.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Media/MaterialHelperTestApi/MaterialEffects.h"
 #include <winrt/Microsoft.UI.Composition.Effects.h>
 

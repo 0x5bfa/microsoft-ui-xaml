@@ -3,7 +3,7 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/Control/Control.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/SelectionChangedEventArgs/SelectionChangedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/Selector/SelectionChangedEventArgs.mux.h"
 #include "runtime/winrt/Host.h"
 #ifdef MUX_PRERELEASE
 #include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableView/TableView.mux.h"

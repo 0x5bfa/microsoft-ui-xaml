@@ -6,7 +6,7 @@
 #include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextBoxBeforeTextChangingEventArgs.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextBoxSelectionChangingEventArgs.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextBoxTextChangingEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TextChangedEventArgs/TextChangedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextChangedEventArgs.mux.h"
 #include "runtime/Microsoft.UI.Xaml/RoutedEventArgs/RoutedEventArgs.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

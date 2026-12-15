@@ -149,7 +149,7 @@ void Button::OnPointerExited(winrt::PointerRoutedEventArgs const& args)
 
 ## ReferenceTracker の廃止と寿命管理
 
-[現在の `ReferenceTracker<D, ImplT>`](../../src/runtime/Microsoft.UI.Xaml.Controls/inc/RuntimeClassHelpers.h) は `m_inner` が空だと `IDependencyObjectFactory` を呼び、内側のオブジェクトから参照追跡機能を得る。`DependencyObject` 自身にこの経路を適用すると生成が再帰する。移行後は `DependencyObject` 自身が追跡に参加し、派生クラスはその機能を継承する。`ReferenceTracker` と `ForwardRefToBaseReferenceTracker` は全利用箇所の移行後に削除する。
+[現在の `ReferenceTracker<D, ImplT>`](../../src/runtime/inc/RuntimeClassHelpers.h) は `m_inner` が空だと `IDependencyObjectFactory` を呼び、内側のオブジェクトから参照追跡機能を得る。`DependencyObject` 自身にこの経路を適用すると生成が再帰する。移行後は `DependencyObject` 自身が追跡に参加し、派生クラスはその機能を継承する。`ReferenceTracker` と `ForwardRefToBaseReferenceTracker` は全利用箇所の移行後に削除する。
 
 | 現在の処理 | 移行後の担当と動作 |
 |---|---|
@@ -205,7 +205,7 @@ private:
 4. **最終解放を確定する。** 以後は新旧どちらの弱参照も解決できない。UI スレッドへの移送が必要ならスレッドごとの未処理リストに所有権を移してから `DispatcherQueue` に通知する。通知に失敗しても所有権はリストに残る。
 5. **終了時に処理する。** 通常の通知と終了処理のどちらか一方がリストから取り出して破棄する。生存中のオブジェクトは UI 依存の資源をスレッド終了前に切り離す。派生型の `tracker_ref` の破棄が終わるまでハンドルの所有者を有効に保つ。
 
-[現在の参照管理](../../dxaml/xcp/components/lifetime/lib/WeakReferenceSourceNoThreadId.cpp) · [tracker_ref の実装](../../src/runtime/Microsoft.UI.Xaml.Controls/inc/tracker_ref.h) · [CLR と XAML の循環参照](./xaml-object-lifetime.md) · [弱参照の回帰テスト](../../dxaml/xcp/components/lifetime/unittests/WeakReferenceUnitTests.cpp)
+[現在の参照管理](../../dxaml/xcp/components/lifetime/lib/WeakReferenceSourceNoThreadId.cpp) · [tracker_ref の実装](../../src/runtime/inc/tracker_ref.h) · [CLR と XAML の循環参照](./xaml-object-lifetime.md) · [弱参照の回帰テスト](../../dxaml/xcp/components/lifetime/unittests/WeakReferenceUnitTests.cpp)
 
 ## コード生成の統一
 
@@ -235,7 +235,7 @@ flowchart TD
 ### Button.Flyout を一度だけ定義する
 
 1. `Button.idl` の `Flyout` と `FlyoutProperty` から `ButtonProperties::Flyout()`、セッター、`FlyoutProperty()` を生成する。`IButtonStatics` もこの静的アクセサーを使う。
-2. 組み込みの `Button_Flyout` は既存の `KnownPropertyIndex::Button_Flyout` から解決する。同じ名前で `DependencyProperty::Register` を再度呼ばない。動的登録が必要なプロパティだけ従来の [MUXC の登録処理](../../src/runtime/Microsoft.UI.Xaml.Controls/inc/CppWinRTHelpers.h)を使う。
+2. 組み込みの `Button_Flyout` は既存の `KnownPropertyIndex::Button_Flyout` から解決する。同じ名前で `DependencyProperty::Register` を再度呼ばない。動的登録が必要なプロパティだけ従来の [MUXC の登録処理](../../src/runtime/inc/CppWinRTHelpers.h)を使う。
 3. アプリのセッター、XAML/XBF、`SetValue(Button::FlyoutProperty(), value)` が同じ値を更新し、変更通知を重複させない。`Button::OpenAssociatedFlyout` は `Flyout()` からその値を取得する。ツリーへの追加と削除に伴う Flyout の処理は `Button` が引き継ぐ。 [現在の Enter / Leave](../../src/controls/ButtonBase/ButtonBase_Partial.cpp)
 4. 既存の XBF で [Button の型番号 540](../../dxaml/xcp/tools/XCPTypesAutoGen/XamlGen/StableXbfTypeIndexes.g.csv) と [Button_Flyout のプロパティ番号 1156](../../dxaml/xcp/tools/XCPTypesAutoGen/XamlGen/StableXbfPropertyIndexes.g.csv) を同じ公開型とプロパティに解決できることを確認する。
 

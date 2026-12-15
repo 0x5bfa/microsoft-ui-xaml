@@ -3,7 +3,7 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/BitmapIcon/BitmapIcon.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/BitmapIconSource/BitmapIconSource.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/BitmapIcon/BitmapIconSource.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/Image/Image.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

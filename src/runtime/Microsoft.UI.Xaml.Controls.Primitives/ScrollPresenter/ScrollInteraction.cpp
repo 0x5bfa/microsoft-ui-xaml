@@ -2,15 +2,15 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/MUXControlsTestHooks/ControlTrace.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ScrollPresenterTestHooks/ScrollPresenterTestHooks.mux.h"
+#include "runtime/Microsoft.UI.Private.Controls/MUXControlsTestHooks/ControlTrace.h"
+#include "runtime/Microsoft.UI.Private.Controls/ScrollPresenterTestHooks/ScrollPresenterTestHooks.mux.h"
 #include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ScrollPresenter/ScrollPresenter.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ScrollingScrollAnimationStartingEventArgs/ScrollingScrollAnimationStartingEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ScrollingScrollCompletedEventArgs/ScrollingScrollCompletedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ScrollingZoomAnimationStartingEventArgs/ScrollingZoomAnimationStartingEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ScrollingZoomCompletedEventArgs/ScrollingZoomCompletedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ScrollingScrollStartingEventArgs/ScrollingScrollStartingEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ScrollingZoomStartingEventArgs/ScrollingZoomStartingEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ScrollPresenter/ScrollingScrollAnimationStartingEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ScrollPresenter/ScrollingScrollCompletedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ScrollPresenter/ScrollingZoomAnimationStartingEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ScrollPresenter/ScrollingZoomCompletedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ScrollPresenter/ScrollingScrollStartingEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ScrollPresenter/ScrollingZoomStartingEventArgs.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {

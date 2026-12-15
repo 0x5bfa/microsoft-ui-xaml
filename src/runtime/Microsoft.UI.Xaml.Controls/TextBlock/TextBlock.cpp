@@ -8,9 +8,9 @@
 #include "runtime/Microsoft.UI.Xaml.Media/FontFamily/FontFamily.mux.h"
 #include "runtime/Microsoft.UI.Xaml/FrameworkElement/FrameworkElement.mux.h"
 #include "runtime/winrt/Host.h"
-#include "runtime/Microsoft.UI.Xaml/InlineCollection/InlineCollection.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Documents/InlineCollection/InlineCollection.mux.h"
 #include "runtime/Microsoft.UI.Xaml/Collections/TrackedVector.h"
-#include "runtime/Microsoft.UI.Xaml/TextHighlighter/TextHighlighter.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Documents/TextHighlighter/TextHighlighter.mux.h"
 #include <d2d1_1.h>
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

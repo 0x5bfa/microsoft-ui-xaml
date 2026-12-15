@@ -6,7 +6,7 @@
 #include <array>
 #include <tuple>
 #include "Controls.TeachingTip.mux.g.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TeachingTipTestHooks/TeachingTipTestHooks.mux.h"
+#include "runtime/Microsoft.UI.Private.Controls/TeachingTipTestHooks/TeachingTipTestHooks.mux.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

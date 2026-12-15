@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "runtime/Microsoft.UI.Xaml.Controls/StackLayoutState/StackLayoutState.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/StackLayout/StackLayoutState.mux.h"
 #include "Controls.StackLayout.mux.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

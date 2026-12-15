@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "runtime/Microsoft.UI.Xaml.Controls/ItemCollectionTransitionProvider/ItemCollectionTransitionProvider.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ItemCollectionTransition/ItemCollectionTransitionProvider.mux.h"
 #include "Controls.LinedFlowLayoutItemCollectionTransitionProvider.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
