@@ -90,16 +90,23 @@ unit-test payload for the same configuration to compare their generated code.
 ```cmd
 set Configuration=Debug
 msbuild src\tests\runtime\managed\Projection.csproj /restore /p:Configuration=%Configuration% /p:Platform=x64
-dotnet build src\tests\xamlcompiler\Tests\RegressionProjects\Basic\CSharp\Simple\SimpleCS.csproj -c %Configuration% -p:Platform=x64 -p:DisableXbfGeneration=true
-dotnet build src\tests\xamlcompiler\Tests\RegressionProjects\Basic\CSharp\ConsoleExe\ConsoleExe.csproj -c %Configuration% -p:Platform=x64 -p:DisableXbfGeneration=true
-dotnet build src\tests\xamlcompiler\Tests\RegressionProjects\Basic\CSharp\WinExeAppContainerTrue\WinExeAppContainerTrue.csproj -c %Configuration% -p:Platform=x64 -p:DisableXbfGeneration=true
+dotnet build src\tests\xamlcompiler\Tests\RegressionProjects\Basic\CSharp\Simple\SimpleCS.csproj -c %Configuration% -p:Platform=x64 -p:DisableXbfGeneration=true -m:1 -nr:false
+dotnet build src\tests\xamlcompiler\Tests\RegressionProjects\Basic\CSharp\ConsoleExe\ConsoleExe.csproj -c %Configuration% -p:Platform=x64 -p:DisableXbfGeneration=true -m:1 -nr:false
+dotnet build src\tests\xamlcompiler\Tests\RegressionProjects\Basic\CSharp\WinExeAppContainerTrue\WinExeAppContainerTrue.csproj -c %Configuration% -p:Platform=x64 -p:DisableXbfGeneration=true -m:1 -nr:false
 msbuild src\tests\xamlcompiler\Tests\UnitTests\XamlCompilerUnitTests.csproj /restore /p:Configuration=%Configuration% /p:Platform=x64
 src\tests\xamlcompiler\runtests.cmd /TestCaseFilter:Name~Codegen_BasicCS
 ```
 
 These tests compare the C# sources from both compiler passes with the checked-in
 masters. The console and AppContainer fixtures also check that desktop `Main`
-retains its STA attribute. Omit `DisableXbfGeneration` to exercise XBF generation.
+retains its STA attribute. The build commands release the XAML compiler's MSBuild
+task assembly when each fixture finishes so a later build can update it.
+Omitting `DisableXbfGeneration` also exercises XBF generation and C#/WinRT
+marshalling generation. The pinned XBF generator rejects the named string in
+`SimpleCS` with `WMC0610`. The console and AppContainer fixtures emit XBF, then
+fail with `CSWINRTINTEROPGEN0055` during C#/WinRT marshalling generation.
+To check only their XBF and managed compilation, replace
+`-p:DisableXbfGeneration=true` with `-p:CsWinRTGenerateInteropAssembly=false`.
 The other generated-code baseline and native fixture tests also require built
 regression projects. Cases without current generated output still look for a
 legacy `BuildOutput` tree and fail if their inputs are missing.
