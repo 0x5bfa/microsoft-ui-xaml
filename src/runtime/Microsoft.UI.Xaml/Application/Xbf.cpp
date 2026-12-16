@@ -100,6 +100,12 @@ namespace mux::runtime
 
     template<class T> static Object scalar(Object const& value, Object const& previous = nullptr)
     {
+        if constexpr (std::is_enum_v<T>)
+        {
+            if (auto text = value.try_as<hstring>())
+                return markup::syntax::literal(markup::syntax::type_name(hstring(winrt::name_of<T>())), *text);
+            return value;
+        }
         if constexpr (std::is_same_v<T, xaml::Media::Brush>)
         {
             if (auto color = value.try_as<winrt::Windows::UI::Color>())

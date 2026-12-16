@@ -678,13 +678,13 @@ internal sealed partial class Generator(GenerationInput input)
                     }
                     localSetters.AppendLine("    }");
                 }
-                if (p.Type is "Windows.Foundation.Point" or "Windows.UI.Text.FontWeight" or
+                if ((enumMembers.ContainsKey(p.Type) || p.Type is "Windows.Foundation.Point" or "Windows.UI.Text.FontWeight" or
                     "Microsoft.UI.Xaml.Media.Brush" or "Microsoft.UI.Xaml.Media.FontFamily" or "Microsoft.UI.Xaml.GridLength" or
                     "Microsoft.UI.Xaml.Media.Geometry" or "Microsoft.UI.Xaml.Media.PathGeometry" or
                     "Microsoft.UI.Xaml.Media.PathFigureCollection" or "Microsoft.UI.Xaml.Media.PointCollection" or
                     "Microsoft.UI.Xaml.Media.DoubleCollection" or "Microsoft.UI.Xaml.Media.ImageSource" or
                     "Microsoft.UI.Xaml.Media.Imaging.BitmapImage" or "Windows.Foundation.Uri" or
-                    "Windows.Media.Playback.IMediaPlaybackSource" &&
+                    "Windows.Media.Playback.IMediaPlaybackSource") &&
                     propertyIds.TryGetValue(name + "_" + p.Name, out var id) && id != 0)
                     conversions.AppendLine($"case {id}: return scalar<winrt::{p.Type.Replace(".", "::")}>(value, previous);");
             }
