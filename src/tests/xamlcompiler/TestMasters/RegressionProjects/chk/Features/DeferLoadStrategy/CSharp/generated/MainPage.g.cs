@@ -14,7 +14,7 @@ namespace CSharp
         global::Microsoft.UI.Xaml.Controls.Page, 
         global::Microsoft.UI.Xaml.Markup.IComponentConnector
     {
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private static class XamlBindingSetters
         {
@@ -44,7 +44,7 @@ namespace CSharp
             }
         };
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private partial class MainPage_obj5_Bindings :
             global::Microsoft.UI.Xaml.IDataTemplateExtension,
@@ -86,10 +86,10 @@ namespace CSharp
                 switch(connectionId)
                 {
                     case 5: // MainPage.xaml line 24
-                        this.obj5 = new global::System.WeakReference(global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.StackPanel>(target));
+                        this.obj5 = new global::System.WeakReference((global::Microsoft.UI.Xaml.Controls.StackPanel)target);
                         break;
                     case 8: // MainPage.xaml line 27
-                        this.obj8 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj8 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         // MainPage.xaml line 27
                         if (!isobj8TextDisabled)
                         {
@@ -103,7 +103,7 @@ namespace CSharp
                         break;
                 }
             }
-                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
                         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
                         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target) 
                         {
@@ -159,7 +159,7 @@ namespace CSharp
                         this.initialized = true;
                         break;
                 }
-                this.Update_(global::WinRT.CastExtensions.As<global::CSharp.MainPage>(item), 1 << phase);
+                this.Update_((global::CSharp.MainPage)item, 1 << phase);
             }
 
             public void Recycle()
@@ -210,7 +210,7 @@ namespace CSharp
             {
                 if (newDataRoot != null)
                 {
-                    this.dataRoot = global::WinRT.CastExtensions.As<global::CSharp.MainPage>(newDataRoot);
+                    this.dataRoot = (global::CSharp.MainPage)newDataRoot;
                     return true;
                 }
                 return false;
@@ -247,7 +247,7 @@ namespace CSharp
             }
         }
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private partial class MainPage_obj1_Bindings :
             global::Microsoft.UI.Xaml.Markup.IDataTemplateComponent,
@@ -293,7 +293,7 @@ namespace CSharp
                 switch(connectionId)
                 {
                     case 2: // MainPage.xaml line 15
-                        this.obj2 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Grid>(target);
+                        this.obj2 = (global::Microsoft.UI.Xaml.Controls.Grid)target;
                         // MainPage.xaml line 15
                         if (!isobj2TagDisabled)
                         {
@@ -304,7 +304,7 @@ namespace CSharp
                         }
                         break;
                     case 9: // MainPage.xaml line 16
-                        this.obj9 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                        this.obj9 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                         // MainPage.xaml line 16
                         if (!isobj9ContentDisabled)
                         {
@@ -318,7 +318,7 @@ namespace CSharp
                         break;
                 }
             }
-                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
                         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
                         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target) 
                         {
@@ -391,7 +391,7 @@ namespace CSharp
             {
                 if (newDataRoot != null)
                 {
-                    this.dataRoot = global::WinRT.CastExtensions.As<global::CSharp.MainPage>(newDataRoot);
+                    this.dataRoot = (global::CSharp.MainPage)newDataRoot;
                     return true;
                 }
                 return false;
@@ -453,7 +453,7 @@ namespace CSharp
         /// <summary>
         /// Connect()
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         public void Connect(int connectionId, object target)
         {
@@ -461,29 +461,29 @@ namespace CSharp
             {
             case 2: // MainPage.xaml line 15
                 {
-                    this.MainGrid = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Grid>(target);
+                    this.MainGrid = (global::Microsoft.UI.Xaml.Controls.Grid)target;
                 }
                 break;
             case 3: // MainPage.xaml line 21
                 {
-                    this.contentcontrol = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.ContentControl>(target);
+                    this.contentcontrol = (global::Microsoft.UI.Xaml.Controls.ContentControl)target;
                 }
                 break;
             case 6: // MainPage.xaml line 25
                 {
-                    global::Microsoft.UI.Xaml.Controls.Button element6 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    global::Microsoft.UI.Xaml.Controls.Button element6 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                     ((global::Microsoft.UI.Xaml.Controls.Button)element6).Click += this.Button_Click;
                 }
                 break;
             case 7: // MainPage.xaml line 26
                 {
-                    global::Microsoft.UI.Xaml.Controls.Button element7 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    global::Microsoft.UI.Xaml.Controls.Button element7 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                     ((global::Microsoft.UI.Xaml.Controls.Button)element7).Click += this.deferred_Click;
                 }
                 break;
             case 9: // MainPage.xaml line 16
                 {
-                    this.Button1 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    this.Button1 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                 }
                 break;
             default:
@@ -495,7 +495,7 @@ namespace CSharp
         /// <summary>
         /// UnloadObject(DependencyObject)
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         partial void UnloadObject(global::Microsoft.UI.Xaml.DependencyObject unloadableObject)
         {
@@ -513,7 +513,7 @@ namespace CSharp
         /// <summary>
         /// DisconnectUnloadedObject(int connectionId)
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private void DisconnectUnloadedObject(int connectionId)
         {
@@ -548,7 +548,7 @@ namespace CSharp
         /// <summary>
         /// GetBindingConnector(int connectionId, object target)
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target)
         {

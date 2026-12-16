@@ -45,7 +45,7 @@
 
   <Target Name="InvalidateManagedRegressionCompilerState" BeforeTargets="MarkupCompilePass1"
           DependsOnTargets="RecordManagedRegressionXbfMode"
-          Inputs="$(XamlCompilerExePath);$(XamlCompilerJsonTaskPath);$(IntermediateOutputPath)ManagedRegressionXbfMode.txt;$(MSBuildThisFileFullPath)"
+          Inputs="$(XamlCompilerExePath);$(XamlCompilerJsonTaskPath);$(IntermediateOutputPath)ManagedRegressionXbfMode.txt;$(MSBuildProjectFullPath);$(MSBuildAllProjects);$(MSBuildThisFileFullPath)"
           Outputs="$(IntermediateOutputPath)ManagedRegressionCompiler.stamp">
     <Delete Files="$(XamlSavedStateFilePath)" />
     <Touch Files="$(IntermediateOutputPath)ManagedRegressionCompiler.stamp" AlwaysCreate="true" />

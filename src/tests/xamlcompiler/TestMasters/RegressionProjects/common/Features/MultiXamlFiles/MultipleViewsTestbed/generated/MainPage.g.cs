@@ -20,7 +20,7 @@ namespace MultipleViewsTestbed
         /// <summary>
         /// Connect()
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         public void Connect(int connectionId, object target)
         {
@@ -28,35 +28,35 @@ namespace MultipleViewsTestbed
             {
             case 2: // DeviceFamily-Desktop\MainPage.xaml line 16
                 {
-                    this.DisplayText = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                    this.DisplayText = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                 }
                 break;
             case 3: // DeviceFamily-Desktop\MainPage.xaml line 17
                 {
-                    this.MyControl = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    this.MyControl = (global::Microsoft.UI.Xaml.Controls.Button)target;
                     ((global::Microsoft.UI.Xaml.Controls.Button)this.MyControl).Click += this.MyControl_Click;
                 }
                 break;
             case 5: // MainPage.Portrait.xaml line 16
                 {
-                    this.DisplayText = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                    this.DisplayText = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                 }
                 break;
             case 6: // MainPage.Portrait.xaml line 17
                 {
-                    this.MyControl = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.CheckBox>(target);
+                    this.MyControl = (global::Microsoft.UI.Xaml.Controls.CheckBox)target;
                     ((global::Microsoft.UI.Xaml.Controls.CheckBox)this.MyControl).Checked += this.MyControl_Checked;
                     ((global::Microsoft.UI.Xaml.Controls.CheckBox)this.MyControl).Unchecked += this.MyControl_Checked;
                 }
                 break;
             case 8: // MainPage.xaml line 16
                 {
-                    this.DisplayText = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                    this.DisplayText = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                 }
                 break;
             case 9: // MainPage.xaml line 17
                 {
-                    this.MyControl = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    this.MyControl = (global::Microsoft.UI.Xaml.Controls.Button)target;
                     ((global::Microsoft.UI.Xaml.Controls.Button)this.MyControl).Click += this.MyControl_Click;
                 }
                 break;
@@ -70,7 +70,7 @@ namespace MultipleViewsTestbed
         /// <summary>
         /// GetBindingConnector(int connectionId, object target)
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target)
         {
