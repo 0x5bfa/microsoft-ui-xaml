@@ -7,6 +7,8 @@
 
 namespace mux::runtime
 {
+    void trace_image_color_transform() noexcept;
+
     class DynamicTimelineTrace
     {
     public:

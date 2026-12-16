@@ -4,8 +4,63 @@
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Media.Imaging/BitmapSource/BitmapSource.h"
 #include "runtime/Microsoft.UI.Xaml.Media/ImageSource/ImageSource.h"
+#include "runtime/Microsoft.UI.Xaml.Media/ImageSource/WicColor.h"
+#include "thirdparty/TinyRGB/TinyRGB.h"
+#include "XamlEtw.h"
 #include <shcore.h>
-#include <wincodec.h>
+
+namespace mux::runtime
+{
+    static winrt::com_ptr<IWICColorTransform> wic_color_transform(
+        IWICImagingFactory& factory, IWICBitmapFrameDecode& frame, IWICBitmapSource& pixels) noexcept
+    {
+        UINT count{};
+        if (FAILED(frame.GetColorContexts(0, nullptr, &count)) || !count) return {};
+
+        winrt::com_ptr<IWICColorContext> source;
+        if (FAILED(factory.CreateColorContext(source.put()))) return {};
+        auto context = source.get();
+        WICColorContextType type{};
+        if (FAILED(frame.GetColorContexts(1, &context, &count)) || !count ||
+            FAILED(source->GetType(&type)) || type != WICColorContextProfile) return {};
+
+        // The standard IEC profile and TinyRGB are already in the destination
+        // color space. Only read the profile bytes when its size matches.
+        constexpr UINT standardProfileSize = 3144;
+        UINT length{};
+        if (FAILED(source->GetProfileBytes(0, nullptr, &length))) return {};
+        if (length == standardProfileSize || length == sizeof(s_facebookProfile))
+        {
+            std::array<BYTE, standardProfileSize> profile;
+            if (FAILED(source->GetProfileBytes(length, profile.data(), &length))) return {};
+            if ((length == standardProfileSize && std::memcmp(profile.data() + 0x34, "sRGB", 4) == 0) ||
+                (length == sizeof(s_facebookProfile) && std::memcmp(profile.data(), s_facebookProfile, length) == 0))
+                return {};
+        }
+
+        trace_image_color_transform();
+        winrt::com_ptr<IWICColorContext> destination;
+        winrt::com_ptr<IWICColorTransform> transform;
+        if (FAILED(factory.CreateColorContext(destination.put())) ||
+            FAILED(destination->InitializeFromExifColorSpace(1)) ||
+            FAILED(factory.CreateColorTransformer(transform.put())) ||
+            FAILED(transform->Initialize(&pixels, source.get(), destination.get(), GUID_WICPixelFormat32bppPBGRA)))
+            return {};
+        return transform;
+    }
+
+    winrt::com_ptr<IWICBitmapSource> convert_wic_pixels(
+        IWICImagingFactory& factory, IWICBitmapFrameDecode& frame, IWICBitmapSource& pixels)
+    {
+        if (auto transform = wic_color_transform(factory, frame, pixels))
+            return transform.as<IWICBitmapSource>();
+
+        // Unsupported or malformed color profiles fall back to format conversion.
+        winrt::com_ptr<IWICBitmapSource> converted;
+        winrt::check_hresult(WICConvertBitmapSource(GUID_WICPixelFormat32bppPBGRA, &pixels, converted.put()));
+        return converted;
+    }
+}
 
 namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {
@@ -86,8 +141,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
             pixels = scaler.as<IWICBitmapSource>();
         }
         else result.first = allocate(width, height);
-        com_ptr<IWICBitmapSource> converted;
-        check_hresult(WICConvertBitmapSource(GUID_WICPixelFormat32bppPBGRA, pixels.get(), converted.put()));
+        auto converted = mux::runtime::convert_wic_pixels(*factory.get(), *frame.get(), *pixels.get());
         auto& bitmap = result.first;
         check_hresult(converted->CopyPixels(nullptr, bitmap.width * 4, bitmap.pixels.Length(), bitmap.pixels.data()));
         return result;

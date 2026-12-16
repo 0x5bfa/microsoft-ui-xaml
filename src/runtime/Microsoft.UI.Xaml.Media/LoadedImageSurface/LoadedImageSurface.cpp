@@ -3,13 +3,13 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Media/LoadedImageSurface/LoadedImageSurface.h"
+#include "runtime/Microsoft.UI.Xaml.Media/ImageSource/WicColor.h"
 #include "runtime/Microsoft.UI.Xaml.Media/LoadedImageSourceLoadCompletedEventArgs/LoadedImageSourceLoadCompletedEventArgs.h"
 #include "runtime/Microsoft.UI.Xaml.Media/CompositionTarget/CompositionTarget.h"
 #include "runtime/Microsoft.UI.Xaml.Media/WindowsXamlManager/WindowsXamlManager.h"
 #include "runtime/Microsoft.UI.Xaml.Hosting/DesktopWindowXamlSource/DesktopWindowXamlSource.h"
 #include "runtime/Microsoft.UI.Xaml/Resources/ResourceStream.h"
 #include <shcore.h>
-#include <wincodec.h>
 
 namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {
@@ -99,8 +99,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
             check_hresult(scaler->Initialize(frame.get(), result.width, result.height, WICBitmapInterpolationModeFant));
             pixels = scaler.as<IWICBitmapSource>();
         }
-        com_ptr<IWICBitmapSource> converted;
-        check_hresult(WICConvertBitmapSource(GUID_WICPixelFormat32bppPBGRA, pixels.get(), converted.put()));
+        auto converted = mux::runtime::convert_wic_pixels(*factory.get(), *frame.get(), *pixels.get());
         uint32_t bytes = result.width * result.height * 4;
         result.pixels = streams::Buffer(bytes);
         result.pixels.Length(bytes);

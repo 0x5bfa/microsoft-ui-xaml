@@ -52,6 +52,11 @@ namespace
 
 namespace mux::runtime
 {
+    void trace_image_color_transform() noexcept
+    {
+        TraceImageUsesColorTransformInfo();
+    }
+
     DynamicTimelineTrace::DynamicTimelineTrace() noexcept
     {
         started = EventEnabledDynamicTimelineBegin() && TraceDynamicTimelineBegin_AssumeEnabled() == ERROR_SUCCESS;
