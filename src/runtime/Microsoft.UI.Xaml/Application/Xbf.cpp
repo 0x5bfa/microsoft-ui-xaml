@@ -17,6 +17,7 @@
 #include "runtime/Microsoft.UI.Xaml/DependencyObject/DependencyObject.h"
 #include "runtime/Microsoft.UI.Xaml/FrameworkElement/FrameworkElement.h"
 #include "runtime/Microsoft.UI.Xaml/ResourceDictionary/ResourceDictionary.h"
+#include "runtime/Microsoft.UI.Xaml/Resources/ResourceStream.h"
 #include "runtime/Microsoft.UI.Xaml/Setter/Setter.h"
 #include "runtime/Microsoft.UI.Xaml/VisualState/VisualState.h"
 #include "runtime/Microsoft.UI.Xaml/VisualStateGroup/VisualStateGroup.h"
@@ -27,6 +28,7 @@
 #include "runtime/Microsoft.UI.Xaml.Documents/TextElement/TextElement.h"
 #include "WinUI.projections.g.h"
 #include <winrt/Microsoft.UI.Xaml.Interop.h>
+#include <winrt/Microsoft.Windows.ApplicationModel.Resources.h>
 #include <sstream>
 
 namespace mux::runtime
@@ -1581,6 +1583,51 @@ namespace mux::runtime
 
 namespace winrt::Microsoft::UI::Xaml::implementation
 {
+    namespace
+    {
+        constexpr size_t maxXbfSize = 64 * 1024 * 1024;
+        namespace mrt = winrt::Microsoft::Windows::ApplicationModel::Resources;
+
+        std::vector<uint8_t> read_xbf(std::wstring const& file)
+        {
+            std::ifstream stream(file.c_str(), std::ios::binary | std::ios::ate);
+            if (!stream) throw hresult_error(HRESULT_FROM_WIN32(ERROR_FILE_NOT_FOUND));
+            std::streamoff size = stream.tellg();
+            if (size < 0 || static_cast<uint64_t>(size) > maxXbfSize) throw hresult_invalid_argument();
+            std::vector<uint8_t> bytes(static_cast<size_t>(size));
+            stream.seekg(0);
+            if (!stream.read(reinterpret_cast<char*>(bytes.data()), bytes.size())) throw hresult_invalid_argument();
+            return bytes;
+        }
+
+        mrt::ResourceCandidate find_xbf(std::wstring const& path)
+        {
+            auto name = L"Files" + hstring(path);
+            if (auto candidate = mux::runtime::file_resource(name)) return candidate;
+
+            auto end = path.find(L'/', 1);
+            if (end == path.npos) return nullptr;
+            std::wstring_view component(path.data() + 1, end - 1);
+            auto is_component = [&](std::wstring_view expected)
+            {
+                return CompareStringOrdinal(component.data(), static_cast<int>(component.size()),
+                    expected.data(), static_cast<int>(expected.size()), TRUE) == CSTR_EQUAL;
+            };
+            auto tabular = is_component(L"Microsoft.UI.Xaml.Controls.Tabular");
+            if (!tabular && !is_component(L"Microsoft.UI.Xaml")) return nullptr;
+            try
+            {
+                auto manager = mux::runtime::framework_resource_manager(tabular);
+                return manager ? manager.MainResourceMap().TryGetValue(name) : nullptr;
+            }
+            catch (hresult_error const& error)
+            {
+                if (error.code() == E_OUTOFMEMORY) throw;
+                return nullptr;
+            }
+        }
+    }
+
     void FrameworkElement::DeferTree(Xaml::DependencyObject const& value)
     {
         auto element = value.try_as<Xaml::FrameworkElement>();
@@ -1608,24 +1655,36 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         if (path.empty() || path.front() != L'/' || !path.ends_with(L".xaml") ||
             path.find(L"..") != path.npos || path.find_first_of(L"\\:%") != path.npos ||
             path.find(L"//") != path.npos) throw hresult_invalid_argument();
-        wchar_t buffer[32768];
-        auto length = GetModuleFileNameW(nullptr, buffer, ARRAYSIZE(buffer));
-        if (!length || length >= ARRAYSIZE(buffer)) throw_last_error();
-        std::wstring file(buffer, length);
-        file.resize(file.find_last_of(L'\\'));
-        file += path.substr(0, path.size() - 5) + L".xbf";
-        std::ifstream stream(file.c_str(), std::ios::binary | std::ios::ate);
-        if (!stream) throw hresult_error(HRESULT_FROM_WIN32(ERROR_FILE_NOT_FOUND));
-        auto size = stream.tellg();
-        if (size < 0 || size > 64 * 1024 * 1024) throw hresult_invalid_argument();
-        std::vector<uint8_t> bytes(static_cast<size_t>(size));
-        stream.seekg(0);
-        if (!stream.read(reinterpret_cast<char*>(bytes.data()), bytes.size())) throw hresult_invalid_argument();
         auto loader = std::make_shared<mux::runtime::Xbf>();
         loader->baseUri = uri;
         if (location == Controls::Primitives::ComponentResourceLocation::Nested)
             if (auto end = path.find(L'/', 1); end != path.npos)
                 loader->resourceBase = L"ms-resource://" + hstring(path.substr(0, end)) + L"/Resources/";
+
+        auto xbfPath = path.substr(0, path.size() - 5) + L".xbf";
+        if (auto candidate = find_xbf(xbfPath))
+        {
+            if (candidate.Kind() == mrt::ResourceCandidateKind::EmbeddedData)
+            {
+                auto bytes = candidate.ValueAsBytes();
+                if (bytes.size() > maxXbfSize) throw hresult_invalid_argument();
+                loader->load(component, { std::span<uint8_t const>{ bytes.data(), bytes.size() } });
+                return;
+            }
+            if (candidate.Kind() == mrt::ResourceCandidateKind::FilePath)
+            {
+                auto bytes = read_xbf(std::wstring(candidate.ValueAsString()));
+                loader->load(component, { bytes });
+                return;
+            }
+        }
+
+        wchar_t buffer[32768];
+        auto length = GetModuleFileNameW(nullptr, buffer, ARRAYSIZE(buffer));
+        if (!length || length >= ARRAYSIZE(buffer)) throw_last_error();
+        std::wstring file(buffer, length);
+        file.resize(file.find_last_of(L'\\'));
+        auto bytes = read_xbf(file + xbfPath);
         loader->load(component, { bytes });
     }
 }

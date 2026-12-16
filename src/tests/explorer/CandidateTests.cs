@@ -61,6 +61,7 @@ public sealed class CandidateTests
     [DataRow("hit-test-fixture")]
     [DataRow("easing-samples")]
     [DataRow("archived-xbf")]
+    [DataRow("embedded-xbf")]
     [DataRow("xaml-literal-compatibility")]
     [DataRow("platform-enum-markup")]
     [DataRow("tab-selection")]

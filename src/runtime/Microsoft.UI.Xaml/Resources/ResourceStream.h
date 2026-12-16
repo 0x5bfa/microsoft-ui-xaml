@@ -5,6 +5,10 @@
 
 namespace mux::runtime
 {
+    winrt::Microsoft::Windows::ApplicationModel::Resources::IResourceManager framework_resource_manager(bool tabular);
+
+    winrt::Microsoft::Windows::ApplicationModel::Resources::ResourceCandidate file_resource(winrt::hstring const& name);
+
     winrt::Microsoft::Windows::ApplicationModel::Resources::ResourceCandidate image_resource(
         winrt::Windows::Foundation::Uri const& uri);
 

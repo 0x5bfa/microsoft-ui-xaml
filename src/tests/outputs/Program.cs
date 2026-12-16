@@ -49,7 +49,7 @@ static void CheckRun(string trx)
     foreach (var name in new[] { "values", "appbar-button-properties", "factories", "ownership", "brushes", "tracker", "deferred" })
         expected.Add($"Core (\"{name}\")");
     foreach (var name in new[] { "values", "layout", "input", "automation", "controls", "roots", "path-fixture",
-        "nested-style-fixture", "hit-test-fixture", "easing-samples", "archived-xbf", "xaml-literal-compatibility",
+        "nested-style-fixture", "hit-test-fixture", "easing-samples", "archived-xbf", "embedded-xbf", "xaml-literal-compatibility",
         "platform-enum-markup", "tab-selection", "flyout-light-dismiss", "navigation-overflow" })
         expected.Add($"Integration (\"{name}\")");
     expected.Add("DumpArchivedXbf (\"SampleWithChecksum\",\"XBF 2.0\",\"Microsoft.UI.Xaml.Controls.Canvas\")");

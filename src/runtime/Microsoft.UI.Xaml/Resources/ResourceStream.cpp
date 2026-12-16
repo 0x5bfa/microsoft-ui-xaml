@@ -10,6 +10,8 @@
 
 #pragma comment(lib, "shlwapi.lib")
 
+extern "C" IMAGE_DOS_HEADER __ImageBase;
+
 namespace mux::runtime
 {
     using namespace winrt;
@@ -18,19 +20,45 @@ namespace mux::runtime
     namespace streams = winrt::Windows::Storage::Streams;
     using Stream = streams::IRandomAccessStream;
 
-    mrt::ResourceCandidate image_resource(Uri const& uri)
+    mrt::IResourceManager framework_resource_manager(bool tabular)
     {
-        if (!uri || uri.SchemeName() != L"ms-resource") return nullptr;
+        // Keep the manager, and let MRT select qualifiers on each lookup.
+        thread_local mrt::ResourceManager controls{ nullptr }, table{ nullptr };
+        auto& manager = tabular ? table : controls;
+        if (!manager)
+        {
+            std::wstring path(32768, L'\0');
+            auto size = GetModuleFileNameW(reinterpret_cast<HMODULE>(&__ImageBase), path.data(), static_cast<DWORD>(path.size()));
+            if (!size || size >= path.size()) return nullptr;
+            path.resize(size);
+            auto separator = path.find_last_of(L'\\');
+            if (separator == std::wstring::npos) return nullptr;
+            path.resize(separator + 1);
+            path += tabular ? L"Microsoft.UI.Xaml.Controls.Tabular.pri" : L"Microsoft.UI.Xaml.Controls.pri";
+            if (GetFileAttributesW(path.c_str()) == INVALID_FILE_ATTRIBUTES) return nullptr;
+            manager = mrt::ResourceManager(hstring(path));
+        }
+        return manager;
+    }
+
+    mrt::ResourceCandidate file_resource(hstring const& name)
+    {
         try
         {
             using Request = xaml::implementation::ResourceManagerRequestedEventArgs;
-            return Request::request().MainResourceMap().TryGetValue(uri.AbsoluteUri());
+            return Request::request().MainResourceMap().TryGetValue(name);
         }
         catch (hresult_error const& error)
         {
             if (error.code() == E_OUTOFMEMORY) throw;
             return nullptr;
         }
+    }
+
+    mrt::ResourceCandidate image_resource(Uri const& uri)
+    {
+        if (!uri || uri.SchemeName() != L"ms-resource") return nullptr;
+        return file_resource(uri.AbsoluteUri());
     }
 
     static Stream open_file(wchar_t const* path)

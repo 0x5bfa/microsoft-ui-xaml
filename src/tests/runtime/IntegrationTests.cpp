@@ -5,6 +5,7 @@
 #include "WinUI.enumTypes.g.h"
 #include <winrt/Microsoft.UI.Private.Controls.h>
 #include <winrt/Microsoft.UI.Xaml.Markup.h>
+#include <winrt/Microsoft.Windows.ApplicationModel.Resources.h>
 #include "runtime/Microsoft.UI.Xaml.Controls/Control/Control.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ControlTemplate/ControlTemplate.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/NavigationView/NavigationView.h"
@@ -809,6 +810,54 @@ namespace
             controls::Primitives::ComponentResourceLocation::Application);
         auto background = canvas.Background().as<media::SolidColorBrush>();
         CHECK(background.Color() == Windows::UI::Color{ 255, 0, 128, 0 });
+    }
+
+    void embedded_xbf()
+    {
+        namespace mrt = winrt::Microsoft::Windows::ApplicationModel::Resources;
+        auto xaml = ui::Hosting::WindowsXamlManager::InitializeForCurrentThread();
+        auto app = ui::Application::Current();
+        CHECK(app);
+        wchar_t pri[32768]{};
+        auto length = GetFullPathNameW(L"fixtures\\EmbeddedComponents.pri", ARRAYSIZE(pri), pri, nullptr);
+        CHECK(length && length < ARRAYSIZE(pri));
+        mrt::ResourceManager resources(pri);
+        auto request = app.ResourceManagerRequested(auto_revoke, [&](auto const&, auto const& args)
+        {
+            args.CustomResourceManager(resources);
+        });
+
+        auto map = resources.MainResourceMap();
+        constexpr auto key = L"Files/fixtures/EmbeddedComponent.xbf";
+        auto context = resources.CreateResourceContext();
+        context.QualifierValues().Insert(L"Language", L"en-US");
+        context.QualifierValues().Insert(L"Scale", L"100");
+        auto english = map.TryGetValue(key, context);
+        CHECK(english && english.Kind() == mrt::ResourceCandidateKind::EmbeddedData);
+        context.QualifierValues().Insert(L"Language", L"fr-FR");
+        context.QualifierValues().Insert(L"Scale", L"200");
+        auto french = map.TryGetValue(key, context);
+        CHECK(french && french.Kind() == mrt::ResourceCandidateKind::EmbeddedData);
+        CHECK(!std::ranges::equal(english.ValueAsBytes(), french.ValueAsBytes()));
+
+        // Both variants exist only in the PRI. LoadComponent must use the same
+        // default qualifiers as the application's resource manager.
+        auto selected = map.TryGetValue(key);
+        CHECK(selected && selected.Kind() == mrt::ResourceCandidateKind::EmbeddedData);
+        Windows::Foundation::Uri uri(L"ms-appx:///fixtures/EmbeddedComponent.xaml");
+        if (std::ranges::equal(selected.ValueAsBytes(), english.ValueAsBytes()))
+        {
+            controls::Canvas canvas;
+            ui::Application::LoadComponent(canvas, uri);
+            CHECK(canvas.Background().as<media::SolidColorBrush>().Color() == Windows::UI::Color{ 255, 0, 128, 0 });
+        }
+        else
+        {
+            CHECK(std::ranges::equal(selected.ValueAsBytes(), french.ValueAsBytes()));
+            controls::TextBlock block;
+            ui::Application::LoadComponent(block, uri);
+            CHECK(block.FontStyle() == Windows::UI::Text::FontStyle::Italic);
+        }
     }
 
     void flyout_light_dismiss()
@@ -1816,6 +1865,7 @@ int wmain(int argc, wchar_t** argv) try
     run(L"hit-test-fixture", hit_test_fixture);
     run(L"easing-samples", easing_samples);
     run(L"archived-xbf", archived_xbf);
+    run(L"embedded-xbf", embedded_xbf);
     run(L"xaml-literal-compatibility", xaml_literal_compatibility);
     run(L"platform-enum-markup", platform_enum_markup);
     run(L"tab-selection", tab_selection_with_tear_out);

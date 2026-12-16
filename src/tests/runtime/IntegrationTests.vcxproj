@@ -38,4 +38,15 @@
     <Copy SourceFiles="@(TestPlatform)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
     <Copy SourceFiles="@(RegressionFixture)" DestinationFolder="$(OutDir)fixtures\" SkipUnchangedFiles="true" />
   </Target>
+  <Target Name="BuildEmbeddedXbfFixture" AfterTargets="StageTestPlatform"
+          Inputs="$(MSBuildProjectFullPath);fixtures\EmbeddedXbf.priconfig.xml;fixtures\SampleWithChecksum.xbf;fixtures\PlatformEnumValues.xbf;$(WinUISdkBin)makepri.exe"
+          Outputs="$(OutDir)fixtures\EmbeddedComponents.pri">
+    <PropertyGroup>
+      <_EmbeddedXbfLayout>$(IntDir)EmbeddedXbf\</_EmbeddedXbfLayout>
+    </PropertyGroup>
+    <Copy SourceFiles="fixtures\SampleWithChecksum.xbf;fixtures\PlatformEnumValues.xbf;fixtures\EmbeddedXbf.priconfig.xml"
+          DestinationFiles="$(_EmbeddedXbfLayout)fixtures\en-US\EmbeddedComponent.scale-100.xbf;$(_EmbeddedXbfLayout)fixtures\fr-FR\EmbeddedComponent.scale-200.xbf;$(_EmbeddedXbfLayout)priconfig.xml" />
+    <WriteLinesToFile File="$(_EmbeddedXbfLayout)xaml.resfiles" Lines="fixtures\en-US\EmbeddedComponent.scale-100.xbf;fixtures\fr-FR\EmbeddedComponent.scale-200.xbf" Overwrite="true" />
+    <Exec Command="&quot;$(WinUISdkBin)makepri.exe&quot; new /pr &quot;$(_EmbeddedXbfLayout).&quot; /cf &quot;$(_EmbeddedXbfLayout)priconfig.xml&quot; /in WinUIIntegrationFixtures /of &quot;$(OutDir)fixtures\EmbeddedComponents.pri&quot; /o" />
+  </Target>
 </Project>

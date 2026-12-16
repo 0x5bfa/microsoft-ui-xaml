@@ -3,10 +3,9 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml/Resources/Strings.h"
+#include "runtime/Microsoft.UI.Xaml/Resources/ResourceStream.h"
 #include "runtime/Microsoft.UI.Xaml/ResourceManagerRequestedEventArgs/ResourceManagerRequestedEventArgs.h"
 #include <algorithm>
-
-extern "C" IMAGE_DOS_HEADER __ImageBase;
 
 namespace mux::runtime
 {
@@ -24,28 +23,6 @@ namespace mux::runtime
 
 #include "runtime/Microsoft.UI.Xaml/Resources/StringIds.inc"
 
-        mrt::IResourceManager sidecar(bool tabular)
-        {
-            // The unpackaged layout keeps framework PRIs beside the runtime DLL.
-            // Only cache the manager. The language and application resource context can change.
-            thread_local mrt::ResourceManager controls{ nullptr }, table{ nullptr };
-            auto& manager = tabular ? table : controls;
-            if (!manager)
-            {
-                std::wstring path(32768, L'\0');
-                auto size = GetModuleFileNameW(reinterpret_cast<HMODULE>(&__ImageBase), path.data(), static_cast<DWORD>(path.size()));
-                if (!size || size >= path.size()) return nullptr;
-                path.resize(size);
-                auto separator = path.find_last_of(L'\\');
-                if (separator == std::wstring::npos) return nullptr;
-                path.resize(separator + 1);
-                path += tabular ? L"Microsoft.UI.Xaml.Controls.Tabular.pri" : L"Microsoft.UI.Xaml.Controls.pri";
-                if (GetFileAttributesW(path.c_str()) == INVALID_FILE_ATTRIBUTES) return nullptr;
-                manager = mrt::ResourceManager(hstring(path));
-            }
-            return manager;
-        }
-
         hstring lookup(hstring const& key, std::wstring_view fallback, bool tabular)
         {
             // Ask the application first, including its ResourceManagerRequested override.
@@ -53,7 +30,7 @@ namespace mux::runtime
             {
                 try
                 {
-                    auto manager = standalone ? sidecar(tabular) : Request::request();
+                    auto manager = standalone ? framework_resource_manager(tabular) : Request::request();
                     if (!manager) continue;
                     auto root = manager.MainResourceMap();
                     if (!root) continue;
