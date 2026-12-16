@@ -9,6 +9,7 @@
     <WinUIChannel>Preview</WinUIChannel>
     <WinUIChannel Condition="$(Configuration.EndsWith('Final'))">Final</WinUIChannel>
     <WinUIDebug>$(Configuration.StartsWith('Debug'))</WinUIDebug>
+    <WinUIRoot Condition="'$(WinUIRoot)' == '' and '$(ExperimentalClang)' == 'true'">$(WinUIRepository)artifacts\winui-clang\</WinUIRoot>
     <WinUIRoot Condition="'$(WinUIRoot)' == ''">$(WinUIRepository)artifacts\winui\</WinUIRoot>
     <!-- NuGet may walk project references using the solution platform before
          MSBuild applies the x64 mappings for managed tools and test clients. -->

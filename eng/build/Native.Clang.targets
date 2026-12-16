@@ -1,0 +1,35 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project>
+  <PropertyGroup>
+    <CLToolExe>clang-cl.exe</CLToolExe>
+    <CLToolPath Condition="'$(LLVMInstallDir)' != ''">$(LLVMInstallDir)\bin</CLToolPath>
+    <CLToolPath Condition="'$(CLToolPath)' == '' and Exists('$(VSInstallDir)VC\Tools\Llvm\x64\bin\clang-cl.exe')">$(VSInstallDir)VC\Tools\Llvm\x64\bin</CLToolPath>
+    <CLToolPath Condition="'$(CLToolPath)' == '' and Exists('$(ProgramW6432)\LLVM\bin\clang-cl.exe')">$(ProgramW6432)\LLVM\bin</CLToolPath>
+    <UseMultiToolTask>true</UseMultiToolTask>
+    <MultiProcCL Condition="'$(UseMultiToolTask)' == 'true'">true</MultiProcCL>
+    <EnforceProcessCountAcrossBuilds Condition="'$(EnforceProcessCountAcrossBuilds)' == ''">true</EnforceProcessCountAcrossBuilds>
+    <CL_MPCount Condition="'$(CL_MPCount)' == '' and '$(WinUICompileProcesses)' != ''">$(WinUICompileProcesses)</CL_MPCount>
+    <CL_MPCount Condition="'$(CL_MPCount)' == ''">4</CL_MPCount>
+    <WinUIClangTarget Condition="'$(Platform)' == 'Win32'">i686-pc-windows-msvc</WinUIClangTarget>
+    <WinUIClangTarget Condition="'$(Platform)' == 'x64'">x86_64-pc-windows-msvc</WinUIClangTarget>
+    <WinUIClangTarget Condition="'$(Platform)' == 'ARM64'">aarch64-pc-windows-msvc</WinUIClangTarget>
+    <WinUIClangTarget Condition="'$(Platform)' == 'ARM64EC'">arm64ec-pc-windows-msvc</WinUIClangTarget>
+  </PropertyGroup>
+
+  <Target Name="ConfigureWinUIClang" BeforeTargets="ClCompile">
+    <Error Condition="'$(WinUIClangTarget)' == ''" Text="Select Win32, x64, ARM64, or ARM64EC for the Clang build." />
+    <Error Condition="'$(CLToolPath)' != '' and !Exists('$(CLToolPath)\$(CLToolExe)')"
+           Text="clang-cl.exe was not found in $(CLToolPath). Set LLVMInstallDir to the LLVM installation root." />
+    <PropertyGroup>
+      <WinUIClangFragments>$([MSBuild]::EnsureTrailingSlash('$(IntDir)'))compile-commands\</WinUIClangFragments>
+    </PropertyGroup>
+    <MakeDir Directories="$(WinUIClangFragments)" Condition="'$(ClangDB)' == 'true'" />
+    <ItemGroup>
+      <ClCompile Update="@(ClCompile)">
+        <MultiProcessorCompilation>false</MultiProcessorCompilation>
+        <AdditionalOptions Condition="'$(ClangDB)' != 'true'">--target=$(WinUIClangTarget) %(ClCompile.AdditionalOptions)</AdditionalOptions>
+        <AdditionalOptions Condition="'$(ClangDB)' == 'true'">--target=$(WinUIClangTarget) -clang:-MJ -clang:"$(WinUIClangFragments)%(ClCompile.Filename)%(ClCompile.Extension).json" %(ClCompile.AdditionalOptions)</AdditionalOptions>
+      </ClCompile>
+    </ItemGroup>
+  </Target>
+</Project>

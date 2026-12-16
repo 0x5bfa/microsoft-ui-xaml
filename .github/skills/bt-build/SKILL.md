@@ -55,8 +55,9 @@ all write to `BuildOutput\` with names like:
 | `Microsoft.UI.Xaml.Controls.<flavor>.binlog` | Controls DLL only — narrow fallback                              |
 | `XamlCompilerPrerequisites.<flavor>.binlog`  | compiler tools — not used by bt                                  |
 
-`<flavor>` is `amd64chk`, `arm64fre`, etc.  Single-project builds via
-`msb`/`build-clang` produce `<project>.<flavor>.binlog` next to these.
+`<flavor>` is `amd64chk`, `arm64fre`, etc. Single-project builds via
+`msb` produce `<project>.<flavor>.binlog` next to these. Pass
+`/bl:<path>` to `eng/scripts/tools/build-clang.cmd` to capture a binary log for the current solution.
 
 To pick:
 
