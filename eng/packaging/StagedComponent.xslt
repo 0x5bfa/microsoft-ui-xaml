@@ -22,6 +22,9 @@
     <group targetFramework="native">
       <xsl:copy-of select="*" />
     </group>
+    <group targetFramework="net6.0-windows10.0.17763.0">
+      <xsl:copy-of select="*" />
+    </group>
     <group targetFramework="net10.0-windows10.0.26100">
       <xsl:copy-of select="*" />
     </group>
