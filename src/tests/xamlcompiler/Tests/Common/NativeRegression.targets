@@ -1,0 +1,77 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Import Project="$(CppWinRTBuild)Microsoft.Windows.CppWinRT.targets" Condition="Exists('$(CppWinRTBuild)Microsoft.Windows.CppWinRT.targets')" />
+
+  <UsingTask TaskName="Microsoft.UI.Xaml.Markup.Compiler.IO.InputSerializer" AssemblyFile="$(WinUITools)XamlCompiler.exe" />
+  <UsingTask TaskName="Microsoft.UI.Xaml.Markup.Compiler.IO.OutputDeserializer" AssemblyFile="$(WinUITools)XamlCompiler.exe" />
+
+  <PropertyGroup>
+    <NativeRegressionXamlFeatures>EnableDefaultValidationContextGeneration</NativeRegressionXamlFeatures>
+    <NativeRegressionXamlFeatures Condition="'$(EnableWin32Codegen)' == 'true'">$(NativeRegressionXamlFeatures),EnableWin32Codegen</NativeRegressionXamlFeatures>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <NativeRegressionMarkupPass Include="1" IsPass1="true" />
+    <NativeRegressionMarkupPass Include="2" IsPass1="false" LocalAssembly="$(CppWinRTProjectWinMD)" />
+  </ItemGroup>
+
+  <Target Name="CheckNativeRegressionTools" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(CppWinRTBuild)Microsoft.Windows.CppWinRT.targets')"
+           Text="Restore the C++/WinRT package through WinUI.Compiler.csproj before building this fixture." />
+  </Target>
+
+  <Target Name="RecordNativeRegressionXamlMode">
+    <MakeDir Directories="$(IntDir)" />
+    <WriteLinesToFile File="$(IntDir)XamlMode.txt"
+                      Lines="DisableXbfGeneration=$(DisableXbfGeneration);Features=$(NativeRegressionXamlFeatures)"
+                      Overwrite="true" WriteOnlyWhenDifferent="true" />
+  </Target>
+
+  <Target Name="InvalidateNativeRegressionXaml" DependsOnTargets="RecordNativeRegressionXamlMode"
+          Inputs="$(IntDir)XamlMode.txt;$(WinUITools)XamlCompiler.exe;$(WinUITools)x64\GenXbf.dll;$(MSBuildAllProjects)"
+          Outputs="$(IntDir)XamlCompiler.stamp">
+    <Delete Files="$(IntDir)XamlSaveState.xml" />
+    <Touch Files="$(IntDir)XamlCompiler.stamp" AlwaysCreate="true" />
+  </Target>
+
+  <Target Name="StageNativeRegressionReferences" BeforeTargets="ResolveAssemblyReferences">
+    <!-- mdmerge scans reference directories. Use just the dependency WinMDs supplied to the fixture. -->
+    <Copy SourceFiles="@(NativeRegressionDependency)" DestinationFolder="$(IntDir)references" SkipUnchangedFiles="true" />
+  </Target>
+
+  <Target Name="CompileNativeRegressionXaml" BeforeTargets="BeforeClCompile" DependsOnTargets="Midl;InvalidateNativeRegressionXaml"
+          Outputs="$(IntDir)XamlPass%(NativeRegressionMarkupPass.Identity).out.json">
+    <MakeDir Directories="$(IntDir);$(GeneratedFilesDir)" />
+    <InputSerializer JsonFilePath="$(IntDir)XamlPass%(NativeRegressionMarkupPass.Identity).json"
+                     IsPass1="%(NativeRegressionMarkupPass.IsPass1)" LocalAssembly="%(NativeRegressionMarkupPass.LocalAssembly)"
+                     ProjectPath="$(MSBuildProjectFullPath)" ProjectName="$(RootNamespace)" RootNamespace="$(RootNamespace)"
+                     Language="CppWinRT" LanguageSourceExtension=".cpp" OutputType="$(OutputType)" TargetFileName="$(TargetFileName)"
+                     OutputPath="$(GeneratedFilesDir)" BuildConfiguration="$(Configuration)" XamlPlatform="UWP"
+                     ReferenceAssemblies="@(NativeRegressionXamlReference)" ReferenceAssemblyPaths="@(NativeRegressionReferencePath)"
+                     XamlPages="@(Page)" XamlApplications="@(ApplicationDefinition)" ClIncludeFiles="@(ClInclude)"
+                     CIncludeDirectories="$(MSBuildProjectDirectory)" PrecompiledHeaderFile="$(TestPchName).h"
+                     WindowsSdkPath="$(WinUISdkRoot)" TargetPlatformMinVersion="$(TargetPlatformMinVersion)"
+                     GenXbfPath="$(WinUITools)" DisableXbfGeneration="$(DisableXbfGeneration)" XAMLFingerprint="false" UseVCMetaManaged="false"
+                     FeatureControlFlags="$(NativeRegressionXamlFeatures)"
+                     SavedStateFile="$(IntDir)XamlSaveState.xml" />
+    <Delete Files="$(IntDir)XamlPass%(NativeRegressionMarkupPass.Identity).out.json" />
+    <Exec Command="&quot;$(WinUITools)XamlCompiler.exe&quot; &quot;$(IntDir)XamlPass%(NativeRegressionMarkupPass.Identity).json&quot; &quot;$(IntDir)XamlPass%(NativeRegressionMarkupPass.Identity).out.json&quot;" IgnoreExitCode="true">
+      <Output TaskParameter="ExitCode" PropertyName="NativeRegressionXamlExitCode" />
+    </Exec>
+    <OutputDeserializer JsonFilePath="$(IntDir)XamlPass%(NativeRegressionMarkupPass.Identity).out.json">
+      <Output TaskParameter="GeneratedXbfFiles" ItemName="NativeRegressionXbf" />
+      <Output TaskParameter="GeneratedCodeFiles" ItemName="FileWrites" />
+    </OutputDeserializer>
+    <Error Condition="'$(NativeRegressionXamlExitCode)' != '0'" Text="XAML compiler exited with code $(NativeRegressionXamlExitCode)." />
+    <Copy Condition="'%(NativeRegressionMarkupPass.IsPass1)' == 'false'" SourceFiles="@(NativeRegressionXbf)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true">
+      <Output TaskParameter="CopiedFiles" ItemName="FileWrites" />
+    </Copy>
+  </Target>
+
+  <Target Name="CompileNativeRegressionMetadataProvider" AfterTargets="CppWinRTComputeXamlGeneratedCompileInputs">
+    <ItemGroup>
+      <ClCompile Update="$(XamlMetaDataProviderCpp)" CompilerIteration="" />
+    </ItemGroup>
+  </Target>
+</Project>

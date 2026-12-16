@@ -107,9 +107,39 @@ marshalling generation. The pinned XBF generator rejects the named string in
 fail with `CSWINRTINTEROPGEN0055` during C#/WinRT marshalling generation.
 To check only their XBF and managed compilation, replace
 `-p:DisableXbfGeneration=true` with `-p:CsWinRTGenerateInteropAssembly=false`.
-The other generated-code baseline and native fixture tests also require built
-regression projects. Cases without current generated output still look for a
-legacy `BuildOutput` tree and fail if their inputs are missing.
+
+### Native C++/WinRT fixtures
+
+Build the three basic native fixtures with Visual Studio MSBuild. The projects
+use the in-repo compiler, the current WinUI WinMDs, and the pinned C++/WinRT
+package. Use the same configuration for the fixtures and the unit-test payload.
+
+```cmd
+set Configuration=Debug
+set NativeFixtures=src\tests\xamlcompiler\Tests\RegressionProjects\Basic\CppWinRT
+msbuild "%NativeFixtures%\Simple\SimpleCppWinRT.vcxproj" /restore /p:Configuration=%Configuration% /p:Platform=x64
+msbuild "%NativeFixtures%\NoAppContainerProperty\NoAppContainerPropertyCppWinRT.vcxproj" /p:Configuration=%Configuration% /p:Platform=x64
+msbuild "%NativeFixtures%\EventHandling_968976\EventHandling_968976.vcxproj" /p:Configuration=%Configuration% /p:Platform=x64
+msbuild src\tests\xamlcompiler\Tests\UnitTests\XamlCompilerUnitTests.csproj /restore /p:Configuration=%Configuration% /p:Platform=x64
+src\tests\xamlcompiler\runtests.cmd /TestCaseFilter:"Name=Codegen_BasicCppWinRT|Name=Codegen_BasicCppWinRTNoAppContainerProperty|Name=Codegen_EventHandlingCppWinRT"
+```
+
+Repeat with `DebugFinal`. The generated files are under
+`%WinUIRoot%\x64\%Configuration%\obj\CompilerTests\Basic\CppWinRT`.
+The comparison uses the shared masters and applies any files under
+`TestMasters\RegressionProjects\final` for Final. The Final overrides cover
+channel-specific provider lists and projected interfaces.
+
+The event-handler fixture compiles and links the generated delegate stubs.
+The STA fixture checks the generated `wWinMain` for a project with no
+`AppContainerApplication` property. Both fixtures also produce XBF. The Simple
+fixture builds and compares the source for its named-string cases with XBF
+generation disabled by default. Enabling it reaches WMC0610 at the named
+string in `NamedStrings.xaml`.
+
+The remaining generated-code and native fixture tests require built regression
+projects. Cases without current generated output still look for the legacy
+`BuildOutput` tree.
 
 `TestMSBuildTaskProxy` requires a separate `Microsoft.UI.Xaml.Markup.Compiler.dll`
 beside `UnitTests.dll` and reports an inconclusive result when it is absent.

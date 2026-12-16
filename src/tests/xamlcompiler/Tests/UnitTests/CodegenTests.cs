@@ -105,6 +105,14 @@ namespace UnitTests
                 File.WriteAllText(Path.Combine(actual, "chk.g.cs"), "chk");
                 DiffCodegenFiles(actual, root, target, "chk", null);
 
+                // Final can supply a different baseline for a channel-specific output.
+                string final = Path.Combine(root, "final", target);
+                Directory.CreateDirectory(final);
+                File.WriteAllText(Path.Combine(final, "common.g.cs"), "Final common");
+                File.WriteAllText(Path.Combine(actual, "common.g.cs"), "Final common");
+                DiffCodegenFiles(actual, root, target, "chk", null, isFinal: true);
+                File.WriteAllText(Path.Combine(actual, "common.g.cs"), "common");
+
                 // Switch the generated flavor while keeping the same shared file.
                 File.Delete(Path.Combine(actual, "chk.g.cs"));
                 File.WriteAllText(Path.Combine(actual, "fre.g.cs"), "fre");
@@ -150,12 +158,12 @@ namespace UnitTests
             Assert.IsTrue(failed, $"Expected comparison to fail with '{expectedMessage}'.");
         }
 
-        private static void DiffCodegenFiles(string codegenPath, string mastersRoot, string masterDir, string flavor, List<string> forbiddenLines)
+        private static void DiffCodegenFiles(string codegenPath, string mastersRoot, string masterDir, string flavor, List<string> forbiddenLines, bool isFinal = false)
         {
-            // Each generated path must match exactly once in the union of common and the selected flavor;
-            // extra masters must not survive a rename or deletion.
+            // Final can override an output from the shared or build-flavor masters.
+            // The selected layers must cover the generated file set exactly.
             var masters = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            foreach (string layer in new[] { "common", flavor })
+            foreach (string layer in isFinal ? new[] { "common", flavor, "final" } : new[] { "common", flavor })
             {
                 string directory = Path.Combine(mastersRoot, layer, masterDir);
                 if (Directory.Exists(directory))
@@ -163,9 +171,9 @@ namespace UnitTests
                     foreach (string file in Directory.GetFiles(directory, "*.g.*", SearchOption.AllDirectories))
                     {
                         string relativePath = file.Substring(directory.Length + 1);
-                        Assert.IsFalse(masters.ContainsKey(relativePath),
+                        Assert.IsFalse(layer != "final" && masters.ContainsKey(relativePath),
                             $"Master '{relativePath}' exists in both common and {flavor} for '{masterDir}'.");
-                        masters.Add(relativePath, file);
+                        masters[relativePath] = file;
                     }
                 }
             }
@@ -196,7 +204,7 @@ namespace UnitTests
                 $"'{masterDir}' is not listed in {CodegenTargetsFileName}. Add it there, so that this " +
                 "test and copynewmasters.cmd agree on where its codegen is written.");
 
-            string codegenPath = ResolveCodegenDirectory(codegenDir, out string buildType);
+            string codegenPath = ResolveCodegenDirectory(codegenDir, out string buildType, out bool isFinal);
 
             // Require codegen to actually be there. Without this, a project that failed to build
             // leaves an empty directory behind and the diff below passes over nothing at all,
@@ -205,11 +213,12 @@ namespace UnitTests
             Assert.IsTrue(Directory.Exists(codegenPath) && Directory.EnumerateFiles(codegenPath, "*.g.*", SearchOption.AllDirectories).Any(),
                 $"No codegen in '{codegenPath}'. Build the project behind '{masterDir}' before running this test.");
 
-            DiffCodegenFiles(codegenPath, MastersRoot.Value, masterDir, buildType, forbiddenLines);
+            DiffCodegenFiles(codegenPath, MastersRoot.Value, masterDir, buildType, forbiddenLines, isFinal);
         }
 
-        private static string ResolveCodegenDirectory(string codegenDir, out string buildType)
+        private static string ResolveCodegenDirectory(string codegenDir, out string buildType, out bool isFinal)
         {
+            isFinal = false;
             var output = new DirectoryInfo(TestBinDir).Parent?.Parent;
             if (output != null)
             {
@@ -217,6 +226,7 @@ namespace UnitTests
                 if (Directory.Exists(currentPath))
                 {
                     buildType = output.Name.StartsWith("Release", StringComparison.OrdinalIgnoreCase) ? "fre" : "chk";
+                    isFinal = output.Name.EndsWith("Final", StringComparison.OrdinalIgnoreCase);
                     return currentPath;
                 }
             }

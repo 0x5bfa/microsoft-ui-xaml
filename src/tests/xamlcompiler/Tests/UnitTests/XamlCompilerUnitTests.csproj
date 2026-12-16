@@ -26,8 +26,8 @@
   <ItemGroup>
     <None Include="App.config" />
     <None Include="CodegenTargets.txt;test.runsettings" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="$(WinUIRepository)src\tools\xamlcompiler\Targets\Microsoft.UI.Xaml.Markup.Compiler.interop.targets"
-          Link="Targets\Microsoft.UI.Xaml.Markup.Compiler.interop.targets" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(WinUIRepository)src\tools\xamlcompiler\Targets\Microsoft.UI.Xaml.Markup.Compiler.interop.targets;$(WinUIRepository)src\tools\xamlcompiler\Targets\Microsoft.UI.Xaml.Markup.Compiler.Win32.props"
+          Link="Targets\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="XbfGeneratorTests.cs" />

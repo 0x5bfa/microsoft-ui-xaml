@@ -6,17 +6,9 @@
     <ProjectGuid>{21E7D1DF-7DC6-4C56-B2AB-062730716160}</ProjectGuid>
     <ProjectName>NoAppContainerPropertyCppWinRT</ProjectName>
     <RootNamespace>NoAppContainerProperty</RootNamespace>
-    <!--
-      Win32 desktop app that deliberately does not set AppContainerApplication. Any project that
-      is not an app container must get an STA wWinMain (#11028).
-    -->
-    <DesktopCompatible>true</DesktopCompatible>
-    <ApplicationType>Windows Store</ApplicationType>
-    <ApplicationTypeRevision>10.0</ApplicationTypeRevision>
   </PropertyGroup>
 
-  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
-  <Import Project="$(CommonFilesPath)AppPreamble.cpp.props" />
+  <Import Project="..\..\..\..\Common\NativeRegression.props" />
 
   <ItemDefinitionGroup>
     <ClCompile>
@@ -49,5 +41,5 @@
     </ClCompile>
   </ItemGroup>
 
-  <Import Project="$(CommonFilesPath)AppPostamble.cpp.props" />
+  <Import Project="..\..\..\..\Common\NativeRegression.targets" />
 </Project>

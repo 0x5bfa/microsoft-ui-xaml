@@ -2,6 +2,7 @@
 # Format: <master directory>|<codegen directory>
 # Master directories are relative to TestMasters\RegressionProjects\<common|chk|fre>.
 # Common files appear once under common; flavor-only or differing files are under chk or fre.
+# Builds with a Final configuration apply the overrides under RegressionProjects\final.
 # Codegen directories are $(GeneratedFilesDir) paths relative to the build flavor root.
 # The two paths are independent and do not need matching names.
 # Blank lines and lines starting with # are ignored.
