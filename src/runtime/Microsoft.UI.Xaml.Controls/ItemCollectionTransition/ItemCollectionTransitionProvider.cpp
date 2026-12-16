@@ -2,9 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ItemCollectionTransition/ItemCollectionTransitionProvider.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ItemCollectionTransition/ItemCollectionTransitionProgress.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ItemCollectionTransition/ItemCollectionTransitionCompletedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ItemCollectionTransition/ItemCollectionTransitionProvider.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ItemCollectionTransition/ItemCollectionTransitionProgress.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ItemCollectionTransition/ItemCollectionTransitionCompletedEventArgs.h"
 #include <winrt/Windows.UI.ViewManagement.h>
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

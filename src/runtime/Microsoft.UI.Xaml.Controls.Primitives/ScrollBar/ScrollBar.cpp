@@ -3,9 +3,9 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml/Resources/Strings.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ScrollBar/ScrollBar.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ScrollBar/ScrollEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ScrollBarAutomationPeer/ScrollBarAutomationPeer.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ScrollBar/ScrollBar.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ScrollBar/ScrollEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ScrollBarAutomationPeer/ScrollBarAutomationPeer.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {

@@ -2,14 +2,14 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/SplitMenuFlyoutItem.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyout.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutPresenter.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutItem.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutSubItem.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/SplitMenuFlyoutItem.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyout.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutPresenter.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutItem.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutSubItem.h"
 #include "Controls.Primitives.MenuFlyoutPresenterTemplateSettings.mux.g.h"
 #include "runtime/Microsoft.UI.Xaml/Collections/TrackedVector.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/MenuFlyoutPresenterAutomationPeer/MenuFlyoutPresenterAutomationPeer.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/MenuFlyoutPresenterAutomationPeer/MenuFlyoutPresenterAutomationPeer.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

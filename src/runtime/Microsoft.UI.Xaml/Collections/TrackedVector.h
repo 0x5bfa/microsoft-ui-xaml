@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "runtime/Microsoft.UI.Xaml/DependencyObject/DependencyObject.mux.h"
+#include "runtime/Microsoft.UI.Xaml/DependencyObject/DependencyObject.h"
 
 namespace mux::runtime
 {

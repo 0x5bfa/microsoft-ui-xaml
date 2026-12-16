@@ -2,18 +2,18 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ItemsRepeater/AnchorRequestedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewerView.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewerViewChangingEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ScrollViewerAutomationPeer/ScrollViewerAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ContentControl/ContentControl.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ContentPresenter/ContentPresenter.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/Control/Control.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/RangeBase/RangeBase.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/RangeBase/RangeBaseValueChangedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ScrollContentPresenter/ScrollContentPresenter.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewerViewChangedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ItemsRepeater/AnchorRequestedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewerView.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewerViewChangingEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ScrollViewerAutomationPeer/ScrollViewerAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ContentControl/ContentControl.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ContentPresenter/ContentPresenter.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Control/Control.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/RangeBase/RangeBase.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/RangeBase/RangeBaseValueChangedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ScrollContentPresenter/ScrollContentPresenter.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewer.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewerViewChangedEventArgs.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

@@ -2,12 +2,12 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextBox.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/CandidateWindowBoundsChangedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextCompositionStartedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextCompositionChangedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextCompositionEndedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml/XamlRoot/XamlRoot.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextBox.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/CandidateWindowBoundsChangedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextCompositionStartedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextCompositionChangedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextCompositionEndedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml/XamlRoot/XamlRoot.h"
 
 #include <bit>
 #include <commctrl.h>

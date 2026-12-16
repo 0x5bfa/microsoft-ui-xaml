@@ -2,11 +2,11 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml/ElementSoundPlayer/ElementSoundPlayer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/ListViewBase.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/ItemClickEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ListView/ListViewItem.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/GridView/GridViewItem.mux.h"
+#include "runtime/Microsoft.UI.Xaml/ElementSoundPlayer/ElementSoundPlayer.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/ListViewBase.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/ItemClickEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ListView/ListViewItem.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/GridView/GridViewItem.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

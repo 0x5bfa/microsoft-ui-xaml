@@ -2,9 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ItemsRepeater/ItemsRepeater.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/NonVirtualizingLayout/NonVirtualizingLayoutContext.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/VirtualizingLayout/VirtualizingLayoutContext.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ItemsRepeater/ItemsRepeater.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/NonVirtualizingLayout/NonVirtualizingLayoutContext.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/VirtualizingLayout/VirtualizingLayoutContext.h"
 #include "runtime/winrt/Host.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

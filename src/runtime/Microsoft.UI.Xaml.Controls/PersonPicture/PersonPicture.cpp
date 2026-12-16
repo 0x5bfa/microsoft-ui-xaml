@@ -2,11 +2,11 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/PersonPicture/PersonPicture.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/PersonPicture/PersonPicture.h"
 #include "Controls.PersonPictureTemplateSettings.mux.g.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InfoBar/BarResources.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ProgressBar/ProgressBrushes.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/PersonPictureAutomationPeer/PersonPictureAutomationPeer.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ProgressBar/ProgressBrushes.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/PersonPictureAutomationPeer/PersonPictureAutomationPeer.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

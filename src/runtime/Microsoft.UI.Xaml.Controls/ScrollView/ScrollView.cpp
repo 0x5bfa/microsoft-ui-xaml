@@ -3,9 +3,9 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Private.Controls/MUXControlsTestHooks/ControlTrace.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ScrollView/ScrollView.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ScrollView/ScrollView.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ScrollView/ScrollController.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ScrollPresenter/ScrollPresenter.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ScrollPresenter/ScrollPresenter.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

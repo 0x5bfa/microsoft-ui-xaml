@@ -2,11 +2,11 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TwoPaneView/TwoPaneView.mux.h"
-#include "runtime/Microsoft.UI.Private.Controls/DisplayRegionHelperTestApi/DisplayRegionHelperTestApi.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewer.mux.h"
-#include "runtime/Microsoft.UI.Xaml/VisualState/VisualState.mux.h"
-#include "runtime/Microsoft.UI.Xaml/VisualStateGroup/VisualStateGroup.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TwoPaneView/TwoPaneView.h"
+#include "runtime/Microsoft.UI.Private.Controls/DisplayRegionHelperTestApi/DisplayRegionHelperTestApi.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewer.h"
+#include "runtime/Microsoft.UI.Xaml/VisualState/VisualState.h"
+#include "runtime/Microsoft.UI.Xaml/VisualStateGroup/VisualStateGroup.h"
 #include <winrt/Windows.UI.ViewManagement.h>
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

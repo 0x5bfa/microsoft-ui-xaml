@@ -3,7 +3,7 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml/Resources/Strings.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextBox.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextBox.h"
 #include <spellcheck.h>
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

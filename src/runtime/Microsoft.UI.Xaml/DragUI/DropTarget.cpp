@@ -3,10 +3,10 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml/DragUI/DragConnection.h"
-#include "runtime/Microsoft.UI.Xaml/DragEventArgs/DragEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml/DragUIOverride/DragUIOverride.mux.h"
+#include "runtime/Microsoft.UI.Xaml/DragEventArgs/DragEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml/DragUIOverride/DragUIOverride.h"
 #include "runtime/Microsoft.UI.Xaml/PopupHost/PopupHost.h"
-#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.mux.h"
+#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.h"
 #include "runtime/Microsoft.UI.Xaml/UIElement/Bubbling.h"
 
 namespace mux::runtime::drag

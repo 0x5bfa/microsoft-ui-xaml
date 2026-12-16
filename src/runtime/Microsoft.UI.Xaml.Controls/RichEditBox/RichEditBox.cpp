@@ -2,12 +2,12 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/RichEditBox/RichEditBox.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/RichEditBox/RichEditBoxSelectionChangingEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/RichEditBox/RichEditBoxTextChangingEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextBox.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/RichEditBox/RichEditBox.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/RichEditBox/RichEditBoxSelectionChangingEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/RichEditBox/RichEditBoxTextChangingEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextBox.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextEntry.h"
-#include "runtime/Microsoft.UI.Xaml/RoutedEventArgs/RoutedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml/RoutedEventArgs/RoutedEventArgs.h"
 #include <winrt/Windows.Data.Text.h>
 #include <winrt/Windows.Globalization.h>
 

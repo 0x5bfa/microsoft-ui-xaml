@@ -3,7 +3,7 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Input/XamlUICommand/CommandBindings.h"
-#include "runtime/Microsoft.UI.Xaml.Input/StandardUICommand/StandardUICommand.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Input/StandardUICommand/StandardUICommand.h"
 #include "runtime/Microsoft.UI.Xaml.Input/KeyboardAccelerator/AcceleratorRouting.h"
 #include "runtime/Microsoft.UI.Xaml/Collections/TrackedVector.h"
 

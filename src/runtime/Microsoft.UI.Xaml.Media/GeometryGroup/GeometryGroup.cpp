@@ -3,8 +3,8 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml/Collections/GroupValidation.h"
-#include "runtime/Microsoft.UI.Xaml.Media/GeometryCollection/GeometryCollection.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/GeometryGroup/GeometryGroup.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Media/GeometryCollection/GeometryCollection.h"
+#include "runtime/Microsoft.UI.Xaml.Media/GeometryGroup/GeometryGroup.h"
 
 namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {

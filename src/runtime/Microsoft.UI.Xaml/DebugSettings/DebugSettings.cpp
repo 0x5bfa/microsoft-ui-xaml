@@ -2,10 +2,10 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "DebugSettings.mux.h"
-#include "runtime/Microsoft.UI.Xaml/Application/Application.mux.h"
-#include "runtime/Microsoft.UI.Xaml/BindingFailedEventArgs/BindingFailedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml/XamlResourceReferenceFailedEventArgs/XamlResourceReferenceFailedEventArgs.mux.h"
+#include "DebugSettings.h"
+#include "runtime/Microsoft.UI.Xaml/Application/Application.h"
+#include "runtime/Microsoft.UI.Xaml/BindingFailedEventArgs/BindingFailedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml/XamlResourceReferenceFailedEventArgs/XamlResourceReferenceFailedEventArgs.h"
 
 namespace winrt::Microsoft::UI::Xaml::implementation
 {

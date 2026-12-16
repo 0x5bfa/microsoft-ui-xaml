@@ -2,15 +2,15 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/Hub/Hub.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/Hub/HubSection.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/Hub/HubSectionCollection.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/Hub/HubSectionHeaderClickEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/Hub/SectionsInViewChangedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Hub/Hub.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Hub/HubSection.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Hub/HubSectionCollection.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Hub/HubSectionHeaderClickEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Hub/SectionsInViewChangedEventArgs.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemValues.h"
 #include "runtime/Microsoft.UI.Xaml.Data/CollectionViewSource/ViewList.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/HubAutomationPeer/HubAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/HubSectionAutomationPeer/HubSectionAutomationPeer.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/HubAutomationPeer/HubAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/HubSectionAutomationPeer/HubSectionAutomationPeer.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

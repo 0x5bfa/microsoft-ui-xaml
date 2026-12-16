@@ -3,10 +3,10 @@
 
 #include "Runtime.h"
 
-#include "runtime/Microsoft.UI.Xaml.Controls/Control/Control.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InputValidationError/HasValidationErrorsChangedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Control/Control.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InputValidationError/HasValidationErrorsChangedEventArgs.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InputValidationCommand/InputValidationControl.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InputValidationError/InputValidationErrorEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InputValidationError/InputValidationErrorEventArgs.h"
 #include "runtime/Microsoft.UI.Xaml.Data/CollectionViewSource/ViewList.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation::validation

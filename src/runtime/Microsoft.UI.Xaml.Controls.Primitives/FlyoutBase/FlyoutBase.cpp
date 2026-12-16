@@ -2,13 +2,13 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml/ElementSoundPlayer/ElementSoundPlayer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/Flyout/Flyout.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/FlyoutBase/FlyoutBase.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/FlyoutBase/FlyoutBaseClosingEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.mux.h"
+#include "runtime/Microsoft.UI.Xaml/ElementSoundPlayer/ElementSoundPlayer.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Flyout/Flyout.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/FlyoutBase/FlyoutBase.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/FlyoutBase/FlyoutBaseClosingEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.h"
 #include "runtime/winrt/Host.h"
-#include "runtime/Microsoft.UI.Xaml/XamlRoot/XamlRoot.mux.h"
+#include "runtime/Microsoft.UI.Xaml/XamlRoot/XamlRoot.h"
 
 namespace mux::runtime
 {

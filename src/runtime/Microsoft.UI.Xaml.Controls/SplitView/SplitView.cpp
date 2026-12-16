@@ -2,10 +2,10 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml/ElementSoundPlayer/ElementSoundPlayer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/Control/Control.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/SplitView/SplitView.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/SplitView/SplitViewPaneClosingEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml/ElementSoundPlayer/ElementSoundPlayer.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Control/Control.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/SplitView/SplitView.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/SplitView/SplitViewPaneClosingEventArgs.h"
 #include "Controls.Primitives.SplitViewTemplateSettings.mux.g.h"
 #include "runtime/winrt/Host.h"
 

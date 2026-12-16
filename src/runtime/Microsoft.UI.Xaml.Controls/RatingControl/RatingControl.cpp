@@ -2,10 +2,10 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/RatingControl/RatingControl.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/RatingControlAutomationPeer/RatingControlAutomationPeer.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/RatingControl/RatingControl.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/RatingControlAutomationPeer/RatingControlAutomationPeer.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InfoBar/BarResources.h"
-#include "runtime/Microsoft.UI.Xaml/ElementSoundPlayer/ElementSoundPlayer.mux.h"
+#include "runtime/Microsoft.UI.Xaml/ElementSoundPlayer/ElementSoundPlayer.h"
 #include <winrt/Windows.Globalization.NumberFormatting.h>
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

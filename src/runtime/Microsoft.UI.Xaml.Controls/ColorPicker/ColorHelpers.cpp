@@ -2,7 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ColorPicker/ColorHelpers.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ColorPicker/ColorHelpers.h"
 #include "runtime/Microsoft.UI.Xaml/Resources/Strings.h"
 #include <strsafe.h>
 #include <cerrno>

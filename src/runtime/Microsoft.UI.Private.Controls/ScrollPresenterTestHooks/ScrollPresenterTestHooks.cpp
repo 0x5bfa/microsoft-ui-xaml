@@ -2,13 +2,13 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Private.Controls/ScrollPresenterTestHooks/ScrollPresenterTestHooks.mux.h"
-#include "runtime/Microsoft.UI.Private.Controls/ScrollPresenterTestHooks/ScrollPresenterTestHooksAnchorEvaluatedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Private.Controls/ScrollPresenterTestHooks/ScrollPresenterTestHooksExpressionAnimationStatusChangedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Private.Controls/ScrollPresenterTestHooks/ScrollPresenterTestHooksInteractionSourcesChangedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ScrollPresenter/ScrollingScrollCompletedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ScrollPresenter/ScrollingZoomCompletedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/SnapPointBase/SnapPointBase.mux.h"
+#include "runtime/Microsoft.UI.Private.Controls/ScrollPresenterTestHooks/ScrollPresenterTestHooks.h"
+#include "runtime/Microsoft.UI.Private.Controls/ScrollPresenterTestHooks/ScrollPresenterTestHooksAnchorEvaluatedEventArgs.h"
+#include "runtime/Microsoft.UI.Private.Controls/ScrollPresenterTestHooks/ScrollPresenterTestHooksExpressionAnimationStatusChangedEventArgs.h"
+#include "runtime/Microsoft.UI.Private.Controls/ScrollPresenterTestHooks/ScrollPresenterTestHooksInteractionSourcesChangedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ScrollPresenter/ScrollingScrollCompletedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ScrollPresenter/ScrollingZoomCompletedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/SnapPointBase/SnapPointBase.h"
 
 namespace winrt::Microsoft::UI::Private::Controls::implementation
 {

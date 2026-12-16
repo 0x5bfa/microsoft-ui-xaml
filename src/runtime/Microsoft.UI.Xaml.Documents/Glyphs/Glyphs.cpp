@@ -2,8 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Documents/Glyphs/Glyphs.mux.h"
-#include "runtime/Microsoft.UI.Xaml/FrameworkElement/FrameworkElement.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Documents/Glyphs/Glyphs.h"
+#include "runtime/Microsoft.UI.Xaml/FrameworkElement/FrameworkElement.h"
 #include <appmodel.h>
 #include <charconv>
 #include <cwctype>

@@ -3,7 +3,7 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml/Resources/Strings.h"
-#include "runtime/Microsoft.UI.Xaml/ResourceManagerRequestedEventArgs/ResourceManagerRequestedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml/ResourceManagerRequestedEventArgs/ResourceManagerRequestedEventArgs.h"
 #include <algorithm>
 
 extern "C" IMAGE_DOS_HEADER __ImageBase;

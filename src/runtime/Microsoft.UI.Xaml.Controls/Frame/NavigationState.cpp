@@ -3,8 +3,8 @@
 
 #include "Runtime.h"
 #include "NavigationState.h"
-#include "runtime/Microsoft.UI.Xaml/Application/Application.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Navigation/PageStackEntry/PageStackEntry.mux.h"
+#include "runtime/Microsoft.UI.Xaml/Application/Application.h"
+#include "runtime/Microsoft.UI.Xaml.Navigation/PageStackEntry/PageStackEntry.h"
 #include "runtime/Microsoft.UI.Xaml.XamlTypeInfo/Metadata/Metadata.h"
 #include <charconv>
 

@@ -3,8 +3,8 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Input/KeyboardAccelerator/AcceleratorRouting.h"
-#include "runtime/Microsoft.UI.Xaml.Input/KeyboardAccelerator/KeyboardAccelerator.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Input/KeyboardAcceleratorInvokedEventArgs/KeyboardAcceleratorInvokedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Input/KeyboardAccelerator/KeyboardAccelerator.h"
+#include "runtime/Microsoft.UI.Xaml.Input/KeyboardAcceleratorInvokedEventArgs/KeyboardAcceleratorInvokedEventArgs.h"
 #include "runtime/Microsoft.UI.Xaml.Input/XamlUICommand/CommandResources.h"
 
 namespace winrt::Microsoft::UI::Xaml::Input::implementation

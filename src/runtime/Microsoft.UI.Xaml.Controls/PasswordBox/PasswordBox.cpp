@@ -3,12 +3,12 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml/Resources/Strings.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/PasswordBox/PasswordBox.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/PasswordBox/PasswordBoxPasswordChangingEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/PasswordBox/PasswordBox.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/PasswordBox/PasswordBoxPasswordChangingEventArgs.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextEntry.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemValues.h"
-#include "runtime/Microsoft.UI.Xaml/RoutedEventArgs/RoutedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/PasswordBoxAutomationPeer/PasswordBoxAutomationPeer.mux.h"
+#include "runtime/Microsoft.UI.Xaml/RoutedEventArgs/RoutedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/PasswordBoxAutomationPeer/PasswordBoxAutomationPeer.h"
 #include <dpapi.h>
 #include <UIAutomation.h>
 

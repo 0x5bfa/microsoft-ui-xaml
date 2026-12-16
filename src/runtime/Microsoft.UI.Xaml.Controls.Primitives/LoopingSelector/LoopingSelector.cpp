@@ -2,11 +2,11 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/Control/Control.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/LoopingSelector/LoopingSelector.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/LoopingSelectorItem/LoopingSelectorItem.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/LoopingSelectorPanel/LoopingSelectorPanel.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/Selector/SelectionChangedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Control/Control.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/LoopingSelector/LoopingSelector.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/LoopingSelectorItem/LoopingSelectorItem.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/LoopingSelectorPanel/LoopingSelectorPanel.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/Selector/SelectionChangedEventArgs.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemValues.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation

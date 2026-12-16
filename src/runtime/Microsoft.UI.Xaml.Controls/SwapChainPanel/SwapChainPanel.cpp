@@ -2,9 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/SwapChainPanel/SwapChainPanel.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/WindowsXamlManager/WindowsXamlManager.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Hosting/DesktopWindowXamlSource/DesktopWindowXamlSource.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/SwapChainPanel/SwapChainPanel.h"
+#include "runtime/Microsoft.UI.Xaml.Media/WindowsXamlManager/WindowsXamlManager.h"
+#include "runtime/Microsoft.UI.Xaml.Hosting/DesktopWindowXamlSource/DesktopWindowXamlSource.h"
 #include <winrt/Microsoft.UI.Composition.Interop.h>
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

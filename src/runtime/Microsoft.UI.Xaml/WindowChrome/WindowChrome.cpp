@@ -2,11 +2,11 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml/WindowChrome/WindowChrome.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/WindowsXamlManager/WindowsXamlManager.mux.h"
+#include "runtime/Microsoft.UI.Xaml/WindowChrome/WindowChrome.h"
+#include "runtime/Microsoft.UI.Xaml.Media/WindowsXamlManager/WindowsXamlManager.h"
 #include "runtime/Microsoft.UI.Xaml/PopupHost/PopupHost.h"
-#include "runtime/Microsoft.UI.Xaml/XamlRoot/XamlRoot.mux.h"
-#include "runtime/Microsoft.UI.Xaml/XamlRootChangedEventArgs/XamlRootChangedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml/XamlRoot/XamlRoot.h"
+#include "runtime/Microsoft.UI.Xaml/XamlRootChangedEventArgs/XamlRootChangedEventArgs.h"
 
 namespace winrt::Microsoft::UI::Xaml::implementation
 {

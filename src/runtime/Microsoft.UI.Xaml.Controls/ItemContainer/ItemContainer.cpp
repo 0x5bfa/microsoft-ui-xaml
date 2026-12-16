@@ -3,11 +3,11 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Private.Controls/MUXControlsTestHooks/ControlTrace.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ItemContainer/ItemContainer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ItemContainer/ItemContainerInvokedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ItemContainerAutomationPeer/ItemContainerAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml/VisualState/VisualState.mux.h"
-#include "runtime/Microsoft.UI.Xaml/VisualStateGroup/VisualStateGroup.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ItemContainer/ItemContainer.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ItemContainer/ItemContainerInvokedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ItemContainerAutomationPeer/ItemContainerAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml/VisualState/VisualState.h"
+#include "runtime/Microsoft.UI.Xaml/VisualStateGroup/VisualStateGroup.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InfoBar/BarResources.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

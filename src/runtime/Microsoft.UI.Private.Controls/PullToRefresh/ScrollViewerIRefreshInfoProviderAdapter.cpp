@@ -2,9 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Private.Controls/PullToRefresh/ScrollViewerIRefreshInfoProviderAdapter.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/PullToRefresh/RefreshInteractionRatioChangedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.mux.h"
+#include "runtime/Microsoft.UI.Private.Controls/PullToRefresh/ScrollViewerIRefreshInfoProviderAdapter.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/PullToRefresh/RefreshInteractionRatioChangedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.h"
 #include "runtime/Microsoft.UI.Xaml/Collections/CollectionEvent.h"
 
 namespace winrt::Microsoft::UI::Private::Controls::implementation

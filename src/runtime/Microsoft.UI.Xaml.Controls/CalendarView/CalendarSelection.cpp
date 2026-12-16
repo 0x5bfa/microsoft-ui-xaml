@@ -2,9 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml/ElementSoundPlayer/ElementSoundPlayer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/CalendarView/CalendarView.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/CalendarView/CalendarViewSelectedDatesChangedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml/ElementSoundPlayer/ElementSoundPlayer.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/CalendarView/CalendarView.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/CalendarView/CalendarViewSelectedDatesChangedEventArgs.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/DatePicker/PickerCalendar.h"
 #include "Controls.Primitives.CalendarViewTemplateSettings.mux.g.h"
 

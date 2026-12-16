@@ -2,8 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ComboBox/ComboBox.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ComboBox/ComboBoxTextSubmittedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ComboBox/ComboBox.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ComboBox/ComboBoxTextSubmittedEventArgs.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemValues.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

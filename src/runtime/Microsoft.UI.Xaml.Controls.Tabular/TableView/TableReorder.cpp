@@ -3,11 +3,11 @@
 
 #include "Runtime.h"
 #ifdef MUX_PRERELEASE
-#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableView/TableView.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewColumn/TableViewColumn.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewColumnHeader/TableViewColumnHeader.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableView/TableViewColumnReorderedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Private.Controls/TableViewTestHooks/TableViewTestHooks.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableView/TableView.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewColumn/TableViewColumn.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewColumnHeader/TableViewColumnHeader.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableView/TableViewColumnReorderedEventArgs.h"
+#include "runtime/Microsoft.UI.Private.Controls/TableViewTestHooks/TableViewTestHooks.h"
 #endif
 
 #ifdef MUX_PRERELEASE

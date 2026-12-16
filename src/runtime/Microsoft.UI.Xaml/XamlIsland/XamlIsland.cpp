@@ -2,8 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml/XamlIsland/XamlIsland.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/WindowsXamlManager/WindowsXamlManager.mux.h"
+#include "runtime/Microsoft.UI.Xaml/XamlIsland/XamlIsland.h"
+#include "runtime/Microsoft.UI.Xaml.Media/WindowsXamlManager/WindowsXamlManager.h"
 
 namespace winrt::Microsoft::UI::Xaml::implementation
 {

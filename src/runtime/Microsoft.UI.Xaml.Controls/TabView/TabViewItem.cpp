@@ -2,11 +2,11 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TabView/TabViewItem.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TabView/TabView.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TabView/TabViewItem.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TabView/TabView.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InfoBar/BarResources.h"
-#include "runtime/Microsoft.UI.Xaml/VisualState/VisualState.mux.h"
-#include "runtime/Microsoft.UI.Xaml/VisualStateGroup/VisualStateGroup.mux.h"
+#include "runtime/Microsoft.UI.Xaml/VisualState/VisualState.h"
+#include "runtime/Microsoft.UI.Xaml/VisualStateGroup/VisualStateGroup.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

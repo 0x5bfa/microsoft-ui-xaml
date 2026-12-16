@@ -3,16 +3,16 @@
 
 #include "Runtime.h"
 #include <winrt/Windows.System.h>
-#include "runtime/Microsoft.UI.Xaml.Controls/TextBlock/TextBlock.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/TextBlockAutomationPeer/TextBlockAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/RichTextBlock/RichTextBlock.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/RichTextBlockAutomationPeer/RichTextBlockAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/RichTextBlock/RichTextBlockOverflow.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/RichTextBlockOverflowAutomationPeer/RichTextBlockOverflowAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/Image/Image.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ImageAutomationPeer/ImageAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/HyperlinkButton/HyperlinkButton.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/HyperlinkButtonAutomationPeer/HyperlinkButtonAutomationPeer.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TextBlock/TextBlock.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/TextBlockAutomationPeer/TextBlockAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/RichTextBlock/RichTextBlock.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/RichTextBlockAutomationPeer/RichTextBlockAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/RichTextBlock/RichTextBlockOverflow.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/RichTextBlockOverflowAutomationPeer/RichTextBlockOverflowAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Image/Image.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ImageAutomationPeer/ImageAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/HyperlinkButton/HyperlinkButton.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/HyperlinkButtonAutomationPeer/HyperlinkButtonAutomationPeer.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

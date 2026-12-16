@@ -2,9 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Hosting/ElementCompositionPreview/ElementCompositionPreview.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Hosting/ElementCompositionPreview/ElementCompositionPreview.h"
 #include "runtime/Microsoft.UI.Xaml.Hosting/ElementCompositionPreview/CompositionState.h"
-#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.mux.h"
+#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.h"
 
 namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
 {

@@ -2,9 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Private.Media/RevealTestApi/RevealTestApi.mux.h"
-#include "runtime/Microsoft.UI.Private.Media/RevealBorderLight/RevealBorderLight.mux.h"
-#include "runtime/Microsoft.UI.Private.Media/RevealHoverLight/RevealHoverLight.mux.h"
+#include "runtime/Microsoft.UI.Private.Media/RevealTestApi/RevealTestApi.h"
+#include "runtime/Microsoft.UI.Private.Media/RevealBorderLight/RevealBorderLight.h"
+#include "runtime/Microsoft.UI.Private.Media/RevealHoverLight/RevealHoverLight.h"
 
 namespace winrt::Microsoft::UI::Private::Media::implementation
 {

@@ -2,10 +2,10 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/SplitButton/SplitButton.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/DropDownButtonAutomationPeer/DropDownButtonAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/SplitButtonAutomationPeer/SplitButtonAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ToggleSplitButtonAutomationPeer/ToggleSplitButtonAutomationPeer.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/SplitButton/SplitButton.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/DropDownButtonAutomationPeer/DropDownButtonAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/SplitButtonAutomationPeer/SplitButtonAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ToggleSplitButtonAutomationPeer/ToggleSplitButtonAutomationPeer.h"
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {

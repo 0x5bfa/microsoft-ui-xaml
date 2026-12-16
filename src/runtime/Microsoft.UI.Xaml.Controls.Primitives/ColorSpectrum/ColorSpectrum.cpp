@@ -2,13 +2,13 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ColorSpectrum/ColorSpectrum.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ColorPicker/ColorChangedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ColorSpectrumAutomationPeer/ColorSpectrumAutomationPeer.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ColorSpectrum/ColorSpectrum.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ColorPicker/ColorChangedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ColorSpectrumAutomationPeer/ColorSpectrumAutomationPeer.h"
 #include <winrt/Windows.System.Threading.h>
-#include "runtime/Microsoft.UI.Private.Controls/SpectrumBrush/SpectrumBrush.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Shapes/Rectangle/Rectangle.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Shapes/Ellipse/Ellipse.mux.h"
+#include "runtime/Microsoft.UI.Private.Controls/SpectrumBrush/SpectrumBrush.h"
+#include "runtime/Microsoft.UI.Xaml.Shapes/Rectangle/Rectangle.h"
+#include "runtime/Microsoft.UI.Xaml.Shapes/Ellipse/Ellipse.h"
 #include <numbers>
 #include <shcore.h>
 #include <shlwapi.h>

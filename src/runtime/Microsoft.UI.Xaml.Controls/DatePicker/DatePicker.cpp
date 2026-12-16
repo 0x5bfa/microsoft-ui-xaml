@@ -2,13 +2,13 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml/Phone/Phone.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/DatePicker/DatePicker.mux.h"
+#include "runtime/Microsoft.UI.Xaml/Phone/Phone.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/DatePicker/DatePicker.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/DatePicker/PickerCalendar.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/DatePicker/DatePickerValueChangedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/DatePicker/DatePickerSelectedValueChangedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/DatePicker/DatePickerValueChangedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/DatePicker/DatePickerSelectedValueChangedEventArgs.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemValues.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/DatePickerAutomationPeer/DatePickerAutomationPeer.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/DatePickerAutomationPeer/DatePickerAutomationPeer.h"
 #include "runtime/Microsoft.UI.Xaml.Input/XamlUICommand/CommandResources.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

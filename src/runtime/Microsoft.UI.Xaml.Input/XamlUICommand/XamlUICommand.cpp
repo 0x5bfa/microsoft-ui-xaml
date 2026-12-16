@@ -2,9 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Input/XamlUICommand/XamlUICommand.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Input/CanExecuteRequestedEventArgs/CanExecuteRequestedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Input/ExecuteRequestedEventArgs/ExecuteRequestedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Input/XamlUICommand/XamlUICommand.h"
+#include "runtime/Microsoft.UI.Xaml.Input/CanExecuteRequestedEventArgs/CanExecuteRequestedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Input/ExecuteRequestedEventArgs/ExecuteRequestedEventArgs.h"
 #include "runtime/Microsoft.UI.Xaml/Collections/TrackedVector.h"
 
 namespace winrt::Microsoft::UI::Xaml::Input::implementation

@@ -3,17 +3,17 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Private.Controls/MUXControlsTestHooks/ControlTrace.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TabView/TabView.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TabView/TabView.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InfoBar/BarResources.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TabView/TabViewItem.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/TabViewListView/TabViewListView.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TabView/TabViewTabCloseRequestedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TabView/TabViewTabDragStartingEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TabView/TabViewTabDragCompletedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TabView/TabViewTabDroppedOutsideEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ItemCollection/ItemCollection.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TabView/TabViewItem.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/TabViewListView/TabViewListView.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TabView/TabViewTabCloseRequestedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TabView/TabViewTabDragStartingEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TabView/TabViewTabDragCompletedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TabView/TabViewTabDroppedOutsideEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ItemCollection/ItemCollection.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemValues.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/Selector/SelectionChangedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/Selector/SelectionChangedEventArgs.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

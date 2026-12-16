@@ -2,10 +2,10 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TreeView/TreeViewList.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TreeView/TreeView.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TreeView/TreeViewItem.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/DragItemsCompletedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TreeView/TreeViewList.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TreeView/TreeView.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TreeView/TreeViewItem.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/DragItemsCompletedEventArgs.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

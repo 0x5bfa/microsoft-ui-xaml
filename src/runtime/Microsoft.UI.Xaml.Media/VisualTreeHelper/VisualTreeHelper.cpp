@@ -2,11 +2,11 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Media/VisualTreeHelper/VisualTreeHelper.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Input/FocusManager/FocusManager.mux.h"
-#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Shapes/Shape/Shape.mux.h"
-#include "runtime/Microsoft.UI.Xaml/XamlRoot/XamlRoot.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Media/VisualTreeHelper/VisualTreeHelper.h"
+#include "runtime/Microsoft.UI.Xaml.Input/FocusManager/FocusManager.h"
+#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.h"
+#include "runtime/Microsoft.UI.Xaml.Shapes/Shape/Shape.h"
+#include "runtime/Microsoft.UI.Xaml/XamlRoot/XamlRoot.h"
 
 namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {

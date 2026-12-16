@@ -2,10 +2,10 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ItemsView/ItemsView.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/SelectionModel/SelectionModel.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ItemsView/ItemsViewItemInvokedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ItemsViewAutomationPeer/ItemsViewAutomationPeer.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ItemsView/ItemsView.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/SelectionModel/SelectionModel.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ItemsView/ItemsViewItemInvokedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ItemsViewAutomationPeer/ItemsViewAutomationPeer.h"
 #include "Controls.ItemsViewSelectionChangedEventArgs.mux.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

@@ -2,13 +2,13 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Media.Animation/Transition/Transition.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/ListViewBase.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ListView/ListViewItem.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/GridView/GridViewItem.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/DragItemsStartingEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/DragItemsCompletedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ItemCollection/ItemCollection.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Media.Animation/Transition/Transition.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/ListViewBase.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ListView/ListViewItem.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/GridView/GridViewItem.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/DragItemsStartingEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/DragItemsCompletedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ItemCollection/ItemCollection.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemValues.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

@@ -2,9 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/WebView2AutomationPeer/WebView2AutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/WebView2/WebView2.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/WebView2/WebView2Interop.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/WebView2AutomationPeer/WebView2AutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/WebView2/WebView2.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/WebView2/WebView2Interop.h"
 #include <UIAutomationCore.h>
 #include <UIAutomationCoreApi.h>
 

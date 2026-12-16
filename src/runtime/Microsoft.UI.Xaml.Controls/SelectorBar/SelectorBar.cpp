@@ -3,8 +3,8 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Private.Controls/MUXControlsTestHooks/ControlTrace.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/SelectorBar/SelectorBar.mux.h"
-#include "runtime/Microsoft.UI.Private.Controls/SelectorBarTestHooks/SelectorBarTestHooks.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/SelectorBar/SelectorBar.h"
+#include "runtime/Microsoft.UI.Private.Controls/SelectorBarTestHooks/SelectorBarTestHooks.h"
 #include "runtime/Microsoft.UI.Xaml/Collections/TrackedVector.h"
 #include "runtime/Microsoft.UI.Xaml/Collections/CollectionEvent.h"
 #include "Controls.SelectorBarSelectionChangedEventArgs.mux.g.h"

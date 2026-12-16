@@ -2,8 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "MonochromaticOverlayPresenter.mux.h"
-#include "runtime/Microsoft.UI.Private.Composition.Effects/CompositionEffects/CompositionEffects.mux.h"
+#include "MonochromaticOverlayPresenter.h"
+#include "runtime/Microsoft.UI.Private.Composition.Effects/CompositionEffects/CompositionEffects.h"
 #include "runtime/winrt/Host.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation

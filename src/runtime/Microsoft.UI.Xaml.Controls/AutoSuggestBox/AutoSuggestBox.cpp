@@ -2,13 +2,13 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/AutoSuggestBox/AutoSuggestBox.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/AutoSuggestBox/AutoSuggestBoxQuerySubmittedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/AutoSuggestBox/AutoSuggestBoxSuggestionChosenEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/AutoSuggestBox/AutoSuggestBoxTextChangedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/AutoSuggestBox/AutoSuggestBox.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/AutoSuggestBox/AutoSuggestBoxQuerySubmittedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/AutoSuggestBox/AutoSuggestBoxSuggestionChosenEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/AutoSuggestBox/AutoSuggestBoxTextChangedEventArgs.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemValues.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextEntry.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/AutoSuggestBoxAutomationPeer/AutoSuggestBoxAutomationPeer.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/AutoSuggestBoxAutomationPeer/AutoSuggestBoxAutomationPeer.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

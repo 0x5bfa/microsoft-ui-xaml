@@ -3,9 +3,9 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml/UIElement/ManipulationGesture.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ScrollPresenter/ScrollPresenter.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewerView.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ScrollPresenter/ScrollPresenter.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewer.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewerView.h"
 
 namespace mux::runtime
 {

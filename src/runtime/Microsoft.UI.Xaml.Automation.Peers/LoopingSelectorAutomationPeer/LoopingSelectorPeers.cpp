@@ -2,14 +2,14 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/LoopingSelector/LoopingSelector.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/LoopingSelectorItem/LoopingSelectorItem.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/AutomationPeer/AutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/FrameworkElementAutomationPeer/FrameworkElementAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/LoopingSelectorAutomationPeer/LoopingSelectorAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/LoopingSelectorItemAutomationPeer/LoopingSelectorItemAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/LoopingSelectorItemDataAutomationPeer/LoopingSelectorItemDataAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/LoopingSelector/LoopingSelector.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/LoopingSelectorItem/LoopingSelectorItem.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/AutomationPeer/AutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/FrameworkElementAutomationPeer/FrameworkElementAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/LoopingSelectorAutomationPeer/LoopingSelectorAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/LoopingSelectorItemAutomationPeer/LoopingSelectorItemAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/LoopingSelectorItemDataAutomationPeer/LoopingSelectorItemDataAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemValues.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation

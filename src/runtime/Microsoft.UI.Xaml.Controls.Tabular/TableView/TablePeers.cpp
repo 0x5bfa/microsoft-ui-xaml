@@ -2,19 +2,19 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/FrameworkElementAutomationPeer/FrameworkElementAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/FrameworkElementAutomationPeer/FrameworkElementAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.h"
 #include "runtime/winrt/Host.h"
 #ifdef MUX_PRERELEASE
-#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableView/TableView.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewAutomationPeer/TableViewAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewCellAutomationPeer/TableViewCellAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewColumnHeader/TableViewColumnHeader.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewColumnHeaderAutomationPeer/TableViewColumnHeaderAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewGroupHeader/TableViewGroupHeader.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewGroupHeaderAutomationPeer/TableViewGroupHeaderAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewRow/TableViewRow.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewRowAutomationPeer/TableViewRowAutomationPeer.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableView/TableView.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewAutomationPeer/TableViewAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewCellAutomationPeer/TableViewCellAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewColumnHeader/TableViewColumnHeader.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewColumnHeaderAutomationPeer/TableViewColumnHeaderAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewGroupHeader/TableViewGroupHeader.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewGroupHeaderAutomationPeer/TableViewGroupHeaderAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewRow/TableViewRow.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewRowAutomationPeer/TableViewRowAutomationPeer.h"
 #endif
 
 #ifdef MUX_PRERELEASE

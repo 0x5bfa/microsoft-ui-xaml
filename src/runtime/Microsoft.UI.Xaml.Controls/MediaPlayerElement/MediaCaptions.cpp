@@ -2,8 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/MediaPlayerElement/MediaPlayerElement.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/MediaTransportControls/MediaTransportControls.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/MediaPlayerElement/MediaPlayerElement.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/MediaTransportControls/MediaTransportControls.h"
 #include <winrt/Microsoft.UI.Xaml.Documents.h>
 #include <winrt/Windows.Graphics.Imaging.h>
 #include <winrt/Windows.Media.ClosedCaptioning.h>

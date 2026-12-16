@@ -3,14 +3,14 @@
 
 #include "Runtime.h"
 #include "runtime/winrt/AlphaMask.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TextBlock/IsTextTrimmedChangedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TextBlock/TextBlock.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/FontFamily/FontFamily.mux.h"
-#include "runtime/Microsoft.UI.Xaml/FrameworkElement/FrameworkElement.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TextBlock/IsTextTrimmedChangedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TextBlock/TextBlock.h"
+#include "runtime/Microsoft.UI.Xaml.Media/FontFamily/FontFamily.h"
+#include "runtime/Microsoft.UI.Xaml/FrameworkElement/FrameworkElement.h"
 #include "runtime/winrt/Host.h"
-#include "runtime/Microsoft.UI.Xaml.Documents/InlineCollection/InlineCollection.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Documents/InlineCollection/InlineCollection.h"
 #include "runtime/Microsoft.UI.Xaml/Collections/TrackedVector.h"
-#include "runtime/Microsoft.UI.Xaml.Documents/TextHighlighter/TextHighlighter.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Documents/TextHighlighter/TextHighlighter.h"
 #include <d2d1_1.h>
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

@@ -2,8 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Private.Controls/ButtonInteraction/ButtonInteraction.mux.h"
-#include "runtime/Microsoft.UI.Private.Controls/ButtonInteraction/ButtonInteractionInvokedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Private.Controls/ButtonInteraction/ButtonInteraction.h"
+#include "runtime/Microsoft.UI.Private.Controls/ButtonInteraction/ButtonInteractionInvokedEventArgs.h"
 
 namespace winrt::Microsoft::UI::Private::Controls::implementation
 {

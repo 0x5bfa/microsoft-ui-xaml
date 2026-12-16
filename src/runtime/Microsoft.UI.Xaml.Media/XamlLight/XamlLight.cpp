@@ -3,12 +3,12 @@
 
 #include "Runtime.h"
 #include <winrt/Microsoft.UI.Private.Media.h>
-#include "runtime/Microsoft.UI.Xaml.Media/XamlLight/XamlLight.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/Brush/Brush.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/XamlCompositionBrushBase/XamlCompositionBrushBase.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/RevealBrush/RevealBrush.mux.h"
-#include "runtime/Microsoft.UI.Private.Media/RevealHoverLight/RevealHoverLight.mux.h"
-#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Media/XamlLight/XamlLight.h"
+#include "runtime/Microsoft.UI.Xaml.Media/Brush/Brush.h"
+#include "runtime/Microsoft.UI.Xaml.Media/XamlCompositionBrushBase/XamlCompositionBrushBase.h"
+#include "runtime/Microsoft.UI.Xaml.Media/RevealBrush/RevealBrush.h"
+#include "runtime/Microsoft.UI.Private.Media/RevealHoverLight/RevealHoverLight.h"
+#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.h"
 #include "runtime/Microsoft.UI.Xaml/Collections/TrackedVector.h"
 
 namespace winrt::Microsoft::UI::Xaml::Media::implementation

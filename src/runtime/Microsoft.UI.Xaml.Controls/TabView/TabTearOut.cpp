@@ -2,11 +2,11 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TabView/TabView.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TabView/TabViewTabTearOutWindowRequestedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TabView/TabViewTabTearOutRequestedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TabView/TabViewExternalTornOutTabsDroppingEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TabView/TabViewExternalTornOutTabsDroppedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TabView/TabView.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TabView/TabViewTabTearOutWindowRequestedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TabView/TabViewTabTearOutRequestedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TabView/TabViewExternalTornOutTabsDroppingEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TabView/TabViewExternalTornOutTabsDroppedEventArgs.h"
 #include <winrt/Microsoft.UI.Interop.h>
 #include <winrt/Microsoft.UI.Windowing.h>
 

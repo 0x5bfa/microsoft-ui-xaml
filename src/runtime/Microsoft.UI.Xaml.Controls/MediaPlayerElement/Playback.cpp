@@ -2,7 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/MediaPlayerPresenter/MediaPlayerPresenter.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/MediaPlayerPresenter/MediaPlayerPresenter.h"
 #include "Playback.h"
 #include <FrameworkUdk/MediaPlayerExtension.h>
 #include <FrameworkUdk/MediaPlaybackDataSourceExtension.h>

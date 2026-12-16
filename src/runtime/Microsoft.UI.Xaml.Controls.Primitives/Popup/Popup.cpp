@@ -2,9 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/Popup/Popup.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/Popup/Popup.h"
 #include "runtime/Microsoft.UI.Xaml.Input/FocusManager/FocusNavigation.h"
-#include "runtime/Microsoft.UI.Xaml/XamlRoot/XamlRoot.mux.h"
+#include "runtime/Microsoft.UI.Xaml/XamlRoot/XamlRoot.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {

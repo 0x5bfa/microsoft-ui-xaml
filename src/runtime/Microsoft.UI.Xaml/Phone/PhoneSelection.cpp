@@ -2,11 +2,11 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml/Phone/Phone.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ListPickerFlyout/ListPickerFlyout.mux.h"
+#include "runtime/Microsoft.UI.Xaml/Phone/Phone.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ListPickerFlyout/ListPickerFlyout.h"
 #include "runtime/Microsoft.UI.Xaml/Collections/TrackedVector.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/DatePicker/PickerCalendar.h"
-#include "runtime/Microsoft.UI.Xaml/ElementSoundPlayer/ElementSoundPlayer.mux.h"
+#include "runtime/Microsoft.UI.Xaml/ElementSoundPlayer/ElementSoundPlayer.h"
 #include "runtime/Microsoft.UI.Xaml/Resources/Strings.h"
 
 namespace mux::runtime::phone

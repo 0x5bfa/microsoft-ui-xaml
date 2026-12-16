@@ -2,13 +2,13 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml/ElementSoundPlayer/ElementSoundPlayer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ContentDialog/ContentDialog.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ContentDialog/ContentDialogButtonClickEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ContentDialog/ContentDialogClosingEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ContentDialog/ContentDialogClosedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/Popup/Popup.mux.h"
-#include "runtime/Microsoft.UI.Xaml/XamlRoot/XamlRoot.mux.h"
+#include "runtime/Microsoft.UI.Xaml/ElementSoundPlayer/ElementSoundPlayer.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ContentDialog/ContentDialog.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ContentDialog/ContentDialogButtonClickEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ContentDialog/ContentDialogClosingEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ContentDialog/ContentDialogClosedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/Popup/Popup.h"
+#include "runtime/Microsoft.UI.Xaml/XamlRoot/XamlRoot.h"
 #include "Controls.ContentDialogOpenedEventArgs.mux.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

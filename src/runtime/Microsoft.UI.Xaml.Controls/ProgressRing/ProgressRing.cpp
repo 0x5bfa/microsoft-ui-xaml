@@ -2,12 +2,12 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ProgressRing/ProgressRing.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ProgressRing/RingVisual.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ProgressRing/ProgressRing.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ProgressRing/RingVisual.h"
 #include "Controls.ProgressRingTemplateSettings.mux.g.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InfoBar/BarResources.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ProgressBar/ProgressBrushes.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ProgressRingAutomationPeer/ProgressRingAutomationPeer.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ProgressBar/ProgressBrushes.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ProgressRingAutomationPeer/ProgressRingAutomationPeer.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

@@ -2,15 +2,15 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/MapControl/MapControl.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/MapControl/MapControl.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/MapControl/MapPage.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/MapControl/MapElementsLayer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/MapControl/MapElementClickEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/MapControl/MapControlMapServiceErrorOccurredEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/WebView2/WebView2.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/MapControl/MapElementsLayer.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/MapControl/MapElementClickEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/MapControl/MapControlMapServiceErrorOccurredEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/WebView2/WebView2.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InfoBar/BarResources.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/FrameworkElementAutomationPeer/FrameworkElementAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation/AutomationProperties/AutomationProperties.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/FrameworkElementAutomationPeer/FrameworkElementAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml.Automation/AutomationProperties/AutomationProperties.h"
 #include "Controls.MapIcon.mux.g.h"
 #include <winrt/Windows.Data.Json.h>
 #include <winrt/Windows.Globalization.h>

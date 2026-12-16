@@ -2,18 +2,18 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml/ImageBrush/ImageBrush.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/LinearGradientBrush/LinearGradientBrush.mux.h"
+#include "runtime/Microsoft.UI.Xaml/ImageBrush/ImageBrush.h"
+#include "runtime/Microsoft.UI.Xaml.Media/LinearGradientBrush/LinearGradientBrush.h"
 #include "runtime/Microsoft.UI.Xaml/PopupHost/PopupHost.h"
 #include "runtime/Microsoft.UI.Xaml.Input/AccessKeyManager/AccessKeys.h"
-#include "runtime/Microsoft.UI.Xaml.Shapes/Shape/Shape.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Documents/Glyphs/Glyphs.mux.h"
-#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Shapes/Shape/Shape.h"
+#include "runtime/Microsoft.UI.Xaml.Documents/Glyphs/Glyphs.h"
+#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.h"
 #include "runtime/winrt/Host.h"
 #include "runtime/Microsoft.UI.Xaml.Markup/XamlBindingHelper/Rendering.h"
-#include "runtime/Microsoft.UI.Xaml.Media/XamlCompositionBrushBase/XamlCompositionBrushBase.mux.h"
-#include "runtime/Microsoft.UI.Xaml/XamlRoot/XamlRoot.mux.h"
-#include "runtime/Microsoft.UI.Xaml/XamlRootChangedEventArgs/XamlRootChangedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Media/XamlCompositionBrushBase/XamlCompositionBrushBase.h"
+#include "runtime/Microsoft.UI.Xaml/XamlRoot/XamlRoot.h"
+#include "runtime/Microsoft.UI.Xaml/XamlRootChangedEventArgs/XamlRootChangedEventArgs.h"
 
 namespace mux::runtime
 {

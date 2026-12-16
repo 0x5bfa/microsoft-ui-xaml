@@ -2,7 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/MediaTransportControls/MediaTransportControls.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/MediaTransportControls/MediaTransportControls.h"
 #include "MediaParts.h"
 #include <winrt/Windows.Globalization.h>
 #include <winrt/Windows.UI.Popups.h>

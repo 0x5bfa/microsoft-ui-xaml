@@ -2,11 +2,11 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/NavigationView/NavigationViewItemHeader.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/NavigationView/NavigationView.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/NavigationView/NavigationViewItemHeader.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/NavigationView/NavigationView.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemValues.h"
-#include "runtime/Microsoft.UI.Xaml/VisualState/VisualState.mux.h"
-#include "runtime/Microsoft.UI.Xaml/VisualStateGroup/VisualStateGroup.mux.h"
+#include "runtime/Microsoft.UI.Xaml/VisualState/VisualState.h"
+#include "runtime/Microsoft.UI.Xaml/VisualStateGroup/VisualStateGroup.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

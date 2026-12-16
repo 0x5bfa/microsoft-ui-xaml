@@ -2,7 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Media.Media3D/Matrix3DHelper/Matrix3DHelper.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Media.Media3D/Matrix3DHelper/Matrix3DHelper.h"
 #include <bit>
 
 namespace winrt::Microsoft::UI::Xaml::Media::Media3D::implementation

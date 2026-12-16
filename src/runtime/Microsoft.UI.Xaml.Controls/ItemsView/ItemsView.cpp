@@ -3,10 +3,10 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Private.Controls/MUXControlsTestHooks/ControlTrace.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ItemsView/ItemsView.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ItemCollection/ItemCollection.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ItemsView/ItemsView.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ItemCollection/ItemCollection.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemValues.h"
-#include "runtime/Microsoft.UI.Xaml/DataTemplate/DataTemplate.mux.h"
+#include "runtime/Microsoft.UI.Xaml/DataTemplate/DataTemplate.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

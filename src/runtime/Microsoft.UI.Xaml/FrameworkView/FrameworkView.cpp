@@ -2,11 +2,11 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml/FrameworkView/FrameworkView.mux.h"
-#include "runtime/Microsoft.UI.Xaml/Application/Application.mux.h"
-#include "runtime/Microsoft.UI.Xaml/Window/Window.mux.h"
-#include "runtime/Microsoft.UI.Xaml/WindowCreatedEventArgs/WindowCreatedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/WindowsXamlManager/WindowsXamlManager.mux.h"
+#include "runtime/Microsoft.UI.Xaml/FrameworkView/FrameworkView.h"
+#include "runtime/Microsoft.UI.Xaml/Application/Application.h"
+#include "runtime/Microsoft.UI.Xaml/Window/Window.h"
+#include "runtime/Microsoft.UI.Xaml/WindowCreatedEventArgs/WindowCreatedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Media/WindowsXamlManager/WindowsXamlManager.h"
 #include "LaunchActivatedEventArgs.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::implementation

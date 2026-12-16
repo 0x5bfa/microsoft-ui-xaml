@@ -3,9 +3,9 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml/Resources/Strings.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/Hub/HubSection.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/Hub/Hub.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/HubSectionAutomationPeer/HubSectionAutomationPeer.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Hub/HubSection.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Hub/Hub.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/HubSectionAutomationPeer/HubSectionAutomationPeer.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

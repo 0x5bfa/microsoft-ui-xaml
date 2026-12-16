@@ -2,10 +2,10 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TeachingTip/TeachingTip.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TeachingTip/TeachingTip.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InfoBar/BarResources.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TeachingTip/TeachingTipClosedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TeachingTip/TeachingTipClosingEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TeachingTip/TeachingTipClosedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TeachingTip/TeachingTipClosingEventArgs.h"
 #include <winrt/Windows.ApplicationModel.h>
 #include "Controls.TeachingTipOpenedEventArgs.mux.g.h"
 

@@ -2,8 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ToolTip/ToolTip.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ToolTipTemplateSettings/ToolTipTemplateSettings.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ToolTip/ToolTip.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ToolTipTemplateSettings/ToolTipTemplateSettings.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

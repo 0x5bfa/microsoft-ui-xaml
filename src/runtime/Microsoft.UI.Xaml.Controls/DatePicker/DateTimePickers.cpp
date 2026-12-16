@@ -3,13 +3,13 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml/Resources/Strings.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/DatePicker/DatePickedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/DatePicker/DatePickerFlyout.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/DatePicker/DatePickerFlyoutPresenter.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/PickerFlyoutBase/PickerFlyoutBase.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TimePicker/TimePickedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TimePicker/TimePickerFlyout.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TimePicker/TimePickerFlyoutPresenter.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/DatePicker/DatePickedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/DatePicker/DatePickerFlyout.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/DatePicker/DatePickerFlyoutPresenter.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/PickerFlyoutBase/PickerFlyoutBase.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TimePicker/TimePickedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TimePicker/TimePickerFlyout.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TimePicker/TimePickerFlyoutPresenter.h"
 #include <winrt/Windows.Globalization.h>
 #include <winrt/Windows.Globalization.DateTimeFormatting.h>
 

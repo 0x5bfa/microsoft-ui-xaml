@@ -2,16 +2,16 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TreeView/TreeView.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TreeView/TreeViewList.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TreeView/TreeViewItem.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TreeView/TreeViewExpandingEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TreeView/TreeViewCollapsedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TreeView/TreeViewItemInvokedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TreeView/TreeViewDragItemsStartingEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TreeView/TreeViewDragItemsCompletedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TreeView/TreeViewSelectionChangedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ItemCollection/ItemCollection.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TreeView/TreeView.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TreeView/TreeViewList.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TreeView/TreeViewItem.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TreeView/TreeViewExpandingEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TreeView/TreeViewCollapsedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TreeView/TreeViewItemInvokedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TreeView/TreeViewDragItemsStartingEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TreeView/TreeViewDragItemsCompletedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TreeView/TreeViewSelectionChangedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ItemCollection/ItemCollection.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemValues.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

@@ -2,19 +2,19 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml/ElementSoundPlayer/ElementSoundPlayer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyout.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutItem.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutPresenter.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/ToggleMenuFlyoutItem.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/RadioMenuFlyoutItem/RadioMenuFlyoutItem.mux.h"
+#include "runtime/Microsoft.UI.Xaml/ElementSoundPlayer/ElementSoundPlayer.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyout.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutItem.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutPresenter.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/ToggleMenuFlyoutItem.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/RadioMenuFlyoutItem/RadioMenuFlyoutItem.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InfoBar/BarResources.h"
 #include "Controls.Primitives.MenuFlyoutItemTemplateSettings.mux.g.h"
 #include "runtime/Microsoft.UI.Xaml.Input/KeyboardAccelerator/AcceleratorRouting.h"
 #include "runtime/Microsoft.UI.Xaml.Input/XamlUICommand/CommandBindings.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/MenuFlyoutItemAutomationPeer/MenuFlyoutItemAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ToggleMenuFlyoutItemAutomationPeer/ToggleMenuFlyoutItemAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml/RoutedEventArgs/RoutedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/MenuFlyoutItemAutomationPeer/MenuFlyoutItemAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ToggleMenuFlyoutItemAutomationPeer/ToggleMenuFlyoutItemAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml/RoutedEventArgs/RoutedEventArgs.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

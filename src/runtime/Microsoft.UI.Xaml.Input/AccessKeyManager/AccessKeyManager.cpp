@@ -2,15 +2,15 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Input/AccessKeyManager/AccessKeyManager.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Input/AccessKeyManager/AccessKeyManager.h"
 #include "runtime/Microsoft.UI.Xaml.Input/AccessKeyManager/AccessKeys.h"
-#include "runtime/Microsoft.UI.Xaml.Input/AccessKeyDisplayRequestedEventArgs/AccessKeyDisplayRequestedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Input/AccessKeyDisplayRequestedEventArgs/AccessKeyDisplayRequestedEventArgs.h"
 #include "Input.AccessKeyDisplayDismissedEventArgs.mux.g.h"
-#include "runtime/Microsoft.UI.Xaml.Input/AccessKeyInvokedEventArgs/AccessKeyInvokedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Input/AccessKeyInvokedEventArgs/AccessKeyInvokedEventArgs.h"
 #include "runtime/Microsoft.UI.Xaml.Input/KeyboardAccelerator/AcceleratorRouting.h"
-#include "runtime/Microsoft.UI.Xaml.Media/WindowsXamlManager/WindowsXamlManager.mux.h"
-#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.mux.h"
-#include "runtime/Microsoft.UI.Xaml/XamlRoot/XamlRoot.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Media/WindowsXamlManager/WindowsXamlManager.h"
+#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.h"
+#include "runtime/Microsoft.UI.Xaml/XamlRoot/XamlRoot.h"
 
 namespace winrt::Microsoft::UI::Xaml::Input::implementation
 {

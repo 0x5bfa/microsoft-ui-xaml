@@ -2,12 +2,12 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/MenuBar/MenuBar.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/MenuBar/MenuBarItem.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/MenuBar/MenuBar.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/MenuBar/MenuBarItem.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InfoBar/BarResources.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ItemCollection/ItemCollection.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ItemsPanelTemplate/ItemsPanelTemplate.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/MenuBarAutomationPeer/MenuBarAutomationPeer.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ItemCollection/ItemCollection.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ItemsPanelTemplate/ItemsPanelTemplate.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/MenuBarAutomationPeer/MenuBarAutomationPeer.h"
 
 // MenuBar and MenuBarItem expose typed observable collections. Use the same
 // tracked storage and notification arguments as ItemsControl.

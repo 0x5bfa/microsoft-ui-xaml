@@ -2,12 +2,12 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/Control/Control.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Control/Control.h"
 #ifdef MUX_PRERELEASE
-#include "runtime/Microsoft.UI.Private.Controls/ResizeGripper/ResizeGripper.mux.h"
-#include "runtime/Microsoft.UI.Private.Controls/ResizeGripper/ResizeGripperDragCompletedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Private.Controls/ResizeGripper/ResizeGripperDragDeltaEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Private.Controls/SortIndicator/SortIndicator.mux.h"
+#include "runtime/Microsoft.UI.Private.Controls/ResizeGripper/ResizeGripper.h"
+#include "runtime/Microsoft.UI.Private.Controls/ResizeGripper/ResizeGripperDragCompletedEventArgs.h"
+#include "runtime/Microsoft.UI.Private.Controls/ResizeGripper/ResizeGripperDragDeltaEventArgs.h"
+#include "runtime/Microsoft.UI.Private.Controls/SortIndicator/SortIndicator.h"
 #endif
 
 #ifdef MUX_PRERELEASE

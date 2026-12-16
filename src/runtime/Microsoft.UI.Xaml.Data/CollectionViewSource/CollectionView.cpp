@@ -2,8 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Data/CurrentChangingEventArgs/CurrentChangingEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Data/PropertyChangedEventArgs/PropertyChangedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Data/CurrentChangingEventArgs/CurrentChangingEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Data/PropertyChangedEventArgs/PropertyChangedEventArgs.h"
 #include "CollectionView.h"
 #include "ChangeProjection.h"
 

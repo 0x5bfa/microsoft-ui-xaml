@@ -2,8 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Media.Imaging/SurfaceImageSource/SurfaceImageSource.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/CompositionTarget/CompositionTarget.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Media.Imaging/SurfaceImageSource/SurfaceImageSource.h"
+#include "runtime/Microsoft.UI.Xaml.Media/CompositionTarget/CompositionTarget.h"
 #include <d3d11.h>
 #include <d3d10.h>
 #include <d2d1_3.h>

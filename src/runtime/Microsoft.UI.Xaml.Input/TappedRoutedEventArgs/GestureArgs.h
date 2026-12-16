@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "runtime/Microsoft.UI.Xaml/RoutedEventArgs/RoutedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.mux.h"
+#include "runtime/Microsoft.UI.Xaml/RoutedEventArgs/RoutedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.h"
 
 namespace winrt::Microsoft::UI::Xaml::Input::implementation
 {

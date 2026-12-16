@@ -3,8 +3,8 @@
 
 #include "Runtime.h"
 
-#include "runtime/Microsoft.UI.Xaml.Controls/InputValidationContext/InputValidationContext.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InputValidationError/InputValidationError.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InputValidationContext/InputValidationContext.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InputValidationError/InputValidationError.h"
 #include "runtime/Microsoft.UI.Xaml.Data/CollectionViewSource/CollectionView.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

@@ -4,7 +4,7 @@
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml/UIElement/Manipulation.h"
 #include "runtime/Microsoft.UI.Xaml/UIElement/ManipulationGesture.h"
-#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.mux.h"
+#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.h"
 
 namespace mux::runtime
 {

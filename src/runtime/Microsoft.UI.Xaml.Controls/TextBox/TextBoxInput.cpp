@@ -3,11 +3,11 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml/Resources/Strings.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextBox.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/ContextMenuEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextControlCopyingToClipboardEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextControlCuttingToClipboardEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextControlPasteEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextBox.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/ContextMenuEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextControlCopyingToClipboardEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextControlCuttingToClipboardEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextControlPasteEventArgs.h"
 #include <imm.h>
 #include <cwctype>
 #include <inputpaneinterop.h>

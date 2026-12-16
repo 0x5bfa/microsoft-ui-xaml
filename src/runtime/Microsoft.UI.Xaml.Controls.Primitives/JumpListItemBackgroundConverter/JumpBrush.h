@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "runtime/Microsoft.UI.Xaml/Application/Application.mux.h"
+#include "runtime/Microsoft.UI.Xaml/Application/Application.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {

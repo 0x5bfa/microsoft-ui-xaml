@@ -3,10 +3,10 @@
 
 #include "Runtime.h"
 
-#include "runtime/Microsoft.UI.Xaml.Controls/Control/Control.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InputValidationCommand/InputValidationCommand.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Control/Control.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InputValidationCommand/InputValidationCommand.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InputValidationCommand/InputValidationControl.h"
-#include "runtime/Microsoft.UI.Xaml/FrameworkElement/FrameworkElement.mux.h"
+#include "runtime/Microsoft.UI.Xaml/FrameworkElement/FrameworkElement.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation::validation
 {

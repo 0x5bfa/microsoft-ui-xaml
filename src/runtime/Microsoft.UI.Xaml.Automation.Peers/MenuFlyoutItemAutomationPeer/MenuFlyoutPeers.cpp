@@ -2,12 +2,12 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/SplitMenuFlyoutItem.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/SplitMenuFlyoutItemAutomationPeer/SplitMenuFlyoutItemAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutItem.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutSubItem.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/MenuFlyoutItemAutomationPeer/MenuFlyoutItemAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ToggleMenuFlyoutItemAutomationPeer/ToggleMenuFlyoutItemAutomationPeer.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/SplitMenuFlyoutItem.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/SplitMenuFlyoutItemAutomationPeer/SplitMenuFlyoutItemAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutItem.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutSubItem.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/MenuFlyoutItemAutomationPeer/MenuFlyoutItemAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ToggleMenuFlyoutItemAutomationPeer/ToggleMenuFlyoutItemAutomationPeer.h"
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {

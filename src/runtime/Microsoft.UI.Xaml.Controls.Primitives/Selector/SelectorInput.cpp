@@ -2,9 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/Selector/Selector.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/SelectorItem/SelectorItem.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation/AutomationProperty/AutomationProperty.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/Selector/Selector.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/SelectorItem/SelectorItem.h"
+#include "runtime/Microsoft.UI.Xaml.Automation/AutomationProperty/AutomationProperty.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {

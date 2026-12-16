@@ -2,8 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/TabViewItemAutomationPeer/TabViewItemAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TabView/TabViewItem.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/TabViewItemAutomationPeer/TabViewItemAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TabView/TabViewItem.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemValues.h"
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation

@@ -2,8 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/ListViewBaseHeaderItem.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ListViewBaseHeaderItemAutomationPeer/ListViewBaseHeaderItemAutomationPeer.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/ListViewBaseHeaderItem.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ListViewBaseHeaderItemAutomationPeer/ListViewBaseHeaderItemAutomationPeer.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

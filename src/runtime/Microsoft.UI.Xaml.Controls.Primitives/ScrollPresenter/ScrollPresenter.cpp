@@ -3,12 +3,12 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Private.Controls/MUXControlsTestHooks/ControlTrace.h"
-#include "runtime/Microsoft.UI.Private.Controls/ScrollPresenterTestHooks/ScrollPresenterTestHooks.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ScrollPresenter/ScrollPresenter.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ScrollPresenter/ScrollingAnchorRequestedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ScrollPresenter/ScrollingBringingIntoViewEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ScrollPresenter/ScrollingScrollCompletedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ScrollPresenterAutomationPeer/ScrollPresenterAutomationPeer.mux.h"
+#include "runtime/Microsoft.UI.Private.Controls/ScrollPresenterTestHooks/ScrollPresenterTestHooks.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ScrollPresenter/ScrollPresenter.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ScrollPresenter/ScrollingAnchorRequestedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ScrollPresenter/ScrollingBringingIntoViewEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ScrollPresenter/ScrollingScrollCompletedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ScrollPresenterAutomationPeer/ScrollPresenterAutomationPeer.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {

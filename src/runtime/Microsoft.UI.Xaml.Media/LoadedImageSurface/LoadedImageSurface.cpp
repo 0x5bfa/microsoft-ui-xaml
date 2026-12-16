@@ -2,11 +2,11 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Media/LoadedImageSurface/LoadedImageSurface.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/LoadedImageSourceLoadCompletedEventArgs/LoadedImageSourceLoadCompletedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/CompositionTarget/CompositionTarget.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/WindowsXamlManager/WindowsXamlManager.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Hosting/DesktopWindowXamlSource/DesktopWindowXamlSource.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Media/LoadedImageSurface/LoadedImageSurface.h"
+#include "runtime/Microsoft.UI.Xaml.Media/LoadedImageSourceLoadCompletedEventArgs/LoadedImageSourceLoadCompletedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Media/CompositionTarget/CompositionTarget.h"
+#include "runtime/Microsoft.UI.Xaml.Media/WindowsXamlManager/WindowsXamlManager.h"
+#include "runtime/Microsoft.UI.Xaml.Hosting/DesktopWindowXamlSource/DesktopWindowXamlSource.h"
 #include <appmodel.h>
 #include <shcore.h>
 #include <shlwapi.h>

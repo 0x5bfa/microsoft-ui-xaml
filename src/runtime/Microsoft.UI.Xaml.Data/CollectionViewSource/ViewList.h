@@ -4,7 +4,7 @@
 #pragma once
 
 #include "runtime/Microsoft.UI.Xaml/Collections/CollectionEvent.h"
-#include "runtime/Microsoft.UI.Xaml.Data/SortDescription/SortDescription.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Data/SortDescription/SortDescription.h"
 
 namespace winrt::Microsoft::UI::Xaml::Data::implementation::views
 {

@@ -2,7 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "XamlBinaryWriter.mux.h"
+#include "XamlBinaryWriter.h"
 #include "runtime/Microsoft.UI.Xaml.Markup/XamlReader/Syntax.h"
 #include <deque>
 

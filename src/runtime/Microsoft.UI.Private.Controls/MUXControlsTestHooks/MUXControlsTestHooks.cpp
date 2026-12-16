@@ -2,7 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Private.Controls/MUXControlsTestHooks/MUXControlsTestHooks.mux.h"
+#include "runtime/Microsoft.UI.Private.Controls/MUXControlsTestHooks/MUXControlsTestHooks.h"
 #include "runtime/Microsoft.UI.Private.Controls/MUXControlsTestHooks/ControlTrace.h"
 #include "Microsoft.UI.Private.Controls.MUXControlsTestHooksLoggingMessageEventArgs.g.h"
 #include <mutex>

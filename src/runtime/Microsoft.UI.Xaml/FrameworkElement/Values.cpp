@@ -2,18 +2,18 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml/DebugSettings/DebugSettings.mux.h"
-#include "runtime/Microsoft.UI.Xaml/Application/Application.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Data/Binding/Binding.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Data/BindingExpression/BindingExpression.mux.h"
-#include "runtime/Microsoft.UI.Xaml/DataContextChangedEventArgs/DataContextChangedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml/DependencyObject/DependencyObject.mux.h"
-#include "runtime/Microsoft.UI.Xaml/FrameworkElement/FrameworkElement.mux.h"
+#include "runtime/Microsoft.UI.Xaml/DebugSettings/DebugSettings.h"
+#include "runtime/Microsoft.UI.Xaml/Application/Application.h"
+#include "runtime/Microsoft.UI.Xaml.Data/Binding/Binding.h"
+#include "runtime/Microsoft.UI.Xaml.Data/BindingExpression/BindingExpression.h"
+#include "runtime/Microsoft.UI.Xaml/DataContextChangedEventArgs/DataContextChangedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml/DependencyObject/DependencyObject.h"
+#include "runtime/Microsoft.UI.Xaml/FrameworkElement/FrameworkElement.h"
 #include "runtime/Microsoft.UI.Xaml.Markup/MarkupExtension/MarkupServices.h"
-#include "runtime/Microsoft.UI.Xaml/ResourceDictionary/ResourceDictionary.mux.h"
-#include "runtime/Microsoft.UI.Xaml/Setter/Setter.mux.h"
-#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Markup/XamlBindingHelper/XamlBindingHelper.mux.h"
+#include "runtime/Microsoft.UI.Xaml/ResourceDictionary/ResourceDictionary.h"
+#include "runtime/Microsoft.UI.Xaml/Setter/Setter.h"
+#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.h"
+#include "runtime/Microsoft.UI.Xaml.Markup/XamlBindingHelper/XamlBindingHelper.h"
 
 namespace mux::runtime
 {

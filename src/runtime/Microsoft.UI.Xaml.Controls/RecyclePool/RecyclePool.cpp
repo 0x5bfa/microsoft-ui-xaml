@@ -2,10 +2,10 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml/DataTemplate/DataTemplate.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/RecyclePool/RecyclePool.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/RecyclingElementFactory/RecyclingElementFactory.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/RecyclePool/SelectTemplateEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml/DataTemplate/DataTemplate.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/RecyclePool/RecyclePool.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/RecyclingElementFactory/RecyclingElementFactory.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/RecyclePool/SelectTemplateEventArgs.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

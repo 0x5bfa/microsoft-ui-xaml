@@ -3,10 +3,10 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml/DragUI/DragConnection.h"
-#include "runtime/Microsoft.UI.Xaml/DragUI/DragUI.mux.h"
-#include "runtime/Microsoft.UI.Xaml/DragStartingEventArgs/DragStartingEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml/DropCompletedEventArgs/DropCompletedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.mux.h"
+#include "runtime/Microsoft.UI.Xaml/DragUI/DragUI.h"
+#include "runtime/Microsoft.UI.Xaml/DragStartingEventArgs/DragStartingEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml/DropCompletedEventArgs/DropCompletedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.h"
 
 namespace winrt::Microsoft::UI::Xaml::implementation
 {

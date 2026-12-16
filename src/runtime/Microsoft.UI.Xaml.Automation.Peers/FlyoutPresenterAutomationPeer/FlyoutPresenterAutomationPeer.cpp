@@ -2,9 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/FlyoutBase/FlyoutBase.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/FlyoutPresenterAutomationPeer/FlyoutPresenterAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/FlyoutBase/FlyoutBase.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/FlyoutPresenterAutomationPeer/FlyoutPresenterAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.h"
 #include "runtime/winrt/Host.h"
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation

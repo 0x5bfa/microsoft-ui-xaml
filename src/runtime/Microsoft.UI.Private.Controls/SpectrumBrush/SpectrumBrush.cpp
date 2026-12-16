@@ -2,8 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Private.Controls/SpectrumBrush/SpectrumBrush.mux.h"
-#include "runtime/Microsoft.UI.Private.Composition.Effects/CompositionEffects/CompositionEffects.mux.h"
+#include "runtime/Microsoft.UI.Private.Controls/SpectrumBrush/SpectrumBrush.h"
+#include "runtime/Microsoft.UI.Private.Composition.Effects/CompositionEffects/CompositionEffects.h"
 
 namespace winrt::Microsoft::UI::Private::Controls::implementation
 {

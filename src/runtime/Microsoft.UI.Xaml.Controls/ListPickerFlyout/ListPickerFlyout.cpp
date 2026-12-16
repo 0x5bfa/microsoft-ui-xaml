@@ -3,10 +3,10 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml/Resources/Strings.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ListPickerFlyout/ItemsPickedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ListPickerFlyout/ListPickerFlyout.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ListPickerFlyout/ListPickerFlyoutPresenter.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/PickerFlyoutBase/PickerFlyoutBase.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ListPickerFlyout/ItemsPickedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ListPickerFlyout/ListPickerFlyout.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ListPickerFlyout/ListPickerFlyoutPresenter.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/PickerFlyoutBase/PickerFlyoutBase.h"
 #include "runtime/Microsoft.UI.Xaml/Collections/TrackedVector.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemValues.h"
 

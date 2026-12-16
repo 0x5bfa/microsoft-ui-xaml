@@ -2,12 +2,12 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/RichTextBlock/RichTextBlock.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/RichTextBlock/RichTextBlockOverflow.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TextBlock/TextBlock.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TextBlock/IsTextTrimmedChangedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Documents/BlockCollection/BlockCollection.mux.h"
-#include "runtime/Microsoft.UI.Xaml/RoutedEventArgs/RoutedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/RichTextBlock/RichTextBlock.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/RichTextBlock/RichTextBlockOverflow.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TextBlock/TextBlock.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TextBlock/IsTextTrimmedChangedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Documents/BlockCollection/BlockCollection.h"
+#include "runtime/Microsoft.UI.Xaml/RoutedEventArgs/RoutedEventArgs.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

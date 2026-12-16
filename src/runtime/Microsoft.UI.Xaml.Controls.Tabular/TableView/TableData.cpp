@@ -2,18 +2,18 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/Control/Control.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/Selector/SelectionChangedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Control/Control.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/Selector/SelectionChangedEventArgs.h"
 #include "runtime/winrt/Host.h"
 #ifdef MUX_PRERELEASE
-#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableView/TableView.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewColumn/TableViewColumn.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableView/TableViewGroupCollapsedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableView/TableViewGroupExpandingEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewGroupInfo/TableViewGroupInfo.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewRow/TableViewRow.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableView/TableViewSortedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableView/TableViewSortingEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableView/TableView.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewColumn/TableViewColumn.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableView/TableViewGroupCollapsedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableView/TableViewGroupExpandingEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewGroupInfo/TableViewGroupInfo.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewRow/TableViewRow.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableView/TableViewSortedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableView/TableViewSortingEventArgs.h"
 #endif
 
 #ifdef MUX_PRERELEASE

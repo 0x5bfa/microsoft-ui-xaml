@@ -2,8 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/SelectionModel/SelectionModel.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/IndexPath/IndexPath.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/SelectionModel/SelectionModel.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/IndexPath/IndexPath.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/SelectionModel/SelectionTree.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

@@ -3,16 +3,16 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml/UIElement/ManipulationGesture.h"
-#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.mux.h"
+#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.h"
 #include "runtime/Microsoft.UI.Xaml/UIElement/Bubbling.h"
-#include "runtime/Microsoft.UI.Xaml.Input/ManipulationStartingRoutedEventArgs/ManipulationStartingRoutedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Input/ManipulationStartedRoutedEventArgs/ManipulationStartedRoutedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Input/ManipulationDeltaRoutedEventArgs/ManipulationDeltaRoutedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Input/ManipulationInertiaStartingRoutedEventArgs/ManipulationInertiaStartingRoutedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Input/ManipulationCompletedRoutedEventArgs/ManipulationCompletedRoutedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Input/InertiaTranslationBehavior/InertiaTranslationBehavior.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Input/InertiaRotationBehavior/InertiaRotationBehavior.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Input/InertiaExpansionBehavior/InertiaExpansionBehavior.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Input/ManipulationStartingRoutedEventArgs/ManipulationStartingRoutedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Input/ManipulationStartedRoutedEventArgs/ManipulationStartedRoutedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Input/ManipulationDeltaRoutedEventArgs/ManipulationDeltaRoutedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Input/ManipulationInertiaStartingRoutedEventArgs/ManipulationInertiaStartingRoutedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Input/ManipulationCompletedRoutedEventArgs/ManipulationCompletedRoutedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Input/InertiaTranslationBehavior/InertiaTranslationBehavior.h"
+#include "runtime/Microsoft.UI.Xaml.Input/InertiaRotationBehavior/InertiaRotationBehavior.h"
+#include "runtime/Microsoft.UI.Xaml.Input/InertiaExpansionBehavior/InertiaExpansionBehavior.h"
 
 namespace mux::runtime
 {

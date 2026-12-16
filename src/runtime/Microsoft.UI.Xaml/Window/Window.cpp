@@ -2,13 +2,13 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml/Window/Window.mux.h"
-#include "runtime/Microsoft.UI.Xaml/Application/Application.mux.h"
-#include "runtime/Microsoft.UI.Xaml/WindowActivatedEventArgs/WindowActivatedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml/WindowEventArgs/WindowEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml/WindowSizeChangedEventArgs/WindowSizeChangedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml/WindowVisibilityChangedEventArgs/WindowVisibilityChangedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/WindowsXamlManager/WindowsXamlManager.mux.h"
+#include "runtime/Microsoft.UI.Xaml/Window/Window.h"
+#include "runtime/Microsoft.UI.Xaml/Application/Application.h"
+#include "runtime/Microsoft.UI.Xaml/WindowActivatedEventArgs/WindowActivatedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml/WindowEventArgs/WindowEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml/WindowSizeChangedEventArgs/WindowSizeChangedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml/WindowVisibilityChangedEventArgs/WindowVisibilityChangedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Media/WindowsXamlManager/WindowsXamlManager.h"
 
 #include <winrt/Microsoft.UI.Interop.h>
 #include <winrt/Windows.UI.ViewManagement.h>

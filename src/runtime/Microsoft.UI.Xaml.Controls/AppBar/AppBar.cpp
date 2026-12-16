@@ -2,12 +2,12 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml/ElementSoundPlayer/ElementSoundPlayer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/AppBar/AppBar.mux.h"
+#include "runtime/Microsoft.UI.Xaml/ElementSoundPlayer/ElementSoundPlayer.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/AppBar/AppBar.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InfoBar/BarResources.h"
 #include "Controls.Primitives.AppBarTemplateSettings.mux.g.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/AppBarAutomationPeer/AppBarAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml/RoutedEventArgs/RoutedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/AppBarAutomationPeer/AppBarAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml/RoutedEventArgs/RoutedEventArgs.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

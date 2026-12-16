@@ -3,9 +3,9 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml/DragUI/DragTypes.h"
-#include "runtime/Microsoft.UI.Xaml/DragOperationDeferral/DragOperationDeferral.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/ImageSource/ImageSource.mux.h"
-#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.mux.h"
+#include "runtime/Microsoft.UI.Xaml/DragOperationDeferral/DragOperationDeferral.h"
+#include "runtime/Microsoft.UI.Xaml.Media/ImageSource/ImageSource.h"
+#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.h"
 
 namespace mux::runtime::drag
 {

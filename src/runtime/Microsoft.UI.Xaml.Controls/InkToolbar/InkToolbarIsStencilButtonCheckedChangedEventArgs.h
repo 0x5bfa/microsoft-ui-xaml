@@ -3,25 +3,25 @@
 
 #pragma once
 
-#include "InkToolbarIsStencilButtonCheckedChangedEventArgs.g.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarResources.h"
+#include "Controls.InkToolbarIsStencilButtonCheckedChangedEventArgs.mux.g.h"
 
-namespace winrt::implementation
+namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct InkToolbarIsStencilButtonCheckedChangedEventArgs :
-        InkToolbarIsStencilButtonCheckedChangedEventArgsT<InkToolbarIsStencilButtonCheckedChangedEventArgs>
+        generated::InkToolbarIsStencilButtonCheckedChangedEventArgsT<InkToolbarIsStencilButtonCheckedChangedEventArgs>
     {
         InkToolbarIsStencilButtonCheckedChangedEventArgs() = default;
         InkToolbarIsStencilButtonCheckedChangedEventArgs(
-            winrt::InkToolbarStencilButton const& button,
-            winrt::InkToolbarStencilKind kind)
+            Controls::InkToolbarStencilButton const& button,
+            Controls::InkToolbarStencilKind kind)
             : m_stencilButton(button), m_stencilKind(kind) {}
 
-        winrt::InkToolbarStencilButton StencilButton() { return m_stencilButton; }
-        winrt::InkToolbarStencilKind StencilKind() { return m_stencilKind; }
+        Controls::InkToolbarStencilButton StencilButton() { return m_stencilButton; }
+        Controls::InkToolbarStencilKind StencilKind() { return m_stencilKind; }
 
     private:
-        winrt::InkToolbarStencilButton m_stencilButton{ nullptr };
-        winrt::InkToolbarStencilKind m_stencilKind{ winrt::InkToolbarStencilKind::Ruler };
+        Controls::InkToolbarStencilButton m_stencilButton{ nullptr };
+        Controls::InkToolbarStencilKind m_stencilKind{ Controls::InkToolbarStencilKind::Ruler };
     };
 }
-

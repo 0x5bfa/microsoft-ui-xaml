@@ -2,9 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewerView.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewerViewChangedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewer.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewerView.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewerViewChangedEventArgs.h"
 #include "runtime/winrt/Host.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

@@ -2,10 +2,10 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ListView/ListViewItem.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/GridView/GridViewItem.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ListViewItemPresenter/ListViewItemPresenter.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/GridViewItemPresenter/GridViewItemPresenter.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ListView/ListViewItem.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/GridView/GridViewItem.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ListViewItemPresenter/ListViewItemPresenter.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/GridViewItemPresenter/GridViewItemPresenter.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

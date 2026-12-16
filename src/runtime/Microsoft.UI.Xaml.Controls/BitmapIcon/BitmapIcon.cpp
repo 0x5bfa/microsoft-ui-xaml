@@ -2,9 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/BitmapIcon/BitmapIcon.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/BitmapIcon/BitmapIconSource.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/Image/Image.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/BitmapIcon/BitmapIcon.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/BitmapIcon/BitmapIconSource.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Image/Image.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

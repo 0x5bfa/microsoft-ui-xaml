@@ -2,9 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/ListViewPersistenceHelper.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/ListViewBase.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ItemsPresenter/ItemsPresenter.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/ListViewPersistenceHelper.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/ListViewBase.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ItemsPresenter/ItemsPresenter.h"
 
 #include <winrt/Windows.Security.Cryptography.h>
 

@@ -2,11 +2,11 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Media/CompositionTarget/CompositionTarget.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/RenderedEventArgs/RenderedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/RenderingEventArgs/RenderingEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/WindowsXamlManager/WindowsXamlManager.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Hosting/DesktopWindowXamlSource/DesktopWindowXamlSource.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Media/CompositionTarget/CompositionTarget.h"
+#include "runtime/Microsoft.UI.Xaml.Media/RenderedEventArgs/RenderedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Media/RenderingEventArgs/RenderingEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Media/WindowsXamlManager/WindowsXamlManager.h"
+#include "runtime/Microsoft.UI.Xaml.Hosting/DesktopWindowXamlSource/DesktopWindowXamlSource.h"
 #include "runtime/winrt/Host.h"
 
 namespace winrt::Microsoft::UI::Xaml::Media::implementation

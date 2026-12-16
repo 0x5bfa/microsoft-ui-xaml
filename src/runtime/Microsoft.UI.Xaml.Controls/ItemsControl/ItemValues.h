@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "runtime/Microsoft.UI.Xaml.Data/BindingExpression/BindingExpression.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Data/BindingExpression/BindingExpression.h"
 #include <winrt/Microsoft.UI.Xaml.Interop.h>
 
 namespace mux::runtime

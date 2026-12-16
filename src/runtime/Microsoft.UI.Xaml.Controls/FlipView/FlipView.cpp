@@ -2,10 +2,10 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml/ElementSoundPlayer/ElementSoundPlayer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/FlipView/FlipView.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/FlipView/FlipViewItem.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ItemsPresenter/ItemsPresenter.mux.h"
+#include "runtime/Microsoft.UI.Xaml/ElementSoundPlayer/ElementSoundPlayer.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/FlipView/FlipView.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/FlipView/FlipViewItem.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ItemsPresenter/ItemsPresenter.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

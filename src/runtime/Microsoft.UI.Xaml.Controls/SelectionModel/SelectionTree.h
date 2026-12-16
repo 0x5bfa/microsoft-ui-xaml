@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "runtime/Microsoft.UI.Xaml.Controls/SelectionModel/SelectionModel.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/IndexPath/IndexPath.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/SelectionModel/SelectionModel.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/IndexPath/IndexPath.h"
 
 #include <winrt/Microsoft.UI.Xaml.Interop.h>
 #include <cassert>

@@ -2,7 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ProgressRing/RingVisual.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ProgressRing/RingVisual.h"
 
 // Composition graph from AnimatedVisuals/ProgressRingIndeterminate.cpp (LottieGen 6.1.0).
 namespace mux::progress::Indeterminate

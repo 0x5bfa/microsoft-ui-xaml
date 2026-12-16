@@ -2,10 +2,10 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/CalendarView/CalendarView.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/CalendarPanel/CalendarPanel.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/CalendarView/CalendarViewDayItem.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/CalendarView/CalendarViewDayItemChangingEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/CalendarView/CalendarView.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/CalendarPanel/CalendarPanel.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/CalendarView/CalendarViewDayItem.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/CalendarView/CalendarViewDayItemChangingEventArgs.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/DatePicker/PickerCalendar.h"
 #include "Controls.Primitives.CalendarViewTemplateSettings.mux.g.h"
 

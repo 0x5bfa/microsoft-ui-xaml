@@ -3,12 +3,12 @@
 
 #include "Runtime.h"
 #include "runtime/winrt/AlphaMask.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/Image/Image.mux.h"
-#include "runtime/Microsoft.UI.Xaml/FrameworkElement/FrameworkElement.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/ImageSource/ImageSource.mux.h"
-#include "runtime/Microsoft.UI.Xaml/RoutedEventArgs/RoutedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml/VirtualSurfaceImageSource/VirtualSurfaceImageSource.mux.h"
-#include "runtime/Microsoft.UI.Xaml/ExceptionRoutedEventArgs/ExceptionRoutedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Image/Image.h"
+#include "runtime/Microsoft.UI.Xaml/FrameworkElement/FrameworkElement.h"
+#include "runtime/Microsoft.UI.Xaml.Media/ImageSource/ImageSource.h"
+#include "runtime/Microsoft.UI.Xaml/RoutedEventArgs/RoutedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml/VirtualSurfaceImageSource/VirtualSurfaceImageSource.h"
+#include "runtime/Microsoft.UI.Xaml/ExceptionRoutedEventArgs/ExceptionRoutedEventArgs.h"
 
 namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {

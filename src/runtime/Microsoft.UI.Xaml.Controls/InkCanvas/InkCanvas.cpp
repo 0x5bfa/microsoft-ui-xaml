@@ -2,9 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InkCanvas/InkCanvas.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InkCanvas/InkPresenter.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/InkCanvasAutomationPeer/InkCanvasAutomationPeer.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkCanvas/InkCanvas.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkCanvas/InkPresenter.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/InkCanvasAutomationPeer/InkCanvasAutomationPeer.h"
 #include <winrt/Windows.UI.Composition.h>
 #if __has_include(<CppWinrtContentExternalOutputLinkHelper.h>)
 #include <CppWinrtContentExternalOutputLinkHelper.h>

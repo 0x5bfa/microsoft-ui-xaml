@@ -3,10 +3,10 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Input/KeyboardAccelerator/AcceleratorRouting.h"
-#include "runtime/Microsoft.UI.Xaml.Input/KeyboardAccelerator/KeyboardAccelerator.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Input/ProcessKeyboardAcceleratorEventArgs/ProcessKeyboardAcceleratorEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Input/KeyboardAccelerator/KeyboardAccelerator.h"
+#include "runtime/Microsoft.UI.Xaml.Input/ProcessKeyboardAcceleratorEventArgs/ProcessKeyboardAcceleratorEventArgs.h"
 #include "runtime/Microsoft.UI.Xaml/Collections/TrackedVector.h"
-#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.mux.h"
+#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.h"
 
 namespace mux::runtime::accelerators
 {

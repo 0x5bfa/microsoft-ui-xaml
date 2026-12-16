@@ -2,16 +2,16 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml/ResourceManagerRequestedEventArgs/ResourceManagerRequestedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml/UnhandledExceptionEventArgs/UnhandledExceptionEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml/DebugSettings/DebugSettings.mux.h"
-#include "runtime/Microsoft.UI.Xaml/Application/Application.mux.h"
-#include "runtime/Microsoft.UI.Xaml/ApplicationInitializationCallbackParams/ApplicationInitializationCallbackParams.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/FontFamily/FontFamily.mux.h"
-#include "runtime/Microsoft.UI.Xaml/FrameworkViewSource/FrameworkViewSource.mux.h"
-#include "runtime/Microsoft.UI.Xaml/LaunchActivatedEventArgs/LaunchActivatedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml/ResourceDictionary/ResourceDictionary.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/WindowsXamlManager/WindowsXamlManager.mux.h"
+#include "runtime/Microsoft.UI.Xaml/ResourceManagerRequestedEventArgs/ResourceManagerRequestedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml/UnhandledExceptionEventArgs/UnhandledExceptionEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml/DebugSettings/DebugSettings.h"
+#include "runtime/Microsoft.UI.Xaml/Application/Application.h"
+#include "runtime/Microsoft.UI.Xaml/ApplicationInitializationCallbackParams/ApplicationInitializationCallbackParams.h"
+#include "runtime/Microsoft.UI.Xaml.Media/FontFamily/FontFamily.h"
+#include "runtime/Microsoft.UI.Xaml/FrameworkViewSource/FrameworkViewSource.h"
+#include "runtime/Microsoft.UI.Xaml/LaunchActivatedEventArgs/LaunchActivatedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml/ResourceDictionary/ResourceDictionary.h"
+#include "runtime/Microsoft.UI.Xaml.Media/WindowsXamlManager/WindowsXamlManager.h"
 
 #include <appmodel.h>
 #include <winrt/Windows.ApplicationModel.Background.h>

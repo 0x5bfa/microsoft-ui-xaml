@@ -2,16 +2,16 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/Control/Control.mux.h"
-#include "runtime/Microsoft.UI.Xaml/DataTemplate/DataTemplate.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Control/Control.h"
+#include "runtime/Microsoft.UI.Xaml/DataTemplate/DataTemplate.h"
 #include "runtime/winrt/Host.h"
 #ifdef MUX_PRERELEASE
-#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableView/TableView.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewColumn/TableViewColumn.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewColumnHeader/TableViewColumnHeader.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewGroupHeader/TableViewGroupHeader.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewRow/TableViewRow.mux.h"
-#include "runtime/Microsoft.UI.Private.Controls/TableViewTestHooks/TableViewTestHooks.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableView/TableView.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewColumn/TableViewColumn.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewColumnHeader/TableViewColumnHeader.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewGroupHeader/TableViewGroupHeader.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewRow/TableViewRow.h"
+#include "runtime/Microsoft.UI.Private.Controls/TableViewTestHooks/TableViewTestHooks.h"
 #endif
 
 #ifdef MUX_PRERELEASE

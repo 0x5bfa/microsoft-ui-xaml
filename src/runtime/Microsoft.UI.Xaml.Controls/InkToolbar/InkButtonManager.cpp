@@ -3,16 +3,16 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkButtonManager.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbar.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarBallpointPenButton.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarPencilButton.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarHighlighterButton.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarEraserButton.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarRulerButton.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarStencilButton.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarMenuButton.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarToggleButton.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarToolButton.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbar.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarBallpointPenButton.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarPencilButton.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarHighlighterButton.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarEraserButton.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarRulerButton.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarStencilButton.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarMenuButton.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarToggleButton.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarToolButton.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

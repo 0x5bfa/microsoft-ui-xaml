@@ -2,14 +2,14 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml/ElementSoundPlayer/ElementSoundPlayer.mux.h"
-#include "Frame.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/Page/Page.mux.h"
-#include "runtime/Microsoft.UI.Xaml/Application/Application.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Navigation/NavigatingCancelEventArgs/NavigatingCancelEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Navigation/NavigationEventArgs/NavigationEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Navigation/NavigationFailedEventArgs/NavigationFailedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Navigation/PageStackEntry/PageStackEntry.mux.h"
+#include "runtime/Microsoft.UI.Xaml/ElementSoundPlayer/ElementSoundPlayer.h"
+#include "Frame.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Page/Page.h"
+#include "runtime/Microsoft.UI.Xaml/Application/Application.h"
+#include "runtime/Microsoft.UI.Xaml.Navigation/NavigatingCancelEventArgs/NavigatingCancelEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Navigation/NavigationEventArgs/NavigationEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Navigation/NavigationFailedEventArgs/NavigationFailedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Navigation/PageStackEntry/PageStackEntry.h"
 #include "runtime/Microsoft.UI.Xaml/Collections/TrackedVector.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

@@ -2,8 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Private.Controls/AnimatedIconTestHooks/AnimatedIconTestHooks.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/AnimatedIcon/AnimatedIcon.mux.h"
+#include "runtime/Microsoft.UI.Private.Controls/AnimatedIconTestHooks/AnimatedIconTestHooks.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/AnimatedIcon/AnimatedIcon.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

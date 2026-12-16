@@ -2,7 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "CustomXamlResourceLoader.mux.h"
+#include "CustomXamlResourceLoader.h"
 
 namespace winrt::Microsoft::UI::Xaml::Resources::implementation
 {

@@ -7,7 +7,7 @@
 #include "CollectionMoveView.h"
 #include "CollectionRangeChangeView.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemValues.h"
-#include "runtime/Microsoft.UI.Xaml.Settings/XamlOptionalChanges/XamlOptionalChanges.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Settings/XamlOptionalChanges/XamlOptionalChanges.h"
 
 namespace winrt::Microsoft::UI::Xaml::Data::implementation::views
 {

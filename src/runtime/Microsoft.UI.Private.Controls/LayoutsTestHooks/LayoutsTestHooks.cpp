@@ -2,10 +2,10 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Private.Controls/LayoutsTestHooks/LayoutsTestHooks.mux.h"
-#include "runtime/Microsoft.UI.Private.Controls/LayoutsTestHooks/LayoutsTestHooksLinedFlowLayoutInvalidatedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Private.Controls/LayoutsTestHooks/LayoutsTestHooksLinedFlowLayoutItemLockedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/LinedFlowLayout/LinedFlowLayout.mux.h"
+#include "runtime/Microsoft.UI.Private.Controls/LayoutsTestHooks/LayoutsTestHooks.h"
+#include "runtime/Microsoft.UI.Private.Controls/LayoutsTestHooks/LayoutsTestHooksLinedFlowLayoutInvalidatedEventArgs.h"
+#include "runtime/Microsoft.UI.Private.Controls/LayoutsTestHooks/LayoutsTestHooksLinedFlowLayoutItemLockedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/LinedFlowLayout/LinedFlowLayout.h"
 
 namespace winrt::Microsoft::UI::Private::Controls::implementation
 {

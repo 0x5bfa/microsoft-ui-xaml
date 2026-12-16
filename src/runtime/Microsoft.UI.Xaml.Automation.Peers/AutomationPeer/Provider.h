@@ -3,11 +3,11 @@
 
 #pragma once
 
-#include "runtime/Microsoft.UI.Xaml.Automation/AutomationElementIdentifiers/AutomationElementIdentifiers.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/AutomationPeer/AutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation/AutomationProperty/AutomationProperty.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Provider/IRawElementProviderSimple/IRawElementProviderSimple.mux.h"
-#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Automation/AutomationElementIdentifiers/AutomationElementIdentifiers.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/AutomationPeer/AutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml.Automation/AutomationProperty/AutomationProperty.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Provider/IRawElementProviderSimple/IRawElementProviderSimple.h"
+#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.h"
 #include "runtime/winrt/Host.h"
 #include <UIAutomation.h>
 

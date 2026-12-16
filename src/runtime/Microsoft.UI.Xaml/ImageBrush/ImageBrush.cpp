@@ -2,10 +2,10 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml/ImageBrush/ImageBrush.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/ImageSource/ImageSource.mux.h"
-#include "runtime/Microsoft.UI.Xaml/ExceptionRoutedEventArgs/ExceptionRoutedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml/VirtualSurfaceImageSource/VirtualSurfaceImageSource.mux.h"
+#include "runtime/Microsoft.UI.Xaml/ImageBrush/ImageBrush.h"
+#include "runtime/Microsoft.UI.Xaml.Media/ImageSource/ImageSource.h"
+#include "runtime/Microsoft.UI.Xaml/ExceptionRoutedEventArgs/ExceptionRoutedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml/VirtualSurfaceImageSource/VirtualSurfaceImageSource.h"
 #include <d2d1_1.h>
 
 namespace winrt::Microsoft::UI::Xaml::Media::implementation

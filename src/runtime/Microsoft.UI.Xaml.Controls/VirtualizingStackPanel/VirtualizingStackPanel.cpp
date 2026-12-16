@@ -2,8 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/VirtualizingStackPanel/VirtualizingStackPanel.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/VirtualizingStackPanel/CleanUpVirtualizedItemEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/VirtualizingStackPanel/VirtualizingStackPanel.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/VirtualizingStackPanel/CleanUpVirtualizedItemEventArgs.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

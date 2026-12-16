@@ -3,13 +3,13 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml/Resources/Strings.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/SplitMenuFlyoutItem.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ButtonBase/ButtonBase.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyout.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutPresenter.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutSubItem.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/SplitMenuFlyoutItem.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ButtonBase/ButtonBase.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyout.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutPresenter.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutSubItem.h"
 #include "runtime/Microsoft.UI.Xaml/Collections/TrackedVector.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/SplitMenuFlyoutItemAutomationPeer/SplitMenuFlyoutItemAutomationPeer.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/SplitMenuFlyoutItemAutomationPeer/SplitMenuFlyoutItemAutomationPeer.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

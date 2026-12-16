@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "runtime/Microsoft.UI.Xaml.Controls/Control/Control.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Control/Control.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation::text_entry
 {

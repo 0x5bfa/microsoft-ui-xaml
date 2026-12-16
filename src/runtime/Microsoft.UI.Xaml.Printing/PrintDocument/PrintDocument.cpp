@@ -2,11 +2,11 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Printing/PrintDocument/PrintDocument.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Printing/PrintDocument/PrintJob.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Printing/PrintDocument/AddPagesEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Printing/PrintDocument/GetPreviewPageEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Printing/PrintDocument/PaginateEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Printing/PrintDocument/PrintDocument.h"
+#include "runtime/Microsoft.UI.Xaml.Printing/PrintDocument/PrintJob.h"
+#include "runtime/Microsoft.UI.Xaml.Printing/PrintDocument/AddPagesEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Printing/PrintDocument/GetPreviewPageEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Printing/PrintDocument/PaginateEventArgs.h"
 #include <DocumentSource.h>
 #include <PrintPreview.h>
 

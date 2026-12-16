@@ -3,11 +3,11 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml/Resources/Strings.h"
-#include "runtime/Microsoft.UI.Xaml/ElementSoundPlayer/ElementSoundPlayer.mux.h"
+#include "runtime/Microsoft.UI.Xaml/ElementSoundPlayer/ElementSoundPlayer.h"
 #include "Controls.Primitives.ToggleSwitchTemplateSettings.mux.g.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ToggleSwitch/ToggleSwitch.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ToggleSwitchAutomationPeer/ToggleSwitchAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml/RoutedEventArgs/RoutedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ToggleSwitch/ToggleSwitch.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ToggleSwitchAutomationPeer/ToggleSwitchAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml/RoutedEventArgs/RoutedEventArgs.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemValues.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

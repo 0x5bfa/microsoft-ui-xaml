@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "MediaTransportControls.mux.h"
+#include "MediaTransportControls.h"
 #include "MediaStrings.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

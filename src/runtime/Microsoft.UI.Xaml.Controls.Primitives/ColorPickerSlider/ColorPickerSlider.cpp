@@ -2,8 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ColorPickerSlider/ColorPickerSlider.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ColorPickerSliderAutomationPeer/ColorPickerSliderAutomationPeer.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/ColorPickerSlider/ColorPickerSlider.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ColorPickerSliderAutomationPeer/ColorPickerSliderAutomationPeer.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {

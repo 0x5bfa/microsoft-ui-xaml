@@ -3,9 +3,9 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml/Resources/Strings.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/AutoSuggestBox/AutoSuggestBox.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/AutoSuggestBox/AutoSuggestBox.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextEntry.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextBox.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextBox.h"
 #include "Controls.Primitives.AutoSuggestBoxHelper.mux.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

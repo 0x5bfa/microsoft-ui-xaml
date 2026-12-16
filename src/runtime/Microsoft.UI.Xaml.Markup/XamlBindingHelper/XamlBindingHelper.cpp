@@ -2,7 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "XamlBindingHelper.mux.h"
+#include "XamlBindingHelper.h"
 #include "Rendering.h"
 
 namespace winrt::Microsoft::UI::Xaml::Markup::implementation

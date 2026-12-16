@@ -2,9 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Media.Imaging/BitmapImage/BitmapImage.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media.Imaging/BitmapImage/DownloadProgressEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml/ExceptionRoutedEventArgs/ExceptionRoutedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Media.Imaging/BitmapImage/BitmapImage.h"
+#include "runtime/Microsoft.UI.Xaml.Media.Imaging/BitmapImage/DownloadProgressEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml/ExceptionRoutedEventArgs/ExceptionRoutedEventArgs.h"
 
 namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
 {

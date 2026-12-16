@@ -2,9 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/DataTemplateSelector/DataTemplateSelector.mux.h"
-#include "runtime/Microsoft.UI.Xaml/DataTemplate/DataTemplate.mux.h"
-#include "runtime/Microsoft.UI.Xaml/FrameworkElement/FrameworkElement.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/DataTemplateSelector/DataTemplateSelector.h"
+#include "runtime/Microsoft.UI.Xaml/DataTemplate/DataTemplate.h"
+#include "runtime/Microsoft.UI.Xaml/FrameworkElement/FrameworkElement.h"
 
 namespace winrt::Microsoft::UI::Xaml::implementation
 {

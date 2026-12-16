@@ -2,16 +2,16 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Media.Animation/ColorAnimation/ColorAnimation.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media.Animation/ColorAnimationUsingKeyFrames/ColorAnimationUsingKeyFrames.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media.Animation/DoubleAnimation/DoubleAnimation.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media.Animation/DoubleAnimationUsingKeyFrames/DoubleAnimationUsingKeyFrames.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Media.Animation/ColorAnimation/ColorAnimation.h"
+#include "runtime/Microsoft.UI.Xaml.Media.Animation/ColorAnimationUsingKeyFrames/ColorAnimationUsingKeyFrames.h"
+#include "runtime/Microsoft.UI.Xaml.Media.Animation/DoubleAnimation/DoubleAnimation.h"
+#include "runtime/Microsoft.UI.Xaml.Media.Animation/DoubleAnimationUsingKeyFrames/DoubleAnimationUsingKeyFrames.h"
 #include "Media.Animation.DoubleKeyFrame.mux.g.h"
-#include "runtime/Microsoft.UI.Xaml.Media.Animation/KeySpline/KeySpline.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media.Animation/ObjectAnimationUsingKeyFrames/ObjectAnimationUsingKeyFrames.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media.Animation/PointAnimation/PointAnimation.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media.Animation/PointAnimationUsingKeyFrames/PointAnimationUsingKeyFrames.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media.Animation/Timeline/Timeline.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Media.Animation/KeySpline/KeySpline.h"
+#include "runtime/Microsoft.UI.Xaml.Media.Animation/ObjectAnimationUsingKeyFrames/ObjectAnimationUsingKeyFrames.h"
+#include "runtime/Microsoft.UI.Xaml.Media.Animation/PointAnimation/PointAnimation.h"
+#include "runtime/Microsoft.UI.Xaml.Media.Animation/PointAnimationUsingKeyFrames/PointAnimationUsingKeyFrames.h"
+#include "runtime/Microsoft.UI.Xaml.Media.Animation/Timeline/Timeline.h"
 
 namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 {

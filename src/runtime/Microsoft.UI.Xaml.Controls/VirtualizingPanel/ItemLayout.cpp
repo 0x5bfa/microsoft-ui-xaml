@@ -3,7 +3,7 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/VirtualizingPanel/ItemLayout.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewer.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewer.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/WrapGrid/WrapLayout.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

@@ -2,9 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "MarkupExtension.mux.h"
+#include "MarkupExtension.h"
 #include "MarkupServices.h"
-#include "runtime/Microsoft.UI.Xaml.Markup/ProvideValueTargetProperty/ProvideValueTargetProperty.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Markup/ProvideValueTargetProperty/ProvideValueTargetProperty.h"
 #include "runtime/Microsoft.UI.Xaml.XamlTypeInfo/Metadata/Metadata.h"
 
 namespace mux::runtime::markup

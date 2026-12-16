@@ -3,11 +3,11 @@
 
 #include "Runtime.h"
 #ifdef MUX_PRERELEASE
-#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableView/TableView.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewCellsPanel/TableViewCellsPanel.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewColumn/TableViewColumn.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewRowTemplateSelector/TableViewRowTemplateSelector.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewTemplateColumn/TableViewTemplateColumn.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableView/TableView.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewCellsPanel/TableViewCellsPanel.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewColumn/TableViewColumn.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewRowTemplateSelector/TableViewRowTemplateSelector.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Tabular/TableViewTemplateColumn/TableViewTemplateColumn.h"
 #endif
 
 #ifdef MUX_PRERELEASE

@@ -2,10 +2,10 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Media/CompositeTransform/CompositeTransform.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/MatrixTransform/MatrixTransform.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/ScaleTransform/ScaleTransform.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/Transform/Transform.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Media/CompositeTransform/CompositeTransform.h"
+#include "runtime/Microsoft.UI.Xaml.Media/MatrixTransform/MatrixTransform.h"
+#include "runtime/Microsoft.UI.Xaml.Media/ScaleTransform/ScaleTransform.h"
+#include "runtime/Microsoft.UI.Xaml.Media/Transform/Transform.h"
 
 namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {

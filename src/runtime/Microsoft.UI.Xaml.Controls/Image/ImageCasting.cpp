@@ -2,7 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/Image/Image.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Image/Image.h"
 #include <propsys.h>
 #include <castinginterop.h>
 #include <mfapi.h>

@@ -2,7 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Private.Composition.Effects/CompositionEffects/CompositionEffects.mux.h"
+#include "runtime/Microsoft.UI.Private.Composition.Effects/CompositionEffects/CompositionEffects.h"
 #include <windows.graphics.effects.interop.h>
 #include <d2d1_1.h>
 #include <d2d1effects_2.h>

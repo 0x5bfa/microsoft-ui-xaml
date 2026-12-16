@@ -2,14 +2,14 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml/Phone/Phone.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TimePicker/TimePicker.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TimePicker/TimePickerFlyout.mux.h"
+#include "runtime/Microsoft.UI.Xaml/Phone/Phone.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TimePicker/TimePicker.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TimePicker/TimePickerFlyout.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/DatePicker/PickerCalendar.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TimePicker/TimePickerValueChangedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TimePicker/TimePickerSelectedValueChangedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TimePicker/TimePickerValueChangedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TimePicker/TimePickerSelectedValueChangedEventArgs.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemValues.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/TimePickerAutomationPeer/TimePickerAutomationPeer.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/TimePickerAutomationPeer/TimePickerAutomationPeer.h"
 #include "runtime/Microsoft.UI.Xaml.Input/XamlUICommand/CommandResources.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

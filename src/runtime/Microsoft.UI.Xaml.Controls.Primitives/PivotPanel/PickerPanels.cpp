@@ -2,9 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/LoopingSelectorPanel/LoopingSelectorPanel.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/PivotHeaderPanel/PivotHeaderPanel.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/PivotPanel/PivotPanel.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/LoopingSelectorPanel/LoopingSelectorPanel.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/PivotHeaderPanel/PivotHeaderPanel.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/PivotPanel/PivotPanel.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {

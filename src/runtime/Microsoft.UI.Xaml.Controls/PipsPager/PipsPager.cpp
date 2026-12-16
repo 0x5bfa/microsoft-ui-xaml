@@ -2,10 +2,10 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/PipsPager/PipsPager.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/PipsPager/PipsPager.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InfoBar/BarResources.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/PipsPagerAutomationPeer/PipsPagerAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml/DataTemplate/DataTemplate.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/PipsPagerAutomationPeer/PipsPagerAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml/DataTemplate/DataTemplate.h"
 #include "Controls.PipsPagerSelectedIndexChangedEventArgs.mux.g.h"
 #include "Controls.PipsPagerTemplateSettings.mux.g.h"
 

@@ -2,10 +2,10 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Input/FocusManager/FocusManager.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Input/FocusManager/FocusManager.h"
 #include "runtime/Microsoft.UI.Xaml.Input/FocusManager/FocusNavigation.h"
 #include "runtime/Microsoft.UI.Xaml/PopupHost/PopupHost.h"
-#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.mux.h"
+#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.h"
 
 namespace mux::runtime
 {

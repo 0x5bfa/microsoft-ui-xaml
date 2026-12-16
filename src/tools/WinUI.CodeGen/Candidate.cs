@@ -57,8 +57,8 @@ internal static class Candidate
         foreach (var name in propertyInterfaces.Keys)
             if (!types.ContainsKey(name)) throw new InvalidDataException($"Unknown property owner {name}");
         string sourceDirectory = Path.Combine(source, "src");
-        var implementationHeaders = Directory.EnumerateFiles(Path.Combine(sourceDirectory, "runtime"), "*.mux.h", SearchOption.AllDirectories)
-            .ToDictionary(file => Path.GetFileName(file), file => Path.GetRelativePath(sourceDirectory, file).Replace('\\', '/'), StringComparer.Ordinal);
+        var implementationHeaders = Directory.EnumerateFiles(Path.Combine(sourceDirectory, "runtime"), "*.h", SearchOption.AllDirectories)
+            .ToLookup(Path.GetFileName, StringComparer.Ordinal);
         var components = types.Select(entry =>
         {
             string name = entry.Key;
@@ -66,8 +66,15 @@ internal static class Candidate
             bool isPrivate = privateControl || name.StartsWith("Microsoft.UI.Private.Media.", StringComparison.Ordinal);
             string header;
             if (entry.Value is "@auto" or "@auto @fields") header = $"{name}.mux.g.h";
-            else if (!implementationHeaders.TryGetValue($"{name.Split('.')[^1]}.mux.h", out header!))
-                throw new FileNotFoundException($"Runtime implementation header for {name}");
+            else
+            {
+                string[] headers = implementationHeaders[$"{name.Split('.')[^1]}.h"].ToArray();
+                if (headers.Length == 0)
+                    throw new FileNotFoundException($"Runtime implementation header for {name}");
+                if (headers.Length != 1)
+                    throw new InvalidDataException($"Multiple runtime implementation headers for {name}: {string.Join(", ", headers)}");
+                header = Path.GetRelativePath(sourceDirectory, headers[0]).Replace('\\', '/');
+            }
             return new Component(isPrivate ? name : $"{prefix}.{name}", header, entry.Value == "*",
                 Methods(entry.Value, preview), propertyInterfaces.GetValueOrDefault(name));
         }).ToArray();

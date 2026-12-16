@@ -2,9 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/Control/Control.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/Control/FocusEngagedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/Control/FocusDisengagedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Control/Control.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Control/FocusEngagedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Control/FocusDisengagedEventArgs.h"
 #include "runtime/Microsoft.UI.Xaml.Input/FocusManager/FocusNavigation.h"
 
 namespace mux::runtime

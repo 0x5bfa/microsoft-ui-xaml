@@ -3,7 +3,7 @@
 
 #include "Runtime.h"
 #include "runtime/winrt/Host.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TeachingTip/TeachingTip.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TeachingTip/TeachingTip.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

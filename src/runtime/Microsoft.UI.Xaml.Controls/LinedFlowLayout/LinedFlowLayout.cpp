@@ -3,10 +3,10 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Private.Controls/MUXControlsTestHooks/ControlTrace.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/LinedFlowLayout/LinedFlowLayout.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/LinedFlowLayout/LinedFlowLayoutItemsInfoRequestedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/LinedFlowLayoutItemCollectionTransitionProvider/LinedFlowLayoutItemCollectionTransitionProvider.mux.h"
-#include "runtime/Microsoft.UI.Private.Controls/LayoutsTestHooks/LayoutsTestHooks.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/LinedFlowLayout/LinedFlowLayout.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/LinedFlowLayout/LinedFlowLayoutItemsInfoRequestedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/LinedFlowLayoutItemCollectionTransitionProvider/LinedFlowLayoutItemCollectionTransitionProvider.h"
+#include "runtime/Microsoft.UI.Private.Controls/LayoutsTestHooks/LayoutsTestHooks.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

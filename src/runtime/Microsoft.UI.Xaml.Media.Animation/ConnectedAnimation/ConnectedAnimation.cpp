@@ -2,10 +2,10 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Media.Animation/ConnectedAnimation/ConnectedAnimation.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media.Animation/ConnectedAnimationService/ConnectedAnimationService.mux.h"
-#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/WindowsXamlManager/WindowsXamlManager.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Media.Animation/ConnectedAnimation/ConnectedAnimation.h"
+#include "runtime/Microsoft.UI.Xaml.Media.Animation/ConnectedAnimationService/ConnectedAnimationService.h"
+#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.h"
+#include "runtime/Microsoft.UI.Xaml.Media/WindowsXamlManager/WindowsXamlManager.h"
 
 namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 {

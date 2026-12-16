@@ -2,9 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "CollectionViewSource.mux.h"
+#include "CollectionViewSource.h"
 #include "CollectionView.h"
-#include "runtime/Microsoft.UI.Xaml.Data/CollectionViewSource/FilterEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Data/CollectionViewSource/FilterEventArgs.h"
 #include "Shaping.h"
 
 namespace winrt::Microsoft::UI::Xaml::Data::implementation

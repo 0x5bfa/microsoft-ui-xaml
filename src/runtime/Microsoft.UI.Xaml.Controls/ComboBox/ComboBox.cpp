@@ -2,12 +2,12 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml/ElementSoundPlayer/ElementSoundPlayer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ComboBox/ComboBox.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ComboBox/ComboBoxItem.mux.h"
+#include "runtime/Microsoft.UI.Xaml/ElementSoundPlayer/ElementSoundPlayer.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ComboBox/ComboBox.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ComboBox/ComboBoxItem.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemValues.h"
-#include "runtime/Microsoft.UI.Xaml.Automation/AutomationProperty/AutomationProperty.mux.h"
-#include "runtime/Microsoft.UI.Xaml/RoutedEventArgs/RoutedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Automation/AutomationProperty/AutomationProperty.h"
+#include "runtime/Microsoft.UI.Xaml/RoutedEventArgs/RoutedEventArgs.h"
 #include "Controls.Primitives.ComboBoxHelper.mux.g.h"
 #include "Controls.Primitives.ComboBoxTemplateSettings.mux.g.h"
 

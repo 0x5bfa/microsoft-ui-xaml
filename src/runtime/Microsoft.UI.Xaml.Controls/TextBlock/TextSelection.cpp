@@ -2,13 +2,13 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/RichTextBlock/RichTextBlock.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/RichTextBlock/RichTextBlockOverflow.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TextBlock/TextBlock.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Documents/InlineCollection/InlineCollection.mux.h"
-#include "runtime/Microsoft.UI.Xaml/RoutedEventArgs/RoutedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Documents/TextElement/TextElement.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Documents/TextPointer/TextPointer.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/RichTextBlock/RichTextBlock.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/RichTextBlock/RichTextBlockOverflow.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TextBlock/TextBlock.h"
+#include "runtime/Microsoft.UI.Xaml.Documents/InlineCollection/InlineCollection.h"
+#include "runtime/Microsoft.UI.Xaml/RoutedEventArgs/RoutedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Documents/TextElement/TextElement.h"
+#include "runtime/Microsoft.UI.Xaml.Documents/TextPointer/TextPointer.h"
 
 namespace mux::runtime
 {

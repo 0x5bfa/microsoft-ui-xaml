@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "runtime/Microsoft.UI.Xaml.Controls/NonVirtualizingLayout/NonVirtualizingLayout.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/NonVirtualizingLayout/NonVirtualizingLayout.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

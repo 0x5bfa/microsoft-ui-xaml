@@ -3,8 +3,8 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml/PopupHost/PopupHost.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/Popup/Popup.mux.h"
-#include "runtime/Microsoft.UI.Xaml/XamlRoot/XamlRoot.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/Popup/Popup.h"
+#include "runtime/Microsoft.UI.Xaml/XamlRoot/XamlRoot.h"
 
 namespace mux::runtime::popups
 {

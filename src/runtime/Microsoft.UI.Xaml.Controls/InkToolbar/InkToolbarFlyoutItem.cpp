@@ -2,14 +2,14 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarFlyoutItem.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/InkToolbarFlyoutItemAutomationPeer/InkToolbarFlyoutItemAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbar.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarToolButton.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarMenuButton.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarEraserButton.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarStencilButton.mux.h"
-#include "runtime/Microsoft.UI.Xaml/DependencyPropertyChangedEventArgs/DependencyPropertyChangedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarFlyoutItem.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/InkToolbarFlyoutItemAutomationPeer/InkToolbarFlyoutItemAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbar.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarToolButton.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarMenuButton.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarEraserButton.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarStencilButton.h"
+#include "runtime/Microsoft.UI.Xaml/DependencyPropertyChangedEventArgs/DependencyPropertyChangedEventArgs.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

@@ -2,10 +2,10 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TeachingTip/TeachingTip.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TeachingTip/TeachingTip.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InfoBar/BarResources.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ProgressBar/ProgressBrushes.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/TeachingTipAutomationPeer/TeachingTipAutomationPeer.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ProgressBar/ProgressBrushes.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/TeachingTipAutomationPeer/TeachingTipAutomationPeer.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

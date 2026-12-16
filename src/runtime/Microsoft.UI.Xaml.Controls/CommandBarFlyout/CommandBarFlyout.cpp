@@ -3,9 +3,9 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Private.Controls/MUXControlsTestHooks/ControlTrace.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/CommandBarFlyout/CommandBarFlyout.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/CommandBarFlyoutCommandBar/CommandBarFlyoutCommandBar.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/CommandBarFlyoutCommandBarAutomationProperties/CommandBarFlyoutCommandBarAutomationProperties.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/CommandBarFlyout/CommandBarFlyout.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/CommandBarFlyoutCommandBar/CommandBarFlyoutCommandBar.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/CommandBarFlyoutCommandBarAutomationProperties/CommandBarFlyoutCommandBarAutomationProperties.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {

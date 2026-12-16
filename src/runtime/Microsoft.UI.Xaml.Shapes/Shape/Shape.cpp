@@ -3,8 +3,8 @@
 
 #include "Runtime.h"
 #include "runtime/winrt/AlphaMask.h"
-#include "runtime/Microsoft.UI.Xaml.Shapes/Shape/Shape.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/Transform/Transform.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Shapes/Shape/Shape.h"
+#include "runtime/Microsoft.UI.Xaml.Media/Transform/Transform.h"
 
 #include <cfloat>
 

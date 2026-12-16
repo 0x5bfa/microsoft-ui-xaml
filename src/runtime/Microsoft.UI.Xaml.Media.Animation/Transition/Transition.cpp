@@ -2,8 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Media.Animation/Transition/Transition.mux.h"
-#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Media.Animation/Transition/Transition.h"
+#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.h"
 #include "ThemeTimelines.h"
 
 namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation

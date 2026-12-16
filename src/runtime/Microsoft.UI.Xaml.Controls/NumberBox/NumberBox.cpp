@@ -2,12 +2,12 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/NumberBox/NumberBox.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/NumberBox/NumberBox.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/NumberBox/NumberBoxExpression.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/NumberBox/NumberBoxValueChangedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/NumberBox/NumberBoxValueChangedEventArgs.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextEntry.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemValues.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/NumberBoxAutomationPeer/NumberBoxAutomationPeer.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/NumberBoxAutomationPeer/NumberBoxAutomationPeer.h"
 #include <winrt/Windows.Globalization.h>
 #include <winrt/Windows.System.UserProfile.h>
 

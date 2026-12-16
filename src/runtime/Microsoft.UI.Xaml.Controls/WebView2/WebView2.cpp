@@ -2,8 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/WebView2/WebView2.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/WebView2/CoreWebView2InitializedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/WebView2/WebView2.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/WebView2/CoreWebView2InitializedEventArgs.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InfoBar/BarResources.h"
 #include <winrt/Microsoft.Web.WebView2.Core.h>
 #include <winrt/Microsoft.UI.Xaml.Documents.h>

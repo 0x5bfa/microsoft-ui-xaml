@@ -3,11 +3,11 @@
 
 #include "Runtime.h"
 #include <winrt/Microsoft.UI.Xaml.Documents.h>
-#include "runtime/Microsoft.UI.Xaml.Hosting/XamlIslandRoot/XamlIslandRoot.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/WindowsXamlManager/WindowsXamlManager.mux.h"
-#include "runtime/Microsoft.UI.Xaml/XamlRoot/XamlRoot.mux.h"
-#include "runtime/Microsoft.UI.Xaml/XamlRootChangedEventArgs/XamlRootChangedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Hosting/XamlSourceFocusNavigationRequest/XamlSourceFocusNavigationRequest.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Hosting/XamlIslandRoot/XamlIslandRoot.h"
+#include "runtime/Microsoft.UI.Xaml.Media/WindowsXamlManager/WindowsXamlManager.h"
+#include "runtime/Microsoft.UI.Xaml/XamlRoot/XamlRoot.h"
+#include "runtime/Microsoft.UI.Xaml/XamlRootChangedEventArgs/XamlRootChangedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Hosting/XamlSourceFocusNavigationRequest/XamlSourceFocusNavigationRequest.h"
 
 namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
 {

@@ -3,9 +3,9 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml/Resources/Strings.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/PickerFlyout/PickerFlyout.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/PickerFlyoutBase/PickerFlyoutBase.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/PickerFlyout/PickerFlyoutPresenter.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/PickerFlyout/PickerFlyout.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/PickerFlyoutBase/PickerFlyoutBase.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/PickerFlyout/PickerFlyoutPresenter.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {

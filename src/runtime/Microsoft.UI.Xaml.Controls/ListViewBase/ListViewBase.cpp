@@ -2,14 +2,14 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/ListViewBase.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ItemsPresenter/ItemsPresenter.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ItemsPanelTemplate/ItemsPanelTemplate.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/ChoosingItemContainerEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/ChoosingGroupHeaderContainerEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/ContainerContentChangingEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/ListViewBaseHeaderItem.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/SelectorItem/SelectorItem.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/ListViewBase.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ItemsPresenter/ItemsPresenter.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ItemsPanelTemplate/ItemsPanelTemplate.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/ChoosingItemContainerEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/ChoosingGroupHeaderContainerEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/ContainerContentChangingEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/ListViewBaseHeaderItem.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/SelectorItem/SelectorItem.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemValues.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

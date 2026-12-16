@@ -3,43 +3,18 @@
 
 #pragma once
 
-#include <xref_ptr.h>
-#include <Activators.g.h>
-#include "EventArgs.h"
-#include "Microsoft.UI.Xaml.h"
+#include "Controls.ComboBoxTextSubmittedEventArgs.g.h"
 
-class CComboBoxTextSubmittedEventArgs final : public CEventArgs
+namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
-public:
-    CComboBoxTextSubmittedEventArgs(_In_ HSTRING text)
+    struct ComboBoxTextSubmittedEventArgs : ComboBoxTextSubmittedEventArgsT<ComboBoxTextSubmittedEventArgs>
     {
-        IFCFAILFAST(xstring_ptr::CloneRuntimeStringHandle(text, &m_text));
-    }
-
-    bool GetHandled() const
-    {
-        return m_handled;
-    }
-
-    HRESULT get_Handled(_In_ BOOLEAN *pValue) const
-    {
-        *pValue = m_handled;
-        return S_OK;
-    }
-
-    HRESULT put_Handled(_In_ BOOLEAN value)
-    {
-        m_handled = !!value;
-        return S_OK;
-    }
-
-    HRESULT get_Text(_Out_ xstring_ptr *pValue) const
-    {
-        *pValue = m_text.Clone();
-        return S_OK;
-    }
-
-private:
-    bool m_handled = false;
-    xstring_ptr m_text;
-};
+        explicit ComboBoxTextSubmittedEventArgs(hstring const& text) : submittedText(text) {}
+        hstring Text() const { return submittedText; }
+        bool Handled() const { return handled; }
+        void Handled(bool value) { handled = value; }
+    private:
+        hstring const submittedText;
+        bool handled{};
+    };
+}

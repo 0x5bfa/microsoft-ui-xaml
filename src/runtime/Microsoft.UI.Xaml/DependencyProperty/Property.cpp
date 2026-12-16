@@ -2,10 +2,10 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "DependencyProperty.mux.h"
-#include "runtime/Microsoft.UI.Xaml/RoutedEvent/RoutedEvent.mux.h"
-#include "runtime/Microsoft.UI.Xaml/PropertyMetadata/PropertyMetadata.mux.h"
-#include "runtime/Microsoft.UI.Xaml/DependencyPropertyChangedEventArgs/DependencyPropertyChangedEventArgs.mux.h"
+#include "DependencyProperty.h"
+#include "runtime/Microsoft.UI.Xaml/RoutedEvent/RoutedEvent.h"
+#include "runtime/Microsoft.UI.Xaml/PropertyMetadata/PropertyMetadata.h"
+#include "runtime/Microsoft.UI.Xaml/DependencyPropertyChangedEventArgs/DependencyPropertyChangedEventArgs.h"
 
 namespace mux::runtime
 {

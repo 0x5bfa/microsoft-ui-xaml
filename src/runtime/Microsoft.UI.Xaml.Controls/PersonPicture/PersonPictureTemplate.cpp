@@ -2,8 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/PersonPicture/PersonPicture.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/ImageSource/ImageSource.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/PersonPicture/PersonPicture.h"
+#include "runtime/Microsoft.UI.Xaml.Media/ImageSource/ImageSource.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

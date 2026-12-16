@@ -2,11 +2,11 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ContentControl/ContentControl.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemsControl.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/Pivot/Pivot.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/Pivot/PivotItem.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/Selector/SelectionChangedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ContentControl/ContentControl.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemsControl.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Pivot/Pivot.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Pivot/PivotItem.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/Selector/SelectionChangedEventArgs.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemValues.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

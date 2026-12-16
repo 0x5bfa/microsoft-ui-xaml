@@ -2,10 +2,10 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/CheckBox/CheckBox.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/RadioButton/RadioButton.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/CheckBoxAutomationPeer/CheckBoxAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/RadioButtonAutomationPeer/RadioButtonAutomationPeer.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/CheckBox/CheckBox.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/RadioButton/RadioButton.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/CheckBoxAutomationPeer/CheckBoxAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/RadioButtonAutomationPeer/RadioButtonAutomationPeer.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

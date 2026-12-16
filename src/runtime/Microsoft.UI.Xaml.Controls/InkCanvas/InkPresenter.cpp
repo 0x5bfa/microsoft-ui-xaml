@@ -2,17 +2,17 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InkCanvas/InkTelemetry.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InkCanvas/InkStrokesCollectedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InkCanvas/InkStrokesErasedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InkCanvas/InkStrokeContainer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InkCanvas/InkInputProcessingConfiguration.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InkCanvas/InkInputConfiguration.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InkCanvas/InkStrokeInput.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InkCanvas/InkUnprocessedInput.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InkCanvas/InkSynchronizer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InkCanvas/CoreWetStrokeUpdateSource.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InkCanvas/InkPresenter.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkCanvas/InkTelemetry.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkCanvas/InkStrokesCollectedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkCanvas/InkStrokesErasedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkCanvas/InkStrokeContainer.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkCanvas/InkInputProcessingConfiguration.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkCanvas/InkInputConfiguration.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkCanvas/InkStrokeInput.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkCanvas/InkUnprocessedInput.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkCanvas/InkSynchronizer.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkCanvas/CoreWetStrokeUpdateSource.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkCanvas/InkPresenter.h"
 #include <future>
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

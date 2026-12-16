@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "runtime/Microsoft.UI.Xaml.Controls/Panel/Panel.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Panel/Panel.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

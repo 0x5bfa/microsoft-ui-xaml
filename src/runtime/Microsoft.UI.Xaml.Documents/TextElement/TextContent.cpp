@@ -3,11 +3,11 @@
 
 #include "Runtime.h"
 #include "TextContent.h"
-#include "runtime/Microsoft.UI.Xaml.Documents/BlockCollection/BlockCollection.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Documents/InlineCollection/InlineCollection.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Documents/Paragraph/Paragraph.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Documents/Span/Span.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Documents/TextPointer/TextPointer.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Documents/BlockCollection/BlockCollection.h"
+#include "runtime/Microsoft.UI.Xaml.Documents/InlineCollection/InlineCollection.h"
+#include "runtime/Microsoft.UI.Xaml.Documents/Paragraph/Paragraph.h"
+#include "runtime/Microsoft.UI.Xaml.Documents/Span/Span.h"
+#include "runtime/Microsoft.UI.Xaml.Documents/TextPointer/TextPointer.h"
 
 namespace winrt::Microsoft::UI::Xaml::Documents::implementation
 {

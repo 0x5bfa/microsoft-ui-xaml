@@ -3,9 +3,9 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Private.Controls/MUXControlsTestHooks/ControlTrace.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/SwipeControl/SwipeControl.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/SwipeControl/SwipeItem.mux.h"
-#include "runtime/Microsoft.UI.Private.Controls/SwipeTestHooks/SwipeTestHooks.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/SwipeControl/SwipeControl.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/SwipeControl/SwipeItem.h"
+#include "runtime/Microsoft.UI.Private.Controls/SwipeTestHooks/SwipeTestHooks.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InfoBar/BarResources.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

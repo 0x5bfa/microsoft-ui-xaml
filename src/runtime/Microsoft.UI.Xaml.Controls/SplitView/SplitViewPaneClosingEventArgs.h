@@ -3,32 +3,16 @@
 
 #pragma once
 
-#include <xref_ptr.h>
-#include "SplitView.h"
+#include "Controls.SplitViewPaneClosingEventArgs.g.h"
 
-class CSplitViewPaneClosingEventArgs final : public CEventArgs
+namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
-public:
-    CSplitViewPaneClosingEventArgs()
-        : m_cancel(false)
+    struct SplitViewPaneClosingEventArgs : SplitViewPaneClosingEventArgsT<SplitViewPaneClosingEventArgs>
     {
-    }
+        bool Cancel() const { return cancelled; }
+        void Cancel(bool value) { cancelled = value; }
 
-
-    // Cancel property.
-    _Check_return_ HRESULT get_Cancel(_Out_ BOOLEAN* pbValue)
-    {
-        *pbValue = static_cast<BOOLEAN>(m_cancel);
-        return S_OK;
-    }
-
-    _Check_return_ HRESULT put_Cancel(BOOLEAN value)
-    {
-        m_cancel = !!value;
-        return S_OK;
-    }
-
-public:
-    // Public fields
-    bool m_cancel;
-};
+    private:
+        bool cancelled{};
+    };
+}

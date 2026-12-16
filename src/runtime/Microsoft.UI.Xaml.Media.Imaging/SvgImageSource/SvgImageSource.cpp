@@ -2,8 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Media.Imaging/SvgImageSource/SvgImageSource.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media.Imaging/SvgImageSource/SvgImageSourceFailedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Media.Imaging/SvgImageSource/SvgImageSource.h"
+#include "runtime/Microsoft.UI.Xaml.Media.Imaging/SvgImageSource/SvgImageSourceFailedEventArgs.h"
 #include "Media.Imaging.SvgImageSourceOpenedEventArgs.mux.g.h"
 #include "runtime/winrt/Host.h"
 #include <shcore.h>

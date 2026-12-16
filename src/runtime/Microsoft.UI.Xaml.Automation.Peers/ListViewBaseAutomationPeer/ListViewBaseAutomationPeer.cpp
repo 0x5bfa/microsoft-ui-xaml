@@ -2,13 +2,13 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ListViewBaseAutomationPeer/ListViewBaseAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/ListViewBase.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ItemsPresenter/ItemsPresenter.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ListViewItemAutomationPeer/ListViewItemAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ListViewItemDataAutomationPeer/ListViewItemDataAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/GridViewItemAutomationPeer/GridViewItemAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/GridViewItemDataAutomationPeer/GridViewItemDataAutomationPeer.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ListViewBaseAutomationPeer/ListViewBaseAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ListViewBase/ListViewBase.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ItemsPresenter/ItemsPresenter.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ListViewItemAutomationPeer/ListViewItemAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ListViewItemDataAutomationPeer/ListViewItemDataAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/GridViewItemAutomationPeer/GridViewItemAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/GridViewItemDataAutomationPeer/GridViewItemDataAutomationPeer.h"
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {

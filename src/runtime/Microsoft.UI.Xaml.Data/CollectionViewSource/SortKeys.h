@@ -4,7 +4,7 @@
 #pragma once
 
 #include "ViewList.h"
-#include "runtime/Microsoft.UI.Xaml.Data/BindingExpression/BindingExpression.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Data/BindingExpression/BindingExpression.h"
 
 namespace winrt::Microsoft::UI::Xaml::Data::implementation::views
 {

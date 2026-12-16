@@ -2,8 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "XamlBindingHelper.mux.h"
-#include "runtime/Microsoft.UI.Xaml/Application/Application.mux.h"
+#include "XamlBindingHelper.h"
+#include "runtime/Microsoft.UI.Xaml/Application/Application.h"
 #include "runtime/Microsoft.UI.Xaml.XamlTypeInfo/Metadata/Metadata.h"
 #include <charconv>
 #include <limits>

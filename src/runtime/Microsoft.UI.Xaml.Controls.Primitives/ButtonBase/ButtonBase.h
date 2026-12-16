@@ -3,44 +3,36 @@
 
 #pragma once
 
-#include "ContentControl.h"
-#include <DeclareMacros.h>
-#include <Indexes.g.h>
-#include <minxcptypes.h>
-#include <windows.foundation.h>
+#include "Controls.Primitives.ButtonBase.mux.g.h"
 
-class CButtonBase : public CContentControl
+namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
-protected:
-    explicit CButtonBase(_In_ CCoreServices* core, KnownTypeIndex type = KnownTypeIndex::ButtonBase)
-        : CContentControl(core)
-        , m_type(type)
+    struct ButtonBase : generated::ButtonBaseT<ButtonBase>
     {
-        SetIsCustomType();
-    }
-
-    ~CButtonBase() override = default;
-
-    _Check_return_ HRESULT EnterImpl(_In_ CDependencyObject* namescopeOwner, _In_ EnterParams params) override;
-    _Check_return_ HRESULT LeaveImpl(_In_ CDependencyObject* namescopeOwner, _In_ LeaveParams params) override;
-
-public:
-    static _Check_return_ HRESULT Create(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters);
-    static _Check_return_ HRESULT CreateButton(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters);
-    static _Check_return_ HRESULT CreateAppBarButton(_Outptr_ CDependencyObject** object, _In_ CREATEPARAMETERS* parameters);
-
-    void SuppressFlyoutOpening();
-
-    KnownTypeIndex GetTypeIndex() const override
-    {
-        return m_type;
-    }
-
-    XUINT32 ParticipatesInManagedTreeInternal() override
-    {
-        return PARTICIPATES_IN_MANAGED_TREE;
-    }
-
-private:
-    const KnownTypeIndex m_type;
-};
+        ~ButtonBase();
+        void replaced(Property const&, Object const&, Object const&) override;
+        void changing_root(bool live) override;
+        void subscribe_command(Input::ICommand const&);
+        void unsubscribe_command(Input::ICommand const&);
+        void refresh_command();
+        void update_state(bool) override;
+        void prepare() override;
+        bool stateDirty{};
+        void OnPointerEntered(Input::PointerRoutedEventArgs const&) override;
+        void OnPointerExited(Input::PointerRoutedEventArgs const&) override;
+        void OnPointerPressed(Input::PointerRoutedEventArgs const&) override;
+        void OnPointerReleased(Input::PointerRoutedEventArgs const&) override;
+        void OnPointerCaptureLost(Input::PointerRoutedEventArgs const&) override;
+        void OnPointerCanceled(Input::PointerRoutedEventArgs const& e) override { OnPointerCaptureLost(e); }
+        void OnKeyDown(Input::KeyRoutedEventArgs const&) override;
+        void OnKeyUp(Input::KeyRoutedEventArgs const&) override;
+        void OnLostFocus(Xaml::RoutedEventArgs const&) override;
+        void pressed(bool);
+        void invoke() override;
+        virtual void clicked() {}
+        std::optional<event_token> command_token;
+        weak_ref<Input::ICommand> subscribed;
+        uint64_t commandRevision{};
+        mux::runtime::Key pressedKey{};
+    };
+}

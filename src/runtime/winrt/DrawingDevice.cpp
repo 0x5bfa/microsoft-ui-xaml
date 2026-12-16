@@ -2,7 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Media/CompositionTarget/CompositionTarget.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Media/CompositionTarget/CompositionTarget.h"
 #include "runtime/winrt/Host.h"
 #include "Host.h"
 #include <d3d11.h>

@@ -13,7 +13,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         bool optimized{};
         // The optimized projection calls directly into the local implementation.
         // Keep the default dictionary until this component is part of the runtime.
-#if __has_include("runtime/XamlOptionalChanges/XamlOptionalChanges.mux.h")
+#if __has_include("runtime/XamlOptionalChanges/XamlOptionalChanges.h")
         try
         {
             optimized = Settings::XamlOptionalChanges::IsChangeEnabled(Settings::XamlChangeId::DefaultStyleOptimizations);

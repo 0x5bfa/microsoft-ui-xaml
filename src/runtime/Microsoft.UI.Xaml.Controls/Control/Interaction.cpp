@@ -2,14 +2,14 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ContentControl/ContentControl.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ContentPresenter/ContentPresenter.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/Control/Control.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ControlTemplate/ControlTemplate.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/UserControl/UserControl.mux.h"
-#include "runtime/Microsoft.UI.Xaml/DependencyPropertyChangedEventArgs/DependencyPropertyChangedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml/FrameworkElement/FrameworkElement.mux.h"
-#include "runtime/Microsoft.UI.Xaml/VisualStateManager/VisualStateManager.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ContentControl/ContentControl.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ContentPresenter/ContentPresenter.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Control/Control.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ControlTemplate/ControlTemplate.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/UserControl/UserControl.h"
+#include "runtime/Microsoft.UI.Xaml/DependencyPropertyChangedEventArgs/DependencyPropertyChangedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml/FrameworkElement/FrameworkElement.h"
+#include "runtime/Microsoft.UI.Xaml/VisualStateManager/VisualStateManager.h"
 #include "runtime/winrt/Host.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemValues.h"
 

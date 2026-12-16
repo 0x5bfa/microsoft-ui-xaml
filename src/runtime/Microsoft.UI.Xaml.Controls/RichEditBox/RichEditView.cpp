@@ -2,11 +2,11 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/RichEditBox/RichEditBox.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextBox.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/RichEditBox/RichEditBox.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextBox.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/TextBox/TextEntry.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TextBlock/TextBlock.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/ContextMenuEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TextBlock/TextBlock.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TextBox/ContextMenuEventArgs.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

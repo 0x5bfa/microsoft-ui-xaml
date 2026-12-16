@@ -3,9 +3,9 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml/UIElement/Manipulation.h"
-#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/Transform/Transform.mux.h"
-#include "runtime/Microsoft.UI.Xaml/EffectiveViewportChangedEventArgs/EffectiveViewportChangedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.h"
+#include "runtime/Microsoft.UI.Xaml.Media/Transform/Transform.h"
+#include "runtime/Microsoft.UI.Xaml/EffectiveViewportChangedEventArgs/EffectiveViewportChangedEventArgs.h"
 
 namespace mux::runtime
 {

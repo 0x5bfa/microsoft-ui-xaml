@@ -2,12 +2,12 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ComboBox/ComboBox.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ComboBox/ComboBoxItem.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ComboBox/ComboBox.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ComboBox/ComboBoxItem.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemValues.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ComboBoxAutomationPeer/ComboBoxAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ComboBoxItemAutomationPeer/ComboBoxItemAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ComboBoxItemDataAutomationPeer/ComboBoxItemDataAutomationPeer.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ComboBoxAutomationPeer/ComboBoxAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ComboBoxItemAutomationPeer/ComboBoxItemAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ComboBoxItemDataAutomationPeer/ComboBoxItemDataAutomationPeer.h"
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {

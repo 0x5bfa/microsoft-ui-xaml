@@ -2,7 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/WrapPanel/WrapPanel.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/WrapPanel/WrapPanel.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

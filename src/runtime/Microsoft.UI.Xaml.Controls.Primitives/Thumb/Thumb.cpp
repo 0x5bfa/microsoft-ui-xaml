@@ -2,12 +2,12 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/Thumb/Thumb.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ProgressBar/ProgressBrushes.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ThumbAutomationPeer/ThumbAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/DragStartedEventArgs/DragStartedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/DragDeltaEventArgs/DragDeltaEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/DragCompletedEventArgs/DragCompletedEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/Thumb/Thumb.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ProgressBar/ProgressBrushes.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ThumbAutomationPeer/ThumbAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/DragStartedEventArgs/DragStartedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/DragDeltaEventArgs/DragDeltaEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls.Primitives/DragCompletedEventArgs/DragCompletedEventArgs.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {

@@ -3,8 +3,8 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml/Collections/GroupValidation.h"
-#include "runtime/Microsoft.UI.Xaml.Media/TransformCollection/TransformCollection.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/TransformGroup/TransformGroup.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Media/TransformCollection/TransformCollection.h"
+#include "runtime/Microsoft.UI.Xaml.Media/TransformGroup/TransformGroup.h"
 
 namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {

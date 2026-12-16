@@ -2,9 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/CommandBarFlyout/TextCommandBarFlyout.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/CommandBarFlyout/TextCommandBarFlyout.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InfoBar/BarResources.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/AppBar/AppBarButton.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/AppBar/AppBarButton.h"
 #include <winrt/Microsoft.UI.Text.h>
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

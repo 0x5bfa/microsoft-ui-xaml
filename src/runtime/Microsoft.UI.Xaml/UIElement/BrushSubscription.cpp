@@ -2,9 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Media/Brush/Brush.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/GradientStopCollection/GradientStopCollection.mux.h"
-#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Media/Brush/Brush.h"
+#include "runtime/Microsoft.UI.Xaml.Media/GradientStopCollection/GradientStopCollection.h"
+#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.h"
 
 namespace winrt::Microsoft::UI::Xaml::implementation
 {

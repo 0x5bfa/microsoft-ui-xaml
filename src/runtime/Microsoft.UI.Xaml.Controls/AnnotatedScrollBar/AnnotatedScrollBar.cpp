@@ -3,9 +3,9 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Private.Controls/MUXControlsTestHooks/ControlTrace.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/AnnotatedScrollBar/AnnotatedScrollBar.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/AnnotatedScrollBar/AnnotatedScrollBarDetailLabelRequestedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/AnnotatedScrollBar/AnnotatedScrollBarScrollingEventArgs.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/AnnotatedScrollBar/AnnotatedScrollBar.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/AnnotatedScrollBar/AnnotatedScrollBarDetailLabelRequestedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/AnnotatedScrollBar/AnnotatedScrollBarScrollingEventArgs.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

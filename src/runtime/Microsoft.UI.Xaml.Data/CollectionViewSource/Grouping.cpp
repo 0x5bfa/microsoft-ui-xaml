@@ -2,7 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Data/GroupDescription/GroupDescription.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Data/GroupDescription/GroupDescription.h"
 #include "Shaping.h"
 #include <unordered_map>
 #include <unordered_set>

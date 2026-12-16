@@ -2,9 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarPenConfigurationControl.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbar.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarPenButton.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarPenConfigurationControl.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbar.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarPenButton.h"
 #include <winrt/Microsoft.UI.Xaml.Shapes.h>
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

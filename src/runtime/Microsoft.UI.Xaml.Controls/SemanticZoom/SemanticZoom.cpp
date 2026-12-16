@@ -2,10 +2,10 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/SemanticZoom/SemanticZoom.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/SemanticZoom/SemanticZoomLocation.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/SemanticZoom/SemanticZoomViewChangedEventArgs.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/SemanticZoomAutomationPeer/SemanticZoomAutomationPeer.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/SemanticZoom/SemanticZoom.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/SemanticZoom/SemanticZoomLocation.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/SemanticZoom/SemanticZoomViewChangedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/SemanticZoomAutomationPeer/SemanticZoomAutomationPeer.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

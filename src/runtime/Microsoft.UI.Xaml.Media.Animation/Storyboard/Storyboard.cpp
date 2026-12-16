@@ -2,10 +2,10 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml/DependencyObject/DependencyObject.mux.h"
+#include "runtime/Microsoft.UI.Xaml/DependencyObject/DependencyObject.h"
 #include "runtime/Microsoft.UI.Xaml.Markup/MarkupExtension/MarkupServices.h"
-#include "runtime/Microsoft.UI.Xaml.Media.Animation/Storyboard/Storyboard.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media.Animation/Timeline/Timeline.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Media.Animation/Storyboard/Storyboard.h"
+#include "runtime/Microsoft.UI.Xaml.Media.Animation/Timeline/Timeline.h"
 #include "runtime/Microsoft.UI.Xaml.Markup/XamlReader/Syntax.h"
 #include "ThemeMotion.h"
 #include <chrono>

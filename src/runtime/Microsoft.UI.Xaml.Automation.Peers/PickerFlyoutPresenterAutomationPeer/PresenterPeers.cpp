@@ -2,16 +2,16 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/DatePicker/DatePickerFlyoutPresenter.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/ListPickerFlyout/ListPickerFlyoutPresenter.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/PickerFlyout/PickerFlyoutPresenter.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/Pivot/PivotItem.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/TimePicker/TimePickerFlyoutPresenter.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/DatePickerFlyoutPresenterAutomationPeer/DatePickerFlyoutPresenterAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ListPickerFlyoutPresenterAutomationPeer/ListPickerFlyoutPresenterAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/PickerFlyoutPresenterAutomationPeer/PickerFlyoutPresenterAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/PivotItemAutomationPeer/PivotItemAutomationPeer.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Automation.Peers/TimePickerFlyoutPresenterAutomationPeer/TimePickerFlyoutPresenterAutomationPeer.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/DatePicker/DatePickerFlyoutPresenter.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/ListPickerFlyout/ListPickerFlyoutPresenter.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/PickerFlyout/PickerFlyoutPresenter.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Pivot/PivotItem.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/TimePicker/TimePickerFlyoutPresenter.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/DatePickerFlyoutPresenterAutomationPeer/DatePickerFlyoutPresenterAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/ListPickerFlyoutPresenterAutomationPeer/ListPickerFlyoutPresenterAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/PickerFlyoutPresenterAutomationPeer/PickerFlyoutPresenterAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/PivotItemAutomationPeer/PivotItemAutomationPeer.h"
+#include "runtime/Microsoft.UI.Xaml.Automation.Peers/TimePickerFlyoutPresenterAutomationPeer/TimePickerFlyoutPresenterAutomationPeer.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

@@ -2,16 +2,16 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml.Media/Geometry/Geometry.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Media/Geometry/Geometry.h"
 #include "runtime/Microsoft.UI.Xaml.Media/Geometry/GeometryDrawing.h"
-#include "runtime/Microsoft.UI.Xaml.Media/DoubleCollection/DoubleCollection.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/GeometryCollection/GeometryCollection.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/GradientStopCollection/GradientStopCollection.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/PathFigureCollection/PathFigureCollection.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/PathSegmentCollection/PathSegmentCollection.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/PointCollection/PointCollection.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/Transform/Transform.mux.h"
-#include "runtime/Microsoft.UI.Xaml.Media/TransformCollection/TransformCollection.mux.h"
+#include "runtime/Microsoft.UI.Xaml.Media/DoubleCollection/DoubleCollection.h"
+#include "runtime/Microsoft.UI.Xaml.Media/GeometryCollection/GeometryCollection.h"
+#include "runtime/Microsoft.UI.Xaml.Media/GradientStopCollection/GradientStopCollection.h"
+#include "runtime/Microsoft.UI.Xaml.Media/PathFigureCollection/PathFigureCollection.h"
+#include "runtime/Microsoft.UI.Xaml.Media/PathSegmentCollection/PathSegmentCollection.h"
+#include "runtime/Microsoft.UI.Xaml.Media/PointCollection/PointCollection.h"
+#include "runtime/Microsoft.UI.Xaml.Media/Transform/Transform.h"
+#include "runtime/Microsoft.UI.Xaml.Media/TransformCollection/TransformCollection.h"
 
 #include <variant>
 
