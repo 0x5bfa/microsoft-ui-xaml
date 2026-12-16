@@ -676,10 +676,17 @@ To know what themeresource to use, refer to the [Token Mapper](https://www.figma
 
 ### Quick Start (Authoring a New Control)
 
-WinUI controls live under the `controls` directory. These scripts help set-up scaffolding for a new blank 
-control in the repo:
-- [GenerateNewControlInProject.ps1](../../controls/tools/GenerateNewControlInProject.ps1)
-- [GenerateNewControlProject.ps1](../../controls/tools/GenerateNewControlProject.ps1)
+Run this from the repository root to start a new experimental control.
 
-_Note: They are quite outdated, and as such a lot of set-up needs to be done manually after running these scripts._
+```powershell
+.\eng\scripts\New-WinUIControl.ps1 MyControl
+```
+
+The script creates the IDL, C++ implementation, default style, and theme dictionary in
+`src/runtime/Microsoft.UI.Xaml.Controls/MyControl/`. It registers the contract, component,
+and theme inputs with the WinUI build. Pass `-WhatIf` to preview the operation.
+
+Build `WinUI.slnx` and try the control in an app that references the Preview SDK.
+
+[New-WinUIControl.ps1](../../eng/scripts/New-WinUIControl.ps1)
 
