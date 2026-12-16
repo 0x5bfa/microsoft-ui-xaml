@@ -1,12 +1,10 @@
 ﻿<!-- Copyright (c) Microsoft Corporation.
  Licensed under the MIT License. -->
-<Project Sdk="Microsoft.NET.Sdk">
+<Project>
+  <Import Project="..\CompilerFixture.props" />
   <PropertyGroup>
-    <TargetFramework>$(DotNetCoreTargetFrameworkMoniker)</TargetFramework>
-    <TargetPlatformMinVersion>$(WindowsAppSdkTargetPlatformVersion)</TargetPlatformMinVersion>
+    <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>LibManagedDllSatellite</RootNamespace>
-    <UseWinUI>true</UseWinUI>
   </PropertyGroup>
-  <ItemGroup>
-  </ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
 </Project>

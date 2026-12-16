@@ -14,6 +14,16 @@ public class OutSideAllNSes: Control
     public string prop { get; set; }
 }
 
+namespace Windows.Foundation.Metadata
+{
+    // The compiler identifies this annotation by its metadata name. The current
+    // managed Windows projection does not expose it for C# fixture authoring.
+    [AttributeUsage(AttributeTargets.Class)]
+    internal sealed class ExperimentalAttribute : Attribute
+    {
+    }
+}
+
 namespace LibManagedDll
 {
     //A type defined in UniversalApiContract version 9.0.0.0.  As of this writing the version is 4.0.0.0, so trying to use this type should fail.
