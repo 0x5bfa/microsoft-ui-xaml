@@ -1,0 +1,17 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project>
+  <PropertyGroup>
+    <_XamlEtwSource>$(WinUIRepository)src\resources\Diagnostics\</_XamlEtwSource>
+    <XamlEtwManifest>$(XamlEtwOutput)Microsoft-Windows-XAML-ETW.man</XamlEtwManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <_XamlEtwInput Include="$(_XamlEtwSource)XamlEvents.xml;$(_XamlEtwSource)XamlDiagnosticsEvents.xml;$(_XamlEtwSource)EventMessages.xml" />
+    <FileWrites Include="$(XamlEtwManifest)" />
+  </ItemGroup>
+  <Target Name="GenerateXamlEtwManifest"
+          Inputs="@(_XamlEtwInput);$(WinUICodeGen);$(MSBuildThisFileFullPath)"
+          Outputs="$(XamlEtwManifest)">
+    <MakeDir Directories="$(XamlEtwOutput)" />
+    <Exec Command="dotnet &quot;$(WinUICodeGen)&quot; etw-manifest &quot;$(_XamlEtwSource).&quot; &quot;$(XamlEtwManifest)&quot;" />
+  </Target>
+</Project>

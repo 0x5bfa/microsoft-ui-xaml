@@ -11,11 +11,12 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <Import Project="AppAnalysis.props" />
   <PropertyGroup>
-    <AppAnalysisEtwManifest>$(WinUIRepository)src\resources\Diagnostics\Microsoft-Windows-XAML-ETW.man</AppAnalysisEtwManifest>
+    <XamlEtwOutput>$(AppAnalysisIdlOutput)</XamlEtwOutput>
     <AppAnalysisIdlOptions>/nologo /winrt /nomidl /target NT100 /env x64 /char unsigned /D NTDDI_VERSION=NTDDI_WIN10_RS5 /D WINVER=_WIN32_WINNT_WIN10 /D _WIN32_WINNT=_WIN32_WINNT_WIN10 /ns_prefix /metadata_dir "$(WinUIContracts)" /I"$(AppAnalysisSdkInclude)\um" /I"$(AppAnalysisSdkInclude)\shared" /I"$(AppAnalysisSdkInclude)\winrt" /I"$(ProjectDir)idl"</AppAnalysisIdlOptions>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="$(WinUIRepository)src\tools\xamlcompiler\WinUI.Compiler.csproj" SetPlatform="Platform=x64" ReferenceOutputAssembly="false" LinkLibraryDependencies="false" />
+    <ProjectReference Include="$(WinUIRepository)src\tools\WinUI.CodeGen\WinUI.CodeGen.csproj" SetPlatform="Platform=x64" ReferenceOutputAssembly="false" LinkLibraryDependencies="false" />
     <AppAnalysisIdl Include="idl\Microsoft.Diagnostics.AppAnalysis.idl;idl\Microsoft.Diagnostics.AppAnalysis.Internal.idl" />
     <ClCompile Include="dll\dllmain.cpp;runtime\**\*.cpp" />
     <ResourceCompile Include="dll\AppAnalysis.rc" />
@@ -26,20 +27,21 @@
     </Link>
   </ItemDefinitionGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Import Project="$(WinUIDirectory)XamlEtwManifest.targets" />
   <Target Name="CompileAppAnalysisIdl" BeforeTargets="ClCompile"
           Inputs="@(AppAnalysisIdl);$(MSBuildProjectFullPath);$(WinUISdkBin)midlrt.exe;$(WinUIContracts)\Windows.Foundation.FoundationContract.winmd"
           Outputs="@(AppAnalysisIdl->'$(AppAnalysisIdlOutput)%(Filename).winmd');@(AppAnalysisIdl->'$(AppAnalysisIdlOutput)%(Filename).h')">
     <MakeDir Directories="$(AppAnalysisIdlOutput)" />
     <Exec WorkingDirectory="$(AppAnalysisIdlOutput)" Command="&quot;$(WinUISdkBin)midlrt.exe&quot; $(AppAnalysisIdlOptions) /h &quot;%(AppAnalysisIdl.Filename).h&quot; /winmd &quot;%(AppAnalysisIdl.Filename).winmd&quot; &quot;%(AppAnalysisIdl.FullPath)&quot;" />
   </Target>
-  <Target Name="CompileAppAnalysisManifest" BeforeTargets="ClCompile"
-          Inputs="$(AppAnalysisEtwManifest);$(MSBuildProjectFullPath)"
+  <Target Name="CompileAppAnalysisManifest" BeforeTargets="ClCompile" DependsOnTargets="GenerateXamlEtwManifest"
+          Inputs="$(XamlEtwManifest);$(MSBuildProjectFullPath);$(WinUISdkBin)mc.exe"
           Outputs="$(AppAnalysisIdlOutput)Microsoft-Windows-XAML-ETW.h">
     <MakeDir Directories="$(AppAnalysisIdlOutput)" />
-    <Exec WorkingDirectory="$(AppAnalysisIdlOutput)" Command="&quot;$(WinUISdkBin)mc.exe&quot; -um -mof -p Trace &quot;$(AppAnalysisEtwManifest)&quot;" />
+    <Exec WorkingDirectory="$(AppAnalysisIdlOutput)" Command="&quot;$(WinUISdkBin)mc.exe&quot; -um -mof -p Trace &quot;$(XamlEtwManifest)&quot;" />
   </Target>
   <Target Name="StageAppAnalysisMetadata" AfterTargets="Build">
-    <Copy SourceFiles="@(AppAnalysisIdl->'$(AppAnalysisIdlOutput)%(Filename).winmd');$(AppAnalysisEtwManifest)"
+    <Copy SourceFiles="@(AppAnalysisIdl->'$(AppAnalysisIdlOutput)%(Filename).winmd');$(XamlEtwManifest)"
           DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
   </Target>
 </Project>

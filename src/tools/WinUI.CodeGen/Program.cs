@@ -23,6 +23,9 @@ try
         case ["generate", var settings]:
             Generator.Run(settings);
             return 0;
+        case ["etw-manifest", var fragments, var manifest]:
+            EtwManifest.Write(fragments, manifest);
+            return 0;
         case ["registrations", var output, var product, var platform, .. var servers] when servers.Length % 2 == 0:
             Registrations.WriteMerged(output, product, platform, servers);
             return 0;
@@ -47,6 +50,7 @@ try
         default:
             Console.Error.WriteLine("Usage: WinUI.CodeGen prepare <repository> <configuration-directory> <Preview|Final> <sdk.winmd> [external-server.winmd ...]");
             Console.Error.WriteLine("Usage: WinUI.CodeGen generate <settings.json>");
+            Console.Error.WriteLine("Usage: WinUI.CodeGen etw-manifest <source-directory> <output.man>");
             Console.Error.WriteLine("Usage: WinUI.CodeGen registrations <output-directory> <product.xml> <platform.xml|-> [input.winmd server.dll ...]");
             Console.Error.WriteLine("Usage: WinUI.CodeGen resource-baseline <generated-theme-dictionary.xaml> <output.cs>");
             Console.Error.WriteLine("Usage: WinUI.CodeGen exports <input.dll> <output.txt>");

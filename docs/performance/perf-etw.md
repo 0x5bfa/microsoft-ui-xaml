@@ -9,7 +9,7 @@ This document describes how to add ETW events to WinUI.
 
 ## Manifest-based ETW
 
-**Manifest-based events are the old way that system Xaml used to log ETW events. We shouldn't use them anymore. This section only exists to document history.**
+WinUI ships the manifest definitions needed to read existing XAML and XAML Diagnostics events.
 
 A manifest maps GUIDs and IDs back to event providers (e.g. Microsoft-Windows-XAML) and event names (e.g. RenderWalk). Without the right manifest, WPA can't resolve event IDs back to event names, and can't display the logged events.
 
@@ -17,11 +17,11 @@ A manifest maps GUIDs and IDs back to event providers (e.g. Microsoft-Windows-XA
 
 Here, new events are showing up as events number 586 and 587. Without a way to resolve them, WPA won't be able to display the event names or any of the fields associated with these events. Interestingly, the provider for these events are showing as a GUID (531a35ab-63ce-4bcf-aa98-f88c7a89e455), even though this is the same GUID as Microsoft-Windows-XAML which WPA recognizes.
 
-Xaml generated these manifests based on codegen (under [dxaml\xcp\tools\XCPTypesAutoGen\XamlGen\EtwEvents.man](../../dxaml/xcp/tools/XCPTypesAutoGen/XamlGen/EtwEvents.man)), which gets combined with string resources and turned into a manifest under [dxaml\xcp\plat\win\desktop\Microsoft-Windows-XAML-ETW.man](../../dxaml/xcp/win/desktop/Microsoft-Windows-XAML-ETW), which then gets built into the WinUI binary. The manifest file can also be used to manually install events using the wevtutil tool.
+The build combines the XAML and XAML Diagnostics provider definitions with the localized event messages in [`src/resources/Diagnostics/`](../../src/resources/Diagnostics/). WinUI.CodeGen writes `Microsoft-Windows-XAML-ETW.man` to the project's intermediate directory. The Windows SDK Message Compiler compiles it into WinUI's event resources, and AppAnalysis ships the generated manifest alongside its executable to decode ETL files.
 
 The manifest file defines tasks (e.g. RenderWalk), events associated with those tasks (e.g. RenderWalkBegin/RenderWalkEnd), and templates for the payload associated with an event (e.g. RenderWalkElementCounts, which contains a pair of integers). An event also contains its opcode (e.g. win:Start, win:Stop, or win:Info) and level (e.g. win:Informational or win:Verbose). You have to update several places in this file to add a new event.
 
-Xaml's build also takes the manifest file and produces a C++ header that contains functions for logging each ETW event. Xaml code then includes this header (`Microsoft-Windows-XAML-ETWEvents.h`) and calls these functions (e.g. `TraceRenderWalkBegin`) when it wants to log an event. These functions all begin with "Trace", and they end with "Begin", "End", or "Info" depending on the type of event that gets logged.
+The Message Compiler also generates `Microsoft-Windows-XAML-ETW.h`. The header provides functions such as `TraceApplicationLoadComponentBegin` for logging an event with the fields declared in the manifest.
 
 These trace functions know to check whether the Xaml provider is enabled (i.e. someone is taking a trace and has selected Xaml as one of the things to trace), and if not then they don't log anything. The events themselves are logged as a provider GUID, a task/event ID, and other data associated with the event. When the trace is opened, there must be a manifest available to interpret these IDs, otherwise you get the picture above where the event shows up as an uninterpretable number.
 

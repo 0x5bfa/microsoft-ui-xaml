@@ -18,7 +18,6 @@
   <PropertyGroup>
     <OutDir>$(WinUICandidate)</OutDir>
     <TargetName>WinUI.Candidate</TargetName>
-    <XamlEtwManifest>$(WinUIRepository)src\resources\Diagnostics\Microsoft-Windows-XAML-ETW.man</XamlEtwManifest>
     <XamlEtwOutput>$(IntDir)etw\</XamlEtwOutput>
   </PropertyGroup>
   <ItemDefinitionGroup>
@@ -79,7 +78,8 @@
   </ItemGroup>
   <Import Project="$(WinUIDirectory)RuntimeComponents.props" />
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
-  <Target Name="CompileXamlEtwManifest" BeforeTargets="ClCompile;ResourceCompile"
+  <Import Project="$(WinUIDirectory)XamlEtwManifest.targets" />
+  <Target Name="CompileXamlEtwManifest" BeforeTargets="ClCompile;ResourceCompile" DependsOnTargets="GenerateXamlEtwManifest"
           Inputs="$(XamlEtwManifest);$(MSBuildProjectFullPath);$(WinUISdkBin)mc.exe"
           Outputs="$(XamlEtwOutput)Microsoft-Windows-XAML-ETW.h;$(XamlEtwOutput)Microsoft-Windows-XAML-ETW.rc;$(XamlEtwOutput)Microsoft-Windows-XAML-ETWTEMP.BIN;$(XamlEtwOutput)MSG00001.bin">
     <MakeDir Directories="$(XamlEtwOutput)" />
