@@ -4,6 +4,7 @@
 #pragma once
 
 #include "runtime/Microsoft.UI.Xaml.Media.Animation/Timeline/Timeline.h"
+#include "XamlProfiler.h"
 
 #include "Media.Animation.Storyboard.mux.g.h"
 
@@ -18,6 +19,10 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
         Animation::TimelineCollection Children();
         void Begin() { begin(nullptr); }
         void begin(Root const&);
+        void set_xaml_name(std::wstring_view name) noexcept
+        {
+            mux::runtime::name_profiled_storyboard(this, name);
+        }
         void Stop();
         void Pause();
         void Resume();
@@ -28,6 +33,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
         Span GetCurrentTime();
         static void SetTarget(Item const& item, Target const& target) { timeline(item).target = target; }
     private:
+        void trace(mux::runtime::StoryboardOperation) noexcept;
         static Timeline& timeline(Item const& item)
         {
             if (!item) throw hresult_invalid_argument();

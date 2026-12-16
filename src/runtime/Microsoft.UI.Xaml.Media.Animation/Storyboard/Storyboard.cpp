@@ -271,41 +271,74 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 
     Storyboard::~Storyboard()
     {
-        try { Stop(); }
+        trace(StoryboardOperation::Destroyed);
+        try
+        {
+            tracking.check_thread();
+            if (auto run = std::exchange(active, nullptr)) run->cancel();
+        }
         catch (...) { /* Dispatcher shutdown can precede final release. */ }
+    }
+
+    void Storyboard::trace(StoryboardOperation operation) noexcept
+    {
+        bool destroyed = operation == StoryboardOperation::Destroyed;
+        bool enabled = storyboard_profiler_enabled();
+        if (!enabled && !destroyed && operation != StoryboardOperation::BeginRequested) return;
+        auto run = active.get();
+        wchar_t const* state = destroyed ? L"Destroyed" : L"Stopped";
+        if (!destroyed && run && run->state != ClockState::Stopped)
+            state = run->paused ? L"Paused" : run->state == ClockState::Filling ? L"Filling" : L"Active";
+        uint32_t count{};
+        try
+        {
+            if (enabled && !destroyed)
+                if (auto collection = children.get()) count = collection.Size();
+        }
+        catch (...) { /* A diagnostic query must not affect playback. */ }
+        profile_storyboard(this, operation, state, run && run->paused, run && !run->canceled, count);
     }
 
     void Storyboard::begin(Root const& scope)
     {
         tracking.check_thread();
-        auto run = std::make_shared<Playback>();
-        std::vector<Item> ancestry;
-        run->root = Track::build(get_strong().as<Item>(), scope, scope, {}, ancestry);
-        auto queue = DispatcherQueue();
-        if (run->root.end() > 0)
-        {
-            if (!queue) throw hresult_wrong_thread();
-            run->timer = queue.CreateTimer();
-            run->timer.Interval(std::chrono::milliseconds(16));
-            run->timer.IsRepeating(true);
-            run->timer.Tick([weak = std::weak_ptr<Playback>(run)](auto const& sender, auto const&)
-            {
-                auto playback = weak.lock();
-                if (!playback || playback->canceled) { sender.Stop(); return; }
-                if (playback->paused) return;
-                try { playback->tick(playback->now()); }
-                catch (...) { playback->cancel(); throw; }
-            });
-        }
+        trace(StoryboardOperation::BeginRequested);
+        std::shared_ptr<Playback> run;
         try
         {
+            run = std::make_shared<Playback>();
+            std::vector<Item> ancestry;
+            run->root = Track::build(get_strong().as<Item>(), scope, scope, {}, ancestry);
+            auto queue = DispatcherQueue();
+            if (run->root.end() > 0)
+            {
+                if (!queue) throw hresult_wrong_thread();
+                run->timer = queue.CreateTimer();
+                run->timer.Interval(std::chrono::milliseconds(16));
+                run->timer.IsRepeating(true);
+                run->timer.Tick([weak = std::weak_ptr<Playback>(run), storyboard = get_weak()](auto const& sender, auto const&)
+                {
+                    auto playback = weak.lock();
+                    if (!playback || playback->canceled) { sender.Stop(); return; }
+                    if (playback->paused) return;
+                    try
+                    {
+                        playback->tick(playback->now());
+                        if (auto owner = storyboard.get(); owner && owner->active == playback)
+                            owner->trace(StoryboardOperation::Observed);
+                    }
+                    catch (...) { playback->cancel(); throw; }
+                });
+            }
             if (auto old = std::exchange(active, run)) old->cancel();
             run->seek(0);
             run->play();
+            if (active == run) trace(StoryboardOperation::Begin);
         }
         catch (...)
         {
-            if (active == run) Stop();
+            trace(StoryboardOperation::BeginFailed);
+            if (run && active == run) Stop();
             throw;
         }
     }
@@ -313,7 +346,11 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
     void Storyboard::Stop()
     {
         tracking.check_thread();
-        if (auto run = std::exchange(active, nullptr)) run->cancel();
+        if (auto run = std::exchange(active, nullptr))
+        {
+            run->cancel();
+            trace(StoryboardOperation::StopRequested);
+        }
     }
 
     void Storyboard::Pause()
@@ -324,15 +361,18 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
         run->paused = true;
         run->timer.Stop();
         run->seek(run->now());
+        if (active == run) trace(StoryboardOperation::PauseRequested);
     }
 
     void Storyboard::Resume()
     {
         tracking.check_thread();
         auto run = active;
-        if (!run || !std::exchange(run->paused, false)) return;
+        if (!run || !run->paused) return;
+        run->paused = false;
         run->origin = Clock::now();
         run->play();
+        trace(StoryboardOperation::ResumeRequested);
     }
 
     void Storyboard::Seek(Span const& time)

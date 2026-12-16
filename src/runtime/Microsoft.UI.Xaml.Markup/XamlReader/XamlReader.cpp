@@ -18,6 +18,7 @@
 #include "runtime/Microsoft.UI.Xaml.Documents/TextElement/TextElement.h"
 #include "runtime/Microsoft.UI.Xaml/VisualState/VisualState.h"
 #include "runtime/Microsoft.UI.Xaml/VisualStateGroup/VisualStateGroup.h"
+#include "runtime/Microsoft.UI.Xaml.Media.Animation/Storyboard/Storyboard.h"
 #include <winrt/Microsoft.UI.Xaml.Documents.h>
 #include <charconv>
 #include <cmath>
@@ -139,6 +140,8 @@ namespace mux::runtime::markup::syntax
                     get_self<xaml::implementation::VisualState>(state)->name = name;
                 else if (auto group = target.try_as<xaml::VisualStateGroup>())
                     get_self<xaml::implementation::VisualStateGroup>(group)->name = name;
+                else if (auto storyboard = target.try_as<xaml::Media::Animation::Storyboard>())
+                    get_self<xaml::Media::Animation::implementation::Storyboard>(storyboard)->set_xaml_name(name);
                 else if (auto type = lookup(get_class_name(target)))
                     if (auto member = type.GetMember(L"Name"); member && !member.IsReadOnly())
                         member.SetValue(target, box_value(name));

@@ -3,6 +3,7 @@
 
 #include "Runtime.h"
 #include "XamlEtw.h"
+#include "runtime/Microsoft.UI.Xaml.Media.Animation/Storyboard/Storyboard.h"
 #include "WinUI.enumTypes.g.h"
 #include "runtime/Microsoft.UI.Xaml/DebugSettings/DebugSettings.h"
 #include "runtime/Microsoft.UI.Xaml.Controls.Primitives/FlyoutBase/FlyoutBase.h"
@@ -1326,6 +1327,8 @@ namespace mux::runtime
                             get_self<xaml::implementation::VisualState>(state)->name = name;
                         else if (auto group = current().try_as<xaml::VisualStateGroup>())
                             get_self<xaml::implementation::VisualStateGroup>(group)->name = name;
+                        else if (auto storyboard = current().try_as<xaml::Media::Animation::Storyboard>())
+                            get_self<xaml::Media::Animation::implementation::Storyboard>(storyboard)->set_xaml_name(name);
                         if (stack.front().try_as<Element>() && current().try_as<xaml::DependencyObject>())
                         {
                             auto weak = make_weak(current().as<xaml::DependencyObject>());
