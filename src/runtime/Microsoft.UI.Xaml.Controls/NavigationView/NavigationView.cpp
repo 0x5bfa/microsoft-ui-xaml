@@ -41,6 +41,51 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     using Items = Collections::IVector<Object>;
     using Menu = ObjectVector<Object>;
 
+    namespace
+    {
+        using Ancestors = std::vector<Controls::NavigationViewItem>;
+
+        bool find_ancestors(Object const& source, Object const& selected, Ancestors& path,
+            std::set<Controls::NavigationViewItem>& visited)
+        {
+            std::vector<Object> items;
+            if (auto view = source.try_as<Controls::ItemsSourceView>())
+            {
+                const auto count = view.Count();
+                items.reserve(count);
+                for (int32_t index = 0; index < count; ++index) items.push_back(view.GetAt(index));
+            }
+            else items = item_snapshot(source);
+            for (auto const& candidate : items)
+            {
+                if (candidate == selected) return true;
+                auto parent = candidate.try_as<Controls::NavigationViewItem>();
+                if (!parent || !visited.insert(parent).second) continue;
+                path.push_back(parent);
+                auto children = parent.MenuItemsSource();
+                if (find_ancestors(children ? children : parent.MenuItems(), selected, path, visited)) return true;
+                path.pop_back();
+            }
+            return false;
+        }
+
+        Ancestors ancestors_of(NavigationView& navigation, Object const& item)
+        {
+            Ancestors ancestors;
+            if (item)
+            {
+                std::set<Controls::NavigationViewItem> visited;
+                auto menuSource = navigation.MenuItemsSource();
+                if (!find_ancestors(menuSource ? menuSource : navigation.MenuItems(), item, ancestors, visited))
+                {
+                    auto footerSource = navigation.FooterMenuItemsSource();
+                    find_ancestors(footerSource ? footerSource : navigation.FooterMenuItems(), item, ancestors, visited);
+                }
+            }
+            return ancestors;
+        }
+    }
+
     Controls::NavigationView NavigationViewItem::navigation_view()
     {
         if (auto owner = topOwner.get()) return owner;
@@ -601,9 +646,25 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             bool observe = control_trace_enabled(L"NavigationView");
             try
             {
+                auto previousAncestors = ancestors_of(*this, old);
+                auto nextAncestors = ancestors_of(*this, next);
+                if (selectionGeneration != generation) return;
                 if (auto before = ContainerFromMenuItem(old).try_as<Controls::NavigationViewItemBase>()) before.IsSelected(false);
+                if (selectionGeneration != generation) return;
                 auto container = ContainerFromMenuItem(next).try_as<Controls::NavigationViewItemBase>();
                 if (container) container.IsSelected(true);
+                for (auto const& parent : previousAncestors)
+                {
+                    if (selectionGeneration != generation) return;
+                    if (std::find(nextAncestors.begin(), nextAncestors.end(), parent) == nextAncestors.end())
+                        parent.IsChildSelected(false);
+                }
+                for (auto const& parent : nextAncestors)
+                {
+                    if (selectionGeneration != generation) return;
+                    if (!parent.IsChildSelected()) parent.IsChildSelected(true);
+                }
+                if (selectionGeneration != generation) return;
                 auto args = make_self<NavigationViewSelectionChangedEventArgs>();
                 args->item.set(next);
                 args->container.set(container);
