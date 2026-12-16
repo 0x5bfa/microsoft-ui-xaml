@@ -42,6 +42,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Visuals result;
         for (auto& entry : entries) result.push_back(entry->element.get());
         for (auto& entry : removing) result.push_back(entry->element.get());
+        for (auto& item : resetPool) result.push_back(item.second->element.get());
         return result;
     }
 
@@ -100,6 +101,31 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                     return entry->element.get();
                 }
 
+        std::optional<hstring> key;
+        if (view.HasKeyIndexMapping())
+        {
+            key = view.KeyFromIndex(index);
+            auto previous = resetPool.find(std::wstring_view(*key));
+            if (previous != resetPool.end())
+            {
+                auto entry = std::move(previous->second);
+                resetPool.erase(previous);
+                auto child = entry->element.get();
+                auto old = std::exchange(entry->index, index);
+                entry->requested = true;
+                entry->pinned |= pinned;
+                if (entry->binding) schedule_phase();
+                insert_entry(std::move(entry));
+                if (old != index)
+                {
+                    using Args = Controls::ItemsRepeaterElementIndexChangedEventArgs;
+                    raise<RepeaterHandler<Args>>(L"Microsoft.UI.Xaml.Controls.ItemsRepeater.ElementIndexChanged",
+                        self().as<Controls::ItemsRepeater>(), make<ItemsRepeaterElementIndexChangedEventArgs>(child, old, index));
+                }
+                return child;
+            }
+        }
+
         auto data = view.GetAt(index);
         auto blueprint = ItemTemplate();
         auto factory = blueprint.try_as<Xaml::IElementFactory>();
@@ -137,18 +163,24 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         entry->element.set(child);
         entry->factory.set(factory);
         entry->index = index;
+        entry->key = std::move(key);
         entry->requested = true;
         entry->prepared = true;
         entry->pinned = pinned;
-        auto position = std::upper_bound(entries.begin(), entries.end(), index,
-            [](int32_t key, auto const& element) { return key < element->index; });
-        entries.insert(position, std::move(entry));
+        insert_entry(std::move(entry));
         adopt(child);
         using Args = Controls::ItemsRepeaterElementPreparedEventArgs;
         raise<RepeaterHandler<Args>>(L"Microsoft.UI.Xaml.Controls.ItemsRepeater.ElementPrepared",
             self().as<Controls::ItemsRepeater>(), make<ItemsRepeaterElementPreparedEventArgs>(child, index));
         if (factory && data != child) bind_template(child, data, index);
         return child;
+    }
+
+    void ItemsRepeater::insert_entry(std::unique_ptr<Entry> entry)
+    {
+        auto position = std::upper_bound(entries.begin(), entries.end(), entry->index,
+            [](int32_t index, auto const& element) { return index < element->index; });
+        entries.insert(position, std::move(entry));
     }
 
     void ItemsRepeater::recycle(Visual const& element)
@@ -160,6 +192,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (switchingLayout || element == madeAnchor.get()) return;
         auto entry = std::move(*found);
         entries.erase(found);
+        recycle_entry(std::move(entry));
+    }
+
+    void ItemsRepeater::recycle_entry(std::unique_ptr<Entry> entry)
+    {
+        auto element = entry->element.get();
         entry->binding.reset();
         if (entry->registered)
             if (auto provider = anchor_provider()) provider.UnregisterAnchorCandidate(element);
@@ -198,10 +236,43 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void ItemsRepeater::clear()
     {
         madeAnchor = nullptr;
-        for (auto const& element : children()) recycle(element);
+        discard_reset_elements();
+        Visuals realized;
+        for (auto const& entry : entries) realized.push_back(entry->element.get());
+        for (auto const& element : realized) recycle(element);
     }
 
-    void ItemsRepeater::collection_changed(Interop::NotifyCollectionChangedEventArgs const& args)
+    void ItemsRepeater::retain_keyed_elements()
+    {
+        // CollectionChanged runs after the source has reset. Use the keys
+        // recorded at realization instead of asking for their former indices.
+        std::map<std::wstring, std::unique_ptr<Entry>, std::less<>> retained;
+        for (auto const& entry : entries)
+        {
+            if (!entry->key) continue;
+            auto key = std::wstring_view(*entry->key);
+            if (resetPool.contains(key) || !retained.try_emplace(std::wstring(key), nullptr).second)
+                throw hresult_error(E_FAIL, L"The item source returned duplicate keys.");
+        }
+
+        madeAnchor = nullptr;
+        auto previous = std::exchange(entries, {});
+        for (auto& entry : previous)
+        {
+            if (entry->key) retained.find(std::wstring_view(*entry->key))->second = std::move(entry);
+        }
+        resetPool.merge(retained);
+        for (auto& entry : previous)
+            if (entry) recycle_entry(std::move(entry));
+    }
+
+    void ItemsRepeater::discard_reset_elements()
+    {
+        auto previous = std::exchange(resetPool, {});
+        for (auto& item : previous) recycle_entry(std::move(item.second));
+    }
+
+    void ItemsRepeater::collection_changed(Interop::NotifyCollectionChangedEventArgs const& args, bool sourceChanged)
     {
         mux::runtime::trace_control(*this, L"ItemsRepeater", L"OnItemsSourceChanged");
         using Action = Interop::NotifyCollectionChangedAction;
@@ -214,7 +285,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         case Action::Replace: changes |= Trigger::CollectionChangeAdd | Trigger::CollectionChangeRemove; break;
         default: break;
         }
-        if (action == Action::Reset) clear();
+        if (action == Action::Reset)
+        {
+            auto view = ItemsSourceView();
+            if (!sourceChanged && active.get() && view && view.HasKeyIndexMapping()) retain_keyed_elements();
+            else clear();
+        }
         else
         {
             int32_t from = args.OldStartingIndex(), to = args.NewStartingIndex();
@@ -326,7 +402,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                     if (auto owner = weak.get()) owner->collection_changed(args);
                 });
             collection_changed(Interop::NotifyCollectionChangedEventArgs(
-                Interop::NotifyCollectionChangedAction::Reset, nullptr, nullptr, -1, -1));
+                Interop::NotifyCollectionChangedAction::Reset, nullptr, nullptr, -1, -1), true);
         }
         else if (&key == &ItemTemplateDescriptor)
         {
@@ -369,6 +445,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto layout = active.get();
         if (!layout) return available;
         auto size = layout.Arrange(context.get(), available);
+        discard_reset_elements();
         queue_transitions();
         after_arrange(size);
         return size;

@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include <map>
+
 #include "Controls.ItemsRepeater.mux.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
@@ -41,6 +43,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             int32_t phase{};
         };
         void bind_template(Visual const&, Object const&, int32_t index);
+        void schedule_phase();
         bool process_phase();
         bool phasePending{};
         struct Entry
@@ -49,12 +52,17 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             mux::runtime::tracker_ref<Visual> element;
             mux::runtime::tracker_ref<Xaml::IElementFactory> factory;
             int32_t index{};
+            std::optional<hstring> key;
             bool requested{}, pinned{}, registered{}, prepared{};
             std::optional<Rect> slot;
             std::unique_ptr<Binding> binding;
             weak_ref<Controls::ItemCollectionTransition> removal;
         };
         std::vector<std::unique_ptr<Entry>> entries;
+        std::map<std::wstring, std::unique_ptr<Entry>, std::less<>> resetPool;
+        void insert_entry(std::unique_ptr<Entry>);
+        void retain_keyed_elements();
+        void discard_reset_elements();
         mux::runtime::tracker_ref<Controls::ItemsSourceView> source{ tracking };
         mux::runtime::tracker_ref<Controls::LayoutContext> context{ tracking };
         mux::runtime::tracker_ref<Controls::Layout> active{ tracking };
@@ -70,6 +78,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void set_provider(Provider const&);
         void queue_transitions();
         void finish_removal(Controls::ItemCollectionTransition const&);
+        void recycle_entry(std::unique_ptr<Entry>);
         void release_element(std::unique_ptr<Entry>);
         struct Scroller
         {
@@ -90,7 +99,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void after_arrange(Size);
         Controls::IScrollAnchorProvider anchor_provider();
         void change_layout(Controls::Layout const&);
-        void collection_changed(Interop::NotifyCollectionChangedEventArgs const&);
+        void collection_changed(Interop::NotifyCollectionChangedEventArgs const&, bool sourceChanged = false);
         void clear();
         void disconnect_layout();
     };

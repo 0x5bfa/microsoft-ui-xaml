@@ -67,17 +67,20 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             binding->data.set(data);
             binding->phase = next;
             entry->binding = std::move(binding);
-            if (!phasePending)
-            {
-                scheduler.enqueue([weak = get_weak()]
-                {
-                    if (auto owner = weak.get()) return owner->process_phase();
-                    return false;
-                });
-                phasePending = true;
-            }
+            schedule_phase();
             break;
         }
+    }
+
+    void ItemsRepeater::schedule_phase()
+    {
+        if (phasePending) return;
+        scheduler.enqueue([weak = get_weak()]
+        {
+            if (auto owner = weak.get()) return owner->process_phase();
+            return false;
+        });
+        phasePending = true;
     }
 
     bool ItemsRepeater::process_phase()
