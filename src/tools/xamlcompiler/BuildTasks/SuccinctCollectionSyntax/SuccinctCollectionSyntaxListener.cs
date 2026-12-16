@@ -49,16 +49,6 @@ public interface ISuccinctCollectionSyntaxListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitItems([NotNull] SuccinctCollectionSyntaxParser.ItemsContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="SuccinctCollectionSyntaxParser.z"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterZ([NotNull] SuccinctCollectionSyntaxParser.ZContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="SuccinctCollectionSyntaxParser.z"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitZ([NotNull] SuccinctCollectionSyntaxParser.ZContext context);
-	/// <summary>
 	/// Enter a parse tree produced by <see cref="SuccinctCollectionSyntaxParser.item"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>

@@ -1892,9 +1892,14 @@ namespace UnitTests
         }
 
         [TestMethod]
-        public void WMC0155_ListViewCollectionCreatedWithSuccinctSyntax()
+        public void WMC0155_TransformCollectionCreatedWithSuccinctSyntax()
         {
-            //Creating a valid ListView collection object using SuccinctCollectionSyntax
+            WMC0155_SuccinctSyntaxStringHelper("'1,0,0,1,5,0', Identity");
+        }
+
+        [TestMethod]
+        public void WMC0050_ListViewItemsRejectsSuccinctSyntax()
+        {
             string xaml = @"
 <Page
     xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation'
@@ -1904,7 +1909,7 @@ namespace UnitTests
 </Page>
 ";
             var validator = _testHelper.ValidateXAML(xaml, SchemaMode.LoadUserDll);
-            string[] expectedErrors = new string[] { };
+            string[] expectedErrors = { "WMC0050" };
             string result = _testHelper.MatchErrors(validator, expectedErrors, null);
             Assert.IsNull(result, result);
         }
@@ -1930,12 +1935,11 @@ namespace UnitTests
         public void WMC0155_SuccinctSyntaxStringHelper(string inputString, string [] expectedErrors = null)
         {
             string xaml = System.String.Format(@"
-<Page
-    xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation'
-    xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml'
-    > 
-    <ListView Items=""{0}"" />
-</Page>
+<Grid xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation'>
+    <Grid.RenderTransform>
+        <TransformGroup Children=""{0}"" />
+    </Grid.RenderTransform>
+</Grid>
 ",inputString);
             var validator = _testHelper.ValidateXAML(xaml, SchemaMode.LoadUserDll);
             expectedErrors = expectedErrors?? new string[] { };
@@ -1998,9 +2002,28 @@ namespace UnitTests
         }
 
         [TestMethod]
-        public void WMC0155_ListViewDuplicateError()
+        public void WMC0035_TransformCollectionDuplicateError()
         {
-            //Creating a ListView combining both syntaxes, should result in an error
+            string xaml = @"
+<Grid xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation'>
+    <Grid.RenderTransform>
+        <TransformGroup Children='Identity'>
+            <TransformGroup.Children>
+                <TranslateTransform X='5' />
+            </TransformGroup.Children>
+        </TransformGroup>
+    </Grid.RenderTransform>
+</Grid>
+";
+            var validator = _testHelper.ValidateXAML(xaml, SchemaMode.LoadUserDll);
+            string[] expectedErrors = { "WMC0035" };
+            string result = _testHelper.MatchErrors(validator, expectedErrors, null);
+            Assert.IsNull(result, result);
+        }
+
+        [TestMethod]
+        public void WMC0050_ListViewItemsRejectsDuplicateAssignment()
+        {
             string xaml = @"
 <Page
     xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation'
@@ -2015,9 +2038,7 @@ namespace UnitTests
 </Page>
 ";
             var validator = _testHelper.ValidateXAML(xaml, SchemaMode.LoadUserDll);
-            string[] expectedErrors = {
-                "WMC0155"
-            };
+            string[] expectedErrors = { "WMC0050", "WMC0035" };
             string result = _testHelper.MatchErrors(validator, expectedErrors, null);
             Assert.IsNull(result, result);
         }

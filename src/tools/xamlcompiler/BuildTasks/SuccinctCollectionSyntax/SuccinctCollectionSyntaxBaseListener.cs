@@ -57,18 +57,6 @@ public partial class SuccinctCollectionSyntaxBaseListener : ISuccinctCollectionS
 	/// <param name="context">The parse tree.</param>
 	public virtual void ExitItems([NotNull] SuccinctCollectionSyntaxParser.ItemsContext context) { }
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="SuccinctCollectionSyntaxParser.z"/>.
-	/// <para>The default implementation does nothing.</para>
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	public virtual void EnterZ([NotNull] SuccinctCollectionSyntaxParser.ZContext context) { }
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="SuccinctCollectionSyntaxParser.z"/>.
-	/// <para>The default implementation does nothing.</para>
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	public virtual void ExitZ([NotNull] SuccinctCollectionSyntaxParser.ZContext context) { }
-	/// <summary>
 	/// Enter a parse tree produced by <see cref="SuccinctCollectionSyntaxParser.item"/>.
 	/// <para>The default implementation does nothing.</para>
 	/// </summary>

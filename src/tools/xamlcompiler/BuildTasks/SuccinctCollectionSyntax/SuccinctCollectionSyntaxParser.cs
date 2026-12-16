@@ -32,20 +32,20 @@ using DFA = Antlr4.Runtime.Dfa.DFA;
 public partial class SuccinctCollectionSyntaxParser : Parser {
 	public const int
 		SINGLE_QUOTE=1, DOUBLE_QUOTE=2, OPEN_SQUARE_BRACE=3, CLOSE_SQUARE_BRACE=4, 
-		CHARACTER=5, COMMA=6, BACKSLASH=7, RESERVED_SYMBOL=8, QUOTE=9;
+		WHITESPACE=5, CHARACTER=6, COMMA=7, BACKSLASH=8;
 	public const int
-		RULE_program = 0, RULE_items = 1, RULE_z = 2, RULE_item = 3, RULE_text = 4, 
-		RULE_literal_text = 5, RULE_sequence = 6;
+		RULE_program = 0, RULE_items = 1, RULE_item = 2, RULE_text = 3, RULE_literal_text = 4,
+		RULE_sequence = 5;
 	public static readonly string[] ruleNames = {
-		"program", "items", "z", "item", "text", "literal_text", "sequence"
+		"program", "items", "item", "text", "literal_text", "sequence"
 	};
 
 	private static readonly string[] _LiteralNames = {
-		null, "'''", "'\"'", "'['", "']'", null, "','", "'\\'"
+		null, "'''", "'\"'", "'['", "']'", null, null, "','", "'\\'"
 	};
 	private static readonly string[] _SymbolicNames = {
 		null, "SINGLE_QUOTE", "DOUBLE_QUOTE", "OPEN_SQUARE_BRACE", "CLOSE_SQUARE_BRACE", 
-		"CHARACTER", "COMMA", "BACKSLASH", "RESERVED_SYMBOL", "QUOTE"
+		"WHITESPACE", "CHARACTER", "COMMA", "BACKSLASH"
 	};
 	public static readonly IVocabulary DefaultVocabulary = new Vocabulary(_LiteralNames, _SymbolicNames);
 
@@ -96,8 +96,8 @@ public partial class SuccinctCollectionSyntaxParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 14; items();
-			State = 15; Match(Eof);
+			State = 12; items();
+			State = 13; Match(Eof);
 			}
 		}
 		catch (RecognitionException re) {
@@ -112,11 +112,19 @@ public partial class SuccinctCollectionSyntaxParser : Parser {
 	}
 
 	public partial class ItemsContext : ParserRuleContext {
-		public ItemContext item() {
-			return GetRuleContext<ItemContext>(0);
+		public ItemContext[] item() {
+			return GetRuleContexts<ItemContext>();
 		}
-		public ZContext z() {
-			return GetRuleContext<ZContext>(0);
+		public ItemContext item(int i) {
+			return GetRuleContext<ItemContext>(i);
+		}
+		public ITerminalNode[] WHITESPACE() { return GetTokens(SuccinctCollectionSyntaxParser.WHITESPACE); }
+		public ITerminalNode WHITESPACE(int i) {
+			return GetToken(SuccinctCollectionSyntaxParser.WHITESPACE, i);
+		}
+		public ITerminalNode[] COMMA() { return GetTokens(SuccinctCollectionSyntaxParser.COMMA); }
+		public ITerminalNode COMMA(int i) {
+			return GetToken(SuccinctCollectionSyntaxParser.COMMA, i);
 		}
 		public ItemsContext(ParserRuleContext parent, int invokingState)
 			: base(parent, invokingState)
@@ -137,65 +145,51 @@ public partial class SuccinctCollectionSyntaxParser : Parser {
 	public ItemsContext items() {
 		ItemsContext _localctx = new ItemsContext(Context, State);
 		EnterRule(_localctx, 2, RULE_items);
-		try {
-			EnterOuterAlt(_localctx, 1);
-			{
-			State = 17; item();
-			State = 18; z();
-			}
-		}
-		catch (RecognitionException re) {
-			_localctx.exception = re;
-			ErrorHandler.ReportError(this, re);
-			ErrorHandler.Recover(this, re);
-		}
-		finally {
-			ExitRule();
-		}
-		return _localctx;
-	}
-
-	public partial class ZContext : ParserRuleContext {
-		public ITerminalNode COMMA() { return GetToken(SuccinctCollectionSyntaxParser.COMMA, 0); }
-		public ItemContext item() {
-			return GetRuleContext<ItemContext>(0);
-		}
-		public ZContext z() {
-			return GetRuleContext<ZContext>(0);
-		}
-		public ZContext(ParserRuleContext parent, int invokingState)
-			: base(parent, invokingState)
-		{
-		}
-		public override int RuleIndex { get { return RULE_z; } }
-		public override void EnterRule(IParseTreeListener listener) {
-			ISuccinctCollectionSyntaxListener typedListener = listener as ISuccinctCollectionSyntaxListener;
-			if (typedListener != null) typedListener.EnterZ(this);
-		}
-		public override void ExitRule(IParseTreeListener listener) {
-			ISuccinctCollectionSyntaxListener typedListener = listener as ISuccinctCollectionSyntaxListener;
-			if (typedListener != null) typedListener.ExitZ(this);
-		}
-	}
-
-	[RuleVersion(0)]
-	public ZContext z() {
-		ZContext _localctx = new ZContext(Context, State);
-		EnterRule(_localctx, 4, RULE_z);
 		int _la;
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 24;
+			State = 18;
+			ErrorHandler.Sync(this);
 			_la = TokenStream.La(1);
-			if (_la==COMMA) {
+			while (_la==WHITESPACE) {
 				{
-				State = 20; Match(COMMA);
-				State = 21; item();
-				State = 22; z();
+				{
+				State = 15; Match(WHITESPACE);
 				}
+				}
+				State = 20;
+				ErrorHandler.Sync(this);
+				_la = TokenStream.La(1);
 			}
-
+			State = 21; item();
+			State = 32;
+			ErrorHandler.Sync(this);
+			_la = TokenStream.La(1);
+			while (_la==COMMA) {
+				{
+				{
+				State = 22; Match(COMMA);
+				State = 26;
+				ErrorHandler.Sync(this);
+				_la = TokenStream.La(1);
+				while (_la==WHITESPACE) {
+					{
+					{
+					State = 23; Match(WHITESPACE);
+					}
+					}
+					State = 28;
+					ErrorHandler.Sync(this);
+					_la = TokenStream.La(1);
+				}
+				State = 29; item();
+				}
+				}
+				State = 34;
+				ErrorHandler.Sync(this);
+				_la = TokenStream.La(1);
+			}
 			}
 		}
 		catch (RecognitionException re) {
@@ -220,6 +214,10 @@ public partial class SuccinctCollectionSyntaxParser : Parser {
 		public Literal_textContext literal_text() {
 			return GetRuleContext<Literal_textContext>(0);
 		}
+		public ITerminalNode[] WHITESPACE() { return GetTokens(SuccinctCollectionSyntaxParser.WHITESPACE); }
+		public ITerminalNode WHITESPACE(int i) {
+			return GetToken(SuccinctCollectionSyntaxParser.WHITESPACE, i);
+		}
 		public ITerminalNode[] DOUBLE_QUOTE() { return GetTokens(SuccinctCollectionSyntaxParser.DOUBLE_QUOTE); }
 		public ITerminalNode DOUBLE_QUOTE(int i) {
 			return GetToken(SuccinctCollectionSyntaxParser.DOUBLE_QUOTE, i);
@@ -242,33 +240,58 @@ public partial class SuccinctCollectionSyntaxParser : Parser {
 	[RuleVersion(0)]
 	public ItemContext item() {
 		ItemContext _localctx = new ItemContext(Context, State);
-		EnterRule(_localctx, 6, RULE_item);
+		EnterRule(_localctx, 4, RULE_item);
+		int _la;
 		try {
-			State = 35;
+			State = 54;
 			switch (TokenStream.La(1)) {
-			case Eof:
 			case CHARACTER:
-			case COMMA:
 			case BACKSLASH:
 				EnterOuterAlt(_localctx, 1);
 				{
-				State = 26; text();
+				State = 35; text();
 				}
 				break;
 			case SINGLE_QUOTE:
 				EnterOuterAlt(_localctx, 2);
 				{
-				State = 27; Match(SINGLE_QUOTE);
-				State = 28; literal_text();
-				State = 29; Match(SINGLE_QUOTE);
+				State = 36; Match(SINGLE_QUOTE);
+				State = 37; literal_text();
+				State = 38; Match(SINGLE_QUOTE);
+				State = 42;
+				ErrorHandler.Sync(this);
+				_la = TokenStream.La(1);
+				while (_la==WHITESPACE) {
+					{
+					{
+					State = 39; Match(WHITESPACE);
+					}
+					}
+					State = 44;
+					ErrorHandler.Sync(this);
+					_la = TokenStream.La(1);
+				}
 				}
 				break;
 			case DOUBLE_QUOTE:
 				EnterOuterAlt(_localctx, 3);
 				{
-				State = 31; Match(DOUBLE_QUOTE);
-				State = 32; literal_text();
-				State = 33; Match(DOUBLE_QUOTE);
+				State = 45; Match(DOUBLE_QUOTE);
+				State = 46; literal_text();
+				State = 47; Match(DOUBLE_QUOTE);
+				State = 51;
+				ErrorHandler.Sync(this);
+				_la = TokenStream.La(1);
+				while (_la==WHITESPACE) {
+					{
+					{
+					State = 48; Match(WHITESPACE);
+					}
+					}
+					State = 53;
+					ErrorHandler.Sync(this);
+					_la = TokenStream.La(1);
+				}
 				}
 				break;
 			default:
@@ -287,13 +310,23 @@ public partial class SuccinctCollectionSyntaxParser : Parser {
 	}
 
 	public partial class TextContext : ParserRuleContext {
-		public ITerminalNode CHARACTER() { return GetToken(SuccinctCollectionSyntaxParser.CHARACTER, 0); }
-		public TextContext text() {
-			return GetRuleContext<TextContext>(0);
+		public ITerminalNode[] CHARACTER() { return GetTokens(SuccinctCollectionSyntaxParser.CHARACTER); }
+		public ITerminalNode CHARACTER(int i) {
+			return GetToken(SuccinctCollectionSyntaxParser.CHARACTER, i);
 		}
-		public ITerminalNode BACKSLASH() { return GetToken(SuccinctCollectionSyntaxParser.BACKSLASH, 0); }
-		public SequenceContext sequence() {
-			return GetRuleContext<SequenceContext>(0);
+		public ITerminalNode[] BACKSLASH() { return GetTokens(SuccinctCollectionSyntaxParser.BACKSLASH); }
+		public ITerminalNode BACKSLASH(int i) {
+			return GetToken(SuccinctCollectionSyntaxParser.BACKSLASH, i);
+		}
+		public SequenceContext[] sequence() {
+			return GetRuleContexts<SequenceContext>();
+		}
+		public SequenceContext sequence(int i) {
+			return GetRuleContext<SequenceContext>(i);
+		}
+		public ITerminalNode[] WHITESPACE() { return GetTokens(SuccinctCollectionSyntaxParser.WHITESPACE); }
+		public ITerminalNode WHITESPACE(int i) {
+			return GetToken(SuccinctCollectionSyntaxParser.WHITESPACE, i);
 		}
 		public TextContext(ParserRuleContext parent, int invokingState)
 			: base(parent, invokingState)
@@ -313,37 +346,58 @@ public partial class SuccinctCollectionSyntaxParser : Parser {
 	[RuleVersion(0)]
 	public TextContext text() {
 		TextContext _localctx = new TextContext(Context, State);
-		EnterRule(_localctx, 8, RULE_text);
+		EnterRule(_localctx, 6, RULE_text);
 		int _la;
 		try {
-			State = 45;
+			EnterOuterAlt(_localctx, 1);
+			{
+			State = 59;
 			switch (TokenStream.La(1)) {
-			case Eof:
 			case CHARACTER:
-			case COMMA:
-				EnterOuterAlt(_localctx, 1);
 				{
-				State = 39;
-				_la = TokenStream.La(1);
-				if (_la==CHARACTER) {
-					{
-					State = 37; Match(CHARACTER);
-					State = 38; text();
-					}
-				}
-
+				State = 56; Match(CHARACTER);
 				}
 				break;
 			case BACKSLASH:
-				EnterOuterAlt(_localctx, 2);
 				{
-				State = 41; Match(BACKSLASH);
-				State = 42; sequence();
-				State = 43; text();
+				State = 57; Match(BACKSLASH);
+				State = 58; sequence();
 				}
 				break;
 			default:
 				throw new NoViableAltException(this);
+			}
+			State = 67;
+			ErrorHandler.Sync(this);
+			_la = TokenStream.La(1);
+			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << WHITESPACE) | (1L << CHARACTER) | (1L << BACKSLASH))) != 0)) {
+				{
+				State = 65;
+				switch (TokenStream.La(1)) {
+				case CHARACTER:
+					{
+					State = 61; Match(CHARACTER);
+					}
+					break;
+				case WHITESPACE:
+					{
+					State = 62; Match(WHITESPACE);
+					}
+					break;
+				case BACKSLASH:
+					{
+					State = 63; Match(BACKSLASH);
+					State = 64; sequence();
+					}
+					break;
+				default:
+					throw new NoViableAltException(this);
+				}
+				}
+				State = 69;
+				ErrorHandler.Sync(this);
+				_la = TokenStream.La(1);
+			}
 			}
 		}
 		catch (RecognitionException re) {
@@ -358,16 +412,36 @@ public partial class SuccinctCollectionSyntaxParser : Parser {
 	}
 
 	public partial class Literal_textContext : ParserRuleContext {
-		public ITerminalNode CHARACTER() { return GetToken(SuccinctCollectionSyntaxParser.CHARACTER, 0); }
-		public Literal_textContext literal_text() {
-			return GetRuleContext<Literal_textContext>(0);
+		public ITerminalNode[] CHARACTER() { return GetTokens(SuccinctCollectionSyntaxParser.CHARACTER); }
+		public ITerminalNode CHARACTER(int i) {
+			return GetToken(SuccinctCollectionSyntaxParser.CHARACTER, i);
 		}
-		public ITerminalNode BACKSLASH() { return GetToken(SuccinctCollectionSyntaxParser.BACKSLASH, 0); }
-		public SequenceContext sequence() {
-			return GetRuleContext<SequenceContext>(0);
+		public ITerminalNode[] WHITESPACE() { return GetTokens(SuccinctCollectionSyntaxParser.WHITESPACE); }
+		public ITerminalNode WHITESPACE(int i) {
+			return GetToken(SuccinctCollectionSyntaxParser.WHITESPACE, i);
 		}
-		public ITerminalNode RESERVED_SYMBOL() { return GetToken(SuccinctCollectionSyntaxParser.RESERVED_SYMBOL, 0); }
-		public ITerminalNode COMMA() { return GetToken(SuccinctCollectionSyntaxParser.COMMA, 0); }
+		public ITerminalNode[] BACKSLASH() { return GetTokens(SuccinctCollectionSyntaxParser.BACKSLASH); }
+		public ITerminalNode BACKSLASH(int i) {
+			return GetToken(SuccinctCollectionSyntaxParser.BACKSLASH, i);
+		}
+		public SequenceContext[] sequence() {
+			return GetRuleContexts<SequenceContext>();
+		}
+		public SequenceContext sequence(int i) {
+			return GetRuleContext<SequenceContext>(i);
+		}
+		public ITerminalNode[] OPEN_SQUARE_BRACE() { return GetTokens(SuccinctCollectionSyntaxParser.OPEN_SQUARE_BRACE); }
+		public ITerminalNode OPEN_SQUARE_BRACE(int i) {
+			return GetToken(SuccinctCollectionSyntaxParser.OPEN_SQUARE_BRACE, i);
+		}
+		public ITerminalNode[] CLOSE_SQUARE_BRACE() { return GetTokens(SuccinctCollectionSyntaxParser.CLOSE_SQUARE_BRACE); }
+		public ITerminalNode CLOSE_SQUARE_BRACE(int i) {
+			return GetToken(SuccinctCollectionSyntaxParser.CLOSE_SQUARE_BRACE, i);
+		}
+		public ITerminalNode[] COMMA() { return GetTokens(SuccinctCollectionSyntaxParser.COMMA); }
+		public ITerminalNode COMMA(int i) {
+			return GetToken(SuccinctCollectionSyntaxParser.COMMA, i);
+		}
 		public Literal_textContext(ParserRuleContext parent, int invokingState)
 			: base(parent, invokingState)
 		{
@@ -386,57 +460,57 @@ public partial class SuccinctCollectionSyntaxParser : Parser {
 	[RuleVersion(0)]
 	public Literal_textContext literal_text() {
 		Literal_textContext _localctx = new Literal_textContext(Context, State);
-		EnterRule(_localctx, 10, RULE_literal_text);
+		EnterRule(_localctx, 8, RULE_literal_text);
 		int _la;
 		try {
-			State = 59;
-			switch (TokenStream.La(1)) {
-			case SINGLE_QUOTE:
-			case DOUBLE_QUOTE:
-			case CHARACTER:
-				EnterOuterAlt(_localctx, 1);
+			EnterOuterAlt(_localctx, 1);
+			{
+			State = 79;
+			ErrorHandler.Sync(this);
+			_la = TokenStream.La(1);
+			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << OPEN_SQUARE_BRACE) | (1L << CLOSE_SQUARE_BRACE) | (1L << WHITESPACE) | (1L << CHARACTER) | (1L << COMMA) | (1L << BACKSLASH))) != 0)) {
 				{
-				State = 49;
-				_la = TokenStream.La(1);
-				if (_la==CHARACTER) {
+				State = 77;
+				switch (TokenStream.La(1)) {
+				case CHARACTER:
 					{
-					State = 47; Match(CHARACTER);
-					State = 48; literal_text();
+					State = 70; Match(CHARACTER);
 					}
+					break;
+				case WHITESPACE:
+					{
+					State = 71; Match(WHITESPACE);
+					}
+					break;
+				case BACKSLASH:
+					{
+					State = 72; Match(BACKSLASH);
+					State = 73; sequence();
+					}
+					break;
+				case OPEN_SQUARE_BRACE:
+					{
+					State = 74; Match(OPEN_SQUARE_BRACE);
+					}
+					break;
+				case CLOSE_SQUARE_BRACE:
+					{
+					State = 75; Match(CLOSE_SQUARE_BRACE);
+					}
+					break;
+				case COMMA:
+					{
+					State = 76; Match(COMMA);
+					}
+					break;
+				default:
+					throw new NoViableAltException(this);
 				}
-
 				}
-				break;
-			case BACKSLASH:
-				EnterOuterAlt(_localctx, 2);
-				{
-				{
-				State = 51; Match(BACKSLASH);
-				State = 52; sequence();
-				State = 53; literal_text();
-				}
-				}
-				break;
-			case RESERVED_SYMBOL:
-				EnterOuterAlt(_localctx, 3);
-				{
-				{
-				State = 55; Match(RESERVED_SYMBOL);
-				State = 56; literal_text();
-				}
-				}
-				break;
-			case COMMA:
-				EnterOuterAlt(_localctx, 4);
-				{
-				{
-				State = 57; Match(COMMA);
-				State = 58; literal_text();
-				}
-				}
-				break;
-			default:
-				throw new NoViableAltException(this);
+				State = 81;
+				ErrorHandler.Sync(this);
+				_la = TokenStream.La(1);
+			}
 			}
 		}
 		catch (RecognitionException re) {
@@ -452,8 +526,11 @@ public partial class SuccinctCollectionSyntaxParser : Parser {
 
 	public partial class SequenceContext : ParserRuleContext {
 		public ITerminalNode CHARACTER() { return GetToken(SuccinctCollectionSyntaxParser.CHARACTER, 0); }
-		public ITerminalNode RESERVED_SYMBOL() { return GetToken(SuccinctCollectionSyntaxParser.RESERVED_SYMBOL, 0); }
-		public ITerminalNode QUOTE() { return GetToken(SuccinctCollectionSyntaxParser.QUOTE, 0); }
+		public ITerminalNode WHITESPACE() { return GetToken(SuccinctCollectionSyntaxParser.WHITESPACE, 0); }
+		public ITerminalNode OPEN_SQUARE_BRACE() { return GetToken(SuccinctCollectionSyntaxParser.OPEN_SQUARE_BRACE, 0); }
+		public ITerminalNode CLOSE_SQUARE_BRACE() { return GetToken(SuccinctCollectionSyntaxParser.CLOSE_SQUARE_BRACE, 0); }
+		public ITerminalNode SINGLE_QUOTE() { return GetToken(SuccinctCollectionSyntaxParser.SINGLE_QUOTE, 0); }
+		public ITerminalNode DOUBLE_QUOTE() { return GetToken(SuccinctCollectionSyntaxParser.DOUBLE_QUOTE, 0); }
 		public ITerminalNode COMMA() { return GetToken(SuccinctCollectionSyntaxParser.COMMA, 0); }
 		public ITerminalNode BACKSLASH() { return GetToken(SuccinctCollectionSyntaxParser.BACKSLASH, 0); }
 		public SequenceContext(ParserRuleContext parent, int invokingState)
@@ -474,14 +551,14 @@ public partial class SuccinctCollectionSyntaxParser : Parser {
 	[RuleVersion(0)]
 	public SequenceContext sequence() {
 		SequenceContext _localctx = new SequenceContext(Context, State);
-		EnterRule(_localctx, 12, RULE_sequence);
+		EnterRule(_localctx, 10, RULE_sequence);
 		int _la;
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 61;
+			State = 82;
 			_la = TokenStream.La(1);
-			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << CHARACTER) | (1L << COMMA) | (1L << BACKSLASH) | (1L << RESERVED_SYMBOL) | (1L << QUOTE))) != 0)) ) {
+			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << SINGLE_QUOTE) | (1L << DOUBLE_QUOTE) | (1L << OPEN_SQUARE_BRACE) | (1L << CLOSE_SQUARE_BRACE) | (1L << WHITESPACE) | (1L << CHARACTER) | (1L << COMMA) | (1L << BACKSLASH))) != 0)) ) {
 			ErrorHandler.RecoverInline(this);
 			}
 			else {
@@ -501,29 +578,38 @@ public partial class SuccinctCollectionSyntaxParser : Parser {
 	}
 
 	public static readonly string _serializedATN =
-		"\x3\x430\xD6D1\x8206\xAD2D\x4417\xAEF1\x8D80\xAADD\x3\v\x42\x4\x2\t\x2"+
-		"\x4\x3\t\x3\x4\x4\t\x4\x4\x5\t\x5\x4\x6\t\x6\x4\a\t\a\x4\b\t\b\x3\x2\x3"+
-		"\x2\x3\x2\x3\x3\x3\x3\x3\x3\x3\x4\x3\x4\x3\x4\x3\x4\x5\x4\x1B\n\x4\x3"+
-		"\x5\x3\x5\x3\x5\x3\x5\x3\x5\x3\x5\x3\x5\x3\x5\x3\x5\x5\x5&\n\x5\x3\x6"+
-		"\x3\x6\x5\x6*\n\x6\x3\x6\x3\x6\x3\x6\x3\x6\x5\x6\x30\n\x6\x3\a\x3\a\x5"+
-		"\a\x34\n\a\x3\a\x3\a\x3\a\x3\a\x3\a\x3\a\x3\a\x3\a\x5\a>\n\a\x3\b\x3\b"+
-		"\x3\b\x2\x2\t\x2\x4\x6\b\n\f\xE\x2\x3\x3\x2\a\v\x43\x2\x10\x3\x2\x2\x2"+
-		"\x4\x13\x3\x2\x2\x2\x6\x1A\x3\x2\x2\x2\b%\x3\x2\x2\x2\n/\x3\x2\x2\x2\f"+
-		"=\x3\x2\x2\x2\xE?\x3\x2\x2\x2\x10\x11\x5\x4\x3\x2\x11\x12\a\x2\x2\x3\x12"+
-		"\x3\x3\x2\x2\x2\x13\x14\x5\b\x5\x2\x14\x15\x5\x6\x4\x2\x15\x5\x3\x2\x2"+
-		"\x2\x16\x17\a\b\x2\x2\x17\x18\x5\b\x5\x2\x18\x19\x5\x6\x4\x2\x19\x1B\x3"+
-		"\x2\x2\x2\x1A\x16\x3\x2\x2\x2\x1A\x1B\x3\x2\x2\x2\x1B\a\x3\x2\x2\x2\x1C"+
-		"&\x5\n\x6\x2\x1D\x1E\a\x3\x2\x2\x1E\x1F\x5\f\a\x2\x1F \a\x3\x2\x2 &\x3"+
-		"\x2\x2\x2!\"\a\x4\x2\x2\"#\x5\f\a\x2#$\a\x4\x2\x2$&\x3\x2\x2\x2%\x1C\x3"+
-		"\x2\x2\x2%\x1D\x3\x2\x2\x2%!\x3\x2\x2\x2&\t\x3\x2\x2\x2\'(\a\a\x2\x2("+
-		"*\x5\n\x6\x2)\'\x3\x2\x2\x2)*\x3\x2\x2\x2*\x30\x3\x2\x2\x2+,\a\t\x2\x2"+
-		",-\x5\xE\b\x2-.\x5\n\x6\x2.\x30\x3\x2\x2\x2/)\x3\x2\x2\x2/+\x3\x2\x2\x2"+
-		"\x30\v\x3\x2\x2\x2\x31\x32\a\a\x2\x2\x32\x34\x5\f\a\x2\x33\x31\x3\x2\x2"+
-		"\x2\x33\x34\x3\x2\x2\x2\x34>\x3\x2\x2\x2\x35\x36\a\t\x2\x2\x36\x37\x5"+
-		"\xE\b\x2\x37\x38\x5\f\a\x2\x38>\x3\x2\x2\x2\x39:\a\n\x2\x2:>\x5\f\a\x2"+
-		";<\a\b\x2\x2<>\x5\f\a\x2=\x33\x3\x2\x2\x2=\x35\x3\x2\x2\x2=\x39\x3\x2"+
-		"\x2\x2=;\x3\x2\x2\x2>\r\x3\x2\x2\x2?@\t\x2\x2\x2@\xF\x3\x2\x2\x2\b\x1A"+
-		"%)/\x33=";
+		"\x3\x430\xD6D1\x8206\xAD2D\x4417\xAEF1\x8D80\xAADD\x3\nW\x4\x2\t\x2\x4"+
+		"\x3\t\x3\x4\x4\t\x4\x4\x5\t\x5\x4\x6\t\x6\x4\a\t\a\x3\x2\x3\x2\x3\x2\x3"+
+		"\x3\a\x3\x13\n\x3\f\x3\xE\x3\x16\v\x3\x3\x3\x3\x3\x3\x3\a\x3\x1B\n\x3"+
+		"\f\x3\xE\x3\x1E\v\x3\x3\x3\a\x3!\n\x3\f\x3\xE\x3$\v\x3\x3\x4\x3\x4\x3"+
+		"\x4\x3\x4\x3\x4\a\x4+\n\x4\f\x4\xE\x4.\v\x4\x3\x4\x3\x4\x3\x4\x3\x4\a"+
+		"\x4\x34\n\x4\f\x4\xE\x4\x37\v\x4\x5\x4\x39\n\x4\x3\x5\x3\x5\x3\x5\x5\x5"+
+		">\n\x5\x3\x5\x3\x5\x3\x5\x3\x5\a\x5\x44\n\x5\f\x5\xE\x5G\v\x5\x3\x6\x3"+
+		"\x6\x3\x6\x3\x6\x3\x6\x3\x6\x3\x6\a\x6P\n\x6\f\x6\xE\x6S\v\x6\x3\a\x3"+
+		"\a\x3\a\x2\x2\b\x2\x4\x6\b\n\f\x2\x3\x3\x2\x3\n\x61\x2\xE\x3\x2\x2\x2"+
+		"\x4\x14\x3\x2\x2\x2\x6\x38\x3\x2\x2\x2\b=\x3\x2\x2\x2\nQ\x3\x2\x2\x2\f"+
+		"T\x3\x2\x2\x2\xE\xF\x5\x4\x3\x2\xF\x10\a\x2\x2\x3\x10\x3\x3\x2\x2\x2\x11"+
+		"\x13\a\a\x2\x2\x12\x11\x3\x2\x2\x2\x13\x16\x3\x2\x2\x2\x14\x12\x3\x2\x2"+
+		"\x2\x14\x15\x3\x2\x2\x2\x15\x17\x3\x2\x2\x2\x16\x14\x3\x2\x2\x2\x17\""+
+		"\x5\x6\x4\x2\x18\x1C\a\t\x2\x2\x19\x1B\a\a\x2\x2\x1A\x19\x3\x2\x2\x2\x1B"+
+		"\x1E\x3\x2\x2\x2\x1C\x1A\x3\x2\x2\x2\x1C\x1D\x3\x2\x2\x2\x1D\x1F\x3\x2"+
+		"\x2\x2\x1E\x1C\x3\x2\x2\x2\x1F!\x5\x6\x4\x2 \x18\x3\x2\x2\x2!$\x3\x2\x2"+
+		"\x2\" \x3\x2\x2\x2\"#\x3\x2\x2\x2#\x5\x3\x2\x2\x2$\"\x3\x2\x2\x2%\x39"+
+		"\x5\b\x5\x2&\'\a\x3\x2\x2\'(\x5\n\x6\x2(,\a\x3\x2\x2)+\a\a\x2\x2*)\x3"+
+		"\x2\x2\x2+.\x3\x2\x2\x2,*\x3\x2\x2\x2,-\x3\x2\x2\x2-\x39\x3\x2\x2\x2."+
+		",\x3\x2\x2\x2/\x30\a\x4\x2\x2\x30\x31\x5\n\x6\x2\x31\x35\a\x4\x2\x2\x32"+
+		"\x34\a\a\x2\x2\x33\x32\x3\x2\x2\x2\x34\x37\x3\x2\x2\x2\x35\x33\x3\x2\x2"+
+		"\x2\x35\x36\x3\x2\x2\x2\x36\x39\x3\x2\x2\x2\x37\x35\x3\x2\x2\x2\x38%\x3"+
+		"\x2\x2\x2\x38&\x3\x2\x2\x2\x38/\x3\x2\x2\x2\x39\a\x3\x2\x2\x2:>\a\b\x2"+
+		"\x2;<\a\n\x2\x2<>\x5\f\a\x2=:\x3\x2\x2\x2=;\x3\x2\x2\x2>\x45\x3\x2\x2"+
+		"\x2?\x44\a\b\x2\x2@\x44\a\a\x2\x2\x41\x42\a\n\x2\x2\x42\x44\x5\f\a\x2"+
+		"\x43?\x3\x2\x2\x2\x43@\x3\x2\x2\x2\x43\x41\x3\x2\x2\x2\x44G\x3\x2\x2\x2"+
+		"\x45\x43\x3\x2\x2\x2\x45\x46\x3\x2\x2\x2\x46\t\x3\x2\x2\x2G\x45\x3\x2"+
+		"\x2\x2HP\a\b\x2\x2IP\a\a\x2\x2JK\a\n\x2\x2KP\x5\f\a\x2LP\a\x5\x2\x2MP"+
+		"\a\x6\x2\x2NP\a\t\x2\x2OH\x3\x2\x2\x2OI\x3\x2\x2\x2OJ\x3\x2\x2\x2OL\x3"+
+		"\x2\x2\x2OM\x3\x2\x2\x2ON\x3\x2\x2\x2PS\x3\x2\x2\x2QO\x3\x2\x2\x2QR\x3"+
+		"\x2\x2\x2R\v\x3\x2\x2\x2SQ\x3\x2\x2\x2TU\t\x2\x2\x2U\r\x3\x2\x2\x2\r\x14"+
+		"\x1C\",\x35\x38=\x43\x45OQ";
 	public static readonly ATN _ATN =
 		new ATNDeserializer().Deserialize(_serializedATN.ToCharArray());
 }

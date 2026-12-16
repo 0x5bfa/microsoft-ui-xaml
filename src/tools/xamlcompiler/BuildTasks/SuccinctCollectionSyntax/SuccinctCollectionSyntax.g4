@@ -19,35 +19,30 @@ program
   ;
 
 items
-  : item z
-  ;
-
-z
-  : (COMMA item z)?
+  : WHITESPACE* item (COMMA WHITESPACE* item)*
   ;
 
 item
   : text
-  | SINGLE_QUOTE literal_text SINGLE_QUOTE
-  | DOUBLE_QUOTE literal_text DOUBLE_QUOTE
+  | SINGLE_QUOTE literal_text SINGLE_QUOTE WHITESPACE*
+  | DOUBLE_QUOTE literal_text DOUBLE_QUOTE WHITESPACE*
   ;
 
 text
-  : (CHARACTER text)?
-  | BACKSLASH sequence text 
+  : (CHARACTER | BACKSLASH sequence) (CHARACTER | WHITESPACE | BACKSLASH sequence)*
   ;
 
 literal_text
-  : (CHARACTER literal_text)?
-  | (BACKSLASH sequence literal_text)
-  | (RESERVED_SYMBOL literal_text)
-  | (COMMA literal_text)
-  ; 
+  : (CHARACTER | WHITESPACE | BACKSLASH sequence | OPEN_SQUARE_BRACE | CLOSE_SQUARE_BRACE | COMMA)*
+  ;
 
 sequence
   : CHARACTER
-  | RESERVED_SYMBOL
-  | QUOTE
+  | WHITESPACE
+  | OPEN_SQUARE_BRACE
+  | CLOSE_SQUARE_BRACE
+  | SINGLE_QUOTE
+  | DOUBLE_QUOTE
   | COMMA
   | BACKSLASH 
   ;
@@ -58,8 +53,7 @@ SINGLE_QUOTE : '\'';
 DOUBLE_QUOTE : '"';
 OPEN_SQUARE_BRACE : '[';
 CLOSE_SQUARE_BRACE : ']';
-CHARACTER : ~[,\[\]\'\"\\];
+WHITESPACE : [ \t\r\n]+;
+CHARACTER : ~[,\[\]\'\"\\ \t\r\n];
 COMMA: ',';
 BACKSLASH: '\\';
-RESERVED_SYMBOL : [\[\]]; 
-QUOTE : [\'\"];
