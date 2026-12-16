@@ -18,6 +18,8 @@
   <PropertyGroup>
     <OutDir>$(WinUICandidate)</OutDir>
     <TargetName>WinUI.Candidate</TargetName>
+    <XamlEtwManifest>$(WinUIRepository)src\resources\Diagnostics\Microsoft-Windows-XAML-ETW.man</XamlEtwManifest>
+    <XamlEtwOutput>$(IntDir)etw\</XamlEtwOutput>
   </PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile>
@@ -28,6 +30,9 @@
       <ProcessorNumber Condition="'$(WinUICompileProcesses)' == ''">4</ProcessorNumber>
       <ProcessorNumber Condition="'$(WinUICompileProcesses)' != ''">$(WinUICompileProcesses)</ProcessorNumber>
     </ClCompile>
+    <Link>
+      <AdditionalDependencies>advapi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
     <Link Condition="'$(Platform)' == 'Win32'">
       <!-- The loader looks up the undecorated entry point even on x86 (__stdcall). -->
       <AdditionalOptions>/EXPORT:DllGetActivationFactory=_DllGetActivationFactory@8 %(AdditionalOptions)</AdditionalOptions>
@@ -37,6 +42,13 @@
     <ResourceCompile Include="winrt\Version.rc">
       <PreprocessorDefinitions>WINUI_MAJOR_VERSION=$(ProductMajorVersion);WINUI_MINOR_VERSION=$(ProductMinorVersion);WINUI_PATCH_VERSION=$(ProductPatchVersion);WINUI_BUILD_VERSION=$(ProductBuildVersion);%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ResourceCompile>
+    <ResourceCompile Include="$(XamlEtwOutput)Microsoft-Windows-XAML-ETW.rc">
+      <AdditionalIncludeDirectories>$(XamlEtwOutput);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <ClCompile Include="winrt\XamlEtw.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <AdditionalIncludeDirectories>$(XamlEtwOutput);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
     <ClCompile Include="lifetime\Lifetime.cpp">
       <PrecompiledHeader>Create</PrecompiledHeader>
       <MultiProcessorCompilation>false</MultiProcessorCompilation>
@@ -64,6 +76,15 @@
   </ItemGroup>
   <Import Project="$(WinUIDirectory)RuntimeComponents.props" />
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Target Name="CompileXamlEtwManifest" BeforeTargets="ClCompile;ResourceCompile"
+          Inputs="$(XamlEtwManifest);$(MSBuildProjectFullPath);$(WinUISdkBin)mc.exe"
+          Outputs="$(XamlEtwOutput)Microsoft-Windows-XAML-ETW.h;$(XamlEtwOutput)Microsoft-Windows-XAML-ETW.rc;$(XamlEtwOutput)Microsoft-Windows-XAML-ETWTEMP.BIN;$(XamlEtwOutput)MSG00001.bin">
+    <MakeDir Directories="$(XamlEtwOutput)" />
+    <Exec WorkingDirectory="$(XamlEtwOutput)" Command="&quot;$(WinUISdkBin)mc.exe&quot; -um -p Trace &quot;$(XamlEtwManifest)&quot;" />
+    <ItemGroup>
+      <FileWrites Include="$(XamlEtwOutput)Microsoft-Windows-XAML-ETW.h;$(XamlEtwOutput)Microsoft-Windows-XAML-ETW.rc;$(XamlEtwOutput)Microsoft-Windows-XAML-ETWTEMP.BIN;$(XamlEtwOutput)MSG00001.bin" />
+    </ItemGroup>
+  </Target>
   <Target Name="PublishRuntimeObjects" AfterTargets="Build">
     <WriteLinesToFile File="$(WinUICandidate)runtime.objects"
                       Lines="@(ClCompile->'$(IntDir)%(Filename).obj')" Overwrite="true" WriteOnlyWhenDifferent="true" />

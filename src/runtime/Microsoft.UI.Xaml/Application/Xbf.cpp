@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "XamlEtw.h"
 #include "WinUI.enumTypes.g.h"
 #include "runtime/Microsoft.UI.Xaml/DebugSettings/DebugSettings.h"
 #include "runtime/Microsoft.UI.Xaml.Controls.Primitives/FlyoutBase/FlyoutBase.h"
@@ -1668,19 +1669,24 @@ namespace winrt::Microsoft::UI::Xaml::implementation
                 loader->resourceBase = L"ms-resource://" + hstring(path.substr(0, end)) + L"/Resources/";
 
         auto xbfPath = path.substr(0, path.size() - 5) + L".xbf";
+        auto load = [&](std::span<uint8_t const> bytes)
+        {
+            mux::runtime::XamlLoadTrace trace(uri);
+            loader->load(component, { bytes });
+        };
         if (auto candidate = find_xbf(xbfPath))
         {
             if (candidate.Kind() == mrt::ResourceCandidateKind::EmbeddedData)
             {
                 auto bytes = candidate.ValueAsBytes();
                 if (bytes.size() > maxXbfSize) throw hresult_invalid_argument();
-                loader->load(component, { std::span<uint8_t const>{ bytes.data(), bytes.size() } });
+                load({ bytes.data(), bytes.size() });
                 return;
             }
             if (candidate.Kind() == mrt::ResourceCandidateKind::FilePath)
             {
                 auto bytes = read_xbf(std::wstring(candidate.ValueAsString()));
-                loader->load(component, { bytes });
+                load(bytes);
                 return;
             }
         }
@@ -1691,6 +1697,6 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         std::wstring file(buffer, length);
         file.resize(file.find_last_of(L'\\'));
         auto bytes = read_xbf(file + xbfPath);
-        loader->load(component, { bytes });
+        load(bytes);
     }
 }
