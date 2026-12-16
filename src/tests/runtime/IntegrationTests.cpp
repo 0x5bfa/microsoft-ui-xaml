@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "WinUI.enumTypes.g.h"
 #include <winrt/Microsoft.UI.Private.Controls.h>
 #include <winrt/Microsoft.UI.Xaml.Markup.h>
 #include "runtime/Microsoft.UI.Xaml.Controls/Control/Control.h"
@@ -357,6 +358,54 @@ namespace
             }
             CHECK(bitmap.PixelWidth() == 1 && bitmap.PixelHeight() == 1);
         }
+    }
+
+    void platform_enum_markup()
+    {
+        using ui::Markup::XamlBindingHelper;
+        using ui::Markup::XamlReader;
+        namespace text = Windows::UI::Text;
+        namespace keys = Windows::System;
+
+        auto check_value = []<typename T>(wchar_t const* literal, T expected)
+        {
+            auto value = XamlBindingHelper::ConvertValue(xaml_typename<T>(), box_value(hstring(literal)));
+            CHECK(unbox_value<T>(value) == expected);
+        };
+        using Operation = Windows::ApplicationModel::DataTransfer::DataPackageOperation;
+        check_value(L"DataPackageOperation_Copy, DataPackageOperation_Move", Operation::Copy | Operation::Move);
+        check_value(L"DataPackageOperation_NewTarget", Operation::NewTarget);
+        check_value(L"Pen", Windows::Devices::Input::PointerDeviceType::Pen);
+        check_value(L"ItemInserted", Windows::Foundation::Collections::CollectionChange::ItemInserted);
+        check_value(L"Monday", Windows::Globalization::DayOfWeek::Monday);
+        check_value(L"Video", Windows::Media::Playback::FailedMediaStreamKind::Video);
+        check_value(L"S", keys::VirtualKey::S);
+        check_value(L"Control, Shift", keys::VirtualKeyModifiers::Control | keys::VirtualKeyModifiers::Shift);
+        check_value(L"Hand", Windows::UI::Core::CoreCursorType::Hand);
+        check_value(L"Started", Windows::UI::Input::HoldingState::Started);
+        check_value(L"Medium", text::FontStretch::Normal);
+        check_value(L"  italic  ", text::FontStyle::Italic);
+        check_value(L"Underline Strikethrough", text::TextDecorations::Underline | text::TextDecorations::Strikethrough);
+        check_value(L"Custom", Windows::UI::Xaml::Interop::TypeKind::Custom);
+        try
+        {
+            (void)XamlBindingHelper::ConvertValue(xaml_typename<keys::VirtualKeyModifiers>(), box_value(hstring(L"Control,,Shift")));
+            CHECK(false);
+        }
+        catch (hresult_error const& error) { CHECK(error.code() == E_INVALIDARG); }
+
+        auto accelerator = XamlReader::Load(
+            L"<KeyboardAccelerator xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' Key='S' Modifiers='Control, Shift' />")
+            .as<ui::Input::KeyboardAccelerator>();
+        CHECK(accelerator.Key() == keys::VirtualKey::S);
+        CHECK(accelerator.Modifiers() == (keys::VirtualKeyModifiers::Control | keys::VirtualKeyModifiers::Shift));
+
+        controls::TextBlock block;
+        ui::Application::LoadComponent(block, Windows::Foundation::Uri(L"ms-appx:///fixtures/PlatformEnumValues.xaml"),
+            controls::Primitives::ComponentResourceLocation::Application);
+        CHECK(block.FontStyle() == text::FontStyle::Italic);
+        CHECK(block.FontStretch() == text::FontStretch::Expanded);
+        CHECK(block.TextDecorations() == text::TextDecorations::Underline);
     }
 
     void text_layout()
@@ -1768,6 +1817,7 @@ int wmain(int argc, wchar_t** argv) try
     run(L"easing-samples", easing_samples);
     run(L"archived-xbf", archived_xbf);
     run(L"xaml-literal-compatibility", xaml_literal_compatibility);
+    run(L"platform-enum-markup", platform_enum_markup);
     run(L"tab-selection", tab_selection_with_tear_out);
     run(L"flyout-light-dismiss", flyout_light_dismiss);
     run(L"navigation-overflow", navigation_overflow);

@@ -161,7 +161,14 @@ public sealed class GenerationTests
         StringAssert.Contains(symbols, "CustomResource = 193;");
         StringAssert.Contains(symbols, "CustomResource_ResourceKey = 360;");
         StringAssert.Contains(Generated("WinUI.enumTypes.g.h"), "#include <winrt/Microsoft.UI.Xaml.Media.h>");
+        StringAssert.Contains(Generated("WinUI.enumTypes.g.h"), "#include <winrt/Windows.UI.Text.h>");
+        StringAssert.Contains(Generated("WinUI.enums.g.inl"),
+            "case 616: return box_value(static_cast<winrt::Windows::UI::Text::FontStyle>(value));");
+        StringAssert.Contains(Generated("WinUI.names.g.inl"),
+            """case 687: return L"Windows.System.VirtualKeyModifiers";""");
         var metadata = Generated("WinUI.metadata.g.inl");
+        StringAssert.Contains(metadata, """{ L"Windows.UI.Text.FontStretch", L"Expanded", 7u,""");
+        StringAssert.Contains(metadata, """{ L"Windows.System.VirtualKeyModifiers", true,""");
         if (factories.Contains("Microsoft.UI.Xaml.Controls.InputValidationError"))
         {
             var descriptors = Generated("WinUI.types.g.h");

@@ -14,7 +14,8 @@ internal sealed record Component(string Name, string Header, bool Handwritten = 
 internal sealed record MetadataPair(string Contract, string Authoring);
 internal sealed record GenerationInput(
     string[] Metadata, MetadataPair[] Pairs, string Tables, string Templates,
-    string Prefix, Component[] Components, string Output, bool AllowIncompleteSurface = false, string[]? ExternalServers = null);
+    string Prefix, Component[] Components, string Output, bool AllowIncompleteSurface = false,
+    string[]? ExternalServers = null, string? SdkMetadata = null);
 
 internal sealed partial class Generator(GenerationInput input)
 {
@@ -38,6 +39,7 @@ internal sealed partial class Generator(GenerationInput input)
             ?? throw new InvalidDataException($"Invalid generation settings in {path}");
         var generator = new Generator(input);
         generator.ReadClasses();
+        generator.ReadSdkEnums();
         generator.Emit();
         generator.Publish();
     }
@@ -174,15 +176,7 @@ internal sealed partial class Generator(GenerationInput input)
                 {
                     enums.Add(name);
                     if ((definition.Attributes & System.Reflection.TypeAttributes.VisibilityMask) == System.Reflection.TypeAttributes.Public)
-                        enumMembers[name] = definition.GetFields().Select(source.Reader.GetFieldDefinition)
-                            .Where(f => !f.GetDefaultValue().IsNil).Select(f =>
-                            {
-                                // WinRT enums use Int32 or UInt32. Preserve the bits for signed and flag values.
-                                var constant = source.Reader.GetConstant(f.GetDefaultValue());
-                                if (constant.TypeCode is not (ConstantTypeCode.Int32 or ConstantTypeCode.UInt32))
-                                    throw new InvalidDataException($"Invalid WinRT enum constant in {name}");
-                                return (source.Text(f.Name), source.Reader.GetBlobReader(constant.Value).ReadUInt32());
-                            }).ToArray();
+                        enumMembers[name] = ReadEnumMembers(source, definition, name);
                 }
                 // Deferred template targets can be named before their classes are activated.
                 string shortName = name[(name.LastIndexOf('.') + 1)..];
@@ -669,9 +663,20 @@ internal sealed partial class Generator(GenerationInput input)
                     // stores their names as strings for conversion by the target.
                     localSetters.AppendLine($"if (name == L\"{model.Name}\" && local.name == L\"{p.Name}\")");
                     localSetters.AppendLine("    if (auto text = value.try_as<hstring>()) {");
-                    foreach (var (member, _) in members)
-                        localSetters.AppendLine($"        if (*text == L\"{member}\") {{ owner.as<{model.Namespace}::{name}>().{p.Name}(winrt::{p.Type.Replace(".", "::")}::{member}); return; }}");
-                    localSetters.AppendLine("        throw hresult_invalid_argument(L\"Unknown XAML enum value\");\n    }");
+                    if (sdkEnums.ContainsKey(p.Type))
+                    {
+                        var cpp = "winrt::" + p.Type.Replace(".", "::");
+                        localSetters.AppendLine($"        auto typed = markup::syntax::literal(markup::syntax::type_name(L\"{p.Type}\"), *text);");
+                        localSetters.AppendLine($"        owner.as<{model.Namespace}::{name}>().{p.Name}(unbox_value<{cpp}>(typed));");
+                        localSetters.AppendLine("        return;");
+                    }
+                    else
+                    {
+                        foreach (var (member, _) in members)
+                            localSetters.AppendLine($"        if (*text == L\"{member}\") {{ owner.as<{model.Namespace}::{name}>().{p.Name}(winrt::{p.Type.Replace(".", "::")}::{member}); return; }}");
+                        localSetters.AppendLine("        throw hresult_invalid_argument(L\"Unknown XAML enum value\");");
+                    }
+                    localSetters.AppendLine("    }");
                 }
                 if (p.Type is "Windows.Foundation.Point" or "Windows.UI.Text.FontWeight" or
                     "Microsoft.UI.Xaml.Media.Brush" or "Microsoft.UI.Xaml.Media.FontFamily" or "Microsoft.UI.Xaml.GridLength" or
@@ -847,7 +852,7 @@ internal sealed partial class Generator(GenerationInput input)
         files.Add("WinUI.scalars.g.inl", scalars.ToString());
         var constants = new StringBuilder();
         foreach (var name in classes.Values.SelectMany(c => c.Properties).Select(p => p.Type)
-            .Concat(setterEnums)
+            .Concat(setterEnums).Concat(sdkEnums.Keys)
             .Where(enums.Contains).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal))
         {
             string shortName = name[(name.LastIndexOf('.') + 1)..];

@@ -147,6 +147,9 @@ internal sealed partial class Generator
         foreach (var (name, constants) in enumMembers)
             foreach (var (constant, value) in constants)
                 values.AppendLine($$"""    { L"{{name}}", L"{{constant}}", {{value}}u, &box_enum<winrt::{{name.Replace(".", "::")}}> },""");
+        var platform = new StringBuilder();
+        foreach (var (name, flags) in sdkEnums)
+            platform.AppendLine($$"""    { L"{{name}}", {{(flags ? "true" : "false")}}, &box_enum<winrt::{{name.Replace(".", "::")}}> },""");
         files.Add("WinUI.metadata.g.inl", $$"""
             static constexpr ClassInfo classes[] = {
             {{string.Concat(types.Values.Select(line => "    " + line + "," + Environment.NewLine))}}};
@@ -154,6 +157,9 @@ internal sealed partial class Generator
             {{members}}};
             static constexpr EnumValue constants[] = {
             {{values}}    { {}, {}, 0, nullptr }
+            };
+            static constexpr PlatformEnum platformEnums[] = {
+            {{platform}}    { {}, false, nullptr }
             };
             """);
     }

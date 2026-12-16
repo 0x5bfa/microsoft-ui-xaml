@@ -25,6 +25,7 @@
     <ClCompile Include="IntegrationTests.cpp" />
     <RegressionFixture Include="fixtures\GridAndStackPanel.xaml;fixtures\Path.xaml;fixtures\StyleNestedInStyle.xaml;fixtures\XamlLiteralImage.bmp" />
     <RegressionFixture Include="fixtures\PageWithConditionalXaml.xbf;fixtures\SampleWithChecksum.xbf;fixtures\SampleXbf2.xbf;fixtures\TransformCollectionShorthand.xbf" />
+    <RegressionFixture Include="fixtures\PlatformEnumValues.xbf" />
     <None Include="$(WinUIRepository)src\samples\Candidate\Platform.manifest" Link="Platform.manifest" />
   </ItemGroup>
   <Import Project="$(WinUIDirectory)Native.Tests.targets" />

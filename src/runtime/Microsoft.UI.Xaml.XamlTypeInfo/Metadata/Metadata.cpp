@@ -55,6 +55,13 @@ namespace mux::runtime::markup
         Object (*box)(uint32_t);
     };
 
+    struct PlatformEnum
+    {
+        Name type;
+        bool flags;
+        Object (*box)(uint32_t);
+    };
+
     template<class T> static Object box_enum(uint32_t value)
     {
         return box(static_cast<T>(value));
@@ -94,6 +101,51 @@ namespace mux::runtime::markup
         { L"Microsoft.UI.Xaml.Media.Animation.ClockState", L"NotStarted", 3, &box_enum<xaml::Media::Animation::ClockState> },
         { L"Microsoft.UI.Xaml.Media.ElementCompositeMode", L"DestInvert", 3, &box_enum<xaml::Media::ElementCompositeMode> },
     };
+
+    static Name trim_enum(Name text)
+    {
+        constexpr Name whitespace = L" \t\r\n";
+        auto first = text.find_first_not_of(whitespace);
+        return first == Name::npos ? Name{} : text.substr(first, text.find_last_not_of(whitespace) - first + 1);
+    }
+
+    static bool enum_equal(Name left, Name right)
+    {
+        return left.size() == right.size() &&
+            CompareStringOrdinal(left.data(), int(left.size()), right.data(), int(right.size()), TRUE) == CSTR_EQUAL;
+    }
+
+    static Object platform_enum(Name type, hstring const& text)
+    {
+        auto platform = std::find_if(std::begin(platformEnums), std::end(platformEnums),
+            [&](auto const& entry) { return entry.box && entry.type == type; });
+        if (platform == std::end(platformEnums)) return nullptr;
+
+        auto value = trim_enum(text);
+        auto match = [&](Name token, std::optional<uint32_t> numeric = {}) -> uint32_t
+        {
+            constexpr Name operation = L"DataPackageOperation_";
+            if (type == L"Windows.ApplicationModel.DataTransfer.DataPackageOperation" && token.starts_with(operation))
+                token.remove_prefix(operation.size());
+            if (type == L"Windows.UI.Text.FontStretch" && enum_equal(token, L"Medium")) token = L"Normal";
+            for (auto const& entry : constants)
+                if (entry.type == type && (platform->flags ? entry.name == token : enum_equal(entry.name, token) ||
+                    (numeric && entry.value == *numeric))) return entry.value;
+            throw hresult_invalid_argument(hstring(type));
+        };
+        if (!platform->flags) return platform->box(match(value, enum_number(text)));
+
+        uint32_t bits{};
+        while (!value.empty())
+        {
+            auto end = value.find_first_of(L", ");
+            bits |= match(value.substr(0, end));
+            if (end == Name::npos) break;
+            value = trim_enum(value.substr(end));
+            if (value.starts_with(L',')) value = trim_enum(value.substr(1));
+        }
+        return platform->box(bits);
+    }
 
     // Only immutable metadata is process-wide. No apartment or projected
     // XAML object is retained by a type descriptor or a member descriptor.
@@ -240,6 +292,7 @@ namespace mux::runtime::markup
             if (auto literal = from_literal(name, text)) return literal;
             if (name == L"Microsoft.UI.Xaml.PropertyPath") return xaml::PropertyPath(text);
             if (auto boxed = BoxedType()) return boxed.CreateFromString(text);
+            if (auto result = platform_enum(name, text)) return result;
             auto numeric = enum_number(text);
             for (auto const& entry : constants)
                 if (entry.box && entry.type == name && (entry.name == text || (numeric && entry.value == *numeric)))

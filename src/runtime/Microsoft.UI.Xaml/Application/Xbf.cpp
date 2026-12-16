@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "WinUI.enumTypes.g.h"
 #include "runtime/Microsoft.UI.Xaml/DebugSettings/DebugSettings.h"
 #include "runtime/Microsoft.UI.Xaml.Controls.Primitives/FlyoutBase/FlyoutBase.h"
 #include <winrt/Windows.Media.Playback.h>

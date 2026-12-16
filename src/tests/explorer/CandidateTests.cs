@@ -62,6 +62,7 @@ public sealed class CandidateTests
     [DataRow("easing-samples")]
     [DataRow("archived-xbf")]
     [DataRow("xaml-literal-compatibility")]
+    [DataRow("platform-enum-markup")]
     [DataRow("tab-selection")]
     [DataRow("flyout-light-dismiss")]
     [DataRow("navigation-overflow")]
