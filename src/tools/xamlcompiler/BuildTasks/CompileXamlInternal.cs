@@ -2875,7 +2875,8 @@ namespace Microsoft.UI.Xaml.Markup.Compiler
                         loadByDefault = true;
                         break;
                     case "windows.foundation.foundationcontract.winmd":
-                        // Native Pass 1 needs IReference<T> even when the SDK provides split contracts.
+                    case "windows.foundation.universalapicontract.winmd":
+                        // Native XAML uses split-contract types such as IReference<T> and Windows.UI.Color.
                         loadByDefault = !Language.IsManaged;
                         break;
                 }
