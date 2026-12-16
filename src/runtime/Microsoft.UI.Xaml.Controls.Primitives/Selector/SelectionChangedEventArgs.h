@@ -14,6 +14,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using List = winrt::Windows::Foundation::Collections::IVector<IInspectable>;
         SelectionChangedEventArgs(List const& removedItems, List const& addedItems)
         {
+            if (!removedItems || !addedItems) throw hresult_invalid_argument();
             removed.set(removedItems);
             added.set(addedItems);
         }
