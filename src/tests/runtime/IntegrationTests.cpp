@@ -296,6 +296,69 @@ namespace
         image.ImageOpened(token);
     }
 
+    void xaml_literal_compatibility()
+    {
+        using ui::Markup::XamlBindingHelper;
+        using ui::Markup::XamlReader;
+        using winrt::Windows::Foundation::Uri;
+        using media::Animation::ClockState;
+        using media::Imaging::BitmapImage;
+
+        auto grid = XamlReader::Load(L"<Grid xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' CompositeMode='DestInvert' />")
+            .as<controls::Grid>();
+        CHECK(static_cast<int>(grid.CompositeMode()) == 3);
+        auto clock = XamlBindingHelper::ConvertValue(xaml_typename<ClockState>(), box_value(hstring(L"NotStarted")));
+        CHECK(static_cast<int>(unbox_value<ClockState>(clock)) == 3);
+
+        for (auto invalid : { L"Assets/item.png", L"/Assets/item.png", L"" })
+        {
+            try
+            {
+                (void)XamlBindingHelper::ConvertValue(xaml_typename<Uri>(), box_value(hstring(invalid)));
+                CHECK(false);
+            }
+            catch (hresult_error const& error) { CHECK(error.code() == E_INVALIDARG); }
+        }
+        auto absolute = XamlBindingHelper::ConvertValue(xaml_typename<Uri>(), box_value(hstring(L"ms-appx:///Assets/item.png")));
+        CHECK(absolute.as<Uri>().AbsoluteUri() == L"ms-appx:///Assets/item.png");
+
+        auto image = [](wchar_t const* source)
+        {
+            return XamlReader::Load(hstring(L"<Image xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' Source='" +
+                std::wstring(source) + L"' />")).as<controls::Image>();
+        };
+        for (auto relative : { L"Assets/item.png", L"/Assets/item.png" })
+        {
+            auto parsed = image(relative);
+            CHECK(!parsed.BaseUri());
+            CHECK(parsed.Source().as<BitmapImage>().UriSource().AbsoluteUri() == L"ms-resource:///Files/Assets/item.png");
+        }
+        auto parsed = image(L"ms-appx:///Assets/item.png");
+        CHECK(!parsed.BaseUri());
+        CHECK(parsed.Source().as<BitmapImage>().UriSource().AbsoluteUri() == L"ms-appx:///Assets/item.png");
+        CHECK(!image(L"").Source());
+        CHECK(!XamlReader::Load(L"<Image xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation'><Image.Source></Image.Source></Image>")
+            .as<controls::Image>().Source());
+
+        // Verify decoding from a loose file through both the resource URI and the explicit application URI.
+        for (auto source : { L"fixtures/XamlLiteralImage.bmp", L"ms-appx:///fixtures/XamlLiteralImage.bmp" })
+        {
+            auto bitmap = image(source).Source().as<BitmapImage>();
+            auto deadline = GetTickCount64() + 5000;
+            while (bitmap.PixelWidth() == 0 && GetTickCount64() < deadline)
+            {
+                MsgWaitForMultipleObjectsEx(0, nullptr, 10, QS_ALLINPUT, MWMO_INPUTAVAILABLE);
+                MSG message{};
+                while (PeekMessageW(&message, nullptr, 0, 0, PM_REMOVE))
+                {
+                    TranslateMessage(&message);
+                    DispatchMessageW(&message);
+                }
+            }
+            CHECK(bitmap.PixelWidth() == 1 && bitmap.PixelHeight() == 1);
+        }
+    }
+
     void text_layout()
     {
         controls::TextBlock text;
@@ -1704,6 +1767,7 @@ int wmain(int argc, wchar_t** argv) try
     run(L"hit-test-fixture", hit_test_fixture);
     run(L"easing-samples", easing_samples);
     run(L"archived-xbf", archived_xbf);
+    run(L"xaml-literal-compatibility", xaml_literal_compatibility);
     run(L"tab-selection", tab_selection_with_tear_out);
     run(L"flyout-light-dismiss", flyout_light_dismiss);
     run(L"navigation-overflow", navigation_overflow);

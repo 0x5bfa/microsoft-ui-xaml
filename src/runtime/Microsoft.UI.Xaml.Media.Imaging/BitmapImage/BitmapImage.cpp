@@ -5,6 +5,7 @@
 #include "runtime/Microsoft.UI.Xaml.Media.Imaging/BitmapImage/BitmapImage.h"
 #include "runtime/Microsoft.UI.Xaml.Media.Imaging/BitmapImage/DownloadProgressEventArgs.h"
 #include "runtime/Microsoft.UI.Xaml/ExceptionRoutedEventArgs/ExceptionRoutedEventArgs.h"
+#include "runtime/Microsoft.UI.Xaml/Resources/ResourceStream.h"
 
 namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
 {
@@ -107,12 +108,9 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
         std::exception_ptr error;
         try
         {
+            auto resource = mux::runtime::image_resource(uri);
             co_await resume_background();
-            if (uri)
-            {
-                using Reference = winrt::Windows::Storage::Streams::RandomAccessStreamReference;
-                stream = co_await Reference::CreateFromUri(uri).OpenReadAsync();
-            }
+            if (uri) stream = co_await mux::runtime::open_image_stream(uri, resource);
             if (!cancel()) decoded = read_frame(stream, 0, width, height);
         }
         catch (...) { error = std::current_exception(); }

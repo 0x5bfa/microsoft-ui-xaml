@@ -650,7 +650,15 @@ namespace mux::runtime::markup::syntax
         using Uri = winrt::Windows::Foundation::Uri;
         if (!type) throw hresult_invalid_argument();
         auto name = type.FullName();
-        if (base && name == name_of<Uri>()) return Uri(base.AbsoluteUri(), value);
+        if (name == name_of<Uri>()) return Uri(base ? base.AbsoluteUri() : hstring(L"ms-appx:///"), value);
+        if (name == name_of<xaml::Media::ImageSource>() || name == name_of<xaml::Media::Imaging::BitmapImage>())
+        {
+            if (value.empty()) return nullptr;
+            if (base) return xaml::Media::Imaging::BitmapImage(Uri(base.AbsoluteUri(), value));
+            auto relative = Text(value);
+            if (relative.starts_with(L'/') && !relative.starts_with(L"//")) relative.remove_prefix(1);
+            return xaml::Media::Imaging::BitmapImage(Uri(L"ms-resource:///Files/", hstring(relative)));
+        }
         if (name == name_of<xaml::TargetPropertyPath>())
         {
             xaml::TargetPropertyPath path;

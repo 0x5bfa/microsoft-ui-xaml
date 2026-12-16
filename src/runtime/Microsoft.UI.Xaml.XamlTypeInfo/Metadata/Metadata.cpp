@@ -21,7 +21,7 @@ namespace mux::runtime::markup
         if (type == L"Microsoft.UI.Xaml.Media.DoubleCollection") return geometry::parse_doubles(text);
         using Uri = winrt::Windows::Foundation::Uri;
         if (type == L"Windows.Media.Playback.IMediaPlaybackSource") return media::playback_source(text);
-        if (type == L"Windows.Foundation.Uri") return Uri(L"ms-appx:///", text);
+        if (type == L"Windows.Foundation.Uri") return Uri(text);
         if (type == L"Microsoft.UI.Xaml.Media.ImageSource" || type == L"Microsoft.UI.Xaml.Media.Imaging.BitmapImage")
             return xaml::Media::Imaging::BitmapImage(Uri(L"ms-appx:///", text));
         return nullptr;
@@ -88,6 +88,12 @@ namespace mux::runtime::markup
     }
 
 #include "WinUI.metadata.g.inl"
+
+    // These names were accepted by the native XAML parser but are absent from the public WinMD.
+    static constexpr EnumValue legacyConstants[]{
+        { L"Microsoft.UI.Xaml.Media.Animation.ClockState", L"NotStarted", 3, &box_enum<xaml::Media::Animation::ClockState> },
+        { L"Microsoft.UI.Xaml.Media.ElementCompositeMode", L"DestInvert", 3, &box_enum<xaml::Media::ElementCompositeMode> },
+    };
 
     // Only immutable metadata is process-wide. No apartment or projected
     // XAML object is retained by a type descriptor or a member descriptor.
@@ -237,6 +243,9 @@ namespace mux::runtime::markup
             auto numeric = enum_number(text);
             for (auto const& entry : constants)
                 if (entry.box && entry.type == name && (entry.name == text || (numeric && entry.value == *numeric)))
+                    return entry.box(entry.value);
+            for (auto const& entry : legacyConstants)
+                if (entry.type == name && (entry.name == text || (numeric && entry.value == *numeric)))
                     return entry.box(entry.value);
             throw hresult_invalid_argument(FullName());
         }

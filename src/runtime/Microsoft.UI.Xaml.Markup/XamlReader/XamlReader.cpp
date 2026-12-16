@@ -86,7 +86,7 @@ namespace mux::runtime::markup::syntax
         {
             Position& position;
             bool validate;
-            Uri base{ L"ms-appx:///" };
+            Uri base{ nullptr };
             Resources outer;
             Control parent{ nullptr };
             hstring templateType;

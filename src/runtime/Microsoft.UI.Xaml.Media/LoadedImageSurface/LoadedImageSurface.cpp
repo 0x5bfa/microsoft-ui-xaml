@@ -7,46 +7,13 @@
 #include "runtime/Microsoft.UI.Xaml.Media/CompositionTarget/CompositionTarget.h"
 #include "runtime/Microsoft.UI.Xaml.Media/WindowsXamlManager/WindowsXamlManager.h"
 #include "runtime/Microsoft.UI.Xaml.Hosting/DesktopWindowXamlSource/DesktopWindowXamlSource.h"
-#include <appmodel.h>
+#include "runtime/Microsoft.UI.Xaml/Resources/ResourceStream.h"
 #include <shcore.h>
-#include <shlwapi.h>
 #include <wincodec.h>
-
-#pragma comment(lib, "shlwapi.lib")
 
 namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {
-    namespace
-    {
-        namespace streams = winrt::Windows::Storage::Streams;
-
-        // Application URIs have no package resolver in an unpackaged host.
-        // Resolve them against the executable, preserving URI escaping.
-        streams::IRandomAccessStream local_image(winrt::Windows::Foundation::Uri uri)
-        {
-            UINT32 length{};
-            if (uri.SchemeName() == L"ms-appx" && GetCurrentPackageFullName(&length, nullptr) == APPMODEL_ERROR_NO_PACKAGE)
-            {
-                std::wstring path(32768, 0);
-                auto count = GetModuleFileNameW(nullptr, path.data(), DWORD(path.size()));
-                if (!count || count >= path.size()) throw_last_error();
-                DWORD size = count * 3 + 16;
-                std::wstring base(size, 0);
-                check_hresult(UrlCreateFromPathW(path.c_str(), base.data(), &size, 0));
-                std::wstring relative{ uri.Path() };
-                relative.erase(0, relative.find_first_not_of(L'/'));
-                uri = winrt::Windows::Foundation::Uri(base.c_str(), relative);
-            }
-            if (uri.SchemeName() != L"file") return nullptr;
-            DWORD lengthInChars = 32768;
-            std::wstring file(lengthInChars, 0);
-            check_hresult(PathCreateFromUrlW(uri.AbsoluteUri().c_str(), file.data(), &lengthInChars, 0));
-            streams::IRandomAccessStream stream{ nullptr };
-            check_hresult(CreateRandomAccessStreamOnFile(file.c_str(), GENERIC_READ, guid_of<streams::IRandomAccessStream>(),
-                put_abi(stream)));
-            return stream;
-        }
-    }
+    namespace streams = winrt::Windows::Storage::Streams;
 
     LoadedImageSurface::Surface LoadedImageSurface::StartLoadFromUri(Uri const& value, Size const& maximum)
     {
@@ -153,19 +120,16 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
         auto cancel = co_await get_cancellation_token();
         cancel.enable_propagation();
         apartment_context ui;
-        co_await resume_background();
         ImageData image;
         auto status = Status::Success;
         bool reading = !bytes;
         try
         {
+            auto resource = bytes ? nullptr : mux::runtime::image_resource(uri);
+            co_await resume_background();
             if (!bytes)
             {
-                if (uri)
-                {
-                    stream = local_image(uri);
-                    if (!stream) stream = co_await streams::RandomAccessStreamReference::CreateFromUri(uri).OpenReadAsync();
-                }
+                if (uri) stream = co_await mux::runtime::open_image_stream(uri, resource);
                 if (!stream || !stream.CanRead() || stream.Size() > UINT32_MAX) throw hresult_invalid_argument();
                 auto size = uint32_t(stream.Size());
                 if (size)
