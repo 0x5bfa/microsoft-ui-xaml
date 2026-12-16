@@ -239,6 +239,10 @@ public sealed class CandidateTests
     public Task IslandsSample() => Run(@"bin\WinUICppIslands\WinUICppIslands.exe", "--smoke-test");
 
     [TestMethod, TestCategory("Xaml")]
+    [Ignore("VerifyMaxWidthAndMaxHeight is disabled in the archived Grid suite.")]
+    public Task GridDefinitionMaximum() => Run(@"candidate\IntegrationTests.exe", "grid-definition-maximum");
+
+    [TestMethod, TestCategory("Xaml")]
     public Task GridArrangeOverrideBeforeMeasure() =>
         Run(@"bin\GridCustomTypesTest\GridCustomTypesTest.exe", "arrange-before-measure");
 

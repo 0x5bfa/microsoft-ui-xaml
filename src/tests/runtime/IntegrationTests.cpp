@@ -2548,6 +2548,9 @@ int wmain(int argc, wchar_t** argv) try
     stack_panel_rendering_tests(run);
     stack_panel_list_tests(run);
     grid_layout_tests(run);
+    // The legacy suite already excludes this case from its default run.
+    if (group == L"grid-definition-maximum")
+        run(L"grid-definition-maximum", [] { grid_definition_limit("VerifyMaxWidthAndMaxHeight", 50); });
     grid_rendering_tests(run);
     control_tree_tests(run);
     text_highlight_merge_tests(run);

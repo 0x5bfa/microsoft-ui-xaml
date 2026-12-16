@@ -44,7 +44,7 @@ static void CheckRun(string trx)
     // Discovery by both runners can miss the same case. Keep this list independent.
     var expected = new List<string>
     {
-        "GridArrangeOverrideBeforeMeasure", "GridDefinitionTypeConverter", "GridRejectsInvalidDefinitionValues",
+        "GridArrangeOverrideBeforeMeasure", "GridDefinitionTypeConverter", "GridRejectsInvalidDefinitionValues", "GridDefinitionMaximum",
         "Sample", "IslandsSample", "CompiledOneTimeBinding", "DumpIslandXbf", "ManagedIndexes", "ChannelSpecificMembers", "NativeDescriptors", "IncrementalGeneration", "InvalidInputsAreAtomic"
     };
     foreach (var name in new[] { "values", "appbar-button-properties", "factories", "ownership", "brushes", "tracker", "deferred" })
@@ -122,9 +122,14 @@ static void CheckRun(string trx)
     var results = run.Element(ns + "Results")!.Elements(ns + "UnitTestResult").ToArray();
     Verify(expected, results.Select(test => test.Attribute("testName")!.Value));
     foreach (var test in results)
-        if ((string?)test.Attribute("outcome") != "Passed")
-            throw new InvalidDataException($"Failed or skipped {test.Attribute("testName")} in {trx}.");
-    Console.WriteLine($"Passed all {results.Length} expected tests in {trx}.");
+    {
+        string? name = (string?)test.Attribute("testName");
+        // Preserve the explicit Ignore from the archived Grid integration suite.
+        string expectedOutcome = name == "GridDefinitionMaximum" ? "NotExecuted" : "Passed";
+        if ((string?)test.Attribute("outcome") != expectedOutcome)
+            throw new InvalidDataException($"Unexpected outcome for {name} in {trx}. Expected {expectedOutcome}.");
+    }
+    Console.WriteLine($"Verified the outcomes of all {results.Length} expected tests in {trx}.");
 }
 
 static string Surface(IEnumerable<string> rows)
