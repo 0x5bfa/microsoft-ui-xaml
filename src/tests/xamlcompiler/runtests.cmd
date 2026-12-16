@@ -11,8 +11,8 @@ if not defined _BuildArch goto :not_initialized
 if not defined _BuildType goto :not_initialized
 
 set "Flavor=%_BuildArch%%_BuildType%"
-set "TestDir=%BuildOutputRoot%\%Flavor%\src\tools\xamlcompiler\Tests\UnitTests\XamlCompilerUnitTests"
-set "RunSettings=%RepoRoot%\src\tools\xamlcompiler\Tests\UnitTests\test.runsettings"
+set "TestDir=%BuildOutputRoot%\%Flavor%\src\tests\xamlcompiler\Tests\UnitTests\XamlCompilerUnitTests"
+set "RunSettings=%RepoRoot%\src\tests\xamlcompiler\Tests\UnitTests\test.runsettings"
 set "PayloadMarker=%TestDir%\XamlCompilerUnitTests.payload.complete"
 
 if not exist "%TestDir%\UnitTests.dll" (

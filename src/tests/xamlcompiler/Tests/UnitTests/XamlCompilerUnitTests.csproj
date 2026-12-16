@@ -56,7 +56,7 @@
     <None Include="CodegenTargets.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Include="..\..\Targets\Microsoft.UI.Xaml.Markup.Compiler.interop.targets">
+    <None Include="$(ProjectRoot)src\tools\xamlcompiler\Targets\Microsoft.UI.Xaml.Markup.Compiler.interop.targets">
       <Link>Targets\Microsoft.UI.Xaml.Markup.Compiler.interop.targets</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
@@ -72,7 +72,7 @@
     <Compile Include="CodeGeneratorTests.cs" />
     <Compile Include="FunctionBindingCodegenTests.cs" />
     <Compile Include="FixMastersTests.cs" />
-    <Compile Include="..\..\Tools\FixMasters\FixMasters.cs">
+    <Compile Include="$(ProjectRoot)src\tools\xamlcompiler\Tools\FixMasters\FixMasters.cs">
       <Link>FixMasters.cs</Link>
     </Compile>
     <Compile Include="HarvesterTests.cs" />
@@ -177,7 +177,7 @@
       <_GenXbfPlatform Condition="'$(_GenXbfPlatform)' == ''">x64</_GenXbfPlatform>
       <_RequiresGenXbf Condition="'$(Platform)' != 'x64'">true</_RequiresGenXbf>
       <GenXbfSourceDir>$(ToolsPackageLocation)\$(_GenXbfPlatform)\</GenXbfSourceDir>
-      <LibManagedOutputRoot>$(ArtifactsObjDir)src\tools\xamlcompiler\Tests\UnitTests\</LibManagedOutputRoot>
+      <LibManagedOutputRoot>$(ArtifactsObjDir)src\tests\xamlcompiler\Tests\UnitTests\</LibManagedOutputRoot>
       <!-- Use ArtifactsBinDir from the repo build system, or derive platform/config from MSBuild properties -->
       <CompilerSourceDir Condition="'$(ArtifactsBinDir)' != ''">$(ArtifactsBinDir)Product\Microsoft.UI.Xaml.Markup.Compiler\net472\</CompilerSourceDir>
 

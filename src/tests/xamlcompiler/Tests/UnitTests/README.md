@@ -1,6 +1,6 @@
 # XAML Compiler Unit Tests
 
-`src\tools\xamlcompiler\runtests.cmd` runs the XamlCompiler unit tests produced by the
+`src\tests\xamlcompiler\runtests.cmd` runs the XamlCompiler unit tests produced by the
 current WinUI build environment.
 
 ## Quick start
@@ -11,7 +11,7 @@ Use the same command prompt for all four steps:
 eng\scripts\init.cmd <flavor>
 msbuild src\tools\xamlcompiler\XamlCompiler.sln /restore
 msbuild src\tools\xamlcompiler\XamlCompilerTests.sln /restore
-src\tools\xamlcompiler\runtests.cmd
+src\tests\xamlcompiler\runtests.cmd
 ```
 
 `XamlCompiler.sln` builds the compiler and product dependencies.
@@ -25,7 +25,7 @@ projects, modify project files, or copy test binaries.
 ## Usage
 
 ```cmd
-src\tools\xamlcompiler\runtests.cmd [vstest arguments]
+src\tests\xamlcompiler\runtests.cmd [vstest arguments]
 ```
 
 All arguments are forwarded unchanged to `vstest.console.exe`.
@@ -33,10 +33,10 @@ All arguments are forwarded unchanged to `vstest.console.exe`.
 Examples:
 
 ```cmd
-src\tools\xamlcompiler\runtests.cmd
-src\tools\xamlcompiler\runtests.cmd /Tests:TestProxies
-src\tools\xamlcompiler\runtests.cmd /TestCaseFilter:"FullyQualifiedName~Basic01"
-src\tools\xamlcompiler\runtests.cmd "/Logger:trx;LogFileName=XamlCompilerTests.trx"
+src\tests\xamlcompiler\runtests.cmd
+src\tests\xamlcompiler\runtests.cmd /Tests:TestProxies
+src\tests\xamlcompiler\runtests.cmd /TestCaseFilter:"FullyQualifiedName~Basic01"
+src\tests\xamlcompiler\runtests.cmd "/Logger:trx;LogFileName=XamlCompilerTests.trx"
 ```
 
 The flavor is always taken from the initialized environment:
@@ -53,7 +53,7 @@ runtime identifier, or Visual Studio version.
 The script runs `UnitTests.dll` directly from:
 
 ```text
-%BuildOutputRoot%\%_BuildArch%%_BuildType%\src\tools\xamlcompiler\Tests\UnitTests\XamlCompilerUnitTests
+%BuildOutputRoot%\%_BuildArch%%_BuildType%\src\tests\xamlcompiler\Tests\UnitTests\XamlCompilerUnitTests
 ```
 
 The project build places the test assembly, compiler assemblies, managed test

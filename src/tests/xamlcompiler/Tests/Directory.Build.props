@@ -14,7 +14,7 @@
         <ValidateArm64EcConfiguration Condition="'$(Platform)' == 'ARM64EC'">false</ValidateArm64EcConfiguration>
     </PropertyGroup>
 
-    <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+    <Import Project="$(MSBuildThisFileDirectory)..\..\..\tools\xamlcompiler\Directory.Build.props" />
         
     <PropertyGroup>
         <CommonFilesPath>$(MSBuildThisFileDirectory)Common\</CommonFilesPath>
@@ -53,10 +53,10 @@
          <!-- Our obj/bin paths get long enough to the point they break signtool.exe in the SDK ( APPX1204 file not found errors).
               Trim some of the extraneous common path to a more managable one.
          -->
-        <OutDir>$(OutDir.Replace("src\tools\xamlcompiler\Tests\RegressionProjects", "CompilerTests"))</OutDir>
-        <IntDir>$(IntDir.Replace("src\tools\xamlcompiler\Tests\RegressionProjects", "CompilerTests"))</IntDir>
-        <BaseIntermediateOutputPath>$(BaseIntermediateOutputPath.Replace("src\tools\xamlcompiler\Tests\RegressionProjects", "CompilerTests"))</BaseIntermediateOutputPath>
-        <IntermediateOutputPath>$(IntermediateOutputPath.Replace("src\tools\xamlcompiler\Tests\RegressionProjects", "CompilerTests"))</IntermediateOutputPath>
+        <OutDir>$(OutDir.Replace("src\tests\xamlcompiler\Tests\RegressionProjects", "CompilerTests"))</OutDir>
+        <IntDir>$(IntDir.Replace("src\tests\xamlcompiler\Tests\RegressionProjects", "CompilerTests"))</IntDir>
+        <BaseIntermediateOutputPath>$(BaseIntermediateOutputPath.Replace("src\tests\xamlcompiler\Tests\RegressionProjects", "CompilerTests"))</BaseIntermediateOutputPath>
+        <IntermediateOutputPath>$(IntermediateOutputPath.Replace("src\tests\xamlcompiler\Tests\RegressionProjects", "CompilerTests"))</IntermediateOutputPath>
         <!-- eng\folderpaths.props derives GeneratedFilesDir before this file shortens
              BaseIntermediateOutputPath, so recompute it from the corrected path. -->
         <GeneratedFilesDir>$(BaseIntermediateOutputPath)generated\</GeneratedFilesDir>

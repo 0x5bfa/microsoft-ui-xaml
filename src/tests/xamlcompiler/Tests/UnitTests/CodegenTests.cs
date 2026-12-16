@@ -233,13 +233,13 @@ namespace UnitTests
         /// </summary>
         private static readonly Lazy<string> MastersRoot = new Lazy<string>(() =>
             Path.Combine(
-                FindInEnlistmentOrNextToTests(@"src\tools\xamlcompiler\TestMasters", "TestMasters", Directory.Exists),
+                FindInEnlistmentOrNextToTests(@"src\tests\xamlcompiler\TestMasters", "TestMasters", Directory.Exists),
                 "RegressionProjects"));
 
         private static Dictionary<string, string> LoadCodegenTargets()
         {
             string targetsFile = FindInEnlistmentOrNextToTests(
-                @"src\tools\xamlcompiler\Tests\UnitTests\" + CodegenTargetsFileName, CodegenTargetsFileName, File.Exists);
+                @"src\tests\xamlcompiler\Tests\UnitTests\" + CodegenTargetsFileName, CodegenTargetsFileName, File.Exists);
 
             var targets = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             foreach (string rawLine in File.ReadAllLines(targetsFile))

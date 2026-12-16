@@ -53,7 +53,7 @@ if /I not "%_BuildType%"=="chk" if /I not "%_BuildType%"=="fre" (
 
 REM The helper verifies all generated targets before replacing masters for the current flavor.
 set "_updater=%temp%\fixmasters.exe"
-call csc /nologo tools\fixmasters\fixmasters.cs /out:"%_updater%"
+call csc /nologo "..\..\tools\xamlcompiler\Tools\FixMasters\FixMasters.cs" /out:"%_updater%"
 if not "%ERRORLEVEL%"=="0" goto :failed
 
 "%_updater%" "TestMasters\RegressionProjects" "%_BuildType%" "%_codegenRoot%" "%_targets%"

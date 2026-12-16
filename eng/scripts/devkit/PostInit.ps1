@@ -64,7 +64,7 @@ $projectPackages = @(
     'src\tests\performance\benchmarks\packages.config',
     # This NuGet pass lands components under $(NugetPackageDirectory).
     'eng\RestoreComponentDependencies.csproj',
-    'src\tools\xamlcompiler\Tests\packages.config'
+    'src\tests\xamlcompiler\Tests\packages.config'
 )
 
 # Check if this is an OSS build. init.cmd sets the IsInternalWinUIBuild environment
