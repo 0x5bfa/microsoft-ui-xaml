@@ -1,0 +1,15 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project DefaultTargets="Validate">
+  <ItemGroup>
+    <DesignModel Include="Class Diagram.classdiagram;Class Diagram.classdiagram.layout;
+                          Processor Class Diagram.classdiagram;Processor Class Diagram.classdiagram.layout;
+                          Rule Class Diagram.classdiagram;Rule Class Diagram.classdiagram.layout;
+                          Processing.sequencediagram;Processing.sequencediagram.layout;
+                          Rules Setup.sequencediagram;Rules Setup.sequencediagram.layout;
+                          Extensibility.layerdiagram;Extensibility.layerdiagram.layout;Extensibility.layerdiagram.suppressions;
+                          ModelDefinition\AppAnalysisDesign.uml" />
+  </ItemGroup>
+  <Target Name="Validate">
+    <XmlPeek XmlInputPath="%(DesignModel.FullPath)" Query="/*" />
+  </Target>
+</Project>
