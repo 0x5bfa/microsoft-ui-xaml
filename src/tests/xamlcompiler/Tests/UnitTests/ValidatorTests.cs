@@ -1,7 +1,13 @@
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using System;
+using System.Diagnostics;
 using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Text.Json;
 using Win8Xaml.CompilerProxies;
 
 namespace UnitTests
@@ -1863,6 +1869,93 @@ namespace UnitTests
 
             string result = _testHelper.MatchErrors(validator, null, null);
             Assert.IsNull(result, result);
+        }
+
+        [TestMethod]
+        public void CanAssignToNativeNullableBooleanWithSdkContractReferences()
+        {
+            const string contract = "Windows.Foundation.FoundationContract";
+            string sdk = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), "Windows Kits", "10");
+            string foundation = Path.Combine(sdk, "References", KnownVersions.Latest, contract,
+                KnownVersions.FoundationContractVersion, contract + ".winmd");
+            const string universalContract = "Windows.Foundation.UniversalApiContract";
+            string universal = Path.Combine(sdk, "References", KnownVersions.Latest, universalContract,
+                KnownVersions.UniversalApiContractVersion, universalContract + ".winmd");
+            string winui = ProxyHelper.WinUIWinmdPath;
+            string platformMetadataDirectory = Path.GetDirectoryName(winui);
+            string ui = Path.Combine(platformMetadataDirectory, "Microsoft.UI.winmd");
+            string runtimeDirectory = RuntimeEnvironment.GetRuntimeDirectory();
+            string directory = Path.Combine(Path.GetTempPath(), "XamlNativeNullable-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(directory);
+            try
+            {
+                string page = Path.Combine(directory, "NullableBoolean.xaml");
+                string input = Path.Combine(directory, "input.json");
+                string output = Path.Combine(directory, "output.json");
+                File.WriteAllText(page, @"<StackPanel xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation'>
+    <CheckBox IsChecked='True' />
+    <CheckBox IsChecked='False' />
+</StackPanel>");
+                var request = new
+                {
+                    ProjectPath = Path.Combine(directory, "NullableBoolean.vcxproj"),
+                    ProjectName = "NullableBoolean",
+                    Language = "CppWinRT",
+                    LanguageSourceExtension = ".cpp",
+                    OutputType = "winmdobj",
+                    IsPass1 = true,
+                    XamlPlatform = "UWP",
+                    TargetPlatformMinVersion = "10.0.19041.0",
+                    RootNamespace = "NullableBoolean",
+                    OutputPath = directory + Path.DirectorySeparatorChar,
+                    WindowsSdkPath = sdk + Path.DirectorySeparatorChar,
+                    SavedStateFile = Path.Combine(directory, "save.xml"),
+                    ReferenceAssemblyPaths = new[]
+                    {
+                        new { ItemSpec = platformMetadataDirectory, FullPath = platformMetadataDirectory },
+                        new { ItemSpec = runtimeDirectory, FullPath = runtimeDirectory }
+                    },
+                    XamlPages = new[] { new { ItemSpec = page, FullPath = page } },
+                    ReferenceAssemblies = new[]
+                    {
+                        new { ItemSpec = foundation, FullPath = foundation, IsSystemReference = true },
+                        new { ItemSpec = universal, FullPath = universal, IsSystemReference = true },
+                        new { ItemSpec = ui, FullPath = ui, IsSystemReference = false },
+                        new { ItemSpec = winui, FullPath = winui, IsSystemReference = false }
+                    }
+                };
+                File.WriteAllText(input, JsonSerializer.Serialize(request));
+                using (var compiler = Process.Start(new ProcessStartInfo(ProxyHelper.XamlCompilerPath, $"\"{input}\" \"{output}\"")
+                {
+                    UseShellExecute = false,
+                    CreateNoWindow = true,
+                    WorkingDirectory = directory
+                }))
+                {
+                    if (!compiler.WaitForExit(30000))
+                    {
+                        compiler.Kill();
+                        compiler.WaitForExit();
+                        Assert.Fail("XAML compiler did not finish Pass 1 within 30 seconds.");
+                    }
+
+                    if (compiler.ExitCode != 0)
+                    {
+                        Assert.IsTrue(File.Exists(output), "No compiler output.");
+                        using (var log = JsonDocument.Parse(File.ReadAllText(output)))
+                        {
+                            Assert.Fail(string.Join(Environment.NewLine,
+                                log.RootElement.GetProperty("MSBuildLogEntries").EnumerateArray()
+                                    .Where(entry => entry.GetProperty("Type").GetInt32() == 2)
+                                    .Select(entry => entry.GetProperty("Message").GetString())));
+                        }
+                    }
+                }
+            }
+            finally
+            {
+                Directory.Delete(directory, recursive: true);
+            }
         }
 
         // The compiler allows nullable types on custom types

@@ -2874,6 +2874,10 @@ namespace Microsoft.UI.Xaml.Markup.Compiler
                     case "system.runtime.windowsruntime.dll":
                         loadByDefault = true;
                         break;
+                    case "windows.foundation.foundationcontract.winmd":
+                        // Native Pass 1 needs IReference<T> even when the SDK provides split contracts.
+                        loadByDefault = !Language.IsManaged;
+                        break;
                 }
 
                 bool isMsCorLib = asmName.Equals("mscorlib.dll", StringComparison.OrdinalIgnoreCase);
