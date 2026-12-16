@@ -32,7 +32,8 @@ namespace Win8Xaml.CompilerProxies
 
         static CompileXaml()
         {
-            _compileXamlType = new ProxyHelper("Microsoft.UI.Xaml.Markup.Compiler.Tasks.CompileXaml");
+            _compileXamlType = new ProxyHelper("Microsoft.UI.Xaml.Markup.Compiler.Tasks.CompileXaml",
+                Assembly.LoadFrom(ProxyHelper.XamlCompilerTaskPath));
             //_executeMethod = _compileXamlType.GetMethod("Execute");
 
             // Required Properties

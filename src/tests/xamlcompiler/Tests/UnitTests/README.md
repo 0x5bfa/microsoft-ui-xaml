@@ -5,22 +5,19 @@ current WinUI build environment.
 
 ## Quick start
 
-Use the same command prompt for all four steps:
+From the repository root in a Visual Studio Developer Command Prompt, build
+and run the x64 Preview tests.
 
 ```cmd
-eng\scripts\init.cmd <flavor>
-msbuild src\tools\xamlcompiler\XamlCompiler.sln /restore
-msbuild src\tools\xamlcompiler\XamlCompilerTests.sln /restore
+set Configuration=Debug
+msbuild src\tests\xamlcompiler\Tests\UnitTests\XamlCompilerUnitTests.csproj /restore /p:Configuration=%Configuration% /p:Platform=x64
 src\tests\xamlcompiler\runtests.cmd
 ```
 
-`XamlCompiler.sln` builds the compiler and product dependencies.
-`XamlCompilerTests.sln` builds the regression projects, unit-test support
-projects, and runnable test payload.
-
-`runtests.cmd` assumes that `eng\scripts\init.cmd` initialized the prompt and that the
-solution build completed for that flavor. It does not initialize tools, build
-projects, modify project files, or copy test binaries.
+Set `Configuration=DebugFinal` and repeat the build and run for Final. Run the
+two configurations sequentially because some cases use the same temporary
+project directory. The unit-test project builds the current command-line
+compiler and the managed test fixtures before staging the test payload.
 
 ## Usage
 
@@ -39,22 +36,19 @@ src\tests\xamlcompiler\runtests.cmd /TestCaseFilter:"FullyQualifiedName~Basic01"
 src\tests\xamlcompiler\runtests.cmd "/Logger:trx;LogFileName=XamlCompilerTests.trx"
 ```
 
-The flavor is always taken from the initialized environment:
-
-```text
-%_BuildArch%%_BuildType%
-```
-
-There are no script arguments for selecting a configuration, platform, flavor,
-runtime identifier, or Visual Studio version.
+The runner uses the x64 payload for `%Configuration%`, defaulting to `Debug`.
 
 ## Test payload
 
-The script runs `UnitTests.dll` directly from:
+The script runs `UnitTests.dll` directly from the build output.
 
 ```text
-%BuildOutputRoot%\%_BuildArch%%_BuildType%\src\tests\xamlcompiler\Tests\UnitTests\XamlCompilerUnitTests
+%WinUIRoot%\x64\%Configuration%\bin\XamlCompilerUnitTests
 ```
+
+`WinUIRoot` defaults to `artifacts\winui` in the repository. To use a different
+absolute path, set `WinUIRoot` with a trailing backslash before building and
+running the tests.
 
 The project build places the test assembly, compiler assemblies, managed test
 inputs, reference closures, codegen targets, and test masters in that directory.
@@ -64,7 +58,7 @@ files.
 The build creates `XamlCompilerUnitTests.payload.complete` only after all required
 payload inputs have been validated and copied successfully. Before starting
 VSTest, the script checks that marker and `UnitTests.dll`. If either is missing,
-complete the compiler/test-solution sequence above and retry.
+build `XamlCompilerUnitTests.csproj` for the selected configuration and retry.
 
 ## VSTest discovery
 
@@ -76,8 +70,8 @@ version or edition. It checks, in order:
 3. `DevEnvDir` and `VSINSTALLDIR` from the Visual Studio developer environment.
 4. A version-independent `vswhere` lookup.
 
-If VSTest still cannot be found, rerun `eng\scripts\init.cmd <flavor>` and ensure the Visual
-Studio Test Platform is installed.
+If VSTest cannot be found, use a Visual Studio Developer Command Prompt with
+the Visual Studio Test Platform installed, or set `VSTEST_CONSOLE` explicitly.
 
 ## Test settings
 
@@ -87,6 +81,17 @@ contains the complete dependency set next to `UnitTests.dll`; MSTest deployment
 would otherwise run from a partial copied payload.
 
 The script returns VSTest's exit code unchanged.
+
+## Additional test inputs
+
+The generated-code baseline and native fixture tests require built regression
+projects. Those cases still look for a legacy `BuildOutput` tree. The unit-test
+build stages the comparison masters, and the tests report missing generated
+outputs as failures.
+
+`TestMSBuildTaskProxy` requires a separate `Microsoft.UI.Xaml.Markup.Compiler.dll`
+beside `UnitTests.dll` and reports an inconclusive result when it is absent.
+`TestProxies` exercises the compiler assemblies from the staged payload.
 
 ## Primitive and array metadata regressions
 
@@ -110,7 +115,7 @@ getters/setters on a plain WinRT model, including scalar `Char` and `Guid`
 properties, empty arrays, invalid boxed array values, read-only properties, and
 attached properties. Scalar `Char` cases include NUL, Unicode, surrogate, and
 maximum UTF-16 code units. Both testbed projects must be built for the test
-assembly's flavor; they are included in `XamlCompilerTests.sln`.
+assembly's flavor.
 
 The round trips use C++/WinRT's existing array boxing support. This projection
 fix does not add generalized boxing for enum, custom-struct, or runtime-class

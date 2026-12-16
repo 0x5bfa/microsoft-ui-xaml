@@ -4,15 +4,11 @@ setlocal EnableExtensions
 rem Copyright (c) Microsoft Corporation.
 rem Licensed under the MIT License. See LICENSE in the project root for license information.
 
-if not defined EnvironmentInitialized goto :not_initialized
-if not defined RepoRoot goto :not_initialized
-if not defined BuildOutputRoot goto :not_initialized
-if not defined _BuildArch goto :not_initialized
-if not defined _BuildType goto :not_initialized
-
-set "Flavor=%_BuildArch%%_BuildType%"
-set "TestDir=%BuildOutputRoot%\%Flavor%\src\tests\xamlcompiler\Tests\UnitTests\XamlCompilerUnitTests"
-set "RunSettings=%RepoRoot%\src\tests\xamlcompiler\Tests\UnitTests\test.runsettings"
+for %%I in ("%~dp0..\..\..") do set "CompilerTestRepo=%%~fI"
+if not defined WinUIRoot set "WinUIRoot=%CompilerTestRepo%\artifacts\winui"
+if not defined Configuration set "Configuration=Debug"
+set "TestDir=%WinUIRoot%\x64\%Configuration%\bin\XamlCompilerUnitTests"
+set "RunSettings=%TestDir%\test.runsettings"
 set "PayloadMarker=%TestDir%\XamlCompilerUnitTests.payload.complete"
 
 if not exist "%TestDir%\UnitTests.dll" (
@@ -29,9 +25,9 @@ call :find_vstest
 if errorlevel 1 exit /b 1
 if not defined VsTest goto :vstest_not_found
 
-echo [INFO] Running XamlCompiler tests for %Flavor%...
+echo [INFO] Running XAML compiler tests for %Configuration% ^| x64...
 pushd "%TestDir%" >nul
-"%VsTest%" UnitTests.dll /Settings:"%RunSettings%" %*
+"%VsTest%" UnitTests.dll /Platform:x64 /Settings:"%RunSettings%" %*
 set "Result=%ERRORLEVEL%"
 popd
 exit /b %Result%
@@ -66,16 +62,11 @@ for /f "usebackq delims=" %%I in (`""!VsWhere!" -products * -latest -find Common
 for %%I in ("!VsTest!") do endlocal & set "VsTest=%%~I"
 exit /b 0
 
-:not_initialized
-echo [ERROR] The WinUI build environment is not initialized correctly.
-echo         Run init.cmd ^<flavor^> from the repo root in this command prompt, then retry.
-exit /b 1
-
 :build_required
 echo.
-echo [ERROR] XamlCompiler test outputs for %Flavor% are incomplete.
-echo         Build XamlCompiler.sln, then XamlCompilerTests.sln in this
-echo         initialized command prompt.
+echo [ERROR] XAML compiler test outputs for %Configuration% ^| x64 are incomplete.
+echo         From "%CompilerTestRepo%", run:
+echo         msbuild src\tests\xamlcompiler\Tests\UnitTests\XamlCompilerUnitTests.csproj /restore /p:Configuration=%Configuration% /p:Platform=x64
 exit /b 1
 
 :missing_runsettings
@@ -85,5 +76,5 @@ exit /b 1
 
 :vstest_not_found
 echo [ERROR] vstest.console.exe was not found in the initialized Visual Studio environment.
-echo         Rerun init.cmd %Flavor% and ensure the Visual Studio Test Platform is installed.
+echo         Use Developer Command Prompt or set VSTEST_CONSOLE to the Visual Studio test runner.
 exit /b 1

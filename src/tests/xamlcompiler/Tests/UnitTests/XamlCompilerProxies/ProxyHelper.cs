@@ -115,7 +115,7 @@ namespace Win8Xaml.CompilerProxies
     {
         const string ProgramFiles = @"C:\Program Files\";
         const string ProgramFilesx86 = @"C:\Program Files (x86)\";
-        const string XamlBuildTaskFile = @"Microsoft.UI.Xaml.Markup.Compiler.dll";
+        const string XamlCompilerFile = @"XamlCompiler.exe";
         public const string WinUIWinmdFile = @"Microsoft.UI.Xaml.winmd";
 
         static Assembly _xamlCompilerAssembly;
@@ -178,7 +178,7 @@ namespace Win8Xaml.CompilerProxies
                 if (_xamlCompilerAssemblyPath == null)
                 {
                     FileInfo fileInfo = new FileInfo(Assembly.GetExecutingAssembly().Location);
-                    _xamlCompilerAssemblyPath = Path.Combine(fileInfo.DirectoryName, XamlBuildTaskFile);
+                    _xamlCompilerAssemblyPath = Path.Combine(fileInfo.DirectoryName, XamlCompilerFile);
                 }
                 return _xamlCompilerAssemblyPath;
             }
@@ -217,9 +217,16 @@ namespace Win8Xaml.CompilerProxies
             }
         }
 
-        public ProxyHelper(string fullName)
+        public static string XamlCompilerTaskPath =>
+            Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), "Microsoft.UI.Xaml.Markup.Compiler.dll");
+
+        public ProxyHelper(string fullName) : this(fullName, XamlCompilerCoreAssembly)
         {
-            _type = XamlCompilerCoreAssembly.GetType(fullName, true);
+        }
+
+        internal ProxyHelper(string fullName, Assembly assembly)
+        {
+            _type = assembly.GetType(fullName, true);
         }
 
         public object CreateInstance()

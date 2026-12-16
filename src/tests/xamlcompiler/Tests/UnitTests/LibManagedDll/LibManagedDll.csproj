@@ -10,4 +10,5 @@
     <ProjectReference Include="..\LibManagedDllSatellite\LibManagedDllSatellite.csproj" />
   </ItemGroup>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+  <Target Name="GetCompilerFixtureReferences" DependsOnTargets="ResolveReferences" Returns="@(ReferencePath)" />
 </Project>

@@ -3,6 +3,7 @@
 using System;
 using System.Text;
 using System.Collections.Generic;
+using System.IO;
 using System.Xml;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Win8Xaml.CompilerProxies;
@@ -24,6 +25,17 @@ namespace UnitTests
         public void TestProxies()
         {
             _testHelper.TestProxies();
+        }
+
+        [TestMethod, TestCategory("XamlCompilerTask")]
+        public void TestMSBuildTaskProxy()
+        {
+            if (!File.Exists(ProxyHelper.XamlCompilerTaskPath))
+            {
+                Assert.Inconclusive("The current compiler build supplies XamlCompiler.exe. This case needs the separate MSBuild task assembly.");
+            }
+
+            Assert.IsNotNull(new CompileXaml());
         }
 
         [TestMethod]

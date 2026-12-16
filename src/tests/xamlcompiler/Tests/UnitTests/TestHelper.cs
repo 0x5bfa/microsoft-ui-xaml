@@ -83,7 +83,6 @@ namespace UnitTests
             Assembly[] currentAssemblies = AppDomain.CurrentDomain.GetAssemblies();
             DirectUISchemaContext directUISchemaContext = new DirectUISchemaContext(currentAssemblies, null, null, null, true);
 
-            CompileXaml compileXaml = new CompileXaml();
             EventAssignment eventAssignment = new EventAssignment(null);
             FieldDefinition fieldDefinition = new FieldDefinition(null);
             InternalTypeEntry internalTypeEntry = new InternalTypeEntry(null);
@@ -265,7 +264,7 @@ namespace UnitTests
                 {
                     names += s + ", ";
                 }
-                Assert.Fail("Missing {0}(s): {1}", elementName, names);
+                Assert.Fail($"Missing {elementName}(s): {names}");
             }
 
             if (added != null && added.Count > 0)
@@ -275,7 +274,7 @@ namespace UnitTests
                 {
                     names += " " + s;
                 }
-                Assert.Fail("Unexpected {0}(s) {1}", elementName, names);
+                Assert.Fail($"Unexpected {elementName}(s) {names}");
             }
         }
 
@@ -743,13 +742,13 @@ namespace UnitTests
                 {
                     _frameworkAssemblyFilePaths = new List<string>();
 
-                    // Load .NET 8 references first because LibManagedDll and its C#/WinRT projection
-                    // closure target net8.0. The universe resolves the first simple-name match, so
+                    // Load the fixture's current .NET references first. The universe resolves the
+                    // first simple-name match, so
                     // this order selects the matching BCL surface.
                     _frameworkAssemblyFilePaths.AddRange(Directory.EnumerateFiles(StagedFrameworkReferencesPath, "*.dll"));
 
                     // Append .NET Framework facades for WinMD projection types that are absent from
-                    // the .NET 8 reference set.
+                    // the current .NET reference set.
                     _frameworkAssemblyFilePaths.AddRange(Directory.EnumerateFiles(FrameworkSDKPath, "*.dll"));
 
                     // The .NETFramework v4.7.2\Facades folder does NOT ship
@@ -791,7 +790,7 @@ namespace UnitTests
         }
 
         /// <summary>
-        /// The .NET 8 targeting pack, staged next to the test assembly by XamlCompilerUnitTests.csproj.
+        /// The fixture's .NET targeting pack, staged next to the test assembly.
         /// </summary>
         private static String StagedFrameworkReferencesPath
         {
@@ -814,8 +813,7 @@ namespace UnitTests
         List<String> _projectionReferenceFilePaths;
         /// <summary>
         /// The C#/WinRT projection assemblies required to resolve LibManagedDll:
-        /// Microsoft.WinUI, Microsoft.Windows.SDK.NET, WinRT.Runtime, and
-        /// Microsoft.InteractiveExperiences.Projection. The test project stages this ReferencePath
+        /// Microsoft.WinUI, Microsoft.Windows.SDK.NET, and WinRT.Runtime. The test project stages this ReferencePath
         /// closure next to the test assembly for payload execution.
         /// </summary>
         private List<String> ProjectionReferenceFilePaths
