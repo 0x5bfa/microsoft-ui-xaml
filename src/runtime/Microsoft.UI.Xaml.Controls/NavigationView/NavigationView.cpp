@@ -81,8 +81,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 auto parent = candidate.try_as<Controls::NavigationViewItem>();
                 if (!parent || !visited.insert(parent).second) continue;
                 path.push_back(parent);
-                auto children = parent.MenuItemsSource();
-                if (find_ancestors(menu_snapshot(children ? children : parent.MenuItems()), selected, path, visited)) return true;
+                auto children = get_self<NavigationViewItem>(parent)->childItems.get();
+                auto source = children ? children : parent.MenuItemsSource();
+                if (find_ancestors(menu_snapshot(source ? source : parent.MenuItems()), selected, path, visited)) return true;
                 path.pop_back();
             }
             return false;
@@ -105,16 +106,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             return ancestors;
         }
 
-        void clear_removed_selection(NavigationViewItem& parent, std::vector<Object> const& previousChildren)
+        void clear_missing_selection(Controls::NavigationView const& view)
         {
-            auto view = parent.navigation_view();
             if (!view || !view.SelectedItem()) return;
             auto selected = view.SelectedItem();
-            Ancestors previous, current;
-            std::set<Controls::NavigationViewItem> visited;
-            if (!find_ancestors(previousChildren, selected, previous, visited)) return;
-
             auto owner = get_self<NavigationView>(view);
+            Ancestors current;
             if (find_selection(*owner, selected, current) || view.SelectedItem() != selected) return;
             struct Restore
             {
@@ -122,6 +119,21 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 ~Restore() { selectionRemovedFrom = previous; }
             } restore{ std::exchange(selectionRemovedFrom, owner) };
             view.SelectedItem(nullptr);
+        }
+
+        void clear_removed_selection(NavigationViewItem& parent, std::vector<Object> const& previousChildren)
+        {
+            auto view = parent.navigation_view();
+            if (!view)
+            {
+                view = parent.selectedDescendantOwner.get();
+                if (!view || get_self<NavigationView>(view)->selectionGeneration != parent.descendantSelectionGeneration) return;
+            }
+            if (!view || !view.SelectedItem()) return;
+            Ancestors previous;
+            std::set<Controls::NavigationViewItem> visited;
+            if (find_ancestors(previousChildren, view.SelectedItem(), previous, visited))
+                clear_missing_selection(view);
         }
     }
 
@@ -136,6 +148,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     bool NavigationViewItem::has_children(Controls::NavigationViewItem const& item)
     {
         if (!item) return false;
+        if (auto view = get_self<NavigationViewItem>(item)->childItems.get()) return view.Count() != 0;
         if (auto source = item.MenuItemsSource())
         {
             if (auto items = source.try_as<Items>()) return items.Size() != 0;
@@ -189,6 +202,26 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             update_children(false);
     }
 
+    void NavigationViewItem::watch_children(Object const& source)
+    {
+        auto view = source.try_as<Controls::ItemsSourceView>();
+        if (source && !view) view = Controls::ItemsSourceView(source);
+        Controls::ItemsSourceView::CollectionChanged_revoker changed;
+        if (view)
+            changed = view.CollectionChanged(auto_revoke, [weak = get_weak()](auto const& sender, auto const&)
+            {
+                auto item = weak.get();
+                if (!item || item->childItems.get() != sender) return;
+                if (auto owner = item->selectedDescendantOwner.get(); owner &&
+                    get_self<NavigationView>(owner)->selectionGeneration == item->descendantSelectionGeneration)
+                    clear_missing_selection(owner);
+                if (item->childItems.get() == sender) item->update_children(false);
+            });
+        if (MenuItemsSource() != source) return;
+        childItems.set(view);
+        childItemsChanged = std::move(changed);
+    }
+
     void NavigationViewItem::update_children(bool sourceChanged)
     {
         if (!applied || !Template()) return;
@@ -203,8 +236,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         {
             if (expanded && (sourceChanged || !host.ItemsSource()))
             {
-                auto source = MenuItemsSource();
-                if (source) host.ItemsSource(source);
+                if (auto source = childItems.get()) host.ItemsSource(source);
                 else host.ItemsSource(Controls::ItemsSourceView(MenuItems()));
             }
             else if (sourceChanged && !expanded) host.ItemsSource(nullptr);
@@ -217,7 +249,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         NavigationViewItemBase::replaced(key, old, next);
         if (&key == &MenuItemsSourceDescriptor)
-            clear_removed_selection(*this, menu_snapshot(old ? old : MenuItems()));
+        {
+            watch_children(next);
+            if (MenuItemsSource() == next)
+                clear_removed_selection(*this, menu_snapshot(old ? old : MenuItems()));
+        }
         if (&key == &MenuItemsSourceDescriptor || &key == &HasUnrealizedChildrenDescriptor) update_children(true);
         if (&key != &IsExpandedDescriptor) return;
         auto generation = ++expansionGeneration;
@@ -707,6 +743,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 for (auto const& parent : nextAncestors)
                 {
                     if (selectionGeneration != generation) return;
+                    auto implementation = get_self<NavigationViewItem>(parent);
+                    implementation->selectedDescendantOwner = make_weak(sender);
+                    implementation->descendantSelectionGeneration = generation;
                     if (!parent.IsChildSelected()) parent.IsChildSelected(true);
                 }
                 if (selectionGeneration != generation) return;
