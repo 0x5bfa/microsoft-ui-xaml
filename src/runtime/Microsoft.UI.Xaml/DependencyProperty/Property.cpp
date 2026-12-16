@@ -109,6 +109,29 @@ namespace mux::runtime
         return match ? property(*match) : nullptr;
     }
 
+    Identifier find_attached_property(Object const& target, std::wstring_view owner, std::wstring_view name)
+    {
+        auto matches = [&](Property const& key)
+        {
+            return key.attached && key.name == name && key.applies(target) &&
+                (key.owner == owner || key.owner.substr(key.owner.rfind(L'.') + 1) == owner);
+        };
+        for (auto key : properties)
+            if (matches(*key)) return property(*key);
+
+        Property const* match{};
+        {
+            std::scoped_lock lock(guard);
+            for (auto const& [key, entry] : identifiers.registered)
+                if (matches(*key))
+                {
+                    if (match) return nullptr;
+                    match = key;
+                }
+        }
+        return match ? property(*match) : nullptr;
+    }
+
     xaml::PropertyMetadata metadata(Property const& key)
     {
         if (key.initial) return winrt::make<xaml::implementation::PropertyMetadata>(key.initial());

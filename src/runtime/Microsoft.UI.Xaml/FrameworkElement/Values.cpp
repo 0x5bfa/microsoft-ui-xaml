@@ -131,8 +131,24 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
         auto& part = *entry;
         auto weak = public_weak<BindingExpression>();
         auto refresh = [weak](auto const&, auto const&) { if (auto self = weak.get()) self->refresh(); };
-        auto name = path.substr(0, path.find_first_of(L".["));
-        path.remove_prefix(name.size());
+        std::wstring_view name;
+        if (path.front() == L'(')
+        {
+            auto end = path.find(L')');
+            if (end == path.npos || !value.try_as<Source>()) return false;
+            auto qualified = path.substr(1, end - 1);
+            auto separator = qualified.rfind(L'.');
+            if (separator == qualified.npos || !separator || separator + 1 == qualified.size()) return false;
+            part.dp = find_attached_property(value, qualified.substr(0, separator), qualified.substr(separator + 1));
+            if (!part.dp) return false;
+            path.remove_prefix(end + 1);
+            if (!path.empty() && path.front() != L'.' && path.front() != L'[') return false;
+        }
+        else
+        {
+            name = path.substr(0, path.find_first_of(L".["));
+            path.remove_prefix(name.size());
+        }
         // Fall through to the current item only for members the view does
         // not expose. A factory view need not implement ICustomPropertyProvider.
         if (auto view = value.try_as<Data::ICollectionView>(); view && !name.empty())

@@ -47,6 +47,7 @@ namespace mux::runtime
     using TypeName = winrt::Windows::UI::Xaml::Interop::TypeName;
     Identifier register_property(winrt::hstring const&, TypeName const&, TypeName const&, xaml::PropertyMetadata const&, bool);
     Identifier find_property(Object const&, std::wstring_view name);
+    Identifier find_attached_property(Object const&, std::wstring_view owner, std::wstring_view name);
     Object initial_value(Property const&);
     xaml::PropertyMetadata metadata(Property const&);
     void metadata_changed(Identifier const&, xaml::DependencyObject const&, Object const&, Object const&);
