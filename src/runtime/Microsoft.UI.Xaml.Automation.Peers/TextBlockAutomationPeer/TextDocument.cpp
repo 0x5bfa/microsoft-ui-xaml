@@ -424,24 +424,35 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
                 bool fullWidth = local.X <= left && local.X + local.Width >= left + metrics.width;
                 auto y = float(padding.Top);
                 auto start = view.first;
+                auto const& sections = view.content().sections;
                 std::vector<Range> visible;
                 for (auto const& line : view.lines())
                 {
                     if (start >= view.last || y >= local.Y + local.Height) break;
                     auto end = std::min(view.last, start + int32_t(line.length));
+                    auto contentEnd = std::min(end, start + int32_t(line.length - line.newlineLength));
                     if (y + line.height > local.Y && line.height > 0)
                     {
                         // The leftmost and rightmost glyphs of a bidi line need
                         // not be the first and last characters in logical order.
-                        Span part{ start, end };
-                        if ((!fullWidth || line.isTrimmed) && line.length != line.newlineLength)
+                        // Keep line separators in the document, outside the visible range.
+                        Span part{ start, contentEnd };
+                        if ((!fullWidth || line.isTrimmed) && contentEnd != start)
                         {
                             float center = y + line.height / 2;
                             auto a = view.position({ local.X, center });
                             auto b = view.position({ local.X + local.Width, center });
-                            part = Span{ std::min(a, b), std::max(a, b) }.clipped(start, end);
+                            part = Span{ std::min(a, b), std::max(a, b) }.clipped(start, contentEnd);
                         }
-                        if (part.first != part.last || line.length == line.newlineLength)
+                        // Preserve the caret position on an empty line formed
+                        // by an explicit LineBreak.
+                        bool explicitBreak = part.first == part.last && line.length == line.newlineLength &&
+                            std::any_of(sections.begin(), sections.end(), [start](auto const& section)
+                            {
+                                return int32_t(section.range.startPosition) == start &&
+                                    section.element.get().template try_as<Documents::LineBreak>();
+                            });
+                        if (part.first != part.last || explicitBreak)
                             visible.push_back(range(view, part));
                     }
                     start = end;
