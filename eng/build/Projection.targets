@@ -34,6 +34,11 @@
       <Output TaskParameter="Lines" ItemName="GeneratedName" />
     </ReadLinesFromFile>
     <Delete Files="$(WinUIObj)candidate.stamp" Condition="!Exists('$(WinUICandidate)mux\WinUI.outputs') or !Exists('$(WinUICandidate)mux\%(GeneratedName.Identity)')" />
+    <ReadLinesFromFile File="$(WinUICandidate)trace\outputs.txt" Condition="Exists('$(WinUICandidate)trace\outputs.txt')">
+      <Output TaskParameter="Lines" ItemName="_TraceHeader" />
+    </ReadLinesFromFile>
+    <Delete Files="$(WinUIObj)trace.stamp"
+            Condition="!Exists('$(WinUICandidate)trace\outputs.txt') or !Exists('$(WinUICandidate)trace\winrt\%(_TraceHeader.Identity)')" />
   </Target>
   <!-- Optimized projections move constructors out of namespace headers for
        authored classes. Project the complete contracts once so adding an
@@ -52,14 +57,20 @@
     <Exec WorkingDirectory="$(WinUICandidate)" Command="&quot;$(CppWinRTExe)&quot; -input sdk -input @(ProjectionReference->'&quot;%(Identity)&quot;', ' ') -reference @(ProjectionInput->'&quot;%(Identity)&quot;', ' ') -output deps -base" />
     <Touch Files="$(WinUIObj)projection.stamp" AlwaysCreate="true" />
   </Target>
-  <Target Name="GenerateCandidate" BeforeTargets="Build" DependsOnTargets="GenerateCppProjection"
+  <Target Name="GenerateTraceProjection" DependsOnTargets="GenerateCppProjection"
+          Inputs="$(WinUIObj)projection.stamp;$(WinUICodeGen);@(StableIndex);$(MSBuildThisFileFullPath)"
+          Outputs="$(WinUIObj)trace.stamp">
+    <Exec Command="dotnet &quot;$(WinUICodeGen)&quot; trace-projection &quot;$(WinUICandidate)gen&quot; &quot;$(WinUIRepository)src\projection\indexes&quot; &quot;$(WinUICandidate)trace&quot; @(ProjectionInput->'&quot;%(Identity)&quot;', ' ')" />
+    <Touch Files="$(WinUIObj)trace.stamp" AlwaysCreate="true" />
+  </Target>
+  <Target Name="GenerateCandidate" BeforeTargets="Build" DependsOnTargets="GenerateTraceProjection"
           Inputs="$(WinUIObj)projection.stamp;@(GenerationInput);@(StableIndex);@(AuthoringInput);$(WinUICandidate)config.json"
           Outputs="$(WinUIObj)candidate.stamp">
     <Exec Command="dotnet &quot;$(WinUICodeGen)&quot; generate &quot;$(WinUICandidate)config.json&quot;" />
     <Touch Files="$(WinUIObj)candidate.stamp" AlwaysCreate="true" />
   </Target>
   <Target Name="CleanProjection" AfterTargets="Clean">
-    <RemoveDir Directories="$(WinUICandidate)gen;$(WinUICandidate)deps;$(WinUICandidate)stubs;$(WinUICandidate)mux;$(WinUIObj)" />
+    <RemoveDir Directories="$(WinUICandidate)gen;$(WinUICandidate)deps;$(WinUICandidate)stubs;$(WinUICandidate)mux;$(WinUICandidate)trace;$(WinUIObj)" />
     <Delete Files="$(WinUICandidate)config.json" />
   </Target>
 </Project>

@@ -2,6 +2,7 @@
 <Project>
   <ItemDefinitionGroup>
     <ClCompile>
+      <AdditionalIncludeDirectories>$(WinUICandidate)trace;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <!-- Match the precompiled header produced by the DLL project. -->
       <PreprocessorDefinitions Condition="'$(ConfigurationType)' == 'Application'">_WINDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PrecompiledHeader>Use</PrecompiledHeader>
