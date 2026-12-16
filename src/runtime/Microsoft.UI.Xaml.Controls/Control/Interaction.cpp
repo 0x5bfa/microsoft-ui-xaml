@@ -125,7 +125,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             if (!IsEnabled() && host()) host()->leaving(self());
             if (auto current = peer.get())
                 current.RaisePropertyChangedEvent(Automation::AutomationElementIdentifiers::IsEnabledProperty(), old, next);
-            raise<Xaml::DependencyPropertyChangedEventHandler>(L"Microsoft.UI.Xaml.Controls.Control.IsEnabledChanged",
+            queue_event<Xaml::DependencyPropertyChangedEventHandler>(L"Microsoft.UI.Xaml.Controls.Control.IsEnabledChanged",
                 self(), make<Xaml::implementation::DependencyPropertyChangedEventArgs>(IsEnabledProperty(), old, next));
         }
     }
