@@ -803,7 +803,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     {
         auto dict = find(key);
         if (!dict) if (auto system = Application::system_resources()) dict = get_self<ResourceDictionary>(system)->find(key);
-        if (!dict) throw hresult_out_of_bounds();
+        if (!dict) throw hresult_error(E_FAIL);
         return get_self<ResourceDictionary>(dict)->lookup_local(Key::from(key));
     }
 
