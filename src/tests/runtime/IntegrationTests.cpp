@@ -12,6 +12,7 @@
 #include "runtime/Microsoft.UI.Xaml.Automation.Peers/AutomationPeer/AutomationPeer.h"
 #include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.h"
 #include "runtime/Microsoft.UI.Xaml.Input/KeyboardAccelerator/AcceleratorRouting.h"
+#include "runtime/Microsoft.UI.Xaml.Input/AccessKeyManager/AccessKeyManager.h"
 #include "runtime/Microsoft.UI.Xaml/VisualState/VisualState.h"
 #include "runtime/Microsoft.UI.Xaml/VisualStateGroup/VisualStateGroup.h"
 #include "runtime/Microsoft.UI.Xaml/VisualStateManager/VisualStateManager.h"
@@ -257,6 +258,36 @@ namespace
             }
         };
 #include "animation/VisualTransitionLookupTests.inl"
+    }
+
+    void access_key_parser_tests(auto const& run)
+    {
+        using AccessKeys = ui::Input::implementation::AccessKeyManager;
+        auto verify = [](std::initializer_list<wchar_t const*> inputs, bool expected)
+        {
+            for (auto input : inputs)
+            {
+                controls::Button button;
+                button.AccessKey(input);
+                unsigned displays{};
+                auto event = button.AccessKeyDisplayRequested(auto_revoke, [&](auto const& sender, auto const& args)
+                {
+                    CHECK(CompareStringOrdinal(sender.AccessKey().c_str(), -1, input, -1, TRUE) == CSTR_EQUAL);
+                    CHECK(args.PressedKeys().empty());
+                    ++displays;
+                });
+                Host host({ 80, 48 });
+                host.content(button);
+                AccessKeys::EnterDisplayMode(host.root);
+                AccessKeys::ExitDisplayMode();
+                host.close();
+                if (displays != unsigned(expected))
+                    std::fprintf(stderr, "AccessKey '%ls': expected %u display requests, got %u\n",
+                        input, unsigned(expected), displays);
+                CHECK(displays == unsigned(expected));
+            }
+        };
+#include "input/AccessKeysParserTests.inl"
     }
 
     void coordinate_space()
@@ -2006,6 +2037,7 @@ int wmain(int argc, wchar_t** argv) try
     run(L"easing-samples", easing_samples);
     easing_function_tests(run);
     visual_transition_tests(run);
+    access_key_parser_tests(run);
     run(L"archived-xbf", archived_xbf);
     run(L"embedded-xbf", embedded_xbf);
     run(L"xaml-literal-compatibility", xaml_literal_compatibility);
