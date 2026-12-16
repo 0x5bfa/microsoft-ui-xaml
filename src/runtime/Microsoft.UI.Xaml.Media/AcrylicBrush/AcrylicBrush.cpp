@@ -143,7 +143,12 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
     void AcrylicBrush::cancel_transition()
     {
         ++generation;
-        completion.revoke();
+        if (transitionBatch)
+        {
+            transitionBatch.Completed(completion);
+            transitionBatch = nullptr;
+            completion = {};
+        }
         crossFading = false;
     }
 
@@ -199,14 +204,15 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
             animation.InsertKeyFrame(0, desired ? 0.f : 1.f);
             animation.InsertKeyFrame(1, desired ? 1.f : 0.f,
                 compositor.CreateCubicBezierEasingFunction({ .5f, 0 }, { 0, .9f }));
-            auto batch = compositor.CreateScopedBatch(UI::Composition::CompositionBatchTypes::Animation);
-            completion = batch.Completed(auto_revoke, [weak = get_weak(), id = generation](auto const&, auto const&)
+            transitionBatch = compositor.CreateScopedBatch(UI::Composition::CompositionBatchTypes::Animation);
+            // Scoped batches do not support the weak reference used by auto_revoke.
+            completion = transitionBatch.Completed([weak = get_weak(), id = generation](auto const&, auto const&)
             {
                 if (auto owner = weak.get(); owner && owner->connected && owner->generation == id)
                     owner->create(false);
             });
             CompositionBrush().StartAnimation(fadePath, animation);
-            batch.End();
+            transitionBatch.End();
         }
     }
 

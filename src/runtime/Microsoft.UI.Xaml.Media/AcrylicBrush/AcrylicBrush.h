@@ -10,6 +10,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {
     struct AcrylicBrush : generated::AcrylicBrushT<AcrylicBrush>
     {
+        ~AcrylicBrush() { cancel_transition(); }
         static winrt::Windows::UI::Color DefaultTintColor() { return { 204, 255, 255, 255 }; }
         static void CoerceToZeroOneRange(double& value) { value = std::clamp(value, 0., 1.); }
         static void CoerceToZeroOneRange_Nullable(winrt::Windows::Foundation::IReference<double>& value)
@@ -36,7 +37,8 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
         void cancel_transition();
         bool connected{}, opaque{}, crossFading{};
         MaterialSubscription materials;
-        UI::Composition::CompositionScopedBatch::Completed_revoker completion;
+        UI::Composition::CompositionScopedBatch transitionBatch{ nullptr };
+        event_token completion{};
         uint64_t generation{};
     };
 }
