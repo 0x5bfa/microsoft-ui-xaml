@@ -1,0 +1,34 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{E206DAFA-A207-4200-93EA-E4F58E3CCE21}</ProjectGuid>
+    <ProjectName>GridCustomTypesTest</ProjectName>
+    <RootNamespace>Private.Tests.Controls.GridIntegrationTests</RootNamespace>
+    <AppContainerApplication>false</AppContainerApplication>
+  </PropertyGroup>
+
+  <Import Project="..\..\..\..\Common\NativeRegression.props" />
+
+  <PropertyGroup>
+    <TargetName>GridCustomTypesTest</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <Link>
+      <SubSystem>Console</SubSystem>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="Main.cpp;CustomGrid.cpp;CustomTestControl.cpp;CustomPage.cpp" />
+    <ClInclude Include="CustomGrid.h;CustomTestControl.h;CustomPage.h" />
+    <Midl Include="CustomGrid.idl;CustomTestControl.idl;CustomPage.idl" />
+    <Page Include="CustomPage.xaml" />
+    <TestMarkup Include="fixtures\*.xaml" />
+  </ItemGroup>
+
+  <Import Project="..\..\..\..\Common\NativeRegression.targets" />
+  <Import Project="..\..\..\..\Common\NativeRegressionRuntime.targets" />
+
+  <Target Name="StageGridTestMarkup" AfterTargets="Build">
+    <Copy SourceFiles="@(TestMarkup)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

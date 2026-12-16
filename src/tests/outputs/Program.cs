@@ -44,6 +44,7 @@ static void CheckRun(string trx)
     // Discovery by both runners can miss the same case. Keep this list independent.
     var expected = new List<string>
     {
+        "GridArrangeOverrideBeforeMeasure", "GridDefinitionTypeConverter", "GridRejectsInvalidDefinitionValues",
         "Sample", "IslandsSample", "CompiledOneTimeBinding", "DumpIslandXbf", "ManagedIndexes", "ChannelSpecificMembers", "NativeDescriptors", "IncrementalGeneration", "InvalidInputsAreAtomic"
     };
     foreach (var name in new[] { "values", "appbar-button-properties", "factories", "ownership", "brushes", "tracker", "deferred" })
@@ -150,6 +151,7 @@ static IEnumerable<string> Entries(string root, string? reference)
     foreach (string path in new[]
     {
         @"candidate\CandidateTests.exe", @"candidate\IntegrationTests.exe", @"bin\WinUI.Compiler\XamlCompiler.exe",
+        @"bin\GridCustomTypesTest\GridCustomTypesTest.exe", @"bin\GridCustomTypesTest\CustomPage.xbf",
         @"bin\XamlCompilerPageTest\XamlCompilerPageTest.exe", @"bin\XamlCompilerPageTest\XamlCompilerPage.xbf",
         @"bin\Candidate\Candidate.exe", @"bin\WinUI.Tests\WinUI.Tests.dll", @"bin\LifetimeTests\LifetimeTests.exe",
         @"bin\LegacyTests\LegacyTests.exe", @"bin\Projection\Microsoft.WinUI.dll", @"client\app\IslandApp.exe", @"client\app\LegacyApp.exe"

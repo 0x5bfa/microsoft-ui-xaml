@@ -238,6 +238,18 @@ public sealed class CandidateTests
     [TestMethod, TestCategory("Desktop")]
     public Task IslandsSample() => Run(@"bin\WinUICppIslands\WinUICppIslands.exe", "--smoke-test");
 
+    [TestMethod, TestCategory("Xaml")]
+    public Task GridArrangeOverrideBeforeMeasure() =>
+        Run(@"bin\GridCustomTypesTest\GridCustomTypesTest.exe", "arrange-before-measure");
+
+    [TestMethod, TestCategory("Xaml")]
+    public Task GridDefinitionTypeConverter() =>
+        Run(@"bin\GridCustomTypesTest\GridCustomTypesTest.exe", "definition-type-converter");
+
+    [TestMethod, TestCategory("Xaml")]
+    public Task GridRejectsInvalidDefinitionValues() =>
+        Run(@"bin\GridCustomTypesTest\GridCustomTypesTest.exe", "invalid-definitions");
+
     [TestMethod, TestCategory("Xbf")]
     public Task CompiledOneTimeBinding() => Run(@"bin\XamlCompilerPageTest\XamlCompilerPageTest.exe");
 

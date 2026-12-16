@@ -1,0 +1,13 @@
+// Copyright (c) Microsoft Corporation. Licensed under the MIT License.
+namespace Private.Tests.Controls.GridIntegrationTests
+{
+    [bindable]
+    runtimeclass CustomTestControl : Microsoft.UI.Xaml.Controls.Control
+    {
+        CustomTestControl();
+        Microsoft.UI.Xaml.Controls.ColumnDefinition ColumnDef;
+        Microsoft.UI.Xaml.Controls.RowDefinition RowDef;
+        Microsoft.UI.Xaml.Controls.ColumnDefinitionCollection ColumnDefs;
+        Microsoft.UI.Xaml.Controls.RowDefinitionCollection RowDefs;
+    }
+}

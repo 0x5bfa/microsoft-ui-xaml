@@ -1,0 +1,10 @@
+// Copyright (c) Microsoft Corporation. Licensed under the MIT License.
+namespace Private.Tests.Controls.GridIntegrationTests
+{
+    [bindable]
+    runtimeclass CustomGrid : Microsoft.UI.Xaml.Controls.Grid
+    {
+        CustomGrid();
+        void ArrangeWithoutMeasure(Windows.Foundation.Size finalSize);
+    }
+}

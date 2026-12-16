@@ -1,0 +1,3 @@
+<Grid xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml'  xmlns:local='using:Private.Tests.Controls.GridIntegrationTests'>
+  <local:CustomTestControl x:Name='customTestControl' RowDef=''/>
+</Grid>

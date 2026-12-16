@@ -16,13 +16,8 @@
     <Link>
       <SubSystem>Console</SubSystem>
     </Link>
-    <Manifest>
-      <AdditionalManifestFiles>$(WinUICandidate)mux\WinUI.manifest;%(AdditionalManifestFiles)</AdditionalManifestFiles>
-    </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ProjectReference Include="$(WinUIRepository)src\runtime\Microsoft.UI.Xaml.vcxproj"
-                      Private="false" ReferenceOutputAssembly="false" LinkLibraryDependencies="false" />
     <ClCompile Include="Main.cpp;XamlCompilerPage.cpp" />
     <ClInclude Include="XamlCompilerPage.h" />
     <Midl Include="XamlCompilerPage.idl" />
@@ -31,14 +26,5 @@
 
   <Import Project="..\..\..\..\Common\NativeRegression.targets" />
 
-  <Target Name="StageTestRuntime" AfterTargets="Build">
-    <ItemGroup>
-      <LocalRuntime Include="$(WinUICandidate)WinUI.Candidate.dll" />
-      <LocalRuntime Include="$(WinUIIXP)runtimes-framework\win-x64\native\*.dll;$(WinUIIXP)runtimes-framework\win-x64\native\*.pri" />
-      <LocalRuntime Include="$(WinUIFoundation)runtimes-framework\win-x64\native\Microsoft.WindowsAppRuntime.dll;$(WinUIFoundation)runtimes-framework\win-x64\native\Microsoft.Windows.ApplicationModel.Resources.dll;$(WinUIFoundation)runtimes-framework\win-x64\native\MRM.dll" />
-    </ItemGroup>
-    <Copy SourceFiles="@(LocalRuntime)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true">
-      <Output TaskParameter="CopiedFiles" ItemName="FileWrites" />
-    </Copy>
-  </Target>
+  <Import Project="..\..\..\..\Common\NativeRegressionRuntime.targets" />
 </Project>
