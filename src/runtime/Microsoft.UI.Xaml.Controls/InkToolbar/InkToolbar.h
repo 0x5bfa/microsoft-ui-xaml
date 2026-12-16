@@ -4,13 +4,14 @@
 #pragma once
 
 #include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarResources.h"
-#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkButtonManager.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarMenuButton.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InkCanvas/InkTelemetry.h"
 #include "Controls.InkToolbar.mux.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
+    class InkButtonManager;
+
     struct InkToolbar : generated::InkToolbarT<InkToolbar>
     {
         InkToolbar();

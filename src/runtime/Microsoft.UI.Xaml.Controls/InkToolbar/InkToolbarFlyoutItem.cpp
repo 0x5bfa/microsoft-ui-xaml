@@ -5,6 +5,7 @@
 #include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarFlyoutItem.h"
 #include "runtime/Microsoft.UI.Xaml.Automation.Peers/InkToolbarFlyoutItemAutomationPeer/InkToolbarFlyoutItemAutomationPeer.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbar.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkButtonManager.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarToolButton.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarMenuButton.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarEraserButton.h"

@@ -3,10 +3,10 @@
 
 #pragma once
 
+#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbar.h"
+
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
-    struct InkToolbar;
-
     // Manages buttons: those added to the InkToolbar's Children collection, and any that are
     // auto-populated. Tracks buttons, provides query services over the collection, and manages pointer
     // and keyboard interactions with the buttons.

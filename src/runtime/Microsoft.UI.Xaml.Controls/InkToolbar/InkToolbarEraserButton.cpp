@@ -5,6 +5,7 @@
 #include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarEraserButton.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarFlyoutItem.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbar.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkButtonManager.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/InkToolbar/InkButtonFlyout.h"
 #include "runtime/Microsoft.UI.Xaml/DependencyPropertyChangedEventArgs/DependencyPropertyChangedEventArgs.h"
 
