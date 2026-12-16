@@ -1,5 +1,8 @@
 name: WinUI candidate
-on: workflow_dispatch
+on:
+  push:
+    branches: [infra]
+  workflow_dispatch:
 
 permissions:
   contents: read
