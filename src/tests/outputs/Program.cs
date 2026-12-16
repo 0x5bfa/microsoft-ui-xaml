@@ -51,6 +51,7 @@ static void CheckRun(string trx)
     foreach (var name in new[] { "values", "layout", "input", "automation", "controls", "roots", "path-fixture",
         "nested-style-fixture", "hit-test-fixture", "easing-samples", "archived-xbf", "embedded-xbf", "xaml-literal-compatibility",
         "platform-enum-markup", "tab-selection", "flyout-light-dismiss", "navigation-overflow",
+        "color-known-names", "color-unknown-name", "color-trailing-spaces", "color-leading-spaces", "color-surrounding-spaces",
         "easing-BackEase", "easing-BounceEase", "easing-CircleEase", "easing-CubicEase", "easing-ElasticEase",
         "easing-ExponentialEase", "easing-PowerEase", "easing-QuadraticEase", "easing-QuarticEase",
         "easing-QuinticEase", "easing-SineEase" })

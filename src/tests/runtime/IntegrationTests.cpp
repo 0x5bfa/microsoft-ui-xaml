@@ -362,6 +362,46 @@ namespace
         }
     }
 
+    void color_conversion_tests(auto const& run)
+    {
+        using Color = winrt::Windows::UI::Color;
+        auto convert = [](wchar_t const* text)
+        {
+            return unbox_value<Color>(ui::Markup::XamlBindingHelper::ConvertValue(
+                xaml_typename<Color>(), box_value(hstring(text))));
+        };
+
+        run(L"color-known-names", [&]
+        {
+            struct NamedColor { wchar_t const* name; uint32_t argb; };
+            constexpr NamedColor colors[]{
+#include "markup/KnownColorExpectations.inl"
+            };
+            for (auto const& [name, expected] : colors)
+            {
+                auto color = convert(name);
+                auto actual = (uint32_t(color.A) << 24) | (uint32_t(color.R) << 16) |
+                    (uint32_t(color.G) << 8) | color.B;
+                if (actual != expected)
+                    std::fprintf(stderr, "Color %ls: expected %#010x, got %#010x\n", name, expected, actual);
+                CHECK(actual == expected);
+            }
+        });
+        run(L"color-unknown-name", [&]
+        {
+            try { (void)convert(L"Foo"); }
+            catch (hresult_error const& error)
+            {
+                CHECK(error.code() == E_UNEXPECTED);
+                return;
+            }
+            CHECK(false);
+        });
+        run(L"color-trailing-spaces", [&] { (void)convert(L"White   "); });
+        run(L"color-leading-spaces", [&] { (void)convert(L"   White"); });
+        run(L"color-surrounding-spaces", [&] { (void)convert(L"   White   "); });
+    }
+
     void platform_enum_markup()
     {
         using ui::Markup::XamlBindingHelper;
@@ -1913,6 +1953,7 @@ int wmain(int argc, wchar_t** argv) try
     run(L"archived-xbf", archived_xbf);
     run(L"embedded-xbf", embedded_xbf);
     run(L"xaml-literal-compatibility", xaml_literal_compatibility);
+    color_conversion_tests(run);
     run(L"platform-enum-markup", platform_enum_markup);
     run(L"tab-selection", tab_selection_with_tear_out);
     run(L"flyout-light-dismiss", flyout_light_dismiss);
