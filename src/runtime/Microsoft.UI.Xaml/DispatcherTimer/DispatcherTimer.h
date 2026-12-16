@@ -25,12 +25,13 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             });
         }
         ~DispatcherTimer() { if (timer) timer.Stop(); }
-        Span Interval() { tracking.check_thread(); return timer.Interval(); }
+        Span Interval() { tracking.check_thread(); return interval; }
         void Interval(Span const& value)
         {
             tracking.check_thread();
-            if (value.count() < 0) throw hresult_invalid_argument();
-            timer.Interval(value);
+            // XAML keeps negative intervals, which are already due when scheduled.
+            timer.Interval(value < Span::zero() ? Span::zero() : value);
+            interval = value;
         }
         bool IsEnabled() { tracking.check_thread(); return timer.IsRunning(); }
         void Start() { tracking.check_thread(); timer.Start(); }
@@ -54,6 +55,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             for (auto const& handler : snapshot) if (handler) handler(sender, nullptr);
         }
         Timer timer{ nullptr };
+        Span interval{};
         int64_t token{};
         bool raising{};
         std::map<int64_t, mux::runtime::tracker_ref<Handler>> handlers;
