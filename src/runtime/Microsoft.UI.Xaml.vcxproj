@@ -54,6 +54,7 @@
     <ClCompile Include="winrt\XamlProfiler.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="winrt\TypeLayout.cpp" />
     <ClCompile Include="lifetime\Lifetime.cpp">
       <PrecompiledHeader>Create</PrecompiledHeader>
       <MultiProcessorCompilation>false</MultiProcessorCompilation>
