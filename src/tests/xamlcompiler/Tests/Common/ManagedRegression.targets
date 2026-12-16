@@ -1,5 +1,10 @@
 <!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
 <Project>
+  <!-- Compare generated C# for executable fixtures without generating their SDK interop
+       assemblies. Component metadata generation remains enabled for fixture references. -->
+  <PropertyGroup Condition="'$(CompilerRegressionCI)' == 'true' and ('$(OutputType)' == 'WinExe' or '$(OutputType)' == 'Exe')">
+    <CsWinRTGenerateInteropAssembly>false</CsWinRTGenerateInteropAssembly>
+  </PropertyGroup>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
   <Import Project="$(XamlCompilerPropsAndTargetsDirectory)Microsoft.WinUI.NET.Markup.Compiler.targets" />
   <Import Project="$(XamlCompilerPropsAndTargetsDirectory)Microsoft.UI.Xaml.Markup.Compiler.targets" />

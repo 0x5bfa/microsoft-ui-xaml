@@ -7,6 +7,7 @@
   <Import Project="helix\Helix.targets" />
   <PropertyGroup>
     <WinUITests>$(WinUIRepository)src\tests\</WinUITests>
+    <CompilerRegressionProjects>$(WinUITests)xamlcompiler\Tests\RegressionProjects\</CompilerRegressionProjects>
     <TestAssembly>$(WinUIBin)WinUI.Tests\WinUI.Tests.dll</TestAssembly>
     <Results>$(WinUIOutput)results\</Results>
     <OutputVerifier>dotnet &quot;$(WinUIBin)WinUI.Outputs\WinUI.Outputs.dll&quot;</OutputVerifier>
@@ -28,6 +29,69 @@
     <Error Condition="'$(Runner)' == ''" Text="Choose CI or VisualStudio for TestRunner." />
     <Exec Command="$(Runner) &quot;$(TestAssembly)&quot; /ResultsDirectory:&quot;$(Results).&quot; /Logger:&quot;trx;LogFileName=$(TestRunner).trx&quot;" />
     <Exec Command="$(OutputVerifier) tests &quot;$(Results)$(TestRunner).trx&quot;" />
+  </Target>
+  <Target Name="BuildCompilerTests" DependsOnTargets="CheckBuild">
+    <ItemGroup>
+      <CompilerTestProject Include="$(WinUITests)xamlcompiler\Tests\UnitTests\XamlCompilerUnitTests.csproj" />
+      <!-- These roots supply the generated-code inputs consumed by CodegenTests. -->
+      <CompilerTestProject Include="$(CompilerRegressionProjects)Basic\CppWinRT\Simple\SimpleCppWinRT.vcxproj" />
+      <CompilerTestProject Include="$(CompilerRegressionProjects)Basic\CppWinRT\NoAppContainerProperty\NoAppContainerPropertyCppWinRT.vcxproj" />
+      <CompilerTestProject Include="$(CompilerRegressionProjects)Basic\CSharp\Simple\SimpleCS.csproj" />
+      <CompilerTestProject Include="$(CompilerRegressionProjects)Basic\CSharp\ConsoleExe\ConsoleExe.csproj" />
+      <CompilerTestProject Include="$(CompilerRegressionProjects)Basic\CSharp\WinExeAppContainerTrue\WinExeAppContainerTrue.csproj" />
+      <CompilerTestProject Include="$(CompilerRegressionProjects)Basic\CppWinRT\EventHandling_968976\EventHandling_968976.vcxproj" />
+      <CompilerTestProject Include="$(CompilerRegressionProjects)NonStandard\NonStandardCppWinRT\NonStandardCppWinRT\NonStandardCppWinRT.vcxproj" />
+      <CompilerTestProject Include="$(CompilerRegressionProjects)Basic\References\CSharpExe\CSharpExe.csproj" />
+      <CompilerTestProject Include="$(CompilerRegressionProjects)Basic\References\CSharpLib\CSharpLib.csproj" />
+      <CompilerTestProject Include="$(CompilerRegressionProjects)Basic\References\CSharpWinrtComponent\CSharpWinrtComponent.csproj" />
+      <CompilerTestProject Include="$(CompilerRegressionProjects)Basic\References\CppWinRTExe\CppWinRTExe.vcxproj" />
+      <CompilerTestProject Include="$(CompilerRegressionProjects)Basic\References\CppWinRTComponent\CppWinRTComponent.vcxproj" />
+      <CompilerTestProject Include="$(CompilerRegressionProjects)Features\CompiledBinding\BindTestbedCS\BindTestbedCS.csproj" />
+      <CompilerTestProject Include="$(CompilerRegressionProjects)Features\CompiledBinding\BindTestbedCppWinRT\BindTestbedCppWinRT.vcxproj" />
+      <CompilerTestProject Include="$(CompilerRegressionProjects)Features\CompiledBinding\BindTestbedCppWinRT\BindTestbedCppWinRTIncremental.vcxproj" />
+      <CompilerTestProject Include="$(CompilerRegressionProjects)Features\BindPhasingTestBedCppWinRT\BindPhasingTestBedCppWinRT\BindPhasingTestBedCppWinRT.vcxproj" />
+      <CompilerTestProject Include="$(CompilerRegressionProjects)Features\DeferLoadStrategy\CSharp\CSharp.csproj" />
+      <CompilerTestProject Include="$(CompilerRegressionProjects)Features\DeferLoadStrategy\CppWinRT\CppWinRT.vcxproj" />
+      <CompilerTestProject Include="$(CompilerRegressionProjects)Features\Metadata\MetadataTestbedCppWinRT\MetadataTestbedCppWinRT.vcxproj" />
+      <CompilerTestProject Include="$(CompilerRegressionProjects)Features\Metadata\MetadataTestbedCppWinRT\MetadataTestbedCppWinRTIncremental.vcxproj" />
+      <CompilerTestProject Include="$(CompilerRegressionProjects)Features\ReduceProviderLoading\ConsumerProvider\ConsumerCs\ConsumerCs.csproj" />
+      <CompilerTestProject Include="$(CompilerRegressionProjects)Features\ReduceProviderLoading\ConsumerProvider\ProviderCs\ProviderCs.csproj" />
+      <CompilerTestProject Include="$(CompilerRegressionProjects)Features\ReduceProviderLoading\ConsumerProvider\ProviderCppWinRT\ProviderCppWinRT.vcxproj" />
+      <CompilerTestProject Include="$(CompilerRegressionProjects)Features\ReduceProviderLoading\ConsumerProvider\ConsumerCppWinRT\ConsumerCppWinRT.vcxproj" />
+      <CompilerTestProject Include="$(CompilerRegressionProjects)Features\MultiXamlFiles\MultipleViewsTestbedCppWinRT\MultipleViewsTestbedCppWinRT.vcxproj" />
+      <CompilerTestProject Include="$(CompilerRegressionProjects)Features\MultiXamlFiles\MultipleViewsTestbed\MultipleViewsTestbedCS.csproj" />
+      <CompilerTestProject Include="$(CompilerRegressionProjects)Features\Conditionals\ConditionalControls\ConditionalControls.csproj" />
+      <CompilerTestProject Include="$(CompilerRegressionProjects)Features\Conditionals\ConditionalsModel\ConditionalsModel.csproj" />
+      <CompilerTestProject Include="$(CompilerRegressionProjects)Features\Conditionals\ConditionalsCS\ConditionalsCS.csproj" />
+      <CompilerTestProject Include="$(CompilerRegressionProjects)Features\Conditionals\ConditionalsCppWinRT\ConditionalsCppWinRT.vcxproj" />
+      <CompilerTestProject Include="$(CompilerRegressionProjects)Features\MarkupExtensions\MarkupExtensionsCppWinRT\MarkupExtensionsCppWinRT.vcxproj" />
+      <CompilerTestProject Include="$(CompilerRegressionProjects)Features\MarkupExtensions\MarkupExtensionsCS\MarkupExtensionsCS.csproj" />
+    </ItemGroup>
+    <MSBuild Projects="@(CompilerTestProject)" Targets="Restore"
+             Properties="CompilerRegressionCI=true;MSBuildRestoreSessionId=$(RunId)" />
+    <MSBuild Projects="@(CompilerTestProject)" BuildInParallel="true"
+             Properties="CompilerRegressionCI=true" />
+  </Target>
+  <Target Name="RunCompilerTests" DependsOnTargets="CheckBuild">
+    <PropertyGroup>
+      <CompilerTestDirectory>$(WinUIBin)XamlCompilerUnitTests\</CompilerTestDirectory>
+      <CompilerTestReport>$(Results)XamlCompilerUnitTests.trx</CompilerTestReport>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(CompilerTestDirectory)XamlCompilerUnitTests.payload.complete')"
+           Text="Run BuildCompilerTests before running the compiler tests." />
+    <Delete Files="$(CompilerTestReport)" />
+    <Exec Command="&quot;$(VSConsole)&quot; &quot;$(CompilerTestDirectory)UnitTests.dll&quot; /Settings:&quot;$(CompilerTestDirectory)test.runsettings&quot; /ResultsDirectory:&quot;$(Results).&quot; /Logger:&quot;trx;LogFileName=XamlCompilerUnitTests.trx&quot; /Platform:x64" />
+    <!-- Four existing Ignore tests and TestMSBuildTaskProxy account for the five skips. -->
+    <XmlPeek XmlInputPath="$(CompilerTestReport)"
+             Query="//*[local-name()='UnitTestResult' and (@outcome='Passed' or (@outcome='NotExecuted' and (@testName='IsTemplateCollectedOnce' or @testName='Schema_b467742_Dictionary2AddsManaged' or @testName='Schema_b467742_Dictionary2AddsNative' or @testName='TestMSBuildTaskProxy' or @testName='WMC1500_XamlDeprecated')))]/@testName">
+      <Output TaskParameter="Result" ItemName="AcceptedCompilerTest" />
+    </XmlPeek>
+    <XmlPeek XmlInputPath="$(CompilerTestReport)"
+             Query="//*[local-name()='Counters' and @total='403' and @passed='398']/@total">
+      <Output TaskParameter="Result" PropertyName="TotalCompilerTests" />
+    </XmlPeek>
+    <Error Condition="'@(AcceptedCompilerTest->Count())' != '403' or '$(TotalCompilerTests)' != '403'"
+           Text="Expected 398 compiler tests to pass and the five known cases to be skipped. See $(CompilerTestReport)." />
   </Target>
   <Target Name="RecordOutputs" DependsOnTargets="CheckBuild">
     <Exec Command="$(OutputVerifier) record &quot;$(WinUIOutput).&quot; &quot;$(Results)outputs.txt&quot;" />

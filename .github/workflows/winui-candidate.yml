@@ -32,6 +32,7 @@ jobs:
       - name: Check migration inventory
         run: .\eng\ci\Test-BuildInventory.ps1
       - name: Restore and build the solution
+        id: solution
         run: msbuild WinUI.slnx /restore /m:2 /p:Configuration=$env:Configuration /p:Platform=x64
       - name: Test the solution outputs
         run: msbuild eng\ci\WinUI.proj "/t:Test;NativeAOT" /p:Configuration=$env:Configuration /p:Platform=x64
@@ -40,6 +41,13 @@ jobs:
       - name: Check unsigned staging
         if: github.event_name == 'workflow_dispatch'
         run: msbuild eng\packaging\WinUI.proj /t:Pack /p:Configuration=$env:Configuration /p:Platform=x64
+      - name: Build the XAML compiler regression fixtures
+        id: compiler-fixtures
+        if: "!cancelled() && steps.solution.outcome == 'success'"
+        run: msbuild eng\ci\WinUI.proj /t:BuildCompilerTests /m:2 /p:Configuration=$env:Configuration /p:Platform=x64
+      - name: Run the XAML compiler tests
+        if: "!cancelled() && steps.compiler-fixtures.outcome == 'success'"
+        run: msbuild eng\ci\WinUI.proj /t:RunCompilerTests /p:Configuration=$env:Configuration /p:Platform=x64
       - uses: actions/upload-artifact@v6
         if: always()
         with:

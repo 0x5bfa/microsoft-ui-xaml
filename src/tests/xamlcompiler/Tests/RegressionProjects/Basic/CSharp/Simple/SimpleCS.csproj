@@ -9,6 +9,8 @@
     <AssemblyName>Simple</AssemblyName>
     <OutputType>WinExe</OutputType>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- The named x:String resources in this fixture require the text-XAML pass. -->
+    <DisableXbfGeneration Condition="'$(CompilerRegressionCI)' == 'true' and '$(DisableXbfGeneration)' == ''">true</DisableXbfGeneration>
   </PropertyGroup>
 
   <ItemGroup>
