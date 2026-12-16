@@ -7,6 +7,8 @@
 #include "WinUI.enumTypes.g.h"
 #include "Metadata.h"
 #include "runtime/Microsoft.UI.Xaml.Media/PathGeometry/PathMarkup.h"
+#include <roapi.h>
+#include <winrt/Microsoft.UI.Composition.SystemBackdrops.h>
 #include <sstream>
 
 namespace mux::runtime::markup
@@ -95,6 +97,24 @@ namespace mux::runtime::markup
     }
 
 #include "WinUI.metadata.g.inl"
+
+    struct ReferenceType
+    {
+        Name name;
+        Name parent{};
+        bool primitive{};
+        bool activatable{};
+    };
+
+#include "ControlsReferences.inl"
+
+    static ReferenceType const* find_controls_reference(Name name)
+    {
+        auto entry = std::ranges::lower_bound(controlsReferences, name, {}, &ReferenceType::name);
+        return entry != std::end(controlsReferences) && entry->name == name ? entry : nullptr;
+    }
+
+    static constexpr Name controlsTemplateMap = L"Windows.Foundation.Collections.IMap`2<String,Microsoft.UI.Xaml.DataTemplate>";
 
     // These names were accepted by the native XAML parser but are absent from the public WinMD.
     static constexpr EnumValue legacyConstants[]{
@@ -211,25 +231,27 @@ namespace mux::runtime::markup
 
     static constexpr Name sortComparer = L"Microsoft.UI.Xaml.Controls.Tabular.ITableViewSortComparer";
 
-    static Type describe(Name name, bool tabular = false);
+    enum class TypeScope { Runtime, Controls, Tabular };
+
+    static Type describe(Name name, TypeScope scope = TypeScope::Runtime);
 
     struct XamlMember : implements<XamlMember, Member>
     {
-        explicit XamlMember(MemberInfo const& info, bool tabular) : info(info), tabular(tabular) {}
+        explicit XamlMember(MemberInfo const& info, TypeScope scope) : info(info), scope(scope) {}
         bool IsAttachable() { return info.dp && info.dp->attached; }
         bool IsDependencyProperty() { return info.dp != nullptr; }
         bool IsReadOnly()
         {
             // The original provider exposed these dependency properties with
             // setters. The dependency object still validates the actual write.
-            if (tabular && ((info.owner == L"Microsoft.UI.Xaml.Controls.Tabular.TableView" && info.name == L"Columns") ||
+            if (scope == TypeScope::Tabular && ((info.owner == L"Microsoft.UI.Xaml.Controls.Tabular.TableView" && info.name == L"Columns") ||
                 (info.owner == L"Microsoft.UI.Xaml.Controls.Tabular.TableViewColumn" && info.name == L"ActualWidth")))
                 return false;
             return info.dp ? !info.dp->writable : !info.set;
         }
         hstring Name() { return hstring(info.name); }
-        markup::Type TargetType() { return describe(info.owner, tabular); }
-        markup::Type Type() { return describe(info.type, tabular); }
+        markup::Type TargetType() { return describe(info.owner, scope); }
+        markup::Type Type() { return describe(info.type, scope); }
         Object GetValue(Object const& instance)
         {
             if (!instance) throw hresult_invalid_argument();
@@ -249,7 +271,7 @@ namespace mux::runtime::markup
             else info.set(instance, value);
         }
         MemberInfo const& info;
-        bool tabular;
+        TypeScope scope;
     };
 
     template<class T> static Object number(hstring const& text)
@@ -265,27 +287,31 @@ namespace mux::runtime::markup
 
     struct XamlType : implements<XamlType, Type>
     {
-        explicit XamlType(Name value, bool tabular)
-            : name(value), tabular(tabular),
+        explicit XamlType(Name value, TypeScope scope)
+            : name(value), scope(scope), tabular(scope == TypeScope::Tabular),
               tabularReference(tabular && std::ranges::binary_search(tabularReferenceTypes, name)),
-              info(tabularReference ? nullptr : find(name)) {}
+              info(tabularReference ? nullptr : find(name)),
+              controlsReference(!info && scope == TypeScope::Controls ? find_controls_reference(name) : nullptr) {}
         hstring FullName() { return hstring(name); }
         TypeName UnderlyingType()
         {
             using Kind = winrt::Windows::UI::Xaml::Interop::TypeKind;
-            bool primitive = tabularReference || (name.find(L'.') == Name::npos && !(tabular && name == L"ValueType"));
+            bool primitive = controlsReference ? controlsReference->primitive :
+                tabularReference || (name.find(L'.') == Name::npos && !(tabular && name == L"ValueType"));
             return { FullName(), primitive ? Kind::Primitive : Kind::Metadata };
         }
         Type BaseType()
         {
-            if (tabular && name == L"ValueType") return describe(L"Object", true);
-            return info ? describe(info->parent, tabular) : nullptr;
+            if (tabular && name == L"ValueType") return describe(L"Object", scope);
+            if (controlsReference) return describe(controlsReference->parent, scope);
+            return info ? describe(info->parent, scope) : nullptr;
         }
-        bool IsConstructible() { return info && info->activate; }
+        bool IsConstructible() { return info ? info->activate != nullptr : controlsReference && controlsReference->activatable; }
         bool IsArray() { return name.ends_with(L"[]"); }
         bool IsCollection() { return info && info->add; }
         bool IsDictionary()
         {
+            if (controlsReference && name == controlsTemplateMap) return true;
             if (tabular && name == L"Microsoft.UI.Xaml.Controls.Tabular.TabularControlsResources") return false;
             for (auto current = info; current; current = find(current->parent))
                 if (current->dictionary) return true;
@@ -298,13 +324,13 @@ namespace mux::runtime::markup
             return false;
         }
         bool IsBindable() { return info != nullptr; }
-        Type ItemType() { return IsDictionary() ? describe(L"Object", tabular) : info ? describe(info->item, tabular) : nullptr; }
-        Type KeyType() { return IsDictionary() ? describe(L"Object", tabular) : nullptr; }
+        Type ItemType() { return controlsReference ? nullptr : IsDictionary() ? describe(L"Object", scope) : info ? describe(info->item, scope) : nullptr; }
+        Type KeyType() { return !controlsReference && IsDictionary() ? describe(L"Object", scope) : nullptr; }
         Type BoxedType()
         {
             constexpr Name prefix = L"Windows.Foundation.IReference`1<";
             if (!name.starts_with(prefix) || !name.ends_with(L">")) return nullptr;
-            return describe(name.substr(prefix.size(), name.size() - prefix.size() - 1), tabular);
+            return describe(name.substr(prefix.size(), name.size() - prefix.size() - 1), scope);
         }
 
         Member GetMember(hstring const& member)
@@ -313,7 +339,7 @@ namespace mux::runtime::markup
             for (auto current = info; current; current = find(current->parent))
             {
                 auto it = index.find({ current->name, member });
-                if (it != index.end()) return make<XamlMember>(*it->second, tabular);
+                if (it != index.end()) return make<XamlMember>(*it->second, scope);
                 if (tabular && std::ranges::binary_search(tabularReferenceTypes, current->parent)) break;
             }
             return nullptr;
@@ -327,10 +353,27 @@ namespace mux::runtime::markup
         Object ActivateInstance()
         {
             if (!IsConstructible()) throw hresult_illegal_method_call();
-            return info->activate();
+            if (info) return info->activate();
+            auto classId = FullName();
+            Object instance;
+            check_hresult(RoActivateInstance(static_cast<HSTRING>(get_abi(classId)),
+                reinterpret_cast<::IInspectable**>(put_abi(instance))));
+            return instance;
         }
         Object CreateFromString(hstring const& text)
         {
+            if (controlsReference)
+            {
+                bool isEnum = false;
+                for (auto const& entry : controlsReferenceConstants)
+                {
+                    if (entry.type != name) continue;
+                    if (entry.name == text) return entry.box(entry.value);
+                    isEnum = true;
+                }
+                if (isEnum) throw hresult_invalid_argument(FullName());
+                return nullptr;
+            }
             if (name == L"String" || name == L"Object") return box_value(text);
             if (name == L"Boolean")
             {
@@ -364,6 +407,12 @@ namespace mux::runtime::markup
         void AddToMap(Object const& instance, Object const& key, Object const& value)
         {
             if (!IsDictionary() || !instance) throw hresult_invalid_argument();
+            if (controlsReference && name == controlsTemplateMap)
+            {
+                instance.as<winrt::Windows::Foundation::Collections::IMap<hstring, xaml::DataTemplate>>()
+                    .Insert(read<hstring>(key), read<xaml::DataTemplate>(value));
+                return;
+            }
             instance.as<winrt::Windows::Foundation::Collections::IMap<Object, Object>>().Insert(key, value);
         }
         void RunInitializer()
@@ -372,41 +421,48 @@ namespace mux::runtime::markup
                 if (entry.owner == name && entry.dp) property(*entry.dp);
         }
         Name name;
+        TypeScope scope;
         bool tabular;
         bool tabularReference;
         ClassInfo const* info;
+        ReferenceType const* controlsReference;
     };
 
-    static Type describe(Name name, bool tabular)
+    static Type describe(Name name, TypeScope scope)
     {
         if (name.empty()) return nullptr;
-        return make<XamlType>(name, tabular);
+        return make<XamlType>(name, scope);
     }
 
-    Type resolve(Name name)
+    static Type resolve_known_type(Name name, TypeScope scope)
     {
-        if (auto info = find(name)) return describe(info->name);
+        if (auto info = find(name)) return describe(info->name, scope);
         for (auto const& entry : constants)
-            if (entry.box && entry.type == name) return describe(entry.type);
+            if (entry.box && entry.type == name) return describe(entry.type, scope);
         return nullptr;
     }
+
+    Type resolve(Name name) { return resolve_known_type(name, TypeScope::Runtime); }
 
     Type resolve_provider_type(Name name, bool tabular)
     {
         constexpr Name tabularNamespace = L"Microsoft.UI.Xaml.Controls.Tabular.";
-        if (!tabular) return name.starts_with(tabularNamespace) ? nullptr : resolve(name);
+        if (!tabular)
+        {
+            if (name.starts_with(tabularNamespace)) return nullptr;
+            if (auto type = resolve_known_type(name, TypeScope::Controls)) return type;
+            if (auto entry = find_controls_reference(name)) return describe(entry->name, TypeScope::Controls);
+            return nullptr;
+        }
 
         // Use names backed by static storage because IXamlType may outlive
         // the hstring passed to GetXamlType.
         for (auto type : tabularReferenceTypes)
-            if (type == name) return describe(type, true);
-        if (name == sortComparer) return describe(sortComparer, true);
-        if (name == L"ValueType") return describe(L"ValueType", true);
+            if (type == name) return describe(type, TypeScope::Tabular);
+        if (name == sortComparer) return describe(sortComparer, TypeScope::Tabular);
+        if (name == L"ValueType") return describe(L"ValueType", TypeScope::Tabular);
         if (!name.starts_with(tabularNamespace) && !std::ranges::binary_search(tabularCompanionTypes, name))
             return nullptr;
-        if (auto info = find(name)) return describe(info->name, true);
-        for (auto const& entry : constants)
-            if (entry.box && entry.type == name) return describe(entry.type, true);
-        return nullptr;
+        return resolve_known_type(name, TypeScope::Tabular);
     }
 }
