@@ -57,9 +57,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     namespace
     {
         using Ancestors = std::vector<Controls::NavigationViewItem>;
+        thread_local NavigationView* selectionRemovedFrom{};
 
-        bool find_ancestors(Object const& source, Object const& selected, Ancestors& path,
-            std::set<Controls::NavigationViewItem>& visited)
+        std::vector<Object> menu_snapshot(Object const& source)
         {
             std::vector<Object> items;
             if (auto view = source.try_as<Controls::ItemsSourceView>())
@@ -69,6 +69,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 for (int32_t index = 0; index < count; ++index) items.push_back(view.GetAt(index));
             }
             else items = item_snapshot(source);
+            return items;
+        }
+
+        bool find_ancestors(std::vector<Object> const& items, Object const& selected, Ancestors& path,
+            std::set<Controls::NavigationViewItem>& visited)
+        {
             for (auto const& candidate : items)
             {
                 if (candidate == selected) return true;
@@ -76,26 +82,46 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 if (!parent || !visited.insert(parent).second) continue;
                 path.push_back(parent);
                 auto children = parent.MenuItemsSource();
-                if (find_ancestors(children ? children : parent.MenuItems(), selected, path, visited)) return true;
+                if (find_ancestors(menu_snapshot(children ? children : parent.MenuItems()), selected, path, visited)) return true;
                 path.pop_back();
             }
             return false;
         }
 
+        bool find_selection(NavigationView& navigation, Object const& item, Ancestors& ancestors)
+        {
+            if (!item) return false;
+            std::set<Controls::NavigationViewItem> visited;
+            auto menu = navigation.MenuItemsSource();
+            if (find_ancestors(menu_snapshot(menu ? menu : navigation.MenuItems()), item, ancestors, visited)) return true;
+            auto footer = navigation.FooterMenuItemsSource();
+            return find_ancestors(menu_snapshot(footer ? footer : navigation.FooterMenuItems()), item, ancestors, visited);
+        }
+
         Ancestors ancestors_of(NavigationView& navigation, Object const& item)
         {
             Ancestors ancestors;
-            if (item)
-            {
-                std::set<Controls::NavigationViewItem> visited;
-                auto menuSource = navigation.MenuItemsSource();
-                if (!find_ancestors(menuSource ? menuSource : navigation.MenuItems(), item, ancestors, visited))
-                {
-                    auto footerSource = navigation.FooterMenuItemsSource();
-                    find_ancestors(footerSource ? footerSource : navigation.FooterMenuItems(), item, ancestors, visited);
-                }
-            }
+            find_selection(navigation, item, ancestors);
             return ancestors;
+        }
+
+        void clear_removed_selection(NavigationViewItem& parent, std::vector<Object> const& previousChildren)
+        {
+            auto view = parent.navigation_view();
+            if (!view || !view.SelectedItem()) return;
+            auto selected = view.SelectedItem();
+            Ancestors previous, current;
+            std::set<Controls::NavigationViewItem> visited;
+            if (!find_ancestors(previousChildren, selected, previous, visited)) return;
+
+            auto owner = get_self<NavigationView>(view);
+            if (find_selection(*owner, selected, current) || view.SelectedItem() != selected) return;
+            struct Restore
+            {
+                NavigationView* previous;
+                ~Restore() { selectionRemovedFrom = previous; }
+            } restore{ std::exchange(selectionRemovedFrom, owner) };
+            view.SelectedItem(nullptr);
         }
     }
 
@@ -143,9 +169,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (!menu.get())
         {
             auto items = make_self<Menu>();
-            items->changed = [weak = get_weak()](auto const&, auto const&)
+            items->changed = [weak = get_weak()](auto const& previous, auto const&)
             {
-                if (auto item = weak.get(); item && !item->MenuItemsSource()) item->update_children(true);
+                if (auto item = weak.get(); item && !item->MenuItemsSource())
+                {
+                    clear_removed_selection(*item, previous);
+                    item->update_children(true);
+                }
             };
             menu.set(items.as<Items>());
         }
@@ -186,6 +216,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void NavigationViewItem::replaced(Property const& key, Object const& old, Object const& next)
     {
         NavigationViewItemBase::replaced(key, old, next);
+        if (&key == &MenuItemsSourceDescriptor)
+            clear_removed_selection(*this, menu_snapshot(old ? old : MenuItems()));
         if (&key == &MenuItemsSourceDescriptor || &key == &HasUnrealizedChildrenDescriptor) update_children(true);
         if (&key != &IsExpandedDescriptor) return;
         auto generation = ++expansionGeneration;
@@ -684,8 +716,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 args->settings = next && next == SettingsItem();
                 args->transition.set(recommendation(old, next, overflowSelection && next == *overflowSelection));
                 using Arg = Controls::NavigationViewSelectionChangedEventArgs;
-                raise<TypedEventHandler<Controls::NavigationView, Arg>>(
-                    L"Microsoft.UI.Xaml.Controls.NavigationView.SelectionChanged", sender, args.as<Arg>());
+                using Handler = TypedEventHandler<Controls::NavigationView, Arg>;
+                constexpr auto event = L"Microsoft.UI.Xaml.Controls.NavigationView.SelectionChanged";
+                if (selectionRemovedFrom == this && !next) queue_event<Handler>(event, sender, args.as<Arg>());
+                else raise<Handler>(event, sender, args.as<Arg>());
                 if (auto item = next.try_as<Controls::NavigationViewItem>(); item && SelectedItem() == next &&
                     IsPaneOpen() && DisplayMode() != NavigationViewDisplayMode::Expanded &&
                     !NavigationViewItem::has_children(item)) set_pane_for_interaction(false);
