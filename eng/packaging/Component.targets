@@ -10,6 +10,7 @@
     <ComponentProjectionProject>$(MSBuildThisFileDirectory)ComponentProjection.csproj</ComponentProjectionProject>
     <ComponentNuspec>$(Packages)Microsoft.WindowsAppSDK.WinUI.nuspec</ComponentNuspec>
     <ComponentProject>$(MSBuildThisFileDirectory)ComponentPackage.csproj</ComponentProject>
+    <ComponentIntelliSense>$(MSBuildThisFileDirectory)sdk\Intellisense\generated\</ComponentIntelliSense>
   </PropertyGroup>
 
   <Target Name="CheckComponentInputs">
@@ -65,10 +66,11 @@
     <Copy SourceFiles="@(DeploymentMetadata)" DestinationFolder="$(ComponentStage)buildTransitive\native\" />
     <Copy SourceFiles="$(WinUICandidate)mux\Microsoft.UI.Xaml.registrations.xml" DestinationFiles="$(ComponentStage)build\native\LiftedWinRTClassRegistrations.xml" />
     <Copy SourceFiles="$(WinUICandidate)mux\Microsoft.UI.Xaml.registrations.xml" DestinationFiles="$(ComponentStage)buildTransitive\native\LiftedWinRTClassRegistrations.xml" />
-    <Copy SourceFiles="$(WinUIMetadata)public\Microsoft.UI.Xaml.winmd;$(WinUIDetails)lib\uap10.0\Microsoft.UI.Text.winmd"
+    <Copy SourceFiles="$(WinUIMetadata)public\Microsoft.UI.Xaml.winmd;$(WinUIDetails)lib\uap10.0\Microsoft.UI.Text.winmd;$(ComponentIntelliSense)Microsoft.UI.Xaml.xml;$(ComponentIntelliSense)Microsoft.UI.Text.xml"
           DestinationFolder="$(ComponentStage)metadata\" />
     <Copy SourceFiles="@(WinUIResourceDesign)" DestinationFiles="@(WinUIResourceDesign->'$(ComponentStage)lib\native\%(RelativePath)')" />
-    <Copy SourceFiles="@(_ComponentProjection)" DestinationFolder="$(ComponentStage)lib\net10.0-windows10.0.26100\" />
+    <Copy SourceFiles="@(_ComponentProjection);$(ComponentIntelliSense)Microsoft.WinUI.xml"
+          DestinationFolder="$(ComponentStage)lib\net10.0-windows10.0.26100\" />
     <Copy SourceFiles="$(WinUISdkPackage)license.txt;$(WinUISdkPackage)NOTICE.txt" DestinationFolder="$(ComponentStage)" />
     <Copy SourceFiles="$(WinUIRepository)LICENSE;$(WinUIRepository)docs\NOTICE.md"
           DestinationFiles="$(ComponentStage)licenses\WinUI-MIT.txt;$(ComponentStage)licenses\WinUI-NOTICE.md" />
