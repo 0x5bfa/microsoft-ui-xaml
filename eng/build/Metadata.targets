@@ -9,8 +9,10 @@
     <FeatureFlags Condition="'$(WinUIChannel)' == 'Preview'">/D MUX_PRERELEASE /D WINUI_PRERELEASE</FeatureFlags>
     <ControlFlags Condition="'$(WinUIDebug)' == 'true'">/D DEBUG /D DBG</ControlFlags>
     <SdkInclude>$(WinUISdkRoot)Include\$(WinUISdkVersion)</SdkInclude>
-    <!-- Run the x64 SDK tools with the VC++ target environment (win32, x64 or arm64). -->
-    <MidlOptions>/nologo /winrt /nomidl /target NT100 /env $(Platform.ToLowerInvariant()) /char unsigned /W1 /lcid 1033 $(FeatureFlags) /metadata_dir "$(WinUIContracts)" /I"$(SdkInclude)\um" /I"$(SdkInclude)\shared" /I"$(SdkInclude)\winrt"</MidlOptions>
+    <!-- MIDLRT generates ARM64 metadata for both ARM targets. -->
+    <WinUIMidlEnvironment>$(Platform.ToLowerInvariant())</WinUIMidlEnvironment>
+    <WinUIMidlEnvironment Condition="'$(Platform)' == 'ARM64EC'">arm64</WinUIMidlEnvironment>
+    <MidlOptions>/nologo /winrt /nomidl /target NT100 /env $(WinUIMidlEnvironment) /char unsigned /W1 /lcid 1033 $(FeatureFlags) /metadata_dir "$(WinUIContracts)" /I"$(SdkInclude)\um" /I"$(SdkInclude)\shared" /I"$(SdkInclude)\winrt"</MidlOptions>
     <CoreOptions>$(MidlOptions) /D WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION=0x70000 /D NTDDI_VERSION=NTDDI_WIN10_RS5 /D WINVER=_WIN32_WINNT_WIN10 /D _WIN32_WINNT=_WIN32_WINNT_WIN10 /D ENABLE_WINRT_EXPERIMENTAL_TYPES=1 /D XAML_USE_PUBLIC_SDK /I"$(IdlRoot)." /I"$(GeneratedIdl)" /I"$(WinUIDetails)build\native\include\abi" /I"$(WinUIRepository)src\tools\WinUI.CodeGen" /no_stamp /no_settings_comment /sal /Zp8 /ms_ext /enable_true_async true /ns_prefix optional</CoreOptions>
     <MergeOptions>-n:2 -n:Microsoft.UI.Xaml:3 -n:Microsoft.UI.Private:3 -metadata_dir "$(WinUIContracts)" -metadata_dir "$(WinUIObj)references" -partial -rejectDuplicateTypes</MergeOptions>
   </PropertyGroup>

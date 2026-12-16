@@ -3,7 +3,7 @@
   <PropertyGroup>
     <Configurations>Debug;DebugFinal;Release;ReleaseFinal</Configurations>
     <Platforms>x64</Platforms>
-    <Platforms Condition="'$(WinUINativeProduct)' == 'true'">x64;Win32;ARM64</Platforms>
+    <Platforms Condition="'$(WinUINativeProduct)' == 'true'">x64;Win32;ARM64;ARM64EC</Platforms>
     <Platform Condition="'$(Platform)' == ''">x64</Platform>
     <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
     <WinUIChannel>Preview</WinUIChannel>

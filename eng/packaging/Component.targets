@@ -41,7 +41,7 @@
     </GetFileHash>
     <ItemGroup>
       <_ComponentPlatform Include="$(Platform)" />
-      <_ComponentPlatform Include="x64;x86;ARM64" Exclude="$(Platform)" Condition="'$(WinUIComponentAllArchitectures)' == 'true'" />
+      <_ComponentPlatform Include="x64;x86;ARM64;ARM64EC" Exclude="$(Platform)" Condition="'$(WinUIComponentAllArchitectures)' == 'true'" />
     </ItemGroup>
     <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="StageComponentRuntime"
              Properties="Platform=%(_ComponentPlatform.Identity);ComponentStage=$(ComponentStage);ComponentRegistrationsHash=$(_ComponentRegistrationsHash)" />

@@ -17,6 +17,10 @@
     <ProjectConfiguration Include="DebugFinal|ARM64"><Configuration>DebugFinal</Configuration><Platform>ARM64</Platform></ProjectConfiguration>
     <ProjectConfiguration Include="Release|ARM64"><Configuration>Release</Configuration><Platform>ARM64</Platform></ProjectConfiguration>
     <ProjectConfiguration Include="ReleaseFinal|ARM64"><Configuration>ReleaseFinal</Configuration><Platform>ARM64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|ARM64EC"><Configuration>Debug</Configuration><Platform>ARM64EC</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="DebugFinal|ARM64EC"><Configuration>DebugFinal</Configuration><Platform>ARM64EC</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64EC"><Configuration>Release</Configuration><Platform>ARM64EC</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="ReleaseFinal|ARM64EC"><Configuration>ReleaseFinal</Configuration><Platform>ARM64EC</Platform></ProjectConfiguration>
   </ItemGroup>
   <PropertyGroup>
     <WinUICandidateProject>true</WinUICandidateProject>

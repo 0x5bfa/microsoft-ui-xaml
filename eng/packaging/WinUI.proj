@@ -15,7 +15,7 @@
 
   <!-- Keep the deployed file names isolated from the local developer and comparison clients. -->
   <Target Name="CheckPackageInputs">
-    <Error Condition="'$(WinUIArchitecture)' != 'x64' and '$(WinUIArchitecture)' != 'x86' and '$(WinUIArchitecture)' != 'arm64'"
+    <Error Condition="'$(WinUIArchitecture)' != 'x64' and '$(WinUIArchitecture)' != 'x86' and '$(WinUIArchitecture)' != 'arm64' and '$(WinUIArchitecture)' != 'arm64ec'"
            Text="Select a supported WinUI architecture." />
     <Error Condition="!Exists('$(WinUICandidate)WinUI.Candidate.dll') or !Exists('$(WinUICandidate)mux\Microsoft.UI.Xaml.registrations.xml')"
            Text="Build WinUI.slnx for $(Configuration)|$(Platform) first." />
