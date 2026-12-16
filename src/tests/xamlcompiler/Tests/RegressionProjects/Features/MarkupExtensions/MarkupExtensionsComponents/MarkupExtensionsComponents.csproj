@@ -6,10 +6,11 @@
 
   <PropertyGroup>
     <CsWinRTComponent>true</CsWinRTComponent>
+    <CsWinRTGenerateProjection>false</CsWinRTGenerateProjection>
   </PropertyGroup>
 
   <ItemGroup>
-    <CsWinRTAuthoringWinMDs Include="$(WinUIMetadata)public\*.winmd" />
+    <CsWinRTInputs Include="$(WinUIMetadata)public\Microsoft.UI.Xaml.winmd" />
   </ItemGroup>
 
   <Import Project="..\..\..\..\Common\FixCsWinRTWinMDScopes.targets" />
