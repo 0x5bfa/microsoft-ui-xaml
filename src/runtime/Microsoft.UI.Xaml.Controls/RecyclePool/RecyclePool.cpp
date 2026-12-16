@@ -18,7 +18,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void RecyclePool::PutElementCore(Element const& element, hstring const& key, Element const& owner)
     {
-        if (!element) throw hresult_invalid_argument();
         auto entry = std::make_unique<Entry>(tracking);
         entry->element.set(element);
         entry->panel = owner_panel(owner);
