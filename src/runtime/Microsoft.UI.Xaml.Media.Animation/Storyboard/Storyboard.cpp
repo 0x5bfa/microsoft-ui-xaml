@@ -61,6 +61,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
         Identifier property{ nullptr };
         std::vector<Track> children;
         Motion::Sample motion;
+        Object handoff{ nullptr };
         double start{}, duration{}, speed{}, length{};
         bool reverse{}, hold{}, completed{}, applied{};
 
@@ -198,7 +199,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
                 auto entry = owners.find(key);
                 if (entry == owners.end() || entry->second != this) return local;
                 double t = duration > 0 ? local / duration : 1;
-                auto base = element.GetAnimationBaseValue(property);
+                auto base = handoff ? handoff : element.GetAnimationBaseValue(property);
                 auto value = motion ? motion(t, base) : get_self<Timeline>(item)->sample(local, t, base);
                 value = converted_value(field.xbfProperty, value);
                 // A discrete Object keyframe can carry a XAML literal. Convert it using the animated property.
@@ -269,19 +270,60 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
         return children.get();
     }
 
-    std::vector<Storyboard::TargetProperty> Storyboard::animation_targets(Root const& scope)
+    static Object transition_start_value(Item const& item)
     {
-        std::vector<Item> ancestry;
-        auto track = Track::build(get_strong().as<Item>(), scope, scope, {}, ancestry);
-        std::vector<TargetProperty> targets;
+        auto endpoint = [](auto const& animation) -> Object
+        {
+            auto value = animation.From();
+            if (!value) value = animation.To();
+            return value;
+        };
+        auto firstKeyFrame = [](auto const& animation) -> Object
+        {
+            auto frames = animation.KeyFrames();
+            return frames && frames.Size() ? box_value(frames.GetAt(0).Value()) : nullptr;
+        };
+        if (auto value = item.try_as<Animation::DoubleAnimation>()) return endpoint(value);
+        if (auto value = item.try_as<Animation::ColorAnimation>()) return endpoint(value);
+        if (auto value = item.try_as<Animation::PointAnimation>()) return endpoint(value);
+        if (auto value = item.try_as<Animation::DoubleAnimationUsingKeyFrames>()) return firstKeyFrame(value);
+        if (auto value = item.try_as<Animation::ColorAnimationUsingKeyFrames>()) return firstKeyFrame(value);
+        if (auto value = item.try_as<Animation::PointAnimationUsingKeyFrames>()) return firstKeyFrame(value);
+        return nullptr;
+    }
+
+    enum class TargetValue { None, Initial, Current };
+
+    static std::vector<Storyboard::TargetProperty> track_targets(Track const& track, TargetValue value)
+    {
+        std::vector<Storyboard::TargetProperty> targets;
         auto collect = [&](auto const& self, Track const& item) -> void
         {
-            if (item.property && item.target.get())
-                targets.emplace_back(item.target, &descriptor(item.property));
+            if (auto target = item.target.get(); item.property && target && (value != TargetValue::Current || item.applied))
+            {
+                Object sample{ nullptr };
+                if (value == TargetValue::Current) sample = target.GetValue(item.property);
+                else if (value == TargetValue::Initial && !item.motion)
+                    if (auto timeline = item.timeline.get()) sample = transition_start_value(timeline);
+                targets.push_back({ item.target, &descriptor(item.property), sample });
+            }
             for (auto const& child : item.children) self(self, child);
         };
         collect(collect, track);
         return targets;
+    }
+
+    std::vector<Storyboard::TargetProperty> Storyboard::animation_targets(Root const& scope, bool readInitial)
+    {
+        std::vector<Item> ancestry;
+        return track_targets(Track::build(get_strong().as<Item>(), scope, scope, {}, ancestry),
+            readInitial ? TargetValue::Initial : TargetValue::None);
+    }
+
+    std::vector<Storyboard::TargetProperty> Storyboard::active_targets(bool readCurrent)
+    {
+        return active ? track_targets(active->root, readCurrent ? TargetValue::Current : TargetValue::None) :
+            std::vector<TargetProperty>{};
     }
 
     Storyboard::~Storyboard()
@@ -316,6 +358,19 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 
     void Storyboard::begin(Root const& scope)
     {
+        begin(scope, {});
+    }
+
+    static bool uses_handoff(Item const& item)
+    {
+        if (auto value = item.try_as<Animation::DoubleAnimation>()) return !value.From() && !!value.To();
+        if (auto value = item.try_as<Animation::ColorAnimation>()) return !value.From() && !!value.To();
+        if (auto value = item.try_as<Animation::PointAnimation>()) return !value.From() && !!value.To();
+        return false;
+    }
+
+    void Storyboard::begin(Root const& scope, std::span<TargetProperty const> handoff)
+    {
         tracking.check_thread();
         trace(StoryboardOperation::BeginRequested);
         std::shared_ptr<Playback> run;
@@ -324,6 +379,22 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
             run = std::make_shared<Playback>();
             std::vector<Item> ancestry;
             run->root = Track::build(get_strong().as<Item>(), scope, scope, {}, ancestry);
+            if (!handoff.empty())
+            {
+                auto use = [&](auto const& self, Track& track) -> void
+                {
+                    if (auto target = track.target.get(); track.property && target)
+                    {
+                        auto& property = descriptor(track.property);
+                        auto value = std::find_if(handoff.begin(), handoff.end(), [&](auto const& candidate)
+                            { return candidate.key == &property && candidate.target.get() == target; });
+                        if (value != handoff.end())
+                            if (auto item = track.timeline.get(); item && uses_handoff(item)) track.handoff = value->initial;
+                    }
+                    for (auto& child : track.children) self(self, child);
+                };
+                use(use, run->root);
+            }
             auto queue = DispatcherQueue();
             if (run->root.end() > 0)
             {
