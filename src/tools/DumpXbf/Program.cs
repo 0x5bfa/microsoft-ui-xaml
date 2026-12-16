@@ -1,6 +1,7 @@
 // Copyright (c) Microsoft Corporation. Licensed under the MIT License.
 using System;
 using System.IO;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.ComTypes;
 using System.Text;
@@ -14,11 +15,21 @@ internal static class Program
     [UnmanagedFunctionPointer(CallingConvention.Winapi)]
     private delegate int Dump(IStream input, IStream output, int mode, out int errorCode);
 
-    private static int Main(string[] args)
+    private static int Main(string[] arguments)
     {
         try
         {
-            switch (args)
+            var useLegacyEncoding = arguments.Any(argument => argument.ToLowerInvariant() is "/v" or "/verbose" or "-v" or "-verbose");
+            var args = arguments.Select(argument => argument.ToLowerInvariant() switch
+            {
+                "/v" or "/verbose" or "-v" or "-verbose" => "--verbose",
+                "/nounicode" or "-nounicode" => "--nounicode",
+                _ => argument,
+            }).ToArray();
+            if (useLegacyEncoding && !args.Contains("--nounicode"))
+                Console.OutputEncoding = Encoding.Unicode;
+
+            switch (args.Where(argument => argument != "--nounicode").ToArray())
             {
                 case [var file]:
                     DumpFile(file, null, verbose: false);
@@ -36,7 +47,7 @@ internal static class Program
                     Inspect(file, objects: true);
                     break;
                 default:
-                    Console.Error.WriteLine("Usage: DumpXbf FILE [--verbose | --compiler PATH-TO-GENXBF.DLL | --nodes | --objects]");
+                    Console.Error.WriteLine("Usage: DumpXbf FILE [--verbose | --compiler PATH-TO-GENXBF.DLL | --nodes | --objects] [--nounicode]");
                     return 2;
             }
             return 0;
@@ -92,18 +103,24 @@ internal static class Program
         header.ReadUInt32(); // Node stream length.
         var major = header.ReadUInt32();
         var minor = header.ReadUInt32();
-        Console.WriteLine($"XBF {major}.{minor}");
         if (major == 1)
         {
+            Console.WriteLine($"XBF {major}.{minor}");
             using var reader = new XBFReader(file, verbose);
             reader.Dump();
             return;
         }
         if (major != 2)
             throw new InvalidDataException($"Unsupported XBF major version {major}.");
-        if (generator == null || !File.Exists(generator))
-            throw new FileNotFoundException("For XBF 2, supply the matching build's GenXbf.dll using --compiler.", generator);
+        if (generator == null)
+        {
+            Inspect(file, objects: false);
+            return;
+        }
+        if (!File.Exists(generator))
+            throw new FileNotFoundException("The specified GenXbf.dll was not found.", generator);
 
+        Console.WriteLine($"XBF {major}.{minor}");
         var module = NativeLibrary.Load(generator);
         try
         {
