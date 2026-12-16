@@ -4,6 +4,7 @@
 #include "Runtime.h"
 #include "WinUI.enumTypes.g.h"
 #include <winrt/Microsoft.UI.Private.Controls.h>
+#include <winrt/Microsoft.UI.Xaml.Documents.h>
 #include <winrt/Microsoft.UI.Xaml.Markup.h>
 #include <winrt/Microsoft.Windows.ApplicationModel.Resources.h>
 #include "runtime/Microsoft.UI.Xaml.Controls/Control/Control.h"
@@ -391,6 +392,57 @@ namespace
                 actual.Width == expected.Width && actual.Height == expected.Height);
         };
 #include "layout/RelativePanelTests.inl"
+    }
+
+    void text_highlight_merge_tests(auto const& run)
+    {
+        using Color = Windows::UI::Color;
+        struct Region { int32_t first, last; size_t brush; };
+        constexpr Color foregrounds[]{
+            { 255, 255, 0, 0 }, { 255, 0, 128, 0 }, { 255, 0, 0, 255 },
+            { 255, 128, 0, 128 }, { 255, 0, 0, 0 },
+        };
+        constexpr Color backgrounds[]{
+            { 255, 255, 224, 224 }, { 255, 224, 255, 224 }, { 255, 224, 224, 255 },
+            { 255, 255, 224, 255 }, { 255, 255, 255, 224 },
+        };
+
+        auto render = [&](std::initializer_list<Region> regions)
+        {
+            controls::TextBlock text;
+            text.Text(hstring(std::wstring(32, L'M')));
+            text.FontFamily(media::FontFamily(L"Consolas"));
+            text.FontSize(32);
+            for (auto const& region : regions)
+            {
+                ui::Documents::TextHighlighter entry;
+                entry.Foreground(media::SolidColorBrush(foregrounds[region.brush]));
+                entry.Background(media::SolidColorBrush(backgrounds[region.brush]));
+                entry.Ranges().Append({ region.first, region.last - region.first + 1 });
+                text.TextHighlighters().Append(entry);
+            }
+            Host host({ 1200, 100 });
+            host.content(text);
+            host.render();
+            for (auto const& region : regions)
+            {
+                for (auto color : { foregrounds[region.brush], backgrounds[region.brush] })
+                    CHECK(std::any_of(host.frame.fills.begin(), host.frame.fills.end(),
+                        [color](auto const& fill) { return fill.color == color; }));
+            }
+            auto pixels = std::move(host.frame.pixels);
+            host.close();
+            CHECK(!pixels.empty());
+            return pixels;
+        };
+        auto verify = [&](std::initializer_list<Region> input, std::initializer_list<Region> expected)
+        {
+            // The old merge tables specify which pair of brushes owns each range.
+            auto reference = render(expected);
+            auto actual = render(input);
+            CHECK(actual == reference);
+        };
+#include "text/TextHighlightMergeTests.inl"
     }
 
     void access_key_parser_tests(auto const& run)
@@ -2172,6 +2224,7 @@ int wmain(int argc, wchar_t** argv) try
     visual_transition_tests(run);
     adaptive_qualifier_tests(run);
     relative_panel_tests(run);
+    text_highlight_merge_tests(run);
     access_key_parser_tests(run);
     run(L"archived-xbf", archived_xbf);
     run(L"embedded-xbf", embedded_xbf);
