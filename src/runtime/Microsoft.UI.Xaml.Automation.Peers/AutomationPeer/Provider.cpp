@@ -1085,11 +1085,20 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 
     void AutomationPeer::RaiseStructureChangedEvent(AutomationStructureChangeType const& change, Peer const& child)
     {
-        if (auto provider = event_provider(get_strong().as<Peer>()))
+        if (uint32_t(change) > uint32_t(AutomationStructureChangeType::ChildrenReordered))
+            throw hresult_error(E_UNEXPECTED);
+        auto removed = change == AutomationStructureChangeType::ChildRemoved;
+        if (removed && !child) throw hresult_error(E_POINTER);
+
+        auto provider = event_provider(get_strong().as<Peer>());
+        if (!provider) return;
+        auto type = ::StructureChangeType(change);
+        if (removed)
         {
-            int ids[]{ UiaAppendRuntimeId, runtime_id(child ? child : get_strong().as<Peer>()) };
-            check_hresult(UiaRaiseStructureChangedEvent(provider.get(), ::StructureChangeType(change), ids, 2));
+            int ids[]{ UiaAppendRuntimeId, runtime_id(child) };
+            check_hresult(UiaRaiseStructureChangedEvent(provider.get(), type, ids, static_cast<int>(std::size(ids))));
         }
+        else check_hresult(UiaRaiseStructureChangedEvent(provider.get(), type, nullptr, 0));
     }
 
     void AutomationPeer::RaiseTextEditTextChangedEvent(Automation::AutomationTextEditChangeType const& change,
