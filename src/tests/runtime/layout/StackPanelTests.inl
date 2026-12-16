@@ -263,12 +263,15 @@
             host.content(panel);
             host.render();
             verify_stack_positions(panel, vertical);
+            verify_stack_rendering(host.frame, "controls_stackpanel_stackpanelintegrationtests_canchangeorientation.vertical");
             panel.Orientation(StackOrientation::Horizontal);
             host.render();
             verify_stack_positions(panel, horizontal);
+            verify_stack_rendering(host.frame, "controls_stackpanel_stackpanelintegrationtests_canchangeorientation.horizontal");
             panel.Orientation(StackOrientation::Vertical);
             host.render();
             verify_stack_positions(panel, vertical);
+            verify_stack_rendering(host.frame, "controls_stackpanel_stackpanelintegrationtests_canchangeorientation.vertical");
         });
 
         auto check_desired_size = [&](auto test)
