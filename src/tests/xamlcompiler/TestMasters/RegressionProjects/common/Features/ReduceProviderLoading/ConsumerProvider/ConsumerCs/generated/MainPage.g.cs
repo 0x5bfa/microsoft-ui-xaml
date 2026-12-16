@@ -18,7 +18,7 @@ namespace ConsumerCs
         /// <summary>
         /// Connect()
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         public void Connect(int connectionId, object target)
         {
@@ -26,12 +26,12 @@ namespace ConsumerCs
             {
             case 2: // MainPage.xaml line 14
                 {
-                    this.textBlock1 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                    this.textBlock1 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                 }
                 break;
             case 3: // MainPage.xaml line 15
                 {
-                    global::Microsoft.UI.Xaml.Controls.Button element3 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    global::Microsoft.UI.Xaml.Controls.Button element3 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                     ((global::Microsoft.UI.Xaml.Controls.Button)element3).Click += this.Button_Click;
                 }
                 break;
@@ -45,7 +45,7 @@ namespace ConsumerCs
         /// <summary>
         /// GetBindingConnector(int connectionId, object target)
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target)
         {

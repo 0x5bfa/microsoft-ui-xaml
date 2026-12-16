@@ -18,15 +18,17 @@
     <XamlCompilerExePath>$(WinUITools)XamlCompiler.exe</XamlCompilerExePath>
     <XamlCompilerJsonTaskPath>$(WinUIHostBin)WinUI.Compiler.IO\WinUI.Compiler.IO.dll</XamlCompilerJsonTaskPath>
     <GenXbfPath>$(WinUITools)</GenXbfPath>
-    <WinUIRegressionProjection>$(WinUIHostBin)Projection\</WinUIRegressionProjection>
+    <WinUIRegressionProjection Condition="'$(UseWinUIRegressionProjectionProject)' != 'true'">$(WinUIHostBin)Projection\</WinUIRegressionProjection>
+    <WinUIRegressionProjection Condition="'$(UseWinUIRegressionProjectionProject)' == 'true'">$(WinUIBin)Projection\</WinUIRegressionProjection>
     <_CompilerRegressionRelativePath>$([MSBuild]::MakeRelative('$(MSBuildThisFileDirectory)..\RegressionProjects', '$(MSBuildProjectDirectory)'))</_CompilerRegressionRelativePath>
     <XamlGeneratedOutputPath>$(WinUIOutput)obj\CompilerTests\$(_CompilerRegressionRelativePath)\generated\</XamlGeneratedOutputPath>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="$(WinUIRepository)src\tools\xamlcompiler\WinUI.Compiler.csproj;$(WinUIRepository)src\tools\xamlcompiler\WinUI.Compiler.IO.csproj"
                       ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" Private="false" />
-    <Reference Include="Microsoft.WinUI" HintPath="$(WinUIRegressionProjection)ref\Microsoft.WinUI.dll" Private="false" />
-    <None Include="$(WinUIRegressionProjection)Microsoft.WinUI.dll" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Condition="'$(UseWinUIRegressionProjectionProject)' == 'true'" Include="$(WinUIRepository)src\tests\runtime\managed\Projection.csproj" />
+    <Reference Condition="'$(UseWinUIRegressionProjectionProject)' != 'true'" Include="Microsoft.WinUI" HintPath="$(WinUIRegressionProjection)ref\Microsoft.WinUI.dll" Private="false" />
+    <None Condition="'$(UseWinUIRegressionProjectionProject)' != 'true'" Include="$(WinUIRegressionProjection)Microsoft.WinUI.dll" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <Import Project="$(WinUIDirectory)CsWinRT.targets" />
   <Import Project="$(XamlCompilerPropsAndTargetsDirectory)Microsoft.UI.Xaml.Markup.Compiler.props" />

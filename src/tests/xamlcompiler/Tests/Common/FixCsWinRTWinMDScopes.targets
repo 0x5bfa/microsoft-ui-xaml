@@ -23,6 +23,11 @@
   compiler resolution while leaving unrelated metadata untouched.
 -->
 <Project>
+  <PropertyGroup>
+    <!-- RoslynCodeTaskFactory compiles against its netstandard references under dotnet MSBuild. -->
+    <_CsWinRTWinMDTaskReferences Condition="'$(MSBuildRuntimeType)' == 'Core'">$(MSBuildSDKsPath)\Microsoft.NET.Sdk\tools\net472</_CsWinRTWinMDTaskReferences>
+    <_CsWinRTWinMDTaskReferences Condition="'$(MSBuildRuntimeType)' != 'Core'">$(MSBuildToolsPath)</_CsWinRTWinMDTaskReferences>
+  </PropertyGroup>
 
   <UsingTask TaskName="FixCsWinRTWinMDScopes"
              TaskFactory="RoslynCodeTaskFactory"
@@ -34,8 +39,8 @@
       <NamespacePrefix ParameterType="System.String" Required="true" />
     </ParameterGroup>
     <Task>
-      <Reference Include="$(MSBuildToolsPath)\System.Reflection.Metadata.dll" />
-      <Reference Include="$(MSBuildToolsPath)\System.Collections.Immutable.dll" />
+      <Reference Include="$(_CsWinRTWinMDTaskReferences)\System.Reflection.Metadata.dll" />
+      <Reference Include="$(_CsWinRTWinMDTaskReferences)\System.Collections.Immutable.dll" />
       <Code Type="Class" Language="cs"><![CDATA[
 using System;
 using System.Collections.Generic;

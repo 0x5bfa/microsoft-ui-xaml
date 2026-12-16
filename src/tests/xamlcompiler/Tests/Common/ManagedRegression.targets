@@ -4,15 +4,27 @@
   <Import Project="$(XamlCompilerPropsAndTargetsDirectory)Microsoft.WinUI.NET.Markup.Compiler.targets" />
   <Import Project="$(XamlCompilerPropsAndTargetsDirectory)Microsoft.UI.Xaml.Markup.Compiler.targets" />
 
-  <Target Name="CheckManagedRegressionProjection" BeforeTargets="ResolveAssemblyReferences">
+  <Target Name="CheckManagedRegressionProjection" BeforeTargets="ResolveAssemblyReferences"
+          Condition="'$(UseWinUIRegressionProjectionProject)' != 'true'">
     <Error Condition="!Exists('$(WinUIRegressionProjection)ref\Microsoft.WinUI.dll')"
            Text="Build src\tests\runtime\managed\Projection.csproj for $(Configuration)|x64 with Visual Studio MSBuild first." />
   </Target>
 
   <Target Name="UseManagedRegressionReferenceAssembly" BeforeTargets="MarkupCompilePass1;MarkupCompilePass2">
     <ItemGroup>
+      <_ManagedRegressionWinUIProjection Include="@(ReferencePath)"
+                                        Condition="'$(UseWinUIRegressionProjectionProject)' == 'true' and '%(ReferencePath.Filename)%(ReferencePath.Extension)' == 'Microsoft.WinUI.dll'" />
       <ReferencePath Remove="$(WinUIRegressionProjection)Microsoft.WinUI.dll;$(WinUIRegressionProjection)ref\Microsoft.WinUI.dll" />
       <ReferencePath Include="$(WinUIRegressionProjection)ref\Microsoft.WinUI.dll" />
+    </ItemGroup>
+  </Target>
+
+  <!-- The interop generator reads the projection's forwarder after XAML has read its reference assembly. -->
+  <Target Name="RestoreManagedRegressionProjectionReference" AfterTargets="MarkupCompilePass2"
+          Condition="'$(UseWinUIRegressionProjectionProject)' == 'true'">
+    <ItemGroup>
+      <ReferencePath Remove="$(WinUIRegressionProjection)ref\Microsoft.WinUI.dll" />
+      <ReferencePath Include="@(_ManagedRegressionWinUIProjection)" />
     </ItemGroup>
   </Target>
 
