@@ -4,6 +4,8 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.ComTypes;
 using System.Text;
+using Microsoft.Xaml.WidgetSpinner;
+using Microsoft.Xaml.WidgetSpinner.Model;
 
 namespace DumpXBF;
 
@@ -27,8 +29,14 @@ internal static class Program
                 case [var file, "--compiler", var generator]:
                     DumpFile(file, Path.GetFullPath(generator), verbose: false);
                     break;
+                case [var file, "--nodes"]:
+                    Inspect(file, objects: false);
+                    break;
+                case [var file, "--objects"]:
+                    Inspect(file, objects: true);
+                    break;
                 default:
-                    Console.Error.WriteLine("Usage: DumpXbf FILE [--verbose | --compiler PATH-TO-GENXBF.DLL]");
+                    Console.Error.WriteLine("Usage: DumpXbf FILE [--verbose | --compiler PATH-TO-GENXBF.DLL | --nodes | --objects]");
                     return 2;
             }
             return 0;
@@ -37,6 +45,40 @@ internal static class Program
         {
             Console.Error.WriteLine(error.Message);
             return 1;
+        }
+    }
+
+    private static void Inspect(string file, bool objects)
+    {
+        string failure = null;
+        EventHandler<EventArgsWithMessage> onError = (_, args) => failure = args.Message;
+        EventHandler<EventArgsWithMessage> onWarning = (_, args) => Console.Error.WriteLine(args.Message);
+        ErrorService.Instance.Error += onError;
+        ErrorService.Instance.Warning += onWarning;
+        try
+        {
+            var inspection = new WidgetSpinner();
+            var document = inspection.DeserializeXbfFile(file) ?? throw new InvalidDataException(failure);
+            Console.WriteLine($"XBF {document.Metadata.XbfVersion}");
+            if (objects)
+            {
+                var root = inspection.CreateObjectGraph(document) ?? throw new InvalidDataException(failure);
+                foreach (var line in InspectionEntry.FromObject(root).Describe()) Console.WriteLine(line);
+            }
+            else
+            {
+                for (var index = 0; index < document.NodeStreams.Count; ++index)
+                {
+                    var stream = document.NodeStreams[index];
+                    Console.WriteLine($"Stream {index} ({stream.Count} nodes)");
+                    foreach (var node in stream) Console.WriteLine(node);
+                }
+            }
+        }
+        finally
+        {
+            ErrorService.Instance.Error -= onError;
+            ErrorService.Instance.Warning -= onWarning;
         }
     }
 
