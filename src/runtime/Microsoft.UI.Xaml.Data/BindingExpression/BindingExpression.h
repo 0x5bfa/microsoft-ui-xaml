@@ -51,7 +51,7 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
             Identifier dp{ nullptr };
             Value index{ nullptr };
             event_token token{};
-            bool vector{};
+            enum class Collection : uint8_t { None, Vector, Map } collection{};
             bool viewPrefix{};
             bool currency{};
             Value read();

@@ -15,6 +15,7 @@
 #include "runtime/Microsoft.UI.Xaml/Setter/Setter.h"
 #include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.h"
 #include "runtime/Microsoft.UI.Xaml.Markup/XamlBindingHelper/XamlBindingHelper.h"
+#include <cwctype>
 
 namespace mux::runtime
 {
@@ -34,6 +35,8 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
     namespace collections = winrt::Windows::Foundation::Collections;
     using Items = collections::IVector<Object>;
     using Observable = collections::IObservableVector<Object>;
+    using Map = collections::IMap<hstring, Object>;
+    using ObservableMap = collections::IObservableMap<hstring, Object>;
 
     static TypeName binding_type(Identifier const& dp)
     {
@@ -75,11 +78,17 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
         auto owner = current();
         if (!owner) return unset_value();
         if (dp) return owner.as<Source>().GetValue(dp);
-        if (vector)
+        if (collection == Collection::Vector)
         {
             auto items = owner.as<Items>();
             auto i = unbox_value<uint32_t>(index);
             return i < items.Size() ? items.GetAt(i) : unset_value();
+        }
+        if (collection == Collection::Map)
+        {
+            auto map = owner.as<Map>();
+            auto key = unbox_value<hstring>(index);
+            return map.HasKey(key) ? map.Lookup(key) : unset_value();
         }
         auto property = member.get();
         return index ? property.GetIndexedValue(owner, index) : property.GetValue(owner);
@@ -90,7 +99,8 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
         auto owner = current();
         if (!owner) return;
         if (dp) owner.as<Source>().SetValue(dp, value);
-        else if (vector) owner.as<Items>().SetAt(unbox_value<uint32_t>(index), value);
+        else if (collection == Collection::Vector) owner.as<Items>().SetAt(unbox_value<uint32_t>(index), value);
+        else if (collection == Collection::Map) owner.as<Map>().Insert(unbox_value<hstring>(index), value);
         else if (auto property = member.get(); property.CanWrite())
         {
             if (index) property.SetIndexedValue(owner, value, index);
@@ -104,7 +114,8 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
         auto owner = current();
         if (!owner) return;
         if (dp) owner.as<Source>().UnregisterPropertyChangedCallback(dp, token.value);
-        else if (vector) owner.as<Observable>().VectorChanged(token);
+        else if (collection == Collection::Vector) owner.as<Observable>().VectorChanged(token);
+        else if (collection == Collection::Map) owner.as<ObservableMap>().MapChanged(token);
         else if (currency) owner.as<Data::ICollectionView>().CurrentChanged(token);
         else owner.as<Data::INotifyPropertyChanged>().PropertyChanged(token);
     }
@@ -200,9 +211,41 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
             }
         }
         if (!name.empty() && value.try_as<Source>()) part.dp = find_property(value, name);
+        std::wstring_view mapKey = name;
+        size_t mapIndexEnd = path.npos;
+        if (name.empty() && path.starts_with(L"["))
+        {
+            auto end = path.find(L']');
+            if (end != path.npos)
+            {
+                auto key = path.substr(1, end - 1);
+                if (key.empty() || !std::all_of(key.begin(), key.end(), [](wchar_t ch) { return std::iswdigit(ch) != 0; }))
+                {
+                    mapKey = key;
+                    mapIndexEnd = end;
+                }
+            }
+        }
         if (part.dp)
         {
             if (observe) part.token.value = value.as<Source>().RegisterPropertyChangedCallback(part.dp, refresh);
+        }
+        else if ((!mapKey.empty() || mapIndexEnd != path.npos) && value.try_as<Map>())
+        {
+            auto key = hstring(mapKey);
+            part.collection = Subscription::Collection::Map;
+            part.index = box_value(key);
+            if (mapIndexEnd != path.npos)
+            {
+                path.remove_prefix(mapIndexEnd + 1);
+                if (!path.empty() && path.front() != L'.' && path.front() != L'[') return false;
+            }
+            if (observe)
+                if (auto map = value.try_as<ObservableMap>())
+                    part.token = map.MapChanged([refresh, key](auto const& sender, auto const& args)
+                    {
+                        if (args && args.Key() == key) refresh(sender, args);
+                    });
         }
         else if (name.empty() && path.starts_with(L"[") && value.try_as<Items>())
         {
@@ -215,7 +258,7 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
                 index = index * 10 + (ch - L'0');
                 if (index > UINT32_MAX) return false;
             }
-            part.vector = true;
+            part.collection = Subscription::Collection::Vector;
             part.index = box_value(uint32_t(index));
             path.remove_prefix(end + 1);
             if (observe)
@@ -378,6 +421,8 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
         if (auto converter = binding.Converter())
         {
             auto type = sourceDp ? binding_type(sourceDp) : member ? member.Type() : TypeName{};
+            if (subscriptions.back()->collection == Subscription::Collection::Map)
+                type = { L"Object", winrt::Windows::UI::Xaml::Interop::TypeKind::Primitive };
             value = converter.ConvertBack(value, type, binding.ConverterParameter(), binding.ConverterLanguage());
         }
         else if (sourceDp) value = binding_value(sourceDp, value, nullptr);
