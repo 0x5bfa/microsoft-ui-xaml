@@ -203,7 +203,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
             int32_t screen_position(Point screen) const
             {
                 if (!body) return first;
-                auto inverse = body.TransformToVisual(nullptr).Inverse();
+                auto inverse = Node::node(body).try_inverse_world_transform();
                 if (!inverse) throw hresult_invalid_argument();
                 return position(inverse.TransformPoint({ float((screen.X - origin.x) / scale), float((screen.Y - origin.y) / scale) }));
             }
@@ -414,7 +414,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
                 View view(parent.get());
                 auto clip = view.clip();
                 if (clip.Width <= 0 || clip.Height <= 0) return {};
-                auto transform = view.body.TransformToVisual(nullptr).Inverse();
+                auto transform = Node::node(view.body).try_inverse_world_transform();
                 if (!transform) return {};
                 auto local = transform.TransformBounds(clip);
                 auto padding = view.body.Padding();

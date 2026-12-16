@@ -21,7 +21,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
     Media::GeneralTransform Transform::InverseCore()
     {
         auto value = matrix();
-        if (!value.Invert()) return nullptr;
+        if (!value.Invert()) throw hresult_error(E_FAIL);
         return project(value);
     }
 

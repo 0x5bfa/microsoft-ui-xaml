@@ -75,6 +75,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         Visuals stacking_order();
         mux::runtime::Affine render_transform();
         mux::runtime::Affine world_transform();
+        Media::GeneralTransform try_inverse_world_transform();
         Media::GeneralTransform TransformToVisual(Visual const&);
         Rect absolute();
         void draw(Surface&, double);

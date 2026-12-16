@@ -477,7 +477,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         auto view = get_self<Editor>(control);
         Screen screen(view);
         Point root{ float((double(point.X) - screen.origin.x) / screen.scale), float((double(point.Y) - screen.origin.y) / screen.scale) };
-        auto transform = control.TransformToVisual(nullptr).Inverse();
+        auto transform = view->try_inverse_world_transform();
         if (!transform) throw hresult_invalid_argument();
         int32_t position = view->hit(transform.TransformPoint(root));
         return range(position, position);

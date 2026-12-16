@@ -312,6 +312,14 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         return Media::implementation::Transform::project(result);
     }
 
+    Media::GeneralTransform UIElement::try_inverse_world_transform()
+    {
+        tracking.check_thread();
+        auto inverse = world_transform();
+        if (!inverse.Invert()) return nullptr;
+        return Media::implementation::Transform::project(inverse);
+    }
+
     Rect UIElement::absolute()
     {
         auto transform = world_transform();
