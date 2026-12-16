@@ -405,6 +405,18 @@ namespace UnitTests
                 "global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target)");
             Assert.IsFalse(pairs[0].Contents.Contains(
                 "target == null ? null : global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>"));
+
+            context.ProjectInfo.UsingCSWinRT3 = true;
+            pairs = _testHelper.GenerateCodeBehind(context, new List<string> { xaml }, schema, CodeGenLanguage.CSharp);
+            foreach (string name in new[] { "resourceText", "emptyText", "inlineText" })
+            {
+                StringAssert.Contains(pairs[0].Contents, "this." + name +
+                    " = target == null ? null : (global::System.String)target;");
+            }
+            StringAssert.Contains(pairs[0].Contents, "(global::Microsoft.UI.Xaml.Controls.Button)target");
+            Assert.IsFalse(pairs[0].Contents.Contains("global::WinRT.CastExtensions"));
+
+            context.ProjectInfo.UsingCSWinRT3 = false;
             context.ProjectInfo.UsingCSWinRT = false;
             pairs = _testHelper.GenerateCodeBehind(
                 context, new List<string> { xaml }, schema, CodeGenLanguage.CSharp);
@@ -413,6 +425,32 @@ namespace UnitTests
                 StringAssert.Contains(pairs[0].Contents, "this." + name + " = (global::System.String)target;");
             }
             Assert.IsFalse(pairs[0].Contents.Contains("target == null ? null :"));
+        }
+
+        [TestMethod]
+        public void CodeGenerator_CSharpAppStartupSupportsWinRT3()
+        {
+            string xaml = @"
+<Application xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation'
+    xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml'
+    x:Class='MyNamespace.App' />";
+            var schema = _testHelper.LoadSchema(SchemaMode.ManagedRuntime);
+            var context = new CodeGeneratorProjectContext(new Version(KnownVersions.Latest), "CSharpAppStartup")
+            {
+                IsApplication = true,
+                IsPass1 = true
+            };
+            context.ProjectInfo.UsingCSWinRT = true;
+
+            var legacy = _testHelper.GenerateCodeBehind(context, new List<string> { xaml }, schema, CodeGenLanguage.CSharp);
+            StringAssert.Contains(legacy.Single().Contents, "WinRT.ComWrappersSupport.InitializeComWrappers()");
+
+            context.ProjectInfo.UsingCSWinRT3 = true;
+            var current = _testHelper.GenerateCodeBehind(context, new List<string> { xaml }, schema, CodeGenLanguage.CSharp);
+            string code = current.Single().Contents;
+            Assert.IsFalse(code.Contains("WinRT.ComWrappersSupport"));
+            StringAssert.Contains(code, "Microsoft.UI.Xaml.Application.Start");
+            StringAssert.Contains(code, "DispatcherQueueSynchronizationContext");
         }
 
         private void AssertCppWinRTNamedStrings(string content, string projectName)

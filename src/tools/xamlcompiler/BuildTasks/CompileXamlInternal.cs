@@ -2033,6 +2033,7 @@ namespace Microsoft.UI.Xaml.Markup.Compiler
         {
             XamlProjectInfo projectInfo = GetBasicProjectInfo();
 
+            projectInfo.UsingCSWinRT3 = UsingCSWinRT && TypeExists("WindowsRuntime.WindowsRuntimeObject", _loadedAssemblies);
             projectInfo.IsCLSCompliant = _localAssembly != null && _localAssembly.IsClsCompliant();
             projectInfo.ClassToHeaderFileMap = GetClassToHeaderFileMap(); // Populated only for C++ pass 2, otherwise empty.
             projectInfo.AdditionalXamlTypeInfoIncludes = GetAdditionalXamlTypeInfoIncludes();

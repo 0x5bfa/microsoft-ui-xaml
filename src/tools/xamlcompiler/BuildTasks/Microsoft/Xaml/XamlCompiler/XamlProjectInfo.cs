@@ -118,10 +118,14 @@ namespace Microsoft.UI.Xaml.Markup.Compiler
         public bool IsWin32App { get; set; }
 
         public bool UsingCSWinRT { get; set; }
+
+        public bool UsingCSWinRT3 { get; set; }
+
+        public bool UsesLegacyCSWinRTHelpers => UsingCSWinRT && !UsingCSWinRT3;
         
         public string PrecompiledHeaderFile { get; set; }
 
-        public IList<string> EnabledXamlOptionalChanges { get; set; }
-        public IList<string> DisabledXamlOptionalChanges { get; set; }
+        public IList<string> EnabledXamlOptionalChanges { get; set; } = Array.Empty<string>();
+        public IList<string> DisabledXamlOptionalChanges { get; set; } = Array.Empty<string>();
     }
 }
