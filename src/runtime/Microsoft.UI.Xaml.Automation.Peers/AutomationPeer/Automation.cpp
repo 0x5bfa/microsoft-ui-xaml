@@ -118,6 +118,15 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         return value ? AP::GetAcceleratorKey(value) : hstring{};
     }
 
+    hstring AutomationPeer::accelerator_key_override(hstring const& text)
+    {
+        // An override containing only spaces hides the shortcut. Preserve
+        // leading spaces in other overrides, as the original UIA peer did.
+        std::wstring_view value(text);
+        auto end = value.find_last_not_of(L' ');
+        return end == value.npos ? hstring{} : hstring(value.substr(0, end + 1));
+    }
+
     hstring AutomationPeer::GetAccessKeyCore()
     {
         auto value = owner.get();

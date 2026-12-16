@@ -45,11 +45,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         if (!name.empty()) return name;
         auto item = owner.try_as<Controls::MenuFlyoutItem>();
         if (!item) return {};
-        auto text = item.KeyboardAcceleratorTextOverride();
-        std::wstring_view value(text);
-        auto first = value.find_first_not_of(L" \t\r\n");
-        if (first == value.npos) return {};
-        return hstring(value.substr(first, value.find_last_not_of(L" \t\r\n") - first + 1));
+        return AutomationPeer::accelerator_key_override(item.KeyboardAcceleratorTextOverride());
     }
 
     hstring MenuFlyoutItemAutomationPeer::GetNameCore() { return item_name(Owner(), FrameworkElementAutomationPeer::GetNameCore()); }

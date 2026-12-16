@@ -64,6 +64,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 
         virtual Object GetPatternCore(Peers::PatternInterface const& patternInterface);
         virtual hstring GetAcceleratorKeyCore();
+        static hstring accelerator_key_override(hstring const& text);
         virtual hstring GetAccessKeyCore();
         virtual Peers::AutomationControlType GetAutomationControlTypeCore();
         virtual hstring GetAutomationIdCore();

@@ -413,10 +413,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         hstring accelerator(hstring const& value, hstring const& fallback)
         {
             if (!value.empty()) return value;
-            std::wstring_view text{ fallback };
-            auto first = text.find_first_not_of(L" \r\n\t");
-            if (first == text.npos) return {};
-            return hstring(text.substr(first, text.find_last_not_of(L" \r\n\t") - first + 1));
+            return AutomationPeer::accelerator_key_override(fallback);
         }
     }
 
