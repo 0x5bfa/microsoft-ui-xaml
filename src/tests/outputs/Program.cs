@@ -49,6 +49,11 @@ static void CheckRun(string trx)
     foreach (var name in new[] { "values", "appbar-button-properties", "factories", "ownership", "brushes", "tracker", "deferred" })
         expected.Add($"Core (\"{name}\")");
     foreach (var name in new[] { "values", "layout", "input", "automation", "controls", "roots", "path-fixture",
+        "border-activate", "border-position-child",
+        "canvas-activate", "canvas-tree-lifetime", "canvas-place-elements",
+        "bitmap-icon-activate", "bitmap-icon-tree-lifetime", "bitmap-icon-properties",
+        "appbar-element-container-activate", "appbar-element-container-tree-lifetime",
+        "appbar-element-container-string-content", "appbar-element-container-element-content",
         "nested-style-fixture", "hit-test-fixture", "easing-samples", "archived-xbf", "embedded-xbf", "xaml-literal-compatibility",
         "platform-enum-markup", "tab-selection", "flyout-light-dismiss", "navigation-overflow",
         "color-known-names", "color-unknown-name", "color-trailing-spaces", "color-leading-spaces", "color-surrounding-spaces",

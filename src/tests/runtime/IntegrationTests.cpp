@@ -394,6 +394,8 @@ namespace
 #include "layout/RelativePanelTests.inl"
     }
 
+#include "controls/ControlTreeTests.inl"
+
     void text_highlight_merge_tests(auto const& run)
     {
         using Color = Windows::UI::Color;
@@ -2528,6 +2530,7 @@ int wmain(int argc, wchar_t** argv) try
     visual_transition_tests(run);
     adaptive_qualifier_tests(run);
     relative_panel_tests(run);
+    control_tree_tests(run);
     text_highlight_merge_tests(run);
     focus_selection_tests(run);
     access_key_parser_tests(run);
