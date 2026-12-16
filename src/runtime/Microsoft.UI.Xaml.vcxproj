@@ -82,15 +82,6 @@
   <Import Project="$(WinUIDirectory)RuntimeComponents.props" />
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <Import Project="$(WinUIDirectory)XamlEtwManifest.targets" />
-  <Target Name="CompileXamlEtwManifest" BeforeTargets="ClCompile;ResourceCompile" DependsOnTargets="GenerateXamlEtwManifest"
-          Inputs="$(XamlEtwManifest);$(MSBuildProjectFullPath);$(WinUISdkBin)mc.exe"
-          Outputs="$(XamlEtwOutput)Microsoft-Windows-XAML-ETW.h;$(XamlEtwOutput)Microsoft-Windows-XAML-ETW.rc;$(XamlEtwOutput)Microsoft-Windows-XAML-ETWTEMP.BIN;$(XamlEtwOutput)MSG00001.bin">
-    <MakeDir Directories="$(XamlEtwOutput)" />
-    <Exec WorkingDirectory="$(XamlEtwOutput)" Command="&quot;$(WinUISdkBin)mc.exe&quot; -um -p Trace &quot;$(XamlEtwManifest)&quot;" />
-    <ItemGroup>
-      <FileWrites Include="$(XamlEtwOutput)Microsoft-Windows-XAML-ETW.h;$(XamlEtwOutput)Microsoft-Windows-XAML-ETW.rc;$(XamlEtwOutput)Microsoft-Windows-XAML-ETWTEMP.BIN;$(XamlEtwOutput)MSG00001.bin" />
-    </ItemGroup>
-  </Target>
   <Target Name="GenerateWinUIVersionRevision" BeforeTargets="ResourceCompile">
     <PropertyGroup>
       <_WinUIVersionRevision>$(SourceRevisionId)</_WinUIVersionRevision>

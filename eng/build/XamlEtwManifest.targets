@@ -3,15 +3,25 @@
   <PropertyGroup>
     <_XamlEtwSource>$(WinUIRepository)src\resources\Diagnostics\</_XamlEtwSource>
     <XamlEtwManifest>$(XamlEtwOutput)Microsoft-Windows-XAML-ETW.man</XamlEtwManifest>
+    <_XamlEtwCompiler>$(WinUISdkBin)mc.exe</_XamlEtwCompiler>
+    <_XamlEtwMofOption Condition="'$(XamlEtwGenerateMof)' == 'true'">-mof</_XamlEtwMofOption>
   </PropertyGroup>
   <ItemGroup>
     <_XamlEtwInput Include="$(_XamlEtwSource)XamlEvents.xml;$(_XamlEtwSource)XamlDiagnosticsEvents.xml;$(_XamlEtwSource)EventMessages.xml" />
-    <FileWrites Include="$(XamlEtwManifest)" />
+    <_XamlEtwCompiledOutput Include="$(XamlEtwOutput)Microsoft-Windows-XAML-ETW.h;$(XamlEtwOutput)Microsoft-Windows-XAML-ETW.rc;$(XamlEtwOutput)Microsoft-Windows-XAML-ETWTEMP.BIN;$(XamlEtwOutput)MSG00001.bin" />
+    <_XamlEtwCompiledOutput Include="$(XamlEtwOutput)Microsoft-Windows-XAML-ETW.mof" Condition="'$(XamlEtwGenerateMof)' == 'true'" />
+    <FileWrites Include="$(XamlEtwManifest);@(_XamlEtwCompiledOutput)" />
   </ItemGroup>
   <Target Name="GenerateXamlEtwManifest"
           Inputs="@(_XamlEtwInput);$(WinUICodeGen);$(MSBuildThisFileFullPath)"
           Outputs="$(XamlEtwManifest)">
     <MakeDir Directories="$(XamlEtwOutput)" />
     <Exec Command="dotnet &quot;$(WinUICodeGen)&quot; etw-manifest &quot;$(_XamlEtwSource).&quot; &quot;$(XamlEtwManifest)&quot;" />
+  </Target>
+  <Target Name="CompileXamlEtwManifest" BeforeTargets="ClCompile;ResourceCompile" DependsOnTargets="GenerateXamlEtwManifest"
+          Inputs="$(XamlEtwManifest);$(MSBuildProjectFullPath);$(MSBuildThisFileFullPath);$(_XamlEtwCompiler)"
+          Outputs="@(_XamlEtwCompiledOutput)">
+    <Exec WorkingDirectory="$(XamlEtwOutput)"
+          Command="&quot;$(_XamlEtwCompiler)&quot; -um $(_XamlEtwMofOption) -p Trace &quot;$(XamlEtwManifest)&quot;" />
   </Target>
 </Project>
