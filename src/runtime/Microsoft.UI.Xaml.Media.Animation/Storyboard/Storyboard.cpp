@@ -269,6 +269,21 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
         return children.get();
     }
 
+    std::vector<Storyboard::TargetProperty> Storyboard::animation_targets(Root const& scope)
+    {
+        std::vector<Item> ancestry;
+        auto track = Track::build(get_strong().as<Item>(), scope, scope, {}, ancestry);
+        std::vector<TargetProperty> targets;
+        auto collect = [&](auto const& self, Track const& item) -> void
+        {
+            if (item.property && item.target.get())
+                targets.emplace_back(item.target, &descriptor(item.property));
+            for (auto const& child : item.children) self(self, child);
+        };
+        collect(collect, track);
+        return targets;
+    }
+
     Storyboard::~Storyboard()
     {
         trace(StoryboardOperation::Destroyed);

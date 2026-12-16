@@ -19,6 +19,8 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
         Animation::TimelineCollection Children();
         void Begin() { begin(nullptr); }
         void begin(Root const&);
+        using TargetProperty = std::pair<weak_ref<Target>, mux::runtime::Property const*>;
+        std::vector<TargetProperty> animation_targets(Root const&);
         void set_xaml_name(std::wstring_view name) noexcept
         {
             mux::runtime::name_profiled_storyboard(this, name);

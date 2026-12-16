@@ -6,6 +6,7 @@
 #include "runtime/Microsoft.UI.Xaml/Collections/TrackedVector.h"
 #include "runtime/Microsoft.UI.Xaml/DependencyObject/DependencyObject.h"
 #include "runtime/Microsoft.UI.Xaml/FrameworkElement/FrameworkElement.h"
+#include "runtime/Microsoft.UI.Xaml.Media.Animation/DoubleAnimation/DoubleAnimation.h"
 #include "runtime/Microsoft.UI.Xaml.Media.Animation/Storyboard/Storyboard.h"
 #include "runtime/Microsoft.UI.Xaml/StateTriggerBase/StateTriggerBase.h"
 #include "runtime/Microsoft.UI.Xaml/TargetPropertyPath/TargetPropertyPath.h"
@@ -178,6 +179,114 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         return box_value(text);
     }
 
+    struct StateUpdate
+    {
+        weak_ref<Xaml::DependencyObject> target;
+        Property const* key;
+        Object value;
+        bool deferred;
+    };
+
+    static void clear_state_value(VisualStateGroup::Applied const& entry)
+    {
+        if (auto target = entry.target.get())
+            get_self<DependencyObject>(target)->update(*entry.property, DependencyObject::Source::Animation, std::nullopt);
+    }
+
+    static bool apply_state_updates(Manager::Group const& group, std::vector<StateUpdate> const& updates, uint64_t revision,
+        bool immediate, std::vector<VisualStateGroup::Applied>& removals)
+    {
+        auto data = get_self<VisualStateGroup>(group);
+        auto queue = data->DispatcherQueue();
+        for (auto const& entry : std::exchange(data->applied, {}))
+        {
+            if (std::none_of(updates.begin(), updates.end(), [&](auto const& item)
+                { return item.key == entry.property && item.target.get() == entry.target.get(); }))
+            {
+                if (!immediate && entry.deferred && queue) removals.push_back(entry);
+                else clear_state_value(entry);
+            }
+            if (revision != data->revision) return false;
+        }
+        for (auto const& item : updates)
+        {
+            if (!item.target.get()) continue;
+            data->applied.push_back({ item.target, item.key, item.deferred });
+            auto apply = [item, weak = make_weak(group), revision]
+            {
+                auto group = weak.get();
+                auto target = item.target.get();
+                if (!group || !target || get_self<VisualStateGroup>(group)->revision != revision) return;
+                get_self<DependencyObject>(target)->update(*item.key, DependencyObject::Source::Animation, item.value);
+            };
+            if (immediate || !item.deferred || !queue || !queue.TryEnqueue(apply)) apply();
+            if (revision != data->revision) return false;
+        }
+        return true;
+    }
+
+    static Xaml::Media::Animation::Storyboard transition_storyboard(Manager::Element const& root, Xaml::VisualTransition const& transition,
+        VisualStateGroup const& data, std::vector<StateUpdate> const& updates, Xaml::Media::Animation::Storyboard const& destination)
+    {
+        using Story = Xaml::Media::Animation::Storyboard;
+        using Player = Xaml::Media::Animation::implementation::Storyboard;
+        auto explicitStory = transition.Storyboard();
+        auto duration = transition.GeneratedDuration();
+        if (duration.Type == DurationType::Automatic ||
+            (duration.Type == DurationType::TimeSpan && duration.TimeSpan.count() <= 0))
+            return explicitStory;
+
+        Story result;
+        Story generated;
+        generated.Duration(duration);
+        auto claims = [&](Story const& story)
+        {
+            return story ? get_self<Player>(story)->animation_targets(root) : std::vector<Player::TargetProperty>{};
+        };
+        auto explicitTargets = claims(explicitStory);
+        auto destinationTargets = claims(destination);
+        auto animate = [&](weak_ref<Xaml::DependencyObject> const& weak, Property const* key, Object const& to)
+        {
+            // The legacy VSM leaves layout-dependent values such as Width
+            // in place until the transition ends.
+            if (key != &UIElement::OpacityDescriptor) return;
+            auto target = weak.get();
+            if (!target) return;
+            auto claimed = [&](auto const& entries)
+            {
+                return std::any_of(entries.begin(), entries.end(), [&](auto const& entry)
+                    { return entry.second == key && entry.first.get() == target; });
+            };
+            if (claimed(explicitTargets) || claimed(destinationTargets)) return;
+            auto from = target.GetValue(property(*key)).try_as<double>();
+            auto value = to.try_as<double>();
+            if (!from || !value || *from == *value) return;
+
+            Xaml::Media::Animation::DoubleAnimation animation;
+            animation.From(*from);
+            animation.To(*value);
+            animation.Duration(duration);
+            animation.EasingFunction(transition.GeneratedEasingFunction());
+            Story::SetTarget(animation, target);
+            Story::SetTargetProperty(animation, L"Opacity");
+            generated.Children().Append(animation);
+        };
+        for (auto const& item : updates) animate(item.target, item.key, item.value);
+        for (auto const& item : data.applied)
+        {
+            if (item.property != &UIElement::OpacityDescriptor) continue;
+            auto target = item.target.get();
+            if (target && std::none_of(updates.begin(), updates.end(), [&](auto const& next)
+                { return next.key == item.property && next.target.get() == target; }))
+                animate(item.target, item.property, target.GetAnimationBaseValue(property(*item.property)));
+        }
+        // These timelines run together and completion waits for the longer
+        // of the generated duration and the explicit storyboard.
+        result.Children().Append(generated);
+        if (explicitStory) result.Children().Append(explicitStory);
+        return result;
+    }
+
     bool Manager::GoToStateCore(Control const& control, Element const& root, hstring const&, Group const& group,
         State const& state, bool transitions)
     {
@@ -186,8 +295,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         auto before = data->CurrentState();
         if (before == state) return true;
 
-        struct Update { Xaml::DependencyObject target; Property const* key; Object value; bool deferred; };
-        std::vector<Update> updates;
+        std::vector<StateUpdate> updates;
         auto empty = state ? com_ptr<VisualState>{} : make_self<VisualState>();
         auto next = state ? get_self<VisualState>(state) : empty.get();
         if (next->readStoryboard)
@@ -239,7 +347,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
                 auto& key = descriptor(dp);
                 auto value = converted_value(key.xbfProperty, setter.Value());
                 key.validate(value);
-                updates.push_back({ target, &key, value, !!before });
+                updates.push_back({ make_weak(target), &key, value, !!before });
             }
         for (auto const& change : next->changes)
         {
@@ -282,46 +390,12 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             }
             value = converted_value(key.xbfProperty, value);
             key.validate(value);
-            updates.push_back({ target, &key, value, change.setter && !!before });
+            updates.push_back({ make_weak(target), &key, value, change.setter && !!before });
         }
 
-        auto revision = ++data->revision;
-        RaiseCurrentStateChanging(group, before, state, control);
-        if (revision != data->revision) return false;
-        data->stop();
-        if (revision != data->revision) return false;
-        data->current.set(state);
-        // Discrete keyframes take effect synchronously. VisualState.Setters
-        // are dispatched before the change events, with removals following them.
-        auto queue = data->DispatcherQueue();
-        std::vector<VisualStateGroup::Applied> removals;
-        auto old = std::exchange(data->applied, {});
-        for (auto const& entry : old)
-        {
-            if (auto target = entry.target.get())
-                if (std::none_of(updates.begin(), updates.end(),
-                    [&](auto const& item) { return item.target == target && item.key == entry.property; }))
-                {
-                    if (entry.deferred && queue) removals.push_back(entry);
-                    else get_self<DependencyObject>(target)->update(*entry.property, DependencyObject::Source::Animation, std::nullopt);
-                }
-            if (revision != data->revision) return false;
-        }
-        for (auto const& item : updates)
-        {
-            data->applied.push_back({ make_weak(item.target), item.key, item.deferred });
-            auto apply = [item, weak = make_weak(group), revision]
-            {
-                auto group = weak.get();
-                if (!group || get_self<VisualStateGroup>(group)->revision != revision) return;
-                get_self<DependencyObject>(item.target)->update(*item.key, DependencyObject::Source::Animation, item.value);
-            };
-            if (!item.deferred || !queue || !queue.TryEnqueue(apply)) apply();
-            if (revision != data->revision) return false;
-        }
         using Story = Xaml::Media::Animation::Storyboard;
         using Player = Xaml::Media::Animation::implementation::Storyboard;
-        Story transition{ nullptr };
+        Xaml::VisualTransition selected{ nullptr };
         if (state && transitions && data->transitions.get())
         {
             int best = -1;
@@ -333,11 +407,18 @@ namespace winrt::Microsoft::UI::Xaml::implementation
                 int score = (from.empty() ? 0 : 1) + (to.empty() ? 0 : 2);
                 if (score <= best) continue;
                 best = score;
-                transition = item.Storyboard();
+                selected = item;
             }
         }
+        auto transition = selected ? transition_storyboard(root, selected, *data, updates, state.Storyboard()) : Story{ nullptr };
+        auto revision = ++data->revision;
+        RaiseCurrentStateChanging(group, before, state, control);
+        if (revision != data->revision) return false;
+        data->stop();
+        if (revision != data->revision) return false;
+        data->current.set(state);
         auto enter = [weak = make_weak(group), host = weak_ref<Control>(control), hasControl = !!control, scope = make_weak(root),
-            previous = weak_ref<State>(before), revision](auto const&, auto const&)
+            previous = weak_ref<State>(before), revision, updates = std::move(updates), immediate = !!transition](auto const&, auto const&)
         {
             auto group = weak.get();
             auto control = host.get();
@@ -346,7 +427,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             auto data = get_self<VisualStateGroup>(group);
             if (data->revision != revision) return;
             data->stop();
-            if (data->revision != revision) return;
+            std::vector<VisualStateGroup::Applied> removals;
+            if (data->revision != revision || !apply_state_updates(group, updates, revision, immediate, removals)) return;
             auto current = data->CurrentState();
             if (auto story = current ? current.Storyboard() : nullptr)
             {
@@ -355,28 +437,35 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             }
             if (data->revision == revision)
                 notify_state(group, previous.get(), current, control, L"Microsoft.UI.Xaml.VisualStateGroup.CurrentStateChanged");
+            if (!removals.empty())
+            {
+                auto clear = [group, removals = std::move(removals)]
+                {
+                    auto& applied = get_self<VisualStateGroup>(group)->applied;
+                    for (auto const& entry : removals)
+                        if (std::none_of(applied.begin(), applied.end(), [&](auto const& item)
+                            { return item.property == entry.property && item.target.get() == entry.target.get(); }))
+                            clear_state_value(entry);
+                };
+                if (!data->DispatcherQueue().TryEnqueue(UI::Dispatching::DispatcherQueuePriority::Low, clear)) clear();
+            }
         };
         if (transition)
         {
             data->running.set(transition);
             data->completion = transition.Completed(enter);
             try { get_self<Player>(transition)->begin(root); }
-            catch (...) { if (data->revision == revision) data->stop(); throw; }
+            catch (...)
+            {
+                if (data->revision == revision)
+                {
+                    data->stop();
+                    if (data->revision == revision) data->current.set(before);
+                }
+                throw;
+            }
         }
         else enter(nullptr, nullptr);
-        if (!removals.empty())
-        {
-            auto clear = [group, removals = std::move(removals)]
-            {
-                auto& current = get_self<VisualStateGroup>(group)->applied;
-                for (auto& entry : removals)
-                    if (auto target = entry.target.get())
-                        if (std::none_of(current.begin(), current.end(), [&](auto& item)
-                            { return item.target.get() == target && item.property == entry.property; }))
-                            get_self<DependencyObject>(target)->update(*entry.property, DependencyObject::Source::Animation, std::nullopt);
-            };
-            if (!queue.TryEnqueue(UI::Dispatching::DispatcherQueuePriority::Low, clear)) clear();
-        }
         return true;
     }
 }
