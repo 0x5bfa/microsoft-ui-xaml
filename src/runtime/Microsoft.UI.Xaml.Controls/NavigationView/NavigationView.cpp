@@ -148,6 +148,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     bool NavigationViewItem::has_children(Controls::NavigationViewItem const& item)
     {
         if (!item) return false;
+        if (item.HasUnrealizedChildren() || item.MenuItems().Size()) return true;
         if (auto view = get_self<NavigationViewItem>(item)->childItems.get()) return view.Count() != 0;
         if (auto source = item.MenuItemsSource())
         {
@@ -155,7 +156,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             if (auto view = source.try_as<Controls::ItemsSourceView>()) return view.Count() != 0;
             return Controls::ItemsSourceView(source).Count() != 0;
         }
-        return item.HasUnrealizedChildren() || item.MenuItems().Size() != 0;
+        return false;
     }
 
     void NavigationView::Expand(Controls::NavigationViewItem const& item)
