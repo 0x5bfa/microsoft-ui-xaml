@@ -115,6 +115,7 @@ public sealed class CandidateTests
     [DataRow("grid-partial-span")]
     [DataRow("grid-full-span")]
     [DataRow("grid-span-beyond-definitions")]
+    [DataRow("grid-definition-content-property")]
     [DataRow("easing-samples")]
     [DataRow("easing-BackEase")]
     [DataRow("easing-BounceEase")]

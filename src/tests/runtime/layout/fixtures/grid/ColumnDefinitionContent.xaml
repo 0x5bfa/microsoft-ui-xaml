@@ -1,0 +1,8 @@
+<Grid xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml'>
+  <Grid.ColumnDefinitions>
+    <ColumnDefinition>50</ColumnDefinition>
+    <ColumnDefinition>Auto</ColumnDefinition>
+    <ColumnDefinition>*</ColumnDefinition>
+    <ColumnDefinition></ColumnDefinition>
+  </Grid.ColumnDefinitions>
+</Grid>

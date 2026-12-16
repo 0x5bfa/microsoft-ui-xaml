@@ -234,4 +234,44 @@
         run(L"grid-partial-span", [&] { verify_span("CanSpanRowsAndColumns", 2, 20, true); });
         run(L"grid-full-span", [&] { verify_span("CanSpanAllRowsAndColumns", 3, 30, false); });
         run(L"grid-span-beyond-definitions", [&] { verify_span("CanSetSpanToMoreThanTotalRowsAndColumns", 4, 30, false); });
+        run(L"grid-definition-content-property", []
+        {
+            using Unit = ui::GridUnitType;
+            auto rows = load_grid_fixture("RowDefinitionContent").RowDefinitions();
+            auto columns = load_grid_fixture("ColumnDefinitionContent").ColumnDefinitions();
+            CHECK(rows.Size() == 4 && columns.Size() == 4);
+            CHECK(rows.GetAt(0).Height() == ui::GridLength{ 50, Unit::Pixel });
+            CHECK(rows.GetAt(1).Height().GridUnitType == Unit::Auto);
+            CHECK(rows.GetAt(2).Height() == ui::GridLength{ 1, Unit::Star });
+            CHECK(rows.GetAt(3).Height() == ui::GridLength{ 1, Unit::Star });
+            CHECK(columns.GetAt(0).Width() == ui::GridLength{ 50, Unit::Pixel });
+            CHECK(columns.GetAt(1).Width().GridUnitType == Unit::Auto);
+            CHECK(columns.GetAt(2).Width() == ui::GridLength{ 1, Unit::Star });
+            CHECK(columns.GetAt(3).Width() == ui::GridLength{ 1, Unit::Star });
+
+            for (auto fixture : { "ColumnDefinitionMaxAttribute", "ColumnDefinitionMaxElement" })
+            {
+                auto column = load_grid_fixture(fixture).ColumnDefinitions().GetAt(0);
+                CHECK(column.Width() == ui::GridLength{ 50, Unit::Pixel } && column.MaxWidth() == 400);
+            }
+            for (auto fixture : { "RowDefinitionMaxAttribute", "RowDefinitionMaxElement" })
+            {
+                auto row = load_grid_fixture(fixture).RowDefinitions().GetAt(0);
+                CHECK(row.Height() == ui::GridLength{ 50, Unit::Pixel } && row.MaxHeight() == 400);
+            }
+
+            for (auto fixture : { "ColumnDefinitionInvalidContent", "RowDefinitionInvalidContent" })
+            {
+                bool rejected = false;
+                try
+                {
+                    load_grid_fixture(fixture);
+                }
+                catch (hresult_error const&)
+                {
+                    rejected = true;
+                }
+                CHECK(rejected);
+            }
+        });
     }

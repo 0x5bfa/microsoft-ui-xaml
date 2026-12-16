@@ -68,7 +68,7 @@ static void CheckRun(string trx)
         "grid-negative-star-weight", "grid-zero-star-weight", "grid-empty-auto-cell",
         "grid-proportional-star-sizes", "grid-column-span-scroll-viewport", "grid-negative-span",
         "grid-zero-span", "grid-partial-span", "grid-full-span",
-        "grid-span-beyond-definitions",
+        "grid-span-beyond-definitions", "grid-definition-content-property",
         "nested-style-fixture", "hit-test-fixture", "easing-samples", "archived-xbf", "embedded-xbf", "xaml-literal-compatibility",
         "platform-enum-markup", "tab-selection", "flyout-light-dismiss", "navigation-overflow",
         "color-known-names", "color-unknown-name", "color-trailing-spaces", "color-leading-spaces", "color-surrounding-spaces",
