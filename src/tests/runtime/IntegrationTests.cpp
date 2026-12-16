@@ -395,6 +395,7 @@ namespace
     }
 
 #include "controls/ControlTreeTests.inl"
+#include "layout/StackPanelTests.inl"
 
     void text_highlight_merge_tests(auto const& run)
     {
@@ -2530,6 +2531,7 @@ int wmain(int argc, wchar_t** argv) try
     visual_transition_tests(run);
     adaptive_qualifier_tests(run);
     relative_panel_tests(run);
+    stack_panel_tests(run);
     control_tree_tests(run);
     text_highlight_merge_tests(run);
     focus_selection_tests(run);
