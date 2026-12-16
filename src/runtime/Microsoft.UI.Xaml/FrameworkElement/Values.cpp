@@ -409,6 +409,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         if (!binding || !key.writable || !key.applies(owner)) throw hresult_invalid_argument();
         auto expr = make_self<Expr>(owner, dp, binding, parent);
         expr->configure_source_trigger(owner);
+        get_self<Data::implementation::Binding>(binding)->freeze();
         if (auto previous = GetBindingExpression(dp)) get_self<Expr>(previous)->detach();
         bindings.try_emplace(&key, tracking).first->second.set(expr.as<Expression>());
         expr->refresh();
