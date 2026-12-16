@@ -4,6 +4,7 @@
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml/DebugSettings/DebugSettings.h"
 #include "runtime/Microsoft.UI.Xaml/Application/Application.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Control/Control.h"
 #include "runtime/Microsoft.UI.Xaml.Data/Binding/Binding.h"
 #include "runtime/Microsoft.UI.Xaml.Data/BindingExpression/BindingExpression.h"
 #include "runtime/Microsoft.UI.Xaml/DataContextChangedEventArgs/DataContextChangedEventArgs.h"
@@ -532,6 +533,38 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         // the Style DP or colliding with a string resource of the same name.
         auto key = box_value(TypeName{ get_class_name(element()), winrt::Windows::UI::Xaml::Interop::TypeKind::Metadata });
         if (auto value = resource_key(key)) style = value->as<Xaml::Style>();
+        if (!style)
+        {
+            if (auto control = element().try_as<Controls::Control>())
+            {
+                auto implementation = get_self<Controls::implementation::Control>(control);
+                // Some controls still use native fallback visuals because their
+                // packaged templates depend on missing XBF behavior.
+                if (auto uri = implementation->DefaultStyleResourceUri(); uri &&
+                    (control.try_as<Controls::NavigationView>() ||
+                     control.try_as<Controls::NavigationViewItem>() ||
+                     control.try_as<Controls::NavigationViewItemHeader>() ||
+                     control.try_as<Controls::Primitives::NavigationViewItemPresenter>()))
+                {
+                    if (auto dictionary = Application::default_style_resources(uri))
+                    {
+                        auto themeKey = implementation->DefaultStyleKey();
+                        if (!themeKey) themeKey = key;
+                        auto source = get_self<ResourceDictionary>(dictionary)->find(themeKey, element());
+                        // Control constructors commonly name their style with a string,
+                        // while a XAML TargetType is stored as a TypeName key.
+                        if (!source)
+                            if (auto type = themeKey.try_as<hstring>())
+                            {
+                                themeKey = box_value(TypeName{ *type, winrt::Windows::UI::Xaml::Interop::TypeKind::Metadata });
+                                source = get_self<ResourceDictionary>(dictionary)->find(themeKey, element());
+                            }
+                        if (source)
+                            style = get_self<ResourceDictionary>(source)->lookup_local(ResourceDictionary::Key::from(themeKey)).as<Xaml::Style>();
+                    }
+                }
+            }
+        }
         if (style == implicitStyle.get() && !refresh && !themedStyle) return;
         if (style) style.Seal();
         implicitStyle.set(style);

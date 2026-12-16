@@ -9,6 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
     struct NavigationViewItemPresenter : generated::NavigationViewItemPresenterT<NavigationViewItemPresenter>
     {
+        NavigationViewItemPresenter();
         Object initial(Property const&) override;
         mux::runtime::tracker_ref<Primitives::NavigationViewItemPresenterTemplateSettings> settings{ tracking };
     };

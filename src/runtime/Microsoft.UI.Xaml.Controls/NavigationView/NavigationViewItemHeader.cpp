@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InfoBar/BarResources.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/NavigationView/NavigationViewItemHeader.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/NavigationView/NavigationView.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemValues.h"
@@ -13,6 +14,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     NavigationViewItemHeader::NavigationViewItemHeader()
     {
         initialize(DefaultStyleKeyDescriptor, box_value(hstring(name_of<Controls::NavigationViewItemHeader>())));
+        initialize(DefaultStyleResourceUriDescriptor, bar_style_uri());
         initialize(IsEnabledDescriptor, box_value(false));
         initialize(IsTabStopDescriptor, box_value(false));
         initialize(HorizontalContentAlignmentDescriptor, box_value(Xaml::HorizontalAlignment::Stretch));

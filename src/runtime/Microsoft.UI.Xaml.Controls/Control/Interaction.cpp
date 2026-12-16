@@ -112,6 +112,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void Control::replaced(Property const& key, Object const& old, Object const& next)
     {
         FrameworkElement::replaced(key, old, next);
+        if (&key == &DefaultStyleKeyDescriptor || &key == &DefaultStyleResourceUriDescriptor) pendingStyle = true;
         if (&key == &IsFocusEngagedDescriptor) engagement_changed();
         if (&key == &IsFocusEngagementEnabledDescriptor && !IsFocusEngagementEnabled()) RemoveFocusEngagement();
         if (&key == &TemplateDescriptor)

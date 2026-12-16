@@ -34,6 +34,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         static void shutdown();
         static void last_window_closed();
         static Xaml::ResourceDictionary system_resources();
+        static Xaml::ResourceDictionary default_style_resources(Uri const&);
         Application();
         void Exit();
         Xaml::ResourceDictionary Resources();

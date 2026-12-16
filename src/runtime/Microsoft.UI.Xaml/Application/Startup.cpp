@@ -129,6 +129,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             std::shared_ptr<Xaml::Application> current;
             Xaml::ResourceDictionary resources{ nullptr };
             Xaml::ResourceDictionary system{ nullptr };
+            std::map<hstring, Xaml::ResourceDictionary> defaultStyles;
             std::unique_ptr<AccentColors> accent;
             ResourceManagerRequestedEventArgs::Manager manager{ nullptr };
             bool requestingManager{};
@@ -365,6 +366,34 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             throw;
         }
         return state.system;
+    }
+
+    Xaml::ResourceDictionary Application::default_style_resources(Uri const& uri)
+    {
+        auto key = uri.AbsoluteUri();
+        auto [entry, inserted] = state.defaultStyles.try_emplace(key, nullptr);
+        if (!inserted) return entry->second;
+        try
+        {
+            auto dictionary = make<ResourceDictionary>();
+            dictionary.Source(uri);
+            entry->second = dictionary;
+        }
+        catch (hresult_error const& error)
+        {
+            // A standalone host can run without the product theme payload.
+            if (error.code() != HRESULT_FROM_WIN32(ERROR_FILE_NOT_FOUND))
+            {
+                state.defaultStyles.erase(key);
+                throw;
+            }
+        }
+        catch (...)
+        {
+            state.defaultStyles.erase(key);
+            throw;
+        }
+        return entry->second;
     }
 
     void Application::shutdown()

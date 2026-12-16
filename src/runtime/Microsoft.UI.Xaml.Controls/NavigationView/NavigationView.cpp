@@ -6,6 +6,7 @@
 #include "runtime/Microsoft.UI.Xaml.Controls/ItemsControl/ItemValues.h"
 #include "runtime/Microsoft.UI.Private.Controls/MUXControlsTestHooks/ControlTrace.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ContentControl/ContentControl.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/InfoBar/BarResources.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/NavigationView/NavigationView.h"
 #include "Controls.NavigationViewBackRequestedEventArgs.mux.g.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/NavigationView/NavigationViewPaneClosingEventArgs.h"
@@ -32,6 +33,18 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     using namespace mux::runtime;
     using namespace winrt::Windows::Foundation;
+
+    NavigationView::NavigationView()
+    {
+        initialize(DefaultStyleKeyDescriptor, box_value(hstring(name_of<Controls::NavigationView>())));
+        initialize(DefaultStyleResourceUriDescriptor, bar_style_uri());
+    }
+
+    NavigationViewItem::NavigationViewItem()
+    {
+        initialize(DefaultStyleKeyDescriptor, box_value(hstring(name_of<Controls::NavigationViewItem>())));
+        initialize(DefaultStyleResourceUriDescriptor, bar_style_uri());
+    }
 
     NavigationView::Peer NavigationView::OnCreateAutomationPeer()
     {
@@ -878,6 +891,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
+    NavigationViewItemPresenter::NavigationViewItemPresenter()
+    {
+        initialize(DefaultStyleKeyDescriptor, box_value(hstring(name_of<Primitives::NavigationViewItemPresenter>())));
+        initialize(DefaultStyleResourceUriDescriptor, Controls::implementation::bar_style_uri());
+    }
+
     NavigationViewItemPresenter::Object NavigationViewItemPresenter::initial(Property const& key)
     {
         if (&key != &TemplateSettingsDescriptor) return ContentControl::initial(key);
