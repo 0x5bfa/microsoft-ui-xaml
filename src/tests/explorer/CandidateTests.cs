@@ -90,6 +90,7 @@ public sealed class CandidateTests
     [DataRow("stack-panel-spacing")]
     [DataRow("stack-panel-border-chrome")]
     [DataRow("stack-panel-content-clipping")]
+    [DataRow("stack-panel-automation-bounds")]
     [DataRow("easing-samples")]
     [DataRow("easing-BackEase")]
     [DataRow("easing-BounceEase")]

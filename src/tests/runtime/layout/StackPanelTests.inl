@@ -206,6 +206,35 @@
         check_spacing(3);
     }
 
+    void stack_panel_automation_bounds()
+    {
+        WNDCLASSW windowClass{};
+        windowClass.hInstance = GetModuleHandleW(nullptr);
+        windowClass.lpfnWndProc = DefWindowProcW;
+        windowClass.lpszClassName = L"WinUI.StackPanelAutomationTest";
+        CHECK(RegisterClassW(&windowClass));
+
+        auto hwnd = CreateWindowExW(WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW, windowClass.lpszClassName,
+            L"WinUI StackPanel test", WS_POPUP, 40, 40, 400, 400, nullptr, nullptr, windowClass.hInstance, nullptr);
+        CHECK(hwnd);
+        Host host({ 400, 400 }, hwnd, 1.0);
+        controls::StackPanel panel;
+        panel.HorizontalAlignment(ui::HorizontalAlignment::Left);
+        panel.VerticalAlignment(ui::VerticalAlignment::Top);
+        panel.Width(100);
+        panel.Height(100);
+        panel.Background(media::SolidColorBrush(winrt::Microsoft::UI::Colors::Purple()));
+        host.content(panel);
+        ui::Automation::AutomationProperties::SetName(panel, L"stackPanel");
+        ShowWindow(hwnd, SW_SHOWNOACTIVATE);
+        host.render();
+
+        test::automation::inspect_process_with_mode(hwnd, L"--stack-panel-client");
+        host.close();
+        CHECK(DestroyWindow(hwnd));
+        CHECK(UnregisterClassW(windowClass.lpszClassName, windowClass.hInstance));
+    }
+
     void stack_panel_tests(auto const& run)
     {
         auto check_uniform = [](StackOrientation orientation, std::span<StackPoint const> expected)
@@ -330,4 +359,5 @@
         run(L"stack-panel-insertion-vertical", [] { verify_stack_insertion_indexes(StackOrientation::Vertical); });
         run(L"stack-panel-insertion-horizontal", [] { verify_stack_insertion_indexes(StackOrientation::Horizontal); });
         run(L"stack-panel-dependency-properties", verify_stack_dependency_properties);
+        run(L"stack-panel-automation-bounds", stack_panel_automation_bounds);
     }

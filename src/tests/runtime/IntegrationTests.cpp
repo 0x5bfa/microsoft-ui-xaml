@@ -2466,6 +2466,11 @@ int wmain(int argc, wchar_t** argv) try
         test::automation::inspect_window(reinterpret_cast<HWND>(std::stoull(argv[2])));
         return 0;
     }
+    if (argc == 3 && std::wstring_view(argv[1]) == L"--stack-panel-client")
+    {
+        test::automation::inspect_stack_panel(reinterpret_cast<HWND>(std::stoull(argv[2])));
+        return 0;
+    }
     std::setvbuf(stdout, nullptr, _IONBF, 0);
     if (argc > 2) return 2;
     init_apartment(apartment_type::single_threaded);

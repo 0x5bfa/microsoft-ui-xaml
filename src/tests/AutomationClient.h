@@ -22,13 +22,14 @@ namespace test::automation
         }
     }
 
-    inline com_ptr<IUIAutomationElement> find_element(IUIAutomation* client, IUIAutomationElement* root, wchar_t const* id)
+    inline com_ptr<IUIAutomationElement> find_element(IUIAutomation* client, IUIAutomationElement* root,
+        wchar_t const* valueText, PROPERTYID property = UIA_AutomationIdPropertyId)
     {
         VARIANT value{};
         value.vt = VT_BSTR;
-        value.bstrVal = check_pointer(SysAllocString(id));
+        value.bstrVal = check_pointer(SysAllocString(valueText));
         com_ptr<IUIAutomationCondition> condition;
-        auto hr = client->CreatePropertyCondition(UIA_AutomationIdPropertyId, value, condition.put());
+        auto hr = client->CreatePropertyCondition(property, value, condition.put());
         VariantClear(&value);
         check_hresult(hr);
         com_ptr<IUIAutomationElement> result;
@@ -167,13 +168,30 @@ namespace test::automation
         uninit_apartment();
     }
 
+    inline void inspect_stack_panel(HWND hwnd)
+    {
+        init_apartment(apartment_type::multi_threaded);
+        {
+            auto client = create_instance<IUIAutomation>(__uuidof(CUIAutomation8));
+            com_ptr<IUIAutomationElement> root;
+            check_hresult(client->ElementFromHandle(hwnd, root.put()));
+            auto panel = find_element(client.get(), root.get(), L"stackPanel", UIA_NamePropertyId);
+
+            RECT bounds{};
+            check_hresult(panel->get_CurrentBoundingRectangle(&bounds));
+            require(bounds.right - bounds.left == 100 && bounds.bottom - bounds.top == 100);
+        }
+        uninit_apartment();
+    }
+
     // A second process keeps UI Automation's client proxies separate from the provider.
-    inline void inspect_process(HWND hwnd, bool navigation = false)
+    inline void inspect_process_with_mode(HWND hwnd, std::wstring_view mode)
     {
         wchar_t path[32768]{};
         require(GetModuleFileNameW(nullptr, path, ARRAYSIZE(path)));
-        auto arguments = std::wstring(L"\"") + path + (navigation ? L"\" --navigation-client " : L"\" --automation-client ") +
-            std::to_wstring(reinterpret_cast<uintptr_t>(hwnd));
+        auto arguments = std::wstring(L"\"") + path + L"\" ";
+        arguments += mode;
+        arguments += L" " + std::to_wstring(reinterpret_cast<uintptr_t>(hwnd));
         STARTUPINFOW startup{ sizeof(startup) };
         PROCESS_INFORMATION process{};
         check_bool(CreateProcessW(path, arguments.data(), nullptr, nullptr, FALSE, CREATE_NO_WINDOW,
@@ -198,5 +216,10 @@ namespace test::automation
         }
         DWORD exitCode{};
         require(GetExitCodeProcess(client.get(), &exitCode) && exitCode == 0);
+    }
+
+    inline void inspect_process(HWND hwnd, bool navigation = false)
+    {
+        inspect_process_with_mode(hwnd, navigation ? L"--navigation-client" : L"--automation-client");
     }
 }
