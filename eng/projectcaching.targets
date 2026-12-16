@@ -1,3 +1,4 @@
 <Project>
-  <Import Project="$(MSBuildCachePackageRoot)\build\$(MSBuildCachePackageName).targets" />
+  <Import Project="$(MSBuildCachePackageRoot)\build\$(MSBuildCachePackageName).targets"
+          Condition="'$(MSBuildCacheEnabled)' == 'true' Or Exists('$(MSBuildCachePackageRoot)\build\$(MSBuildCachePackageName).targets')" />
 </Project>

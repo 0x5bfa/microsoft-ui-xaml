@@ -17,7 +17,8 @@
     <MSBuildCacheCacheUniverse>1</MSBuildCacheCacheUniverse>
   </PropertyGroup>
 
-  <Import Project="$(MSBuildCachePackageRoot)\build\$(MSBuildCachePackageName).props" />
+  <Import Project="$(MSBuildCachePackageRoot)\build\$(MSBuildCachePackageName).props"
+          Condition="'$(MSBuildCacheEnabled)' == 'true' Or Exists('$(MSBuildCachePackageRoot)\build\$(MSBuildCachePackageName).props')" />
 
   <PropertyGroup>
     <!--
