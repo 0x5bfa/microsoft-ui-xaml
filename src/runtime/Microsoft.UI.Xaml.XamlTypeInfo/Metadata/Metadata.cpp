@@ -176,17 +176,60 @@ namespace mux::runtime::markup
         return false;
     }
 
-    static Type describe(Name name);
+    static constexpr Name tabularReferenceTypes[]
+    {
+        L"Boolean",
+        L"Double",
+        L"Int32",
+        L"Microsoft.UI.Xaml.Controls.ContentControl",
+        L"Microsoft.UI.Xaml.Controls.Control",
+        L"Microsoft.UI.Xaml.Controls.DataTemplateSelector",
+        L"Microsoft.UI.Xaml.Controls.Orientation",
+        L"Microsoft.UI.Xaml.Controls.Panel",
+        L"Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase",
+        L"Microsoft.UI.Xaml.Data.Binding",
+        L"Microsoft.UI.Xaml.DataTemplate",
+        L"Microsoft.UI.Xaml.DependencyObject",
+        L"Microsoft.UI.Xaml.GridLength",
+        L"Microsoft.UI.Xaml.Media.Brush",
+        L"Microsoft.UI.Xaml.ResourceDictionary",
+        L"Microsoft.UI.Xaml.Style",
+        L"Microsoft.UI.Xaml.UIElement",
+        L"Microsoft.UI.Xaml.Visibility",
+        L"Object",
+        L"String",
+    };
+
+    static constexpr Name tabularCompanionTypes[]
+    {
+        L"Microsoft.UI.Private.Controls.ResizeGripper",
+        L"Microsoft.UI.Private.Controls.SortIndicator",
+        L"Microsoft.UI.Private.Controls.SortIndicatorDirection",
+        L"Microsoft.UI.Xaml.XamlTypeInfo.XamlControlsTabularXamlMetaDataProvider",
+        L"Windows.Foundation.Collections.IVector`1<Microsoft.UI.Xaml.Controls.Tabular.TableViewColumn>",
+    };
+
+    static constexpr Name sortComparer = L"Microsoft.UI.Xaml.Controls.Tabular.ITableViewSortComparer";
+
+    static Type describe(Name name, bool tabular = false);
 
     struct XamlMember : implements<XamlMember, Member>
     {
-        explicit XamlMember(MemberInfo const& info) : info(info) {}
+        explicit XamlMember(MemberInfo const& info, bool tabular) : info(info), tabular(tabular) {}
         bool IsAttachable() { return info.dp && info.dp->attached; }
         bool IsDependencyProperty() { return info.dp != nullptr; }
-        bool IsReadOnly() { return info.dp ? !info.dp->writable : !info.set; }
+        bool IsReadOnly()
+        {
+            // The original provider exposed these dependency properties with
+            // setters. The dependency object still validates the actual write.
+            if (tabular && ((info.owner == L"Microsoft.UI.Xaml.Controls.Tabular.TableView" && info.name == L"Columns") ||
+                (info.owner == L"Microsoft.UI.Xaml.Controls.Tabular.TableViewColumn" && info.name == L"ActualWidth")))
+                return false;
+            return info.dp ? !info.dp->writable : !info.set;
+        }
         hstring Name() { return hstring(info.name); }
-        markup::Type TargetType() { return describe(info.owner); }
-        markup::Type Type() { return describe(info.type); }
+        markup::Type TargetType() { return describe(info.owner, tabular); }
+        markup::Type Type() { return describe(info.type, tabular); }
         Object GetValue(Object const& instance)
         {
             if (!instance) throw hresult_invalid_argument();
@@ -206,6 +249,7 @@ namespace mux::runtime::markup
             else info.set(instance, value);
         }
         MemberInfo const& info;
+        bool tabular;
     };
 
     template<class T> static Object number(hstring const& text)
@@ -221,19 +265,28 @@ namespace mux::runtime::markup
 
     struct XamlType : implements<XamlType, Type>
     {
-        explicit XamlType(Name value) : name(value), info(find(name)) {}
+        explicit XamlType(Name value, bool tabular)
+            : name(value), tabular(tabular),
+              tabularReference(tabular && std::ranges::binary_search(tabularReferenceTypes, name)),
+              info(tabularReference ? nullptr : find(name)) {}
         hstring FullName() { return hstring(name); }
         TypeName UnderlyingType()
         {
             using Kind = winrt::Windows::UI::Xaml::Interop::TypeKind;
-            return { FullName(), name.find(L'.') == Name::npos ? Kind::Primitive : Kind::Metadata };
+            bool primitive = tabularReference || (name.find(L'.') == Name::npos && !(tabular && name == L"ValueType"));
+            return { FullName(), primitive ? Kind::Primitive : Kind::Metadata };
         }
-        Type BaseType() { return info ? describe(info->parent) : nullptr; }
+        Type BaseType()
+        {
+            if (tabular && name == L"ValueType") return describe(L"Object", true);
+            return info ? describe(info->parent, tabular) : nullptr;
+        }
         bool IsConstructible() { return info && info->activate; }
         bool IsArray() { return name.ends_with(L"[]"); }
         bool IsCollection() { return info && info->add; }
         bool IsDictionary()
         {
+            if (tabular && name == L"Microsoft.UI.Xaml.Controls.Tabular.TabularControlsResources") return false;
             for (auto current = info; current; current = find(current->parent))
                 if (current->dictionary) return true;
             return false;
@@ -245,13 +298,13 @@ namespace mux::runtime::markup
             return false;
         }
         bool IsBindable() { return info != nullptr; }
-        Type ItemType() { return IsDictionary() ? describe(L"Object") : info ? describe(info->item) : nullptr; }
-        Type KeyType() { return IsDictionary() ? describe(L"Object") : nullptr; }
+        Type ItemType() { return IsDictionary() ? describe(L"Object", tabular) : info ? describe(info->item, tabular) : nullptr; }
+        Type KeyType() { return IsDictionary() ? describe(L"Object", tabular) : nullptr; }
         Type BoxedType()
         {
             constexpr Name prefix = L"Windows.Foundation.IReference`1<";
             if (!name.starts_with(prefix) || !name.ends_with(L">")) return nullptr;
-            return describe(name.substr(prefix.size(), name.size() - prefix.size() - 1));
+            return describe(name.substr(prefix.size(), name.size() - prefix.size() - 1), tabular);
         }
 
         Member GetMember(hstring const& member)
@@ -260,7 +313,8 @@ namespace mux::runtime::markup
             for (auto current = info; current; current = find(current->parent))
             {
                 auto it = index.find({ current->name, member });
-                if (it != index.end()) return make<XamlMember>(*it->second);
+                if (it != index.end()) return make<XamlMember>(*it->second, tabular);
+                if (tabular && std::ranges::binary_search(tabularReferenceTypes, current->parent)) break;
             }
             return nullptr;
         }
@@ -300,6 +354,7 @@ namespace mux::runtime::markup
             for (auto const& entry : legacyConstants)
                 if (entry.type == name && (entry.name == text || (numeric && entry.value == *numeric)))
                     return entry.box(entry.value);
+            if (tabularReference || (tabular && (name == sortComparer || name == L"ValueType"))) return nullptr;
             throw hresult_invalid_argument(FullName());
         }
         void AddToVector(Object const& instance, Object const& value)
@@ -317,13 +372,15 @@ namespace mux::runtime::markup
                 if (entry.owner == name && entry.dp) property(*entry.dp);
         }
         Name name;
+        bool tabular;
+        bool tabularReference;
         ClassInfo const* info;
     };
 
-    static Type describe(Name name)
+    static Type describe(Name name, bool tabular)
     {
         if (name.empty()) return nullptr;
-        return make<XamlType>(name);
+        return make<XamlType>(name, tabular);
     }
 
     Type resolve(Name name)
@@ -331,6 +388,25 @@ namespace mux::runtime::markup
         if (auto info = find(name)) return describe(info->name);
         for (auto const& entry : constants)
             if (entry.box && entry.type == name) return describe(entry.type);
+        return nullptr;
+    }
+
+    Type resolve_provider_type(Name name, bool tabular)
+    {
+        constexpr Name tabularNamespace = L"Microsoft.UI.Xaml.Controls.Tabular.";
+        if (!tabular) return name.starts_with(tabularNamespace) ? nullptr : resolve(name);
+
+        // Use names backed by static storage because IXamlType may outlive
+        // the hstring passed to GetXamlType.
+        for (auto type : tabularReferenceTypes)
+            if (type == name) return describe(type, true);
+        if (name == sortComparer) return describe(sortComparer, true);
+        if (name == L"ValueType") return describe(L"ValueType", true);
+        if (!name.starts_with(tabularNamespace) && !std::ranges::binary_search(tabularCompanionTypes, name))
+            return nullptr;
+        if (auto info = find(name)) return describe(info->name, true);
+        for (auto const& entry : constants)
+            if (entry.box && entry.type == name) return describe(entry.type, true);
         return nullptr;
     }
 }

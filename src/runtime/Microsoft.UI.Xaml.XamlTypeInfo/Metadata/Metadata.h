@@ -7,6 +7,7 @@ namespace mux::runtime::markup
 {
     using Type = xaml::Markup::IXamlType;
     Type resolve(std::wstring_view name);
+    Type resolve_provider_type(std::wstring_view name, bool tabular);
     bool populate(Object const& collection, Object const& item);
     void initialize();
     Object from_literal(std::wstring_view type, winrt::hstring const& text);
@@ -19,8 +20,7 @@ namespace mux::runtime::markup
         Type GetXamlType(TypeName const& name) { return GetXamlType(name.Name); }
         Type GetXamlType(winrt::hstring const& name)
         {
-            bool tabular = std::wstring_view(name).starts_with(L"Microsoft.UI.Xaml.Controls.Tabular.");
-            return tabular == Tabular ? resolve(name) : nullptr;
+            return resolve_provider_type(name, Tabular);
         }
         winrt::com_array<xaml::Markup::XmlnsDefinition> GetXmlnsDefinitions() { return {}; }
     };
