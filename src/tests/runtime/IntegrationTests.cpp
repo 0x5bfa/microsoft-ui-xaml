@@ -9,6 +9,8 @@
 #include "runtime/Microsoft.UI.Xaml.Controls/Control/Control.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/ControlTemplate/ControlTemplate.h"
 #include "runtime/Microsoft.UI.Xaml.Controls/NavigationView/NavigationView.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/Border/Border.h"
+#include "runtime/Microsoft.UI.Xaml.Controls/RelativePanel/RelativePanel.h"
 #include "runtime/Microsoft.UI.Xaml.Automation.Peers/AutomationPeer/AutomationPeer.h"
 #include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.h"
 #include "runtime/Microsoft.UI.Xaml.Input/KeyboardAccelerator/AcceleratorRouting.h"
@@ -29,6 +31,19 @@
 
 static_assert(static_cast<uint16_t>(mux::runtime::StableEventIndex::UIElement_KeyDown) == 23);
 static_assert(static_cast<uint16_t>(mux::runtime::StableEtwMethodIndex::VisualStateManager_GoToState) == 131);
+
+namespace winrt::Microsoft::UI::Xaml::Controls::implementation
+{
+    struct RelativePanelLayoutTestAccess
+    {
+        using Slot = RelativePanel::LayoutSlot;
+        static auto layout(Controls::RelativePanel const& panel, mux::runtime::Size size, bool measure,
+            std::span<Slot> slots = {})
+        {
+            return get_self<RelativePanel>(panel)->layout(size, measure, slots);
+        }
+    };
+}
 
 namespace
 {
@@ -337,6 +352,45 @@ namespace
             host.render();
             expect(group, L"State2");
         });
+    }
+
+    void relative_panel_tests(auto const& run)
+    {
+        using Panel = controls::RelativePanel;
+        using Layout = controls::implementation::RelativePanelLayoutTestAccess;
+        constexpr auto infinity = std::numeric_limits<float>::infinity();
+
+        struct FixedChild : controls::implementation::Border
+        {
+            explicit FixedChild(Size size) : naturalSize(size) {}
+            Size measure_core(Size) override { return naturalSize; }
+            Size naturalSize;
+        };
+        struct Scenario
+        {
+            Panel panel;
+            std::vector<Layout::Slot> slots;
+
+            controls::Border add(Size size)
+            {
+                auto child = make_self<FixedChild>(size).as<controls::Border>();
+                panel.Children().Append(child);
+                slots.emplace_back();
+                return child;
+            }
+            Size measure(Size available) { return Layout::layout(panel, available, true); }
+            void arrange(Rect rect)
+            {
+                CHECK(rect.X == 0 && rect.Y == 0);
+                Layout::layout(panel, { rect.Width, rect.Height }, false, slots);
+            }
+        };
+        auto check_rect = [](Rect actual, Rect expected)
+        {
+            CHECK(actual.X == expected.X && actual.Y == expected.Y &&
+                actual.Width == expected.Width && actual.Height == expected.Height);
+        };
+#include "layout/RelativePanelTests.inl"
     }
 
     void access_key_parser_tests(auto const& run)
@@ -2117,6 +2171,7 @@ int wmain(int argc, wchar_t** argv) try
     easing_function_tests(run);
     visual_transition_tests(run);
     adaptive_qualifier_tests(run);
+    relative_panel_tests(run);
     access_key_parser_tests(run);
     run(L"archived-xbf", archived_xbf);
     run(L"embedded-xbf", embedded_xbf);

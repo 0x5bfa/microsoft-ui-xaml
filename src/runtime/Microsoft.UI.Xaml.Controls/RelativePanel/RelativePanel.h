@@ -4,6 +4,7 @@
 #pragma once
 
 #include "Controls.RelativePanel.mux.g.h"
+#include <span>
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
@@ -21,6 +22,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void CornerRadiusProtected(Xaml::CornerRadius const& value) override { CornerRadius(value); }
 
     private:
-        Size layout(Size, bool);
+        friend struct RelativePanelLayoutTestAccess;
+        struct LayoutSlot { Rect measure, arrange; };
+        Size layout(Size, bool, std::span<LayoutSlot> = {});
     };
 }

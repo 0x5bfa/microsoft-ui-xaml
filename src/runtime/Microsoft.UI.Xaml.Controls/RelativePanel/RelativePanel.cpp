@@ -167,7 +167,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     RelativePanel::Size RelativePanel::MeasureOverride(Size const& available) { return layout(available, true); }
     RelativePanel::Size RelativePanel::ArrangeOverride(Size const& size) { return layout(size, false); }
 
-    RelativePanel::Size RelativePanel::layout(Size available, bool measure)
+    RelativePanel::Size RelativePanel::layout(Size available, bool measure, std::span<LayoutSlot> slots)
     {
         auto p = inset();
         float w = float(p.Left + p.Right), h = float(p.Top + p.Bottom);
@@ -232,7 +232,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             y.alignEnd = resolve(GetAlignBottomWith(item), &Node::y);
             x.center = resolve(GetAlignHorizontalCenterWith(item), &Node::x);
             y.center = resolve(GetAlignVerticalCenterWith(item), &Node::y);
-            if (expanded) return layout(available, measure);
+            if (expanded) return layout(available, measure, slots);
             x.panelStart = GetAlignLeftWithPanel(item);
             y.panelStart = GetAlignTopWithPanel(item);
             x.panelEnd = GetAlignRightWithPanel(item);
@@ -250,11 +250,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             for (auto dependency : entry.dependencies) recurse(recurse, *dependency);
             entry.x.constrain(limit.Width);
             entry.y.constrain(limit.Height);
+            if (entry.index < slots.size())
+                slots[entry.index].measure = { entry.x.start, entry.y.start, entry.x.length, entry.y.length };
             auto const& child = items[entry.index];
             if (measure) child.Measure({ std::max(0.f, entry.x.length), std::max(0.f, entry.y.length) });
             auto desired = child.DesiredSize();
             entry.x.arrange(desired.Width);
             entry.y.arrange(desired.Height);
+            if (entry.index < slots.size())
+                slots[entry.index].arrange = { entry.x.start, entry.y.start, entry.x.length, entry.y.length };
             entry.state = Node::State::Resolved;
         };
         for (auto& entry : graph) visit(visit, entry);
