@@ -15,7 +15,7 @@ param (
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..')).Path
 
 # Read the content of the test page
-$file_path = "$repoRoot\src\runtime\Microsoft.UI.Xaml.Controls\MapControl\TestUI\MapControlApiKey.cs"
+$file_path = "$repoRoot\src\tests\controls\Microsoft.UI.Xaml.Controls\MapControl\TestUI\MapControlApiKey.cs"
 $content = Get-Content -Path $file_path
 
 # Replace the tag "<AzureMapsToken>" with the provided token

@@ -91,7 +91,7 @@ These are paths for Microsoft.UI.Xaml.Controls.
 ## IScrollController
 
 - Product: \src\runtime\Microsoft.UI.Xaml.Controls.Primitives\ScrollPresenter\ScrollPresenterPrimitives.idl
-- Test: \src\runtime\Microsoft.UI.Xaml.Controls.Primitives\ScrollPresenter\TestUI\*Controller*
+- Test: \src\tests\controls\Microsoft.UI.Xaml.Controls.Primitives\ScrollPresenter\TestUI\*Controller*
 
 
 ## ScrollPresenter

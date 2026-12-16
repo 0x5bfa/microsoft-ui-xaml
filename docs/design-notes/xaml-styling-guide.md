@@ -374,7 +374,7 @@ See [Data Binding in Depth](https://learn.microsoft.com/en-us/windows/uwp/data-b
 Microsoft.UI.Xaml.Controls.DataTemplateSelector MenuItemTemplateSelector { get; set; };
 ```
 
-[NavigationViewPageDataContext.xaml](..\..\src\runtime\Microsoft.UI.Xaml.Controls\NavigationView\TestUI\Common\NavigationViewPageDataContext.xaml)
+[NavigationViewPageDataContext.xaml](..\..\src\tests\controls\Microsoft.UI.Xaml.Controls\NavigationView\TestUI\Common\NavigationViewPageDataContext.xaml)
 
 ```xml
 <muxcontrols:NavigationView

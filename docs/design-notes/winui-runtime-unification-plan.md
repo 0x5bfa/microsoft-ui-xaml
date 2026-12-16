@@ -307,7 +307,7 @@ flowchart TD
 |---|---|
 | ランタイムのファクトリ検索 | `m_muxcModule` と DLL 間の探索を撤去し、本体内で直接解決する。ファクトリを持たない型の照会でエラー情報が残らず、再帰や二重登録が起きないことを確認する。 [検索処理](../../src/runtime/Services/xcpcore.cpp) · [既存の回帰テスト](../../dxaml/test/native/external/foundation/stowed/StowedExceptionTests.cpp) |
 | 終了と再初期化 | `DeinitializeMUXC` と `DeinitializeTabular` が担う型・依存関係プロパティ・静的状態の解放を本体に統合する。共有状態を一度だけ解放し、同じプロセスで XAML を再初期化できることを確認する。 Controls の解放処理 · Tabular の解放処理 · [サンプル](../../src/samples/apps/WinUICppIsland2SampleApp/WinUICppIsland2SampleApp/MainWindow.cpp) · [テスト基盤](../../dxaml/test/infra/client/lib/WindowHelper.cpp) |
-| XBF とアクティベーション | XBF テストツールと ABI テストが本体の `DllGetActivationFactory` を使うようにする。既存の型名、取得できるインターフェイス、生成失敗時の HRESULT と出力を照合する。 [XBF テストツール](../../dxaml/test/native/isolated/tools/XbfGenerator/SampleXbfMetadataProvider.cpp) · [ABI テスト](../../src/runtime/Microsoft.UI.Xaml.Controls/AnimatedVisualPlayer/APITests/AnimatedVisualPlayerTests.cs) |
+| XBF とアクティベーション | XBF テストツールと ABI テストが本体の `DllGetActivationFactory` を使うようにする。既存の型名、取得できるインターフェイス、生成失敗時の HRESULT と出力を照合する。 [XBF テストツール](../../dxaml/test/native/isolated/tools/XbfGenerator/SampleXbfMetadataProvider.cpp) · [ABI テスト](../../src/tests/controls/Microsoft.UI.Xaml.Controls/AnimatedVisualPlayer/APITests/AnimatedVisualPlayerTests.cs) |
 | 配布とテスト環境 | マニフェスト、アプリの依存ファイル、インストール時のハッシュ比較を本体にそろえる。新規配布と上書き更新の両方で、旧 DLL がなくても全対象型を生成できることを確認する。 [テストアプリ](../../controls/test/MUXControlsTestApp/Common.targets) · [インストール判定](../../controls/test/testinfra/MUXTestInfra/TestAppInstallHelper.cs) · [アクティベーションテスト](../../dxaml/test/native/external/activation/ActivationTests.cpp) |
 | 計測・開発ツール | WinUIProfiler の `-MuxcPath` 必須指定、別 DLL のコピーとハッシュ検査、ランチャーの個別転送を解消する。PGO、カバレッジ、デバッガー、関連手順も本体を一度だけ扱うように更新する。 [プロファイラー](../../eng/scripts/tools/WinUIProfiler/scripts/Profile-App.ps1) · [ランチャー](../../eng/scripts/tools/WinUIProfiler/WinUIProfiler.Launcher/Redirect.cpp) · [PGO](../../eng/ci/helix/scripts/RunPGOWorkitems.cmd) · [カバレッジ](../../docs/testing/code-coverage.md) |
 
@@ -348,7 +348,7 @@ Charts は WinUIDetails からビルド済みの DLL として提供される。
 |---|---|
 | [Button の生成と外部派生](../../dxaml/test/native/external/controls/button/ButtonIntegrationTests.cpp) | 通常生成、XAML/XBF、内部生成で同じ実装を使う。親が保持する間の `IUnknown` と弱参照が安定し、外部派生では外側に `IWeakReferenceSource` がない場合も集約の契約を守る。公開オーバーライドから基底を一度だけ呼び出せる。 |
 | `Button.Flyout` と入力 | XAML/XBF で設定した値を WinRT で取得でき、逆方向も一致する。ポインター、キーボード、UI Automation で `Click` とコマンドが重複せず、Flyout の再表示抑止と `AppBarButton` のオーバーライドが機能する。 |
-| [NavigationView](../../src/runtime/Microsoft.UI.Xaml.Controls/NavigationView/NavigationView_ApiTests/NavigationViewTests.cs) | テンプレート再適用と計測が共通基底を通る。選択変更と `ItemInvoked` が正しい引数を届け、古いテンプレートの参照を解放できる。 |
+| [NavigationView](../../src/tests/controls/Microsoft.UI.Xaml.Controls/NavigationView/NavigationView_ApiTests/NavigationViewTests.cs) | テンプレート再適用と計測が共通基底を通る。選択変更と `ItemInvoked` が正しい引数を届け、古いテンプレートの参照を解放できる。 |
 | [マネージド側の寿命](../../dxaml/test/managed/Lifetime/LifetimeTests.cs)と[追跡ハンドル](../../dxaml/test/native/external/framework/lifetime/abi_tests/TrackerHandleIntegrationTests.cpp) | C# の `Click` ハンドラーが親をキャプチャしても、ツリーに接続中は呼び出せる。ツリーと外部参照を外すと循環参照を回収できる。追跡ハンドルの所有者と有効期間も確認する。 |
 | 投影と参照数 | C# の `new`、WinRT メソッドの戻り値、外部派生を別々に試す。ネイティブ側だけが保持する間は `Grid.Tag` を取得でき、保持解除後は循環を回収できる。計測の直前、直後、計測中に最後の外部参照が外れても早期回収や二重破棄が起きない。 |
 | [弱参照と最終解放](../../dxaml/xcp/components/lifetime/unittests/WeakReferenceUnitTests.cpp) | 公開型と実装型の両方で、一時切断から復帰でき、最終解放後は新旧の弱参照が失効する。初期化失敗、別スレッドからの解放、`QueryInterface` への再入、通知拒否と終了処理の競合で登録が残らず、破棄は各 1 回となる。ブラシの再公開で古い弱参照が復活しない。 |
