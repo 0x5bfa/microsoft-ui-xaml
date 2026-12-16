@@ -4,22 +4,13 @@
 #pragma once
 
 #include "runtime/Microsoft.UI.Xaml/Resources/Strings.h"
-#include <winrt/Microsoft.UI.Xaml.Settings.h>
+#include "runtime/Microsoft.UI.Xaml.Settings/XamlOptionalChanges/XamlOptionalChanges.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     inline winrt::Windows::Foundation::Uri bar_style_uri()
     {
-        bool optimized{};
-        // The optimized projection calls directly into the local implementation.
-        // Keep the default dictionary until this component is part of the runtime.
-#if __has_include("runtime/XamlOptionalChanges/XamlOptionalChanges.h")
-        try
-        {
-            optimized = Settings::XamlOptionalChanges::IsChangeEnabled(Settings::XamlChangeId::DefaultStyleOptimizations);
-        }
-        catch (hresult_error const&) {}
-#endif
+        const bool optimized = Settings::implementation::XamlOptionalChanges::IsChangeEnabled(Settings::XamlChangeId::DefaultStyleOptimizations);
         return winrt::Windows::Foundation::Uri(optimized ?
             L"ms-appx:///Microsoft.UI.Xaml/Themes/generic_perf2026.xaml" : L"ms-appx:///Microsoft.UI.Xaml/Themes/generic.xaml");
     }
