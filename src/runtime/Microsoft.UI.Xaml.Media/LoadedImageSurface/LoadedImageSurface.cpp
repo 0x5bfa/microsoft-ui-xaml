@@ -3,7 +3,7 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Media/LoadedImageSurface/LoadedImageSurface.h"
-#include "runtime/Microsoft.UI.Xaml.Media/ImageSource/WicColor.h"
+#include "runtime/Microsoft.UI.Xaml.Media/ImageSource/WicTransforms.h"
 #include "runtime/Microsoft.UI.Xaml.Media/LoadedImageSourceLoadCompletedEventArgs/LoadedImageSourceLoadCompletedEventArgs.h"
 #include "runtime/Microsoft.UI.Xaml.Media/CompositionTarget/CompositionTarget.h"
 #include "runtime/Microsoft.UI.Xaml.Media/WindowsXamlManager/WindowsXamlManager.h"
@@ -78,6 +78,9 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
         UINT width{}, height{};
         check_hresult(frame->GetSize(&width, &height));
         if (!width || !height) throw_hresult(WINCODEC_ERR_BADIMAGE);
+        auto orientation = mux::runtime::wic_image_orientation(*frame.get());
+        auto swapDimensions = mux::runtime::wic_swaps_dimensions(orientation);
+        if (swapDimensions) std::swap(width, height);
 
         // A zero limit leaves that dimension unconstrained. Round the limits
         // up to physical pixels before computing the common downscale ratio.
@@ -96,10 +99,13 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
         {
             com_ptr<IWICBitmapScaler> scaler;
             check_hresult(factory->CreateBitmapScaler(scaler.put()));
-            check_hresult(scaler->Initialize(frame.get(), result.width, result.height, WICBitmapInterpolationModeFant));
+            auto targetWidth = result.width;
+            auto targetHeight = result.height;
+            if (swapDimensions) std::swap(targetWidth, targetHeight);
+            check_hresult(scaler->Initialize(frame.get(), targetWidth, targetHeight, WICBitmapInterpolationModeFant));
             pixels = scaler.as<IWICBitmapSource>();
         }
-        auto converted = mux::runtime::convert_wic_pixels(*factory.get(), *frame.get(), *pixels.get());
+        auto converted = mux::runtime::convert_wic_pixels(*factory.get(), *frame.get(), *pixels.get(), orientation);
         uint32_t bytes = result.width * result.height * 4;
         result.pixels = streams::Buffer(bytes);
         result.pixels.Length(bytes);

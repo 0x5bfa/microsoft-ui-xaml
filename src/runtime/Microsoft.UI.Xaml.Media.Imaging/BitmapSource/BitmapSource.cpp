@@ -4,13 +4,38 @@
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Media.Imaging/BitmapSource/BitmapSource.h"
 #include "runtime/Microsoft.UI.Xaml.Media/ImageSource/ImageSource.h"
-#include "runtime/Microsoft.UI.Xaml.Media/ImageSource/WicColor.h"
+#include "runtime/Microsoft.UI.Xaml.Media/ImageSource/WicTransforms.h"
 #include "thirdparty/TinyRGB/TinyRGB.h"
 #include "XamlEtw.h"
+#include <propkey.h>
 #include <shcore.h>
 
 namespace mux::runtime
 {
+    WICBitmapTransformOptions wic_image_orientation(IWICBitmapFrameDecode& frame) noexcept
+    {
+        winrt::com_ptr<IWICMetadataQueryReader> metadata;
+        if (FAILED(frame.GetMetadataQueryReader(metadata.put()))) return WICBitmapTransformRotate0;
+
+        PROPVARIANT property{};
+        auto status = metadata->GetMetadataByName(L"System.Photo.Orientation", &property);
+        auto orientation = SUCCEEDED(status) && property.vt == VT_UI2 ? property.uiVal : PHOTO_ORIENTATION_NORMAL;
+        PropVariantClear(&property);
+        switch (orientation)
+        {
+        case PHOTO_ORIENTATION_FLIPHORIZONTAL: return WICBitmapTransformFlipHorizontal;
+        case PHOTO_ORIENTATION_ROTATE180: return WICBitmapTransformRotate180;
+        case PHOTO_ORIENTATION_FLIPVERTICAL: return WICBitmapTransformFlipVertical;
+        case PHOTO_ORIENTATION_TRANSPOSE:
+            return WICBitmapTransformOptions(WICBitmapTransformRotate90 | WICBitmapTransformFlipVertical);
+        case PHOTO_ORIENTATION_ROTATE270: return WICBitmapTransformRotate90;
+        case PHOTO_ORIENTATION_TRANSVERSE:
+            return WICBitmapTransformOptions(WICBitmapTransformRotate270 | WICBitmapTransformFlipVertical);
+        case PHOTO_ORIENTATION_ROTATE90: return WICBitmapTransformRotate270;
+        default: return WICBitmapTransformRotate0;
+        }
+    }
+
     static winrt::com_ptr<IWICColorTransform> wic_color_transform(
         IWICImagingFactory& factory, IWICBitmapFrameDecode& frame, IWICBitmapSource& pixels) noexcept
     {
@@ -50,15 +75,23 @@ namespace mux::runtime
     }
 
     winrt::com_ptr<IWICBitmapSource> convert_wic_pixels(
-        IWICImagingFactory& factory, IWICBitmapFrameDecode& frame, IWICBitmapSource& pixels)
+        IWICImagingFactory& factory, IWICBitmapFrameDecode& frame, IWICBitmapSource& pixels,
+        WICBitmapTransformOptions orientation)
     {
-        if (auto transform = wic_color_transform(factory, frame, pixels))
-            return transform.as<IWICBitmapSource>();
-
-        // Unsupported or malformed color profiles fall back to format conversion.
         winrt::com_ptr<IWICBitmapSource> converted;
-        winrt::check_hresult(WICConvertBitmapSource(GUID_WICPixelFormat32bppPBGRA, &pixels, converted.put()));
-        return converted;
+        if (auto transform = wic_color_transform(factory, frame, pixels))
+            converted = transform.as<IWICBitmapSource>();
+        else
+        {
+            // Unsupported or malformed color profiles fall back to format conversion.
+            winrt::check_hresult(WICConvertBitmapSource(GUID_WICPixelFormat32bppPBGRA, &pixels, converted.put()));
+        }
+
+        if (orientation == WICBitmapTransformRotate0) return converted;
+        winrt::com_ptr<IWICBitmapFlipRotator> oriented;
+        winrt::check_hresult(factory.CreateBitmapFlipRotator(oriented.put()));
+        winrt::check_hresult(oriented->Initialize(converted.get(), orientation));
+        return oriented.as<IWICBitmapSource>();
     }
 }
 
@@ -126,6 +159,9 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
         UINT width{}, height{};
         check_hresult(frame->GetSize(&width, &height));
         if (requestedWidth < 0 || requestedHeight < 0 || !width || !height) throw hresult_invalid_argument();
+        auto orientation = mux::runtime::wic_image_orientation(*frame.get());
+        auto swapDimensions = mux::runtime::wic_swaps_dimensions(orientation);
+        if (swapDimensions) std::swap(width, height);
         com_ptr<IWICBitmapSource> pixels = frame.as<IWICBitmapSource>();
         if (requestedWidth || requestedHeight)
         {
@@ -136,12 +172,14 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
             result.first = allocate(scaledWidth, scaledHeight);
             com_ptr<IWICBitmapScaler> scaler;
             check_hresult(factory->CreateBitmapScaler(scaler.put()));
-            check_hresult(scaler->Initialize(frame.get(), result.first.width, result.first.height,
-                WICBitmapInterpolationModeFant));
+            auto targetWidth = result.first.width;
+            auto targetHeight = result.first.height;
+            if (swapDimensions) std::swap(targetWidth, targetHeight);
+            check_hresult(scaler->Initialize(frame.get(), targetWidth, targetHeight, WICBitmapInterpolationModeFant));
             pixels = scaler.as<IWICBitmapSource>();
         }
         else result.first = allocate(width, height);
-        auto converted = mux::runtime::convert_wic_pixels(*factory.get(), *frame.get(), *pixels.get());
+        auto converted = mux::runtime::convert_wic_pixels(*factory.get(), *frame.get(), *pixels.get(), orientation);
         auto& bitmap = result.first;
         check_hresult(converted->CopyPixels(nullptr, bitmap.width * 4, bitmap.pixels.Length(), bitmap.pixels.data()));
         return result;
