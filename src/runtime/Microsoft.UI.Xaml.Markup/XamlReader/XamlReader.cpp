@@ -19,6 +19,8 @@
 #include "runtime/Microsoft.UI.Xaml/VisualState/VisualState.h"
 #include "runtime/Microsoft.UI.Xaml/VisualStateGroup/VisualStateGroup.h"
 #include <winrt/Microsoft.UI.Xaml.Documents.h>
+#include <charconv>
+#include <cmath>
 
 namespace mux::runtime::markup::syntax
 {
@@ -33,6 +35,52 @@ namespace mux::runtime::markup::syntax
         using Resources = std::vector<weak_ref<Dictionary>>;
         using Uri = winrt::Windows::Foundation::Uri;
         using Map = winrt::Windows::Foundation::Collections::IMap<Object, Object>;
+        using xaml::Controls::ColumnDefinition;
+        using xaml::Controls::ColumnDefinitionCollection;
+        using xaml::Controls::RowDefinition;
+        using xaml::Controls::RowDefinitionCollection;
+
+        bool is_grid_definition_collection(Type const& type)
+        {
+            if (!type) return false;
+            auto name = type.FullName();
+            return name == name_of<ColumnDefinitionCollection>() || name == name_of<RowDefinitionCollection>();
+        }
+
+        std::vector<xaml::GridLength> grid_lengths(Text text)
+        {
+            constexpr auto invalid = L"Invalid grid definition collection";
+            if (text.empty() || text.ends_with(L',')) throw hresult_invalid_argument(invalid);
+
+            std::vector<xaml::GridLength> lengths;
+            while (!text.empty())
+            {
+                auto comma = text.find(L',');
+                auto item = trim(text.substr(0, comma));
+                if (item.empty() && comma != Text::npos) throw hresult_invalid_argument(invalid);
+                if (item.size() == 4 && CompareStringOrdinal(item.data(), 4, L"Auto", 4, TRUE) == CSTR_EQUAL)
+                    lengths.push_back({ 1., xaml::GridUnitType::Auto });
+                else
+                {
+                    auto unit = item.ends_with(L'*') ? xaml::GridUnitType::Star : xaml::GridUnitType::Pixel;
+                    if (unit == xaml::GridUnitType::Star) item.remove_suffix(1);
+                    float value = 1.f;
+                    // The legacy grid converter reads the numeric prefix and keeps 1 for a blank final entry.
+                    if (!item.empty())
+                    {
+                        if (item.starts_with(L'+')) item.remove_prefix(1);
+                        auto digits = to_string(item);
+                        auto parsed = std::from_chars(digits.data(), digits.data() + digits.size(), value);
+                        if (parsed.ec != std::errc{} || !std::isfinite(value) || value < 0)
+                            throw hresult_invalid_argument(invalid);
+                    }
+                    lengths.push_back({ value, unit });
+                }
+                if (comma == Text::npos) break;
+                text.remove_prefix(comma + 1);
+            }
+            return lengths;
+        }
 
         struct Builder : Schema
         {
@@ -206,6 +254,31 @@ namespace mux::runtime::markup::syntax
             void write_text(Object const& target, Member const& member, Node const& node, hstring const& text)
             {
                 auto type = member.Type();
+                if (is_grid_definition_collection(type) && member.IsReadOnly())
+                {
+                    auto lengths = grid_lengths(text);
+                    auto definitions = member.GetValue(target);
+                    if (auto columns = definitions.try_as<ColumnDefinitionCollection>())
+                    {
+                        for (auto length : lengths)
+                        {
+                            ColumnDefinition column;
+                            column.Width(length);
+                            columns.Append(column);
+                        }
+                    }
+                    else
+                    {
+                        auto rows = definitions.as<RowDefinitionCollection>();
+                        for (auto length : lengths)
+                        {
+                            RowDefinition row;
+                            row.Height(length);
+                            rows.Append(row);
+                        }
+                    }
+                    return;
+                }
                 if (auto setter = target.try_as<xaml::Setter>(); setter && setter.Property() && member.Name() == L"Value")
                     type = target_member(setter.Property()).Type();
                 assign(target, member, convert(type, text, *node.scope));
@@ -511,7 +584,19 @@ namespace mux::runtime::markup::syntax
                             continue;
                         }
                         auto field = member(info, *child->scope, child->name);
-                        if (replacements.contains(member_key(field))) continue;
+                        auto key = member_key(field);
+                        if (replacements.contains(key)) continue;
+                        if (field.IsReadOnly() && is_grid_definition_collection(field.Type()))
+                        {
+                            if (written.contains(key)) throw hresult_invalid_argument(L"Duplicate property '" + key + L"'");
+                            if (child->children.size() == 1 && child->children.front()->is_text())
+                            {
+                                auto const& item = *child->children.front();
+                                position = item.position;
+                                write_text(result, field, item, item.text);
+                                continue;
+                            }
+                        }
                         for (auto const& item : child->children) content(result, field, *item, written);
                     }
                     else if (result.try_as<xaml::FrameworkTemplate>())

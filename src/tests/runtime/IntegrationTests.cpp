@@ -533,6 +533,42 @@ namespace
         return ui::Markup::XamlReader::Load(to_hstring(markup)).as<ui::FrameworkElement>();
     }
 
+    void grid_definition_markup()
+    {
+        using Unit = ui::GridUnitType;
+        auto grid = ui::Markup::XamlReader::Load(LR"(
+            <Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                  ColumnDefinitions="100, Auto, *">
+                <Grid.RowDefinitions>25, 2*</Grid.RowDefinitions>
+            </Grid>)").as<controls::Grid>();
+        auto columns = grid.ColumnDefinitions();
+        auto rows = grid.RowDefinitions();
+        CHECK(columns.Size() == 3 && rows.Size() == 2);
+        CHECK(columns.GetAt(0).Width() == ui::GridLength{ 100., Unit::Pixel });
+        CHECK(columns.GetAt(1).Width() == ui::GridLength{ 1., Unit::Auto });
+        CHECK(columns.GetAt(2).Width() == ui::GridLength{ 1., Unit::Star });
+        CHECK(rows.GetAt(0).Height() == ui::GridLength{ 25., Unit::Pixel });
+        CHECK(rows.GetAt(1).Height() == ui::GridLength{ 2., Unit::Star });
+
+        auto withBlank = ui::Markup::XamlReader::Load(LR"(
+            <Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                  ColumnDefinitions="100px, "/>)").as<controls::Grid>();
+        CHECK(withBlank.ColumnDefinitions().Size() == 2);
+        CHECK(withBlank.ColumnDefinitions().GetAt(0).Width() == ui::GridLength{ 100., Unit::Pixel });
+        CHECK(withBlank.ColumnDefinitions().GetAt(1).Width() == ui::GridLength{ 1., Unit::Pixel });
+
+        for (auto markup : {
+            LR"(<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" ColumnDefinitions="100,"/>)",
+            LR"(<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" ColumnDefinitions="100"><Grid.ColumnDefinitions><ColumnDefinition Width="30"/></Grid.ColumnDefinitions></Grid>)",
+            LR"(<ListView xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Items="'Hello', 'world'"/>)" })
+        {
+            hresult result{};
+            try { ui::Markup::XamlReader::Load(markup); }
+            catch (hresult_error const& error) { result = error.code(); }
+            CHECK(static_cast<uint32_t>(result) == 0x802B000A);
+        }
+    }
+
     void path_fixture()
     {
         auto panel = load_fixture("fixtures/Path.xaml").as<controls::StackPanel>();
@@ -1583,6 +1619,7 @@ int wmain(int argc, wchar_t** argv) try
     run(L"layout", []
     {
         layout();
+        grid_definition_markup();
         animation_values();
         coordinate_space();
         panel_layout();
