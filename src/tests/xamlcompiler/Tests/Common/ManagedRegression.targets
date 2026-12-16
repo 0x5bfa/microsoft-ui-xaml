@@ -12,19 +12,24 @@
 
   <Target Name="UseManagedRegressionReferenceAssembly" BeforeTargets="MarkupCompilePass1;MarkupCompilePass2">
     <ItemGroup>
-      <_ManagedRegressionWinUIProjection Include="@(ReferencePath)"
-                                        Condition="'$(UseWinUIRegressionProjectionProject)' == 'true' and '%(ReferencePath.Filename)%(ReferencePath.Extension)' == 'Microsoft.WinUI.dll'" />
+      <_ManagedRegressionProjectionForwarder Include="@(ReferencePath)"
+          Condition="'%(ReferencePath.CsWinRTGenerateReferenceProjection)' == 'true' and '%(ReferencePath.ReferenceAssembly)' != ''" />
+      <_ManagedRegressionProjectionReference Include="@(_ManagedRegressionProjectionForwarder->'%(ReferenceAssembly)')" />
+      <ReferencePath Remove="@(_ManagedRegressionProjectionForwarder)" />
+      <ReferencePath Include="@(_ManagedRegressionProjectionReference)" />
+    </ItemGroup>
+    <ItemGroup Condition="'$(UseWinUIRegressionProjectionProject)' != 'true'">
       <ReferencePath Remove="$(WinUIRegressionProjection)Microsoft.WinUI.dll;$(WinUIRegressionProjection)ref\Microsoft.WinUI.dll" />
       <ReferencePath Include="$(WinUIRegressionProjection)ref\Microsoft.WinUI.dll" />
     </ItemGroup>
   </Target>
 
-  <!-- The interop generator reads the projection's forwarder after XAML has read its reference assembly. -->
+  <!-- Restore the projection forwarders for the interop generator after XAML has read the reference assemblies. -->
   <Target Name="RestoreManagedRegressionProjectionReference" AfterTargets="MarkupCompilePass2"
-          Condition="'$(UseWinUIRegressionProjectionProject)' == 'true'">
+          Condition="'@(_ManagedRegressionProjectionForwarder)' != ''">
     <ItemGroup>
-      <ReferencePath Remove="$(WinUIRegressionProjection)ref\Microsoft.WinUI.dll" />
-      <ReferencePath Include="@(_ManagedRegressionWinUIProjection)" />
+      <ReferencePath Remove="@(_ManagedRegressionProjectionReference)" />
+      <ReferencePath Include="@(_ManagedRegressionProjectionForwarder)" />
     </ItemGroup>
   </Target>
 

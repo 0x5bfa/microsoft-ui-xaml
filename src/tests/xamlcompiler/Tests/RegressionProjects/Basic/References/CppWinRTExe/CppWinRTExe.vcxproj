@@ -6,21 +6,10 @@
     <ProjectGuid>{5704c418-f504-4b54-af95-f02a76a3b11e}</ProjectGuid>
     <ProjectName>CppWinRTExe</ProjectName>
     <RootNamespace>CppWinRTExe</RootNamespace>
-    <!--
-      Win32 desktop app model. AppContainerApplication=false is what makes the produced
-      binary a desktop app; the AppContainer ("WinUI 3 in UWP") app model is not supported.
-      ApplicationType selects the C++ toolset flavor that provides WinRT metadata, XAML and
-      MSIX support - it is required by every C++/WinRT XAML project in this repo and does
-      not by itself imply an app container.
-    -->
     <AppContainerApplication>false</AppContainerApplication>
-    <DesktopCompatible>true</DesktopCompatible>
-    <ApplicationType>Windows Store</ApplicationType>
-    <ApplicationTypeRevision>10.0</ApplicationTypeRevision>
   </PropertyGroup>
 
-  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
-  <Import Project="$(CommonFilesPath)AppPreamble.cpp.props" />
+  <Import Project="..\..\..\..\Common\NativeRegression.props" />
 
   <ItemGroup>
     <ClInclude Include="App.h">
@@ -69,11 +58,26 @@
          covers the managed consumer. -->
     <ProjectReference Include="..\CppWinRTComponent\CppWinRTComponent.vcxproj">
       <Project>{7c8d2b51-b3c2-490c-859e-13ff73ae618f}</Project>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
     </ProjectReference>
     <ProjectReference Include="..\CSharpWinrtComponent\CSharpWinrtComponent.csproj">
       <Project>{67ef82c8-21a5-411b-bb01-3a706affceec}</Project>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
     </ProjectReference>
   </ItemGroup>
 
-  <Import Project="$(CommonFilesPath)AppPostamble.cpp.props" />
+  <Import Project="..\..\..\..\Common\NativeRegression.targets" />
+
+  <Target Name="CopyReferencedComponentXbf" AfterTargets="CopyFilesToOutputDirectory">
+    <ItemGroup>
+      <ReferencedComponentXbf Include="$(WinUIBin)CppWinRTComponent\CppWinRTUserControlFromWinRTComponent.xbf"
+                             TargetPath="CppWinRTComponent\CppWinRTUserControlFromWinRTComponent.xbf" />
+      <ReferencedComponentXbf Include="$(WinUIBin)CSharpWinrtComponent\CSharpWinrtComponent\CSharpUserControlFromProjectWinrtComponent.xbf"
+                             TargetPath="CSharpWinrtComponent\CSharpUserControlFromProjectWinrtComponent.xbf" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ReferencedComponentXbf)"
+          DestinationFiles="@(ReferencedComponentXbf->'$(OutDir)%(TargetPath)')" SkipUnchangedFiles="true">
+      <Output TaskParameter="CopiedFiles" ItemName="FileWrites" />
+    </Copy>
+  </Target>
 </Project>

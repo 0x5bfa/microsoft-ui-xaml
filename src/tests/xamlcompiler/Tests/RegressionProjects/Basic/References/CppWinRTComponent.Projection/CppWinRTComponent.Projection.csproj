@@ -1,29 +1,43 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <!-- Copyright (c) Microsoft Corporation.
  Licensed under the MIT License. -->
-<Project Sdk="Microsoft.NET.Sdk">
-  <Sdk Name="Microsoft.Build.CentralPackageVersions" Version="2.0.1" />
-  <Import Project="$(CommonFilesPath)ClassLibraryPreamble.cs.props" />
+<Project>
+  <PropertyGroup>
+    <UseWinUIRegressionProjectionProject>true</UseWinUIRegressionProjectionProject>
+  </PropertyGroup>
+  <Import Project="..\..\..\..\Common\ManagedRegression.props" />
 
   <PropertyGroup>
     <!-- Generate the C#/WinRT projection for this component's namespace only. -->
     <CSWinRTIncludes>CppWinRTComponent</CSWinRTIncludes>
+    <CsWinRTGenerateReferenceProjection>true</CsWinRTGenerateReferenceProjection>
+    <CsWinRTGenerateInteropAssembly>false</CsWinRTGenerateInteropAssembly>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.Windows.CsWinRT" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <!-- Supplies CppWinRTComponent.winmd as a cswinrt input. CsWinRT's
-         CsWinRTRemoveWinMDReferences target moves it out of the C# reference set, which is
-         what keeps .NET 5+ consumers from hitting NETSDK1130. -->
-    <ProjectReference Include="..\CppWinRTComponent\CppWinRTComponent.vcxproj">
+    <!-- Visual Studio MSBuild builds the native component. The dotnet build consumes its outputs. -->
+    <ProjectReference Include="..\CppWinRTComponent\CppWinRTComponent.vcxproj" Condition="'$(MSBuildRuntimeType)' != 'Core'">
       <Project>{7c8d2b51-b3c2-490c-859e-13ff73ae618f}</Project>
       <Name>CppWinRTComponent</Name>
+      <SkipGetTargetFrameworkProperties>true</SkipGetTargetFrameworkProperties>
       <!-- The winmd is an implementation detail of this projection. Without PrivateAssets it flows
            transitively to managed consumers, which then fail with NETSDK1130. -->
       <PrivateAssets>all</PrivateAssets>
     </ProjectReference>
+    <!-- Make this WinMD available to the consuming application's merged projection generator. -->
+    <CsWinRTInputs Include="$(WinUIBin)CppWinRTComponent\CppWinRTComponent.winmd" />
+    <None Include="$(WinUIBin)CppWinRTComponent\CppWinRTComponent.dll" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(WinUIBin)CppWinRTComponent\CppWinRTUserControlFromWinRTComponent.xbf"
+          Link="CppWinRTComponent\CppWinRTUserControlFromWinRTComponent.xbf" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+
+  <Import Project="..\..\..\..\Common\ManagedRegression.targets" />
+
+  <Target Name="AddProjectionContractWinMDs" BeforeTargets="CsWinRTPrepareProjection"
+          DependsOnTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <CsWinRTInputs Include="$([MSBuild]::ValueOrDefault('%(ReferencePath.CsWinRTInputs)', '').Split(';'))"
+                     Condition="'%(ReferencePath.CsWinRTInputs)' != ''" />
+    </ItemGroup>
+  </Target>
 </Project>
