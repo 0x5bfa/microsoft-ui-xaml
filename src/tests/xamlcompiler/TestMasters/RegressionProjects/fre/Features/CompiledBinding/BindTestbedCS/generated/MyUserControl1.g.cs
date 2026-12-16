@@ -14,7 +14,7 @@ namespace BindTestbed
         global::Microsoft.UI.Xaml.Controls.UserControl, 
         global::Microsoft.UI.Xaml.Markup.IComponentConnector
     {
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private static class XamlBindingSetters
         {
@@ -28,7 +28,7 @@ namespace BindTestbed
             }
         };
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private partial class MyUserControl1_obj1_Bindings :
             global::Microsoft.UI.Xaml.Markup.IComponentConnector,
@@ -53,13 +53,13 @@ namespace BindTestbed
                 switch(connectionId)
                 {
                     case 5: // MyUserControl1.xaml line 33
-                        this.obj5 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj5 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     default:
                         break;
                 }
             }
-                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
                         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
                         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target) 
                         {
@@ -95,7 +95,7 @@ namespace BindTestbed
             {
                 if (newDataRoot != null)
                 {
-                    this.dataRoot = global::WinRT.CastExtensions.As<global::BindTestbed.MyUserControl1>(newDataRoot);
+                    this.dataRoot = (global::BindTestbed.MyUserControl1)newDataRoot;
                     return true;
                 }
                 return false;
@@ -135,7 +135,7 @@ namespace BindTestbed
         /// <summary>
         /// Connect()
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         public void Connect(int connectionId, object target)
         {
@@ -143,7 +143,7 @@ namespace BindTestbed
             {
             case 4: // MyUserControl1.xaml line 22
                 {
-                    global::Microsoft.UI.Xaml.Controls.TextBlock element4 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                    global::Microsoft.UI.Xaml.Controls.TextBlock element4 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                     ((global::Microsoft.UI.Xaml.Controls.TextBlock)element4).Tapped += this.aLazyTextBlock_Tapped;
                 }
                 break;
@@ -157,7 +157,7 @@ namespace BindTestbed
         /// <summary>
         /// GetBindingConnector(int connectionId, object target)
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target)
         {

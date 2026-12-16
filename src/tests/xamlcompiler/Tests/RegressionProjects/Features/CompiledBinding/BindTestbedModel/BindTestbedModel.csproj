@@ -1,13 +1,21 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <!-- Copyright (c) Microsoft Corporation.
  Licensed under the MIT License. -->
-<Project Sdk="Microsoft.NET.Sdk">
-  <Sdk Name="Microsoft.Build.CentralPackageVersions" Version="2.0.1" />
-  <Import Project="$(CommonFilesPath)RuntimeComponentPreamble.cs.props" />
+<Project>
+  <Import Project="..\..\..\..\Common\ManagedRegression.props" />
 
   <PropertyGroup>
     <RootNamespace>BindTestbedModel</RootNamespace>
     <AssemblyName>BindTestbedModel</AssemblyName>
+    <CsWinRTComponent>true</CsWinRTComponent>
+    <CsWinRTGenerateProjection>false</CsWinRTGenerateProjection>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Page Include="*.xaml" />
+    <CsWinRTInputs Include="$(WinUIMetadata)public\Microsoft.UI.Xaml.winmd" />
+  </ItemGroup>
+
+  <Import Project="..\..\..\..\Common\FixCsWinRTWinMDScopes.targets" />
+  <Import Project="..\..\..\..\Common\ManagedRegression.targets" />
 </Project>

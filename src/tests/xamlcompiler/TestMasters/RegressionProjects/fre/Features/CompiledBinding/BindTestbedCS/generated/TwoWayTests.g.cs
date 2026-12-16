@@ -14,7 +14,7 @@ namespace BindTestbed
         global::Microsoft.UI.Xaml.Controls.UserControl, 
         global::Microsoft.UI.Xaml.Markup.IComponentConnector
     {
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private static class XamlBindingSetters
         {
@@ -72,7 +72,7 @@ namespace BindTestbed
             }
         };
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private partial class TwoWayTests_obj3_Bindings :
             global::Microsoft.UI.Xaml.IDataTemplateExtension,
@@ -107,20 +107,20 @@ namespace BindTestbed
                 switch(connectionId)
                 {
                     case 3: // TwoWayTests.xaml line 22
-                        this.obj3 = new global::System.WeakReference(global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Grid>(target));
+                        this.obj3 = new global::System.WeakReference((global::Microsoft.UI.Xaml.Controls.Grid)target);
                         break;
                     case 4: // TwoWayTests.xaml line 27
-                        this.obj4 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBox>(target);
+                        this.obj4 = (global::Microsoft.UI.Xaml.Controls.TextBox)target;
                         this.bindingsTracking.RegisterTwoWayListener_4(this.obj4);
                         break;
                     case 5: // TwoWayTests.xaml line 28
-                        this.obj5 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBox>(target);
+                        this.obj5 = (global::Microsoft.UI.Xaml.Controls.TextBox)target;
                         break;
                     default:
                         break;
                 }
             }
-                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
                         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
                         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target) 
                         {
@@ -176,7 +176,7 @@ namespace BindTestbed
                         this.initialized = true;
                         break;
                 }
-                this.Update_(global::WinRT.CastExtensions.As<global::BindTestbedModel.IManager>(item), 1 << phase);
+                this.Update_((global::BindTestbedModel.IManager)item, 1 << phase);
             }
 
             public void Recycle()
@@ -216,7 +216,7 @@ namespace BindTestbed
                 this.bindingsTracking.ReleaseAllListeners();
                 if (newDataRoot != null)
                 {
-                    this.dataRoot = global::WinRT.CastExtensions.As<global::BindTestbedModel.IManager>(newDataRoot);
+                    this.dataRoot = (global::BindTestbedModel.IManager)newDataRoot;
                     return true;
                 }
                 return false;
@@ -278,7 +278,7 @@ namespace BindTestbed
                 }
             }
 
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             private class TwoWayTests_obj3_BindingsTracking
             {
@@ -380,7 +380,7 @@ namespace BindTestbed
             }
         }
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private partial class TwoWayTests_obj1_Bindings :
             global::Microsoft.UI.Xaml.Markup.IComponentConnector,
@@ -430,88 +430,88 @@ namespace BindTestbed
                 switch(connectionId)
                 {
                     case 1: // TwoWayTests.xaml line 3
-                        this.obj1 = new global::System.WeakReference(global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.UserControl>(target));
+                        this.obj1 = new global::System.WeakReference((global::Microsoft.UI.Xaml.Controls.UserControl)target);
                         break;
                     case 6: // TwoWayTests.xaml line 46
-                        this.obj6 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBox>(target);
+                        this.obj6 = (global::Microsoft.UI.Xaml.Controls.TextBox)target;
                         this.bindingsTracking.RegisterTwoWayListener_6(this.obj6);
                         break;
                     case 7: // TwoWayTests.xaml line 48
-                        this.obj7 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBox>(target);
+                        this.obj7 = (global::Microsoft.UI.Xaml.Controls.TextBox)target;
                         this.bindingsTracking.RegisterTwoWayListener_7(this.obj7);
                         break;
                     case 8: // TwoWayTests.xaml line 50
-                        this.obj8 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBox>(target);
+                        this.obj8 = (global::Microsoft.UI.Xaml.Controls.TextBox)target;
                         this.bindingsTracking.RegisterTwoWayListener_8(this.obj8);
                         break;
                     case 9: // TwoWayTests.xaml line 52
-                        this.obj9 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBox>(target);
+                        this.obj9 = (global::Microsoft.UI.Xaml.Controls.TextBox)target;
                         this.bindingsTracking.RegisterTwoWayListener_9(this.obj9);
                         break;
                     case 10: // TwoWayTests.xaml line 53
-                        this.obj10 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj10 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 11: // TwoWayTests.xaml line 56
-                        this.obj11 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Slider>(target);
+                        this.obj11 = (global::Microsoft.UI.Xaml.Controls.Slider)target;
                         this.bindingsTracking.RegisterTwoWayListener_11(this.obj11);
                         break;
                     case 12: // TwoWayTests.xaml line 57
-                        this.obj12 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Slider>(target);
+                        this.obj12 = (global::Microsoft.UI.Xaml.Controls.Slider)target;
                         this.bindingsTracking.RegisterTwoWayListener_12(this.obj12);
                         break;
                     case 13: // TwoWayTests.xaml line 60
-                        this.obj13 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBox>(target);
+                        this.obj13 = (global::Microsoft.UI.Xaml.Controls.TextBox)target;
                         this.bindingsTracking.RegisterTwoWayListener_13(this.obj13);
                         break;
                     case 14: // TwoWayTests.xaml line 64
-                        this.obj14 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBox>(target);
+                        this.obj14 = (global::Microsoft.UI.Xaml.Controls.TextBox)target;
                         this.bindingsTracking.RegisterTwoWayListener_14(this.obj14);
                         break;
                     case 15: // TwoWayTests.xaml line 67
-                        this.obj15 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Shapes.Rectangle>(target);
+                        this.obj15 = (global::Microsoft.UI.Xaml.Shapes.Rectangle)target;
                         this.bindingsTracking.RegisterTwoWayListener_15(this.obj15);
                         break;
                     case 16: // TwoWayTests.xaml line 74
-                        this.obj16 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBox>(target);
+                        this.obj16 = (global::Microsoft.UI.Xaml.Controls.TextBox)target;
                         this.bindingsTracking.RegisterTwoWayListener_16(this.obj16);
                         break;
                     case 17: // TwoWayTests.xaml line 79
-                        this.obj17 = global::WinRT.CastExtensions.As<global::BindTestbedModel.EmployeeTextBlock>(target);
+                        this.obj17 = (global::BindTestbedModel.EmployeeTextBlock)target;
                         this.bindingsTracking.RegisterTwoWayListener_17(this.obj17);
                         break;
                     case 18: // TwoWayTests.xaml line 81
-                        this.obj18 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBox>(target);
+                        this.obj18 = (global::Microsoft.UI.Xaml.Controls.TextBox)target;
                         break;
                     case 19: // TwoWayTests.xaml line 86
-                        this.obj19 = global::WinRT.CastExtensions.As<global::BindTestbedModel.EmployeeTextBlock>(target);
+                        this.obj19 = (global::BindTestbedModel.EmployeeTextBlock)target;
                         this.bindingsTracking.RegisterTwoWayListener_19(this.obj19);
                         break;
                     case 20: // TwoWayTests.xaml line 88
-                        this.obj20 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBox>(target);
+                        this.obj20 = (global::Microsoft.UI.Xaml.Controls.TextBox)target;
                         break;
                     case 21: // TwoWayTests.xaml line 91
-                        this.obj21 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBox>(target);
+                        this.obj21 = (global::Microsoft.UI.Xaml.Controls.TextBox)target;
                         this.bindingsTracking.RegisterTwoWayListener_21(this.obj21);
                         break;
                     case 22: // TwoWayTests.xaml line 107
-                        this.obj22 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBox>(target);
+                        this.obj22 = (global::Microsoft.UI.Xaml.Controls.TextBox)target;
                         this.bindingsTracking.RegisterTwoWayListener_22(this.obj22);
                         break;
                     case 25: // TwoWayTests.xaml line 101
-                        this.obj25 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.ListView>(target);
+                        this.obj25 = (global::Microsoft.UI.Xaml.Controls.ListView)target;
                         break;
                     case 26: // TwoWayTests.xaml line 102
-                        this.obj26 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.ListView>(target);
+                        this.obj26 = (global::Microsoft.UI.Xaml.Controls.ListView)target;
                         break;
                     case 27: // TwoWayTests.xaml line 69
-                        this.obj27 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Media.SolidColorBrush>(target);
+                        this.obj27 = (global::Microsoft.UI.Xaml.Media.SolidColorBrush)target;
                         this.bindingsTracking.RegisterTwoWayListener_27(this.obj27);
                         break;
                     default:
                         break;
                 }
             }
-                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
                         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
                         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target) 
                         {
@@ -550,7 +550,7 @@ namespace BindTestbed
                 this.bindingsTracking.ReleaseAllListeners();
                 if (newDataRoot != null)
                 {
-                    this.dataRoot = global::WinRT.CastExtensions.As<global::BindTestbed.TwoWayTests>(newDataRoot);
+                    this.dataRoot = (global::BindTestbed.TwoWayTests)newDataRoot;
                     return true;
                 }
                 return false;
@@ -1106,7 +1106,7 @@ namespace BindTestbed
                 }
             }
 
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             private class TwoWayTests_obj1_BindingsTracking
             {
@@ -1994,7 +1994,7 @@ namespace BindTestbed
         /// <summary>
         /// Connect()
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         public void Connect(int connectionId, object target)
         {
@@ -2002,75 +2002,75 @@ namespace BindTestbed
             {
             case 6: // TwoWayTests.xaml line 46
                 {
-                    this.TB1D = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBox>(target);
+                    this.TB1D = (global::Microsoft.UI.Xaml.Controls.TextBox)target;
                 }
                 break;
             case 7: // TwoWayTests.xaml line 48
                 {
-                    this.TB1D2 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBox>(target);
+                    this.TB1D2 = (global::Microsoft.UI.Xaml.Controls.TextBox)target;
                 }
                 break;
             case 8: // TwoWayTests.xaml line 50
                 {
-                    this.TB1LF = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBox>(target);
+                    this.TB1LF = (global::Microsoft.UI.Xaml.Controls.TextBox)target;
                 }
                 break;
             case 9: // TwoWayTests.xaml line 52
                 {
-                    this.TB1PC = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBox>(target);
+                    this.TB1PC = (global::Microsoft.UI.Xaml.Controls.TextBox)target;
                 }
                 break;
             case 11: // TwoWayTests.xaml line 56
                 {
-                    this.Yin = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Slider>(target);
+                    this.Yin = (global::Microsoft.UI.Xaml.Controls.Slider)target;
                 }
                 break;
             case 12: // TwoWayTests.xaml line 57
                 {
-                    this.Yang = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Slider>(target);
+                    this.Yang = (global::Microsoft.UI.Xaml.Controls.Slider)target;
                 }
                 break;
             case 13: // TwoWayTests.xaml line 60
                 {
-                    this.TB2 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBox>(target);
+                    this.TB2 = (global::Microsoft.UI.Xaml.Controls.TextBox)target;
                 }
                 break;
             case 14: // TwoWayTests.xaml line 64
                 {
-                    this.TB3 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBox>(target);
+                    this.TB3 = (global::Microsoft.UI.Xaml.Controls.TextBox)target;
                 }
                 break;
             case 17: // TwoWayTests.xaml line 79
                 {
-                    this.twowayToArrayElem = global::WinRT.CastExtensions.As<global::BindTestbedModel.EmployeeTextBlock>(target);
+                    this.twowayToArrayElem = (global::BindTestbedModel.EmployeeTextBlock)target;
                 }
                 break;
             case 19: // TwoWayTests.xaml line 86
                 {
-                    this.twowayToMapElem = global::WinRT.CastExtensions.As<global::BindTestbedModel.EmployeeTextBlock>(target);
+                    this.twowayToMapElem = (global::BindTestbedModel.EmployeeTextBlock)target;
                 }
                 break;
             case 23: // TwoWayTests.xaml line 110
                 {
-                    global::Microsoft.UI.Xaml.Controls.Button element23 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    global::Microsoft.UI.Xaml.Controls.Button element23 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                     ((global::Microsoft.UI.Xaml.Controls.Button)element23).Click += this.UpdateValuesClick;
                 }
                 break;
             case 24: // TwoWayTests.xaml line 111
                 {
-                    global::Microsoft.UI.Xaml.Controls.Button element24 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    global::Microsoft.UI.Xaml.Controls.Button element24 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                     ((global::Microsoft.UI.Xaml.Controls.Button)element24).Click += this.ResetValuesClick;
                 }
                 break;
             case 28: // TwoWayTests.xaml line 39
                 {
-                    this.UpdateValuesButton = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    this.UpdateValuesButton = (global::Microsoft.UI.Xaml.Controls.Button)target;
                     ((global::Microsoft.UI.Xaml.Controls.Button)this.UpdateValuesButton).Click += this.UpdateValuesClick;
                 }
                 break;
             case 29: // TwoWayTests.xaml line 40
                 {
-                    global::Microsoft.UI.Xaml.Controls.Button element29 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    global::Microsoft.UI.Xaml.Controls.Button element29 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                     ((global::Microsoft.UI.Xaml.Controls.Button)element29).Click += this.ResetValuesClick;
                 }
                 break;
@@ -2084,7 +2084,7 @@ namespace BindTestbed
         /// <summary>
         /// GetBindingConnector(int connectionId, object target)
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target)
         {

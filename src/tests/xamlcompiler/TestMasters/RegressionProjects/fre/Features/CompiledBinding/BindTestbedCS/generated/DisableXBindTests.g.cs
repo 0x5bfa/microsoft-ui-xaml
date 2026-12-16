@@ -14,7 +14,7 @@ namespace BindTestbed
         global::Microsoft.UI.Xaml.Controls.UserControl, 
         global::Microsoft.UI.Xaml.Markup.IComponentConnector
     {
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private static class XamlBindingSetters
         {
@@ -32,7 +32,7 @@ namespace BindTestbed
             }
         };
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private partial class DisableXBindTests_obj1_Bindings :
             global::Microsoft.UI.Xaml.Markup.IComponentConnector,
@@ -136,45 +136,45 @@ namespace BindTestbed
                 switch(connectionId)
                 {
                     case 2: // DisableXBindTests.xaml line 22
-                        this.obj2 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj2 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 3: // DisableXBindTests.xaml line 23
-                        this.obj3 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj3 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 4: // DisableXBindTests.xaml line 24
-                        this.obj4 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj4 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 5: // DisableXBindTests.xaml line 25
-                        this.obj5 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj5 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 6: // DisableXBindTests.xaml line 35
-                        this.obj6 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Slider>(target);
+                        this.obj6 = (global::Microsoft.UI.Xaml.Controls.Slider)target;
                         this.bindingsTracking.RegisterTwoWayListener_6(this.obj6);
                         break;
                     case 7: // DisableXBindTests.xaml line 36
-                        this.obj7 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Slider>(target);
+                        this.obj7 = (global::Microsoft.UI.Xaml.Controls.Slider)target;
                         this.bindingsTracking.RegisterTwoWayListener_7(this.obj7);
                         break;
                     case 8: // DisableXBindTests.xaml line 29
-                        this.obj8 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                        this.obj8 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                         this.obj8Click = this.Create_obj8Click();
-                        (global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target)).Click += obj8Click;
+                        ((global::Microsoft.UI.Xaml.Controls.Button)target).Click += obj8Click;
                         break;
                     case 9: // DisableXBindTests.xaml line 30
-                        this.obj9 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                        this.obj9 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                         this.obj9Click = this.Create_obj9Click();
-                        (global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target)).Click += obj9Click;
+                        ((global::Microsoft.UI.Xaml.Controls.Button)target).Click += obj9Click;
                         break;
                     case 10: // DisableXBindTests.xaml line 31
-                        this.obj10 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.GridView>(target);
+                        this.obj10 = (global::Microsoft.UI.Xaml.Controls.GridView)target;
                         this.obj10ItemClick = this.Create_obj10ItemClick();
-                        (global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.GridView>(target)).ItemClick += obj10ItemClick;
+                        ((global::Microsoft.UI.Xaml.Controls.GridView)target).ItemClick += obj10ItemClick;
                         break;
                     default:
                         break;
                 }
             }
-                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
                         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
                         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target) 
                         {
@@ -213,7 +213,7 @@ namespace BindTestbed
                 this.bindingsTracking.ReleaseAllListeners();
                 if (newDataRoot != null)
                 {
-                    this.dataRoot = global::WinRT.CastExtensions.As<global::BindTestbed.DisableXBindTests>(newDataRoot);
+                    this.dataRoot = (global::BindTestbed.DisableXBindTests)newDataRoot;
                     return true;
                 }
                 return false;
@@ -456,7 +456,7 @@ namespace BindTestbed
                 }
             }
 
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             private class DisableXBindTests_obj1_BindingsTracking
             {
@@ -657,7 +657,7 @@ namespace BindTestbed
         /// <summary>
         /// Connect()
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         public void Connect(int connectionId, object target)
         {
@@ -665,17 +665,17 @@ namespace BindTestbed
             {
             case 6: // DisableXBindTests.xaml line 35
                 {
-                    this.Yin = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Slider>(target);
+                    this.Yin = (global::Microsoft.UI.Xaml.Controls.Slider)target;
                 }
                 break;
             case 7: // DisableXBindTests.xaml line 36
                 {
-                    this.Yang = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Slider>(target);
+                    this.Yang = (global::Microsoft.UI.Xaml.Controls.Slider)target;
                 }
                 break;
             case 9: // DisableXBindTests.xaml line 30
                 {
-                    this.bar = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    this.bar = (global::Microsoft.UI.Xaml.Controls.Button)target;
                 }
                 break;
             default:
@@ -688,7 +688,7 @@ namespace BindTestbed
         /// <summary>
         /// GetBindingConnector(int connectionId, object target)
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target)
         {

@@ -15,7 +15,7 @@ namespace BindTestbed
         global::Microsoft.UI.Xaml.Controls.Page, 
         global::Microsoft.UI.Xaml.Markup.IComponentConnector
     {
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private static class XamlBindingSetters
         {
@@ -229,7 +229,7 @@ namespace BindTestbed
             }
         };
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private partial class MainPage_obj1_Bindings :
             global::Microsoft.UI.Xaml.Markup.IDataTemplateComponent,
@@ -267,13 +267,13 @@ namespace BindTestbed
                 switch(connectionId)
                 {
                     case 2: // MainPage.Portrait.xaml line 14
-                        this.obj2 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                        this.obj2 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                         break;
                     default:
                         break;
                 }
             }
-                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
                         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
                         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target) 
                         {
@@ -321,7 +321,7 @@ namespace BindTestbed
             {
                 if (newDataRoot != null)
                 {
-                    this.dataRoot = global::WinRT.CastExtensions.As<global::BindTestbed.MainPage>(newDataRoot);
+                    this.dataRoot = (global::BindTestbed.MainPage)newDataRoot;
                     return true;
                 }
                 return false;
@@ -391,7 +391,7 @@ namespace BindTestbed
             }
         }
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private partial class MainPage_obj10_Bindings :
             global::Microsoft.UI.Xaml.IDataTemplateExtension,
@@ -441,13 +441,13 @@ namespace BindTestbed
                 switch(connectionId)
                 {
                     case 10: // MainPage.xaml line 76
-                        this.obj10 = new global::System.WeakReference(global::WinRT.CastExtensions.As<global::BindTestbed.TwoWayTests>(target));
+                        this.obj10 = new global::System.WeakReference((global::BindTestbed.TwoWayTests)target);
                         break;
                     default:
                         break;
                 }
             }
-                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
                         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
                         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target) 
                         {
@@ -503,7 +503,7 @@ namespace BindTestbed
                         this.initialized = true;
                         break;
                 }
-                this.Update_(global::WinRT.CastExtensions.As<global::BindTestbed.MainPage>(item), 1 << phase);
+                this.Update_((global::BindTestbed.MainPage)item, 1 << phase);
             }
 
             public void Recycle()
@@ -539,7 +539,7 @@ namespace BindTestbed
             {
                 if (newDataRoot != null)
                 {
-                    this.dataRoot = global::WinRT.CastExtensions.As<global::BindTestbed.MainPage>(newDataRoot);
+                    this.dataRoot = (global::BindTestbed.MainPage)newDataRoot;
                     return true;
                 }
                 return false;
@@ -602,7 +602,7 @@ namespace BindTestbed
             }
         }
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private partial class MainPage_obj12_Bindings :
             global::Microsoft.UI.Xaml.IDataTemplateExtension,
@@ -652,13 +652,13 @@ namespace BindTestbed
                 switch(connectionId)
                 {
                     case 12: // MainPage.xaml line 70
-                        this.obj12 = new global::System.WeakReference(global::WinRT.CastExtensions.As<global::BindTestbed.EventTests>(target));
+                        this.obj12 = new global::System.WeakReference((global::BindTestbed.EventTests)target);
                         break;
                     default:
                         break;
                 }
             }
-                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
                         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
                         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target) 
                         {
@@ -714,7 +714,7 @@ namespace BindTestbed
                         this.initialized = true;
                         break;
                 }
-                this.Update_(global::WinRT.CastExtensions.As<global::BindTestbed.MainPage>(item), 1 << phase);
+                this.Update_((global::BindTestbed.MainPage)item, 1 << phase);
             }
 
             public void Recycle()
@@ -750,7 +750,7 @@ namespace BindTestbed
             {
                 if (newDataRoot != null)
                 {
-                    this.dataRoot = global::WinRT.CastExtensions.As<global::BindTestbed.MainPage>(newDataRoot);
+                    this.dataRoot = (global::BindTestbed.MainPage)newDataRoot;
                     return true;
                 }
                 return false;
@@ -813,7 +813,7 @@ namespace BindTestbed
             }
         }
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private partial class MainPage_obj17_Bindings :
             global::Microsoft.UI.Xaml.IDataTemplateExtension,
@@ -868,13 +868,13 @@ namespace BindTestbed
                 switch(connectionId)
                 {
                     case 17: // MainPage.xaml line 52
-                        this.obj17 = new global::System.WeakReference(global::WinRT.CastExtensions.As<global::BindTestbed.ListAndTemplateTests>(target));
+                        this.obj17 = new global::System.WeakReference((global::BindTestbed.ListAndTemplateTests)target);
                         break;
                     default:
                         break;
                 }
             }
-                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
                         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
                         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target) 
                         {
@@ -930,7 +930,7 @@ namespace BindTestbed
                         this.initialized = true;
                         break;
                 }
-                this.Update_(global::WinRT.CastExtensions.As<global::BindTestbed.MainPage>(item), 1 << phase);
+                this.Update_((global::BindTestbed.MainPage)item, 1 << phase);
             }
 
             public void Recycle()
@@ -966,7 +966,7 @@ namespace BindTestbed
             {
                 if (newDataRoot != null)
                 {
-                    this.dataRoot = global::WinRT.CastExtensions.As<global::BindTestbed.MainPage>(newDataRoot);
+                    this.dataRoot = (global::BindTestbed.MainPage)newDataRoot;
                     return true;
                 }
                 return false;
@@ -1060,7 +1060,7 @@ namespace BindTestbed
             }
         }
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private partial class MainPage_obj19_Bindings :
             global::Microsoft.UI.Xaml.IDataTemplateExtension,
@@ -1115,13 +1115,13 @@ namespace BindTestbed
                 switch(connectionId)
                 {
                     case 19: // MainPage.xaml line 46
-                        this.obj19 = new global::System.WeakReference(global::WinRT.CastExtensions.As<global::BindTestbed.TestsPage2>(target));
+                        this.obj19 = new global::System.WeakReference((global::BindTestbed.TestsPage2)target);
                         break;
                     default:
                         break;
                 }
             }
-                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
                         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
                         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target) 
                         {
@@ -1177,7 +1177,7 @@ namespace BindTestbed
                         this.initialized = true;
                         break;
                 }
-                this.Update_(global::WinRT.CastExtensions.As<global::BindTestbed.MainPage>(item), 1 << phase);
+                this.Update_((global::BindTestbed.MainPage)item, 1 << phase);
             }
 
             public void Recycle()
@@ -1213,7 +1213,7 @@ namespace BindTestbed
             {
                 if (newDataRoot != null)
                 {
-                    this.dataRoot = global::WinRT.CastExtensions.As<global::BindTestbed.MainPage>(newDataRoot);
+                    this.dataRoot = (global::BindTestbed.MainPage)newDataRoot;
                     return true;
                 }
                 return false;
@@ -1297,7 +1297,7 @@ namespace BindTestbed
             }
         }
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private partial class MainPage_obj21_Bindings :
             global::Microsoft.UI.Xaml.IDataTemplateExtension,
@@ -1347,13 +1347,13 @@ namespace BindTestbed
                 switch(connectionId)
                 {
                     case 21: // MainPage.xaml line 40
-                        this.obj21 = new global::System.WeakReference(global::WinRT.CastExtensions.As<global::BindTestbed.BasicTests>(target));
+                        this.obj21 = new global::System.WeakReference((global::BindTestbed.BasicTests)target);
                         break;
                     default:
                         break;
                 }
             }
-                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
                         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
                         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target) 
                         {
@@ -1409,7 +1409,7 @@ namespace BindTestbed
                         this.initialized = true;
                         break;
                 }
-                this.Update_(global::WinRT.CastExtensions.As<global::BindTestbed.MainPage>(item), 1 << phase);
+                this.Update_((global::BindTestbed.MainPage)item, 1 << phase);
             }
 
             public void Recycle()
@@ -1445,7 +1445,7 @@ namespace BindTestbed
             {
                 if (newDataRoot != null)
                 {
-                    this.dataRoot = global::WinRT.CastExtensions.As<global::BindTestbed.MainPage>(newDataRoot);
+                    this.dataRoot = (global::BindTestbed.MainPage)newDataRoot;
                     return true;
                 }
                 return false;
@@ -1508,7 +1508,7 @@ namespace BindTestbed
             }
         }
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private partial class MainPage_obj23_Bindings :
             global::Microsoft.UI.Xaml.IDataTemplateExtension,
@@ -1558,13 +1558,13 @@ namespace BindTestbed
                 switch(connectionId)
                 {
                     case 23: // MainPage.xaml line 34
-                        this.obj23 = new global::System.WeakReference(global::WinRT.CastExtensions.As<global::BindTestbed.FunctionTests>(target));
+                        this.obj23 = new global::System.WeakReference((global::BindTestbed.FunctionTests)target);
                         break;
                     default:
                         break;
                 }
             }
-                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
                         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
                         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target) 
                         {
@@ -1620,7 +1620,7 @@ namespace BindTestbed
                         this.initialized = true;
                         break;
                 }
-                this.Update_(global::WinRT.CastExtensions.As<global::BindTestbed.MainPage>(item), 1 << phase);
+                this.Update_((global::BindTestbed.MainPage)item, 1 << phase);
             }
 
             public void Recycle()
@@ -1656,7 +1656,7 @@ namespace BindTestbed
             {
                 if (newDataRoot != null)
                 {
-                    this.dataRoot = global::WinRT.CastExtensions.As<global::BindTestbed.MainPage>(newDataRoot);
+                    this.dataRoot = (global::BindTestbed.MainPage)newDataRoot;
                     return true;
                 }
                 return false;
@@ -1719,7 +1719,7 @@ namespace BindTestbed
             }
         }
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private partial class MainPage_obj25_Bindings :
             global::Microsoft.UI.Xaml.IDataTemplateExtension,
@@ -1769,13 +1769,13 @@ namespace BindTestbed
                 switch(connectionId)
                 {
                     case 25: // MainPage.xaml line 28
-                        this.obj25 = new global::System.WeakReference(global::WinRT.CastExtensions.As<global::BindTestbed.LoadAndCreateFromStringTests>(target));
+                        this.obj25 = new global::System.WeakReference((global::BindTestbed.LoadAndCreateFromStringTests)target);
                         break;
                     default:
                         break;
                 }
             }
-                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
                         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
                         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target) 
                         {
@@ -1831,7 +1831,7 @@ namespace BindTestbed
                         this.initialized = true;
                         break;
                 }
-                this.Update_(global::WinRT.CastExtensions.As<global::BindTestbed.MainPage>(item), 1 << phase);
+                this.Update_((global::BindTestbed.MainPage)item, 1 << phase);
             }
 
             public void Recycle()
@@ -1867,7 +1867,7 @@ namespace BindTestbed
             {
                 if (newDataRoot != null)
                 {
-                    this.dataRoot = global::WinRT.CastExtensions.As<global::BindTestbed.MainPage>(newDataRoot);
+                    this.dataRoot = (global::BindTestbed.MainPage)newDataRoot;
                     return true;
                 }
                 return false;
@@ -1930,7 +1930,7 @@ namespace BindTestbed
             }
         }
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private partial class MainPage_obj29_Bindings :
             global::Microsoft.UI.Xaml.IDataTemplateExtension,
@@ -1975,13 +1975,13 @@ namespace BindTestbed
                 switch(connectionId)
                 {
                     case 29: // MainPage.xaml line 16
-                        this.obj29 = new global::System.WeakReference(global::WinRT.CastExtensions.As<global::BindTestbed.NullableTests>(target));
+                        this.obj29 = new global::System.WeakReference((global::BindTestbed.NullableTests)target);
                         break;
                     default:
                         break;
                 }
             }
-                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
                         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
                         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target) 
                         {
@@ -2037,7 +2037,7 @@ namespace BindTestbed
                         this.initialized = true;
                         break;
                 }
-                this.Update_(global::WinRT.CastExtensions.As<global::BindTestbed.MainPage>(item), 1 << phase);
+                this.Update_((global::BindTestbed.MainPage)item, 1 << phase);
             }
 
             public void Recycle()
@@ -2073,7 +2073,7 @@ namespace BindTestbed
             {
                 if (newDataRoot != null)
                 {
-                    this.dataRoot = global::WinRT.CastExtensions.As<global::BindTestbed.MainPage>(newDataRoot);
+                    this.dataRoot = (global::BindTestbed.MainPage)newDataRoot;
                     return true;
                 }
                 return false;
@@ -2124,7 +2124,7 @@ namespace BindTestbed
         /// <summary>
         /// Connect()
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         public void Connect(int connectionId, object target)
         {
@@ -2132,12 +2132,12 @@ namespace BindTestbed
             {
             case 4: // MainPage.xaml line 12
                 {
-                    this.G = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Grid>(target);
+                    this.G = (global::Microsoft.UI.Xaml.Controls.Grid)target;
                 }
                 break;
             case 6: // MainPage.xaml line 94
                 {
-                    global::Microsoft.UI.Xaml.Controls.Button element6 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    global::Microsoft.UI.Xaml.Controls.Button element6 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                     ((global::Microsoft.UI.Xaml.Controls.Button)element6).Click += this.DetectLeaks_Click;
                 }
                 break;
@@ -2151,7 +2151,7 @@ namespace BindTestbed
         /// <summary>
         /// GetBindingConnector(int connectionId, object target)
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target)
         {

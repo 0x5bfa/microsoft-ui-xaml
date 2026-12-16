@@ -14,7 +14,7 @@ namespace BindTestbed
         global::Microsoft.UI.Xaml.Controls.UserControl, 
         global::Microsoft.UI.Xaml.Markup.IComponentConnector
     {
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private static class XamlBindingSetters
         {
@@ -36,7 +36,7 @@ namespace BindTestbed
             }
         };
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private partial class NullableTests_obj1_Bindings :
             global::Microsoft.UI.Xaml.Markup.IComponentConnector,
@@ -66,20 +66,20 @@ namespace BindTestbed
                 switch(connectionId)
                 {
                     case 2: // NullableTests.xaml line 31
-                        this.obj2 = global::WinRT.CastExtensions.As<global::BindTestbedModel.NullablePropertiesButton>(target);
+                        this.obj2 = (global::BindTestbedModel.NullablePropertiesButton)target;
                         break;
                     case 3: // NullableTests.xaml line 38
-                        this.obj3 = global::WinRT.CastExtensions.As<global::BindTestbedModel.NullablePropertiesButton>(target);
+                        this.obj3 = (global::BindTestbedModel.NullablePropertiesButton)target;
                         break;
                     case 4: // NullableTests.xaml line 41
-                        this.obj4 = global::WinRT.CastExtensions.As<global::BindTestbedModel.NullablePropertiesButton>(target);
+                        this.obj4 = (global::BindTestbedModel.NullablePropertiesButton)target;
                         this.bindingsTracking.RegisterTwoWayListener_4(this.obj4);
                         break;
                     default:
                         break;
                 }
             }
-                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
                         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
                         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target) 
                         {
@@ -118,7 +118,7 @@ namespace BindTestbed
                 this.bindingsTracking.ReleaseAllListeners();
                 if (newDataRoot != null)
                 {
-                    this.dataRoot = global::WinRT.CastExtensions.As<global::BindTestbed.NullableTests>(newDataRoot);
+                    this.dataRoot = (global::BindTestbed.NullableTests)newDataRoot;
                     return true;
                 }
                 return false;
@@ -284,7 +284,7 @@ namespace BindTestbed
                 }
             }
 
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             private class NullableTests_obj1_BindingsTracking
             {
@@ -407,7 +407,7 @@ namespace BindTestbed
         /// <summary>
         /// Connect()
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         public void Connect(int connectionId, object target)
         {
@@ -415,13 +415,13 @@ namespace BindTestbed
             {
             case 5: // NullableTests.xaml line 21
                 {
-                    global::Microsoft.UI.Xaml.Controls.Button element5 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    global::Microsoft.UI.Xaml.Controls.Button element5 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                     ((global::Microsoft.UI.Xaml.Controls.Button)element5).Click += this.UpdateValuesClick;
                 }
                 break;
             case 6: // NullableTests.xaml line 22
                 {
-                    global::Microsoft.UI.Xaml.Controls.Button element6 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    global::Microsoft.UI.Xaml.Controls.Button element6 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                     ((global::Microsoft.UI.Xaml.Controls.Button)element6).Click += this.ResetValuesClick;
                 }
                 break;
@@ -435,7 +435,7 @@ namespace BindTestbed
         /// <summary>
         /// GetBindingConnector(int connectionId, object target)
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target)
         {

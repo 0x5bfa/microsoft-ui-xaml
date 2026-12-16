@@ -14,7 +14,7 @@ namespace BindTestbed.NamedRootsPage
         global::Microsoft.UI.Xaml.Controls.Page, 
         global::Microsoft.UI.Xaml.Markup.IComponentConnector
     {
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private static class XamlBindingSetters
         {
@@ -28,7 +28,7 @@ namespace BindTestbed.NamedRootsPage
             }
         };
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private partial class NamedPageRootWithCompiledBindingUserChild_obj1_Bindings :
             global::Microsoft.UI.Xaml.Markup.IComponentConnector,
@@ -53,13 +53,13 @@ namespace BindTestbed.NamedRootsPage
                 switch(connectionId)
                 {
                     case 2: // NamedRootsPage\NamedPageRootWithCompiledBindingUserChild.xaml line 14
-                        this.obj2 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj2 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     default:
                         break;
                 }
             }
-                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
                         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
                         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target) 
                         {
@@ -95,7 +95,7 @@ namespace BindTestbed.NamedRootsPage
             {
                 if (newDataRoot != null)
                 {
-                    this.dataRoot = global::WinRT.CastExtensions.As<global::BindTestbed.NamedRootsPage.NamedPageRootWithCompiledBindingUserChild>(newDataRoot);
+                    this.dataRoot = (global::BindTestbed.NamedRootsPage.NamedPageRootWithCompiledBindingUserChild)newDataRoot;
                     return true;
                 }
                 return false;
@@ -135,7 +135,7 @@ namespace BindTestbed.NamedRootsPage
         /// <summary>
         /// Connect()
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         public void Connect(int connectionId, object target)
         {
@@ -143,7 +143,7 @@ namespace BindTestbed.NamedRootsPage
             {
             case 1: // NamedRootsPage\NamedPageRootWithCompiledBindingUserChild.xaml line 3
                 {
-                    this.Page1 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Page>(target);
+                    this.Page1 = (global::Microsoft.UI.Xaml.Controls.Page)target;
                 }
                 break;
             default:
@@ -156,7 +156,7 @@ namespace BindTestbed.NamedRootsPage
         /// <summary>
         /// GetBindingConnector(int connectionId, object target)
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target)
         {

@@ -61,6 +61,7 @@
                      WindowsSdkPath="$(WinUISdkRoot)" TargetPlatformMinVersion="$(TargetPlatformMinVersion)"
                      GenXbfPath="$(WinUITools)" DisableXbfGeneration="$(DisableXbfGeneration)" XAMLFingerprint="false" UseVCMetaManaged="false"
                      FeatureControlFlags="$(NativeRegressionXamlFeatures)" CodeGenerationControlFlags="$(XamlCodeGenerationControlFlags)"
+                     SuppressWarnings="$(SuppressXamlWarnings)"
                      SavedStateFile="$(IntDir)XamlSaveState.xml" />
     <Delete Files="$(IntDir)XamlPass%(NativeRegressionMarkupPass.Identity).out.json" />
     <Exec Command="&quot;$(WinUITools)XamlCompiler.exe&quot; &quot;$(IntDir)XamlPass%(NativeRegressionMarkupPass.Identity).json&quot; &quot;$(IntDir)XamlPass%(NativeRegressionMarkupPass.Identity).out.json&quot;" IgnoreExitCode="true">

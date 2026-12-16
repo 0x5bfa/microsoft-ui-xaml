@@ -14,7 +14,7 @@ namespace BindTestbed
         global::Microsoft.UI.Xaml.Controls.UserControl, 
         global::Microsoft.UI.Xaml.Markup.IComponentConnector
     {
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private static class XamlBindingSetters
         {
@@ -40,7 +40,7 @@ namespace BindTestbed
             }
         };
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private partial class BasicTests_obj1_Bindings :
             global::Microsoft.UI.Xaml.Markup.IDataTemplateComponent,
@@ -321,133 +321,133 @@ namespace BindTestbed
                 switch(connectionId)
                 {
                     case 2: // BasicTests.xaml line 27
-                        this.obj2 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.StackPanel>(target);
+                        this.obj2 = (global::Microsoft.UI.Xaml.Controls.StackPanel)target;
                         break;
                     case 3: // BasicTests.xaml line 38
-                        this.obj3 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj3 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 4: // BasicTests.xaml line 39
-                        this.obj4 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj4 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 5: // BasicTests.xaml line 40
-                        this.obj5 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Slider>(target);
+                        this.obj5 = (global::Microsoft.UI.Xaml.Controls.Slider)target;
                         break;
                     case 6: // BasicTests.xaml line 41
-                        this.obj6 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj6 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 7: // BasicTests.xaml line 42
-                        this.obj7 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj7 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 8: // BasicTests.xaml line 43
-                        this.obj8 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj8 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 9: // BasicTests.xaml line 44
-                        this.obj9 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj9 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 10: // BasicTests.xaml line 46
-                        this.obj10 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj10 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 11: // BasicTests.xaml line 47
-                        this.obj11 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj11 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 12: // BasicTests.xaml line 48
-                        this.obj12 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Slider>(target);
+                        this.obj12 = (global::Microsoft.UI.Xaml.Controls.Slider)target;
                         break;
                     case 13: // BasicTests.xaml line 49
-                        this.obj13 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj13 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 14: // BasicTests.xaml line 50
-                        this.obj14 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj14 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 15: // BasicTests.xaml line 51
-                        this.obj15 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj15 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 16: // BasicTests.xaml line 52
-                        this.obj16 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj16 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 17: // BasicTests.xaml line 56
-                        this.obj17 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj17 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 18: // BasicTests.xaml line 57
-                        this.obj18 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj18 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 19: // BasicTests.xaml line 58
-                        this.obj19 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj19 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 20: // BasicTests.xaml line 60
-                        this.obj20 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj20 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 21: // BasicTests.xaml line 61
-                        this.obj21 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj21 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 22: // BasicTests.xaml line 64
-                        this.obj22 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj22 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 23: // BasicTests.xaml line 65
-                        this.obj23 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj23 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 24: // BasicTests.xaml line 66
-                        this.obj24 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj24 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 25: // BasicTests.xaml line 67
-                        this.obj25 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj25 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 26: // BasicTests.xaml line 68
-                        this.obj26 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj26 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 27: // BasicTests.xaml line 69
-                        this.obj27 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj27 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 28: // BasicTests.xaml line 73
-                        this.obj28 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj28 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 29: // BasicTests.xaml line 75
-                        this.obj29 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj29 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 30: // BasicTests.xaml line 76
-                        this.obj30 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj30 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 31: // BasicTests.xaml line 77
-                        this.obj31 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj31 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 32: // BasicTests.xaml line 78
-                        this.obj32 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj32 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 33: // BasicTests.xaml line 83
-                        this.obj33 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj33 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 34: // BasicTests.xaml line 84
-                        this.obj34 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj34 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 35: // BasicTests.xaml line 85
-                        this.obj35 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj35 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 36: // BasicTests.xaml line 86
-                        this.obj36 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj36 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 37: // BasicTests.xaml line 87
-                        this.obj37 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj37 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 38: // BasicTests.xaml line 91
-                        this.obj38 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj38 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 39: // BasicTests.xaml line 92
-                        this.obj39 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj39 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 40: // BasicTests.xaml line 99
-                        this.obj40 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj40 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 41: // BasicTests.xaml line 100
-                        this.obj41 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj41 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 46: // BasicTests.xaml line 97
-                        this.obj46 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj46 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     default:
                         break;
                 }
             }
-                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
                         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
                         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target) 
                         {
@@ -498,7 +498,7 @@ namespace BindTestbed
                 this.bindingsTracking.ReleaseAllListeners();
                 if (newDataRoot != null)
                 {
-                    this.dataRoot = global::WinRT.CastExtensions.As<global::BindTestbed.BasicTests>(newDataRoot);
+                    this.dataRoot = (global::BindTestbed.BasicTests)newDataRoot;
                     return true;
                 }
                 return false;
@@ -1109,7 +1109,7 @@ namespace BindTestbed
                 }
             }
 
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             private class BasicTests_obj1_BindingsTracking
             {
@@ -1843,7 +1843,7 @@ namespace BindTestbed
         /// <summary>
         /// Connect()
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         public void Connect(int connectionId, object target)
         {
@@ -1851,42 +1851,42 @@ namespace BindTestbed
             {
             case 1: // BasicTests.xaml line 3
                 {
-                    this.MyPage = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.UserControl>(target);
+                    this.MyPage = (global::Microsoft.UI.Xaml.Controls.UserControl)target;
                 }
                 break;
             case 42: // BasicTests.xaml line 103
                 {
-                    global::Microsoft.UI.Xaml.Controls.Button element42 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    global::Microsoft.UI.Xaml.Controls.Button element42 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                     ((global::Microsoft.UI.Xaml.Controls.Button)element42).Click += this.UpdateValuesClick;
                 }
                 break;
             case 43: // BasicTests.xaml line 104
                 {
-                    global::Microsoft.UI.Xaml.Controls.Button element43 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    global::Microsoft.UI.Xaml.Controls.Button element43 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                     ((global::Microsoft.UI.Xaml.Controls.Button)element43).Click += this.ResetValuesClick;
                 }
                 break;
             case 44: // BasicTests.xaml line 105
                 {
-                    global::Microsoft.UI.Xaml.Controls.Button element44 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    global::Microsoft.UI.Xaml.Controls.Button element44 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                     ((global::Microsoft.UI.Xaml.Controls.Button)element44).Click += this.StopTrackingClick;
                 }
                 break;
             case 45: // BasicTests.xaml line 106
                 {
-                    global::Microsoft.UI.Xaml.Controls.Button element45 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    global::Microsoft.UI.Xaml.Controls.Button element45 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                     ((global::Microsoft.UI.Xaml.Controls.Button)element45).Click += this.ReInitializeBindingsClick;
                 }
                 break;
             case 47: // BasicTests.xaml line 30
                 {
-                    global::Microsoft.UI.Xaml.Controls.Button element47 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    global::Microsoft.UI.Xaml.Controls.Button element47 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                     ((global::Microsoft.UI.Xaml.Controls.Button)element47).Click += this.UpdateValuesClick;
                 }
                 break;
             case 48: // BasicTests.xaml line 31
                 {
-                    global::Microsoft.UI.Xaml.Controls.Button element48 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    global::Microsoft.UI.Xaml.Controls.Button element48 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                     ((global::Microsoft.UI.Xaml.Controls.Button)element48).Click += this.ResetValuesClick;
                 }
                 break;
@@ -1900,7 +1900,7 @@ namespace BindTestbed
         /// <summary>
         /// GetBindingConnector(int connectionId, object target)
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target)
         {

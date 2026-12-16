@@ -14,7 +14,7 @@ namespace BindTestbed
         global::Microsoft.UI.Xaml.Controls.UserControl, 
         global::Microsoft.UI.Xaml.Markup.IComponentConnector
     {
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private static class XamlBindingSetters
         {
@@ -56,7 +56,7 @@ namespace BindTestbed
             }
         };
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private partial class ListAndTemplateTests_obj3_Bindings :
             global::Microsoft.UI.Xaml.IDataTemplateExtension,
@@ -97,16 +97,16 @@ namespace BindTestbed
                 switch(connectionId)
                 {
                     case 3: // ListAndTemplateTests.xaml line 20
-                        this.obj3 = new global::System.WeakReference(global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Grid>(target));
+                        this.obj3 = new global::System.WeakReference((global::Microsoft.UI.Xaml.Controls.Grid)target);
                         break;
                     case 4: // ListAndTemplateTests.xaml line 21
-                        this.obj4 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj4 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     default:
                         break;
                 }
             }
-                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
                         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
                         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target) 
                         {
@@ -162,7 +162,7 @@ namespace BindTestbed
                         this.initialized = true;
                         break;
                 }
-                this.Update_(global::WinRT.CastExtensions.As<global::BindTestbedModel.IEmployee>(item), 1 << phase);
+                this.Update_((global::BindTestbedModel.IEmployee)item, 1 << phase);
             }
 
             public void Recycle()
@@ -198,7 +198,7 @@ namespace BindTestbed
             {
                 if (newDataRoot != null)
                 {
-                    this.dataRoot = global::WinRT.CastExtensions.As<global::BindTestbedModel.IEmployee>(newDataRoot);
+                    this.dataRoot = (global::BindTestbedModel.IEmployee)newDataRoot;
                     return true;
                 }
                 return false;
@@ -228,7 +228,7 @@ namespace BindTestbed
             }
         }
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private partial class ListAndTemplateTests_obj19_Bindings :
             global::Microsoft.UI.Xaml.IDataTemplateExtension,
@@ -269,16 +269,16 @@ namespace BindTestbed
                 switch(connectionId)
                 {
                     case 19: // ListAndTemplateTests.xaml line 96
-                        this.obj19 = new global::System.WeakReference(global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Grid>(target));
+                        this.obj19 = new global::System.WeakReference((global::Microsoft.UI.Xaml.Controls.Grid)target);
                         break;
                     case 20: // ListAndTemplateTests.xaml line 97
-                        this.obj20 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj20 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     default:
                         break;
                 }
             }
-                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
                         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
                         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target) 
                         {
@@ -334,7 +334,7 @@ namespace BindTestbed
                         this.initialized = true;
                         break;
                 }
-                this.Update_(global::WinRT.CastExtensions.As<global::BindTestbedModel.IEmployee>(item), 1 << phase);
+                this.Update_((global::BindTestbedModel.IEmployee)item, 1 << phase);
             }
 
             public void Recycle()
@@ -370,7 +370,7 @@ namespace BindTestbed
             {
                 if (newDataRoot != null)
                 {
-                    this.dataRoot = global::WinRT.CastExtensions.As<global::BindTestbedModel.IEmployee>(newDataRoot);
+                    this.dataRoot = (global::BindTestbedModel.IEmployee)newDataRoot;
                     return true;
                 }
                 return false;
@@ -400,7 +400,7 @@ namespace BindTestbed
             }
         }
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private partial class ListAndTemplateTests_obj23_Bindings :
             global::Microsoft.UI.Xaml.IDataTemplateExtension,
@@ -441,16 +441,16 @@ namespace BindTestbed
                 switch(connectionId)
                 {
                     case 23: // ListAndTemplateTests.xaml line 81
-                        this.obj23 = new global::System.WeakReference(global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.StackPanel>(target));
+                        this.obj23 = new global::System.WeakReference((global::Microsoft.UI.Xaml.Controls.StackPanel)target);
                         break;
                     case 24: // ListAndTemplateTests.xaml line 82
-                        this.obj24 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Documents.Run>(target);
+                        this.obj24 = (global::Microsoft.UI.Xaml.Documents.Run)target;
                         break;
                     default:
                         break;
                 }
             }
-                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
                         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
                         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target) 
                         {
@@ -506,7 +506,7 @@ namespace BindTestbed
                         this.initialized = true;
                         break;
                 }
-                this.Update_(global::WinRT.CastExtensions.As<global::System.Int32>(item), 1 << phase);
+                this.Update_((global::System.Int32)item, 1 << phase);
             }
 
             public void Recycle()
@@ -542,7 +542,7 @@ namespace BindTestbed
             {
                 if (newDataRoot != null)
                 {
-                    this.dataRoot = global::WinRT.CastExtensions.As<global::System.Int32>(newDataRoot);
+                    this.dataRoot = (global::System.Int32)newDataRoot;
                     return true;
                 }
                 return false;
@@ -562,7 +562,7 @@ namespace BindTestbed
             }
         }
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private partial class ListAndTemplateTests_obj26_Bindings :
             global::Microsoft.UI.Xaml.IDataTemplateExtension,
@@ -609,19 +609,19 @@ namespace BindTestbed
                 switch(connectionId)
                 {
                     case 26: // ListAndTemplateTests.xaml line 41
-                        this.obj26 = new global::System.WeakReference(global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.StackPanel>(target));
+                        this.obj26 = new global::System.WeakReference((global::Microsoft.UI.Xaml.Controls.StackPanel)target);
                         break;
                     case 27: // ListAndTemplateTests.xaml line 42
-                        this.obj27 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj27 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 28: // ListAndTemplateTests.xaml line 43
-                        this.obj28 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj28 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     default:
                         break;
                 }
             }
-                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
                         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
                         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target) 
                         {
@@ -677,7 +677,7 @@ namespace BindTestbed
                         this.initialized = true;
                         break;
                 }
-                this.Update_(global::WinRT.CastExtensions.As<global::BindTestbedModel.IEmployee>(item), 1 << phase);
+                this.Update_((global::BindTestbedModel.IEmployee)item, 1 << phase);
             }
 
             public void Recycle()
@@ -713,7 +713,7 @@ namespace BindTestbed
             {
                 if (newDataRoot != null)
                 {
-                    this.dataRoot = global::WinRT.CastExtensions.As<global::BindTestbedModel.IEmployee>(newDataRoot);
+                    this.dataRoot = (global::BindTestbedModel.IEmployee)newDataRoot;
                     return true;
                 }
                 return false;
@@ -756,7 +756,7 @@ namespace BindTestbed
             }
         }
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private partial class ListAndTemplateTests_obj1_Bindings :
             global::Microsoft.UI.Xaml.Markup.IDataTemplateComponent,
@@ -856,40 +856,40 @@ namespace BindTestbed
                 switch(connectionId)
                 {
                     case 6: // ListAndTemplateTests.xaml line 38
-                        this.obj6 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.ListView>(target);
+                        this.obj6 = (global::Microsoft.UI.Xaml.Controls.ListView)target;
                         break;
                     case 7: // ListAndTemplateTests.xaml line 50
-                        this.obj7 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.ListView>(target);
+                        this.obj7 = (global::Microsoft.UI.Xaml.Controls.ListView)target;
                         break;
                     case 8: // ListAndTemplateTests.xaml line 53
-                        this.obj8 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.ListView>(target);
+                        this.obj8 = (global::Microsoft.UI.Xaml.Controls.ListView)target;
                         break;
                     case 9: // ListAndTemplateTests.xaml line 56
-                        this.obj9 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.ListView>(target);
+                        this.obj9 = (global::Microsoft.UI.Xaml.Controls.ListView)target;
                         break;
                     case 10: // ListAndTemplateTests.xaml line 59
-                        this.obj10 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.ListView>(target);
+                        this.obj10 = (global::Microsoft.UI.Xaml.Controls.ListView)target;
                         break;
                     case 14: // ListAndTemplateTests.xaml line 107
-                        this.obj14 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                        this.obj14 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                         break;
                     case 15: // ListAndTemplateTests.xaml line 91
-                        this.obj15 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.ListView>(target);
+                        this.obj15 = (global::Microsoft.UI.Xaml.Controls.ListView)target;
                         break;
                     case 16: // ListAndTemplateTests.xaml line 92
-                        this.obj16 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.ListView>(target);
+                        this.obj16 = (global::Microsoft.UI.Xaml.Controls.ListView)target;
                         break;
                     case 17: // ListAndTemplateTests.xaml line 93
-                        this.obj17 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.ListView>(target);
+                        this.obj17 = (global::Microsoft.UI.Xaml.Controls.ListView)target;
                         break;
                     case 21: // ListAndTemplateTests.xaml line 78
-                        this.obj21 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                        this.obj21 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                         break;
                     default:
                         break;
                 }
             }
-                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
                         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
                         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target) 
                         {
@@ -940,7 +940,7 @@ namespace BindTestbed
                 this.bindingsTracking.ReleaseAllListeners();
                 if (newDataRoot != null)
                 {
-                    this.dataRoot = global::WinRT.CastExtensions.As<global::BindTestbed.ListAndTemplateTests>(newDataRoot);
+                    this.dataRoot = (global::BindTestbed.ListAndTemplateTests)newDataRoot;
                     return true;
                 }
                 return false;
@@ -1100,7 +1100,7 @@ namespace BindTestbed
                 }
             }
 
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             private class ListAndTemplateTests_obj1_BindingsTracking
             {
@@ -1306,7 +1306,7 @@ namespace BindTestbed
         /// <summary>
         /// Connect()
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         public void Connect(int connectionId, object target)
         {
@@ -1314,34 +1314,34 @@ namespace BindTestbed
             {
             case 5: // ListAndTemplateTests.xaml line 36
                 {
-                    this.LastName = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                    this.LastName = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                 }
                 break;
             case 7: // ListAndTemplateTests.xaml line 50
                 {
-                    this.FirstListView = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.ListView>(target);
+                    this.FirstListView = (global::Microsoft.UI.Xaml.Controls.ListView)target;
                 }
                 break;
             case 11: // ListAndTemplateTests.xaml line 62
                 {
-                    this.someButton = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    this.someButton = (global::Microsoft.UI.Xaml.Controls.Button)target;
                 }
                 break;
             case 12: // ListAndTemplateTests.xaml line 116
                 {
-                    global::Microsoft.UI.Xaml.Controls.Button element12 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    global::Microsoft.UI.Xaml.Controls.Button element12 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                     ((global::Microsoft.UI.Xaml.Controls.Button)element12).Click += this.UpdateValuesClick;
                 }
                 break;
             case 13: // ListAndTemplateTests.xaml line 117
                 {
-                    global::Microsoft.UI.Xaml.Controls.Button element13 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    global::Microsoft.UI.Xaml.Controls.Button element13 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                     ((global::Microsoft.UI.Xaml.Controls.Button)element13).Click += this.ResetValuesClick;
                 }
                 break;
             case 14: // ListAndTemplateTests.xaml line 107
                 {
-                    this.stringPropButton = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    this.stringPropButton = (global::Microsoft.UI.Xaml.Controls.Button)target;
                 }
                 break;
             default:
@@ -1354,7 +1354,7 @@ namespace BindTestbed
         /// <summary>
         /// GetBindingConnector(int connectionId, object target)
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target)
         {

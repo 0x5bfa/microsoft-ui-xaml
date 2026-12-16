@@ -14,7 +14,7 @@ namespace BindTestbed
         global::Microsoft.UI.Xaml.Controls.UserControl, 
         global::Microsoft.UI.Xaml.Markup.IComponentConnector
     {
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private static class XamlBindingSetters
         {
@@ -60,7 +60,7 @@ namespace BindTestbed
             }
         };
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private partial class LoadAndCreateFromStringTests_obj23_Bindings :
             global::Microsoft.UI.Xaml.IDataTemplateExtension,
@@ -112,19 +112,19 @@ namespace BindTestbed
                 switch(connectionId)
                 {
                     case 23: // LoadAndCreateFromStringTests.xaml line 134
-                        this.obj23 = new global::System.WeakReference(global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.StackPanel>(target));
+                        this.obj23 = new global::System.WeakReference((global::Microsoft.UI.Xaml.Controls.StackPanel)target);
                         break;
                     case 24: // LoadAndCreateFromStringTests.xaml line 135
-                        this.obj24 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj24 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 25: // LoadAndCreateFromStringTests.xaml line 136
-                        this.obj25 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj25 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     default:
                         break;
                 }
             }
-                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
                         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
                         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target) 
                         {
@@ -180,7 +180,7 @@ namespace BindTestbed
                         this.initialized = true;
                         break;
                 }
-                this.Update_(global::WinRT.CastExtensions.As<global::BindTestbedModel.IEmployee>(item), 1 << phase);
+                this.Update_((global::BindTestbedModel.IEmployee)item, 1 << phase);
             }
 
             public void Recycle()
@@ -265,7 +265,7 @@ namespace BindTestbed
                 this.bindingsTracking.ReleaseAllListeners();
                 if (newDataRoot != null)
                 {
-                    this.dataRoot = global::WinRT.CastExtensions.As<global::BindTestbedModel.IEmployee>(newDataRoot);
+                    this.dataRoot = (global::BindTestbedModel.IEmployee)newDataRoot;
                     return true;
                 }
                 return false;
@@ -332,7 +332,7 @@ namespace BindTestbed
                 }
             }
 
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             private class LoadAndCreateFromStringTests_obj23_BindingsTracking
             {
@@ -415,7 +415,7 @@ namespace BindTestbed
             }
         }
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private partial class LoadAndCreateFromStringTests_obj1_Bindings :
             global::Microsoft.UI.Xaml.Markup.IDataTemplateComponent,
@@ -752,16 +752,16 @@ namespace BindTestbed
                 switch(connectionId)
                 {
                     case 6: // LoadAndCreateFromStringTests.xaml line 80
-                        this.obj6 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj6 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 7: // LoadAndCreateFromStringTests.xaml line 81
-                        this.obj7 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj7 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 8: // LoadAndCreateFromStringTests.xaml line 83
-                        this.obj8 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.StackPanel>(target);
+                        this.obj8 = (global::Microsoft.UI.Xaml.Controls.StackPanel)target;
                         break;
                     case 9: // LoadAndCreateFromStringTests.xaml line 97
-                        this.obj9 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.StackPanel>(target);
+                        this.obj9 = (global::Microsoft.UI.Xaml.Controls.StackPanel)target;
                         // LoadAndCreateFromStringTests.xaml line 97
                         if (!isobj9BorderBrushDisabled)
                         {
@@ -776,34 +776,34 @@ namespace BindTestbed
                         }
                         break;
                     case 10: // LoadAndCreateFromStringTests.xaml line 126
-                        this.obj10 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj10 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 11: // LoadAndCreateFromStringTests.xaml line 131
-                        this.obj11 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.ListView>(target);
+                        this.obj11 = (global::Microsoft.UI.Xaml.Controls.ListView)target;
                         break;
                     case 13: // LoadAndCreateFromStringTests.xaml line 145
-                        this.obj13 = global::WinRT.CastExtensions.As<global::BindTestbedModel.Circle>(target);
+                        this.obj13 = (global::BindTestbedModel.Circle)target;
                         break;
                     case 14: // LoadAndCreateFromStringTests.xaml line 146
-                        this.obj14 = global::WinRT.CastExtensions.As<global::BindTestbedModel.Circle>(target);
+                        this.obj14 = (global::BindTestbedModel.Circle)target;
                         break;
                     case 15: // LoadAndCreateFromStringTests.xaml line 147
-                        this.obj15 = global::WinRT.CastExtensions.As<global::BindTestbedModel.Circle>(target);
+                        this.obj15 = (global::BindTestbedModel.Circle)target;
                         break;
                     case 16: // LoadAndCreateFromStringTests.xaml line 150
-                        this.obj16 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj16 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 17: // LoadAndCreateFromStringTests.xaml line 153
-                        this.obj17 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj17 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 18: // LoadAndCreateFromStringTests.xaml line 157
-                        this.obj18 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj18 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 19: // LoadAndCreateFromStringTests.xaml line 158
-                        this.obj19 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj19 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 26: // LoadAndCreateFromStringTests.xaml line 100
-                        this.obj26 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.StackPanel>(target);
+                        this.obj26 = (global::Microsoft.UI.Xaml.Controls.StackPanel)target;
                         // LoadAndCreateFromStringTests.xaml line 100
                         if (!isobj26BorderBrushDisabled)
                         {
@@ -814,7 +814,7 @@ namespace BindTestbed
                         }
                         break;
                     case 27: // LoadAndCreateFromStringTests.xaml line 118
-                        this.obj27 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj27 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         // LoadAndCreateFromStringTests.xaml line 118
                         if (!isobj27TextDisabled)
                         {
@@ -825,7 +825,7 @@ namespace BindTestbed
                         }
                         break;
                     case 28: // LoadAndCreateFromStringTests.xaml line 119
-                        this.obj28 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj28 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         // LoadAndCreateFromStringTests.xaml line 119
                         if (!isobj28TextDisabled)
                         {
@@ -836,7 +836,7 @@ namespace BindTestbed
                         }
                         break;
                     case 29: // LoadAndCreateFromStringTests.xaml line 104
-                        this.obj29 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj29 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         // LoadAndCreateFromStringTests.xaml line 104
                         if (!isobj29TextDisabled)
                         {
@@ -853,7 +853,7 @@ namespace BindTestbed
                         }
                         break;
                     case 31: // LoadAndCreateFromStringTests.xaml line 106
-                        this.obj31 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.StackPanel>(target);
+                        this.obj31 = (global::Microsoft.UI.Xaml.Controls.StackPanel)target;
                         // LoadAndCreateFromStringTests.xaml line 106
                         if (!isobj31BorderBrushDisabled)
                         {
@@ -870,7 +870,7 @@ namespace BindTestbed
                         }));
                         break;
                     case 33: // LoadAndCreateFromStringTests.xaml line 109
-                        this.obj33 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj33 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         // LoadAndCreateFromStringTests.xaml line 109
                         if (!isobj33TextDisabled)
                         {
@@ -887,25 +887,25 @@ namespace BindTestbed
                         }
                         break;
                     case 35: // LoadAndCreateFromStringTests.xaml line 111
-                        this.obj35 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                        this.obj35 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                         break;
                     case 36: // LoadAndCreateFromStringTests.xaml line 93
-                        this.obj36 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                        this.obj36 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                         this.obj36Click = this.Create_obj36Click();
-                        (global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target)).Click += obj36Click;
+                        ((global::Microsoft.UI.Xaml.Controls.Button)target).Click += obj36Click;
                         break;
                     case 37: // LoadAndCreateFromStringTests.xaml line 94
-                        this.obj37 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                        this.obj37 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                         this.obj37Click = this.Create_obj37Click();
-                        (global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target)).Click += obj37Click;
+                        ((global::Microsoft.UI.Xaml.Controls.Button)target).Click += obj37Click;
                         break;
                     case 38: // LoadAndCreateFromStringTests.xaml line 95
-                        this.obj38 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                        this.obj38 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                         this.obj38Click = this.Create_obj38Click();
-                        (global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target)).Click += obj38Click;
+                        ((global::Microsoft.UI.Xaml.Controls.Button)target).Click += obj38Click;
                         break;
                     case 43: // LoadAndCreateFromStringTests.xaml line 73
-                        this.obj43 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj43 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         // LoadAndCreateFromStringTests.xaml line 73
                         if (!isobj43TextDisabled)
                         {
@@ -916,7 +916,7 @@ namespace BindTestbed
                         }
                         break;
                     case 44: // LoadAndCreateFromStringTests.xaml line 69
-                        this.obj44 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj44 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         // LoadAndCreateFromStringTests.xaml line 69
                         if (!isobj44TextDisabled)
                         {
@@ -927,7 +927,7 @@ namespace BindTestbed
                         }
                         break;
                     case 45: // LoadAndCreateFromStringTests.xaml line 64
-                        this.obj45 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj45 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         // LoadAndCreateFromStringTests.xaml line 64
                         if (!isobj45TextDisabled)
                         {
@@ -938,7 +938,7 @@ namespace BindTestbed
                         }
                         break;
                     case 46: // LoadAndCreateFromStringTests.xaml line 60
-                        this.obj46 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj46 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         // LoadAndCreateFromStringTests.xaml line 60
                         if (!isobj46TextDisabled)
                         {
@@ -949,13 +949,13 @@ namespace BindTestbed
                         }
                         break;
                     case 47: // LoadAndCreateFromStringTests.xaml line 53
-                        this.obj47 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj47 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     default:
                         break;
                 }
             }
-                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
                         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
                         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target) 
                         {
@@ -1314,7 +1314,7 @@ namespace BindTestbed
                 this.bindingsTracking.ReleaseAllListeners();
                 if (newDataRoot != null)
                 {
-                    this.dataRoot = global::WinRT.CastExtensions.As<global::BindTestbed.LoadAndCreateFromStringTests>(newDataRoot);
+                    this.dataRoot = (global::BindTestbed.LoadAndCreateFromStringTests)newDataRoot;
                     return true;
                 }
                 return false;
@@ -2251,7 +2251,7 @@ namespace BindTestbed
                 }
             }
 
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             private class LoadAndCreateFromStringTests_obj1_BindingsTracking
             {
@@ -2560,7 +2560,7 @@ namespace BindTestbed
         /// <summary>
         /// Connect()
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         public void Connect(int connectionId, object target)
         {
@@ -2568,181 +2568,181 @@ namespace BindTestbed
             {
             case 4: // LoadAndCreateFromStringTests.xaml line 23
                 {
-                    global::Microsoft.UI.Xaml.Controls.TextBlock element4 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                    global::Microsoft.UI.Xaml.Controls.TextBlock element4 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                     ((global::Microsoft.UI.Xaml.Controls.TextBlock)element4).Tapped += this.Button_Click;
                 }
                 break;
             case 5: // LoadAndCreateFromStringTests.xaml line 56
                 {
-                    this.OuterPanel = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.StackPanel>(target);
+                    this.OuterPanel = (global::Microsoft.UI.Xaml.Controls.StackPanel)target;
                 }
                 break;
             case 6: // LoadAndCreateFromStringTests.xaml line 80
                 {
-                    this.YouShouldSeeMe = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                    this.YouShouldSeeMe = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                 }
                 break;
             case 7: // LoadAndCreateFromStringTests.xaml line 81
                 {
-                    this.YouShouldNotSeeMe = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                    this.YouShouldNotSeeMe = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                 }
                 break;
             case 8: // LoadAndCreateFromStringTests.xaml line 83
                 {
-                    this.UberStackPanel = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.StackPanel>(target);
+                    this.UberStackPanel = (global::Microsoft.UI.Xaml.Controls.StackPanel)target;
                 }
                 break;
             case 9: // LoadAndCreateFromStringTests.xaml line 97
                 {
-                    this.nestedOuterPanel = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.StackPanel>(target);
+                    this.nestedOuterPanel = (global::Microsoft.UI.Xaml.Controls.StackPanel)target;
                 }
                 break;
             case 10: // LoadAndCreateFromStringTests.xaml line 126
                 {
-                    this.FallbackValueLoad = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                    this.FallbackValueLoad = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                 }
                 break;
             case 12: // LoadAndCreateFromStringTests.xaml line 144
                 {
-                    this.test1 = global::WinRT.CastExtensions.As<global::BindTestbedModel.Circle>(target);
+                    this.test1 = (global::BindTestbedModel.Circle)target;
                 }
                 break;
             case 13: // LoadAndCreateFromStringTests.xaml line 145
                 {
-                    this.test2 = global::WinRT.CastExtensions.As<global::BindTestbedModel.Circle>(target);
+                    this.test2 = (global::BindTestbedModel.Circle)target;
                 }
                 break;
             case 14: // LoadAndCreateFromStringTests.xaml line 146
                 {
-                    this.test3 = global::WinRT.CastExtensions.As<global::BindTestbedModel.Circle>(target);
+                    this.test3 = (global::BindTestbedModel.Circle)target;
                 }
                 break;
             case 15: // LoadAndCreateFromStringTests.xaml line 147
                 {
-                    this.test4 = global::WinRT.CastExtensions.As<global::BindTestbedModel.Circle>(target);
+                    this.test4 = (global::BindTestbedModel.Circle)target;
                 }
                 break;
             case 16: // LoadAndCreateFromStringTests.xaml line 150
                 {
-                    this.testText2 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                    this.testText2 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                 }
                 break;
             case 17: // LoadAndCreateFromStringTests.xaml line 153
                 {
-                    this.testText3 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                    this.testText3 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                 }
                 break;
             case 19: // LoadAndCreateFromStringTests.xaml line 158
                 {
-                    this.testText4 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                    this.testText4 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                 }
                 break;
             case 20: // LoadAndCreateFromStringTests.xaml line 161
                 {
-                    global::Microsoft.UI.Xaml.Controls.Button element20 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    global::Microsoft.UI.Xaml.Controls.Button element20 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                     ((global::Microsoft.UI.Xaml.Controls.Button)element20).Click += this.UpdateValuesClick;
                 }
                 break;
             case 21: // LoadAndCreateFromStringTests.xaml line 162
                 {
-                    global::Microsoft.UI.Xaml.Controls.Button element21 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    global::Microsoft.UI.Xaml.Controls.Button element21 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                     ((global::Microsoft.UI.Xaml.Controls.Button)element21).Click += this.ResetValuesClick;
                 }
                 break;
             case 26: // LoadAndCreateFromStringTests.xaml line 100
                 {
-                    this.nestedInnerPanel = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.StackPanel>(target);
+                    this.nestedInnerPanel = (global::Microsoft.UI.Xaml.Controls.StackPanel)target;
                 }
                 break;
             case 30: // LoadAndCreateFromStringTests.xaml line 105
                 {
-                    this.NamedElementBetweenXLoads = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Grid>(target);
+                    this.NamedElementBetweenXLoads = (global::Microsoft.UI.Xaml.Controls.Grid)target;
                 }
                 break;
             case 31: // LoadAndCreateFromStringTests.xaml line 106
                 {
-                    this.innerMostNestedPanel = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.StackPanel>(target);
+                    this.innerMostNestedPanel = (global::Microsoft.UI.Xaml.Controls.StackPanel)target;
                 }
                 break;
             case 32: // LoadAndCreateFromStringTests.xaml line 108
                 {
-                    this.innerMostNestedPanelStaticText = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                    this.innerMostNestedPanelStaticText = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                 }
                 break;
             case 34: // LoadAndCreateFromStringTests.xaml line 110
                 {
-                    this.AnotherNamedElementBetweenXLoads = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Grid>(target);
+                    this.AnotherNamedElementBetweenXLoads = (global::Microsoft.UI.Xaml.Controls.Grid)target;
                 }
                 break;
             case 35: // LoadAndCreateFromStringTests.xaml line 111
                 {
-                    this.ButtonWithXLoadOn = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    this.ButtonWithXLoadOn = (global::Microsoft.UI.Xaml.Controls.Button)target;
                 }
                 break;
             case 39: // LoadAndCreateFromStringTests.xaml line 85
                 {
-                    this.ANamedTextBlock = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                    this.ANamedTextBlock = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                 }
                 break;
             case 40: // LoadAndCreateFromStringTests.xaml line 86
                 {
-                    global::Microsoft.UI.Xaml.Controls.Button element40 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    global::Microsoft.UI.Xaml.Controls.Button element40 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                     ((global::Microsoft.UI.Xaml.Controls.Button)element40).Click += this.Button_Click;
                 }
                 break;
             case 41: // LoadAndCreateFromStringTests.xaml line 87
                 {
-                    this.AnUnloadedTextBlock = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                    this.AnUnloadedTextBlock = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                 }
                 break;
             case 42: // LoadAndCreateFromStringTests.xaml line 66
                 {
-                    this.InnerPanel = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.StackPanel>(target);
+                    this.InnerPanel = (global::Microsoft.UI.Xaml.Controls.StackPanel)target;
                 }
                 break;
             case 43: // LoadAndCreateFromStringTests.xaml line 73
                 {
-                    this.TextBox2 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                    this.TextBox2 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                 }
                 break;
             case 45: // LoadAndCreateFromStringTests.xaml line 64
                 {
-                    this.TextBox1 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                    this.TextBox1 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                 }
                 break;
             case 48: // LoadAndCreateFromStringTests.xaml line 45
                 {
-                    global::Microsoft.UI.Xaml.Controls.Button element48 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    global::Microsoft.UI.Xaml.Controls.Button element48 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                     ((global::Microsoft.UI.Xaml.Controls.Button)element48).Click += this.LoadOuterPanel_Click;
                 }
                 break;
             case 49: // LoadAndCreateFromStringTests.xaml line 46
                 {
-                    global::Microsoft.UI.Xaml.Controls.Button element49 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    global::Microsoft.UI.Xaml.Controls.Button element49 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                     ((global::Microsoft.UI.Xaml.Controls.Button)element49).Click += this.UnloadOuterPanel_Click;
                 }
                 break;
             case 50: // LoadAndCreateFromStringTests.xaml line 47
                 {
-                    this.LoadInnerPanel = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    this.LoadInnerPanel = (global::Microsoft.UI.Xaml.Controls.Button)target;
                     ((global::Microsoft.UI.Xaml.Controls.Button)this.LoadInnerPanel).Click += this.LoadInnerPanel_Click;
                 }
                 break;
             case 51: // LoadAndCreateFromStringTests.xaml line 48
                 {
-                    global::Microsoft.UI.Xaml.Controls.Button element51 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    global::Microsoft.UI.Xaml.Controls.Button element51 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                     ((global::Microsoft.UI.Xaml.Controls.Button)element51).Click += this.UnloadInnerPanel_Click;
                 }
                 break;
             case 52: // LoadAndCreateFromStringTests.xaml line 38
                 {
-                    global::Microsoft.UI.Xaml.Controls.Button element52 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    global::Microsoft.UI.Xaml.Controls.Button element52 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                     ((global::Microsoft.UI.Xaml.Controls.Button)element52).Click += this.UpdateValuesClick;
                 }
                 break;
             case 53: // LoadAndCreateFromStringTests.xaml line 39
                 {
-                    global::Microsoft.UI.Xaml.Controls.Button element53 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    global::Microsoft.UI.Xaml.Controls.Button element53 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                     ((global::Microsoft.UI.Xaml.Controls.Button)element53).Click += this.ResetValuesClick;
                 }
                 break;
@@ -2755,7 +2755,7 @@ namespace BindTestbed
         /// <summary>
         /// UnloadObject(DependencyObject)
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         partial void UnloadObject(global::Microsoft.UI.Xaml.DependencyObject unloadableObject)
         {
@@ -2823,7 +2823,7 @@ namespace BindTestbed
         /// <summary>
         /// DisconnectUnloadedObject(int connectionId)
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private void DisconnectUnloadedObject(int connectionId)
         {
@@ -2962,7 +2962,7 @@ namespace BindTestbed
         /// <summary>
         /// GetBindingConnector(int connectionId, object target)
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target)
         {

@@ -14,7 +14,7 @@ namespace BindTestbed
         global::Microsoft.UI.Xaml.Controls.UserControl, 
         global::Microsoft.UI.Xaml.Markup.IComponentConnector
     {
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private static class XamlBindingSetters
         {
@@ -40,7 +40,7 @@ namespace BindTestbed
             }
         };
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private partial class PhasingTests_obj3_Bindings :
             global::Microsoft.UI.Xaml.IDataTemplateExtension,
@@ -89,49 +89,49 @@ namespace BindTestbed
                 switch(connectionId)
                 {
                     case 3: // PhasingTests.xaml line 32
-                        this.obj3 = new global::System.WeakReference(global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.StackPanel>(target));
+                        this.obj3 = new global::System.WeakReference((global::Microsoft.UI.Xaml.Controls.StackPanel)target);
                         break;
                     case 4: // PhasingTests.xaml line 33
-                        this.obj4 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj4 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 5: // PhasingTests.xaml line 34
-                        this.obj5 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj5 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 6: // PhasingTests.xaml line 35
-                        this.obj6 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj6 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 7: // PhasingTests.xaml line 36
-                        this.obj7 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj7 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 8: // PhasingTests.xaml line 37
-                        this.obj8 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj8 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 9: // PhasingTests.xaml line 38
-                        this.obj9 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj9 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 10: // PhasingTests.xaml line 39
-                        this.obj10 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj10 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 11: // PhasingTests.xaml line 40
-                        this.obj11 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj11 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 12: // PhasingTests.xaml line 41
-                        this.obj12 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj12 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 13: // PhasingTests.xaml line 42
-                        this.obj13 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj13 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 14: // PhasingTests.xaml line 43
-                        this.obj14 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj14 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 15: // PhasingTests.xaml line 44
-                        this.obj15 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj15 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 16: // PhasingTests.xaml line 45
-                        this.obj16 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj16 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 17: // PhasingTests.xaml line 46
-                        this.obj17 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj17 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         // PhasingTests.xaml line 46
                         if (this.obj17 != null)
                         {
@@ -139,7 +139,7 @@ namespace BindTestbed
                         }
                         break;
                     case 18: // PhasingTests.xaml line 47
-                        this.obj18 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj18 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         // PhasingTests.xaml line 47
                         if (this.obj18 != null)
                         {
@@ -147,13 +147,13 @@ namespace BindTestbed
                         }
                         break;
                     case 19: // PhasingTests.xaml line 49
-                        this.obj19 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj19 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     default:
                         break;
                 }
             }
-                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
                         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
                         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target) 
                         {
@@ -248,7 +248,7 @@ namespace BindTestbed
                         nextPhase = -1;
                         break;
                 }
-                this.Update_(global::WinRT.CastExtensions.As<global::BindTestbed.MyItem>(item), 1 << phase);
+                this.Update_((global::BindTestbed.MyItem)item, 1 << phase);
             }
 
             public void Recycle()
@@ -327,7 +327,7 @@ namespace BindTestbed
                 this.bindingsTracking.ReleaseAllListeners();
                 if (newDataRoot != null)
                 {
-                    this.dataRoot = global::WinRT.CastExtensions.As<global::BindTestbed.MyItem>(newDataRoot);
+                    this.dataRoot = (global::BindTestbed.MyItem)newDataRoot;
                     return true;
                 }
                 return false;
@@ -544,7 +544,7 @@ namespace BindTestbed
                 }
             }
 
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             private class PhasingTests_obj3_BindingsTracking
             {
@@ -718,7 +718,7 @@ namespace BindTestbed
             }
         }
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private partial class PhasingTests_obj21_Bindings :
             global::Microsoft.UI.Xaml.IDataTemplateExtension,
@@ -765,46 +765,46 @@ namespace BindTestbed
                 switch(connectionId)
                 {
                     case 21: // PhasingTests.xaml line 13
-                        this.obj21 = new global::System.WeakReference(global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.StackPanel>(target));
+                        this.obj21 = new global::System.WeakReference((global::Microsoft.UI.Xaml.Controls.StackPanel)target);
                         break;
                     case 22: // PhasingTests.xaml line 15
-                        this.obj22 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj22 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 23: // PhasingTests.xaml line 16
-                        this.obj23 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj23 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 24: // PhasingTests.xaml line 17
-                        this.obj24 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj24 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 25: // PhasingTests.xaml line 18
-                        this.obj25 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj25 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 26: // PhasingTests.xaml line 19
-                        this.obj26 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj26 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 27: // PhasingTests.xaml line 20
-                        this.obj27 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj27 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 28: // PhasingTests.xaml line 21
-                        this.obj28 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj28 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 29: // PhasingTests.xaml line 22
-                        this.obj29 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj29 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 30: // PhasingTests.xaml line 23
-                        this.obj30 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj30 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 31: // PhasingTests.xaml line 24
-                        this.obj31 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj31 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 32: // PhasingTests.xaml line 25
-                        this.obj32 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj32 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 33: // PhasingTests.xaml line 26
-                        this.obj33 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj33 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 34: // PhasingTests.xaml line 27
-                        this.obj34 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj34 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         // PhasingTests.xaml line 27
                         if (this.obj34 != null)
                         {
@@ -812,7 +812,7 @@ namespace BindTestbed
                         }
                         break;
                     case 35: // PhasingTests.xaml line 28
-                        this.obj35 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj35 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         // PhasingTests.xaml line 28
                         if (this.obj35 != null)
                         {
@@ -823,7 +823,7 @@ namespace BindTestbed
                         break;
                 }
             }
-                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
                         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
                         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target) 
                         {
@@ -879,7 +879,7 @@ namespace BindTestbed
                         this.initialized = true;
                         break;
                 }
-                this.Update_(global::WinRT.CastExtensions.As<global::BindTestbed.MyItem>(item), 1 << phase);
+                this.Update_((global::BindTestbed.MyItem)item, 1 << phase);
             }
 
             public void Recycle()
@@ -943,7 +943,7 @@ namespace BindTestbed
                 this.bindingsTracking.ReleaseAllListeners();
                 if (newDataRoot != null)
                 {
-                    this.dataRoot = global::WinRT.CastExtensions.As<global::BindTestbed.MyItem>(newDataRoot);
+                    this.dataRoot = (global::BindTestbed.MyItem)newDataRoot;
                     return true;
                 }
                 return false;
@@ -1137,7 +1137,7 @@ namespace BindTestbed
                 }
             }
 
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             private class PhasingTests_obj21_BindingsTracking
             {
@@ -1314,7 +1314,7 @@ namespace BindTestbed
         /// <summary>
         /// Connect()
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         public void Connect(int connectionId, object target)
         {
@@ -1322,44 +1322,44 @@ namespace BindTestbed
             {
             case 3: // PhasingTests.xaml line 32
                 {
-                    global::Microsoft.UI.Xaml.Controls.StackPanel element3 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.StackPanel>(target);
+                    global::Microsoft.UI.Xaml.Controls.StackPanel element3 = (global::Microsoft.UI.Xaml.Controls.StackPanel)target;
                     ((global::Microsoft.UI.Xaml.Controls.StackPanel)element3).PointerReleased += this.StackPanel_PointerReleased;
                 }
                 break;
             case 21: // PhasingTests.xaml line 13
                 {
-                    global::Microsoft.UI.Xaml.Controls.StackPanel element21 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.StackPanel>(target);
+                    global::Microsoft.UI.Xaml.Controls.StackPanel element21 = (global::Microsoft.UI.Xaml.Controls.StackPanel)target;
                     ((global::Microsoft.UI.Xaml.Controls.StackPanel)element21).PointerReleased += this.StackPanel_PointerReleased;
                 }
                 break;
             case 36: // PhasingTests.xaml line 64
                 {
-                    this.myGridView = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.GridView>(target);
+                    this.myGridView = (global::Microsoft.UI.Xaml.Controls.GridView)target;
                 }
                 break;
             case 37: // PhasingTests.xaml line 59
                 {
-                    this.SlowPhasing = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.CheckBox>(target);
+                    this.SlowPhasing = (global::Microsoft.UI.Xaml.Controls.CheckBox)target;
                     ((global::Microsoft.UI.Xaml.Controls.CheckBox)this.SlowPhasing).Checked += this.SlowPhasing_Checked;
                     ((global::Microsoft.UI.Xaml.Controls.CheckBox)this.SlowPhasing).Unchecked += this.SlowPhasing_UnChecked;
                 }
                 break;
             case 38: // PhasingTests.xaml line 60
                 {
-                    this.PhasedTemplateCbx = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.CheckBox>(target);
+                    this.PhasedTemplateCbx = (global::Microsoft.UI.Xaml.Controls.CheckBox)target;
                     ((global::Microsoft.UI.Xaml.Controls.CheckBox)this.PhasedTemplateCbx).Checked += this.PhasedTemplate_Checked;
                     ((global::Microsoft.UI.Xaml.Controls.CheckBox)this.PhasedTemplateCbx).Unchecked += this.PhasedTemplate_UnChecked;
                 }
                 break;
             case 39: // PhasingTests.xaml line 61
                 {
-                    global::Microsoft.UI.Xaml.Controls.Button element39 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    global::Microsoft.UI.Xaml.Controls.Button element39 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                     ((global::Microsoft.UI.Xaml.Controls.Button)element39).Click += this.Reset_Click;
                 }
                 break;
             case 40: // PhasingTests.xaml line 62
                 {
-                    global::Microsoft.UI.Xaml.Controls.Button element40 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    global::Microsoft.UI.Xaml.Controls.Button element40 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                     ((global::Microsoft.UI.Xaml.Controls.Button)element40).Click += this.Reload_Click;
                 }
                 break;
@@ -1373,7 +1373,7 @@ namespace BindTestbed
         /// <summary>
         /// GetBindingConnector(int connectionId, object target)
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target)
         {

@@ -14,10 +14,10 @@ namespace BindTestbed
 {
     public partial class App : global::Microsoft.UI.Xaml.Markup.IXamlMetadataProvider
     {
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         private global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMetaDataProvider __appProvider;
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMetaDataProvider _AppProvider
         {
@@ -34,7 +34,7 @@ namespace BindTestbed
         /// <summary>
         /// GetXamlType(Type)
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         public global::Microsoft.UI.Xaml.Markup.IXamlType GetXamlType(global::System.Type type)
         {
@@ -44,7 +44,7 @@ namespace BindTestbed
         /// <summary>
         /// GetXamlType(String)
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         public global::Microsoft.UI.Xaml.Markup.IXamlType GetXamlType(string fullName)
         {
@@ -54,7 +54,7 @@ namespace BindTestbed
         /// <summary>
         /// GetXmlnsDefinitions()
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         public global::Microsoft.UI.Xaml.Markup.XmlnsDefinition[] GetXmlnsDefinitions()
         {
@@ -68,7 +68,7 @@ namespace BindTestbedCS.BindTestbedCS_XamlTypeInfo
     /// <summary>
     /// Main class for providing metadata for the app or library
     /// </summary>
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     public sealed partial class XamlMetaDataProvider : global::Microsoft.UI.Xaml.Markup.IXamlMetadataProvider
     {
@@ -112,7 +112,7 @@ namespace BindTestbedCS.BindTestbedCS_XamlTypeInfo
         }
     }
 
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     internal partial class XamlTypeInfoProvider
     {
@@ -254,39 +254,39 @@ namespace BindTestbedCS.BindTestbedCS_XamlTypeInfo
             _typeNameTable[24] = "Microsoft.UI.Xaml.Controls.ItemsRepeater";
             _typeNameTable[25] = "Microsoft.UI.Xaml.FrameworkElement";
             _typeNameTable[26] = "Microsoft.UI.Xaml.Media.Brush";
-            _typeNameTable[27] = "Microsoft.UI.Xaml.Controls.ItemCollectionTransitionProvider";
-            _typeNameTable[28] = "Microsoft.UI.Xaml.Controls.ItemsSourceView";
+            _typeNameTable[27] = "Microsoft.UI.Xaml.Controls.ItemsSourceView";
+            _typeNameTable[28] = "WindowsRuntime.WindowsRuntimeObject";
             _typeNameTable[29] = "Microsoft.UI.Xaml.Controls.Layout";
-            _typeNameTable[30] = "BindTestbed.InitOnlyRecordTests";
-            _typeNameTable[31] = "System.Collections.ObjectModel.ObservableCollection`1<BindTestbed.BlogPost>";
-            _typeNameTable[32] = "System.Collections.ObjectModel.Collection`1<BindTestbed.BlogPost>";
-            _typeNameTable[33] = "BindTestbed.BlogPost";
-            _typeNameTable[34] = "System.Uri";
-            _typeNameTable[35] = "System.DateTime";
-            _typeNameTable[36] = "BindTestbed.INotifyDataErrorInfoTests";
-            _typeNameTable[37] = "BindTestbed.Templates";
-            _typeNameTable[38] = "Microsoft.UI.Xaml.ResourceDictionary";
-            _typeNameTable[39] = "BindTestbed.subfolder.SubDictionary";
-            _typeNameTable[40] = "BindTestbed.ListAndTemplateTests";
-            _typeNameTable[41] = "Microsoft.UI.Xaml.Controls.ListViewItem";
-            _typeNameTable[42] = "BindTestbedModel.Circle";
-            _typeNameTable[43] = "BindTestbedModel.Diameter";
-            _typeNameTable[44] = "BindTestbed.LoadAndCreateFromStringTests";
-            _typeNameTable[45] = "BindTestbed.LonelyStaticBinding";
-            _typeNameTable[46] = "BindTestbed.MainPage";
-            _typeNameTable[47] = "BindTestbed.TwoWayTests";
-            _typeNameTable[48] = "BindTestbed.PhasingTests";
-            _typeNameTable[49] = "BindTestbed.TestsPage2";
-            _typeNameTable[50] = "BindTestbedModel.IEmployee";
-            _typeNameTable[51] = "BindTestbedModel.IManager";
-            _typeNameTable[52] = "BindTestbed.xPropertiesTest";
-            _typeNameTable[53] = "Microsoft.UI.Xaml.Controls.Button";
-            _typeNameTable[54] = "BindTestbed.NullableTests";
-            _typeNameTable[55] = "Microsoft.UI.Xaml.Controls.GridViewItem";
-            _typeNameTable[56] = "BindTestbed.MyUserControl1";
-            _typeNameTable[57] = "BindTestbed.NamedRootsPage.NamedPageRootWithCompiledBindingUserChild";
-            _typeNameTable[58] = "Windows.UI.Color";
-            _typeNameTable[59] = "Byte";
+            _typeNameTable[30] = "Microsoft.UI.Xaml.Controls.ItemCollectionTransitionProvider";
+            _typeNameTable[31] = "BindTestbed.InitOnlyRecordTests";
+            _typeNameTable[32] = "System.Collections.ObjectModel.ObservableCollection`1<BindTestbed.BlogPost>";
+            _typeNameTable[33] = "System.Collections.ObjectModel.Collection`1<BindTestbed.BlogPost>";
+            _typeNameTable[34] = "BindTestbed.BlogPost";
+            _typeNameTable[35] = "System.Uri";
+            _typeNameTable[36] = "System.DateTime";
+            _typeNameTable[37] = "BindTestbed.INotifyDataErrorInfoTests";
+            _typeNameTable[38] = "BindTestbed.Templates";
+            _typeNameTable[39] = "Microsoft.UI.Xaml.ResourceDictionary";
+            _typeNameTable[40] = "BindTestbed.subfolder.SubDictionary";
+            _typeNameTable[41] = "BindTestbed.ListAndTemplateTests";
+            _typeNameTable[42] = "Microsoft.UI.Xaml.Controls.ListViewItem";
+            _typeNameTable[43] = "BindTestbedModel.Circle";
+            _typeNameTable[44] = "BindTestbedModel.Diameter";
+            _typeNameTable[45] = "BindTestbed.LoadAndCreateFromStringTests";
+            _typeNameTable[46] = "BindTestbed.LonelyStaticBinding";
+            _typeNameTable[47] = "BindTestbed.MainPage";
+            _typeNameTable[48] = "BindTestbed.TwoWayTests";
+            _typeNameTable[49] = "BindTestbed.PhasingTests";
+            _typeNameTable[50] = "BindTestbed.TestsPage2";
+            _typeNameTable[51] = "BindTestbedModel.IEmployee";
+            _typeNameTable[52] = "BindTestbedModel.IManager";
+            _typeNameTable[53] = "BindTestbed.xPropertiesTest";
+            _typeNameTable[54] = "Microsoft.UI.Xaml.Controls.Button";
+            _typeNameTable[55] = "BindTestbed.NullableTests";
+            _typeNameTable[56] = "Microsoft.UI.Xaml.Controls.GridViewItem";
+            _typeNameTable[57] = "BindTestbed.MyUserControl1";
+            _typeNameTable[58] = "BindTestbed.NamedRootsPage.NamedPageRootWithCompiledBindingUserChild";
+            _typeNameTable[59] = "Windows.UI.Color";
             _typeNameTable[60] = "BindTestbedModel.NullablePropertiesButton";
             _typeNameTable[61] = "Microsoft.UI.Xaml.Controls.ContentControl";
             _typeNameTable[62] = "System.Nullable`1<Double>";
@@ -332,39 +332,39 @@ namespace BindTestbedCS.BindTestbedCS_XamlTypeInfo
             _typeTable[24] = typeof(global::Microsoft.UI.Xaml.Controls.ItemsRepeater);
             _typeTable[25] = typeof(global::Microsoft.UI.Xaml.FrameworkElement);
             _typeTable[26] = typeof(global::Microsoft.UI.Xaml.Media.Brush);
-            _typeTable[27] = typeof(global::Microsoft.UI.Xaml.Controls.ItemCollectionTransitionProvider);
-            _typeTable[28] = typeof(global::Microsoft.UI.Xaml.Controls.ItemsSourceView);
+            _typeTable[27] = typeof(global::Microsoft.UI.Xaml.Controls.ItemsSourceView);
+            _typeTable[28] = typeof(global::WindowsRuntime.WindowsRuntimeObject);
             _typeTable[29] = typeof(global::Microsoft.UI.Xaml.Controls.Layout);
-            _typeTable[30] = typeof(global::BindTestbed.InitOnlyRecordTests);
-            _typeTable[31] = typeof(global::System.Collections.ObjectModel.ObservableCollection<global::BindTestbed.BlogPost>);
-            _typeTable[32] = typeof(global::System.Collections.ObjectModel.Collection<global::BindTestbed.BlogPost>);
-            _typeTable[33] = typeof(global::BindTestbed.BlogPost);
-            _typeTable[34] = typeof(global::System.Uri);
-            _typeTable[35] = typeof(global::System.DateTime);
-            _typeTable[36] = typeof(global::BindTestbed.INotifyDataErrorInfoTests);
-            _typeTable[37] = typeof(global::BindTestbed.Templates);
-            _typeTable[38] = typeof(global::Microsoft.UI.Xaml.ResourceDictionary);
-            _typeTable[39] = typeof(global::BindTestbed.subfolder.SubDictionary);
-            _typeTable[40] = typeof(global::BindTestbed.ListAndTemplateTests);
-            _typeTable[41] = typeof(global::Microsoft.UI.Xaml.Controls.ListViewItem);
-            _typeTable[42] = typeof(global::BindTestbedModel.Circle);
-            _typeTable[43] = typeof(global::BindTestbedModel.Diameter);
-            _typeTable[44] = typeof(global::BindTestbed.LoadAndCreateFromStringTests);
-            _typeTable[45] = typeof(global::BindTestbed.LonelyStaticBinding);
-            _typeTable[46] = typeof(global::BindTestbed.MainPage);
-            _typeTable[47] = typeof(global::BindTestbed.TwoWayTests);
-            _typeTable[48] = typeof(global::BindTestbed.PhasingTests);
-            _typeTable[49] = typeof(global::BindTestbed.TestsPage2);
-            _typeTable[50] = typeof(global::BindTestbedModel.IEmployee);
-            _typeTable[51] = typeof(global::BindTestbedModel.IManager);
-            _typeTable[52] = typeof(global::BindTestbed.xPropertiesTest);
-            _typeTable[53] = typeof(global::Microsoft.UI.Xaml.Controls.Button);
-            _typeTable[54] = typeof(global::BindTestbed.NullableTests);
-            _typeTable[55] = typeof(global::Microsoft.UI.Xaml.Controls.GridViewItem);
-            _typeTable[56] = typeof(global::BindTestbed.MyUserControl1);
-            _typeTable[57] = typeof(global::BindTestbed.NamedRootsPage.NamedPageRootWithCompiledBindingUserChild);
-            _typeTable[58] = typeof(global::Windows.UI.Color);
-            _typeTable[59] = typeof(global::System.Byte);
+            _typeTable[30] = typeof(global::Microsoft.UI.Xaml.Controls.ItemCollectionTransitionProvider);
+            _typeTable[31] = typeof(global::BindTestbed.InitOnlyRecordTests);
+            _typeTable[32] = typeof(global::System.Collections.ObjectModel.ObservableCollection<global::BindTestbed.BlogPost>);
+            _typeTable[33] = typeof(global::System.Collections.ObjectModel.Collection<global::BindTestbed.BlogPost>);
+            _typeTable[34] = typeof(global::BindTestbed.BlogPost);
+            _typeTable[35] = typeof(global::System.Uri);
+            _typeTable[36] = typeof(global::System.DateTime);
+            _typeTable[37] = typeof(global::BindTestbed.INotifyDataErrorInfoTests);
+            _typeTable[38] = typeof(global::BindTestbed.Templates);
+            _typeTable[39] = typeof(global::Microsoft.UI.Xaml.ResourceDictionary);
+            _typeTable[40] = typeof(global::BindTestbed.subfolder.SubDictionary);
+            _typeTable[41] = typeof(global::BindTestbed.ListAndTemplateTests);
+            _typeTable[42] = typeof(global::Microsoft.UI.Xaml.Controls.ListViewItem);
+            _typeTable[43] = typeof(global::BindTestbedModel.Circle);
+            _typeTable[44] = typeof(global::BindTestbedModel.Diameter);
+            _typeTable[45] = typeof(global::BindTestbed.LoadAndCreateFromStringTests);
+            _typeTable[46] = typeof(global::BindTestbed.LonelyStaticBinding);
+            _typeTable[47] = typeof(global::BindTestbed.MainPage);
+            _typeTable[48] = typeof(global::BindTestbed.TwoWayTests);
+            _typeTable[49] = typeof(global::BindTestbed.PhasingTests);
+            _typeTable[50] = typeof(global::BindTestbed.TestsPage2);
+            _typeTable[51] = typeof(global::BindTestbedModel.IEmployee);
+            _typeTable[52] = typeof(global::BindTestbedModel.IManager);
+            _typeTable[53] = typeof(global::BindTestbed.xPropertiesTest);
+            _typeTable[54] = typeof(global::Microsoft.UI.Xaml.Controls.Button);
+            _typeTable[55] = typeof(global::BindTestbed.NullableTests);
+            _typeTable[56] = typeof(global::Microsoft.UI.Xaml.Controls.GridViewItem);
+            _typeTable[57] = typeof(global::BindTestbed.MyUserControl1);
+            _typeTable[58] = typeof(global::BindTestbed.NamedRootsPage.NamedPageRootWithCompiledBindingUserChild);
+            _typeTable[59] = typeof(global::Windows.UI.Color);
             _typeTable[60] = typeof(global::BindTestbedModel.NullablePropertiesButton);
             _typeTable[61] = typeof(global::Microsoft.UI.Xaml.Controls.ContentControl);
             _typeTable[62] = typeof(global::System.Nullable<global::System.Double>);
@@ -428,26 +428,26 @@ namespace BindTestbedCS.BindTestbedCS_XamlTypeInfo
         private object Activate_22_EventTests() { return new global::BindTestbed.EventTests(); }
         private object Activate_23_FunctionTests() { return new global::BindTestbed.FunctionTests(); }
         private object Activate_24_ItemsRepeater() { return new global::Microsoft.UI.Xaml.Controls.ItemsRepeater(); }
-        private object Activate_27_ItemCollectionTransitionProvider() { return new global::Microsoft.UI.Xaml.Controls.ItemCollectionTransitionProvider(); }
-        private object Activate_30_InitOnlyRecordTests() { return new global::BindTestbed.InitOnlyRecordTests(); }
-        private object Activate_31_ObservableCollection() { return new global::System.Collections.ObjectModel.ObservableCollection<global::BindTestbed.BlogPost>(); }
-        private object Activate_32_Collection() { return new global::System.Collections.ObjectModel.Collection<global::BindTestbed.BlogPost>(); }
-        private object Activate_36_INotifyDataErrorInfoTests() { return new global::BindTestbed.INotifyDataErrorInfoTests(); }
-        private object Activate_37_Templates() { return new global::BindTestbed.Templates(); }
-        private object Activate_39_SubDictionary() { return new global::BindTestbed.subfolder.SubDictionary(); }
-        private object Activate_40_ListAndTemplateTests() { return new global::BindTestbed.ListAndTemplateTests(); }
-        private object Activate_42_Circle() { return new global::BindTestbedModel.Circle(); }
-        private object Activate_43_Diameter() { return new global::BindTestbedModel.Diameter(); }
-        private object Activate_44_LoadAndCreateFromStringTests() { return new global::BindTestbed.LoadAndCreateFromStringTests(); }
-        private object Activate_45_LonelyStaticBinding() { return new global::BindTestbed.LonelyStaticBinding(); }
-        private object Activate_46_MainPage() { return new global::BindTestbed.MainPage(); }
-        private object Activate_47_TwoWayTests() { return new global::BindTestbed.TwoWayTests(); }
-        private object Activate_48_PhasingTests() { return new global::BindTestbed.PhasingTests(); }
-        private object Activate_49_TestsPage2() { return new global::BindTestbed.TestsPage2(); }
-        private object Activate_52_xPropertiesTest() { return new global::BindTestbed.xPropertiesTest(); }
-        private object Activate_54_NullableTests() { return new global::BindTestbed.NullableTests(); }
-        private object Activate_56_MyUserControl1() { return new global::BindTestbed.MyUserControl1(); }
-        private object Activate_57_NamedPageRootWithCompiledBindingUserChild() { return new global::BindTestbed.NamedRootsPage.NamedPageRootWithCompiledBindingUserChild(); }
+        private object Activate_30_ItemCollectionTransitionProvider() { return new global::Microsoft.UI.Xaml.Controls.ItemCollectionTransitionProvider(); }
+        private object Activate_31_InitOnlyRecordTests() { return new global::BindTestbed.InitOnlyRecordTests(); }
+        private object Activate_32_ObservableCollection() { return new global::System.Collections.ObjectModel.ObservableCollection<global::BindTestbed.BlogPost>(); }
+        private object Activate_33_Collection() { return new global::System.Collections.ObjectModel.Collection<global::BindTestbed.BlogPost>(); }
+        private object Activate_37_INotifyDataErrorInfoTests() { return new global::BindTestbed.INotifyDataErrorInfoTests(); }
+        private object Activate_38_Templates() { return new global::BindTestbed.Templates(); }
+        private object Activate_40_SubDictionary() { return new global::BindTestbed.subfolder.SubDictionary(); }
+        private object Activate_41_ListAndTemplateTests() { return new global::BindTestbed.ListAndTemplateTests(); }
+        private object Activate_43_Circle() { return new global::BindTestbedModel.Circle(); }
+        private object Activate_44_Diameter() { return new global::BindTestbedModel.Diameter(); }
+        private object Activate_45_LoadAndCreateFromStringTests() { return new global::BindTestbed.LoadAndCreateFromStringTests(); }
+        private object Activate_46_LonelyStaticBinding() { return new global::BindTestbed.LonelyStaticBinding(); }
+        private object Activate_47_MainPage() { return new global::BindTestbed.MainPage(); }
+        private object Activate_48_TwoWayTests() { return new global::BindTestbed.TwoWayTests(); }
+        private object Activate_49_PhasingTests() { return new global::BindTestbed.PhasingTests(); }
+        private object Activate_50_TestsPage2() { return new global::BindTestbed.TestsPage2(); }
+        private object Activate_53_xPropertiesTest() { return new global::BindTestbed.xPropertiesTest(); }
+        private object Activate_55_NullableTests() { return new global::BindTestbed.NullableTests(); }
+        private object Activate_57_MyUserControl1() { return new global::BindTestbed.MyUserControl1(); }
+        private object Activate_58_NamedPageRootWithCompiledBindingUserChild() { return new global::BindTestbed.NamedRootsPage.NamedPageRootWithCompiledBindingUserChild(); }
         private object Activate_60_NullablePropertiesButton() { return new global::BindTestbedModel.NullablePropertiesButton(); }
         private object Activate_68_EmployeeCollection() { return new global::BindTestbedModel.EmployeeCollection(); }
         private object Activate_72_ColorToStringConverter() { return new global::BindTestbedModel.ColorToStringConverter(); }
@@ -457,32 +457,32 @@ namespace BindTestbedCS.BindTestbedCS_XamlTypeInfo
         private void StaticInitializer_6_DataModel() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::BindTestbedModel.DataModel).TypeHandle);
         private void StaticInitializer_8_DOModel() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::BindTestbedModel.DOModel).TypeHandle);
         private void StaticInitializer_19_DetectLeaksPage() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::BindTestbed.DetectLeaksPage).TypeHandle);
-        private void StaticInitializer_42_Circle() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::BindTestbedModel.Circle).TypeHandle);
-        private void StaticInitializer_49_TestsPage2() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::BindTestbed.TestsPage2).TypeHandle);
+        private void StaticInitializer_43_Circle() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::BindTestbedModel.Circle).TypeHandle);
+        private void StaticInitializer_50_TestsPage2() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::BindTestbed.TestsPage2).TypeHandle);
         private void StaticInitializer_60_NullablePropertiesButton() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::BindTestbedModel.NullablePropertiesButton).TypeHandle);
         private void StaticInitializer_70_AttachedProperties() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::BindTestbedModel.AttachedProperties).TypeHandle);
         private void StaticInitializer_72_ColorToStringConverter() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::BindTestbedModel.ColorToStringConverter).TypeHandle);
         private void StaticInitializer_73_EmployeeTextBlock() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::BindTestbedModel.EmployeeTextBlock).TypeHandle);
-        private void VectorAdd_31_ObservableCollection(object instance, object item)
+        private void VectorAdd_32_ObservableCollection(object instance, object item)
         {
             var collection = (global::System.Collections.Generic.ICollection<global::BindTestbed.BlogPost>)instance;
             var newItem = (global::BindTestbed.BlogPost)item;
             collection.Add(newItem);
         }
-        private void VectorAdd_32_Collection(object instance, object item)
+        private void VectorAdd_33_Collection(object instance, object item)
         {
             var collection = (global::System.Collections.Generic.ICollection<global::BindTestbed.BlogPost>)instance;
             var newItem = (global::BindTestbed.BlogPost)item;
             collection.Add(newItem);
         }
-        private void MapAdd_37_Templates(object instance, object key, object item)
+        private void MapAdd_38_Templates(object instance, object key, object item)
         {
             var collection = (global::System.Collections.Generic.IDictionary<global::System.Object, global::System.Object>)instance;
             var newKey = (global::System.Object)key;
             var newItem = (global::System.Object)item;
             collection.Add(newKey, newItem);
         }
-        private void MapAdd_39_SubDictionary(object instance, object key, object item)
+        private void MapAdd_40_SubDictionary(object instance, object key, object item)
         {
             var collection = (global::System.Collections.Generic.IDictionary<global::System.Object, global::System.Object>)instance;
             var newKey = (global::System.Object)key;
@@ -686,10 +686,10 @@ namespace BindTestbedCS.BindTestbedCS_XamlTypeInfo
                 userType.AddMemberName("ItemsSource");
                 userType.AddMemberName("Background");
                 userType.AddMemberName("HorizontalCacheLength");
-                userType.AddMemberName("ItemTransitionProvider");
                 userType.AddMemberName("ItemsSourceView");
                 userType.AddMemberName("Layout");
                 userType.AddMemberName("VerticalCacheLength");
+                userType.AddMemberName("ItemTransitionProvider");
                 xamlType = userType;
                 break;
 
@@ -701,15 +701,14 @@ namespace BindTestbedCS.BindTestbedCS_XamlTypeInfo
                 xamlType = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlSystemBaseType(typeName, type);
                 break;
 
-            case 27:   //  Microsoft.UI.Xaml.Controls.ItemCollectionTransitionProvider
-                userType = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Object"));
+            case 27:   //  Microsoft.UI.Xaml.Controls.ItemsSourceView
+                userType = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("WindowsRuntime.WindowsRuntimeObject"));
                 userType.SetIsReturnTypeStub();
                 xamlType = userType;
                 break;
 
-            case 28:   //  Microsoft.UI.Xaml.Controls.ItemsSourceView
+            case 28:   //  WindowsRuntime.WindowsRuntimeObject
                 userType = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Object"));
-                userType.SetIsReturnTypeStub();
                 xamlType = userType;
                 break;
 
@@ -719,30 +718,36 @@ namespace BindTestbedCS.BindTestbedCS_XamlTypeInfo
                 xamlType = userType;
                 break;
 
-            case 30:   //  BindTestbed.InitOnlyRecordTests
+            case 30:   //  Microsoft.UI.Xaml.Controls.ItemCollectionTransitionProvider
+                userType = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("WindowsRuntime.WindowsRuntimeObject"));
+                userType.SetIsReturnTypeStub();
+                xamlType = userType;
+                break;
+
+            case 31:   //  BindTestbed.InitOnlyRecordTests
                 userType = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.Controls.UserControl"));
-                userType.Activator = Activate_30_InitOnlyRecordTests;
+                userType.Activator = Activate_31_InitOnlyRecordTests;
                 userType.AddMemberName("PrivateSetText");
                 userType.AddMemberName("BlogPosts");
                 userType.SetIsLocalType();
                 xamlType = userType;
                 break;
 
-            case 31:   //  System.Collections.ObjectModel.ObservableCollection`1<BindTestbed.BlogPost>
+            case 32:   //  System.Collections.ObjectModel.ObservableCollection`1<BindTestbed.BlogPost>
                 userType = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("System.Collections.ObjectModel.Collection`1<BindTestbed.BlogPost>"));
-                userType.CollectionAdd = VectorAdd_31_ObservableCollection;
+                userType.CollectionAdd = VectorAdd_32_ObservableCollection;
                 userType.SetIsReturnTypeStub();
                 xamlType = userType;
                 break;
 
-            case 32:   //  System.Collections.ObjectModel.Collection`1<BindTestbed.BlogPost>
+            case 33:   //  System.Collections.ObjectModel.Collection`1<BindTestbed.BlogPost>
                 userType = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Object"));
-                userType.Activator = Activate_32_Collection;
-                userType.CollectionAdd = VectorAdd_32_Collection;
+                userType.Activator = Activate_33_Collection;
+                userType.CollectionAdd = VectorAdd_33_Collection;
                 xamlType = userType;
                 break;
 
-            case 33:   //  BindTestbed.BlogPost
+            case 34:   //  BindTestbed.BlogPost
                 userType = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Object"));
                 userType.AddMemberName("Title");
                 userType.AddMemberName("Teaser");
@@ -752,48 +757,48 @@ namespace BindTestbedCS.BindTestbedCS_XamlTypeInfo
                 xamlType = userType;
                 break;
 
-            case 34:   //  System.Uri
+            case 35:   //  System.Uri
                 userType = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Object"));
                 userType.SetIsReturnTypeStub();
                 xamlType = userType;
                 break;
 
-            case 35:   //  System.DateTime
+            case 36:   //  System.DateTime
                 userType = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("System.ValueType"));
                 userType.SetIsReturnTypeStub();
                 xamlType = userType;
                 break;
 
-            case 36:   //  BindTestbed.INotifyDataErrorInfoTests
+            case 37:   //  BindTestbed.INotifyDataErrorInfoTests
                 userType = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.Controls.Page"));
-                userType.Activator = Activate_36_INotifyDataErrorInfoTests;
+                userType.Activator = Activate_37_INotifyDataErrorInfoTests;
                 userType.SetIsLocalType();
                 xamlType = userType;
                 break;
 
-            case 37:   //  BindTestbed.Templates
+            case 38:   //  BindTestbed.Templates
                 userType = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.ResourceDictionary"));
-                userType.Activator = Activate_37_Templates;
-                userType.DictionaryAdd = MapAdd_37_Templates;
+                userType.Activator = Activate_38_Templates;
+                userType.DictionaryAdd = MapAdd_38_Templates;
                 userType.SetIsLocalType();
                 xamlType = userType;
                 break;
 
-            case 38:   //  Microsoft.UI.Xaml.ResourceDictionary
+            case 39:   //  Microsoft.UI.Xaml.ResourceDictionary
                 xamlType = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlSystemBaseType(typeName, type);
                 break;
 
-            case 39:   //  BindTestbed.subfolder.SubDictionary
+            case 40:   //  BindTestbed.subfolder.SubDictionary
                 userType = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.ResourceDictionary"));
-                userType.Activator = Activate_39_SubDictionary;
-                userType.DictionaryAdd = MapAdd_39_SubDictionary;
+                userType.Activator = Activate_40_SubDictionary;
+                userType.DictionaryAdd = MapAdd_40_SubDictionary;
                 userType.SetIsLocalType();
                 xamlType = userType;
                 break;
 
-            case 40:   //  BindTestbed.ListAndTemplateTests
+            case 41:   //  BindTestbed.ListAndTemplateTests
                 userType = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.Controls.UserControl"));
-                userType.Activator = Activate_40_ListAndTemplateTests;
+                userType.Activator = Activate_41_ListAndTemplateTests;
                 userType.AddMemberName("Model");
                 userType.AddMemberName("DOModel");
                 userType.AddMemberName("LanguageModel");
@@ -802,29 +807,29 @@ namespace BindTestbedCS.BindTestbedCS_XamlTypeInfo
                 xamlType = userType;
                 break;
 
-            case 41:   //  Microsoft.UI.Xaml.Controls.ListViewItem
+            case 42:   //  Microsoft.UI.Xaml.Controls.ListViewItem
                 xamlType = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlSystemBaseType(typeName, type);
                 break;
 
-            case 42:   //  BindTestbedModel.Circle
+            case 43:   //  BindTestbedModel.Circle
                 userType = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.FrameworkElement"));
-                userType.Activator = Activate_42_Circle;
-                userType.StaticInitializer = StaticInitializer_42_Circle;
+                userType.Activator = Activate_43_Circle;
+                userType.StaticInitializer = StaticInitializer_43_Circle;
                 userType.AddMemberName("Diameter");
                 userType.AddMemberName("TestStringProperty");
                 xamlType = userType;
                 break;
 
-            case 43:   //  BindTestbedModel.Diameter
+            case 44:   //  BindTestbedModel.Diameter
                 userType = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.FrameworkElement"));
                 userType.CreateFromStringMethod = global::BindTestbedModel.Diameter.MakeNewDiameter;
                 userType.SetIsReturnTypeStub();
                 xamlType = userType;
                 break;
 
-            case 44:   //  BindTestbed.LoadAndCreateFromStringTests
+            case 45:   //  BindTestbed.LoadAndCreateFromStringTests
                 userType = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.Controls.UserControl"));
-                userType.Activator = Activate_44_LoadAndCreateFromStringTests;
+                userType.Activator = Activate_45_LoadAndCreateFromStringTests;
                 userType.CreateFromStringMethod = global::BindTestbed.LoadAndCreateFromStringTests.Factory.MakeNewInstance;
                 userType.AddMemberName("Model");
                 userType.AddMemberName("DOModel");
@@ -833,16 +838,16 @@ namespace BindTestbedCS.BindTestbedCS_XamlTypeInfo
                 xamlType = userType;
                 break;
 
-            case 45:   //  BindTestbed.LonelyStaticBinding
+            case 46:   //  BindTestbed.LonelyStaticBinding
                 userType = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.Controls.Page"));
-                userType.Activator = Activate_45_LonelyStaticBinding;
+                userType.Activator = Activate_46_LonelyStaticBinding;
                 userType.SetIsLocalType();
                 xamlType = userType;
                 break;
 
-            case 46:   //  BindTestbed.MainPage
+            case 47:   //  BindTestbed.MainPage
                 userType = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.Controls.Page"));
-                userType.Activator = Activate_46_MainPage;
+                userType.Activator = Activate_47_MainPage;
                 userType.AddMemberName("Model");
                 userType.AddMemberName("DOModel");
                 userType.AddMemberName("LanguageModel");
@@ -850,9 +855,9 @@ namespace BindTestbedCS.BindTestbedCS_XamlTypeInfo
                 xamlType = userType;
                 break;
 
-            case 47:   //  BindTestbed.TwoWayTests
+            case 48:   //  BindTestbed.TwoWayTests
                 userType = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.Controls.UserControl"));
-                userType.Activator = Activate_47_TwoWayTests;
+                userType.Activator = Activate_48_TwoWayTests;
                 userType.AddMemberName("Model");
                 userType.AddMemberName("DOModel");
                 userType.AddMemberName("LanguageModel");
@@ -860,17 +865,17 @@ namespace BindTestbedCS.BindTestbedCS_XamlTypeInfo
                 xamlType = userType;
                 break;
 
-            case 48:   //  BindTestbed.PhasingTests
+            case 49:   //  BindTestbed.PhasingTests
                 userType = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.Controls.UserControl"));
-                userType.Activator = Activate_48_PhasingTests;
+                userType.Activator = Activate_49_PhasingTests;
                 userType.SetIsLocalType();
                 xamlType = userType;
                 break;
 
-            case 49:   //  BindTestbed.TestsPage2
+            case 50:   //  BindTestbed.TestsPage2
                 userType = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.Controls.UserControl"));
-                userType.Activator = Activate_49_TestsPage2;
-                userType.StaticInitializer = StaticInitializer_49_TestsPage2;
+                userType.Activator = Activate_50_TestsPage2;
+                userType.StaticInitializer = StaticInitializer_50_TestsPage2;
                 userType.AddMemberName("Model");
                 userType.AddMemberName("DOModel");
                 userType.AddMemberName("LanguageModel");
@@ -882,7 +887,7 @@ namespace BindTestbedCS.BindTestbedCS_XamlTypeInfo
                 xamlType = userType;
                 break;
 
-            case 50:   //  BindTestbedModel.IEmployee
+            case 51:   //  BindTestbedModel.IEmployee
                 userType = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType(this, typeName, type, null);
                 userType.AddMemberName("FirstName");
                 userType.AddMemberName("LastName");
@@ -898,15 +903,15 @@ namespace BindTestbedCS.BindTestbedCS_XamlTypeInfo
                 xamlType = userType;
                 break;
 
-            case 51:   //  BindTestbedModel.IManager
+            case 52:   //  BindTestbedModel.IManager
                 userType = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType(this, typeName, type, null);
                 userType.SetIsReturnTypeStub();
                 xamlType = userType;
                 break;
 
-            case 52:   //  BindTestbed.xPropertiesTest
+            case 53:   //  BindTestbed.xPropertiesTest
                 userType = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.Controls.UserControl"));
-                userType.Activator = Activate_52_xPropertiesTest;
+                userType.Activator = Activate_53_xPropertiesTest;
                 userType.AddMemberName("TestStr");
                 userType.AddMemberName("TestInt");
                 userType.AddMemberName("TestComplexDefaultValue");
@@ -916,50 +921,40 @@ namespace BindTestbedCS.BindTestbedCS_XamlTypeInfo
                 xamlType = userType;
                 break;
 
-            case 53:   //  Microsoft.UI.Xaml.Controls.Button
+            case 54:   //  Microsoft.UI.Xaml.Controls.Button
                 xamlType = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlSystemBaseType(typeName, type);
                 break;
 
-            case 54:   //  BindTestbed.NullableTests
+            case 55:   //  BindTestbed.NullableTests
                 userType = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.Controls.UserControl"));
-                userType.Activator = Activate_54_NullableTests;
+                userType.Activator = Activate_55_NullableTests;
                 userType.AddMemberName("Model");
                 userType.AddMemberName("DOModel");
                 userType.SetIsLocalType();
                 xamlType = userType;
                 break;
 
-            case 55:   //  Microsoft.UI.Xaml.Controls.GridViewItem
+            case 56:   //  Microsoft.UI.Xaml.Controls.GridViewItem
                 xamlType = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlSystemBaseType(typeName, type);
                 break;
 
-            case 56:   //  BindTestbed.MyUserControl1
+            case 57:   //  BindTestbed.MyUserControl1
                 userType = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.Controls.UserControl"));
-                userType.Activator = Activate_56_MyUserControl1;
+                userType.Activator = Activate_57_MyUserControl1;
                 userType.AddMemberName("Tag");
                 userType.SetIsLocalType();
                 xamlType = userType;
                 break;
 
-            case 57:   //  BindTestbed.NamedRootsPage.NamedPageRootWithCompiledBindingUserChild
+            case 58:   //  BindTestbed.NamedRootsPage.NamedPageRootWithCompiledBindingUserChild
                 userType = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.Controls.Page"));
-                userType.Activator = Activate_57_NamedPageRootWithCompiledBindingUserChild;
+                userType.Activator = Activate_58_NamedPageRootWithCompiledBindingUserChild;
                 userType.SetIsLocalType();
                 xamlType = userType;
                 break;
 
-            case 58:   //  Windows.UI.Color
+            case 59:   //  Windows.UI.Color
                 userType = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("System.ValueType"));
-                userType.AddMemberName("A");
-                userType.AddMemberName("R");
-                userType.AddMemberName("G");
-                userType.AddMemberName("B");
-                xamlType = userType;
-                break;
-
-            case 59:   //  Byte
-                userType = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("System.ValueType"));
-                userType.SetIsReturnTypeStub();
                 xamlType = userType;
                 break;
 
@@ -1098,8 +1093,6 @@ namespace BindTestbedCS.BindTestbedCS_XamlTypeInfo
                     provider = new global::Microsoft.UI.Xaml.XamlTypeInfo.XamlControlsXamlMetaDataProvider() as global::Microsoft.UI.Xaml.Markup.IXamlMetadataProvider;
                     otherProviders.Add(provider); 
                     provider = new global::BindTestbedModel.BindTestbedModel_XamlTypeInfo.XamlMetaDataProvider() as global::Microsoft.UI.Xaml.Markup.IXamlMetadataProvider;
-                    otherProviders.Add(provider); 
-                    provider = new global::Microsoft.UI.Xaml.XamlTypeInfo.XamlControlsTabularXamlMetaDataProvider() as global::Microsoft.UI.Xaml.Markup.IXamlMetadataProvider;
                     otherProviders.Add(provider); 
                     _otherProviders = otherProviders;
                 }
@@ -1420,40 +1413,40 @@ namespace BindTestbedCS.BindTestbedCS_XamlTypeInfo
             var that = (global::Microsoft.UI.Xaml.Controls.ItemsRepeater)instance;
             that.HorizontalCacheLength = (global::System.Double)Value;
         }
-        private object get_29_ItemsRepeater_ItemTransitionProvider(object instance)
-        {
-            var that = (global::Microsoft.UI.Xaml.Controls.ItemsRepeater)instance;
-            return that.ItemTransitionProvider;
-        }
-        private void set_29_ItemsRepeater_ItemTransitionProvider(object instance, object Value)
-        {
-            var that = (global::Microsoft.UI.Xaml.Controls.ItemsRepeater)instance;
-            that.ItemTransitionProvider = (global::Microsoft.UI.Xaml.Controls.ItemCollectionTransitionProvider)Value;
-        }
-        private object get_30_ItemsRepeater_ItemsSourceView(object instance)
+        private object get_29_ItemsRepeater_ItemsSourceView(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.ItemsRepeater)instance;
             return that.ItemsSourceView;
         }
-        private object get_31_ItemsRepeater_Layout(object instance)
+        private object get_30_ItemsRepeater_Layout(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.ItemsRepeater)instance;
             return that.Layout;
         }
-        private void set_31_ItemsRepeater_Layout(object instance, object Value)
+        private void set_30_ItemsRepeater_Layout(object instance, object Value)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.ItemsRepeater)instance;
             that.Layout = (global::Microsoft.UI.Xaml.Controls.Layout)Value;
         }
-        private object get_32_ItemsRepeater_VerticalCacheLength(object instance)
+        private object get_31_ItemsRepeater_VerticalCacheLength(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.ItemsRepeater)instance;
             return that.VerticalCacheLength;
         }
-        private void set_32_ItemsRepeater_VerticalCacheLength(object instance, object Value)
+        private void set_31_ItemsRepeater_VerticalCacheLength(object instance, object Value)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.ItemsRepeater)instance;
             that.VerticalCacheLength = (global::System.Double)Value;
+        }
+        private object get_32_ItemsRepeater_ItemTransitionProvider(object instance)
+        {
+            var that = (global::Microsoft.UI.Xaml.Controls.ItemsRepeater)instance;
+            return that.ItemTransitionProvider;
+        }
+        private void set_32_ItemsRepeater_ItemTransitionProvider(object instance, object Value)
+        {
+            var that = (global::Microsoft.UI.Xaml.Controls.ItemsRepeater)instance;
+            that.ItemTransitionProvider = (global::Microsoft.UI.Xaml.Controls.ItemCollectionTransitionProvider)Value;
         }
         private object get_33_InitOnlyRecordTests_PrivateSetText(object instance)
         {
@@ -1770,261 +1763,221 @@ namespace BindTestbedCS.BindTestbedCS_XamlTypeInfo
             var that = (global::BindTestbed.MyUserControl1)instance;
             that.Tag = (global::System.String)Value;
         }
-        private object get_69_Color_A(object instance)
-        {
-            var that = (global::Windows.UI.Color)instance;
-            return that.A;
-        }
-        private void set_69_Color_A(object instance, object Value)
-        {
-            var that = (global::Windows.UI.Color)instance;
-            that.A = (global::System.Byte)Value;
-        }
-        private object get_70_Color_R(object instance)
-        {
-            var that = (global::Windows.UI.Color)instance;
-            return that.R;
-        }
-        private void set_70_Color_R(object instance, object Value)
-        {
-            var that = (global::Windows.UI.Color)instance;
-            that.R = (global::System.Byte)Value;
-        }
-        private object get_71_Color_G(object instance)
-        {
-            var that = (global::Windows.UI.Color)instance;
-            return that.G;
-        }
-        private void set_71_Color_G(object instance, object Value)
-        {
-            var that = (global::Windows.UI.Color)instance;
-            that.G = (global::System.Byte)Value;
-        }
-        private object get_72_Color_B(object instance)
-        {
-            var that = (global::Windows.UI.Color)instance;
-            return that.B;
-        }
-        private void set_72_Color_B(object instance, object Value)
-        {
-            var that = (global::Windows.UI.Color)instance;
-            that.B = (global::System.Byte)Value;
-        }
-        private object get_73_NullablePropertiesButton_NullableDoubleDP(object instance)
+        private object get_69_NullablePropertiesButton_NullableDoubleDP(object instance)
         {
             var that = (global::BindTestbedModel.NullablePropertiesButton)instance;
             return that.NullableDoubleDP;
         }
-        private void set_73_NullablePropertiesButton_NullableDoubleDP(object instance, object Value)
+        private void set_69_NullablePropertiesButton_NullableDoubleDP(object instance, object Value)
         {
             var that = (global::BindTestbedModel.NullablePropertiesButton)instance;
             that.NullableDoubleDP = (global::System.Nullable<global::System.Double>)Value;
         }
-        private object get_74_NullablePropertiesButton_NullableBool(object instance)
+        private object get_70_NullablePropertiesButton_NullableBool(object instance)
         {
             var that = (global::BindTestbedModel.NullablePropertiesButton)instance;
             return that.NullableBool;
         }
-        private void set_74_NullablePropertiesButton_NullableBool(object instance, object Value)
+        private void set_70_NullablePropertiesButton_NullableBool(object instance, object Value)
         {
             var that = (global::BindTestbedModel.NullablePropertiesButton)instance;
             that.NullableBool = (global::System.Nullable<global::System.Boolean>)Value;
         }
-        private object get_75_NullablePropertiesButton_NullableColor(object instance)
+        private object get_71_NullablePropertiesButton_NullableColor(object instance)
         {
             var that = (global::BindTestbedModel.NullablePropertiesButton)instance;
             return that.NullableColor;
         }
-        private void set_75_NullablePropertiesButton_NullableColor(object instance, object Value)
+        private void set_71_NullablePropertiesButton_NullableColor(object instance, object Value)
         {
             var that = (global::BindTestbedModel.NullablePropertiesButton)instance;
             that.NullableColor = (global::System.Nullable<global::Windows.UI.Color>)Value;
         }
-        private object get_76_NullablePropertiesButton_NullableEnum(object instance)
+        private object get_72_NullablePropertiesButton_NullableEnum(object instance)
         {
             var that = (global::BindTestbedModel.NullablePropertiesButton)instance;
             return that.NullableEnum;
         }
-        private void set_76_NullablePropertiesButton_NullableEnum(object instance, object Value)
+        private void set_72_NullablePropertiesButton_NullableEnum(object instance, object Value)
         {
             var that = (global::BindTestbedModel.NullablePropertiesButton)instance;
             that.NullableEnum = (global::System.Nullable<global::BindTestbedModel.TShirtSize>)Value;
         }
-        private object get_77_IEmployee_FirstName(object instance)
+        private object get_73_IEmployee_FirstName(object instance)
         {
             var that = (global::BindTestbedModel.IEmployee)instance;
             return that.FirstName;
         }
-        private void set_77_IEmployee_FirstName(object instance, object Value)
+        private void set_73_IEmployee_FirstName(object instance, object Value)
         {
             var that = (global::BindTestbedModel.IEmployee)instance;
             that.FirstName = (global::System.String)Value;
         }
-        private object get_78_IEmployee_LastName(object instance)
+        private object get_74_IEmployee_LastName(object instance)
         {
             var that = (global::BindTestbedModel.IEmployee)instance;
             return that.LastName;
         }
-        private void set_78_IEmployee_LastName(object instance, object Value)
+        private void set_74_IEmployee_LastName(object instance, object Value)
         {
             var that = (global::BindTestbedModel.IEmployee)instance;
             that.LastName = (global::System.String)Value;
         }
-        private object get_79_IEmployee_DirectManager(object instance)
+        private object get_75_IEmployee_DirectManager(object instance)
         {
             var that = (global::BindTestbedModel.IEmployee)instance;
             return that.DirectManager;
         }
-        private void set_79_IEmployee_DirectManager(object instance, object Value)
+        private void set_75_IEmployee_DirectManager(object instance, object Value)
         {
             var that = (global::BindTestbedModel.IEmployee)instance;
             that.DirectManager = (global::BindTestbedModel.IManager)Value;
         }
-        private object get_80_IEmployee_IsManager(object instance)
+        private object get_76_IEmployee_IsManager(object instance)
         {
             var that = (global::BindTestbedModel.IEmployee)instance;
             return that.IsManager;
         }
-        private object get_81_IEmployee_Title(object instance)
+        private object get_77_IEmployee_Title(object instance)
         {
             var that = (global::BindTestbedModel.IEmployee)instance;
             return that.Title;
         }
-        private object get_82_IEmployee_Name(object instance)
+        private object get_78_IEmployee_Name(object instance)
         {
             var that = (global::BindTestbedModel.IEmployee)instance;
             return that.Name;
         }
-        private object get_83_IEmployee_Visibility(object instance)
+        private object get_79_IEmployee_Visibility(object instance)
         {
             var that = (global::BindTestbedModel.IEmployee)instance;
             return that.Visibility;
         }
-        private void set_83_IEmployee_Visibility(object instance, object Value)
+        private void set_79_IEmployee_Visibility(object instance, object Value)
         {
             var that = (global::BindTestbedModel.IEmployee)instance;
             that.Visibility = (global::System.Boolean)Value;
         }
-        private object get_84_IEmployee_NullStringProperty(object instance)
+        private object get_80_IEmployee_NullStringProperty(object instance)
         {
             var that = (global::BindTestbedModel.IEmployee)instance;
             return that.NullStringProperty;
         }
-        private object get_85_IEmployee_NullImageSource(object instance)
+        private object get_81_IEmployee_NullImageSource(object instance)
         {
             var that = (global::BindTestbedModel.IEmployee)instance;
             return that.NullImageSource;
         }
-        private object get_86_IEmployee_TShirt(object instance)
+        private object get_82_IEmployee_TShirt(object instance)
         {
             var that = (global::BindTestbedModel.IEmployee)instance;
             return that.TShirt;
         }
-        private void set_86_IEmployee_TShirt(object instance, object Value)
+        private void set_82_IEmployee_TShirt(object instance, object Value)
         {
             var that = (global::BindTestbedModel.IEmployee)instance;
             that.TShirt = (global::BindTestbedModel.TShirtSize)Value;
         }
-        private object get_87_IEmployee_IsEmployeeOfTheMonth(object instance)
+        private object get_83_IEmployee_IsEmployeeOfTheMonth(object instance)
         {
             var that = (global::BindTestbedModel.IEmployee)instance;
             return that.IsEmployeeOfTheMonth;
         }
-        private void set_87_IEmployee_IsEmployeeOfTheMonth(object instance, object Value)
+        private void set_83_IEmployee_IsEmployeeOfTheMonth(object instance, object Value)
         {
             var that = (global::BindTestbedModel.IEmployee)instance;
             that.IsEmployeeOfTheMonth = (global::System.Boolean)Value;
         }
-        private object get_88_EmployeeCollection_Count(object instance)
+        private object get_84_EmployeeCollection_Count(object instance)
         {
             var that = (global::BindTestbedModel.EmployeeCollection)instance;
             return that.Count;
         }
-        private object get_89_EmployeeCollection_IsReadOnly(object instance)
+        private object get_85_EmployeeCollection_IsReadOnly(object instance)
         {
             var that = (global::BindTestbedModel.EmployeeCollection)instance;
             return that.IsReadOnly;
         }
-        private object get_90_AttachedProperties_AttachedBool(object instance)
+        private object get_86_AttachedProperties_AttachedBool(object instance)
         {
             return global::BindTestbedModel.AttachedProperties.GetAttachedBool((global::Microsoft.UI.Xaml.Controls.TextBlock)instance);
         }
-        private void set_90_AttachedProperties_AttachedBool(object instance, object Value)
+        private void set_86_AttachedProperties_AttachedBool(object instance, object Value)
         {
             global::BindTestbedModel.AttachedProperties.SetAttachedBool((global::Microsoft.UI.Xaml.Controls.TextBlock)instance, (global::System.Boolean)Value);
         }
-        private object get_91_AttachedProperties_AttachedEmployee(object instance)
+        private object get_87_AttachedProperties_AttachedEmployee(object instance)
         {
             return global::BindTestbedModel.AttachedProperties.GetAttachedEmployee((global::Microsoft.UI.Xaml.Controls.TextBlock)instance);
         }
-        private void set_91_AttachedProperties_AttachedEmployee(object instance, object Value)
+        private void set_87_AttachedProperties_AttachedEmployee(object instance, object Value)
         {
             global::BindTestbedModel.AttachedProperties.SetAttachedEmployee((global::Microsoft.UI.Xaml.Controls.TextBlock)instance, (global::BindTestbedModel.IEmployee)Value);
         }
-        private object get_92_AttachedProperties_AttachedString(object instance)
+        private object get_88_AttachedProperties_AttachedString(object instance)
         {
             return global::BindTestbedModel.AttachedProperties.GetAttachedString((global::Microsoft.UI.Xaml.DependencyObject)instance);
         }
-        private void set_92_AttachedProperties_AttachedString(object instance, object Value)
+        private void set_88_AttachedProperties_AttachedString(object instance, object Value)
         {
             global::BindTestbedModel.AttachedProperties.SetAttachedString((global::Microsoft.UI.Xaml.DependencyObject)instance, (global::System.String)Value);
         }
-        private object get_93_EmployeeTextBlock_Employee(object instance)
+        private object get_89_EmployeeTextBlock_Employee(object instance)
         {
             var that = (global::BindTestbedModel.EmployeeTextBlock)instance;
             return that.Employee;
         }
-        private void set_93_EmployeeTextBlock_Employee(object instance, object Value)
+        private void set_89_EmployeeTextBlock_Employee(object instance, object Value)
         {
             var that = (global::BindTestbedModel.EmployeeTextBlock)instance;
             that.Employee = (global::BindTestbedModel.IEmployee)Value;
         }
-        private object get_94_TreeViewNode_Children(object instance)
+        private object get_90_TreeViewNode_Children(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             return that.Children;
         }
-        private object get_95_TreeViewNode_Content(object instance)
+        private object get_91_TreeViewNode_Content(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             return that.Content;
         }
-        private void set_95_TreeViewNode_Content(object instance, object Value)
+        private void set_91_TreeViewNode_Content(object instance, object Value)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             that.Content = (global::System.Object)Value;
         }
-        private object get_96_TreeViewNode_Depth(object instance)
+        private object get_92_TreeViewNode_Depth(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             return that.Depth;
         }
-        private object get_97_TreeViewNode_HasChildren(object instance)
+        private object get_93_TreeViewNode_HasChildren(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             return that.HasChildren;
         }
-        private object get_98_TreeViewNode_HasUnrealizedChildren(object instance)
+        private object get_94_TreeViewNode_HasUnrealizedChildren(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             return that.HasUnrealizedChildren;
         }
-        private void set_98_TreeViewNode_HasUnrealizedChildren(object instance, object Value)
+        private void set_94_TreeViewNode_HasUnrealizedChildren(object instance, object Value)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             that.HasUnrealizedChildren = (global::System.Boolean)Value;
         }
-        private object get_99_TreeViewNode_IsExpanded(object instance)
+        private object get_95_TreeViewNode_IsExpanded(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             return that.IsExpanded;
         }
-        private void set_99_TreeViewNode_IsExpanded(object instance, object Value)
+        private void set_95_TreeViewNode_IsExpanded(object instance, object Value)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             that.IsExpanded = (global::System.Boolean)Value;
         }
-        private object get_100_TreeViewNode_Parent(object instance)
+        private object get_96_TreeViewNode_Parent(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             return that.Parent;
@@ -2216,32 +2169,32 @@ namespace BindTestbedCS.BindTestbedCS_XamlTypeInfo
                 xamlMember.Getter = get_28_ItemsRepeater_HorizontalCacheLength;
                 xamlMember.Setter = set_28_ItemsRepeater_HorizontalCacheLength;
                 break;
-            case "Microsoft.UI.Xaml.Controls.ItemsRepeater.ItemTransitionProvider":
-                userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.ItemsRepeater");
-                xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "ItemTransitionProvider", "Microsoft.UI.Xaml.Controls.ItemCollectionTransitionProvider");
-                xamlMember.SetIsDependencyProperty();
-                xamlMember.Getter = get_29_ItemsRepeater_ItemTransitionProvider;
-                xamlMember.Setter = set_29_ItemsRepeater_ItemTransitionProvider;
-                break;
             case "Microsoft.UI.Xaml.Controls.ItemsRepeater.ItemsSourceView":
                 userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.ItemsRepeater");
                 xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "ItemsSourceView", "Microsoft.UI.Xaml.Controls.ItemsSourceView");
-                xamlMember.Getter = get_30_ItemsRepeater_ItemsSourceView;
+                xamlMember.Getter = get_29_ItemsRepeater_ItemsSourceView;
                 xamlMember.SetIsReadOnly();
                 break;
             case "Microsoft.UI.Xaml.Controls.ItemsRepeater.Layout":
                 userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.ItemsRepeater");
                 xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "Layout", "Microsoft.UI.Xaml.Controls.Layout");
                 xamlMember.SetIsDependencyProperty();
-                xamlMember.Getter = get_31_ItemsRepeater_Layout;
-                xamlMember.Setter = set_31_ItemsRepeater_Layout;
+                xamlMember.Getter = get_30_ItemsRepeater_Layout;
+                xamlMember.Setter = set_30_ItemsRepeater_Layout;
                 break;
             case "Microsoft.UI.Xaml.Controls.ItemsRepeater.VerticalCacheLength":
                 userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.ItemsRepeater");
                 xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "VerticalCacheLength", "Double");
                 xamlMember.SetIsDependencyProperty();
-                xamlMember.Getter = get_32_ItemsRepeater_VerticalCacheLength;
-                xamlMember.Setter = set_32_ItemsRepeater_VerticalCacheLength;
+                xamlMember.Getter = get_31_ItemsRepeater_VerticalCacheLength;
+                xamlMember.Setter = set_31_ItemsRepeater_VerticalCacheLength;
+                break;
+            case "Microsoft.UI.Xaml.Controls.ItemsRepeater.ItemTransitionProvider":
+                userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.ItemsRepeater");
+                xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "ItemTransitionProvider", "Microsoft.UI.Xaml.Controls.ItemCollectionTransitionProvider");
+                xamlMember.SetIsDependencyProperty();
+                xamlMember.Getter = get_32_ItemsRepeater_ItemTransitionProvider;
+                xamlMember.Setter = set_32_ItemsRepeater_ItemTransitionProvider;
                 break;
             case "BindTestbed.InitOnlyRecordTests.PrivateSetText":
                 userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("BindTestbed.InitOnlyRecordTests");
@@ -2462,131 +2415,107 @@ namespace BindTestbedCS.BindTestbedCS_XamlTypeInfo
                 xamlMember.Getter = get_68_MyUserControl1_Tag;
                 xamlMember.Setter = set_68_MyUserControl1_Tag;
                 break;
-            case "Windows.UI.Color.A":
-                userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Windows.UI.Color");
-                xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "A", "Byte");
-                xamlMember.Getter = get_69_Color_A;
-                xamlMember.Setter = set_69_Color_A;
-                break;
-            case "Windows.UI.Color.R":
-                userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Windows.UI.Color");
-                xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "R", "Byte");
-                xamlMember.Getter = get_70_Color_R;
-                xamlMember.Setter = set_70_Color_R;
-                break;
-            case "Windows.UI.Color.G":
-                userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Windows.UI.Color");
-                xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "G", "Byte");
-                xamlMember.Getter = get_71_Color_G;
-                xamlMember.Setter = set_71_Color_G;
-                break;
-            case "Windows.UI.Color.B":
-                userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Windows.UI.Color");
-                xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "B", "Byte");
-                xamlMember.Getter = get_72_Color_B;
-                xamlMember.Setter = set_72_Color_B;
-                break;
             case "BindTestbedModel.NullablePropertiesButton.NullableDoubleDP":
                 userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("BindTestbedModel.NullablePropertiesButton");
                 xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "NullableDoubleDP", "System.Nullable`1<Double>");
                 xamlMember.SetIsDependencyProperty();
-                xamlMember.Getter = get_73_NullablePropertiesButton_NullableDoubleDP;
-                xamlMember.Setter = set_73_NullablePropertiesButton_NullableDoubleDP;
+                xamlMember.Getter = get_69_NullablePropertiesButton_NullableDoubleDP;
+                xamlMember.Setter = set_69_NullablePropertiesButton_NullableDoubleDP;
                 break;
             case "BindTestbedModel.NullablePropertiesButton.NullableBool":
                 userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("BindTestbedModel.NullablePropertiesButton");
                 xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "NullableBool", "System.Nullable`1<Boolean>");
-                xamlMember.Getter = get_74_NullablePropertiesButton_NullableBool;
-                xamlMember.Setter = set_74_NullablePropertiesButton_NullableBool;
+                xamlMember.Getter = get_70_NullablePropertiesButton_NullableBool;
+                xamlMember.Setter = set_70_NullablePropertiesButton_NullableBool;
                 break;
             case "BindTestbedModel.NullablePropertiesButton.NullableColor":
                 userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("BindTestbedModel.NullablePropertiesButton");
                 xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "NullableColor", "System.Nullable`1<Windows.UI.Color>");
-                xamlMember.Getter = get_75_NullablePropertiesButton_NullableColor;
-                xamlMember.Setter = set_75_NullablePropertiesButton_NullableColor;
+                xamlMember.Getter = get_71_NullablePropertiesButton_NullableColor;
+                xamlMember.Setter = set_71_NullablePropertiesButton_NullableColor;
                 break;
             case "BindTestbedModel.NullablePropertiesButton.NullableEnum":
                 userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("BindTestbedModel.NullablePropertiesButton");
                 xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "NullableEnum", "System.Nullable`1<BindTestbedModel.TShirtSize>");
-                xamlMember.Getter = get_76_NullablePropertiesButton_NullableEnum;
-                xamlMember.Setter = set_76_NullablePropertiesButton_NullableEnum;
+                xamlMember.Getter = get_72_NullablePropertiesButton_NullableEnum;
+                xamlMember.Setter = set_72_NullablePropertiesButton_NullableEnum;
                 break;
             case "BindTestbedModel.IEmployee.FirstName":
                 userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("BindTestbedModel.IEmployee");
                 xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "FirstName", "String");
-                xamlMember.Getter = get_77_IEmployee_FirstName;
-                xamlMember.Setter = set_77_IEmployee_FirstName;
+                xamlMember.Getter = get_73_IEmployee_FirstName;
+                xamlMember.Setter = set_73_IEmployee_FirstName;
                 break;
             case "BindTestbedModel.IEmployee.LastName":
                 userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("BindTestbedModel.IEmployee");
                 xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "LastName", "String");
-                xamlMember.Getter = get_78_IEmployee_LastName;
-                xamlMember.Setter = set_78_IEmployee_LastName;
+                xamlMember.Getter = get_74_IEmployee_LastName;
+                xamlMember.Setter = set_74_IEmployee_LastName;
                 break;
             case "BindTestbedModel.IEmployee.DirectManager":
                 userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("BindTestbedModel.IEmployee");
                 xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "DirectManager", "BindTestbedModel.IManager");
-                xamlMember.Getter = get_79_IEmployee_DirectManager;
-                xamlMember.Setter = set_79_IEmployee_DirectManager;
+                xamlMember.Getter = get_75_IEmployee_DirectManager;
+                xamlMember.Setter = set_75_IEmployee_DirectManager;
                 break;
             case "BindTestbedModel.IEmployee.IsManager":
                 userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("BindTestbedModel.IEmployee");
                 xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "IsManager", "Boolean");
-                xamlMember.Getter = get_80_IEmployee_IsManager;
+                xamlMember.Getter = get_76_IEmployee_IsManager;
                 xamlMember.SetIsReadOnly();
                 break;
             case "BindTestbedModel.IEmployee.Title":
                 userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("BindTestbedModel.IEmployee");
                 xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "Title", "String");
-                xamlMember.Getter = get_81_IEmployee_Title;
+                xamlMember.Getter = get_77_IEmployee_Title;
                 xamlMember.SetIsReadOnly();
                 break;
             case "BindTestbedModel.IEmployee.Name":
                 userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("BindTestbedModel.IEmployee");
                 xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "Name", "String");
-                xamlMember.Getter = get_82_IEmployee_Name;
+                xamlMember.Getter = get_78_IEmployee_Name;
                 xamlMember.SetIsReadOnly();
                 break;
             case "BindTestbedModel.IEmployee.Visibility":
                 userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("BindTestbedModel.IEmployee");
                 xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "Visibility", "Boolean");
-                xamlMember.Getter = get_83_IEmployee_Visibility;
-                xamlMember.Setter = set_83_IEmployee_Visibility;
+                xamlMember.Getter = get_79_IEmployee_Visibility;
+                xamlMember.Setter = set_79_IEmployee_Visibility;
                 break;
             case "BindTestbedModel.IEmployee.NullStringProperty":
                 userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("BindTestbedModel.IEmployee");
                 xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "NullStringProperty", "String");
-                xamlMember.Getter = get_84_IEmployee_NullStringProperty;
+                xamlMember.Getter = get_80_IEmployee_NullStringProperty;
                 xamlMember.SetIsReadOnly();
                 break;
             case "BindTestbedModel.IEmployee.NullImageSource":
                 userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("BindTestbedModel.IEmployee");
                 xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "NullImageSource", "Microsoft.UI.Xaml.Media.ImageSource");
-                xamlMember.Getter = get_85_IEmployee_NullImageSource;
+                xamlMember.Getter = get_81_IEmployee_NullImageSource;
                 xamlMember.SetIsReadOnly();
                 break;
             case "BindTestbedModel.IEmployee.TShirt":
                 userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("BindTestbedModel.IEmployee");
                 xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "TShirt", "BindTestbedModel.TShirtSize");
-                xamlMember.Getter = get_86_IEmployee_TShirt;
-                xamlMember.Setter = set_86_IEmployee_TShirt;
+                xamlMember.Getter = get_82_IEmployee_TShirt;
+                xamlMember.Setter = set_82_IEmployee_TShirt;
                 break;
             case "BindTestbedModel.IEmployee.IsEmployeeOfTheMonth":
                 userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("BindTestbedModel.IEmployee");
                 xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "IsEmployeeOfTheMonth", "Boolean");
-                xamlMember.Getter = get_87_IEmployee_IsEmployeeOfTheMonth;
-                xamlMember.Setter = set_87_IEmployee_IsEmployeeOfTheMonth;
+                xamlMember.Getter = get_83_IEmployee_IsEmployeeOfTheMonth;
+                xamlMember.Setter = set_83_IEmployee_IsEmployeeOfTheMonth;
                 break;
             case "BindTestbedModel.EmployeeCollection.Count":
                 userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("BindTestbedModel.EmployeeCollection");
                 xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "Count", "Int32");
-                xamlMember.Getter = get_88_EmployeeCollection_Count;
+                xamlMember.Getter = get_84_EmployeeCollection_Count;
                 xamlMember.SetIsReadOnly();
                 break;
             case "BindTestbedModel.EmployeeCollection.IsReadOnly":
                 userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("BindTestbedModel.EmployeeCollection");
                 xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "IsReadOnly", "Boolean");
-                xamlMember.Getter = get_89_EmployeeCollection_IsReadOnly;
+                xamlMember.Getter = get_85_EmployeeCollection_IsReadOnly;
                 xamlMember.SetIsReadOnly();
                 break;
             case "BindTestbedModel.AttachedProperties.AttachedBool":
@@ -2594,76 +2523,76 @@ namespace BindTestbedCS.BindTestbedCS_XamlTypeInfo
                 xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "AttachedBool", "Boolean");
                 xamlMember.SetTargetTypeName("Microsoft.UI.Xaml.Controls.TextBlock");
                 xamlMember.SetIsAttachable();
-                xamlMember.Getter = get_90_AttachedProperties_AttachedBool;
-                xamlMember.Setter = set_90_AttachedProperties_AttachedBool;
+                xamlMember.Getter = get_86_AttachedProperties_AttachedBool;
+                xamlMember.Setter = set_86_AttachedProperties_AttachedBool;
                 break;
             case "BindTestbedModel.AttachedProperties.AttachedEmployee":
                 userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("BindTestbedModel.AttachedProperties");
                 xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "AttachedEmployee", "BindTestbedModel.IEmployee");
                 xamlMember.SetTargetTypeName("Microsoft.UI.Xaml.Controls.TextBlock");
                 xamlMember.SetIsAttachable();
-                xamlMember.Getter = get_91_AttachedProperties_AttachedEmployee;
-                xamlMember.Setter = set_91_AttachedProperties_AttachedEmployee;
+                xamlMember.Getter = get_87_AttachedProperties_AttachedEmployee;
+                xamlMember.Setter = set_87_AttachedProperties_AttachedEmployee;
                 break;
             case "BindTestbedModel.AttachedProperties.AttachedString":
                 userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("BindTestbedModel.AttachedProperties");
                 xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "AttachedString", "String");
                 xamlMember.SetTargetTypeName("Microsoft.UI.Xaml.DependencyObject");
                 xamlMember.SetIsAttachable();
-                xamlMember.Getter = get_92_AttachedProperties_AttachedString;
-                xamlMember.Setter = set_92_AttachedProperties_AttachedString;
+                xamlMember.Getter = get_88_AttachedProperties_AttachedString;
+                xamlMember.Setter = set_88_AttachedProperties_AttachedString;
                 break;
             case "BindTestbedModel.EmployeeTextBlock.Employee":
                 userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("BindTestbedModel.EmployeeTextBlock");
                 xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "Employee", "BindTestbedModel.IEmployee");
                 xamlMember.SetIsDependencyProperty();
-                xamlMember.Getter = get_93_EmployeeTextBlock_Employee;
-                xamlMember.Setter = set_93_EmployeeTextBlock_Employee;
+                xamlMember.Getter = get_89_EmployeeTextBlock_Employee;
+                xamlMember.Setter = set_89_EmployeeTextBlock_Employee;
                 break;
             case "Microsoft.UI.Xaml.Controls.TreeViewNode.Children":
                 userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.TreeViewNode");
                 xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "Children", "System.Collections.Generic.IList`1<Microsoft.UI.Xaml.Controls.TreeViewNode>");
-                xamlMember.Getter = get_94_TreeViewNode_Children;
+                xamlMember.Getter = get_90_TreeViewNode_Children;
                 xamlMember.SetIsReadOnly();
                 break;
             case "Microsoft.UI.Xaml.Controls.TreeViewNode.Content":
                 userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.TreeViewNode");
                 xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "Content", "Object");
                 xamlMember.SetIsDependencyProperty();
-                xamlMember.Getter = get_95_TreeViewNode_Content;
-                xamlMember.Setter = set_95_TreeViewNode_Content;
+                xamlMember.Getter = get_91_TreeViewNode_Content;
+                xamlMember.Setter = set_91_TreeViewNode_Content;
                 break;
             case "Microsoft.UI.Xaml.Controls.TreeViewNode.Depth":
                 userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.TreeViewNode");
                 xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "Depth", "Int32");
                 xamlMember.SetIsDependencyProperty();
-                xamlMember.Getter = get_96_TreeViewNode_Depth;
+                xamlMember.Getter = get_92_TreeViewNode_Depth;
                 xamlMember.SetIsReadOnly();
                 break;
             case "Microsoft.UI.Xaml.Controls.TreeViewNode.HasChildren":
                 userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.TreeViewNode");
                 xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "HasChildren", "Boolean");
                 xamlMember.SetIsDependencyProperty();
-                xamlMember.Getter = get_97_TreeViewNode_HasChildren;
+                xamlMember.Getter = get_93_TreeViewNode_HasChildren;
                 xamlMember.SetIsReadOnly();
                 break;
             case "Microsoft.UI.Xaml.Controls.TreeViewNode.HasUnrealizedChildren":
                 userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.TreeViewNode");
                 xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "HasUnrealizedChildren", "Boolean");
-                xamlMember.Getter = get_98_TreeViewNode_HasUnrealizedChildren;
-                xamlMember.Setter = set_98_TreeViewNode_HasUnrealizedChildren;
+                xamlMember.Getter = get_94_TreeViewNode_HasUnrealizedChildren;
+                xamlMember.Setter = set_94_TreeViewNode_HasUnrealizedChildren;
                 break;
             case "Microsoft.UI.Xaml.Controls.TreeViewNode.IsExpanded":
                 userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.TreeViewNode");
                 xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "IsExpanded", "Boolean");
                 xamlMember.SetIsDependencyProperty();
-                xamlMember.Getter = get_99_TreeViewNode_IsExpanded;
-                xamlMember.Setter = set_99_TreeViewNode_IsExpanded;
+                xamlMember.Getter = get_95_TreeViewNode_IsExpanded;
+                xamlMember.Setter = set_95_TreeViewNode_IsExpanded;
                 break;
             case "Microsoft.UI.Xaml.Controls.TreeViewNode.Parent":
                 userType = (global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.TreeViewNode");
                 xamlMember = new global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlMember(this, "Parent", "Microsoft.UI.Xaml.Controls.TreeViewNode");
-                xamlMember.Getter = get_100_TreeViewNode_Parent;
+                xamlMember.Getter = get_96_TreeViewNode_Parent;
                 xamlMember.SetIsReadOnly();
                 break;
             }
@@ -2671,7 +2600,7 @@ namespace BindTestbedCS.BindTestbedCS_XamlTypeInfo
         }
     }
 
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     internal partial class XamlSystemBaseType : global::Microsoft.UI.Xaml.Markup.IXamlType
     {
@@ -2723,7 +2652,7 @@ namespace BindTestbedCS.BindTestbedCS_XamlTypeInfo
     internal delegate object CreateFromStringMethod(string args);
     internal delegate object BoxInstanceMethod(object instance);
 
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     internal partial class XamlUserType : global::BindTestbedCS.BindTestbedCS_XamlTypeInfo.XamlSystemBaseType
         , global::Microsoft.UI.Xaml.Markup.IXamlType
@@ -2956,7 +2885,7 @@ namespace BindTestbedCS.BindTestbedCS_XamlTypeInfo
     internal delegate object Getter(object instance);
     internal delegate void Setter(object instance, object value);
 
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     internal partial class XamlMember : global::Microsoft.UI.Xaml.Markup.IXamlMember
     {
