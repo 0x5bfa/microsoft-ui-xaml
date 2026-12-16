@@ -36,7 +36,6 @@
     <MicrosoftNETCoreUniversalWindowsPlatformVersion>$([System.Text.RegularExpressions.Regex]::Match($(PackagesConfigContents), 'Microsoft.NETCore.UniversalWindowsPlatform.*?version="(.*?)"').Groups[1].Value)</MicrosoftNETCoreUniversalWindowsPlatformVersion>
     <CurrentWilPackageVersion>$([System.Text.RegularExpressions.Regex]::Match($(PackagesConfigContents), 'Microsoft.Windows.ImplementationLibrary.*?version="(.*?)"').Groups[1].Value)</CurrentWilPackageVersion>
     <WebView2Version>$([System.Text.RegularExpressions.Regex]::Match($(PackagesConfigContents), 'Microsoft.Web.WebView2.*?version="(.*?)"').Groups[1].Value)</WebView2Version>
-    <MuxCustomBuildTasksPackageVersion>1.0.125-winui3</MuxCustomBuildTasksPackageVersion>
     <MicrosoftSourceLinkAzureReposVersion>$([System.Text.RegularExpressions.Regex]::Match($(PackagesConfigContents), 'Microsoft.SourceLink.AzureRepos.Git.*?version="(.*?)"').Groups[1].Value)</MicrosoftSourceLinkAzureReposVersion>
     <MicrosoftWindowsSDKBuildToolsNugetPackageVersion>$([System.Text.RegularExpressions.Regex]::Match($(PackagesConfigContents), 'Microsoft.Windows.SDK.BuildTools".*?version="(.*?)"').Groups[1].Value)</MicrosoftWindowsSDKBuildToolsNugetPackageVersion>
     <MicrosoftWindowsSDKBuildToolsMsixNugetPackageVersion>$([System.Text.RegularExpressions.Regex]::Match($(PackagesConfigContents), 'Microsoft.Windows.SDK.BuildTools.MSIX".*?version="(.*?)"').Groups[1].Value)</MicrosoftWindowsSDKBuildToolsMsixNugetPackageVersion>
@@ -136,7 +135,6 @@
     <Message Condition="'$(DEBUG_BUILD)'!=''" Text="     Microsoft.NETCore.UniversalWindowsPlatform=$(MicrosoftNETCoreUniversalWindowsPlatformVersion)" />
     <Message Condition="'$(DEBUG_BUILD)'!=''" Text="     Microsoft.Windows.ImplementationLibrary=$(CurrentWilPackageVersion)" />
     <Message Condition="'$(DEBUG_BUILD)'!=''" Text="     Microsoft.Web.WebView2=$(WebView2Version)" />
-    <Message Condition="'$(DEBUG_BUILD)'!=''" Text="     MUXCustomBuildTasks=$(MuxCustomBuildTasksPackageVersion)" />
     <Message Condition="'$(DEBUG_BUILD)'!=''" Text="     Microsoft.SourceLink.AzureRepos.Git=$(MicrosoftSourceLinkAzureReposVersion)" />
     <Message Condition="'$(DEBUG_BUILD)'!=''" Text="     Microsoft.Windows.SDK.BuildTools=$(MicrosoftWindowsSDKBuildToolsNugetPackageVersion)" />
     <Message Condition="'$(DEBUG_BUILD)'!=''" Text="     Microsoft.Windows.SDK.cpp=$(WindowsSdkTargetPlatformVersion)" />
@@ -151,7 +149,6 @@
     <Error Condition="'$(MicrosoftNETCoreUniversalWindowsPlatformVersion)' == ''" Text="Unable to determine version for package Microsoft.NETCore.UniversalWindowsPlatform" />
     <Error Condition="'$(CurrentWilPackageVersion)' == ''" Text="Unable to determine version for package Microsoft.Windows.ImplementationLibrary" />
     <Error Condition="'$(WebView2Version)' == ''" Text="Unable to determine version for package Microsoft.Web.WebView2" />
-    <Error Condition="'$(MuxCustomBuildTasksPackageVersion)' == ''" Text="Unable to determine version for package MUXCustomBuildTasks" />
     <Error Condition="'$(MicrosoftSourceLinkAzureReposVersion)' == ''" Text="Unable to determine version for package Microsoft.SourceLink.AzureRepos.Git" />
     <Error Condition="'$(MicrosoftWindowsSDKBuildToolsNugetPackageVersion)' == ''" Text="Unable to determine version for package Microsoft.Windows.SDK.BuildTools" />
     <Error Condition="'$(MicrosoftWindowsSDKCppVersion)' == ''" Text="Unable to determine version for package Microsoft.Windows.SDK.cpp" />

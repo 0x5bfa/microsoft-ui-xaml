@@ -14,7 +14,6 @@
     <Import Project="$(WinUIRepository)eng\binplace.targets"/>
     <Import Project="$(WinUIRepository)eng\externalbinaries.targets"/>
     <Import Project="$(WinUIRepository)eng\midl.targets" Condition="'$(IsWinmdProject)' == 'true'" />
-    <Import Project="$(WinUIRepository)eng\winrtclassregistration.targets" Condition="'$(GenerateWinRTClassRegistration)' == 'true'" />
     <Import Project="$(WinUIRepository)eng\packaging.targets" />
     <Import Project="$(WinUIRepository)eng\usexamlcompiler.targets" Condition="'$(UseXamlCompiler)'=='true'" />
     <Import Project="$(WinUIRepository)eng\testprojects.targets" Condition="'$(TestCode)'=='true'" />

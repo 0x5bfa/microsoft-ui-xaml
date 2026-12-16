@@ -1,127 +1,58 @@
-<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. See LICENSE in the project root for license information. -->
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
 <Project>
-  <!-- 
-    Generates registrations for Lifted XAML activatable WinRT classes using the correct implementation DLLs.
-    This target uses the metadata defined in eng\productmetadata.props, as well as the winmd files that are
-    used as inputs to mdmerge. This ensures that our external partners, which may have an implementation
-    that doesn't match the winmd work as expected, and also that the MUX types, which don't follow the 1-1
-    mapping of winmd-.dll, also have the correct entries.
-   -->
-  <ItemGroup>
-    <WindowsSdkWinmds Include="$(WindowsSDK_MetadataPathVersioned)\*.winmd" />
-  </ItemGroup>
-
-  <Target Name="_GetClassRegistrationWinMDs"
-          Returns="@(WinMdsForClassRegistration)"
-          DependsOnTargets="_GatherComposedMetadataInputs">
-    <ItemGroup>
-      <!-- Include winmds for mdmerge and any external winmds that weren't part of the merge -->
-      <_WinMdsForClassRegistration Include="@(_WinMdInputsForMerge)"/>
-      <!-- TEMPORARY: with the -n:2 merge of Microsoft.UI.winmd, we can no longer use
-      IxpWinMDs to create IXP class entries (multiple dlls host Microsoft.UI.* types).
-      As a workaround, those entries are copied from the IXP transport package appx manifest. -->
-      <_WinMdsForClassRegistration Include="@(ExternalWinMDs)" Exclude="@(StorageWinMD)" Condition="'%(ExternalWinMDs.Merge)'=='false'"/>
-      <!-- We don't want to _ship_ the activation registrations for Storage APIs, they live in the WinAppSDK Foundation repo.
-        But we do need to include them for our private test setup.  In that case, IncludeStorageExtensions is true. -->
-      <_WinMdsForClassRegistration Include="@(StorageWinMD)" Condition="'$(IncludeStorageExtensions)' == 'true'"/>
-      <_WinMdsForClassRegistration Include="@(AdditionalWinMDsForClassRegistration)"/>
-
-      <!-- Include Microsoft.Web.WebView2.Core.winmd (needed for internal activation outside of cppwinrt / cswinrt, eg WRL)-->
-      <_WinMdsForClassRegistration Include="@(CoreWebView2WinMD)"/>
-      
-      <WinMdsForClassRegistration Include="@(_WinMdsForClassRegistration)" Exclude="@(IxpWinMDs)" Condition="'$(IncludeMrtExtensions)' == 'true'" />
-      <WinMdsForClassRegistration Include="@(_WinMdsForClassRegistration)" Exclude="@(IxpWinMDs);@(MRTWinMDs)" Condition="'$(IncludeMrtExtensions)' != 'true'" />
-    </ItemGroup>
-  </Target>
-
   <PropertyGroup>
-    <LiftedIXPAppxManifest>$(LiftedIXPPackagePath)\runtimes-framework\package.appxfragment</LiftedIXPAppxManifest>
-    <LiftedIXPAppxManifest Condition="'$(IsInternalWinUIBuild)' == 'true'">$(LiftedIXPPackagePath)\appxmanifest.xml</LiftedIXPAppxManifest>
-    <LiftedIXPManifestQuery>/ns:Fragment/ns:Extensions/ns:Extension</LiftedIXPManifestQuery>
-    <LiftedIXPManifestQuery Condition="'$(IsInternalWinUIBuild)' == 'true'">/ns:Package/ns:Extensions/ns:Extension</LiftedIXPManifestQuery>
+    <OutDir Condition="'$(IncludePrivateMetadata)' != 'true'">$(WinUIBin)MergedWinMD\</OutDir>
+    <OutDir Condition="'$(IncludePrivateMetadata)' == 'true'">$(WinUIBin)MergedWinMD\private\</OutDir>
+    <IntDir Condition="'$(IncludePrivateMetadata)' == 'true'">$(WinUIObj)private\</IntDir>
+    <_RegistrationMetadataFlavor>public</_RegistrationMetadataFlavor>
+    <_RegistrationMetadataFlavor Condition="'$(IncludePrivateMetadata)' == 'true'">internal</_RegistrationMetadataFlavor>
+    <MergedWinmdOutputLocation>$(OutDir)Merged\</MergedWinmdOutputLocation>
+    <_ProductRegistrations>$(WinUICandidate)mux\Microsoft.UI.Xaml.registrations.xml</_ProductRegistrations>
+    <_PlatformRegistrations>-</_PlatformRegistrations>
+    <_PlatformRegistrations Condition="'$(IncludeIxpExtensions)' == 'true'">$(WinUIIXP)runtimes-framework\package.appxfragment</_PlatformRegistrations>
   </PropertyGroup>
 
-  <Target Name="_GenerateWinRTClassRegistrations"
-          BeforeTargets="_CreateWinUIPackageLayout;KillCreatedMSBuildInstances;Binplace"
-          AfterTargets="Build"
-          DependsOnTargets="_GetClassRegistrationWinMDs"
-          Inputs="@(WinMdsForClassRegistration);@(WindowsSdkWinmds);$(LiftedIXPAppxManifest);$(MSBuildThisFileFullPath);$(RepoRoot)\eng\productmetadata.props"
-          Outputs="$(OutDir)LiftedWinRTClassRegistrations.xml;$(OutDir)TestExtensions.xml">
+  <ItemGroup>
+    <_MergedWinmdName Include="Microsoft.Foundation.winmd;Microsoft.Graphics.winmd;Microsoft.UI.winmd;Microsoft.UI.Xaml.winmd" />
+    <_MergedWinmdName Include="Microsoft.UI.Private.winmd;XamlPrivateDeclarations.winmd" Condition="'$(IncludePrivateMetadata)' == 'true'" />
+    <OutputWinmds Include="@(_MergedWinmdName->'$(MergedWinmdOutputLocation)%(Identity)')" />
 
-    <GenerateWinRTClassRegistrations
-      WinMDs="@(WinMdsForClassRegistration)"
-      DefaultImplementationDll="Microsoft.UI.Xaml.dll"
-      Metadata_Dirs="$(WindowsSDK_MetadataPathVersioned);$(LiftedIxpWinmdPath);$(MergedWinmdOutputLocation)"
-      OutputFilename="$(OutDir)LiftedWinRTClassRegistrations.xml">
-      <Output TaskParameter="MSBuildProcessId" ItemName="MSBuildProcessIdsToKill"/>
-    </GenerateWinRTClassRegistrations>
+    <!-- The product table already maps the integrated Controls types and Charts. -->
+    <_RegistrationWinmd Include="$(WinUIDetails)lib\uap10.0\Microsoft.UI.Text.winmd" ImplementationDll="WinUIEdit.dll" />
+    <_RegistrationWinmd Include="$(WinUICache)microsoft.web.webview2\$(WinUIWebView2Version)\lib\Microsoft.Web.WebView2.Core.winmd"
+                        ImplementationDll="Microsoft.Web.WebView2.Core.dll" />
+    <_RegistrationWinmd Include="$(WinUIFoundation)metadata\Microsoft.Windows.ApplicationModel.Resources.winmd"
+                        ImplementationDll="Microsoft.Windows.ApplicationModel.Resources.dll" Condition="'$(IncludeMrtExtensions)' == 'true'" />
+    <_RegistrationWinmd Include="$(WinUIFoundation)metadata\Microsoft.Windows.Storage.winmd"
+                        ImplementationDll="Microsoft.WindowsAppRuntime.dll" Condition="'$(IncludeStorageExtensions)' == 'true'" />
+    <_RegistrationWinmd Include="@(AdditionalWinMDsForClassRegistration)" />
+  </ItemGroup>
 
-    <!--Copy IXP transport package appx manifest activatable class elements-->
-    <XmlPeek XmlInputPath="$(LiftedIXPAppxManifest)"
-        Query="$(LiftedIXPManifestQuery)"
-        Namespaces="&lt;Namespace Prefix='ns' Uri='http://schemas.microsoft.com/appx/manifest/foundation/windows10' /&gt;"
-        Condition="'$(IncludeIxpExtensions)' == 'true'">
-        <Output TaskParameter="Result" ItemName="IXPTransportPackageExtensions" />
-    </XmlPeek>
-
-    <!--Read lifted Xaml registrations-->
-    <XmlPeek XmlInputPath="$(OutDir)LiftedWinRTClassRegistrations.xml"
-        Query="/ns:Data/ns:Extension"
-        Namespaces="&lt;Namespace Prefix='ns' Uri='http://schemas.microsoft.com/appx/manifest/foundation/windows10' /&gt;"
-        Condition="'$(IncludeIxpExtensions)' == 'true'">
-        <Output TaskParameter="Result" ItemName="LiftedWinRTExtensions" />
-    </XmlPeek>
-
-    <!-- Combine IXP and Xaml extensions -->
-    <PropertyGroup Condition="'$(IncludeIxpExtensions)' == 'true'">
-        <TestExtensions>
-            @(LiftedWinRTExtensions->'%(Identity)','&#x0d;&#x0a;')
-            @(IXPTransportPackageExtensions->'%(Identity)','&#x0d;&#x0a;')
-        </TestExtensions>
-    </PropertyGroup>
-
-    <!-- Rewrite LiftedWinRTClassRegistrations.xml with IXP extensions -->
-    <XmlPoke XmlInputPath="$(OutDir)LiftedWinRTClassRegistrations.xml"
-        Query="/ns:Data"
-        Namespaces="&lt;Namespace Prefix='ns' Uri='http://schemas.microsoft.com/appx/manifest/foundation/windows10' /&gt;"
-        Value="$(TestExtensions)"
-        Condition="'$(IncludeIxpExtensions)' == 'true'"/>
-
-    <!-- Rewrite TestExtensions.xml with IXP extensions -->
-    <WriteLinesToFile Overwrite="true" File="$(OutDir)TestExtensions.xml" Lines="$(TestExtensions)" Condition="'$(IncludeIxpExtensions)' == 'true'" />
-
-    <ItemGroup>
-      <FileWrites Include="$(OutDir)LiftedWinRTClassRegistrations.xml" />
-      <FileWrites Include="$(OutDir)TestExtensions.xml" />
-    </ItemGroup>
+  <Target Name="PublishMergedWinmd" AfterTargets="Build">
+    <Copy SourceFiles="@(_MergedWinmdName->'$(WinUIMetadata)$(_RegistrationMetadataFlavor)\%(Identity)')"
+          DestinationFiles="@(OutputWinmds)" SkipUnchangedFiles="true" />
   </Target>
 
-  <!-- <Target Name="_GenerateWinRTClassRegistrationsUnpackaged"
-    BeforeTargets="_CreateWinUIPackageLayout;KillCreatedMSBuildInstances;Binplace"
-    AfterTargets="Build"
-    DependsOnTargets="_GetClassRegistrationWinMDs"
-    Inputs="@(WinMdsForClassRegistration)"
-    Outputs="$(OutDir)LiftedWinRTClassRegistrationsUnpackaged.xml">
-    <GenerateWinRTClassRegistrationsUnpackaged
-      WinMDs="@(WinMdsForClassRegistration)"
-      DefaultImplementationDll="Microsoft.UI.Xaml.dll"
-      Metadata_Dir="$(WindowsSDK_MetadataPathVersioned)"
-      OutputFilename="$(OutDir)LiftedWinRTClassRegistrationsUnpackaged.xml">
-      <Output TaskParameter="MSBuildProcessId" ItemName="MSBuildProcessIdsToKill"/>
-    </GenerateWinRTClassRegistrationsUnpackaged>
-    <ItemGroup>
-      <PackageContent Include="$(OutDir)LiftedWinRTClassRegistrationsUnpackaged.xml">
-        <PackageLocation>$(BuildTargetsPackageLocation)</PackageLocation>
-      </PackageContent>
-    </ItemGroup>
-    <ItemGroup>
-      <FileWrites Include="$(OutDir)LiftedWinRTClassRegistrationsUnpackaged.xml" />
-    </ItemGroup>
-  </Target> -->
+  <Target Name="GenerateMergedWinmdRegistrations" AfterTargets="Build"
+          DependsOnTargets="TrackMergedWinmdRegistrationInputs"
+          Inputs="$(WinUICodeGen);$(_ProductRegistrations);$(IntDir)registrations.inputs;@(_RegistrationWinmd);@(_PlatformRegistrationsInput);$(MSBuildThisFileFullPath)"
+          Outputs="$(OutDir)LiftedWinRTClassRegistrations.xml;$(OutDir)TestExtensions.xml">
+    <Exec Command="dotnet &quot;$(WinUICodeGen)&quot; registrations &quot;$(OutDir).&quot; &quot;$(_ProductRegistrations)&quot; &quot;$(_PlatformRegistrations)&quot; @(_RegistrationWinmd->'&quot;%(FullPath)&quot; &quot;%(ImplementationDll)&quot;', ' ')" />
+  </Target>
 
-  <!--
-    This is purposefully imported after the target _GenerateWinRTClassRegistrations is defined. Otherwise, the target execution order is a little different and the
-    MSBuildProcessIdsToKill item is not set properly, which leaves MSBuild instances around that have a lock on our WinMDs, causing access issues with subsequent builds
-   -->
-  <Import Project="$(NugetPackageDirectory)\MUXCustomBuildTasks.$(MuxCustomBuildTasksPackageVersion)\build\MUXCustomBuildTasks.targets" Condition="Exists('$(NugetPackageDirectory)\MUXCustomBuildTasks.$(MuxCustomBuildTasksPackageVersion)\build\MUXCustomBuildTasks.targets')" />
+  <Target Name="TrackMergedWinmdRegistrationInputs">
+    <ItemGroup>
+      <_RegistrationWinmd Condition="'%(_RegistrationWinmd.ImplementationDll)' == ''">
+        <ImplementationDll>Microsoft.UI.Xaml.dll</ImplementationDll>
+      </_RegistrationWinmd>
+      <_PlatformRegistrationsInput Include="$(_PlatformRegistrations)" Condition="'$(_PlatformRegistrations)' != '-'" />
+    </ItemGroup>
+    <MakeDir Directories="$(IntDir)" />
+    <WriteLinesToFile File="$(IntDir)registrations.inputs" Overwrite="true" WriteOnlyWhenDifferent="true"
+                      Lines="$(_PlatformRegistrations);@(_RegistrationWinmd->'%(FullPath)|%(ImplementationDll)')" />
+  </Target>
+
+  <Target Name="CleanMergedWinmd" AfterTargets="Clean">
+    <Delete Files="@(OutputWinmds);$(OutDir)LiftedWinRTClassRegistrations.xml;$(OutDir)TestExtensions.xml;$(IntDir)registrations.inputs" />
+  </Target>
 </Project>

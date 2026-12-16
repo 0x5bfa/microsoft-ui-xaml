@@ -24,7 +24,6 @@
     <PackageReference Update="$(LiftedIXPTransportPackageName)" Version="$(IxpTransportPackageVersion)"/>
     <PackageReference Update="Microsoft.Web.WebView2" Version="$(WebView2Version)" GeneratePathProperty="true" />
     <PackageReference Update="Microsoft.SourceLink.AzureRepos.Git" Version="$(MicrosoftSourceLinkAzureReposVersion)" GeneratePathProperty="true"/>
-    <PackageReference Update="MUXCustomBuildTasks" Version="$(MuxCustomBuildTasksPackageVersion)" />
     <PackageReference Update="Microsoft.Taef" Version="$(TaefNugetPackageVersion)" />
     <PackageReference Update="ColorCode.Core" Version="$(ColorCodeVersion)" />
     <PackageReference Update="CommunityToolkit.WinUI.Controls.Segmented" Version="$(CommunityToolkitWinUIVersion)" />
