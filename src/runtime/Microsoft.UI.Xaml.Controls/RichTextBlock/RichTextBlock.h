@@ -10,6 +10,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct RichTextBlock : generated::RichTextBlockT<RichTextBlock>
     {
+        RichTextBlock()
+        {
+            // The text presenter copies these objects during layout. Keep
+            // the default instances stable across successive measure passes.
+            initialize(FontFamilyDescriptor, mux::runtime::box(DefaultFontFamily()));
+            initialize(ForegroundDescriptor, mux::runtime::box(DefaultForeground()));
+        }
         Peer OnCreateAutomationPeer() override;
         using Position = Documents::TextPointer;
         using Highlights = winrt::Windows::Foundation::Collections::IVector<Documents::TextHighlighter>;
