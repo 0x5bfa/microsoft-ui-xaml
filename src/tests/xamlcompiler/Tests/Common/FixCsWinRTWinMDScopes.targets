@@ -69,11 +69,11 @@ public class FixCsWinRTWinMDScopes : Microsoft.Build.Utilities.Task
 
         var offsets = new List<int>();
         var names = new List<string>();
+        var originalScopes = new List<int>();
         int codedIndexWidth;
         int goodRid;
-        int badRid;
 
-        if (!Scan(image, offsets, names, out codedIndexWidth, out goodRid, out badRid))
+        if (!Scan(image, offsets, names, originalScopes, out codedIndexWidth, out goodRid))
         {
             return false;
         }
@@ -87,11 +87,11 @@ public class FixCsWinRTWinMDScopes : Microsoft.Build.Utilities.Task
 
         // The ResolutionScope coded index keeps the same tag (AssemblyRef) and therefore the same
         // width, so this is a fixed-width, in-place edit: nothing moves and no token is renumbered.
-        int expected = (badRid << 2) | 2;
         int replacement = (goodRid << 2) | 2;
 
         for (int i = 0; i < offsets.Count; i++)
         {
+            int expected = originalScopes[i];
             int current = codedIndexWidth == 2
                 ? BitConverter.ToUInt16(image, offsets[i])
                 : BitConverter.ToInt32(image, offsets[i]);
@@ -120,8 +120,9 @@ public class FixCsWinRTWinMDScopes : Microsoft.Build.Utilities.Task
         // Verify against the file we just wrote rather than trusting the edit.
         var verifyOffsets = new List<int>();
         var verifyNames = new List<string>();
-        int w2, g2, b2;
-        if (!Scan(File.ReadAllBytes(WinMD), verifyOffsets, verifyNames, out w2, out g2, out b2))
+        var verifyScopes = new List<int>();
+        int w2, g2;
+        if (!Scan(File.ReadAllBytes(WinMD), verifyOffsets, verifyNames, verifyScopes, out w2, out g2))
         {
             return false;
         }
@@ -139,11 +140,10 @@ public class FixCsWinRTWinMDScopes : Microsoft.Build.Utilities.Task
     }
 
     private bool Scan(byte[] image, List<int> offsets, List<string> names,
-                      out int codedIndexWidth, out int goodRid, out int badRid)
+                      List<int> originalScopes, out int codedIndexWidth, out int goodRid)
     {
         codedIndexWidth = 0;
         goodRid = 0;
-        badRid = 0;
 
         using (var stream = new MemoryStream(image, false))
         using (var pe = new PEReader(stream))
@@ -162,6 +162,7 @@ public class FixCsWinRTWinMDScopes : Microsoft.Build.Utilities.Task
             maxRows = Math.Max(maxRows, md.GetTableRowCount(TableIndex.TypeRef));
             codedIndexWidth = maxRows < (1 << 14) ? 2 : 4;
 
+            var badRids = new HashSet<int>();
             foreach (var handle in md.AssemblyReferences)
             {
                 string name = md.GetString(md.GetAssemblyReference(handle).Name);
@@ -171,12 +172,12 @@ public class FixCsWinRTWinMDScopes : Microsoft.Build.Utilities.Task
                 }
                 else if (string.Equals(name, BadAssembly, StringComparison.Ordinal))
                 {
-                    badRid = MetadataTokens.GetRowNumber(handle);
+                    badRids.Add(MetadataTokens.GetRowNumber(handle));
                 }
             }
 
             // No reference to the mis-scoped assembly at all means there is nothing to repair.
-            if (badRid == 0)
+            if (badRids.Count == 0)
             {
                 return true;
             }
@@ -188,7 +189,8 @@ public class FixCsWinRTWinMDScopes : Microsoft.Build.Utilities.Task
                 {
                     continue;
                 }
-                if (MetadataTokens.GetRowNumber((AssemblyReferenceHandle)typeRef.ResolutionScope) != badRid)
+                int scopeRid = MetadataTokens.GetRowNumber((AssemblyReferenceHandle)typeRef.ResolutionScope);
+                if (!badRids.Contains(scopeRid))
                 {
                     continue;
                 }
@@ -210,6 +212,7 @@ public class FixCsWinRTWinMDScopes : Microsoft.Build.Utilities.Task
                 int row = MetadataTokens.GetRowNumber(handle);
                 offsets.Add(metadataStart + tableOffset + ((row - 1) * rowSize));
                 names.Add(ns + "." + md.GetString(typeRef.Name));
+                originalScopes.Add((scopeRid << 2) | 2);
             }
         }
 
@@ -240,6 +243,12 @@ public class FixCsWinRTWinMDScopes : Microsoft.Build.Utilities.Task
                            GoodAssembly="Microsoft.UI.Xaml"
                            NamespacePrefix="Microsoft.UI.Xaml"
                            Condition="'@(_CsWinRTAuthoredWinMD)' != ''" />
+    <!-- Some authored controls inherit WinUI types from the managed projection. Native consumers resolve the WinMD. -->
+    <FixCsWinRTWinMDScopes WinMD="%(_CsWinRTAuthoredWinMD.FullPath)"
+                           BadAssembly="Microsoft.WinUI"
+                           GoodAssembly="Microsoft.UI.Xaml"
+                           NamespacePrefix="Microsoft.UI.Xaml"
+                           Condition="'$(FixCsWinRTWinMDProjectionScope)' == 'true' and '@(_CsWinRTAuthoredWinMD)' != ''" />
   </Target>
 
 </Project>

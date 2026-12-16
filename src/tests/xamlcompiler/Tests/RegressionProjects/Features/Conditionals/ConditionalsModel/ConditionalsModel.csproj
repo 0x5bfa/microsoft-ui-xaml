@@ -1,11 +1,12 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <!-- Copyright (c) Microsoft Corporation.
  Licensed under the MIT License. -->
-<Project Sdk="Microsoft.NET.Sdk">
-  <Sdk Name="Microsoft.Build.CentralPackageVersions" Version="2.0.1" />
-  <Import Project="$(CommonFilesPath)RuntimeComponentPreamble.cs.props" />
+<Project>
+  <Import Project="..\..\..\..\Common\ManagedRegression.props" />
 
   <PropertyGroup>
+    <CsWinRTComponent>true</CsWinRTComponent>
+    <FixCsWinRTWinMDProjectionScope>true</FixCsWinRTWinMDProjectionScope>
     <!-- Consumer projects require the ConditionalControls assembly and root namespace. Keep the
          ConditionalsModel project name because its generated provider and codegen baselines are
          keyed by it. -->
@@ -13,4 +14,11 @@
     <AssemblyName>ConditionalControls</AssemblyName>
     <DefineConstants>$(DefineConstants);CSWINRT_1642</DefineConstants>
   </PropertyGroup>
+  <ItemGroup>
+    <Page Include="Controls\*.xaml" />
+    <CsWinRTAuthoringWinMDs Include="$(WinUIMetadata)public\*.winmd" />
+  </ItemGroup>
+
+  <Import Project="..\..\..\..\Common\FixCsWinRTWinMDScopes.targets" />
+  <Import Project="..\..\..\..\Common\ManagedRegression.targets" />
 </Project>

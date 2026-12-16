@@ -14,7 +14,7 @@ namespace Conditionals
         global::Microsoft.UI.Xaml.Controls.UserControl, 
         global::Microsoft.UI.Xaml.Markup.IComponentConnector
     {
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private static class XamlBindingSetters
         {
@@ -52,7 +52,7 @@ namespace Conditionals
             }
         };
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private partial class BindTests_obj14_Bindings :
             global::Microsoft.UI.Xaml.IDataTemplateExtension,
@@ -84,37 +84,37 @@ namespace Conditionals
                 switch(connectionId)
                 {
                     case 14: // BindTests.xaml line 77
-                        this.obj14 = new global::System.WeakReference(global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.StackPanel>(target));
+                        this.obj14 = new global::System.WeakReference((global::Microsoft.UI.Xaml.Controls.StackPanel)target);
                         break;
                     case 15: // BindTests.xaml line 78
                         if (BindTests.IsTypePresent_ConditionalControls_V1Type)
                         {
-                            this.obj15 = global::WinRT.CastExtensions.As<global::ConditionalControls.TextBlock1>(target);
+                            this.obj15 = (global::ConditionalControls.TextBlock1)target;
                         }
                         break;
                     case 16: // BindTests.xaml line 79
                         if (BindTests.IsTypePresent_ConditionalControls_V1Type)
                         {
-                            this.obj16 = global::WinRT.CastExtensions.As<global::ConditionalControls.TextBlock1>(target);
+                            this.obj16 = (global::ConditionalControls.TextBlock1)target;
                         }
                         break;
                     case 17: // BindTests.xaml line 80
                         if (BindTests.IsTypePresent_ConditionalControls_V1Type)
                         {
-                            this.obj17 = global::WinRT.CastExtensions.As<global::ConditionalControls.TextBlock1>(target);
+                            this.obj17 = (global::ConditionalControls.TextBlock1)target;
                         }
                         break;
                     case 18: // BindTests.xaml line 81
                         if (BindTests.IsTypePresent_ConditionalControls_V1Type)
                         {
-                            this.obj18 = global::WinRT.CastExtensions.As<global::ConditionalControls.TextBlock1>(target);
+                            this.obj18 = (global::ConditionalControls.TextBlock1)target;
                         }
                         break;
                     default:
                         break;
                 }
             }
-                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
                         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
                         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target) 
                         {
@@ -178,7 +178,7 @@ namespace Conditionals
                         nextPhase = -1;
                         break;
                 }
-                this.Update_(global::WinRT.CastExtensions.As<global::ConditionalControls.IEmployee>(item), 1 << phase);
+                this.Update_((global::ConditionalControls.IEmployee)item, 1 << phase);
             }
 
             public void Recycle()
@@ -216,7 +216,7 @@ namespace Conditionals
             {
                 if (newDataRoot != null)
                 {
-                    this.dataRoot = global::WinRT.CastExtensions.As<global::ConditionalControls.IEmployee>(newDataRoot);
+                    this.dataRoot = (global::ConditionalControls.IEmployee)newDataRoot;
                     return true;
                 }
                 return false;
@@ -362,7 +362,7 @@ namespace Conditionals
             }
         }
 
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private partial class BindTests_obj1_Bindings :
             global::Microsoft.UI.Xaml.Markup.IComponentConnector,
@@ -568,152 +568,152 @@ namespace Conditionals
                 switch(connectionId)
                 {
                     case 3: // BindTests.xaml line 29
-                        this.obj3 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.obj3 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         break;
                     case 4: // BindTests.xaml line 56
                         if (BindTests.IsTypePresent_ConditionalControls_V1Type)
                         {
-                            this.obj4 = global::WinRT.CastExtensions.As<global::ConditionalControls.Button1>(target);
+                            this.obj4 = (global::ConditionalControls.Button1)target;
                             if (BindTests.IsTypePresent_ConditionalControls_V2Type)
                             {
                                 this.obj4Click = this.Create_obj4Click();
-                                (global::WinRT.CastExtensions.As<global::ConditionalControls.Button1>(target)).Click += obj4Click;
+                                ((global::ConditionalControls.Button1)target).Click += obj4Click;
                             }
                         }
                         break;
                     case 6: // BindTests.xaml line 58
                         if (BindTests.IsTypePresent_ConditionalControls_V1Type)
                         {
-                            this.obj6 = global::WinRT.CastExtensions.As<global::ConditionalControls.Button1>(target);
+                            this.obj6 = (global::ConditionalControls.Button1)target;
                             if (BindTests.IsTypePresent_ConditionalControls_V3Type)
                             {
                                 this.obj6Click = this.Create_obj6Click();
-                                (global::WinRT.CastExtensions.As<global::ConditionalControls.Button1>(target)).Click += obj6Click;
+                                ((global::ConditionalControls.Button1)target).Click += obj6Click;
                             }
                         }
                         break;
                     case 8: // BindTests.xaml line 98
                         if (BindTests.IsTypePresent_ConditionalControls_V1Type)
                         {
-                            this.obj8 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBox>(target);
+                            this.obj8 = (global::Microsoft.UI.Xaml.Controls.TextBox)target;
                             this.bindingsTracking.RegisterTwoWayListener_8(this.obj8);
                         }
                         break;
                     case 9: // BindTests.xaml line 99
                         if (BindTests.IsTypePresent_ConditionalControls_V1Type)
                         {
-                            this.obj9 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBox>(target);
+                            this.obj9 = (global::Microsoft.UI.Xaml.Controls.TextBox)target;
                             this.bindingsTracking.RegisterTwoWayListener_9(this.obj9);
                         }
                         break;
                     case 10: // BindTests.xaml line 92
                         if (BindTests.IsTypePresent_ConditionalControls_V1Type)
                         {
-                            this.obj10 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBox>(target);
+                            this.obj10 = (global::Microsoft.UI.Xaml.Controls.TextBox)target;
                             this.bindingsTracking.RegisterTwoWayListener_10(this.obj10);
                         }
                         break;
                     case 11: // BindTests.xaml line 93
                         if (BindTests.IsTypePresent_ConditionalControls_V1Type)
                         {
-                            this.obj11 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBox>(target);
+                            this.obj11 = (global::Microsoft.UI.Xaml.Controls.TextBox)target;
                             this.bindingsTracking.RegisterTwoWayListener_11(this.obj11);
                         }
                         break;
                     case 12: // BindTests.xaml line 74
-                        this.obj12 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.ListView>(target);
+                        this.obj12 = (global::Microsoft.UI.Xaml.Controls.ListView)target;
                         break;
                     case 19: // BindTests.xaml line 70
                         if (BindTests.IsTypePresent_ConditionalControls_V1Type)
                         {
-                            this.obj19 = global::WinRT.CastExtensions.As<global::ConditionalControls.TextBlock1>(target);
+                            this.obj19 = (global::ConditionalControls.TextBlock1)target;
                         }
                         break;
                     case 20: // BindTests.xaml line 72
                         if (BindTests.IsTypePresent_ConditionalControls_V1Type)
                         {
-                            this.obj20 = global::WinRT.CastExtensions.As<global::ConditionalControls.TextBlock1>(target);
+                            this.obj20 = (global::ConditionalControls.TextBlock1)target;
                         }
                         break;
                     case 21: // BindTests.xaml line 63
                         if (BindTests.IsTypePresent_ConditionalControls_V1Type)
                         {
-                            this.obj21 = global::WinRT.CastExtensions.As<global::ConditionalControls.Button1>(target);
+                            this.obj21 = (global::ConditionalControls.Button1)target;
                             if (BindTests.IsTypePresent_ConditionalControls_V1Type)
                             {
                                 this.obj21Click = this.Create_obj21Click();
-                                (global::WinRT.CastExtensions.As<global::ConditionalControls.Button1>(target)).Click += obj21Click;
+                                ((global::ConditionalControls.Button1)target).Click += obj21Click;
                             }
                         }
                         break;
                     case 22: // BindTests.xaml line 64
                         if (BindTests.IsTypePresent_ConditionalControls_V1Type)
                         {
-                            this.obj22 = global::WinRT.CastExtensions.As<global::ConditionalControls.Button1>(target);
+                            this.obj22 = (global::ConditionalControls.Button1)target;
                             if (BindTests.IsTypePresent_ConditionalControls_V2Type)
                             {
                                 this.obj22Click = this.Create_obj22Click();
-                                (global::WinRT.CastExtensions.As<global::ConditionalControls.Button1>(target)).Click += obj22Click;
+                                ((global::ConditionalControls.Button1)target).Click += obj22Click;
                             }
                         }
                         break;
                     case 23: // BindTests.xaml line 65
                         if (BindTests.IsTypePresent_ConditionalControls_V1Type)
                         {
-                            this.obj23 = global::WinRT.CastExtensions.As<global::ConditionalControls.Button1>(target);
+                            this.obj23 = (global::ConditionalControls.Button1)target;
                             if (BindTests.IsTypePresent_ConditionalControls_V3Type)
                             {
                                 this.obj23Click = this.Create_obj23Click();
-                                (global::WinRT.CastExtensions.As<global::ConditionalControls.Button1>(target)).Click += obj23Click;
+                                ((global::ConditionalControls.Button1)target).Click += obj23Click;
                             }
                         }
                         break;
                     case 24: // BindTests.xaml line 66
                         if (BindTests.IsTypePresent_ConditionalControls_V1Type)
                         {
-                            this.obj24 = global::WinRT.CastExtensions.As<global::ConditionalControls.Button1>(target);
+                            this.obj24 = (global::ConditionalControls.Button1)target;
                             if (BindTests.IsTypePresent_ConditionalControls_V1Type)
                             {
                                 this.obj24Click = this.Create_obj24Click();
-                                (global::WinRT.CastExtensions.As<global::ConditionalControls.Button1>(target)).Click += obj24Click;
+                                ((global::ConditionalControls.Button1)target).Click += obj24Click;
                             }
                         }
                         break;
                     case 25: // BindTests.xaml line 48
                         if (BindTests.IsTypePresent_ConditionalControls_V1Type)
                         {
-                            this.obj25 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBox>(target);
+                            this.obj25 = (global::Microsoft.UI.Xaml.Controls.TextBox)target;
                         }
                         break;
                     case 26: // BindTests.xaml line 50
                         if (BindTests.IsTypePresent_ConditionalControls_V1Type)
                         {
-                            this.obj26 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBox>(target);
+                            this.obj26 = (global::Microsoft.UI.Xaml.Controls.TextBox)target;
                         }
                         break;
                     case 27: // BindTests.xaml line 52
                         if (BindTests.IsTypePresent_ConditionalControls_V1Type)
                         {
-                            this.obj27 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBox>(target);
+                            this.obj27 = (global::Microsoft.UI.Xaml.Controls.TextBox)target;
                         }
                         break;
                     case 28: // BindTests.xaml line 32
                         if (BindTests.IsTypePresent_ConditionalControls_V1Type)
                         {
-                            this.obj28 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                            this.obj28 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         }
                         break;
                     case 29: // BindTests.xaml line 33
                         if (BindTests.IsTypePresent_ConditionalControls_V1Type)
                         {
-                            this.obj29 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                            this.obj29 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                         }
                         break;
                     default:
                         break;
                 }
             }
-                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+                        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
                         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
                         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target) 
                         {
@@ -796,7 +796,7 @@ namespace Conditionals
                 this.bindingsTracking.ReleaseAllListeners();
                 if (newDataRoot != null)
                 {
-                    this.dataRoot = global::WinRT.CastExtensions.As<global::Conditionals.BindTests>(newDataRoot);
+                    this.dataRoot = (global::Conditionals.BindTests)newDataRoot;
                     return true;
                 }
                 return false;
@@ -1530,7 +1530,7 @@ namespace Conditionals
                 }
             }
 
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             private class BindTests_obj1_BindingsTracking
             {
@@ -2020,7 +2020,7 @@ namespace Conditionals
         /// <summary>
         /// Connect()
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         public void Connect(int connectionId, object target)
         {
@@ -2030,33 +2030,33 @@ namespace Conditionals
                 {
                     if (BindTests.IsTypePresent_ConditionalControls_V3Type)
                     {
-                        this.v3TextBlock = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                        this.v3TextBlock = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                     }
                 }
                 break;
             case 5: // BindTests.xaml line 57
                 {
-                    this.clickV2results = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                    this.clickV2results = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                 }
                 break;
             case 6: // BindTests.xaml line 58
                 {
                     if (BindTests.IsTypePresent_ConditionalControls_V1Type)
                     {
-                        this.aButton = global::WinRT.CastExtensions.As<global::ConditionalControls.Button1>(target);
+                        this.aButton = (global::ConditionalControls.Button1)target;
                     }
                 }
                 break;
             case 7: // BindTests.xaml line 59
                 {
-                    this.clickV3results = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                    this.clickV3results = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                 }
                 break;
             case 24: // BindTests.xaml line 66
                 {
                     if (BindTests.IsTypePresent_ConditionalControls_V1Type)
                     {
-                        this.fire = global::WinRT.CastExtensions.As<global::ConditionalControls.Button1>(target);
+                        this.fire = (global::ConditionalControls.Button1)target;
                     }
                 }
                 break;
@@ -2069,7 +2069,7 @@ namespace Conditionals
         /// <summary>
         /// UnloadObject(DependencyObject)
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         partial void UnloadObject(global::Microsoft.UI.Xaml.DependencyObject unloadableObject)
         {
@@ -2090,7 +2090,7 @@ namespace Conditionals
         /// <summary>
         /// DisconnectUnloadedObject(int connectionId)
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private void DisconnectUnloadedObject(int connectionId)
         {
@@ -2116,7 +2116,7 @@ namespace Conditionals
         /// <summary>
         /// GetBindingConnector(int connectionId, object target)
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target)
         {

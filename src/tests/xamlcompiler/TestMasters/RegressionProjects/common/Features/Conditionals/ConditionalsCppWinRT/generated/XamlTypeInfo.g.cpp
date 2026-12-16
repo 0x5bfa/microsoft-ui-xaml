@@ -825,8 +825,9 @@ std::vector<::winrt::Microsoft::UI::Xaml::Markup::IXamlMetadataProvider> const& 
     if (_otherProviders.empty())
     {
         _otherProviders.push_back(::winrt::Microsoft::UI::Xaml::XamlTypeInfo::XamlControlsXamlMetaDataProvider());
-        _otherProviders.push_back(::winrt::ConditionalControls::ConditionalsModel_XamlTypeInfo::XamlMetaDataProvider());
+        _otherProviders.push_back(::winrt::Microsoft::UI::Xaml::XamlTypeInfo::XamlControlsChartsXamlMetaDataProvider());
         _otherProviders.push_back(::winrt::Microsoft::UI::Xaml::XamlTypeInfo::XamlControlsTabularXamlMetaDataProvider());
+        _otherProviders.push_back(::winrt::ConditionalControls::ConditionalsModel_XamlTypeInfo::XamlMetaDataProvider());
     }
     return _otherProviders;
 }

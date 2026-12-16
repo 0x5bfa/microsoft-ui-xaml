@@ -18,7 +18,7 @@ namespace Conditionals
         /// <summary>
         /// Connect()
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         public void Connect(int connectionId, object target)
         {
@@ -28,7 +28,7 @@ namespace Conditionals
                 {
                     if (MainPage.IsTypePresentNot_Conditionals_NameEventsLoad)
                     {
-                        this.bindTests = global::WinRT.CastExtensions.As<global::Conditionals.BindTests>(target);
+                        this.bindTests = (global::Conditionals.BindTests)target;
                     }
                 }
                 break;
@@ -36,7 +36,7 @@ namespace Conditionals
                 {
                     if (MainPage.IsTypePresentNot_Conditionals_NameEventsLoad)
                     {
-                        this.nameAndEvents = global::WinRT.CastExtensions.As<global::Conditionals.NameEventsLoad>(target);
+                        this.nameAndEvents = (global::Conditionals.NameEventsLoad)target;
                     }
                 }
                 break;
@@ -50,7 +50,7 @@ namespace Conditionals
         /// <summary>
         /// GetBindingConnector(int connectionId, object target)
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target)
         {

@@ -12,11 +12,12 @@ using Windows.Foundation.Collections;
 
 namespace ConditionalControls
 {
-    public interface IObservableCollection : 
+    // The WinRT contract exposes bindable iteration. IList remains on the implementation.
+    public interface IObservableCollection :
 #if CSWINRT_1642
-        INotifyCollectionChanged, IList
+        INotifyCollectionChanged, IEnumerable
 #else
-        INotifyCollectionChanged, IList, Windows.Foundation.Collections.IObservableVector<IEmployee>
+        INotifyCollectionChanged, Windows.Foundation.Collections.IObservableVector<IEmployee>
 #endif		
     {
         int ItemCount { get; }
@@ -30,7 +31,7 @@ namespace ConditionalControls
     }
 #endif
 
-    internal class EmployeeCollection<TVersion> : IObservableCollection, IList<IEmployee>
+    internal class EmployeeCollection<TVersion> : IObservableCollection, IList, IList<IEmployee>
     {
         private ObservableCollection<IEmployee> data;
 

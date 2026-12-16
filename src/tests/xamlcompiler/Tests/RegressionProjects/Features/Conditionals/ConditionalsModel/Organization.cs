@@ -26,7 +26,7 @@ namespace ConditionalControls
             Test.EnsureVersion<V1Type>();
             int officeNumber = rand.Next() % Employee.RandomNames.Count();
             var employee = new Employee() { FirstName = Employee.RandomNames[officeNumber], OfficeNumber1 = officeNumber };
-            this.Employees.Add(employee);            
+            ((IList)this.Employees).Add(employee);
         }
 
         public void Hire2()
@@ -34,7 +34,7 @@ namespace ConditionalControls
             Test.EnsureVersion<V2Type>();
             int officeNumber = rand.Next() % Employee.RandomNames.Count();
             var employee = new Employee() { FirstName = Employee.RandomNames[officeNumber], OfficeNumber2 = officeNumber };
-            this.Employees.Add(employee);            
+            ((IList)this.Employees).Add(employee);
         }
 
         public void Hire3()
@@ -42,8 +42,8 @@ namespace ConditionalControls
             Test.EnsureVersion<V3Type>();
             int officeNumber = rand.Next() % Employee.RandomNames.Count();
             var employee = new Employee() { FirstName = Employee.RandomNames[officeNumber], OfficeNumber3 = officeNumber };
-            this.Employees.Add(employee);
-            this.EmployeesV3.Add(employee);
+            ((IList)this.Employees).Add(employee);
+            ((IList)this.EmployeesV3).Add(employee);
         }
 
         public void Fire()
@@ -80,7 +80,7 @@ namespace ConditionalControls
             {
                 if (this.Employees.ItemCount > 0)
                 {
-                    return this.Employees[0] as IEmployee;
+                    return ((IList)this.Employees)[0] as IEmployee;
                 }
                 else
                 {

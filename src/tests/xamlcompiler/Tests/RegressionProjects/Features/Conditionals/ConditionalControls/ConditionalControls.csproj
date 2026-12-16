@@ -1,11 +1,11 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <!-- Copyright (c) Microsoft Corporation.
  Licensed under the MIT License. -->
-<Project Sdk="Microsoft.NET.Sdk">
-  <Sdk Name="Microsoft.Build.CentralPackageVersions" Version="2.0.1" />
-  <Import Project="$(CommonFilesPath)RuntimeComponentPreamble.cs.props" />
+<Project>
+  <Import Project="..\..\..\..\Common\ManagedRegression.props" />
 
   <PropertyGroup>
+    <CsWinRTComponent>true</CsWinRTComponent>
     <!-- This standalone codegen target uses the distinct ConditionalControlsV2 assembly and root
          namespace. Keep the ConditionalControls project name because CodegenTargets.txt and the
          generated provider baselines are keyed by it. -->
@@ -22,4 +22,11 @@
     generated output.
   -->
 
+  <ItemGroup>
+    <Page Include="*.xaml" />
+    <CsWinRTAuthoringWinMDs Include="$(WinUIMetadata)public\*.winmd" />
+  </ItemGroup>
+
+  <Import Project="..\..\..\..\Common\FixCsWinRTWinMDScopes.targets" />
+  <Import Project="..\..\..\..\Common\ManagedRegression.targets" />
 </Project>

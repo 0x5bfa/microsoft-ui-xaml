@@ -18,7 +18,7 @@ namespace Conditionals
         /// <summary>
         /// Connect()
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         public void Connect(int connectionId, object target)
         {
@@ -26,13 +26,13 @@ namespace Conditionals
             {
             case 2: // NameEventsLoad.xaml line 58
                 {
-                    global::Microsoft.UI.Xaml.Controls.Button element2 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.Button>(target);
+                    global::Microsoft.UI.Xaml.Controls.Button element2 = (global::Microsoft.UI.Xaml.Controls.Button)target;
                     ((global::Microsoft.UI.Xaml.Controls.Button)element2).Click += this.Button_Click;
                 }
                 break;
             case 3: // NameEventsLoad.xaml line 59
                 {
-                    global::ConditionalControls.Button1 element3 = global::WinRT.CastExtensions.As<global::ConditionalControls.Button1>(target);
+                    global::ConditionalControls.Button1 element3 = (global::ConditionalControls.Button1)target;
                     if (NameEventsLoad.IsTypePresent_ConditionalControls_V1Type)
                     {
                         ((global::ConditionalControls.Button1)element3).Click += this.Button_Click_V1;
@@ -43,7 +43,7 @@ namespace Conditionals
                 {
                     if (NameEventsLoad.IsTypePresent_ConditionalControls_V1Type)
                     {
-                        global::ConditionalControls.Button1 element4 = global::WinRT.CastExtensions.As<global::ConditionalControls.Button1>(target);
+                        global::ConditionalControls.Button1 element4 = (global::ConditionalControls.Button1)target;
                         if (NameEventsLoad.IsTypePresent_ConditionalControls_V1Type)
                         {
                             ((global::ConditionalControls.Button1)element4).Click += this.Button_Click_V1;
@@ -53,7 +53,7 @@ namespace Conditionals
                 break;
             case 5: // NameEventsLoad.xaml line 61
                 {
-                    global::ConditionalControls.Button2 element5 = global::WinRT.CastExtensions.As<global::ConditionalControls.Button2>(target);
+                    global::ConditionalControls.Button2 element5 = (global::ConditionalControls.Button2)target;
                     if (NameEventsLoad.IsTypePresent_ConditionalControls_V2Type)
                     {
                         ((global::ConditionalControls.Button2)element5).Click += this.Button_Click_V2;
@@ -64,7 +64,7 @@ namespace Conditionals
                 {
                     if (NameEventsLoad.IsTypePresent_ConditionalControls_V2Type)
                     {
-                        global::ConditionalControls.Button2 element6 = global::WinRT.CastExtensions.As<global::ConditionalControls.Button2>(target);
+                        global::ConditionalControls.Button2 element6 = (global::ConditionalControls.Button2)target;
                         if (NameEventsLoad.IsTypePresent_ConditionalControls_V2Type)
                         {
                             ((global::ConditionalControls.Button2)element6).Click += this.Button_Click_V2;
@@ -74,7 +74,7 @@ namespace Conditionals
                 break;
             case 7: // NameEventsLoad.xaml line 63
                 {
-                    global::ConditionalControls.Button1 element7 = global::WinRT.CastExtensions.As<global::ConditionalControls.Button1>(target);
+                    global::ConditionalControls.Button1 element7 = (global::ConditionalControls.Button1)target;
                     if (NameEventsLoad.IsTypePresent_ConditionalControls_V3Type)
                     {
                         ((global::ConditionalControls.Button1)element7).Click += this.Button_Click_V3;
@@ -89,7 +89,7 @@ namespace Conditionals
                 {
                     if (NameEventsLoad.IsTypePresent_ConditionalControls_V3Type)
                     {
-                        global::ConditionalControls.Button3 element8 = global::WinRT.CastExtensions.As<global::ConditionalControls.Button3>(target);
+                        global::ConditionalControls.Button3 element8 = (global::ConditionalControls.Button3)target;
                         if (NameEventsLoad.IsTypePresent_ConditionalControls_V3Type)
                         {
                             ((global::ConditionalControls.Button3)element8).Click += this.Button_Click_V3;
@@ -101,7 +101,7 @@ namespace Conditionals
                 {
                     if (NameEventsLoad.IsTypePresent_ConditionalControls_V1Type)
                     {
-                        global::ConditionalControls.Button1 element9 = global::WinRT.CastExtensions.As<global::ConditionalControls.Button1>(target);
+                        global::ConditionalControls.Button1 element9 = (global::ConditionalControls.Button1)target;
                         if (NameEventsLoad.IsTypePresent_ConditionalControls_V2Type)
                         {
                             ((global::ConditionalControls.Button1)element9).Click += this.Button_Click_V2;
@@ -111,14 +111,14 @@ namespace Conditionals
                 break;
             case 10: // NameEventsLoad.xaml line 55
                 {
-                    this.buttonResult = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                    this.buttonResult = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                 }
                 break;
             case 11: // NameEventsLoad.xaml line 46
                 {
                     if (NameEventsLoad.IsTypePresent_ConditionalControls_V1Type)
                     {
-                        this.V1TypeWithAttachedProperty = global::WinRT.CastExtensions.As<global::ConditionalControls.TextBlock1>(target);
+                        this.V1TypeWithAttachedProperty = (global::ConditionalControls.TextBlock1)target;
                     }
                 }
                 break;
@@ -126,7 +126,7 @@ namespace Conditionals
                 {
                     if (NameEventsLoad.IsTypePresent_ConditionalControls_V2Type)
                     {
-                        this.V2TypeWithAttachedProperty = global::WinRT.CastExtensions.As<global::ConditionalControls.TextBlock2>(target);
+                        this.V2TypeWithAttachedProperty = (global::ConditionalControls.TextBlock2)target;
                     }
                 }
                 break;
@@ -134,7 +134,7 @@ namespace Conditionals
                 {
                     if (NameEventsLoad.IsTypePresent_ConditionalControls_V3Type)
                     {
-                        this.V3TypeWithAttachedProperty = global::WinRT.CastExtensions.As<global::ConditionalControls.TextBlock3>(target);
+                        this.V3TypeWithAttachedProperty = (global::ConditionalControls.TextBlock3)target;
                     }
                 }
                 break;
@@ -142,7 +142,7 @@ namespace Conditionals
                 {
                     if (NameEventsLoad.IsTypePresent_ConditionalControls_V1Type)
                     {
-                        this.V1TypeWithXLoad = global::WinRT.CastExtensions.As<global::ConditionalControls.TextBlock1>(target);
+                        this.V1TypeWithXLoad = (global::ConditionalControls.TextBlock1)target;
                     }
                 }
                 break;
@@ -150,7 +150,7 @@ namespace Conditionals
                 {
                     if (NameEventsLoad.IsTypePresent_ConditionalControls_V2Type)
                     {
-                        this.V2TypeWithXLoad = global::WinRT.CastExtensions.As<global::ConditionalControls.TextBlock2>(target);
+                        this.V2TypeWithXLoad = (global::ConditionalControls.TextBlock2)target;
                     }
                 }
                 break;
@@ -158,7 +158,7 @@ namespace Conditionals
                 {
                     if (NameEventsLoad.IsTypePresent_ConditionalControls_V3Type)
                     {
-                        this.V3TypeWithXLoad = global::WinRT.CastExtensions.As<global::ConditionalControls.TextBlock3>(target);
+                        this.V3TypeWithXLoad = (global::ConditionalControls.TextBlock3)target;
                     }
                 }
                 break;
@@ -166,7 +166,7 @@ namespace Conditionals
                 {
                     if (NameEventsLoad.IsTypePresent_ConditionalControls_V1Type)
                     {
-                        this.V1TypeWithXName = global::WinRT.CastExtensions.As<global::ConditionalControls.TextBlock1>(target);
+                        this.V1TypeWithXName = (global::ConditionalControls.TextBlock1)target;
                     }
                 }
                 break;
@@ -174,7 +174,7 @@ namespace Conditionals
                 {
                     if (NameEventsLoad.IsTypePresent_ConditionalControls_V2Type)
                     {
-                        this.V2TypeWithXName = global::WinRT.CastExtensions.As<global::ConditionalControls.TextBlock2>(target);
+                        this.V2TypeWithXName = (global::ConditionalControls.TextBlock2)target;
                     }
                 }
                 break;
@@ -182,7 +182,7 @@ namespace Conditionals
                 {
                     if (NameEventsLoad.IsTypePresent_ConditionalControls_V3Type)
                     {
-                        this.V3TypeWithXName = global::WinRT.CastExtensions.As<global::ConditionalControls.TextBlock3>(target);
+                        this.V3TypeWithXName = (global::ConditionalControls.TextBlock3)target;
                     }
                 }
                 break;
@@ -195,7 +195,7 @@ namespace Conditionals
         /// <summary>
         /// UnloadObject(DependencyObject)
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         partial void UnloadObject(global::Microsoft.UI.Xaml.DependencyObject unloadableObject)
         {
@@ -232,7 +232,7 @@ namespace Conditionals
         /// <summary>
         /// DisconnectUnloadedObject(int connectionId)
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         private void DisconnectUnloadedObject(int connectionId)
         {
@@ -273,7 +273,7 @@ namespace Conditionals
         /// <summary>
         /// GetBindingConnector(int connectionId, object target)
         /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 3.0.0.0")]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.UI.Xaml.Markup.Compiler"," 1.0.0.0")]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         public global::Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(int connectionId, object target)
         {
