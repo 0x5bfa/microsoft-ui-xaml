@@ -35,6 +35,130 @@
         }
     };
 
+    void verify_presenter_chrome()
+    {
+        using controls::BackgroundSizing;
+        using Presenter = controls::ContentPresenter;
+        constexpr int width = 100;
+        constexpr int height = 50;
+        constexpr uint32_t transparent = 0x00000000;
+        constexpr uint32_t yellow = 0xffffff00;
+        constexpr uint32_t cyan = 0xff00ffff;
+        constexpr uint32_t semitransparentYellow = 0x80808000;
+        constexpr uint32_t blended = 0xff80ff7f;
+        constexpr uint32_t expected[4][4][9] = {
+            {
+                { yellow, yellow, yellow, yellow, cyan, yellow, yellow, yellow, yellow },
+                { yellow, yellow, yellow, yellow, cyan, yellow, yellow, yellow, yellow },
+                { transparent, yellow, transparent, yellow, cyan, yellow, transparent, yellow, transparent },
+                { transparent, yellow, transparent, yellow, cyan, yellow, transparent, yellow, transparent },
+            },
+            {
+                { transparent, transparent, transparent, transparent, cyan, transparent, transparent, transparent, transparent },
+                { cyan, cyan, cyan, cyan, cyan, cyan, cyan, cyan, cyan },
+                { transparent, transparent, transparent, transparent, cyan, transparent, transparent, transparent, transparent },
+                { transparent, cyan, transparent, cyan, cyan, cyan, transparent, cyan, transparent },
+            },
+            {
+                { semitransparentYellow, semitransparentYellow, semitransparentYellow, semitransparentYellow, cyan, semitransparentYellow, semitransparentYellow, semitransparentYellow, semitransparentYellow },
+                { blended, blended, blended, blended, cyan, blended, blended, blended, blended },
+                { transparent, semitransparentYellow, transparent, semitransparentYellow, cyan, semitransparentYellow, transparent, semitransparentYellow, transparent },
+                { transparent, blended, transparent, blended, cyan, blended, transparent, blended, transparent },
+            },
+            {
+                { semitransparentYellow, semitransparentYellow, semitransparentYellow, semitransparentYellow, semitransparentYellow, semitransparentYellow, semitransparentYellow, semitransparentYellow, semitransparentYellow },
+                { blended, blended, blended, blended, blended, blended, blended, blended, blended },
+                { transparent, semitransparentYellow, transparent, semitransparentYellow, semitransparentYellow, semitransparentYellow, transparent, semitransparentYellow, transparent },
+                { transparent, blended, transparent, blended, blended, blended, transparent, blended, transparent },
+            },
+        };
+
+        controls::StackPanel stack;
+        stack.Padding({ 4, 4, 4, 4 });
+        stack.Spacing(4);
+        Presenter presenters[4];
+        using winrt::Windows::UI::Color;
+        media::SolidColorBrush solid(Color{ 255, 255, 255, 0 });
+        media::SolidColorBrush clear(Color{ 0, 0, 0, 0 });
+        media::SolidColorBrush translucent(Color{ 128, 255, 255, 0 });
+        for (size_t index = 0; index < 4; ++index)
+        {
+            auto& presenter = presenters[index];
+            presenter.Width(width);
+            presenter.Height(height);
+            presenter.HorizontalContentAlignment(ui::HorizontalAlignment::Center);
+            presenter.VerticalContentAlignment(ui::VerticalAlignment::Center);
+            presenter.BorderThickness({ 10, 10, 10, 10 });
+            presenter.BorderBrush(solid);
+            presenter.Background(media::SolidColorBrush(Color{ 255, 0, 255, 255 }));
+            presenter.BackgroundSizing(index % 2 ? BackgroundSizing::OuterBorderEdge : BackgroundSizing::InnerBorderEdge);
+            if (index >= 2) presenter.CornerRadius({ 10, 10, 10, 10 });
+            stack.Children().Append(presenter);
+        }
+
+        Host host({ 600, 600 });
+        host.content(stack);
+        using winrt::Windows::Foundation::AsyncStatus;
+        using winrt::Windows::Data::Xml::Dom::XmlDocument;
+        using winrt::Windows::Data::Xml::Dom::XmlElement;
+        constexpr int xs[]{ 0, 49, 99 };
+        constexpr int ys[]{ 0, 24, 49 };
+
+        for (unsigned phase = 0; phase < 4; ++phase)
+        {
+            for (auto const& presenter : presenters)
+            {
+                if (phase == 1) presenter.BorderBrush(clear);
+                if (phase == 2) presenter.BorderBrush(translucent);
+                if (phase == 3) presenter.BorderThickness({ 0, 25, 0, 25 });
+            }
+            host.render();
+
+            std::string baseline = "fixtures/contentpresenter/Controls_ContentPresenter_ContentPresenterIntegrationTests_VerifyBorderChrome.";
+            baseline += std::to_string(phase + 1) + ".master.xml";
+            std::ifstream source(baseline, std::ios::binary);
+            CHECK(source);
+            std::string xml{ std::istreambuf_iterator<char>(source), {} };
+            XmlDocument master;
+            master.LoadXml(to_hstring(xml));
+            auto sprites = master.SelectNodes(L"//wucSpriteVisual[@SizeX='100' and @SizeY='50']");
+            CHECK(sprites.Length() >= 4);
+
+            for (size_t index = 0; index < 4; ++index)
+            {
+                auto const& presenter = presenters[index];
+                auto origin = presenter.TransformToVisual(stack).TransformPoint({});
+                bool foundInBaseline = false;
+                for (auto const& node : sprites)
+                {
+                    auto sprite = node.as<XmlElement>();
+                    double x = std::wcstod(sprite.GetAttribute(L"OffsetX").c_str(), nullptr);
+                    double y = std::wcstod(sprite.GetAttribute(L"OffsetY").c_str(), nullptr);
+                    if (origin.X == x && origin.Y == y)
+                    {
+                        foundInBaseline = true;
+                        break;
+                    }
+                }
+                CHECK(foundInBaseline);
+
+                media::Imaging::RenderTargetBitmap bitmap;
+                auto render = bitmap.RenderAsync(presenter);
+                pump_stack_events_until([&] { return render.Status() != AsyncStatus::Started; });
+                render.GetResults();
+                CHECK(bitmap.PixelWidth() == width && bitmap.PixelHeight() == height);
+                auto read = bitmap.GetPixelsAsync();
+                pump_stack_events_until([&] { return read.Status() != AsyncStatus::Started; });
+                auto buffer = read.GetResults();
+                CHECK(buffer.Length() == width * height * sizeof(uint32_t));
+                auto pixels = reinterpret_cast<uint32_t const*>(buffer.data());
+                for (size_t row = 0; row < 3; ++row)
+                    for (size_t column = 0; column < 3; ++column)
+                        CHECK(pixels[ys[row] * width + xs[column]] == expected[phase][index][row * 3 + column]);
+            }
+        }
+    }
+
     void content_presenter_tests(auto const& run)
     {
         using Presenter = controls::ContentPresenter;
@@ -43,6 +167,7 @@
 
         run(L"content-presenter-activate", [] { verify_control_activation<Presenter>(L"ContentPresenter"); });
         run(L"content-presenter-tree-lifetime", [] { verify_control_tree_lifetime(Presenter{}); });
+        run(L"content-presenter-border-chrome", verify_presenter_chrome);
         run(L"content-presenter-defaults", []
         {
             ui::Application::Start([](auto const&)

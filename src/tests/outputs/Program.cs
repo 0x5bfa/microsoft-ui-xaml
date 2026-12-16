@@ -59,7 +59,7 @@ static void CheckRun(string trx)
         "content-presenter-activate", "content-presenter-tree-lifetime", "content-presenter-defaults",
         "content-presenter-content", "content-presenter-content-template", "content-presenter-change-template",
         "content-presenter-template-selector", "content-presenter-transitions", "content-presenter-kerning",
-        "content-presenter-text-properties",
+        "content-presenter-text-properties", "content-presenter-border-chrome",
         "stack-panel-items-horizontal", "stack-panel-items-vertical", "stack-panel-variable-items-horizontal",
         "stack-panel-variable-items-vertical", "stack-panel-orientation-change", "stack-panel-auto-size",
         "stack-panel-min-size", "stack-panel-max-size", "stack-panel-snap-points",

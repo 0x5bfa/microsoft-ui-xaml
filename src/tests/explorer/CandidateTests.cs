@@ -85,6 +85,7 @@ public sealed class CandidateTests
     [DataRow("content-presenter-transitions")]
     [DataRow("content-presenter-kerning")]
     [DataRow("content-presenter-text-properties")]
+    [DataRow("content-presenter-border-chrome")]
     [DataRow("stack-panel-items-horizontal")]
     [DataRow("stack-panel-items-vertical")]
     [DataRow("stack-panel-variable-items-horizontal")]
