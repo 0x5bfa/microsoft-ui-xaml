@@ -142,7 +142,31 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (auto owner = topOwner.get()) return owner;
         for (auto parent = visual_parent(); parent; parent = node(parent).visual_parent())
             if (auto view = parent.try_as<Controls::NavigationView>()) return view;
+        if (auto owner = flyout_parent()) return get_self<NavigationViewItem>(owner)->navigation_view();
         return nullptr;
+    }
+
+    Controls::NavigationViewItem NavigationViewItem::flyout_parent()
+    {
+        auto owner = host();
+        if (!owner || owner->overlays.empty()) return nullptr;
+        auto root = self();
+        while (auto parent = node(root).visual_parent()) root = parent;
+        for (auto const& layer : owner->overlays)
+        {
+            if (layer.presenter != root) continue;
+            for (auto target = layer.flyout.Target().try_as<Visual>(); target; target = node(target).visual_parent())
+                if (auto item = target.try_as<Controls::NavigationViewItem>(); item &&
+                    get_self<NavigationViewItem>(item)->childFlyout.get() == layer.flyout)
+                    return item;
+        }
+        return nullptr;
+    }
+
+    bool NavigationViewItem::uses_top_child_flyout()
+    {
+        auto owner = topOwner.get();
+        return owner && !inTopOverflow && owner.PaneDisplayMode() == NavigationViewPaneDisplayMode::Top;
     }
 
     bool NavigationViewItem::has_children(Controls::NavigationViewItem const& item)
@@ -172,9 +196,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void NavigationViewItem::update_state(bool transitions)
     {
         auto owner = navigation_view();
-        auto top = owner && owner.PaneDisplayMode() == NavigationViewPaneDisplayMode::Top;
+        auto top = owner && owner.PaneDisplayMode() == NavigationViewPaneDisplayMode::Top && !flyout_parent();
         Xaml::VisualStateManager::GoToState(self().as<Controls::Control>(),
             top ? (inTopOverflow ? L"OnTopNavigationOverflow" : L"OnTopNavigationPrimary") : L"OnLeftNavigation", transitions);
+        if (IsExpanded() || childFlyout.get()) update_children(false);
     }
 
     Object NavigationViewItem::initial(Property const& key)
@@ -243,7 +268,69 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             else if (sourceChanged && !expanded) host.ItemsSource(nullptr);
             // Expanding handlers can populate the list before the repeater becomes visible.
             if (!sourceChanged) host.Visibility(IsExpanded() ? Xaml::Visibility::Visible : Xaml::Visibility::Collapsed);
+            update_child_flyout(host);
         }
+    }
+
+    void NavigationViewItem::update_child_flyout(Controls::ItemsRepeater const& repeater)
+    {
+        auto anchor = GetTemplateChild(L"NVIRootGrid").try_as<Controls::Grid>();
+        if (!anchor) return;
+        auto flyout = Controls::Primitives::FlyoutBase::GetAttachedFlyout(anchor).try_as<Controls::Flyout>();
+        auto content = flyout ? flyout.Content().try_as<Xaml::FrameworkElement>() : nullptr;
+        auto popupGrid = content ? content.FindName(L"FlyoutContentGrid").try_as<Controls::Grid>() : nullptr;
+        if (!popupGrid) return;
+
+        auto useFlyout = uses_top_child_flyout();
+        auto from = useFlyout ? anchor.Children() : popupGrid.Children();
+        auto to = useFlyout ? popupGrid.Children() : anchor.Children();
+        uint32_t index{};
+        if (from.IndexOf(repeater, index))
+        {
+            from.RemoveAt(index);
+            try { to.Append(repeater); }
+            catch (...) { from.InsertAt(index, repeater); throw; }
+        }
+        if (!useFlyout || !IsExpanded() || !has_children(self().as<Controls::NavigationViewItem>()))
+        {
+            if (flyout.IsOpen()) flyout.Hide();
+            return;
+        }
+        if (childFlyout.get() != flyout)
+        {
+            childFlyout = make_weak(flyout.as<Controls::Primitives::FlyoutBase>());
+            auto weak = get_weak();
+            childFlyoutClosed = flyout.Closed(auto_revoke, [weak](auto const& sender, auto const&)
+            {
+                if (auto item = weak.get(); item && item->childFlyout.get() == sender && item->IsExpanded())
+                    item->IsExpanded(false);
+            });
+            childFlyoutPointer = popupGrid.PointerReleased(auto_revoke, [weak](auto const&, auto const& args)
+            {
+                if (auto item = weak.get())
+                    if (auto owner = item->navigation_view()) get_self<NavigationView>(owner)->OnPointerReleased(args);
+            });
+            childFlyoutKey = popupGrid.KeyDown(auto_revoke, [weak](auto const&, auto const& args)
+            {
+                auto key = args.Key();
+                if (key != Key::Enter && key != Key::Space && args.OriginalKey() != Key::GamepadA) return;
+                if (auto item = weak.get())
+                    if (auto owner = item->navigation_view()) get_self<NavigationView>(owner)->OnKeyDown(args);
+            });
+        }
+        if (!flyout.IsOpen())
+            if (auto queue = DispatcherQueue())
+                queue.TryEnqueue([weak = get_weak(), target = make_weak(anchor), popup = make_weak(flyout), generation = expansionGeneration]
+                {
+                    auto item = weak.get();
+                    auto root = target.get();
+                    auto flyout = popup.get();
+                    if (item && root && root.XamlRoot() && flyout && item->childFlyout.get() == flyout &&
+                        item->expansionGeneration == generation && item->IsExpanded() && item->uses_top_child_flyout() &&
+                        has_children(item->self().as<Controls::NavigationViewItem>()) &&
+                        Controls::Primitives::FlyoutBase::GetAttachedFlyout(root) == flyout)
+                        flyout.ShowAt(root);
+                });
     }
 
     void NavigationViewItem::replaced(Property const& key, Object const& old, Object const& next)
@@ -760,9 +847,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 constexpr auto event = L"Microsoft.UI.Xaml.Controls.NavigationView.SelectionChanged";
                 if (selectionRemovedFrom == this && !next) queue_event<Handler>(event, sender, args.as<Arg>());
                 else raise<Handler>(event, sender, args.as<Arg>());
-                if (auto item = next.try_as<Controls::NavigationViewItem>(); item && SelectedItem() == next &&
-                    IsPaneOpen() && DisplayMode() != NavigationViewDisplayMode::Expanded &&
-                    !NavigationViewItem::has_children(item)) set_pane_for_interaction(false);
+                if (auto item = container.try_as<Controls::NavigationViewItem>(); item && SelectedItem() == next &&
+                    !NavigationViewItem::has_children(item))
+                {
+                    if (auto parent = get_self<NavigationViewItem>(item)->flyout_parent())
+                        parent.IsExpanded(false);
+                    if (IsPaneOpen() && DisplayMode() != NavigationViewDisplayMode::Expanded)
+                        set_pane_for_interaction(false);
+                }
             }
             catch (...)
             {
