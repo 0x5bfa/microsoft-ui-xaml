@@ -4,6 +4,15 @@
   <Import Project="$(XamlCompilerPropsAndTargetsDirectory)Microsoft.WinUI.NET.Markup.Compiler.targets" />
   <Import Project="$(XamlCompilerPropsAndTargetsDirectory)Microsoft.UI.Xaml.Markup.Compiler.targets" />
 
+  <!-- The pinned CsWinRT package's prebuilt projection predates the Windows SDK reference pack used here. -->
+  <Target Name="UseManagedRegressionSdkMetadata" AfterTargets="_CsWinRTComputeProjectionGenInputs"
+          Condition="'$(CsWinRTGenerateInteropAssembly2)' == 'true' and '$(_SdkProjectionImplExists)' == 'true'">
+    <PropertyGroup>
+      <_SdkProjectionImplExists>false</_SdkProjectionImplExists>
+      <_CsWinRTSdkProjectionGeneratedReferencesPath>$(_CsWinRTSdkProjectionReferencesPath)</_CsWinRTSdkProjectionGeneratedReferencesPath>
+    </PropertyGroup>
+  </Target>
+
   <Target Name="CheckManagedRegressionProjection" BeforeTargets="ResolveAssemblyReferences"
           Condition="'$(UseWinUIRegressionProjectionProject)' != 'true'">
     <Error Condition="!Exists('$(WinUIRegressionProjection)ref\Microsoft.WinUI.dll')"
