@@ -54,6 +54,7 @@ static void CheckRun(string trx)
         "bitmap-icon-activate", "bitmap-icon-tree-lifetime", "bitmap-icon-properties",
         "appbar-element-container-activate", "appbar-element-container-tree-lifetime",
         "appbar-element-container-string-content", "appbar-element-container-element-content",
+        "user-control-activate", "user-control-tree-lifetime", "user-control-content", "user-control-loading",
         "nested-style-fixture", "hit-test-fixture", "easing-samples", "archived-xbf", "embedded-xbf", "xaml-literal-compatibility",
         "platform-enum-markup", "tab-selection", "flyout-light-dismiss", "navigation-overflow",
         "color-known-names", "color-unknown-name", "color-trailing-spaces", "color-leading-spaces", "color-surrounding-spaces",

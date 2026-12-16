@@ -157,4 +157,37 @@
             auto button = find_control_visual_child<controls::Button>(container);
             CHECK(button && unbox_value<hstring>(button.Content()) == L"Test string");
         });
+
+        run(L"user-control-activate", []
+        {
+            verify_control_activation<controls::UserControl>(L"UserControl");
+        });
+        run(L"user-control-tree-lifetime", []
+        {
+            verify_control_tree_lifetime(controls::UserControl{});
+        });
+        run(L"user-control-content", []
+        {
+            controls::UserControl control;
+            Rectangle rectangle;
+            control.Content(rectangle);
+            CHECK(control.Content() == rectangle);
+        });
+        run(L"user-control-loading", []
+        {
+            controls::Page page;
+            controls::UserControl control;
+            int loading = 0;
+            auto token = control.Loading([&](auto const&, auto const&) { ++loading; });
+            Host host({ 200, 200 });
+            host.content(page);
+            host.render();
+
+            page.Content(control);
+            control.Content(controls::Button{});
+            host.render();
+
+            CHECK(loading == 1);
+            control.Loading(token);
+        });
     }
