@@ -232,7 +232,8 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 
         void tick(double time)
         {
-            if (canceled) return;
+            // Before its start, the clock keeps its last sampled value.
+            if (canceled || time < 0) return;
             std::vector<Item> finished;
             auto end = root.end();
             position = root.apply(time, finished, canceled);
