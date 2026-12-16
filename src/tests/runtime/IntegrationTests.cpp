@@ -1414,6 +1414,155 @@ namespace
         CHECK(trace == "PKNR");
     }
 
+    void focus_selection_tests(auto const& run)
+    {
+        using Direction = ui::Input::FocusNavigationDirection;
+        using Mode = ui::Input::XYFocusKeyboardNavigationMode;
+        namespace Manager = winrt::Microsoft::UI::Xaml::Input;
+
+        struct Scene
+        {
+            Host host{ { 120, 120 } };
+            controls::Canvas canvas;
+            controls::Button source;
+
+            Scene()
+            {
+                place(source, 40, 40);
+                host.content(canvas);
+            }
+            void place(controls::Button const& item, float x, float y)
+            {
+                item.Width(24);
+                item.Height(24);
+                controls::Canvas::SetLeft(item, x);
+                controls::Canvas::SetTop(item, y);
+                canvas.Children().Append(item);
+            }
+            void begin()
+            {
+                host.render();
+                CHECK(source.Focus(ui::FocusState::Keyboard));
+            }
+        };
+        struct Move { Key arrow, dpad, thumbstick; Direction direction; float x, y; };
+        constexpr Move moves[]{
+            { Key::Up, Key::GamepadDPadUp, Key::GamepadLeftThumbstickUp, Direction::Up, 40, 0 },
+            { Key::Down, Key::GamepadDPadDown, Key::GamepadLeftThumbstickDown, Direction::Down, 40, 80 },
+            { Key::Left, Key::GamepadDPadLeft, Key::GamepadLeftThumbstickLeft, Direction::Left, 0, 40 },
+            { Key::Right, Key::GamepadDPadRight, Key::GamepadLeftThumbstickRight, Direction::Right, 80, 40 },
+        };
+
+        run(L"focus-selection-interaction", [&]
+        {
+            Scene scene;
+            controls::Button candidate;
+            candidate.AllowFocusOnInteraction(false);
+            scene.place(candidate, 80, 40);
+            scene.begin();
+            auto click = [&]
+            {
+                scene.host.pointer(PointerAction::Down, 84, 44);
+                scene.host.pointer(PointerAction::Up, 84, 44);
+            };
+            click();
+            CHECK(scene.host.focused.get() == scene.source);
+            CHECK(candidate.Focus(ui::FocusState::Keyboard));
+            CHECK(scene.host.focused.get() == candidate);
+            CHECK(scene.source.Focus(ui::FocusState::Keyboard));
+            candidate.AllowFocusOnInteraction(true);
+            click();
+            CHECK(scene.host.focused.get() == candidate);
+        });
+        run(L"focus-selection-navigation-direction", [&]
+        {
+            for (auto const& move : moves)
+            {
+                Scene scene;
+                controls::Button candidate;
+                scene.place(candidate, move.x, move.y);
+                scene.source.XYFocusKeyboardNavigation(Mode::Enabled);
+                scene.begin();
+                auto lastDirection = Direction::None;
+                auto getting = candidate.GettingFocus(auto_revoke, [&](auto const&, auto const& args)
+                {
+                    lastDirection = args.Direction();
+                });
+                for (auto key : { move.arrow, move.dpad, move.thumbstick })
+                {
+                    CHECK(scene.source.Focus(ui::FocusState::Keyboard));
+                    lastDirection = Direction::None;
+                    CHECK(scene.host.key(key, true));
+                    scene.host.key(key, false);
+                    CHECK(scene.host.focused.get() == candidate && lastDirection == move.direction);
+                }
+            }
+        });
+        run(L"focus-selection-keyboard-arrows", [&]
+        {
+            auto xaml = ui::Hosting::WindowsXamlManager::InitializeForCurrentThread();
+            Scene scene;
+            scene.begin();
+            for (auto const& move : moves)
+                for (auto key : { move.arrow, move.dpad, move.thumbstick })
+                {
+                    scene.host.key(key, true);
+                    auto device = key == move.arrow ? Manager::LastInputDeviceType::Keyboard :
+                        Manager::LastInputDeviceType::GamepadOrRemote;
+                    CHECK(Manager::InputManager::GetLastInputDeviceType() == device);
+                    scene.host.key(key, false);
+                }
+        });
+        run(L"focus-selection-directional-candidate", [&]
+        {
+            Scene scene;
+            controls::Button candidate;
+            scene.place(candidate, 80, 40);
+            scene.source.XYFocusKeyboardNavigation(Mode::Enabled);
+            candidate.XYFocusKeyboardNavigation(Mode::Disabled);
+            scene.begin();
+            CHECK(scene.host.key(Key::Right, true));
+            CHECK(scene.host.focused.get() == candidate);
+        });
+        run(L"focus-selection-no-candidate", [&]
+        {
+            Scene scene;
+            scene.source.XYFocusKeyboardNavigation(Mode::Enabled);
+            scene.begin();
+            CHECK(!scene.host.key(Key::Right, true));
+            CHECK(scene.host.focused.get() == scene.source);
+        });
+        run(L"focus-selection-inherited-mode", [&]
+        {
+            Scene scene;
+            controls::Button candidate;
+            scene.place(candidate, 80, 40);
+            CHECK(scene.source.XYFocusKeyboardNavigation() == Mode::Auto);
+            scene.begin();
+            CHECK(!scene.host.key(Key::Right, true));
+            CHECK(scene.host.focused.get() == scene.source);
+        });
+        run(L"focus-selection-disabled-mode", [&]
+        {
+            Scene scene;
+            controls::Button candidate;
+            scene.place(candidate, 80, 40);
+            scene.canvas.XYFocusKeyboardNavigation(Mode::Enabled);
+            scene.source.XYFocusKeyboardNavigation(Mode::Disabled);
+            scene.begin();
+            CHECK(!scene.host.key(Key::Right, true));
+            CHECK(scene.host.focused.get() == scene.source);
+        });
+        run(L"focus-selection-non-visual", [&]
+        {
+            Scene scene;
+            scene.begin();
+            media::SolidColorBrush brush;
+            auto result = Manager::FocusManager::TryFocusAsync(brush, ui::FocusState::Keyboard).GetResults();
+            CHECK(result && !result.Succeeded() && scene.host.focused.get() == scene.source);
+        });
+    }
+
     void tab_navigation()
     {
         Host host({ 100, 100 });
@@ -2225,6 +2374,7 @@ int wmain(int argc, wchar_t** argv) try
     adaptive_qualifier_tests(run);
     relative_panel_tests(run);
     text_highlight_merge_tests(run);
+    focus_selection_tests(run);
     access_key_parser_tests(run);
     run(L"archived-xbf", archived_xbf);
     run(L"embedded-xbf", embedded_xbf);
