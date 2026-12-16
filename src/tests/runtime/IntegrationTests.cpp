@@ -399,6 +399,7 @@ namespace
 #include "controls/ControlTreeTests.inl"
 #include "layout/StackPanelRenderingTests.inl"
 #include "layout/StackPanelTests.inl"
+#include "layout/StackPanelListTests.inl"
 
     void text_highlight_merge_tests(auto const& run)
     {
@@ -2541,6 +2542,7 @@ int wmain(int argc, wchar_t** argv) try
     relative_panel_tests(run);
     stack_panel_tests(run);
     stack_panel_rendering_tests(run);
+    stack_panel_list_tests(run);
     control_tree_tests(run);
     text_highlight_merge_tests(run);
     focus_selection_tests(run);

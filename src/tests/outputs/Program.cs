@@ -60,6 +60,8 @@ static void CheckRun(string trx)
         "stack-panel-min-size", "stack-panel-max-size", "stack-panel-snap-points",
         "stack-panel-insertion-vertical", "stack-panel-insertion-horizontal", "stack-panel-dependency-properties",
         "stack-panel-spacing", "stack-panel-border-chrome", "stack-panel-content-clipping", "stack-panel-automation-bounds",
+        "stack-panel-load-more-vertical", "stack-panel-load-more-horizontal",
+        "stack-panel-edge-load-vertical", "stack-panel-edge-load-horizontal", "stack-panel-list-reorder",
         "nested-style-fixture", "hit-test-fixture", "easing-samples", "archived-xbf", "embedded-xbf", "xaml-literal-compatibility",
         "platform-enum-markup", "tab-selection", "flyout-light-dismiss", "navigation-overflow",
         "color-known-names", "color-unknown-name", "color-trailing-spaces", "color-leading-spaces", "color-surrounding-spaces",
