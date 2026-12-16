@@ -305,7 +305,7 @@ Windows App Runtime 1.8（`8000.994.2142.0`）のインストール済み `Micro
 
 `Canvas`、`DoubleCollection`、`EventArgs`、`Popup`、`Rectangle`、`SolidColorBrush` の 6 型には複数のネイティブ型が対応する。例えばブラシは通常の `CSolidColorBrush` に 2 箇所、`CTransparentUnoptimizedBrush` に 1 箇所ある。型を一つ移したときも、対応するすべての生成経路を確認する。棚卸し対象外の手動登録や別のアダプターもあるため、上の数を全製品の進捗率の分母には使わない。
 
-[Button の生成](../../src/runtime/Microsoft.UI.Xaml.Controls/Button/Button.cpp#L116) は [RuntimeControlObject](../../src/runtime/Microsoft.UI.Xaml/DependencyObject/RuntimeControlObject.h#L109) で一つのオブジェクトにまとめている。ネイティブ基底と COM 基底が残り、[公開](../../src/runtime/Microsoft.UI.Xaml/DependencyObject/DependencyObject.cpp#L292) と [切断](../../src/runtime/Microsoft.UI.Xaml/DependencyObject/DependencyObject.cpp#L1125) は既存のピア処理を通る。一方、[NavigationView](../../src/controls/NavigationView/NavigationView.h#L35) は `ReferenceTracker` と `NavigationViewProperties` を継承する。先行 2 型の完了判定では、共通の基底に加えて旧処理を呼ばなくなったことを確認する。
+撤去前の Button の生成は [RuntimeControlObject](https://github.com/0x5bfa/microsoft-ui-xaml/blob/c5e3d0ce64d80b1f52a417b29aba010dc1eeaab8/src/runtime/DependencyObject/RuntimeControlObject.h#L109) で一つのオブジェクトにまとめている。ネイティブ基底と COM 基底が残り、公開と切断は当時のピア処理を通る。一方、[NavigationView](../../src/controls/NavigationView/NavigationView.h#L35) は `ReferenceTracker` と `NavigationViewProperties` を継承する。先行 2 型の完了判定では、共通の基底に加えて旧処理を呼ばなくなったことを確認する。
 
 `git -c core.quotePath=false ls-files` の集計で `dxaml/` 以下は 13,259 項目。うち `eng/ci/test-payload/` が 6,879、`xcp/` が 6,310、残りが 70。目標のルート 4 ディレクトリと `dxaml/` を除くと、ほかの 13 ディレクトリにも 2,752 項目ある。サブモジュールは 1 項目として数えた。テスト、リソース、ビルド定義も各機能と一緒に移し、段階 4 で [最終配置](./new-arch.md#リポジトリ構成) と照合する。
 

@@ -59,7 +59,7 @@ the two layers.
 
 The *Xaml core* - not to be confused with the Core *layer* in the Xaml code - is made up of 2 objects, each 
 corresponding to one of the layers: a [`DxamlCore`](../../src/runtime/Services/DXamlCore.h) object at the Dxaml layer
-and a [`CCoreServices`](../../src/runtime/Microsoft.UI.Xaml/Services/corep.h) object at the Core layer. Together they make up a **Xaml
+and a [`CCoreServices`](https://github.com/0x5bfa/microsoft-ui-xaml/blob/c5e3d0ce64d80b1f52a417b29aba010dc1eeaab8/src/runtime/Services/corep.h) object at the Core layer. Together they make up a **Xaml
 instance**, which is one per-thread because WinUI is a single-threaded framework.
 
 ## Peer objects

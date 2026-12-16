@@ -132,7 +132,7 @@ XAML のコードビハインドを持たない型では、WinUI の `generated:
 
 ## ランタイムが共有する状態
 
-現在の [DXamlCore](../../src/runtime/Services/DXamlCore.h) と [CCoreServices](../../src/runtime/Microsoft.UI.Xaml/Services/corep.h) が担う処理を、状態を共有する範囲に応じて分ける。例えば、フレームの実行を予約するのは UI スレッドごとのランタイムで、どの要素を再計測するかは各ビジュアルツリーのルートが管理する。
+撤去前の [DXamlCore](https://github.com/0x5bfa/microsoft-ui-xaml/blob/c5e3d0ce64d80b1f52a417b29aba010dc1eeaab8/src/runtime/Services/DXamlCore.h) と [CCoreServices](https://github.com/0x5bfa/microsoft-ui-xaml/blob/c5e3d0ce64d80b1f52a417b29aba010dc1eeaab8/src/runtime/Services/corep.h) が担う処理を、状態を共有する範囲に応じて分ける。例えば、フレームの実行を予約するのは UI スレッドごとのランタイムで、どの要素を再計測するかは各ビジュアルツリーのルートが管理する。
 
 | 所有者 | 管理する状態 | 境界を確認する例 |
 |---|---|---|
