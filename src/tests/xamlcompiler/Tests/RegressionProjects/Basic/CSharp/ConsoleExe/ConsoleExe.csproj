@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Copyright (c) Microsoft Corporation.
  Licensed under the MIT License. -->
-<Project Sdk="Microsoft.NET.Sdk">
-  <Sdk Name="Microsoft.Build.CentralPackageVersions" Version="2.0.1" />
-  <Import Project="$(CommonFilesPath)AppPreamble.cs.props" />
+<Project>
+  <Import Project="..\..\..\..\Common\ManagedRegression.props" />
 
   <PropertyGroup>
     <!-- A desktop app built as a console exe must still get an STA Main (#11028). -->
@@ -13,6 +12,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ApplicationDefinition Include="App.xaml" />
     <Content Include="Assets\LockScreenLogo.scale-200.png" />
     <Content Include="Assets\SplashScreen.scale-200.png" />
     <Content Include="Assets\Square150x150Logo.scale-200.png" />
@@ -22,4 +22,5 @@
     <Content Include="Assets\Wide310x150Logo.scale-200.png" />
   </ItemGroup>
 
+  <Import Project="..\..\..\..\Common\ManagedRegression.targets" />
 </Project>
