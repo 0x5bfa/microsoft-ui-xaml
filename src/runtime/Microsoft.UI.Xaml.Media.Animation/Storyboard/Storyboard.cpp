@@ -8,6 +8,7 @@
 #include "runtime/Microsoft.UI.Xaml.Media.Animation/Timeline/Timeline.h"
 #include "runtime/Microsoft.UI.Xaml.Markup/XamlReader/Syntax.h"
 #include "ThemeMotion.h"
+#include "XamlEtw.h"
 #include <chrono>
 
 namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
@@ -54,27 +55,73 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
         throw hresult_invalid_argument(L"Invalid animation target path");
     }
 
+    static bool theme_animations_enabled()
+    {
+        BOOL animate = TRUE;
+        SystemParametersInfoW(SPI_GETCLIENTAREAANIMATION, 0, &animate, 0);
+        return animate;
+    }
+
+    struct Storyboard::ThemeExpansions
+    {
+        struct Entry
+        {
+            weak_ref<Item> timeline;
+            weak_ref<Target> owner;
+            bool steady;
+            Animation::TimelineCollection timelines{ nullptr };
+            std::optional<std::vector<Motion>> effects;
+        };
+        std::vector<Entry> entries;
+
+        Entry expansion(Item const& item, Target const& owner, Root const& scope,
+            Animation::IThemeAnimationBaseOverrides const& custom, bool steady)
+        {
+            auto found = std::find_if(entries.begin(), entries.end(), [&](Entry const& entry)
+            {
+                return entry.steady == steady && entry.timeline.get() == item && entry.owner.get() == owner;
+            });
+            if (found != entries.end()) return *found;
+            Entry result{ make_weak(item), weak_ref<Target>(owner), steady };
+            if (custom)
+            {
+                result.timelines = Animation::TimelineCollection();
+                DynamicTimelineTrace trace;
+                custom.CreateTimelinesInternal(steady, result.timelines);
+            }
+            else result.effects = theme_motion(item, scope, owner, steady);
+            if (result.timelines || result.effects) entries.push_back(result);
+            return result;
+        }
+    };
+
     struct Track
     {
+        using ThemeMode = Storyboard::ThemeMode;
         weak_ref<Item> timeline;
         weak_ref<Target> target;
         Identifier property{ nullptr };
         std::vector<Track> children;
+        Animation::TimelineCollection generatedTimelines{ nullptr };
+        hstring themeType;
+        weak_ref<Target> themeOwner;
+        hstring themePath;
         Motion::Sample motion;
         Object handoff{ nullptr };
         double start{}, duration{}, speed{}, length{};
-        bool reverse{}, hold{}, completed{}, applied{};
+        bool reverse{}, hold{}, completed{}, applied{}, generatedTheme{};
 
         double end() const { return start + length / speed; }
 
         static Track build(Item const& item, Xaml::FrameworkElement const& scope, Target owner,
-            hstring path, std::vector<Item>& ancestors)
+            hstring path, std::vector<Item>& ancestors, ThemeMode themes, Storyboard::ThemeExpansions* expansions)
         {
             if (std::find(ancestors.begin(), ancestors.end(), item) != ancestors.end())
                 throw hresult_invalid_argument(L"Cyclic storyboard");
             auto data = get_self<Timeline>(item);
             Track track;
             track.timeline = item;
+            auto group = item.try_as<Animation::Storyboard>();
             auto begin = item.BeginTime();
             track.start = begin ? Seconds(begin.Value()).count() : 0;
             track.speed = item.SpeedRatio();
@@ -91,28 +138,39 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
             }
             if (auto value = Animation::Storyboard::GetTargetProperty(item); !value.empty()) path = value;
             Animation::TimelineCollection generated{ nullptr };
-            if (auto group = item.try_as<Animation::Storyboard>()) generated = group.Children();
-            else if (auto custom = item.try_as<Animation::IThemeAnimationBaseOverrides>())
+            std::optional<std::vector<Motion>> effects;
+            bool steady = themes == ThemeMode::SteadyState;
+            if (group) generated = group.Children();
+            else
             {
-                BOOL animate = TRUE;
-                SystemParametersInfoW(SPI_GETCLIENTAREAANIMATION, 0, &animate, 0);
-                generated = Animation::TimelineCollection();
-                custom.CreateTimelinesInternal(!animate, generated);
+                auto custom = item.try_as<Animation::IThemeAnimationBaseOverrides>();
+                Storyboard::ThemeExpansions standalone;
+                auto expansion = (expansions ? *expansions : standalone).expansion(item, owner, scope, custom,
+                    steady || (custom && themes == ThemeMode::Standalone && !theme_animations_enabled()));
+                if (expansion.timelines || expansion.effects)
+                {
+                    track.themeType = get_class_name(item);
+                    track.themeOwner = owner;
+                    track.themePath = path;
+                    generated = track.generatedTimelines = expansion.timelines;
+                    effects = std::move(expansion.effects);
+                }
             }
             if (generated)
             {
                 ancestors.push_back(item);
                 for (auto const& child : generated)
                 {
-                    track.children.push_back(build(child, scope, owner, path, ancestors));
-                    track.duration = std::max(track.duration, track.children.back().end());
+                    auto built = build(child, scope, owner, path, ancestors, themes, expansions);
+                    track.duration = std::max(track.duration, built.end());
+                    track.children.push_back(std::move(built));
                 }
                 ancestors.pop_back();
             }
-            else if (auto effects = theme_motion(item, scope, owner); !effects.empty())
+            else if (effects)
             {
-                track.duration = data->natural();
-                for (auto& effect : effects)
+                if (!steady) track.duration = data->natural();
+                for (auto& effect : *effects)
                 {
                     auto& child = track.children.emplace_back();
                     child.timeline = item;
@@ -134,7 +192,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
             if (duration.Type == DurationType::TimeSpan) track.duration = Seconds(duration.TimeSpan).count();
             if (duration.Type == DurationType::Forever) track.duration = INFINITY;
             for (auto& child : track.children)
-                if (child.motion) child.duration = child.length = track.duration;
+                if (child.motion) child.duration = child.length = steady ? 0. : track.duration;
             auto repeat = item.RepeatBehavior();
             if (repeat.Type == RepeatBehaviorType::Forever) track.length = INFINITY;
             else if (repeat.Type == RepeatBehaviorType::Duration) track.length = Seconds(repeat.Duration).count();
@@ -208,7 +266,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
                         value = markup::syntax::typed_literal(markup::target_member(property).Type(), *text, nullptr);
                 get_self<Node>(element)->update(field, Node::Source::Animation, value);
             }
-            if (done && !completed && !motion) finished.push_back(item);
+            if (done && !completed && !motion && !generatedTheme) finished.push_back(item);
             completed = done;
             return local;
         }
@@ -297,27 +355,95 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
     static std::vector<Storyboard::TargetProperty> track_targets(Track const& track, TargetValue value)
     {
         std::vector<Storyboard::TargetProperty> targets;
-        auto collect = [&](auto const& self, Track const& item) -> void
+        auto collect = [&](auto const& self, Track const& item, bool theme) -> void
         {
+            theme = theme || !item.themeType.empty();
             if (auto target = item.target.get(); item.property && target && (value != TargetValue::Current || item.applied))
             {
                 Object sample{ nullptr };
                 if (value == TargetValue::Current) sample = target.GetValue(item.property);
-                else if (value == TargetValue::Initial && !item.motion)
+                else if (value == TargetValue::Initial && !theme)
                     if (auto timeline = item.timeline.get()) sample = transition_start_value(timeline);
                 targets.push_back({ item.target, &descriptor(item.property), sample });
             }
-            for (auto const& child : item.children) self(self, child);
+            for (auto const& child : item.children) self(self, child, theme);
         };
-        collect(collect, track);
+        collect(collect, track, false);
         return targets;
     }
 
-    std::vector<Storyboard::TargetProperty> Storyboard::animation_targets(Root const& scope, bool readInitial)
+    static void append_theme_transitions(Track& transition, Track const& destination, Storyboard::Root const& scope,
+        Storyboard::ThemeExpansions& expansions)
+    {
+        struct Claim
+        {
+            hstring type;
+            Storyboard::TargetProperty property;
+        };
+        std::vector<Claim> claims;
+        auto collect = [&](auto const& self, Track const& track) -> void
+        {
+            if (!track.themeType.empty())
+                for (auto& target : track_targets(track, TargetValue::None))
+                    claims.push_back({ track.themeType, std::move(target) });
+            else
+                for (auto const& child : track.children) self(self, child);
+        };
+        collect(collect, transition);
+
+        std::vector<Track> generated;
+        auto append = [&](auto const& self, Track const& track) -> void
+        {
+            if (track.themeType.empty())
+            {
+                for (auto const& child : track.children) self(self, child);
+                return;
+            }
+            auto targets = track_targets(track, TargetValue::None);
+            if (targets.empty() || std::any_of(targets.begin(), targets.end(), [&](auto const& target)
+            {
+                return std::any_of(claims.begin(), claims.end(), [&](auto const& claim)
+                {
+                    return claim.type == track.themeType && claim.property.key == target.key &&
+                        claim.property.target.get() == target.target.get();
+                });
+            })) return;
+
+            auto item = track.timeline.get();
+            if (!item) return;
+            std::vector<Item> ancestry;
+            auto dynamic = Track::build(item, scope, track.themeOwner.get(), track.themePath, ancestry,
+                Track::ThemeMode::Transition, &expansions);
+            // The generated storyboard runs the expanded children outside
+            // the destination's timing hierarchy.
+            dynamic.start = 0;
+            dynamic.speed = 1;
+            dynamic.reverse = false;
+            dynamic.hold = true;
+            dynamic.generatedTheme = true;
+            dynamic.duration = dynamic.length = 0;
+            for (auto const& child : dynamic.children)
+                dynamic.duration = dynamic.length = std::max(dynamic.duration, child.end());
+            transition.duration = transition.length = std::max(transition.duration, dynamic.end());
+            generated.push_back(std::move(dynamic));
+        };
+        append(append, destination);
+        transition.children.insert(transition.children.begin(), std::make_move_iterator(generated.begin()),
+            std::make_move_iterator(generated.end()));
+    }
+
+    std::shared_ptr<Storyboard::ThemeExpansions> Storyboard::prepare_visual_transition()
+    {
+        return std::make_shared<ThemeExpansions>();
+    }
+
+    std::vector<Storyboard::TargetProperty> Storyboard::animation_targets(Root const& scope, bool destination,
+        ThemeExpansions& expansions)
     {
         std::vector<Item> ancestry;
-        return track_targets(Track::build(get_strong().as<Item>(), scope, scope, {}, ancestry),
-            readInitial ? TargetValue::Initial : TargetValue::None);
+        return track_targets(Track::build(get_strong().as<Item>(), scope, scope, {}, ancestry,
+            destination ? ThemeMode::SteadyState : ThemeMode::Transition, &expansions),
+            destination ? TargetValue::Initial : TargetValue::None);
     }
 
     std::vector<Storyboard::TargetProperty> Storyboard::active_targets(bool readCurrent)
@@ -371,6 +497,25 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 
     void Storyboard::begin(Root const& scope, std::span<TargetProperty const> handoff)
     {
+        begin(scope, handoff, ThemeMode::Standalone, nullptr, nullptr);
+    }
+
+    void Storyboard::begin_visual_state(Root const& scope, std::span<TargetProperty const> handoff, bool runThemeAnimations,
+        ThemeExpansions* expansions)
+    {
+        begin(scope, handoff, runThemeAnimations && theme_animations_enabled() ? ThemeMode::Transition : ThemeMode::SteadyState,
+            nullptr, expansions);
+    }
+
+    void Storyboard::begin_visual_transition(Root const& scope, Animation::Storyboard const& destination,
+        ThemeExpansions& expansions)
+    {
+        begin(scope, {}, ThemeMode::Transition, destination, &expansions);
+    }
+
+    void Storyboard::begin(Root const& scope, std::span<TargetProperty const> handoff, ThemeMode themes,
+        Animation::Storyboard const& destination, ThemeExpansions* expansions)
+    {
         tracking.check_thread();
         trace(StoryboardOperation::BeginRequested);
         std::shared_ptr<Playback> run;
@@ -378,7 +523,12 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
         {
             run = std::make_shared<Playback>();
             std::vector<Item> ancestry;
-            run->root = Track::build(get_strong().as<Item>(), scope, scope, {}, ancestry);
+            run->root = Track::build(get_strong().as<Item>(), scope, scope, {}, ancestry, themes, expansions);
+            if (destination && run->root.end() > 0 && theme_animations_enabled())
+            {
+                auto steady = Track::build(destination, scope, scope, {}, ancestry, ThemeMode::SteadyState, expansions);
+                append_theme_transitions(run->root, steady, scope, *expansions);
+            }
             if (!handoff.empty())
             {
                 auto use = [&](auto const& self, Track& track) -> void

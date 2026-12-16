@@ -258,7 +258,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     }
 
     static Xaml::Media::Animation::Storyboard transition_storyboard(Manager::Element const& root, Xaml::VisualTransition const& transition,
-        VisualStateGroup const& data, std::vector<StateUpdate> const& updates, Xaml::Media::Animation::Storyboard const& destination)
+        VisualStateGroup const& data, std::vector<StateUpdate> const& updates, Xaml::Media::Animation::Storyboard const& destination,
+        Xaml::Media::Animation::implementation::Storyboard::ThemeExpansions& expansions)
     {
         namespace Animation = Xaml::Media::Animation;
         using Story = Animation::Storyboard;
@@ -267,14 +268,20 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         auto duration = transition.GeneratedDuration();
         if (duration.Type == DurationType::Automatic ||
             (duration.Type == DurationType::TimeSpan && duration.TimeSpan.count() <= 0))
-            return explicitStory;
+        {
+            if (!explicitStory) return nullptr;
+            Story result;
+            result.Children().Append(explicitStory);
+            return result;
+        }
 
         Story result;
         Story generated;
         generated.Duration(duration);
-        auto claims = [&](Story const& story, bool readInitial)
+        auto claims = [&](Story const& story, bool destinationState)
         {
-            return story ? get_self<Player>(story)->animation_targets(root, readInitial) : std::vector<Player::TargetProperty>{};
+            return story ? get_self<Player>(story)->animation_targets(root, destinationState, expansions) :
+                std::vector<Player::TargetProperty>{};
         };
         auto explicitTargets = claims(explicitStory, false);
         auto destinationTargets = claims(destination, true);
@@ -455,7 +462,9 @@ namespace winrt::Microsoft::UI::Xaml::implementation
                 selected = item;
             }
         }
-        auto transition = selected ? transition_storyboard(root, selected, *data, updates, state.Storyboard()) : Story{ nullptr };
+        auto expansions = selected ? Player::prepare_visual_transition() : nullptr;
+        auto transition = selected ? transition_storyboard(root, selected, *data, updates, state.Storyboard(), *expansions) :
+            Story{ nullptr };
         auto revision = ++data->revision;
         RaiseCurrentStateChanging(group, before, state, control);
         if (revision != data->revision) return false;
@@ -463,7 +472,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         if (revision != data->revision) return false;
         data->current.set(state);
         auto enter = [weak = make_weak(group), host = weak_ref<Control>(control), hasControl = !!control, scope = make_weak(root),
-            previous = weak_ref<State>(before), revision, updates = std::move(updates), immediate = !!transition](auto const&, auto const&)
+            previous = weak_ref<State>(before), revision, updates = std::move(updates), immediate = !!transition,
+            runThemeAnimations = transitions && !selected, expansions](auto const&, auto const&)
         {
             auto group = weak.get();
             auto control = host.get();
@@ -484,7 +494,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             if (auto destination = current ? current.Storyboard() : Story{ nullptr })
             {
                 data->running.set(destination);
-                get_self<Player>(destination)->begin(root, handoff);
+                get_self<Player>(destination)->begin_visual_state(root, handoff, runThemeAnimations, expansions.get());
             }
             if (data->revision == revision)
                 notify_state(group, previous.get(), current, control, L"Microsoft.UI.Xaml.VisualStateGroup.CurrentStateChanged");
@@ -505,7 +515,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         {
             data->running.set(transition);
             data->completion = transition.Completed(enter);
-            try { get_self<Player>(transition)->begin(root); }
+            try { get_self<Player>(transition)->begin_visual_transition(root, state.Storyboard(), *expansions); }
             catch (...)
             {
                 if (data->revision == revision)

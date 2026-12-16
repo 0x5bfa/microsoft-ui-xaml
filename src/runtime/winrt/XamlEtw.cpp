@@ -52,6 +52,16 @@ namespace
 
 namespace mux::runtime
 {
+    DynamicTimelineTrace::DynamicTimelineTrace() noexcept
+    {
+        started = EventEnabledDynamicTimelineBegin() && TraceDynamicTimelineBegin_AssumeEnabled() == ERROR_SUCCESS;
+    }
+
+    DynamicTimelineTrace::~DynamicTimelineTrace() noexcept
+    {
+        if (started) TraceDynamicTimelineEnd();
+    }
+
     void write_xaml_public_api(bool start, void const* object, char const* method, std::int32_t result) noexcept
     {
         struct PublicApiRegistration

@@ -7,6 +7,18 @@
 
 namespace mux::runtime
 {
+    class DynamicTimelineTrace
+    {
+    public:
+        DynamicTimelineTrace() noexcept;
+        ~DynamicTimelineTrace() noexcept;
+        DynamicTimelineTrace(DynamicTimelineTrace const&) = delete;
+        DynamicTimelineTrace& operator=(DynamicTimelineTrace const&) = delete;
+
+    private:
+        bool started{};
+    };
+
     class XamlLoadTrace
     {
     public:

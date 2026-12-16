@@ -4,6 +4,7 @@
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Media/Transform/Transform.h"
 #include "ThemeMotion.h"
+#include "XamlEtw.h"
 
 namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 {
@@ -22,12 +23,14 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
         }
     }
 
-    std::vector<Motion> theme_motion(Animation::Timeline const& item, Xaml::FrameworkElement const& scope,
-        Xaml::DependencyObject const& inherited)
+    std::optional<std::vector<Motion>> theme_motion(Animation::Timeline const& item, Xaml::FrameworkElement const& scope,
+        Xaml::DependencyObject const& inherited, bool steady)
     {
         std::vector<Motion> result;
+        std::optional<mux::runtime::DynamicTimelineTrace> trace;
         auto resolve = [&](hstring const& name, Xaml::DependencyObject const& direct = nullptr)
         {
+            if (!trace) trace.emplace();
             if (direct) return direct.as<Element>();
             if (name.empty()) return inherited.try_as<Element>();
             auto root = scope ? scope : inherited.try_as<Xaml::FrameworkElement>();
@@ -110,7 +113,11 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
         else if (auto a = item.try_as<Animation::SwipeBackThemeAnimation>())
             move(resolve(a.TargetName()), a.FromHorizontalOffset(), a.FromVerticalOffset(), 1, 1);
         else if (auto a = item.try_as<Animation::SwipeHintThemeAnimation>())
-            move(resolve(a.TargetName()), a.ToHorizontalOffset(), a.ToVerticalOffset(), 1, 1, false, true);
+        {
+            if (steady) trace.emplace();
+            else move(resolve(a.TargetName()), a.ToHorizontalOffset(), a.ToVerticalOffset(), 1, 1, false, true);
+        }
+        else return std::nullopt;
         return result;
     }
 }

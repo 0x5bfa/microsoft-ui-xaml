@@ -14,6 +14,6 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
         Sample sample;
     };
 
-    std::vector<Motion> theme_motion(Animation::Timeline const& item, Xaml::FrameworkElement const& scope,
-        Xaml::DependencyObject const& inherited);
+    std::optional<std::vector<Motion>> theme_motion(Animation::Timeline const& item, Xaml::FrameworkElement const& scope,
+        Xaml::DependencyObject const& inherited, bool steady);
 }

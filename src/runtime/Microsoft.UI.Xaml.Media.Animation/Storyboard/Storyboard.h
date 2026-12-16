@@ -26,7 +26,11 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
             mux::runtime::Object initial{ nullptr };
         };
         void begin(Root const&, std::span<TargetProperty const> handoff);
-        std::vector<TargetProperty> animation_targets(Root const&, bool readInitial = false);
+        struct ThemeExpansions;
+        static std::shared_ptr<ThemeExpansions> prepare_visual_transition();
+        void begin_visual_state(Root const&, std::span<TargetProperty const> handoff, bool runThemeAnimations, ThemeExpansions*);
+        void begin_visual_transition(Root const&, Animation::Storyboard const& destination, ThemeExpansions&);
+        std::vector<TargetProperty> animation_targets(Root const&, bool destination, ThemeExpansions&);
         std::vector<TargetProperty> active_targets(bool readCurrent = false);
         void set_xaml_name(std::wstring_view name) noexcept
         {
@@ -49,6 +53,9 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
             return *get_self<Timeline>(item);
         }
         struct Playback;
+        enum class ThemeMode { Standalone, Transition, SteadyState };
+        void begin(Root const&, std::span<TargetProperty const>, ThemeMode, Animation::Storyboard const& destination, ThemeExpansions*);
+        friend struct Track;
         std::shared_ptr<Playback> active;
         mux::runtime::tracker_ref<Animation::TimelineCollection> children{ tracking };
     };
