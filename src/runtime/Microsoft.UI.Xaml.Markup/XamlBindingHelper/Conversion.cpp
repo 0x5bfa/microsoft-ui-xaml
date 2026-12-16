@@ -17,10 +17,10 @@ namespace mux::runtime::markup
         using Tag = wf::PropertyType;
         using Color = winrt::Windows::UI::Color;
         using Text = std::wstring_view;
+        constexpr Text spaces = L" \r\n\t\v\f";
 
         Text trim(Text text)
         {
-            constexpr Text spaces = L" \r\n\t";
             auto first = text.find_first_not_of(spaces);
             if (first == Text::npos) return {};
             return text.substr(first, text.find_last_not_of(spaces) - first + 1);
@@ -101,7 +101,7 @@ namespace mux::runtime::markup
             text = trim(text);
             while (!text.empty())
             {
-                auto split = text.find_first_of(L", \r\n\t");
+                auto split = text.find_first_of(L", \r\n\t\v\f");
                 auto part = parse<double>(text.substr(0, split));
                 if (!std::isfinite(part) || parts.size() >= 16) throw hresult_invalid_argument();
                 parts.push_back(part);
@@ -138,7 +138,9 @@ namespace mux::runtime::markup
             }
             else if (text.starts_with(L"sc#"))
             {
-                auto values = components(text.substr(3));
+                text.remove_prefix(3);
+                if (text.ends_with(L',')) text.remove_suffix(1);
+                auto values = components(text);
                 if (values.size() != 3 && values.size() != 4) throw hresult_invalid_argument();
                 auto offset = values.size() - 3;
                 auto channel = [](double f) { return uint8_t(std::round(std::clamp(f, 0., 1.) * 255)); };
@@ -163,8 +165,7 @@ namespace mux::runtime::markup
             bool negative = text.starts_with(L'-');
             if (negative) text.remove_prefix(1);
             auto first = text.find(L':');
-            auto second = first == Text::npos ? Text::npos : text.find(L':', first + 1);
-            if (second == Text::npos) throw hresult_invalid_argument();
+            if (first == Text::npos) throw hresult_invalid_argument();
             auto hours = text.substr(0, first);
             uint64_t days{};
             if (auto dot = hours.find(L'.'); dot != Text::npos)
@@ -172,8 +173,10 @@ namespace mux::runtime::markup
                 days = parse<uint32_t>(hours.substr(0, dot));
                 hours.remove_prefix(dot + 1);
             }
-            auto minutes = parse<uint32_t>(text.substr(first + 1, second - first - 1));
-            auto seconds = parse<double>(text.substr(second + 1));
+            auto remainder = text.substr(first + 1);
+            auto second = remainder.find(L':');
+            auto minutes = parse<uint32_t>(remainder.substr(0, second));
+            auto seconds = second == Text::npos ? 0. : parse<double>(remainder.substr(second + 1));
             if (minutes >= 60 || !(seconds >= 0 && seconds < 60)) throw hresult_invalid_argument();
             auto totalMinutes = (days * 24 + parse<uint32_t>(hours)) * 60 + minutes;
             auto ticks = uint64_t(std::llround(seconds * 10000000));
