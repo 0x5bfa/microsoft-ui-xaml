@@ -142,7 +142,9 @@ namespace mux::runtime
     Object initial_value(Property const& key)
     {
         if (key.initial) return key.initial();
-        return metadata(key).DefaultValue();
+        auto info = metadata(key);
+        if (auto create = info.CreateDefaultValueCallback()) return create();
+        return info.DefaultValue();
     }
 
     void metadata_changed(Identifier const& dp, xaml::DependencyObject const& sender, Object const& old, Object const& next)
