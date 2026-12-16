@@ -635,7 +635,9 @@ namespace mux::runtime::markup::syntax
         catch (hresult_error const& error)
         {
             if (error.code() == E_OUTOFMEMORY) throw;
-            throw hresult_error(static_cast<HRESULT>(0x802B000A), error.message() + L" [Line: " + to_hstring(where.line) +
+            auto diagnostic = xml_diagnostic(error.code());
+            auto message = diagnostic.empty() ? error.message() : hstring(diagnostic);
+            throw hresult_error(static_cast<HRESULT>(0x802B000A), message + L" [Line: " + to_hstring(where.line) +
                 L" Position: " + to_hstring(where.column) + L"]");
         }
     }

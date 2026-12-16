@@ -190,6 +190,16 @@ namespace mux::runtime::markup::syntax
         }
     }
 
+    Text xml_diagnostic(HRESULT result) noexcept
+    {
+        static constexpr std::pair<HRESULT, std::wstring_view> diagnostics[]{
+#include "XmlLiteMessages.inc"
+        };
+        for (auto const& [code, message] : diagnostics)
+            if (code == result) return message;
+        return {};
+    }
+
     std::shared_ptr<Node> parse(std::span<uint8_t const> bytes, bool utf16, Position& position)
     {
         if (bytes.empty() || bytes.size() > UINT32_MAX) throw hresult_invalid_argument();

@@ -51,6 +51,7 @@ namespace mux::runtime::markup::syntax
     };
 
     std::shared_ptr<Node> parse(std::span<uint8_t const> bytes, bool utf16, Position& position);
+    Text xml_diagnostic(HRESULT result) noexcept;
     Node extension(Node const& owner, Attribute const& attribute);
     bool is_extension(Text value);
 
