@@ -162,7 +162,7 @@
     <BinplaceItem Include="$(XamlGeneratedOutputPath)\TestAutomationHelpersPanel.xaml" Destination="$(TargetDestination)" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
-  <Import Project="$(DetoursPath)\build\native\Detours.targets" />
+  <Import Project="$(WinUIRepository)eng\build\Detours.targets" />
   <PropertyGroup>
     <!--Causes loading of winrt dependencies from CoreWebView2 SDK package - required for any usage from WinUI3/WinAppSDK.
         Note end-user WASDK apps get this implicitly via $(MicrosoftWindowsAppSDKPackageDir). -->

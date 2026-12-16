@@ -1,0 +1,34 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project>
+  <PropertyGroup>
+    <!-- Keep this revision in sync with WinUIProfiler's launcher. -->
+    <DetoursRevision>1dbd4ea281d73d478aa8d09a8b83fbd265f715f7</DetoursRevision>
+    <DetoursIntermediateDir>$([MSBuild]::EnsureTrailingSlash('$(IntDir)'))Detours\</DetoursIntermediateDir>
+    <DetoursSourceDir>$(DetoursIntermediateDir)Detours-$(DetoursRevision)\src\</DetoursSourceDir>
+    <DetoursArchive>$(DetoursIntermediateDir)Detours-$(DetoursRevision).zip</DetoursArchive>
+  </PropertyGroup>
+  <ItemGroup>
+    <DetoursSource Include="$(DetoursSourceDir)detours.cpp;$(DetoursSourceDir)modules.cpp;$(DetoursSourceDir)disasm.cpp;$(DetoursSourceDir)image.cpp;$(DetoursSourceDir)creatwth.cpp;$(DetoursSourceDir)disolx86.cpp;$(DetoursSourceDir)disolx64.cpp;$(DetoursSourceDir)disolia64.cpp;$(DetoursSourceDir)disolarm.cpp;$(DetoursSourceDir)disolarm64.cpp" />
+    <ClCompile Include="@(DetoursSource)">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+  </ItemGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(DetoursSourceDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <Target Name="RestoreDetours" BeforeTargets="PrepareForBuild"
+          Inputs="$(MSBuildThisFileFullPath)" Outputs="$(DetoursArchive).stamp">
+    <DownloadFile Condition="!Exists('$(DetoursArchive)')"
+                  SourceUrl="https://codeload.github.com/microsoft/Detours/zip/$(DetoursRevision)"
+                  DestinationFolder="$(DetoursIntermediateDir)" DestinationFileName="Detours-$(DetoursRevision).zip" />
+    <GetFileHash Files="$(DetoursArchive)">
+      <Output TaskParameter="Hash" PropertyName="DetoursArchiveHash" />
+    </GetFileHash>
+    <Error Condition="'$(DetoursArchiveHash)' != '0F08F92A21A7D1D070A8960822ADC4B608D5ABEED115E55D22A5BF0A3A3F9955'"
+           Text="Unexpected Detours archive hash for $(DetoursRevision). Remove $(DetoursArchive) and rebuild." />
+    <Unzip SourceFiles="$(DetoursArchive)" DestinationFolder="$(DetoursIntermediateDir)" SkipUnchangedFiles="true" />
+    <Touch Files="$(DetoursArchive).stamp" AlwaysCreate="true" />
+  </Target>
+</Project>
