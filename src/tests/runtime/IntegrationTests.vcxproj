@@ -29,6 +29,7 @@
     <RegressionFixture Include="fixtures\XamlBindingHelperSetters.xbf" />
     <StackPanelBaseline Include="layout\baselines\stackpanel\*.master.xml" />
     <GridFixture Include="layout\fixtures\grid\*.xaml" />
+    <GridBaseline Include="layout\baselines\grid\*.master.xml" />
     <None Include="$(WinUIRepository)src\samples\Candidate\Platform.manifest" Link="Platform.manifest" />
   </ItemGroup>
   <Import Project="$(WinUIDirectory)Native.Tests.targets" />
@@ -41,7 +42,7 @@
     <Copy SourceFiles="@(TestPlatform)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
     <Copy SourceFiles="@(RegressionFixture)" DestinationFolder="$(OutDir)fixtures\" SkipUnchangedFiles="true" />
     <Copy SourceFiles="@(StackPanelBaseline)" DestinationFolder="$(OutDir)fixtures\stackpanel\" SkipUnchangedFiles="true" />
-    <Copy SourceFiles="@(GridFixture)" DestinationFolder="$(OutDir)fixtures\grid\" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(GridFixture);@(GridBaseline)" DestinationFolder="$(OutDir)fixtures\grid\" SkipUnchangedFiles="true" />
   </Target>
   <Target Name="BuildEmbeddedXbfFixture" AfterTargets="StageTestPlatform"
           Inputs="$(MSBuildProjectFullPath);fixtures\EmbeddedXbf.priconfig.xml;fixtures\SampleWithChecksum.xbf;fixtures\PlatformEnumValues.xbf;$(WinUISdkBin)makepri.exe"

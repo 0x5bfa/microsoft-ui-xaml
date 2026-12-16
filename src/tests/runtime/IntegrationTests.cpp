@@ -397,6 +397,7 @@ namespace
     }
 
 #include "controls/ControlTreeTests.inl"
+#include "layout/LayoutRenderingBaseline.inl"
 #include "layout/StackPanelRenderingTests.inl"
 #include "layout/StackPanelTests.inl"
 #include "layout/StackPanelListTests.inl"
@@ -1121,6 +1122,7 @@ namespace
     }
 
 #include "layout/GridTests.inl"
+#include "layout/GridRenderingTests.inl"
 
     void grid_definition_markup()
     {
@@ -2546,6 +2548,7 @@ int wmain(int argc, wchar_t** argv) try
     stack_panel_rendering_tests(run);
     stack_panel_list_tests(run);
     grid_layout_tests(run);
+    grid_rendering_tests(run);
     control_tree_tests(run);
     text_highlight_merge_tests(run);
     focus_selection_tests(run);

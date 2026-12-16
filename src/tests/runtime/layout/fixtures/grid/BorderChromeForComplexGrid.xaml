@@ -1,0 +1,14 @@
+<Grid BorderThickness = '20' BorderBrush='Pink' Background='Purple' Padding='10' CornerRadius='10' x:Name='root' xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml' >
+  <Grid.ColumnDefinitions>
+      <ColumnDefinition Width='100'/>
+      <ColumnDefinition Width='*'/>
+  </Grid.ColumnDefinitions>
+  <Grid.RowDefinitions>
+      <RowDefinition Height='100'/>
+      <RowDefinition Height='*'/>
+  </Grid.RowDefinitions>
+  <Rectangle Width='20' Height='20' Fill='Green'/>
+  <Rectangle Width='20' Height='20' Fill='Red' Grid.Row='2'/>
+  <Rectangle Width='20' Height='20' Fill='Blue' Grid.Column='2'/>
+  <Rectangle Width='20' Height='20' Fill='Yellow' Grid.Row='2' Grid.Column='2'/>
+</Grid>
