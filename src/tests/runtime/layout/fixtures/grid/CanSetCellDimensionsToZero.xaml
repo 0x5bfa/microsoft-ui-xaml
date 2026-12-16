@@ -1,0 +1,8 @@
+<Grid x:Name='root' xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml' >
+  <Grid.ColumnDefinitions>
+      <ColumnDefinition Width='0'/>
+  </Grid.ColumnDefinitions>
+  <Grid.RowDefinitions>
+      <RowDefinition Height='0'/>
+  </Grid.RowDefinitions>
+</Grid>

@@ -1120,6 +1120,8 @@ namespace
         return ui::Markup::XamlReader::Load(to_hstring(markup)).as<ui::FrameworkElement>();
     }
 
+#include "layout/GridTests.inl"
+
     void grid_definition_markup()
     {
         using Unit = ui::GridUnitType;
@@ -2543,6 +2545,7 @@ int wmain(int argc, wchar_t** argv) try
     stack_panel_tests(run);
     stack_panel_rendering_tests(run);
     stack_panel_list_tests(run);
+    grid_layout_tests(run);
     control_tree_tests(run);
     text_highlight_merge_tests(run);
     focus_selection_tests(run);
