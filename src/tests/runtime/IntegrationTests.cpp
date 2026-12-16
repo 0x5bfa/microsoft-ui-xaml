@@ -633,6 +633,161 @@ namespace
         }
     }
 
+    void binding_helper_setter_tests(auto const& run)
+    {
+        using Helper = ui::Markup::XamlBindingHelper;
+        namespace wf = winrt::Windows::Foundation;
+
+        struct Page : controls::PageT<Page, ui::Markup::IComponentConnector>
+        {
+            controls::Grid connected{ nullptr };
+            void Connect(int32_t id, wf::IInspectable const& target)
+            {
+                if (id != 100) return;
+                connected = target.as<controls::Grid>();
+                Helper::SetPropertyFromString(target, ui::FrameworkElement::NameProperty(), L"NewName");
+            }
+            ui::Markup::IComponentConnector GetBindingConnector(int32_t, wf::IInspectable const&) { return nullptr; }
+        };
+        auto load = []
+        {
+            auto instance = make_self<Page>();
+            auto page = instance.as<controls::Page>();
+            ui::Application::LoadComponent(page, wf::Uri(L"ms-appx:///fixtures/XamlBindingHelperSetters.xaml"));
+            auto grid = page.FindName(L"NewName").try_as<controls::Grid>();
+            CHECK(grid && grid == instance->connected && grid.Width() == 50 && grid.Height() == 50);
+            return page;
+        };
+        auto rejects = [](auto operation)
+        {
+            try { operation(); }
+            catch (hresult_error const&) { return; }
+            CHECK(false);
+        };
+        run(L"binding-setter-connected-height", [&]
+        {
+            auto page = load();
+            auto grid = page.FindName(L"NewName").as<controls::Grid>();
+            Helper::SetPropertyFromDouble(grid, ui::FrameworkElement::HeightProperty(), 300);
+            CHECK(grid.Height() == 300);
+        });
+        run(L"binding-setter-reject-brush-string", [&]
+        {
+            auto page = load();
+            auto grid = page.FindName(L"NewName").as<controls::Grid>();
+            rejects([&] { Helper::SetPropertyFromString(grid, controls::Panel::BackgroundProperty(), L"Blue"); });
+        });
+        run(L"binding-setter-background-object", [&]
+        {
+            auto page = load();
+            auto grid = page.FindName(L"NewName").as<controls::Grid>();
+            CHECK(grid.Background().as<media::SolidColorBrush>().Color() == Windows::UI::Color{ 255, 255, 255, 0 });
+            auto blue = Windows::UI::Color{ 255, 0, 0, 255 };
+            Helper::SetPropertyFromObject(grid, controls::Panel::BackgroundProperty(), media::SolidColorBrush(blue));
+            CHECK(grid.Background().as<media::SolidColorBrush>().Color() == blue);
+        });
+        run(L"binding-setter-thickness", [&]
+        {
+            auto page = load();
+            auto grid = page.FindName(L"NewName").as<controls::Grid>();
+            ui::Setter setter;
+            ui::Thickness expected{ 10, 20, 30, 40 };
+            Helper::SetPropertyFromThickness(setter, ui::Setter::ValueProperty(), expected);
+            grid.SetValue(ui::FrameworkElement::MarginProperty(), setter.Value());
+            auto actual = grid.Margin();
+            CHECK(actual.Left == 10 && actual.Top == 20 && actual.Right == 30 && actual.Bottom == 40);
+        });
+        run(L"binding-setter-corner-radius", [&]
+        {
+            auto page = load();
+            controls::Border border;
+            ui::Setter setter;
+            ui::CornerRadius expected{ 5, 10, 15, 20 };
+            Helper::SetPropertyFromCornerRadius(setter, ui::Setter::ValueProperty(), expected);
+            border.SetValue(controls::Border::CornerRadiusProperty(), setter.Value());
+            auto actual = border.CornerRadius();
+            CHECK(actual.TopLeft == 5 && actual.TopRight == 10 && actual.BottomRight == 15 && actual.BottomLeft == 20);
+        });
+        run(L"binding-setter-color", [&]
+        {
+            auto page = load();
+            media::SolidColorBrush brush({ 255, 255, 0, 0 });
+            ui::Setter setter;
+            auto green = Windows::UI::Color{ 255, 0, 128, 0 };
+            Helper::SetPropertyFromColor(setter, ui::Setter::ValueProperty(), green);
+            brush.SetValue(media::SolidColorBrush::ColorProperty(), setter.Value());
+            CHECK(brush.Color() == green);
+        });
+        run(L"binding-setter-typed-object-values", [&]
+        {
+            using Type = wf::PropertyType;
+            controls::Border target;
+            auto tag = ui::FrameworkElement::TagProperty();
+            auto read = [&] { return target.Tag().as<wf::IPropertyValue>(); };
+            auto integral = [](wf::IPropertyValue const& value) -> uint64_t
+            {
+                switch (value.Type())
+                {
+                case Type::UInt8: return value.GetUInt8();
+                case Type::UInt16: return value.GetUInt16();
+                case Type::UInt32: return value.GetUInt32();
+                case Type::UInt64: return value.GetUInt64();
+                case Type::Int16: CHECK(value.GetInt16() >= 0); return value.GetInt16();
+                case Type::Int32: CHECK(value.GetInt32() >= 0); return value.GetInt32();
+                case Type::Int64: CHECK(value.GetInt64() >= 0); return value.GetInt64();
+                default: CHECK(false); return 0;
+                }
+            };
+            Helper::SetPropertyFromInt64(target, tag, -5000000000ll);
+            CHECK(read().Type() == Type::Int64 && read().GetInt64() == -5000000000ll);
+            for (auto input : { 5000000000ull, 0x7fffffffffffffffull })
+            {
+                Helper::SetPropertyFromUInt64(target, tag, input);
+                CHECK(integral(read()) == input);
+            }
+            Helper::SetPropertyFromInt32(target, tag, -3);
+            CHECK(read().Type() == Type::Int32 && read().GetInt32() == -3);
+            for (auto input : { 7u, 0x7fffffffu })
+            {
+                Helper::SetPropertyFromUInt32(target, tag, input);
+                CHECK(integral(read()) == input);
+            }
+            for (bool input : { true, false })
+            {
+                Helper::SetPropertyFromBoolean(target, tag, input);
+                CHECK(read().Type() == Type::Boolean && read().GetBoolean() == input);
+            }
+            for (auto input : { 1.5f, -0.25f })
+            {
+                Helper::SetPropertyFromSingle(target, tag, input);
+                auto value = read();
+                CHECK(value.Type() == Type::Single || value.Type() == Type::Double);
+                CHECK((value.Type() == Type::Single ? value.GetSingle() : value.GetDouble()) == input);
+            }
+            Helper::SetPropertyFromTimeSpan(target, tag, wf::TimeSpan{ 12345678 });
+            CHECK(read().Type() == Type::TimeSpan && read().GetTimeSpan().count() == 12345678);
+            Helper::SetPropertyFromDateTime(target, tag, wf::DateTime{ wf::TimeSpan{ 132000000000000001ll } });
+            CHECK(read().Type() == Type::DateTime && read().GetDateTime().time_since_epoch().count() == 132000000000000001ll);
+            Helper::SetPropertyFromPoint(target, tag, { 1.5f, -2.0f });
+            CHECK(read().Type() == Type::Point && read().GetPoint().X == 1.5f && read().GetPoint().Y == -2.0f);
+            Helper::SetPropertyFromSize(target, tag, { 3.0f, 4.5f });
+            CHECK(read().Type() == Type::Size && read().GetSize().Width == 3.0f && read().GetSize().Height == 4.5f);
+            Helper::SetPropertyFromRect(target, tag, { 1, 2, 3, 4 });
+            CHECK(read().Type() == Type::Rect);
+            auto rect = read().GetRect();
+            CHECK(rect.X == 1 && rect.Y == 2 && rect.Width == 3 && rect.Height == 4);
+            constexpr auto address = L"http://www.example.com/path?query=1";
+            wf::Uri uri(address);
+            Helper::SetPropertyFromUri(target, tag, uri);
+            auto boxedUri = target.Tag().try_as<wf::Uri>();
+            CHECK((boxedUri ? boxedUri.AbsoluteUri() : unbox_value<hstring>(target.Tag())) == address);
+            controls::HyperlinkButton button;
+            Helper::SetPropertyFromUri(button, controls::HyperlinkButton::NavigateUriProperty(), uri);
+            CHECK(button.NavigateUri() && button.NavigateUri().AbsoluteUri() == address);
+            rejects([&] { Helper::SetPropertyFromUri(target, tag, nullptr); });
+        });
+    }
+
     void color_conversion_tests(auto const& run)
     {
         using Color = winrt::Windows::UI::Color;
@@ -2380,6 +2535,7 @@ int wmain(int argc, wchar_t** argv) try
     run(L"embedded-xbf", embedded_xbf);
     run(L"xaml-literal-compatibility", xaml_literal_compatibility);
     color_conversion_tests(run);
+    binding_helper_setter_tests(run);
     run(L"platform-enum-markup", platform_enum_markup);
     run(L"tab-selection", tab_selection_with_tear_out);
     run(L"flyout-light-dismiss", flyout_light_dismiss);

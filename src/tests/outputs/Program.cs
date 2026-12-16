@@ -52,6 +52,8 @@ static void CheckRun(string trx)
         "nested-style-fixture", "hit-test-fixture", "easing-samples", "archived-xbf", "embedded-xbf", "xaml-literal-compatibility",
         "platform-enum-markup", "tab-selection", "flyout-light-dismiss", "navigation-overflow",
         "color-known-names", "color-unknown-name", "color-trailing-spaces", "color-leading-spaces", "color-surrounding-spaces",
+        "binding-setter-connected-height", "binding-setter-reject-brush-string", "binding-setter-background-object",
+        "binding-setter-thickness", "binding-setter-corner-radius", "binding-setter-color", "binding-setter-typed-object-values",
         "easing-BackEase", "easing-BounceEase", "easing-CircleEase", "easing-CubicEase", "easing-ElasticEase",
         "easing-ExponentialEase", "easing-PowerEase", "easing-QuadraticEase", "easing-QuarticEase",
         "easing-QuinticEase", "easing-SineEase",
