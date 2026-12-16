@@ -5,4 +5,14 @@
   </PropertyGroup>
   <Import Project="..\..\Directory.Build.props" />
   <Import Project="$(WinUIDirectory)Resources.targets" />
+  <PropertyGroup>
+    <WinUIResourceBaselineTheme Condition="'$(WinUIResourceBaselineTheme)' == ''">themeresources</WinUIResourceBaselineTheme>
+    <WinUIResourceBaselineOutput Condition="'$(WinUIResourceBaselineOutput)' == ''">$(WinUIResources)baseline\$(WinUIResourceBaselineTheme).cs</WinUIResourceBaselineOutput>
+  </PropertyGroup>
+  <Target Name="WriteWinUIResourceBaseline" DependsOnTargets="CompileWinUIResourceXbf">
+    <Error Condition="'$(WinUIResourceBaselineTheme)' != 'themeresources' and '$(WinUIResourceBaselineTheme)' != 'themeresources_perf2026' and ('$(WinUIResourceBaselineTheme)' != 'compact_themeresources' or '$(WinUIChannel)' != 'Preview')"
+           Text="Unsupported resource baseline theme $(WinUIResourceBaselineTheme) in $(WinUIChannel)." />
+    <MakeDir Directories="$([System.IO.Path]::GetDirectoryName('$(WinUIResourceBaselineOutput)'))" />
+    <Exec Command="dotnet &quot;$(WinUICodeGen)&quot; resource-baseline &quot;$(_WinUIResourceXaml)Controls\$(WinUIResourceBaselineTheme).xaml&quot; &quot;$(WinUIResourceBaselineOutput)&quot;" />
+  </Target>
 </Project>

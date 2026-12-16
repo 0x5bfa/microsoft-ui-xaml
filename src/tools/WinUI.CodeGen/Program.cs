@@ -26,6 +26,9 @@ try
         case ["registrations", var output, var product, var platform, .. var servers] when servers.Length % 2 == 0:
             Registrations.WriteMerged(output, product, platform, servers);
             return 0;
+        case ["resource-baseline", var dictionary, var baseline]:
+            ResourceBaseline.Write(dictionary, baseline);
+            return 0;
         case ["contract", var input, var output]:
         {
             using var metadata = new Winmd(input);
@@ -45,6 +48,7 @@ try
             Console.Error.WriteLine("Usage: WinUI.CodeGen prepare <repository> <configuration-directory> <Preview|Final> <sdk.winmd> [external-server.winmd ...]");
             Console.Error.WriteLine("Usage: WinUI.CodeGen generate <settings.json>");
             Console.Error.WriteLine("Usage: WinUI.CodeGen registrations <output-directory> <product.xml> <platform.xml|-> [input.winmd server.dll ...]");
+            Console.Error.WriteLine("Usage: WinUI.CodeGen resource-baseline <generated-theme-dictionary.xaml> <output.cs>");
             Console.Error.WriteLine("Usage: WinUI.CodeGen exports <input.dll> <output.txt>");
             Console.Error.WriteLine("Usage: WinUI.CodeGen contract <input.winmd> <output.txt>");
             return 2;

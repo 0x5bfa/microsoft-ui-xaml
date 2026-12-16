@@ -690,3 +690,18 @@ Build `WinUI.slnx` and try the control in an app that references the Preview SDK
 
 [New-WinUIControl.ps1](../../eng/scripts/New-WinUIControl.ps1)
 
+### Capture a control resource baseline
+
+After building `WinUI.slnx`, generate a C# list of the string keys in the built control
+dictionary and its theme dictionaries.
+
+```powershell
+msbuild src\resources\WinUI.Resources.proj /t:WriteWinUIResourceBaseline /p:Platform=x64 /p:Configuration=DebugFinal
+```
+
+The target writes `artifacts/winui/x64/DebugFinal/resources/baseline/themeresources.cs`.
+Set `WinUIResourceBaselineTheme=themeresources_perf2026` for the optimized dictionary,
+or use `Configuration=Debug` and `WinUIResourceBaselineTheme=compact_themeresources`
+for the Preview compact dictionary. Set `WinUIResourceBaselineOutput` to choose a different
+output file. The generated list can be checked into the compatibility baseline after review.
+
