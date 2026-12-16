@@ -1,0 +1,17 @@
+//////////////////////////////////////////////////////////////////////
+// Copyright (c) Microsoft Corporation.  All rights reserved.
+//
+
+#include <ntverp.h>
+#include <winver.h>
+
+#include "Resources.rc"
+
+#define VER_FILETYPE VFT_DLL
+#define VER_FILESUBTYPE VFT2_UNKNOWN
+#define VER_FILEDESCRIPTION_STR "WinUI AppAnalysis"
+#define VER_INTERNALNAME_STR     "Microsoft.Diagnostics.AppAnalysis.dll"
+#define VER_ORIGINALFILENAME_STR "Microsoft.Diagnostics.AppAnalysis.dll"
+
+
+#include "../Version.rc"

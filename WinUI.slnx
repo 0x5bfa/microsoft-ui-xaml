@@ -21,6 +21,12 @@
     </Project>
   </Folder>
   <Folder Name="/Tools/">
+    <Project Path="src/tools/AppAnalysis/Microsoft.Diagnostics.AppAnalysis.vcxproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="src/tools/AppAnalysis/AppAnalysisTool.vcxproj">
+      <Platform Project="x64" />
+    </Project>
     <Project Path="src/tools/dbgext/WinUI.DbgExt.vcxproj">
       <Platform Project="x64" />
     </Project>

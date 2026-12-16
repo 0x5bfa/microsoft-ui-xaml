@@ -1,0 +1,37 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{E62773FA-CCD5-4321-ADC2-B401D0EAE7CF}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <ConfigurationType>Application</ConfigurationType>
+  </PropertyGroup>
+  <Import Project="..\..\..\eng\build\Native.Default.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <Import Project="$(WinUIDirectory)Native.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="AppAnalysis.props" />
+  <ItemGroup>
+    <ProjectReference Include="Microsoft.Diagnostics.AppAnalysis.vcxproj" ReferenceOutputAssembly="false" LinkLibraryDependencies="false" />
+    <ClCompile Include="tool\Main.cpp;module\*.cpp;runtime\common\wil_resource.cpp" />
+    <ResourceCompile Include="tool\Main.rc" />
+  </ItemGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PreprocessorDefinitions>DR_XAML_TOOL_NAME__=$(TargetName).exe;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+    </Link>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Target Name="StageAppAnalysisReport" AfterTargets="Build">
+    <Copy SourceFiles="tool\AppAnalysisReportStylesheet.xslt" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="StageAppAnalysisDeployment" DependsOnTargets="Build">
+    <Error Condition="'$(AppAnalysisDeploymentDir)' == ''" Text="Specify AppAnalysisDeploymentDir for the AppAnalysis deployment." />
+    <ItemGroup>
+      <AppAnalysisPayload Include="$(TargetPath);$(OutDir)Microsoft.Diagnostics.AppAnalysis.dll;$(OutDir)Microsoft.Diagnostics.AppAnalysis*.winmd;$(OutDir)Microsoft-Windows-XAML-ETW.man;$(OutDir)AppAnalysisReportStylesheet.xslt" />
+    </ItemGroup>
+    <Copy SourceFiles="@(AppAnalysisPayload)" DestinationFolder="$(AppAnalysisDeploymentDir)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

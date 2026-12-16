@@ -32,6 +32,7 @@
     <PackageDownload Include="Microsoft.WindowsAppSDK.InteractiveExperiences" Version="[$(WinUIInteractiveExperiencesVersion)]" />
     <PackageDownload Include="Microsoft.WindowsAppSDK.Foundation" Version="[$(WinUIFoundationVersion)]" />
     <PackageDownload Include="Microsoft.Internal.WinUIDetails" Version="[$(WinUIWinUIDetailsVersion)]" />
+    <PackageDownload Include="Microsoft.Windows.ImplementationLibrary" Version="[$(WinUIWilVersion)]" />
     <PackageDownload Include="Microsoft.FrameworkUdk" Version="[$(WinUIFrameworkUdkVersion)]" />
     <PackageDownload Include="Microsoft.Web.WebView2" Version="[$(WinUIWebView2Version)]" />
     <PackageDownload Include="Microsoft.Windows.SDK.Contracts" Version="[$(WinUIContractsVersion)]" />

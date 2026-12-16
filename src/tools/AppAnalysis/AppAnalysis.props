@@ -1,0 +1,27 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project>
+  <Import Project="$(WinUIDirectory)Native.Code.props" />
+  <Import Project="$(WinUIRepository)eng\WinUIProductVersion.props" />
+  <PropertyGroup>
+    <OutDir>$(WinUIBin)AppAnalysis\</OutDir>
+    <AppAnalysisIdlOutput>$(WinUIOutput)obj\Microsoft.Diagnostics.AppAnalysis\idl\</AppAnalysisIdlOutput>
+    <AppAnalysisSdkInclude>$(WinUISdkRoot)Include\$(WinUISdkVersion)</AppAnalysisSdkInclude>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <!-- The WRL collection templates use dependent names accepted in MSVC's legacy mode. -->
+      <ConformanceMode>false</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <PreprocessorDefinitions>UNICODE;_UNICODE;MIDL_NS_PREFIX;_HIDE_GLOBAL_ASYNC_STATUS;WIL_SUPPRESS_PRIVATE_API_USE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions Condition="'$(WinUIDebug)' == 'true'">DBG=1;DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)runtime\common;$(ProjectDir)runtime\framework;$(ProjectDir)runtime\rules;$(ProjectDir)module;$(ProjectDir)dll;$(ProjectDir)idl;$(AppAnalysisIdlOutput);$(WinUICache)microsoft.windows.implementationlibrary\$(WinUIWilVersion)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/MP4 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>WINUI_MAJOR_VERSION=$(ProductMajorVersion);WINUI_MINOR_VERSION=$(ProductMinorVersion);WINUI_PATCH_VERSION=$(ProductPatchVersion);WINUI_BUILD_VERSION=$(ProductBuildVersion);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+    <Link>
+      <AdditionalDependencies>tdh.lib;xmllite.lib;advapi32.lib;pathcch.lib;shlwapi.lib;ole32.lib;oleaut32.lib;runtimeobject.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+</Project>
