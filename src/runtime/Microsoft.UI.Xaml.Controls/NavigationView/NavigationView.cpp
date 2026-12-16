@@ -547,6 +547,30 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         return model_from_top_container(value.try_as<Controls::NavigationViewItemBase>());
     }
 
+    Media::Animation::NavigationTransitionInfo NavigationView::recommendation(
+        Object const& previous, Object const& next, bool fromOverflow)
+    {
+        using namespace Media::Animation;
+        if (topActive && next && next != SettingsItem())
+        {
+            auto locate = [&](Object const& value)
+            {
+                return std::find_if(topItems.cbegin(), topItems.cend(),
+                    [&](auto const& entry) { return entry->model.get() == value; });
+            };
+            auto before = locate(previous);
+            auto after = locate(next);
+            if (fromOverflow || (before != topItems.cend() && after != topItems.cend() && before != after))
+            {
+                SlideNavigationTransitionInfo transition;
+                transition.Effect(fromOverflow || before < after ? SlideNavigationTransitionEffect::FromRight :
+                    SlideNavigationTransitionEffect::FromLeft);
+                return transition;
+            }
+        }
+        return EntranceNavigationTransitionInfo{};
+    }
+
     void NavigationView::replaced(Property const& key, Object const& old, Object const& next)
     {
         mux::runtime::trace_control(*this, L"NavigationView", L"OnPropertyChanged", true, key.name);
@@ -584,6 +608,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 args->item.set(next);
                 args->container.set(container);
                 args->settings = next && next == SettingsItem();
+                args->transition.set(recommendation(old, next, overflowSelection && next == *overflowSelection));
                 using Arg = Controls::NavigationViewSelectionChangedEventArgs;
                 raise<TypedEventHandler<Controls::NavigationView, Arg>>(
                     L"Microsoft.UI.Xaml.Controls.NavigationView.SelectionChanged", sender, args.as<Arg>());
@@ -637,17 +662,29 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         mux::runtime::trace_control(*this, L"NavigationView", L"OnSelectionChanged");
         auto container = ContainerFromMenuItem(value).try_as<Controls::NavigationViewItemBase>();
         auto item = container.try_as<Controls::NavigationViewItem>();
+        auto canSelect = !item || !invoked || item.SelectsOnInvoked();
+        auto fromOverflow = invoked && canSelect && item && get_self<NavigationViewItem>(item)->inTopOverflow;
         if (invoked)
         {
             auto args = make_self<NavigationViewItemInvokedEventArgs>();
             args->item.set(item && item == value ? item.Content() : value);
             args->container.set(container);
             args->settings = value && value == SettingsItem();
+            args->transition.set(recommendation(canSelect ? SelectedItem() : nullptr, value, fromOverflow));
             using Arg = Controls::NavigationViewItemInvokedEventArgs;
             raise<TypedEventHandler<Controls::NavigationView, Arg>>(
                 L"Microsoft.UI.Xaml.Controls.NavigationView.ItemInvoked", self().as<Controls::NavigationView>(), args.as<Arg>());
         }
-        if (!item || !invoked || item.SelectsOnInvoked()) SelectedItem(value);
+        if (!item || !invoked || item.SelectsOnInvoked())
+        {
+            struct Restore
+            {
+                Object const*& marker;
+                Object const* value;
+                ~Restore() { marker = value; }
+            } restore{ overflowSelection, std::exchange(overflowSelection, fromOverflow ? &value : nullptr) };
+            SelectedItem(value);
+        }
     }
 
     void NavigationView::invoke_item(Object const& value)

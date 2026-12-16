@@ -12,9 +12,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         IInspectable SelectedItem() { return item.get(); }
         Controls::NavigationViewItemBase SelectedItemContainer() { return container.get(); }
         bool IsSettingsSelected() { return settings; }
-        Media::Animation::NavigationTransitionInfo RecommendedNavigationTransitionInfo() { return nullptr; }
+        Media::Animation::NavigationTransitionInfo RecommendedNavigationTransitionInfo() { return transition.get(); }
         bool settings{};
         mux::runtime::tracker_ref<IInspectable> item{ tracking };
         mux::runtime::tracker_ref<Controls::NavigationViewItemBase> container{ tracking };
+        mux::runtime::tracker_ref<Media::Animation::NavigationTransitionInfo> transition{ tracking };
     };
 }

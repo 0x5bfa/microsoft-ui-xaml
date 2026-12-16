@@ -50,6 +50,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         float item_height();
         bool modeDirty{ true }, initialized{}, forceClosed{}, adapting{};
         uint64_t selectionGeneration{};
+        Object const* overflowSelection{};
+        Media::Animation::NavigationTransitionInfo recommendation(Object const& previous, Object const& next, bool fromOverflow);
         void trace_selection(uint64_t generation, Object const& previous, Object const& next);
         void select(Object const& value, bool invoked);
         void OnKeyDown(Input::KeyRoutedEventArgs const&) override;
