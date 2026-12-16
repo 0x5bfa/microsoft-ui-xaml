@@ -1123,6 +1123,7 @@ namespace
 
 #include "layout/GridTests.inl"
 #include "layout/GridRenderingTests.inl"
+#include "controls/ContentPresenterTests.inl"
 
     void grid_definition_markup()
     {
@@ -2553,6 +2554,7 @@ int wmain(int argc, wchar_t** argv) try
         run(L"grid-definition-maximum", [] { grid_definition_limit("VerifyMaxWidthAndMaxHeight", 50); });
     grid_rendering_tests(run);
     control_tree_tests(run);
+    content_presenter_tests(run);
     text_highlight_merge_tests(run);
     focus_selection_tests(run);
     access_key_parser_tests(run);

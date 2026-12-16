@@ -1,0 +1,11 @@
+<StackPanel
+  xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml'
+  x:Name='LayoutRoot' Background='SlateBlue'>
+  <ContentPresenter x:Name='contentPresenter1'>
+  </ContentPresenter>
+  <ContentPresenter Content='Hello' x:Name='contentPresenter2' OpticalMarginAlignment='TrimSideBearings'
+                    TextLineBounds='TrimToBaseline' TextWrapping='Wrap' LineStackingStrategy='MaxHeight' MaxLines='2' LineHeight='37.0'>
+  </ContentPresenter>
+  <Button x:Name='button1' Width='300' FontSize='50' Content='This is a CONTENT 0123456789.'>
+  </Button>
+</StackPanel>
