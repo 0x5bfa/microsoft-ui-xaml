@@ -48,6 +48,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         using Queue = UI::Dispatching::DispatcherQueue;
         using Controller = UI::Dispatching::DispatcherQueueController;
         using CoreApp = winrt::Windows::ApplicationModel::Core::CoreApplication;
+        using UISettings = winrt::Windows::UI::ViewManagement::UISettings;
+        using UIColorType = winrt::Windows::UI::ViewManagement::UIColorType;
 
         struct CoreEvents
         {
@@ -57,6 +59,42 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             CoreApp::EnteredBackground_revoker entered;
             CoreApp::LeavingBackground_revoker leaving;
             explicit CoreEvents(Queue const&);
+        };
+
+        struct AccentColors
+        {
+            UISettings settings{ nullptr };
+            event_token token{};
+
+            ~AccentColors()
+            {
+                if (settings && token.value) settings.ColorValuesChanged(token);
+            }
+
+            void update(Xaml::ResourceDictionary const& dictionary)
+            {
+                static constexpr std::pair<std::wstring_view, UIColorType> colors[]{
+                    { L"SystemAccentColor", UIColorType::Accent },
+                    { L"SystemAccentColorLight1", UIColorType::AccentLight1 },
+                    { L"SystemAccentColorLight2", UIColorType::AccentLight2 },
+                    { L"SystemAccentColorLight3", UIColorType::AccentLight3 },
+                    { L"SystemAccentColorDark1", UIColorType::AccentDark1 },
+                    { L"SystemAccentColorDark2", UIColorType::AccentDark2 },
+                    { L"SystemAccentColorDark3", UIColorType::AccentDark3 },
+                };
+                auto implementation = get_self<ResourceDictionary>(dictionary);
+                for (auto const& [key, type] : colors)
+                {
+                    winrt::Windows::UI::Color color{ 255, 255, 0, 255 };
+                    if (settings)
+                    {
+                        try { color = settings.GetColorValue(type); }
+                        catch (hresult_error const&) { /* Use the legacy fallback on platforms without accent colors. */ }
+                    }
+                    implementation->store_item(ResourceDictionary::Key::from(box_value(hstring(key))), box_value(color));
+                }
+                implementation->refresh();
+            }
         };
 
         // The last UI thread releases the process application. A worker can
@@ -91,6 +129,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             std::shared_ptr<Xaml::Application> current;
             Xaml::ResourceDictionary resources{ nullptr };
             Xaml::ResourceDictionary system{ nullptr };
+            std::unique_ptr<AccentColors> accent;
             ResourceManagerRequestedEventArgs::Manager manager{ nullptr };
             bool requestingManager{};
             bool attemptedSystemLoad{};
@@ -287,17 +326,45 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     {
         if (!state.current || state.attemptedSystemLoad) return state.system;
         state.attemptedSystemLoad = true;
-        auto resources = make<ResourceDictionary>();
-        try { resources.Source(Uri(L"ms-appx:///System/ThemeResources.xaml")); }
-        catch (hresult_error const& error)
+        try
         {
-            // A standalone host can run without the product theme payload.
-            if (error.code() == HRESULT_FROM_WIN32(ERROR_FILE_NOT_FOUND)) return nullptr;
+            auto resources = make<ResourceDictionary>();
+            auto accent = std::make_unique<AccentColors>();
+            try { accent->settings = UISettings{}; }
+            catch (hresult_error const&) { /* A standalone host may lack UISettings. */ }
+            accent->update(resources);
+            state.system = resources;
+
+            auto themes = make<ResourceDictionary>();
+            try
+            {
+                themes.Source(Uri(L"ms-appx:///System/ThemeResources.xaml"));
+                resources.MergedDictionaries().Append(themes);
+            }
+            catch (hresult_error const& error)
+            {
+                if (error.code() != HRESULT_FROM_WIN32(ERROR_FILE_NOT_FOUND)) throw;
+            }
+
+            auto queue = Queue::GetForCurrentThread();
+            if (accent->settings && queue)
+                accent->token = accent->settings.ColorValuesChanged([queue, weak = make_weak(resources)](auto const&, auto const&)
+                {
+                    queue.TryEnqueue([weak]
+                    {
+                        if (auto dictionary = weak.get(); dictionary && dictionary == state.system && state.accent)
+                            state.accent->update(dictionary);
+                    });
+                });
+            state.accent = std::move(accent);
+        }
+        catch (...)
+        {
+            state.system = nullptr;
             state.attemptedSystemLoad = false;
             throw;
         }
-        state.system = resources;
-        return resources;
+        return state.system;
     }
 
     void Application::shutdown()
