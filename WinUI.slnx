@@ -78,6 +78,11 @@
       <Build Solution="*|x86" Project="false" />
       <Build Solution="*|ARM64" Project="false" />
     </Project>
+    <Project Path="src/tests/xamlcompiler/Tests/RegressionProjects/Features/CompiledBinding/OneTimeBinding/XamlCompilerPageTest.vcxproj">
+      <Platform Project="x64" />
+      <Build Solution="*|x86" Project="false" />
+      <Build Solution="*|ARM64" Project="false" />
+    </Project>
     <Project Path="src/tests/compatibility/LegacyApp/LegacyApp.vcxproj">
       <Platform Project="x64" />
       <Build Solution="*|x86" Project="false" />

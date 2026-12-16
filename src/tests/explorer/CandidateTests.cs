@@ -176,6 +176,9 @@ public sealed class CandidateTests
     public Task IslandsSample() => Run(@"bin\WinUICppIslands\WinUICppIslands.exe", "--smoke-test");
 
     [TestMethod, TestCategory("Xbf")]
+    public Task CompiledOneTimeBinding() => Run(@"bin\XamlCompilerPageTest\XamlCompilerPageTest.exe");
+
+    [TestMethod, TestCategory("Xbf")]
     public async Task DumpIslandXbf()
     {
         var xbf = Path.Combine(Root, @"bin\WinUICppIslands\System\IslandCard.xbf");

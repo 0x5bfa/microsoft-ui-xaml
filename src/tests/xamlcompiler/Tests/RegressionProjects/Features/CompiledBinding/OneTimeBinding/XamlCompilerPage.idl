@@ -1,0 +1,9 @@
+// Copyright (c) Microsoft Corporation. Licensed under the MIT License.
+namespace CustomTypes
+{
+    runtimeclass XamlCompilerPage : Microsoft.UI.Xaml.Controls.Page
+    {
+        XamlCompilerPage();
+        String foo;
+    }
+}
