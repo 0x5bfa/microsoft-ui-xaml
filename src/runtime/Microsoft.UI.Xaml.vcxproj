@@ -14,6 +14,7 @@
     <ProjectReference Include="$(WinUIRepository)src\projection\WinUI.Projection.vcxproj" ReferenceOutputAssembly="false" LinkLibraryDependencies="false" />
   </ItemGroup>
   <Import Project="$(WinUIDirectory)Native.Code.props" />
+  <Import Project="$(WinUIRepository)eng\WinUIProductVersion.props" />
   <PropertyGroup>
     <OutDir>$(WinUICandidate)</OutDir>
     <TargetName>WinUI.Candidate</TargetName>
@@ -33,6 +34,9 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ResourceCompile Include="winrt\Version.rc">
+      <PreprocessorDefinitions>WINUI_MAJOR_VERSION=$(ProductMajorVersion);WINUI_MINOR_VERSION=$(ProductMinorVersion);WINUI_PATCH_VERSION=$(ProductPatchVersion);WINUI_BUILD_VERSION=$(ProductBuildVersion);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
     <ClCompile Include="lifetime\Lifetime.cpp">
       <PrecompiledHeader>Create</PrecompiledHeader>
       <MultiProcessorCompilation>false</MultiProcessorCompilation>

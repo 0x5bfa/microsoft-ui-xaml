@@ -1,0 +1,9 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project>
+  <PropertyGroup>
+    <ProductMajorVersion Condition="'$(ProductMajorVersion)' == ''">3</ProductMajorVersion>
+    <ProductMinorVersion Condition="'$(ProductMinorVersion)' == ''">0</ProductMinorVersion>
+    <ProductPatchVersion Condition="'$(ProductPatchVersion)' == ''">0</ProductPatchVersion>
+    <ProductBuildVersion Condition="'$(ProductBuildVersion)' == ''">0</ProductBuildVersion>
+  </PropertyGroup>
+</Project>
