@@ -30,6 +30,12 @@
     <Project Path="src/tools/DumpXbf/DumpXbf.csproj">
       <Platform Project="x64" />
     </Project>
+    <Project Path="src/tools/Xbf/Inspection/WidgetSpinner.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="src/tools/Xbf/Viewer/XbfViewer.csproj">
+      <Platform Project="x64" />
+    </Project>
   </Folder>
   <Folder Name="/Projection/">
     <Project Path="src/projection/WinUI.Metadata.vcxproj">
