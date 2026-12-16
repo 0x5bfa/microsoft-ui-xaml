@@ -26,62 +26,62 @@ namespace Simple
             {
             case 2: // FieldModifierTests.xaml line 13
                 {
-                    this.Private1 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                    this.Private1 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                 }
                 break;
             case 3: // FieldModifierTests.xaml line 14
                 {
-                    this.Private2 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                    this.Private2 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                 }
                 break;
             case 4: // FieldModifierTests.xaml line 15
                 {
-                    this.Private3 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                    this.Private3 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                 }
                 break;
             case 5: // FieldModifierTests.xaml line 16
                 {
-                    this.Public1 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                    this.Public1 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                 }
                 break;
             case 6: // FieldModifierTests.xaml line 17
                 {
-                    this.Public2 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                    this.Public2 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                 }
                 break;
             case 7: // FieldModifierTests.xaml line 18
                 {
-                    this.Public3 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                    this.Public3 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                 }
                 break;
             case 8: // FieldModifierTests.xaml line 19
                 {
-                    this.Protected1 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                    this.Protected1 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                 }
                 break;
             case 9: // FieldModifierTests.xaml line 20
                 {
-                    this.Protected2 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                    this.Protected2 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                 }
                 break;
             case 10: // FieldModifierTests.xaml line 21
                 {
-                    this.Protected3 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                    this.Protected3 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                 }
                 break;
             case 11: // FieldModifierTests.xaml line 22
                 {
-                    this.Internal1 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                    this.Internal1 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                 }
                 break;
             case 12: // FieldModifierTests.xaml line 23
                 {
-                    this.Internal2 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                    this.Internal2 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                 }
                 break;
             case 13: // FieldModifierTests.xaml line 24
                 {
-                    this.Internal3 = global::WinRT.CastExtensions.As<global::Microsoft.UI.Xaml.Controls.TextBlock>(target);
+                    this.Internal3 = (global::Microsoft.UI.Xaml.Controls.TextBlock)target;
                 }
                 break;
             default:

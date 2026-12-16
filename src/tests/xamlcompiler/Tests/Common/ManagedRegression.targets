@@ -1,0 +1,41 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+  <Import Project="$(XamlCompilerPropsAndTargetsDirectory)Microsoft.WinUI.NET.Markup.Compiler.targets" />
+  <Import Project="$(XamlCompilerPropsAndTargetsDirectory)Microsoft.UI.Xaml.Markup.Compiler.targets" />
+
+  <Target Name="CheckManagedRegressionProjection" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(WinUIRegressionProjection)ref\Microsoft.WinUI.dll')"
+           Text="Build src\tests\runtime\managed\Projection.csproj for $(Configuration)|x64 with Visual Studio MSBuild first." />
+  </Target>
+
+  <Target Name="UseManagedRegressionReferenceAssembly" BeforeTargets="MarkupCompilePass1;MarkupCompilePass2">
+    <ItemGroup>
+      <ReferencePath Remove="$(WinUIRegressionProjection)Microsoft.WinUI.dll;$(WinUIRegressionProjection)ref\Microsoft.WinUI.dll" />
+      <ReferencePath Include="$(WinUIRegressionProjection)ref\Microsoft.WinUI.dll" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="UseManagedRegressionApplicationResourceRoot" AfterTargets="GetPriIndexName"
+          Condition="'$(OutputType)' == 'WinExe' or '$(OutputType)' == 'Exe'">
+    <PropertyGroup>
+      <PriIndexName></PriIndexName>
+    </PropertyGroup>
+  </Target>
+
+  <Target Name="RecordManagedRegressionXbfMode">
+    <WriteLinesToFile File="$(IntermediateOutputPath)ManagedRegressionXbfMode.txt" Lines="DisableXbfGeneration=$(DisableXbfGeneration)"
+                      Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <FileWrites Include="$(IntermediateOutputPath)ManagedRegressionXbfMode.txt;$(IntermediateOutputPath)ManagedRegressionCompiler.stamp" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="InvalidateManagedRegressionCompilerState" BeforeTargets="MarkupCompilePass1"
+          DependsOnTargets="RecordManagedRegressionXbfMode"
+          Inputs="$(XamlCompilerExePath);$(XamlCompilerJsonTaskPath);$(IntermediateOutputPath)ManagedRegressionXbfMode.txt;$(MSBuildThisFileFullPath)"
+          Outputs="$(IntermediateOutputPath)ManagedRegressionCompiler.stamp">
+    <Delete Files="$(XamlSavedStateFilePath)" />
+    <Touch Files="$(IntermediateOutputPath)ManagedRegressionCompiler.stamp" AlwaysCreate="true" />
+  </Target>
+</Project>

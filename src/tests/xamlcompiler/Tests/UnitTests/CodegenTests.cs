@@ -8,6 +8,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace UnitTests
@@ -22,6 +23,9 @@ namespace UnitTests
     [TestClass]
     public class CodegenTests
     {
+        private static readonly Regex CompilerVersionAttribute = new Regex(
+            "(?<=GeneratedCodeAttribute\\(\"Microsoft\\.UI\\.Xaml\\.Markup\\.Compiler\",\" )\\d+\\.\\d+\\.\\d+\\.\\d+(?=\"\\))");
+
         TestHelper _testHelper;
 
         [TestInitialize]
@@ -58,7 +62,8 @@ namespace UnitTests
 
                         if (actualLine != expectedLine && !IsException(actualLine))
                         {
-                            Assert.AreEqual(expectedLine, actualLine,
+                            Assert.AreEqual(CompilerVersionAttribute.Replace(expectedLine, "<version>"),
+                                CompilerVersionAttribute.Replace(actualLine, "<version>"),
                                 $"Files are different: {diffCommand}");
                         }
 
@@ -191,7 +196,7 @@ namespace UnitTests
                 $"'{masterDir}' is not listed in {CodegenTargetsFileName}. Add it there, so that this " +
                 "test and copynewmasters.cmd agree on where its codegen is written.");
 
-            string codegenPath = Path.Combine(CodegenRoot.Value, codegenDir);
+            string codegenPath = ResolveCodegenDirectory(codegenDir, out string buildType);
 
             // Require codegen to actually be there. Without this, a project that failed to build
             // leaves an empty directory behind and the diff below passes over nothing at all,
@@ -200,7 +205,24 @@ namespace UnitTests
             Assert.IsTrue(Directory.Exists(codegenPath) && Directory.EnumerateFiles(codegenPath, "*.g.*", SearchOption.AllDirectories).Any(),
                 $"No codegen in '{codegenPath}'. Build the project behind '{masterDir}' before running this test.");
 
-            DiffCodegenFiles(codegenPath, MastersRoot.Value, masterDir, GetBuildType(BuildOutput.Value.Flavor), forbiddenLines);
+            DiffCodegenFiles(codegenPath, MastersRoot.Value, masterDir, buildType, forbiddenLines);
+        }
+
+        private static string ResolveCodegenDirectory(string codegenDir, out string buildType)
+        {
+            var output = new DirectoryInfo(TestBinDir).Parent?.Parent;
+            if (output != null)
+            {
+                string currentPath = Path.Combine(output.FullName, "obj", codegenDir);
+                if (Directory.Exists(currentPath))
+                {
+                    buildType = output.Name.StartsWith("Release", StringComparison.OrdinalIgnoreCase) ? "fre" : "chk";
+                    return currentPath;
+                }
+            }
+
+            buildType = GetBuildType(BuildOutput.Value.Flavor);
+            return Path.Combine(CodegenRoot.Value, codegenDir);
         }
 
         private const string CodegenTargetsFileName = "CodegenTargets.txt";

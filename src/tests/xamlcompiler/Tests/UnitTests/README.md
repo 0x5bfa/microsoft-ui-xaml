@@ -84,10 +84,22 @@ The script returns VSTest's exit code unchanged.
 
 ## Additional test inputs
 
-The generated-code baseline and native fixture tests require built regression
-projects. Those cases still look for a legacy `BuildOutput` tree. The unit-test
-build stages the comparison masters, and the tests report missing generated
-outputs as failures.
+Build the current C# projection, the `SimpleCS` fixture, and the unit-test
+payload for the same configuration to run the `Codegen_BasicCS` comparison.
+
+```cmd
+set Configuration=Debug
+msbuild src\tests\runtime\managed\Projection.csproj /restore /p:Configuration=%Configuration% /p:Platform=x64
+dotnet build src\tests\xamlcompiler\Tests\RegressionProjects\Basic\CSharp\Simple\SimpleCS.csproj -c %Configuration% -p:Platform=x64 -p:DisableXbfGeneration=true
+msbuild src\tests\xamlcompiler\Tests\UnitTests\XamlCompilerUnitTests.csproj /restore /p:Configuration=%Configuration% /p:Platform=x64
+src\tests\xamlcompiler\runtests.cmd /TestCaseFilter:Name=Codegen_BasicCS
+```
+
+`Codegen_BasicCS` compares the C# sources from both compiler passes with the
+checked-in masters. Use the normal `SimpleCS` build to exercise XBF generation.
+The other generated-code baseline and native fixture tests also require built
+regression projects. Cases without current generated output still look for a
+legacy `BuildOutput` tree and fail if their inputs are missing.
 
 `TestMSBuildTaskProxy` requires a separate `Microsoft.UI.Xaml.Markup.Compiler.dll`
 beside `UnitTests.dll` and reports an inconclusive result when it is absent.
