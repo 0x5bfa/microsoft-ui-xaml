@@ -54,7 +54,9 @@ static void CheckRun(string trx)
         "color-known-names", "color-unknown-name", "color-trailing-spaces", "color-leading-spaces", "color-surrounding-spaces",
         "easing-BackEase", "easing-BounceEase", "easing-CircleEase", "easing-CubicEase", "easing-ElasticEase",
         "easing-ExponentialEase", "easing-PowerEase", "easing-QuadraticEase", "easing-QuarticEase",
-        "easing-QuinticEase", "easing-SineEase" })
+        "easing-QuinticEase", "easing-SineEase",
+        "visual-transition-empty", "visual-transition-default-group", "visual-transition-to-only", "visual-transition-from-only",
+        "visual-transition-both", "visual-transition-exclusion", "visual-transition-group-fallback", "visual-transition-scoring" })
         expected.Add($"Integration (\"{name}\")");
     expected.Add("DumpArchivedXbf (\"SampleWithChecksum\",\"XBF 2.0\",\"Microsoft.UI.Xaml.Controls.Canvas\")");
     expected.Add("DumpArchivedXbf (\"SampleXbf2\",\"XBF 2.1\",\"Microsoft.UI.Xaml.Controls.RowDefinition\")");

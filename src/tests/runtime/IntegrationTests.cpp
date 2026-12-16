@@ -12,6 +12,9 @@
 #include "runtime/Microsoft.UI.Xaml.Automation.Peers/AutomationPeer/AutomationPeer.h"
 #include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.h"
 #include "runtime/Microsoft.UI.Xaml.Input/KeyboardAccelerator/AcceleratorRouting.h"
+#include "runtime/Microsoft.UI.Xaml/VisualState/VisualState.h"
+#include "runtime/Microsoft.UI.Xaml/VisualStateGroup/VisualStateGroup.h"
+#include "runtime/Microsoft.UI.Xaml/VisualStateManager/VisualStateManager.h"
 #include "WinUI.trace.g.h"
 
 #include <cstdio>
@@ -202,6 +205,58 @@ namespace
         transitions.Append(animation::EntranceThemeTransition());
         target.Transitions(transitions);
         CHECK(target.Transitions().GetAt(0).try_as<animation::EntranceThemeTransition>());
+    }
+
+    void visual_transition_tests(auto const& run)
+    {
+        using Manager = ui::implementation::VisualStateManager;
+        using Storyboard = media::Animation::Storyboard;
+        struct Rule { int group; wchar_t const* from; wchar_t const* to; };
+        struct Query { int group, from, to, expected; };
+        auto verify = [](std::initializer_list<Rule> rules, std::initializer_list<Query> queries)
+        {
+            for (auto [groupIndex, from, to, expected] : queries)
+            {
+                controls::Button root;
+                auto groups = ui::VisualStateManager::GetVisualStateGroups(root);
+                for (int index = 0; index < 3; ++index)
+                {
+                    ui::VisualStateGroup group;
+                    for (auto name : { L"State0", L"State1", L"State2" })
+                    {
+                        ui::VisualState state;
+                        get_self<ui::implementation::VisualState>(state)->name = name;
+                        group.States().Append(state);
+                    }
+                    groups.Append(group);
+                }
+
+                std::vector<Storyboard> storyboards;
+                for (auto const& rule : rules)
+                {
+                    ui::VisualTransition transition;
+                    transition.From(rule.from);
+                    transition.To(rule.to);
+                    Storyboard storyboard;
+                    storyboard.Duration(ui::DurationHelper::FromTimeSpan(std::chrono::seconds(30)));
+                    transition.Storyboard(storyboard);
+                    groups.GetAt(rule.group).Transitions().Append(transition);
+                    storyboards.push_back(storyboard);
+                }
+
+                auto group = groups.GetAt(groupIndex);
+                auto manager = make_self<Manager>();
+                auto before = group.States().GetAt(from);
+                CHECK(manager->GoToStateCore(root, root, before.Name(), group, before, false));
+                auto after = group.States().GetAt(to);
+                CHECK(manager->GoToStateCore(root, root, after.Name(), group, after, true));
+                auto data = get_self<ui::implementation::VisualStateGroup>(group);
+                auto selected = data->running.get();
+                data->stop();
+                CHECK(selected == (expected < 0 ? nullptr : storyboards.at(expected)));
+            }
+        };
+#include "animation/VisualTransitionLookupTests.inl"
     }
 
     void coordinate_space()
@@ -1950,6 +2005,7 @@ int wmain(int argc, wchar_t** argv) try
     run(L"hit-test-fixture", hit_test_fixture);
     run(L"easing-samples", easing_samples);
     easing_function_tests(run);
+    visual_transition_tests(run);
     run(L"archived-xbf", archived_xbf);
     run(L"embedded-xbf", embedded_xbf);
     run(L"xaml-literal-compatibility", xaml_literal_compatibility);
