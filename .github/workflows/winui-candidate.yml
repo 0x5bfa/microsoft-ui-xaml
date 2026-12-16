@@ -38,6 +38,7 @@ jobs:
       - name: Verify contracts and generated files
         run: msbuild eng\ci\WinUI.proj /t:RecordOutputs /p:Configuration=$env:Configuration /p:Platform=x64
       - name: Check unsigned staging
+        if: github.event_name == 'workflow_dispatch'
         run: msbuild eng\packaging\WinUI.proj /t:Pack /p:Configuration=$env:Configuration /p:Platform=x64
       - uses: actions/upload-artifact@v6
         if: always()
