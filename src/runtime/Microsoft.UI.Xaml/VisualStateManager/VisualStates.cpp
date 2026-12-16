@@ -84,7 +84,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 
     bool Manager::GoToState(Control const& control, hstring const& name, bool transitions)
     {
-        if (!control) throw hresult_invalid_argument();
+        if (!control) throw hresult_error(E_POINTER);
         return get_self<FrameworkElement>(control.as<Xaml::FrameworkElement>())->go_to_state(name, transitions);
     }
 
