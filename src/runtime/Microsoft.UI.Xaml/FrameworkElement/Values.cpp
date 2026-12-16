@@ -288,6 +288,7 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
         if (!owner || busy) return;
         busy = true;
         struct Reset { bool& value; ~Reset() { value = false; } } reset{ busy };
+        sourceUpdatePending = false;
         disconnect();
         auto binding = definition.get();
         auto data = get_self<Binding>(binding);
@@ -335,12 +336,39 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
         owner.SetValue(dp, value);
     }
 
+    void BindingExpression::configure_source_trigger(Source const& owner)
+    {
+        using Trigger = Data::UpdateSourceTrigger;
+        sourceTrigger = definition.get().UpdateSourceTrigger();
+        auto const& key = descriptor(dp);
+        if (sourceTrigger == Trigger::Default && key.owner == L"Microsoft.UI.Xaml.Controls.TextBox" && key.name == L"Text")
+            sourceTrigger = Trigger::LostFocus;
+        if (sourceTrigger != Trigger::LostFocus) return;
+
+        auto element = owner.try_as<Xaml::UIElement>();
+        if (!element) throw hresult_error(E_FAIL);
+        lostFocus = element.LostFocus(auto_revoke, [weak = public_weak<BindingExpression>()]
+            (auto const& sender, Xaml::RoutedEventArgs const& args)
+        {
+            if (!args || args.OriginalSource() != sender) return;
+            if (auto self = weak.get(); self && self->sourceUpdatePending) self->UpdateSource();
+        });
+    }
+
+    void BindingExpression::target_changed()
+    {
+        using Trigger = Data::UpdateSourceTrigger;
+        if (sourceTrigger == Trigger::LostFocus) sourceUpdatePending = true;
+        else if (sourceTrigger != Trigger::Explicit) UpdateSource();
+    }
+
     void BindingExpression::UpdateSource()
     {
         auto binding = definition.get();
         if (busy || !resolved || binding.Mode() != Data::BindingMode::TwoWay) return;
         auto owner = target.get();
         if (!owner) return;
+        sourceUpdatePending = false;
         busy = true;
         struct Reset { bool& value; ~Reset() { value = false; } } reset{ busy };
         auto value = owner.GetValue(dp);
@@ -380,6 +408,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         auto owner = get_strong().as<Xaml::DependencyObject>();
         if (!binding || !key.writable || !key.applies(owner)) throw hresult_invalid_argument();
         auto expr = make_self<Expr>(owner, dp, binding, parent);
+        expr->configure_source_trigger(owner);
         if (auto previous = GetBindingExpression(dp)) get_self<Expr>(previous)->detach();
         bindings.try_emplace(&key, tracking).first->second.set(expr.as<Expression>());
         expr->refresh();
@@ -410,7 +439,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         auto binding = expression.ParentBinding();
         if (!clear && binding.Mode() == Data::BindingMode::TwoWay)
         {
-            if (binding.UpdateSourceTrigger() != Data::UpdateSourceTrigger::Explicit) impl->UpdateSource();
+            impl->target_changed();
             return;
         }
         impl->detach();

@@ -25,9 +25,11 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
         weak_ref<Source> relative;
         Data::Binding ParentBinding() { return definition.get(); }
         void UpdateSource();
+        void configure_source_trigger(Source const& owner);
+        void target_changed();
         void refresh();
         void disconnect() noexcept;
-        void detach() noexcept { disconnect(); target = {}; }
+        void detach() noexcept { lostFocus.revoke(); disconnect(); target = {}; }
         bool busy{};
         weak_ref<Source> target;
         weak_ref<Element> templatedParent;
@@ -80,6 +82,9 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
         static Value evaluate(Value, std::wstring_view);
         bool step(Value&, std::wstring_view&, bool);
         bool resolved{};
+        bool sourceUpdatePending{};
+        Data::UpdateSourceTrigger sourceTrigger{};
+        Xaml::UIElement::LostFocus_revoker lostFocus;
         std::vector<std::unique_ptr<Subscription>> subscriptions;
     };
 }
