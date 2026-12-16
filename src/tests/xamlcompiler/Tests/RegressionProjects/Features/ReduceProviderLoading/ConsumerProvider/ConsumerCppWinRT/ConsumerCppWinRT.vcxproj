@@ -6,21 +6,10 @@
     <ProjectGuid>{820d89ee-edba-4d16-9790-cfcd5b8e0700}</ProjectGuid>
     <ProjectName>ConsumerCppWinRT</ProjectName>
     <RootNamespace>ConsumerCppWinRT</RootNamespace>
-    <!--
-      Win32 desktop app model. AppContainerApplication=false is what makes the produced
-      binary a desktop app; the AppContainer ("WinUI 3 in UWP") app model is not supported.
-      ApplicationType selects the C++ toolset flavor that provides WinRT metadata, XAML and
-      MSIX support - it is required by every C++/WinRT XAML project in this repo and does
-      not by itself imply an app container.
-    -->
     <AppContainerApplication>false</AppContainerApplication>
-    <DesktopCompatible>true</DesktopCompatible>
-    <ApplicationType>Windows Store</ApplicationType>
-    <ApplicationTypeRevision>10.0</ApplicationTypeRevision>
   </PropertyGroup>
 
-  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
-  <Import Project="$(CommonFilesPath)AppPreamble.cpp.props" />
+  <Import Project="..\..\..\..\..\Common\NativeRegression.props" />
 
   <!-- This project verifies the `DoNotGenerateOtherProviders` flag and `AddOtherProvider()` API -->
   <PropertyGroup>
@@ -72,8 +61,9 @@
   <ItemGroup>
     <ProjectReference Include="..\ProviderCppWinRT\ProviderCppWinRT.vcxproj">
       <Project>{546b18a4-cd9c-4a2c-a2be-33a42e9b90a6}</Project>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
     </ProjectReference>
   </ItemGroup>
 
-  <Import Project="$(CommonFilesPath)AppPostamble.cpp.props" />
+  <Import Project="..\..\..\..\..\Common\NativeRegression.targets" />
 </Project>

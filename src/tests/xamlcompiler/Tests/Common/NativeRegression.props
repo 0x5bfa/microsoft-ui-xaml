@@ -1,7 +1,7 @@
 <!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
 <Project>
   <PropertyGroup>
-    <ConfigurationType>Application</ConfigurationType>
+    <ConfigurationType Condition="'$(ConfigurationType)' == ''">Application</ConfigurationType>
   </PropertyGroup>
   <Import Project="..\..\..\..\..\eng\build\Native.Default.props" />
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
@@ -11,7 +11,9 @@
 
   <PropertyGroup>
     <TargetName>$(RootNamespace)</TargetName>
-    <OutputType>exe</OutputType>
+    <OutputType Condition="'$(ConfigurationType)' == 'Application'">exe</OutputType>
+    <OutputType Condition="'$(ConfigurationType)' == 'DynamicLibrary'">winmdobj</OutputType>
+    <PriIndexName Condition="'$(ConfigurationType)' == 'DynamicLibrary'">$(RootNamespace)</PriIndexName>
     <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
     <CppWinRTBuild>$(WinUICache)microsoft.windows.cppwinrt\$(WinUICppWinRTVersion)\build\native\</CppWinRTBuild>
     <CppWinRTOptimized>true</CppWinRTOptimized>
@@ -58,7 +60,7 @@
       <HeaderFileName>nul</HeaderFileName>
     </Midl>
     <Link>
-      <SubSystem>Windows</SubSystem>
+      <SubSystem Condition="'$(ConfigurationType)' == 'Application'">Windows</SubSystem>
     </Link>
     <Manifest>
       <AdditionalManifestFiles>$(WinUIRepository)src\samples\Candidate\Platform.manifest;%(AdditionalManifestFiles)</AdditionalManifestFiles>

@@ -24,12 +24,19 @@
   <Target Name="RecordNativeRegressionXamlMode">
     <MakeDir Directories="$(IntDir)" />
     <WriteLinesToFile File="$(IntDir)XamlMode.txt"
-                      Lines="DisableXbfGeneration=$(DisableXbfGeneration);Features=$(NativeRegressionXamlFeatures);CodeGeneration=$(XamlCodeGenerationControlFlags)"
+                      Lines="DisableXbfGeneration=$(DisableXbfGeneration);Features=$(NativeRegressionXamlFeatures);CodeGeneration=$(XamlCodeGenerationControlFlags);PriIndexName=$(PriIndexName)"
                       Overwrite="true" WriteOnlyWhenDifferent="true" />
   </Target>
 
-  <Target Name="InvalidateNativeRegressionXaml" DependsOnTargets="RecordNativeRegressionXamlMode"
-          Inputs="$(IntDir)XamlMode.txt;$(WinUITools)XamlCompiler.exe;$(WinUITools)x64\GenXbf.dll;$(MSBuildAllProjects)"
+  <Target Name="ResolveNativeRegressionXamlReferences" DependsOnTargets="GetCppWinRTProjectWinMDReferences">
+    <ItemGroup>
+      <NativeRegressionProjectWinMD Include="@(CppWinRTDynamicProjectWinMDReferences->'%(WinMDPath)')" />
+      <NativeRegressionXamlReference Include="@(NativeRegressionProjectWinMD->Distinct())" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="InvalidateNativeRegressionXaml" DependsOnTargets="RecordNativeRegressionXamlMode;ResolveNativeRegressionXamlReferences"
+          Inputs="$(IntDir)XamlMode.txt;$(WinUITools)XamlCompiler.exe;$(WinUITools)x64\GenXbf.dll;$(MSBuildAllProjects);@(NativeRegressionProjectWinMD)"
           Outputs="$(IntDir)XamlCompiler.stamp">
     <Delete Files="$(IntDir)XamlSaveState.xml" />
     <Touch Files="$(IntDir)XamlCompiler.stamp" AlwaysCreate="true" />
@@ -45,7 +52,7 @@
     <MakeDir Directories="$(IntDir);$(GeneratedFilesDir)" />
     <InputSerializer JsonFilePath="$(IntDir)XamlPass%(NativeRegressionMarkupPass.Identity).json"
                      IsPass1="%(NativeRegressionMarkupPass.IsPass1)" LocalAssembly="%(NativeRegressionMarkupPass.LocalAssembly)"
-                     ProjectPath="$(MSBuildProjectFullPath)" ProjectName="$(RootNamespace)" RootNamespace="$(RootNamespace)"
+                     ProjectPath="$(MSBuildProjectFullPath)" ProjectName="$(RootNamespace)" RootNamespace="$(RootNamespace)" PriIndexName="$(PriIndexName)"
                      Language="CppWinRT" LanguageSourceExtension=".cpp" OutputType="$(OutputType)" TargetFileName="$(TargetFileName)"
                      OutputPath="$(GeneratedFilesDir)" BuildConfiguration="$(Configuration)" XamlPlatform="UWP"
                      ReferenceAssemblies="@(NativeRegressionXamlReference)" ReferenceAssemblyPaths="@(NativeRegressionReferencePath)"
