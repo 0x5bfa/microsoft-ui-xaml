@@ -52,12 +52,11 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             for (auto const& item : values) next.push_back(reference(item));
             items.swap(next);
         }
+        void add_caster(Element const&);
+        void remove_caster(Element const&) noexcept;
     private:
-        static weak_ref<Element> reference(Element const& item)
-        {
-            if (!item) throw hresult_invalid_argument();
-            return make_weak(item);
-        }
+        weak_ref<Element> reference(Element const& item) const;
         List items;
+        List casters;
     };
 }

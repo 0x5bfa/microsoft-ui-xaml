@@ -3,6 +3,8 @@
 
 #include "Runtime.h"
 #include "runtime/Microsoft.UI.Xaml.Data/BindingExpression/BindingExpression.h"
+#include "runtime/Microsoft.UI.Xaml.Media/ThemeShadow/ShadowReceivers.h"
+#include "runtime/Microsoft.UI.Xaml/UIElement/UIElement.h"
 #include "DependencyObject.h"
 
 namespace winrt::Microsoft::UI::Xaml::implementation
@@ -74,17 +76,34 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             source == Source::Inherited ? initial(key) : effective(key, Source(int(source) - 1));
         bool different = !key.equal(old, next);
         if (different) replacing(key, old, next);
-        if (!value) layer.erase(&key);
-        else
+        Xaml::UIElementWeakCollection previousReceivers{ nullptr }, newReceivers{ nullptr };
+        Visual caster{ nullptr };
+        if (different && &key == &UIElement::ShadowDescriptor)
         {
-            auto [entry, inserted] = layer.try_emplace(&key, tracking);
-            try { entry->second.set(normalized); }
-            catch (...)
+            caster = pin.as<Visual>();
+            previousReceivers = shadow_receivers(old.try_as<Media::ThemeShadow>());
+            newReceivers = add_shadow_caster(next.try_as<Media::ThemeShadow>(), caster);
+        }
+        try
+        {
+            if (!value) layer.erase(&key);
+            else
             {
-                if (inserted) layer.erase(entry);
-                throw;
+                auto [entry, inserted] = layer.try_emplace(&key, tracking);
+                try { entry->second.set(normalized); }
+                catch (...)
+                {
+                    if (inserted) layer.erase(entry);
+                    throw;
+                }
             }
         }
+        catch (...)
+        {
+            remove_shadow_caster(newReceivers, caster);
+            throw;
+        }
+        if (previousReceivers) remove_shadow_caster(previousReceivers, caster);
         if (different) notify(key, property(key), old, next);
     }
 
