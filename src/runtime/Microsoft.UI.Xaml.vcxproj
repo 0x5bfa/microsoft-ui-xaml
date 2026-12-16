@@ -19,6 +19,7 @@
     <OutDir>$(WinUICandidate)</OutDir>
     <TargetName>WinUI.Candidate</TargetName>
     <XamlEtwOutput>$(IntDir)etw\</XamlEtwOutput>
+    <WinUIVersionDebugFlag Condition="'$(Configuration)' == 'Debug' or '$(Configuration)' == 'DebugFinal'">WINUI_DEBUG_VERSION;</WinUIVersionDebugFlag>
   </PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile>
@@ -40,7 +41,8 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ResourceCompile Include="winrt\Version.rc">
-      <PreprocessorDefinitions>WINUI_MAJOR_VERSION=$(ProductMajorVersion);WINUI_MINOR_VERSION=$(ProductMinorVersion);WINUI_PATCH_VERSION=$(ProductPatchVersion);WINUI_BUILD_VERSION=$(ProductBuildVersion);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>$(WinUIVersionDebugFlag)WINUI_MAJOR_VERSION=$(ProductMajorVersion);WINUI_MINOR_VERSION=$(ProductMinorVersion);WINUI_PATCH_VERSION=$(ProductPatchVersion);WINUI_BUILD_VERSION=$(ProductBuildVersion);%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ResourceCompile>
     <ResourceCompile Include="$(XamlEtwOutput)Microsoft-Windows-XAML-ETW.rc">
       <AdditionalIncludeDirectories>$(XamlEtwOutput);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
@@ -87,6 +89,27 @@
     <Exec WorkingDirectory="$(XamlEtwOutput)" Command="&quot;$(WinUISdkBin)mc.exe&quot; -um -p Trace &quot;$(XamlEtwManifest)&quot;" />
     <ItemGroup>
       <FileWrites Include="$(XamlEtwOutput)Microsoft-Windows-XAML-ETW.h;$(XamlEtwOutput)Microsoft-Windows-XAML-ETW.rc;$(XamlEtwOutput)Microsoft-Windows-XAML-ETWTEMP.BIN;$(XamlEtwOutput)MSG00001.bin" />
+    </ItemGroup>
+  </Target>
+  <Target Name="GenerateWinUIVersionRevision" BeforeTargets="ResourceCompile">
+    <PropertyGroup>
+      <_WinUIVersionRevision>$(SourceRevisionId)</_WinUIVersionRevision>
+    </PropertyGroup>
+    <Exec Condition="'$(_WinUIVersionRevision)' == ''" Command="git rev-parse HEAD"
+          WorkingDirectory="$(WinUIRepository)" ConsoleToMsBuild="true" IgnoreExitCode="true"
+          StandardOutputImportance="Low" StandardErrorImportance="Low">
+      <Output TaskParameter="ConsoleOutput" PropertyName="_WinUIVersionGitOutput" />
+      <Output TaskParameter="ExitCode" PropertyName="_WinUIVersionGitExitCode" />
+    </Exec>
+    <PropertyGroup>
+      <_WinUIVersionRevision Condition="'$(_WinUIVersionGitExitCode)' == '0'">$(_WinUIVersionGitOutput)</_WinUIVersionRevision>
+      <_WinUIVersionRevisionDefine Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('$(_WinUIVersionRevision)', '^[0-9a-fA-F]{7,64}$'))">#define WINUI_SOURCE_REVISION_ID &quot;$(_WinUIVersionRevision)&quot;</_WinUIVersionRevisionDefine>
+    </PropertyGroup>
+    <MakeDir Directories="$(IntDir)" />
+    <WriteLinesToFile File="$(IntDir)WinUIVersionRevision.h" Lines="$(_WinUIVersionRevisionDefine)"
+                      Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <FileWrites Include="$(IntDir)WinUIVersionRevision.h" />
     </ItemGroup>
   </Target>
   <Target Name="PublishRuntimeObjects" AfterTargets="Build">
