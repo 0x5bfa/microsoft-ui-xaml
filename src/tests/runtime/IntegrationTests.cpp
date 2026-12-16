@@ -260,6 +260,85 @@ namespace
 #include "animation/VisualTransitionLookupTests.inl"
     }
 
+    void adaptive_qualifier_tests(auto const& run)
+    {
+        using Manager = ui::implementation::VisualStateManager;
+        struct Threshold { wchar_t const* name; double width, height; };
+        auto create_group = [](controls::Grid const& root, std::initializer_list<Threshold> thresholds)
+        {
+            ui::VisualStateGroup group;
+            for (auto const& threshold : thresholds)
+            {
+                ui::VisualState state;
+                get_self<ui::implementation::VisualState>(state)->name = threshold.name;
+                ui::AdaptiveTrigger trigger;
+                trigger.MinWindowWidth(threshold.width);
+                trigger.MinWindowHeight(threshold.height);
+                state.StateTriggers().Append(trigger);
+                group.States().Append(state);
+            }
+            Manager::GetVisualStateGroups(root).Append(group);
+            return group;
+        };
+        auto expect = [](ui::VisualStateGroup const& group, wchar_t const* name)
+        {
+            auto current = group.CurrentState();
+            CHECK(current && current.Name() == name);
+        };
+
+        run(L"adaptive-qualifier-shared-context", [&]
+        {
+            controls::Grid root;
+            auto first = create_group(root, { { L"State1", 100, 0 }, { L"State2", 200, 0 } });
+            auto second = create_group(root, { { L"State1", 100, 0 }, { L"State2", 200, 0 } });
+            auto empty = create_group(root, {});
+            Host host({ 200, 0 });
+            host.content(root);
+            host.render();
+            expect(first, L"State2");
+            expect(second, L"State2");
+            CHECK(!empty.CurrentState());
+            host.resize({ 150, 0 }, 1);
+            host.render();
+            expect(first, L"State1");
+            expect(second, L"State1");
+            CHECK(!empty.CurrentState());
+        });
+        run(L"adaptive-qualifier-min-width", [&]
+        {
+            controls::Grid root;
+            auto group = create_group(root, { { L"State1", 100, 0 }, { L"State2", 200, 0 }, { L"State3", 300, 0 } });
+            Host host({ 300, 0 });
+            host.content(root);
+            host.render();
+            expect(group, L"State3");
+            host.resize({ 200, 0 }, 1);
+            host.render();
+            expect(group, L"State2");
+        });
+        run(L"adaptive-qualifier-min-height", [&]
+        {
+            controls::Grid root;
+            auto group = create_group(root, { { L"State1", 0, 100 }, { L"State2", 0, 200 }, { L"State3", 0, 300 } });
+            Host host({ 0, 300 });
+            host.content(root);
+            host.render();
+            expect(group, L"State3");
+            host.resize({ 0, 200 }, 1);
+            host.render();
+            expect(group, L"State2");
+        });
+        run(L"adaptive-qualifier-width-height", [&]
+        {
+            controls::Grid root;
+            auto group = create_group(root, { { L"State1", 100, 200 }, { L"State2", 100, 300 } });
+            Host host({ 100, 500 });
+            host.content(root);
+            host.render();
+            expect(group, L"State2");
+        });
+    }
+
     void access_key_parser_tests(auto const& run)
     {
         using AccessKeys = ui::Input::implementation::AccessKeyManager;
@@ -2037,6 +2116,7 @@ int wmain(int argc, wchar_t** argv) try
     run(L"easing-samples", easing_samples);
     easing_function_tests(run);
     visual_transition_tests(run);
+    adaptive_qualifier_tests(run);
     access_key_parser_tests(run);
     run(L"archived-xbf", archived_xbf);
     run(L"embedded-xbf", embedded_xbf);

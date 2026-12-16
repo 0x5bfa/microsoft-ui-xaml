@@ -57,6 +57,7 @@ static void CheckRun(string trx)
         "easing-QuinticEase", "easing-SineEase",
         "visual-transition-empty", "visual-transition-default-group", "visual-transition-to-only", "visual-transition-from-only",
         "visual-transition-both", "visual-transition-exclusion", "visual-transition-group-fallback", "visual-transition-scoring",
+        "adaptive-qualifier-shared-context", "adaptive-qualifier-min-width", "adaptive-qualifier-min-height", "adaptive-qualifier-width-height",
         "access-key-parser-empty", "access-key-parser-unicode-case", "access-key-parser-invalid-sequences",
         "access-key-parser-invalid-characters", "access-key-parser-single-character", "access-key-parser-multiple-characters",
         "access-key-parser-east-asian" })
