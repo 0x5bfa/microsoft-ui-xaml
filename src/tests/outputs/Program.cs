@@ -50,7 +50,10 @@ static void CheckRun(string trx)
         expected.Add($"Core (\"{name}\")");
     foreach (var name in new[] { "values", "layout", "input", "automation", "controls", "roots", "path-fixture",
         "nested-style-fixture", "hit-test-fixture", "easing-samples", "archived-xbf", "embedded-xbf", "xaml-literal-compatibility",
-        "platform-enum-markup", "tab-selection", "flyout-light-dismiss", "navigation-overflow" })
+        "platform-enum-markup", "tab-selection", "flyout-light-dismiss", "navigation-overflow",
+        "easing-BackEase", "easing-BounceEase", "easing-CircleEase", "easing-CubicEase", "easing-ElasticEase",
+        "easing-ExponentialEase", "easing-PowerEase", "easing-QuadraticEase", "easing-QuarticEase",
+        "easing-QuinticEase", "easing-SineEase" })
         expected.Add($"Integration (\"{name}\")");
     expected.Add("DumpArchivedXbf (\"SampleWithChecksum\",\"XBF 2.0\",\"Microsoft.UI.Xaml.Controls.Canvas\")");
     expected.Add("DumpArchivedXbf (\"SampleXbf2\",\"XBF 2.1\",\"Microsoft.UI.Xaml.Controls.RowDefinition\")");

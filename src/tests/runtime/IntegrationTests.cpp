@@ -17,6 +17,7 @@
 #include <cstdio>
 #include <fstream>
 #include <iterator>
+#include <limits>
 #include <thread>
 #include <barrier>
 #include <shcore.h>
@@ -801,6 +802,50 @@ namespace
             }
         };
 #include "EasingSamples.inl"
+    }
+
+    void easing_function_tests(auto const& run)
+    {
+        namespace animation = media::Animation;
+        using animation::EasingMode;
+        using Limits = std::numeric_limits<double>;
+        auto nan = Limits::quiet_NaN();
+        auto infinity = Limits::infinity();
+        struct Sample { double time, in, out, inOut; };
+
+        auto verify_modes = [](auto const& easing)
+        {
+            CHECK(easing.EasingMode() == EasingMode::EaseOut);
+            for (auto mode : { EasingMode::EaseInOut, EasingMode::EaseIn, EasingMode::EaseOut })
+            {
+                easing.EasingMode(mode);
+                CHECK(easing.EasingMode() == mode);
+            }
+        };
+        auto verify = [](char const* name, auto const& easing, std::initializer_list<Sample> samples)
+        {
+            for (auto [mode, expected_value] : { std::pair{ EasingMode::EaseIn, &Sample::in },
+                std::pair{ EasingMode::EaseOut, &Sample::out }, std::pair{ EasingMode::EaseInOut, &Sample::inOut } })
+            {
+                easing.EasingMode(mode);
+                for (auto const& sample : samples)
+                {
+                    auto expected = sample.*expected_value;
+                    auto actual = easing.Ease(sample.time);
+                    // Preserve the archived EasingFunctionTestBase comparison.
+                    bool same = (std::isnan(expected) && std::isnan(actual)) ||
+                        (std::isinf(expected) && std::isinf(actual)) ||
+                        (std::abs(expected) - std::abs(actual) < 0.00001);
+                    if (!same)
+                    {
+                        std::fprintf(stderr, "%s at %.17g in mode %d: expected %.17g, got %.17g\n",
+                            name, sample.time, static_cast<int>(mode), expected, actual);
+                        CHECK(false);
+                    }
+                }
+            }
+        };
+#include "animation/EasingFunctionTests.inl"
     }
 
     void archived_xbf()
@@ -1864,6 +1909,7 @@ int wmain(int argc, wchar_t** argv) try
     run(L"nested-style-fixture", nested_style_fixture);
     run(L"hit-test-fixture", hit_test_fixture);
     run(L"easing-samples", easing_samples);
+    easing_function_tests(run);
     run(L"archived-xbf", archived_xbf);
     run(L"embedded-xbf", embedded_xbf);
     run(L"xaml-literal-compatibility", xaml_literal_compatibility);
