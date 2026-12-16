@@ -46,7 +46,7 @@ static void CheckRun(string trx)
     {
         "Sample", "IslandsSample", "DumpIslandXbf", "ManagedIndexes", "ChannelSpecificMembers", "NativeDescriptors", "IncrementalGeneration", "InvalidInputsAreAtomic"
     };
-    foreach (var name in new[] { "values", "factories", "ownership", "brushes", "tracker", "deferred" })
+    foreach (var name in new[] { "values", "appbar-button-properties", "factories", "ownership", "brushes", "tracker", "deferred" })
         expected.Add($"Core (\"{name}\")");
     foreach (var name in new[] { "values", "layout", "input", "automation", "controls", "roots", "path-fixture",
         "nested-style-fixture", "hit-test-fixture", "easing-samples", "archived-xbf", "tab-selection", "flyout-light-dismiss",

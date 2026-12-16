@@ -99,6 +99,8 @@ namespace mux::runtime::commanding
         }
         if (!command) return;
         if (target.XamlRoot()) validate_for_tree(command);
+        // Bind before presentation changes can synthesize a shortcut tooltip.
+        if (empty(Tips::GetToolTip(target))) bind_property(command, L"Description", target, Tips::ToolTipProperty());
         if (label && empty(target.ReadLocalValue(label))) bind_property(command, L"Label", target, label);
         if (icon && !target.ReadLocalValue(icon).try_as<xaml::Controls::IconElement>())
             bind_property(command, L"IconSource", target, icon, make<CommandConverter>());
@@ -106,6 +108,5 @@ namespace mux::runtime::commanding
             bind_property(command, L"KeyboardAccelerators", target, accelerators::collection_property(), make<CommandConverter>());
         if (target.AccessKey().empty()) bind_property(command, L"AccessKey", target, xaml::UIElement::AccessKeyProperty());
         if (AP::GetHelpText(target).empty()) bind_property(command, L"Description", target, AP::HelpTextProperty());
-        if (empty(Tips::GetToolTip(target))) bind_property(command, L"Description", target, Tips::ToolTipProperty());
     }
 }

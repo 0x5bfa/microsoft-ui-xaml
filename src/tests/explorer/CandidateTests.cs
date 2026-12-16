@@ -41,6 +41,7 @@ public sealed class CandidateTests
 
     [TestMethod]
     [DataRow("values")]
+    [DataRow("appbar-button-properties")]
     [DataRow("factories")]
     [DataRow("ownership")]
     [DataRow("brushes")]

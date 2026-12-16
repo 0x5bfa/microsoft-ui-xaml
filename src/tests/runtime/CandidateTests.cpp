@@ -104,6 +104,89 @@ namespace
         CHECK(calls == 3 && !button.Flyout());
     }
 
+    // Ported from the AppBarButtonIntegrationTests property and command cases.
+    void appbar_button_properties()
+    {
+        namespace input = xaml::Input;
+        namespace system = winrt::Windows::System;
+        using Automation = xaml::Automation::AutomationProperties;
+        using ToolTips = controls::ToolTipService;
+
+        auto shortcut = [](system::VirtualKey key, system::VirtualKeyModifiers modifiers)
+        {
+            input::KeyboardAccelerator accelerator;
+            accelerator.Key(key);
+            accelerator.Modifiers(modifiers);
+            return accelerator;
+        };
+
+        controls::AppBarButton button;
+        CHECK(button.Label().empty());
+        button.Label(L"label");
+        CHECK(button.Label() == L"label");
+        CHECK(!button.Icon());
+        for (auto const& icon : { controls::SymbolIcon().as<controls::IconElement>(),
+                                  controls::FontIcon().as<controls::IconElement>(),
+                                  controls::PathIcon().as<controls::IconElement>(),
+                                  controls::BitmapIcon().as<controls::IconElement>() })
+        {
+            button.Icon(icon);
+            CHECK(button.Icon() == icon);
+        }
+
+        auto ctrlA = shortcut(system::VirtualKey::A, system::VirtualKeyModifiers::Control);
+        button.KeyboardAccelerators().Append(ctrlA);
+        CHECK(button.KeyboardAcceleratorTextOverride() == L"Ctrl+A");
+        controls::AppBarButton customShortcut;
+        customShortcut.KeyboardAcceleratorTextOverride(L"Custom keyboard accelerator text");
+        customShortcut.KeyboardAccelerators().Append(shortcut(system::VirtualKey::A, system::VirtualKeyModifiers::Control));
+        CHECK(customShortcut.KeyboardAcceleratorTextOverride() == L"Custom keyboard accelerator text");
+
+        input::XamlUICommand command;
+        controls::SymbolIconSource iconSource;
+        iconSource.Symbol(controls::Symbol::Favorite);
+        command.Label(L"Label");
+        command.IconSource(iconSource);
+        command.KeyboardAccelerators().Append(shortcut(system::VirtualKey::F, system::VirtualKeyModifiers::Control));
+        command.AccessKey(L"F");
+        command.Description(L"Description");
+
+        controls::AppBarButton bound;
+        bound.Command(command);
+        CHECK(bound.Label() == L"Label");
+        auto boundIcon = bound.Icon().try_as<controls::IconSourceElement>();
+        CHECK(boundIcon);
+        auto boundSource = boundIcon.IconSource().try_as<controls::SymbolIconSource>();
+        CHECK(boundSource && boundSource.Symbol() == controls::Symbol::Favorite);
+        auto shortcuts = bound.KeyboardAccelerators();
+        CHECK(shortcuts.Size() == 1);
+        CHECK(shortcuts.GetAt(0).Key() == system::VirtualKey::F);
+        CHECK(shortcuts.GetAt(0).Modifiers() == system::VirtualKeyModifiers::Control);
+        CHECK(bound.AccessKey() == L"F");
+        CHECK(Automation::GetHelpText(bound) == L"Description");
+        CHECK(winrt::unbox_value_or<winrt::hstring>(ToolTips::GetToolTip(bound), {}) == L"Description");
+        bound.Command(nullptr);
+        CHECK(bound.Label().empty() && !bound.Icon());
+        CHECK(bound.KeyboardAccelerators().Size() == 0 && bound.AccessKey().empty());
+        CHECK(Automation::GetHelpText(bound).empty() && !ToolTips::GetToolTip(bound));
+
+        controls::AppBarButton local;
+        controls::SymbolIcon localIcon;
+        localIcon.Symbol(controls::Symbol::OpenFile);
+        auto localShortcut = shortcut(system::VirtualKey::A, system::VirtualKeyModifiers::Menu);
+        local.Label(L"Control label");
+        local.Icon(localIcon);
+        local.KeyboardAccelerators().Append(localShortcut);
+        local.AccessKey(L"A");
+        Automation::SetHelpText(local, L"Control help text");
+        ToolTips::SetToolTip(local, winrt::box_value(L"Control tool tip text"));
+        local.Command(command);
+        CHECK(local.Label() == L"Control label" && local.Icon() == localIcon);
+        CHECK(local.KeyboardAccelerators().Size() == 1 && local.KeyboardAccelerators().GetAt(0) == localShortcut);
+        CHECK(local.AccessKey() == L"A" && Automation::GetHelpText(local) == L"Control help text");
+        CHECK(winrt::unbox_value_or<winrt::hstring>(ToolTips::GetToolTip(local), {}) == L"Control tool tip text");
+    }
+
     struct Outer : winrt::implements<Outer, winrt::Windows::Foundation::IStringable, winrt::composing>
     {
         winrt::hstring ToString() { return L"Derived"; }
@@ -343,6 +426,7 @@ int main(int argc, char** argv)
             }
         };
         run("values", values);
+        run("appbar-button-properties", appbar_button_properties);
         run("factories", factories);
         run("ownership", ownership);
         run("brushes", brushes);
