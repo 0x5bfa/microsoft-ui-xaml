@@ -9,7 +9,9 @@
 #include <winrt/Microsoft.Windows.ApplicationModel.Resources.h>
 #include <winrt/Windows.Foundation.Metadata.h>
 #include <xmllite.h>
+#include <array>
 #include <charconv>
+#include <cmath>
 
 #pragma comment(lib, "xmllite.lib")
 
@@ -548,6 +550,7 @@ namespace mux::runtime::markup::syntax
     {
         auto target = field.Type();
         if (!target) throw hresult_invalid_argument(field.Name());
+        if (child.is_text() && target.FullName() == name_of<xaml::Media::TransformCollection>()) return false;
         if (!target.IsCollection() && !target.IsDictionary() &&
             !Text(target.FullName()).starts_with(L"Windows.Foundation.Collections.IMap")) return false;
         if (!field.IsReadOnly() && !child.directive(L"Key") && child.scope->directive(child.name, L"Null")) return false;
@@ -561,9 +564,82 @@ namespace mux::runtime::markup::syntax
         return { full, Text(full).find(L'.') == Text::npos ? Kind::Primitive : Kind::Metadata };
     }
 
+    static xaml::Media::MatrixTransform matrix_transform(Text text)
+    {
+        xaml::Media::MatrixTransform result;
+        auto first = text.find_first_not_of(space);
+        if (first == Text::npos) throw hresult_invalid_argument(L"Missing transform matrix");
+        text.remove_prefix(first);
+        if (text == L"Identity") return result;
+
+        // The matrix converter reads six floats and leaves any suffix alone.
+        std::array<float, 6> values{};
+        auto input = to_string(text);
+        std::string_view remaining(input);
+        constexpr std::string_view whitespace = " \t\n\r";
+        for (auto& value : values)
+        {
+            remaining.remove_prefix(std::min(remaining.find_first_not_of(whitespace), remaining.size()));
+            if (remaining.starts_with(','))
+            {
+                remaining.remove_prefix(1);
+                remaining.remove_prefix(std::min(remaining.find_first_not_of(whitespace), remaining.size()));
+            }
+            if (remaining.starts_with('+')) remaining.remove_prefix(1);
+            auto parsed = std::from_chars(remaining.data(), remaining.data() + remaining.size(), value);
+            if (parsed.ec != std::errc{} || !std::isfinite(value)) throw hresult_invalid_argument(L"Invalid transform matrix");
+            remaining.remove_prefix(parsed.ptr - remaining.data());
+        }
+        result.Matrix({ values[0], values[1], values[2], values[3], values[4], values[5] });
+        return result;
+    }
+
+    static xaml::Media::TransformCollection transform_collection(Text input)
+    {
+        auto failed = [&] { return hresult_invalid_argument(L"Failed to parse initialization string '" + hstring(input) + L"'."); };
+        auto remaining = trim(input);
+        if (remaining.empty()) throw failed();
+        std::vector<std::wstring> items;
+        for (;;)
+        {
+            wchar_t quote = remaining.front() == L'\'' || remaining.front() == L'"' ? remaining.front() : 0;
+            if (quote) remaining.remove_prefix(1);
+            std::wstring item;
+            size_t end{};
+            for (; end < remaining.size(); ++end)
+            {
+                auto c = remaining[end];
+                if (c == L'\\')
+                {
+                    if (++end == remaining.size()) throw failed();
+                    c = remaining[end];
+                }
+                else if (c == (quote ? quote : L',')) break;
+                else if (c == L'\'' || c == L'"' || (!quote && (c == L'[' || c == L']'))) throw failed();
+                item.push_back(c);
+            }
+            if (quote && end == remaining.size()) throw failed();
+            auto value = quote ? Text(item) : trim(item);
+            if (value.empty()) throw failed();
+            items.emplace_back(value);
+            remaining = trim(remaining.substr(end + (quote ? 1 : 0)));
+            if (remaining.empty()) break;
+            if (!remaining.starts_with(L',')) throw failed();
+            remaining = trim(remaining.substr(1));
+            if (remaining.empty()) throw failed();
+        }
+
+        xaml::Media::TransformCollection result;
+        for (auto const& item : items) result.Append(matrix_transform(item));
+        return result;
+    }
+
     Object literal(TypeName const& type, hstring const& value)
     {
         if (type.Name == L"Object" || type.Name == L"String") return box_value(value);
+        if (type.Name == name_of<xaml::Media::Transform>() || type.Name == name_of<xaml::Media::MatrixTransform>())
+            return matrix_transform(value);
+        if (type.Name == name_of<xaml::Media::TransformCollection>()) return transform_collection(value);
         if (type.Name == name_of<xaml::PropertyPath>()) return xaml::PropertyPath(value);
         if (type.Name == L"Double" && value == L"Auto") return box_value(double(NAN));
         return xaml::Markup::implementation::XamlBindingHelper::ConvertValue(type, box_value(value));

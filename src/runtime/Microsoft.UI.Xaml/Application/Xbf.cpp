@@ -1265,6 +1265,9 @@ namespace mux::runtime
                     stack.push_back(scalar_value(nodes));
                     break;
                 }
+                case 4: // PushConstant without a type token
+                    pending = constant(nodes);
+                    break;
                 case 19: // PushScopeGetValue
                 {
                     stack.push_back(get(current(), nodes.read<uint16_t>()));

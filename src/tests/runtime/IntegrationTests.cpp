@@ -569,6 +569,51 @@ namespace
         }
     }
 
+    void transform_collection_markup()
+    {
+        auto check_transforms = [](media::TransformCollection const& items, std::initializer_list<Windows::Foundation::Point> offsets)
+        {
+            CHECK(items.Size() == offsets.size());
+            uint32_t index{};
+            for (auto offset : offsets)
+                CHECK(items.GetAt(index++).as<media::MatrixTransform>().Matrix() ==
+                    media::Matrix{ 1., 0., 0., 1., offset.X, offset.Y });
+        };
+
+        auto from_attribute = [](std::wstring_view text)
+        {
+            auto markup = std::wstring(LR"(<TransformGroup xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Children=")") +
+                std::wstring(text) + L"\"/>";
+            return ui::Markup::XamlReader::Load(hstring(markup)).as<media::TransformGroup>().Children();
+        };
+        check_transforms(from_attribute(L"1 0 0 1 5 0,1 0 0 1 0 7,Identity"), { { 5, 0 }, { 0, 7 }, { 0, 0 } });
+        check_transforms(from_attribute(L"1 0 0 1 3 4"), { { 3, 4 } });
+        check_transforms(from_attribute(L"'1,0,0,1,5,0',&quot;1,0,0,1,0,7&quot;"), { { 5, 0 }, { 0, 7 } });
+        check_transforms(from_attribute(L"'1 0 0 1 2 0 [x]',1 0 0 1 0 3"), { { 2, 0 }, { 0, 3 } });
+        check_transforms(from_attribute(LR"(1\,0\,0\,1\,9\,0)"), { { 9, 0 } });
+        check_transforms(from_attribute(L"  1 0 0 1 5 0  ,&#9;Identity&#9;"), { { 5, 0 }, { 0, 0 } });
+
+        auto group = ui::Markup::XamlReader::Load(LR"(
+            <TransformGroup xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+                <TransformGroup.Children>1 0 0 1 5 0,Identity</TransformGroup.Children>
+            </TransformGroup>)").as<media::TransformGroup>();
+        check_transforms(group.Children(), { { 5, 0 }, { 0, 0 } });
+
+        for (auto invalid : { L"Identity,'Identity", L"Identity,,Identity", L"'Identity',", LR"(Identity\)", L"" })
+        {
+            hresult result{};
+            try { from_attribute(invalid); }
+            catch (hresult_error const& error) { result = error.code(); }
+            CHECK(static_cast<uint32_t>(result) == 0x802B000A);
+        }
+
+        controls::Page page;
+        ui::Application::LoadComponent(page,
+            Windows::Foundation::Uri(L"ms-appx:///fixtures/TransformCollectionShorthand.xaml"));
+        auto text = page.Content().as<controls::TextBlock>();
+        check_transforms(text.RenderTransform().as<media::TransformGroup>().Children(), { { 5, 0 }, { 0, 7 }, { 0, 0 } });
+    }
+
     void path_fixture()
     {
         auto panel = load_fixture("fixtures/Path.xaml").as<controls::StackPanel>();
@@ -1620,6 +1665,7 @@ int wmain(int argc, wchar_t** argv) try
     {
         layout();
         grid_definition_markup();
+        transform_collection_markup();
         animation_values();
         coordinate_space();
         panel_layout();

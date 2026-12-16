@@ -1,0 +1,1 @@
+<Page xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"><TextBlock Text="Collection"><TextBlock.RenderTransform><TransformGroup Children="1 0 0 1 5 0,1 0 0 1 0 7,Identity"/></TextBlock.RenderTransform></TextBlock></Page>
