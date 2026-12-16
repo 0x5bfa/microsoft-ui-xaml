@@ -565,7 +565,7 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
             auto root = surface->root;
             finish([&] { surface->close(); });
             // Even if an Unloaded handler failed, a retained XamlRoot must
-            // never expose the old HWND or a dangling Host pointer.
+            // release its closed site's state.
             if (root)
             {
                 auto state = get_self<Xaml::implementation::XamlRoot>(root);
@@ -574,6 +574,7 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
                 state->source = {};
                 state->content = nullptr;
                 state->sourceBackdrop = nullptr;
+                state->size = {};
                 state->siteVisible = false;
                 state->changed.clear();
             }
