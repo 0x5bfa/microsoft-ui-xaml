@@ -216,10 +216,12 @@ namespace UnitTests
             DiffCodegenFiles(codegenPath, MastersRoot.Value, masterDir, buildType, forbiddenLines, isFinal);
         }
 
+        private static DirectoryInfo CurrentBuildOutput => new DirectoryInfo(TestBinDir).Parent?.Parent;
+
         private static string ResolveCodegenDirectory(string codegenDir, out string buildType, out bool isFinal)
         {
             isFinal = false;
-            var output = new DirectoryInfo(TestBinDir).Parent?.Parent;
+            var output = CurrentBuildOutput;
             if (output != null)
             {
                 string currentPath = Path.Combine(output.FullName, "obj", codegenDir);
@@ -527,8 +529,13 @@ namespace UnitTests
 
         private static void RunArrayMetadataTests(string projectName)
         {
-            string executable = Path.Combine(CodegenRoot.Value,
-                @"CompilerTests\Features\Metadata\MetadataTestbedCppWinRT", projectName, "MetadataTestbedCppWinRT.exe");
+            string buildOutputDirectory = CurrentBuildOutput?.FullName;
+            string executable = buildOutputDirectory == null ? null : Path.Combine(buildOutputDirectory, "bin", projectName, "MetadataTestbedCppWinRT.exe");
+            if (!File.Exists(executable))
+            {
+                executable = Path.Combine(CodegenRoot.Value,
+                    @"CompilerTests\Features\Metadata\MetadataTestbedCppWinRT", projectName, "MetadataTestbedCppWinRT.exe");
+            }
             Assert.IsTrue(File.Exists(executable), $"Build {projectName} before running this test: {executable}");
 
             using (var process = Process.Start(new ProcessStartInfo(executable, "--test-array-metadata")

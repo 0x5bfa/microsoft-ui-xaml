@@ -24,7 +24,7 @@
   <Target Name="RecordNativeRegressionXamlMode">
     <MakeDir Directories="$(IntDir)" />
     <WriteLinesToFile File="$(IntDir)XamlMode.txt"
-                      Lines="DisableXbfGeneration=$(DisableXbfGeneration);Features=$(NativeRegressionXamlFeatures)"
+                      Lines="DisableXbfGeneration=$(DisableXbfGeneration);Features=$(NativeRegressionXamlFeatures);CodeGeneration=$(XamlCodeGenerationControlFlags)"
                       Overwrite="true" WriteOnlyWhenDifferent="true" />
   </Target>
 
@@ -53,7 +53,7 @@
                      CIncludeDirectories="$(MSBuildProjectDirectory)" PrecompiledHeaderFile="$(TestPchName).h"
                      WindowsSdkPath="$(WinUISdkRoot)" TargetPlatformMinVersion="$(TargetPlatformMinVersion)"
                      GenXbfPath="$(WinUITools)" DisableXbfGeneration="$(DisableXbfGeneration)" XAMLFingerprint="false" UseVCMetaManaged="false"
-                     FeatureControlFlags="$(NativeRegressionXamlFeatures)"
+                     FeatureControlFlags="$(NativeRegressionXamlFeatures)" CodeGenerationControlFlags="$(XamlCodeGenerationControlFlags)"
                      SavedStateFile="$(IntDir)XamlSaveState.xml" />
     <Delete Files="$(IntDir)XamlPass%(NativeRegressionMarkupPass.Identity).out.json" />
     <Exec Command="&quot;$(WinUITools)XamlCompiler.exe&quot; &quot;$(IntDir)XamlPass%(NativeRegressionMarkupPass.Identity).json&quot; &quot;$(IntDir)XamlPass%(NativeRegressionMarkupPass.Identity).out.json&quot;" IgnoreExitCode="true">
@@ -62,8 +62,15 @@
     <OutputDeserializer JsonFilePath="$(IntDir)XamlPass%(NativeRegressionMarkupPass.Identity).out.json">
       <Output TaskParameter="GeneratedXbfFiles" ItemName="NativeRegressionXbf" />
       <Output TaskParameter="GeneratedCodeFiles" ItemName="FileWrites" />
+      <Output Condition="'%(NativeRegressionMarkupPass.IsPass1)' == 'false'" TaskParameter="GeneratedXamlPagesFiles" ItemName="NativeRegressionGeneratedPages" />
     </OutputDeserializer>
     <Error Condition="'$(NativeRegressionXamlExitCode)' != '0'" Text="XAML compiler exited with code $(NativeRegressionXamlExitCode)." />
+    <!-- Incremental codegen emits the page definitions outside XamlTypeInfo.g.cpp. -->
+    <ItemGroup Condition="$(XamlCodeGenerationControlFlags.Contains('IncrementalTypeInfoCodeGen'))">
+      <ClCompile Include="@(NativeRegressionGeneratedPages)"
+                 Condition="'%(NativeRegressionGeneratedPages.Extension)' == '.hpp'"
+                 CompileAs="CompileAsCpp" />
+    </ItemGroup>
     <Copy Condition="'%(NativeRegressionMarkupPass.IsPass1)' == 'false'" SourceFiles="@(NativeRegressionXbf)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true">
       <Output TaskParameter="CopiedFiles" ItemName="FileWrites" />
     </Copy>

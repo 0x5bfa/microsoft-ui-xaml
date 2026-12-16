@@ -137,6 +137,25 @@ fixture builds and compares the source for its named-string cases with XBF
 generation disabled by default. Enabling it reaches WMC0610 at the named
 string in `NamedStrings.xaml`.
 
+Build the feature fixtures with the same configuration and platform. From the
+repository root in a Visual Studio Developer Command Prompt:
+
+```cmd
+set RegressionProjects=src\tests\xamlcompiler\Tests\RegressionProjects
+msbuild "%RegressionProjects%\NonStandard\NonStandardCppWinRT\NonStandardCppWinRT\NonStandardCppWinRT.vcxproj" /p:Configuration=%Configuration% /p:Platform=x64
+msbuild "%RegressionProjects%\Features\DeferLoadStrategy\CppWinRT\CppWinRT.vcxproj" /p:Configuration=%Configuration% /p:Platform=x64
+msbuild "%RegressionProjects%\Features\MultiXamlFiles\MultipleViewsTestbedCppWinRT\MultipleViewsTestbedCppWinRT.vcxproj" /p:Configuration=%Configuration% /p:Platform=x64
+msbuild "%RegressionProjects%\Features\BindPhasingTestBedCppWinRT\BindPhasingTestBedCppWinRT\BindPhasingTestBedCppWinRT.vcxproj" /p:Configuration=%Configuration% /p:Platform=x64
+msbuild "%RegressionProjects%\Features\Metadata\MetadataTestbedCppWinRT\MetadataTestbedCppWinRT.vcxproj" /p:Configuration=%Configuration% /p:Platform=x64
+msbuild "%RegressionProjects%\Features\Metadata\MetadataTestbedCppWinRT\MetadataTestbedCppWinRTIncremental.vcxproj" /p:Configuration=%Configuration% /p:Platform=x64
+```
+
+The multiple-view fixture also disables XBF generation by default because the
+pinned writer rejects the named strings in the view resources. The compiler
+still generates and compares both views. The metadata projects run the
+array-property tests using the executables under
+`%WinUIRoot%\x64\%Configuration%\bin`.
+
 The remaining generated-code and native fixture tests require built regression
 projects. Cases without current generated output still look for the legacy
 `BuildOutput` tree.

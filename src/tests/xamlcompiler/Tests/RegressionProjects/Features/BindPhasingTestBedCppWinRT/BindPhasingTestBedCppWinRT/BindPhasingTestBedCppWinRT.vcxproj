@@ -6,21 +6,10 @@
     <ProjectGuid>{d99e4bba-55ba-4e93-aebf-3f5a276c3732}</ProjectGuid>
     <ProjectName>BindPhasingTestBedCppWinRT</ProjectName>
     <RootNamespace>BindPhasingTestBedCppWinRT</RootNamespace>
-    <!--
-      Win32 desktop app model. AppContainerApplication=false is what makes the produced
-      binary a desktop app; the AppContainer ("WinUI 3 in UWP") app model is not supported.
-      ApplicationType selects the C++ toolset flavor that provides WinRT metadata, XAML and
-      MSIX support - it is required by every C++/WinRT XAML project in this repo and does
-      not by itself imply an app container.
-    -->
     <AppContainerApplication>false</AppContainerApplication>
-    <DesktopCompatible>true</DesktopCompatible>
-    <ApplicationType>Windows Store</ApplicationType>
-    <ApplicationTypeRevision>10.0</ApplicationTypeRevision>
   </PropertyGroup>
 
-  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
-  <Import Project="$(CommonFilesPath)AppPreamble.cpp.props" />
+  <Import Project="..\..\..\..\Common\NativeRegression.props" />
 
   <ItemGroup>
     <ClInclude Include="App.h">
@@ -70,5 +59,5 @@
     <Image Include="Assets\Wide310x150Logo.scale-200.png" />
   </ItemGroup>
 
-  <Import Project="$(CommonFilesPath)AppPostamble.cpp.props" />
+  <Import Project="..\..\..\..\Common\NativeRegression.targets" />
 </Project>

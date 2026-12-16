@@ -50,8 +50,8 @@ using TypeKind = ::winrt::Windows::UI::Xaml::Interop::TypeKind;
         constexpr bool is_type_complete_v<T, std::void_t<decltype(sizeof(T))>> = true;
 
         static_assert( is_type_complete_v<::winrt::MetadataTestbedCppWinRT::MainPage>, "Please #include the implementation header for '::winrt::MetadataTestbedCppWinRT::MainPage' in your precompiled header 'pch.h'." );
-        static_assert( is_type_complete_v<::winrt::MetadataTestbedCppWinRT::ArrayProperties>, "Please #include the implementation header for '::winrt::MetadataTestbedCppWinRT::ArrayProperties' in your precompiled header 'pch.h'." );
         static_assert( is_type_complete_v<::winrt::Microsoft::UI::Xaml::Controls::TreeViewNode>, "Please #include the implementation header for '::winrt::Microsoft::UI::Xaml::Controls::TreeViewNode' in your precompiled header 'pch.h'." );
+        static_assert( is_type_complete_v<::winrt::MetadataTestbedCppWinRT::ArrayProperties>, "Please #include the implementation header for '::winrt::MetadataTestbedCppWinRT::ArrayProperties' in your precompiled header 'pch.h'." );
         static_assert( is_type_complete_v<::winrt::Windows::Foundation::Collections::IVector<::winrt::Microsoft::UI::Xaml::Controls::TreeViewNode>>, "Please #include the implementation header for '::winrt::Windows::Foundation::Collections::IVector<::winrt::Microsoft::UI::Xaml::Controls::TreeViewNode>' in your precompiled header 'pch.h'." );
 
     }
@@ -106,24 +106,6 @@ template<typename TDeclaringType, typename TargetType>
 }
 
 template<typename TDeclaringType, typename TValue>
-::winrt::Windows::Foundation::IInspectable GetValueTypeMember_GuidValue(::winrt::Windows::Foundation::IInspectable const& instance)
-{
-    return ::winrt::box_value<TValue>(instance.as<TDeclaringType>().GuidValue());
-}
-
-template<typename TDeclaringType, typename TValue>
-::winrt::Windows::Foundation::IInspectable GetValueTypeMember_CharValue(::winrt::Windows::Foundation::IInspectable const& instance)
-{
-    return ::winrt::box_value<TValue>(instance.as<TDeclaringType>().CharValue());
-}
-
-template<typename TDeclaringType, typename TValue>
-::winrt::Windows::Foundation::IInspectable GetValueTypeMember_ReadOnlyCharValue(::winrt::Windows::Foundation::IInspectable const& instance)
-{
-    return ::winrt::box_value<TValue>(instance.as<TDeclaringType>().ReadOnlyCharValue());
-}
-
-template<typename TDeclaringType, typename TValue>
 ::winrt::Windows::Foundation::IInspectable GetValueTypeMember_IsExpanded(::winrt::Windows::Foundation::IInspectable const& instance)
 {
     return ::winrt::box_value<TValue>(instance.as<TDeclaringType>().IsExpanded());
@@ -147,6 +129,24 @@ template<typename TDeclaringType, typename TValue>
     return ::winrt::box_value<TValue>(instance.as<TDeclaringType>().HasChildren());
 }
 
+template<typename TDeclaringType, typename TValue>
+::winrt::Windows::Foundation::IInspectable GetValueTypeMember_GuidValue(::winrt::Windows::Foundation::IInspectable const& instance)
+{
+    return ::winrt::box_value<TValue>(instance.as<TDeclaringType>().GuidValue());
+}
+
+template<typename TDeclaringType, typename TValue>
+::winrt::Windows::Foundation::IInspectable GetValueTypeMember_CharValue(::winrt::Windows::Foundation::IInspectable const& instance)
+{
+    return ::winrt::box_value<TValue>(instance.as<TDeclaringType>().CharValue());
+}
+
+template<typename TDeclaringType, typename TValue>
+::winrt::Windows::Foundation::IInspectable GetValueTypeMember_ReadOnlyCharValue(::winrt::Windows::Foundation::IInspectable const& instance)
+{
+    return ::winrt::box_value<TValue>(instance.as<TDeclaringType>().ReadOnlyCharValue());
+}
+
 template <typename T>
 ::winrt::Windows::Foundation::IInspectable GetReferenceTypeMember_MyProperty(::winrt::Windows::Foundation::IInspectable const& instance)
 {
@@ -157,6 +157,24 @@ template <typename T>
 ::winrt::Windows::Foundation::IInspectable GetReferenceTypeMember_TestProperty(::winrt::Windows::Foundation::IInspectable const& instance)
 {
     return ::winrt::box_value(instance.as<T>().TestProperty());
+}
+
+template <typename T>
+::winrt::Windows::Foundation::IInspectable GetReferenceTypeMember_Content(::winrt::Windows::Foundation::IInspectable const& instance)
+{
+    return ::winrt::box_value(instance.as<T>().Content());
+}
+
+template <typename T>
+::winrt::Windows::Foundation::IInspectable GetReferenceTypeMember_Children(::winrt::Windows::Foundation::IInspectable const& instance)
+{
+    return ::winrt::box_value(instance.as<T>().Children());
+}
+
+template <typename T>
+::winrt::Windows::Foundation::IInspectable GetReferenceTypeMember_Parent(::winrt::Windows::Foundation::IInspectable const& instance)
+{
+    return ::winrt::box_value(instance.as<T>().Parent());
 }
 
 template <typename T>
@@ -207,24 +225,6 @@ template <typename T>
     return ::winrt::box_value(instance.as<T>().ReadOnlyValues());
 }
 
-template <typename T>
-::winrt::Windows::Foundation::IInspectable GetReferenceTypeMember_Content(::winrt::Windows::Foundation::IInspectable const& instance)
-{
-    return ::winrt::box_value(instance.as<T>().Content());
-}
-
-template <typename T>
-::winrt::Windows::Foundation::IInspectable GetReferenceTypeMember_Children(::winrt::Windows::Foundation::IInspectable const& instance)
-{
-    return ::winrt::box_value(instance.as<T>().Children());
-}
-
-template <typename T>
-::winrt::Windows::Foundation::IInspectable GetReferenceTypeMember_Parent(::winrt::Windows::Foundation::IInspectable const& instance)
-{
-    return ::winrt::box_value(instance.as<T>().Parent());
-}
-
 template<typename TDeclaringType, typename TTargetType, typename TValue>
 void SetAttachableMember_AttachedValues(::winrt::Windows::Foundation::IInspectable const& instance, ::winrt::Windows::Foundation::IInspectable const& value)
 {
@@ -235,22 +235,6 @@ template<typename TDeclaringType, typename TTargetType, typename TValue>
 void SetAttachableMember_AttachedCharValue(::winrt::Windows::Foundation::IInspectable const& instance, ::winrt::Windows::Foundation::IInspectable const& value)
 {
     TDeclaringType::SetAttachedCharValue(instance.as<TTargetType>(), ::winrt::unbox_value<TValue>(value));
-}
-
-template<typename TDeclaringType, typename TValue>
-void SetValueTypeMember_GuidValue(
-    ::winrt::Windows::Foundation::IInspectable const& instance, 
-    ::winrt::Windows::Foundation::IInspectable const& value)
-{
-    instance.as<TDeclaringType>().GuidValue(::winrt::unbox_value<TValue>(value));
-}
-
-template<typename TDeclaringType, typename TValue>
-void SetValueTypeMember_CharValue(
-    ::winrt::Windows::Foundation::IInspectable const& instance, 
-    ::winrt::Windows::Foundation::IInspectable const& value)
-{
-    instance.as<TDeclaringType>().CharValue(::winrt::unbox_value<TValue>(value));
 }
 
 template<typename TDeclaringType, typename TValue>
@@ -270,11 +254,35 @@ void SetValueTypeMember_HasUnrealizedChildren(
 }
 
 template<typename TDeclaringType, typename TValue>
+void SetValueTypeMember_GuidValue(
+    ::winrt::Windows::Foundation::IInspectable const& instance, 
+    ::winrt::Windows::Foundation::IInspectable const& value)
+{
+    instance.as<TDeclaringType>().GuidValue(::winrt::unbox_value<TValue>(value));
+}
+
+template<typename TDeclaringType, typename TValue>
+void SetValueTypeMember_CharValue(
+    ::winrt::Windows::Foundation::IInspectable const& instance, 
+    ::winrt::Windows::Foundation::IInspectable const& value)
+{
+    instance.as<TDeclaringType>().CharValue(::winrt::unbox_value<TValue>(value));
+}
+
+template<typename TDeclaringType, typename TValue>
 void SetReferenceTypeMember_MyProperty(
     ::winrt::Windows::Foundation::IInspectable const& instance, 
     ::winrt::Windows::Foundation::IInspectable const& value)
 {
     instance.as<TDeclaringType>().MyProperty(value.as<TValue>());
+}
+
+template<typename TDeclaringType, typename TValue>
+void SetReferenceTypeMember_Content(
+    ::winrt::Windows::Foundation::IInspectable const& instance, 
+    ::winrt::Windows::Foundation::IInspectable const& value)
+{
+    instance.as<TDeclaringType>().Content(value.as<TValue>());
 }
 
 template<typename TDeclaringType, typename TValue>
@@ -331,14 +339,6 @@ void SetReferenceTypeMember_CharValues(
     ::winrt::Windows::Foundation::IInspectable const& value)
 {
     instance.as<TDeclaringType>().CharValues(value.as<TValue>());
-}
-
-template<typename TDeclaringType, typename TValue>
-void SetReferenceTypeMember_Content(
-    ::winrt::Windows::Foundation::IInspectable const& instance, 
-    ::winrt::Windows::Foundation::IInspectable const& value)
-{
-    instance.as<TDeclaringType>().Content(value.as<TValue>());
 }
 
 enum TypeInfo_Flags
@@ -519,18 +519,18 @@ const TypeInfo TypeInfos[] =
     TypeInfo_Flags_IsSystemType | TypeInfo_Flags_None,
     -1,
     //  21
-    L"MetadataTestbedCppWinRT.ArrayProperties", L"",
-    &ActivateLocalType<::winrt::MetadataTestbedCppWinRT::implementation::ArrayProperties>, nullptr, nullptr, nullptr,
-    3, // Object
-    2, 0, -1, TypeKind::Custom,
-    TypeInfo_Flags_IsLocalType | TypeInfo_Flags_IsBindable | TypeInfo_Flags_None,
-    -1,
-    //  22
     L"Microsoft.UI.Xaml.Controls.TreeViewNode", L"",
     &ActivateType<::winrt::Microsoft::UI::Xaml::Controls::TreeViewNode>, nullptr, nullptr, nullptr,
     19, // Microsoft.UI.Xaml.DependencyObject
-    15, 0, -1, TypeKind::Metadata,
+    2, 0, -1, TypeKind::Metadata,
     TypeInfo_Flags_IsBindable | TypeInfo_Flags_None,
+    -1,
+    //  22
+    L"MetadataTestbedCppWinRT.ArrayProperties", L"",
+    &ActivateLocalType<::winrt::MetadataTestbedCppWinRT::implementation::ArrayProperties>, nullptr, nullptr, nullptr,
+    3, // Object
+    9, 0, -1, TypeKind::Custom,
+    TypeInfo_Flags_IsLocalType | TypeInfo_Flags_IsBindable | TypeInfo_Flags_None,
     -1,
     //  23
     L"Windows.Foundation.Collections.IVector`1<Microsoft.UI.Xaml.Controls.TreeViewNode>", L"",
@@ -661,146 +661,146 @@ const MemberInfo MemberInfos[] =
     3, // Object
     -1,
     true,  false, false,
-    //   2 - MetadataTestbedCppWinRT.ArrayProperties.UInt16Values
-    L"UInt16Values",
-    &GetReferenceTypeMember_UInt16Values<::winrt::MetadataTestbedCppWinRT::ArrayProperties>,
-    &SetReferenceTypeMember_UInt16Values<::winrt::MetadataTestbedCppWinRT::ArrayProperties, ::winrt::com_array<uint16_t>>,
-    10, // UInt16[]
-    -1,
-    false, false, false,
-    //   3 - MetadataTestbedCppWinRT.ArrayProperties.StringValues
-    L"StringValues",
-    &GetReferenceTypeMember_StringValues<::winrt::MetadataTestbedCppWinRT::ArrayProperties>,
-    &SetReferenceTypeMember_StringValues<::winrt::MetadataTestbedCppWinRT::ArrayProperties, ::winrt::com_array<::winrt::hstring>>,
-    11, // String[]
-    -1,
-    false, false, false,
-    //   4 - MetadataTestbedCppWinRT.ArrayProperties.PointValues
-    L"PointValues",
-    &GetReferenceTypeMember_PointValues<::winrt::MetadataTestbedCppWinRT::ArrayProperties>,
-    &SetReferenceTypeMember_PointValues<::winrt::MetadataTestbedCppWinRT::ArrayProperties, ::winrt::com_array<::winrt::Windows::Foundation::Point>>,
-    16, // Windows.Foundation.Point[]
-    -1,
-    false, false, false,
-    //   5 - MetadataTestbedCppWinRT.ArrayProperties.ObjectValues
-    L"ObjectValues",
-    &GetReferenceTypeMember_ObjectValues<::winrt::MetadataTestbedCppWinRT::ArrayProperties>,
-    &SetReferenceTypeMember_ObjectValues<::winrt::MetadataTestbedCppWinRT::ArrayProperties, ::winrt::com_array<::winrt::Windows::Foundation::IInspectable>>,
-    12, // Object[]
-    -1,
-    false, false, false,
-    //   6 - MetadataTestbedCppWinRT.ArrayProperties.Int32Values
-    L"Int32Values",
-    &GetReferenceTypeMember_Int32Values<::winrt::MetadataTestbedCppWinRT::ArrayProperties>,
-    &SetReferenceTypeMember_Int32Values<::winrt::MetadataTestbedCppWinRT::ArrayProperties, ::winrt::com_array<int32_t>>,
-    8, // Int32[]
-    -1,
-    false, false, false,
-    //   7 - MetadataTestbedCppWinRT.ArrayProperties.GuidValues
-    L"GuidValues",
-    &GetReferenceTypeMember_GuidValues<::winrt::MetadataTestbedCppWinRT::ArrayProperties>,
-    &SetReferenceTypeMember_GuidValues<::winrt::MetadataTestbedCppWinRT::ArrayProperties, ::winrt::com_array<::winrt::guid>>,
-    6, // Guid[]
-    -1,
-    false, false, false,
-    //   8 - MetadataTestbedCppWinRT.ArrayProperties.GuidValue
-    L"GuidValue",
-    &GetValueTypeMember_GuidValue<::winrt::MetadataTestbedCppWinRT::ArrayProperties, ::winrt::guid>,
-    &SetValueTypeMember_GuidValue<::winrt::MetadataTestbedCppWinRT::ArrayProperties, ::winrt::guid>,
-    0, // Guid
-    -1,
-    false, false, false,
-    //   9 - MetadataTestbedCppWinRT.ArrayProperties.CharValues
-    L"CharValues",
-    &GetReferenceTypeMember_CharValues<::winrt::MetadataTestbedCppWinRT::ArrayProperties>,
-    &SetReferenceTypeMember_CharValues<::winrt::MetadataTestbedCppWinRT::ArrayProperties, ::winrt::com_array<char16_t>>,
-    7, // Char[]
-    -1,
-    false, false, false,
-    //  10 - MetadataTestbedCppWinRT.ArrayProperties.CharValue
-    L"CharValue",
-    &GetValueTypeMember_CharValue<::winrt::MetadataTestbedCppWinRT::ArrayProperties, char16_t>,
-    &SetValueTypeMember_CharValue<::winrt::MetadataTestbedCppWinRT::ArrayProperties, char16_t>,
-    1, // Char
-    -1,
-    false, false, false,
-    //  11 - MetadataTestbedCppWinRT.ArrayProperties.ReadOnlyCharValue
-    L"ReadOnlyCharValue",
-    &GetValueTypeMember_ReadOnlyCharValue<::winrt::MetadataTestbedCppWinRT::ArrayProperties, char16_t>,
-    nullptr,
-    1, // Char
-    -1,
-    true,  false, false,
-    //  12 - MetadataTestbedCppWinRT.ArrayProperties.ReadOnlyValues
-    L"ReadOnlyValues",
-    &GetReferenceTypeMember_ReadOnlyValues<::winrt::MetadataTestbedCppWinRT::ArrayProperties>,
-    nullptr,
-    8, // Int32[]
-    -1,
-    true,  false, false,
-    //  13 - MetadataTestbedCppWinRT.ArrayProperties.AttachedValues
-    L"AttachedValues",
-    &GetAttachableMember_AttachedValues<::winrt::MetadataTestbedCppWinRT::ArrayProperties, ::winrt::Windows::Foundation::IInspectable>,
-    &SetAttachableMember_AttachedValues<::winrt::MetadataTestbedCppWinRT::ArrayProperties, ::winrt::Windows::Foundation::IInspectable, ::winrt::com_array<int32_t>>,
-    8, // Int32[]
-    3, // Object
-    false, false, true, 
-    //  14 - MetadataTestbedCppWinRT.ArrayProperties.AttachedCharValue
-    L"AttachedCharValue",
-    &GetAttachableMember_AttachedCharValue<::winrt::MetadataTestbedCppWinRT::ArrayProperties, ::winrt::Windows::Foundation::IInspectable>,
-    &SetAttachableMember_AttachedCharValue<::winrt::MetadataTestbedCppWinRT::ArrayProperties, ::winrt::Windows::Foundation::IInspectable, char16_t>,
-    1, // Char
-    3, // Object
-    false, false, true, 
-    //  15 - Microsoft.UI.Xaml.Controls.TreeViewNode.IsExpanded
+    //   2 - Microsoft.UI.Xaml.Controls.TreeViewNode.IsExpanded
     L"IsExpanded",
     &GetValueTypeMember_IsExpanded<::winrt::Microsoft::UI::Xaml::Controls::TreeViewNode, bool>,
     &SetValueTypeMember_IsExpanded<::winrt::Microsoft::UI::Xaml::Controls::TreeViewNode, bool>,
     9, // Boolean
     -1,
     false, true,  false,
-    //  16 - Microsoft.UI.Xaml.Controls.TreeViewNode.HasUnrealizedChildren
+    //   3 - Microsoft.UI.Xaml.Controls.TreeViewNode.HasUnrealizedChildren
     L"HasUnrealizedChildren",
     &GetValueTypeMember_HasUnrealizedChildren<::winrt::Microsoft::UI::Xaml::Controls::TreeViewNode, bool>,
     &SetValueTypeMember_HasUnrealizedChildren<::winrt::Microsoft::UI::Xaml::Controls::TreeViewNode, bool>,
     9, // Boolean
     -1,
     false, false, false,
-    //  17 - Microsoft.UI.Xaml.Controls.TreeViewNode.Content
+    //   4 - Microsoft.UI.Xaml.Controls.TreeViewNode.Content
     L"Content",
     &GetReferenceTypeMember_Content<::winrt::Microsoft::UI::Xaml::Controls::TreeViewNode>,
     &SetReferenceTypeMember_Content<::winrt::Microsoft::UI::Xaml::Controls::TreeViewNode, ::winrt::Windows::Foundation::IInspectable>,
     3, // Object
     -1,
     false, true,  false,
-    //  18 - Microsoft.UI.Xaml.Controls.TreeViewNode.Children
+    //   5 - Microsoft.UI.Xaml.Controls.TreeViewNode.Children
     L"Children",
     &GetReferenceTypeMember_Children<::winrt::Microsoft::UI::Xaml::Controls::TreeViewNode>,
     nullptr,
     23, // Windows.Foundation.Collections.IVector`1<Microsoft.UI.Xaml.Controls.TreeViewNode>
     -1,
     true,  false, false,
-    //  19 - Microsoft.UI.Xaml.Controls.TreeViewNode.Depth
+    //   6 - Microsoft.UI.Xaml.Controls.TreeViewNode.Depth
     L"Depth",
     &GetValueTypeMember_Depth<::winrt::Microsoft::UI::Xaml::Controls::TreeViewNode, int32_t>,
     nullptr,
     2, // Int32
     -1,
     true,  true,  false,
-    //  20 - Microsoft.UI.Xaml.Controls.TreeViewNode.HasChildren
+    //   7 - Microsoft.UI.Xaml.Controls.TreeViewNode.HasChildren
     L"HasChildren",
     &GetValueTypeMember_HasChildren<::winrt::Microsoft::UI::Xaml::Controls::TreeViewNode, bool>,
     nullptr,
     9, // Boolean
     -1,
     true,  true,  false,
-    //  21 - Microsoft.UI.Xaml.Controls.TreeViewNode.Parent
+    //   8 - Microsoft.UI.Xaml.Controls.TreeViewNode.Parent
     L"Parent",
     &GetReferenceTypeMember_Parent<::winrt::Microsoft::UI::Xaml::Controls::TreeViewNode>,
     nullptr,
-    22, // Microsoft.UI.Xaml.Controls.TreeViewNode
+    21, // Microsoft.UI.Xaml.Controls.TreeViewNode
     -1,
     true,  false, false,
+    //   9 - MetadataTestbedCppWinRT.ArrayProperties.UInt16Values
+    L"UInt16Values",
+    &GetReferenceTypeMember_UInt16Values<::winrt::MetadataTestbedCppWinRT::ArrayProperties>,
+    &SetReferenceTypeMember_UInt16Values<::winrt::MetadataTestbedCppWinRT::ArrayProperties, ::winrt::com_array<uint16_t>>,
+    10, // UInt16[]
+    -1,
+    false, false, false,
+    //  10 - MetadataTestbedCppWinRT.ArrayProperties.StringValues
+    L"StringValues",
+    &GetReferenceTypeMember_StringValues<::winrt::MetadataTestbedCppWinRT::ArrayProperties>,
+    &SetReferenceTypeMember_StringValues<::winrt::MetadataTestbedCppWinRT::ArrayProperties, ::winrt::com_array<::winrt::hstring>>,
+    11, // String[]
+    -1,
+    false, false, false,
+    //  11 - MetadataTestbedCppWinRT.ArrayProperties.PointValues
+    L"PointValues",
+    &GetReferenceTypeMember_PointValues<::winrt::MetadataTestbedCppWinRT::ArrayProperties>,
+    &SetReferenceTypeMember_PointValues<::winrt::MetadataTestbedCppWinRT::ArrayProperties, ::winrt::com_array<::winrt::Windows::Foundation::Point>>,
+    16, // Windows.Foundation.Point[]
+    -1,
+    false, false, false,
+    //  12 - MetadataTestbedCppWinRT.ArrayProperties.ObjectValues
+    L"ObjectValues",
+    &GetReferenceTypeMember_ObjectValues<::winrt::MetadataTestbedCppWinRT::ArrayProperties>,
+    &SetReferenceTypeMember_ObjectValues<::winrt::MetadataTestbedCppWinRT::ArrayProperties, ::winrt::com_array<::winrt::Windows::Foundation::IInspectable>>,
+    12, // Object[]
+    -1,
+    false, false, false,
+    //  13 - MetadataTestbedCppWinRT.ArrayProperties.Int32Values
+    L"Int32Values",
+    &GetReferenceTypeMember_Int32Values<::winrt::MetadataTestbedCppWinRT::ArrayProperties>,
+    &SetReferenceTypeMember_Int32Values<::winrt::MetadataTestbedCppWinRT::ArrayProperties, ::winrt::com_array<int32_t>>,
+    8, // Int32[]
+    -1,
+    false, false, false,
+    //  14 - MetadataTestbedCppWinRT.ArrayProperties.GuidValues
+    L"GuidValues",
+    &GetReferenceTypeMember_GuidValues<::winrt::MetadataTestbedCppWinRT::ArrayProperties>,
+    &SetReferenceTypeMember_GuidValues<::winrt::MetadataTestbedCppWinRT::ArrayProperties, ::winrt::com_array<::winrt::guid>>,
+    6, // Guid[]
+    -1,
+    false, false, false,
+    //  15 - MetadataTestbedCppWinRT.ArrayProperties.GuidValue
+    L"GuidValue",
+    &GetValueTypeMember_GuidValue<::winrt::MetadataTestbedCppWinRT::ArrayProperties, ::winrt::guid>,
+    &SetValueTypeMember_GuidValue<::winrt::MetadataTestbedCppWinRT::ArrayProperties, ::winrt::guid>,
+    0, // Guid
+    -1,
+    false, false, false,
+    //  16 - MetadataTestbedCppWinRT.ArrayProperties.CharValues
+    L"CharValues",
+    &GetReferenceTypeMember_CharValues<::winrt::MetadataTestbedCppWinRT::ArrayProperties>,
+    &SetReferenceTypeMember_CharValues<::winrt::MetadataTestbedCppWinRT::ArrayProperties, ::winrt::com_array<char16_t>>,
+    7, // Char[]
+    -1,
+    false, false, false,
+    //  17 - MetadataTestbedCppWinRT.ArrayProperties.CharValue
+    L"CharValue",
+    &GetValueTypeMember_CharValue<::winrt::MetadataTestbedCppWinRT::ArrayProperties, char16_t>,
+    &SetValueTypeMember_CharValue<::winrt::MetadataTestbedCppWinRT::ArrayProperties, char16_t>,
+    1, // Char
+    -1,
+    false, false, false,
+    //  18 - MetadataTestbedCppWinRT.ArrayProperties.ReadOnlyCharValue
+    L"ReadOnlyCharValue",
+    &GetValueTypeMember_ReadOnlyCharValue<::winrt::MetadataTestbedCppWinRT::ArrayProperties, char16_t>,
+    nullptr,
+    1, // Char
+    -1,
+    true,  false, false,
+    //  19 - MetadataTestbedCppWinRT.ArrayProperties.ReadOnlyValues
+    L"ReadOnlyValues",
+    &GetReferenceTypeMember_ReadOnlyValues<::winrt::MetadataTestbedCppWinRT::ArrayProperties>,
+    nullptr,
+    8, // Int32[]
+    -1,
+    true,  false, false,
+    //  20 - MetadataTestbedCppWinRT.ArrayProperties.AttachedValues
+    L"AttachedValues",
+    &GetAttachableMember_AttachedValues<::winrt::MetadataTestbedCppWinRT::ArrayProperties, ::winrt::Windows::Foundation::IInspectable>,
+    &SetAttachableMember_AttachedValues<::winrt::MetadataTestbedCppWinRT::ArrayProperties, ::winrt::Windows::Foundation::IInspectable, ::winrt::com_array<int32_t>>,
+    8, // Int32[]
+    3, // Object
+    false, false, true, 
+    //  21 - MetadataTestbedCppWinRT.ArrayProperties.AttachedCharValue
+    L"AttachedCharValue",
+    &GetAttachableMember_AttachedCharValue<::winrt::MetadataTestbedCppWinRT::ArrayProperties, ::winrt::Windows::Foundation::IInspectable>,
+    &SetAttachableMember_AttachedCharValue<::winrt::MetadataTestbedCppWinRT::ArrayProperties, ::winrt::Windows::Foundation::IInspectable, char16_t>,
+    1, // Char
+    3, // Object
+    false, false, true, 
 };
 
 const wchar_t* GetShortName(const wchar_t* longName)
@@ -861,6 +861,7 @@ std::vector<::winrt::Microsoft::UI::Xaml::Markup::IXamlMetadataProvider> const& 
     if (_otherProviders.empty())
     {
         _otherProviders.push_back(::winrt::Microsoft::UI::Xaml::XamlTypeInfo::XamlControlsXamlMetaDataProvider());
+        _otherProviders.push_back(::winrt::Microsoft::UI::Xaml::XamlTypeInfo::XamlControlsChartsXamlMetaDataProvider());
         _otherProviders.push_back(::winrt::Microsoft::UI::Xaml::XamlTypeInfo::XamlControlsTabularXamlMetaDataProvider());
     }
     return _otherProviders;

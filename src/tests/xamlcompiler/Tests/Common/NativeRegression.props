@@ -20,7 +20,9 @@
     <XamlNamespace>Microsoft.UI.Xaml</XamlNamespace>
     <TestPchName Condition="'$(TestPchName)' == ''">pch</TestPchName>
     <DisableXbfGeneration Condition="'$(DisableXbfGeneration)' == ''">false</DisableXbfGeneration>
+    <CppWinRTPrecompiledHeader Condition="'$(CppWinRTPrecompiledHeader)' == ''">$(TestPchName).h</CppWinRTPrecompiledHeader>
     <NativeRegressionRelativePath>$([MSBuild]::MakeRelative('$(MSBuildThisFileDirectory)..\RegressionProjects', '$(MSBuildProjectDirectory)'))</NativeRegressionRelativePath>
+    <NativeRegressionRelativePath Condition="'$(GeneratedFilesSubdirectory)' != ''">$(NativeRegressionRelativePath)\$(GeneratedFilesSubdirectory)</NativeRegressionRelativePath>
     <GeneratedFilesDir>$(WinUIOutput)obj\CompilerTests\$(NativeRegressionRelativePath)\generated\</GeneratedFilesDir>
   </PropertyGroup>
   <Import Project="$(WinUIRepository)src\tools\xamlcompiler\Targets\Microsoft.UI.Xaml.Markup.Compiler.Win32.props" />
@@ -40,14 +42,15 @@
     <ProjectReference Include="$(WinUIRepository)src\projection\WinUI.Metadata.vcxproj;$(WinUIRepository)src\tools\xamlcompiler\WinUI.Compiler.csproj"
                       ReferenceOutputAssembly="false" LinkLibraryDependencies="false" />
     <ClInclude Include="$(TestPchName).h" />
-    <ClCompile Include="$(TestPchName).cpp" PrecompiledHeader="Create" />
+    <ClCompile Condition="'$(UsingPrecompiledHeader)' != 'false'" Include="$(TestPchName).cpp" PrecompiledHeader="Create" />
     <ClCompile Include="$(GeneratedFilesDir)module.g.cpp;$(GeneratedFilesDir)XamlTypeInfo.g.cpp;$(GeneratedFilesDir)XamlTypeInfo.Impl.g.cpp" />
   </ItemGroup>
 
   <ItemDefinitionGroup>
     <ClCompile>
       <AdditionalIncludeDirectories>$(MSBuildProjectDirectory);$(GeneratedFilesDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(UsingPrecompiledHeader)' != 'false'">Use</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(UsingPrecompiledHeader)' == 'false'">NotUsing</PrecompiledHeader>
       <PrecompiledHeaderFile>$(TestPchName).h</PrecompiledHeaderFile>
       <PrecompiledHeaderOutputFile>$(IntDir)$(TestPchName).pch</PrecompiledHeaderOutputFile>
     </ClCompile>
