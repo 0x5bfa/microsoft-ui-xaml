@@ -387,7 +387,16 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         if (container)
         {
             GetVisualInternal();
-            sync_visual(true);
+            try { sync_visual(true); }
+            catch (winrt::hresult_error const& error)
+            {
+                if (error.code() != RO_E_CLOSED) throw;
+                // A cached visual may have closed before the element was drawn in an overlay.
+                compositionVisual = nullptr;
+                presented.reset();
+                GetVisualInternal();
+                sync_visual(true);
+            }
             apply_lights();
             compositionVisual.Children().RemoveAll();
             if (auto old = compositionVisual.Parent()) old.Children().Remove(compositionVisual);
