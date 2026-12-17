@@ -35,7 +35,7 @@ Please note that the APIs contained in this package are subject to change before
         <dependency id="Microsoft.Windows.CsWinRT" version="[$CSWINRT_VERSION$]"/>
       </group>
       <group>
-        <!-- This reference captures the 'default version' of WinUI's CWV2 SDK dependency specified in the root packages.config.
+        <!-- This reference captures the 'default version' of WinUI's CWV2 SDK dependency specified in the eng/packages.config.
              It will get propagated to Microsoft.WindowsAppSDK.nuspec as part of WindowsAppSDKAggregator build -->
         <dependency id="Microsoft.Web.WebView2" version="[$WEBVIEW2_VERSION$,)" />
       </group>

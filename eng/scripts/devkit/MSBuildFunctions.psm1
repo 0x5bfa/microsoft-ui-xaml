@@ -6,7 +6,7 @@
 # be as flexible as we can
 [version]$MSBuildVer = "16.9"
 $repoRoot = Split-Path -Parent $PSScriptRoot
-$vsconfigPath = "$repoRoot\.vsconfig_buildtools"
+$vsconfigPath = "$repoRoot\eng\.vsconfig_buildtools"
 
 # This URI corresponds to MSBuild 16.8. If this ever changes, change the MSBuildVer
 # property above.

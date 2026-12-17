@@ -45,7 +45,7 @@ $installed = 0
 foreach ($pkg in $mainPkgs)
 {
     Write-Progress "Restoring packages for build platform $buildPlatform..." -PercentComplete (100 * $installed / $mainPkgs.Count)
-    nuget restore $repoRoot\$pkg -ConfigFile $repoRoot\nuget.config -PackagesDirectory $repoRoot\packages -Verbosity $Verbosity
+    nuget restore $repoRoot\eng\$pkg -ConfigFile $repoRoot\nuget.config -PackagesDirectory $repoRoot\packages -Verbosity $Verbosity
     $installed++
 }
 Write-Host -ForegroundColor Green Done.

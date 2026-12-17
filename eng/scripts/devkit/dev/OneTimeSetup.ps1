@@ -182,7 +182,7 @@ function Install-MSBuild
         throw "Visual Studio Installer or .buildtools is present, but discovery is unavailable at $vswhere. Repair the installer before running setup."
     }
 
-    $configPath = Join-Path $repoRoot '.vsconfig_buildtools'
+    $configPath = Join-Path $repoRoot 'eng/.vsconfig_buildtools'
     if ($instance)
     {
         if (!$instance.installationPath -or !$instance.channelId -or !$instance.productId)

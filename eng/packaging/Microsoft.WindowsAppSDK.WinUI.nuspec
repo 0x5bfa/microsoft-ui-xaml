@@ -20,7 +20,7 @@
       <!-- Note: groups can be used to narrow the set of applicable TPMs for a nuget package, as well as to define dependencies for those TPMs.  
       In this case, the set of dependencies is identical across TPMs. -->
       <group>
-        <!-- This reference captures the 'default version' of WinUI's CWV2 SDK dependency specifed in the root packages.config. -->
+        <!-- This reference captures the 'default version' of WinUI's CWV2 SDK dependency specifed in the eng/packages.config. -->
         <dependency id="Microsoft.Web.WebView2" version="[$WEBVIEW2_VERSION$,)" />
         <dependency id="Microsoft.WindowsAppSDK.Base" version="$BASE_COMPONENT_VERSION$" />
         <dependency id="Microsoft.WindowsAppSDK.Foundation" version="$FOUNDATION_COMPONENT_VERSION$" />

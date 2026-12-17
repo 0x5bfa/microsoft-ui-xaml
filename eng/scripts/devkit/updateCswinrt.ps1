@@ -29,8 +29,8 @@ Function CheckFile($filename)
     }
 }
 
-# update CsWinRT Version in ~\packages.config
-$filename = "$rootPath\packages.config"
+# update CsWinRT Version in ~\eng\packages.config
+$filename = "$rootPath\eng\packages.config"
 CheckFile $filename
 $xmldoc = [System.Xml.XmlDocument](Get-Content $filename)
 $($xmldoc.packages.package | ? {$_.id.EndsWith("CsWinRT")}).version = $version

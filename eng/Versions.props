@@ -14,8 +14,8 @@
     <LocalizedMUIFilesPackageName>Microsoft.Internal.WinUILocalizationResources</LocalizedMUIFilesPackageName>
     <WinUITestResourcesPackageName>Microsoft.Internal.WinUITestResources</WinUITestResourcesPackageName>
     <!-- Determine the configured versions based upon the architecture specific nuget packages -->
-    <PackagesPlatformConfigFile>$(MSBuildThisFileDirectory)..\packages.$(Platform).config</PackagesPlatformConfigFile>
-    <PackagesPlatformConfigFile Condition="!Exists('$(PackagesPlatformConfigFile)')">$(MSBuildThisFileDirectory)..\packages.x86.config</PackagesPlatformConfigFile>
+    <PackagesPlatformConfigFile>$(MSBuildThisFileDirectory)packages.$(Platform).config</PackagesPlatformConfigFile>
+    <PackagesPlatformConfigFile Condition="!Exists('$(PackagesPlatformConfigFile)')">$(MSBuildThisFileDirectory)packages.x86.config</PackagesPlatformConfigFile>
     <PackagesPlatformConfigContents>$([System.IO.File]::ReadAllText("$(PackagesPlatformConfigFile)"))</PackagesPlatformConfigContents>
     <MicrosoftWindowsSDKCppNugetPackageVersion>$([System.Text.RegularExpressions.Regex]::Match($(PackagesPlatformConfigContents), 'Microsoft.Windows.SDK.cpp.*?version="(.*?)"').Groups[1].Value)</MicrosoftWindowsSDKCppNugetPackageVersion>
     <!-- Determine if this is an internal build, and change some values if not -->
@@ -26,7 +26,7 @@
     <LiftedIXPPackageName>Microsoft.WindowsAppSDK.InteractiveExperiences</LiftedIXPPackageName>
     <FoundationPackageName>Microsoft.WindowsAppSDK.Foundation</FoundationPackageName>
     <!-- Determine the configured versions based upon the architecture neutral nuget packages -->
-    <PackagesConfigFile>$(MSBuildThisFileDirectory)..\packages.config</PackagesConfigFile>
+    <PackagesConfigFile>$(MSBuildThisFileDirectory)packages.config</PackagesConfigFile>
     <PackagesConfigContents>$([System.IO.File]::ReadAllText("$(PackagesConfigFile)"))</PackagesConfigContents>
     <LocalizedMUIFilesPackageVersion>$([System.Text.RegularExpressions.Regex]::Match($(PackagesConfigContents), 'Microsoft.Internal.WinUILocalizationResources.*?version="(.*?)"').Groups[1].Value)</LocalizedMUIFilesPackageVersion>
     <WinUITestResourcesPackageVersion>$([System.Text.RegularExpressions.Regex]::Match($(PackagesConfigContents), 'Microsoft.Internal.WinUITestResources.*?version="(.*?)"').Groups[1].Value)</WinUITestResourcesPackageVersion>

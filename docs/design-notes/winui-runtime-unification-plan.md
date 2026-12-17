@@ -25,7 +25,7 @@
 | C++/WinRT | `2.0.230706.1` | [`3.1.261203.4`](https://www.nuget.org/packages/Microsoft.Windows.CppWinRT/3.1.261203.4) を基準に、本体と Controls、Tabular の ABI とファクトリを同じ版で生成する。 |
 | C#/WinRT | `2.1.1` | .NET 10 以降向けに [PR #2662](https://github.com/microsoft/CsWinRT/pull/2662) を含む 3.x の配布パッケージを選ぶ。`3.0.0-preview.261104.1` には修正が入っていない。既存の .NET 8 と C#/WinRT 2.x の組み合わせも互換性試験に残す。 |
 
-移行時に [共通のバージョン定義](../../eng/Versions.props)、[ルート](../../packages.config)、Controls、Tabular のパッケージ指定と、言語別の生成手順を揃える。C#/WinRT 3.x では生成ツール、Windows SDK の投影、`WinRT.Interop.dll`、`WinRT.Runtime.dll` のバージョンを揃え、投影を再生成して検証する。検証用にビルドした DLL は製品に混ぜない。
+移行時に [共通のバージョン定義](../../eng/Versions.props)、[パッケージ定義](../../eng/packages.config)、Controls、Tabular のパッケージ指定と、言語別の生成手順を揃える。C#/WinRT 3.x では生成ツール、Windows SDK の投影、`WinRT.Interop.dll`、`WinRT.Runtime.dll` のバージョンを揃え、投影を再生成して検証する。検証用にビルドした DLL は製品に混ぜない。
 
 ### 参照管理の検証結果
 
