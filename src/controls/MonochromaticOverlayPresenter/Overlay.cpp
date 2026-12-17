@@ -4,7 +4,7 @@
 #include "Runtime.h"
 #include "MonochromaticOverlayPresenter.h"
 #include "media/effects/CompositionEffects/CompositionEffects.h"
-#include "xaml/hosting/Host.h"
+#include "core/hosting/Host.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {

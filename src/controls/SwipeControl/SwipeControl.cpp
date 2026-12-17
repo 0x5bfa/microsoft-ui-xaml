@@ -2,7 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/diagnostics/MUXControlsTestHooks/ControlTrace.h"
+#include "core/diagnostics/MUXControlsTestHooks/ControlTrace.h"
 #include "controls/SwipeControl/SwipeControl.h"
 #include "controls/SwipeControl/SwipeItem.h"
 #include "controls/SwipeControl/SwipeTestHooks/SwipeTestHooks.h"

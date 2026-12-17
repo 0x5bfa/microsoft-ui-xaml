@@ -4,7 +4,7 @@
 #include "Runtime.h"
 #include "automation/peers/FrameworkElementAutomationPeer/FrameworkElementAutomationPeer.h"
 #include "framework/UIElement/UIElement.h"
-#include "xaml/hosting/Host.h"
+#include "core/hosting/Host.h"
 #ifdef MUX_PRERELEASE
 #include "controls/TableView/TableView.h"
 #include "controls/TableView/TableViewAutomationPeer/TableViewAutomationPeer.h"

@@ -4,7 +4,7 @@
 #pragma once
 
 #include "framework/RoutedEvent/RoutedEventArgs/RoutedEventArgs.h"
-#include "xaml/hosting/Host.h"
+#include "core/hosting/Host.h"
 
 #include "Input.KeyRoutedEventArgs.g.h"
 

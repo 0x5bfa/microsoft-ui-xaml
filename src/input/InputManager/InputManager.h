@@ -4,7 +4,7 @@
 #pragma once
 
 #include "Input.InputManager.g.h"
-#include "hosting/WindowsXamlManager/WindowsXamlManager.h"
+#include "framework/WindowsXamlManager/WindowsXamlManager.h"
 
 namespace winrt::Microsoft::UI::Xaml::Input::implementation
 {

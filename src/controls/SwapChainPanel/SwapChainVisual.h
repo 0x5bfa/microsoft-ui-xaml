@@ -4,7 +4,7 @@
 #pragma once
 
 #include <dxgi1_2.h>
-#include "xaml/hosting/Host.h"
+#include "core/hosting/Host.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation::swapchain
 {

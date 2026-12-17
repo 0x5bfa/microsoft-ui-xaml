@@ -490,7 +490,7 @@
         update_widths();
     }
 #else
-#include "runtime/diagnostics/MUXControlsTestHooks/ControlTrace.h"
+#include "core/diagnostics/MUXControlsTestHooks/ControlTrace.h"
 #include "controls/TabView/TabView.h"
 #include "controls/InfoBar/BarResources.h"
 #include "controls/TabView/TabViewItem.h"

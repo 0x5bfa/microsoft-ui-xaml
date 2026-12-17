@@ -10,7 +10,7 @@
   <Import Project="$(WinUIDirectory)Native.props" />
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ItemGroup>
-    <ProjectReference Include="$(WinUIRepository)src\xaml\Microsoft.UI.Xaml.vcxproj" ReferenceOutputAssembly="false" LinkLibraryDependencies="false" />
+    <ProjectReference Include="$(WinUIRepository)src\core\Microsoft.UI.Xaml.vcxproj" ReferenceOutputAssembly="false" LinkLibraryDependencies="false" />
     <ProjectReference Include="$(WinUIRepository)tools\xamlcompiler\WinUI.Compiler.csproj" Private="false" ReferenceOutputAssembly="false" LinkLibraryDependencies="false" />
     <ProjectReference Include="$(WinUIRepository)tools\WinUI.CodeGen\WinUI.CodeGen.csproj" Private="false" ReferenceOutputAssembly="false" LinkLibraryDependencies="false" />
   </ItemGroup>

@@ -2,7 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "hosting/PopupHost/PopupHost.h"
+#include "framework/PopupHost/PopupHost.h"
 #include <winrt/Microsoft.UI.Xaml.Documents.h>
 #include "input/FocusManager/FocusManager.h"
 #include "input/FocusManager/FocusNavigation.h"
@@ -13,11 +13,11 @@
 #include "input/FocusManagerLostFocusEventArgs/FocusManagerLostFocusEventArgs.h"
 #include "input/GettingFocusEventArgs/GettingFocusEventArgs.h"
 #include "input/LosingFocusEventArgs/LosingFocusEventArgs.h"
-#include "hosting/WindowsXamlManager/WindowsXamlManager.h"
-#include "hosting/DesktopWindowXamlSource/DesktopWindowXamlSource.h"
+#include "framework/WindowsXamlManager/WindowsXamlManager.h"
+#include "framework/DesktopWindowXamlSource/DesktopWindowXamlSource.h"
 #include "framework/UIElement/UIElement.h"
 #include "framework/UIElement/Bubbling.h"
-#include "hosting/XamlRoot/XamlRoot.h"
+#include "framework/XamlRoot/XamlRoot.h"
 #include "controls/TextBlock/TextBlock.h"
 #include "controls/RichTextBlock/RichTextBlock.h"
 #include "documents/Hyperlink/Hyperlink.h"

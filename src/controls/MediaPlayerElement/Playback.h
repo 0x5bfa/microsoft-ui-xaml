@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "xaml/hosting/Host.h"
+#include "core/hosting/Host.h"
 #include <winrt/Windows.Media.Core.h>
 #include <winrt/Windows.Media.Playback.h>
 

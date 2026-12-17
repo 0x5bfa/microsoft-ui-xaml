@@ -12,7 +12,7 @@
 #include "framework/RoutedEvent/RoutedEventArgs/RoutedEventArgs.h"
 #include "input/PointerRoutedEventArgs/PointerRoutedEventArgs.h"
 #include "framework/UIElement/UIElement.h"
-#include "xaml/hosting/Host.h"
+#include "core/hosting/Host.h"
 #include "input/XamlUICommand/CommandBindings.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

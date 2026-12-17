@@ -6,7 +6,7 @@
 #include "input/FocusManager/FocusManager.h"
 #include "framework/UIElement/UIElement.h"
 #include "shapes/Shape/Shape.h"
-#include "hosting/XamlRoot/XamlRoot.h"
+#include "framework/XamlRoot/XamlRoot.h"
 
 namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {

@@ -1,0 +1,134 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{01F4232E-27BD-4D0A-BDFB-9A9739F2A4FC}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <WinUINativeProduct>true</WinUINativeProduct>
+  </PropertyGroup>
+  <Import Project="..\..\eng\build\Native.Default.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <Import Project="$(WinUIDirectory)Native.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ItemGroup>
+    <ProjectReference Include="$(WinUIRepository)eng\projection\WinUI.Projection.vcxproj" ReferenceOutputAssembly="false" LinkLibraryDependencies="false" />
+  </ItemGroup>
+  <Import Project="$(WinUIDirectory)Native.Code.props" />
+  <Import Project="$(WinUIRepository)eng\WinUIProductVersion.props" />
+  <PropertyGroup>
+    <OutDir>$(WinUICandidate)</OutDir>
+    <TargetName>WinUI.Candidate</TargetName>
+    <XamlEtwOutput>$(IntDir)etw\</XamlEtwOutput>
+    <WinUIVersionDebugFlag Condition="'$(Configuration)' == 'Debug' or '$(Configuration)' == 'DebugFinal'">WINUI_DEBUG_VERSION;</WinUIVersionDebugFlag>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(WinUICandidate)trace;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>Runtime.h</PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile>$(IntDir)Runtime.pch</PrecompiledHeaderOutputFile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <ProcessorNumber Condition="'$(WinUICompileProcesses)' == ''">4</ProcessorNumber>
+      <ProcessorNumber Condition="'$(WinUICompileProcesses)' != ''">$(WinUICompileProcesses)</ProcessorNumber>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>advapi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <Link Condition="'$(Platform)' == 'Win32'">
+      <!-- The loader looks up the undecorated entry point even on x86 (__stdcall). -->
+      <AdditionalOptions>/EXPORT:DllGetActivationFactory=_DllGetActivationFactory@8 %(AdditionalOptions)</AdditionalOptions>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Version.rc">
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>$(WinUIVersionDebugFlag)WINUI_MAJOR_VERSION=$(ProductMajorVersion);WINUI_MINOR_VERSION=$(ProductMinorVersion);WINUI_PATCH_VERSION=$(ProductPatchVersion);WINUI_BUILD_VERSION=$(ProductBuildVersion);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+    <ResourceCompile Include="$(XamlEtwOutput)Microsoft-Windows-XAML-ETW.rc">
+      <AdditionalIncludeDirectories>$(XamlEtwOutput);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <ClCompile Include="diagnostics\XamlEtw.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <AdditionalIncludeDirectories>$(XamlEtwOutput);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <ClCompile Include="diagnostics\XamlProfiler.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="diagnostics\TypeLayout.cpp" />
+    <ClCompile Include="lifetime\Lifetime.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="rendering\DrawingDevice.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="activation\Component.cpp">
+      <PrecompiledHeader>Create</PrecompiledHeader>
+      <MultiProcessorCompilation>false</MultiProcessorCompilation>
+    </ClCompile>
+    <ClCompile Include="..\controls\CommandingContainer\CommandingContainer.cpp">
+      <AdditionalIncludeDirectories>$(WinUIRepository)eng\projection\idl;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <ClCompile Include="..\framework\DependencyProperty\Property.cpp" />
+    <WinUIFactoryUnit Include="0;1;2;3;4;5;6;7" />
+    <ClCompile Include="@(WinUIFactoryUnit->'$(WinUICandidate)mux\WinUI.factories.%(Identity).g.cpp')" />
+    <!-- Shared translation units include guarded sections of each type's .cpp
+         in the original namespace and helper scope. Only the unguarded section
+         of the type's .cpp is compiled directly or by a generated factory unit. -->
+    <ClCompile Include="..\framework\FrameworkElement\Values.cpp" />
+    <ClCompile Include="..\framework\UIElement\UIElementLayout.cpp" />
+    <ClCompile Include="..\controls\Grid\LayoutControls.cpp" />
+    <ClCompile Include="hosting\Host.cpp" />
+    <ClCompile Include="..\rendering\Surface.cpp" />
+    <ClCompile Include="..\framework\XamlIsland\Island.cpp" />
+    <ClCompile Include="..\framework\UIElement\UIElement.cpp" />
+    <ClCompile Include="..\media\imaging\RenderTargetBitmap\Bitmap.cpp" />
+    <ClCompile Include="..\framework\UIElement\Input.cpp" />
+    <ClCompile Include="..\framework\UIElement\PointerInput.cpp" />
+    <ClCompile Include="..\controls\Control\Interaction.cpp" />
+    <ClCompile Include="..\framework\VisualStateManager\VisualStates.cpp" />
+    <ClCompile Include="..\framework\Application\Xbf.cpp" />
+    <ClCompile Include="..\framework\Application\Startup.cpp" />
+    <ClCompile Include="..\automation\peers\AutomationPeer\Automation.cpp" />
+    <ClCompile Include="..\automation\peers\AutomationPeer\Provider.cpp" />
+  </ItemGroup>
+  <Import Project="$(WinUIDirectory)RuntimeComponents.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Import Project="$(WinUIDirectory)XamlEtwManifest.targets" />
+  <Target Name="GenerateWinUIVersionRevision" BeforeTargets="ResourceCompile">
+    <PropertyGroup>
+      <_WinUIVersionRevision>$(SourceRevisionId)</_WinUIVersionRevision>
+    </PropertyGroup>
+    <Exec Condition="'$(_WinUIVersionRevision)' == ''" Command="git rev-parse HEAD"
+          WorkingDirectory="$(WinUIRepository)" ConsoleToMsBuild="true" IgnoreExitCode="true"
+          StandardOutputImportance="Low" StandardErrorImportance="Low">
+      <Output TaskParameter="ConsoleOutput" PropertyName="_WinUIVersionGitOutput" />
+      <Output TaskParameter="ExitCode" PropertyName="_WinUIVersionGitExitCode" />
+    </Exec>
+    <PropertyGroup>
+      <_WinUIVersionRevision Condition="'$(_WinUIVersionGitExitCode)' == '0'">$(_WinUIVersionGitOutput)</_WinUIVersionRevision>
+      <_WinUIVersionRevisionDefine Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('$(_WinUIVersionRevision)', '^[0-9a-fA-F]{7,64}$'))">#define WINUI_SOURCE_REVISION_ID &quot;$(_WinUIVersionRevision)&quot;</_WinUIVersionRevisionDefine>
+    </PropertyGroup>
+    <MakeDir Directories="$(IntDir)" />
+    <WriteLinesToFile File="$(IntDir)WinUIVersionRevision.h" Lines="$(_WinUIVersionRevisionDefine)"
+                      Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <FileWrites Include="$(IntDir)WinUIVersionRevision.h" />
+    </ItemGroup>
+  </Target>
+  <Target Name="SelectXamlFactorySources" BeforeTargets="BeforeClCompile">
+    <!-- The generated factory units include these sources in stable batches. -->
+    <ReadLinesFromFile File="$(WinUICandidate)factory.sources">
+      <Output TaskParameter="Lines" ItemName="_XamlFactorySource" />
+    </ReadLinesFromFile>
+    <ItemGroup>
+      <ClCompile Remove="@(_XamlFactorySource)" MatchOnMetadata="FullPath" MatchOnMetadataOptions="PathLike" />
+    </ItemGroup>
+  </Target>
+  <Target Name="PublishRuntimeObjects" AfterTargets="Build">
+    <WriteLinesToFile File="$(WinUICandidate)runtime.objects"
+                      Lines="@(ClCompile->'$(IntDir)%(Filename).obj')" Overwrite="true" WriteOnlyWhenDifferent="true" />
+  </Target>
+  <Target Name="CleanRuntimeObjects" AfterTargets="Clean">
+    <Delete Files="$(WinUICandidate)runtime.objects" />
+  </Target>
+</Project>

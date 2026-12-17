@@ -3,9 +3,9 @@
 
 #include "Runtime.h"
 #include "NavigationState.h"
-#include "hosting/Application/Application.h"
+#include "framework/Application/Application.h"
 #include "navigation/PageStackEntry/PageStackEntry.h"
-#include "markup/typeinfo/Metadata/Metadata.h"
+#include "markup/XamlTypeMetadata/Metadata.h"
 #include <charconv>
 
 namespace mux::runtime::navigation

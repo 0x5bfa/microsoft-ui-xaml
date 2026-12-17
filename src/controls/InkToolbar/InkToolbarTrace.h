@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common.h"
+#include "inc/common.h"
 #include "MuxcTraceLogging.h"
 #include "Utils.h"
 #include "MUXControlsTestHooks.h"

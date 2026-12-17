@@ -3,7 +3,7 @@
 
 #include "Runtime.h"
 #include "controls/SystemBackdropElement/SystemBackdropElement.h"
-#include "hosting/ElementCompositionPreview/ElementCompositionPreview.h"
+#include "framework/ElementCompositionPreview/ElementCompositionPreview.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

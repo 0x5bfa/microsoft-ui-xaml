@@ -20,7 +20,7 @@
 #include "controls/ItemsPanelTemplate/ItemsPanelTemplate.h"
 #include "controls/Control/Control.h"
 #include "controls/ItemsControl/ItemsControl.h"
-#include "xaml/hosting/Host.h"
+#include "core/hosting/Host.h"
 #include "media/animation/Transition/Transition.h"
 #include "controls/ItemsControl/ItemValues.h"
 

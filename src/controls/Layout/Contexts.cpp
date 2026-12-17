@@ -5,7 +5,7 @@
 #include "controls/ItemsRepeater/ItemsRepeater.h"
 #include "controls/NonVirtualizingLayout/NonVirtualizingLayoutContext.h"
 #include "controls/VirtualizingLayout/VirtualizingLayoutContext.h"
-#include "xaml/hosting/Host.h"
+#include "core/hosting/Host.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

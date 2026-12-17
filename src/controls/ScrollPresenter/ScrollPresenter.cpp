@@ -529,7 +529,7 @@
         snapDirty = false;
     }
 #else
-#include "runtime/diagnostics/MUXControlsTestHooks/ControlTrace.h"
+#include "core/diagnostics/MUXControlsTestHooks/ControlTrace.h"
 #include "controls/ScrollPresenter/ScrollPresenterTestHooks/ScrollPresenterTestHooks.h"
 #include "controls/ScrollPresenter/ScrollPresenter.h"
 #include "controls/ScrollPresenter/ScrollingAnchorRequestedEventArgs.h"

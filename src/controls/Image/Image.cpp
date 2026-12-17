@@ -53,7 +53,7 @@
         }
     }
 #else
-#include "xaml/hosting/AlphaMask.h"
+#include "rendering/AlphaMask.h"
 #include "controls/Image/Image.h"
 #include "framework/FrameworkElement/FrameworkElement.h"
 #include "media/ImageSource/ImageSource.h"

@@ -622,7 +622,7 @@
         }
     }
 #else
-#include "runtime/diagnostics/MUXControlsTestHooks/ControlTrace.h"
+#include "core/diagnostics/MUXControlsTestHooks/ControlTrace.h"
 #include "controls/ItemsView/ItemsView.h"
 #include "controls/ItemCollection/ItemCollection.h"
 #include "controls/ItemsControl/ItemValues.h"

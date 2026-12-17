@@ -3,8 +3,8 @@
 
 #include "Runtime.h"
 #include "XamlBindingHelper.h"
-#include "hosting/Application/Application.h"
-#include "markup/typeinfo/Metadata/Metadata.h"
+#include "framework/Application/Application.h"
+#include "markup/XamlTypeMetadata/Metadata.h"
 #include <charconv>
 #include <limits>
 

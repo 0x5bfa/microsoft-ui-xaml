@@ -15,7 +15,7 @@
       <Optimization Condition="'$(WinUIDebug)' == 'true'">Disabled</Optimization>
       <Optimization Condition="'$(WinUIDebug)' != 'true'">MaxSpeed</Optimization>
       <PreprocessorDefinitions>$(CandidateDefines);%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>$(WinUICandidate)gen;$(WinUICandidate)deps;$(WinUICandidate)mux;$(WinUIRepository)src;$(WinUIRepository)src\xaml\inc;$(WinUIUdk);$(WinUIIXP)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(WinUICandidate)gen;$(WinUICandidate)deps;$(WinUICandidate)mux;$(WinUIRepository)src;$(WinUIRepository)src\inc;$(WinUIUdk);$(WinUIIXP)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <GenerateDebugInformation>true</GenerateDebugInformation>

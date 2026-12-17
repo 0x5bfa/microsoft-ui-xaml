@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "xaml/hosting/Host.h"
+#include "core/hosting/Host.h"
 #include "input/ManipulationStartingRoutedEventArgs/ManipulationArgs.h"
 
 namespace mux::runtime

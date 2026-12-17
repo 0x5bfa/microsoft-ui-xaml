@@ -3,8 +3,8 @@
 
 #include "Runtime.h"
 #include "controls/SwapChainPanel/SwapChainPanel.h"
-#include "hosting/WindowsXamlManager/WindowsXamlManager.h"
-#include "hosting/DesktopWindowXamlSource/DesktopWindowXamlSource.h"
+#include "framework/WindowsXamlManager/WindowsXamlManager.h"
+#include "framework/DesktopWindowXamlSource/DesktopWindowXamlSource.h"
 #include <winrt/Microsoft.UI.Composition.Interop.h>
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

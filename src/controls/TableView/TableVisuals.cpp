@@ -4,7 +4,7 @@
 #include "Runtime.h"
 #include "controls/Control/Control.h"
 #include "framework/DataTemplate/DataTemplate.h"
-#include "xaml/hosting/Host.h"
+#include "core/hosting/Host.h"
 #ifdef MUX_PRERELEASE
 #include "controls/TableView/TableView.h"
 #include "controls/TableView/TableViewColumn/TableViewColumn.h"

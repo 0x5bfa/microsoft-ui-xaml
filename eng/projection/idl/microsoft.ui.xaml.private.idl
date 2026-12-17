@@ -338,9 +338,9 @@ namespace Microsoft.UI.Xaml
 
 #include "../../../src/media/color/ColorDisplayNameHelper/ColorDisplayNameHelper.idl"
 
-#include "../../../src/runtime/diagnostics/DxamlCoreTestHooks/DxamlCoreTestHooks.idl"
+#include "../../../src/core/diagnostics/DxamlCoreTestHooks/DxamlCoreTestHooks.idl"
 
-#include "../../../src/hosting/Window/WindowChrome/WindowChrome.idl"
+#include "../../../src/framework/Window/WindowChrome/WindowChrome.idl"
 
 }
 namespace Microsoft.UI.Xaml.Media
@@ -669,6 +669,6 @@ namespace Microsoft.UI.Xaml.Automation.Peers
 }
 namespace Microsoft.UI.Xaml.Hosting
 {
-#include "../../../src/hosting/XamlIsland/XamlIslandRoot/XamlIslandRoot.idl"
+#include "../../../src/framework/XamlIsland/XamlIslandRoot/XamlIslandRoot.idl"
 
 }

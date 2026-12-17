@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "xaml/hosting/Host.h"
+#include "core/hosting/Host.h"
 #include <d2d1_1.h>
 
 namespace winrt::Microsoft::UI::Xaml::Printing::implementation

@@ -7,7 +7,7 @@
 #include "controls/SplitView/SplitView.h"
 #include "controls/SplitView/SplitViewPaneClosingEventArgs.h"
 #include "Controls.Primitives.SplitViewTemplateSettings.mux.g.h"
-#include "xaml/hosting/Host.h"
+#include "core/hosting/Host.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

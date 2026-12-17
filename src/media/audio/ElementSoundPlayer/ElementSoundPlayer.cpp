@@ -4,7 +4,7 @@
 #include "Runtime.h"
 #include "media/audio/ElementSoundPlayer/ElementSoundPlayer.h"
 #include "InteractionAudio.h"
-#include "hosting/WindowsXamlManager/WindowsXamlManager.h"
+#include "framework/WindowsXamlManager/WindowsXamlManager.h"
 #include "documents/TextElement/TextElement.h"
 #include "framework/UIElement/UIElement.h"
 #include <winrt/Windows.System.Profile.h>

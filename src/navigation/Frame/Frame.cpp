@@ -5,7 +5,7 @@
 #include "media/audio/ElementSoundPlayer/ElementSoundPlayer.h"
 #include "Frame.h"
 #include "navigation/Page/Page.h"
-#include "hosting/Application/Application.h"
+#include "framework/Application/Application.h"
 #include "navigation/NavigatingCancelEventArgs/NavigatingCancelEventArgs.h"
 #include "navigation/NavigationEventArgs/NavigationEventArgs.h"
 #include "navigation/NavigationFailedEventArgs/NavigationFailedEventArgs.h"

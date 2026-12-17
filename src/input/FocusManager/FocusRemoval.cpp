@@ -4,7 +4,7 @@
 #include "Runtime.h"
 #include "input/FocusManager/FocusManager.h"
 #include "input/FocusManager/FocusNavigation.h"
-#include "hosting/PopupHost/PopupHost.h"
+#include "framework/PopupHost/PopupHost.h"
 #include "framework/UIElement/UIElement.h"
 
 namespace mux::runtime

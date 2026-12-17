@@ -79,8 +79,8 @@
 #include "media/ImageSource/WicTransforms.h"
 #include "media/LoadedImageSourceLoadCompletedEventArgs/LoadedImageSourceLoadCompletedEventArgs.h"
 #include "rendering/CompositionTarget/CompositionTarget.h"
-#include "hosting/WindowsXamlManager/WindowsXamlManager.h"
-#include "hosting/DesktopWindowXamlSource/DesktopWindowXamlSource.h"
+#include "framework/WindowsXamlManager/WindowsXamlManager.h"
+#include "framework/DesktopWindowXamlSource/DesktopWindowXamlSource.h"
 #include "framework/ResourceLoader/strings/ResourceStream.h"
 #include <shcore.h>
 

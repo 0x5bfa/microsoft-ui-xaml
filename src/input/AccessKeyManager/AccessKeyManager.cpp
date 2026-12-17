@@ -8,9 +8,9 @@
 #include "Input.AccessKeyDisplayDismissedEventArgs.mux.g.h"
 #include "input/AccessKeyInvokedEventArgs/AccessKeyInvokedEventArgs.h"
 #include "input/KeyboardAccelerator/AcceleratorRouting.h"
-#include "hosting/WindowsXamlManager/WindowsXamlManager.h"
+#include "framework/WindowsXamlManager/WindowsXamlManager.h"
 #include "framework/UIElement/UIElement.h"
-#include "hosting/XamlRoot/XamlRoot.h"
+#include "framework/XamlRoot/XamlRoot.h"
 
 namespace winrt::Microsoft::UI::Xaml::Input::implementation
 {

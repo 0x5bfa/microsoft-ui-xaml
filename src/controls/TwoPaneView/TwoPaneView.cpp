@@ -3,7 +3,7 @@
 
 #include "Runtime.h"
 #include "controls/TwoPaneView/TwoPaneView.h"
-#include "hosting/DisplayRegionHelperTestApi/DisplayRegionHelperTestApi.h"
+#include "framework/DisplayRegionHelperTestApi/DisplayRegionHelperTestApi.h"
 #include "controls/ScrollViewer/ScrollViewer.h"
 #include "framework/VisualStateManager/VisualState/VisualState.h"
 #include "framework/VisualStateManager/VisualStateGroup/VisualStateGroup.h"

@@ -441,7 +441,7 @@
 #include "controls/ContentDialog/ContentDialogClosingEventArgs.h"
 #include "controls/ContentDialog/ContentDialogClosedEventArgs.h"
 #include "controls/Popup/Popup.h"
-#include "hosting/XamlRoot/XamlRoot.h"
+#include "framework/XamlRoot/XamlRoot.h"
 #include "Controls.ContentDialogOpenedEventArgs.mux.g.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

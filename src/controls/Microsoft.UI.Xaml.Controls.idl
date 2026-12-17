@@ -2,7 +2,7 @@
 
 namespace MU_X_XTI_NAMESPACE
 {
-#include "../markup/typeinfo/XamlControlsXamlMetaDataProvider/XamlControlsXamlMetaDataProvider.idl"
+#include "../markup/XamlControlsXamlMetaDataProvider/XamlControlsXamlMetaDataProvider.idl"
 }
 
 namespace MU_XC_NAMESPACE

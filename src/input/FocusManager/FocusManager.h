@@ -4,7 +4,7 @@
 #pragma once
 
 #include "Input.FocusManager.g.h"
-#include "xaml/hosting/Host.h"
+#include "core/hosting/Host.h"
 
 namespace winrt::Microsoft::UI::Xaml::Input::implementation
 {

@@ -4,7 +4,7 @@
 #pragma once
 
 #include "markup/MarkupExtension/MarkupServices.h"
-#include "markup/typeinfo/Metadata/Metadata.h"
+#include "markup/XamlTypeMetadata/Metadata.h"
 
 namespace mux::runtime::markup::syntax
 {

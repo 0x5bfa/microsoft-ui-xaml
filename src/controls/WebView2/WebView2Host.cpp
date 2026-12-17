@@ -5,7 +5,7 @@
 #include "controls/WebView2/WebView2.h"
 #include "controls/WebView2/WebView2Interop.h"
 #include "rendering/CompositionTarget/CompositionTarget.h"
-#include "hosting/ElementCompositionPreview/ElementCompositionPreview.h"
+#include "framework/ElementCompositionPreview/ElementCompositionPreview.h"
 #include <winrt/Windows.UI.ViewManagement.h>
 #include <corewindow.h>
 #include <dcomp.h>

@@ -2,7 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "hosting/Application/Application.h"
+#include "framework/Application/Application.h"
 #include "data/PropertyGroupDescription/PropertyGroupDescription.h"
 #include "Shaping.h"
 

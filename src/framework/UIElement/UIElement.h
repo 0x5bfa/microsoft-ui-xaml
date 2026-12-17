@@ -4,9 +4,9 @@
 #pragma once
 
 #include "UIElement.mux.g.h"
-#include "xaml/hosting/Host.h"
+#include "core/hosting/Host.h"
 #include "framework/UIElement/Manipulation.h"
-#include "hosting/ElementCompositionPreview/CompositionState.h"
+#include "framework/ElementCompositionPreview/CompositionState.h"
 
 namespace winrt::Microsoft::UI::Xaml::implementation
 {

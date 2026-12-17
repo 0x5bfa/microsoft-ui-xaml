@@ -7,7 +7,7 @@
 #include "controls/TextBox/TextCompositionStartedEventArgs.h"
 #include "controls/TextBox/TextCompositionChangedEventArgs.h"
 #include "controls/TextBox/TextCompositionEndedEventArgs.h"
-#include "hosting/XamlRoot/XamlRoot.h"
+#include "framework/XamlRoot/XamlRoot.h"
 
 #include <bit>
 #include <commctrl.h>

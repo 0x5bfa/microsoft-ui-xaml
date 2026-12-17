@@ -2,7 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/diagnostics/MUXControlsTestHooks/ControlTrace.h"
+#include "core/diagnostics/MUXControlsTestHooks/ControlTrace.h"
 #include "controls/AnnotatedScrollBar/AnnotatedScrollBar.h"
 #include "controls/AnnotatedScrollBar/AnnotatedScrollBarDetailLabelRequestedEventArgs.h"
 #include "controls/AnnotatedScrollBar/AnnotatedScrollBarScrollingEventArgs.h"

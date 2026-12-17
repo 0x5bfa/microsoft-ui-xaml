@@ -17,7 +17,7 @@
 #include "framework/VisualStateManager/VisualStateChangedEventArgs/VisualStateChangedEventArgs.h"
 #include "framework/VisualStateManager/VisualStateGroup/VisualStateGroup.h"
 #include "framework/VisualStateManager/VisualStateManager.h"
-#include "xaml/hosting/Host.h"
+#include "core/hosting/Host.h"
 #include "markup/XamlReader/Syntax.h"
 #include <sstream>
 

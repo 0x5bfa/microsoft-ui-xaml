@@ -106,7 +106,7 @@ namespace features
 
 namespace MU_X_XTI_NAMESPACE
 {
-#include "../../src/markup/typeinfo/XamlControlsTabularXamlMetaDataProvider/XamlControlsTabularXamlMetaDataProvider.idl"
+#include "../../src/markup/XamlControlsTabularXamlMetaDataProvider/XamlControlsTabularXamlMetaDataProvider.idl"
 }
 
 namespace MU_XC_NAMESPACE

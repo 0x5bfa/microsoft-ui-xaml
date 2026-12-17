@@ -246,12 +246,12 @@
         }
     }
 #else
-#include "xaml/hosting/AlphaMask.h"
+#include "rendering/AlphaMask.h"
 #include "controls/TextBlock/IsTextTrimmedChangedEventArgs.h"
 #include "controls/TextBlock/TextBlock.h"
 #include "media/FontFamily/FontFamily.h"
 #include "framework/FrameworkElement/FrameworkElement.h"
-#include "xaml/hosting/Host.h"
+#include "core/hosting/Host.h"
 #include "documents/InlineCollection/InlineCollection.h"
 #include "framework/Collections/TrackedVector.h"
 #include "documents/TextHighlighter/TextHighlighter.h"

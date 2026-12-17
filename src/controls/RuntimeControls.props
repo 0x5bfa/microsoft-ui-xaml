@@ -146,7 +146,7 @@
       $(WinUIRepository)src\controls\Viewbox;
       $(WinUIRepository)src\controls\VirtualizingPanel;
       $(WinUIRepository)src\controls\VirtualizingStackPanel;
-      $(WinUIRepository)src\xaml\hosting;
+      $(WinUIRepository)src\core\hosting;$(WinUIRepository)src\rendering;
       $(WinUIRepository)src\controls\WrapGrid;
     </RuntimeControlIncludePaths>
   </PropertyGroup>

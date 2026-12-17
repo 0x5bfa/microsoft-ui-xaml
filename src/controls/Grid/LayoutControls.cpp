@@ -13,7 +13,7 @@
 #include "framework/UIElementCollection/UIElementCollection.h"
 #include "framework/UIElementCollection/PanelChildren.h"
 #include "framework/DependencyObject/DependencyObject.h"
-#include "xaml/hosting/Host.h"
+#include "core/hosting/Host.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

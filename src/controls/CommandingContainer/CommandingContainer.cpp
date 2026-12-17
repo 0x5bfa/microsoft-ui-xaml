@@ -4,7 +4,7 @@
 #include "Runtime.h"
 #include "controls/CommandingContainer/CommandingContainer.h"
 #include "controls/CommandingContainer/CommandingContextChangedEventArgs.h"
-#include "hosting/XamlRoot/XamlRoot.h"
+#include "framework/XamlRoot/XamlRoot.h"
 #include "FeatureFlags.h"
 
 

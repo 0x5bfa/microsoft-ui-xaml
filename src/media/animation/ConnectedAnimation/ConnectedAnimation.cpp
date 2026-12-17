@@ -5,7 +5,7 @@
 #include "media/animation/ConnectedAnimation/ConnectedAnimation.h"
 #include "media/animation/ConnectedAnimationService/ConnectedAnimationService.h"
 #include "framework/UIElement/UIElement.h"
-#include "hosting/WindowsXamlManager/WindowsXamlManager.h"
+#include "framework/WindowsXamlManager/WindowsXamlManager.h"
 
 namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 {

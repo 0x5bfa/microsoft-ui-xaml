@@ -5,8 +5,8 @@
 #include "media/materials/tests/MaterialHelperTestApi/MaterialHelperTestApi.h"
 #include "media/materials/helpers/MaterialHelperTestApi/MaterialResources.h"
 #include "media/materials/helpers/MaterialHelperTestApi/NoiseTexture.h"
-#include "hosting/DesktopWindowXamlSource/DesktopWindowXamlSource.h"
-#include "hosting/WindowsXamlManager/WindowsXamlManager.h"
+#include "framework/DesktopWindowXamlSource/DesktopWindowXamlSource.h"
+#include "framework/WindowsXamlManager/WindowsXamlManager.h"
 #include <winrt/Windows.System.Power.h>
 #include <winrt/Windows.UI.ViewManagement.h>
 #include <shcore.h>

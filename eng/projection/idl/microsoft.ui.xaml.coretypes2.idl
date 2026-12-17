@@ -713,15 +713,15 @@ namespace Microsoft.UI.Xaml
 
 #include "../../../src/data/Binding/BindingFailedEventArgs/BindingFailedEventArgs.idl"
 
-#include "../../../src/runtime/diagnostics/DebugSettings/DebugSettings.idl"
+#include "../../../src/core/diagnostics/DebugSettings/DebugSettings.idl"
 
 #include "../../../src/media/audio/ElementSoundPlayer/ElementSoundPlayer.idl"
 
-#include "../../../src/hosting/Application/Application.idl"
+#include "../../../src/framework/Application/Application.idl"
 
-#include "../../../src/hosting/FrameworkView/FrameworkViewSource/FrameworkViewSource.idl"
+#include "../../../src/framework/FrameworkView/FrameworkViewSource/FrameworkViewSource.idl"
 
-#include "../../../src/hosting/Application/LaunchActivatedEventArgs/LaunchActivatedEventArgs.idl"
+#include "../../../src/framework/Application/LaunchActivatedEventArgs/LaunchActivatedEventArgs.idl"
 
 #include "../../../src/framework/Layout/PointHelper/PointHelper.idl"
 
@@ -729,17 +729,17 @@ namespace Microsoft.UI.Xaml
 
 #include "../../../src/framework/Layout/SizeHelper/SizeHelper.idl"
 
-#include "../../../src/hosting/Window/Window.idl"
+#include "../../../src/framework/Window/Window.idl"
 
-#include "../../../src/hosting/Window/WindowActivatedEventArgs/WindowActivatedEventArgs.idl"
+#include "../../../src/framework/Window/WindowActivatedEventArgs/WindowActivatedEventArgs.idl"
 
-#include "../../../src/hosting/Window/WindowCreatedEventArgs/WindowCreatedEventArgs.idl"
+#include "../../../src/framework/Window/WindowCreatedEventArgs/WindowCreatedEventArgs.idl"
 
-#include "../../../src/hosting/Window/WindowEventArgs/WindowEventArgs.idl"
+#include "../../../src/framework/Window/WindowEventArgs/WindowEventArgs.idl"
 
-#include "../../../src/hosting/Window/WindowSizeChangedEventArgs/WindowSizeChangedEventArgs.idl"
+#include "../../../src/framework/Window/WindowSizeChangedEventArgs/WindowSizeChangedEventArgs.idl"
 
-#include "../../../src/hosting/Window/WindowVisibilityChangedEventArgs/WindowVisibilityChangedEventArgs.idl"
+#include "../../../src/framework/Window/WindowVisibilityChangedEventArgs/WindowVisibilityChangedEventArgs.idl"
 
 #include "../../../src/framework/ResourceDictionary/XamlResourceReferenceFailedEventArgs/XamlResourceReferenceFailedEventArgs.idl"
 
@@ -1174,17 +1174,17 @@ namespace Microsoft.UI.Xaml.Markup
 }
 namespace Microsoft.UI.Xaml.Hosting
 {
-#include "../../../src/hosting/DesktopWindowXamlSource/DesktopWindowXamlSource.idl"
+#include "../../../src/framework/DesktopWindowXamlSource/DesktopWindowXamlSource.idl"
 
-#include "../../../src/hosting/DesktopWindowXamlSource/DesktopWindowXamlSourceGotFocusEventArgs/DesktopWindowXamlSourceGotFocusEventArgs.idl"
+#include "../../../src/framework/DesktopWindowXamlSource/DesktopWindowXamlSourceGotFocusEventArgs/DesktopWindowXamlSourceGotFocusEventArgs.idl"
 
-#include "../../../src/hosting/DesktopWindowXamlSource/DesktopWindowXamlSourceTakeFocusRequestedEventArgs/DesktopWindowXamlSourceTakeFocusRequestedEventArgs.idl"
+#include "../../../src/framework/DesktopWindowXamlSource/DesktopWindowXamlSourceTakeFocusRequestedEventArgs/DesktopWindowXamlSourceTakeFocusRequestedEventArgs.idl"
 
-#include "../../../src/hosting/WindowsXamlManager/WindowsXamlManager.idl"
+#include "../../../src/framework/WindowsXamlManager/WindowsXamlManager.idl"
 
-#include "../../../src/hosting/DesktopWindowXamlSource/XamlSourceFocusNavigationRequest/XamlSourceFocusNavigationRequest.idl"
+#include "../../../src/framework/DesktopWindowXamlSource/XamlSourceFocusNavigationRequest/XamlSourceFocusNavigationRequest.idl"
 
-#include "../../../src/hosting/DesktopWindowXamlSource/XamlSourceFocusNavigationResult/XamlSourceFocusNavigationResult.idl"
+#include "../../../src/framework/DesktopWindowXamlSource/XamlSourceFocusNavigationResult/XamlSourceFocusNavigationResult.idl"
 
 }
 namespace Microsoft.UI.Xaml.Settings

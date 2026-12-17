@@ -5,7 +5,7 @@
 #include "input/DragDrop/DragUI/DragConnection.h"
 #include "input/DragDrop/DragEventArgs/DragEventArgs.h"
 #include "input/DragDrop/DragUIOverride/DragUIOverride.h"
-#include "hosting/PopupHost/PopupHost.h"
+#include "framework/PopupHost/PopupHost.h"
 #include "framework/UIElement/UIElement.h"
 #include "framework/UIElement/Bubbling.h"
 

@@ -1,7 +1,7 @@
 <!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
 <Project>
   <PropertyGroup>
-    <_XamlEtwSource>$(WinUIRepository)src\resources\Diagnostics\</_XamlEtwSource>
+    <_XamlEtwSource>$(WinUIRepository)src\core\diagnostics\manifest\</_XamlEtwSource>
     <XamlEtwManifest>$(XamlEtwOutput)Microsoft-Windows-XAML-ETW.man</XamlEtwManifest>
     <_XamlEtwCompiler>$(WinUISdkBin)mc.exe</_XamlEtwCompiler>
     <_XamlEtwMofOption Condition="'$(XamlEtwGenerateMof)' == 'true'">-mof</_XamlEtwMofOption>

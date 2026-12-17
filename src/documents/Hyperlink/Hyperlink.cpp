@@ -4,7 +4,7 @@
 #include "Runtime.h"
 #include "documents/Hyperlink/Hyperlink.h"
 #include "documents/Hyperlink/HyperlinkClickEventArgs/HyperlinkClickEventArgs.h"
-#include "xaml/hosting/Host.h"
+#include "core/hosting/Host.h"
 #include "controls/TextBlock/TextBlock.h"
 #include "controls/RichTextBlock/RichTextBlock.h"
 

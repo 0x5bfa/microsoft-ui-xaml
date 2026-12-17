@@ -5,9 +5,9 @@
 #include "rendering/CompositionTarget/CompositionTarget.h"
 #include "rendering/RenderedEventArgs/RenderedEventArgs.h"
 #include "rendering/RenderingEventArgs/RenderingEventArgs.h"
-#include "hosting/WindowsXamlManager/WindowsXamlManager.h"
-#include "hosting/DesktopWindowXamlSource/DesktopWindowXamlSource.h"
-#include "xaml/hosting/Host.h"
+#include "framework/WindowsXamlManager/WindowsXamlManager.h"
+#include "framework/DesktopWindowXamlSource/DesktopWindowXamlSource.h"
+#include "core/hosting/Host.h"
 
 namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {

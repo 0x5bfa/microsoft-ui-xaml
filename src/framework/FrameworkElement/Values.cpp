@@ -2,8 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/diagnostics/DebugSettings/DebugSettings.h"
-#include "hosting/Application/Application.h"
+#include "core/diagnostics/DebugSettings/DebugSettings.h"
+#include "framework/Application/Application.h"
 #include "controls/Control/Control.h"
 #include "data/Binding/Binding.h"
 #include "data/Binding/BindingExpression/BindingExpression.h"

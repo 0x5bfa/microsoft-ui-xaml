@@ -10,7 +10,7 @@
 #include "framework/DependencyProperty/DependencyPropertyChangedEventArgs/DependencyPropertyChangedEventArgs.h"
 #include "framework/FrameworkElement/FrameworkElement.h"
 #include "framework/VisualStateManager/VisualStateManager.h"
-#include "xaml/hosting/Host.h"
+#include "core/hosting/Host.h"
 #include "controls/ItemsControl/ItemValues.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

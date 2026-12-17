@@ -5,7 +5,7 @@
 #include "controls/ScrollViewer/ScrollViewer.h"
 #include "controls/ScrollViewer/ScrollViewerView.h"
 #include "controls/ScrollViewer/ScrollViewerViewChangedEventArgs.h"
-#include "xaml/hosting/Host.h"
+#include "core/hosting/Host.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

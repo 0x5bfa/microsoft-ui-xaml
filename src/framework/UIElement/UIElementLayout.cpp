@@ -3,7 +3,7 @@
 
 #include "Runtime.h"
 #include "media/PlaneProjection/ProjectionMatrix.h"
-#include "hosting/XamlRoot/XamlRoot.h"
+#include "framework/XamlRoot/XamlRoot.h"
 #include "framework/VisualStateManager/VisualStateManager.h"
 #include "framework/TriggerBase/TriggerCollection/TriggerCollection.h"
 #include "framework/RoutedEvent/RoutedEvent.h"
@@ -17,7 +17,7 @@
 #include "media/Transform/Transform.h"
 #include "framework/UIElement/UIElement.h"
 #include "framework/VisualStateManager/LayoutTransitionElementUtilities/Transitions.h"
-#include "xaml/hosting/Host.h"
+#include "core/hosting/Host.h"
 
 namespace winrt::Microsoft::UI::Xaml::implementation
 {

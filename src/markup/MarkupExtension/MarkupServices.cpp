@@ -5,7 +5,7 @@
 #include "MarkupExtension.h"
 #include "MarkupServices.h"
 #include "markup/ProvideValueTargetProperty/ProvideValueTargetProperty.h"
-#include "markup/typeinfo/Metadata/Metadata.h"
+#include "markup/XamlTypeMetadata/Metadata.h"
 
 namespace mux::runtime::markup
 {

@@ -7,7 +7,7 @@
 #include "controls/TextBox/TextBox.h"
 #include "controls/TextBox/TextEntry.h"
 #include "controls/TextBox/ContextMenuEventArgs.h"
-#include "xaml/hosting/Host.h"
+#include "core/hosting/Host.h"
 
 #pragma comment(lib, "advapi32.lib")
 

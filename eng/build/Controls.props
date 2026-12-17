@@ -3,7 +3,7 @@
   <!-- Declaration order matters for the combined Controls contract. -->
   <ItemGroup>
     <ControlIdl Include="$(WinUIRepository)src\controls\Microsoft.UI.Xaml.Controls.idl" />
-    <ControlIdl Include="$(WinUIRepository)src\runtime\diagnostics\MUXControlsTestHooks\MUXControlsTestHooks.idl" />
+    <ControlIdl Include="$(WinUIRepository)src\core\diagnostics\MUXControlsTestHooks\MUXControlsTestHooks.idl" />
     <ControlIdl Include="$(WinUIRepository)src\framework\Layout\CornerRadiusToThicknessConverter\CornerRadiusToThicknessConverter.idl" />
     <ControlIdl Include="$(WinUIRepository)src\framework\Layout\CornerRadiusFilterConverter\CornerRadiusFilterConverters.idl" />
     <ControlIdl Include="$(WinUIRepository)src\controls\SystemBackdropElement\SystemBackdropElement.idl" />
@@ -64,7 +64,7 @@
     <ControlIdl Include="$(WinUIRepository)src\controls\SwipeControl\SwipeControl.idl" />
     <ControlIdl Include="$(WinUIRepository)src\controls\SwipeControl\SwipeTestHooks\SwipeTestHooks.idl" />
     <ControlIdl Include="$(WinUIRepository)src\controls\TwoPaneView\TwoPaneView.idl" />
-    <ControlIdl Include="$(WinUIRepository)src\hosting\DisplayRegionHelperTestApi\DisplayRegionHelperTestApi.idl" />
+    <ControlIdl Include="$(WinUIRepository)src\framework\DisplayRegionHelperTestApi\DisplayRegionHelperTestApi.idl" />
     <ControlIdl Include="$(WinUIRepository)src\controls\SplitButton\SplitButton.idl" />
     <ControlIdl Include="$(WinUIRepository)src\controls\SplitButton\SplitButtonAutomationPeer\SplitButtonAutomationPeer.idl" />
     <ControlIdl Include="$(WinUIRepository)src\controls\SplitButton\SplitButtonTestApi\SplitButtonTestApi.idl" />

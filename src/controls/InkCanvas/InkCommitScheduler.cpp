@@ -3,7 +3,7 @@
 
 #include "Runtime.h"
 #include "controls/InkCanvas/InkCommitScheduler.h"
-#include "hosting/WindowsXamlManager/WindowsXamlManager.h"
+#include "framework/WindowsXamlManager/WindowsXamlManager.h"
 #include <cassert>
 #include <winrt/Microsoft.UI.Composition.h>
 #include <winrt/Microsoft.UI.Xaml.Media.h>

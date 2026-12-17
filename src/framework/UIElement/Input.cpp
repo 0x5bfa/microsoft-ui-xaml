@@ -4,7 +4,7 @@
 #include "Runtime.h"
 #include "media/audio/ElementSoundPlayer/ElementSoundPlayer.h"
 #include "input/InputManager/InputManager.h"
-#include "hosting/PopupHost/PopupHost.h"
+#include "framework/PopupHost/PopupHost.h"
 #include "input/AccessKeyManager/AccessKeys.h"
 #include "controls/Flyout/FlyoutBase/FlyoutBase.h"
 #include "input/CharacterReceivedRoutedEventArgs/CharacterReceivedRoutedEventArgs.h"
@@ -13,7 +13,7 @@
 #include "framework/RoutedEvent/RoutedEvent.h"
 #include "framework/RoutedEvent/RoutedEventArgs/RoutedEventArgs.h"
 #include "framework/UIElement/UIElement.h"
-#include "xaml/hosting/Host.h"
+#include "core/hosting/Host.h"
 #include "Bubbling.h"
 #include "input/FocusManager/FocusNavigation.h"
 

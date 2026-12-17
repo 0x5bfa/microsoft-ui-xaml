@@ -8,7 +8,7 @@
 #include "automation/AutomationProperty/AutomationProperty.h"
 #include "automation/providers/IRawElementProviderSimple/IRawElementProviderSimple.h"
 #include "framework/UIElement/UIElement.h"
-#include "xaml/hosting/Host.h"
+#include "core/hosting/Host.h"
 #include <UIAutomation.h>
 
 namespace mux::runtime

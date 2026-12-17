@@ -7,8 +7,8 @@
 #include "controls/Flyout/FlyoutBase/FlyoutBase.h"
 #include "controls/Flyout/FlyoutBase/FlyoutBaseClosingEventArgs.h"
 #include "framework/UIElement/UIElement.h"
-#include "xaml/hosting/Host.h"
-#include "hosting/XamlRoot/XamlRoot.h"
+#include "core/hosting/Host.h"
+#include "framework/XamlRoot/XamlRoot.h"
 
 namespace mux::runtime
 {

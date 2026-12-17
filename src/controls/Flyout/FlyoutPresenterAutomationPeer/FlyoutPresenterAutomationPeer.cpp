@@ -5,7 +5,7 @@
 #include "controls/Flyout/FlyoutBase/FlyoutBase.h"
 #include "controls/Flyout/FlyoutPresenterAutomationPeer/FlyoutPresenterAutomationPeer.h"
 #include "framework/UIElement/UIElement.h"
-#include "xaml/hosting/Host.h"
+#include "core/hosting/Host.h"
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {

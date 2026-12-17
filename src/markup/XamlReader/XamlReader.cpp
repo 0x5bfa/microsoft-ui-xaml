@@ -2,13 +2,13 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/diagnostics/DebugSettings/DebugSettings.h"
+#include "core/diagnostics/DebugSettings/DebugSettings.h"
 #include "controls/Flyout/FlyoutBase/FlyoutBase.h"
 #include "XamlReader.h"
 #include "Syntax.h"
 #include "framework/FrameworkTemplate/ControlTemplate/ControlTemplate.h"
 #include "controls/ItemsPanelTemplate/ItemsPanelTemplate.h"
-#include "hosting/Application/Application.h"
+#include "framework/Application/Application.h"
 #include "data/Binding/Binding.h"
 #include "framework/ResourceLoader/CustomXamlResourceLoader/CustomXamlResourceLoader.h"
 #include "framework/DataTemplate/DataTemplate.h"

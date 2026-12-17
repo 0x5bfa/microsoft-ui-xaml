@@ -176,7 +176,7 @@
 #else
 #include "controls/Popup/Popup.h"
 #include "input/FocusManager/FocusNavigation.h"
-#include "hosting/XamlRoot/XamlRoot.h"
+#include "framework/XamlRoot/XamlRoot.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {

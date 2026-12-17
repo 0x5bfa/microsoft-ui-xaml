@@ -4,7 +4,7 @@
 #include "Runtime.h"
 #include "media/imaging/RenderTargetBitmap/RenderTargetBitmap.h"
 #include "framework/UIElement/UIElement.h"
-#include "xaml/hosting/Host.h"
+#include "core/hosting/Host.h"
 
 namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
 {

@@ -2,7 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/diagnostics/MUXControlsTestHooks/ControlTrace.h"
+#include "core/diagnostics/MUXControlsTestHooks/ControlTrace.h"
 #include "controls/LinedFlowLayout/LinedFlowLayout.h"
 #include "controls/LinedFlowLayout/LinedFlowLayoutItemsInfoRequestedEventArgs.h"
 #include "controls/LinedFlowLayout/LinedFlowLayoutItemCollectionTransitionProvider/LinedFlowLayoutItemCollectionTransitionProvider.h"

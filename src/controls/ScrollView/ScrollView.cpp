@@ -194,7 +194,7 @@
             if (auto bar = element.try_as<Bar>()) bar.IndicatorMode(mode);
     }
 #else
-#include "runtime/diagnostics/MUXControlsTestHooks/ControlTrace.h"
+#include "core/diagnostics/MUXControlsTestHooks/ControlTrace.h"
 #include "controls/ScrollView/ScrollView.h"
 #include "controls/ScrollView/ScrollController.h"
 #include "controls/ScrollPresenter/ScrollPresenter.h"

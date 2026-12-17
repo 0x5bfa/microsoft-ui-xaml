@@ -241,7 +241,7 @@
 #else
 #include "framework/ResourceLoader/strings/Strings.h"
 #include "controls/ItemsControl/ItemValues.h"
-#include "runtime/diagnostics/MUXControlsTestHooks/ControlTrace.h"
+#include "core/diagnostics/MUXControlsTestHooks/ControlTrace.h"
 #include "controls/ContentControl/ContentControl.h"
 #include "controls/InfoBar/BarResources.h"
 #include "controls/NavigationView/NavigationView.h"
@@ -264,7 +264,7 @@
 #include "controls/NavigationView/NavigationViewAutomationPeer/NavigationViewAutomationPeer.h"
 #include "controls/NavigationView/NavigationViewItemAutomationPeer/NavigationViewItemAutomationPeer.h"
 #include "framework/UIElement/UIElement.h"
-#include "xaml/hosting/Host.h"
+#include "core/hosting/Host.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

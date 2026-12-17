@@ -1536,7 +1536,7 @@ namespace Microsoft.UI.Xaml
         void RecycleElement(Microsoft.UI.Xaml.ElementFactoryRecycleArgs args);
     };
 
-#include "../../../src/hosting/Application/ApplicationInitializationCallbackParams/ApplicationInitializationCallbackParams.idl"
+#include "../../../src/framework/Application/ApplicationInitializationCallbackParams/ApplicationInitializationCallbackParams.idl"
 
 #include "../../../src/framework/UIElement/BringIntoViewOptions/BringIntoViewOptions.idl"
 
@@ -1564,7 +1564,7 @@ namespace Microsoft.UI.Xaml
 
 #include "../../../src/controls/ElementFactory/ElementFactoryRecycleArgs/ElementFactoryRecycleArgs.idl"
 
-#include "../../../src/hosting/FrameworkView/FrameworkView.idl"
+#include "../../../src/framework/FrameworkView/FrameworkView.idl"
 
 #include "../../../src/input/InteractionBase/InteractionBase.idl"
 
@@ -1588,17 +1588,17 @@ namespace Microsoft.UI.Xaml
 
 #include "../../../src/framework/UIElement/UIElementWeakCollection/UIElementWeakCollection.idl"
 
-#include "../../../src/hosting/Application/UnhandledExceptionEventArgs/UnhandledExceptionEventArgs.idl"
+#include "../../../src/framework/Application/UnhandledExceptionEventArgs/UnhandledExceptionEventArgs.idl"
 
 #include "../../../src/media/animation/Vector3Transition/Vector3Transition.idl"
 
 #include "../../../src/framework/VisualStateManager/VisualStateChangedEventArgs/VisualStateChangedEventArgs.idl"
 
-#include "../../../src/hosting/XamlIsland/XamlIsland.idl"
+#include "../../../src/framework/XamlIsland/XamlIsland.idl"
 
-#include "../../../src/hosting/XamlRoot/XamlRoot.idl"
+#include "../../../src/framework/XamlRoot/XamlRoot.idl"
 
-#include "../../../src/hosting/XamlRoot/XamlRootChangedEventArgs/XamlRootChangedEventArgs.idl"
+#include "../../../src/framework/XamlRoot/XamlRootChangedEventArgs/XamlRootChangedEventArgs.idl"
 
 #include "../../../src/framework/UIElement/BringIntoViewRequestedEventArgs/BringIntoViewRequestedEventArgs.idl"
 
@@ -2394,7 +2394,7 @@ namespace Microsoft.UI.Xaml.Media.Media3D
 }
 namespace Microsoft.UI.Xaml.Hosting
 {
-#include "../../../src/hosting/WindowsXamlManager/XamlShutdownCompletedOnThreadEventArgs/XamlShutdownCompletedOnThreadEventArgs.idl"
+#include "../../../src/framework/WindowsXamlManager/XamlShutdownCompletedOnThreadEventArgs/XamlShutdownCompletedOnThreadEventArgs.idl"
 
 }
 

@@ -4,7 +4,7 @@
 #include "Runtime.h"
 #include "input/DragDrop/DragUI/DragConnection.h"
 #include "input/InputManager/InputManager.h"
-#include "hosting/PopupHost/PopupHost.h"
+#include "framework/PopupHost/PopupHost.h"
 #include "controls/Flyout/FlyoutBase/FlyoutBase.h"
 #include "input/Pointer/Pointer.h"
 #include "input/PointerRoutedEventArgs/PointerRoutedEventArgs.h"
@@ -15,7 +15,7 @@
 #include "input/ContextRequestedEventArgs/ContextRequestedEventArgs.h"
 #include "media/Transform/Transform.h"
 #include "framework/UIElement/UIElement.h"
-#include "xaml/hosting/Host.h"
+#include "core/hosting/Host.h"
 #include "Bubbling.h"
 
 namespace mux::runtime

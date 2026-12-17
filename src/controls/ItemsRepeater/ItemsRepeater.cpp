@@ -377,7 +377,7 @@
             });
     }
 #else
-#include "runtime/diagnostics/MUXControlsTestHooks/ControlTrace.h"
+#include "core/diagnostics/MUXControlsTestHooks/ControlTrace.h"
 #include "controls/ItemsRepeater/ItemsRepeater.h"
 #include "controls/ItemCollectionTransition/ItemCollectionTransition.h"
 #include "controls/ItemsRepeater/RepeaterTestHooks/RepeaterTestHooks.h"
@@ -387,7 +387,7 @@
 #include "controls/Layout/LayoutContext.h"
 #include "controls/VirtualizingLayout/VirtualizingLayoutContext.h"
 #include "framework/FrameworkElement/FrameworkElement.h"
-#include "xaml/hosting/Host.h"
+#include "core/hosting/Host.h"
 #include "controls/ItemsControl/ItemValues.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

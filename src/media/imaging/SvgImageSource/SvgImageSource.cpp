@@ -5,7 +5,7 @@
 #include "media/imaging/SvgImageSource/SvgImageSource.h"
 #include "media/imaging/SvgImageSource/SvgImageSourceFailedEventArgs.h"
 #include "Media.Imaging.SvgImageSourceOpenedEventArgs.mux.g.h"
-#include "xaml/hosting/Host.h"
+#include "core/hosting/Host.h"
 #include <shcore.h>
 #include <d2d1_3.h>
 #include "SvgContext.h"

@@ -5,7 +5,7 @@
 #include "controls/TextBox/TextBox.h"
 #include "controls/TextBox/TextEntry.h"
 #include "controls/TextBlock/TextBlock.h"
-#include "xaml/hosting/Host.h"
+#include "core/hosting/Host.h"
 #include <d2d1_1.h>
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

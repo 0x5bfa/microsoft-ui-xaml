@@ -58,7 +58,7 @@ internal static class Candidate
             if (!types.ContainsKey(name)) throw new InvalidDataException($"Unknown property owner {name}");
         string sourceDirectory = Path.Combine(source, "src");
         var runtimeDirectories = Directory.EnumerateDirectories(sourceDirectory)
-            .Where(directory => Path.GetFileName(directory) is not ("core" or "resources" or "thirdparty"))
+            .Where(directory => Path.GetFileName(directory) is not ("resources" or "thirdparty"))
             .ToArray();
         var implementationHeaders = runtimeDirectories
             .SelectMany(directory => Directory.EnumerateFiles(directory, "*.h", SearchOption.AllDirectories))

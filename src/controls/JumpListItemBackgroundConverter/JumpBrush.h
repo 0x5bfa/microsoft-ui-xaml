@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "hosting/Application/Application.h"
+#include "framework/Application/Application.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
