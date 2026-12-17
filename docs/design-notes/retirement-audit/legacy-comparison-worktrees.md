@@ -30,3 +30,7 @@
 | `wuComparison` | Preview 比較3回で使った旧ランタイム DLL は `WinUI-M0` の保存版と SHA-256 が一致。3回の [比較ログ・モジュール一覧・XBF](preview-comparison-runs.zip) を保存した。 |
 | `wxlit` | リテラルと SDK 列挙値の修正・回帰ケースは `b31abeb56` と `81c337909` にあり、実行比較はこの監査フォルダに記録済み。旧プローブの一部はここにあった候補 DLL を参照するため、再実行時は対象構成をビルドして参照先を設定し直す。 |
 | `wuVCLibs` | [旧 M0 のローカルビルド手順](../m0-m1.md) が利用する Spectre 対応 MSVC／ATL と .NET Framework 4.8 参照アセンブリ。標準インストール先には必要なファイルが見つからなかった。旧バイナリを起動する場合は不要で、同じ環境から旧版を再ビルドする場合は保持する。 |
+
+追加の整理では、`wuBaseline` の545ファイル中526ファイルが `WinUI-M0/f7f32300f` の同じ相対パスとバイト単位で一致した。残る19ファイルは Preview のソースパッチ、製品情報、登録フラグメント、WinMD などで、差分だけを `WinUI-M0/f7f32300f/wuBaseline-preview-variant.zip` に保存した。
+
+`wuLegacy1`〜`wuLegacy4` の検証アプリは、[C++ ソース、XAML、XBF](legacy-app-probes.zip) を保存した。`wm5-ported-tests` のビルド時だけの設定と出力は現行ソースへの取り込み対象から外した。AppBarButton の回帰ケースは `8f6c56b8d` にある。`wuCsWinRT3` は `origin/staging/3.0` と同じコミットで、未コミット差分や stash がない。現行ビルドはこのクローンからではなく CsWinRT の NuGet パッケージを解決する。
