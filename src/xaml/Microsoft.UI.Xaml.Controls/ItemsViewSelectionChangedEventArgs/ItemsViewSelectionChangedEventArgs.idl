@@ -1,0 +1,6 @@
+[MUX_PUBLIC_V5]
+[default_interface]
+[webhosthidden]
+runtimeclass ItemsViewSelectionChangedEventArgs
+{
+}

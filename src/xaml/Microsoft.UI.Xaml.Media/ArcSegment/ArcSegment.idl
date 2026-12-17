@@ -1,0 +1,17 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass ArcSegment
+        : Microsoft.UI.Xaml.Media.PathSegment
+    {
+        ArcSegment();
+        Windows.Foundation.Point Point;
+        Windows.Foundation.Size Size;
+        Double RotationAngle;
+        Boolean IsLargeArc;
+        Microsoft.UI.Xaml.Media.SweepDirection SweepDirection;
+        static Microsoft.UI.Xaml.DependencyProperty PointProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SizeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty RotationAngleProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsLargeArcProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SweepDirectionProperty{ get; };
+    };

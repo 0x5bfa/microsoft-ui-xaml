@@ -1,0 +1,17 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.IDependencyObjectFactory")]
+    unsealed runtimeclass DependencyObject
+    {
+        [method_name("CreateInstance")] protected DependencyObject();
+        Object GetValue(Microsoft.UI.Xaml.DependencyProperty dp);
+        void SetValue(Microsoft.UI.Xaml.DependencyProperty dp, Object value);
+        void ClearValue(Microsoft.UI.Xaml.DependencyProperty dp);
+        Object ReadLocalValue(Microsoft.UI.Xaml.DependencyProperty dp);
+        Object GetAnimationBaseValue(Microsoft.UI.Xaml.DependencyProperty dp);
+        Int64 RegisterPropertyChangedCallback(Microsoft.UI.Xaml.DependencyProperty dp, Microsoft.UI.Xaml.DependencyPropertyChangedCallback callback);
+        void UnregisterPropertyChangedCallback(Microsoft.UI.Xaml.DependencyProperty dp, Int64 token);
+        [deprecated("The Dispatcher property is deprecated, Use DispatcherQueue and TryEnqueue for UI thread work. For more info, visit https://aka.ms/DispatcherQueue.Property", deprecate, Microsoft.UI.Xaml.WinUIContract, 1)]
+        Windows.UI.Core.CoreDispatcher Dispatcher{ get; };
+        Microsoft.UI.Dispatching.DispatcherQueue DispatcherQueue{ get; };
+    };

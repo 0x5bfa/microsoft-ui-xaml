@@ -1,0 +1,28 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [feature(Feature_Xaml2018)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.IInteractionBaseFactory")]
+    unsealed runtimeclass InteractionBase
+    {
+        [method_name("CreateInstance")] protected InteractionBase();
+        Windows.Foundation.Collections.IVectorView<Microsoft.UI.Xaml.RoutedEvent> GetSupportedEvents();
+        overridable Windows.Foundation.Collections.IVectorView<Microsoft.UI.Xaml.RoutedEvent> GetSupportedEventsCore();
+        overridable void OnKeyDown(Microsoft.UI.Xaml.UIElement sender, Microsoft.UI.Xaml.Input.KeyRoutedEventArgs args);
+        overridable void OnKeyUp(Microsoft.UI.Xaml.UIElement sender, Microsoft.UI.Xaml.Input.KeyRoutedEventArgs args);
+        overridable void OnPointerEntered(Microsoft.UI.Xaml.UIElement sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs args);
+        overridable void OnPointerExited(Microsoft.UI.Xaml.UIElement sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs args);
+        overridable void OnPointerMoved(Microsoft.UI.Xaml.UIElement sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs args);
+        overridable void OnPointerPressed(Microsoft.UI.Xaml.UIElement sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs args);
+        overridable void OnPointerReleased(Microsoft.UI.Xaml.UIElement sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs args);
+        overridable void OnPointerCaptureLost(Microsoft.UI.Xaml.UIElement sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs args);
+        overridable void OnPointerCanceled(Microsoft.UI.Xaml.UIElement sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs args);
+        overridable void OnPointerWheelChanged(Microsoft.UI.Xaml.UIElement sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs args);
+        overridable void OnTapped(Microsoft.UI.Xaml.UIElement sender, Microsoft.UI.Xaml.Input.TappedRoutedEventArgs args);
+        overridable void OnDoubleTapped(Microsoft.UI.Xaml.UIElement sender, Microsoft.UI.Xaml.Input.DoubleTappedRoutedEventArgs args);
+        overridable void OnHolding(Microsoft.UI.Xaml.UIElement sender, Microsoft.UI.Xaml.Input.HoldingRoutedEventArgs args);
+        overridable void OnRightTapped(Microsoft.UI.Xaml.UIElement sender, Microsoft.UI.Xaml.Input.RightTappedRoutedEventArgs args);
+        overridable void OnDragEnter(Microsoft.UI.Xaml.UIElement sender, Microsoft.UI.Xaml.DragEventArgs args);
+        overridable void OnDragLeave(Microsoft.UI.Xaml.UIElement sender, Microsoft.UI.Xaml.DragEventArgs args);
+        overridable void OnDragOver(Microsoft.UI.Xaml.UIElement sender, Microsoft.UI.Xaml.DragEventArgs args);
+        overridable void OnDrop(Microsoft.UI.Xaml.UIElement sender, Microsoft.UI.Xaml.DragEventArgs args);
+    };

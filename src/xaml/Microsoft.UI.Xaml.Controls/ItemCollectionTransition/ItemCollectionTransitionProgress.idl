@@ -1,0 +1,9 @@
+[MUX_PUBLIC_V5]
+[webhosthidden]
+runtimeclass ItemCollectionTransitionProgress
+{
+    ItemCollectionTransition Transition{ get; };
+    Microsoft.UI.Xaml.UIElement Element{ get; };
+
+    void Complete();
+}

@@ -1,0 +1,13 @@
+[MUX_PREVIEW]
+[webhosthidden]
+[contentproperty("Templates")]
+unsealed runtimeclass RecyclingElementFactory : ElementFactory
+{
+    RecyclingElementFactory();
+
+    RecyclePool RecyclePool { get; set; };
+    Windows.Foundation.Collections.IMap<String, Microsoft.UI.Xaml.DataTemplate> Templates { get; set; };
+    event Windows.Foundation.TypedEventHandler<RecyclingElementFactory, SelectTemplateEventArgs> SelectTemplateKey;
+
+    overridable String OnSelectTemplateKeyCore(Object dataContext, Microsoft.UI.Xaml.UIElement owner);
+}

@@ -1,0 +1,16 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass LosingFocusEventArgs
+        : Microsoft.UI.Xaml.RoutedEventArgs
+    {
+        Microsoft.UI.Xaml.DependencyObject OldFocusedElement{ get; };
+        Microsoft.UI.Xaml.DependencyObject NewFocusedElement;
+        Microsoft.UI.Xaml.FocusState FocusState{ get; };
+        Microsoft.UI.Xaml.Input.FocusNavigationDirection Direction{ get; };
+        Boolean Handled;
+        Microsoft.UI.Xaml.Input.FocusInputDeviceKind InputDevice{ get; };
+        Boolean Cancel;
+        Guid CorrelationId{ get; };
+        Boolean TryCancel();
+        Boolean TrySetNewFocusedElement(Microsoft.UI.Xaml.DependencyObject element);
+    };

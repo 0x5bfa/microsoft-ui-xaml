@@ -1,0 +1,13 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("Storyboard")]
+    unsealed runtimeclass VisualTransition
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        [method_name("CreateInstance")] VisualTransition();
+        Microsoft.UI.Xaml.Duration GeneratedDuration;
+        Microsoft.UI.Xaml.Media.Animation.EasingFunctionBase GeneratedEasingFunction;
+        String To;
+        String From;
+        Microsoft.UI.Xaml.Media.Animation.Storyboard Storyboard;
+    };

@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass DrillInNavigationTransitionInfo
+        : Microsoft.UI.Xaml.Media.Animation.NavigationTransitionInfo
+    {
+        DrillInNavigationTransitionInfo();
+    };

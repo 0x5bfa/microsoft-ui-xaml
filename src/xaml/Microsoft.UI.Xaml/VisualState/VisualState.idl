@@ -1,0 +1,12 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("Storyboard")]
+    runtimeclass VisualState
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        VisualState();
+        String Name{ get; };
+        Microsoft.UI.Xaml.Media.Animation.Storyboard Storyboard;
+        Microsoft.UI.Xaml.SetterBaseCollection Setters{ get; };
+        Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.StateTriggerBase> StateTriggers{ get; };
+    };

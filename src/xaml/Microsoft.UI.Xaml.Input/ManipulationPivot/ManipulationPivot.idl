@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass ManipulationPivot
+    {
+        ManipulationPivot();
+        [method_name("CreateInstanceWithCenterAndRadius")] ManipulationPivot(Windows.Foundation.Point center, Double radius);
+        Windows.Foundation.Point Center;
+        Double Radius;
+    };

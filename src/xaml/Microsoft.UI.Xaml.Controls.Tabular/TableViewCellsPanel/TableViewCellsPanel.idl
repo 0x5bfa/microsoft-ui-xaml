@@ -1,0 +1,6 @@
+[MUX_PREVIEW]
+[webhosthidden]
+unsealed runtimeclass TableViewCellsPanel : Microsoft.UI.Xaml.Controls.Panel
+{
+    TableViewCellsPanel();
+}

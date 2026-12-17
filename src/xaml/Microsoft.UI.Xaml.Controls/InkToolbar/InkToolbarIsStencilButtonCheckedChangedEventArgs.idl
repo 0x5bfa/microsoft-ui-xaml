@@ -1,0 +1,6 @@
+    [MUX_PREVIEW]
+    runtimeclass InkToolbarIsStencilButtonCheckedChangedEventArgs
+    {
+        Microsoft.UI.Xaml.Controls.InkToolbarStencilButton StencilButton{ get; };
+        Microsoft.UI.Xaml.Controls.InkToolbarStencilKind StencilKind{ get; };
+    };

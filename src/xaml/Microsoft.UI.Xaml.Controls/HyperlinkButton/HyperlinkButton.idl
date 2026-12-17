@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass HyperlinkButton
+        : Microsoft.UI.Xaml.Controls.Primitives.ButtonBase
+    {
+        [method_name("CreateInstance")] HyperlinkButton();
+        Windows.Foundation.Uri NavigateUri;
+        static Microsoft.UI.Xaml.DependencyProperty NavigateUriProperty{ get; };
+    };

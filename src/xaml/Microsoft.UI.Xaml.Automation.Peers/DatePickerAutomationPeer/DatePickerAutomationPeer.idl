@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    unsealed runtimeclass DatePickerAutomationPeer
+        : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer
+    {
+        [method_name("CreateInstanceWithOwner")] DatePickerAutomationPeer(Microsoft.UI.Xaml.Controls.DatePicker owner);
+    };

@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass SemanticZoomViewChangedEventArgs
+    {
+        SemanticZoomViewChangedEventArgs();
+        Boolean IsSourceZoomedInView;
+        Microsoft.UI.Xaml.Controls.SemanticZoomLocation SourceItem;
+        Microsoft.UI.Xaml.Controls.SemanticZoomLocation DestinationItem;
+    };

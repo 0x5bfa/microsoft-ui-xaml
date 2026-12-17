@@ -1,0 +1,11 @@
+    [MUX_PREVIEW]
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    [MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
+    unsealed runtimeclass InkToolbarEraserButton
+        : Microsoft.UI.Xaml.Controls.InkToolbarToolButton
+    {
+        [method_name("CreateInstance")] InkToolbarEraserButton();
+        [MUX_DEFAULT_VALUE("true")]
+        Boolean IsClearAllVisible;
+        static Microsoft.UI.Xaml.DependencyProperty IsClearAllVisibleProperty{ get; };
+     };

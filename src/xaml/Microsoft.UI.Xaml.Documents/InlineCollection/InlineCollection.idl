@@ -1,0 +1,6 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass InlineCollection
+        :[default] Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.Documents.Inline>
+    {
+    };

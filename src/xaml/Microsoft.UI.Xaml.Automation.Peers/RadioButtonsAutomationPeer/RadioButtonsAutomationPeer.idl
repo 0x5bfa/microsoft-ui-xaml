@@ -1,0 +1,6 @@
+[MUX_PUBLIC]
+[webhosthidden]
+unsealed runtimeclass RadioButtonsAutomationPeer : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer
+{
+    RadioButtonsAutomationPeer(MU_XC_NAMESPACE.RadioButtons owner);
+}

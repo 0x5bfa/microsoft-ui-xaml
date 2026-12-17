@@ -1,0 +1,7 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass DockPatternIdentifiers
+    {
+        static Microsoft.UI.Xaml.Automation.AutomationProperty DockPositionProperty{ get; };
+    };

@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    unsealed runtimeclass TextBlockAutomationPeer
+        : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer
+    {
+        [method_name("CreateInstanceWithOwner")] TextBlockAutomationPeer(Microsoft.UI.Xaml.Controls.TextBlock owner);
+    };

@@ -1,0 +1,16 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("Segments")]
+    runtimeclass PathFigure
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        PathFigure();
+        Microsoft.UI.Xaml.Media.PathSegmentCollection Segments;
+        Windows.Foundation.Point StartPoint;
+        Boolean IsClosed;
+        Boolean IsFilled;
+        static Microsoft.UI.Xaml.DependencyProperty SegmentsProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty StartPointProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsClosedProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsFilledProperty{ get; };
+    };

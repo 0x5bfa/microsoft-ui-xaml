@@ -1,0 +1,54 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.Documents.ITextElementFactory")]
+    unsealed runtimeclass TextElement
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        String Name{ get; };
+        Double FontSize;
+        Microsoft.UI.Xaml.Media.FontFamily FontFamily;
+        Windows.UI.Text.FontWeight FontWeight;
+        Windows.UI.Text.FontStyle FontStyle;
+        Windows.UI.Text.FontStretch FontStretch;
+        Int32 CharacterSpacing;
+        Microsoft.UI.Xaml.Media.Brush Foreground;
+        String Language;
+        Boolean IsTextScaleFactorEnabled;
+        Windows.UI.Text.TextDecorations TextDecorations;
+        Microsoft.UI.Xaml.Documents.TextPointer ContentStart{ get; };
+        Microsoft.UI.Xaml.Documents.TextPointer ContentEnd{ get; };
+        Microsoft.UI.Xaml.Documents.TextPointer ElementStart{ get; };
+        Microsoft.UI.Xaml.Documents.TextPointer ElementEnd{ get; };
+        Boolean AllowFocusOnInteraction;
+        String AccessKey;
+        Boolean ExitDisplayModeOnAccessKeyInvoked;
+        Boolean IsAccessKeyScope;
+        Microsoft.UI.Xaml.DependencyObject AccessKeyScopeOwner;
+        Microsoft.UI.Xaml.Input.KeyTipPlacementMode KeyTipPlacementMode;
+        Double KeyTipHorizontalOffset;
+        Double KeyTipVerticalOffset;
+        Microsoft.UI.Xaml.XamlRoot XamlRoot;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Documents.TextElement,Microsoft.UI.Xaml.Input.AccessKeyDisplayRequestedEventArgs> AccessKeyDisplayRequested;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Documents.TextElement,Microsoft.UI.Xaml.Input.AccessKeyDisplayDismissedEventArgs> AccessKeyDisplayDismissed;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Documents.TextElement,Microsoft.UI.Xaml.Input.AccessKeyInvokedEventArgs> AccessKeyInvoked;
+        Object FindName(String name);
+        static Microsoft.UI.Xaml.DependencyProperty FontSizeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FontFamilyProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FontWeightProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FontStyleProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FontStretchProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty CharacterSpacingProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ForegroundProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty LanguageProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsTextScaleFactorEnabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty TextDecorationsProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty AllowFocusOnInteractionProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty AccessKeyProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ExitDisplayModeOnAccessKeyInvokedProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsAccessKeyScopeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty AccessKeyScopeOwnerProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty KeyTipPlacementModeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty KeyTipHorizontalOffsetProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty KeyTipVerticalOffsetProperty{ get; };
+        overridable void OnDisconnectVisualChildren();
+    };

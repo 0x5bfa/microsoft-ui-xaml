@@ -1,0 +1,8 @@
+[MUX_PUBLIC]
+[webhosthidden]
+runtimeclass ItemsRepeaterElementIndexChangedEventArgs
+{
+    Microsoft.UI.Xaml.UIElement Element { get; };
+    Int32 OldIndex { get; };
+    Int32 NewIndex { get; };
+}

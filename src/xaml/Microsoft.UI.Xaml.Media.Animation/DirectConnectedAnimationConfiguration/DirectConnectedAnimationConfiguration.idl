@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    unsealed runtimeclass DirectConnectedAnimationConfiguration
+        : Microsoft.UI.Xaml.Media.Animation.ConnectedAnimationConfiguration
+    {
+        [method_name("CreateInstance")] DirectConnectedAnimationConfiguration();
+    };

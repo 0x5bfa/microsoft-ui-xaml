@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass ItemClickEventArgs
+        : Microsoft.UI.Xaml.RoutedEventArgs
+    {
+        ItemClickEventArgs();
+        Object ClickedItem{ get; };
+    };

@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass LayoutInformation
+    {
+        static Microsoft.UI.Xaml.UIElement GetLayoutExceptionElement(Object dispatcher);
+        static Windows.Foundation.Rect GetLayoutSlot(Microsoft.UI.Xaml.FrameworkElement element);
+        static Windows.Foundation.Size GetAvailableSize(Microsoft.UI.Xaml.UIElement element);
+    };

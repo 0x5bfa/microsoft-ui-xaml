@@ -1,0 +1,5 @@
+[MUX_PUBLIC_V6]
+[webhosthidden]
+unsealed runtimeclass MapElement : Microsoft.UI.Xaml.DependencyObject
+{
+}

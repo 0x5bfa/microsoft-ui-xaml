@@ -1,0 +1,10 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass CompositionTarget
+    {
+        static event Windows.Foundation.EventHandler<Object> Rendering;
+        static event Windows.Foundation.EventHandler<Microsoft.UI.Xaml.Media.RenderedEventArgs> Rendered;
+        static event Windows.Foundation.EventHandler<Object> SurfaceContentsLost;
+        static Microsoft.UI.Composition.Compositor GetCompositorForCurrentThread();
+    };

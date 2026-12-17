@@ -1,0 +1,7 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass MediaFailedRoutedEventArgs
+        : Microsoft.UI.Xaml.ExceptionRoutedEventArgs
+    {
+        String ErrorTrace{ get; };
+    };

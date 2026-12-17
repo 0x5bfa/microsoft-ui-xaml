@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass FrameworkViewSource
+        : [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Windows.ApplicationModel.Core.IFrameworkViewSource
+    {
+        FrameworkViewSource();
+    };

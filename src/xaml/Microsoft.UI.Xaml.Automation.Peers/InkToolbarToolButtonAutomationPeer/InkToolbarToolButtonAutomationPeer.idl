@@ -1,0 +1,6 @@
+    [MUX_PREVIEW]
+    unsealed runtimeclass InkToolbarToolButtonAutomationPeer : Microsoft.UI.Xaml.Automation.Peers.RadioButtonAutomationPeer,
+        Microsoft.UI.Xaml.Automation.Provider.IExpandCollapseProvider
+    {
+        InkToolbarToolButtonAutomationPeer(MU_XC_NAMESPACE.InkToolbarToolButton owner);
+    }

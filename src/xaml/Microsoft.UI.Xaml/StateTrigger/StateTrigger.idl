@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass StateTrigger
+        : Microsoft.UI.Xaml.StateTriggerBase
+    {
+        StateTrigger();
+        Boolean IsActive;
+        static Microsoft.UI.Xaml.DependencyProperty IsActiveProperty{ get; };
+    };

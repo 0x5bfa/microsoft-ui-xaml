@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass NoFocusCandidateFoundEventArgs
+        : Microsoft.UI.Xaml.RoutedEventArgs
+    {
+        Microsoft.UI.Xaml.Input.FocusNavigationDirection Direction{ get; };
+        Boolean Handled;
+        Microsoft.UI.Xaml.Input.FocusInputDeviceKind InputDevice{ get; };
+    };

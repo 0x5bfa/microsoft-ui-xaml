@@ -1,0 +1,6 @@
+[MUX_PUBLIC]
+[webhosthidden]
+runtimeclass NavigationViewPaneClosingEventArgs
+{
+    Boolean Cancel { get; set; };
+}

@@ -1,0 +1,13 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass StylesPatternIdentifiers
+    {
+        static Microsoft.UI.Xaml.Automation.AutomationProperty ExtendedPropertiesProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty FillColorProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty FillPatternColorProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty FillPatternStyleProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty ShapeProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty StyleIdProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty StyleNameProperty{ get; };
+    };

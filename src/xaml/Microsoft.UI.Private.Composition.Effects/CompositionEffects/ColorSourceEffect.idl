@@ -1,0 +1,4 @@
+    runtimeclass ColorSourceEffect
+        : [default] IColorSourceEffect, Windows.Graphics.Effects.IGraphicsEffect
+    {
+    }

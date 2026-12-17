@@ -1,0 +1,34 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass ColorPaletteResources
+        : Microsoft.UI.Xaml.ResourceDictionary
+    {
+        [method_name("CreateInstance")] ColorPaletteResources();
+        Windows.Foundation.IReference<Windows.UI.Color> AltHigh;
+        Windows.Foundation.IReference<Windows.UI.Color> AltLow;
+        Windows.Foundation.IReference<Windows.UI.Color> AltMedium;
+        Windows.Foundation.IReference<Windows.UI.Color> AltMediumHigh;
+        Windows.Foundation.IReference<Windows.UI.Color> AltMediumLow;
+        Windows.Foundation.IReference<Windows.UI.Color> BaseHigh;
+        Windows.Foundation.IReference<Windows.UI.Color> BaseLow;
+        Windows.Foundation.IReference<Windows.UI.Color> BaseMedium;
+        Windows.Foundation.IReference<Windows.UI.Color> BaseMediumHigh;
+        Windows.Foundation.IReference<Windows.UI.Color> BaseMediumLow;
+        Windows.Foundation.IReference<Windows.UI.Color> ChromeAltLow;
+        Windows.Foundation.IReference<Windows.UI.Color> ChromeBlackHigh;
+        Windows.Foundation.IReference<Windows.UI.Color> ChromeBlackLow;
+        Windows.Foundation.IReference<Windows.UI.Color> ChromeBlackMediumLow;
+        Windows.Foundation.IReference<Windows.UI.Color> ChromeBlackMedium;
+        Windows.Foundation.IReference<Windows.UI.Color> ChromeDisabledHigh;
+        Windows.Foundation.IReference<Windows.UI.Color> ChromeDisabledLow;
+        Windows.Foundation.IReference<Windows.UI.Color> ChromeHigh;
+        Windows.Foundation.IReference<Windows.UI.Color> ChromeLow;
+        Windows.Foundation.IReference<Windows.UI.Color> ChromeMedium;
+        Windows.Foundation.IReference<Windows.UI.Color> ChromeMediumLow;
+        Windows.Foundation.IReference<Windows.UI.Color> ChromeWhite;
+        Windows.Foundation.IReference<Windows.UI.Color> ChromeGray;
+        Windows.Foundation.IReference<Windows.UI.Color> ListLow;
+        Windows.Foundation.IReference<Windows.UI.Color> ListMedium;
+        Windows.Foundation.IReference<Windows.UI.Color> ErrorText;
+        Windows.Foundation.IReference<Windows.UI.Color> Accent;
+    };

@@ -1,0 +1,6 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass HasValidationErrorsChangedEventArgs
+    {
+        Boolean NewValue{ get; };
+    };

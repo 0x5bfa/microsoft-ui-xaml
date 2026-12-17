@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass PivotItemAutomationPeer
+        : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer
+    {
+        [method_name("CreateInstanceWithOwner")] PivotItemAutomationPeer(Microsoft.UI.Xaml.Controls.PivotItem owner);
+    };

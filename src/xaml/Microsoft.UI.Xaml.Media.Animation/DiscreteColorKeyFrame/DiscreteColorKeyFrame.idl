@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass DiscreteColorKeyFrame
+        : Microsoft.UI.Xaml.Media.Animation.ColorKeyFrame
+    {
+        DiscreteColorKeyFrame();
+    };

@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass GridViewItem
+        : Microsoft.UI.Xaml.Controls.Primitives.SelectorItem
+    {
+        [method_name("CreateInstance")] GridViewItem();
+        Microsoft.UI.Xaml.Controls.Primitives.GridViewItemTemplateSettings TemplateSettings{ get; };
+    };

@@ -1,0 +1,4 @@
+    runtimeclass ColorMatrixEffect
+        : [default] IColorMatrixEffect, Windows.Graphics.Effects.IGraphicsEffect
+    {
+    }

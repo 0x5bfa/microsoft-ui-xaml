@@ -1,0 +1,6 @@
+[MUX_PUBLIC]
+[webhosthidden]
+unsealed runtimeclass InfoBarAutomationPeer : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer
+{
+    InfoBarAutomationPeer(MU_XC_NAMESPACE.InfoBar owner);
+}

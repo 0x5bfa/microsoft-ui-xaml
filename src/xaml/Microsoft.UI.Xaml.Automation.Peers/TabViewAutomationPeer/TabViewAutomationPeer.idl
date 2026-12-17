@@ -1,0 +1,6 @@
+[MUX_PUBLIC]
+[webhosthidden]
+unsealed runtimeclass TabViewAutomationPeer : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer
+{
+    TabViewAutomationPeer(MU_XC_NAMESPACE.TabView owner);
+}

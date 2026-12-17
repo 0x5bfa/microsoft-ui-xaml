@@ -1,0 +1,10 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass FlyoutShowOptions
+    {
+        [method_name("CreateInstance")] FlyoutShowOptions();
+        Windows.Foundation.IReference<Windows.Foundation.Point> Position;
+        Windows.Foundation.IReference<Windows.Foundation.Rect> ExclusionRect;
+        Microsoft.UI.Xaml.Controls.Primitives.FlyoutShowMode ShowMode;
+        Microsoft.UI.Xaml.Controls.Primitives.FlyoutPlacementMode Placement;
+    };

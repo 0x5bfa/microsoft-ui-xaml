@@ -1,0 +1,4 @@
+    runtimeclass UnPremultiplyEffect
+        : [default] IUnPremultiplyEffect, Windows.Graphics.Effects.IGraphicsEffect
+    {
+    }

@@ -1,0 +1,4 @@
+    runtimeclass DistantDiffuseEffect
+        : [default] IDistantDiffuseEffect, Windows.Graphics.Effects.IGraphicsEffect
+    {
+    }

@@ -1,0 +1,6 @@
+[MUX_PUBLIC_V5]
+[webhosthidden]
+unsealed runtimeclass ItemContainerAutomationPeer : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer, Microsoft.UI.Xaml.Automation.Provider.ISelectionItemProvider, Microsoft.UI.Xaml.Automation.Provider.IInvokeProvider
+{
+    ItemContainerAutomationPeer(MU_XC_NAMESPACE.ItemContainer owner);
+}

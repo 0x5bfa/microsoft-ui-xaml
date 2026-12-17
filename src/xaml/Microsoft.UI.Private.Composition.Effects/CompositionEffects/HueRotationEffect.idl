@@ -1,0 +1,4 @@
+    runtimeclass HueRotationEffect
+        : [default] IHueRotationEffect, Windows.Graphics.Effects.IGraphicsEffect
+    {
+    }

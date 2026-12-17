@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    unsealed runtimeclass AppBarToggleButtonAutomationPeer
+        : Microsoft.UI.Xaml.Automation.Peers.ToggleButtonAutomationPeer
+    {
+        [method_name("CreateInstanceWithOwner")] AppBarToggleButtonAutomationPeer(Microsoft.UI.Xaml.Controls.AppBarToggleButton owner);
+    };

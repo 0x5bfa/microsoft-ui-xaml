@@ -1,0 +1,13 @@
+[MUX_PUBLIC]
+[webhosthidden]
+runtimeclass NavigationViewSelectionChangedEventArgs
+{
+    Object SelectedItem { get; };
+    Boolean IsSettingsSelected { get; };
+
+    [MUX_PUBLIC]
+    {
+        NavigationViewItemBase SelectedItemContainer { get; };
+        Microsoft.UI.Xaml.Media.Animation.NavigationTransitionInfo RecommendedNavigationTransitionInfo { get; };
+    }
+}

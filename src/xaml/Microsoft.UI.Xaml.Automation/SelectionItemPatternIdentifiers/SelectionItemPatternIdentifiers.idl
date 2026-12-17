@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass SelectionItemPatternIdentifiers
+    {
+        static Microsoft.UI.Xaml.Automation.AutomationProperty IsSelectedProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty SelectionContainerProperty{ get; };
+    };

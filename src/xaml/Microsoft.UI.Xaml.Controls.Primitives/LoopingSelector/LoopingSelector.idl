@@ -1,0 +1,21 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass LoopingSelector
+        : Microsoft.UI.Xaml.Controls.Control
+    {
+        Boolean ShouldLoop;
+        Windows.Foundation.Collections.IVector<Object> Items;
+        Int32 SelectedIndex;
+        Object SelectedItem;
+        Int32 ItemWidth;
+        Int32 ItemHeight;
+        Microsoft.UI.Xaml.DataTemplate ItemTemplate;
+        event Microsoft.UI.Xaml.Controls.SelectionChangedEventHandler SelectionChanged;
+        static Microsoft.UI.Xaml.DependencyProperty ShouldLoopProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ItemsProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SelectedIndexProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SelectedItemProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ItemWidthProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ItemHeightProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ItemTemplateProperty{ get; };
+    };

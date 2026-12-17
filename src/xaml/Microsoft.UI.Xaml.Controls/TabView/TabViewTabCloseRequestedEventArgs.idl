@@ -1,0 +1,7 @@
+[MUX_PUBLIC]
+[webhosthidden]
+runtimeclass TabViewTabCloseRequestedEventArgs
+{
+    Object Item { get; };
+    TabViewItem Tab { get; };
+}

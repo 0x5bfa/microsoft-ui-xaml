@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    unsealed runtimeclass MenuFlyoutPresenterAutomationPeer
+        : Microsoft.UI.Xaml.Automation.Peers.ItemsControlAutomationPeer
+    {
+        [method_name("CreateInstanceWithOwner")] MenuFlyoutPresenterAutomationPeer(Microsoft.UI.Xaml.Controls.MenuFlyoutPresenter owner);
+    };

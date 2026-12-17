@@ -1,0 +1,10 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    unsealed runtimeclass ListViewBaseAutomationPeer
+        : Microsoft.UI.Xaml.Automation.Peers.SelectorAutomationPeer
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.Automation.Provider.IDropTargetProvider
+    {
+        [method_name("CreateInstanceWithOwner")] ListViewBaseAutomationPeer(Microsoft.UI.Xaml.Controls.ListViewBase owner);
+    };

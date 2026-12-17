@@ -1,0 +1,16 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass VisualTreeHelper
+    {
+        [method_name("FindElementsInHostCoordinatesPoint"), default_overload] static Windows.Foundation.Collections.IIterable<Microsoft.UI.Xaml.UIElement> FindElementsInHostCoordinates(Windows.Foundation.Point intersectingPoint, Microsoft.UI.Xaml.UIElement subtree);
+        [method_name("FindElementsInHostCoordinatesRect")] static Windows.Foundation.Collections.IIterable<Microsoft.UI.Xaml.UIElement> FindElementsInHostCoordinates(Windows.Foundation.Rect intersectingRect, Microsoft.UI.Xaml.UIElement subtree);
+        [method_name("FindAllElementsInHostCoordinatesPoint"), default_overload] static Windows.Foundation.Collections.IIterable<Microsoft.UI.Xaml.UIElement> FindElementsInHostCoordinates(Windows.Foundation.Point intersectingPoint, Microsoft.UI.Xaml.UIElement subtree, Boolean includeAllElements);
+        [method_name("FindAllElementsInHostCoordinatesRect")] static Windows.Foundation.Collections.IIterable<Microsoft.UI.Xaml.UIElement> FindElementsInHostCoordinates(Windows.Foundation.Rect intersectingRect, Microsoft.UI.Xaml.UIElement subtree, Boolean includeAllElements);
+        static Microsoft.UI.Xaml.DependencyObject GetChild(Microsoft.UI.Xaml.DependencyObject reference, Int32 childIndex);
+        static Int32 GetChildrenCount(Microsoft.UI.Xaml.DependencyObject reference);
+        static Microsoft.UI.Xaml.DependencyObject GetParent(Microsoft.UI.Xaml.DependencyObject reference);
+        static void DisconnectChildrenRecursive(Microsoft.UI.Xaml.UIElement element);
+        static Windows.Foundation.Collections.IVectorView<Microsoft.UI.Xaml.Controls.Primitives.Popup> GetOpenPopups(Microsoft.UI.Xaml.Window window);
+        static Windows.Foundation.Collections.IVectorView<Microsoft.UI.Xaml.Controls.Primitives.Popup> GetOpenPopupsForXamlRoot(Microsoft.UI.Xaml.XamlRoot xamlRoot);
+    };

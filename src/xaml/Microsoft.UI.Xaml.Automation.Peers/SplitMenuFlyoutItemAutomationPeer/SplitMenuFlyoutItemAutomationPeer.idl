@@ -1,0 +1,12 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 10)]
+    [webhosthidden]
+    [default_interface]
+    unsealed runtimeclass SplitMenuFlyoutItemAutomationPeer
+        : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 10)]
+        Microsoft.UI.Xaml.Automation.Provider.IInvokeProvider
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 10)]
+        Microsoft.UI.Xaml.Automation.Provider.IExpandCollapseProvider
+    {
+        [method_name("CreateInstanceWithOwner")] SplitMenuFlyoutItemAutomationPeer(Microsoft.UI.Xaml.Controls.SplitMenuFlyoutItem owner);
+    };

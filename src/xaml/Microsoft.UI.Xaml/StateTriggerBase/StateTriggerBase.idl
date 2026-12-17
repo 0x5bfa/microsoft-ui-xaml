@@ -1,0 +1,10 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.IStateTriggerBaseFactory")]
+    [default_interface]
+    unsealed runtimeclass StateTriggerBase
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        [method_name("CreateInstance")] protected StateTriggerBase();
+        protected void SetActive(Boolean IsActive);
+    };

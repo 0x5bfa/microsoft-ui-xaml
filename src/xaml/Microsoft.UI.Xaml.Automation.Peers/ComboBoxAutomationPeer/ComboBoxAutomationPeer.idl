@@ -1,0 +1,14 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    unsealed runtimeclass ComboBoxAutomationPeer
+        : Microsoft.UI.Xaml.Automation.Peers.SelectorAutomationPeer
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.Automation.Provider.IValueProvider
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.Automation.Provider.IExpandCollapseProvider
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.Automation.Provider.IWindowProvider
+    {
+        [method_name("CreateInstanceWithOwner")] ComboBoxAutomationPeer(Microsoft.UI.Xaml.Controls.ComboBox owner);
+    };

@@ -1,0 +1,12 @@
+[MUX_PUBLIC]
+[webhosthidden]
+runtimeclass TreeViewDragItemsCompletedEventArgs
+{
+    Windows.ApplicationModel.DataTransfer.DataPackageOperation DropResult{ get; };
+    Windows.Foundation.Collections.IVectorView<Object> Items{ get; };
+
+    [MUX_PUBLIC]
+    {
+        Object NewParentItem{ get; };
+    }
+}

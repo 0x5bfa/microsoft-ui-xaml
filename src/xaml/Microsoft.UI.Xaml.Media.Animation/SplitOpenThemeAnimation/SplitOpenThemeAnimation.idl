@@ -1,0 +1,29 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass SplitOpenThemeAnimation
+        : Microsoft.UI.Xaml.Media.Animation.Timeline
+    {
+        SplitOpenThemeAnimation();
+        String OpenedTargetName;
+        Microsoft.UI.Xaml.DependencyObject OpenedTarget;
+        String ClosedTargetName;
+        Microsoft.UI.Xaml.DependencyObject ClosedTarget;
+        String ContentTargetName;
+        Microsoft.UI.Xaml.DependencyObject ContentTarget;
+        Double OpenedLength;
+        Double ClosedLength;
+        Double OffsetFromCenter;
+        Microsoft.UI.Xaml.Controls.Primitives.AnimationDirection ContentTranslationDirection;
+        Double ContentTranslationOffset;
+        static Microsoft.UI.Xaml.DependencyProperty OpenedTargetNameProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty OpenedTargetProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ClosedTargetNameProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ClosedTargetProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ContentTargetNameProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ContentTargetProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty OpenedLengthProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ClosedLengthProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty OffsetFromCenterProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ContentTranslationDirectionProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ContentTranslationOffsetProperty{ get; };
+    };

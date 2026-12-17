@@ -1,0 +1,11 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass EntranceNavigationTransitionInfo
+        : Microsoft.UI.Xaml.Media.Animation.NavigationTransitionInfo
+    {
+        EntranceNavigationTransitionInfo();
+        static Microsoft.UI.Xaml.DependencyProperty IsTargetElementProperty{ get; };
+        static Boolean GetIsTargetElement(Microsoft.UI.Xaml.UIElement element);
+        static void SetIsTargetElement(Microsoft.UI.Xaml.UIElement element, Boolean value);
+    };

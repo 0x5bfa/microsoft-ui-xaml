@@ -1,0 +1,10 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass DragCompletedEventArgs
+        : Microsoft.UI.Xaml.RoutedEventArgs
+    {
+        [method_name("CreateInstanceWithHorizontalChangeVerticalChangeAndCanceled")] DragCompletedEventArgs(Double horizontalChange, Double verticalChange, Boolean canceled);
+        Double HorizontalChange{ get; };
+        Double VerticalChange{ get; };
+        Boolean Canceled{ get; };
+    };

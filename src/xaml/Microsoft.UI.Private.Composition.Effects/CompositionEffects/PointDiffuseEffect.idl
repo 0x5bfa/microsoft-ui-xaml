@@ -1,0 +1,4 @@
+    runtimeclass PointDiffuseEffect
+        : [default] IPointDiffuseEffect, Windows.Graphics.Effects.IGraphicsEffect
+    {
+    }

@@ -1,0 +1,4 @@
+    runtimeclass DistantSpecularEffect
+        : [default] IDistantSpecularEffect, Windows.Graphics.Effects.IGraphicsEffect
+    {
+    }

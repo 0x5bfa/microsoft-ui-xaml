@@ -1,0 +1,6 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 5)]
+    [webhosthidden]
+    runtimeclass ResourceManagerRequestedEventArgs
+    {
+        Microsoft.Windows.ApplicationModel.Resources.IResourceManager CustomResourceManager;
+    };

@@ -1,0 +1,20 @@
+[MUX_PUBLIC]
+[webhosthidden]
+unsealed runtimeclass InfoBarPanel : Microsoft.UI.Xaml.Controls.Panel
+{
+    InfoBarPanel();
+
+    Microsoft.UI.Xaml.Thickness HorizontalOrientationPadding;
+    static Microsoft.UI.Xaml.DependencyProperty HorizontalOrientationPaddingProperty{ get; };
+
+    Microsoft.UI.Xaml.Thickness VerticalOrientationPadding;
+    static Microsoft.UI.Xaml.DependencyProperty VerticalOrientationPaddingProperty{ get; };
+
+    static void SetHorizontalOrientationMargin(Microsoft.UI.Xaml.DependencyObject object, Microsoft.UI.Xaml.Thickness value);
+    static Microsoft.UI.Xaml.Thickness GetHorizontalOrientationMargin(Microsoft.UI.Xaml.DependencyObject object);
+    static Microsoft.UI.Xaml.DependencyProperty HorizontalOrientationMarginProperty{ get; };
+
+    static void SetVerticalOrientationMargin(Microsoft.UI.Xaml.DependencyObject object, Microsoft.UI.Xaml.Thickness value);
+    static Microsoft.UI.Xaml.Thickness GetVerticalOrientationMargin(Microsoft.UI.Xaml.DependencyObject object);
+    static Microsoft.UI.Xaml.DependencyProperty VerticalOrientationMarginProperty{ get; };
+}

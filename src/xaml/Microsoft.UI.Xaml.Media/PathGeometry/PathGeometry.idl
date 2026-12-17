@@ -1,0 +1,12 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("Figures")]
+    runtimeclass PathGeometry
+        : Microsoft.UI.Xaml.Media.Geometry
+    {
+        PathGeometry();
+        Microsoft.UI.Xaml.Media.FillRule FillRule;
+        Microsoft.UI.Xaml.Media.PathFigureCollection Figures;
+        static Microsoft.UI.Xaml.DependencyProperty FillRuleProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FiguresProperty{ get; };
+    };

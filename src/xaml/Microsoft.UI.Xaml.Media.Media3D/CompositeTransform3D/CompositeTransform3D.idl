@@ -1,0 +1,43 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass CompositeTransform3D
+        : Microsoft.UI.Xaml.Media.Media3D.Transform3D
+    {
+        CompositeTransform3D();
+        Double CenterX;
+        Double CenterY;
+        Double CenterZ;
+        Double RotationX;
+        Double RotationY;
+        Double RotationZ;
+        Double ScaleX;
+        Double ScaleY;
+        Double ScaleZ;
+        Double TranslateX;
+        Double TranslateY;
+        Double TranslateZ;
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty CenterXProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty CenterYProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty CenterZProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty RotationXProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty RotationYProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty RotationZProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty ScaleXProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty ScaleYProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty ScaleZProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty TranslateXProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty TranslateYProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty TranslateZProperty{ get; };
+    };

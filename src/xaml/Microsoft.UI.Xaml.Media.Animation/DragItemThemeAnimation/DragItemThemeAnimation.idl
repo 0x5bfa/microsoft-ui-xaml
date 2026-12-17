@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass DragItemThemeAnimation
+        : Microsoft.UI.Xaml.Media.Animation.Timeline
+    {
+        DragItemThemeAnimation();
+        String TargetName;
+        static Microsoft.UI.Xaml.DependencyProperty TargetNameProperty{ get; };
+    };

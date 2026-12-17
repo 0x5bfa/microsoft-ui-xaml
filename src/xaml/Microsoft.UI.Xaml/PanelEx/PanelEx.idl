@@ -1,0 +1,32 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [feature(Feature_Xaml2018)]
+    [webhosthidden]
+    [contentproperty("Children")]
+    unsealed runtimeclass PanelEx
+        : Microsoft.UI.Xaml.UIElement
+    {
+        [method_name("CreateInstance")] PanelEx();
+        Double ActualWidth{ get; };
+        Double ActualHeight{ get; };
+        Double Width;
+        Double Height;
+        Double MinWidth;
+        Double MaxWidth;
+        Double MinHeight;
+        Double MaxHeight;
+        Microsoft.UI.Xaml.HorizontalAlignment HorizontalAlignment;
+        Microsoft.UI.Xaml.VerticalAlignment VerticalAlignment;
+        Microsoft.UI.Xaml.Thickness Margin;
+        Microsoft.UI.Xaml.Controls.UIElementCollection Children{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ActualWidthProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ActualHeightProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty WidthProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty HeightProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty MinWidthProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty MaxWidthProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty MinHeightProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty MaxHeightProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty HorizontalAlignmentProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty VerticalAlignmentProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty MarginProperty{ get; };
+    };

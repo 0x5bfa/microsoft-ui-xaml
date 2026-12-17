@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass TextBoxSelectionChangingEventArgs
+    {
+        Int32 SelectionStart{ get; };
+        Int32 SelectionLength{ get; };
+        Boolean Cancel;
+    };

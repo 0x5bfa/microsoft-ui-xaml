@@ -1,0 +1,6 @@
+[MUX_PUBLIC]
+[webhosthidden]
+runtimeclass SwipeItemInvokedEventArgs
+{
+    SwipeControl SwipeControl { get; };
+}

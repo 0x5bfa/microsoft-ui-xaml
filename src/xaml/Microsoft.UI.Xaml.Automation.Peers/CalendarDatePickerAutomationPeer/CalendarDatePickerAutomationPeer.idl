@@ -1,0 +1,12 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    unsealed runtimeclass CalendarDatePickerAutomationPeer
+        : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.Automation.Provider.IInvokeProvider
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.Automation.Provider.IValueProvider
+    {
+        [method_name("CreateInstanceWithOwner")] CalendarDatePickerAutomationPeer(Microsoft.UI.Xaml.Controls.CalendarDatePicker owner);
+    };

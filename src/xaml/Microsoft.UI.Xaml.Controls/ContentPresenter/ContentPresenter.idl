@@ -1,0 +1,63 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("Content")]
+    unsealed runtimeclass ContentPresenter
+        : Microsoft.UI.Xaml.FrameworkElement
+    {
+        [method_name("CreateInstance")] ContentPresenter();
+        Object Content;
+        Microsoft.UI.Xaml.DataTemplate ContentTemplate;
+        Microsoft.UI.Xaml.Controls.DataTemplateSelector ContentTemplateSelector;
+        Microsoft.UI.Xaml.Media.Animation.TransitionCollection ContentTransitions;
+        Double FontSize;
+        Microsoft.UI.Xaml.Media.FontFamily FontFamily;
+        Windows.UI.Text.FontWeight FontWeight;
+        Windows.UI.Text.FontStyle FontStyle;
+        Windows.UI.Text.FontStretch FontStretch;
+        Int32 CharacterSpacing;
+        Microsoft.UI.Xaml.Media.Brush Foreground;
+        Microsoft.UI.Xaml.OpticalMarginAlignment OpticalMarginAlignment;
+        Microsoft.UI.Xaml.TextLineBounds TextLineBounds;
+        Boolean IsTextScaleFactorEnabled;
+        Microsoft.UI.Xaml.BrushTransition BackgroundTransition;
+        Microsoft.UI.Xaml.TextWrapping TextWrapping;
+        Int32 MaxLines;
+        Microsoft.UI.Xaml.LineStackingStrategy LineStackingStrategy;
+        Double LineHeight;
+        Microsoft.UI.Xaml.Media.Brush BorderBrush;
+        Microsoft.UI.Xaml.Thickness BorderThickness;
+        Microsoft.UI.Xaml.CornerRadius CornerRadius;
+        Microsoft.UI.Xaml.Thickness Padding;
+        Microsoft.UI.Xaml.Media.Brush Background;
+        Microsoft.UI.Xaml.Controls.BackgroundSizing BackgroundSizing;
+        Microsoft.UI.Xaml.HorizontalAlignment HorizontalContentAlignment;
+        Microsoft.UI.Xaml.VerticalAlignment VerticalContentAlignment;
+        static Microsoft.UI.Xaml.DependencyProperty ContentProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ContentTemplateProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ContentTemplateSelectorProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ContentTransitionsProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FontSizeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FontFamilyProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FontWeightProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FontStyleProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FontStretchProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty CharacterSpacingProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ForegroundProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty OpticalMarginAlignmentProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty TextLineBoundsProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsTextScaleFactorEnabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty TextWrappingProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty MaxLinesProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty LineStackingStrategyProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty LineHeightProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty BorderBrushProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty BorderThicknessProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty CornerRadiusProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty PaddingProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty BackgroundProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty BackgroundSizingProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty HorizontalContentAlignmentProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty VerticalContentAlignmentProperty{ get; };
+        overridable void OnContentTemplateChanged(Microsoft.UI.Xaml.DataTemplate oldContentTemplate, Microsoft.UI.Xaml.DataTemplate newContentTemplate);
+        overridable void OnContentTemplateSelectorChanged(Microsoft.UI.Xaml.Controls.DataTemplateSelector oldContentTemplateSelector, Microsoft.UI.Xaml.Controls.DataTemplateSelector newContentTemplateSelector);
+    };

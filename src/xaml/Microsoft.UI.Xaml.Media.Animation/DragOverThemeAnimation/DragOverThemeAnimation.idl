@@ -1,0 +1,13 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass DragOverThemeAnimation
+        : Microsoft.UI.Xaml.Media.Animation.Timeline
+    {
+        DragOverThemeAnimation();
+        String TargetName;
+        Double ToOffset;
+        Microsoft.UI.Xaml.Controls.Primitives.AnimationDirection Direction;
+        static Microsoft.UI.Xaml.DependencyProperty TargetNameProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ToOffsetProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty DirectionProperty{ get; };
+    };

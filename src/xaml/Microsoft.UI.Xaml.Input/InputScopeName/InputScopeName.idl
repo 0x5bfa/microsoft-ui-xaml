@@ -1,0 +1,10 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("NameValue")]
+    runtimeclass InputScopeName
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        InputScopeName();
+        [method_name("CreateInstance")] InputScopeName(Microsoft.UI.Xaml.Input.InputScopeNameValue nameValue);
+        Microsoft.UI.Xaml.Input.InputScopeNameValue NameValue;
+    };

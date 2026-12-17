@@ -1,0 +1,6 @@
+[MUX_PUBLIC]
+[webhosthidden]
+unsealed runtimeclass ProgressRingAutomationPeer : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer, Microsoft.UI.Xaml.Automation.Provider.IRangeValueProvider
+{
+    ProgressRingAutomationPeer(MU_XC_NAMESPACE.ProgressRing owner);
+}

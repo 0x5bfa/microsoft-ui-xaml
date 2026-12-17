@@ -1,0 +1,7 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass LaunchActivatedEventArgs
+    {
+        String Arguments{ get; };
+        Windows.ApplicationModel.Activation.LaunchActivatedEventArgs UWPLaunchActivatedEventArgs{ get; };
+    };

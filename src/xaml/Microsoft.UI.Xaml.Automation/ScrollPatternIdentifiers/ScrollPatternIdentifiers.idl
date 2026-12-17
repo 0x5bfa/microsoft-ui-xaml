@@ -1,0 +1,13 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass ScrollPatternIdentifiers
+    {
+        static Microsoft.UI.Xaml.Automation.AutomationProperty HorizontallyScrollableProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty HorizontalScrollPercentProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty HorizontalViewSizeProperty{ get; };
+        static Double NoScroll{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty VerticallyScrollableProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty VerticalScrollPercentProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty VerticalViewSizeProperty{ get; };
+    };

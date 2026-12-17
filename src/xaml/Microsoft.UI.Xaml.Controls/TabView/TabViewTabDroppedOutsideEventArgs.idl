@@ -1,0 +1,7 @@
+[MUX_PUBLIC]
+[webhosthidden]
+runtimeclass TabViewTabDroppedOutsideEventArgs
+{
+    Object Item { get; };
+    TabViewItem Tab { get; };
+}

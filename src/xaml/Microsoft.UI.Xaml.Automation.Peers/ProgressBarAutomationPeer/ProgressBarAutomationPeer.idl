@@ -1,0 +1,6 @@
+[MUX_PUBLIC]
+[webhosthidden]
+unsealed runtimeclass ProgressBarAutomationPeer : Microsoft.UI.Xaml.Automation.Peers.RangeBaseAutomationPeer
+{
+    ProgressBarAutomationPeer(MU_XC_NAMESPACE.ProgressBar owner);
+}

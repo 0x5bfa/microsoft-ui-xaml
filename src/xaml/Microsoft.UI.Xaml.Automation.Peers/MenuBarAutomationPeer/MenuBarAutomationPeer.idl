@@ -1,0 +1,15 @@
+namespace MU_XAP_NAMESPACE
+{
+
+/* MenuBarAutomationPeer Content */
+[MUX_PUBLIC]
+[webhosthidden]
+unsealed runtimeclass MenuBarAutomationPeer : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer
+{
+    MenuBarAutomationPeer(MU_XC_NAMESPACE.MenuBar owner);
+}
+
+/* MenuBarItemAutomationPeer Content */
+#include "../MenuBarItemAutomationPeer/MenuBarItemAutomationPeer.idl"
+
+}

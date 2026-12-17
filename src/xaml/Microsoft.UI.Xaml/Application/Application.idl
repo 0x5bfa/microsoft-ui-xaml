@@ -1,0 +1,49 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass Application
+    {
+        [method_name("CreateInstance")] Application();
+        Microsoft.UI.Xaml.ResourceDictionary Resources;
+        Microsoft.UI.Xaml.DebugSettings DebugSettings{ get; };
+        Microsoft.UI.Xaml.ApplicationTheme RequestedTheme;
+        Microsoft.UI.Xaml.FocusVisualKind FocusVisualKind;
+        Microsoft.UI.Xaml.ApplicationHighContrastAdjustment HighContrastAdjustment;
+        event Microsoft.UI.Xaml.UnhandledExceptionEventHandler UnhandledException;
+        void Exit();
+        static Microsoft.UI.Xaml.Application Current{ get; };
+        static void Start(Microsoft.UI.Xaml.ApplicationInitializationCallback callback);
+        [method_name("LoadComponent")] static void LoadComponent(Object component, Windows.Foundation.Uri resourceLocator);
+        [method_name("LoadComponentWithResourceLocation")] static void LoadComponent(Object component, Windows.Foundation.Uri resourceLocator, Microsoft.UI.Xaml.Controls.Primitives.ComponentResourceLocation componentResourceLocation);
+        overridable void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args);
+
+        [contract(Microsoft.UI.Xaml.WinUIContract, 5)]
+        {
+            event Windows.Foundation.TypedEventHandler<Object,Microsoft.UI.Xaml.ResourceManagerRequestedEventArgs> ResourceManagerRequested;
+        }
+
+        [contract(Microsoft.UI.Xaml.WinUIContract, 6)]
+        {
+            Microsoft.UI.Xaml.DispatcherShutdownMode DispatcherShutdownMode;
+        }
+
+        [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        [feature(Feature_UwpSupportApi)]
+        [overridable_name("Microsoft.UI.Xaml.IApplicationOverridesFeature_UwpSupportApi")]
+        [interface_name("Microsoft.UI.Xaml.IApplicationFeature_UwpSupportApi")]
+        {
+            Microsoft.UI.Xaml.ApplicationRequiresPointerMode RequiresPointerMode;
+            event Microsoft.UI.Xaml.SuspendingEventHandler Suspending;
+            event Windows.Foundation.EventHandler<Object> Resuming;
+            event Microsoft.UI.Xaml.LeavingBackgroundEventHandler LeavingBackground;
+            event Microsoft.UI.Xaml.EnteredBackgroundEventHandler EnteredBackground;
+            overridable void OnActivated(Windows.ApplicationModel.Activation.IActivatedEventArgs args);
+            overridable void OnFileActivated(Windows.ApplicationModel.Activation.FileActivatedEventArgs args);
+            overridable void OnSearchActivated(Windows.ApplicationModel.Activation.SearchActivatedEventArgs args);
+            overridable void OnShareTargetActivated(Windows.ApplicationModel.Activation.ShareTargetActivatedEventArgs args);
+            overridable void OnFileOpenPickerActivated(Windows.ApplicationModel.Activation.FileOpenPickerActivatedEventArgs args);
+            overridable void OnFileSavePickerActivated(Windows.ApplicationModel.Activation.FileSavePickerActivatedEventArgs args);
+            overridable void OnCachedFileUpdaterActivated(Windows.ApplicationModel.Activation.CachedFileUpdaterActivatedEventArgs args);
+            overridable void OnBackgroundActivated(Windows.ApplicationModel.Activation.BackgroundActivatedEventArgs args);
+            overridable void OnWindowCreated(Microsoft.UI.Xaml.WindowCreatedEventArgs args);
+        }
+    };

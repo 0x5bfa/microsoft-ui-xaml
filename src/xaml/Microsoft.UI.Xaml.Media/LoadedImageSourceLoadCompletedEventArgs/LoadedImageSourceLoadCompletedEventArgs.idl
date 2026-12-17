@@ -1,0 +1,6 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass LoadedImageSourceLoadCompletedEventArgs
+    {
+        Microsoft.UI.Xaml.Media.LoadedImageSourceLoadStatus Status{ get; };
+    };

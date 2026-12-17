@@ -1,0 +1,11 @@
+[MUX_PUBLIC]
+[webhosthidden]
+unsealed runtimeclass NonVirtualizingLayout : Layout
+{
+    NonVirtualizingLayout();
+
+    overridable void InitializeForContextCore(NonVirtualizingLayoutContext context);
+    overridable void UninitializeForContextCore(NonVirtualizingLayoutContext context);
+    overridable Windows.Foundation.Size MeasureOverride(NonVirtualizingLayoutContext context, Windows.Foundation.Size availableSize);
+    overridable Windows.Foundation.Size ArrangeOverride(NonVirtualizingLayoutContext context, Windows.Foundation.Size finalSize);
+}

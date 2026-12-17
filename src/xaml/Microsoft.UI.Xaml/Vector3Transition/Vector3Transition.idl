@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass Vector3Transition
+    {
+        [method_name("CreateInstance")] Vector3Transition();
+        Windows.Foundation.TimeSpan Duration;
+        Microsoft.UI.Xaml.Vector3TransitionComponents Components;
+    };

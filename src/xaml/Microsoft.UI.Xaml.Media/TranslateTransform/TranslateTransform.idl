@@ -1,0 +1,13 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass TranslateTransform
+        : Microsoft.UI.Xaml.Media.Transform
+    {
+        TranslateTransform();
+        Double X;
+        Double Y;
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty XProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty YProperty{ get; };
+    };

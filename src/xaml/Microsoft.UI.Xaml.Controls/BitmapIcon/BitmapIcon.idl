@@ -1,0 +1,11 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass BitmapIcon
+        : Microsoft.UI.Xaml.Controls.IconElement
+    {
+        [method_name("CreateInstance")] BitmapIcon();
+        Windows.Foundation.Uri UriSource;
+        Boolean ShowAsMonochrome;
+        static Microsoft.UI.Xaml.DependencyProperty UriSourceProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ShowAsMonochromeProperty{ get; };
+    };

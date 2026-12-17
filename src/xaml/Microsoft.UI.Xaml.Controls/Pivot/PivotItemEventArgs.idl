@@ -1,0 +1,7 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass PivotItemEventArgs
+    {
+        PivotItemEventArgs();
+        Microsoft.UI.Xaml.Controls.PivotItem Item;
+    };

@@ -1,0 +1,6 @@
+[MUX_INTERNAL]
+[webhosthidden]
+runtimeclass ScrollPresenterTestHooksInteractionSourcesChangedEventArgs
+{
+    Microsoft.UI.Composition.Interactions.CompositionInteractionSourceCollection InteractionSources { get; };
+}

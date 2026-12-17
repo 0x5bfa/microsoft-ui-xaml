@@ -1,0 +1,7 @@
+[MUX_PUBLIC_V5]
+[webhosthidden]
+runtimeclass ScrollingAnchorRequestedEventArgs
+{
+    Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.UIElement> AnchorCandidates { get; };
+    Microsoft.UI.Xaml.UIElement AnchorElement { get; set; };
+}

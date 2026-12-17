@@ -1,0 +1,9 @@
+[MUX_PUBLIC_V7]
+[webhosthidden]
+runtimeclass TabViewTabTearOutWindowRequestedEventArgs
+{
+    Object[] Items { get; };
+    Microsoft.UI.Xaml.UIElement[] Tabs { get; };
+
+    Microsoft.UI.WindowId NewWindowId;
+};

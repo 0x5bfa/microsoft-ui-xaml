@@ -1,0 +1,14 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.Controls.IVirtualizingPanelFactory")]
+    unsealed runtimeclass VirtualizingPanel
+        : Microsoft.UI.Xaml.Controls.Panel
+    {
+        Microsoft.UI.Xaml.Controls.ItemContainerGenerator ItemContainerGenerator{ get; };
+        protected void AddInternalChild(Microsoft.UI.Xaml.UIElement child);
+        protected void InsertInternalChild(Int32 index, Microsoft.UI.Xaml.UIElement child);
+        protected void RemoveInternalChildRange(Int32 index, Int32 range);
+        overridable void OnItemsChanged(Object sender, Microsoft.UI.Xaml.Controls.Primitives.ItemsChangedEventArgs args);
+        overridable void OnClearChildren();
+        overridable void BringIndexIntoView(Int32 index);
+    };

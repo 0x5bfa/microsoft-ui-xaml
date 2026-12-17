@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    unsealed runtimeclass ListBoxAutomationPeer
+        : Microsoft.UI.Xaml.Automation.Peers.SelectorAutomationPeer
+    {
+        [method_name("CreateInstanceWithOwner")] ListBoxAutomationPeer(Microsoft.UI.Xaml.Controls.ListBox owner);
+    };

@@ -1,21 +1,7 @@
-﻿namespace MU_XCP_NAMESPACE
+namespace MU_XCP_NAMESPACE
 {
 
-[MUX_PUBLIC]
-[webhosthidden]
-[default_interface]
-runtimeclass CornerRadiusFilterConverter : Microsoft.UI.Xaml.DependencyObject, Microsoft.UI.Xaml.Data.IValueConverter
-{
-    CornerRadiusFilterConverter();
-
-    [MUX_DEFAULT_VALUE("winrt::CornerRadiusFilterKind::None")]
-    CornerRadiusFilterKind Filter{ get; set; };
-    [MUX_DEFAULT_VALUE("1.0")]
-    Double Scale{ get; set; };
-
-    static Microsoft.UI.Xaml.DependencyProperty FilterProperty{ get; };
-    static Microsoft.UI.Xaml.DependencyProperty ScaleProperty{ get; };
-};
+#include "CornerRadiusFilterConverter.idl"
 
 [MUX_PUBLIC]
 [webhosthidden]

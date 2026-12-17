@@ -1,0 +1,6 @@
+[MUX_PUBLIC]
+[webhosthidden]
+unsealed runtimeclass TreeViewList : Microsoft.UI.Xaml.Controls.ListView
+{
+    TreeViewList();
+}

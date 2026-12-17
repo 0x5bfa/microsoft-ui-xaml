@@ -1,0 +1,12 @@
+    [contract(Microsoft.UI.Xaml.PrivateApiContract, 1)]
+    [webhosthidden]
+    runtimeclass XamlIslandRoot
+        : Microsoft.UI.Xaml.Controls.Panel
+    {
+        XamlIslandRoot();
+        Microsoft.UI.Xaml.UIElement Content;
+        Object FocusController{ get; };
+        void SetScreenOffsetOverride(Windows.Foundation.Point offsetOnScreen);
+        Boolean TrySetFocus();
+        static Microsoft.UI.Xaml.Hosting.XamlIslandRoot GetIslandFromElement(Microsoft.UI.Xaml.DependencyObject element);
+    };

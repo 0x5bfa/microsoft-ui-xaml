@@ -1,0 +1,6 @@
+[MUX_PREVIEW]
+[default_interface]
+[webhosthidden]
+unsealed runtimeclass InfoBarOpenedEventArgs
+{
+}

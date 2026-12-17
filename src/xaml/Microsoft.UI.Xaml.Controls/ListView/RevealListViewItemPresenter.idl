@@ -1,0 +1,6 @@
+[MUX_PUBLIC]
+[webhosthidden]
+unsealed runtimeclass RevealListViewItemPresenter : Microsoft.UI.Xaml.Controls.Primitives.ListViewItemPresenter
+{
+    RevealListViewItemPresenter();
+}

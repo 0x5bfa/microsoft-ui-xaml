@@ -1,0 +1,8 @@
+[MUX_INTERNAL]
+[webhosthidden]
+runtimeclass ScrollPresenterTestHooksAnchorEvaluatedEventArgs
+{
+    Double ViewportAnchorPointHorizontalOffset { get; };
+    Double ViewportAnchorPointVerticalOffset { get; };
+    Microsoft.UI.Xaml.UIElement AnchorElement { get; };
+}

@@ -1,0 +1,10 @@
+    [MUX_PREVIEW]
+    unsealed runtimeclass InkToolbarCustomPenButton
+        : Microsoft.UI.Xaml.Controls.InkToolbarPenButton
+    {
+        [method_name("CreateInstance")] InkToolbarCustomPenButton();
+        Microsoft.UI.Xaml.Controls.InkToolbarCustomPen CustomPen;
+        Microsoft.UI.Xaml.UIElement ConfigurationContent;
+        static Microsoft.UI.Xaml.DependencyProperty CustomPenProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ConfigurationContentProperty{ get; };
+    };

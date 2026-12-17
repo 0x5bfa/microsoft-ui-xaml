@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass FlyoutPresenter
+        : Microsoft.UI.Xaml.Controls.ContentControl
+    {
+        [method_name("CreateInstance")] FlyoutPresenter();
+        Boolean IsDefaultShadowEnabled;
+        static Microsoft.UI.Xaml.DependencyProperty IsDefaultShadowEnabledProperty{ get; };
+    };

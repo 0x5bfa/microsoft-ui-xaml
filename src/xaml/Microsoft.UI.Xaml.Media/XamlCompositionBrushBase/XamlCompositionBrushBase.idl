@@ -1,0 +1,13 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.Media.IXamlCompositionBrushBaseFactory")]
+    unsealed runtimeclass XamlCompositionBrushBase
+        : Microsoft.UI.Xaml.Media.Brush
+    {
+        [method_name("CreateInstance")] protected XamlCompositionBrushBase();
+        Windows.UI.Color FallbackColor;
+        static Microsoft.UI.Xaml.DependencyProperty FallbackColorProperty{ get; };
+        protected Microsoft.UI.Composition.CompositionBrush CompositionBrush;
+        overridable void OnConnected();
+        overridable void OnDisconnected();
+    };

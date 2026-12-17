@@ -1,0 +1,13 @@
+    [webhosthidden]
+    [default_interface]
+    [MUX_PREVIEW]
+    runtimeclass XamlControlsTabularXamlMetaDataProvider
+    // IXMP needs to be implemented by a public type in our assembly, but it doesn't need to be
+    // named anything special. Let's leverage the fact that we have this existing runtimeclass
+    // so we don't pollute our namespace with unnecessary public types.
+    : [default] Microsoft.UI.Xaml.Markup.IXamlMetadataProvider
+    {
+        XamlControlsTabularXamlMetaDataProvider();
+
+        static void Initialize();
+    }

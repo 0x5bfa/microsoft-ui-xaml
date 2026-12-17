@@ -1,0 +1,7 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [feature(Feature_UwpSupportApi)]
+    [webhosthidden]
+    runtimeclass WindowCreatedEventArgs
+    {
+        Microsoft.UI.Xaml.Window Window{ get; };
+    };

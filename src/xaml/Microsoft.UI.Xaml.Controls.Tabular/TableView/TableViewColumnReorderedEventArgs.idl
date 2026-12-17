@@ -1,0 +1,8 @@
+[MUX_PREVIEW]
+[webhosthidden]
+runtimeclass TableViewColumnReorderedEventArgs
+{
+    MU_XC_NAMESPACE.TableViewColumn Column { get; };
+    Int32 OldIndex { get; };
+    Int32 NewIndex { get; };
+}

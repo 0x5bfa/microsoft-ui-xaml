@@ -1,0 +1,4 @@
+    runtimeclass ContrastEffect
+        : [default] IContrastEffect, Windows.Graphics.Effects.IGraphicsEffect
+    {
+    }

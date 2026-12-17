@@ -1,0 +1,16 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass KeyboardAccelerator
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        [method_name("CreateInstance")] KeyboardAccelerator();
+        Windows.System.VirtualKey Key;
+        Windows.System.VirtualKeyModifiers Modifiers;
+        Boolean IsEnabled;
+        Microsoft.UI.Xaml.DependencyObject ScopeOwner;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Input.KeyboardAccelerator,Microsoft.UI.Xaml.Input.KeyboardAcceleratorInvokedEventArgs> Invoked;
+        static Microsoft.UI.Xaml.DependencyProperty KeyProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ModifiersProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsEnabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ScopeOwnerProperty{ get; };
+    };

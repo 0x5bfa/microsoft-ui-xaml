@@ -1,0 +1,7 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass XamlBinaryWriter
+    {
+        static Microsoft.UI.Xaml.Markup.XamlBinaryWriterErrorInformation Write(Windows.Foundation.Collections.IVector<Windows.Storage.Streams.IRandomAccessStream> inputStreams, Windows.Foundation.Collections.IVector<Windows.Storage.Streams.IRandomAccessStream> outputStreams, Microsoft.UI.Xaml.Markup.IXamlMetadataProvider xamlMetadataProvider);
+    };

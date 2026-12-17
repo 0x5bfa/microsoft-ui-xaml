@@ -1,0 +1,13 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass EntranceThemeTransition
+        : Microsoft.UI.Xaml.Media.Animation.Transition
+    {
+        EntranceThemeTransition();
+        Double FromHorizontalOffset;
+        Double FromVerticalOffset;
+        Boolean IsStaggeringEnabled;
+        static Microsoft.UI.Xaml.DependencyProperty FromHorizontalOffsetProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FromVerticalOffsetProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsStaggeringEnabledProperty{ get; };
+    };

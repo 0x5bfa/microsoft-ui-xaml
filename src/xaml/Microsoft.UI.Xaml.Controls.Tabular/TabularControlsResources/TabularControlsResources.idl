@@ -1,0 +1,7 @@
+    [webhosthidden]
+    [default_interface]
+    [MUX_PREVIEW]
+    runtimeclass TabularControlsResources : Microsoft.UI.Xaml.ResourceDictionary
+    {
+        TabularControlsResources();
+    }

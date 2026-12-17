@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass ThicknessHelper
+    {
+        static Microsoft.UI.Xaml.Thickness FromLengths(Double left, Double top, Double right, Double bottom);
+        static Microsoft.UI.Xaml.Thickness FromUniformLength(Double uniformLength);
+    };

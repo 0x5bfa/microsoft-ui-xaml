@@ -1,0 +1,12 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass ConnectedAnimation
+    {
+        Boolean IsScaleAnimationEnabled;
+        Microsoft.UI.Xaml.Media.Animation.ConnectedAnimationConfiguration Configuration;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Media.Animation.ConnectedAnimation,Object> Completed;
+        [method_name("TryStart")] Boolean TryStart(Microsoft.UI.Xaml.UIElement destination);
+        [method_name("TryStartWithCoordinatedElements")] Boolean TryStart(Microsoft.UI.Xaml.UIElement destination, Windows.Foundation.Collections.IIterable<Microsoft.UI.Xaml.UIElement> coordinatedElements);
+        void Cancel();
+        void SetAnimationComponent(Microsoft.UI.Xaml.Media.Animation.ConnectedAnimationComponent component, Microsoft.UI.Composition.ICompositionAnimationBase animation);
+    };

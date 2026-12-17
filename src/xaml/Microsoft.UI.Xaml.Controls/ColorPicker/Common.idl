@@ -31,12 +31,6 @@ enum ColorPickerHsvChannel
     Alpha = 3,
 };
 
-[MUX_PUBLIC]
-[webhosthidden]
-runtimeclass ColorChangedEventArgs
-{
-    Windows.UI.Color OldColor { get; };
-    Windows.UI.Color NewColor { get; };
-}
+#include "ColorChangedEventArgs.idl"
 
 }

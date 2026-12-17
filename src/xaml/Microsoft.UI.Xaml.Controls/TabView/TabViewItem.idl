@@ -1,0 +1,28 @@
+[MUX_PUBLIC]
+[webhosthidden]
+unsealed runtimeclass TabViewItem : Microsoft.UI.Xaml.Controls.ListViewItem
+{
+    TabViewItem();
+
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    Object Header{ get; set; };
+
+    Microsoft.UI.Xaml.DataTemplate HeaderTemplate{ get; set; };
+
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    IconSource IconSource{ get; set; };
+
+    [MUX_DEFAULT_VALUE("true")]
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    Boolean IsClosable{ get; set; };
+
+    TabViewItemTemplateSettings TabViewTemplateSettings{ get; };
+
+    event Windows.Foundation.TypedEventHandler<TabViewItem, TabViewTabCloseRequestedEventArgs> CloseRequested;
+
+    static Microsoft.UI.Xaml.DependencyProperty HeaderProperty{ get; };
+    static Microsoft.UI.Xaml.DependencyProperty HeaderTemplateProperty{ get; };
+    static Microsoft.UI.Xaml.DependencyProperty IconSourceProperty{ get; };
+    static Microsoft.UI.Xaml.DependencyProperty IsClosableProperty{ get; };
+    static Microsoft.UI.Xaml.DependencyProperty TabViewTemplateSettingsProperty{ get; };
+}

@@ -1,0 +1,22 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.Controls.Primitives.IRangeBaseFactory")]
+    unsealed runtimeclass RangeBase
+        : Microsoft.UI.Xaml.Controls.Control
+    {
+        [method_name("CreateInstance")] protected RangeBase();
+        Double Minimum;
+        Double Maximum;
+        Double SmallChange;
+        Double LargeChange;
+        Double Value;
+        event Microsoft.UI.Xaml.Controls.Primitives.RangeBaseValueChangedEventHandler ValueChanged;
+        static Microsoft.UI.Xaml.DependencyProperty MinimumProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty MaximumProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SmallChangeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty LargeChangeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ValueProperty{ get; };
+        overridable void OnMinimumChanged(Double oldMinimum, Double newMinimum);
+        overridable void OnMaximumChanged(Double oldMaximum, Double newMaximum);
+        overridable void OnValueChanged(Double oldValue, Double newValue);
+    };

@@ -1,0 +1,9 @@
+[MUX_PREVIEW]
+[webhosthidden]
+unsealed runtimeclass ElementFactory : Microsoft.UI.Xaml.DependencyObject, Microsoft.UI.Xaml.IElementFactory
+{
+    ElementFactory();
+
+    overridable Microsoft.UI.Xaml.UIElement GetElementCore(Microsoft.UI.Xaml.ElementFactoryGetArgs args);
+    overridable void RecycleElementCore(Microsoft.UI.Xaml.ElementFactoryRecycleArgs args);
+}

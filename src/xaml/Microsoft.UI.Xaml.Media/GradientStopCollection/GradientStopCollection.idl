@@ -1,0 +1,7 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass GradientStopCollection
+        :[default] Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.Media.GradientStop>
+    {
+        GradientStopCollection();
+    };

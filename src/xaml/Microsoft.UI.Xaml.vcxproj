@@ -65,6 +65,9 @@
       <PrecompiledHeader>Create</PrecompiledHeader>
       <MultiProcessorCompilation>false</MultiProcessorCompilation>
     </ClCompile>
+    <ClCompile Include="Microsoft.UI.Xaml.Controls\CommandingContainer\CommandingContainer.cpp">
+      <AdditionalIncludeDirectories>$(WinUIRepository)eng\projection\idl;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
     <ClCompile Include="Microsoft.UI.Xaml\DependencyProperty\Property.cpp" />
     <WinUIFactoryUnit Include="0;1;2;3;4;5;6;7" />
     <ClCompile Include="@(WinUIFactoryUnit->'$(WinUICandidate)mux\WinUI.factories.%(Identity).g.cpp')" />
@@ -74,7 +77,7 @@
     <ClCompile Include="hosting\Host.cpp" />
     <ClCompile Include="hosting\Surface.cpp" />
     <ClCompile Include="hosting\Island.cpp" />
-    <ClCompile Include="Microsoft.UI.Xaml\UIElement\Visual.cpp" />
+    <ClCompile Include="Microsoft.UI.Xaml\UIElement\UIElement.cpp" />
     <ClCompile Include="Microsoft.UI.Xaml.Media.Imaging\RenderTargetBitmap\Bitmap.cpp" />
     <ClCompile Include="Microsoft.UI.Xaml\UIElement\Input.cpp" />
     <ClCompile Include="Microsoft.UI.Xaml\UIElement\PointerInput.cpp" />
@@ -107,6 +110,15 @@
                       Overwrite="true" WriteOnlyWhenDifferent="true" />
     <ItemGroup>
       <FileWrites Include="$(IntDir)WinUIVersionRevision.h" />
+    </ItemGroup>
+  </Target>
+  <Target Name="SelectXamlFactorySources" BeforeTargets="BeforeClCompile">
+    <!-- The generated factory units include these sources in stable batches. -->
+    <ReadLinesFromFile File="$(WinUICandidate)factory.sources">
+      <Output TaskParameter="Lines" ItemName="_XamlFactorySource" />
+    </ReadLinesFromFile>
+    <ItemGroup>
+      <ClCompile Remove="@(_XamlFactorySource)" MatchOnMetadata="FullPath" MatchOnMetadataOptions="PathLike" />
     </ItemGroup>
   </Target>
   <Target Name="PublishRuntimeObjects" AfterTargets="Build">

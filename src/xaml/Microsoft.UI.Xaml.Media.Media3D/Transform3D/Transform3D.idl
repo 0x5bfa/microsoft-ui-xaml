@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.Media.Media3D.ITransform3DFactory")]
+    [default_interface]
+    unsealed runtimeclass Transform3D
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        [method_name("CreateInstance")] protected Transform3D();
+    };

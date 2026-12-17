@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("Inlines")]
+    unsealed runtimeclass Span
+        : Microsoft.UI.Xaml.Documents.Inline
+    {
+        [method_name("CreateInstance")] Span();
+        Microsoft.UI.Xaml.Documents.InlineCollection Inlines;
+    };

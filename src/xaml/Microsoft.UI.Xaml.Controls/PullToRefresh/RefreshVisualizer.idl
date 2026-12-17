@@ -1,4 +1,4 @@
-﻿namespace MU_XC_NAMESPACE
+namespace MU_XC_NAMESPACE
 {
 
 [MUX_PUBLIC]
@@ -22,27 +22,11 @@ enum RefreshVisualizerState
     Refreshing = 4,
 };
 
-[MUX_PUBLIC]
-[webhosthidden]
-runtimeclass RefreshInteractionRatioChangedEventArgs
-{
-    Double InteractionRatio { get; };
-}
+#include "RefreshInteractionRatioChangedEventArgs.idl"
 
-[MUX_PUBLIC]
-[webhosthidden]
-runtimeclass RefreshRequestedEventArgs
-{
-    Windows.Foundation.Deferral GetDeferral();
-}
+#include "RefreshRequestedEventArgs.idl"
 
-[MUX_PUBLIC]
-[webhosthidden]
-runtimeclass RefreshStateChangedEventArgs
-{
-    RefreshVisualizerState OldState { get; };
-    RefreshVisualizerState NewState { get; };
-}
+#include "RefreshStateChangedEventArgs.idl"
 
 [MUX_PUBLIC]
 [webhosthidden]

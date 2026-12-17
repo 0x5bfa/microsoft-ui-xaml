@@ -1,0 +1,11 @@
+[MUX_PUBLIC_V5]
+[webhosthidden]
+runtimeclass ScrollingBringingIntoViewEventArgs
+{
+    ScrollingSnapPointsMode SnapPointsMode { get; set; };
+    Microsoft.UI.Xaml.BringIntoViewRequestedEventArgs RequestEventArgs { get; };
+    Double TargetHorizontalOffset { get; };
+    Double TargetVerticalOffset { get; };
+    Int32 CorrelationId { get; };
+    Boolean Cancel { get; set; };
+}

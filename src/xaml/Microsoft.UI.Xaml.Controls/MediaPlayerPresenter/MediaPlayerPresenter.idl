@@ -1,0 +1,13 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 3)]
+    [webhosthidden]
+    unsealed runtimeclass MediaPlayerPresenter
+        : Microsoft.UI.Xaml.FrameworkElement
+    {
+        [method_name("CreateInstance")] MediaPlayerPresenter();
+        Windows.Media.Playback.MediaPlayer MediaPlayer;
+        Microsoft.UI.Xaml.Media.Stretch Stretch;
+        Boolean IsFullWindow;
+        static Microsoft.UI.Xaml.DependencyProperty MediaPlayerProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty StretchProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsFullWindowProperty{ get; };
+    };

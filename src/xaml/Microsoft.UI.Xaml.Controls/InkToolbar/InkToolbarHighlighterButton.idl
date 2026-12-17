@@ -1,0 +1,7 @@
+    [MUX_PREVIEW]
+    [default_interface]
+    unsealed runtimeclass InkToolbarHighlighterButton
+        : Microsoft.UI.Xaml.Controls.InkToolbarPenButton
+    {
+        [method_name("CreateInstance")] InkToolbarHighlighterButton();
+    };

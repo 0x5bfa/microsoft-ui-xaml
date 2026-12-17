@@ -1,0 +1,7 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass UIElementWeakCollection
+        :[default] Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.UIElement>
+    {
+        [method_name("CreateInstance")] UIElementWeakCollection();
+    };

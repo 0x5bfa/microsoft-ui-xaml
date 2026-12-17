@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass LineSegment
+        : Microsoft.UI.Xaml.Media.PathSegment
+    {
+        LineSegment();
+        Windows.Foundation.Point Point;
+        static Microsoft.UI.Xaml.DependencyProperty PointProperty{ get; };
+    };

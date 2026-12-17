@@ -1,0 +1,6 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 4)]
+    [webhosthidden]
+    runtimeclass XamlResourceReferenceFailedEventArgs
+    {
+        String Message{ get; };
+    };

@@ -1,0 +1,34 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass CompositeTransform
+        : Microsoft.UI.Xaml.Media.Transform
+    {
+        CompositeTransform();
+        Double CenterX;
+        Double CenterY;
+        Double ScaleX;
+        Double ScaleY;
+        Double SkewX;
+        Double SkewY;
+        Double Rotation;
+        Double TranslateX;
+        Double TranslateY;
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty CenterXProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty CenterYProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty ScaleXProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty ScaleYProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty SkewXProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty SkewYProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty RotationProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty TranslateXProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty TranslateYProperty{ get; };
+    };

@@ -1,0 +1,17 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass SvgImageSource
+        : Microsoft.UI.Xaml.Media.ImageSource
+    {
+        [method_name("CreateInstance")] SvgImageSource();
+        [method_name("CreateInstanceWithUriSource")] SvgImageSource(Windows.Foundation.Uri uriSource);
+        Windows.Foundation.Uri UriSource;
+        Double RasterizePixelWidth;
+        Double RasterizePixelHeight;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Media.Imaging.SvgImageSource,Microsoft.UI.Xaml.Media.Imaging.SvgImageSourceOpenedEventArgs> Opened;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Media.Imaging.SvgImageSource,Microsoft.UI.Xaml.Media.Imaging.SvgImageSourceFailedEventArgs> OpenFailed;
+        Windows.Foundation.IAsyncOperation<Microsoft.UI.Xaml.Media.Imaging.SvgImageSourceLoadStatus> SetSourceAsync(Windows.Storage.Streams.IRandomAccessStream streamSource);
+        static Microsoft.UI.Xaml.DependencyProperty UriSourceProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty RasterizePixelWidthProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty RasterizePixelHeightProperty{ get; };
+    };

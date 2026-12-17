@@ -1,0 +1,8 @@
+[MUX_PUBLIC]
+[webhosthidden]
+unsealed runtimeclass ToggleSplitButtonAutomationPeer : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer,
+Microsoft.UI.Xaml.Automation.Provider.IExpandCollapseProvider,
+Microsoft.UI.Xaml.Automation.Provider.IToggleProvider
+{
+    ToggleSplitButtonAutomationPeer(MU_XC_NAMESPACE.ToggleSplitButton owner);
+}

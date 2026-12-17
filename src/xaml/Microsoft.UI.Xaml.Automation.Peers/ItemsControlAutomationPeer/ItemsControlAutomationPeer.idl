@@ -1,0 +1,11 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass ItemsControlAutomationPeer
+        : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.Automation.Provider.IItemContainerProvider
+    {
+        [method_name("CreateInstanceWithOwner")] ItemsControlAutomationPeer(Microsoft.UI.Xaml.Controls.ItemsControl owner);
+        Microsoft.UI.Xaml.Automation.Peers.ItemAutomationPeer CreateItemAutomationPeer(Object item);
+        overridable Microsoft.UI.Xaml.Automation.Peers.ItemAutomationPeer OnCreateItemAutomationPeer(Object item);
+    };

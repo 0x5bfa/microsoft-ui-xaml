@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass ToggleMenuFlyoutItem
+        : Microsoft.UI.Xaml.Controls.MenuFlyoutItem
+    {
+        [method_name("CreateInstance")] ToggleMenuFlyoutItem();
+        Boolean IsChecked;
+        static Microsoft.UI.Xaml.DependencyProperty IsCheckedProperty{ get; };
+    };

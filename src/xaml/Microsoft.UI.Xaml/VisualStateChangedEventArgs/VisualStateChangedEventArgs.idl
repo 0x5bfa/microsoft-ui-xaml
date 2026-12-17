@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass VisualStateChangedEventArgs
+    {
+        VisualStateChangedEventArgs();
+        Microsoft.UI.Xaml.VisualState OldState;
+        Microsoft.UI.Xaml.VisualState NewState;
+        Microsoft.UI.Xaml.Controls.Control Control;
+    };

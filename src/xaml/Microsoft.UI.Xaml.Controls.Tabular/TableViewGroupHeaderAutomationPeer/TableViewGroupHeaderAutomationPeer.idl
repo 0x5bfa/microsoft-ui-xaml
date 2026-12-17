@@ -1,0 +1,9 @@
+[MUX_PREVIEW]
+[webhosthidden]
+unsealed runtimeclass TableViewGroupHeaderAutomationPeer
+    : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer,
+      Microsoft.UI.Xaml.Automation.Provider.IExpandCollapseProvider,
+      Microsoft.UI.Xaml.Automation.Provider.IGridItemProvider
+{
+    TableViewGroupHeaderAutomationPeer(MU_XC_NAMESPACE.TableViewGroupHeader owner);
+}

@@ -1,0 +1,8 @@
+[MUX_PUBLIC_V5]
+[webhosthidden]
+runtimeclass AnnotatedScrollBarScrollingEventArgs
+{
+    Double ScrollOffset{ get; };
+    AnnotatedScrollBarScrollingEventKind ScrollingEventKind{ get; };
+    Boolean Cancel{ get; set; };
+}

@@ -1,0 +1,7 @@
+[MUX_INTERNAL]
+[webhosthidden]
+runtimeclass LayoutsTestHooksLinedFlowLayoutItemLockedEventArgs
+{
+    Int32 ItemIndex { get; };
+    Int32 LineIndex { get; };
+}

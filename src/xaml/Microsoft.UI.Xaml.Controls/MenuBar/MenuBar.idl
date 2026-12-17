@@ -1,26 +1,9 @@
-﻿namespace MU_XC_NAMESPACE
+namespace MU_XC_NAMESPACE
 {
 
-[MUX_PUBLIC]
-[webhosthidden]
-unsealed runtimeclass MenuBarItemFlyout : Microsoft.UI.Xaml.Controls.MenuFlyout
-{
-    MenuBarItemFlyout();
-}
+#include "../MenuBarItemFlyout/MenuBarItemFlyout.idl"
 
-[MUX_PUBLIC]
-[webhosthidden]
-[contentproperty("Items")]
-unsealed runtimeclass MenuBarItem : Microsoft.UI.Xaml.Controls.Control
-{
-    MenuBarItem();
-
-    String Title { get; set; };
-    Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.Controls.MenuFlyoutItemBase> Items { get; };
-
-    static Microsoft.UI.Xaml.DependencyProperty TitleProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty ItemsProperty { get; };
-}
+#include "MenuBarItem.idl"
 
 [MUX_PUBLIC]
 [webhosthidden]

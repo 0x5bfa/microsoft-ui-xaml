@@ -1,0 +1,10 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass ConnectedAnimationService
+    {
+        Windows.Foundation.TimeSpan DefaultDuration;
+        Microsoft.UI.Composition.CompositionEasingFunction DefaultEasingFunction;
+        Microsoft.UI.Xaml.Media.Animation.ConnectedAnimation PrepareToAnimate(String key, Microsoft.UI.Xaml.UIElement source);
+        Microsoft.UI.Xaml.Media.Animation.ConnectedAnimation GetAnimation(String key);
+        static Microsoft.UI.Xaml.Media.Animation.ConnectedAnimationService GetForCurrentView();
+    };

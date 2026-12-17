@@ -1,0 +1,7 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 3)]
+    [webhosthidden]
+    runtimeclass MediaTransportControlsThumbnailRequestedEventArgs
+    {
+        void SetThumbnailImage(Windows.Storage.Streams.IInputStream source);
+        Windows.Foundation.Deferral GetDeferral();
+    };

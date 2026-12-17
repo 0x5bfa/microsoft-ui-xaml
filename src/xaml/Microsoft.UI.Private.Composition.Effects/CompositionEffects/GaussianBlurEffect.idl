@@ -1,0 +1,4 @@
+    runtimeclass GaussianBlurEffect
+        : [default] IGaussianBlurEffect, Windows.Graphics.Effects.IGraphicsEffect
+    {
+    }

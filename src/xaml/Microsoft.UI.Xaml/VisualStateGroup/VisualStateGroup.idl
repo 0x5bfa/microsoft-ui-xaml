@@ -1,0 +1,14 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("States")]
+    runtimeclass VisualStateGroup
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        VisualStateGroup();
+        String Name{ get; };
+        Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.VisualTransition> Transitions{ get; };
+        Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.VisualState> States{ get; };
+        Microsoft.UI.Xaml.VisualState CurrentState{ get; };
+        event Microsoft.UI.Xaml.VisualStateChangedEventHandler CurrentStateChanged;
+        event Microsoft.UI.Xaml.VisualStateChangedEventHandler CurrentStateChanging;
+    };

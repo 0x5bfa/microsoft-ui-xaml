@@ -1,0 +1,6 @@
+[MUX_PUBLIC]
+[webhosthidden]
+unsealed runtimeclass NumberBoxAutomationPeer : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer
+{
+    NumberBoxAutomationPeer(MU_XC_NAMESPACE.NumberBox owner);
+}

@@ -1,0 +1,7 @@
+    [contract(Microsoft.UI.Xaml.PrivateApiContract, 1)]
+    [webhosthidden]
+    runtimeclass LayoutTransitionElementUtilities
+    {
+        static Microsoft.UI.Xaml.UIElement CreateLayoutTransitionElement(Microsoft.UI.Xaml.UIElement source, Microsoft.UI.Xaml.UIElement parent);
+        static void DestroyLayoutTransitionElement(Microsoft.UI.Xaml.UIElement source, Microsoft.UI.Xaml.UIElement parent, Microsoft.UI.Xaml.UIElement layoutTransitionElement);
+    };

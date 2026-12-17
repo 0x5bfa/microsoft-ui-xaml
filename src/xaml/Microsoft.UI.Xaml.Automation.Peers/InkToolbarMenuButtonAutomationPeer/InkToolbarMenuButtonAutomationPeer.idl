@@ -1,0 +1,6 @@
+    [MUX_PREVIEW]
+    unsealed runtimeclass InkToolbarMenuButtonAutomationPeer : Microsoft.UI.Xaml.Automation.Peers.ToggleButtonAutomationPeer,
+        Microsoft.UI.Xaml.Automation.Provider.IExpandCollapseProvider
+    {
+        InkToolbarMenuButtonAutomationPeer(MU_XC_NAMESPACE.InkToolbarMenuButton owner);
+    }

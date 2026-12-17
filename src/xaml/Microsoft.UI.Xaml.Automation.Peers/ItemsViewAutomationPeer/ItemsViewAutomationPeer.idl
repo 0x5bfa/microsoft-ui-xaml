@@ -1,0 +1,6 @@
+[MUX_PUBLIC_V5]
+[webhosthidden]
+unsealed runtimeclass ItemsViewAutomationPeer : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer, Microsoft.UI.Xaml.Automation.Provider.ISelectionProvider
+{
+    ItemsViewAutomationPeer(MU_XC_NAMESPACE.ItemsView owner);
+}

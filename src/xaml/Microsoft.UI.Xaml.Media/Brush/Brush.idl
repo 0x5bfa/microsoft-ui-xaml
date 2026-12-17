@@ -1,0 +1,26 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.Media.IBrushFactory")]
+    unsealed runtimeclass Brush
+        : Microsoft.UI.Xaml.DependencyObject
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Composition.IAnimationObject
+    {
+        [method_name("CreateInstance")] protected Brush();
+        MUX_BUILD_DEFAULT("1.0")
+        Double Opacity;
+        Microsoft.UI.Xaml.Media.Transform Transform;
+        Microsoft.UI.Xaml.Media.Transform RelativeTransform;
+        static Microsoft.UI.Xaml.DependencyProperty OpacityProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty TransformProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty RelativeTransformProperty{ get; };
+        overridable void PopulatePropertyInfoOverride(String propertyName, Microsoft.UI.Composition.AnimationPropertyInfo animationPropertyInfo);
+
+        [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        [feature(Feature_XamlMotionSystemHoldbacks)]
+        [interface_name("Microsoft.UI.Xaml.Media.IBrushFeature_XamlMotionSystemHoldbacks")]
+        {
+            void StartAnimation(Microsoft.UI.Composition.ICompositionAnimationBase animation);
+            void StopAnimation(Microsoft.UI.Composition.ICompositionAnimationBase animation);
+        }
+    };

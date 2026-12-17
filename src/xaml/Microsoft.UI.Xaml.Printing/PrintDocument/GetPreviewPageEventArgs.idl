@@ -1,0 +1,7 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass GetPreviewPageEventArgs
+    {
+        GetPreviewPageEventArgs();
+        Int32 PageNumber{ get; };
+    };

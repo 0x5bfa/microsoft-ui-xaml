@@ -1,4 +1,4 @@
-﻿namespace MU_XC_NAMESPACE
+namespace MU_XC_NAMESPACE
 {
 
 [MUX_PUBLIC]
@@ -19,38 +19,13 @@ enum InfoBarSeverity
     Error = 3,
 };
 
-[MUX_PUBLIC]
-[webhosthidden]
-unsealed runtimeclass InfoBarClosedEventArgs
-{
-    InfoBarCloseReason Reason { get; };
-}
+#include "InfoBarClosedEventArgs.idl"
 
-[MUX_PUBLIC]
-[webhosthidden]
-unsealed runtimeclass InfoBarClosingEventArgs
-{
-    InfoBarCloseReason Reason { get; };
-    Boolean Cancel { get; set; };
-}
+#include "InfoBarClosingEventArgs.idl"
 
-[MUX_PREVIEW]
-[default_interface]
-[webhosthidden]
-unsealed runtimeclass InfoBarOpenedEventArgs
-{
-}
+#include "../InfoBarOpenedEventArgs/InfoBarOpenedEventArgs.idl"
 
-[MUX_PUBLIC]
-[webhosthidden]
-unsealed runtimeclass InfoBarTemplateSettings : Microsoft.UI.Xaml.DependencyObject
-{
-    InfoBarTemplateSettings();
-
-    Microsoft.UI.Xaml.Controls.IconElement IconElement;
-
-    static Microsoft.UI.Xaml.DependencyProperty IconElementProperty{ get; };
-}
+#include "../InfoBarTemplateSettings/InfoBarTemplateSettings.idl"
 
 [MUX_PUBLIC]
 [webhosthidden]
@@ -126,26 +101,7 @@ unsealed runtimeclass InfoBar : Microsoft.UI.Xaml.Controls.Control
 namespace MU_XCP_NAMESPACE
 {
 
-[MUX_PUBLIC]
-[webhosthidden]
-unsealed runtimeclass InfoBarPanel : Microsoft.UI.Xaml.Controls.Panel
-{
-    InfoBarPanel();
-
-    Microsoft.UI.Xaml.Thickness HorizontalOrientationPadding;
-    static Microsoft.UI.Xaml.DependencyProperty HorizontalOrientationPaddingProperty{ get; };
-
-    Microsoft.UI.Xaml.Thickness VerticalOrientationPadding;
-    static Microsoft.UI.Xaml.DependencyProperty VerticalOrientationPaddingProperty{ get; };
-
-    static void SetHorizontalOrientationMargin(Microsoft.UI.Xaml.DependencyObject object, Microsoft.UI.Xaml.Thickness value);
-    static Microsoft.UI.Xaml.Thickness GetHorizontalOrientationMargin(Microsoft.UI.Xaml.DependencyObject object);
-    static Microsoft.UI.Xaml.DependencyProperty HorizontalOrientationMarginProperty{ get; };
-
-    static void SetVerticalOrientationMargin(Microsoft.UI.Xaml.DependencyObject object, Microsoft.UI.Xaml.Thickness value);
-    static Microsoft.UI.Xaml.Thickness GetVerticalOrientationMargin(Microsoft.UI.Xaml.DependencyObject object);
-    static Microsoft.UI.Xaml.DependencyProperty VerticalOrientationMarginProperty{ get; };
-}
+#include "../../Microsoft.UI.Xaml.Controls.Primitives/InfoBarPanel/InfoBarPanel.idl"
 
 }
 
@@ -153,12 +109,7 @@ unsealed runtimeclass InfoBarPanel : Microsoft.UI.Xaml.Controls.Panel
 namespace MU_XAP_NAMESPACE
 {
 
-[MUX_PUBLIC]
-[webhosthidden]
-unsealed runtimeclass InfoBarAutomationPeer : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer
-{
-    InfoBarAutomationPeer(MU_XC_NAMESPACE.InfoBar owner);
-}
+#include "../../Microsoft.UI.Xaml.Automation.Peers/InfoBarAutomationPeer/InfoBarAutomationPeer.idl"
 
 }
 

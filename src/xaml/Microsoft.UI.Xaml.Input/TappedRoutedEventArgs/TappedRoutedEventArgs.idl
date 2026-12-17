@@ -1,0 +1,10 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass TappedRoutedEventArgs
+        : Microsoft.UI.Xaml.RoutedEventArgs
+    {
+        TappedRoutedEventArgs();
+        Microsoft.UI.Input.PointerDeviceType PointerDeviceType{ get; };
+        Boolean Handled;
+        Windows.Foundation.Point GetPosition(Microsoft.UI.Xaml.UIElement relativeTo);
+    };

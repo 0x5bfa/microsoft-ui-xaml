@@ -1,0 +1,4 @@
+    runtimeclass LinearTransferEffect
+        : [default] ILinearTransferEffect, Windows.Graphics.Effects.IGraphicsEffect
+    {
+    }

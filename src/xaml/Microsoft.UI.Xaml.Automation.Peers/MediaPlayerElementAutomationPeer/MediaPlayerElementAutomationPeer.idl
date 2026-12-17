@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 3)]
+    [webhosthidden]
+    [default_interface]
+    unsealed runtimeclass MediaPlayerElementAutomationPeer
+        : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer
+    {
+        [method_name("CreateInstanceWithOwner")] MediaPlayerElementAutomationPeer(Microsoft.UI.Xaml.Controls.MediaPlayerElement owner);
+    };

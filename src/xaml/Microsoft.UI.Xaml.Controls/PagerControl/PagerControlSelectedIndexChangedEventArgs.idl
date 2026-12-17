@@ -1,0 +1,7 @@
+[MUX_PREVIEW]
+[webhosthidden]
+runtimeclass PagerControlSelectedIndexChangedEventArgs
+{
+    Int32 NewPageIndex{get; };
+    Int32 PreviousPageIndex{get; };
+};

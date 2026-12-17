@@ -1,0 +1,11 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass Rectangle
+        : Microsoft.UI.Xaml.Shapes.Shape
+    {
+        Rectangle();
+        Double RadiusX;
+        Double RadiusY;
+        static Microsoft.UI.Xaml.DependencyProperty RadiusXProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty RadiusYProperty{ get; };
+    };

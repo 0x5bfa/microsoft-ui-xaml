@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass LoopingSelectorPanel
+        : Microsoft.UI.Xaml.Controls.Canvas
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.Controls.Primitives.IScrollSnapPointsInfo
+    {
+    };

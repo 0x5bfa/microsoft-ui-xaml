@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    unsealed runtimeclass CheckBoxAutomationPeer
+        : Microsoft.UI.Xaml.Automation.Peers.ToggleButtonAutomationPeer
+    {
+        [method_name("CreateInstanceWithOwner")] CheckBoxAutomationPeer(Microsoft.UI.Xaml.Controls.CheckBox owner);
+    };

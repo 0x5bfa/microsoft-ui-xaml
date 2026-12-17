@@ -57,26 +57,31 @@ internal static class Candidate
         foreach (var name in propertyInterfaces.Keys)
             if (!types.ContainsKey(name)) throw new InvalidDataException($"Unknown property owner {name}");
         string sourceDirectory = Path.Combine(source, "src");
-        var implementationHeaders = Directory.EnumerateFiles(Path.Combine(sourceDirectory, "xaml"), "*.h", SearchOption.AllDirectories)
-            .ToLookup(Path.GetFileName, StringComparer.Ordinal);
+        string xamlDirectory = Path.Combine(sourceDirectory, "xaml");
+        var implementationHeaders = Directory.EnumerateFiles(xamlDirectory, "*.h", SearchOption.AllDirectories)
+            .ToLookup(Path.GetFileName, StringComparer.OrdinalIgnoreCase);
+        var factorySources = Directory.EnumerateFiles(xamlDirectory, "*.cpp", SearchOption.AllDirectories)
+            .Where(file => File.ReadLines(file).Any(line => line.StartsWith("#include \"", StringComparison.Ordinal) &&
+                line.EndsWith(".factory.g.inl\"", StringComparison.Ordinal)))
+            .Order(StringComparer.Ordinal).ToArray();
+        var factorySourceByType = factorySources.ToDictionary(file => Path.GetFileNameWithoutExtension(file)!, StringComparer.OrdinalIgnoreCase);
+        File.WriteAllLines(Path.Combine(output, "factory.sources"), factorySources);
         var components = types.Select(entry =>
         {
             string name = entry.Key;
             bool privateControl = name.StartsWith("Microsoft.UI.Private.Controls.", StringComparison.Ordinal);
             bool isPrivate = privateControl || name.StartsWith("Microsoft.UI.Private.Media.", StringComparison.Ordinal);
-            string header;
-            if (entry.Value is "@auto" or "@auto @fields") header = $"{name}.mux.g.h";
-            else
-            {
-                string[] headers = implementationHeaders[$"{name.Split('.')[^1]}.h"].ToArray();
-                if (headers.Length == 0)
-                    throw new FileNotFoundException($"Runtime implementation header for {name}");
-                if (headers.Length != 1)
-                    throw new InvalidDataException($"Multiple runtime implementation headers for {name}: {string.Join(", ", headers)}");
-                header = Path.GetRelativePath(sourceDirectory, headers[0]).Replace('\\', '/');
-            }
+            string shortName = name.Split('.')[^1];
+            var headers = implementationHeaders[$"{shortName}.h"].ToArray();
+            if (headers.Length == 0)
+                throw new FileNotFoundException($"Runtime implementation header for {name}");
+            if (headers.Length != 1)
+                throw new InvalidDataException($"Multiple runtime implementation headers for {name}: {string.Join(", ", headers)}");
+            string header = Path.GetRelativePath(sourceDirectory, headers[0]).Replace('\\', '/');
+            string? factorySource = factorySourceByType.TryGetValue(shortName, out var factoryFile)
+                ? Path.GetRelativePath(sourceDirectory, factoryFile).Replace('\\', '/') : null;
             return new Component(isPrivate ? name : $"{prefix}.{name}", header, entry.Value == "*",
-                Methods(entry.Value, preview), propertyInterfaces.GetValueOrDefault(name));
+                Methods(entry.Value, preview), propertyInterfaces.GetValueOrDefault(name), factorySource);
         }).ToArray();
         var pairs = new[] { "controls.controls", "coretypes" }.Select(name =>
         {

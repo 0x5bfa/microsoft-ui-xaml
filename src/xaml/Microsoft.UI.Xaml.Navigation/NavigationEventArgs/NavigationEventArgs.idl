@@ -1,0 +1,11 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass NavigationEventArgs
+    {
+        Object Content{ get; };
+        Object Parameter{ get; };
+        Microsoft.UI.Xaml.Media.Animation.NavigationTransitionInfo NavigationTransitionInfo{ get; };
+        Windows.UI.Xaml.Interop.TypeName SourcePageType{ get; };
+        Microsoft.UI.Xaml.Navigation.NavigationMode NavigationMode{ get; };
+        Windows.Foundation.Uri Uri;
+    };

@@ -1,0 +1,7 @@
+[MUX_PUBLIC]
+[webhosthidden]
+runtimeclass ItemsRepeaterElementPreparedEventArgs
+{
+    Microsoft.UI.Xaml.UIElement Element { get; };
+    Int32 Index { get; };
+}

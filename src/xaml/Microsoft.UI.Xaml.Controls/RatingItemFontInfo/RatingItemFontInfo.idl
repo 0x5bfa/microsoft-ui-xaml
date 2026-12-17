@@ -1,0 +1,20 @@
+[MUX_PUBLIC]
+[webhosthidden]
+unsealed runtimeclass RatingItemFontInfo : RatingItemInfo
+{
+    RatingItemFontInfo();
+
+    String DisabledGlyph { get; set; };
+    String Glyph { get; set; };
+    String PointerOverGlyph { get; set; };
+    String PointerOverPlaceholderGlyph { get; set; };
+    String PlaceholderGlyph { get; set; };
+    String UnsetGlyph { get; set; };
+
+    static Microsoft.UI.Xaml.DependencyProperty DisabledGlyphProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty GlyphProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty PlaceholderGlyphProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty PointerOverGlyphProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty PointerOverPlaceholderGlyphProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty UnsetGlyphProperty { get; };
+}

@@ -1,0 +1,39 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass Hyperlink
+        : Microsoft.UI.Xaml.Documents.Span
+    {
+        Hyperlink();
+        Windows.Foundation.Uri NavigateUri;
+        Microsoft.UI.Xaml.Documents.UnderlineStyle UnderlineStyle;
+        Microsoft.UI.Xaml.DependencyObject XYFocusLeft;
+        Microsoft.UI.Xaml.DependencyObject XYFocusRight;
+        Microsoft.UI.Xaml.DependencyObject XYFocusUp;
+        Microsoft.UI.Xaml.DependencyObject XYFocusDown;
+        Microsoft.UI.Xaml.ElementSoundMode ElementSoundMode;
+        Microsoft.UI.Xaml.FocusState FocusState{ get; };
+        Microsoft.UI.Xaml.Input.XYFocusNavigationStrategy XYFocusUpNavigationStrategy;
+        Microsoft.UI.Xaml.Input.XYFocusNavigationStrategy XYFocusDownNavigationStrategy;
+        Microsoft.UI.Xaml.Input.XYFocusNavigationStrategy XYFocusLeftNavigationStrategy;
+        Microsoft.UI.Xaml.Input.XYFocusNavigationStrategy XYFocusRightNavigationStrategy;
+        Boolean IsTabStop;
+        Int32 TabIndex;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Documents.Hyperlink,Microsoft.UI.Xaml.Documents.HyperlinkClickEventArgs> Click;
+        event Microsoft.UI.Xaml.RoutedEventHandler GotFocus;
+        event Microsoft.UI.Xaml.RoutedEventHandler LostFocus;
+        Boolean Focus(Microsoft.UI.Xaml.FocusState value);
+        static Microsoft.UI.Xaml.DependencyProperty NavigateUriProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty UnderlineStyleProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty XYFocusLeftProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty XYFocusRightProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty XYFocusUpProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty XYFocusDownProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ElementSoundModeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FocusStateProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty XYFocusUpNavigationStrategyProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty XYFocusDownNavigationStrategyProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty XYFocusLeftNavigationStrategyProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty XYFocusRightNavigationStrategyProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsTabStopProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty TabIndexProperty{ get; };
+    };

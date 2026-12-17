@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass BindingExpression
+        : Microsoft.UI.Xaml.Data.BindingExpressionBase
+    {
+        Object DataItem{ get; };
+        Microsoft.UI.Xaml.Data.Binding ParentBinding{ get; };
+        void UpdateSource();
+    };

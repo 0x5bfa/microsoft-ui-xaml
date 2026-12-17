@@ -1,0 +1,89 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.IFrameworkElementFactory")]
+    unsealed runtimeclass FrameworkElement
+        : Microsoft.UI.Xaml.UIElement
+    {
+        [method_name("CreateInstance")] protected FrameworkElement();
+        Microsoft.UI.Xaml.TriggerCollection Triggers{ get; };
+        Microsoft.UI.Xaml.ResourceDictionary Resources;
+        Object Tag;
+        String Language;
+        Double ActualWidth{ get; };
+        Double ActualHeight{ get; };
+        Double Width;
+        Double Height;
+        Double MinWidth;
+        Double MaxWidth;
+        Double MinHeight;
+        Double MaxHeight;
+        Microsoft.UI.Xaml.HorizontalAlignment HorizontalAlignment;
+        Microsoft.UI.Xaml.VerticalAlignment VerticalAlignment;
+        Microsoft.UI.Xaml.Thickness Margin;
+        String Name;
+        Windows.Foundation.Uri BaseUri{ get; };
+        Object DataContext;
+        Boolean AllowFocusOnInteraction;
+        Microsoft.UI.Xaml.Thickness FocusVisualMargin;
+        Microsoft.UI.Xaml.Thickness FocusVisualSecondaryThickness;
+        Microsoft.UI.Xaml.Thickness FocusVisualPrimaryThickness;
+        Microsoft.UI.Xaml.Media.Brush FocusVisualSecondaryBrush;
+        Microsoft.UI.Xaml.Media.Brush FocusVisualPrimaryBrush;
+        Boolean AllowFocusWhenDisabled;
+        Microsoft.UI.Xaml.Style Style;
+        Microsoft.UI.Xaml.DependencyObject Parent{ get; };
+        Microsoft.UI.Xaml.FlowDirection FlowDirection;
+        Microsoft.UI.Xaml.ElementTheme RequestedTheme;
+        Boolean IsLoaded{ get; };
+        Microsoft.UI.Xaml.ElementTheme ActualTheme{ get; };
+        event Microsoft.UI.Xaml.RoutedEventHandler Loaded;
+        event Microsoft.UI.Xaml.RoutedEventHandler Unloaded;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.FrameworkElement,Microsoft.UI.Xaml.DataContextChangedEventArgs> DataContextChanged;
+        event Microsoft.UI.Xaml.SizeChangedEventHandler SizeChanged;
+        event Windows.Foundation.EventHandler<Object> LayoutUpdated;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.FrameworkElement,Object> Loading;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.FrameworkElement,Object> ActualThemeChanged;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.FrameworkElement,Microsoft.UI.Xaml.EffectiveViewportChangedEventArgs> EffectiveViewportChanged;
+        Object FindName(String name);
+        void SetBinding(Microsoft.UI.Xaml.DependencyProperty dp, Microsoft.UI.Xaml.Data.BindingBase binding);
+        Microsoft.UI.Xaml.Data.BindingExpression GetBindingExpression(Microsoft.UI.Xaml.DependencyProperty dp);
+        static Microsoft.UI.Xaml.DependencyProperty TagProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty LanguageProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ActualWidthProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ActualHeightProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty WidthProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty HeightProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty MinWidthProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty MaxWidthProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty MinHeightProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty MaxHeightProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty HorizontalAlignmentProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty VerticalAlignmentProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty MarginProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty NameProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty DataContextProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty AllowFocusOnInteractionProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FocusVisualMarginProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FocusVisualSecondaryThicknessProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FocusVisualPrimaryThicknessProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FocusVisualSecondaryBrushProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FocusVisualPrimaryBrushProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty AllowFocusWhenDisabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty StyleProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FlowDirectionProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty RequestedThemeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ActualThemeProperty{ get; };
+        static void DeferTree(Microsoft.UI.Xaml.DependencyObject element);
+        protected void InvalidateViewport();
+        overridable Windows.Foundation.Size MeasureOverride(Windows.Foundation.Size availableSize);
+        overridable Windows.Foundation.Size ArrangeOverride(Windows.Foundation.Size finalSize);
+        overridable void OnApplyTemplate();
+        overridable Boolean GoToElementStateCore(String stateName, Boolean useTransitions);
+
+        [contract(Microsoft.UI.Xaml.WinUIContract, 12)]
+        [feature(Feature_ExperimentalApi)]
+        [interface_name("Microsoft.UI.Xaml.IFrameworkElementFeature_ExperimentalApi")]
+        {
+            void SetThemeResourceBinding(Microsoft.UI.Xaml.DependencyProperty property, String resourceKey);
+        }
+    };

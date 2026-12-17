@@ -1,0 +1,17 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass LoadedImageSurface
+        : [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Windows.Foundation.IClosable
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Composition.ICompositionSurface
+    {
+        Windows.Foundation.Size DecodedPhysicalSize{ get; };
+        Windows.Foundation.Size DecodedSize{ get; };
+        Windows.Foundation.Size NaturalSize{ get; };
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Media.LoadedImageSurface,Microsoft.UI.Xaml.Media.LoadedImageSourceLoadCompletedEventArgs> LoadCompleted;
+        [method_name("StartLoadFromUriWithSize")] static Microsoft.UI.Xaml.Media.LoadedImageSurface StartLoadFromUri(Windows.Foundation.Uri uri, Windows.Foundation.Size desiredMaxSize);
+        [method_name("StartLoadFromUri")] static Microsoft.UI.Xaml.Media.LoadedImageSurface StartLoadFromUri(Windows.Foundation.Uri uri);
+        [method_name("StartLoadFromStreamWithSize")] static Microsoft.UI.Xaml.Media.LoadedImageSurface StartLoadFromStream(Windows.Storage.Streams.IRandomAccessStream stream, Windows.Foundation.Size desiredMaxSize);
+        [method_name("StartLoadFromStream")] static Microsoft.UI.Xaml.Media.LoadedImageSurface StartLoadFromStream(Windows.Storage.Streams.IRandomAccessStream stream);
+    };

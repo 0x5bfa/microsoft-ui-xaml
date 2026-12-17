@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass ContextRequestedEventArgs
+        : Microsoft.UI.Xaml.RoutedEventArgs
+    {
+        ContextRequestedEventArgs();
+        Boolean Handled;
+        [return_name("returnValue")] Boolean TryGetPosition(Microsoft.UI.Xaml.UIElement relativeTo, out Windows.Foundation.Point point);
+    };

@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass BitmapCache
+        : Microsoft.UI.Xaml.Media.CacheMode
+    {
+        BitmapCache();
+    };

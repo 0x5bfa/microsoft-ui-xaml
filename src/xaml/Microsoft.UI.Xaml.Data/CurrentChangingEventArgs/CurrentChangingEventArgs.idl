@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass CurrentChangingEventArgs
+    {
+        [method_name("CreateInstance")] CurrentChangingEventArgs();
+        [method_name("CreateWithCancelableParameter")] CurrentChangingEventArgs(Boolean isCancelable);
+        Boolean Cancel;
+        Boolean IsCancelable{ get; };
+    };

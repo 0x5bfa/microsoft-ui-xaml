@@ -1,0 +1,6 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass ContentDialogClosedEventArgs
+    {
+        Microsoft.UI.Xaml.Controls.ContentDialogResult Result{ get; };
+    };

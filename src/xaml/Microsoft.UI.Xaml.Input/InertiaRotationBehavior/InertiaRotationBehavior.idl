@@ -1,0 +1,7 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass InertiaRotationBehavior
+    {
+        Double DesiredDeceleration;
+        Double DesiredRotation;
+    };

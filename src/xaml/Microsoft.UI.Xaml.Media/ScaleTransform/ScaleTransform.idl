@@ -1,0 +1,19 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass ScaleTransform
+        : Microsoft.UI.Xaml.Media.Transform
+    {
+        ScaleTransform();
+        Double CenterX;
+        Double CenterY;
+        Double ScaleX;
+        Double ScaleY;
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty CenterXProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty CenterYProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty ScaleXProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty ScaleYProperty{ get; };
+    };

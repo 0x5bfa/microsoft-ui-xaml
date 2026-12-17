@@ -1,0 +1,7 @@
+[MUX_INTERNAL]
+[webhosthidden]
+runtimeclass MUXControlsTestHooksLoggingMessageEventArgs
+{
+    String Message { get; };
+    Boolean IsVerboseLevel { get; };
+}

@@ -1,0 +1,17 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass PrintDocument
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        [method_name("CreateInstance")] PrintDocument();
+        Windows.Graphics.Printing.IPrintDocumentSource DocumentSource{ get; };
+        event Microsoft.UI.Xaml.Printing.PaginateEventHandler Paginate;
+        event Microsoft.UI.Xaml.Printing.GetPreviewPageEventHandler GetPreviewPage;
+        event Microsoft.UI.Xaml.Printing.AddPagesEventHandler AddPages;
+        void AddPage(Microsoft.UI.Xaml.UIElement pageVisual);
+        void AddPagesComplete();
+        void SetPreviewPageCount(Int32 count, Microsoft.UI.Xaml.Printing.PreviewPageCountType type);
+        void SetPreviewPage(Int32 pageNumber, Microsoft.UI.Xaml.UIElement pageVisual);
+        void InvalidatePreview();
+        static Microsoft.UI.Xaml.DependencyProperty DocumentSourceProperty{ get; };
+    };

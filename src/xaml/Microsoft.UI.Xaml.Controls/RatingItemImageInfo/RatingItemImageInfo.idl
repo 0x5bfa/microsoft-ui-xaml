@@ -1,0 +1,20 @@
+[MUX_PUBLIC]
+[webhosthidden]
+unsealed runtimeclass RatingItemImageInfo : RatingItemInfo
+{
+    RatingItemImageInfo();
+
+    Microsoft.UI.Xaml.Media.ImageSource DisabledImage { get; set; };
+    Microsoft.UI.Xaml.Media.ImageSource Image { get; set; };
+    Microsoft.UI.Xaml.Media.ImageSource PlaceholderImage { get; set; };
+    Microsoft.UI.Xaml.Media.ImageSource PointerOverImage { get; set; };
+    Microsoft.UI.Xaml.Media.ImageSource PointerOverPlaceholderImage { get; set; };
+    Microsoft.UI.Xaml.Media.ImageSource UnsetImage { get; set; };
+
+    static Microsoft.UI.Xaml.DependencyProperty DisabledImageProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty ImageProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty PlaceholderImageProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty PointerOverImageProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty PointerOverPlaceholderImageProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty UnsetImageProperty { get; };
+}

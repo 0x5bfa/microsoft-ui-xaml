@@ -1,4 +1,4 @@
-﻿namespace MU_XC_NAMESPACE
+namespace MU_XC_NAMESPACE
 {
 
 [MUX_PUBLIC_V5]
@@ -11,19 +11,9 @@ enum ItemsViewSelectionMode
     Extended = 3,
 };
 
-[MUX_PUBLIC_V5]
-[webhosthidden]
-runtimeclass ItemsViewItemInvokedEventArgs
-{
-    Object InvokedItem{ get; };
-}
+#include "ItemsViewItemInvokedEventArgs.idl"
 
-[MUX_PUBLIC_V5]
-[default_interface]
-[webhosthidden]
-runtimeclass ItemsViewSelectionChangedEventArgs
-{
-}
+#include "../ItemsViewSelectionChangedEventArgs/ItemsViewSelectionChangedEventArgs.idl"
 
 [MUX_PUBLIC_V5]
 [webhosthidden]
@@ -77,11 +67,6 @@ unsealed runtimeclass ItemsView : Microsoft.UI.Xaml.Controls.Control
 namespace MU_XAP_NAMESPACE
 {
 
-[MUX_PUBLIC_V5]
-[webhosthidden]
-unsealed runtimeclass ItemsViewAutomationPeer : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer, Microsoft.UI.Xaml.Automation.Provider.ISelectionProvider
-{
-    ItemsViewAutomationPeer(MU_XC_NAMESPACE.ItemsView owner);
-}
+#include "../../Microsoft.UI.Xaml.Automation.Peers/ItemsViewAutomationPeer/ItemsViewAutomationPeer.idl"
 
 }

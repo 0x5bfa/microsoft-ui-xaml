@@ -1,0 +1,11 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass TextPointer
+    {
+        Microsoft.UI.Xaml.DependencyObject Parent{ get; };
+        Microsoft.UI.Xaml.FrameworkElement VisualParent{ get; };
+        Microsoft.UI.Xaml.Documents.LogicalDirection LogicalDirection{ get; };
+        Int32 Offset{ get; };
+        Windows.Foundation.Rect GetCharacterRect(Microsoft.UI.Xaml.Documents.LogicalDirection direction);
+        Microsoft.UI.Xaml.Documents.TextPointer GetPositionAtOffset(Int32 offset, Microsoft.UI.Xaml.Documents.LogicalDirection direction);
+    };

@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass LoopingSelectorItemDataAutomationPeer
+        : Microsoft.UI.Xaml.Automation.Peers.AutomationPeer
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.Automation.Provider.IVirtualizedItemProvider
+    {
+    };

@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass VirtualSurfaceImageSource
+        : Microsoft.UI.Xaml.Media.Imaging.SurfaceImageSource
+    {
+        [method_name("CreateInstanceWithDimensions")] VirtualSurfaceImageSource(Int32 pixelWidth, Int32 pixelHeight);
+        [method_name("CreateInstanceWithDimensionsAndOpacity")] VirtualSurfaceImageSource(Int32 pixelWidth, Int32 pixelHeight, Boolean isOpaque);
+    };

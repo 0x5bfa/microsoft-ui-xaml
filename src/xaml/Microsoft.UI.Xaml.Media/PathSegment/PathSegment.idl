@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.Media.IPathSegmentFactory")]
+    [default_interface]
+    unsealed runtimeclass PathSegment
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+    };

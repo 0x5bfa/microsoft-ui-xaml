@@ -1,0 +1,4 @@
+    runtimeclass CrossFadeEffect
+        : [default] ICrossFadeEffect, Windows.Graphics.Effects.IGraphicsEffect
+    {
+    }

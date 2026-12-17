@@ -1,0 +1,7 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass BrushTransition
+    {
+        [method_name("CreateInstance")] BrushTransition();
+        Windows.Foundation.TimeSpan Duration;
+    };

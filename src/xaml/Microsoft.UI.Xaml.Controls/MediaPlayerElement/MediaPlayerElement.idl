@@ -1,0 +1,23 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 3)]
+    [webhosthidden]
+    unsealed runtimeclass MediaPlayerElement
+        : Microsoft.UI.Xaml.Controls.Control
+    {
+        [method_name("CreateInstance")] MediaPlayerElement();
+        Windows.Media.Playback.IMediaPlaybackSource Source;
+        Microsoft.UI.Xaml.Controls.MediaTransportControls TransportControls;
+        Boolean AreTransportControlsEnabled;
+        Microsoft.UI.Xaml.Media.ImageSource PosterSource;
+        Microsoft.UI.Xaml.Media.Stretch Stretch;
+        Boolean AutoPlay;
+        Boolean IsFullWindow;
+        Windows.Media.Playback.MediaPlayer MediaPlayer{ get; };
+        void SetMediaPlayer(Windows.Media.Playback.MediaPlayer mediaPlayer);
+        static Microsoft.UI.Xaml.DependencyProperty SourceProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty AreTransportControlsEnabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty PosterSourceProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty StretchProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty AutoPlayProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsFullWindowProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty MediaPlayerProperty{ get; };
+    };

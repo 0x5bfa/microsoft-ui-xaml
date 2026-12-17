@@ -1,0 +1,43 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("Child")]
+    runtimeclass Popup
+        : Microsoft.UI.Xaml.FrameworkElement
+    {
+        Popup();
+        Microsoft.UI.Xaml.UIElement Child;
+        Boolean IsOpen;
+        Double HorizontalOffset;
+        Double VerticalOffset;
+        Microsoft.UI.Xaml.Media.Animation.TransitionCollection ChildTransitions;
+        Boolean IsLightDismissEnabled;
+        Microsoft.UI.Xaml.Controls.LightDismissOverlayMode LightDismissOverlayMode;
+        Boolean ShouldConstrainToRootBounds;
+        Boolean IsConstrainedToRootBounds{ get; };
+        event Windows.Foundation.EventHandler<Object> Opened;
+        event Windows.Foundation.EventHandler<Object> Closed;
+        static Microsoft.UI.Xaml.DependencyProperty ChildProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsOpenProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty HorizontalOffsetProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty VerticalOffsetProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ChildTransitionsProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsLightDismissEnabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty LightDismissOverlayModeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ShouldConstrainToRootBoundsProperty{ get; };
+
+        [contract(Microsoft.UI.Xaml.WinUIContract, 2)]
+        {
+            Microsoft.UI.Xaml.FrameworkElement PlacementTarget;
+            Microsoft.UI.Xaml.Controls.Primitives.PopupPlacementMode DesiredPlacement;
+            Microsoft.UI.Xaml.Controls.Primitives.PopupPlacementMode ActualPlacement{ get; };
+            event Windows.Foundation.EventHandler<Object> ActualPlacementChanged;
+            static Microsoft.UI.Xaml.DependencyProperty PlacementTargetProperty{ get; };
+            static Microsoft.UI.Xaml.DependencyProperty DesiredPlacementProperty{ get; };
+        }
+
+        [contract(Microsoft.UI.Xaml.WinUIContract, 5)]
+        {
+            Microsoft.UI.Xaml.Media.SystemBackdrop SystemBackdrop;
+            static Microsoft.UI.Xaml.DependencyProperty SystemBackdropProperty{ get; };
+        }
+    };

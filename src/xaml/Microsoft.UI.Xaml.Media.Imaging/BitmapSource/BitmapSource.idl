@@ -1,0 +1,14 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.Media.Imaging.IBitmapSourceFactory")]
+    unsealed runtimeclass BitmapSource
+        : Microsoft.UI.Xaml.Media.ImageSource
+    {
+        [method_name("CreateInstance")] protected BitmapSource();
+        Int32 PixelWidth{ get; };
+        Int32 PixelHeight{ get; };
+        void SetSource(Windows.Storage.Streams.IRandomAccessStream streamSource);
+        Windows.Foundation.IAsyncAction SetSourceAsync(Windows.Storage.Streams.IRandomAccessStream streamSource);
+        static Microsoft.UI.Xaml.DependencyProperty PixelWidthProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty PixelHeightProperty{ get; };
+    };

@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.PrivateApiContract, 1)]
+    [webhosthidden]
+    runtimeclass DxamlCoreTestHooks
+    {
+        DxamlCoreTestHooks();
+        void ResetOptionalChanges();
+        static Microsoft.UI.Xaml.DxamlCoreTestHooks GetForCurrentThread();
+        static void PerformProcessWideLeakDetection(Int32 threshold);
+    };

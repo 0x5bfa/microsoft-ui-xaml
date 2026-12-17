@@ -1,0 +1,16 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass ManipulationInertiaStartingRoutedEventArgs
+        : Microsoft.UI.Xaml.RoutedEventArgs
+    {
+        ManipulationInertiaStartingRoutedEventArgs();
+        Microsoft.UI.Xaml.UIElement Container{ get; };
+        Microsoft.UI.Xaml.Input.InertiaExpansionBehavior ExpansionBehavior;
+        Microsoft.UI.Xaml.Input.InertiaRotationBehavior RotationBehavior;
+        Microsoft.UI.Xaml.Input.InertiaTranslationBehavior TranslationBehavior;
+        Boolean Handled;
+        Microsoft.UI.Input.PointerDeviceType PointerDeviceType{ get; };
+        Microsoft.UI.Input.ManipulationDelta Delta{ get; };
+        Microsoft.UI.Input.ManipulationDelta Cumulative{ get; };
+        Microsoft.UI.Input.ManipulationVelocities Velocities{ get; };
+    };

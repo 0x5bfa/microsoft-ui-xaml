@@ -1,0 +1,7 @@
+[MUX_INTERNAL]
+[webhosthidden]
+runtimeclass ScrollPresenterTestHooksExpressionAnimationStatusChangedEventArgs
+{
+    Boolean IsExpressionAnimationStarted { get; };
+    String PropertyName{ get; };
+}

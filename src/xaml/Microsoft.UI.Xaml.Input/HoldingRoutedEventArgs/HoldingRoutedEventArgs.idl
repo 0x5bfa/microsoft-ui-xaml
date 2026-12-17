@@ -1,0 +1,11 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass HoldingRoutedEventArgs
+        : Microsoft.UI.Xaml.RoutedEventArgs
+    {
+        HoldingRoutedEventArgs();
+        Microsoft.UI.Input.PointerDeviceType PointerDeviceType{ get; };
+        Microsoft.UI.Input.HoldingState HoldingState{ get; };
+        Boolean Handled;
+        Windows.Foundation.Point GetPosition(Microsoft.UI.Xaml.UIElement relativeTo);
+    };

@@ -1,0 +1,12 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("Color")]
+    runtimeclass GradientStop
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        GradientStop();
+        Windows.UI.Color Color;
+        Double Offset;
+        static Microsoft.UI.Xaml.DependencyProperty ColorProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty OffsetProperty{ get; };
+    };

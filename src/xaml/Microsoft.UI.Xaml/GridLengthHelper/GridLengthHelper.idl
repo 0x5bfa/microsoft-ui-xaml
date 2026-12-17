@@ -1,0 +1,13 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass GridLengthHelper
+    {
+        static Microsoft.UI.Xaml.GridLength Auto{ get; };
+        static Microsoft.UI.Xaml.GridLength FromPixels(Double pixels);
+        static Microsoft.UI.Xaml.GridLength FromValueAndType(Double value, Microsoft.UI.Xaml.GridUnitType type);
+        static Boolean GetIsAbsolute(Microsoft.UI.Xaml.GridLength target);
+        static Boolean GetIsAuto(Microsoft.UI.Xaml.GridLength target);
+        static Boolean GetIsStar(Microsoft.UI.Xaml.GridLength target);
+        static Boolean Equals(Microsoft.UI.Xaml.GridLength target, Microsoft.UI.Xaml.GridLength value);
+    };

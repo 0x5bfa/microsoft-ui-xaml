@@ -1,0 +1,16 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass RotateTransform
+        : Microsoft.UI.Xaml.Media.Transform
+    {
+        RotateTransform();
+        Double CenterX;
+        Double CenterY;
+        Double Angle;
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty CenterXProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty CenterYProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty AngleProperty{ get; };
+    };

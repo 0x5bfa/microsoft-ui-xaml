@@ -1,0 +1,11 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass TextHighlighter
+    {
+        [method_name("CreateInstance")] TextHighlighter();
+        Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.Documents.TextRange> Ranges{ get; };
+        Microsoft.UI.Xaml.Media.Brush Foreground;
+        Microsoft.UI.Xaml.Media.Brush Background;
+        static Microsoft.UI.Xaml.DependencyProperty ForegroundProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty BackgroundProperty{ get; };
+    };

@@ -1,0 +1,15 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("Height")]
+    runtimeclass RowDefinition
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        RowDefinition();
+        Microsoft.UI.Xaml.GridLength Height;
+        Double MaxHeight;
+        Double MinHeight;
+        Double ActualHeight{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty HeightProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty MaxHeightProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty MinHeightProperty{ get; };
+    };

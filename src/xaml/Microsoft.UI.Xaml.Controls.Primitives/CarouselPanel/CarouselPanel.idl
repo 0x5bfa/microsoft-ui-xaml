@@ -1,0 +1,33 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass CarouselPanel
+        : Microsoft.UI.Xaml.Controls.VirtualizingPanel
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.Controls.Primitives.IScrollSnapPointsInfo
+    {
+        [method_name("CreateInstance")] CarouselPanel();
+        Boolean CanVerticallyScroll;
+        Boolean CanHorizontallyScroll;
+        Double ExtentWidth{ get; };
+        Double ExtentHeight{ get; };
+        Double ViewportWidth{ get; };
+        Double ViewportHeight{ get; };
+        Double HorizontalOffset{ get; };
+        Double VerticalOffset{ get; };
+        Object ScrollOwner;
+        void LineUp();
+        void LineDown();
+        void LineLeft();
+        void LineRight();
+        void PageUp();
+        void PageDown();
+        void PageLeft();
+        void PageRight();
+        void MouseWheelUp();
+        void MouseWheelDown();
+        void MouseWheelLeft();
+        void MouseWheelRight();
+        void SetHorizontalOffset(Double offset);
+        void SetVerticalOffset(Double offset);
+        Windows.Foundation.Rect MakeVisible(Microsoft.UI.Xaml.UIElement visual, Windows.Foundation.Rect rectangle);
+    };

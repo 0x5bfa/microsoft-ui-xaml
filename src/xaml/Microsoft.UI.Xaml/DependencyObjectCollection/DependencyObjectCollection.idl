@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass DependencyObjectCollection
+        : Microsoft.UI.Xaml.DependencyObject
+        ,[default] Windows.Foundation.Collections.IObservableVector<Microsoft.UI.Xaml.DependencyObject>
+    {
+        [method_name("CreateInstance")] DependencyObjectCollection();
+    };

@@ -1,0 +1,10 @@
+[MUX_PUBLIC_V5]
+[webhosthidden]
+runtimeclass ScrollControllerScrollByRequestedEventArgs
+{
+    ScrollControllerScrollByRequestedEventArgs(Double offsetDelta, MU_XC_NAMESPACE.ScrollingScrollOptions options);
+
+    Double OffsetDelta { get; };
+    MU_XC_NAMESPACE.ScrollingScrollOptions Options { get; };
+    Int32 CorrelationId { get; set; };
+}

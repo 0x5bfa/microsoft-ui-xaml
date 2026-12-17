@@ -1,0 +1,7 @@
+[MUX_PUBLIC]
+[webhosthidden]
+unsealed runtimeclass InfoBarClosingEventArgs
+{
+    InfoBarCloseReason Reason { get; };
+    Boolean Cancel { get; set; };
+}

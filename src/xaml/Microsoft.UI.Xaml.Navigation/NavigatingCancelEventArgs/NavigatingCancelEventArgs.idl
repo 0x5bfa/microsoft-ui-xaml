@@ -1,0 +1,10 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass NavigatingCancelEventArgs
+    {
+        Boolean Cancel;
+        Microsoft.UI.Xaml.Navigation.NavigationMode NavigationMode{ get; };
+        Windows.UI.Xaml.Interop.TypeName SourcePageType{ get; };
+        Object Parameter{ get; };
+        Microsoft.UI.Xaml.Media.Animation.NavigationTransitionInfo NavigationTransitionInfo{ get; };
+    };

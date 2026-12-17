@@ -1,16 +1,7 @@
-﻿namespace MU_XC_NAMESPACE
+namespace MU_XC_NAMESPACE
 {
 
-[MUX_PUBLIC]
-[webhosthidden]
-[MUX_PROPERTY_NEEDS_DP_FIELD]
-runtimeclass ProgressRingTemplateSettings : Microsoft.UI.Xaml.DependencyObject
-{
-    // TemplateSetting properties from WUXC for backwards compatibility.
-    Double EllipseDiameter{ get; };
-    Microsoft.UI.Xaml.Thickness EllipseOffset{ get; };
-    Double MaxSideLength{ get; };
-}
+#include "../ProgressRingTemplateSettings/ProgressRingTemplateSettings.idl"
 
 [MUX_PUBLIC]
 [webhosthidden]
@@ -69,11 +60,6 @@ unsealed runtimeclass ProgressRing : Microsoft.UI.Xaml.Controls.Control
 namespace MU_XAP_NAMESPACE
 {
 
-[MUX_PUBLIC]
-[webhosthidden]
-unsealed runtimeclass ProgressRingAutomationPeer : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer, Microsoft.UI.Xaml.Automation.Provider.IRangeValueProvider
-{
-    ProgressRingAutomationPeer(MU_XC_NAMESPACE.ProgressRing owner);
-}
+#include "../../Microsoft.UI.Xaml.Automation.Peers/ProgressRingAutomationPeer/ProgressRingAutomationPeer.idl"
 
 }

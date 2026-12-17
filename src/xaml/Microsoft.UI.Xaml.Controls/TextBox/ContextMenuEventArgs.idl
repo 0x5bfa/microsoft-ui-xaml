@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass ContextMenuEventArgs
+        : Microsoft.UI.Xaml.RoutedEventArgs
+    {
+        Boolean Handled;
+        Double CursorLeft{ get; };
+        Double CursorTop{ get; };
+    };

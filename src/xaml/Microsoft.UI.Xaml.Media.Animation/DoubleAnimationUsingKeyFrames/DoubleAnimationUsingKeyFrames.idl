@@ -1,0 +1,11 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("KeyFrames")]
+    runtimeclass DoubleAnimationUsingKeyFrames
+        : Microsoft.UI.Xaml.Media.Animation.Timeline
+    {
+        DoubleAnimationUsingKeyFrames();
+        Microsoft.UI.Xaml.Media.Animation.DoubleKeyFrameCollection KeyFrames{ get; };
+        Boolean EnableDependentAnimation;
+        static Microsoft.UI.Xaml.DependencyProperty EnableDependentAnimationProperty{ get; };
+    };

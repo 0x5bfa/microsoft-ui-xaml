@@ -1,0 +1,45 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass AutomationElementIdentifiers
+    {
+        static Microsoft.UI.Xaml.Automation.AutomationProperty AcceleratorKeyProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty AccessKeyProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty AutomationIdProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty BoundingRectangleProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty ClassNameProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty ClickablePointProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty ControlTypeProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty HasKeyboardFocusProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty HelpTextProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty IsContentElementProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty IsControlElementProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty IsEnabledProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty IsKeyboardFocusableProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty IsOffscreenProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty IsPasswordProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty IsRequiredForFormProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty ItemStatusProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty ItemTypeProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty LabeledByProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty LocalizedControlTypeProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty NameProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty OrientationProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty LiveSettingProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty ControlledPeersProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty PositionInSetProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty SizeOfSetProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty LevelProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty AnnotationsProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty LandmarkTypeProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty LocalizedLandmarkTypeProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty IsPeripheralProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty IsDataValidForFormProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty FullDescriptionProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty DescribedByProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty FlowsToProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty FlowsFromProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty CultureProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty HeadingLevelProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty IsDialogProperty{ get; };
+    };

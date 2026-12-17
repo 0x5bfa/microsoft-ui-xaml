@@ -1,0 +1,29 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass DatePickerFlyout
+        : Microsoft.UI.Xaml.Controls.Primitives.PickerFlyoutBase
+    {
+        DatePickerFlyout();
+        String CalendarIdentifier;
+        Windows.Foundation.DateTime Date;
+        Boolean DayVisible;
+        Boolean MonthVisible;
+        Boolean YearVisible;
+        Windows.Foundation.DateTime MinYear;
+        Windows.Foundation.DateTime MaxYear;
+        String DayFormat;
+        String MonthFormat;
+        String YearFormat;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.DatePickerFlyout,Microsoft.UI.Xaml.Controls.DatePickedEventArgs> DatePicked;
+        Windows.Foundation.IAsyncOperation<Windows.Foundation.IReference<Windows.Foundation.DateTime> > ShowAtAsync(Microsoft.UI.Xaml.FrameworkElement target);
+        static Microsoft.UI.Xaml.DependencyProperty CalendarIdentifierProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty DateProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty DayVisibleProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty MonthVisibleProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty YearVisibleProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty MinYearProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty MaxYearProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty DayFormatProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty MonthFormatProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty YearFormatProperty{ get; };
+    };

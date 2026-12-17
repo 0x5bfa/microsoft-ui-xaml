@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    unsealed runtimeclass CustomXamlResourceLoader
+    {
+        [method_name("CreateInstance")] CustomXamlResourceLoader();
+        static Microsoft.UI.Xaml.Resources.CustomXamlResourceLoader Current;
+        overridable Object GetResource(String resourceId, String objectType, String propertyName, String propertyType);
+    };

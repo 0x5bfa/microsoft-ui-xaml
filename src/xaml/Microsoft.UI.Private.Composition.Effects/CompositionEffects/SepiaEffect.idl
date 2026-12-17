@@ -1,0 +1,4 @@
+    runtimeclass SepiaEffect
+        : [default] ISepiaEffect, Windows.Graphics.Effects.IGraphicsEffect
+    {
+    }

@@ -1,0 +1,6 @@
+[MUX_INTERNAL]
+[webhosthidden]
+unsealed runtimeclass TableViewRowTemplateSelector : Microsoft.UI.Xaml.Controls.DataTemplateSelector
+{
+    TableViewRowTemplateSelector();
+}

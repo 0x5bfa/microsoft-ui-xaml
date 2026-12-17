@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass ControlTemplate
+        : Microsoft.UI.Xaml.FrameworkTemplate
+    {
+        ControlTemplate();
+        Windows.UI.Xaml.Interop.TypeName TargetType;
+    };

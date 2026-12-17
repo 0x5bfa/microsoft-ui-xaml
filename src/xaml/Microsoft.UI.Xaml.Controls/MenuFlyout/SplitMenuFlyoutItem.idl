@@ -1,0 +1,13 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 10)]
+    [webhosthidden]
+    [contentproperty("Items")]
+    unsealed runtimeclass SplitMenuFlyoutItem
+        : Microsoft.UI.Xaml.Controls.MenuFlyoutItem
+    {
+        [method_name("CreateInstance")] SplitMenuFlyoutItem();
+        Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.Controls.MenuFlyoutItemBase> Items{ get; };
+        Microsoft.UI.Xaml.Style SubMenuPresenterStyle;
+        Microsoft.UI.Xaml.Style SubMenuItemStyle;
+        static Microsoft.UI.Xaml.DependencyProperty SubMenuPresenterStyleProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SubMenuItemStyleProperty{ get; };
+    };

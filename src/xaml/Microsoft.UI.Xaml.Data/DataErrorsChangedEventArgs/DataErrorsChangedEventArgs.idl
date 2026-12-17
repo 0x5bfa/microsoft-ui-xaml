@@ -1,0 +1,7 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass DataErrorsChangedEventArgs
+    {
+        [method_name("CreateInstance")] DataErrorsChangedEventArgs(String name);
+        String PropertyName;
+    };

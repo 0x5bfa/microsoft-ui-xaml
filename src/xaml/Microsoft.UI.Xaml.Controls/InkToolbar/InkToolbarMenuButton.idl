@@ -1,0 +1,11 @@
+    [MUX_PREVIEW]
+    [constructor_name("Microsoft.UI.Xaml.Controls.IInkToolbarMenuButtonFactory")]
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    [MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
+    unsealed runtimeclass InkToolbarMenuButton
+        : Microsoft.UI.Xaml.Controls.Primitives.ToggleButton
+    {
+        Microsoft.UI.Xaml.Controls.InkToolbarMenuKind MenuKind{ get; };
+        Boolean IsExtensionGlyphShown;
+        static Microsoft.UI.Xaml.DependencyProperty IsExtensionGlyphShownProperty{ get; };
+    };

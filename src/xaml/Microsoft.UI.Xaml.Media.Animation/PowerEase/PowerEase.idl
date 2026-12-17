@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass PowerEase
+        : Microsoft.UI.Xaml.Media.Animation.EasingFunctionBase
+    {
+        PowerEase();
+        Double Power;
+        static Microsoft.UI.Xaml.DependencyProperty PowerProperty{ get; };
+    };

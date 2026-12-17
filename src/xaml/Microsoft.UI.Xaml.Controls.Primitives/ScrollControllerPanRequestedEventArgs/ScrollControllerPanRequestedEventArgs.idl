@@ -1,0 +1,9 @@
+[MUX_PUBLIC_V5]
+[webhosthidden]
+runtimeclass ScrollControllerPanRequestedEventArgs
+{
+    ScrollControllerPanRequestedEventArgs(Microsoft.UI.Input.PointerPoint pointerPoint);
+
+    Microsoft.UI.Input.PointerPoint PointerPoint { get; };
+    Boolean Handled { get; set; };
+}

@@ -3,20 +3,4 @@
 
 #pragma once
 
-class CSplitViewTemplateSettings : public CDependencyObject
-{
-private:
-    CSplitViewTemplateSettings(_In_ CCoreServices *pCore)
-        : CDependencyObject(pCore)
-    {
-    }
-
-public:
-    DECLARE_UNIFIED_CREATE();
-
-    // CDependencyObject overrides
-    KnownTypeIndex GetTypeIndex() const override
-    {
-        return DependencyObjectTraits<CSplitViewTemplateSettings>::Index;
-    }
-};
+#include "Controls.Primitives.SplitViewTemplateSettings.mux.g.h"

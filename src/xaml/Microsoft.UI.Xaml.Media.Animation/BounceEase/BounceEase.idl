@@ -1,0 +1,11 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass BounceEase
+        : Microsoft.UI.Xaml.Media.Animation.EasingFunctionBase
+    {
+        BounceEase();
+        Int32 Bounces;
+        Double Bounciness;
+        static Microsoft.UI.Xaml.DependencyProperty BouncesProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty BouncinessProperty{ get; };
+    };

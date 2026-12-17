@@ -1,0 +1,32 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.Shapes.IShapeFactory")]
+    unsealed runtimeclass Shape
+        : Microsoft.UI.Xaml.FrameworkElement
+    {
+        [method_name("CreateInstance")] protected Shape();
+        Microsoft.UI.Xaml.Media.Brush Fill;
+        Microsoft.UI.Xaml.Media.Brush Stroke;
+        Double StrokeMiterLimit;
+        Double StrokeThickness;
+        Microsoft.UI.Xaml.Media.PenLineCap StrokeStartLineCap;
+        Microsoft.UI.Xaml.Media.PenLineCap StrokeEndLineCap;
+        Microsoft.UI.Xaml.Media.PenLineJoin StrokeLineJoin;
+        Double StrokeDashOffset;
+        Microsoft.UI.Xaml.Media.PenLineCap StrokeDashCap;
+        Microsoft.UI.Xaml.Media.DoubleCollection StrokeDashArray;
+        Microsoft.UI.Xaml.Media.Stretch Stretch;
+        Microsoft.UI.Xaml.Media.Transform GeometryTransform{ get; };
+        Microsoft.UI.Composition.CompositionBrush GetAlphaMask();
+        static Microsoft.UI.Xaml.DependencyProperty FillProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty StrokeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty StrokeMiterLimitProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty StrokeThicknessProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty StrokeStartLineCapProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty StrokeEndLineCapProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty StrokeLineJoinProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty StrokeDashOffsetProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty StrokeDashCapProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty StrokeDashArrayProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty StretchProperty{ get; };
+    };

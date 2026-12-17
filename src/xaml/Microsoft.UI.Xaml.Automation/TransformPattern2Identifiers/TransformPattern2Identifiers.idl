@@ -1,0 +1,10 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass TransformPattern2Identifiers
+    {
+        static Microsoft.UI.Xaml.Automation.AutomationProperty CanZoomProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty ZoomLevelProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty MaxZoomProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty MinZoomProperty{ get; };
+    };

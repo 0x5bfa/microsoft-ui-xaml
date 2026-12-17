@@ -1,0 +1,4 @@
+    runtimeclass InvertEffect
+        : [default] IInvertEffect, Windows.Graphics.Effects.IGraphicsEffect
+    {
+    }

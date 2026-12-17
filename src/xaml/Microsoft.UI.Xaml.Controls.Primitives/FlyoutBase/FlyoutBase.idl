@@ -1,0 +1,54 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.Controls.Primitives.IFlyoutBaseFactory")]
+    unsealed runtimeclass FlyoutBase
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        [method_name("CreateInstance")] protected FlyoutBase();
+        Microsoft.UI.Xaml.Controls.Primitives.FlyoutPlacementMode Placement;
+        Microsoft.UI.Xaml.FrameworkElement Target{ get; };
+        Boolean AllowFocusOnInteraction;
+        Microsoft.UI.Xaml.Controls.LightDismissOverlayMode LightDismissOverlayMode;
+        Boolean AllowFocusWhenDisabled;
+        Microsoft.UI.Xaml.Controls.Primitives.FlyoutShowMode ShowMode;
+        Boolean InputDevicePrefersPrimaryCommands{ get; };
+        Boolean AreOpenCloseAnimationsEnabled;
+        Boolean ShouldConstrainToRootBounds;
+        Boolean IsConstrainedToRootBounds{ get; };
+        Microsoft.UI.Xaml.ElementSoundMode ElementSoundMode;
+        Microsoft.UI.Xaml.DependencyObject OverlayInputPassThroughElement;
+        Boolean IsOpen{ get; };
+        Microsoft.UI.Xaml.XamlRoot XamlRoot;
+        event Windows.Foundation.EventHandler<Object> Opened;
+        event Windows.Foundation.EventHandler<Object> Closed;
+        event Windows.Foundation.EventHandler<Object> Opening;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase,Microsoft.UI.Xaml.Controls.Primitives.FlyoutBaseClosingEventArgs> Closing;
+        void ShowAt(Microsoft.UI.Xaml.FrameworkElement placementTarget);
+        [method_name("ShowAtWithOptions")] void ShowAt(Microsoft.UI.Xaml.DependencyObject placementTarget, Microsoft.UI.Xaml.Controls.Primitives.FlyoutShowOptions showOptions);
+        void Hide();
+        void TryInvokeKeyboardAccelerator(Microsoft.UI.Xaml.Input.ProcessKeyboardAcceleratorEventArgs args);
+        static Microsoft.UI.Xaml.DependencyProperty TargetProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty PlacementProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty AllowFocusOnInteractionProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty LightDismissOverlayModeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty AllowFocusWhenDisabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ShowModeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty InputDevicePrefersPrimaryCommandsProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty AreOpenCloseAnimationsEnabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ShouldConstrainToRootBoundsProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ElementSoundModeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty OverlayInputPassThroughElementProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsOpenProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty AttachedFlyoutProperty{ get; };
+        static Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase GetAttachedFlyout(Microsoft.UI.Xaml.FrameworkElement element);
+        static void SetAttachedFlyout(Microsoft.UI.Xaml.FrameworkElement element, Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase value);
+        static void ShowAttachedFlyout(Microsoft.UI.Xaml.FrameworkElement flyoutOwner);
+        overridable Microsoft.UI.Xaml.Controls.Control CreatePresenter();
+        overridable void OnProcessKeyboardAccelerators(Microsoft.UI.Xaml.Input.ProcessKeyboardAcceleratorEventArgs args);
+
+        [contract(Microsoft.UI.Xaml.WinUIContract, 5)]
+        {
+            Microsoft.UI.Xaml.Media.SystemBackdrop SystemBackdrop;
+            static Microsoft.UI.Xaml.DependencyProperty SystemBackdropProperty{ get; };
+        }
+    };

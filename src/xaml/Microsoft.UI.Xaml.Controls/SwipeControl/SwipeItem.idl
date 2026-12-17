@@ -1,0 +1,26 @@
+[MUX_PUBLIC]
+[webhosthidden]
+[MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+[MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
+unsealed runtimeclass SwipeItem : Microsoft.UI.Xaml.DependencyObject
+{
+    SwipeItem();
+
+    String Text { get; set; };
+    IconSource IconSource { get; set; };
+    Microsoft.UI.Xaml.Media.Brush Background { get; set; };
+    Microsoft.UI.Xaml.Media.Brush Foreground { get; set; };
+    Microsoft.UI.Xaml.Input.ICommand Command { get; set; };
+    Object CommandParameter { get; set; };
+    [MUX_DEFAULT_VALUE("winrt::SwipeBehaviorOnInvoked::Auto")]
+    SwipeBehaviorOnInvoked BehaviorOnInvoked { get; set; };
+    event Windows.Foundation.TypedEventHandler<SwipeItem, SwipeItemInvokedEventArgs> Invoked;
+
+    static Microsoft.UI.Xaml.DependencyProperty IconSourceProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty TextProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty BackgroundProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty ForegroundProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty CommandProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty CommandParameterProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty BehaviorOnInvokedProperty { get; };
+}

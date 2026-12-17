@@ -1,0 +1,13 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass PopInThemeAnimation
+        : Microsoft.UI.Xaml.Media.Animation.Timeline
+    {
+        PopInThemeAnimation();
+        String TargetName;
+        Double FromHorizontalOffset;
+        Double FromVerticalOffset;
+        static Microsoft.UI.Xaml.DependencyProperty TargetNameProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FromHorizontalOffsetProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FromVerticalOffsetProperty{ get; };
+    };

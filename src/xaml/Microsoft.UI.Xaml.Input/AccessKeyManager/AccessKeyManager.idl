@@ -1,0 +1,15 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass AccessKeyManager
+    {
+        static Boolean IsDisplayModeEnabled{ get; };
+        static Boolean AreKeyTipsEnabled;
+        static event Windows.Foundation.TypedEventHandler<Object,Object> IsDisplayModeEnabledChanged;
+        static void ExitDisplayMode();
+
+        [contract(Microsoft.UI.Xaml.WinUIContract, 5)]
+        {
+            [method_name("EnterDisplayModeForXamlRoot")] static void EnterDisplayMode(Microsoft.UI.Xaml.XamlRoot XamlRoot);
+        }
+    };

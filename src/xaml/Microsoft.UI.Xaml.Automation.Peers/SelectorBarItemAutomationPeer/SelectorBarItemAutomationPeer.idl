@@ -1,0 +1,7 @@
+[MUX_PUBLIC_V6]
+[webhosthidden]
+unsealed runtimeclass SelectorBarItemAutomationPeer : MU_XAP_NAMESPACE.ItemContainerAutomationPeer
+{
+    [method_name("CreateInstanceWithOwner")]
+    SelectorBarItemAutomationPeer(MU_XC_NAMESPACE.SelectorBarItem owner);
+}

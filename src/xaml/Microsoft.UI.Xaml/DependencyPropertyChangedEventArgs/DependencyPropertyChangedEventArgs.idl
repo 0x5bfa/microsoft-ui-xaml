@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass DependencyPropertyChangedEventArgs
+    {
+        Microsoft.UI.Xaml.DependencyProperty Property{ get; };
+        Object OldValue{ get; };
+        Object NewValue{ get; };
+    };

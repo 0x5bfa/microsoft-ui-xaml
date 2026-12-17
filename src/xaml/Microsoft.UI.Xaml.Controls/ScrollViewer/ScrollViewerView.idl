@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass ScrollViewerView
+    {
+        Double HorizontalOffset{ get; };
+        Double VerticalOffset{ get; };
+        Single ZoomFactor{ get; };
+    };

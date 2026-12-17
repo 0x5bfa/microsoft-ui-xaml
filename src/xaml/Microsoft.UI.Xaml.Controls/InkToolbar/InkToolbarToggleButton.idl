@@ -1,0 +1,7 @@
+    [MUX_PREVIEW]
+    [constructor_name("Microsoft.UI.Xaml.Controls.IInkToolbarToggleButtonFactory")]
+    unsealed runtimeclass InkToolbarToggleButton
+        : Microsoft.UI.Xaml.Controls.CheckBox
+    {
+        Microsoft.UI.Xaml.Controls.InkToolbarToggle ToggleKind{ get; };
+    };

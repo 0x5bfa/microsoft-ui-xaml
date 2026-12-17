@@ -1,0 +1,11 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass ElasticEase
+        : Microsoft.UI.Xaml.Media.Animation.EasingFunctionBase
+    {
+        ElasticEase();
+        Int32 Oscillations;
+        Double Springiness;
+        static Microsoft.UI.Xaml.DependencyProperty OscillationsProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SpringinessProperty{ get; };
+    };

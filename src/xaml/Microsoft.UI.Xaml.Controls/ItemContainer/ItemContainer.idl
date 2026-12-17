@@ -1,4 +1,4 @@
-﻿namespace MU_XC_NAMESPACE
+namespace MU_XC_NAMESPACE
 {
 
 [MUX_INTERNAL]
@@ -45,14 +45,7 @@ enum ItemContainerUserSelectMode
     UserCannotSelect = 4,
 };
 
-[MUX_INTERNAL]
-[webhosthidden]
-runtimeclass ItemContainerInvokedEventArgs
-{
-    Object OriginalSource { get; };
-    ItemContainerInteractionTrigger InteractionTrigger { get; };
-    Boolean Handled{ get; set; };
-}
+#include "ItemContainerInvokedEventArgs.idl"
 
 [MUX_PUBLIC_V5]
 [webhosthidden]
@@ -95,11 +88,6 @@ unsealed runtimeclass ItemContainer : Microsoft.UI.Xaml.Controls.Control
 namespace MU_XAP_NAMESPACE
 {
 
-[MUX_PUBLIC_V5]
-[webhosthidden]
-unsealed runtimeclass ItemContainerAutomationPeer : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer, Microsoft.UI.Xaml.Automation.Provider.ISelectionItemProvider, Microsoft.UI.Xaml.Automation.Provider.IInvokeProvider
-{
-    ItemContainerAutomationPeer(MU_XC_NAMESPACE.ItemContainer owner);
-}
+#include "../../Microsoft.UI.Xaml.Automation.Peers/ItemContainerAutomationPeer/ItemContainerAutomationPeer.idl"
 
 }

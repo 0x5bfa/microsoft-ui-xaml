@@ -1,0 +1,15 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 5)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass WindowsXamlManager
+        : [contract(Microsoft.UI.Xaml.WinUIContract, 5)]
+        Windows.Foundation.IClosable
+    {
+        static Microsoft.UI.Xaml.Hosting.WindowsXamlManager InitializeForCurrentThread();
+
+        [contract(Microsoft.UI.Xaml.WinUIContract, 6)]
+        {
+            event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Hosting.WindowsXamlManager,Microsoft.UI.Xaml.Hosting.XamlShutdownCompletedOnThreadEventArgs> XamlShutdownCompletedOnThread;
+            static Microsoft.UI.Xaml.Hosting.WindowsXamlManager GetForCurrentThread();
+        }
+    };

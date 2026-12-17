@@ -1,0 +1,34 @@
+[MUX_PUBLIC]
+[webhosthidden]
+[MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+[MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
+unsealed runtimeclass UniformGridLayout : VirtualizingLayout
+{
+    UniformGridLayout();
+
+    [MUX_DEFAULT_VALUE("winrt::Orientation::Horizontal")]
+    Microsoft.UI.Xaml.Controls.Orientation Orientation { get; set; };
+    [MUX_DEFAULT_VALUE("0.0")]
+    Double MinItemWidth { get; set; };
+    [MUX_DEFAULT_VALUE("0.0")]
+    Double MinItemHeight { get; set; };
+    [MUX_DEFAULT_VALUE("0.0")]
+    Double MinRowSpacing { get; set; };
+    [MUX_DEFAULT_VALUE("0.0")]
+    Double MinColumnSpacing { get; set; };
+    [MUX_DEFAULT_VALUE("winrt::UniformGridLayoutItemsJustification::Start")]
+    UniformGridLayoutItemsJustification ItemsJustification{ get; set; };
+    [MUX_DEFAULT_VALUE("winrt::UniformGridLayoutItemsStretch::None")]
+    UniformGridLayoutItemsStretch ItemsStretch{ get; set; };
+    [MUX_DEFAULT_VALUE("-1")]
+    Int32 MaximumRowsOrColumns{ get; set; };
+
+    static Microsoft.UI.Xaml.DependencyProperty OrientationProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty MinItemWidthProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty MinItemHeightProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty MinRowSpacingProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty MinColumnSpacingProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty ItemsJustificationProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty ItemsStretchProperty{ get; };
+    static Microsoft.UI.Xaml.DependencyProperty MaximumRowsOrColumnsProperty{ get; };
+}

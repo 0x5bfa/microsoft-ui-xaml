@@ -1,0 +1,7 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass TimePickerSelectedValueChangedEventArgs
+    {
+        Windows.Foundation.IReference<Windows.Foundation.TimeSpan> OldTime{ get; };
+        Windows.Foundation.IReference<Windows.Foundation.TimeSpan> NewTime{ get; };
+    };

@@ -9,19 +9,19 @@
     <ProjectionInputs Include="@(ProjectionInput);@(ProjectionReference);$(CppWinRTExe);$(MSBuildThisFileFullPath);$(WinUIRepository)Directory.Packages.props" />
     <ExternalServer Include="$(WinUIDetails)lib\uap10.0\Microsoft.UI.Xaml.Controls.Charts.winmd" />
     <GenerationInput Include="@(ExternalServer);$(WinUIUnion)\Windows.winmd" />
-    <RuntimeImplementationHeader Include="$(WinUIRepository)src\xaml\**\*.h" />
+    <RuntimeImplementationFile Include="$(WinUIRepository)src\xaml\**\*.h;$(WinUIRepository)src\xaml\**\*.cpp" />
     <ComponentList Include="$(WinUIRepository)eng\projection\components\*.json" />
     <ComponentList Remove="$(WinUIRepository)eng\projection\components\*.Preview.json" Condition="'$(WinUIChannel)' != 'Preview'" />
-    <GenerationInput Include="@(ComponentList);$(WinUIObj)components.list;$(WinUIRepository)eng\projection\Components.json;$(WinUICodeGen);$(MSBuildThisFileFullPath)" />
+    <GenerationInput Include="@(ComponentList);@(RuntimeImplementationFile);$(WinUIObj)components.list;$(WinUIRepository)eng\projection\Components.json;$(WinUICodeGen);$(MSBuildThisFileFullPath)" />
     <GenerationInput Include="$(WinUIRepository)eng\projection\Components.Preview.json" Condition="'$(WinUIChannel)' == 'Preview'" />
     <StableIndex Include="$(WinUIRepository)eng\projection\indexes\Stable*Indexes.csv" />
     <AuthoringInput Include="$(WinUIMetadata)authoring\microsoft.ui.xaml.coretypes.winmd;$(WinUIMetadata)authoring\microsoft.ui.xaml.controls.controls.winmd" />
   </ItemGroup>
   <Target Name="TrackComponentLists">
     <MakeDir Directories="$(WinUIObj)" />
-    <WriteLinesToFile File="$(WinUIObj)components.list" Lines="Components.json;@(ComponentList);@(RuntimeImplementationHeader)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <WriteLinesToFile File="$(WinUIObj)components.list" Lines="Components.json;@(ComponentList);@(RuntimeImplementationFile)" Overwrite="true" WriteOnlyWhenDifferent="true" />
   </Target>
-  <Target Name="PrepareCandidate" DependsOnTargets="TrackComponentLists" Inputs="@(GenerationInput)" Outputs="$(WinUICandidate)config.json">
+  <Target Name="PrepareCandidate" DependsOnTargets="TrackComponentLists" Inputs="@(GenerationInput)" Outputs="$(WinUICandidate)config.json;$(WinUICandidate)factory.sources">
     <Exec Command="dotnet &quot;$(WinUICodeGen)&quot; prepare &quot;$(WinUIRepository).&quot; &quot;$(WinUIOutput).&quot; $(WinUIChannel) &quot;$(WinUIUnion)\Windows.winmd&quot; @(ExternalServer->'&quot;%(FullPath)&quot;', ' ')" />
   </Target>
   <Target Name="CheckProjectionOutputs" DependsOnTargets="PrepareCandidate">

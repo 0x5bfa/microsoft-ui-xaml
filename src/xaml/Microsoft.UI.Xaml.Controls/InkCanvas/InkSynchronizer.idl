@@ -1,0 +1,6 @@
+    [MUX_PREVIEW]
+    runtimeclass InkSynchronizer
+    {
+        Windows.Foundation.Collections.IVectorView<Windows.UI.Input.Inking.InkStroke> BeginDry();
+        void EndDry();
+    }

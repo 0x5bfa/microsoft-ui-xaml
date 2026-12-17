@@ -1,0 +1,8 @@
+[MUX_PUBLIC]
+[webhosthidden]
+[MUX_PROPERTY_NEEDS_DP_FIELD]
+runtimeclass ExpanderTemplateSettings : Microsoft.UI.Xaml.DependencyObject
+{
+    Double ContentHeight{ get; };
+    Double NegativeContentHeight{ get; };
+}

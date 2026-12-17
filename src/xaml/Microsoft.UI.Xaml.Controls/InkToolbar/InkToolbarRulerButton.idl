@@ -1,0 +1,7 @@
+    [MUX_PREVIEW]
+    [default_interface]
+    unsealed runtimeclass InkToolbarRulerButton
+        : Microsoft.UI.Xaml.Controls.InkToolbarToggleButton
+    {
+        [method_name("CreateInstance")] InkToolbarRulerButton();
+    };

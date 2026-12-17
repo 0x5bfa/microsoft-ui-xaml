@@ -1,0 +1,15 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.Media.IGeneralTransformFactory")]
+    unsealed runtimeclass GeneralTransform
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        [method_name("CreateInstance")] protected GeneralTransform();
+        Microsoft.UI.Xaml.Media.GeneralTransform Inverse{ get; };
+        Windows.Foundation.Point TransformPoint(Windows.Foundation.Point point);
+        [return_name("returnValue")] Boolean TryTransform(Windows.Foundation.Point inPoint, out Windows.Foundation.Point outPoint);
+        Windows.Foundation.Rect TransformBounds(Windows.Foundation.Rect rect);
+        overridable Microsoft.UI.Xaml.Media.GeneralTransform InverseCore{ get; };
+        [return_name("returnValue")] overridable Boolean TryTransformCore(Windows.Foundation.Point inPoint, out Windows.Foundation.Point outPoint);
+        overridable Windows.Foundation.Rect TransformBoundsCore(Windows.Foundation.Rect rect);
+    };

@@ -1,0 +1,10 @@
+[MUX_PUBLIC]
+[webhosthidden]
+runtimeclass TreeViewExpandingEventArgs
+{
+    TreeViewNode Node { get; };
+    [MUX_PUBLIC]
+    {
+        Object Item{ get; };
+    }
+}

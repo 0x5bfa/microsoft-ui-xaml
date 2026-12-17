@@ -1,0 +1,14 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass ToggleSwitchTemplateSettings
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        Double KnobCurrentToOnOffset{ get; };
+        Double KnobCurrentToOffOffset{ get; };
+        Double KnobOnToOffOffset{ get; };
+        Double KnobOffToOnOffset{ get; };
+        Double CurtainCurrentToOnOffset{ get; };
+        Double CurtainCurrentToOffOffset{ get; };
+        Double CurtainOnToOffOffset{ get; };
+        Double CurtainOffToOnOffset{ get; };
+    };

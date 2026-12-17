@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass FontFamily
+    {
+        [method_name("CreateInstanceWithName")] FontFamily(String familyName);
+        String Source{ get; };
+        static Microsoft.UI.Xaml.Media.FontFamily XamlAutoFontFamily{ get; };
+    };

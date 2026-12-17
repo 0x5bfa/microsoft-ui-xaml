@@ -390,6 +390,8 @@ flowchart TD
 
 `src/xaml/` から `src/core/` を参照する。Core が扱う型は Windows、Windows App SDK、または Core 自身が定義する型とする。WinUI の実装型や生成型を扱うコードは XAML 側に置く。どちらのソースも `src/xaml/Microsoft.UI.Xaml.vcxproj` でコンパイルし、同じ DLL にリンクする。
 
+XAML のランタイムクラスは、同じディレクトリに型名の `.idl`、`.h`、`.cpp` を置く。メタデータの入力 IDL から型別の宣言を従来の順序でインクルードする。インライン実装や生成型のファクトリは型別の `.cpp` から取り込み、コード生成器がまとめてコンパイルする。
+
 | 配置 | 担当する機能 |
 |---|---|
 | `src/xaml/Microsoft.UI.Xaml*/` | XAML の型実装と IDL。依存関係プロパティの登録、既定値、検証、変更通知は型実装から処理する。 |

@@ -1,0 +1,18 @@
+[MUX_PUBLIC_V5]
+[webhosthidden]
+[marshaling_behavior(agile)]
+[threading(both)]
+unsealed runtimeclass ZoomSnapPoint
+    : ZoomSnapPointBase
+{
+    ZoomSnapPoint(
+        Double snapPointValue);
+#ifdef ApplicableRangeType
+    [MUX_PREVIEW]
+    ZoomSnapPoint(
+        Double snapPointValue,
+        Double applicableRange);
+#endif
+
+    Double Value { get; };
+}

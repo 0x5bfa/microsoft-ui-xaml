@@ -1,0 +1,7 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass FocusManagerGotFocusEventArgs
+    {
+        Microsoft.UI.Xaml.DependencyObject NewFocusedElement{ get; };
+        Guid CorrelationId{ get; };
+    };

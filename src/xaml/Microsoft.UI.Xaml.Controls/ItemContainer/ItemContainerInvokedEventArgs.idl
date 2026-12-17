@@ -1,0 +1,8 @@
+[MUX_INTERNAL]
+[webhosthidden]
+runtimeclass ItemContainerInvokedEventArgs
+{
+    Object OriginalSource { get; };
+    ItemContainerInteractionTrigger InteractionTrigger { get; };
+    Boolean Handled{ get; set; };
+}

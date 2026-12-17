@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass KeyboardAcceleratorInvokedEventArgs
+    {
+        Boolean Handled;
+        Microsoft.UI.Xaml.DependencyObject Element{ get; };
+        Microsoft.UI.Xaml.Input.KeyboardAccelerator KeyboardAccelerator{ get; };
+    };

@@ -1,0 +1,13 @@
+[MUX_PUBLIC]
+[webhosthidden]
+unsealed runtimeclass NavigationViewItemPresenterTemplateSettings : Microsoft.UI.Xaml.DependencyObject
+{
+    NavigationViewItemPresenterTemplateSettings();
+
+    Double IconWidth{ get; };
+    Double SmallerIconWidth{ get; };
+
+    static Microsoft.UI.Xaml.DependencyProperty IconWidthProperty{ get; };
+    static Microsoft.UI.Xaml.DependencyProperty SmallerIconWidthProperty{ get; };
+
+}

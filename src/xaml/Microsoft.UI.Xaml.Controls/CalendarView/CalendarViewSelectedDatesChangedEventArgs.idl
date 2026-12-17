@@ -1,0 +1,7 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass CalendarViewSelectedDatesChangedEventArgs
+    {
+        Windows.Foundation.Collections.IVectorView<Windows.Foundation.DateTime> AddedDates{ get; };
+        Windows.Foundation.Collections.IVectorView<Windows.Foundation.DateTime> RemovedDates{ get; };
+    };

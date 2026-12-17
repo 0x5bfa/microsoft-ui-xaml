@@ -1,0 +1,10 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass StandardUICommand
+        : Microsoft.UI.Xaml.Input.XamlUICommand
+    {
+        [method_name("CreateInstance")] StandardUICommand();
+        [method_name("CreateInstanceWithKind")] StandardUICommand(Microsoft.UI.Xaml.Input.StandardUICommandKind kind);
+        Microsoft.UI.Xaml.Input.StandardUICommandKind Kind;
+        static Microsoft.UI.Xaml.DependencyProperty KindProperty{ get; };
+    };

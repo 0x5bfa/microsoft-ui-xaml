@@ -1,0 +1,11 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.Media.Animation.INavigationTransitionInfoFactory")]
+    [default_interface]
+    unsealed runtimeclass NavigationTransitionInfo
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        [method_name("CreateInstance")] protected NavigationTransitionInfo();
+        overridable String GetNavigationStateCore();
+        overridable void SetNavigationStateCore(String navigationState);
+    };

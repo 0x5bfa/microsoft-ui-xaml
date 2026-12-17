@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass ListViewItem
+        : Microsoft.UI.Xaml.Controls.Primitives.SelectorItem
+    {
+        [method_name("CreateInstance")] ListViewItem();
+        Microsoft.UI.Xaml.Controls.Primitives.ListViewItemTemplateSettings TemplateSettings{ get; };
+    };

@@ -10,7 +10,7 @@ using System.Text.RegularExpressions;
 namespace WinUI.CodeGen;
 
 internal sealed record Component(string Name, string Header, bool Handwritten = false, string[]? Implemented = null,
-    string[]? PropertyInterfaces = null);
+    string[]? PropertyInterfaces = null, string? FactorySource = null);
 internal sealed record MetadataPair(string Contract, string Authoring);
 internal sealed record GenerationInput(
     string[] Metadata, MetadataPair[] Pairs, string Tables, string Templates,
@@ -618,11 +618,16 @@ internal sealed partial class Generator(GenerationInput input)
         var units = Enumerable.Range(0, unitCount)
             .Select(_ => new SortedDictionary<string, string>(StringComparer.Ordinal)).ToArray();
         var declarations = new StringBuilder();
-        void AddImplementation(string stem, StringBuilder source)
+        void AddImplementation(Component component, string stem, StringBuilder source)
         {
             uint hash = 2166136261;
             foreach (char ch in stem) hash = unchecked((hash ^ ch) * 16777619);
-            units[hash % unitCount].Add(stem, source.ToString());
+            if (component.FactorySource is string factorySource)
+            {
+                files.Add($"{stem}.factory.g.inl", source.ToString());
+                units[hash % unitCount].Add(stem, $"#include \"{factorySource}\"\n");
+            }
+            else units[hash % unitCount].Add(stem, source.ToString());
         }
         var includes = new StringBuilder();
         var properties = new StringBuilder();
@@ -753,7 +758,7 @@ internal sealed partial class Generator(GenerationInput input)
             if (!projectedFactory && !customFactory)
             {
                 module.AppendLine($"#include \"{stem}.g.cpp\"");
-                AddImplementation(stem, module);
+                AddImplementation(component, stem, module);
                 return;
             }
             // A private-only constructor can still provide a C++/WinRT factory in the component header.
@@ -781,7 +786,7 @@ internal sealed partial class Generator(GenerationInput input)
                     }
                 }
                 """);
-            AddImplementation(stem, module);
+            AddImplementation(component, stem, module);
             activators.AppendLine($$"""    { L"{{model.Name}}", {{typeIds.GetValueOrDefault(name)}}, &{{create}} },""");
         }
 
@@ -881,7 +886,8 @@ internal sealed partial class Generator(GenerationInput input)
             foreach (string name in File.ReadLines(manifest))
             {
                 if (name == Path.GetFileName(name) && !files.ContainsKey(name) &&
-                    (name.EndsWith(".mux.g.h", StringComparison.Ordinal) || name == "WinUI.factories.txt"))
+                    (name.EndsWith(".mux.g.h", StringComparison.Ordinal) ||
+                        name.EndsWith(".factory.g.inl", StringComparison.Ordinal) || name == "WinUI.factories.txt"))
                     File.Delete(Path.Combine(input.Output, name));
             }
         }

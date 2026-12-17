@@ -1,14 +1,9 @@
-﻿midl_pragma warning( disable: 5135 ) // a type that is not marked [experimental] cannot reference a type that is marked [experimental]
+midl_pragma warning( disable: 5135 ) // a type that is not marked [experimental] cannot reference a type that is marked [experimental]
 
 namespace MU_XC_NAMESPACE
 {
 
-[webhosthidden]
-[MUX_PUBLIC]
-runtimeclass CoreWebView2InitializedEventArgs
-{
-    HRESULT Exception{ get; };
-}
+#include "CoreWebView2InitializedEventArgs.idl"
 
 [webhosthidden]
 [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]

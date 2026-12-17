@@ -1,4 +1,4 @@
-﻿namespace MU_XC_NAMESPACE
+namespace MU_XC_NAMESPACE
 {
 
 [MUX_PUBLIC]
@@ -18,20 +18,9 @@ enum PipsPagerWrapMode
     Wrap
 };
 
-[MUX_PUBLIC]
-[default_interface]
-[webhosthidden]
-runtimeclass PipsPagerSelectedIndexChangedEventArgs
-{
-};
+#include "../PipsPagerSelectedIndexChangedEventArgs/PipsPagerSelectedIndexChangedEventArgs.idl"
 
-[MUX_PUBLIC]
-[webhosthidden]
-[MUX_PROPERTY_NEEDS_DP_FIELD]
-runtimeclass PipsPagerTemplateSettings : Microsoft.UI.Xaml.DependencyObject
-{
-    Windows.Foundation.Collections.IVector<Int32> PipsPagerItems { get; };
-};
+#include "../PipsPagerTemplateSettings/PipsPagerTemplateSettings.idl"
 
 [MUX_PUBLIC]
 [webhosthidden]

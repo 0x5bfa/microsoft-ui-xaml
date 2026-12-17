@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass DragStartedEventArgs
+        : Microsoft.UI.Xaml.RoutedEventArgs
+    {
+        [method_name("CreateInstanceWithHorizontalOffsetAndVerticalOffset")] DragStartedEventArgs(Double horizontalOffset, Double verticalOffset);
+        Double HorizontalOffset{ get; };
+        Double VerticalOffset{ get; };
+    };

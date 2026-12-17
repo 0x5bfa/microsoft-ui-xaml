@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass TimePickedEventArgs
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        TimePickedEventArgs();
+        Windows.Foundation.TimeSpan OldTime{ get; };
+        Windows.Foundation.TimeSpan NewTime{ get; };
+    };

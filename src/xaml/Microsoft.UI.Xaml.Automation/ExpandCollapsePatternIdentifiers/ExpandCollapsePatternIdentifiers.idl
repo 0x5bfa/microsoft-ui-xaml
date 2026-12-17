@@ -1,0 +1,7 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass ExpandCollapsePatternIdentifiers
+    {
+        static Microsoft.UI.Xaml.Automation.AutomationProperty ExpandCollapseStateProperty{ get; };
+    };

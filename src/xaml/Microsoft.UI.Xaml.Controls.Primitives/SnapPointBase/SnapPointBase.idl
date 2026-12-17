@@ -1,0 +1,11 @@
+[MUX_PUBLIC_V5]
+[webhosthidden]
+[marshaling_behavior(agile)]
+[threading(both)]
+unsealed runtimeclass SnapPointBase
+{
+#ifdef ApplicableRangeType
+    [MUX_PREVIEW]
+    Double ApplicableRange { get; };
+#endif
+}

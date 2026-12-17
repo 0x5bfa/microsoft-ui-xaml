@@ -1,0 +1,11 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass ContentThemeTransition
+        : Microsoft.UI.Xaml.Media.Animation.Transition
+    {
+        ContentThemeTransition();
+        Double HorizontalOffset;
+        Double VerticalOffset;
+        static Microsoft.UI.Xaml.DependencyProperty HorizontalOffsetProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty VerticalOffsetProperty{ get; };
+    };

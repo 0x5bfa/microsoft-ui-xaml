@@ -1,0 +1,4 @@
+    runtimeclass LuminanceToAlphaEffect
+        : [default] ILuminanceToAlphaEffect, Windows.Graphics.Effects.IGraphicsEffect
+    {
+    }

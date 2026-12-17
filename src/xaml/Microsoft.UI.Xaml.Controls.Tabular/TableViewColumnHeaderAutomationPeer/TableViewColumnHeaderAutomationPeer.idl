@@ -1,0 +1,8 @@
+[MUX_PREVIEW]
+[webhosthidden]
+unsealed runtimeclass TableViewColumnHeaderAutomationPeer
+    : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer,
+      Microsoft.UI.Xaml.Automation.Provider.IInvokeProvider
+{
+    TableViewColumnHeaderAutomationPeer(MU_XC_NAMESPACE.TableViewColumnHeader owner);
+}

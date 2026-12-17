@@ -1,0 +1,4 @@
+    runtimeclass ExposureEffect
+        : [default] IExposureEffect, Windows.Graphics.Effects.IGraphicsEffect
+    {
+    }

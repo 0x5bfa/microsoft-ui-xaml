@@ -20,7 +20,7 @@
     <ControlsOptions>$(MidlOptions) $(ControlFlags) /I"$(WinUIRepository)src\xaml\Microsoft.UI.Xaml.Controls" /I"$(WinUIIXP)include" /I"$(WinUIUdk)" /ns_prefix /noattributename @Controls.rsp</ControlsOptions>
   </PropertyGroup>
   <Target Name="CompileControlIdl" DependsOnTargets="CompileCoreIdl"
-          Inputs="$(MSBuildThisFileFullPath);@(ControlIdl);$(WinUIDirectory)Controls.props;@(CoreIdl->'$(SourceMetadata)%(Filename).winmd');@(DependencyMetadata);$(WinUIRepository)src\xaml\Microsoft.UI.Xaml.Controls\DPCodeGenAttributes.idl"
+          Inputs="$(MSBuildThisFileFullPath);@(ControlIdl);@(XamlIdl);$(WinUIDirectory)Controls.props;@(CoreIdl->'$(SourceMetadata)%(Filename).winmd');@(DependencyMetadata);$(WinUIRepository)src\xaml\Microsoft.UI.Xaml.Controls\DPCodeGenAttributes.idl"
           Outputs="$(ControlContract)">
     <ItemGroup>
       <ControlReference Include="@(PlatformMetadata);@(DependencyMetadata);$(SourceMetadata)*.controls*.winmd;$(SourceMetadata)*.coretypes*.winmd;$(WinUIContracts)\*.winmd" />
@@ -31,7 +31,7 @@
   </Target>
 
   <Target Name="CompileTabularIdl" DependsOnTargets="CompileControlIdl" Condition="'@(TabularIdl)' != ''"
-          Inputs="@(TabularIdl);$(ControlContract);$(MSBuildThisFileFullPath)" Outputs="@(TabularContract)">
+          Inputs="@(TabularIdl);@(XamlIdl);$(ControlContract);$(MSBuildThisFileFullPath)" Outputs="@(TabularContract)">
     <WriteLinesToFile File="$(WinUIObj)Tabular.g.idl" Lines="@(TabularIdl->'#include &lt;%(FullPath)&gt;')" Overwrite="true" />
     <Exec WorkingDirectory="$(WinUIObj)" Command="&quot;$(WinUISdkBin)midlrt.exe&quot; $(ControlsOptions) /reference &quot;$(ControlContract)&quot; /winmd &quot;@(TabularContract)&quot; Tabular.g.idl" />
   </Target>

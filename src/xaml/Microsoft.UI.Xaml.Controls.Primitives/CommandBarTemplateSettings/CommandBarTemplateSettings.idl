@@ -1,0 +1,18 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass CommandBarTemplateSettings
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        Double ContentHeight{ get; };
+        Windows.Foundation.Rect OverflowContentClipRect{ get; };
+        Double OverflowContentMinWidth{ get; };
+        Double OverflowContentMaxWidth{ get; };
+        Double OverflowContentMaxHeight{ get; };
+        Double OverflowContentHorizontalOffset{ get; };
+        Double OverflowContentHeight{ get; };
+        Double NegativeOverflowContentHeight{ get; };
+        Microsoft.UI.Xaml.Visibility EffectiveOverflowButtonVisibility{ get; };
+        Double OverflowContentCompactYTranslation{ get; };
+        Double OverflowContentMinimalYTranslation{ get; };
+        Double OverflowContentHiddenYTranslation{ get; };
+    };

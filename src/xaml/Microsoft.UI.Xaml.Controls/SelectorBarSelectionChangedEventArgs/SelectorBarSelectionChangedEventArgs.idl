@@ -1,0 +1,6 @@
+[MUX_PUBLIC_V6]
+[default_interface]
+[webhosthidden]
+runtimeclass SelectorBarSelectionChangedEventArgs
+{
+}

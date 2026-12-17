@@ -1,0 +1,6 @@
+[MUX_PUBLIC_V5]
+[webhosthidden]
+runtimeclass ScrollingScrollCompletedEventArgs
+{
+    Int32 CorrelationId { get; };
+}

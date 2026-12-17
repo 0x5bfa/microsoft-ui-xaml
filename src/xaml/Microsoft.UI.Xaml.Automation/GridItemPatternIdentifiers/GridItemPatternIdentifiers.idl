@@ -1,0 +1,11 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass GridItemPatternIdentifiers
+    {
+        static Microsoft.UI.Xaml.Automation.AutomationProperty ColumnProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty ColumnSpanProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty ContainingGridProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty RowProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty RowSpanProperty{ get; };
+    };

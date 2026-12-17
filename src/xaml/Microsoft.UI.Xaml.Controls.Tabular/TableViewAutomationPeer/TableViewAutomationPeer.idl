@@ -1,0 +1,11 @@
+[MUX_PREVIEW]
+[webhosthidden]
+unsealed runtimeclass TableViewAutomationPeer
+    : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer,
+      Microsoft.UI.Xaml.Automation.Provider.ISelectionProvider,
+      Microsoft.UI.Xaml.Automation.Provider.IGridProvider,
+      Microsoft.UI.Xaml.Automation.Provider.ITableProvider,
+      Microsoft.UI.Xaml.Automation.Provider.IItemContainerProvider
+{
+    TableViewAutomationPeer(MU_XC_NAMESPACE.TableView owner);
+}

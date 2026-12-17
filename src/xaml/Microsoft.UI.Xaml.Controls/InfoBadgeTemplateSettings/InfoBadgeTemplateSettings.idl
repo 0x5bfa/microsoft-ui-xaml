@@ -1,0 +1,12 @@
+[MUX_PUBLIC_V3]
+[webhosthidden]
+unsealed runtimeclass InfoBadgeTemplateSettings : Microsoft.UI.Xaml.DependencyObject
+{
+    InfoBadgeTemplateSettings();
+
+    Microsoft.UI.Xaml.CornerRadius InfoBadgeCornerRadius;
+    Microsoft.UI.Xaml.Controls.IconElement IconElement;
+
+    static Microsoft.UI.Xaml.DependencyProperty InfoBadgeCornerRadiusProperty{ get; };
+    static Microsoft.UI.Xaml.DependencyProperty IconElementProperty{ get; };
+}

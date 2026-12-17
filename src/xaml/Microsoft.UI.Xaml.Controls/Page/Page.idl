@@ -1,0 +1,17 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass Page
+        : Microsoft.UI.Xaml.Controls.UserControl
+    {
+        [method_name("CreateInstance")] Page();
+        Microsoft.UI.Xaml.Controls.Frame Frame{ get; };
+        Microsoft.UI.Xaml.Navigation.NavigationCacheMode NavigationCacheMode;
+        Microsoft.UI.Xaml.Controls.AppBar TopAppBar;
+        Microsoft.UI.Xaml.Controls.AppBar BottomAppBar;
+        static Microsoft.UI.Xaml.DependencyProperty FrameProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty TopAppBarProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty BottomAppBarProperty{ get; };
+        overridable void OnNavigatedFrom(Microsoft.UI.Xaml.Navigation.NavigationEventArgs e);
+        overridable void OnNavigatedTo(Microsoft.UI.Xaml.Navigation.NavigationEventArgs e);
+        overridable void OnNavigatingFrom(Microsoft.UI.Xaml.Navigation.NavigatingCancelEventArgs e);
+    };

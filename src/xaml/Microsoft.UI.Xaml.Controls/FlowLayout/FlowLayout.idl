@@ -1,0 +1,31 @@
+[MUX_PREVIEW]
+[webhosthidden]
+[MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+[MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
+unsealed runtimeclass FlowLayout : VirtualizingLayout
+{
+    FlowLayout();
+
+    [MUX_DEFAULT_VALUE("winrt::Orientation::Horizontal")]
+    Microsoft.UI.Xaml.Controls.Orientation Orientation { get; set; };
+    [MUX_DEFAULT_VALUE("0.0")]
+    Double LineSpacing { get; set; };
+    [MUX_DEFAULT_VALUE("0.0")]
+    Double MinItemSpacing { get; set; };
+    [MUX_DEFAULT_VALUE("winrt::FlowLayoutLineAlignment::Start")]
+    FlowLayoutLineAlignment LineAlignment { get; set; };
+
+    static Microsoft.UI.Xaml.DependencyProperty OrientationProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty LineSpacingProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty MinItemSpacingProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty LineAlignmentProperty { get; };
+
+    overridable Windows.Foundation.Size GetMeasureSize(Int32 index, Windows.Foundation.Size availableSize);
+    overridable Windows.Foundation.Size GetProvisionalArrangeSize(Int32 index, Windows.Foundation.Size measureSize, Windows.Foundation.Size desiredSize);
+    overridable Boolean ShouldBreakLine(Int32 index, Double remainingSpace);
+    overridable FlowLayoutAnchorInfo GetAnchorForRealizationRect(Windows.Foundation.Size availableSize, VirtualizingLayoutContext context);
+    overridable FlowLayoutAnchorInfo GetAnchorForTargetElement(Int32 targetIndex, Windows.Foundation.Size availableSize, VirtualizingLayoutContext context);
+    overridable Windows.Foundation.Rect GetExtent(Windows.Foundation.Size availableSize, VirtualizingLayoutContext context, Microsoft.UI.Xaml.UIElement firstRealized, Int32 firstRealizedItemIndex, Windows.Foundation.Rect firstRealizedLayoutBounds, Microsoft.UI.Xaml.UIElement lastRealized, Int32 lastRealizedItemIndex, Windows.Foundation.Rect lastRealizedLayoutBounds);
+    overridable void OnElementMeasured(Microsoft.UI.Xaml.UIElement element, Int32 index, Windows.Foundation.Size availableSize, Windows.Foundation.Size measureSize, Windows.Foundation.Size desiredSize, Windows.Foundation.Size provisionalArrangeSize, VirtualizingLayoutContext context);
+    overridable void OnLineArranged(Int32 startIndex, Int32 countInLine, Double lineSize, VirtualizingLayoutContext context);
+}

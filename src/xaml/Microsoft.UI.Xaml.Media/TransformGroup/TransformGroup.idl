@@ -1,0 +1,11 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("Children")]
+    runtimeclass TransformGroup
+        : Microsoft.UI.Xaml.Media.Transform
+    {
+        TransformGroup();
+        Microsoft.UI.Xaml.Media.TransformCollection Children;
+        Microsoft.UI.Xaml.Media.Matrix Value{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ChildrenProperty{ get; };
+    };

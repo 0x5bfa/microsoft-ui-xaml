@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass SelectionPatternIdentifiers
+    {
+        static Microsoft.UI.Xaml.Automation.AutomationProperty CanSelectMultipleProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty IsSelectionRequiredProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty SelectionProperty{ get; };
+    };

@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    unsealed runtimeclass RichTextBlockOverflowAutomationPeer
+        : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer
+    {
+        [method_name("CreateInstanceWithOwner")] RichTextBlockOverflowAutomationPeer(Microsoft.UI.Xaml.Controls.RichTextBlockOverflow owner);
+    };

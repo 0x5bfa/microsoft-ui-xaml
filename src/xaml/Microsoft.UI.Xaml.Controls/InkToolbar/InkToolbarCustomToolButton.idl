@@ -1,0 +1,8 @@
+    [MUX_PREVIEW]
+    unsealed runtimeclass InkToolbarCustomToolButton
+        : Microsoft.UI.Xaml.Controls.InkToolbarToolButton
+    {
+        [method_name("CreateInstance")] InkToolbarCustomToolButton();
+        Microsoft.UI.Xaml.UIElement ConfigurationContent;
+        static Microsoft.UI.Xaml.DependencyProperty ConfigurationContentProperty{ get; };
+    };

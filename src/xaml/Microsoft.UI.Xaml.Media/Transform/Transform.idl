@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.Media.ITransformFactory")]
+    [default_interface]
+    unsealed runtimeclass Transform
+        : Microsoft.UI.Xaml.Media.GeneralTransform
+    {
+    };

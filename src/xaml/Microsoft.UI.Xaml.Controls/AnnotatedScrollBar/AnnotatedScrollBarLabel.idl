@@ -1,0 +1,9 @@
+[MUX_PUBLIC_V5]
+[webhosthidden]
+runtimeclass AnnotatedScrollBarLabel
+{
+    AnnotatedScrollBarLabel(Object content, Double scrollOffset);
+
+    Object Content{ get; };
+    Double ScrollOffset{ get; };
+}

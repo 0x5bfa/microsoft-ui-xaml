@@ -1,11 +1,6 @@
-﻿namespace MU_XC_NAMESPACE
+namespace MU_XC_NAMESPACE
 {
 
-[MUX_PUBLIC]
-[webhosthidden]
-unsealed runtimeclass RevealListViewItemPresenter : Microsoft.UI.Xaml.Controls.Primitives.ListViewItemPresenter
-{
-    RevealListViewItemPresenter();
-}
+#include "../../../Microsoft.UI.Xaml.Controls/ListView/RevealListViewItemPresenter.idl"
 
 }

@@ -1,0 +1,6 @@
+[MUX_PUBLIC_V8]
+[webhosthidden]
+unsealed runtimeclass TitleBarAutomationPeer : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer
+{
+    TitleBarAutomationPeer(MU_XC_NAMESPACE.TitleBar owner);
+}

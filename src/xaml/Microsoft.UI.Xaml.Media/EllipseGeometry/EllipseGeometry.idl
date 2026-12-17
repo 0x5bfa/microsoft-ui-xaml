@@ -1,0 +1,13 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass EllipseGeometry
+        : Microsoft.UI.Xaml.Media.Geometry
+    {
+        EllipseGeometry();
+        Windows.Foundation.Point Center;
+        Double RadiusX;
+        Double RadiusY;
+        static Microsoft.UI.Xaml.DependencyProperty CenterProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty RadiusXProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty RadiusYProperty{ get; };
+    };

@@ -1,0 +1,21 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass CalendarViewTemplateSettings
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        Double MinViewWidth{ get; };
+        String HeaderText{ get; };
+        String WeekDay1{ get; };
+        String WeekDay2{ get; };
+        String WeekDay3{ get; };
+        String WeekDay4{ get; };
+        String WeekDay5{ get; };
+        String WeekDay6{ get; };
+        String WeekDay7{ get; };
+        Boolean HasMoreContentAfter{ get; };
+        Boolean HasMoreContentBefore{ get; };
+        Boolean HasMoreViews{ get; };
+        Windows.Foundation.Rect ClipRect{ get; };
+        Double CenterX{ get; };
+        Double CenterY{ get; };
+    };

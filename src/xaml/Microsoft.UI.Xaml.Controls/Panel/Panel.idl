@@ -1,0 +1,26 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("Children")]
+    [constructor_name("Microsoft.UI.Xaml.Controls.IPanelFactory")]
+    unsealed runtimeclass Panel
+        : Microsoft.UI.Xaml.FrameworkElement
+    {
+        [method_name("CreateInstance")] protected Panel();
+        Microsoft.UI.Xaml.Controls.UIElementCollection Children{ get; };
+        Microsoft.UI.Xaml.Media.Brush Background;
+        Boolean IsItemsHost{ get; };
+        Microsoft.UI.Xaml.Media.Animation.TransitionCollection ChildrenTransitions;
+        Microsoft.UI.Xaml.BrushTransition BackgroundTransition;
+        static Microsoft.UI.Xaml.DependencyProperty BackgroundProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsItemsHostProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ChildrenTransitionsProperty{ get; };
+
+        [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        [feature(Feature_WUXCPreviewTypes)]
+        [protected_name("Microsoft.UI.Xaml.Controls.IPanelProtectedFeature_WUXCPreviewTypes")]
+        {
+            protected Microsoft.UI.Xaml.Media.Brush BorderBrushProtected;
+            protected Microsoft.UI.Xaml.Thickness BorderThicknessProtected;
+            protected Microsoft.UI.Xaml.CornerRadius CornerRadiusProtected;
+        }
+    };

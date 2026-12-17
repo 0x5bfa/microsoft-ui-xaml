@@ -1,0 +1,10 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass MatrixHelper
+    {
+        static Microsoft.UI.Xaml.Media.Matrix Identity{ get; };
+        static Microsoft.UI.Xaml.Media.Matrix FromElements(Double m11, Double m12, Double m21, Double m22, Double offsetX, Double offsetY);
+        static Boolean GetIsIdentity(Microsoft.UI.Xaml.Media.Matrix target);
+        static Windows.Foundation.Point Transform(Microsoft.UI.Xaml.Media.Matrix target, Windows.Foundation.Point point);
+    };

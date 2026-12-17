@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass PaneThemeTransition
+        : Microsoft.UI.Xaml.Media.Animation.Transition
+    {
+        PaneThemeTransition();
+        Microsoft.UI.Xaml.Controls.Primitives.EdgeTransitionLocation Edge;
+        static Microsoft.UI.Xaml.DependencyProperty EdgeProperty{ get; };
+    };

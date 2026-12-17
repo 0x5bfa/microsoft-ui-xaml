@@ -1,0 +1,39 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass CollectionViewSource
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        CollectionViewSource();
+        Object Source;
+        Microsoft.UI.Xaml.Data.ICollectionView View{ get; };
+        Boolean IsSourceGrouped;
+        Microsoft.UI.Xaml.PropertyPath ItemsPath;
+        static Microsoft.UI.Xaml.DependencyProperty SourceProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ViewProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsSourceGroupedProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ItemsPathProperty{ get; };
+
+        [contract(Microsoft.UI.Xaml.WinUIContract, 12)]
+        [feature(Feature_ExperimentalApi)]
+        [static_name("Microsoft.UI.Xaml.Data.ICollectionViewSourceStaticsFeature_ExperimentalApi")]
+        [interface_name("Microsoft.UI.Xaml.Data.ICollectionViewSourceFeature_ExperimentalApi")]
+        {
+            Windows.Foundation.Collections.IObservableVector<Microsoft.UI.Xaml.Data.SortDescription> SortDescriptions{ get; };
+            Windows.Foundation.Collections.IObservableVector<Microsoft.UI.Xaml.Data.GroupDescription> GroupDescriptions{ get; };
+            Microsoft.UI.Xaml.Data.CollectionViewComparer CustomSort;
+            String Culture;
+            Boolean IsLiveSortingRequested;
+            Boolean IsLiveFilteringRequested;
+            Boolean IsLiveGroupingRequested;
+            Windows.Foundation.Collections.IObservableVector<String> LiveSortingProperties{ get; };
+            Windows.Foundation.Collections.IObservableVector<String> LiveFilteringProperties{ get; };
+            Windows.Foundation.Collections.IObservableVector<String> LiveGroupingProperties{ get; };
+            event Microsoft.UI.Xaml.Data.FilterEventHandler Filter;
+            void Refresh();
+            Windows.Foundation.IClosable DeferRefresh();
+            static Microsoft.UI.Xaml.DependencyProperty CultureProperty{ get; };
+            static Microsoft.UI.Xaml.DependencyProperty IsLiveSortingRequestedProperty{ get; };
+            static Microsoft.UI.Xaml.DependencyProperty IsLiveFilteringRequestedProperty{ get; };
+            static Microsoft.UI.Xaml.DependencyProperty IsLiveGroupingRequestedProperty{ get; };
+        }
+    };

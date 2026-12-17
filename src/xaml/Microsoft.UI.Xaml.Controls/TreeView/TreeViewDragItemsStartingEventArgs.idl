@@ -1,0 +1,8 @@
+[MUX_PUBLIC]
+[webhosthidden]
+runtimeclass TreeViewDragItemsStartingEventArgs
+{
+    Boolean Cancel{ get; set; };
+    Windows.ApplicationModel.DataTransfer.DataPackage Data{ get; };
+    Windows.Foundation.Collections.IVector<Object> Items{ get; };
+}

@@ -1,0 +1,14 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass PivotItemDataAutomationPeer
+        : Microsoft.UI.Xaml.Automation.Peers.ItemAutomationPeer
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.Automation.Provider.IScrollItemProvider
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.Automation.Provider.ISelectionItemProvider
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.Automation.Provider.IVirtualizedItemProvider
+    {
+        [method_name("CreateInstanceWithParentAndItem")] PivotItemDataAutomationPeer(Object item, Microsoft.UI.Xaml.Automation.Peers.PivotAutomationPeer parent);
+    };

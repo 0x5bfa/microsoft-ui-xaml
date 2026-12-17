@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    unsealed runtimeclass GridView
+        : Microsoft.UI.Xaml.Controls.ListViewBase
+    {
+        [method_name("CreateInstance")] GridView();
+    };

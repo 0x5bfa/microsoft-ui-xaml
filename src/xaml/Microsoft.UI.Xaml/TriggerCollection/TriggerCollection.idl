@@ -1,0 +1,6 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass TriggerCollection
+        :[default] Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.TriggerBase>
+    {
+    };

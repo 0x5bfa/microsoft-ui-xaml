@@ -1,4 +1,4 @@
-﻿#define MU_XC_NAMESPACE Microsoft.UI.Xaml.Controls
+#define MU_XC_NAMESPACE Microsoft.UI.Xaml.Controls
 #define MU_XCP_NAMESPACE Microsoft.UI.Xaml.Controls.Primitives
 #define MU_XCAV_NAMESPACE Microsoft.UI.Xaml.Controls.AnimatedVisuals
 #define MU_XM_NAMESPACE Microsoft.UI.Xaml.Media
@@ -173,37 +173,10 @@ namespace Microsoft.UI.Xaml.CustomAttributes
 
 namespace MU_X_XTI_NAMESPACE
 {
-    [webhosthidden]
-    [default_interface]
-    runtimeclass XamlControlsXamlMetaDataProvider
-    // IXMP needs to be implemented by a public type in our assembly, but it doesn't need to be
-    // named anything special. Let's leverage the fact that we have this existing runtimeclass
-    // so we don't pollute our namespace with unnecessary public types.
-    : [default] Microsoft.UI.Xaml.Markup.IXamlMetadataProvider
-    {
-        XamlControlsXamlMetaDataProvider();
-
-        static void Initialize();
-    }
+#include "../Microsoft.UI.Xaml.XamlTypeInfo/XamlControlsXamlMetaDataProvider/XamlControlsXamlMetaDataProvider.idl"
 }
 
 namespace MU_XC_NAMESPACE
 {
-    [webhosthidden]
-    [default_interface]
-    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
-    [MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
-    [MUX_PUBLIC]
-    runtimeclass XamlControlsResources : Microsoft.UI.Xaml.ResourceDictionary
-    {
-        XamlControlsResources();
-        static void EnsureRevealLights(Microsoft.UI.Xaml.UIElement element);
-
-        {
-            [MUX_DEFAULT_VALUE("false")]
-            Boolean UseCompactResources{ get; set; };
-
-            static Microsoft.UI.Xaml.DependencyProperty UseCompactResourcesProperty{ get; };
-        }
-    }
+#include "XamlControlsResources/XamlControlsResources.idl"
 }

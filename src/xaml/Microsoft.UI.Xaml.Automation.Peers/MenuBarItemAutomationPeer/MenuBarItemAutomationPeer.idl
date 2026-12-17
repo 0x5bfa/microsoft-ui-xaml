@@ -1,0 +1,8 @@
+[MUX_PUBLIC]
+[webhosthidden]
+unsealed runtimeclass MenuBarItemAutomationPeer : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer,
+Microsoft.UI.Xaml.Automation.Provider.IExpandCollapseProvider,
+Microsoft.UI.Xaml.Automation.Provider.IInvokeProvider
+{
+    MenuBarItemAutomationPeer(MU_XC_NAMESPACE.MenuBarItem owner);
+}

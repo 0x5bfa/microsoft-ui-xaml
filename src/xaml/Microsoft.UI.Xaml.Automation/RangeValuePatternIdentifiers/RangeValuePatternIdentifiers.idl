@@ -1,0 +1,12 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass RangeValuePatternIdentifiers
+    {
+        static Microsoft.UI.Xaml.Automation.AutomationProperty IsReadOnlyProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty LargeChangeProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty MaximumProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty MinimumProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty SmallChangeProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty ValueProperty{ get; };
+    };

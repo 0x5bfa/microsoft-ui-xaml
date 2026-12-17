@@ -1,14 +1,7 @@
-﻿namespace MU_XC_NAMESPACE
+namespace MU_XC_NAMESPACE
 {
 
-[MUX_PUBLIC]
-[webhosthidden]
-[MUX_PROPERTY_NEEDS_DP_FIELD]
-runtimeclass ExpanderTemplateSettings : Microsoft.UI.Xaml.DependencyObject
-{
-    Double ContentHeight{ get; };
-    Double NegativeContentHeight{ get; };
-}
+#include "../ExpanderTemplateSettings/ExpanderTemplateSettings.idl"
 
 [MUX_PUBLIC]
 [webhosthidden]
@@ -49,18 +42,8 @@ enum ExpandDirection
     Up = 1
 };
 
-[MUX_PUBLIC]
-[default_interface]
-[webhosthidden]
-runtimeclass ExpanderExpandingEventArgs
-{
-}
+#include "../ExpanderExpandingEventArgs/ExpanderExpandingEventArgs.idl"
 
-[MUX_PUBLIC]
-[default_interface]
-[webhosthidden]
-runtimeclass ExpanderCollapsedEventArgs
-{
-}
+#include "../ExpanderCollapsedEventArgs/ExpanderCollapsedEventArgs.idl"
 
 }

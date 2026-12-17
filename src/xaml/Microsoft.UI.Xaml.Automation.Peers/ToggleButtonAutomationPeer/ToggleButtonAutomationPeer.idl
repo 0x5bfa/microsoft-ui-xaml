@@ -1,0 +1,10 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    unsealed runtimeclass ToggleButtonAutomationPeer
+        : Microsoft.UI.Xaml.Automation.Peers.ButtonBaseAutomationPeer
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.Automation.Provider.IToggleProvider
+    {
+        [method_name("CreateInstanceWithOwner")] ToggleButtonAutomationPeer(Microsoft.UI.Xaml.Controls.Primitives.ToggleButton owner);
+    };

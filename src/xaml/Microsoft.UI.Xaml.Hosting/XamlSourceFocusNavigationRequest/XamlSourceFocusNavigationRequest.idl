@@ -1,0 +1,11 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 5)]
+    [webhosthidden]
+    runtimeclass XamlSourceFocusNavigationRequest
+    {
+        [method_name("CreateInstance")] XamlSourceFocusNavigationRequest(Microsoft.UI.Xaml.Hosting.XamlSourceFocusNavigationReason reason);
+        [method_name("CreateInstanceWithHintRect")] XamlSourceFocusNavigationRequest(Microsoft.UI.Xaml.Hosting.XamlSourceFocusNavigationReason reason, Windows.Foundation.Rect hintRect);
+        [method_name("CreateInstanceWithHintRectAndCorrelationId")] XamlSourceFocusNavigationRequest(Microsoft.UI.Xaml.Hosting.XamlSourceFocusNavigationReason reason, Windows.Foundation.Rect hintRect, Guid correlationId);
+        Microsoft.UI.Xaml.Hosting.XamlSourceFocusNavigationReason Reason{ get; };
+        Windows.Foundation.Rect HintRect{ get; };
+        Guid CorrelationId{ get; };
+    };

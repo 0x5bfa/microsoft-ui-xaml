@@ -1,4 +1,4 @@
-﻿// Keep this first in @(TabularIdl). Microsoft.UI.Xaml.CustomAttributes come from the Controls WinMD.
+// Keep this first in @(TabularIdl). Microsoft.UI.Xaml.CustomAttributes come from the Controls WinMD.
 // See docs/design-notes/TabularControls/TableView-dev-spec.md.
 #define MU_XC_NAMESPACE Microsoft.UI.Xaml.Controls.Tabular
 #define MU_XCP_NAMESPACE Microsoft.UI.Xaml.Controls.Tabular.Primitives
@@ -106,28 +106,10 @@ namespace features
 
 namespace MU_X_XTI_NAMESPACE
 {
-    [webhosthidden]
-    [default_interface]
-    [MUX_PREVIEW]
-    runtimeclass XamlControlsTabularXamlMetaDataProvider
-    // IXMP needs to be implemented by a public type in our assembly, but it doesn't need to be
-    // named anything special. Let's leverage the fact that we have this existing runtimeclass
-    // so we don't pollute our namespace with unnecessary public types.
-    : [default] Microsoft.UI.Xaml.Markup.IXamlMetadataProvider
-    {
-        XamlControlsTabularXamlMetaDataProvider();
-
-        static void Initialize();
-    }
+#include "../../src/xaml/Microsoft.UI.Xaml.XamlTypeInfo/XamlControlsTabularXamlMetaDataProvider/XamlControlsTabularXamlMetaDataProvider.idl"
 }
 
 namespace MU_XC_NAMESPACE
 {
-    [webhosthidden]
-    [default_interface]
-    [MUX_PREVIEW]
-    runtimeclass TabularControlsResources : Microsoft.UI.Xaml.ResourceDictionary
-    {
-        TabularControlsResources();
-    }
+#include "../../src/xaml/Microsoft.UI.Xaml.Controls.Tabular/TabularControlsResources/TabularControlsResources.idl"
 }

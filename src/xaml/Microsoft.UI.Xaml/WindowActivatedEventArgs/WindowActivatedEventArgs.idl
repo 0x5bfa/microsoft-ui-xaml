@@ -1,0 +1,7 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass WindowActivatedEventArgs
+    {
+        Boolean Handled;
+        Microsoft.UI.Xaml.WindowActivationState WindowActivationState{ get; };
+    };

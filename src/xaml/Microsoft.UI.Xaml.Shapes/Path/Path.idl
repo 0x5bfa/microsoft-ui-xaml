@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass Path
+        : Microsoft.UI.Xaml.Shapes.Shape
+    {
+        [method_name("CreateInstance")] Path();
+        Microsoft.UI.Xaml.Media.Geometry Data;
+        static Microsoft.UI.Xaml.DependencyProperty DataProperty{ get; };
+    };

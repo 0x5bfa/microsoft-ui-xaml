@@ -1,0 +1,10 @@
+[MUX_PUBLIC]
+[webhosthidden]
+[MUX_PROPERTY_NEEDS_DP_FIELD]
+runtimeclass ProgressRingTemplateSettings : Microsoft.UI.Xaml.DependencyObject
+{
+    // TemplateSetting properties from WUXC for backwards compatibility.
+    Double EllipseDiameter{ get; };
+    Microsoft.UI.Xaml.Thickness EllipseOffset{ get; };
+    Double MaxSideLength{ get; };
+}

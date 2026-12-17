@@ -1,0 +1,6 @@
+    [MUX_PREVIEW]
+    runtimeclass InkInputConfiguration
+    {
+        Boolean IsPrimaryBarrelButtonInputEnabled;
+        Boolean IsEraserInputEnabled;
+    }

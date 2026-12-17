@@ -1,0 +1,7 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass TransitionCollection
+        :[default] Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.Media.Animation.Transition>
+    {
+        TransitionCollection();
+    };

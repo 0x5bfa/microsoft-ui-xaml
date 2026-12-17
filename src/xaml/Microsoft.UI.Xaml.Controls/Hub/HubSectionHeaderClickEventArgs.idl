@@ -1,0 +1,7 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass HubSectionHeaderClickEventArgs
+    {
+        HubSectionHeaderClickEventArgs();
+        Microsoft.UI.Xaml.Controls.HubSection Section{ get; };
+    };

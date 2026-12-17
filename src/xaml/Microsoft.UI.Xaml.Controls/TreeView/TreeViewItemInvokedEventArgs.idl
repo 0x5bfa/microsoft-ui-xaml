@@ -1,0 +1,7 @@
+[MUX_PUBLIC]
+[webhosthidden]
+runtimeclass TreeViewItemInvokedEventArgs
+{
+    Object InvokedItem { get; };
+    Boolean Handled { set; get; };
+}

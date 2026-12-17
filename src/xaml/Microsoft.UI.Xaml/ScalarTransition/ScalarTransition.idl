@@ -1,0 +1,7 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass ScalarTransition
+    {
+        [method_name("CreateInstance")] ScalarTransition();
+        Windows.Foundation.TimeSpan Duration;
+    };

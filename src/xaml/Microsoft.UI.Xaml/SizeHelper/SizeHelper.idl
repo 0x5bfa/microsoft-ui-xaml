@@ -1,0 +1,10 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass SizeHelper
+    {
+        static Windows.Foundation.Size Empty{ get; };
+        static Windows.Foundation.Size FromDimensions(Single width, Single height);
+        static Boolean GetIsEmpty(Windows.Foundation.Size target);
+        static Boolean Equals(Windows.Foundation.Size target, Windows.Foundation.Size value);
+    };

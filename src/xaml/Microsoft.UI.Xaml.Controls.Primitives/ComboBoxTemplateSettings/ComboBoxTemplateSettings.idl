@@ -1,0 +1,11 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass ComboBoxTemplateSettings
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        Double DropDownOpenedHeight{ get; };
+        Double DropDownClosedHeight{ get; };
+        Double DropDownOffset{ get; };
+        Microsoft.UI.Xaml.Controls.Primitives.AnimationDirection SelectedItemDirection{ get; };
+        Double DropDownContentMinWidth{ get; };
+    };

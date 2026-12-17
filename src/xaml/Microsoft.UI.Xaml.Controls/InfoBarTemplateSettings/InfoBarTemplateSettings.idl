@@ -1,0 +1,10 @@
+[MUX_PUBLIC]
+[webhosthidden]
+unsealed runtimeclass InfoBarTemplateSettings : Microsoft.UI.Xaml.DependencyObject
+{
+    InfoBarTemplateSettings();
+
+    Microsoft.UI.Xaml.Controls.IconElement IconElement;
+
+    static Microsoft.UI.Xaml.DependencyProperty IconElementProperty{ get; };
+}

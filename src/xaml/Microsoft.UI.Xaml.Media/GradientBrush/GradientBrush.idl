@@ -1,0 +1,17 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("GradientStops")]
+    [constructor_name("Microsoft.UI.Xaml.Media.IGradientBrushFactory")]
+    unsealed runtimeclass GradientBrush
+        : Microsoft.UI.Xaml.Media.Brush
+    {
+        [method_name("CreateInstance")] protected GradientBrush();
+        Microsoft.UI.Xaml.Media.GradientSpreadMethod SpreadMethod;
+        Microsoft.UI.Xaml.Media.BrushMappingMode MappingMode;
+        Microsoft.UI.Xaml.Media.ColorInterpolationMode ColorInterpolationMode;
+        Microsoft.UI.Xaml.Media.GradientStopCollection GradientStops;
+        static Microsoft.UI.Xaml.DependencyProperty SpreadMethodProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty MappingModeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ColorInterpolationModeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty GradientStopsProperty{ get; };
+    };

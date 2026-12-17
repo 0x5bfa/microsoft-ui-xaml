@@ -1,0 +1,15 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass DragEventArgs
+        : Microsoft.UI.Xaml.RoutedEventArgs
+    {
+        Boolean Handled;
+        Windows.ApplicationModel.DataTransfer.DataPackage Data;
+        Windows.ApplicationModel.DataTransfer.DataPackageView DataView{ get; };
+        Microsoft.UI.Xaml.DragUIOverride DragUIOverride{ get; };
+        Windows.ApplicationModel.DataTransfer.DragDrop.DragDropModifiers Modifiers{ get; };
+        Windows.ApplicationModel.DataTransfer.DataPackageOperation AcceptedOperation;
+        Windows.ApplicationModel.DataTransfer.DataPackageOperation AllowedOperations{ get; };
+        Microsoft.UI.Xaml.DragOperationDeferral GetDeferral();
+        Windows.Foundation.Point GetPosition(Microsoft.UI.Xaml.UIElement relativeTo);
+    };

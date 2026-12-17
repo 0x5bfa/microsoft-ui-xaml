@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass DependencyProperty
+    {
+        Microsoft.UI.Xaml.PropertyMetadata GetMetadata(Windows.UI.Xaml.Interop.TypeName forType);
+        static Object UnsetValue{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty Register(String name, Windows.UI.Xaml.Interop.TypeName propertyType, Windows.UI.Xaml.Interop.TypeName ownerType, Microsoft.UI.Xaml.PropertyMetadata typeMetadata);
+        static Microsoft.UI.Xaml.DependencyProperty RegisterAttached(String name, Windows.UI.Xaml.Interop.TypeName propertyType, Windows.UI.Xaml.Interop.TypeName ownerType, Microsoft.UI.Xaml.PropertyMetadata defaultMetadata);
+    };

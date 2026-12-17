@@ -1,0 +1,13 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass AutomationAnnotation
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        AutomationAnnotation();
+        [method_name("CreateInstance")] AutomationAnnotation(Microsoft.UI.Xaml.Automation.AnnotationType type);
+        [method_name("CreateWithElementParameter")] AutomationAnnotation(Microsoft.UI.Xaml.Automation.AnnotationType type, Microsoft.UI.Xaml.UIElement element);
+        Microsoft.UI.Xaml.Automation.AnnotationType Type;
+        Microsoft.UI.Xaml.UIElement Element;
+        static Microsoft.UI.Xaml.DependencyProperty TypeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ElementProperty{ get; };
+    };

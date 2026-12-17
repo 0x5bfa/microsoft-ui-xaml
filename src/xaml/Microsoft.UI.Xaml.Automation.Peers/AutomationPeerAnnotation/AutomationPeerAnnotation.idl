@@ -1,0 +1,13 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass AutomationPeerAnnotation
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        AutomationPeerAnnotation();
+        [method_name("CreateInstance")] AutomationPeerAnnotation(Microsoft.UI.Xaml.Automation.AnnotationType type);
+        [method_name("CreateWithPeerParameter")] AutomationPeerAnnotation(Microsoft.UI.Xaml.Automation.AnnotationType type, Microsoft.UI.Xaml.Automation.Peers.AutomationPeer peer);
+        Microsoft.UI.Xaml.Automation.AnnotationType Type;
+        Microsoft.UI.Xaml.Automation.Peers.AutomationPeer Peer;
+        static Microsoft.UI.Xaml.DependencyProperty TypeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty PeerProperty{ get; };
+    };

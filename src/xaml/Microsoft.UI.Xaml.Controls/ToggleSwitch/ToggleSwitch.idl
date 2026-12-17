@@ -1,0 +1,37 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("Header")]
+    runtimeclass ToggleSwitch
+        : Microsoft.UI.Xaml.Controls.Control
+    {
+        ToggleSwitch();
+        Boolean IsOn;
+        Object Header;
+        Microsoft.UI.Xaml.DataTemplate HeaderTemplate;
+        Object OnContent;
+        Microsoft.UI.Xaml.DataTemplate OnContentTemplate;
+        Object OffContent;
+        Microsoft.UI.Xaml.DataTemplate OffContentTemplate;
+        Microsoft.UI.Xaml.Controls.Primitives.ToggleSwitchTemplateSettings TemplateSettings{ get; };
+        event Microsoft.UI.Xaml.RoutedEventHandler Toggled;
+        static Microsoft.UI.Xaml.DependencyProperty IsOnProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty HeaderProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty HeaderTemplateProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty OnContentProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty OnContentTemplateProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty OffContentProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty OffContentTemplateProperty{ get; };
+        overridable void OnToggled();
+        overridable void OnOnContentChanged(Object oldContent, Object newContent);
+        overridable void OnOffContentChanged(Object oldContent, Object newContent);
+        overridable void OnHeaderChanged(Object oldContent, Object newContent);
+
+        [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        [feature(Feature_HeaderPlacement)]
+        [static_name("Microsoft.UI.Xaml.Controls.IToggleSwitchStaticsFeature_HeaderPlacement")]
+        [interface_name("Microsoft.UI.Xaml.Controls.IToggleSwitchFeature_HeaderPlacement")]
+        {
+            Microsoft.UI.Xaml.Controls.ControlHeaderPlacement HeaderPlacement;
+            static Microsoft.UI.Xaml.DependencyProperty HeaderPlacementProperty{ get; };
+        }
+    };

@@ -1,0 +1,8 @@
+namespace MU_XC_NAMESPACE
+{
+
+#include "../ImageIcon/ImageIconSource.idl"
+
+#include "../AnimatedIcon/AnimatedIconSource.idl"
+
+}

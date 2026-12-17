@@ -1,0 +1,15 @@
+[MUX_PUBLIC]
+[webhosthidden]
+runtimeclass NavigationViewItemInvokedEventArgs
+{
+    NavigationViewItemInvokedEventArgs();
+
+    Object InvokedItem { get; };
+    Boolean IsSettingsInvoked { get; };
+
+    [MUX_PUBLIC]
+    {
+        NavigationViewItemBase InvokedItemContainer { get; };
+        Microsoft.UI.Xaml.Media.Animation.NavigationTransitionInfo RecommendedNavigationTransitionInfo { get; };
+    }
+}

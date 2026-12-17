@@ -1,4 +1,4 @@
-﻿namespace MU_XC_NAMESPACE
+namespace MU_XC_NAMESPACE
 {
 
 [MUX_PUBLIC]
@@ -48,44 +48,13 @@ enum TeachingTipHeroContentPlacementMode
     Bottom,
 };
 
-[MUX_PUBLIC]
-[webhosthidden]
-runtimeclass TeachingTipClosedEventArgs
-{
-    TeachingTipCloseReason Reason{ get; };
-};
+#include "TeachingTipClosedEventArgs.idl"
 
-[MUX_PUBLIC]
-[webhosthidden]
-runtimeclass TeachingTipClosingEventArgs
-{
-    TeachingTipCloseReason Reason{ get; };
-    Boolean Cancel;
-    Windows.Foundation.Deferral GetDeferral();
-};
+#include "TeachingTipClosingEventArgs.idl"
 
-[MUX_PREVIEW]
-[default_interface]
-[webhosthidden]
-runtimeclass TeachingTipOpenedEventArgs
-{
-};
+#include "../TeachingTipOpenedEventArgs/TeachingTipOpenedEventArgs.idl"
 
-[MUX_PUBLIC]
-[webhosthidden]
-unsealed runtimeclass TeachingTipTemplateSettings : Microsoft.UI.Xaml.DependencyObject
-{
-    TeachingTipTemplateSettings();
-
-    Microsoft.UI.Xaml.Thickness TopRightHighlightMargin;
-    Microsoft.UI.Xaml.Thickness TopLeftHighlightMargin;
-
-    Microsoft.UI.Xaml.Controls.IconElement IconElement;
-
-    static Microsoft.UI.Xaml.DependencyProperty TopRightHighlightMarginProperty{ get; };
-    static Microsoft.UI.Xaml.DependencyProperty TopLeftHighlightMarginProperty{ get; };
-    static Microsoft.UI.Xaml.DependencyProperty IconElementProperty{ get; };
-}
+#include "../TeachingTipTemplateSettings/TeachingTipTemplateSettings.idl"
 
 [MUX_PUBLIC]
 [webhosthidden]

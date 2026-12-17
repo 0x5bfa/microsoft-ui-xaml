@@ -1,0 +1,11 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 11)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass XamlOptionalChanges
+    {
+        static Boolean EnableChange(Microsoft.UI.Xaml.Settings.XamlChangeId changeId);
+        static Boolean DisableChange(Microsoft.UI.Xaml.Settings.XamlChangeId changeId);
+        static Boolean IsChangeEnabled(Microsoft.UI.Xaml.Settings.XamlChangeId changeId);
+        static Boolean Lock();
+        static Boolean IsLocked();
+    };

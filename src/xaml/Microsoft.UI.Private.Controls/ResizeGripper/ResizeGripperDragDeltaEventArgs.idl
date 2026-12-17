@@ -1,0 +1,8 @@
+[MUX_INTERNAL]
+[default_interface]
+[webhosthidden]
+runtimeclass ResizeGripperDragDeltaEventArgs
+{
+    Double Delta{ get; };
+    Double TotalDelta{ get; };
+}

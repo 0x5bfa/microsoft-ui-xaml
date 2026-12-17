@@ -1,0 +1,92 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass AutomationProperties
+    {
+        static Microsoft.UI.Xaml.DependencyProperty AcceleratorKeyProperty{ get; };
+        static String GetAcceleratorKey(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetAcceleratorKey(Microsoft.UI.Xaml.DependencyObject element, String value);
+        static Microsoft.UI.Xaml.DependencyProperty AccessKeyProperty{ get; };
+        static String GetAccessKey(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetAccessKey(Microsoft.UI.Xaml.DependencyObject element, String value);
+        static Microsoft.UI.Xaml.DependencyProperty AutomationIdProperty{ get; };
+        static String GetAutomationId(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetAutomationId(Microsoft.UI.Xaml.DependencyObject element, String value);
+        static Microsoft.UI.Xaml.DependencyProperty HelpTextProperty{ get; };
+        static String GetHelpText(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetHelpText(Microsoft.UI.Xaml.DependencyObject element, String value);
+        static Microsoft.UI.Xaml.DependencyProperty IsRequiredForFormProperty{ get; };
+        static Boolean GetIsRequiredForForm(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetIsRequiredForForm(Microsoft.UI.Xaml.DependencyObject element, Boolean value);
+        static Microsoft.UI.Xaml.DependencyProperty ItemStatusProperty{ get; };
+        static String GetItemStatus(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetItemStatus(Microsoft.UI.Xaml.DependencyObject element, String value);
+        static Microsoft.UI.Xaml.DependencyProperty ItemTypeProperty{ get; };
+        static String GetItemType(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetItemType(Microsoft.UI.Xaml.DependencyObject element, String value);
+        static Microsoft.UI.Xaml.DependencyProperty LabeledByProperty{ get; };
+        static Microsoft.UI.Xaml.UIElement GetLabeledBy(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetLabeledBy(Microsoft.UI.Xaml.DependencyObject element, Microsoft.UI.Xaml.UIElement value);
+        static Microsoft.UI.Xaml.DependencyProperty NameProperty{ get; };
+        static String GetName(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetName(Microsoft.UI.Xaml.DependencyObject element, String value);
+        static Microsoft.UI.Xaml.DependencyProperty LiveSettingProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting GetLiveSetting(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetLiveSetting(Microsoft.UI.Xaml.DependencyObject element, Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting value);
+        static Microsoft.UI.Xaml.DependencyProperty AccessibilityViewProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.Peers.AccessibilityView GetAccessibilityView(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetAccessibilityView(Microsoft.UI.Xaml.DependencyObject element, Microsoft.UI.Xaml.Automation.Peers.AccessibilityView value);
+        static Microsoft.UI.Xaml.DependencyProperty ControlledPeersProperty{ get; };
+        static Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.UIElement> GetControlledPeers(Microsoft.UI.Xaml.DependencyObject element);
+        static Microsoft.UI.Xaml.DependencyProperty PositionInSetProperty{ get; };
+        static Int32 GetPositionInSet(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetPositionInSet(Microsoft.UI.Xaml.DependencyObject element, Int32 value);
+        static Microsoft.UI.Xaml.DependencyProperty SizeOfSetProperty{ get; };
+        static Int32 GetSizeOfSet(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetSizeOfSet(Microsoft.UI.Xaml.DependencyObject element, Int32 value);
+        static Microsoft.UI.Xaml.DependencyProperty LevelProperty{ get; };
+        static Int32 GetLevel(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetLevel(Microsoft.UI.Xaml.DependencyObject element, Int32 value);
+        static Microsoft.UI.Xaml.DependencyProperty AnnotationsProperty{ get; };
+        static Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.Automation.AutomationAnnotation> GetAnnotations(Microsoft.UI.Xaml.DependencyObject element);
+        static Microsoft.UI.Xaml.DependencyProperty LandmarkTypeProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.Peers.AutomationLandmarkType GetLandmarkType(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetLandmarkType(Microsoft.UI.Xaml.DependencyObject element, Microsoft.UI.Xaml.Automation.Peers.AutomationLandmarkType value);
+        static Microsoft.UI.Xaml.DependencyProperty LocalizedLandmarkTypeProperty{ get; };
+        static String GetLocalizedLandmarkType(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetLocalizedLandmarkType(Microsoft.UI.Xaml.DependencyObject element, String value);
+        static Microsoft.UI.Xaml.DependencyProperty IsPeripheralProperty{ get; };
+        static Boolean GetIsPeripheral(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetIsPeripheral(Microsoft.UI.Xaml.DependencyObject element, Boolean value);
+        static Microsoft.UI.Xaml.DependencyProperty IsDataValidForFormProperty{ get; };
+        static Boolean GetIsDataValidForForm(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetIsDataValidForForm(Microsoft.UI.Xaml.DependencyObject element, Boolean value);
+        static Microsoft.UI.Xaml.DependencyProperty FullDescriptionProperty{ get; };
+        static String GetFullDescription(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetFullDescription(Microsoft.UI.Xaml.DependencyObject element, String value);
+        static Microsoft.UI.Xaml.DependencyProperty LocalizedControlTypeProperty{ get; };
+        static String GetLocalizedControlType(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetLocalizedControlType(Microsoft.UI.Xaml.DependencyObject element, String value);
+        static Microsoft.UI.Xaml.DependencyProperty DescribedByProperty{ get; };
+        static Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.DependencyObject> GetDescribedBy(Microsoft.UI.Xaml.DependencyObject element);
+        static Microsoft.UI.Xaml.DependencyProperty FlowsToProperty{ get; };
+        static Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.DependencyObject> GetFlowsTo(Microsoft.UI.Xaml.DependencyObject element);
+        static Microsoft.UI.Xaml.DependencyProperty FlowsFromProperty{ get; };
+        static Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.DependencyObject> GetFlowsFrom(Microsoft.UI.Xaml.DependencyObject element);
+        static Microsoft.UI.Xaml.DependencyProperty CultureProperty{ get; };
+        static Int32 GetCulture(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetCulture(Microsoft.UI.Xaml.DependencyObject element, Int32 value);
+        static Microsoft.UI.Xaml.DependencyProperty HeadingLevelProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.Peers.AutomationHeadingLevel GetHeadingLevel(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetHeadingLevel(Microsoft.UI.Xaml.DependencyObject element, Microsoft.UI.Xaml.Automation.Peers.AutomationHeadingLevel value);
+        static Microsoft.UI.Xaml.DependencyProperty IsDialogProperty{ get; };
+        static Boolean GetIsDialog(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetIsDialog(Microsoft.UI.Xaml.DependencyObject element, Boolean value);
+
+        [contract(Microsoft.UI.Xaml.WinUIContract, 3)]
+        {
+            static Microsoft.UI.Xaml.DependencyProperty AutomationControlTypeProperty{ get; };
+            static Microsoft.UI.Xaml.Automation.Peers.AutomationControlType GetAutomationControlType(Microsoft.UI.Xaml.UIElement element);
+            static void SetAutomationControlType(Microsoft.UI.Xaml.UIElement element, Microsoft.UI.Xaml.Automation.Peers.AutomationControlType value);
+        }
+    };

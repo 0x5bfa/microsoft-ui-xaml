@@ -1,0 +1,10 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    unsealed runtimeclass AppBarButtonAutomationPeer
+        : Microsoft.UI.Xaml.Automation.Peers.ButtonAutomationPeer
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.Automation.Provider.IExpandCollapseProvider
+    {
+        [method_name("CreateInstanceWithOwner")] AppBarButtonAutomationPeer(Microsoft.UI.Xaml.Controls.AppBarButton owner);
+    };

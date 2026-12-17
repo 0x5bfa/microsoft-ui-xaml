@@ -1,0 +1,7 @@
+[MUX_PUBLIC]
+[webhosthidden]
+runtimeclass NavigationViewItemExpandingEventArgs
+{
+    NavigationViewItemBase ExpandingItemContainer { get; };
+    Object ExpandingItem{ get; };
+}

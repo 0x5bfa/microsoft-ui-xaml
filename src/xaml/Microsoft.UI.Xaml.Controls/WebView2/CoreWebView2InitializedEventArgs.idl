@@ -1,0 +1,6 @@
+[webhosthidden]
+[MUX_PUBLIC]
+runtimeclass CoreWebView2InitializedEventArgs
+{
+    HRESULT Exception{ get; };
+}

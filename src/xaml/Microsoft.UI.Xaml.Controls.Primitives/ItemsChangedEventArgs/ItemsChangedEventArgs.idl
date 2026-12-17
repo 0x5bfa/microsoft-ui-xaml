@@ -1,0 +1,10 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass ItemsChangedEventArgs
+    {
+        Int32 Action{ get; };
+        Microsoft.UI.Xaml.Controls.Primitives.GeneratorPosition Position{ get; };
+        Microsoft.UI.Xaml.Controls.Primitives.GeneratorPosition OldPosition{ get; };
+        Int32 ItemCount{ get; };
+        Int32 ItemUICount{ get; };
+    };

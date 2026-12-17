@@ -1,0 +1,7 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass GeometryCollection
+        :[default] Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.Media.Geometry>
+    {
+        GeometryCollection();
+    };

@@ -1,0 +1,7 @@
+[MUX_PUBLIC_V5]
+[webhosthidden]
+runtimeclass TreeViewSelectionChangedEventArgs
+{
+    Windows.Foundation.Collections.IVector<Object> AddedItems{ get; };
+    Windows.Foundation.Collections.IVector<Object> RemovedItems{ get; };
+}

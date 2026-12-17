@@ -1,0 +1,7 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.Data.IBindingExpressionBaseFactory")]
+    [default_interface]
+    unsealed runtimeclass BindingExpressionBase
+    {
+    };

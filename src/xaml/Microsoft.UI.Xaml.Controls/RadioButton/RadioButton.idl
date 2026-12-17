@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass RadioButton
+        : Microsoft.UI.Xaml.Controls.Primitives.ToggleButton
+    {
+        [method_name("CreateInstance")] RadioButton();
+        String GroupName;
+        static Microsoft.UI.Xaml.DependencyProperty GroupNameProperty{ get; };
+    };

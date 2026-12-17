@@ -1,0 +1,10 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.Media.Animation.IEasingFunctionBaseFactory")]
+    unsealed runtimeclass EasingFunctionBase
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        Microsoft.UI.Xaml.Media.Animation.EasingMode EasingMode;
+        Double Ease(Double normalizedTime);
+        static Microsoft.UI.Xaml.DependencyProperty EasingModeProperty{ get; };
+    };

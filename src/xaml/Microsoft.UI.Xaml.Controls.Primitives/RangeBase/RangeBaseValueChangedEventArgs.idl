@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass RangeBaseValueChangedEventArgs
+        : Microsoft.UI.Xaml.RoutedEventArgs
+    {
+        Double OldValue{ get; };
+        Double NewValue{ get; };
+    };

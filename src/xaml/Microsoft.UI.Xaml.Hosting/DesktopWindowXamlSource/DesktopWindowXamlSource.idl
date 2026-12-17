@@ -1,0 +1,21 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 5)]
+    [webhosthidden]
+    unsealed runtimeclass DesktopWindowXamlSource
+        : [contract(Microsoft.UI.Xaml.WinUIContract, 5)]
+        Windows.Foundation.IClosable
+    {
+        [method_name("CreateInstance")] DesktopWindowXamlSource();
+        Microsoft.UI.Xaml.UIElement Content;
+        Boolean HasFocus{ get; };
+        Microsoft.UI.Xaml.Media.SystemBackdrop SystemBackdrop;
+        Microsoft.UI.Content.DesktopChildSiteBridge SiteBridge{ get; };
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Hosting.DesktopWindowXamlSource,Microsoft.UI.Xaml.Hosting.DesktopWindowXamlSourceTakeFocusRequestedEventArgs> TakeFocusRequested;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Hosting.DesktopWindowXamlSource,Microsoft.UI.Xaml.Hosting.DesktopWindowXamlSourceGotFocusEventArgs> GotFocus;
+        Microsoft.UI.Xaml.Hosting.XamlSourceFocusNavigationResult NavigateFocus(Microsoft.UI.Xaml.Hosting.XamlSourceFocusNavigationRequest request);
+        void Initialize(Microsoft.UI.WindowId parentWindowId);
+
+        [contract(Microsoft.UI.Xaml.WinUIContract, 6)]
+        {
+            Boolean ShouldConstrainPopupsToWorkArea;
+        }
+    };

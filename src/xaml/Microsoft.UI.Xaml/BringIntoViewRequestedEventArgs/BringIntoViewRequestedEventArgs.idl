@@ -1,0 +1,14 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass BringIntoViewRequestedEventArgs
+        : Microsoft.UI.Xaml.RoutedEventArgs
+    {
+        Microsoft.UI.Xaml.UIElement TargetElement;
+        Boolean AnimationDesired;
+        Windows.Foundation.Rect TargetRect;
+        Double HorizontalAlignmentRatio{ get; };
+        Double VerticalAlignmentRatio{ get; };
+        Double HorizontalOffset;
+        Double VerticalOffset;
+        Boolean Handled;
+    };

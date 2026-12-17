@@ -1,0 +1,6 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 6)]
+    [webhosthidden]
+    runtimeclass XamlShutdownCompletedOnThreadEventArgs
+    {
+        Windows.Foundation.Deferral GetDispatcherQueueDeferral();
+    };

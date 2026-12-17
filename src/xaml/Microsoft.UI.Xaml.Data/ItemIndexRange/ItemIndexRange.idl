@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass ItemIndexRange
+    {
+        [method_name("CreateInstance")] ItemIndexRange(Int32 firstIndex, UInt32 length);
+        Int32 FirstIndex{ get; };
+        UInt32 Length{ get; };
+        Int32 LastIndex{ get; };
+    };

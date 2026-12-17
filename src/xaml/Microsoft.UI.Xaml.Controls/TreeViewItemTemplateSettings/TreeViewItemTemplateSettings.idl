@@ -1,0 +1,18 @@
+[MUX_PUBLIC]
+[webhosthidden]
+unsealed runtimeclass TreeViewItemTemplateSettings : Microsoft.UI.Xaml.DependencyObject
+{
+    TreeViewItemTemplateSettings();
+
+    [MUX_DEFAULT_VALUE("winrt::Visibility::Collapsed")]
+    Microsoft.UI.Xaml.Visibility ExpandedGlyphVisibility { get; };
+    [MUX_DEFAULT_VALUE("winrt::Visibility::Collapsed")]
+    Microsoft.UI.Xaml.Visibility CollapsedGlyphVisibility { get; };
+    Microsoft.UI.Xaml.Thickness Indentation { get; };
+    Int32 DragItemsCount { get; };
+
+    static Microsoft.UI.Xaml.DependencyProperty ExpandedGlyphVisibilityProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty CollapsedGlyphVisibilityProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty IndentationProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty DragItemsCountProperty { get; };
+}

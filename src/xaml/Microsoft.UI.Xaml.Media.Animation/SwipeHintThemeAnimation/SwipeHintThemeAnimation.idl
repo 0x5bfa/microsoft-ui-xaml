@@ -1,0 +1,13 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass SwipeHintThemeAnimation
+        : Microsoft.UI.Xaml.Media.Animation.Timeline
+    {
+        SwipeHintThemeAnimation();
+        String TargetName;
+        Double ToHorizontalOffset;
+        Double ToVerticalOffset;
+        static Microsoft.UI.Xaml.DependencyProperty TargetNameProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ToHorizontalOffsetProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ToVerticalOffsetProperty{ get; };
+    };

@@ -1,4 +1,4 @@
-﻿namespace MU_XC_NAMESPACE
+namespace MU_XC_NAMESPACE
 {
 
 [MUX_PUBLIC_V5]
@@ -11,32 +11,11 @@ enum AnnotatedScrollBarScrollingEventKind
     DecrementButton = 3,
 };
 
-[MUX_PUBLIC_V5]
-[webhosthidden]
-runtimeclass AnnotatedScrollBarDetailLabelRequestedEventArgs
-{
-    Object Content{ get; set; };
-    Double ScrollOffset{ get; };
-}
+#include "AnnotatedScrollBarDetailLabelRequestedEventArgs.idl"
 
-[MUX_PUBLIC_V5]
-[webhosthidden]
-runtimeclass AnnotatedScrollBarScrollingEventArgs
-{
-    Double ScrollOffset{ get; };
-    AnnotatedScrollBarScrollingEventKind ScrollingEventKind{ get; };
-    Boolean Cancel{ get; set; };
-}
+#include "AnnotatedScrollBarScrollingEventArgs.idl"
 
-[MUX_PUBLIC_V5]
-[webhosthidden]
-runtimeclass AnnotatedScrollBarLabel
-{ 
-    AnnotatedScrollBarLabel(Object content, Double scrollOffset);
-
-    Object Content{ get; };
-    Double ScrollOffset{ get; };
-}
+#include "AnnotatedScrollBarLabel.idl"
 
 
 [MUX_PUBLIC_V5]

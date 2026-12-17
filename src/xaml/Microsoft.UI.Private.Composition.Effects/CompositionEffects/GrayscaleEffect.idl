@@ -1,0 +1,4 @@
+    runtimeclass GrayscaleEffect
+        : [default] IGrayscaleEffect, Windows.Graphics.Effects.IGraphicsEffect
+    {
+    }

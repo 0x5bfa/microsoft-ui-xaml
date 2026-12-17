@@ -1,0 +1,13 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass PerspectiveTransform3D
+        : Microsoft.UI.Xaml.Media.Media3D.Transform3D
+    {
+        PerspectiveTransform3D();
+        Double Depth;
+        Double OffsetX;
+        Double OffsetY;
+        static Microsoft.UI.Xaml.DependencyProperty DepthProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty OffsetXProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty OffsetYProperty{ get; };
+    };

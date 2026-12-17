@@ -1,0 +1,11 @@
+[MUX_PUBLIC_V6]
+[webhosthidden]
+[MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+[MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
+unsealed runtimeclass MapIcon : Microsoft.UI.Xaml.Controls.MapElement
+{
+    MapIcon();
+    Windows.Devices.Geolocation.Geopoint Location{ get;set; };
+
+    static Microsoft.UI.Xaml.DependencyProperty LocationProperty{ get; };
+}

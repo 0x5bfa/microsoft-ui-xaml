@@ -1,0 +1,11 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass KeyRoutedEventArgs
+        : Microsoft.UI.Xaml.RoutedEventArgs
+    {
+        Windows.System.VirtualKey Key{ get; };
+        Windows.UI.Core.CorePhysicalKeyStatus KeyStatus{ get; };
+        Boolean Handled;
+        Windows.System.VirtualKey OriginalKey{ get; };
+        String DeviceId{ get; };
+    };

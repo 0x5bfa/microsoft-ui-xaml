@@ -1,0 +1,58 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass CalendarDatePicker
+        : Microsoft.UI.Xaml.Controls.Control
+    {
+        [method_name("CreateInstance")] CalendarDatePicker();
+        Windows.Foundation.IReference<Windows.Foundation.DateTime> Date;
+        Boolean IsCalendarOpen;
+        String DateFormat;
+        String PlaceholderText;
+        Object Header;
+        Microsoft.UI.Xaml.DataTemplate HeaderTemplate;
+        Microsoft.UI.Xaml.Style CalendarViewStyle;
+        Microsoft.UI.Xaml.Controls.LightDismissOverlayMode LightDismissOverlayMode;
+        Object Description;
+        Windows.Foundation.DateTime MinDate;
+        Windows.Foundation.DateTime MaxDate;
+        Boolean IsTodayHighlighted;
+        Microsoft.UI.Xaml.Controls.CalendarViewDisplayMode DisplayMode;
+        Windows.Globalization.DayOfWeek FirstDayOfWeek;
+        String DayOfWeekFormat;
+        String CalendarIdentifier;
+        Boolean IsOutOfScopeEnabled;
+        Boolean IsGroupLabelVisible;
+        event Microsoft.UI.Xaml.Controls.CalendarViewDayItemChangingEventHandler CalendarViewDayItemChanging;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.CalendarDatePicker,Microsoft.UI.Xaml.Controls.CalendarDatePickerDateChangedEventArgs> DateChanged;
+        event Windows.Foundation.EventHandler<Object> Opened;
+        event Windows.Foundation.EventHandler<Object> Closed;
+        void SetDisplayDate(Windows.Foundation.DateTime date);
+        void SetYearDecadeDisplayDimensions(Int32 columns, Int32 rows);
+        static Microsoft.UI.Xaml.DependencyProperty DateProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsCalendarOpenProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty DateFormatProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty PlaceholderTextProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty HeaderProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty HeaderTemplateProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty CalendarViewStyleProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty LightDismissOverlayModeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty DescriptionProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty MinDateProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty MaxDateProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsTodayHighlightedProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty DisplayModeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FirstDayOfWeekProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty DayOfWeekFormatProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty CalendarIdentifierProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsOutOfScopeEnabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsGroupLabelVisibleProperty{ get; };
+
+        [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        [feature(Feature_HeaderPlacement)]
+        [static_name("Microsoft.UI.Xaml.Controls.ICalendarDatePickerStaticsFeature_HeaderPlacement")]
+        [interface_name("Microsoft.UI.Xaml.Controls.ICalendarDatePickerFeature_HeaderPlacement")]
+        {
+            Microsoft.UI.Xaml.Controls.ControlHeaderPlacement HeaderPlacement;
+            static Microsoft.UI.Xaml.DependencyProperty HeaderPlacementProperty{ get; };
+        }
+    };

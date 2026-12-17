@@ -1,0 +1,4 @@
+    runtimeclass SpotDiffuseEffect
+        : [default] ISpotDiffuseEffect, Windows.Graphics.Effects.IGraphicsEffect
+    {
+    }

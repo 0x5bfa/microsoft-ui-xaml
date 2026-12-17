@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass Ellipse
+        : Microsoft.UI.Xaml.Shapes.Shape
+    {
+        Ellipse();
+    };

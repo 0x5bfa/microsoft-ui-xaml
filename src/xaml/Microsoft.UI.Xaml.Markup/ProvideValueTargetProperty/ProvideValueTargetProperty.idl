@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass ProvideValueTargetProperty
+    {
+        ProvideValueTargetProperty();
+        String Name{ get; };
+        Windows.UI.Xaml.Interop.TypeName Type{ get; };
+        Windows.UI.Xaml.Interop.TypeName DeclaringType{ get; };
+    };

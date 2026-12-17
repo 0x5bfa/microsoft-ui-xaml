@@ -1,0 +1,11 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("Text")]
+    runtimeclass Run
+        : Microsoft.UI.Xaml.Documents.Inline
+    {
+        Run();
+        String Text;
+        Microsoft.UI.Xaml.FlowDirection FlowDirection;
+        static Microsoft.UI.Xaml.DependencyProperty FlowDirectionProperty{ get; };
+    };

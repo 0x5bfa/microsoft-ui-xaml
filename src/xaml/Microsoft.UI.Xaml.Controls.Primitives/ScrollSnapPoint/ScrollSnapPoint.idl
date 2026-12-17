@@ -1,0 +1,20 @@
+[MUX_PUBLIC_V5]
+[webhosthidden]
+[marshaling_behavior(agile)]
+[threading(both)]
+unsealed runtimeclass ScrollSnapPoint
+    : ScrollSnapPointBase
+{
+    ScrollSnapPoint(
+        Double snapPointValue,
+        ScrollSnapPointsAlignment alignment);
+#ifdef ApplicableRangeType
+    [MUX_PREVIEW]
+    ScrollSnapPoint(
+        Double snapPointValue,
+        Double applicableRange,
+        ScrollSnapPointsAlignment alignment);
+#endif
+
+    Double Value { get; };
+}

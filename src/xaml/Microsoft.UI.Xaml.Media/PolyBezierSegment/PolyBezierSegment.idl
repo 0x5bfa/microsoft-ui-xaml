@@ -1,0 +1,10 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("Points")]
+    runtimeclass PolyBezierSegment
+        : Microsoft.UI.Xaml.Media.PathSegment
+    {
+        PolyBezierSegment();
+        Microsoft.UI.Xaml.Media.PointCollection Points;
+        static Microsoft.UI.Xaml.DependencyProperty PointsProperty{ get; };
+    };

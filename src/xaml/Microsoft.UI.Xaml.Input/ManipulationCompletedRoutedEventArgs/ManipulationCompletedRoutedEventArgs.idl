@@ -1,0 +1,14 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass ManipulationCompletedRoutedEventArgs
+        : Microsoft.UI.Xaml.RoutedEventArgs
+    {
+        ManipulationCompletedRoutedEventArgs();
+        Microsoft.UI.Xaml.UIElement Container{ get; };
+        Windows.Foundation.Point Position{ get; };
+        Boolean IsInertial{ get; };
+        Microsoft.UI.Input.ManipulationDelta Cumulative{ get; };
+        Microsoft.UI.Input.ManipulationVelocities Velocities{ get; };
+        Boolean Handled;
+        Microsoft.UI.Input.PointerDeviceType PointerDeviceType{ get; };
+    };

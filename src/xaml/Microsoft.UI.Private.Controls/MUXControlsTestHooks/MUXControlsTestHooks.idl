@@ -1,13 +1,7 @@
 namespace MU_PRIVATE_CONTROLS_NAMESPACE
 {
 
-[MUX_INTERNAL]
-[webhosthidden]
-runtimeclass MUXControlsTestHooksLoggingMessageEventArgs
-{
-    String Message { get; };
-    Boolean IsVerboseLevel { get; };
-}
+#include "MUXControlsTestHooksLoggingMessageEventArgs.idl"
 
 [MUX_INTERNAL]
 [webhosthidden]

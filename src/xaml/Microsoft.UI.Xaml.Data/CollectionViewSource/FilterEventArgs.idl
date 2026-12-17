@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 12)]
+    [feature(Feature_ExperimentalApi)]
+    [webhosthidden]
+    runtimeclass FilterEventArgs
+    {
+        Object Item{ get; };
+        Boolean Accepted;
+    };

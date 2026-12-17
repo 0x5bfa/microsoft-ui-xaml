@@ -1,0 +1,97 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [inputproperty("Text")]
+    unsealed runtimeclass TextBox
+        : Microsoft.UI.Xaml.Controls.Control
+    {
+        [method_name("CreateInstance")] TextBox();
+        String Text;
+        String SelectedText;
+        Int32 SelectionLength;
+        Int32 SelectionStart;
+        Int32 MaxLength;
+        Boolean IsReadOnly;
+        Boolean AcceptsReturn;
+        Microsoft.UI.Xaml.TextAlignment TextAlignment;
+        Microsoft.UI.Xaml.TextWrapping TextWrapping;
+        Boolean IsSpellCheckEnabled;
+        Boolean IsTextPredictionEnabled;
+        Microsoft.UI.Xaml.Input.InputScope InputScope;
+        Object Header;
+        Microsoft.UI.Xaml.DataTemplate HeaderTemplate;
+        String PlaceholderText;
+        Microsoft.UI.Xaml.Media.SolidColorBrush SelectionHighlightColor;
+        Boolean PreventKeyboardDisplayOnProgrammaticFocus;
+        Boolean IsColorFontEnabled;
+        Microsoft.UI.Xaml.Media.SolidColorBrush SelectionHighlightColorWhenNotFocused;
+        Microsoft.UI.Xaml.TextAlignment HorizontalTextAlignment;
+        Microsoft.UI.Xaml.Controls.CharacterCasing CharacterCasing;
+        Microsoft.UI.Xaml.Media.Brush PlaceholderForeground;
+        Boolean CanPasteClipboardContent{ get; };
+        Boolean CanUndo{ get; };
+        Boolean CanRedo{ get; };
+        Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase SelectionFlyout;
+        Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase ProofingMenuFlyout{ get; };
+        Object Description;
+        event Microsoft.UI.Xaml.Controls.TextChangedEventHandler TextChanged;
+        event Microsoft.UI.Xaml.RoutedEventHandler SelectionChanged;
+        event Microsoft.UI.Xaml.Controls.ContextMenuOpeningEventHandler ContextMenuOpening;
+        event Microsoft.UI.Xaml.Controls.TextControlPasteEventHandler Paste;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.TextBox,Microsoft.UI.Xaml.Controls.TextCompositionStartedEventArgs> TextCompositionStarted;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.TextBox,Microsoft.UI.Xaml.Controls.TextCompositionChangedEventArgs> TextCompositionChanged;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.TextBox,Microsoft.UI.Xaml.Controls.TextCompositionEndedEventArgs> TextCompositionEnded;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.TextBox,Microsoft.UI.Xaml.Controls.TextControlCopyingToClipboardEventArgs> CopyingToClipboard;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.TextBox,Microsoft.UI.Xaml.Controls.TextControlCuttingToClipboardEventArgs> CuttingToClipboard;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.TextBox,Microsoft.UI.Xaml.Controls.TextBoxBeforeTextChangingEventArgs> BeforeTextChanging;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.TextBox,Microsoft.UI.Xaml.Controls.TextBoxSelectionChangingEventArgs> SelectionChanging;
+        void Select(Int32 start, Int32 length);
+        void SelectAll();
+        Windows.Foundation.Rect GetRectFromCharacterIndex(Int32 charIndex, Boolean trailingEdge);
+        Windows.Foundation.IAsyncOperation<Windows.Foundation.Collections.IVectorView<String> > GetLinguisticAlternativesAsync();
+        void Undo();
+        void Redo();
+        void PasteFromClipboard();
+        void CopySelectionToClipboard();
+        void CutSelectionToClipboard();
+        void ClearUndoRedoHistory();
+        Microsoft.UI.Xaml.TextReadingOrder TextReadingOrder;
+        Microsoft.UI.Xaml.Controls.CandidateWindowAlignment DesiredCandidateWindowAlignment;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.TextBox,Microsoft.UI.Xaml.Controls.CandidateWindowBoundsChangedEventArgs> CandidateWindowBoundsChanged;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.TextBox,Microsoft.UI.Xaml.Controls.TextBoxTextChangingEventArgs> TextChanging;
+        static Microsoft.UI.Xaml.DependencyProperty TextProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty MaxLengthProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsReadOnlyProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty AcceptsReturnProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty TextAlignmentProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty TextWrappingProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsSpellCheckEnabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsTextPredictionEnabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty InputScopeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty HeaderProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty HeaderTemplateProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty PlaceholderTextProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SelectionHighlightColorProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty PreventKeyboardDisplayOnProgrammaticFocusProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsColorFontEnabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SelectionHighlightColorWhenNotFocusedProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty HorizontalTextAlignmentProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty CharacterCasingProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty PlaceholderForegroundProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty CanPasteClipboardContentProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty CanUndoProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty CanRedoProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SelectionFlyoutProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ProofingMenuFlyoutProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty DescriptionProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty DesiredCandidateWindowAlignmentProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty TextReadingOrderProperty{ get; };
+
+        [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        [feature(Feature_HeaderPlacement)]
+        [static_name("Microsoft.UI.Xaml.Controls.ITextBoxStaticsFeature_HeaderPlacement")]
+        [interface_name("Microsoft.UI.Xaml.Controls.ITextBoxFeature_HeaderPlacement")]
+        {
+            Microsoft.UI.Xaml.Controls.ControlHeaderPlacement HeaderPlacement;
+            static Microsoft.UI.Xaml.DependencyProperty HeaderPlacementProperty{ get; };
+        }
+    };

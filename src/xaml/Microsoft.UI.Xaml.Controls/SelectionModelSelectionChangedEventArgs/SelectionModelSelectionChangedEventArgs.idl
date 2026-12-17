@@ -1,0 +1,6 @@
+[MUX_PREVIEW]
+[webhosthidden]
+[default_interface]
+runtimeclass SelectionModelSelectionChangedEventArgs
+{
+}

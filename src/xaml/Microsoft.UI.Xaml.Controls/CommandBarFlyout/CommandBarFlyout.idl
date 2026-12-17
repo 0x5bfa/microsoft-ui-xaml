@@ -1,4 +1,4 @@
-﻿namespace MU_XC_NAMESPACE
+namespace MU_XC_NAMESPACE
 {
 
 [MUX_PUBLIC]
@@ -17,11 +17,6 @@ unsealed runtimeclass CommandBarFlyout : Microsoft.UI.Xaml.Controls.Primitives.F
     Windows.Foundation.Collections.IObservableVector<Microsoft.UI.Xaml.Controls.ICommandBarElement> SecondaryCommands { get; };
 };
 
-[MUX_PUBLIC]
-[webhosthidden]
-unsealed runtimeclass TextCommandBarFlyout : CommandBarFlyout
-{
-    TextCommandBarFlyout();
-};
+#include "TextCommandBarFlyout.idl"
 
 }

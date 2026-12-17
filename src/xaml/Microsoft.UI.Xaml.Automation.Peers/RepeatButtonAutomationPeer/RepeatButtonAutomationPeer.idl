@@ -1,0 +1,10 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    unsealed runtimeclass RepeatButtonAutomationPeer
+        : Microsoft.UI.Xaml.Automation.Peers.ButtonBaseAutomationPeer
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.Automation.Provider.IInvokeProvider
+    {
+        [method_name("CreateInstanceWithOwner")] RepeatButtonAutomationPeer(Microsoft.UI.Xaml.Controls.Primitives.RepeatButton owner);
+    };

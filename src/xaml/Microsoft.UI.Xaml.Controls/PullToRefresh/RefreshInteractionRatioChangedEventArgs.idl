@@ -1,0 +1,6 @@
+[MUX_PUBLIC]
+[webhosthidden]
+runtimeclass RefreshInteractionRatioChangedEventArgs
+{
+    Double InteractionRatio { get; };
+}

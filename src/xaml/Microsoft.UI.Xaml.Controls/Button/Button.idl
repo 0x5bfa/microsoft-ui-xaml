@@ -1,0 +1,10 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass Button
+        : Microsoft.UI.Xaml.Controls.Primitives.ButtonBase
+    {
+        [method_name("CreateInstance")] Button();
+        MUX_EXCLUDE_FROM_VISUAL_TREE
+        Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase Flyout;
+        static Microsoft.UI.Xaml.DependencyProperty FlyoutProperty{ get; };
+    };

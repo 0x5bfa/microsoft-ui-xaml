@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass ItemsPickedEventArgs
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        ItemsPickedEventArgs();
+        Windows.Foundation.Collections.IVector<Object> AddedItems{ get; };
+        Windows.Foundation.Collections.IVector<Object> RemovedItems{ get; };
+    };

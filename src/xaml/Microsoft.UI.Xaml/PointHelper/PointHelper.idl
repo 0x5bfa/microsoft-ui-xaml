@@ -1,0 +1,7 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass PointHelper
+    {
+        static Windows.Foundation.Point FromCoordinates(Single x, Single y);
+    };

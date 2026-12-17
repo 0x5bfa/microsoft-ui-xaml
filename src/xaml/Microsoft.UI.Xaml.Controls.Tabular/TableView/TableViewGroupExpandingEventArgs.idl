@@ -1,0 +1,7 @@
+[MUX_PREVIEW]
+[webhosthidden]
+runtimeclass TableViewGroupExpandingEventArgs
+{
+    Object GroupKey { get; };
+    Object Group { get; };
+}

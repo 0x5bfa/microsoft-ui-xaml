@@ -1,0 +1,16 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    unsealed runtimeclass XamlLight
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        [method_name("CreateInstance")] XamlLight();
+        static void AddTargetElement(String lightId, Microsoft.UI.Xaml.UIElement element);
+        static void RemoveTargetElement(String lightId, Microsoft.UI.Xaml.UIElement element);
+        static void AddTargetBrush(String lightId, Microsoft.UI.Xaml.Media.Brush brush);
+        static void RemoveTargetBrush(String lightId, Microsoft.UI.Xaml.Media.Brush brush);
+        protected Microsoft.UI.Composition.CompositionLight CompositionLight;
+        overridable String GetId();
+        overridable void OnConnected(Microsoft.UI.Xaml.UIElement newElement);
+        overridable void OnDisconnected(Microsoft.UI.Xaml.UIElement oldElement);
+    };

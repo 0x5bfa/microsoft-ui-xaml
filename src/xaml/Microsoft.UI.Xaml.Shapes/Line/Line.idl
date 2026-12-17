@@ -1,0 +1,15 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass Line
+        : Microsoft.UI.Xaml.Shapes.Shape
+    {
+        Line();
+        Double X1;
+        Double Y1;
+        Double X2;
+        Double Y2;
+        static Microsoft.UI.Xaml.DependencyProperty X1Property{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty Y1Property{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty X2Property{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty Y2Property{ get; };
+    };

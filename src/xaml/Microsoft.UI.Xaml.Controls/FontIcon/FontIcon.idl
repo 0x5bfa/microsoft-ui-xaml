@@ -1,0 +1,21 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass FontIcon
+        : Microsoft.UI.Xaml.Controls.IconElement
+    {
+        [method_name("CreateInstance")] FontIcon();
+        String Glyph;
+        Double FontSize;
+        Microsoft.UI.Xaml.Media.FontFamily FontFamily;
+        Windows.UI.Text.FontWeight FontWeight;
+        Windows.UI.Text.FontStyle FontStyle;
+        Boolean IsTextScaleFactorEnabled;
+        Boolean MirroredWhenRightToLeft;
+        static Microsoft.UI.Xaml.DependencyProperty GlyphProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FontSizeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FontFamilyProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FontWeightProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FontStyleProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsTextScaleFactorEnabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty MirroredWhenRightToLeftProperty{ get; };
+    };

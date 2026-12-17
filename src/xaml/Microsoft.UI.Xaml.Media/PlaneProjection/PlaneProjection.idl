@@ -1,0 +1,45 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass PlaneProjection
+        : Microsoft.UI.Xaml.Media.Projection
+    {
+        PlaneProjection();
+        Double LocalOffsetX;
+        Double LocalOffsetY;
+        Double LocalOffsetZ;
+        Double RotationX;
+        Double RotationY;
+        Double RotationZ;
+        Double CenterOfRotationX;
+        Double CenterOfRotationY;
+        Double CenterOfRotationZ;
+        Double GlobalOffsetX;
+        Double GlobalOffsetY;
+        Double GlobalOffsetZ;
+        Microsoft.UI.Xaml.Media.Media3D.Matrix3D ProjectionMatrix{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty LocalOffsetXProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty LocalOffsetYProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty LocalOffsetZProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty RotationXProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty RotationYProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty RotationZProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty CenterOfRotationXProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty CenterOfRotationYProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty CenterOfRotationZProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty GlobalOffsetXProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty GlobalOffsetYProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty GlobalOffsetZProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ProjectionMatrixProperty{ get; };
+    };

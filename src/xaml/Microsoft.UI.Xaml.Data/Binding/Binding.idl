@@ -1,0 +1,18 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass Binding
+        : Microsoft.UI.Xaml.Data.BindingBase
+    {
+        [method_name("CreateInstance")] Binding();
+        Microsoft.UI.Xaml.PropertyPath Path;
+        Microsoft.UI.Xaml.Data.BindingMode Mode;
+        Object Source;
+        Microsoft.UI.Xaml.Data.RelativeSource RelativeSource;
+        String ElementName;
+        Microsoft.UI.Xaml.Data.IValueConverter Converter;
+        Object ConverterParameter;
+        String ConverterLanguage;
+        Object FallbackValue;
+        Object TargetNullValue;
+        Microsoft.UI.Xaml.Data.UpdateSourceTrigger UpdateSourceTrigger;
+    };

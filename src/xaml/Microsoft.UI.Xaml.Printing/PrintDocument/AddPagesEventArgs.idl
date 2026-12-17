@@ -1,0 +1,7 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass AddPagesEventArgs
+    {
+        AddPagesEventArgs();
+        Windows.Graphics.Printing.PrintTaskOptions PrintTaskOptions{ get; };
+    };

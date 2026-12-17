@@ -1,0 +1,6 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass HubSectionCollection
+        :[default] Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.Controls.HubSection>
+    {
+    };

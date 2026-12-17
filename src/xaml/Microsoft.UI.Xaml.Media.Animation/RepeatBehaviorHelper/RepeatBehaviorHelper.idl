@@ -1,0 +1,12 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass RepeatBehaviorHelper
+    {
+        static Microsoft.UI.Xaml.Media.Animation.RepeatBehavior Forever{ get; };
+        static Microsoft.UI.Xaml.Media.Animation.RepeatBehavior FromCount(Double count);
+        static Microsoft.UI.Xaml.Media.Animation.RepeatBehavior FromDuration(Windows.Foundation.TimeSpan duration);
+        static Boolean GetHasCount(Microsoft.UI.Xaml.Media.Animation.RepeatBehavior target);
+        static Boolean GetHasDuration(Microsoft.UI.Xaml.Media.Animation.RepeatBehavior target);
+        static Boolean Equals(Microsoft.UI.Xaml.Media.Animation.RepeatBehavior target, Microsoft.UI.Xaml.Media.Animation.RepeatBehavior value);
+    };

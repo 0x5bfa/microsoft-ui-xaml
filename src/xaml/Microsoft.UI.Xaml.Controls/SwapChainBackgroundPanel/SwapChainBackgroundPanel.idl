@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    unsealed runtimeclass SwapChainBackgroundPanel
+        : Microsoft.UI.Xaml.Controls.Grid
+    {
+        [method_name("CreateInstance")] SwapChainBackgroundPanel();
+    };

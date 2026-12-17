@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.PrivateApiContract, 1)]
+    [feature(Feature_InputValidation)]
+    [webhosthidden]
+    unsealed runtimeclass InputValidationContext
+    {
+        [method_name("CreateInstance")] InputValidationContext(String memberName, Boolean isRequired);
+        Boolean IsInputRequired{ get; };
+        String MemberName{ get; };
+    };

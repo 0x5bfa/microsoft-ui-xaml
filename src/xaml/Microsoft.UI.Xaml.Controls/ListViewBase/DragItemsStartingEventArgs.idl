@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass DragItemsStartingEventArgs
+    {
+        DragItemsStartingEventArgs();
+        Boolean Cancel;
+        Windows.Foundation.Collections.IVector<Object> Items{ get; };
+        Windows.ApplicationModel.DataTransfer.DataPackage Data{ get; };
+    };

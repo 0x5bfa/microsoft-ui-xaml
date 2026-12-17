@@ -1,0 +1,27 @@
+[MUX_PUBLIC_V5]
+[webhosthidden]
+[marshaling_behavior(agile)]
+[threading(both)]
+unsealed runtimeclass RepeatedZoomSnapPoint
+    : ZoomSnapPointBase
+{
+    RepeatedZoomSnapPoint(
+        Double offset,
+        Double interval,
+        Double start,
+        Double end);
+#ifdef ApplicableRangeType
+    [MUX_PREVIEW]
+    RepeatedZoomSnapPoint(
+        Double offset,
+        Double interval,
+        Double start,
+        Double end,
+        Double applicableRange);
+#endif
+
+    Double Offset { get; };
+    Double Interval { get; };
+    Double Start { get; };
+    Double End { get; };
+}

@@ -1,0 +1,10 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("Storyboard")]
+    runtimeclass BeginStoryboard
+        : Microsoft.UI.Xaml.TriggerAction
+    {
+        BeginStoryboard();
+        Microsoft.UI.Xaml.Media.Animation.Storyboard Storyboard;
+        static Microsoft.UI.Xaml.DependencyProperty StoryboardProperty{ get; };
+    };

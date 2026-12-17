@@ -1,0 +1,10 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass ElementSoundPlayer
+    {
+        static Double Volume;
+        static Microsoft.UI.Xaml.ElementSoundPlayerState State;
+        static Microsoft.UI.Xaml.ElementSpatialAudioMode SpatialAudioMode;
+        static void Play(Microsoft.UI.Xaml.ElementSoundKind sound);
+    };

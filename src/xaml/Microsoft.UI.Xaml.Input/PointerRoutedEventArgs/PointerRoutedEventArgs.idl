@@ -1,0 +1,12 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass PointerRoutedEventArgs
+        : Microsoft.UI.Xaml.RoutedEventArgs
+    {
+        Microsoft.UI.Xaml.Input.Pointer Pointer{ get; };
+        Windows.System.VirtualKeyModifiers KeyModifiers{ get; };
+        Boolean Handled;
+        Boolean IsGenerated{ get; };
+        Microsoft.UI.Input.PointerPoint GetCurrentPoint(Microsoft.UI.Xaml.UIElement relativeTo);
+        Windows.Foundation.Collections.IVector<Microsoft.UI.Input.PointerPoint> GetIntermediatePoints(Microsoft.UI.Xaml.UIElement relativeTo);
+    };

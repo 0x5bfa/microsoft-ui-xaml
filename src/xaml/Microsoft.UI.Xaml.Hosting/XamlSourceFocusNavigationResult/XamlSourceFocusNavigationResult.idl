@@ -1,0 +1,7 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 5)]
+    [webhosthidden]
+    runtimeclass XamlSourceFocusNavigationResult
+    {
+        [method_name("CreateInstance")] XamlSourceFocusNavigationResult(Boolean focusMoved);
+        Boolean WasFocusMoved{ get; };
+    };

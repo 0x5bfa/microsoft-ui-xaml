@@ -1,0 +1,261 @@
+namespace MU_XC_NAMESPACE
+{
+
+runtimeclass ItemsSourceView;
+runtimeclass ItemsRepeater;
+runtimeclass ElementFactory;
+runtimeclass LayoutContext;
+runtimeclass VirtualizingLayoutContext;
+runtimeclass Layout;
+runtimeclass VirtualizingLayout;
+runtimeclass ItemCollectionTransition;
+runtimeclass ItemCollectionTransitionProgress;
+runtimeclass ItemCollectionTransitionProvider;
+runtimeclass LinedFlowLayoutItemCollectionTransitionProvider;
+runtimeclass ItemsRepeaterScrollHost;
+runtimeclass ItemsRepeaterElementPreparedEventArgs;
+runtimeclass ItemsRepeaterElementClearingEventArgs;
+runtimeclass ItemsRepeaterElementIndexChangedEventArgs;
+runtimeclass LinedFlowLayout;
+runtimeclass LinedFlowLayoutItemsInfoRequestedEventArgs;
+runtimeclass UniformGridLayoutState;
+runtimeclass UniformGridLayout;
+runtimeclass StackLayoutState;
+runtimeclass StackLayout;
+runtimeclass FlowLayoutState;
+runtimeclass FlowLayout;
+runtimeclass RecyclePool;
+runtimeclass SelectTemplateEventArgs;
+runtimeclass RecyclingElementFactory;
+runtimeclass IndexPath;
+runtimeclass SelectionModelSelectionChangedEventArgs;
+runtimeclass SelectionModelChildrenRequestedEventArgs;
+runtimeclass SelectionModel;
+
+[MUX_PUBLIC_V5]
+[webhosthidden]
+[flags]
+enum ItemCollectionTransitionTriggers
+{
+    CollectionChangeAdd = 1,
+    CollectionChangeRemove = 2,
+    CollectionChangeReset = 4,
+    LayoutTransition = 8,
+};
+
+[MUX_PUBLIC_V5]
+[webhosthidden]
+enum ItemCollectionTransitionOperation
+{
+    Add = 0,
+    Remove = 1,
+    Move = 2
+};
+
+[MUX_PUBLIC]
+[webhosthidden]
+[flags]
+enum ElementRealizationOptions
+{
+    None = 0,
+    ForceCreate = 1,
+    SuppressAutoRecycle = 2
+};
+
+[MUX_PUBLIC_V5]
+[webhosthidden]
+enum IndexBasedLayoutOrientation
+{
+    None = 0,
+    TopToBottom = 1,
+    LeftToRight = 2,
+};
+
+[MUX_PREVIEW]
+[webhosthidden]
+enum FlowLayoutLineAlignment
+{
+    Start = 0,
+    Center = 1,
+    End = 2,
+    SpaceAround = 3,
+    SpaceBetween = 4,
+    SpaceEvenly = 5
+};
+
+[MUX_PUBLIC]
+[webhosthidden]
+enum UniformGridLayoutItemsJustification
+{
+    Start = 0,
+    Center = 1,
+    End = 2,
+    SpaceAround = 3,
+    SpaceBetween = 4,
+    SpaceEvenly = 5
+};
+
+[MUX_PUBLIC]
+[webhosthidden]
+enum UniformGridLayoutItemsStretch
+{
+    None = 0,
+    Fill = 1,
+    Uniform = 2
+};
+
+[MUX_PUBLIC_V5]
+[webhosthidden]
+enum LinedFlowLayoutItemsJustification
+{
+    Start = 0,
+    Center = 1,
+    End = 2,
+    SpaceAround = 3,
+    SpaceBetween = 4,
+    SpaceEvenly = 5
+};
+
+[MUX_PUBLIC_V5]
+[webhosthidden]
+enum LinedFlowLayoutItemsStretch
+{
+    None = 0,
+    Fill = 1
+};
+
+[MUX_PUBLIC]
+[webhosthidden]
+interface IKeyIndexMapping
+{
+    String KeyFromIndex(Int32 index);
+    Int32 IndexFromKey(String key);
+}
+
+#include "../ItemsSourceView/ItemsSourceView.idl"
+
+[MUX_PUBLIC]
+[webhosthidden]
+[contentproperty("ItemTemplate")]
+[MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
+unsealed runtimeclass ItemsRepeater : Microsoft.UI.Xaml.FrameworkElement
+{
+    ItemsRepeater();
+
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    Object ItemsSource { get; set; };
+    ItemsSourceView ItemsSourceView { get; };
+
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    Object ItemTemplate { get; set; };
+
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    Layout Layout { get; set; };
+
+    [MUX_PUBLIC_V5]
+    {
+        [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+        ItemCollectionTransitionProvider ItemTransitionProvider{ get; set; };
+    }
+
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    [MUX_DEFAULT_VALUE("2.0")]
+    Double HorizontalCacheLength { get; set; };
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    [MUX_DEFAULT_VALUE("2.0")]
+    Double VerticalCacheLength { get; set; };
+
+    Microsoft.UI.Xaml.Media.Brush Background{ get; set; };
+
+    Int32 GetElementIndex(Microsoft.UI.Xaml.UIElement element);
+    Microsoft.UI.Xaml.UIElement TryGetElement(Int32 index);
+    Microsoft.UI.Xaml.UIElement GetOrCreateElement(Int32 index);
+    event Windows.Foundation.TypedEventHandler<ItemsRepeater, ItemsRepeaterElementPreparedEventArgs> ElementPrepared;
+    event Windows.Foundation.TypedEventHandler<ItemsRepeater, ItemsRepeaterElementClearingEventArgs> ElementClearing;
+    event Windows.Foundation.TypedEventHandler<ItemsRepeater, ItemsRepeaterElementIndexChangedEventArgs> ElementIndexChanged;
+
+    static Microsoft.UI.Xaml.DependencyProperty ItemsSourceProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty ItemTemplateProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty LayoutProperty { get; };
+    [MUX_PUBLIC_V5]
+    {
+        static Microsoft.UI.Xaml.DependencyProperty ItemTransitionProviderProperty { get; };
+    }
+    static Microsoft.UI.Xaml.DependencyProperty HorizontalCacheLengthProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty VerticalCacheLengthProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty BackgroundProperty{ get; };
+}
+
+#include "../ElementFactory/ElementFactory.idl"
+
+#include "../Layout/LayoutContext.idl"
+
+
+#include "../NonVirtualizingLayout/NonVirtualizingLayoutContext.idl"
+
+
+#include "../VirtualizingLayout/VirtualizingLayoutContext.idl"
+
+#include "../Layout/Layout.idl"
+
+#include "../NonVirtualizingLayout/NonVirtualizingLayout.idl"
+
+#include "../VirtualizingLayout/VirtualizingLayout.idl"
+
+#include "../ItemCollectionTransition/ItemCollectionTransition.idl"
+
+#include "../ItemCollectionTransition/ItemCollectionTransitionProgress.idl"
+
+#include "../ItemCollectionTransition/ItemCollectionTransitionCompletedEventArgs.idl"
+
+#include "../ItemCollectionTransition/ItemCollectionTransitionProvider.idl"
+
+#include "../LinedFlowLayoutItemCollectionTransitionProvider/LinedFlowLayoutItemCollectionTransitionProvider.idl"
+
+#include "ItemsRepeaterScrollHost.idl"
+
+#include "ItemsRepeaterElementPreparedEventArgs.idl"
+
+#include "ItemsRepeaterElementClearingEventArgs.idl"
+
+#include "ItemsRepeaterElementIndexChangedEventArgs.idl"
+
+[MUX_PREVIEW]
+[webhosthidden]
+struct FlowLayoutAnchorInfo
+{
+    Int32 Index;
+    Double Offset;
+};
+
+#include "../UniformGridLayout/UniformGridLayoutState.idl"
+
+#include "../UniformGridLayout/UniformGridLayout.idl"
+
+#include "../StackLayout/StackLayoutState.idl"
+
+#include "../StackLayout/StackLayout.idl"
+
+#include "../FlowLayout/FlowLayoutState.idl"
+
+#include "../FlowLayout/FlowLayout.idl"
+
+#include "../LinedFlowLayout/LinedFlowLayoutItemsInfoRequestedEventArgs.idl"
+
+#include "../LinedFlowLayout/LinedFlowLayout.idl"
+
+#include "../RecyclePool/RecyclePool.idl"
+
+#include "../RecyclePool/SelectTemplateEventArgs.idl"
+
+#include "../RecyclingElementFactory/RecyclingElementFactory.idl"
+
+#include "../IndexPath/IndexPath.idl"
+
+#include "../SelectionModelSelectionChangedEventArgs/SelectionModelSelectionChangedEventArgs.idl"
+
+#include "../SelectionModel/SelectionModelChildrenRequestedEventArgs.idl"
+
+#include "../SelectionModel/SelectionModel.idl"
+
+}

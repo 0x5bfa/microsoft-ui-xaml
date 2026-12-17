@@ -1,0 +1,6 @@
+[MUX_INTERNAL]
+[webhosthidden]
+runtimeclass LayoutsTestHooksLinedFlowLayoutInvalidatedEventArgs
+{
+    LinedFlowLayoutInvalidationTrigger InvalidationTrigger { get; };
+}

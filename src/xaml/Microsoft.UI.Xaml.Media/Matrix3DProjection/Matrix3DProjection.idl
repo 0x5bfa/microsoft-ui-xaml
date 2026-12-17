@@ -1,0 +1,10 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("ProjectionMatrix")]
+    runtimeclass Matrix3DProjection
+        : Microsoft.UI.Xaml.Media.Projection
+    {
+        Matrix3DProjection();
+        Microsoft.UI.Xaml.Media.Media3D.Matrix3D ProjectionMatrix;
+        static Microsoft.UI.Xaml.DependencyProperty ProjectionMatrixProperty{ get; };
+    };

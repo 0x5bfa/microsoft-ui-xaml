@@ -1,0 +1,23 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass ItemsPresenter
+        : Microsoft.UI.Xaml.FrameworkElement
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.Controls.Primitives.IScrollSnapPointsInfo
+    {
+        ItemsPresenter();
+        Object Header;
+        Microsoft.UI.Xaml.DataTemplate HeaderTemplate;
+        Microsoft.UI.Xaml.Media.Animation.TransitionCollection HeaderTransitions;
+        Object Footer;
+        Microsoft.UI.Xaml.DataTemplate FooterTemplate;
+        Microsoft.UI.Xaml.Media.Animation.TransitionCollection FooterTransitions;
+        Microsoft.UI.Xaml.Thickness Padding;
+        static Microsoft.UI.Xaml.DependencyProperty HeaderProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty HeaderTemplateProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty HeaderTransitionsProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FooterProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FooterTemplateProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FooterTransitionsProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty PaddingProperty{ get; };
+    };

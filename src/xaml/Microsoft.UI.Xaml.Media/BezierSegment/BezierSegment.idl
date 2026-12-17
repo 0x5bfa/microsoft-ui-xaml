@@ -1,0 +1,13 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass BezierSegment
+        : Microsoft.UI.Xaml.Media.PathSegment
+    {
+        BezierSegment();
+        Windows.Foundation.Point Point1;
+        Windows.Foundation.Point Point2;
+        Windows.Foundation.Point Point3;
+        static Microsoft.UI.Xaml.DependencyProperty Point1Property{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty Point2Property{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty Point3Property{ get; };
+    };

@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass MultipleViewPatternIdentifiers
+    {
+        static Microsoft.UI.Xaml.Automation.AutomationProperty CurrentViewProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty SupportedViewsProperty{ get; };
+    };

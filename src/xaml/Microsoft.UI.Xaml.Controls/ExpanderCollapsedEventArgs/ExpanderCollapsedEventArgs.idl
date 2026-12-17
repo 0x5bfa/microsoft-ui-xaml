@@ -1,0 +1,6 @@
+[MUX_PUBLIC]
+[default_interface]
+[webhosthidden]
+runtimeclass ExpanderCollapsedEventArgs
+{
+}

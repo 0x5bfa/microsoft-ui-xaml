@@ -1,0 +1,11 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass DispatcherTimer
+    {
+        [method_name("CreateInstance")] DispatcherTimer();
+        Windows.Foundation.TimeSpan Interval;
+        Boolean IsEnabled{ get; };
+        event Windows.Foundation.EventHandler<Object> Tick;
+        void Start();
+        void Stop();
+    };

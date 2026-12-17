@@ -1,20 +1,8 @@
-﻿namespace MU_XC_NAMESPACE
+namespace MU_XC_NAMESPACE
 {
-[MUX_PUBLIC]
-[default_interface]
-[webhosthidden]
-runtimeclass BreadcrumbBarItemClickedEventArgs
-{
-    Int32 Index { get; };
-    Object Item { get; };
-}
+#include "BreadcrumbBarItemClickedEventArgs.idl"
 
-[MUX_PUBLIC]
-[webhosthidden]
-unsealed runtimeclass BreadcrumbBarItem : Microsoft.UI.Xaml.Controls.ContentControl
-{
-    BreadcrumbBarItem();
-}
+#include "BreadcrumbBarItem.idl"
 
 [MUX_PUBLIC]
 [webhosthidden]

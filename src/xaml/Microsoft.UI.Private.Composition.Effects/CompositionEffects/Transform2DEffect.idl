@@ -1,0 +1,4 @@
+    runtimeclass Transform2DEffect
+        : [default] ITransform2DEffect, Windows.Graphics.Effects.IGraphicsEffect
+    {
+    }

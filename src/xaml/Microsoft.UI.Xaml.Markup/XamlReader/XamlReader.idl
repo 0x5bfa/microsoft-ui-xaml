@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass XamlReader
+    {
+        static Object Load(String xaml);
+        static Object LoadWithInitialTemplateValidation(String xaml);
+    };

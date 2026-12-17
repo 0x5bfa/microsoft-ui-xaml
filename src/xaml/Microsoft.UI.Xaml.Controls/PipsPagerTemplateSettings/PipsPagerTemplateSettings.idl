@@ -1,0 +1,7 @@
+[MUX_PUBLIC]
+[webhosthidden]
+[MUX_PROPERTY_NEEDS_DP_FIELD]
+runtimeclass PipsPagerTemplateSettings : Microsoft.UI.Xaml.DependencyObject
+{
+    Windows.Foundation.Collections.IVector<Int32> PipsPagerItems { get; };
+};

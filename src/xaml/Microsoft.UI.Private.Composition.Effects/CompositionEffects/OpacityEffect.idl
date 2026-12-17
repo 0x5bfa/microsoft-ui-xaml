@@ -1,0 +1,4 @@
+    runtimeclass OpacityEffect
+        : [default] IOpacityEffect, Windows.Graphics.Effects.IGraphicsEffect
+    {
+    }

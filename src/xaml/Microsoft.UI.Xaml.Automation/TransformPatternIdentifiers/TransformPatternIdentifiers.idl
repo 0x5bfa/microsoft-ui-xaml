@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass TransformPatternIdentifiers
+    {
+        static Microsoft.UI.Xaml.Automation.AutomationProperty CanMoveProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty CanResizeProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty CanRotateProperty{ get; };
+    };

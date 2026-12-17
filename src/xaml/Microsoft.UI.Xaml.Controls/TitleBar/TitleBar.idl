@@ -1,4 +1,4 @@
-﻿namespace MU_XC_NAMESPACE
+namespace MU_XC_NAMESPACE
 {
 
 [MUX_PUBLIC_V8]
@@ -64,22 +64,8 @@ unsealed runtimeclass TitleBar : Microsoft.UI.Xaml.Controls.Control
     }
 }
 
-[MUX_PUBLIC_V8]
-[webhosthidden]
-unsealed runtimeclass TitleBarTemplateSettings : Microsoft.UI.Xaml.DependencyObject
-{
-    TitleBarTemplateSettings();
+#include "../TitleBarTemplateSettings/TitleBarTemplateSettings.idl"
 
-    Microsoft.UI.Xaml.Controls.IconElement IconElement;
-
-    static Microsoft.UI.Xaml.DependencyProperty IconElementProperty{ get; };
-}
-
-[MUX_PUBLIC_V8]
-[webhosthidden]
-unsealed runtimeclass TitleBarAutomationPeer : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer
-{
-    TitleBarAutomationPeer(MU_XC_NAMESPACE.TitleBar owner);
-}
+#include "TitleBarAutomationPeer.idl"
 
 }

@@ -1,4 +1,4 @@
-﻿namespace MU_XC_NAMESPACE
+namespace MU_XC_NAMESPACE
 {
 
 [MUX_PUBLIC]
@@ -19,81 +19,21 @@ enum TabViewCloseButtonOverlayMode
     Always = 2,
 };
 
-[MUX_PUBLIC]
-[webhosthidden]
-runtimeclass TabViewTabCloseRequestedEventArgs
-{
-    Object Item { get; };
-    TabViewItem Tab { get; };
-}
+#include "TabViewTabCloseRequestedEventArgs.idl"
 
-[MUX_PUBLIC]
-[webhosthidden]
-runtimeclass TabViewTabDroppedOutsideEventArgs
-{
-    Object Item { get; };
-    TabViewItem Tab { get; };
-}
+#include "TabViewTabDroppedOutsideEventArgs.idl"
 
-[MUX_PUBLIC]
-[webhosthidden]
-runtimeclass TabViewTabDragStartingEventArgs
-{
-    Boolean Cancel { get; set; };
-    Windows.ApplicationModel.DataTransfer.DataPackage Data { get; };
-    Object Item { get; };
-    TabViewItem Tab { get; };
-}
+#include "TabViewTabDragStartingEventArgs.idl"
 
-[MUX_PUBLIC]
-[webhosthidden]
-runtimeclass TabViewTabDragCompletedEventArgs
-{
-    Windows.ApplicationModel.DataTransfer.DataPackageOperation DropResult { get; };
-    Object Item { get; };
-    TabViewItem Tab { get; };
-}
+#include "TabViewTabDragCompletedEventArgs.idl"
 
-[MUX_PUBLIC_V7]
-[webhosthidden]
-runtimeclass TabViewTabTearOutWindowRequestedEventArgs
-{
-    Object[] Items { get; };
-    Microsoft.UI.Xaml.UIElement[] Tabs { get; };
+#include "TabViewTabTearOutWindowRequestedEventArgs.idl"
 
-    Microsoft.UI.WindowId NewWindowId;
-};
+#include "TabViewTabTearOutRequestedEventArgs.idl"
 
-[MUX_PUBLIC_V7]
-[webhosthidden]
-runtimeclass TabViewTabTearOutRequestedEventArgs
-{
-    Object[] Items { get; };
-    Microsoft.UI.Xaml.UIElement[] Tabs { get; };
+#include "TabViewExternalTornOutTabsDroppingEventArgs.idl"
 
-    Microsoft.UI.WindowId NewWindowId { get; };
-};
-
-[MUX_PUBLIC_V7]
-[webhosthidden]
-runtimeclass TabViewExternalTornOutTabsDroppingEventArgs
-{
-    Object[] Items { get; };
-    Microsoft.UI.Xaml.UIElement[] Tabs { get; };
-
-    Int32 DropIndex { get; };
-    Boolean AllowDrop;
-};
-
-[MUX_PUBLIC_V7]
-[webhosthidden]
-runtimeclass TabViewExternalTornOutTabsDroppedEventArgs
-{
-    Object[] Items { get; };
-    Microsoft.UI.Xaml.UIElement[] Tabs { get; };
-
-    Int32 DropIndex { get; };
-};
+#include "TabViewExternalTornOutTabsDroppedEventArgs.idl"
 
 [MUX_PUBLIC]
 [webhosthidden]
@@ -200,86 +140,25 @@ unsealed runtimeclass TabView : Microsoft.UI.Xaml.Controls.Control
     static Microsoft.UI.Xaml.DependencyProperty SelectedItemProperty{ get; };
 }
 
-[MUX_PUBLIC]
-[webhosthidden]
-unsealed runtimeclass TabViewItem : Microsoft.UI.Xaml.Controls.ListViewItem
-{
-    TabViewItem();
+#include "TabViewItem.idl"
 
-    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
-    Object Header{ get; set; };
-
-    Microsoft.UI.Xaml.DataTemplate HeaderTemplate{ get; set; };
-
-    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
-    IconSource IconSource{ get; set; };
-
-    [MUX_DEFAULT_VALUE("true")]
-    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
-    Boolean IsClosable{ get; set; };
-
-    TabViewItemTemplateSettings TabViewTemplateSettings{ get; };
-
-    event Windows.Foundation.TypedEventHandler<TabViewItem, TabViewTabCloseRequestedEventArgs> CloseRequested;
-
-    static Microsoft.UI.Xaml.DependencyProperty HeaderProperty{ get; };
-    static Microsoft.UI.Xaml.DependencyProperty HeaderTemplateProperty{ get; };
-    static Microsoft.UI.Xaml.DependencyProperty IconSourceProperty{ get; };
-    static Microsoft.UI.Xaml.DependencyProperty IsClosableProperty{ get; };
-    static Microsoft.UI.Xaml.DependencyProperty TabViewTemplateSettingsProperty{ get; };
-}
-
-[MUX_PUBLIC]
-[webhosthidden]
-unsealed runtimeclass TabViewItemTemplateSettings : Microsoft.UI.Xaml.DependencyObject
-{
-    TabViewItemTemplateSettings();
-
-    Microsoft.UI.Xaml.Controls.IconElement IconElement;
-
-    [MUX_PUBLIC_V3]
-    {
-        Microsoft.UI.Xaml.Media.Geometry TabGeometry;
-    }
-
-    static Microsoft.UI.Xaml.DependencyProperty IconElementProperty{ get; };
-
-    [MUX_PUBLIC_V3]
-    {
-        static Microsoft.UI.Xaml.DependencyProperty TabGeometryProperty{ get; };
-    }
-}
+#include "../TabViewItemTemplateSettings/TabViewItemTemplateSettings.idl"
 
 }
 
 namespace MU_XCP_NAMESPACE
 {
 
-[MUX_PUBLIC]
-[webhosthidden]
-unsealed runtimeclass TabViewListView : Microsoft.UI.Xaml.Controls.ListView
-{
-    TabViewListView();
-}
+#include "../../Microsoft.UI.Xaml.Controls.Primitives/TabViewListView/TabViewListView.idl"
 
 }
 
 namespace MU_XAP_NAMESPACE
 {
 
-[MUX_PUBLIC]
-[webhosthidden]
-unsealed runtimeclass TabViewAutomationPeer : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer
-{
-    TabViewAutomationPeer(MU_XC_NAMESPACE.TabView owner);
-}
+#include "../../Microsoft.UI.Xaml.Automation.Peers/TabViewAutomationPeer/TabViewAutomationPeer.idl"
 
-[MUX_PUBLIC]
-[webhosthidden]
-unsealed runtimeclass TabViewItemAutomationPeer : Microsoft.UI.Xaml.Automation.Peers.ListViewItemAutomationPeer
-{
-    TabViewItemAutomationPeer(MU_XC_NAMESPACE.TabViewItem owner);
-}
+#include "../../Microsoft.UI.Xaml.Automation.Peers/TabViewItemAutomationPeer/TabViewItemAutomationPeer.idl"
 
 }
 

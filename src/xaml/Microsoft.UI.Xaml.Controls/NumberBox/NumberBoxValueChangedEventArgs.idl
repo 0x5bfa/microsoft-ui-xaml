@@ -1,0 +1,7 @@
+[MUX_PUBLIC]
+[webhosthidden]
+runtimeclass NumberBoxValueChangedEventArgs
+{
+    Double OldValue{ get; };
+    Double NewValue{ get; };
+};

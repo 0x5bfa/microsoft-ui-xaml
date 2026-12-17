@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass FadeInThemeAnimation
+        : Microsoft.UI.Xaml.Media.Animation.Timeline
+    {
+        FadeInThemeAnimation();
+        String TargetName;
+        static Microsoft.UI.Xaml.DependencyProperty TargetNameProperty{ get; };
+    };

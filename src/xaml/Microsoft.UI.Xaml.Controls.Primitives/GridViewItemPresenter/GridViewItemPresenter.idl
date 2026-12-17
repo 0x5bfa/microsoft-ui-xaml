@@ -1,0 +1,57 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass GridViewItemPresenter
+        : Microsoft.UI.Xaml.Controls.ContentPresenter
+    {
+        [method_name("CreateInstance")] GridViewItemPresenter();
+        Boolean SelectionCheckMarkVisualEnabled;
+        Microsoft.UI.Xaml.Media.Brush CheckHintBrush;
+        Microsoft.UI.Xaml.Media.Brush CheckSelectingBrush;
+        Microsoft.UI.Xaml.Media.Brush CheckBrush;
+        Microsoft.UI.Xaml.Media.Brush DragBackground;
+        Microsoft.UI.Xaml.Media.Brush DragForeground;
+        Microsoft.UI.Xaml.Media.Brush FocusBorderBrush;
+        Microsoft.UI.Xaml.Media.Brush PlaceholderBackground;
+        Microsoft.UI.Xaml.Media.Brush PointerOverBackground;
+        Microsoft.UI.Xaml.Media.Brush SelectedBackground;
+        Microsoft.UI.Xaml.Media.Brush SelectedForeground;
+        Microsoft.UI.Xaml.Media.Brush SelectedPointerOverBackground;
+        Microsoft.UI.Xaml.Media.Brush SelectedPointerOverBorderBrush;
+        Microsoft.UI.Xaml.Thickness SelectedBorderThickness;
+        Double DisabledOpacity;
+        Double DragOpacity;
+        Double ReorderHintOffset;
+        [deprecated("Use ContentPresenter.HorizontalContentAlignment instead of GridViewItemPresenterHorizontalContentAlignment. For more info, see MSDN.", deprecate, Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.HorizontalAlignment GridViewItemPresenterHorizontalContentAlignment;
+        [deprecated("Use ContentPresenter.VerticalContentAlignment instead of GridViewItemPresenterVerticalContentAlignment. For more info, see MSDN.", deprecate, Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.VerticalAlignment GridViewItemPresenterVerticalContentAlignment;
+        [deprecated("Use ContentPresenter.Padding instead of GridViewItemPresenterPadding. For more info, see MSDN.", deprecate, Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.Thickness GridViewItemPresenterPadding;
+        Microsoft.UI.Xaml.Thickness PointerOverBackgroundMargin;
+        Microsoft.UI.Xaml.Thickness ContentMargin;
+        static Microsoft.UI.Xaml.DependencyProperty SelectionCheckMarkVisualEnabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty CheckHintBrushProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty CheckSelectingBrushProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty CheckBrushProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty DragBackgroundProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty DragForegroundProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FocusBorderBrushProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty PlaceholderBackgroundProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty PointerOverBackgroundProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SelectedBackgroundProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SelectedForegroundProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SelectedPointerOverBackgroundProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SelectedPointerOverBorderBrushProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SelectedBorderThicknessProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty DisabledOpacityProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty DragOpacityProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ReorderHintOffsetProperty{ get; };
+        [deprecated("Use ContentPresenter.HorizontalContentAlignment instead of GridViewItemPresenterHorizontalContentAlignment. For more info, see MSDN.", deprecate, Microsoft.UI.Xaml.WinUIContract, 1)]
+        static Microsoft.UI.Xaml.DependencyProperty GridViewItemPresenterHorizontalContentAlignmentProperty{ get; };
+        [deprecated("Use ContentPresenter.VerticalContentAlignment instead of GridViewItemPresenterVerticalContentAlignment. For more info, see MSDN.", deprecate, Microsoft.UI.Xaml.WinUIContract, 1)]
+        static Microsoft.UI.Xaml.DependencyProperty GridViewItemPresenterVerticalContentAlignmentProperty{ get; };
+        [deprecated("Use ContentPresenter.Padding instead of GridViewItemPresenterPadding. For more info, see MSDN.", deprecate, Microsoft.UI.Xaml.WinUIContract, 1)]
+        static Microsoft.UI.Xaml.DependencyProperty GridViewItemPresenterPaddingProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty PointerOverBackgroundMarginProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ContentMarginProperty{ get; };
+    };

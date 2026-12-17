@@ -1,0 +1,29 @@
+[MUX_PUBLIC_V5]
+[webhosthidden]
+[marshaling_behavior(agile)]
+[threading(both)]
+unsealed runtimeclass RepeatedScrollSnapPoint
+    : ScrollSnapPointBase
+{
+    RepeatedScrollSnapPoint(
+        Double offset,
+        Double interval,
+        Double start,
+        Double end,
+        ScrollSnapPointsAlignment alignment);
+#ifdef ApplicableRangeType
+    [MUX_PREVIEW]
+    RepeatedScrollSnapPoint(
+        Double offset,
+        Double interval,
+        Double start,
+        Double end,
+        Double applicableRange,
+        ScrollSnapPointsAlignment alignment);
+#endif
+
+    Double Offset { get; };
+    Double Interval { get; };
+    Double Start { get; };
+    Double End { get; };
+}

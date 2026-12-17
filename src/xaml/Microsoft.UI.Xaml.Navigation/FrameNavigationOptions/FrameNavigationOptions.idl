@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass FrameNavigationOptions
+    {
+        [method_name("CreateInstance")] FrameNavigationOptions();
+        Boolean IsNavigationStackEnabled;
+        Microsoft.UI.Xaml.Media.Animation.NavigationTransitionInfo TransitionInfoOverride;
+    };

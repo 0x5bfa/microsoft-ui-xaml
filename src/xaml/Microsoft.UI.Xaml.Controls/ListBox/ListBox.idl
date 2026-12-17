@@ -1,0 +1,14 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass ListBox
+        : Microsoft.UI.Xaml.Controls.Primitives.Selector
+    {
+        [method_name("CreateInstance")] ListBox();
+        Windows.Foundation.Collections.IVector<Object> SelectedItems{ get; };
+        Microsoft.UI.Xaml.Controls.SelectionMode SelectionMode;
+        Boolean SingleSelectionFollowsFocus;
+        void ScrollIntoView(Object item);
+        void SelectAll();
+        static Microsoft.UI.Xaml.DependencyProperty SelectionModeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SingleSelectionFollowsFocusProperty{ get; };
+    };

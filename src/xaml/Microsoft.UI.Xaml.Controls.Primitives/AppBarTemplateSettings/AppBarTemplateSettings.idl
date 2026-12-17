@@ -1,0 +1,16 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass AppBarTemplateSettings
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        Windows.Foundation.Rect ClipRect{ get; };
+        Double CompactVerticalDelta{ get; };
+        Microsoft.UI.Xaml.Thickness CompactRootMargin{ get; };
+        Double MinimalVerticalDelta{ get; };
+        Microsoft.UI.Xaml.Thickness MinimalRootMargin{ get; };
+        Double HiddenVerticalDelta{ get; };
+        Microsoft.UI.Xaml.Thickness HiddenRootMargin{ get; };
+        Double NegativeCompactVerticalDelta{ get; };
+        Double NegativeMinimalVerticalDelta{ get; };
+        Double NegativeHiddenVerticalDelta{ get; };
+    };

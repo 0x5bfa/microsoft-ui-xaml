@@ -1,0 +1,6 @@
+[MUX_PUBLIC_V5]
+[webhosthidden]
+unsealed runtimeclass LinedFlowLayoutItemCollectionTransitionProvider : Microsoft.UI.Xaml.Controls.ItemCollectionTransitionProvider
+{
+    LinedFlowLayoutItemCollectionTransitionProvider();
+}

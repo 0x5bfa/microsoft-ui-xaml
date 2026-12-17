@@ -1,0 +1,24 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass XamlUICommand
+        : Microsoft.UI.Xaml.DependencyObject
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.Input.ICommand
+    {
+        [method_name("CreateInstance")] XamlUICommand();
+        String Label;
+        Microsoft.UI.Xaml.Controls.IconSource IconSource;
+        Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.Input.KeyboardAccelerator> KeyboardAccelerators{ get; };
+        String AccessKey;
+        String Description;
+        Microsoft.UI.Xaml.Input.ICommand Command;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Input.XamlUICommand,Microsoft.UI.Xaml.Input.ExecuteRequestedEventArgs> ExecuteRequested;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Input.XamlUICommand,Microsoft.UI.Xaml.Input.CanExecuteRequestedEventArgs> CanExecuteRequested;
+        void NotifyCanExecuteChanged();
+        static Microsoft.UI.Xaml.DependencyProperty LabelProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IconSourceProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty KeyboardAcceleratorsProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty AccessKeyProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty DescriptionProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty CommandProperty{ get; };
+    };

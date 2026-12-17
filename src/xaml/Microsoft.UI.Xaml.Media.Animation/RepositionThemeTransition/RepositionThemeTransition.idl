@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass RepositionThemeTransition
+        : Microsoft.UI.Xaml.Media.Animation.Transition
+    {
+        RepositionThemeTransition();
+        Boolean IsStaggeringEnabled;
+        static Microsoft.UI.Xaml.DependencyProperty IsStaggeringEnabledProperty{ get; };
+    };

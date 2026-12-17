@@ -1,0 +1,26 @@
+    [MUX_PREVIEW]
+    runtimeclass InkPresenter
+    {
+        Windows.UI.Core.CoreInputDeviceTypes InputDeviceTypes;
+        Boolean IsInputEnabled;
+        void UpdateDefaultDrawingAttributes(Windows.UI.Input.Inking.InkDrawingAttributes drawingAttributes);
+        Windows.UI.Input.Inking.InkDrawingAttributes CopyDefaultDrawingAttributes();
+        void SetPredefinedConfiguration(Windows.UI.Input.Inking.InkPresenterPredefinedConfiguration configuration);
+
+        InkHighContrastAdjustment HighContrastAdjustment;
+
+        InkStrokeContainer StrokeContainer{ get; };
+        InkInputProcessingConfiguration InputProcessingConfiguration{ get; };
+        InkInputConfiguration InputConfiguration{ get; };
+        InkStrokeInput StrokeInput{ get; };
+        InkUnprocessedInput UnprocessedInput{ get; };
+
+        // Switches the presenter into custom-drying mode and returns the InkSynchronizer used to
+        // bracket the app's own rendering of committed strokes (parity with UWP
+        // InkPresenter.ActivateCustomDrying). Must be called before the canvas begins receiving
+        // input, i.e. during page construction or Loaded, before the first layout pass sizes it.
+        InkSynchronizer ActivateCustomDrying();
+
+        event Windows.Foundation.TypedEventHandler<InkPresenter, InkStrokesCollectedEventArgs> StrokesCollected;
+        event Windows.Foundation.TypedEventHandler<InkPresenter, InkStrokesErasedEventArgs> StrokesErased;
+    }

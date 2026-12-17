@@ -1,0 +1,4 @@
+    runtimeclass BorderEffect
+        : [default] IBorderEffect, Windows.Graphics.Effects.IGraphicsEffect
+    {
+    }

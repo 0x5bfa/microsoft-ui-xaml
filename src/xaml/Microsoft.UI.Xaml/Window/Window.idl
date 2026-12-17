@@ -1,0 +1,46 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("Content")]
+    unsealed runtimeclass Window
+    {
+        [method_name("CreateInstance")] Window();
+        Windows.Foundation.Rect Bounds{ get; };
+        Boolean Visible{ get; };
+        Microsoft.UI.Xaml.UIElement Content;
+        [deprecated("The CoreWindow property is deprecated and always returns null", deprecate, Microsoft.UI.Xaml.WinUIContract, 1)]
+        Windows.UI.Core.CoreWindow CoreWindow{ get; };
+        Microsoft.UI.Composition.Compositor Compositor{ get; };
+        [deprecated("The Dispatcher property is deprecated and always returns null", deprecate, Microsoft.UI.Xaml.WinUIContract, 1)]
+        Windows.UI.Core.CoreDispatcher Dispatcher{ get; };
+        Microsoft.UI.Dispatching.DispatcherQueue DispatcherQueue{ get; };
+        String Title;
+        Boolean ExtendsContentIntoTitleBar;
+        event Windows.Foundation.TypedEventHandler<Object,Microsoft.UI.Xaml.WindowActivatedEventArgs> Activated;
+        event Windows.Foundation.TypedEventHandler<Object,Microsoft.UI.Xaml.WindowEventArgs> Closed;
+        event Windows.Foundation.TypedEventHandler<Object,Microsoft.UI.Xaml.WindowSizeChangedEventArgs> SizeChanged;
+        event Windows.Foundation.TypedEventHandler<Object,Microsoft.UI.Xaml.WindowVisibilityChangedEventArgs> VisibilityChanged;
+        void Activate();
+        void Close();
+        void SetTitleBar(Microsoft.UI.Xaml.UIElement titleBar);
+        [deprecated("Window.Current is deprecated and always returns null in WinUI Desktop apps. For alternate ways to track instances of Window in your app code, visit https://aka.ms/win.current.alt", deprecate, Microsoft.UI.Xaml.WinUIContract, 1)]
+        static Microsoft.UI.Xaml.Window Current{ get; };
+
+        [contract(Microsoft.UI.Xaml.WinUIContract, 4)]
+        {
+            Microsoft.UI.Xaml.Media.SystemBackdrop SystemBackdrop;
+            Microsoft.UI.Windowing.AppWindow AppWindow{ get; };
+        }
+
+        [contract(Microsoft.UI.Xaml.WinUIContract, 12)]
+        [feature(Feature_ExperimentalApi)]
+        [interface_name("Microsoft.UI.Xaml.IWindowFeature_ExperimentalApi")]
+        {
+            Double Width;
+            Double Height;
+            Double MinWidth;
+            Double MinHeight;
+            Double MaxWidth;
+            Double MaxHeight;
+            String PlacementId;
+        }
+    };

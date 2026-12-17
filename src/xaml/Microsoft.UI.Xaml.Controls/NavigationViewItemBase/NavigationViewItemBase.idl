@@ -1,0 +1,14 @@
+[MUX_PUBLIC]
+[webhosthidden]
+[MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
+[default_interface]
+unsealed runtimeclass NavigationViewItemBase : Microsoft.UI.Xaml.Controls.ContentControl
+{
+    [MUX_PUBLIC]
+    {
+        [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+        Boolean IsSelected{ get; set; };
+
+        static Microsoft.UI.Xaml.DependencyProperty IsSelectedProperty { get; };
+    }
+}

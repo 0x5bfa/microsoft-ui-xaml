@@ -1,4 +1,4 @@
-﻿namespace MU_PRIVATE_CONTROLS_NAMESPACE
+namespace MU_PRIVATE_CONTROLS_NAMESPACE
 {
 
 [MUX_PREVIEW]
@@ -10,12 +10,7 @@ enum ButtonInteractionInvokeMode
     Hover = 2,
 };
 
-[MUX_PREVIEW]
-[webhosthidden]
-runtimeclass ButtonInteractionInvokedEventArgs
-{
-    Microsoft.UI.Xaml.UIElement Target { get; };
-}
+#include "ButtonInteractionInvokedEventArgs.idl"
 
 [MUX_PREVIEW]
 [webhosthidden]

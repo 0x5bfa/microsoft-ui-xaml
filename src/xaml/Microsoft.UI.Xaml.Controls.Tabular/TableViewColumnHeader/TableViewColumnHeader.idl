@@ -1,0 +1,6 @@
+[MUX_PREVIEW]
+[webhosthidden]
+runtimeclass TableViewColumnHeader : Microsoft.UI.Xaml.Controls.ContentControl
+{
+    TableViewColumn Column { get; };
+}

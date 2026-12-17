@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass DragDeltaEventArgs
+        : Microsoft.UI.Xaml.RoutedEventArgs
+    {
+        [method_name("CreateInstanceWithHorizontalChangeAndVerticalChange")] DragDeltaEventArgs(Double horizontalChange, Double verticalChange);
+        Double HorizontalChange{ get; };
+        Double VerticalChange{ get; };
+    };

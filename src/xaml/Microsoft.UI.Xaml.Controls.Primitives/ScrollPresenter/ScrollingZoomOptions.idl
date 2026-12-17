@@ -1,0 +1,12 @@
+[MUX_PUBLIC_V5]
+[webhosthidden]
+[marshaling_behavior(agile)]
+[threading(both)]
+unsealed runtimeclass ScrollingZoomOptions
+{
+    ScrollingZoomOptions(ScrollingAnimationMode animationMode);
+    ScrollingZoomOptions(ScrollingAnimationMode animationMode, ScrollingSnapPointsMode snapPointsMode);
+
+    ScrollingAnimationMode AnimationMode { get; set; };
+    ScrollingSnapPointsMode SnapPointsMode { get; set; };
+}

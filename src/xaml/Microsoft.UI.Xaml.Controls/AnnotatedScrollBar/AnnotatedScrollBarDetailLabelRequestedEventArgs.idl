@@ -1,0 +1,7 @@
+[MUX_PUBLIC_V5]
+[webhosthidden]
+runtimeclass AnnotatedScrollBarDetailLabelRequestedEventArgs
+{
+    Object Content{ get; set; };
+    Double ScrollOffset{ get; };
+}

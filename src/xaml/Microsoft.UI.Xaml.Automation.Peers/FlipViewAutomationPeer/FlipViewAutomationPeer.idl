@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    unsealed runtimeclass FlipViewAutomationPeer
+        : Microsoft.UI.Xaml.Automation.Peers.SelectorAutomationPeer
+    {
+        [method_name("CreateInstanceWithOwner")] FlipViewAutomationPeer(Microsoft.UI.Xaml.Controls.FlipView owner);
+    };

@@ -1,0 +1,8 @@
+[MUX_PUBLIC]
+[webhosthidden]
+[MUX_PROPERTY_NEEDS_DP_FIELD]
+runtimeclass PersonPictureTemplateSettings : Microsoft.UI.Xaml.DependencyObject
+{
+    String ActualInitials { get; };
+    Microsoft.UI.Xaml.Media.ImageBrush ActualImageBrush { get; };
+}

@@ -1,0 +1,15 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass DrillOutThemeAnimation
+        : Microsoft.UI.Xaml.Media.Animation.Timeline
+    {
+        DrillOutThemeAnimation();
+        String EntranceTargetName;
+        Microsoft.UI.Xaml.DependencyObject EntranceTarget;
+        String ExitTargetName;
+        Microsoft.UI.Xaml.DependencyObject ExitTarget;
+        static Microsoft.UI.Xaml.DependencyProperty EntranceTargetNameProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty EntranceTargetProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ExitTargetNameProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ExitTargetProperty{ get; };
+    };

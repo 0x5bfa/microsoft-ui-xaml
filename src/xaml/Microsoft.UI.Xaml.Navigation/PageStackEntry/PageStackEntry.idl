@@ -1,0 +1,11 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass PageStackEntry
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        [method_name("CreateInstance")] PageStackEntry(Windows.UI.Xaml.Interop.TypeName sourcePageType, Object parameter, Microsoft.UI.Xaml.Media.Animation.NavigationTransitionInfo navigationTransitionInfo);
+        Windows.UI.Xaml.Interop.TypeName SourcePageType{ get; };
+        Object Parameter{ get; };
+        Microsoft.UI.Xaml.Media.Animation.NavigationTransitionInfo NavigationTransitionInfo{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SourcePageTypeProperty{ get; };
+    };

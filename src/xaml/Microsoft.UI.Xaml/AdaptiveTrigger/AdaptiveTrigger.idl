@@ -1,0 +1,11 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass AdaptiveTrigger
+        : Microsoft.UI.Xaml.StateTriggerBase
+    {
+        [method_name("CreateInstance")] AdaptiveTrigger();
+        Double MinWindowWidth;
+        Double MinWindowHeight;
+        static Microsoft.UI.Xaml.DependencyProperty MinWindowWidthProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty MinWindowHeightProperty{ get; };
+    };

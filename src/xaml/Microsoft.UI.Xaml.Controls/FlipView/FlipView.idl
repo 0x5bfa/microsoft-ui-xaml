@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass FlipView
+        : Microsoft.UI.Xaml.Controls.Primitives.Selector
+    {
+        [method_name("CreateInstance")] FlipView();
+        Boolean UseTouchAnimationsForAllNavigation;
+        static Microsoft.UI.Xaml.DependencyProperty UseTouchAnimationsForAllNavigationProperty{ get; };
+    };

@@ -1,0 +1,6 @@
+[MUX_PUBLIC_V5]
+[webhosthidden]
+runtimeclass ItemsViewItemInvokedEventArgs
+{
+    Object InvokedItem{ get; };
+}

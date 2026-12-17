@@ -1,0 +1,8 @@
+[MUX_PUBLIC]
+[webhosthidden]
+runtimeclass TabViewTabDragCompletedEventArgs
+{
+    Windows.ApplicationModel.DataTransfer.DataPackageOperation DropResult { get; };
+    Object Item { get; };
+    TabViewItem Tab { get; };
+}

@@ -1,0 +1,11 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass ItemAutomationPeer
+        : Microsoft.UI.Xaml.Automation.Peers.AutomationPeer
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.Automation.Provider.IVirtualizedItemProvider
+    {
+        [method_name("CreateInstanceWithParentAndItem")] ItemAutomationPeer(Object item, Microsoft.UI.Xaml.Automation.Peers.ItemsControlAutomationPeer parent);
+        Object Item{ get; };
+        Microsoft.UI.Xaml.Automation.Peers.ItemsControlAutomationPeer ItemsControlAutomationPeer{ get; };
+    };

@@ -1,0 +1,11 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass AnnotationPatternIdentifiers
+    {
+        static Microsoft.UI.Xaml.Automation.AutomationProperty AnnotationTypeIdProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty AnnotationTypeNameProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty AuthorProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty DateTimeProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty TargetProperty{ get; };
+    };

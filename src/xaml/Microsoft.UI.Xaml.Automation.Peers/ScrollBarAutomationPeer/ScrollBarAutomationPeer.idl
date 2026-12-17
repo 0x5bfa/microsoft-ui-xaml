@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    unsealed runtimeclass ScrollBarAutomationPeer
+        : Microsoft.UI.Xaml.Automation.Peers.RangeBaseAutomationPeer
+    {
+        [method_name("CreateInstanceWithOwner")] ScrollBarAutomationPeer(Microsoft.UI.Xaml.Controls.Primitives.ScrollBar owner);
+    };

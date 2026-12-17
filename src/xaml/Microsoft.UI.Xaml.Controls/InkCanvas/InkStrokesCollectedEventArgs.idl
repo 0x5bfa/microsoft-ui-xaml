@@ -1,0 +1,5 @@
+    [MUX_PREVIEW]
+    runtimeclass InkStrokesCollectedEventArgs
+    {
+        Windows.Foundation.Collections.IVectorView<Windows.UI.Input.Inking.InkStroke> Strokes{ get; };
+    }

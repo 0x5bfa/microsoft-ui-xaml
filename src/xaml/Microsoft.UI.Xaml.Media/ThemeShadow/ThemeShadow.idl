@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass ThemeShadow
+        : Microsoft.UI.Xaml.Media.Shadow
+    {
+        [method_name("CreateInstance")] ThemeShadow();
+        Microsoft.UI.Xaml.UIElementWeakCollection Receivers{ get; };
+    };

@@ -1,4 +1,4 @@
-﻿namespace MU_XC_NAMESPACE
+namespace MU_XC_NAMESPACE
 {
 
 [MUX_PUBLIC]
@@ -18,13 +18,7 @@ enum NumberBoxValidationMode
     Disabled
 };
 
-[MUX_PUBLIC]
-[webhosthidden]
-runtimeclass NumberBoxValueChangedEventArgs
-{
-    Double OldValue{ get; };
-    Double NewValue{ get; };
-};
+#include "NumberBoxValueChangedEventArgs.idl"
 
 [MUX_PUBLIC]
 [webhosthidden]
@@ -140,11 +134,6 @@ unsealed runtimeclass NumberBox : Microsoft.UI.Xaml.Controls.Control
 namespace MU_XAP_NAMESPACE
 {
 
-[MUX_PUBLIC]
-[webhosthidden]
-unsealed runtimeclass NumberBoxAutomationPeer : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer
-{
-    NumberBoxAutomationPeer(MU_XC_NAMESPACE.NumberBox owner);
-}
+#include "../../Microsoft.UI.Xaml.Automation.Peers/NumberBoxAutomationPeer/NumberBoxAutomationPeer.idl"
 
 }

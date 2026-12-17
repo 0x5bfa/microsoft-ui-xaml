@@ -1,0 +1,18 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.Documents.IBlockFactory")]
+    unsealed runtimeclass Block
+        : Microsoft.UI.Xaml.Documents.TextElement
+    {
+        [method_name("CreateInstance")] protected Block();
+        Microsoft.UI.Xaml.TextAlignment TextAlignment;
+        Microsoft.UI.Xaml.TextAlignment HorizontalTextAlignment;
+        Double LineHeight;
+        Microsoft.UI.Xaml.LineStackingStrategy LineStackingStrategy;
+        Microsoft.UI.Xaml.Thickness Margin;
+        static Microsoft.UI.Xaml.DependencyProperty TextAlignmentProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty HorizontalTextAlignmentProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty LineHeightProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty LineStackingStrategyProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty MarginProperty{ get; };
+    };

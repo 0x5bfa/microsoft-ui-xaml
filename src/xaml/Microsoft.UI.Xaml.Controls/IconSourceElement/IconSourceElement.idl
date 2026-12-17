@@ -1,0 +1,10 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("IconSource")]
+    unsealed runtimeclass IconSourceElement
+        : Microsoft.UI.Xaml.Controls.IconElement
+    {
+        [method_name("CreateInstance")] IconSourceElement();
+        Microsoft.UI.Xaml.Controls.IconSource IconSource;
+        static Microsoft.UI.Xaml.DependencyProperty IconSourceProperty{ get; };
+    };

@@ -1,0 +1,52 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [inputproperty("Text")]
+    unsealed runtimeclass ComboBox
+        : Microsoft.UI.Xaml.Controls.Primitives.Selector
+    {
+        [method_name("CreateInstance")] ComboBox();
+        Boolean IsDropDownOpen;
+        Boolean IsEditable;
+        Boolean IsSelectionBoxHighlighted{ get; };
+        Double MaxDropDownHeight;
+        Object SelectionBoxItem{ get; };
+        Microsoft.UI.Xaml.DataTemplate SelectionBoxItemTemplate{ get; };
+        Microsoft.UI.Xaml.Controls.Primitives.ComboBoxTemplateSettings TemplateSettings{ get; };
+        Object Header;
+        Microsoft.UI.Xaml.DataTemplate HeaderTemplate;
+        String PlaceholderText;
+        Microsoft.UI.Xaml.Controls.LightDismissOverlayMode LightDismissOverlayMode;
+        Boolean IsTextSearchEnabled;
+        Microsoft.UI.Xaml.Controls.ComboBoxSelectionChangedTrigger SelectionChangedTrigger;
+        Microsoft.UI.Xaml.Media.Brush PlaceholderForeground;
+        String Text;
+        Microsoft.UI.Xaml.Style TextBoxStyle;
+        Object Description;
+        event Windows.Foundation.EventHandler<Object> DropDownClosed;
+        event Windows.Foundation.EventHandler<Object> DropDownOpened;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.ComboBox,Microsoft.UI.Xaml.Controls.ComboBoxTextSubmittedEventArgs> TextSubmitted;
+        static Microsoft.UI.Xaml.DependencyProperty IsEditableProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsDropDownOpenProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty MaxDropDownHeightProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty HeaderProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty HeaderTemplateProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty PlaceholderTextProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty LightDismissOverlayModeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsTextSearchEnabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SelectionChangedTriggerProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty PlaceholderForegroundProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty TextProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty TextBoxStyleProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty DescriptionProperty{ get; };
+        overridable void OnDropDownClosed(Object e);
+        overridable void OnDropDownOpened(Object e);
+
+        [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        [feature(Feature_HeaderPlacement)]
+        [static_name("Microsoft.UI.Xaml.Controls.IComboBoxStaticsFeature_HeaderPlacement")]
+        [interface_name("Microsoft.UI.Xaml.Controls.IComboBoxFeature_HeaderPlacement")]
+        {
+            Microsoft.UI.Xaml.Controls.ControlHeaderPlacement HeaderPlacement;
+            static Microsoft.UI.Xaml.DependencyProperty HeaderPlacementProperty{ get; };
+        }
+    };

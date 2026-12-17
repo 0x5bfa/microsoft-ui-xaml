@@ -1,0 +1,17 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass DoubleAnimation
+        : Microsoft.UI.Xaml.Media.Animation.Timeline
+    {
+        DoubleAnimation();
+        Windows.Foundation.IReference<Double> From;
+        Windows.Foundation.IReference<Double> To;
+        Windows.Foundation.IReference<Double> By;
+        Microsoft.UI.Xaml.Media.Animation.EasingFunctionBase EasingFunction;
+        Boolean EnableDependentAnimation;
+        static Microsoft.UI.Xaml.DependencyProperty FromProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ToProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ByProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty EasingFunctionProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty EnableDependentAnimationProperty{ get; };
+    };

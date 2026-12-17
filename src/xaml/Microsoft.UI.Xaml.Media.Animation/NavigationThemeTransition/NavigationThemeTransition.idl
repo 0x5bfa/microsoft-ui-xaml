@@ -1,0 +1,10 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("DefaultNavigationTransitionInfo")]
+    runtimeclass NavigationThemeTransition
+        : Microsoft.UI.Xaml.Media.Animation.Transition
+    {
+        NavigationThemeTransition();
+        Microsoft.UI.Xaml.Media.Animation.NavigationTransitionInfo DefaultNavigationTransitionInfo;
+        static Microsoft.UI.Xaml.DependencyProperty DefaultNavigationTransitionInfoProperty{ get; };
+    };

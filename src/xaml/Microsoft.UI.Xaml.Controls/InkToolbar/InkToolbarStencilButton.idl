@@ -1,0 +1,20 @@
+    [MUX_PREVIEW]
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    [MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
+    unsealed runtimeclass InkToolbarStencilButton
+        : Microsoft.UI.Xaml.Controls.InkToolbarMenuButton
+    {
+        [method_name("CreateInstance")] InkToolbarStencilButton();
+        Windows.UI.Input.Inking.InkPresenterRuler Ruler{ get; };
+        Windows.UI.Input.Inking.InkPresenterProtractor Protractor{ get; };
+        Microsoft.UI.Xaml.Controls.InkToolbarStencilKind SelectedStencil;
+        [MUX_DEFAULT_VALUE("true")]
+        Boolean IsRulerItemVisible;
+        [MUX_DEFAULT_VALUE("true")]
+        Boolean IsProtractorItemVisible;
+        static Microsoft.UI.Xaml.DependencyProperty RulerProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ProtractorProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SelectedStencilProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsRulerItemVisibleProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsProtractorItemVisibleProperty{ get; };
+    };

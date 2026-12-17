@@ -1,0 +1,17 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass PointAnimation
+        : Microsoft.UI.Xaml.Media.Animation.Timeline
+    {
+        PointAnimation();
+        Windows.Foundation.IReference<Windows.Foundation.Point> From;
+        Windows.Foundation.IReference<Windows.Foundation.Point> To;
+        Windows.Foundation.IReference<Windows.Foundation.Point> By;
+        Microsoft.UI.Xaml.Media.Animation.EasingFunctionBase EasingFunction;
+        Boolean EnableDependentAnimation;
+        static Microsoft.UI.Xaml.DependencyProperty FromProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ToProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ByProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty EasingFunctionProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty EnableDependentAnimationProperty{ get; };
+    };

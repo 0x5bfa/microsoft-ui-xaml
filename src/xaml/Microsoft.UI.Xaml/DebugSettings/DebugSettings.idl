@@ -1,0 +1,22 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass DebugSettings
+    {
+        Boolean EnableFrameRateCounter;
+        Boolean IsBindingTracingEnabled;
+        Boolean IsTextPerformanceVisualizationEnabled;
+        Boolean FailFastOnErrors;
+        event Microsoft.UI.Xaml.BindingFailedEventHandler BindingFailed;
+
+        [contract(Microsoft.UI.Xaml.WinUIContract, 4)]
+        {
+            Boolean IsXamlResourceReferenceTracingEnabled;
+            event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.DebugSettings,Microsoft.UI.Xaml.XamlResourceReferenceFailedEventArgs> XamlResourceReferenceFailed;
+        }
+
+        [contract(Microsoft.UI.Xaml.WinUIContract, 6)]
+        {
+            Microsoft.UI.Xaml.LayoutCycleTracingLevel LayoutCycleTracingLevel;
+            Microsoft.UI.Xaml.LayoutCycleDebugBreakLevel LayoutCycleDebugBreakLevel;
+        }
+    };

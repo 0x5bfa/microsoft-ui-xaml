@@ -1,0 +1,14 @@
+[MUX_PUBLIC_V6]
+[webhosthidden]
+[MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+[MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
+unsealed runtimeclass SelectorBarItem : ItemContainer
+{
+    SelectorBarItem();
+
+    String Text{ get; set; };
+    IconElement Icon{ get; set; };
+
+    static Microsoft.UI.Xaml.DependencyProperty TextProperty{ get; };
+    static Microsoft.UI.Xaml.DependencyProperty IconProperty{ get; };
+}

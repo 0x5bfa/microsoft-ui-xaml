@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.Media.Imaging.IXamlRenderingBackgroundTaskFactory")]
+    [default_interface]
+    unsealed runtimeclass XamlRenderingBackgroundTask
+    {
+        [method_name("CreateInstance")] protected XamlRenderingBackgroundTask();
+        overridable void OnRun(Windows.ApplicationModel.Background.IBackgroundTaskInstance taskInstance);
+    };

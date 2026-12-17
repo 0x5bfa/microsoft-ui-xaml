@@ -1,0 +1,14 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.Media.ITileBrushFactory")]
+    unsealed runtimeclass TileBrush
+        : Microsoft.UI.Xaml.Media.Brush
+    {
+        [method_name("CreateInstance")] protected TileBrush();
+        Microsoft.UI.Xaml.Media.AlignmentX AlignmentX;
+        Microsoft.UI.Xaml.Media.AlignmentY AlignmentY;
+        Microsoft.UI.Xaml.Media.Stretch Stretch;
+        static Microsoft.UI.Xaml.DependencyProperty AlignmentXProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty AlignmentYProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty StretchProperty{ get; };
+    };

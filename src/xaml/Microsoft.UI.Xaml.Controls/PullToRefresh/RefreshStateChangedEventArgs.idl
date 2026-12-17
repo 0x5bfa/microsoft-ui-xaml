@@ -1,0 +1,7 @@
+[MUX_PUBLIC]
+[webhosthidden]
+runtimeclass RefreshStateChangedEventArgs
+{
+    RefreshVisualizerState OldState { get; };
+    RefreshVisualizerState NewState { get; };
+}

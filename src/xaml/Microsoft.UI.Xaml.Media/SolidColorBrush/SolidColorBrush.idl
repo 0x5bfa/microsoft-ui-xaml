@@ -1,0 +1,12 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("Color")]
+    runtimeclass SolidColorBrush
+        : Microsoft.UI.Xaml.Media.Brush
+    {
+        SolidColorBrush();
+        [method_name("CreateInstanceWithColor")] SolidColorBrush(Windows.UI.Color color);
+        Windows.UI.Color Color;
+        [independentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty ColorProperty{ get; };
+    };

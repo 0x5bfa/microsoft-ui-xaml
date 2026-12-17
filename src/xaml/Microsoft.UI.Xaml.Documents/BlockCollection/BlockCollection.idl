@@ -1,0 +1,6 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass BlockCollection
+        :[default] Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.Documents.Block>
+    {
+    };

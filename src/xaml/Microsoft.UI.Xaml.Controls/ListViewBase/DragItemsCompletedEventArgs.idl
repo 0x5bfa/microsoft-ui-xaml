@@ -1,0 +1,7 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass DragItemsCompletedEventArgs
+    {
+        Windows.Foundation.Collections.IVectorView<Object> Items{ get; };
+        Windows.ApplicationModel.DataTransfer.DataPackageOperation DropResult{ get; };
+    };

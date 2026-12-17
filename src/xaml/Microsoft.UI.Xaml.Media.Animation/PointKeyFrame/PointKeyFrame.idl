@@ -1,0 +1,12 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.Media.Animation.IPointKeyFrameFactory")]
+    unsealed runtimeclass PointKeyFrame
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        [method_name("CreateInstance")] protected PointKeyFrame();
+        Windows.Foundation.Point Value;
+        Microsoft.UI.Xaml.Media.Animation.KeyTime KeyTime;
+        static Microsoft.UI.Xaml.DependencyProperty ValueProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty KeyTimeProperty{ get; };
+    };

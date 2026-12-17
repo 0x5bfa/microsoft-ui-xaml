@@ -1,0 +1,6 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass RowDefinitionCollection
+        :[default] Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.Controls.RowDefinition>
+    {
+    };

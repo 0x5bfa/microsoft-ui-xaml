@@ -1,0 +1,14 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("Setters")]
+    runtimeclass Style
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        Style();
+        [method_name("CreateInstance")] Style(Windows.UI.Xaml.Interop.TypeName targetType);
+        Boolean IsSealed{ get; };
+        Microsoft.UI.Xaml.SetterBaseCollection Setters{ get; };
+        Windows.UI.Xaml.Interop.TypeName TargetType;
+        Microsoft.UI.Xaml.Style BasedOn;
+        void Seal();
+    };

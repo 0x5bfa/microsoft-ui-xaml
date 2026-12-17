@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    unsealed runtimeclass SliderAutomationPeer
+        : Microsoft.UI.Xaml.Automation.Peers.RangeBaseAutomationPeer
+    {
+        [method_name("CreateInstanceWithOwner")] SliderAutomationPeer(Microsoft.UI.Xaml.Controls.Slider owner);
+    };

@@ -1,0 +1,11 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("Inlines")]
+    runtimeclass Paragraph
+        : Microsoft.UI.Xaml.Documents.Block
+    {
+        Paragraph();
+        Microsoft.UI.Xaml.Documents.InlineCollection Inlines{ get; };
+        Double TextIndent;
+        static Microsoft.UI.Xaml.DependencyProperty TextIndentProperty{ get; };
+    };

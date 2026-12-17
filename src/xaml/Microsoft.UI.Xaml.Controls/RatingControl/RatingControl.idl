@@ -1,54 +1,11 @@
-﻿namespace MU_XC_NAMESPACE
+namespace MU_XC_NAMESPACE
 {
 
-[MUX_PUBLIC]
-[webhosthidden]
-unsealed runtimeclass RatingItemInfo : Microsoft.UI.Xaml.DependencyObject
-{
-    RatingItemInfo();
-}
+#include "../RatingItemInfo/RatingItemInfo.idl"
 
-[MUX_PUBLIC]
-[webhosthidden]
-unsealed runtimeclass RatingItemFontInfo : RatingItemInfo
-{
-    RatingItemFontInfo();
+#include "../RatingItemFontInfo/RatingItemFontInfo.idl"
 
-    String DisabledGlyph { get; set; };
-    String Glyph { get; set; };
-    String PointerOverGlyph { get; set; };
-    String PointerOverPlaceholderGlyph { get; set; };
-    String PlaceholderGlyph { get; set; };
-    String UnsetGlyph { get; set; };
-
-    static Microsoft.UI.Xaml.DependencyProperty DisabledGlyphProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty GlyphProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty PlaceholderGlyphProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty PointerOverGlyphProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty PointerOverPlaceholderGlyphProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty UnsetGlyphProperty { get; };
-}
-
-[MUX_PUBLIC]
-[webhosthidden]
-unsealed runtimeclass RatingItemImageInfo : RatingItemInfo
-{
-    RatingItemImageInfo();
-
-    Microsoft.UI.Xaml.Media.ImageSource DisabledImage { get; set; };
-    Microsoft.UI.Xaml.Media.ImageSource Image { get; set; };
-    Microsoft.UI.Xaml.Media.ImageSource PlaceholderImage { get; set; };
-    Microsoft.UI.Xaml.Media.ImageSource PointerOverImage { get; set; };
-    Microsoft.UI.Xaml.Media.ImageSource PointerOverPlaceholderImage { get; set; };
-    Microsoft.UI.Xaml.Media.ImageSource UnsetImage { get; set; };
-
-    static Microsoft.UI.Xaml.DependencyProperty DisabledImageProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty ImageProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty PlaceholderImageProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty PointerOverImageProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty PointerOverPlaceholderImageProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty UnsetImageProperty { get; };
-}
+#include "../RatingItemImageInfo/RatingItemImageInfo.idl"
 
 [MUX_PUBLIC]
 [webhosthidden]

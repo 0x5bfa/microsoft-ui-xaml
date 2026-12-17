@@ -1,4 +1,4 @@
-﻿namespace MU_PRIVATE_CONTROLS_NAMESPACE
+namespace MU_PRIVATE_CONTROLS_NAMESPACE
 {
 
 [MUX_INTERNAL]
@@ -10,29 +10,11 @@ enum ScrollPresenterViewChangeResult
     Ignored = 2,
 };
 
-[MUX_INTERNAL]
-[webhosthidden]
-runtimeclass ScrollPresenterTestHooksAnchorEvaluatedEventArgs
-{
-    Double ViewportAnchorPointHorizontalOffset { get; };
-    Double ViewportAnchorPointVerticalOffset { get; };
-    Microsoft.UI.Xaml.UIElement AnchorElement { get; };
-}
+#include "ScrollPresenterTestHooksAnchorEvaluatedEventArgs.idl"
 
-[MUX_INTERNAL]
-[webhosthidden]
-runtimeclass ScrollPresenterTestHooksInteractionSourcesChangedEventArgs
-{
-    Microsoft.UI.Composition.Interactions.CompositionInteractionSourceCollection InteractionSources { get; };
-}
+#include "ScrollPresenterTestHooksInteractionSourcesChangedEventArgs.idl"
 
-[MUX_INTERNAL]
-[webhosthidden]
-runtimeclass ScrollPresenterTestHooksExpressionAnimationStatusChangedEventArgs
-{
-    Boolean IsExpressionAnimationStarted { get; };
-    String PropertyName{ get; };
-}
+#include "ScrollPresenterTestHooksExpressionAnimationStatusChangedEventArgs.idl"
 
 [MUX_INTERNAL]
 [default_interface]

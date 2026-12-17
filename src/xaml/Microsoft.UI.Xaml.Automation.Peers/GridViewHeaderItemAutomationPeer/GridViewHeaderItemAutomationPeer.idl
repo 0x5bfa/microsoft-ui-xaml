@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    unsealed runtimeclass GridViewHeaderItemAutomationPeer
+        : Microsoft.UI.Xaml.Automation.Peers.ListViewBaseHeaderItemAutomationPeer
+    {
+        [method_name("CreateInstanceWithOwner")] GridViewHeaderItemAutomationPeer(Microsoft.UI.Xaml.Controls.GridViewHeaderItem owner);
+    };

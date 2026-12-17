@@ -1,0 +1,13 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass JumpListItemForegroundConverter
+        : Microsoft.UI.Xaml.DependencyObject
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.Data.IValueConverter
+    {
+        JumpListItemForegroundConverter();
+        Microsoft.UI.Xaml.Media.Brush Enabled;
+        Microsoft.UI.Xaml.Media.Brush Disabled;
+        static Microsoft.UI.Xaml.DependencyProperty EnabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty DisabledProperty{ get; };
+    };

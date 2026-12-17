@@ -1,0 +1,13 @@
+[MUX_PREVIEW]
+[webhosthidden]
+runtimeclass TableViewGroupInfo : Microsoft.UI.Xaml.Data.INotifyPropertyChanged
+{
+    Object Key { get; };
+    Int32 ItemCount { get; };
+    Boolean IsExpandable { get; };
+    Boolean IsExpanded { get; };
+    String KeyText { get; };
+    String ItemCountText { get; };
+    Int32 Level { get; };
+    Object Group { get; };
+}

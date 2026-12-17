@@ -1,0 +1,13 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass PropertyMetadata
+    {
+        [method_name("CreateInstanceWithDefaultValue")] PropertyMetadata(Object defaultValue);
+        [method_name("CreateInstanceWithDefaultValueAndCallback")] PropertyMetadata(Object defaultValue, Microsoft.UI.Xaml.PropertyChangedCallback propertyChangedCallback);
+        Object DefaultValue{ get; };
+        Microsoft.UI.Xaml.CreateDefaultValueCallback CreateDefaultValueCallback{ get; };
+        [method_name("CreateWithDefaultValue"), default_overload] static Microsoft.UI.Xaml.PropertyMetadata Create(Object defaultValue);
+        [method_name("CreateWithDefaultValueAndCallback"), default_overload] static Microsoft.UI.Xaml.PropertyMetadata Create(Object defaultValue, Microsoft.UI.Xaml.PropertyChangedCallback propertyChangedCallback);
+        [method_name("CreateWithFactory")] static Microsoft.UI.Xaml.PropertyMetadata Create(Microsoft.UI.Xaml.CreateDefaultValueCallback createDefaultValueCallback);
+        [method_name("CreateWithFactoryAndCallback")] static Microsoft.UI.Xaml.PropertyMetadata Create(Microsoft.UI.Xaml.CreateDefaultValueCallback createDefaultValueCallback, Microsoft.UI.Xaml.PropertyChangedCallback propertyChangedCallback);
+    };

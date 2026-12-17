@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass DatePickerFlyoutPresenter
+        : Microsoft.UI.Xaml.Controls.Control
+    {
+        Boolean IsDefaultShadowEnabled;
+        static Microsoft.UI.Xaml.DependencyProperty IsDefaultShadowEnabledProperty{ get; };
+    };

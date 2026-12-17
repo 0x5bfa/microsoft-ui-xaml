@@ -1,0 +1,7 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass RoutedEventArgs
+    {
+        [method_name("CreateInstance")] RoutedEventArgs();
+        Object OriginalSource{ get; };
+    };

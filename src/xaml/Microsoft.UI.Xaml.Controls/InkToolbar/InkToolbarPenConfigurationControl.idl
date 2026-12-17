@@ -1,0 +1,8 @@
+    [MUX_PREVIEW]
+    unsealed runtimeclass InkToolbarPenConfigurationControl
+        : Microsoft.UI.Xaml.Controls.Control
+    {
+        [method_name("CreateInstance")] InkToolbarPenConfigurationControl();
+        Microsoft.UI.Xaml.Controls.InkToolbarPenButton PenButton{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty PenButtonProperty{ get; };
+    };

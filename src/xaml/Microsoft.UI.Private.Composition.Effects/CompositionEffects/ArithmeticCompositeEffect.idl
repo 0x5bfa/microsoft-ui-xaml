@@ -1,0 +1,4 @@
+    runtimeclass ArithmeticCompositeEffect
+        : [default] IArithmeticCompositeEffect, Windows.Graphics.Effects.IGraphicsEffect
+    {
+    }

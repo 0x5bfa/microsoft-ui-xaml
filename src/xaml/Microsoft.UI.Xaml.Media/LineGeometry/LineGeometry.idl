@@ -1,0 +1,11 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass LineGeometry
+        : Microsoft.UI.Xaml.Media.Geometry
+    {
+        LineGeometry();
+        Windows.Foundation.Point StartPoint;
+        Windows.Foundation.Point EndPoint;
+        static Microsoft.UI.Xaml.DependencyProperty StartPointProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty EndPointProperty{ get; };
+    };

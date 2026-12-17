@@ -1,0 +1,4 @@
+    runtimeclass CompositeStepEffect
+        : [default] ICompositeStepEffect, Windows.Graphics.Effects.IGraphicsEffect
+    {
+    }

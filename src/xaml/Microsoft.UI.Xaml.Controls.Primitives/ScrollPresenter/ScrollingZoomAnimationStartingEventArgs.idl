@@ -1,0 +1,10 @@
+[MUX_PUBLIC_V5]
+[webhosthidden]
+runtimeclass ScrollingZoomAnimationStartingEventArgs
+{
+    Windows.Foundation.Numerics.Vector2 CenterPoint { get; };
+    Single StartZoomFactor { get; };
+    Single EndZoomFactor { get; };
+    Microsoft.UI.Composition.CompositionAnimation Animation { get; set; };
+    Int32 CorrelationId { get; };
+}

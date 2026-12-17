@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.Documents.IInlineFactory")]
+    [default_interface]
+    unsealed runtimeclass Inline
+        : Microsoft.UI.Xaml.Documents.TextElement
+    {
+        [method_name("CreateInstance")] protected Inline();
+    };

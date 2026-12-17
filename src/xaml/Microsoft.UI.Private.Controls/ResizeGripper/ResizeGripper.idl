@@ -1,24 +1,10 @@
-﻿// Do not move out of the private namespace: it, not [MUX_INTERNAL], keeps these types out of shipped winmds.
+// Do not move out of the private namespace: it, not [MUX_INTERNAL], keeps these types out of shipped winmds.
 namespace MU_PRIVATE_CONTROLS_NAMESPACE
 {
 
-[MUX_INTERNAL]
-[default_interface]
-[webhosthidden]
-runtimeclass ResizeGripperDragDeltaEventArgs
-{
-    Double Delta{ get; };
-    Double TotalDelta{ get; };
-}
+#include "ResizeGripperDragDeltaEventArgs.idl"
 
-[MUX_INTERNAL]
-[default_interface]
-[webhosthidden]
-runtimeclass ResizeGripperDragCompletedEventArgs
-{
-    Double TotalDelta{ get; };
-    Boolean Canceled{ get; };
-}
+#include "ResizeGripperDragCompletedEventArgs.idl"
 
 [MUX_INTERNAL]
 [webhosthidden]

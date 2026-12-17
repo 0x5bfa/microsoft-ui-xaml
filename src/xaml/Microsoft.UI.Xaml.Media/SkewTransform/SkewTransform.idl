@@ -1,0 +1,19 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass SkewTransform
+        : Microsoft.UI.Xaml.Media.Transform
+    {
+        SkewTransform();
+        Double CenterX;
+        Double CenterY;
+        Double AngleX;
+        Double AngleY;
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty CenterXProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty CenterYProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty AngleXProperty{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty AngleYProperty{ get; };
+    };

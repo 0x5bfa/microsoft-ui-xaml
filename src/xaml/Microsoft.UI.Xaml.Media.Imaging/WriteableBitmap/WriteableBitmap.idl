@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass WriteableBitmap
+        : Microsoft.UI.Xaml.Media.Imaging.BitmapSource
+    {
+        [method_name("CreateInstanceWithDimensions")] WriteableBitmap(Int32 pixelWidth, Int32 pixelHeight);
+        Windows.Storage.Streams.IBuffer PixelBuffer{ get; };
+        void Invalidate();
+    };

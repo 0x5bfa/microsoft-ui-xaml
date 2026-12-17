@@ -1,0 +1,6 @@
+[MUX_PREVIEW]
+[webhosthidden]
+runtimeclass ButtonInteractionInvokedEventArgs
+{
+    Microsoft.UI.Xaml.UIElement Target { get; };
+}

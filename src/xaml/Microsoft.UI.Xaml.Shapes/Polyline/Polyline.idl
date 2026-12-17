@@ -1,0 +1,11 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass Polyline
+        : Microsoft.UI.Xaml.Shapes.Shape
+    {
+        Polyline();
+        Microsoft.UI.Xaml.Media.FillRule FillRule;
+        Microsoft.UI.Xaml.Media.PointCollection Points;
+        static Microsoft.UI.Xaml.DependencyProperty FillRuleProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty PointsProperty{ get; };
+    };

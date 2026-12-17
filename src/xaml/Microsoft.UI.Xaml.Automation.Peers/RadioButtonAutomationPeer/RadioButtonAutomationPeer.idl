@@ -1,0 +1,10 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    unsealed runtimeclass RadioButtonAutomationPeer
+        : Microsoft.UI.Xaml.Automation.Peers.ToggleButtonAutomationPeer
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.Automation.Provider.ISelectionItemProvider
+    {
+        [method_name("CreateInstanceWithOwner")] RadioButtonAutomationPeer(Microsoft.UI.Xaml.Controls.RadioButton owner);
+    };

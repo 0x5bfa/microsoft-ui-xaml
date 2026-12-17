@@ -1,0 +1,15 @@
+    [contract(Microsoft.UI.Xaml.PrivateApiContract, 1)]
+    [webhosthidden]
+    runtimeclass SecondaryContentRelationship
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        void SetAuxiliaryDependencyPropertyHolder(Microsoft.UI.Xaml.DependencyObject auxiliaryDependencyPropertyHolder);
+        void PrepareForCurveUpdate();
+        void Apply();
+        void Remove();
+        void UpdateDependencyProperties();
+        static Microsoft.UI.Xaml.Internal.SecondaryContentRelationship CreateStickyHeaderRelationship(Microsoft.UI.Xaml.UIElement scrollViewer, Microsoft.UI.Xaml.UIElement panelObject, Microsoft.UI.Xaml.DependencyObject panelTransform, Microsoft.UI.Xaml.DependencyObject headerTransform, Double groupTopY, Double groupBottomY, Double headerHeight);
+        static Microsoft.UI.Xaml.Internal.SecondaryContentRelationship CreateClipTransformRelationship(Microsoft.UI.Xaml.UIElement scrollViewer, Microsoft.UI.Xaml.UIElement clipOwner, Microsoft.UI.Xaml.DependencyObject clipTransform, Double listExtentHeight, Double listViewportHeight);
+        static Microsoft.UI.Xaml.Internal.SecondaryContentRelationship CreateParallaxRelationship(Microsoft.UI.Xaml.UIElement scrollViewer, Microsoft.UI.Xaml.UIElement headerObject, Microsoft.UI.Xaml.DependencyObject headerTransform, Double[] primaryOffsets, Double[] secondaryOffsets);
+        static Microsoft.UI.Xaml.Internal.SecondaryContentRelationship CreateStaticElementRelationship(Microsoft.UI.Xaml.UIElement scrollViewer, Microsoft.UI.Xaml.UIElement staticElement, Microsoft.UI.Xaml.DependencyObject elementTransform, Boolean isHorizontallyStatic, Boolean isInverted);
+    };

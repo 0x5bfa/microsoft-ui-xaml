@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass RelativeSource
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        [method_name("CreateInstance")] RelativeSource();
+        Microsoft.UI.Xaml.Data.RelativeSourceMode Mode;
+    };

@@ -1,0 +1,14 @@
+namespace MU_XAP_NAMESPACE
+{
+    [MUX_PREVIEW]
+    unsealed runtimeclass InkToolbarAutomationPeer : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer
+    {
+        InkToolbarAutomationPeer(MU_XC_NAMESPACE.InkToolbar owner);
+    }
+
+#include "../InkToolbarToolButtonAutomationPeer/InkToolbarToolButtonAutomationPeer.idl"
+
+#include "../InkToolbarMenuButtonAutomationPeer/InkToolbarMenuButtonAutomationPeer.idl"
+
+#include "../InkToolbarFlyoutItemAutomationPeer/InkToolbarFlyoutItemAutomationPeer.idl"
+}

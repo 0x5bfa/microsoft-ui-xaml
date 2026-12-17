@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass PointerUpThemeAnimation
+        : Microsoft.UI.Xaml.Media.Animation.Timeline
+    {
+        PointerUpThemeAnimation();
+        String TargetName;
+        static Microsoft.UI.Xaml.DependencyProperty TargetNameProperty{ get; };
+    };

@@ -1,0 +1,12 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("Content")]
+    unsealed runtimeclass Flyout
+        : Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase
+    {
+        [method_name("CreateInstance")] Flyout();
+        Microsoft.UI.Xaml.UIElement Content;
+        Microsoft.UI.Xaml.Style FlyoutPresenterStyle;
+        static Microsoft.UI.Xaml.DependencyProperty ContentProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FlyoutPresenterStyleProperty{ get; };
+    };

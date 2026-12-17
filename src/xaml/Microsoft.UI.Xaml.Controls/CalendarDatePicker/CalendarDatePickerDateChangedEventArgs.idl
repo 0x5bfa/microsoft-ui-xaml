@@ -1,0 +1,7 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass CalendarDatePickerDateChangedEventArgs
+    {
+        Windows.Foundation.IReference<Windows.Foundation.DateTime> NewDate{ get; };
+        Windows.Foundation.IReference<Windows.Foundation.DateTime> OldDate{ get; };
+    };

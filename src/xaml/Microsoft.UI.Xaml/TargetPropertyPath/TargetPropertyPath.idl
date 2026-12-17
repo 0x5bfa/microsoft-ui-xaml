@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass TargetPropertyPath
+    {
+        TargetPropertyPath();
+        [method_name("CreateInstance")] TargetPropertyPath(Microsoft.UI.Xaml.DependencyProperty targetProperty);
+        Microsoft.UI.Xaml.PropertyPath Path;
+        Object Target;
+    };

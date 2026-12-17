@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    unsealed runtimeclass SurfaceImageSource
+        : Microsoft.UI.Xaml.Media.ImageSource
+    {
+        [method_name("CreateInstanceWithDimensions")] SurfaceImageSource(Int32 pixelWidth, Int32 pixelHeight);
+        [method_name("CreateInstanceWithDimensionsAndOpacity")] SurfaceImageSource(Int32 pixelWidth, Int32 pixelHeight, Boolean isOpaque);
+    };

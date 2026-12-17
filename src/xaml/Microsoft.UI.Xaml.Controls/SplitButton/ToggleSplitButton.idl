@@ -1,0 +1,14 @@
+[MUX_PUBLIC]
+[webhosthidden]
+[MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+[MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
+unsealed runtimeclass ToggleSplitButton : SplitButton
+{
+    ToggleSplitButton();
+
+    Boolean IsChecked{ get; set; };
+
+    event Windows.Foundation.TypedEventHandler<ToggleSplitButton, ToggleSplitButtonIsCheckedChangedEventArgs> IsCheckedChanged;
+
+    static Microsoft.UI.Xaml.DependencyProperty IsCheckedProperty{ get; };
+}

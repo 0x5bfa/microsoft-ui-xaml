@@ -1,0 +1,16 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    unsealed runtimeclass VisualStateManager
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        [method_name("CreateInstance")] VisualStateManager();
+        static Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.VisualStateGroup> GetVisualStateGroups(Microsoft.UI.Xaml.FrameworkElement obj);
+        static Microsoft.UI.Xaml.DependencyProperty CustomVisualStateManagerProperty{ get; };
+        static Microsoft.UI.Xaml.VisualStateManager GetCustomVisualStateManager(Microsoft.UI.Xaml.FrameworkElement obj);
+        static void SetCustomVisualStateManager(Microsoft.UI.Xaml.FrameworkElement obj, Microsoft.UI.Xaml.VisualStateManager value);
+        static Boolean GoToState(Microsoft.UI.Xaml.Controls.Control control, String stateName, Boolean useTransitions);
+        protected void RaiseCurrentStateChanging(Microsoft.UI.Xaml.VisualStateGroup stateGroup, Microsoft.UI.Xaml.VisualState oldState, Microsoft.UI.Xaml.VisualState newState, Microsoft.UI.Xaml.Controls.Control control);
+        protected void RaiseCurrentStateChanged(Microsoft.UI.Xaml.VisualStateGroup stateGroup, Microsoft.UI.Xaml.VisualState oldState, Microsoft.UI.Xaml.VisualState newState, Microsoft.UI.Xaml.Controls.Control control);
+        overridable Boolean GoToStateCore(Microsoft.UI.Xaml.Controls.Control control, Microsoft.UI.Xaml.FrameworkElement templateRoot, String stateName, Microsoft.UI.Xaml.VisualStateGroup group, Microsoft.UI.Xaml.VisualState state, Boolean useTransitions);
+    };

@@ -1,0 +1,7 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass DynamicOverflowItemsChangingEventArgs
+    {
+        DynamicOverflowItemsChangingEventArgs();
+        Microsoft.UI.Xaml.Controls.CommandBarDynamicOverflowAction Action{ get; };
+    };

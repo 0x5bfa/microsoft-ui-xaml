@@ -1,0 +1,12 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("Children")]
+    runtimeclass GeometryGroup
+        : Microsoft.UI.Xaml.Media.Geometry
+    {
+        GeometryGroup();
+        Microsoft.UI.Xaml.Media.FillRule FillRule;
+        Microsoft.UI.Xaml.Media.GeometryCollection Children;
+        static Microsoft.UI.Xaml.DependencyProperty FillRuleProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ChildrenProperty{ get; };
+    };

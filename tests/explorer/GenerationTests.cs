@@ -103,7 +103,9 @@ public sealed class GenerationTests
             StringAssert.StartsWith(unit, "#include \"Runtime.h\"");
             Assert.IsFalse(unit.Contains("WinUI.types.g.h", StringComparison.Ordinal));
         }
-        var implementations = string.Concat(units);
+        var fragmentNames = File.ReadLines(Path.Combine(Candidate, "mux", "WinUI.outputs"))
+            .Where(name => name.EndsWith(".factory.g.inl", StringComparison.Ordinal));
+        var implementations = string.Concat(units) + string.Concat(fragmentNames.Select(Generated));
         var functions = System.Text.RegularExpressions.Regex.Matches(implementations, @"IActivationFactory create_(\w+)\(\)")
             .Select(m => m.Groups[1].Value).ToArray();
         CollectionAssert.AreEquivalent(factories.Select(name => name.Replace('.', '_')).ToArray(), functions);
@@ -243,7 +245,9 @@ public sealed class GenerationTests
         foreach (var component in input.Components.Where(c => c.Implemented?.FirstOrDefault() == "@auto"))
         {
             var name = component.Name.Split('.')[^1];
-            StringAssert.Contains(Generated(component.Header), $"struct {name} : generated::{name}T<{name}>");
+            var stem = component.Name.StartsWith(input.Prefix + ".", StringComparison.Ordinal)
+                ? component.Name[(input.Prefix.Length + 1)..] : component.Name;
+            StringAssert.Contains(Generated(stem + ".mux.g.h"), $"struct {name} : generated::{name}T<{name}>");
         }
         var times = Snapshot(input.Output, times: true);
         run.Generate(input);

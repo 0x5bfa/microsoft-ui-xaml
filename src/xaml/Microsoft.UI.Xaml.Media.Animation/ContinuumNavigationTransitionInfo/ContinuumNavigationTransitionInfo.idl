@@ -1,0 +1,18 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass ContinuumNavigationTransitionInfo
+        : Microsoft.UI.Xaml.Media.Animation.NavigationTransitionInfo
+    {
+        ContinuumNavigationTransitionInfo();
+        Microsoft.UI.Xaml.UIElement ExitElement;
+        static Microsoft.UI.Xaml.DependencyProperty ExitElementProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsEntranceElementProperty{ get; };
+        static Boolean GetIsEntranceElement(Microsoft.UI.Xaml.UIElement element);
+        static void SetIsEntranceElement(Microsoft.UI.Xaml.UIElement element, Boolean value);
+        static Microsoft.UI.Xaml.DependencyProperty IsExitElementProperty{ get; };
+        static Boolean GetIsExitElement(Microsoft.UI.Xaml.UIElement element);
+        static void SetIsExitElement(Microsoft.UI.Xaml.UIElement element, Boolean value);
+        static Microsoft.UI.Xaml.DependencyProperty ExitElementContainerProperty{ get; };
+        static Boolean GetExitElementContainer(Microsoft.UI.Xaml.Controls.ListViewBase element);
+        static void SetExitElementContainer(Microsoft.UI.Xaml.Controls.ListViewBase element, Boolean value);
+    };

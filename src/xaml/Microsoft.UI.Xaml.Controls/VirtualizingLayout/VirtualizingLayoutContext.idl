@@ -1,0 +1,37 @@
+[MUX_PUBLIC]
+[webhosthidden]
+unsealed runtimeclass VirtualizingLayoutContext : LayoutContext
+{
+    VirtualizingLayoutContext();
+
+    Int32 ItemCount{ get; };
+    Object GetItemAt(Int32 index);
+
+    Windows.Foundation.Rect RealizationRect{ get; };
+
+    Microsoft.UI.Xaml.UIElement GetOrCreateElementAt(Int32 index);
+    Microsoft.UI.Xaml.UIElement GetOrCreateElementAt(Int32 index, ElementRealizationOptions options);
+    void RecycleElement(Microsoft.UI.Xaml.UIElement element);
+
+    Int32 RecommendedAnchorIndex{ get; };
+
+    Windows.Foundation.Point LayoutOrigin{ get; set; };
+
+    overridable Int32 ItemCountCore();
+    overridable Object GetItemAtCore(Int32 index);
+
+    overridable Windows.Foundation.Rect RealizationRectCore();
+
+    overridable Microsoft.UI.Xaml.UIElement GetOrCreateElementAtCore(Int32 index, ElementRealizationOptions options);
+    overridable void RecycleElementCore(Microsoft.UI.Xaml.UIElement element);
+
+    overridable Int32 RecommendedAnchorIndexCore{ get; };
+
+    overridable Windows.Foundation.Point LayoutOriginCore{ get; set; };
+
+    [MUX_PUBLIC_V5]
+    {
+        Windows.Foundation.Rect VisibleRect{ get; };
+        overridable Windows.Foundation.Rect VisibleRectCore();
+    }
+}

@@ -1,0 +1,11 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass ImageBrush
+        : Microsoft.UI.Xaml.Media.TileBrush
+    {
+        ImageBrush();
+        Microsoft.UI.Xaml.Media.ImageSource ImageSource;
+        event Microsoft.UI.Xaml.ExceptionRoutedEventHandler ImageFailed;
+        event Microsoft.UI.Xaml.RoutedEventHandler ImageOpened;
+        static Microsoft.UI.Xaml.DependencyProperty ImageSourceProperty{ get; };
+    };

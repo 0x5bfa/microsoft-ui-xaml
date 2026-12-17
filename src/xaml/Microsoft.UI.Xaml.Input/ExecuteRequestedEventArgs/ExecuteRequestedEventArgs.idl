@@ -1,0 +1,14 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass ExecuteRequestedEventArgs
+    {
+        Object Parameter{ get; };
+
+        [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        [feature(Feature_CommandingImprovements)]
+        [interface_name("Microsoft.UI.Xaml.Input.IExecuteRequestedEventArgsFeature_CommandingImprovements")]
+        {
+            Microsoft.UI.Xaml.DependencyObject CommandTarget{ get; };
+            Microsoft.UI.Xaml.Controls.ItemsControl ListCommandTarget{ get; };
+        }
+    };

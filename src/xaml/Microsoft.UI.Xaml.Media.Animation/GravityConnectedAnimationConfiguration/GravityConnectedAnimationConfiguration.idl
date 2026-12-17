@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass GravityConnectedAnimationConfiguration
+        : Microsoft.UI.Xaml.Media.Animation.ConnectedAnimationConfiguration
+    {
+        [method_name("CreateInstance")] GravityConnectedAnimationConfiguration();
+        Boolean IsShadowEnabled;
+    };

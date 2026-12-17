@@ -1,0 +1,14 @@
+[MUX_PUBLIC]
+[webhosthidden]
+[contentproperty("ScrollViewer")]
+runtimeclass ItemsRepeaterScrollHost : Microsoft.UI.Xaml.FrameworkElement
+{
+    ItemsRepeaterScrollHost();
+
+    Microsoft.UI.Xaml.Controls.ScrollViewer ScrollViewer { get; set; };
+
+    Microsoft.UI.Xaml.UIElement CurrentAnchor{ get; };
+
+    Double HorizontalAnchorRatio { get; set; };
+    Double VerticalAnchorRatio { get; set; };
+}

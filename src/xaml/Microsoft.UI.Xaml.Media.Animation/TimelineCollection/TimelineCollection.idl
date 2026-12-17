@@ -1,0 +1,7 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass TimelineCollection
+        :[default] Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.Media.Animation.Timeline>
+    {
+        TimelineCollection();
+    };

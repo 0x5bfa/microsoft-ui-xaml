@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass TickBar
+        : Microsoft.UI.Xaml.FrameworkElement
+    {
+        TickBar();
+        Microsoft.UI.Xaml.Media.Brush Fill;
+        static Microsoft.UI.Xaml.DependencyProperty FillProperty{ get; };
+    };

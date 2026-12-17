@@ -1,0 +1,12 @@
+[MUX_PREVIEW]
+[webhosthidden]
+[MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
+unsealed runtimeclass TableViewTemplateColumn : TableViewColumn
+{
+    TableViewTemplateColumn();
+
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    Microsoft.UI.Xaml.DataTemplate CellTemplate { get; set; };
+
+    static Microsoft.UI.Xaml.DependencyProperty CellTemplateProperty { get; };
+}

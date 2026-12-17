@@ -1,0 +1,20 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 12)]
+    [feature(Feature_ExperimentalApi)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.Data.IGroupDescriptionFactory")]
+    unsealed runtimeclass GroupDescription
+        : Microsoft.UI.Xaml.DependencyObject
+        , [feature(Feature_ExperimentalApi)]
+        [contract(Microsoft.UI.Xaml.WinUIContract, 12)]
+        Microsoft.UI.Xaml.Data.INotifyPropertyChanged
+    {
+        [method_name("CreateInstance")] protected GroupDescription();
+        Windows.Foundation.Collections.IObservableVector<Object> GroupNames{ get; };
+        Windows.Foundation.Collections.IObservableVector<Microsoft.UI.Xaml.Data.SortDescription> SortDescriptions{ get; };
+        Microsoft.UI.Xaml.Data.CollectionViewComparer CustomSort;
+        Object GroupNameFromItem(Object item, Int32 level, String culture);
+        Boolean NamesMatch(Object groupName, Object itemName);
+        protected void OnPropertyChanged(Microsoft.UI.Xaml.Data.PropertyChangedEventArgs e);
+        overridable Object GroupNameFromItemCore(Object item, Int32 level, String culture);
+        overridable Boolean NamesMatchCore(Object groupName, Object itemName);
+    };

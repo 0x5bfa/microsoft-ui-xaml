@@ -1,0 +1,25 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("Children")]
+    runtimeclass Storyboard
+        : Microsoft.UI.Xaml.Media.Animation.Timeline
+    {
+        Storyboard();
+        Microsoft.UI.Xaml.Media.Animation.TimelineCollection Children{ get; };
+        void Seek(Windows.Foundation.TimeSpan offset);
+        void Stop();
+        void Begin();
+        void Pause();
+        void Resume();
+        Microsoft.UI.Xaml.Media.Animation.ClockState GetCurrentState();
+        Windows.Foundation.TimeSpan GetCurrentTime();
+        void SeekAlignedToLastTick(Windows.Foundation.TimeSpan offset);
+        void SkipToFill();
+        static Microsoft.UI.Xaml.DependencyProperty TargetPropertyProperty{ get; };
+        static String GetTargetProperty(Microsoft.UI.Xaml.Media.Animation.Timeline element);
+        static void SetTargetProperty(Microsoft.UI.Xaml.Media.Animation.Timeline element, String path);
+        static Microsoft.UI.Xaml.DependencyProperty TargetNameProperty{ get; };
+        static String GetTargetName(Microsoft.UI.Xaml.Media.Animation.Timeline element);
+        static void SetTargetName(Microsoft.UI.Xaml.Media.Animation.Timeline element, String name);
+        static void SetTarget(Microsoft.UI.Xaml.Media.Animation.Timeline timeline, Microsoft.UI.Xaml.DependencyObject target);
+    };

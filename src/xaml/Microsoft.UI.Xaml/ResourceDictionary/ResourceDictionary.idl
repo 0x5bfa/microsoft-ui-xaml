@@ -1,0 +1,12 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass ResourceDictionary
+        : Microsoft.UI.Xaml.DependencyObject
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Windows.Foundation.Collections.IMap<Object,Object>
+    {
+        [method_name("CreateInstance")] ResourceDictionary();
+        Windows.Foundation.Uri Source;
+        Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.ResourceDictionary> MergedDictionaries{ get; };
+        Windows.Foundation.Collections.IMap<Object,Object> ThemeDictionaries{ get; };
+    };

@@ -1,0 +1,20 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass RectHelper
+    {
+        static Windows.Foundation.Rect Empty{ get; };
+        static Windows.Foundation.Rect FromCoordinatesAndDimensions(Single x, Single y, Single width, Single height);
+        static Windows.Foundation.Rect FromPoints(Windows.Foundation.Point point1, Windows.Foundation.Point point2);
+        static Windows.Foundation.Rect FromLocationAndSize(Windows.Foundation.Point location, Windows.Foundation.Size size);
+        static Boolean GetIsEmpty(Windows.Foundation.Rect target);
+        static Single GetBottom(Windows.Foundation.Rect target);
+        static Single GetLeft(Windows.Foundation.Rect target);
+        static Single GetRight(Windows.Foundation.Rect target);
+        static Single GetTop(Windows.Foundation.Rect target);
+        static Boolean Contains(Windows.Foundation.Rect target, Windows.Foundation.Point point);
+        static Boolean Equals(Windows.Foundation.Rect target, Windows.Foundation.Rect value);
+        static Windows.Foundation.Rect Intersect(Windows.Foundation.Rect target, Windows.Foundation.Rect rect);
+        [method_name("UnionWithPoint"), default_overload] static Windows.Foundation.Rect Union(Windows.Foundation.Rect target, Windows.Foundation.Point point);
+        [method_name("UnionWithRect")] static Windows.Foundation.Rect Union(Windows.Foundation.Rect target, Windows.Foundation.Rect rect);
+    };

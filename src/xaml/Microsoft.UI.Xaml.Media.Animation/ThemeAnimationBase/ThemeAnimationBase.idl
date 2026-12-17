@@ -1,0 +1,10 @@
+    [contract(Microsoft.UI.Xaml.PrivateApiContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.Media.Animation.IThemeAnimationBaseFactory")]
+    [default_interface]
+    unsealed runtimeclass ThemeAnimationBase
+        : Microsoft.UI.Xaml.Media.Animation.Timeline
+    {
+        [method_name("CreateInstance")] protected ThemeAnimationBase();
+        overridable void CreateTimelinesInternal(Boolean onlyGenerateSteadyState, Microsoft.UI.Xaml.Media.Animation.TimelineCollection timelineCollection);
+    };

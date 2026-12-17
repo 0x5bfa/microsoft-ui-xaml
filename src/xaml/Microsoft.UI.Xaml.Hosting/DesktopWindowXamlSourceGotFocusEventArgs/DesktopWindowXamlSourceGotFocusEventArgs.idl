@@ -1,0 +1,6 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 5)]
+    [webhosthidden]
+    runtimeclass DesktopWindowXamlSourceGotFocusEventArgs
+    {
+        Microsoft.UI.Xaml.Hosting.XamlSourceFocusNavigationRequest Request{ get; };
+    };

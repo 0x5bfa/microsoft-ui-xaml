@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass ElementFactoryGetArgs
+    {
+        [method_name("CreateInstance")] ElementFactoryGetArgs();
+        Object Data;
+        Microsoft.UI.Xaml.UIElement Parent;
+    };

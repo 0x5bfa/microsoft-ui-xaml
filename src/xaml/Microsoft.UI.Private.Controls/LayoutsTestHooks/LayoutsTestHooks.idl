@@ -1,4 +1,4 @@
-﻿namespace MU_PRIVATE_CONTROLS_NAMESPACE
+namespace MU_PRIVATE_CONTROLS_NAMESPACE
 {
 
 [MUX_INTERNAL]
@@ -10,20 +10,9 @@ enum LinedFlowLayoutInvalidationTrigger
     ItemDesiredWidthChange = 2,
 };
 
-[MUX_INTERNAL]
-[webhosthidden]
-runtimeclass LayoutsTestHooksLinedFlowLayoutInvalidatedEventArgs
-{
-    LinedFlowLayoutInvalidationTrigger InvalidationTrigger { get; };
-}
+#include "LayoutsTestHooksLinedFlowLayoutInvalidatedEventArgs.idl"
 
-[MUX_INTERNAL]
-[webhosthidden]
-runtimeclass LayoutsTestHooksLinedFlowLayoutItemLockedEventArgs
-{
-    Int32 ItemIndex { get; };
-    Int32 LineIndex { get; };
-}
+#include "LayoutsTestHooksLinedFlowLayoutItemLockedEventArgs.idl"
 
 [MUX_INTERNAL]
 [webhosthidden]

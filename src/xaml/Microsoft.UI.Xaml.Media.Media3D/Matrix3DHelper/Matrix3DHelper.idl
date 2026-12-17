@@ -1,0 +1,12 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass Matrix3DHelper
+    {
+        static Microsoft.UI.Xaml.Media.Media3D.Matrix3D Identity{ get; };
+        static Microsoft.UI.Xaml.Media.Media3D.Matrix3D Multiply(Microsoft.UI.Xaml.Media.Media3D.Matrix3D matrix1, Microsoft.UI.Xaml.Media.Media3D.Matrix3D matrix2);
+        static Microsoft.UI.Xaml.Media.Media3D.Matrix3D FromElements(Double m11, Double m12, Double m13, Double m14, Double m21, Double m22, Double m23, Double m24, Double m31, Double m32, Double m33, Double m34, Double offsetX, Double offsetY, Double offsetZ, Double m44);
+        static Boolean GetHasInverse(Microsoft.UI.Xaml.Media.Media3D.Matrix3D target);
+        static Boolean GetIsIdentity(Microsoft.UI.Xaml.Media.Media3D.Matrix3D target);
+        static Microsoft.UI.Xaml.Media.Media3D.Matrix3D Invert(Microsoft.UI.Xaml.Media.Media3D.Matrix3D target);
+    };

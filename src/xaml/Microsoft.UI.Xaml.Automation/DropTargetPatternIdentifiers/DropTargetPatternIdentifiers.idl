@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass DropTargetPatternIdentifiers
+    {
+        static Microsoft.UI.Xaml.Automation.AutomationProperty DropTargetEffectProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty DropTargetEffectsProperty{ get; };
+    };

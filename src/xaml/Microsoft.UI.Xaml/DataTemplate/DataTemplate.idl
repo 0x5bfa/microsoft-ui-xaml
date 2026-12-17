@@ -1,0 +1,21 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass DataTemplate
+        : Microsoft.UI.Xaml.FrameworkTemplate
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.IElementFactory
+    {
+        [method_name("CreateInstance")] DataTemplate();
+        Microsoft.UI.Xaml.DependencyObject LoadContent();
+        static Microsoft.UI.Xaml.DependencyProperty ExtensionInstanceProperty{ get; };
+        static Microsoft.UI.Xaml.IDataTemplateExtension GetExtensionInstance(Microsoft.UI.Xaml.FrameworkElement element);
+        static void SetExtensionInstance(Microsoft.UI.Xaml.FrameworkElement element, Microsoft.UI.Xaml.IDataTemplateExtension value);
+
+        [contract(Microsoft.UI.Xaml.WinUIContract, 12)]
+        [feature(Feature_ExperimentalApi)]
+        [constructor_name("Microsoft.UI.Xaml.IDataTemplateFactoryFeature_ExperimentalApi")]
+        [interface_name("Microsoft.UI.Xaml.IDataTemplateFeature_ExperimentalApi")]
+        {
+            [method_name("CreateInstanceFromCallback")] DataTemplate(Microsoft.UI.Xaml.DataTemplateElementFactory elementFactory);
+        }
+    };

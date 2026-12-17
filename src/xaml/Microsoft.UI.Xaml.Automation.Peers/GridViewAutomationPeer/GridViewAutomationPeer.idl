@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    unsealed runtimeclass GridViewAutomationPeer
+        : Microsoft.UI.Xaml.Automation.Peers.ListViewBaseAutomationPeer
+    {
+        [method_name("CreateInstanceWithOwner")] GridViewAutomationPeer(Microsoft.UI.Xaml.Controls.GridView owner);
+    };

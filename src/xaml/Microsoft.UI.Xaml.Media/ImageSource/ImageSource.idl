@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.Media.IImageSourceFactory")]
+    [default_interface]
+    unsealed runtimeclass ImageSource
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+    };

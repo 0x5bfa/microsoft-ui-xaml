@@ -1,0 +1,10 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass DragPatternIdentifiers
+    {
+        static Microsoft.UI.Xaml.Automation.AutomationProperty DropEffectProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty DropEffectsProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty GrabbedItemsProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty IsGrabbedProperty{ get; };
+    };

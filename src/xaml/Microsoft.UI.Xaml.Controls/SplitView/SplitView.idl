@@ -1,0 +1,32 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("Content")]
+    unsealed runtimeclass SplitView
+        : Microsoft.UI.Xaml.Controls.Control
+    {
+        [method_name("CreateInstance")] SplitView();
+        Microsoft.UI.Xaml.UIElement Content;
+        Microsoft.UI.Xaml.UIElement Pane;
+        Boolean IsPaneOpen;
+        Double OpenPaneLength;
+        Double CompactPaneLength;
+        Microsoft.UI.Xaml.Controls.SplitViewPanePlacement PanePlacement;
+        Microsoft.UI.Xaml.Controls.SplitViewDisplayMode DisplayMode;
+        Microsoft.UI.Xaml.Controls.Primitives.SplitViewTemplateSettings TemplateSettings{ get; };
+        Microsoft.UI.Xaml.Media.Brush PaneBackground;
+        Microsoft.UI.Xaml.Controls.LightDismissOverlayMode LightDismissOverlayMode;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.SplitView,Microsoft.UI.Xaml.Controls.SplitViewPaneClosingEventArgs> PaneClosing;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.SplitView,Object> PaneClosed;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.SplitView,Object> PaneOpening;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.SplitView,Object> PaneOpened;
+        static Microsoft.UI.Xaml.DependencyProperty ContentProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty PaneProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsPaneOpenProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty OpenPaneLengthProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty CompactPaneLengthProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty PanePlacementProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty DisplayModeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty TemplateSettingsProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty PaneBackgroundProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty LightDismissOverlayModeProperty{ get; };
+    };

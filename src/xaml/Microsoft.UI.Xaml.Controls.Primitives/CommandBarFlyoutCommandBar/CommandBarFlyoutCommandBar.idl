@@ -1,0 +1,29 @@
+namespace MU_XCP_NAMESPACE
+{
+
+#include "../CommandBarFlyoutCommandBarTemplateSettings/CommandBarFlyoutCommandBarTemplateSettings.idl"
+
+[MUX_PUBLIC]
+[webhosthidden]
+unsealed runtimeclass CommandBarFlyoutCommandBar : Microsoft.UI.Xaml.Controls.CommandBar
+{
+    CommandBarFlyoutCommandBar();
+
+    [MUX_PROPERTY_NEEDS_DP_FIELD]
+    CommandBarFlyoutCommandBarTemplateSettings FlyoutTemplateSettings { get; };
+
+    [MUX_PUBLIC_V5]
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    [MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
+    Microsoft.UI.Xaml.Media.SystemBackdrop SystemBackdrop { get; set; };
+
+    [MUX_PUBLIC_V5]
+    static Microsoft.UI.Xaml.DependencyProperty SystemBackdropProperty { get; };
+};
+
+[MUX_PUBLIC]
+[webhosthidden]
+static
+#include "../CommandBarFlyoutCommandBarAutomationProperties/CommandBarFlyoutCommandBarAutomationProperties.idl"
+
+}

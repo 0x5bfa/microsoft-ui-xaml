@@ -1,0 +1,28 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass LinearGradientBrush
+        : Microsoft.UI.Xaml.Media.GradientBrush
+    {
+        LinearGradientBrush();
+        [method_name("CreateInstanceWithGradientStopCollectionAndAngle")] LinearGradientBrush(Microsoft.UI.Xaml.Media.GradientStopCollection gradientStopCollection, Double angle);
+        Windows.Foundation.Point StartPoint;
+        Windows.Foundation.Point EndPoint;
+        static Microsoft.UI.Xaml.DependencyProperty StartPointProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty EndPointProperty{ get; };
+
+        [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        [feature(Feature_XamlMotionSystemHoldbacks)]
+        [interface_name("Microsoft.UI.Xaml.Media.ILinearGradientBrushFeature_XamlMotionSystemHoldbacks")]
+        {
+            Windows.Foundation.Numerics.Vector2 Translation;
+            Double Rotation;
+            Windows.Foundation.Numerics.Vector2 Scale;
+            Windows.Foundation.Numerics.Matrix3x2 TransformMatrix;
+            Windows.Foundation.Numerics.Vector2 CenterPoint;
+            event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Media.LinearGradientBrush,Object> TranslationChanged;
+            event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Media.LinearGradientBrush,Object> RotationChanged;
+            event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Media.LinearGradientBrush,Object> ScaleChanged;
+            event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Media.LinearGradientBrush,Object> TransformMatrixChanged;
+            event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Media.LinearGradientBrush,Object> CenterPointChanged;
+        }
+    };

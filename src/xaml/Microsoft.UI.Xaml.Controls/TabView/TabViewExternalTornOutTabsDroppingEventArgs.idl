@@ -1,0 +1,10 @@
+[MUX_PUBLIC_V7]
+[webhosthidden]
+runtimeclass TabViewExternalTornOutTabsDroppingEventArgs
+{
+    Object[] Items { get; };
+    Microsoft.UI.Xaml.UIElement[] Tabs { get; };
+
+    Int32 DropIndex { get; };
+    Boolean AllowDrop;
+};

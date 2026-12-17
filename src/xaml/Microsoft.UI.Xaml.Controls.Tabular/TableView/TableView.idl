@@ -63,220 +63,31 @@ interface ITableViewSortComparer
     Int32 Compare(Object left, Object right);
 };
 
-[MUX_PREVIEW]
-[webhosthidden]
-[contentproperty("Header")]
-[MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
-unsealed runtimeclass TableViewColumn : Microsoft.UI.Xaml.DependencyObject
-{
-    TableViewColumn();
+#include "../TableViewColumn/TableViewColumn.idl"
 
-    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
-    Object Header { get; set; };
+#include "../TableViewTemplateColumn/TableViewTemplateColumn.idl"
 
-    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
-    Microsoft.UI.Xaml.DataTemplate HeaderTemplate { get; set; };
+#include "TableViewSortingEventArgs.idl"
 
-    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
-    Microsoft.UI.Xaml.Controls.DataTemplateSelector HeaderTemplateSelector { get; set; };
+#include "TableViewSortedEventArgs.idl"
 
-    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
-    Object HeaderToolTip { get; set; };
+#include "TableViewColumnReorderedEventArgs.idl"
 
-    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
-    Microsoft.UI.Xaml.Style HeaderStyle { get; set; };
+#include "TableViewGroupExpandingEventArgs.idl"
 
-    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
-    [MUX_DEFAULT_VALUE("c_widthDefault")]
-    Microsoft.UI.Xaml.GridLength Width { get; set; };
+#include "TableViewGroupCollapsedEventArgs.idl"
 
-    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
-    [MUX_DEFAULT_VALUE("20.0")]
-    Double MinWidth { get; set; };
+#include "../TableViewCellsPanel/TableViewCellsPanel.idl"
 
-    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
-    [MUX_DEFAULT_VALUE("std::numeric_limits<double>::infinity()")]
-    Double MaxWidth { get; set; };
+#include "../TableViewColumnHeader/TableViewColumnHeader.idl"
 
-    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
-    [MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
-    [MUX_DEFAULT_VALUE("true")]
-    Boolean CanUserResize { get; set; };
+#include "../TableViewRow/TableViewRow.idl"
 
-    [MUX_DEFAULT_VALUE("120.0")]
-    Double ActualWidth { get; };
+#include "../TableViewRowTemplateSelector/TableViewRowTemplateSelector.idl"
 
-    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
-    [MUX_DEFAULT_VALUE("winrt::TableViewFrozenEdge::None")]
-    MU_XC_NAMESPACE.TableViewFrozenEdge FrozenEdge { get; set; };
+#include "../TableViewGroupInfo/TableViewGroupInfo.idl"
 
-    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
-    [MUX_DEFAULT_VALUE("winrt::Visibility::Visible")]
-    Microsoft.UI.Xaml.Visibility Visibility { get; set; };
-
-    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
-    [MUX_DEFAULT_VALUE("true")]
-    Boolean CanUserSort { get; set; };
-
-    [MUX_DEFAULT_VALUE("winrt::TableViewSortCycle::AscendingDescending")]
-    TableViewSortCycle SortCycle { get; set; };
-
-    String SortMemberPath { get; set; };
-    ITableViewSortComparer CustomSortComparer { get; set; };
-
-    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
-    [MUX_DEFAULT_VALUE("winrt::SortDirection::None")]
-    SortDirection SortDirection { get; set; };
-
-    Microsoft.UI.Xaml.Data.Binding DisplayMemberBinding;
-    Microsoft.UI.Xaml.Data.Binding CellToolTipBinding;
-    Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase CellContextFlyout { get; set; };
-    Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase HeaderContextFlyout { get; set; };
-
-    overridable String GetSortMemberPathCore();
-    overridable Microsoft.UI.Xaml.FrameworkElement GenerateElementCore(Object dataItem);
-    protected void NotifyCellContentChanged();
-
-    static Microsoft.UI.Xaml.DependencyProperty HeaderProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty HeaderTemplateProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty HeaderTemplateSelectorProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty HeaderToolTipProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty HeaderStyleProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty WidthProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty MinWidthProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty MaxWidthProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty CanUserResizeProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty ActualWidthProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty FrozenEdgeProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty VisibilityProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty CanUserSortProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty SortCycleProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty SortMemberPathProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty SortDirectionProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty CellContextFlyoutProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty HeaderContextFlyoutProperty { get; };
-}
-
-[MUX_PREVIEW]
-[webhosthidden]
-[MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
-unsealed runtimeclass TableViewTemplateColumn : TableViewColumn
-{
-    TableViewTemplateColumn();
-
-    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
-    Microsoft.UI.Xaml.DataTemplate CellTemplate { get; set; };
-
-    static Microsoft.UI.Xaml.DependencyProperty CellTemplateProperty { get; };
-}
-
-[MUX_PREVIEW]
-[webhosthidden]
-runtimeclass TableViewSortingEventArgs
-{
-    MU_XC_NAMESPACE.TableViewColumn Column { get; };
-    SortDirection Direction { get; };
-    Boolean Cancel;
-}
-
-[MUX_PREVIEW]
-[webhosthidden]
-runtimeclass TableViewSortedEventArgs
-{
-    MU_XC_NAMESPACE.TableViewColumn Column { get; };
-    SortDirection Direction { get; };
-}
-
-[MUX_PREVIEW]
-[webhosthidden]
-runtimeclass TableViewColumnReorderedEventArgs
-{
-    MU_XC_NAMESPACE.TableViewColumn Column { get; };
-    Int32 OldIndex { get; };
-    Int32 NewIndex { get; };
-}
-
-[MUX_PREVIEW]
-[webhosthidden]
-runtimeclass TableViewGroupExpandingEventArgs
-{
-    Object GroupKey { get; };
-    Object Group { get; };
-}
-
-[MUX_PREVIEW]
-[webhosthidden]
-runtimeclass TableViewGroupCollapsedEventArgs
-{
-    Object GroupKey { get; };
-    Object Group { get; };
-}
-
-[MUX_PREVIEW]
-[webhosthidden]
-unsealed runtimeclass TableViewCellsPanel : Microsoft.UI.Xaml.Controls.Panel
-{
-    TableViewCellsPanel();
-}
-
-[MUX_PREVIEW]
-[webhosthidden]
-runtimeclass TableViewColumnHeader : Microsoft.UI.Xaml.Controls.ContentControl
-{
-    TableViewColumn Column { get; };
-}
-
-[MUX_PREVIEW]
-[webhosthidden]
-unsealed runtimeclass TableViewRow : Microsoft.UI.Xaml.Controls.Control
-{
-    TableViewRow();
-
-    [MUX_DEFAULT_VALUE("false")]
-    Boolean IsSelected { get; };
-
-    static Microsoft.UI.Xaml.DependencyProperty IsSelectedProperty { get; };
-}
-
-[MUX_INTERNAL]
-[webhosthidden]
-unsealed runtimeclass TableViewRowTemplateSelector : Microsoft.UI.Xaml.Controls.DataTemplateSelector
-{
-    TableViewRowTemplateSelector();
-}
-
-[MUX_PREVIEW]
-[webhosthidden]
-runtimeclass TableViewGroupInfo : Microsoft.UI.Xaml.Data.INotifyPropertyChanged
-{
-    Object Key { get; };
-    Int32 ItemCount { get; };
-    Boolean IsExpandable { get; };
-    Boolean IsExpanded { get; };
-    String KeyText { get; };
-    String ItemCountText { get; };
-    Int32 Level { get; };
-    Object Group { get; };
-}
-
-[MUX_PREVIEW]
-[webhosthidden]
-[MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
-unsealed runtimeclass TableViewGroupHeader : Microsoft.UI.Xaml.Controls.ContentControl
-{
-    TableViewGroupHeader();
-
-    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
-    [MUX_DEFAULT_VALUE("false")]
-    Boolean IsExpanded { get; };
-
-    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
-    [MUX_DEFAULT_VALUE("false")]
-    Boolean IsExpandable { get; };
-
-    static Microsoft.UI.Xaml.DependencyProperty IsExpandedProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty IsExpandableProperty { get; };
-}
+#include "../TableViewGroupHeader/TableViewGroupHeader.idl"
 
 [MUX_PREVIEW]
 [webhosthidden]
@@ -384,54 +195,14 @@ unsealed runtimeclass TableView : Microsoft.UI.Xaml.Controls.Control
     static Microsoft.UI.Xaml.DependencyProperty CanUserReorderColumnsProperty { get; };
 }
 
-[MUX_PREVIEW]
-[webhosthidden]
-unsealed runtimeclass TableViewAutomationPeer
-    : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer,
-      Microsoft.UI.Xaml.Automation.Provider.ISelectionProvider,
-      Microsoft.UI.Xaml.Automation.Provider.IGridProvider,
-      Microsoft.UI.Xaml.Automation.Provider.ITableProvider,
-      Microsoft.UI.Xaml.Automation.Provider.IItemContainerProvider
-{
-    TableViewAutomationPeer(MU_XC_NAMESPACE.TableView owner);
-}
+#include "../TableViewAutomationPeer/TableViewAutomationPeer.idl"
 
-[MUX_PREVIEW]
-[webhosthidden]
-unsealed runtimeclass TableViewCellAutomationPeer
-    : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer,
-      Microsoft.UI.Xaml.Automation.Provider.IGridItemProvider,
-      Microsoft.UI.Xaml.Automation.Provider.ITableItemProvider
-{
-    TableViewCellAutomationPeer(Microsoft.UI.Xaml.FrameworkElement owner);
-}
+#include "../TableViewCellAutomationPeer/TableViewCellAutomationPeer.idl"
 
-[MUX_PREVIEW]
-[webhosthidden]
-unsealed runtimeclass TableViewColumnHeaderAutomationPeer
-    : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer,
-      Microsoft.UI.Xaml.Automation.Provider.IInvokeProvider
-{
-    TableViewColumnHeaderAutomationPeer(MU_XC_NAMESPACE.TableViewColumnHeader owner);
-}
+#include "../TableViewColumnHeaderAutomationPeer/TableViewColumnHeaderAutomationPeer.idl"
 
-[MUX_PREVIEW]
-[webhosthidden]
-unsealed runtimeclass TableViewRowAutomationPeer
-    : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer,
-      Microsoft.UI.Xaml.Automation.Provider.ISelectionItemProvider
-{
-    TableViewRowAutomationPeer(MU_XC_NAMESPACE.TableViewRow owner);
-}
+#include "../TableViewRowAutomationPeer/TableViewRowAutomationPeer.idl"
 
-[MUX_PREVIEW]
-[webhosthidden]
-unsealed runtimeclass TableViewGroupHeaderAutomationPeer
-    : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer,
-      Microsoft.UI.Xaml.Automation.Provider.IExpandCollapseProvider,
-      Microsoft.UI.Xaml.Automation.Provider.IGridItemProvider
-{
-    TableViewGroupHeaderAutomationPeer(MU_XC_NAMESPACE.TableViewGroupHeader owner);
-}
+#include "../TableViewGroupHeaderAutomationPeer/TableViewGroupHeaderAutomationPeer.idl"
 
 }

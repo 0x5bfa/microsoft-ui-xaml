@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass UnhandledExceptionEventArgs
+    {
+        HRESULT Exception{ get; };
+        String Message{ get; };
+        Boolean Handled;
+    };

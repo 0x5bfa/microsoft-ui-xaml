@@ -1,0 +1,10 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    unsealed runtimeclass SelectorAutomationPeer
+        : Microsoft.UI.Xaml.Automation.Peers.ItemsControlAutomationPeer
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.Automation.Provider.ISelectionProvider
+    {
+        [method_name("CreateInstanceWithOwner")] SelectorAutomationPeer(Microsoft.UI.Xaml.Controls.Primitives.Selector owner);
+    };

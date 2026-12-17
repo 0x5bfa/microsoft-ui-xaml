@@ -1,0 +1,7 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass DropCompletedEventArgs
+        : Microsoft.UI.Xaml.RoutedEventArgs
+    {
+        Windows.ApplicationModel.DataTransfer.DataPackageOperation DropResult{ get; };
+    };

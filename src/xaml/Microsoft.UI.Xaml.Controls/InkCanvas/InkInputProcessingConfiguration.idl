@@ -1,0 +1,6 @@
+    [MUX_PREVIEW]
+    runtimeclass InkInputProcessingConfiguration
+    {
+        InkInputProcessingMode Mode;
+        InkInputRightDragAction RightDragAction;
+    }

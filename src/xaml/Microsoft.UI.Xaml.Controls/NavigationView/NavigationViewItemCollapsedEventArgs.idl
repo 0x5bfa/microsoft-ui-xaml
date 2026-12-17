@@ -1,0 +1,7 @@
+[MUX_PUBLIC]
+[webhosthidden]
+runtimeclass NavigationViewItemCollapsedEventArgs
+{
+    NavigationViewItemBase CollapsedItemContainer { get; };
+    Object CollapsedItem{ get; };
+}

@@ -1,0 +1,14 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass DurationHelper
+    {
+        static Microsoft.UI.Xaml.Duration Automatic{ get; };
+        static Microsoft.UI.Xaml.Duration Forever{ get; };
+        static Int32 Compare(Microsoft.UI.Xaml.Duration duration1, Microsoft.UI.Xaml.Duration duration2);
+        static Microsoft.UI.Xaml.Duration FromTimeSpan(Windows.Foundation.TimeSpan timeSpan);
+        static Boolean GetHasTimeSpan(Microsoft.UI.Xaml.Duration target);
+        static Microsoft.UI.Xaml.Duration Add(Microsoft.UI.Xaml.Duration target, Microsoft.UI.Xaml.Duration duration);
+        static Boolean Equals(Microsoft.UI.Xaml.Duration target, Microsoft.UI.Xaml.Duration value);
+        static Microsoft.UI.Xaml.Duration Subtract(Microsoft.UI.Xaml.Duration target, Microsoft.UI.Xaml.Duration duration);
+    };

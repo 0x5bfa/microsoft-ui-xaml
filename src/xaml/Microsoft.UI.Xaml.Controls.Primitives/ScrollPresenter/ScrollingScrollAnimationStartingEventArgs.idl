@@ -1,0 +1,9 @@
+[MUX_PUBLIC_V5]
+[webhosthidden]
+runtimeclass ScrollingScrollAnimationStartingEventArgs
+{
+    Microsoft.UI.Composition.CompositionAnimation Animation { get; set; };
+    Windows.Foundation.Numerics.Vector2 StartPosition { get; };
+    Windows.Foundation.Numerics.Vector2 EndPosition { get; };
+    Int32 CorrelationId { get; };
+}

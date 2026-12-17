@@ -1,0 +1,6 @@
+[MUX_PUBLIC_V6]
+[webhosthidden]
+runtimeclass MapControlMapServiceErrorOccurredEventArgs
+{
+    String DiagnosticMessage{ get; };
+}

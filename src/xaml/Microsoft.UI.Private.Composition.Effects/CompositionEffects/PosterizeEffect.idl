@@ -1,0 +1,4 @@
+    runtimeclass PosterizeEffect
+        : [default] IPosterizeEffect, Windows.Graphics.Effects.IGraphicsEffect
+    {
+    }

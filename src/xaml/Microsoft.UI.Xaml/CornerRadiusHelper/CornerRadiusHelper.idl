@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass CornerRadiusHelper
+    {
+        static Microsoft.UI.Xaml.CornerRadius FromRadii(Double topLeft, Double topRight, Double bottomRight, Double bottomLeft);
+        static Microsoft.UI.Xaml.CornerRadius FromUniformRadius(Double uniformRadius);
+    };

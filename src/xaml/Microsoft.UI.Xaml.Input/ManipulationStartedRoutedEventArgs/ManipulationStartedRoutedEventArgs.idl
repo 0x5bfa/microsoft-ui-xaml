@@ -1,0 +1,13 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass ManipulationStartedRoutedEventArgs
+        : Microsoft.UI.Xaml.RoutedEventArgs
+    {
+        [method_name("CreateInstance")] ManipulationStartedRoutedEventArgs();
+        Microsoft.UI.Xaml.UIElement Container{ get; };
+        Windows.Foundation.Point Position{ get; };
+        Boolean Handled;
+        Microsoft.UI.Input.PointerDeviceType PointerDeviceType{ get; };
+        Microsoft.UI.Input.ManipulationDelta Cumulative{ get; };
+        void Complete();
+    };

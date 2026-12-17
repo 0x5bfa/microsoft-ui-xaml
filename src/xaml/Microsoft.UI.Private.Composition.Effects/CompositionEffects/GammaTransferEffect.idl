@@ -1,0 +1,4 @@
+    runtimeclass GammaTransferEffect
+        : [default] IGammaTransferEffect, Windows.Graphics.Effects.IGraphicsEffect
+    {
+    }

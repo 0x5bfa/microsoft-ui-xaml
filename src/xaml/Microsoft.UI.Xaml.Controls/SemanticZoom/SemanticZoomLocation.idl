@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass SemanticZoomLocation
+    {
+        SemanticZoomLocation();
+        Object Item;
+        Windows.Foundation.Rect Bounds;
+    };

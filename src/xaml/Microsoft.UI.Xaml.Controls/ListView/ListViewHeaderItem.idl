@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    unsealed runtimeclass ListViewHeaderItem
+        : Microsoft.UI.Xaml.Controls.ListViewBaseHeaderItem
+    {
+        [method_name("CreateInstance")] ListViewHeaderItem();
+    };

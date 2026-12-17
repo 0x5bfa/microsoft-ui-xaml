@@ -1,0 +1,14 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.Controls.Primitives.IPickerFlyoutBaseFactory")]
+    [default_interface]
+    unsealed runtimeclass PickerFlyoutBase
+        : Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase
+    {
+        [method_name("CreateInstance")] protected PickerFlyoutBase();
+        static Microsoft.UI.Xaml.DependencyProperty TitleProperty{ get; };
+        static String GetTitle(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetTitle(Microsoft.UI.Xaml.DependencyObject element, String value);
+        overridable void OnConfirmed();
+        overridable Boolean ShouldShowConfirmationButtons();
+    };

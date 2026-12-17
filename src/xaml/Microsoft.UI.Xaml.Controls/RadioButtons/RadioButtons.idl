@@ -1,4 +1,4 @@
-﻿namespace MU_XC_NAMESPACE
+namespace MU_XC_NAMESPACE
 {
 
 [MUX_PUBLIC]
@@ -42,11 +42,6 @@ unsealed runtimeclass RadioButtons : Microsoft.UI.Xaml.Controls.Control
 namespace MU_XAP_NAMESPACE
 {
 
-[MUX_PUBLIC]
-[webhosthidden]
-unsealed runtimeclass RadioButtonsAutomationPeer : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer
-{
-    RadioButtonsAutomationPeer(MU_XC_NAMESPACE.RadioButtons owner);
-}
+#include "../../Microsoft.UI.Xaml.Automation.Peers/RadioButtonsAutomationPeer/RadioButtonsAutomationPeer.idl"
 
 }

@@ -1,0 +1,10 @@
+[MUX_PUBLIC]
+[webhosthidden]
+unsealed runtimeclass ImageIconSource : Microsoft.UI.Xaml.Controls.IconSource
+{
+    ImageIconSource();
+
+    Microsoft.UI.Xaml.Media.ImageSource ImageSource{ get; set; };
+
+    static Microsoft.UI.Xaml.DependencyProperty ImageSourceProperty{ get; };
+}

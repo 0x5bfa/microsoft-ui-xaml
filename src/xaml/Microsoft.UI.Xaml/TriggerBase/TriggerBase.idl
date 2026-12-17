@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.ITriggerBaseFactory")]
+    [default_interface]
+    unsealed runtimeclass TriggerBase
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+    };

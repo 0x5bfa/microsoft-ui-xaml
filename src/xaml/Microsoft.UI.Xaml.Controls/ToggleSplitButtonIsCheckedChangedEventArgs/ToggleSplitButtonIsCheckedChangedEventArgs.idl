@@ -1,0 +1,7 @@
+[MUX_PUBLIC]
+[webhosthidden]
+[marshaling_behavior(agile)]
+[default_interface]
+runtimeclass ToggleSplitButtonIsCheckedChangedEventArgs
+{
+}

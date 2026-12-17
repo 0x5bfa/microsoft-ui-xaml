@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass NavigationFailedEventArgs
+    {
+        HRESULT Exception{ get; };
+        Boolean Handled;
+        Windows.UI.Xaml.Interop.TypeName SourcePageType{ get; };
+    };

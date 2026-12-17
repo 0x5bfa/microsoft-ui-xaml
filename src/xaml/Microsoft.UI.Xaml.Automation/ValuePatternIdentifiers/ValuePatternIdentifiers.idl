@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass ValuePatternIdentifiers
+    {
+        static Microsoft.UI.Xaml.Automation.AutomationProperty IsReadOnlyProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty ValueProperty{ get; };
+    };

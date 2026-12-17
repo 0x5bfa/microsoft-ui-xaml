@@ -1,0 +1,255 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.IUIElementFactory")]
+    unsealed runtimeclass UIElement
+        : Microsoft.UI.Xaml.DependencyObject
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Composition.IAnimationObject
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Composition.IVisualElement
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Composition.IVisualElement2
+    {
+        Windows.Foundation.Size DesiredSize{ get; };
+        Boolean AllowDrop;
+        Double Opacity;
+        Microsoft.UI.Xaml.Media.RectangleGeometry Clip;
+        Microsoft.UI.Xaml.Media.Transform RenderTransform;
+        Microsoft.UI.Xaml.Media.Projection Projection;
+        Microsoft.UI.Xaml.Media.Media3D.Transform3D Transform3D;
+        Windows.Foundation.Point RenderTransformOrigin;
+        Boolean IsHitTestVisible;
+        Microsoft.UI.Xaml.Visibility Visibility;
+        Windows.Foundation.Size RenderSize{ get; };
+        Boolean UseLayoutRounding;
+        Microsoft.UI.Xaml.Media.Animation.TransitionCollection Transitions;
+        Microsoft.UI.Xaml.Media.CacheMode CacheMode;
+        Boolean IsTapEnabled;
+        Boolean IsDoubleTapEnabled;
+        Boolean CanDrag;
+        Boolean IsRightTapEnabled;
+        Boolean IsHoldingEnabled;
+        Microsoft.UI.Xaml.Input.ManipulationModes ManipulationMode;
+        Windows.Foundation.Collections.IVectorView<Microsoft.UI.Xaml.Input.Pointer> PointerCaptures{ get; };
+        Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase ContextFlyout;
+        Microsoft.UI.Xaml.Media.ElementCompositeMode CompositeMode;
+        Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.Media.XamlLight> Lights{ get; };
+        Boolean CanBeScrollAnchor;
+        Boolean ExitDisplayModeOnAccessKeyInvoked;
+        Boolean IsAccessKeyScope;
+        Microsoft.UI.Xaml.DependencyObject AccessKeyScopeOwner;
+        String AccessKey;
+        Microsoft.UI.Xaml.Input.KeyTipPlacementMode KeyTipPlacementMode;
+        Double KeyTipHorizontalOffset;
+        Double KeyTipVerticalOffset;
+        Microsoft.UI.Xaml.DependencyObject KeyTipTarget;
+        Microsoft.UI.Xaml.Input.XYFocusKeyboardNavigationMode XYFocusKeyboardNavigation;
+        Microsoft.UI.Xaml.Input.XYFocusNavigationStrategy XYFocusUpNavigationStrategy;
+        Microsoft.UI.Xaml.Input.XYFocusNavigationStrategy XYFocusDownNavigationStrategy;
+        Microsoft.UI.Xaml.Input.XYFocusNavigationStrategy XYFocusLeftNavigationStrategy;
+        Microsoft.UI.Xaml.Input.XYFocusNavigationStrategy XYFocusRightNavigationStrategy;
+        Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.Input.KeyboardAccelerator> KeyboardAccelerators{ get; };
+        Microsoft.UI.Xaml.DependencyObject KeyboardAcceleratorPlacementTarget;
+        Microsoft.UI.Xaml.Input.KeyboardAcceleratorPlacementMode KeyboardAcceleratorPlacementMode;
+        Microsoft.UI.Xaml.ElementHighContrastAdjustment HighContrastAdjustment;
+        Microsoft.UI.Xaml.Input.KeyboardNavigationMode TabFocusNavigation;
+        Microsoft.UI.Xaml.ScalarTransition OpacityTransition;
+        Windows.Foundation.Numerics.Vector3 Translation;
+        Microsoft.UI.Xaml.Vector3Transition TranslationTransition;
+        Single Rotation;
+        Microsoft.UI.Xaml.ScalarTransition RotationTransition;
+        Windows.Foundation.Numerics.Vector3 Scale;
+        Microsoft.UI.Xaml.Vector3Transition ScaleTransition;
+        Windows.Foundation.Numerics.Matrix4x4 TransformMatrix;
+        Windows.Foundation.Numerics.Vector3 CenterPoint;
+        Windows.Foundation.Numerics.Vector3 RotationAxis;
+        Windows.Foundation.Numerics.Vector3 ActualOffset{ get; };
+        Windows.Foundation.Numerics.Vector2 ActualSize{ get; };
+        Microsoft.UI.Xaml.XamlRoot XamlRoot;
+        Microsoft.UI.Xaml.Media.Shadow Shadow;
+        Double RasterizationScale;
+        Microsoft.UI.Xaml.FocusState FocusState{ get; };
+        Boolean UseSystemFocusVisuals;
+        Microsoft.UI.Xaml.DependencyObject XYFocusLeft;
+        Microsoft.UI.Xaml.DependencyObject XYFocusRight;
+        Microsoft.UI.Xaml.DependencyObject XYFocusUp;
+        Microsoft.UI.Xaml.DependencyObject XYFocusDown;
+        Boolean IsTabStop;
+        Int32 TabIndex;
+        event Microsoft.UI.Xaml.Input.KeyEventHandler KeyUp;
+        event Microsoft.UI.Xaml.Input.KeyEventHandler KeyDown;
+        event Microsoft.UI.Xaml.RoutedEventHandler GotFocus;
+        event Microsoft.UI.Xaml.RoutedEventHandler LostFocus;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.UIElement,Microsoft.UI.Xaml.DragStartingEventArgs> DragStarting;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.UIElement,Microsoft.UI.Xaml.DropCompletedEventArgs> DropCompleted;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.UIElement,Microsoft.UI.Xaml.Input.CharacterReceivedRoutedEventArgs> CharacterReceived;
+        event Microsoft.UI.Xaml.DragEventHandler DragEnter;
+        event Microsoft.UI.Xaml.DragEventHandler DragLeave;
+        event Microsoft.UI.Xaml.DragEventHandler DragOver;
+        event Microsoft.UI.Xaml.DragEventHandler Drop;
+        event Microsoft.UI.Xaml.Input.PointerEventHandler PointerPressed;
+        event Microsoft.UI.Xaml.Input.PointerEventHandler PointerMoved;
+        event Microsoft.UI.Xaml.Input.PointerEventHandler PointerReleased;
+        event Microsoft.UI.Xaml.Input.PointerEventHandler PointerEntered;
+        event Microsoft.UI.Xaml.Input.PointerEventHandler PointerExited;
+        event Microsoft.UI.Xaml.Input.PointerEventHandler PointerCaptureLost;
+        event Microsoft.UI.Xaml.Input.PointerEventHandler PointerCanceled;
+        event Microsoft.UI.Xaml.Input.PointerEventHandler PointerWheelChanged;
+        event Microsoft.UI.Xaml.Input.TappedEventHandler Tapped;
+        event Microsoft.UI.Xaml.Input.DoubleTappedEventHandler DoubleTapped;
+        event Microsoft.UI.Xaml.Input.HoldingEventHandler Holding;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.UIElement,Microsoft.UI.Xaml.Input.ContextRequestedEventArgs> ContextRequested;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.UIElement,Microsoft.UI.Xaml.RoutedEventArgs> ContextCanceled;
+        event Microsoft.UI.Xaml.Input.RightTappedEventHandler RightTapped;
+        event Microsoft.UI.Xaml.Input.ManipulationStartingEventHandler ManipulationStarting;
+        event Microsoft.UI.Xaml.Input.ManipulationInertiaStartingEventHandler ManipulationInertiaStarting;
+        event Microsoft.UI.Xaml.Input.ManipulationStartedEventHandler ManipulationStarted;
+        event Microsoft.UI.Xaml.Input.ManipulationDeltaEventHandler ManipulationDelta;
+        event Microsoft.UI.Xaml.Input.ManipulationCompletedEventHandler ManipulationCompleted;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.UIElement,Microsoft.UI.Xaml.Input.AccessKeyDisplayRequestedEventArgs> AccessKeyDisplayRequested;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.UIElement,Microsoft.UI.Xaml.Input.AccessKeyDisplayDismissedEventArgs> AccessKeyDisplayDismissed;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.UIElement,Microsoft.UI.Xaml.Input.AccessKeyInvokedEventArgs> AccessKeyInvoked;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.UIElement,Microsoft.UI.Xaml.Input.ProcessKeyboardAcceleratorEventArgs> ProcessKeyboardAccelerators;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.UIElement,Microsoft.UI.Xaml.Input.GettingFocusEventArgs> GettingFocus;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.UIElement,Microsoft.UI.Xaml.Input.LosingFocusEventArgs> LosingFocus;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.UIElement,Microsoft.UI.Xaml.Input.NoFocusCandidateFoundEventArgs> NoFocusCandidateFound;
+        event Microsoft.UI.Xaml.Input.KeyEventHandler PreviewKeyDown;
+        event Microsoft.UI.Xaml.Input.KeyEventHandler PreviewKeyUp;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.UIElement,Microsoft.UI.Xaml.BringIntoViewRequestedEventArgs> BringIntoViewRequested;
+        void Measure(Windows.Foundation.Size availableSize);
+        void Arrange(Windows.Foundation.Rect finalRect);
+        Boolean CapturePointer(Microsoft.UI.Xaml.Input.Pointer value);
+        void ReleasePointerCapture(Microsoft.UI.Xaml.Input.Pointer value);
+        void ReleasePointerCaptures();
+        void AddHandler(Microsoft.UI.Xaml.RoutedEvent routedEvent, Object handler, Boolean handledEventsToo);
+        void RemoveHandler(Microsoft.UI.Xaml.RoutedEvent routedEvent, Object handler);
+        Microsoft.UI.Xaml.Media.GeneralTransform TransformToVisual(Microsoft.UI.Xaml.UIElement visual);
+        void InvalidateMeasure();
+        void InvalidateArrange();
+        void UpdateLayout();
+        Boolean CancelDirectManipulations();
+        Windows.Foundation.IAsyncOperation<Windows.ApplicationModel.DataTransfer.DataPackageOperation> StartDragAsync(Microsoft.UI.Input.PointerPoint pointerPoint);
+        [method_name("StartBringIntoView")] void StartBringIntoView();
+        [method_name("StartBringIntoViewWithOptions")] void StartBringIntoView(Microsoft.UI.Xaml.BringIntoViewOptions options);
+        void TryInvokeKeyboardAccelerator(Microsoft.UI.Xaml.Input.ProcessKeyboardAcceleratorEventArgs args);
+        Boolean Focus(Microsoft.UI.Xaml.FocusState value);
+        void StartAnimation(Microsoft.UI.Composition.ICompositionAnimationBase animation);
+        void StopAnimation(Microsoft.UI.Composition.ICompositionAnimationBase animation);
+        static Microsoft.UI.Xaml.RoutedEvent KeyDownEvent{ get; };
+        static Microsoft.UI.Xaml.RoutedEvent KeyUpEvent{ get; };
+        static Microsoft.UI.Xaml.RoutedEvent PointerEnteredEvent{ get; };
+        static Microsoft.UI.Xaml.RoutedEvent PointerPressedEvent{ get; };
+        static Microsoft.UI.Xaml.RoutedEvent PointerMovedEvent{ get; };
+        static Microsoft.UI.Xaml.RoutedEvent PointerReleasedEvent{ get; };
+        static Microsoft.UI.Xaml.RoutedEvent PointerExitedEvent{ get; };
+        static Microsoft.UI.Xaml.RoutedEvent PointerCaptureLostEvent{ get; };
+        static Microsoft.UI.Xaml.RoutedEvent PointerCanceledEvent{ get; };
+        static Microsoft.UI.Xaml.RoutedEvent PointerWheelChangedEvent{ get; };
+        static Microsoft.UI.Xaml.RoutedEvent TappedEvent{ get; };
+        static Microsoft.UI.Xaml.RoutedEvent DoubleTappedEvent{ get; };
+        static Microsoft.UI.Xaml.RoutedEvent HoldingEvent{ get; };
+        static Microsoft.UI.Xaml.RoutedEvent RightTappedEvent{ get; };
+        static Microsoft.UI.Xaml.RoutedEvent ManipulationStartingEvent{ get; };
+        static Microsoft.UI.Xaml.RoutedEvent ManipulationInertiaStartingEvent{ get; };
+        static Microsoft.UI.Xaml.RoutedEvent ManipulationStartedEvent{ get; };
+        static Microsoft.UI.Xaml.RoutedEvent ManipulationDeltaEvent{ get; };
+        static Microsoft.UI.Xaml.RoutedEvent ManipulationCompletedEvent{ get; };
+        static Microsoft.UI.Xaml.RoutedEvent DragEnterEvent{ get; };
+        static Microsoft.UI.Xaml.RoutedEvent DragLeaveEvent{ get; };
+        static Microsoft.UI.Xaml.RoutedEvent DragOverEvent{ get; };
+        static Microsoft.UI.Xaml.RoutedEvent DropEvent{ get; };
+        static Microsoft.UI.Xaml.RoutedEvent GettingFocusEvent{ get; };
+        static Microsoft.UI.Xaml.RoutedEvent LosingFocusEvent{ get; };
+        static Microsoft.UI.Xaml.RoutedEvent NoFocusCandidateFoundEvent{ get; };
+        static Microsoft.UI.Xaml.RoutedEvent PreviewKeyDownEvent{ get; };
+        static Microsoft.UI.Xaml.RoutedEvent CharacterReceivedEvent{ get; };
+        static Microsoft.UI.Xaml.RoutedEvent PreviewKeyUpEvent{ get; };
+        static Microsoft.UI.Xaml.RoutedEvent BringIntoViewRequestedEvent{ get; };
+        static Microsoft.UI.Xaml.RoutedEvent ContextRequestedEvent{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty AllowDropProperty{ get; };
+        [independentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty OpacityProperty{ get; };
+        [independentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty ClipProperty{ get; };
+        [independentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty RenderTransformProperty{ get; };
+        [independentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty ProjectionProperty{ get; };
+        [independentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty Transform3DProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty RenderTransformOriginProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsHitTestVisibleProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty VisibilityProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty UseLayoutRoundingProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty TransitionsProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty CacheModeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsTapEnabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsDoubleTapEnabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty CanDragProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsRightTapEnabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsHoldingEnabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ManipulationModeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty PointerCapturesProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ContextFlyoutProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty CompositeModeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty LightsProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty CanBeScrollAnchorProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ExitDisplayModeOnAccessKeyInvokedProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsAccessKeyScopeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty AccessKeyScopeOwnerProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty AccessKeyProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty KeyTipPlacementModeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty KeyTipHorizontalOffsetProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty KeyTipVerticalOffsetProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty KeyTipTargetProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty XYFocusKeyboardNavigationProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty XYFocusUpNavigationStrategyProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty XYFocusDownNavigationStrategyProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty XYFocusLeftNavigationStrategyProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty XYFocusRightNavigationStrategyProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty KeyboardAcceleratorPlacementTargetProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty KeyboardAcceleratorPlacementModeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty HighContrastAdjustmentProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty TabFocusNavigationProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ShadowProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FocusStateProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty UseSystemFocusVisualsProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty XYFocusLeftProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty XYFocusRightProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty XYFocusUpProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty XYFocusDownProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsTabStopProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty TabIndexProperty{ get; };
+        static Boolean TryStartDirectManipulation(Microsoft.UI.Xaml.Input.Pointer value);
+        static void RegisterAsScrollPort(Microsoft.UI.Xaml.UIElement element);
+        protected Microsoft.UI.Input.InputCursor ProtectedCursor;
+        overridable Microsoft.UI.Xaml.Automation.Peers.AutomationPeer OnCreateAutomationPeer();
+        overridable void OnDisconnectVisualChildren();
+        overridable Windows.Foundation.Collections.IIterable<Windows.Foundation.Collections.IIterable<Windows.Foundation.Point> > FindSubElementsForTouchTargeting(Windows.Foundation.Point point, Windows.Foundation.Rect boundingRect);
+        overridable Windows.Foundation.Collections.IIterable<Microsoft.UI.Xaml.DependencyObject> GetChildrenInTabFocusOrder();
+        overridable void OnKeyboardAcceleratorInvoked(Microsoft.UI.Xaml.Input.KeyboardAcceleratorInvokedEventArgs args);
+        overridable void OnProcessKeyboardAccelerators(Microsoft.UI.Xaml.Input.ProcessKeyboardAcceleratorEventArgs args);
+        overridable void OnBringIntoViewRequested(Microsoft.UI.Xaml.BringIntoViewRequestedEventArgs e);
+        overridable void PopulatePropertyInfoOverride(String propertyName, Microsoft.UI.Composition.AnimationPropertyInfo animationPropertyInfo);
+
+        [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        [feature(Feature_Xaml2018)]
+        [interface_name("Microsoft.UI.Xaml.IUIElementFeature_Xaml2018")]
+        {
+            Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.InteractionBase> Interactions{ get; };
+        }
+
+        [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        [feature(Feature_XamlMotionSystemHoldbacks)]
+        [interface_name("Microsoft.UI.Xaml.IUIElementFeature_XamlMotionSystemHoldbacks")]
+        {
+            event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.UIElement,Object> TranslationChanged;
+            event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.UIElement,Object> RotationChanged;
+            event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.UIElement,Object> ScaleChanged;
+            event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.UIElement,Object> TransformMatrixChanged;
+            event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.UIElement,Object> CenterPointChanged;
+            event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.UIElement,Object> RotationAxisChanged;
+            event Windows.Foundation.EventHandler<Object> Shown;
+            event Windows.Foundation.EventHandler<Object> Hidden;
+        }
+    };

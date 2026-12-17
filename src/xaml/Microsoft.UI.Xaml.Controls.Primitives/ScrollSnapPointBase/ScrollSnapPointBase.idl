@@ -1,0 +1,9 @@
+[MUX_PUBLIC_V5]
+[webhosthidden]
+[marshaling_behavior(agile)]
+[threading(both)]
+unsealed runtimeclass ScrollSnapPointBase
+    : SnapPointBase
+{
+    ScrollSnapPointsAlignment Alignment { get; };
+}

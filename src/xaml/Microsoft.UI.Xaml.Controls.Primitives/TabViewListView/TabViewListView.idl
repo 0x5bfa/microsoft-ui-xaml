@@ -1,0 +1,6 @@
+[MUX_PUBLIC]
+[webhosthidden]
+unsealed runtimeclass TabViewListView : Microsoft.UI.Xaml.Controls.ListView
+{
+    TabViewListView();
+}

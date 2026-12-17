@@ -1,0 +1,10 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass SoftwareBitmapSource
+        : Microsoft.UI.Xaml.Media.ImageSource
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Windows.Foundation.IClosable
+    {
+        SoftwareBitmapSource();
+        Windows.Foundation.IAsyncAction SetBitmapAsync(Windows.Graphics.Imaging.SoftwareBitmap softwareBitmap);
+    };

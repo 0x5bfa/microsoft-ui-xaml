@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.Controls.IListViewBaseHeaderItemFactory")]
+    [default_interface]
+    unsealed runtimeclass ListViewBaseHeaderItem
+        : Microsoft.UI.Xaml.Controls.ContentControl
+    {
+    };

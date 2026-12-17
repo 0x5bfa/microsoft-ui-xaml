@@ -1,0 +1,14 @@
+[MUX_PUBLIC_V5]
+[webhosthidden]
+unsealed runtimeclass ItemCollectionTransitionProvider
+{
+    ItemCollectionTransitionProvider();
+
+    Boolean ShouldAnimate(ItemCollectionTransition transition);
+    overridable Boolean ShouldAnimateCore(ItemCollectionTransition transition);
+
+    void QueueTransition(ItemCollectionTransition transition);
+    overridable void StartTransitions(Windows.Foundation.Collections.IVector<ItemCollectionTransition> transitions);
+
+    event Windows.Foundation.TypedEventHandler<ItemCollectionTransitionProvider, ItemCollectionTransitionCompletedEventArgs> TransitionCompleted;
+}

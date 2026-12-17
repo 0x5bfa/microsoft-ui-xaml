@@ -1,0 +1,12 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass SplitViewTemplateSettings
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        Double OpenPaneLength{ get; };
+        Double NegativeOpenPaneLength{ get; };
+        Double OpenPaneLengthMinusCompactLength{ get; };
+        Double NegativeOpenPaneLengthMinusCompactLength{ get; };
+        Microsoft.UI.Xaml.GridLength OpenPaneGridLength{ get; };
+        Microsoft.UI.Xaml.GridLength CompactPaneGridLength{ get; };
+    };

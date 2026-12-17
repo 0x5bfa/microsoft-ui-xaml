@@ -1,0 +1,17 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass Image
+        : Microsoft.UI.Xaml.FrameworkElement
+    {
+        Image();
+        Microsoft.UI.Xaml.Media.ImageSource Source;
+        Microsoft.UI.Xaml.Media.Stretch Stretch;
+        Microsoft.UI.Xaml.Thickness NineGrid;
+        event Microsoft.UI.Xaml.ExceptionRoutedEventHandler ImageFailed;
+        event Microsoft.UI.Xaml.RoutedEventHandler ImageOpened;
+        Windows.Media.Casting.CastingSource GetAsCastingSource();
+        Microsoft.UI.Composition.CompositionBrush GetAlphaMask();
+        static Microsoft.UI.Xaml.DependencyProperty SourceProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty StretchProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty NineGridProperty{ get; };
+    };

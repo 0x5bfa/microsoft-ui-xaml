@@ -5,7 +5,7 @@
 #include "xaml/Microsoft.UI.Xaml.Controls/CommandingContainer/CommandingContainer.h"
 #include "xaml/Microsoft.UI.Xaml.Controls/CommandingContainer/CommandingContextChangedEventArgs.h"
 #include "xaml/Microsoft.UI.Xaml/XamlRoot/XamlRoot.h"
-#include "projection/idl/FeatureFlags.h"
+#include "FeatureFlags.h"
 
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

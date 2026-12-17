@@ -1,0 +1,7 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass PropertyChangedEventArgs
+    {
+        [method_name("CreateInstance")] PropertyChangedEventArgs(String name);
+        String PropertyName{ get; };
+    };

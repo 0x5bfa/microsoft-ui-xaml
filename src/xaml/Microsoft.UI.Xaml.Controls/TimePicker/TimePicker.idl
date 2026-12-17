@@ -1,0 +1,33 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("Header")]
+    unsealed runtimeclass TimePicker
+        : Microsoft.UI.Xaml.Controls.Control
+    {
+        [method_name("CreateInstance")] TimePicker();
+        Object Header;
+        Microsoft.UI.Xaml.DataTemplate HeaderTemplate;
+        String ClockIdentifier;
+        Int32 MinuteIncrement;
+        Windows.Foundation.TimeSpan Time;
+        Microsoft.UI.Xaml.Controls.LightDismissOverlayMode LightDismissOverlayMode;
+        Windows.Foundation.IReference<Windows.Foundation.TimeSpan> SelectedTime;
+        event Windows.Foundation.EventHandler<Microsoft.UI.Xaml.Controls.TimePickerValueChangedEventArgs> TimeChanged;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.TimePicker,Microsoft.UI.Xaml.Controls.TimePickerSelectedValueChangedEventArgs> SelectedTimeChanged;
+        static Microsoft.UI.Xaml.DependencyProperty HeaderProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty HeaderTemplateProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ClockIdentifierProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty MinuteIncrementProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty TimeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty LightDismissOverlayModeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SelectedTimeProperty{ get; };
+
+        [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        [feature(Feature_HeaderPlacement)]
+        [static_name("Microsoft.UI.Xaml.Controls.ITimePickerStaticsFeature_HeaderPlacement")]
+        [interface_name("Microsoft.UI.Xaml.Controls.ITimePickerFeature_HeaderPlacement")]
+        {
+            Microsoft.UI.Xaml.Controls.ControlHeaderPlacement HeaderPlacement;
+            static Microsoft.UI.Xaml.DependencyProperty HeaderPlacementProperty{ get; };
+        }
+    };

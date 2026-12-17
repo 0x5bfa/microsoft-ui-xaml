@@ -1,0 +1,24 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass FocusManager
+    {
+        static event Windows.Foundation.EventHandler<Microsoft.UI.Xaml.Input.FocusManagerGotFocusEventArgs> GotFocus;
+        static event Windows.Foundation.EventHandler<Microsoft.UI.Xaml.Input.FocusManagerLostFocusEventArgs> LostFocus;
+        static event Windows.Foundation.EventHandler<Microsoft.UI.Xaml.Input.GettingFocusEventArgs> GettingFocus;
+        static event Windows.Foundation.EventHandler<Microsoft.UI.Xaml.Input.LosingFocusEventArgs> LosingFocus;
+        static Windows.Foundation.IAsyncOperation<Microsoft.UI.Xaml.Input.FocusMovementResult> TryFocusAsync(Microsoft.UI.Xaml.DependencyObject element, Microsoft.UI.Xaml.FocusState value);
+        [method_name("TryMoveFocusAsync")] static Windows.Foundation.IAsyncOperation<Microsoft.UI.Xaml.Input.FocusMovementResult> TryMoveFocusAsync(Microsoft.UI.Xaml.Input.FocusNavigationDirection focusNavigationDirection);
+        [method_name("TryMoveFocusWithOptionsAsync")] static Windows.Foundation.IAsyncOperation<Microsoft.UI.Xaml.Input.FocusMovementResult> TryMoveFocusAsync(Microsoft.UI.Xaml.Input.FocusNavigationDirection focusNavigationDirection, Microsoft.UI.Xaml.Input.FindNextElementOptions focusNavigationOptions);
+        [method_name("TryMoveFocusWithOptions")] static Boolean TryMoveFocus(Microsoft.UI.Xaml.Input.FocusNavigationDirection focusNavigationDirection, Microsoft.UI.Xaml.Input.FindNextElementOptions focusNavigationOptions);
+        [method_name("FindNextElement")] static Microsoft.UI.Xaml.DependencyObject FindNextElement(Microsoft.UI.Xaml.Input.FocusNavigationDirection focusNavigationDirection);
+        static Microsoft.UI.Xaml.DependencyObject FindFirstFocusableElement(Microsoft.UI.Xaml.DependencyObject searchScope);
+        static Microsoft.UI.Xaml.DependencyObject FindLastFocusableElement(Microsoft.UI.Xaml.DependencyObject searchScope);
+        [method_name("FindNextElementWithOptions")] static Microsoft.UI.Xaml.DependencyObject FindNextElement(Microsoft.UI.Xaml.Input.FocusNavigationDirection focusNavigationDirection, Microsoft.UI.Xaml.Input.FindNextElementOptions focusNavigationOptions);
+        [method_name("FindNextFocusableElement")] static Microsoft.UI.Xaml.UIElement FindNextFocusableElement(Microsoft.UI.Xaml.Input.FocusNavigationDirection focusNavigationDirection);
+        [method_name("FindNextFocusableElementWithHint")] static Microsoft.UI.Xaml.UIElement FindNextFocusableElement(Microsoft.UI.Xaml.Input.FocusNavigationDirection focusNavigationDirection, Windows.Foundation.Rect hintRect);
+        [method_name("TryMoveFocus")] static Boolean TryMoveFocus(Microsoft.UI.Xaml.Input.FocusNavigationDirection focusNavigationDirection);
+        [deprecated("GetFocusedElement() is deprecated. Use GetFocusedElement(XamlRoot) instead to ensure correct behavior in multi-window scenarios.", deprecate, Microsoft.UI.Xaml.WinUIContract, 1)]
+        static Object GetFocusedElement();
+        [method_name("GetFocusedElementWithRoot")] static Object GetFocusedElement(Microsoft.UI.Xaml.XamlRoot xamlRoot);
+    };

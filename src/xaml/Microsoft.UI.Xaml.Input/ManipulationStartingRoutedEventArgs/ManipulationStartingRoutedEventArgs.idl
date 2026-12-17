@@ -1,0 +1,11 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass ManipulationStartingRoutedEventArgs
+        : Microsoft.UI.Xaml.RoutedEventArgs
+    {
+        ManipulationStartingRoutedEventArgs();
+        Microsoft.UI.Xaml.Input.ManipulationModes Mode;
+        Microsoft.UI.Xaml.UIElement Container;
+        Microsoft.UI.Xaml.Input.ManipulationPivot Pivot;
+        Boolean Handled;
+    };

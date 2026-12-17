@@ -1,0 +1,12 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass CommonNavigationTransitionInfo
+        : Microsoft.UI.Xaml.Media.Animation.NavigationTransitionInfo
+    {
+        CommonNavigationTransitionInfo();
+        Boolean IsStaggeringEnabled;
+        static Microsoft.UI.Xaml.DependencyProperty IsStaggeringEnabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsStaggerElementProperty{ get; };
+        static Boolean GetIsStaggerElement(Microsoft.UI.Xaml.UIElement element);
+        static void SetIsStaggerElement(Microsoft.UI.Xaml.UIElement element, Boolean value);
+    };

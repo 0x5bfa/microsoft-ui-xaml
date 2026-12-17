@@ -1,0 +1,7 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass AppBarToggleButtonTemplateSettings
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        Double KeyboardAcceleratorTextMinWidth{ get; };
+    };

@@ -1,27 +1,9 @@
-﻿namespace MU_XC_NAMESPACE
+namespace MU_XC_NAMESPACE
 {
 
-[MUX_PUBLIC_V6]
-[default_interface]
-[webhosthidden]
-runtimeclass SelectorBarSelectionChangedEventArgs
-{
-}
+#include "../SelectorBarSelectionChangedEventArgs/SelectorBarSelectionChangedEventArgs.idl"
 
-[MUX_PUBLIC_V6]
-[webhosthidden]
-[MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
-[MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
-unsealed runtimeclass SelectorBarItem : ItemContainer
-{
-    SelectorBarItem();
-
-    String Text{ get; set; };
-    IconElement Icon{ get; set; };
-
-    static Microsoft.UI.Xaml.DependencyProperty TextProperty{ get; };
-    static Microsoft.UI.Xaml.DependencyProperty IconProperty{ get; };
-}
+#include "SelectorBarItem.idl"
 
 [MUX_PUBLIC_V6]
 [webhosthidden]
@@ -46,12 +28,6 @@ unsealed runtimeclass SelectorBar : Microsoft.UI.Xaml.Controls.Control
 namespace MU_XAP_NAMESPACE
 {
 
-[MUX_PUBLIC_V6]
-[webhosthidden]
-unsealed runtimeclass SelectorBarItemAutomationPeer : MU_XAP_NAMESPACE.ItemContainerAutomationPeer
-{
-    [method_name("CreateInstanceWithOwner")]
-    SelectorBarItemAutomationPeer(MU_XC_NAMESPACE.SelectorBarItem owner);
-}
+#include "../../Microsoft.UI.Xaml.Automation.Peers/SelectorBarItemAutomationPeer/SelectorBarItemAutomationPeer.idl"
 
 }

@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass DataTemplateKey
+    {
+        [method_name("CreateInstance")] DataTemplateKey();
+        [method_name("CreateInstanceWithType")] DataTemplateKey(Object dataType);
+        Object DataType;
+    };

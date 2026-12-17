@@ -1,0 +1,11 @@
+    [MUX_PREVIEW]
+    [constructor_name("Microsoft.UI.Xaml.Controls.IInkToolbarToolButtonFactory")]
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    [MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
+    unsealed runtimeclass InkToolbarToolButton
+        : Microsoft.UI.Xaml.Controls.RadioButton
+    {
+        Microsoft.UI.Xaml.Controls.InkToolbarTool ToolKind{ get; };
+        Boolean IsExtensionGlyphShown;
+        static Microsoft.UI.Xaml.DependencyProperty IsExtensionGlyphShownProperty{ get; };
+    };

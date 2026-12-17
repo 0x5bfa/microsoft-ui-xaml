@@ -1,4 +1,4 @@
-﻿namespace MU_XC_NAMESPACE
+namespace MU_XC_NAMESPACE
 {
 
 [MUX_PUBLIC]
@@ -55,113 +55,21 @@ enum NavigationViewOverflowLabelMode
     NoLabel = 1
 };
 
-[MUX_PUBLIC]
-[webhosthidden]
-runtimeclass NavigationViewDisplayModeChangedEventArgs
-{
-    NavigationViewDisplayMode DisplayMode { get; };
-}
+#include "NavigationViewDisplayModeChangedEventArgs.idl"
 
-[MUX_PUBLIC]
-[webhosthidden]
-runtimeclass NavigationViewSelectionChangedEventArgs
-{
-    Object SelectedItem { get; };
-    Boolean IsSettingsSelected { get; };
+#include "NavigationViewSelectionChangedEventArgs.idl"
 
-    [MUX_PUBLIC]
-    {
-        NavigationViewItemBase SelectedItemContainer { get; };
-        Microsoft.UI.Xaml.Media.Animation.NavigationTransitionInfo RecommendedNavigationTransitionInfo { get; };
-    }
-}
+#include "NavigationViewItemInvokedEventArgs.idl"
 
-[MUX_PUBLIC]
-[webhosthidden]
-runtimeclass NavigationViewItemInvokedEventArgs
-{
-    NavigationViewItemInvokedEventArgs();
+#include "NavigationViewPaneClosingEventArgs.idl"
 
-    Object InvokedItem { get; };
-    Boolean IsSettingsInvoked { get; };
+#include "../NavigationViewBackRequestedEventArgs/NavigationViewBackRequestedEventArgs.idl"
 
-    [MUX_PUBLIC]
-    {
-        NavigationViewItemBase InvokedItemContainer { get; };
-        Microsoft.UI.Xaml.Media.Animation.NavigationTransitionInfo RecommendedNavigationTransitionInfo { get; };
-    }
-}
+#include "NavigationViewItemExpandingEventArgs.idl"
 
-[MUX_PUBLIC]
-[webhosthidden]
-runtimeclass NavigationViewPaneClosingEventArgs
-{
-    Boolean Cancel { get; set; };
-}
+#include "NavigationViewItemCollapsedEventArgs.idl"
 
-[MUX_PUBLIC]
-[webhosthidden]
-[default_interface]
-runtimeclass NavigationViewBackRequestedEventArgs
-{
-}
-
-[MUX_PUBLIC]
-[webhosthidden]
-runtimeclass NavigationViewItemExpandingEventArgs
-{
-    NavigationViewItemBase ExpandingItemContainer { get; };
-    Object ExpandingItem{ get; };
-}
-
-[MUX_PUBLIC]
-[webhosthidden]
-runtimeclass NavigationViewItemCollapsedEventArgs
-{
-    NavigationViewItemBase CollapsedItemContainer { get; };
-    Object CollapsedItem{ get; };
-}
-
-[MUX_PUBLIC]
-[webhosthidden]
-unsealed runtimeclass NavigationViewTemplateSettings : Microsoft.UI.Xaml.DependencyObject
-{
-    NavigationViewTemplateSettings();
-
-    [MUX_DEFAULT_VALUE("0.0")]
-    Double TopPadding { get; };
-    [MUX_DEFAULT_VALUE("winrt::Visibility::Collapsed")]
-    Microsoft.UI.Xaml.Visibility OverflowButtonVisibility { get; };
-    [MUX_DEFAULT_VALUE("winrt::Visibility::Visible")]
-    Microsoft.UI.Xaml.Visibility PaneToggleButtonVisibility { get; };
-    [MUX_DEFAULT_VALUE("winrt::Visibility::Collapsed")]
-    Microsoft.UI.Xaml.Visibility BackButtonVisibility { get; };
-    [MUX_DEFAULT_VALUE("winrt::Visibility::Collapsed")]
-    Microsoft.UI.Xaml.Visibility TopPaneVisibility { get; };
-    [MUX_DEFAULT_VALUE("winrt::Visibility::Visible")]
-    Microsoft.UI.Xaml.Visibility LeftPaneVisibility { get; };
-    Boolean SingleSelectionFollowsFocus { get; };
-    Double PaneToggleButtonWidth{ get; };
-    Double SmallerPaneToggleButtonWidth{ get; };    
-
-    static Microsoft.UI.Xaml.DependencyProperty TopPaddingProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty OverflowButtonVisibilityProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty PaneToggleButtonVisibilityProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty BackButtonVisibilityProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty TopPaneVisibilityProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty LeftPaneVisibilityProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty SingleSelectionFollowsFocusProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty PaneToggleButtonWidthProperty{ get; };
-    static Microsoft.UI.Xaml.DependencyProperty SmallerPaneToggleButtonWidthProperty{ get; };
-
-    [MUX_PUBLIC_V4]
-    {
-        [MUX_DEFAULT_VALUE("320.0")]
-        Double OpenPaneLength{ get; };
-
-        static Microsoft.UI.Xaml.DependencyProperty OpenPaneLengthProperty{ get; };
-    }
-}
+#include "../NavigationViewTemplateSettings/NavigationViewTemplateSettings.idl"
 
 [MUX_PUBLIC]
 [webhosthidden]
@@ -303,87 +211,12 @@ unsealed runtimeclass NavigationView : Microsoft.UI.Xaml.Controls.ContentControl
     }
 }
 
-[MUX_PUBLIC]
-[webhosthidden]
-[MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
-[default_interface]
-unsealed runtimeclass NavigationViewItemBase : Microsoft.UI.Xaml.Controls.ContentControl
-{
-    [MUX_PUBLIC]
-    {
-        [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
-        Boolean IsSelected{ get; set; };
+#include "../NavigationViewItemBase/NavigationViewItemBase.idl"
 
-        static Microsoft.UI.Xaml.DependencyProperty IsSelectedProperty { get; };
-    }
-}
+#include "NavigationViewItem.idl"
 
-[MUX_PUBLIC]
-[webhosthidden]
-unsealed runtimeclass NavigationViewItem : NavigationViewItemBase
-{
-    NavigationViewItem();
+#include "../NavigationViewItemSeparator/NavigationViewItemSeparator.idl"
 
-    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
-    Microsoft.UI.Xaml.Controls.IconElement Icon { get; set; };
-    [MUX_DEFAULT_VALUE("48.0")]
-    Double CompactPaneLength { get; };
-
-    static Microsoft.UI.Xaml.DependencyProperty IconProperty { get; };
-    static Microsoft.UI.Xaml.DependencyProperty CompactPaneLengthProperty { get; };
-
-    [MUX_PUBLIC]
-    {
-        [MUX_DEFAULT_VALUE("true")]
-        Boolean SelectsOnInvoked { get; set; };
-
-        static Microsoft.UI.Xaml.DependencyProperty SelectsOnInvokedProperty { get; };
-    }
-
-    [MUX_PUBLIC]
-    {
-        [MUX_DEFAULT_VALUE("false")]
-        [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
-        Boolean IsExpanded{ get; set; };
-        [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
-        [MUX_DEFAULT_VALUE("false")]
-        Boolean HasUnrealizedChildren{ get; set; };
-        [MUX_DEFAULT_VALUE("false")]
-        Boolean IsChildSelected{ get; set; };
-
-        [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
-        Windows.Foundation.Collections.IVector<Object> MenuItems{ get; };
-        [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
-        Object MenuItemsSource{ get; set; };
-
-        static Microsoft.UI.Xaml.DependencyProperty IsExpandedProperty{ get; };
-        static Microsoft.UI.Xaml.DependencyProperty HasUnrealizedChildrenProperty{ get; };
-        static Microsoft.UI.Xaml.DependencyProperty IsChildSelectedProperty{ get; };
-        static Microsoft.UI.Xaml.DependencyProperty MenuItemsProperty{ get; };
-        static Microsoft.UI.Xaml.DependencyProperty MenuItemsSourceProperty{ get; };
-    }
-
-    [MUX_PUBLIC_V3]
-    {
-        [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
-        InfoBadge InfoBadge{ get; set; };
-
-        static Microsoft.UI.Xaml.DependencyProperty InfoBadgeProperty{ get; };
-    }
-}
-
-[MUX_PUBLIC]
-[webhosthidden]
-unsealed runtimeclass NavigationViewItemSeparator : NavigationViewItemBase
-{
-    NavigationViewItemSeparator();
-}
-
-[MUX_PUBLIC]
-[webhosthidden]
-unsealed runtimeclass NavigationViewItemHeader : NavigationViewItemBase
-{
-    NavigationViewItemHeader();
-}
+#include "NavigationViewItemHeader.idl"
 
 }

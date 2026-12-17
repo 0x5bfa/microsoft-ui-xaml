@@ -1,0 +1,10 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.Controls.Primitives.ISelectorItemFactory")]
+    unsealed runtimeclass SelectorItem
+        : Microsoft.UI.Xaml.Controls.ContentControl
+    {
+        [method_name("CreateInstance")] protected SelectorItem();
+        Boolean IsSelected;
+        static Microsoft.UI.Xaml.DependencyProperty IsSelectedProperty{ get; };
+    };

@@ -1,0 +1,12 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass WindowPatternIdentifiers
+    {
+        static Microsoft.UI.Xaml.Automation.AutomationProperty CanMaximizeProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty CanMinimizeProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty IsModalProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty IsTopmostProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty WindowInteractionStateProperty{ get; };
+        static Microsoft.UI.Xaml.Automation.AutomationProperty WindowVisualStateProperty{ get; };
+    };

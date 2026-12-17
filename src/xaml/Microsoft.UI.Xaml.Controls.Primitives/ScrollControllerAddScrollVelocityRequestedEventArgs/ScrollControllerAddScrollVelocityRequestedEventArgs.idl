@@ -1,0 +1,10 @@
+[MUX_PUBLIC_V5]
+[webhosthidden]
+runtimeclass ScrollControllerAddScrollVelocityRequestedEventArgs
+{
+    ScrollControllerAddScrollVelocityRequestedEventArgs(Single offsetVelocity, Windows.Foundation.IReference<Single> inertiaDecayRate);
+
+    Single OffsetVelocity { get; };
+    Windows.Foundation.IReference<Single> InertiaDecayRate { get; };
+    Int32 CorrelationId { get; set; };
+}

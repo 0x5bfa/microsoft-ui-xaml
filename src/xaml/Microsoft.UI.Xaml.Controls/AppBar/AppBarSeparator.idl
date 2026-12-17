@@ -1,0 +1,13 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    unsealed runtimeclass AppBarSeparator
+        : Microsoft.UI.Xaml.Controls.Control
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.Controls.ICommandBarElement
+    {
+        [method_name("CreateInstance")] AppBarSeparator();
+        static Microsoft.UI.Xaml.DependencyProperty IsCompactProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsInOverflowProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty DynamicOverflowOrderProperty{ get; };
+    };

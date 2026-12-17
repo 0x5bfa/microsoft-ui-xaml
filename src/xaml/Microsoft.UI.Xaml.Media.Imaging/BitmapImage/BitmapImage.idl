@@ -1,0 +1,29 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass BitmapImage
+        : Microsoft.UI.Xaml.Media.Imaging.BitmapSource
+    {
+        BitmapImage();
+        [method_name("CreateInstanceWithUriSource")] BitmapImage(Windows.Foundation.Uri uriSource);
+        Microsoft.UI.Xaml.Media.Imaging.BitmapCreateOptions CreateOptions;
+        Windows.Foundation.Uri UriSource;
+        Int32 DecodePixelWidth;
+        Int32 DecodePixelHeight;
+        Microsoft.UI.Xaml.Media.Imaging.DecodePixelType DecodePixelType;
+        Boolean IsAnimatedBitmap{ get; };
+        Boolean IsPlaying{ get; };
+        Boolean AutoPlay;
+        event Microsoft.UI.Xaml.Media.Imaging.DownloadProgressEventHandler DownloadProgress;
+        event Microsoft.UI.Xaml.RoutedEventHandler ImageOpened;
+        event Microsoft.UI.Xaml.ExceptionRoutedEventHandler ImageFailed;
+        void Play();
+        void Stop();
+        static Microsoft.UI.Xaml.DependencyProperty CreateOptionsProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty UriSourceProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty DecodePixelWidthProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty DecodePixelHeightProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty DecodePixelTypeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsAnimatedBitmapProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsPlayingProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty AutoPlayProperty{ get; };
+    };

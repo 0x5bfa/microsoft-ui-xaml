@@ -1,0 +1,10 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass FindNextElementOptions
+    {
+        FindNextElementOptions();
+        Microsoft.UI.Xaml.DependencyObject SearchRoot;
+        Windows.Foundation.Rect ExclusionRect;
+        Windows.Foundation.Rect HintRect;
+        Microsoft.UI.Xaml.Input.XYFocusNavigationStrategyOverride XYFocusNavigationStrategyOverride;
+    };

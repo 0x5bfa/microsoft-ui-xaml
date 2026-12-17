@@ -1,0 +1,22 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.Media.Animation.ITimelineFactory")]
+    unsealed runtimeclass Timeline
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        [method_name("CreateInstance")] protected Timeline();
+        Boolean AutoReverse;
+        Windows.Foundation.IReference<Windows.Foundation.TimeSpan> BeginTime;
+        Microsoft.UI.Xaml.Duration Duration;
+        Double SpeedRatio;
+        Microsoft.UI.Xaml.Media.Animation.FillBehavior FillBehavior;
+        Microsoft.UI.Xaml.Media.Animation.RepeatBehavior RepeatBehavior;
+        event Windows.Foundation.EventHandler<Object> Completed;
+        static Boolean AllowDependentAnimations;
+        static Microsoft.UI.Xaml.DependencyProperty AutoReverseProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty BeginTimeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty DurationProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SpeedRatioProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FillBehaviorProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty RepeatBehaviorProperty{ get; };
+    };

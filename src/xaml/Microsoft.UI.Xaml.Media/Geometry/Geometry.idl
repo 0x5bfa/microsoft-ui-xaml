@@ -1,0 +1,13 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.Media.IGeometryFactory")]
+    unsealed runtimeclass Geometry
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        Microsoft.UI.Xaml.Media.Transform Transform;
+        Windows.Foundation.Rect Bounds{ get; };
+        static Microsoft.UI.Xaml.Media.Geometry Empty{ get; };
+        static Double StandardFlatteningTolerance{ get; };
+        [conditionallyindependentlyanimatable]
+        static Microsoft.UI.Xaml.DependencyProperty TransformProperty{ get; };
+    };

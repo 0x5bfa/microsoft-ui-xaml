@@ -1,0 +1,7 @@
+[MUX_PUBLIC_V6]
+[webhosthidden]
+runtimeclass MapElementClickEventArgs
+{
+    Windows.Devices.Geolocation.Geopoint Location{ get; };
+    MapElement Element{ get; };
+}

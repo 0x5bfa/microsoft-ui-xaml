@@ -1,13 +1,8 @@
-﻿namespace MU_XC_NAMESPACE
+namespace MU_XC_NAMESPACE
 {
 
 
-[MUX_PUBLIC]
-[webhosthidden]
-[default_interface]
-runtimeclass SplitButtonClickEventArgs
-{
-}
+#include "../SplitButtonClickEventArgs/SplitButtonClickEventArgs.idl"
 
 [MUX_PUBLIC]
 [webhosthidden]
@@ -28,27 +23,8 @@ unsealed runtimeclass SplitButton : Microsoft.UI.Xaml.Controls.ContentControl
     static Microsoft.UI.Xaml.DependencyProperty CommandParameterProperty { get; };
 }
 
-[MUX_PUBLIC]
-[webhosthidden]
-[marshaling_behavior(agile)]
-[default_interface]
-runtimeclass ToggleSplitButtonIsCheckedChangedEventArgs
-{
-}
+#include "../ToggleSplitButtonIsCheckedChangedEventArgs/ToggleSplitButtonIsCheckedChangedEventArgs.idl"
 
-[MUX_PUBLIC]
-[webhosthidden]
-[MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
-[MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
-unsealed runtimeclass ToggleSplitButton : SplitButton
-{
-    ToggleSplitButton();
-
-    Boolean IsChecked{ get; set; };
-
-    event Windows.Foundation.TypedEventHandler<ToggleSplitButton, ToggleSplitButtonIsCheckedChangedEventArgs> IsCheckedChanged;
-
-    static Microsoft.UI.Xaml.DependencyProperty IsCheckedProperty{ get; };
-}
+#include "ToggleSplitButton.idl"
 
 }

@@ -1,0 +1,10 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    unsealed runtimeclass ListViewItemDataAutomationPeer
+        : Microsoft.UI.Xaml.Automation.Peers.SelectorItemAutomationPeer
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.Automation.Provider.IScrollItemProvider
+    {
+        [method_name("CreateInstanceWithParentAndItem")] ListViewItemDataAutomationPeer(Object item, Microsoft.UI.Xaml.Automation.Peers.ListViewBaseAutomationPeer parent);
+    };

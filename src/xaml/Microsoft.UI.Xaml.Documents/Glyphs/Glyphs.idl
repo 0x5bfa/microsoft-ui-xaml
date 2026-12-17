@@ -1,0 +1,27 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass Glyphs
+        : Microsoft.UI.Xaml.FrameworkElement
+    {
+        Glyphs();
+        String UnicodeString;
+        String Indices;
+        Windows.Foundation.Uri FontUri;
+        Microsoft.UI.Xaml.Media.StyleSimulations StyleSimulations;
+        Double FontRenderingEmSize;
+        Double OriginX;
+        Double OriginY;
+        Microsoft.UI.Xaml.Media.Brush Fill;
+        Boolean IsColorFontEnabled;
+        Int32 ColorFontPaletteIndex;
+        static Microsoft.UI.Xaml.DependencyProperty UnicodeStringProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IndicesProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FontUriProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty StyleSimulationsProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FontRenderingEmSizeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty OriginXProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty OriginYProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FillProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsColorFontEnabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ColorFontPaletteIndexProperty{ get; };
+    };

@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.ISetterBaseFactory")]
+    unsealed runtimeclass SetterBase
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        Boolean IsSealed{ get; };
+    };

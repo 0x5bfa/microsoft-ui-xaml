@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass DropTargetItemThemeAnimation
+        : Microsoft.UI.Xaml.Media.Animation.Timeline
+    {
+        DropTargetItemThemeAnimation();
+        String TargetName;
+        static Microsoft.UI.Xaml.DependencyProperty TargetNameProperty{ get; };
+    };

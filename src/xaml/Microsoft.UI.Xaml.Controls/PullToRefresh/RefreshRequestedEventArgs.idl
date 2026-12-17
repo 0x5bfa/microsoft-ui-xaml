@@ -1,0 +1,6 @@
+[MUX_PUBLIC]
+[webhosthidden]
+runtimeclass RefreshRequestedEventArgs
+{
+    Windows.Foundation.Deferral GetDeferral();
+}

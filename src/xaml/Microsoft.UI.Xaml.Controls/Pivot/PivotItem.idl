@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass PivotItem
+        : Microsoft.UI.Xaml.Controls.ContentControl
+    {
+        [method_name("CreateInstance")] PivotItem();
+        Object Header;
+        static Microsoft.UI.Xaml.DependencyProperty HeaderProperty{ get; };
+    };

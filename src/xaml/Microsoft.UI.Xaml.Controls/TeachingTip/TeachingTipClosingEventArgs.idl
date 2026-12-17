@@ -1,0 +1,8 @@
+[MUX_PUBLIC]
+[webhosthidden]
+runtimeclass TeachingTipClosingEventArgs
+{
+    TeachingTipCloseReason Reason{ get; };
+    Boolean Cancel;
+    Windows.Foundation.Deferral GetDeferral();
+};

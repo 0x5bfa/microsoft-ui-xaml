@@ -1,0 +1,25 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass XamlRoot
+    {
+        Microsoft.UI.Xaml.UIElement Content{ get; };
+        Windows.Foundation.Size Size{ get; };
+        Double RasterizationScale{ get; };
+        Boolean IsHostVisible{ get; };
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.XamlRoot,Microsoft.UI.Xaml.XamlRootChangedEventArgs> Changed;
+
+        [contract(Microsoft.UI.Xaml.WinUIContract, 5)]
+        {
+            Microsoft.UI.Content.ContentIslandEnvironment ContentIslandEnvironment{ get; };
+        }
+
+        [contract(Microsoft.UI.Xaml.WinUIContract, 7)]
+        {
+            Microsoft.UI.Content.ContentCoordinateConverter CoordinateConverter{ get; };
+        }
+
+        [contract(Microsoft.UI.Xaml.WinUIContract, 8)]
+        {
+            Microsoft.UI.Content.ContentIsland ContentIsland{ get; };
+        }
+    };

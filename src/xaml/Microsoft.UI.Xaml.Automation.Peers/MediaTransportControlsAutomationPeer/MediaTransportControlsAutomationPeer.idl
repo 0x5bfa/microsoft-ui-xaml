@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 3)]
+    [webhosthidden]
+    [default_interface]
+    unsealed runtimeclass MediaTransportControlsAutomationPeer
+        : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer
+    {
+        [method_name("CreateInstanceWithOwner")] MediaTransportControlsAutomationPeer(Microsoft.UI.Xaml.Controls.MediaTransportControls owner);
+    };

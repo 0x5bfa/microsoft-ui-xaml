@@ -1,0 +1,6 @@
+[MUX_PUBLIC]
+[webhosthidden]
+unsealed runtimeclass TextCommandBarFlyout : CommandBarFlyout
+{
+    TextCommandBarFlyout();
+};

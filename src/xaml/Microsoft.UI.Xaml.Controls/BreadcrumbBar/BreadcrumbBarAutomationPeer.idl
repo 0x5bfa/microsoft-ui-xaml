@@ -1,12 +1,6 @@
-﻿namespace MU_XAP_NAMESPACE
+namespace MU_XAP_NAMESPACE
 {
 
-[MUX_PUBLIC]
-[webhosthidden]
-unsealed runtimeclass BreadcrumbBarItemAutomationPeer : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer,
-Microsoft.UI.Xaml.Automation.Provider.IInvokeProvider
-{
-    BreadcrumbBarItemAutomationPeer(MU_XC_NAMESPACE.BreadcrumbBarItem owner);
-}
+#include "../../Microsoft.UI.Xaml.Automation.Peers/BreadcrumbBarItemAutomationPeer/BreadcrumbBarItemAutomationPeer.idl"
 
 }

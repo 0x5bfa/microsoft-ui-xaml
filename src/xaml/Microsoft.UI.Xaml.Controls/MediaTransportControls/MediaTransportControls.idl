@@ -1,0 +1,60 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 3)]
+    [webhosthidden]
+    unsealed runtimeclass MediaTransportControls
+        : Microsoft.UI.Xaml.Controls.Control
+    {
+        [method_name("CreateInstance")] MediaTransportControls();
+        Boolean IsZoomButtonVisible;
+        Boolean IsZoomEnabled;
+        Boolean IsFastForwardButtonVisible;
+        Boolean IsFastForwardEnabled;
+        Boolean IsFastRewindButtonVisible;
+        Boolean IsFastRewindEnabled;
+        Boolean IsStopButtonVisible;
+        Boolean IsStopEnabled;
+        Boolean IsVolumeButtonVisible;
+        Boolean IsVolumeEnabled;
+        Boolean IsPlaybackRateButtonVisible;
+        Boolean IsPlaybackRateEnabled;
+        Boolean IsSeekBarVisible;
+        Boolean IsSeekEnabled;
+        Boolean IsCompact;
+        Boolean IsSkipForwardButtonVisible;
+        Boolean IsSkipForwardEnabled;
+        Boolean IsSkipBackwardButtonVisible;
+        Boolean IsSkipBackwardEnabled;
+        Boolean IsNextTrackButtonVisible;
+        Boolean IsPreviousTrackButtonVisible;
+        Microsoft.UI.Xaml.Media.FastPlayFallbackBehaviour FastPlayFallbackBehaviour;
+        Boolean ShowAndHideAutomatically;
+        Boolean IsRepeatEnabled;
+        Boolean IsRepeatButtonVisible;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.MediaTransportControls,Microsoft.UI.Xaml.Media.MediaTransportControlsThumbnailRequestedEventArgs> ThumbnailRequested;
+        void Show();
+        void Hide();
+        static Microsoft.UI.Xaml.DependencyProperty IsZoomButtonVisibleProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsZoomEnabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsFastForwardButtonVisibleProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsFastForwardEnabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsFastRewindButtonVisibleProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsFastRewindEnabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsStopButtonVisibleProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsStopEnabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsVolumeButtonVisibleProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsVolumeEnabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsPlaybackRateButtonVisibleProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsPlaybackRateEnabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsSeekBarVisibleProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsSeekEnabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsCompactProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsSkipForwardButtonVisibleProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsSkipForwardEnabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsSkipBackwardButtonVisibleProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsSkipBackwardEnabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsNextTrackButtonVisibleProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsPreviousTrackButtonVisibleProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FastPlayFallbackBehaviourProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ShowAndHideAutomaticallyProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsRepeatEnabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsRepeatButtonVisibleProperty{ get; };
+    };

@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass SizeChangedEventArgs
+        : Microsoft.UI.Xaml.RoutedEventArgs
+    {
+        Windows.Foundation.Size PreviousSize{ get; };
+        Windows.Foundation.Size NewSize{ get; };
+    };

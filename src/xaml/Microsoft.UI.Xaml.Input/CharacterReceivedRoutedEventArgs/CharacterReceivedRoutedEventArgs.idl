@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass CharacterReceivedRoutedEventArgs
+        : Microsoft.UI.Xaml.RoutedEventArgs
+    {
+        Char Character{ get; };
+        Windows.UI.Core.CorePhysicalKeyStatus KeyStatus{ get; };
+        Boolean Handled;
+    };

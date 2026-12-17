@@ -1,0 +1,12 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.Media.Animation.IColorKeyFrameFactory")]
+    unsealed runtimeclass ColorKeyFrame
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        [method_name("CreateInstance")] protected ColorKeyFrame();
+        Windows.UI.Color Value;
+        Microsoft.UI.Xaml.Media.Animation.KeyTime KeyTime;
+        static Microsoft.UI.Xaml.DependencyProperty ValueProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty KeyTimeProperty{ get; };
+    };

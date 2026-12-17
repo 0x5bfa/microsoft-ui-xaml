@@ -1,0 +1,7 @@
+[MUX_PUBLIC]
+[webhosthidden]
+unsealed runtimeclass LayoutContext : Microsoft.UI.Xaml.DependencyObject
+{
+    Object LayoutState{ get; set; };
+    overridable Object LayoutStateCore{ get; set; };
+}

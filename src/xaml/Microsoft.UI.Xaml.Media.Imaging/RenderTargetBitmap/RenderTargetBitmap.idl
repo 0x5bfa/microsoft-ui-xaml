@@ -1,0 +1,14 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass RenderTargetBitmap
+        : Microsoft.UI.Xaml.Media.ImageSource
+    {
+        RenderTargetBitmap();
+        Int32 PixelWidth{ get; };
+        Int32 PixelHeight{ get; };
+        [method_name("RenderAsync")] Windows.Foundation.IAsyncAction RenderAsync(Microsoft.UI.Xaml.UIElement element);
+        [method_name("RenderToSizeAsync")] Windows.Foundation.IAsyncAction RenderAsync(Microsoft.UI.Xaml.UIElement element, Int32 scaledWidth, Int32 scaledHeight);
+        Windows.Foundation.IAsyncOperation<Windows.Storage.Streams.IBuffer> GetPixelsAsync();
+        static Microsoft.UI.Xaml.DependencyProperty PixelWidthProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty PixelHeightProperty{ get; };
+    };

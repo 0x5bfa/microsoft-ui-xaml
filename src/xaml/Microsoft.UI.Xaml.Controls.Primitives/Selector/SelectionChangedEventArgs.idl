@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass SelectionChangedEventArgs
+        : Microsoft.UI.Xaml.RoutedEventArgs
+    {
+        [method_name("CreateInstanceWithRemovedItemsAndAddedItems")] SelectionChangedEventArgs(Windows.Foundation.Collections.IVector<Object> removedItems, Windows.Foundation.Collections.IVector<Object> addedItems);
+        Windows.Foundation.Collections.IVector<Object> AddedItems{ get; };
+        Windows.Foundation.Collections.IVector<Object> RemovedItems{ get; };
+    };

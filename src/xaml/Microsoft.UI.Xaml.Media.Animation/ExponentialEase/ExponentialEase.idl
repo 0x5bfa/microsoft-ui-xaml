@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass ExponentialEase
+        : Microsoft.UI.Xaml.Media.Animation.EasingFunctionBase
+    {
+        ExponentialEase();
+        Double Exponent;
+        static Microsoft.UI.Xaml.DependencyProperty ExponentProperty{ get; };
+    };

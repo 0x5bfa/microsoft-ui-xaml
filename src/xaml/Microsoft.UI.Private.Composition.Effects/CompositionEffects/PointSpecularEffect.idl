@@ -1,0 +1,4 @@
+    runtimeclass PointSpecularEffect
+        : [default] IPointSpecularEffect, Windows.Graphics.Effects.IGraphicsEffect
+    {
+    }

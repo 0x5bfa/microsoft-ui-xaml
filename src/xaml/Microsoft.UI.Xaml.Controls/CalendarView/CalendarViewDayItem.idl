@@ -1,0 +1,12 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass CalendarViewDayItem
+        : Microsoft.UI.Xaml.Controls.Control
+    {
+        [method_name("CreateInstance")] CalendarViewDayItem();
+        Boolean IsBlackout;
+        Windows.Foundation.DateTime Date{ get; };
+        void SetDensityColors(Windows.Foundation.Collections.IIterable<Windows.UI.Color> colors);
+        static Microsoft.UI.Xaml.DependencyProperty IsBlackoutProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty DateProperty{ get; };
+    };

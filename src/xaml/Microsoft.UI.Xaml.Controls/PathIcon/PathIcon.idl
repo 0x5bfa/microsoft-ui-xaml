@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass PathIcon
+        : Microsoft.UI.Xaml.Controls.IconElement
+    {
+        [method_name("CreateInstance")] PathIcon();
+        Microsoft.UI.Xaml.Media.Geometry Data;
+        static Microsoft.UI.Xaml.DependencyProperty DataProperty{ get; };
+    };

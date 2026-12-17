@@ -1,0 +1,4 @@
+    runtimeclass BlendEffect
+        : [default] IBlendEffect, Windows.Graphics.Effects.IGraphicsEffect
+    {
+    }

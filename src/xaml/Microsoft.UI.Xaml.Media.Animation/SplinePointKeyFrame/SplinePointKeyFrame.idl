@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass SplinePointKeyFrame
+        : Microsoft.UI.Xaml.Media.Animation.PointKeyFrame
+    {
+        SplinePointKeyFrame();
+        Microsoft.UI.Xaml.Media.Animation.KeySpline KeySpline;
+        static Microsoft.UI.Xaml.DependencyProperty KeySplineProperty{ get; };
+    };

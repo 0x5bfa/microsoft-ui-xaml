@@ -1,0 +1,20 @@
+[MUX_PUBLIC]
+[webhosthidden]
+unsealed runtimeclass TabViewItemTemplateSettings : Microsoft.UI.Xaml.DependencyObject
+{
+    TabViewItemTemplateSettings();
+
+    Microsoft.UI.Xaml.Controls.IconElement IconElement;
+
+    [MUX_PUBLIC_V3]
+    {
+        Microsoft.UI.Xaml.Media.Geometry TabGeometry;
+    }
+
+    static Microsoft.UI.Xaml.DependencyProperty IconElementProperty{ get; };
+
+    [MUX_PUBLIC_V3]
+    {
+        static Microsoft.UI.Xaml.DependencyProperty TabGeometryProperty{ get; };
+    }
+}

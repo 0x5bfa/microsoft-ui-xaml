@@ -1,0 +1,7 @@
+[MUX_PREVIEW]
+[webhosthidden]
+runtimeclass TableViewSortedEventArgs
+{
+    MU_XC_NAMESPACE.TableViewColumn Column { get; };
+    SortDirection Direction { get; };
+}

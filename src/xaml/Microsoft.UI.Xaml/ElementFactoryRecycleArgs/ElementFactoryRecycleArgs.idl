@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass ElementFactoryRecycleArgs
+    {
+        [method_name("CreateInstance")] ElementFactoryRecycleArgs();
+        Microsoft.UI.Xaml.UIElement Element;
+        Microsoft.UI.Xaml.UIElement Parent;
+    };

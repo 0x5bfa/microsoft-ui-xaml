@@ -1,0 +1,11 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 12)]
+    [feature(Feature_ExperimentalApi)]
+    [webhosthidden]
+    runtimeclass SortDescription
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        SortDescription();
+        [method_name("CreateInstanceWithPropertyNameAndDirection")] SortDescription(String propertyName, Microsoft.UI.Xaml.Data.CollectionViewSortDirection direction);
+        String PropertyName;
+        Microsoft.UI.Xaml.Data.CollectionViewSortDirection Direction;
+    };

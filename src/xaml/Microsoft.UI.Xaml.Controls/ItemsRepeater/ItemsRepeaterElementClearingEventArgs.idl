@@ -1,0 +1,6 @@
+[MUX_PUBLIC]
+[webhosthidden]
+runtimeclass ItemsRepeaterElementClearingEventArgs
+{
+    Microsoft.UI.Xaml.UIElement Element { get; };
+}

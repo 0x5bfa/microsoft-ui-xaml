@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    unsealed runtimeclass MarkupExtension
+    {
+        [method_name("CreateInstance")] MarkupExtension();
+        overridable Object ProvideValue();
+        [method_name("ProvideValueWithIXamlServiceProvider")] overridable Object ProvideValue(Microsoft.UI.Xaml.IXamlServiceProvider serviceProvider);
+    };

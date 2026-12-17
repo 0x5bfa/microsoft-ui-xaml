@@ -1,0 +1,10 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass FrameworkElementAutomationPeer
+        : Microsoft.UI.Xaml.Automation.Peers.AutomationPeer
+    {
+        [method_name("CreateInstanceWithOwner")] FrameworkElementAutomationPeer(Microsoft.UI.Xaml.FrameworkElement owner);
+        Microsoft.UI.Xaml.UIElement Owner{ get; };
+        static Microsoft.UI.Xaml.Automation.Peers.AutomationPeer FromElement(Microsoft.UI.Xaml.UIElement element);
+        static Microsoft.UI.Xaml.Automation.Peers.AutomationPeer CreatePeerForElement(Microsoft.UI.Xaml.UIElement element);
+    };

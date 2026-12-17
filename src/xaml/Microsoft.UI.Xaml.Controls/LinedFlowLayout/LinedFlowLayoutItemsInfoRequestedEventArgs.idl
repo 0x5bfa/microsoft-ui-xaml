@@ -1,0 +1,12 @@
+[MUX_PUBLIC_V5]
+[webhosthidden]
+runtimeclass LinedFlowLayoutItemsInfoRequestedEventArgs
+{
+    Int32 ItemsRangeStartIndex{ get; set; };
+    Int32 ItemsRangeRequestedLength{ get; };
+    Double MinWidth{ get; set; };
+    Double MaxWidth{ get; set; };
+    void SetDesiredAspectRatios(Double[] values);
+    void SetMinWidths(Double[] values);
+    void SetMaxWidths(Double[] values);
+}

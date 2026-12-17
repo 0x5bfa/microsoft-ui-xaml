@@ -1,0 +1,8 @@
+runtimeclass CommandBarFlyoutCommandBarAutomationProperties
+{
+    [MUX_DEFAULT_VALUE("winrt::AutomationControlType::Custom")]
+    [MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnControlTypePropertyChanged")]
+    static Microsoft.UI.Xaml.DependencyProperty ControlTypeProperty{ get; };
+    static Microsoft.UI.Xaml.Automation.Peers.AutomationControlType GetControlType(Microsoft.UI.Xaml.UIElement element);
+    static void SetControlType(Microsoft.UI.Xaml.UIElement element, Microsoft.UI.Xaml.Automation.Peers.AutomationControlType value);
+}

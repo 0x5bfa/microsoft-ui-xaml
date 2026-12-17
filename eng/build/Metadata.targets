@@ -23,7 +23,8 @@
     <PrivateIdl Include="$(IdlRoot)microsoft.ui.xaml.private.idl" />
     <AuthoringIdl Include="$(IdlRoot)microsoft.ui.xaml.coretypes.idl" Define="MUX_BUILD_CORE_METADATA" />
     <AuthoringIdl Include="$(IdlRoot)microsoft.ui.xaml.controls.controls.idl" Define="MUX_BUILD_METADATA" />
-    <ContractInputs Include="@(CoreIdl);@(PrivateIdl);$(IdlRoot)Windows.UI.Xaml.CustomAttributes.idl;$(IdlRoot)FeatureFlags.h;$(WinUIRepository)tools\WinUI.CodeGen\WinUI.Authoring.idl" />
+    <XamlIdl Include="$(WinUIRepository)src\xaml\**\*.idl" />
+    <ContractInputs Include="@(XamlIdl);@(CoreIdl);@(PrivateIdl);$(IdlRoot)Windows.UI.Xaml.CustomAttributes.idl;$(IdlRoot)FeatureFlags.h;$(WinUIRepository)tools\WinUI.CodeGen\WinUI.Authoring.idl" />
     <ContractInputs Include="$(MSBuildThisFileFullPath);$(WinUIDirectory)Dependencies.props;$(WinUIRepository)Directory.Packages.props" />
     <PlatformInputs Include="@(PlatformMetadata);@(FoundationMetadata)" />
   </ItemGroup>

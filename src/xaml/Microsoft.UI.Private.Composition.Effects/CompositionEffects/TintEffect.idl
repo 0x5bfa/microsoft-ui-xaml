@@ -1,0 +1,4 @@
+    runtimeclass TintEffect
+        : [default] ITintEffect, Windows.Graphics.Effects.IGraphicsEffect
+    {
+    }

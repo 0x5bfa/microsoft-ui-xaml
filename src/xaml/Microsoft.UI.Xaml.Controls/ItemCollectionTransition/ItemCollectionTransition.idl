@@ -1,0 +1,12 @@
+[MUX_PUBLIC_V5]
+[webhosthidden]
+runtimeclass ItemCollectionTransition
+{
+    ItemCollectionTransitionOperation Operation{ get; };
+    ItemCollectionTransitionTriggers Triggers{ get; };
+    Windows.Foundation.Rect OldBounds{ get; };
+    Windows.Foundation.Rect NewBounds{ get; };
+    Boolean HasStarted{ get; };
+
+    ItemCollectionTransitionProgress Start();
+}

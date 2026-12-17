@@ -1,0 +1,11 @@
+[MUX_PREVIEW]
+[webhosthidden]
+unsealed runtimeclass TableViewRow : Microsoft.UI.Xaml.Controls.Control
+{
+    TableViewRow();
+
+    [MUX_DEFAULT_VALUE("false")]
+    Boolean IsSelected { get; };
+
+    static Microsoft.UI.Xaml.DependencyProperty IsSelectedProperty { get; };
+}

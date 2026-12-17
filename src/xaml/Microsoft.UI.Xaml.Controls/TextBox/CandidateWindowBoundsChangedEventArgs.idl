@@ -1,0 +1,6 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass CandidateWindowBoundsChangedEventArgs
+    {
+        Windows.Foundation.Rect Bounds{ get; };
+    };

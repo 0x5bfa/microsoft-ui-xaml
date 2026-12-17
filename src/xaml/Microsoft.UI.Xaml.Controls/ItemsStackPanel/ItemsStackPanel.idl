@@ -1,0 +1,23 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass ItemsStackPanel
+        : Microsoft.UI.Xaml.Controls.Panel
+    {
+        ItemsStackPanel();
+        Microsoft.UI.Xaml.Thickness GroupPadding;
+        Microsoft.UI.Xaml.Controls.Orientation Orientation;
+        Int32 FirstCacheIndex{ get; };
+        Int32 FirstVisibleIndex{ get; };
+        Int32 LastVisibleIndex{ get; };
+        Int32 LastCacheIndex{ get; };
+        Microsoft.UI.Xaml.Controls.PanelScrollingDirection ScrollingDirection{ get; };
+        Microsoft.UI.Xaml.Controls.Primitives.GroupHeaderPlacement GroupHeaderPlacement;
+        Microsoft.UI.Xaml.Controls.ItemsUpdatingScrollMode ItemsUpdatingScrollMode;
+        Double CacheLength;
+        Boolean AreStickyGroupHeadersEnabled;
+        static Microsoft.UI.Xaml.DependencyProperty GroupPaddingProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty OrientationProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty GroupHeaderPlacementProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty CacheLengthProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty AreStickyGroupHeadersEnabledProperty{ get; };
+    };

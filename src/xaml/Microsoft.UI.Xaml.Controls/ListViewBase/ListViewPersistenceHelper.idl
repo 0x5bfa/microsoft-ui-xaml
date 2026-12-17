@@ -1,0 +1,8 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    runtimeclass ListViewPersistenceHelper
+    {
+        static String GetRelativeScrollPosition(Microsoft.UI.Xaml.Controls.ListViewBase listViewBase, Microsoft.UI.Xaml.Controls.ListViewItemToKeyHandler itemToKeyHandler);
+        static Windows.Foundation.IAsyncAction SetRelativeScrollPositionAsync(Microsoft.UI.Xaml.Controls.ListViewBase listViewBase, String relativeScrollPosition, Microsoft.UI.Xaml.Controls.ListViewKeyToItemHandler keyToItemHandler);
+    };

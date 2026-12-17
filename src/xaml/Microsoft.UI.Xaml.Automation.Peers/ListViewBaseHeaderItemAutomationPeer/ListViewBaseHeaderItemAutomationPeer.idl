@@ -1,0 +1,9 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.Automation.Peers.IListViewBaseHeaderItemAutomationPeerFactory")]
+    [default_interface]
+    unsealed runtimeclass ListViewBaseHeaderItemAutomationPeer
+        : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer
+    {
+        [method_name("CreateInstanceWithOwner")] protected ListViewBaseHeaderItemAutomationPeer(Microsoft.UI.Xaml.Controls.ListViewBaseHeaderItem owner);
+    };

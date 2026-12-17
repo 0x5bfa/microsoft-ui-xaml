@@ -1,0 +1,9 @@
+[MUX_PUBLIC]
+[webhosthidden]
+unsealed runtimeclass NonVirtualizingLayoutContext : LayoutContext
+{
+    NonVirtualizingLayoutContext();
+
+    Windows.Foundation.Collections.IVectorView<Microsoft.UI.Xaml.UIElement> Children { get; };
+    overridable Windows.Foundation.Collections.IVectorView<Microsoft.UI.Xaml.UIElement> ChildrenCore { get; };
+}

@@ -1,0 +1,7 @@
+[MUX_PUBLIC]
+[webhosthidden]
+runtimeclass ColorChangedEventArgs
+{
+    Windows.UI.Color OldColor { get; };
+    Windows.UI.Color NewColor { get; };
+}

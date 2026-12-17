@@ -1,4 +1,4 @@
-﻿// Copyright (c) Microsoft Corporation. All rights reserved.
+// Copyright (c) Microsoft Corporation. All rights reserved.
 
 #define MUXCONTROLS_VERSION_PARAM 1.0
 #define MUXCONTROLS_VERSION_ATTRIBUTE version(MUXCONTROLS_VERSION_PARAM)
@@ -133,10 +133,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-    runtimeclass AlphaMaskEffect
-        : [default] IAlphaMaskEffect, Windows.Graphics.Effects.IGraphicsEffect
-    {
-    }
+#include "AlphaMaskEffect.idl"
     
     //----------------------------------------------------------------------------------------------
     
@@ -169,10 +166,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-    runtimeclass ArithmeticCompositeEffect
-        : [default] IArithmeticCompositeEffect, Windows.Graphics.Effects.IGraphicsEffect
-    {
-    }
+#include "ArithmeticCompositeEffect.idl"
     
     //----------------------------------------------------------------------------------------------
 
@@ -224,10 +218,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-    runtimeclass BlendEffect
-        : [default] IBlendEffect, Windows.Graphics.Effects.IGraphicsEffect
-    {
-    }
+#include "BlendEffect.idl"
 
     //----------------------------------------------------------------------------------------------
 
@@ -248,10 +239,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-    runtimeclass BorderEffect
-        : [default] IBorderEffect, Windows.Graphics.Effects.IGraphicsEffect
-    {
-    }
+#include "BorderEffect.idl"
 
     //----------------------------------------------------------------------------------------------
 
@@ -275,10 +263,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-    runtimeclass ColorMatrixEffect
-        : [default] IColorMatrixEffect, Windows.Graphics.Effects.IGraphicsEffect
-    {
-    }
+#include "ColorMatrixEffect.idl"
 
     //----------------------------------------------------------------------------------------------
 
@@ -293,10 +278,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-    runtimeclass ColorSourceEffect
-        : [default] IColorSourceEffect, Windows.Graphics.Effects.IGraphicsEffect
-    {
-    }
+#include "ColorSourceEffect.idl"
 
     //----------------------------------------------------------------------------------------------
 
@@ -318,10 +300,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-    runtimeclass CompositeStepEffect
-        : [default] ICompositeStepEffect, Windows.Graphics.Effects.IGraphicsEffect
-    {
-    }
+#include "CompositeStepEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -342,10 +321,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-    runtimeclass ContrastEffect
-        : [default] IContrastEffect, Windows.Graphics.Effects.IGraphicsEffect
-    {
-    }
+#include "ContrastEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -366,10 +342,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-    runtimeclass CrossFadeEffect
-        : [default] ICrossFadeEffect, Windows.Graphics.Effects.IGraphicsEffect
-    {
-    }
+#include "CrossFadeEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -405,10 +378,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-    runtimeclass DistantDiffuseEffect
-        : [default] IDistantDiffuseEffect, Windows.Graphics.Effects.IGraphicsEffect
-    {
-    }
+#include "DistantDiffuseEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -447,10 +417,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-    runtimeclass DistantSpecularEffect
-        : [default] IDistantSpecularEffect, Windows.Graphics.Effects.IGraphicsEffect
-    {
-    }
+#include "DistantSpecularEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -468,10 +435,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-    runtimeclass ExposureEffect
-        : [default] IExposureEffect, Windows.Graphics.Effects.IGraphicsEffect
-    {
-    }
+#include "ExposureEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -537,10 +501,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-    runtimeclass GammaTransferEffect
-        : [default] IGammaTransferEffect, Windows.Graphics.Effects.IGraphicsEffect
-    {
-    }
+#include "GammaTransferEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -564,10 +525,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-    runtimeclass GaussianBlurEffect
-        : [default] IGaussianBlurEffect, Windows.Graphics.Effects.IGraphicsEffect
-    {
-    }
+#include "GaussianBlurEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -582,10 +540,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-    runtimeclass GrayscaleEffect
-        : [default] IGrayscaleEffect, Windows.Graphics.Effects.IGraphicsEffect
-    {
-    }
+#include "GrayscaleEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -603,10 +558,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-    runtimeclass HueRotationEffect
-        : [default] IHueRotationEffect, Windows.Graphics.Effects.IGraphicsEffect
-    {
-    }
+#include "HueRotationEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -621,10 +573,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-    runtimeclass InvertEffect
-        : [default] IInvertEffect, Windows.Graphics.Effects.IGraphicsEffect
-    {
-    }
+#include "InvertEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -678,10 +627,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-    runtimeclass LinearTransferEffect
-        : [default] ILinearTransferEffect, Windows.Graphics.Effects.IGraphicsEffect
-    {
-    }
+#include "LinearTransferEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -696,10 +642,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-    runtimeclass LuminanceToAlphaEffect
-        : [default] ILuminanceToAlphaEffect, Windows.Graphics.Effects.IGraphicsEffect
-    {
-    }
+#include "LuminanceToAlphaEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -717,10 +660,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-    runtimeclass OpacityEffect
-        : [default] IOpacityEffect, Windows.Graphics.Effects.IGraphicsEffect
-    {
-    }
+#include "OpacityEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -753,10 +693,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-    runtimeclass PointDiffuseEffect
-        : [default] IPointDiffuseEffect, Windows.Graphics.Effects.IGraphicsEffect
-    {
-    }
+#include "PointDiffuseEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -792,10 +729,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-    runtimeclass PointSpecularEffect
-        : [default] IPointSpecularEffect, Windows.Graphics.Effects.IGraphicsEffect
-    {
-    }
+#include "PointSpecularEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -819,10 +753,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-    runtimeclass PosterizeEffect
-        : [default] IPosterizeEffect, Windows.Graphics.Effects.IGraphicsEffect
-    {
-    }
+#include "PosterizeEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -837,10 +768,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-    runtimeclass PremultiplyEffect
-        : [default] IPremultiplyEffect, Windows.Graphics.Effects.IGraphicsEffect
-    {
-    }
+#include "PremultiplyEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -858,10 +786,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-    runtimeclass SaturationEffect
-        : [default] ISaturationEffect, Windows.Graphics.Effects.IGraphicsEffect
-    {
-    }
+#include "SaturationEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -882,10 +807,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-    runtimeclass SepiaEffect
-        : [default] ISepiaEffect, Windows.Graphics.Effects.IGraphicsEffect
-    {
-    }
+#include "SepiaEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -927,10 +849,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-    runtimeclass SpotDiffuseEffect
-        : [default] ISpotDiffuseEffect, Windows.Graphics.Effects.IGraphicsEffect
-    {
-    }
+#include "SpotDiffuseEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -975,10 +894,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-    runtimeclass SpotSpecularEffect
-        : [default] ISpotSpecularEffect, Windows.Graphics.Effects.IGraphicsEffect
-    {
-    }
+#include "SpotSpecularEffect.idl"
     
     //----------------------------------------------------------------------------------------------
     
@@ -999,10 +915,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-    runtimeclass TemperatureAndTintEffect
-        : [default] ITemperatureAndTintEffect, Windows.Graphics.Effects.IGraphicsEffect
-    {
-    }
+#include "TemperatureAndTintEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -1023,10 +936,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-    runtimeclass TintEffect
-        : [default] ITintEffect, Windows.Graphics.Effects.IGraphicsEffect
-    {
-    }
+#include "TintEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -1053,10 +963,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-    runtimeclass Transform2DEffect
-        : [default] ITransform2DEffect, Windows.Graphics.Effects.IGraphicsEffect
-    {
-    }
+#include "Transform2DEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -1071,8 +978,5 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-    runtimeclass UnPremultiplyEffect
-        : [default] IUnPremultiplyEffect, Windows.Graphics.Effects.IGraphicsEffect
-    {
-    }
+#include "UnPremultiplyEffect.idl"
 }

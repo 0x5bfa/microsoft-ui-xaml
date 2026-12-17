@@ -4,27 +4,13 @@
 #include "Runtime.h"
 #include "xaml/Microsoft.UI.Private.Controls/MUXControlsTestHooks/MUXControlsTestHooks.h"
 #include "xaml/Microsoft.UI.Private.Controls/MUXControlsTestHooks/ControlTrace.h"
-#include "Microsoft.UI.Private.Controls.MUXControlsTestHooksLoggingMessageEventArgs.g.h"
+#include "MUXControlsTestHooksLoggingMessageEventArgs.h"
 #include <mutex>
-
-namespace winrt::Microsoft::UI::Private::Controls::implementation
-{
-    struct LoggingArgs : MUXControlsTestHooksLoggingMessageEventArgsT<LoggingArgs>
-    {
-        LoggingArgs(hstring const& message, bool verbose) : m_message(message), m_verbose(verbose) {}
-        hstring Message() const { return m_message; }
-        bool IsVerboseLevel() const { return m_verbose; }
-
-    private:
-        hstring m_message;
-        bool m_verbose;
-    };
-}
 
 namespace
 {
     using Hooks = winrt::Microsoft::UI::Private::Controls::implementation::MUXControlsTestHooks;
-    using Args = winrt::Microsoft::UI::Private::Controls::implementation::LoggingArgs;
+    using Args = winrt::Microsoft::UI::Private::Controls::implementation::MUXControlsTestHooksLoggingMessageEventArgs;
     enum class Level { Off, Info, Verbose };
 
     Level level(bool info, bool verbose)

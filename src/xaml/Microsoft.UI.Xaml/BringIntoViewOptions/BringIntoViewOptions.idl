@@ -1,0 +1,12 @@
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass BringIntoViewOptions
+    {
+        BringIntoViewOptions();
+        Boolean AnimationDesired;
+        Windows.Foundation.IReference<Windows.Foundation.Rect> TargetRect;
+        Double HorizontalAlignmentRatio;
+        Double VerticalAlignmentRatio;
+        Double HorizontalOffset;
+        Double VerticalOffset;
+    };
