@@ -1,0 +1,28 @@
+FileVersion 3.0.0.0 ProductName Windows App SDK
+selection null and non-null inputs passed
+selection off exit 0
+source ms-appx:///Microsoft.UI.Xaml/Themes/themeresources_perf2026.xaml
+style on exit 0
+source ms-appx:///Microsoft.UI.Xaml/Themes/themeresources.xaml
+style off exit 0
+three legacy conversions passed
+conversion off exit 0
+IsEnabledChanged dispatch ordering passed
+ordering off exit 0
+attached property paths, frozen Binding and invalid LostFocus target passed
+attached off exit 0
+selection null and non-null inputs passed
+attached and invalid target binding paths passed
+source ms-appx:///Microsoft.UI.Xaml/Themes/themeresources.xaml
+binding window activated
+binding trigger 0 passed
+binding trigger 3 passed
+binding trigger 1 passed
+binding trigger 2 passed
+binding-window off exit 0
+registered default value factory and change notifications passed
+defaults off exit 0
+GoToState null control and empty state passed
+null-state off exit 0
+missing ResourceDictionary key and declared null passed
+missing-resource off exit 0

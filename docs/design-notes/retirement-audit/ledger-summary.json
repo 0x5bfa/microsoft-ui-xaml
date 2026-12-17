@@ -1,0 +1,219 @@
+{
+  "base": "c5e3d0ce64d80b1f52a417b29aba010dc1eeaab8",
+  "head": "db19e6e53e7847cc5dde16e2e6e1514530a7c97c",
+  "total": 28770,
+  "distinctPaths": 28703,
+  "renames": 12826,
+  "deletions": 15944,
+  "byJudgment": {
+    "意図的な廃止": 753,
+    "移植済み": 18846,
+    "完了済み": 293,
+    "移植漏れ": 8878
+  },
+  "pendingByKind": {},
+  "pendingByBucket": {},
+  "pendingWithBuildEvidence": 0,
+  "commits": [
+    {
+      "commit": "88ab15b8864a8c538d483da813f4c1c393bab499",
+      "subject": "Trial WinUI legacy retirement with the validated candidate",
+      "rawRemoval": 13791,
+      "D": 13790,
+      "R": 1,
+      "T": 0
+    },
+    {
+      "commit": "8cc46d311c645bbfe2bef19e1a7a4b2c02775298",
+      "subject": "Add generated C++/WinRT base headers",
+      "rawRemoval": 0,
+      "D": 0,
+      "R": 0,
+      "T": 0
+    },
+    {
+      "commit": "26c0b463d054bc138de7eae747963c07bc924309",
+      "subject": "Consolidate WinUI repository root directories",
+      "rawRemoval": 2211,
+      "D": 1,
+      "R": 2210,
+      "T": 0
+    },
+    {
+      "commit": "9427376effb5dc413364e428dac6a298efd7c905",
+      "subject": "Organize samples and engineering assets by purpose",
+      "rawRemoval": 2145,
+      "D": 0,
+      "R": 2145,
+      "T": 0
+    },
+    {
+      "commit": "cc7d65c5809e9a33b8329922d99714bf437b581b",
+      "subject": "Remove root-level WinUI command wrappers",
+      "rawRemoval": 10,
+      "D": 5,
+      "R": 5,
+      "T": 0
+    },
+    {
+      "commit": "d19d98b92c726e37342319ba33eda49e788edbf8",
+      "subject": "Port XAML regressions and Islands sample checks",
+      "rawRemoval": 0,
+      "D": 0,
+      "R": 0,
+      "T": 0
+    },
+    {
+      "commit": "3a66cec5bfca1e6e66ffe35555ea390fa9437841",
+      "subject": "Exercise archived XBF and TabView selection",
+      "rawRemoval": 0,
+      "D": 0,
+      "R": 0,
+      "T": 0
+    },
+    {
+      "commit": "a20b1bb3c1d9aa97146946d133b2dcc7abc41b23",
+      "subject": "Restore flyout light dismissal and top navigation overflow",
+      "rawRemoval": 0,
+      "D": 0,
+      "R": 0,
+      "T": 0
+    },
+    {
+      "commit": "e376d9b39c341f3f625fc09c80ac45622db0fb81",
+      "subject": "Retire the split DirectUI implementation and build graph",
+      "rawRemoval": 2125,
+      "D": 2124,
+      "R": 1,
+      "T": 0
+    },
+    {
+      "commit": "aad3a02cc9b653ba2eaae5cc32b3082b9307087c",
+      "subject": "Move repository documentation into docs",
+      "rawRemoval": 5,
+      "D": 0,
+      "R": 5,
+      "T": 0
+    },
+    {
+      "commit": "4a2a06bda6db7c0a91776bf446086da4c9ae66a4",
+      "subject": "Remove outdated contribution guides",
+      "rawRemoval": 3,
+      "D": 3,
+      "R": 0,
+      "T": 0
+    },
+    {
+      "commit": "508bffcdded8b89987d549d11b71ed99e597ee84",
+      "subject": "Use standard C++ source filenames for WinUI runtime",
+      "rawRemoval": 369,
+      "D": 0,
+      "R": 369,
+      "T": 0
+    },
+    {
+      "commit": "f2179a5252143ac4745d0b0e3aa5ecb14c86b343",
+      "subject": "Organize the WinUI runtime by XAML namespace",
+      "rawRemoval": 5314,
+      "D": 1,
+      "R": 5313,
+      "T": 0
+    },
+    {
+      "commit": "f8aca2a5f790ededfa0f0191b2c42e0cf233c816",
+      "subject": "Consolidate the XAML compiler under tools",
+      "rawRemoval": 2759,
+      "D": 0,
+      "R": 2759,
+      "T": 0
+    },
+    {
+      "commit": "bff925d31bec6e558da1a7b578cadb8e57a1f57f",
+      "subject": "Flatten vendored headers and retire unused copies",
+      "rawRemoval": 27,
+      "D": 20,
+      "R": 7,
+      "T": 0
+    },
+    {
+      "commit": "db19e6e53e7847cc5dde16e2e6e1514530a7c97c",
+      "subject": "Move GSL headers to thirdparty",
+      "rawRemoval": 11,
+      "D": 0,
+      "R": 11,
+      "T": 0
+    }
+  ],
+  "repairHead": "e66a3d9d4f31136823850044dea047eb74440cb4",
+  "auditByJudgment": {
+    "意図的な廃止": 753,
+    "移植済み": 18846,
+    "移植漏れ": 9171
+  },
+  "repairStatusByKind": {
+    "テスト": {
+      "種別": "テスト",
+      "監査時の移植漏れ": 7547,
+      "完了済み": 15,
+      "残数": 7532,
+      "残数のうち一部完了": 4,
+      "移植済み判定後の作業完了": 3148
+    },
+    "実装": {
+      "種別": "実装",
+      "監査時の移植漏れ": 1490,
+      "完了済み": 177,
+      "残数": 1313,
+      "残数のうち一部完了": 98,
+      "移植済み判定後の作業完了": 37
+    },
+    "ビルド・開発・配布": {
+      "種別": "ビルド・開発・配布",
+      "監査時の移植漏れ": 68,
+      "完了済み": 45,
+      "残数": 23,
+      "残数のうち一部完了": 2,
+      "移植済み判定後の作業完了": 6
+    },
+    "その他": {
+      "種別": "その他",
+      "監査時の移植漏れ": 29,
+      "完了済み": 29,
+      "残数": 0,
+      "残数のうち一部完了": 0,
+      "移植済み判定後の作業完了": 0
+    },
+    "リソース": {
+      "種別": "リソース",
+      "監査時の移植漏れ": 19,
+      "完了済み": 17,
+      "残数": 2,
+      "残数のうち一部完了": 1,
+      "移植済み判定後の作業完了": 6
+    },
+    "契約・登録": {
+      "種別": "契約・登録",
+      "監査時の移植漏れ": 16,
+      "完了済み": 8,
+      "残数": 8,
+      "残数のうち一部完了": 1,
+      "移植済み判定後の作業完了": 3
+    },
+    "文書": {
+      "種別": "文書",
+      "監査時の移植漏れ": 2,
+      "完了済み": 2,
+      "残数": 0,
+      "残数のうち一部完了": 0,
+      "移植済み判定後の作業完了": 0
+    },
+    "合計": {
+      "種別": "合計",
+      "監査時の移植漏れ": 9171,
+      "完了済み": 293,
+      "残数": 8878,
+      "残数のうち一部完了": 106,
+      "移植済み判定後の作業完了": 3200
+    }
+  }
+}

@@ -1,0 +1,7 @@
+﻿"照合範囲","反映","行数","修正対象の残数増減","根拠"
+"XAML Diagnostics の内部テスト用 TAP","対象外（テスト）","9","-9","旧 c5e3d0ce6 の Launcher／Tap 本体に内部テスト専用の記載があり、プロジェクトは TestBinplaceDestinationPath に配置。test/CreateTestPayload.ps1 が Test 配下から回収。製品側の VS 接続経路は別途対象。"
+"メタデータの分離単体テスト用モック","対象外（テスト）","8","-8","旧 Microsoft.UI.Xaml.Tests.Isolated.Mocks.Framework.Metadata.vcxproj の分離単体テスト入力。parser-values-followup-findings.csv を参照。"
+"VSM の内部テスト用検査インターフェイス","対象外（テスト）","1","-1","旧 deferral／flyweight のネイティブテストから圧縮状態を検査するための契約。製品の XBF／VSM の遅延展開は別途対象。"
+"XAML の旧列挙名と列挙値の生成","一部完了","10","0","runtime-xaml-literal-repair.csv で旧リテラルの Probe を、runtime-platform-enum-repair.csv で13列挙テーブルを Preview／Final で確認。"
+"登録済み依存関係プロパティ","一部完了","3","0","runtime-repair-DebugFinal-verified-probe.log で default factory、ClearValue、変更通知を確認（x64 Final）。"
+"公開 API の ETW 発行点","一部完了","6","0","旧 .g.cpp 単位のラベルを保存済みの Preview／Final の生成済み発行点と照合。abi-trace-per-file-coverage.csv を参照。"
