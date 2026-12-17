@@ -1,3 +1,6 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#include "TabView.idl"
+#else
 [MUX_PUBLIC]
 [webhosthidden]
 runtimeclass TabViewTabDragCompletedEventArgs
@@ -6,3 +9,4 @@ runtimeclass TabViewTabDragCompletedEventArgs
     Object Item { get; };
     TabViewItem Tab { get; };
 }
+#endif

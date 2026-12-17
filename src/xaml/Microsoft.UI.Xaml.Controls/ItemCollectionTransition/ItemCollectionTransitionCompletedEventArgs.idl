@@ -1,3 +1,6 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#include "../ItemsRepeater/ItemsRepeater.idl"
+#else
 [MUX_PUBLIC_V5]
 [webhosthidden]
 runtimeclass ItemCollectionTransitionCompletedEventArgs
@@ -5,3 +8,4 @@ runtimeclass ItemCollectionTransitionCompletedEventArgs
     ItemCollectionTransition Transition{ get; };
     Microsoft.UI.Xaml.UIElement Element{ get; };
 }
+#endif

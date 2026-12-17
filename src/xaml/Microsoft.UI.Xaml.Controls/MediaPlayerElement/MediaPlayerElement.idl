@@ -1,3 +1,11 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MediaTransportControls/MediaTransportControls.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+#endif
+
     [contract(Microsoft.UI.Xaml.WinUIContract, 3)]
     [webhosthidden]
     unsealed runtimeclass MediaPlayerElement
@@ -21,3 +29,7 @@
         static Microsoft.UI.Xaml.DependencyProperty IsFullWindowProperty{ get; };
         static Microsoft.UI.Xaml.DependencyProperty MediaPlayerProperty{ get; };
     };
+
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+}
+#endif

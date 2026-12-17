@@ -1,3 +1,9 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+
+#include "../MuxcIdlSupport.idl"
+#endif
+
 namespace MU_XC_NAMESPACE
 {
 
@@ -22,11 +28,29 @@ enum RefreshVisualizerState
     Refreshing = 4,
 };
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "RefreshInteractionRatioChangedEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "RefreshInteractionRatioChangedEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "RefreshRequestedEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "RefreshRequestedEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "RefreshStateChangedEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "RefreshStateChangedEventArgs.idl"
+#endif
 
 [MUX_PUBLIC]
 [webhosthidden]

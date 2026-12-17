@@ -1,6 +1,19 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+
+#include "../MuxcIdlSupport.idl"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+#endif
+
 [MUX_PUBLIC_V8]
 [webhosthidden]
 unsealed runtimeclass TitleBarAutomationPeer : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer
 {
     TitleBarAutomationPeer(MU_XC_NAMESPACE.TitleBar owner);
 }
+
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+}
+#endif

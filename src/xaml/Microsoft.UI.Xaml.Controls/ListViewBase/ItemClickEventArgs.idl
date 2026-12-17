@@ -1,3 +1,10 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+#endif
+
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     runtimeclass ItemClickEventArgs
@@ -6,3 +13,7 @@
         ItemClickEventArgs();
         Object ClickedItem{ get; };
     };
+
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+}
+#endif

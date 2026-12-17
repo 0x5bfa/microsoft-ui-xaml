@@ -1,3 +1,6 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#include "../ItemsRepeater/ItemsRepeater.idl"
+#else
 [MUX_PREVIEW]
 [webhosthidden]
 unsealed runtimeclass SelectionModel : Microsoft.UI.Xaml.Data.INotifyPropertyChanged
@@ -50,3 +53,4 @@ unsealed runtimeclass SelectionModel : Microsoft.UI.Xaml.Data.INotifyPropertyCha
 
     protected void OnPropertyChanged(String propertyName);
 }
+#endif

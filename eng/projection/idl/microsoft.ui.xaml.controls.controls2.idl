@@ -12,6 +12,11 @@
 //
 //------------------------------------------------------------------------
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_RESTORE_MICROSOFT_UI_XAML_CONTROLS_CONTROLS2
+#endif
+
 #include "sdkddkver.h"
 #include <FeatureFlags.h>
 
@@ -779,3 +784,8 @@ namespace Microsoft.UI.Xaml.Hosting
 
 }
 
+
+#ifdef WINUI_MUXC_RESTORE_MICROSOFT_UI_XAML_CONTROLS_CONTROLS2
+#undef WINUI_MUXC_RESTORE_MICROSOFT_UI_XAML_CONTROLS_CONTROLS2
+#undef WINUI_MUXC_AGGREGATE_IDL
+#endif

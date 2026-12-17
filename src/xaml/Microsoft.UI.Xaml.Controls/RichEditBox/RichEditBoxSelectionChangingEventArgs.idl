@@ -1,3 +1,10 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+#endif
+
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     runtimeclass RichEditBoxSelectionChangingEventArgs
@@ -6,3 +13,7 @@
         Int32 SelectionLength{ get; };
         Boolean Cancel;
     };
+
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+}
+#endif

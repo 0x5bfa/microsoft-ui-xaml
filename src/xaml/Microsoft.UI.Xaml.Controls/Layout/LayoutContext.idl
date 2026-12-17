@@ -1,3 +1,6 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#include "../ItemsRepeater/ItemsRepeater.idl"
+#else
 [MUX_PUBLIC]
 [webhosthidden]
 unsealed runtimeclass LayoutContext : Microsoft.UI.Xaml.DependencyObject
@@ -5,3 +8,4 @@ unsealed runtimeclass LayoutContext : Microsoft.UI.Xaml.DependencyObject
     Object LayoutState{ get; set; };
     overridable Object LayoutStateCore{ get; set; };
 }
+#endif

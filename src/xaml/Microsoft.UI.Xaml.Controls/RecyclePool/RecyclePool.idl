@@ -1,3 +1,6 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#include "../ItemsRepeater/ItemsRepeater.idl"
+#else
 [MUX_PREVIEW]
 [webhosthidden]
 [MUX_OVERRIDE_ENSURE_PROPERTIES]
@@ -21,3 +24,4 @@ unsealed runtimeclass RecyclePool
     overridable void PutElementCore(Microsoft.UI.Xaml.UIElement element, String key, Microsoft.UI.Xaml.UIElement owner);
     overridable Microsoft.UI.Xaml.UIElement TryGetElementCore(String key, Microsoft.UI.Xaml.UIElement owner);
 }
+#endif

@@ -1,9 +1,29 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyout.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutItemBase.idl";
+
+#include "../MuxcIdlSupport.idl"
+#endif
+
 namespace MU_XC_NAMESPACE
 {
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../MenuBarItemFlyout/MenuBarItemFlyout.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../MenuBarItemFlyout/MenuBarItemFlyout.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "MenuBarItem.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "MenuBarItem.idl"
+#endif
 
 [MUX_PUBLIC]
 [webhosthidden]

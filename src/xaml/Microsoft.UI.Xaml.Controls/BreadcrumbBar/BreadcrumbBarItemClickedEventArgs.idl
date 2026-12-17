@@ -1,3 +1,12 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+
+#include "../MuxcIdlSupport.idl"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+#endif
+
 [MUX_PUBLIC]
 [default_interface]
 [webhosthidden]
@@ -6,3 +15,7 @@ runtimeclass BreadcrumbBarItemClickedEventArgs
     Int32 Index { get; };
     Object Item { get; };
 }
+
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+}
+#endif

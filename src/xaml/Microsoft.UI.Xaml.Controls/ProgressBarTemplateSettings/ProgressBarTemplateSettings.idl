@@ -1,3 +1,12 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+
+#include "../MuxcIdlSupport.idl"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+#endif
+
 [MUX_PUBLIC]
 [webhosthidden]
 [MUX_PROPERTY_NEEDS_DP_FIELD]
@@ -17,3 +26,7 @@ runtimeclass ProgressBarTemplateSettings : Microsoft.UI.Xaml.DependencyObject
     Double EllipseDiameter{ get; };
     Double EllipseOffset{ get; };
 }
+
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+}
+#endif

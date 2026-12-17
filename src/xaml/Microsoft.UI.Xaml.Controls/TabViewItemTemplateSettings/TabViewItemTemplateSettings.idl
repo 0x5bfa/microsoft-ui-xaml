@@ -1,3 +1,6 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#include "../TabView/TabView.idl"
+#else
 [MUX_PUBLIC]
 [webhosthidden]
 unsealed runtimeclass TabViewItemTemplateSettings : Microsoft.UI.Xaml.DependencyObject
@@ -18,3 +21,4 @@ unsealed runtimeclass TabViewItemTemplateSettings : Microsoft.UI.Xaml.Dependency
         static Microsoft.UI.Xaml.DependencyProperty TabGeometryProperty{ get; };
     }
 }
+#endif

@@ -1,3 +1,15 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/IconElement/IconElement.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InfoBadge/InfoBadge.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/NavigationViewItemBase/NavigationViewItemBase.idl";
+
+#include "../MuxcIdlSupport.idl"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+#endif
+
 [MUX_PUBLIC]
 [webhosthidden]
 unsealed runtimeclass NavigationViewItem : NavigationViewItemBase
@@ -51,3 +63,7 @@ unsealed runtimeclass NavigationViewItem : NavigationViewItemBase
         static Microsoft.UI.Xaml.DependencyProperty InfoBadgeProperty{ get; };
     }
 }
+
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+}
+#endif

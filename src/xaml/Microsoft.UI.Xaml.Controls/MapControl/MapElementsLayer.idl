@@ -1,3 +1,15 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MapControl/MapElementClickEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MapElement/MapElement.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MapLayer/MapLayer.idl";
+
+#include "../MuxcIdlSupport.idl"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+#endif
+
 [MUX_PUBLIC_V6]
 [webhosthidden]
 [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
@@ -11,3 +23,7 @@ unsealed runtimeclass MapElementsLayer : Microsoft.UI.Xaml.Controls.MapLayer
 
     event Windows.Foundation.TypedEventHandler<MapElementsLayer, MapElementClickEventArgs> MapElementClick;
 }
+
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+}
+#endif

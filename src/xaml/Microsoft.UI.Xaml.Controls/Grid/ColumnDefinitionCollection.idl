@@ -1,6 +1,18 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/Grid/ColumnDefinition.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+#endif
+
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     runtimeclass ColumnDefinitionCollection
         :[default] Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.Controls.ColumnDefinition>
     {
     };
+
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+}
+#endif

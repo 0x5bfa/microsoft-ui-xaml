@@ -1,3 +1,6 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#include "InkCanvas.idl"
+#else
     [MUX_PREVIEW]
     runtimeclass InkStrokeContainer
     {
@@ -21,3 +24,4 @@
         Windows.Foundation.Rect PasteFromClipboard(Windows.Foundation.Point position);
         Boolean CanPasteFromClipboard();
     }
+#endif

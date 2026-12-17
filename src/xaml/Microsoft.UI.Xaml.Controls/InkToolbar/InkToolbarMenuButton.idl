@@ -1,3 +1,13 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbar.idl";
+
+#include "../MuxcIdlSupport.idl"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+#endif
+
     [MUX_PREVIEW]
     [constructor_name("Microsoft.UI.Xaml.Controls.IInkToolbarMenuButtonFactory")]
     [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
@@ -9,3 +19,7 @@
         Boolean IsExtensionGlyphShown;
         static Microsoft.UI.Xaml.DependencyProperty IsExtensionGlyphShownProperty{ get; };
     };
+
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+}
+#endif

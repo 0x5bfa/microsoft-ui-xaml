@@ -1,3 +1,6 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#include "../../../../eng/projection/idl/microsoft.ui.xaml.controls.controls.idl"
+#else
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [default_interface]
@@ -13,3 +16,4 @@
         static Object GetToolTip(Microsoft.UI.Xaml.DependencyObject element);
         static void SetToolTip(Microsoft.UI.Xaml.DependencyObject element, Object value);
     };
+#endif

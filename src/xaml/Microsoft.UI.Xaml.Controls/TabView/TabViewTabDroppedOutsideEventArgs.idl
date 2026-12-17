@@ -1,3 +1,6 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#include "TabView.idl"
+#else
 [MUX_PUBLIC]
 [webhosthidden]
 runtimeclass TabViewTabDroppedOutsideEventArgs
@@ -5,3 +8,4 @@ runtimeclass TabViewTabDroppedOutsideEventArgs
     Object Item { get; };
     TabViewItem Tab { get; };
 }
+#endif

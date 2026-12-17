@@ -1,3 +1,12 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+
+#include "../MuxcIdlSupport.idl"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+#endif
+
     [MUX_PREVIEW]
     [constructor_name("Microsoft.UI.Xaml.Controls.IInkToolbarCustomPenFactory")]
     unsealed runtimeclass InkToolbarCustomPen
@@ -7,3 +16,7 @@
         Windows.UI.Input.Inking.InkDrawingAttributes CreateInkDrawingAttributes(Microsoft.UI.Xaml.Media.Brush brush, Double strokeWidth);
         overridable Windows.UI.Input.Inking.InkDrawingAttributes CreateInkDrawingAttributesCore(Microsoft.UI.Xaml.Media.Brush brush, Double strokeWidth);
     };
+
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+}
+#endif

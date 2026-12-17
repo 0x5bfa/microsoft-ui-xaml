@@ -1,3 +1,10 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+#endif
+
     [contract(Microsoft.UI.Xaml.WinUIContract, 3)]
     [webhosthidden]
     unsealed runtimeclass MediaPlayerPresenter
@@ -11,3 +18,7 @@
         static Microsoft.UI.Xaml.DependencyProperty StretchProperty{ get; };
         static Microsoft.UI.Xaml.DependencyProperty IsFullWindowProperty{ get; };
     };
+
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+}
+#endif

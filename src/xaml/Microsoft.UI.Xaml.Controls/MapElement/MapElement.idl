@@ -1,5 +1,18 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+
+#include "../MuxcIdlSupport.idl"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+#endif
+
 [MUX_PUBLIC_V6]
 [webhosthidden]
 unsealed runtimeclass MapElement : Microsoft.UI.Xaml.DependencyObject
 {
 }
+
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+}
+#endif

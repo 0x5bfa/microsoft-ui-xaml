@@ -1,3 +1,12 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+
+#include "../MuxcIdlSupport.idl"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+#endif
+
 [MUX_PUBLIC_V5]
 [webhosthidden]
 runtimeclass TreeViewSelectionChangedEventArgs
@@ -5,3 +14,7 @@ runtimeclass TreeViewSelectionChangedEventArgs
     Windows.Foundation.Collections.IVector<Object> AddedItems{ get; };
     Windows.Foundation.Collections.IVector<Object> RemovedItems{ get; };
 }
+
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+}
+#endif

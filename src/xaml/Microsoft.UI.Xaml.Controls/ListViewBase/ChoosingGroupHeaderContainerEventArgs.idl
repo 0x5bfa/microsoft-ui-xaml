@@ -1,3 +1,11 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ListViewBase/ListViewBaseHeaderItem.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+#endif
+
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     runtimeclass ChoosingGroupHeaderContainerEventArgs
@@ -7,3 +15,7 @@
         Int32 GroupIndex{ get; };
         Object Group{ get; };
     };
+
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+}
+#endif

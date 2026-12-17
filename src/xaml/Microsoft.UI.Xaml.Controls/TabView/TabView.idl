@@ -1,3 +1,9 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls2.idl";
+
+#include "../MuxcIdlSupport.idl"
+#endif
+
 namespace MU_XC_NAMESPACE
 {
 
@@ -19,21 +25,69 @@ enum TabViewCloseButtonOverlayMode
     Always = 2,
 };
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "TabViewTabCloseRequestedEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "TabViewTabCloseRequestedEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "TabViewTabDroppedOutsideEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "TabViewTabDroppedOutsideEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "TabViewTabDragStartingEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "TabViewTabDragStartingEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "TabViewTabDragCompletedEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "TabViewTabDragCompletedEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "TabViewTabTearOutWindowRequestedEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "TabViewTabTearOutWindowRequestedEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "TabViewTabTearOutRequestedEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "TabViewTabTearOutRequestedEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "TabViewExternalTornOutTabsDroppingEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "TabViewExternalTornOutTabsDroppingEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "TabViewExternalTornOutTabsDroppedEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "TabViewExternalTornOutTabsDroppedEventArgs.idl"
+#endif
 
 [MUX_PUBLIC]
 [webhosthidden]
@@ -140,9 +194,21 @@ unsealed runtimeclass TabView : Microsoft.UI.Xaml.Controls.Control
     static Microsoft.UI.Xaml.DependencyProperty SelectedItemProperty{ get; };
 }
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "TabViewItem.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "TabViewItem.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../TabViewItemTemplateSettings/TabViewItemTemplateSettings.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../TabViewItemTemplateSettings/TabViewItemTemplateSettings.idl"
+#endif
 
 }
 

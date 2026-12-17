@@ -1,6 +1,10 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#include "../ItemsRepeater/ItemsRepeater.idl"
+#else
 [MUX_PREVIEW]
 [webhosthidden]
 unsealed runtimeclass UniformGridLayoutState
 {
     UniformGridLayoutState();
 }
+#endif

@@ -1,3 +1,6 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#include "../ItemsRepeater/ItemsRepeater.idl"
+#else
 [MUX_PUBLIC]
 [webhosthidden]
 unsealed runtimeclass Layout : Microsoft.UI.Xaml.DependencyObject
@@ -24,3 +27,4 @@ unsealed runtimeclass Layout : Microsoft.UI.Xaml.DependencyObject
         overridable ItemCollectionTransitionProvider CreateDefaultItemTransitionProvider();
     }
 }
+#endif

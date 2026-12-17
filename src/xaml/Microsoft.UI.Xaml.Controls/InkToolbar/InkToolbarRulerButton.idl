@@ -1,3 +1,13 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarToggleButton.idl";
+
+#include "../MuxcIdlSupport.idl"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+#endif
+
     [MUX_PREVIEW]
     [default_interface]
     unsealed runtimeclass InkToolbarRulerButton
@@ -5,3 +15,7 @@
     {
         [method_name("CreateInstance")] InkToolbarRulerButton();
     };
+
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+}
+#endif

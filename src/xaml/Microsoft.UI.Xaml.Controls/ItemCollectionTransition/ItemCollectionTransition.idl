@@ -1,3 +1,6 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#include "../ItemsRepeater/ItemsRepeater.idl"
+#else
 [MUX_PUBLIC_V5]
 [webhosthidden]
 runtimeclass ItemCollectionTransition
@@ -10,3 +13,4 @@ runtimeclass ItemCollectionTransition
 
     ItemCollectionTransitionProgress Start();
 }
+#endif

@@ -1,6 +1,15 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_RESTORE_REVEALCONTROLS
+#endif
+
 namespace MU_XC_NAMESPACE
 {
 
 #include "../../../Microsoft.UI.Xaml.Controls/ListView/RevealListViewItemPresenter.idl"
 
 }
+#ifdef WINUI_MUXC_RESTORE_REVEALCONTROLS
+#undef WINUI_MUXC_RESTORE_REVEALCONTROLS
+#undef WINUI_MUXC_AGGREGATE_IDL
+#endif

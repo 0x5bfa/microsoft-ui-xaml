@@ -1,3 +1,6 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#include "TabView.idl"
+#else
 [MUX_PUBLIC_V7]
 [webhosthidden]
 runtimeclass TabViewTabTearOutWindowRequestedEventArgs
@@ -7,3 +10,4 @@ runtimeclass TabViewTabTearOutWindowRequestedEventArgs
 
     Microsoft.UI.WindowId NewWindowId;
 };
+#endif

@@ -1,3 +1,13 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/Grid/ColumnDefinitionCollection.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/Grid/RowDefinitionCollection.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/Panel/Panel.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+#endif
+
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     unsealed runtimeclass Grid
@@ -33,3 +43,7 @@
         static Int32 GetColumnSpan(Microsoft.UI.Xaml.FrameworkElement element);
         static void SetColumnSpan(Microsoft.UI.Xaml.FrameworkElement element, Int32 value);
     };
+
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+}
+#endif

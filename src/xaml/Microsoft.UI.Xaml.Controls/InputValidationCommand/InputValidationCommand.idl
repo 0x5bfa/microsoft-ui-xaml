@@ -1,3 +1,6 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#include "../../../../eng/projection/idl/microsoft.ui.xaml.private.idl"
+#else
     [contract(Microsoft.UI.Xaml.PrivateApiContract, 1)]
     [feature(Feature_InputValidation)]
     [webhosthidden]
@@ -11,3 +14,4 @@
         overridable Boolean CanValidateCore(Microsoft.UI.Xaml.Controls.IInputValidationControl validationControl);
         overridable void ValidateCore(Microsoft.UI.Xaml.Controls.IInputValidationControl validationControl);
     };
+#endif

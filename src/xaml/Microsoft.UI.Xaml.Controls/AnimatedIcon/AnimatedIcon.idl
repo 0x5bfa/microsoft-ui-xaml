@@ -1,4 +1,13 @@
-﻿namespace MU_XC_NAMESPACE
+﻿#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/AnimatedVisualPlayer/AnimatedVisualPlayer.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/IconElement/IconElement.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/IconSource/IconSource.idl";
+
+#include "../MuxcIdlSupport.idl"
+#endif
+
+namespace MU_XC_NAMESPACE
 {
 
 [MUX_PUBLIC]

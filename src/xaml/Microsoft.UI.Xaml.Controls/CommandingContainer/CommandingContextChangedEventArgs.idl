@@ -1,3 +1,10 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+#endif
+
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [feature(Feature_CommandingImprovements)]
     [webhosthidden]
@@ -6,3 +13,7 @@
         Microsoft.UI.Xaml.DependencyObject CommandTarget{ get; };
         Microsoft.UI.Xaml.Controls.ItemsControl ListCommandTarget{ get; };
     };
+
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+}
+#endif

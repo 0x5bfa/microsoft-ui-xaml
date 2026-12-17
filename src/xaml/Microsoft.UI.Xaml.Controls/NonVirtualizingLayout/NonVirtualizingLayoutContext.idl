@@ -1,3 +1,6 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#include "../ItemsRepeater/ItemsRepeater.idl"
+#else
 [MUX_PUBLIC]
 [webhosthidden]
 unsealed runtimeclass NonVirtualizingLayoutContext : LayoutContext
@@ -7,3 +10,4 @@ unsealed runtimeclass NonVirtualizingLayoutContext : LayoutContext
     Windows.Foundation.Collections.IVectorView<Microsoft.UI.Xaml.UIElement> Children { get; };
     overridable Windows.Foundation.Collections.IVectorView<Microsoft.UI.Xaml.UIElement> ChildrenCore { get; };
 }
+#endif

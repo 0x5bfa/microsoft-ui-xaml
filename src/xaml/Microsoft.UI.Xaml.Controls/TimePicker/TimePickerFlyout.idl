@@ -1,3 +1,6 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#include "../../../../eng/projection/idl/Microsoft.UI.Xaml.Phone.idl"
+#else
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     runtimeclass TimePickerFlyout
@@ -13,3 +16,4 @@
         static Microsoft.UI.Xaml.DependencyProperty TimeProperty{ get; };
         static Microsoft.UI.Xaml.DependencyProperty MinuteIncrementProperty{ get; };
     };
+#endif

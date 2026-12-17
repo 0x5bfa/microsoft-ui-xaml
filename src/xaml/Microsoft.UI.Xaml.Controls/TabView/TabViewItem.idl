@@ -1,3 +1,6 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#include "TabView.idl"
+#else
 [MUX_PUBLIC]
 [webhosthidden]
 unsealed runtimeclass TabViewItem : Microsoft.UI.Xaml.Controls.ListViewItem
@@ -26,3 +29,4 @@ unsealed runtimeclass TabViewItem : Microsoft.UI.Xaml.Controls.ListViewItem
     static Microsoft.UI.Xaml.DependencyProperty IsClosableProperty{ get; };
     static Microsoft.UI.Xaml.DependencyProperty TabViewTemplateSettingsProperty{ get; };
 }
+#endif

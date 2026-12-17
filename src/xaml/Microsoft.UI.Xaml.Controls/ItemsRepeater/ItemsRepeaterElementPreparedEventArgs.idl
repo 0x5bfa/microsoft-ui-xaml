@@ -1,3 +1,6 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#include "ItemsRepeater.idl"
+#else
 [MUX_PUBLIC]
 [webhosthidden]
 runtimeclass ItemsRepeaterElementPreparedEventArgs
@@ -5,3 +8,4 @@ runtimeclass ItemsRepeaterElementPreparedEventArgs
     Microsoft.UI.Xaml.UIElement Element { get; };
     Int32 Index { get; };
 }
+#endif

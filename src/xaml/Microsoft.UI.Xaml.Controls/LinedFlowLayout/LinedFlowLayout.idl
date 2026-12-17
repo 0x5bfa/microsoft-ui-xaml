@@ -1,3 +1,6 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#include "../ItemsRepeater/ItemsRepeater.idl"
+#else
 [MUX_PUBLIC_V5]
 [webhosthidden]
 [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
@@ -34,3 +37,4 @@ unsealed runtimeclass LinedFlowLayout : VirtualizingLayout
     static Microsoft.UI.Xaml.DependencyProperty LineHeightProperty{ get; };
     static Microsoft.UI.Xaml.DependencyProperty ActualLineHeightProperty{ get; };
 }
+#endif

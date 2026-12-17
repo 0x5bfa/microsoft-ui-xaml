@@ -1,3 +1,6 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#include "ItemsRepeater.idl"
+#else
 [MUX_PUBLIC]
 [webhosthidden]
 runtimeclass ItemsRepeaterElementIndexChangedEventArgs
@@ -6,3 +9,4 @@ runtimeclass ItemsRepeaterElementIndexChangedEventArgs
     Int32 OldIndex { get; };
     Int32 NewIndex { get; };
 }
+#endif

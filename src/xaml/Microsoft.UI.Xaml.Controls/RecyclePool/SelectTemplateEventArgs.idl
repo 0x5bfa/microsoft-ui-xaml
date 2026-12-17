@@ -1,3 +1,6 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#include "../ItemsRepeater/ItemsRepeater.idl"
+#else
 [MUX_PREVIEW]
 [webhosthidden]
 runtimeclass SelectTemplateEventArgs
@@ -6,3 +9,4 @@ runtimeclass SelectTemplateEventArgs
     Object DataContext { get; };
     Microsoft.UI.Xaml.UIElement Owner { get; };
 }
+#endif

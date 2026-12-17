@@ -1,3 +1,11 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ListView/ListView.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ListView/ListViewItem.idl";
+
+#include "../MuxcIdlSupport.idl"
+#endif
+
 namespace MU_XC_NAMESPACE
 {
 
@@ -10,21 +18,69 @@ enum TreeViewSelectionMode
     Multiple = 2,
 };
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "TreeViewItemInvokedEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "TreeViewItemInvokedEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "TreeViewNode.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "TreeViewNode.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "TreeViewExpandingEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "TreeViewExpandingEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "TreeViewCollapsedEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "TreeViewCollapsedEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "TreeViewDragItemsStartingEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "TreeViewDragItemsStartingEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "TreeViewDragItemsCompletedEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "TreeViewDragItemsCompletedEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "TreeViewSelectionChangedEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "TreeViewSelectionChangedEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "TreeViewList.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "TreeViewList.idl"
+#endif
 
 [MUX_PUBLIC]
 [webhosthidden]
@@ -92,8 +148,20 @@ unsealed runtimeclass TreeView : Microsoft.UI.Xaml.Controls.Control
     }
 }
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../TreeViewItemTemplateSettings/TreeViewItemTemplateSettings.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../TreeViewItemTemplateSettings/TreeViewItemTemplateSettings.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "TreeViewItem.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "TreeViewItem.idl"
+#endif
 
 }

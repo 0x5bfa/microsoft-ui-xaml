@@ -1,3 +1,12 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/AutoSuggestBox/AutoSuggestBox.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/IconElement/IconElement.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InfoBadge/InfoBadge.idl";
+
+#include "../MuxcIdlSupport.idl"
+#endif
+
 namespace MU_XC_NAMESPACE
 {
 
@@ -55,21 +64,69 @@ enum NavigationViewOverflowLabelMode
     NoLabel = 1
 };
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "NavigationViewDisplayModeChangedEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "NavigationViewDisplayModeChangedEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "NavigationViewSelectionChangedEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "NavigationViewSelectionChangedEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "NavigationViewItemInvokedEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "NavigationViewItemInvokedEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "NavigationViewPaneClosingEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "NavigationViewPaneClosingEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../NavigationViewBackRequestedEventArgs/NavigationViewBackRequestedEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../NavigationViewBackRequestedEventArgs/NavigationViewBackRequestedEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "NavigationViewItemExpandingEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "NavigationViewItemExpandingEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "NavigationViewItemCollapsedEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "NavigationViewItemCollapsedEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../NavigationViewTemplateSettings/NavigationViewTemplateSettings.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../NavigationViewTemplateSettings/NavigationViewTemplateSettings.idl"
+#endif
 
 [MUX_PUBLIC]
 [webhosthidden]
@@ -211,12 +268,36 @@ unsealed runtimeclass NavigationView : Microsoft.UI.Xaml.Controls.ContentControl
     }
 }
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../NavigationViewItemBase/NavigationViewItemBase.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../NavigationViewItemBase/NavigationViewItemBase.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "NavigationViewItem.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "NavigationViewItem.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../NavigationViewItemSeparator/NavigationViewItemSeparator.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../NavigationViewItemSeparator/NavigationViewItemSeparator.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "NavigationViewItemHeader.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "NavigationViewItemHeader.idl"
+#endif
 
 }

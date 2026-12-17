@@ -12,6 +12,11 @@
 //
 //------------------------------------------------------------------------
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_RESTORE_MICROSOFT_UI_XAML_CORETYPES
+#endif
+
 #include "sdkddkver.h"
 #include <FeatureFlags.h>
 
@@ -2399,3 +2404,8 @@ namespace Microsoft.UI.Xaml.Hosting
 }
 
 cpp_quote("#pragma pop_macro(\"GetCurrentTime\")")
+
+#ifdef WINUI_MUXC_RESTORE_MICROSOFT_UI_XAML_CORETYPES
+#undef WINUI_MUXC_RESTORE_MICROSOFT_UI_XAML_CORETYPES
+#undef WINUI_MUXC_AGGREGATE_IDL
+#endif

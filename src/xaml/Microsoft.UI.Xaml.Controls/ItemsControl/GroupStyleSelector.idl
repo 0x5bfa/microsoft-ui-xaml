@@ -1,3 +1,10 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+#endif
+
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     unsealed runtimeclass GroupStyleSelector
@@ -6,3 +13,7 @@
         Microsoft.UI.Xaml.Controls.GroupStyle SelectGroupStyle(Object group, UInt32 level);
         overridable Microsoft.UI.Xaml.Controls.GroupStyle SelectGroupStyleCore(Object group, UInt32 level);
     };
+
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+}
+#endif

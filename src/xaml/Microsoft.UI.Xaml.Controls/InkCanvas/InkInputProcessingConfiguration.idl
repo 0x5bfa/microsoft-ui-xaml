@@ -1,6 +1,10 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#include "InkCanvas.idl"
+#else
     [MUX_PREVIEW]
     runtimeclass InkInputProcessingConfiguration
     {
         InkInputProcessingMode Mode;
         InkInputRightDragAction RightDragAction;
     }
+#endif

@@ -1,3 +1,14 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbar.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarMenuButton.idl";
+
+#include "../MuxcIdlSupport.idl"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+#endif
+
     [MUX_PREVIEW]
     [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
     [MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
@@ -18,3 +29,7 @@
         static Microsoft.UI.Xaml.DependencyProperty IsRulerItemVisibleProperty{ get; };
         static Microsoft.UI.Xaml.DependencyProperty IsProtractorItemVisibleProperty{ get; };
     };
+
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+}
+#endif

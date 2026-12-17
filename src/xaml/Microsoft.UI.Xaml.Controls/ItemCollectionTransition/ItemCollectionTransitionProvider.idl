@@ -1,3 +1,6 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#include "../ItemsRepeater/ItemsRepeater.idl"
+#else
 [MUX_PUBLIC_V5]
 [webhosthidden]
 unsealed runtimeclass ItemCollectionTransitionProvider
@@ -12,3 +15,4 @@ unsealed runtimeclass ItemCollectionTransitionProvider
 
     event Windows.Foundation.TypedEventHandler<ItemCollectionTransitionProvider, ItemCollectionTransitionCompletedEventArgs> TransitionCompleted;
 }
+#endif

@@ -1,3 +1,10 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+#endif
+
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     runtimeclass ItemsStackPanel
@@ -21,3 +28,7 @@
         static Microsoft.UI.Xaml.DependencyProperty CacheLengthProperty{ get; };
         static Microsoft.UI.Xaml.DependencyProperty AreStickyGroupHeadersEnabledProperty{ get; };
     };
+
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+}
+#endif

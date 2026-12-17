@@ -1,3 +1,13 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutItemBase.idl";
+
+#include "../MuxcIdlSupport.idl"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+#endif
+
 [MUX_PUBLIC]
 [webhosthidden]
 [contentproperty("Items")]
@@ -11,3 +21,7 @@ unsealed runtimeclass MenuBarItem : Microsoft.UI.Xaml.Controls.Control
     static Microsoft.UI.Xaml.DependencyProperty TitleProperty { get; };
     static Microsoft.UI.Xaml.DependencyProperty ItemsProperty { get; };
 }
+
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+}
+#endif

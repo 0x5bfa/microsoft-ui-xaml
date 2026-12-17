@@ -1,3 +1,10 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls2.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+#endif
+
     [contract(Microsoft.UI.Xaml.WinUIContract, 10)]
     [webhosthidden]
     [contentproperty("Items")]
@@ -11,3 +18,7 @@
         static Microsoft.UI.Xaml.DependencyProperty SubMenuPresenterStyleProperty{ get; };
         static Microsoft.UI.Xaml.DependencyProperty SubMenuItemStyleProperty{ get; };
     };
+
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+}
+#endif

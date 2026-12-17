@@ -1,3 +1,6 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#include "../../../../eng/projection/idl/microsoft.ui.xaml.controls.controls.idl"
+#else
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     unsealed runtimeclass DataTemplateSelector
@@ -10,3 +13,4 @@
         overridable Microsoft.UI.Xaml.DataTemplate SelectTemplateCore(Object item, Microsoft.UI.Xaml.DependencyObject container);
         [method_name("SelectTemplateForItemCore")] overridable Microsoft.UI.Xaml.DataTemplate SelectTemplateCore(Object item);
     };
+#endif

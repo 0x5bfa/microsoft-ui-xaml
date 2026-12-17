@@ -1,3 +1,10 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/NumberBox/NumberBox.idl";
+
+#include "../MuxcIdlSupport.idl"
+#endif
+
 namespace MU_XC_NAMESPACE
 {
 [MUX_PREVIEW]
@@ -19,9 +26,21 @@ enum PagerControlButtonVisibility
     Hidden,
 };
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "PagerControlSelectedIndexChangedEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "PagerControlSelectedIndexChangedEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../PagerControlTemplateSettings/PagerControlTemplateSettings.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../PagerControlTemplateSettings/PagerControlTemplateSettings.idl"
+#endif
 
 [MUX_PREVIEW]
 [webhosthidden]

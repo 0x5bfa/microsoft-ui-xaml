@@ -1,4 +1,12 @@
-﻿namespace MU_XC_NAMESPACE
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ColorPicker/ColorChangedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ColorPicker/Common.idl";
+
+#include "../MuxcIdlSupport.idl"
+#endif
+
+namespace MU_XC_NAMESPACE
 {
 
 [MUX_PUBLIC]

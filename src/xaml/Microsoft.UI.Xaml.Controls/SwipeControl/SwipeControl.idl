@@ -1,3 +1,10 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/IconSource/IconSource.idl";
+
+#include "../MuxcIdlSupport.idl"
+#endif
+
 namespace MU_XC_NAMESPACE
 {
 
@@ -23,7 +30,13 @@ enum SwipeMode
     Execute = 1,
 };
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "SwipeItems.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "SwipeItems.idl"
+#endif
 
 [MUX_PUBLIC]
 [webhosthidden]
@@ -45,8 +58,20 @@ unsealed runtimeclass SwipeControl : Microsoft.UI.Xaml.Controls.ContentControl
     static Microsoft.UI.Xaml.DependencyProperty BottomItemsProperty { get; };
 }
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "SwipeItemInvokedEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "SwipeItemInvokedEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "SwipeItem.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "SwipeItem.idl"
+#endif
 
 }

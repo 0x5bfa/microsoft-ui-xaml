@@ -1,3 +1,6 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#include "../ItemsRepeater/ItemsRepeater.idl"
+#else
 [MUX_PREVIEW]
 [webhosthidden]
 [contentproperty("Templates")]
@@ -11,3 +14,4 @@ unsealed runtimeclass RecyclingElementFactory : ElementFactory
 
     overridable String OnSelectTemplateKeyCore(Object dataContext, Microsoft.UI.Xaml.UIElement owner);
 }
+#endif

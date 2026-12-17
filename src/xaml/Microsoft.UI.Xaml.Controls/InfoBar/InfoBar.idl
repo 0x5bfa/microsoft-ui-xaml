@@ -1,3 +1,11 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/IconElement/IconElement.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/IconSource/IconSource.idl";
+
+#include "../MuxcIdlSupport.idl"
+#endif
+
 namespace MU_XC_NAMESPACE
 {
 
@@ -19,13 +27,37 @@ enum InfoBarSeverity
     Error = 3,
 };
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "InfoBarClosedEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "InfoBarClosedEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "InfoBarClosingEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "InfoBarClosingEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../InfoBarOpenedEventArgs/InfoBarOpenedEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../InfoBarOpenedEventArgs/InfoBarOpenedEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../InfoBarTemplateSettings/InfoBarTemplateSettings.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../InfoBarTemplateSettings/InfoBarTemplateSettings.idl"
+#endif
 
 [MUX_PUBLIC]
 [webhosthidden]

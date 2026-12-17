@@ -1,5 +1,9 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#include "InkCanvas.idl"
+#else
     [MUX_PREVIEW]
     runtimeclass InkStrokesErasedEventArgs
     {
         Windows.Foundation.Collections.IVectorView<Windows.UI.Input.Inking.InkStroke> Strokes{ get; };
     }
+#endif

@@ -1,3 +1,13 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarToolButton.idl";
+
+#include "../MuxcIdlSupport.idl"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+#endif
+
     [MUX_PREVIEW]
     [constructor_name("Microsoft.UI.Xaml.Controls.IInkToolbarPenButtonFactory")]
     [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
@@ -18,3 +28,7 @@
         static Microsoft.UI.Xaml.DependencyProperty SelectedBrushIndexProperty{ get; };
         static Microsoft.UI.Xaml.DependencyProperty SelectedStrokeWidthProperty{ get; };
     };
+
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+}
+#endif

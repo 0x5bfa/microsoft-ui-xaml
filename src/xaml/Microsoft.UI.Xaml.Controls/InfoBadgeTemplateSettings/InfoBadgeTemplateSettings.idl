@@ -1,3 +1,13 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/IconElement/IconElement.idl";
+
+#include "../MuxcIdlSupport.idl"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+#endif
+
 [MUX_PUBLIC_V3]
 [webhosthidden]
 unsealed runtimeclass InfoBadgeTemplateSettings : Microsoft.UI.Xaml.DependencyObject
@@ -10,3 +20,7 @@ unsealed runtimeclass InfoBadgeTemplateSettings : Microsoft.UI.Xaml.DependencyOb
     static Microsoft.UI.Xaml.DependencyProperty InfoBadgeCornerRadiusProperty{ get; };
     static Microsoft.UI.Xaml.DependencyProperty IconElementProperty{ get; };
 }
+
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+}
+#endif

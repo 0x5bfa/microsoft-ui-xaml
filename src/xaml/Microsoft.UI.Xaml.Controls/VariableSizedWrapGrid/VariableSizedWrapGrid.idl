@@ -1,3 +1,6 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#include "../../../../eng/projection/idl/microsoft.ui.xaml.controls.controls.idl"
+#else
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     runtimeclass VariableSizedWrapGrid
@@ -23,3 +26,4 @@
         static Int32 GetColumnSpan(Microsoft.UI.Xaml.UIElement element);
         static void SetColumnSpan(Microsoft.UI.Xaml.UIElement element, Int32 value);
     };
+#endif

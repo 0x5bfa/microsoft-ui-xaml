@@ -1,3 +1,6 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#include "../../../../eng/projection/idl/microsoft.ui.xaml.controls.controls2.idl"
+#else
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [contentproperty("PrimaryCommands")]
@@ -20,3 +23,4 @@
         static Microsoft.UI.Xaml.DependencyProperty OverflowButtonVisibilityProperty{ get; };
         static Microsoft.UI.Xaml.DependencyProperty IsDynamicOverflowEnabledProperty{ get; };
     };
+#endif

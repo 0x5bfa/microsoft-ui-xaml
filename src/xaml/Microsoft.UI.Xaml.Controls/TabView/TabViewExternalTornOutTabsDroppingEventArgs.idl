@@ -1,3 +1,6 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#include "TabView.idl"
+#else
 [MUX_PUBLIC_V7]
 [webhosthidden]
 runtimeclass TabViewExternalTornOutTabsDroppingEventArgs
@@ -8,3 +11,4 @@ runtimeclass TabViewExternalTornOutTabsDroppingEventArgs
     Int32 DropIndex { get; };
     Boolean AllowDrop;
 };
+#endif

@@ -1,3 +1,13 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/AnnotatedScrollBar/AnnotatedScrollBar.idl";
+
+#include "../MuxcIdlSupport.idl"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+#endif
+
 [MUX_PUBLIC_V5]
 [webhosthidden]
 runtimeclass AnnotatedScrollBarScrollingEventArgs
@@ -6,3 +16,7 @@ runtimeclass AnnotatedScrollBarScrollingEventArgs
     AnnotatedScrollBarScrollingEventKind ScrollingEventKind{ get; };
     Boolean Cancel{ get; set; };
 }
+
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+}
+#endif

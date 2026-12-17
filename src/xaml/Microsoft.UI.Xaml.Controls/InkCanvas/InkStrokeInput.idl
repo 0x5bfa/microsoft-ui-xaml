@@ -1,3 +1,6 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#include "InkCanvas.idl"
+#else
     [MUX_PREVIEW]
     runtimeclass InkStrokeInput
     {
@@ -10,3 +13,4 @@
         // our mirror InkPresenter, not the OS one, consistent with the wrapping model.
         InkPresenter InkPresenter{ get; };
     }
+#endif

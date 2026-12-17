@@ -1,3 +1,11 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/Pivot/PivotItem.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+#endif
+
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     runtimeclass PivotItemEventArgs
@@ -5,3 +13,7 @@
         PivotItemEventArgs();
         Microsoft.UI.Xaml.Controls.PivotItem Item;
     };
+
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+}
+#endif

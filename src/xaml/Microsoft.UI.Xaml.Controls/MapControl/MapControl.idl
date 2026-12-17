@@ -1,3 +1,9 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+
+#include "../MuxcIdlSupport.idl"
+#endif
+
 namespace MU_XC_NAMESPACE
 {
 
@@ -25,16 +31,52 @@ unsealed runtimeclass MapControl : Microsoft.UI.Xaml.Controls.Control
     event Windows.Foundation.TypedEventHandler<MapControl, MapControlMapServiceErrorOccurredEventArgs> MapServiceErrorOccurred;
 }
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../MapElement/MapElement.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../MapElement/MapElement.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../MapIcon/MapIcon.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../MapIcon/MapIcon.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../MapLayer/MapLayer.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../MapLayer/MapLayer.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "MapElementsLayer.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "MapElementsLayer.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "MapElementClickEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "MapElementClickEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "MapControlMapServiceErrorOccurredEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "MapControlMapServiceErrorOccurredEventArgs.idl"
+#endif
 
 }

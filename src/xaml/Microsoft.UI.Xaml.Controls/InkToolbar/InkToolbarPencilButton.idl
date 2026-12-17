@@ -1,3 +1,13 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarPenButton.idl";
+
+#include "../MuxcIdlSupport.idl"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+#endif
+
     [MUX_PREVIEW]
     [default_interface]
     unsealed runtimeclass InkToolbarPencilButton
@@ -5,3 +15,7 @@
     {
         [method_name("CreateInstance")] InkToolbarPencilButton();
     };
+
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+}
+#endif

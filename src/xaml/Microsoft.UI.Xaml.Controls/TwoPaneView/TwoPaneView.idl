@@ -1,4 +1,10 @@
-﻿namespace MU_XC_NAMESPACE
+﻿#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.coretypes2.idl";
+
+#include "../MuxcIdlSupport.idl"
+#endif
+
+namespace MU_XC_NAMESPACE
 {
 
 [MUX_PUBLIC]

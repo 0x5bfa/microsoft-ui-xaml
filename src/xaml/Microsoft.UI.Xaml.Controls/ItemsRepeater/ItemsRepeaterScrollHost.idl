@@ -1,3 +1,6 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#include "ItemsRepeater.idl"
+#else
 [MUX_PUBLIC]
 [webhosthidden]
 [contentproperty("ScrollViewer")]
@@ -12,3 +15,4 @@ runtimeclass ItemsRepeaterScrollHost : Microsoft.UI.Xaml.FrameworkElement
     Double HorizontalAnchorRatio { get; set; };
     Double VerticalAnchorRatio { get; set; };
 }
+#endif

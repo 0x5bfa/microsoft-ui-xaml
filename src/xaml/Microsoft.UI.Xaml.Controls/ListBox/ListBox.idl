@@ -1,3 +1,6 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#include "../../../../eng/projection/idl/microsoft.ui.xaml.controls.controls.idl"
+#else
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     unsealed runtimeclass ListBox
@@ -12,3 +15,4 @@
         static Microsoft.UI.Xaml.DependencyProperty SelectionModeProperty{ get; };
         static Microsoft.UI.Xaml.DependencyProperty SingleSelectionFollowsFocusProperty{ get; };
     };
+#endif

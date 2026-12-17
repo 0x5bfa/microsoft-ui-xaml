@@ -1,3 +1,6 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#include "../ItemsRepeater/ItemsRepeater.idl"
+#else
 [MUX_PUBLIC]
 [webhosthidden]
 [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
@@ -32,3 +35,4 @@ unsealed runtimeclass UniformGridLayout : VirtualizingLayout
     static Microsoft.UI.Xaml.DependencyProperty ItemsStretchProperty{ get; };
     static Microsoft.UI.Xaml.DependencyProperty MaximumRowsOrColumnsProperty{ get; };
 }
+#endif

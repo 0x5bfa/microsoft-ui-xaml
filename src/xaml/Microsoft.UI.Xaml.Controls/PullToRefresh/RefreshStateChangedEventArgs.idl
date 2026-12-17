@@ -1,3 +1,13 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/PullToRefresh/RefreshVisualizer.idl";
+
+#include "../MuxcIdlSupport.idl"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+#endif
+
 [MUX_PUBLIC]
 [webhosthidden]
 runtimeclass RefreshStateChangedEventArgs
@@ -5,3 +15,7 @@ runtimeclass RefreshStateChangedEventArgs
     RefreshVisualizerState OldState { get; };
     RefreshVisualizerState NewState { get; };
 }
+
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+}
+#endif

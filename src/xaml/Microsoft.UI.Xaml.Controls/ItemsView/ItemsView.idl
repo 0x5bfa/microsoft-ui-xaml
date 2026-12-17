@@ -1,3 +1,11 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ItemsRepeater/ItemsRepeater.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ScrollView/ScrollView.idl";
+
+#include "../MuxcIdlSupport.idl"
+#endif
+
 namespace MU_XC_NAMESPACE
 {
 
@@ -11,9 +19,21 @@ enum ItemsViewSelectionMode
     Extended = 3,
 };
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "ItemsViewItemInvokedEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "ItemsViewItemInvokedEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../ItemsViewSelectionChangedEventArgs/ItemsViewSelectionChangedEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../ItemsViewSelectionChangedEventArgs/ItemsViewSelectionChangedEventArgs.idl"
+#endif
 
 [MUX_PUBLIC_V5]
 [webhosthidden]

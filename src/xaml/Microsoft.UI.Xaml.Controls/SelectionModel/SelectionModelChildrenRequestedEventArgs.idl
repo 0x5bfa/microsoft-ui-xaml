@@ -1,3 +1,6 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#include "../ItemsRepeater/ItemsRepeater.idl"
+#else
 [MUX_PREVIEW]
 [webhosthidden]
 runtimeclass SelectionModelChildrenRequestedEventArgs
@@ -6,3 +9,4 @@ runtimeclass SelectionModelChildrenRequestedEventArgs
     IndexPath SourceIndex { get; };
     Object Children { get; set; };
 }
+#endif

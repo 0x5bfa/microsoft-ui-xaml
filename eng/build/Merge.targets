@@ -17,7 +17,8 @@
     <PublicControls Include="$(ControlContract);@(TabularContract);$(WinUIDetails)lib\uap10.0\Microsoft.UI.Xaml.Controls.Charts.winmd" />
   </ItemGroup>
   <PropertyGroup>
-    <ControlsOptions>$(MidlOptions) $(ControlFlags) /I"$(WinUIRepository)src\xaml\Microsoft.UI.Xaml.Controls" /I"$(WinUIIXP)include" /I"$(WinUIUdk)" /ns_prefix /noattributename @Controls.rsp</ControlsOptions>
+    <!-- Controls.g.idl supplies the existing declaration order and shared dependencies. -->
+    <ControlsOptions>$(MidlOptions) $(ControlFlags) /D WINUI_MUXC_AGGREGATE_IDL /I"$(WinUIRepository)src\xaml\Microsoft.UI.Xaml.Controls" /I"$(WinUIIXP)include" /I"$(WinUIUdk)" /ns_prefix /noattributename @Controls.rsp</ControlsOptions>
   </PropertyGroup>
   <Target Name="CompileControlIdl" DependsOnTargets="CompileCoreIdl"
           Inputs="$(MSBuildThisFileFullPath);@(ControlIdl);@(XamlIdl);$(WinUIDirectory)Controls.props;@(CoreIdl->'$(SourceMetadata)%(Filename).winmd');@(DependencyMetadata);$(WinUIRepository)src\xaml\Microsoft.UI.Xaml.Controls\DPCodeGenAttributes.idl"

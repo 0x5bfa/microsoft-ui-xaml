@@ -1,3 +1,12 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+
+#include "../MuxcIdlSupport.idl"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+#endif
+
 [MUX_PUBLIC]
 [webhosthidden]
 unsealed runtimeclass NavigationViewTemplateSettings : Microsoft.UI.Xaml.DependencyObject
@@ -38,3 +47,7 @@ unsealed runtimeclass NavigationViewTemplateSettings : Microsoft.UI.Xaml.Depende
         static Microsoft.UI.Xaml.DependencyProperty OpenPaneLengthProperty{ get; };
     }
 }
+
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+}
+#endif

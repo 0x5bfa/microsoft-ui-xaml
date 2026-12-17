@@ -1,3 +1,6 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#include "../../../../eng/projection/idl/microsoft.ui.xaml.controls.controls.idl"
+#else
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     unsealed runtimeclass ToolTip
@@ -20,3 +23,4 @@
         static Microsoft.UI.Xaml.DependencyProperty PlacementRectProperty{ get; };
         static Microsoft.UI.Xaml.DependencyProperty VerticalOffsetProperty{ get; };
     };
+#endif

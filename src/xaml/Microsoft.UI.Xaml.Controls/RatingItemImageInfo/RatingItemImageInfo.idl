@@ -1,3 +1,14 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/Image/Image.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/RatingItemInfo/RatingItemInfo.idl";
+
+#include "../MuxcIdlSupport.idl"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+#endif
+
 [MUX_PUBLIC]
 [webhosthidden]
 unsealed runtimeclass RatingItemImageInfo : RatingItemInfo
@@ -18,3 +29,7 @@ unsealed runtimeclass RatingItemImageInfo : RatingItemInfo
     static Microsoft.UI.Xaml.DependencyProperty PointerOverPlaceholderImageProperty { get; };
     static Microsoft.UI.Xaml.DependencyProperty UnsetImageProperty { get; };
 }
+
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+}
+#endif

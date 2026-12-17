@@ -1,3 +1,9 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+
+#include "../MuxcIdlSupport.idl"
+#endif
+
 namespace MU_XC_NAMESPACE
 {
 
@@ -18,9 +24,21 @@ enum PipsPagerWrapMode
     Wrap
 };
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../PipsPagerSelectedIndexChangedEventArgs/PipsPagerSelectedIndexChangedEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../PipsPagerSelectedIndexChangedEventArgs/PipsPagerSelectedIndexChangedEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../PipsPagerTemplateSettings/PipsPagerTemplateSettings.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../PipsPagerTemplateSettings/PipsPagerTemplateSettings.idl"
+#endif
 
 [MUX_PUBLIC]
 [webhosthidden]

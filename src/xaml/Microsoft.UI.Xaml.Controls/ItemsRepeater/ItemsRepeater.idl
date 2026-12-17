@@ -1,3 +1,10 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewer.idl";
+
+#include "../MuxcIdlSupport.idl"
+#endif
+
 namespace MU_XC_NAMESPACE
 {
 
@@ -132,7 +139,13 @@ interface IKeyIndexMapping
     Int32 IndexFromKey(String key);
 }
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../ItemsSourceView/ItemsSourceView.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../ItemsSourceView/ItemsSourceView.idl"
+#endif
 
 [MUX_PUBLIC]
 [webhosthidden]
@@ -186,39 +199,135 @@ unsealed runtimeclass ItemsRepeater : Microsoft.UI.Xaml.FrameworkElement
     static Microsoft.UI.Xaml.DependencyProperty BackgroundProperty{ get; };
 }
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../ElementFactory/ElementFactory.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../ElementFactory/ElementFactory.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../Layout/LayoutContext.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../Layout/LayoutContext.idl"
+#endif
 
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../NonVirtualizingLayout/NonVirtualizingLayoutContext.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../NonVirtualizingLayout/NonVirtualizingLayoutContext.idl"
+#endif
 
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../VirtualizingLayout/VirtualizingLayoutContext.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../VirtualizingLayout/VirtualizingLayoutContext.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../Layout/Layout.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../Layout/Layout.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../NonVirtualizingLayout/NonVirtualizingLayout.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../NonVirtualizingLayout/NonVirtualizingLayout.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../VirtualizingLayout/VirtualizingLayout.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../VirtualizingLayout/VirtualizingLayout.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../ItemCollectionTransition/ItemCollectionTransition.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../ItemCollectionTransition/ItemCollectionTransition.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../ItemCollectionTransition/ItemCollectionTransitionProgress.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../ItemCollectionTransition/ItemCollectionTransitionProgress.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../ItemCollectionTransition/ItemCollectionTransitionCompletedEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../ItemCollectionTransition/ItemCollectionTransitionCompletedEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../ItemCollectionTransition/ItemCollectionTransitionProvider.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../ItemCollectionTransition/ItemCollectionTransitionProvider.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../LinedFlowLayoutItemCollectionTransitionProvider/LinedFlowLayoutItemCollectionTransitionProvider.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../LinedFlowLayoutItemCollectionTransitionProvider/LinedFlowLayoutItemCollectionTransitionProvider.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "ItemsRepeaterScrollHost.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "ItemsRepeaterScrollHost.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "ItemsRepeaterElementPreparedEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "ItemsRepeaterElementPreparedEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "ItemsRepeaterElementClearingEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "ItemsRepeaterElementClearingEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "ItemsRepeaterElementIndexChangedEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "ItemsRepeaterElementIndexChangedEventArgs.idl"
+#endif
 
 [MUX_PREVIEW]
 [webhosthidden]
@@ -228,34 +337,124 @@ struct FlowLayoutAnchorInfo
     Double Offset;
 };
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../UniformGridLayout/UniformGridLayoutState.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../UniformGridLayout/UniformGridLayoutState.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../UniformGridLayout/UniformGridLayout.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../UniformGridLayout/UniformGridLayout.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../StackLayout/StackLayoutState.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../StackLayout/StackLayoutState.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../StackLayout/StackLayout.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../StackLayout/StackLayout.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../FlowLayout/FlowLayoutState.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../FlowLayout/FlowLayoutState.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../FlowLayout/FlowLayout.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../FlowLayout/FlowLayout.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../LinedFlowLayout/LinedFlowLayoutItemsInfoRequestedEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../LinedFlowLayout/LinedFlowLayoutItemsInfoRequestedEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../LinedFlowLayout/LinedFlowLayout.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../LinedFlowLayout/LinedFlowLayout.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../RecyclePool/RecyclePool.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../RecyclePool/RecyclePool.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../RecyclePool/SelectTemplateEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../RecyclePool/SelectTemplateEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../RecyclingElementFactory/RecyclingElementFactory.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../RecyclingElementFactory/RecyclingElementFactory.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../IndexPath/IndexPath.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../IndexPath/IndexPath.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../SelectionModelSelectionChangedEventArgs/SelectionModelSelectionChangedEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../SelectionModelSelectionChangedEventArgs/SelectionModelSelectionChangedEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../SelectionModel/SelectionModelChildrenRequestedEventArgs.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../SelectionModel/SelectionModelChildrenRequestedEventArgs.idl"
+#endif
 
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+#define WINUI_MUXC_AGGREGATE_IDL
 #include "../SelectionModel/SelectionModel.idl"
+#undef WINUI_MUXC_AGGREGATE_IDL
+#else
+#include "../SelectionModel/SelectionModel.idl"
+#endif
 
 }

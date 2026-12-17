@@ -1,3 +1,12 @@
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+
+#include "../MuxcIdlSupport.idl"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+#endif
+
 [MUX_PUBLIC]
 /*The bindable tag is needed for bindings in C++ apps if a class isn't being referenced in markup*/
 [bindable]
@@ -23,3 +32,7 @@ unsealed runtimeclass TreeViewNode : Microsoft.UI.Xaml.DependencyObject
     static Microsoft.UI.Xaml.DependencyProperty IsExpandedProperty { get; };
     static Microsoft.UI.Xaml.DependencyProperty HasChildrenProperty { get; };
 }
+
+#ifndef WINUI_MUXC_AGGREGATE_IDL
+}
+#endif
