@@ -1,0 +1,25 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/MapControl/MapElementClickEventArgs.idl";
+import "src/controls/MapControl/MapElement/MapElement.idl";
+import "src/controls/MapControl/MapLayer/MapLayer.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+[MUX_PUBLIC_V6]
+[webhosthidden]
+[MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+[MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
+unsealed runtimeclass MapElementsLayer : Microsoft.UI.Xaml.Controls.MapLayer
+{
+    MapElementsLayer();
+
+    Windows.Foundation.Collections.IVector<MapElement> MapElements{ get;set; };
+    static Microsoft.UI.Xaml.DependencyProperty MapElementsProperty{ get; };
+
+    event Windows.Foundation.TypedEventHandler<MapElementsLayer, MapElementClickEventArgs> MapElementClick;
+}
+}

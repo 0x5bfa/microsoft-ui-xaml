@@ -106,10 +106,10 @@ namespace features
 
 namespace MU_X_XTI_NAMESPACE
 {
-#include "../../src/xaml/Microsoft.UI.Xaml.XamlTypeInfo/XamlControlsTabularXamlMetaDataProvider/XamlControlsTabularXamlMetaDataProvider.idl"
+#include "../../src/markup/typeinfo/XamlControlsTabularXamlMetaDataProvider/XamlControlsTabularXamlMetaDataProvider.idl"
 }
 
 namespace MU_XC_NAMESPACE
 {
-#include "../../src/xaml/Microsoft.UI.Xaml.Controls.Tabular/TabularControlsResources/TabularControlsResources.idl"
+#include "../../src/framework/ResourceLoader/TabularControlsResources/TabularControlsResources.idl"
 }

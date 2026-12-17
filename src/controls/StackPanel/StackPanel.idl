@@ -1,0 +1,34 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/Panel/Panel.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass StackPanel
+        : Microsoft.UI.Xaml.Controls.Panel
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.Controls.Primitives.IScrollSnapPointsInfo
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.Controls.IInsertionPanel
+    {
+        [method_name("CreateInstance")] StackPanel();
+        Boolean AreScrollSnapPointsRegular;
+        Microsoft.UI.Xaml.Controls.Orientation Orientation;
+        Microsoft.UI.Xaml.Controls.BackgroundSizing BackgroundSizing;
+        Microsoft.UI.Xaml.Media.Brush BorderBrush;
+        Microsoft.UI.Xaml.Thickness BorderThickness;
+        Microsoft.UI.Xaml.CornerRadius CornerRadius;
+        Microsoft.UI.Xaml.Thickness Padding;
+        Double Spacing;
+        static Microsoft.UI.Xaml.DependencyProperty AreScrollSnapPointsRegularProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty OrientationProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty BackgroundSizingProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty BorderBrushProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty BorderThicknessProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty CornerRadiusProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty PaddingProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SpacingProperty{ get; };
+    };
+}

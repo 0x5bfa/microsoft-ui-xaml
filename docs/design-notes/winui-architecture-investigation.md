@@ -68,7 +68,7 @@ C# 外部派生で `Amount = 73` を読み戻せた。この方式は標準生�
 
 ## 3. 依存関係プロパティ（DP）
 
-[基底値と有効値の評価](../../dxaml/xcp/components/DependencyObject/PropertySystem.cpp#L1230) は、ローカル値やテンプレートバインディング、スタイル、組み込みスタイル、既定値の経路を区別し、その上にアニメーションなどの変更を反映する。[式とバインディング](../../src/xaml/Microsoft.UI.Xaml/DependencyObject/DependencyObject.cpp#L1931) や継承値には固有の処理がある。値の供給元を失うと `ClearValue` やアニメーション終了時に戻る値を決められない。
+[基底値と有効値の評価](../../dxaml/xcp/components/DependencyObject/PropertySystem.cpp#L1230) は、ローカル値やテンプレートバインディング、スタイル、組み込みスタイル、既定値の経路を区別し、その上にアニメーションなどの変更を反映する。[式とバインディング](../../src/framework/DependencyObject/DependencyObject.cpp#L1931) や継承値には固有の処理がある。値の供給元を失うと `ClearValue` やアニメーション終了時に戻る値を決められない。
 
 インストール済みの WinUI で、`Grid` の `DataContext` を 33 にし、子の `Border` にスタイルを適用した。
 
@@ -227,7 +227,7 @@ Windows App Runtime 1.8（`8000.994.2142.0`）のインストール済み `Micro
 
 #### 生成器の試作と自動判定の範囲
 
-**既存の入力。** [NavigationView の IDL](../../src/xaml/Microsoft.UI.Xaml.Controls/NavigationView/NavigationView.idl#L198) は `OpenPaneLength` の既定値 320 と補正関数を宣言している。現行のビルド は DP の生成に加工前の WinMD を渡し、型情報の生成には別の WinMD を使う。一方、[Button.Flyout](../../dxaml/xcp/tools/XCPTypesAutoGen/XamlOM/Model/Microsoft.UI.Xaml.Controls.cs#L1095) をビジュアルツリーから除外する指定は C# モデルにある。この指定を IDL の内部属性に移せるかを調べた。
+**既存の入力。** [NavigationView の IDL](../../src/controls/NavigationView/NavigationView.idl#L198) は `OpenPaneLength` の既定値 320 と補正関数を宣言している。現行のビルド は DP の生成に加工前の WinMD を渡し、型情報の生成には別の WinMD を使う。一方、[Button.Flyout](../../dxaml/xcp/tools/XCPTypesAutoGen/XamlOM/Model/Microsoft.UI.Xaml.Controls.cs#L1095) をビジュアルツリーから除外する指定は C# モデルにある。この指定を IDL の内部属性に移せるかを調べた。
 
 上記の Windows App Runtime 1.8 の `Microsoft.UI.Xaml.winmd` を `System.Reflection.Metadata` で読んだ。WinRT クラス上の静的な `DependencyProperty` 型の `XProperty` は 1,847 件あり、すべて getter のみだった。インターフェイス上の同じ宣言は重複計上していない。
 
@@ -235,9 +235,9 @@ Windows App Runtime 1.8（`8000.994.2142.0`）のインストール済み `Micro
 |---|---:|---|
 | インスタンスプロパティ `X` | 1,721 | うち 125 件は `X` 自体にも公開 setter がない。 |
 | 静的な `GetX(target)` | 125 | 119 件で対象型と値の型が `SetX` と一致。残る 6 件には `SetX` がない。対象の宣言型は `DependencyObject` のほか `UIElement` や個別のコントロールなどもある。 |
-| どちらもない | 1 | [RefreshVisualizer.InfoProviderProperty](../../src/xaml/Microsoft.UI.Xaml.Controls/PullToRefresh/RefreshVisualizer.idl#L64) は `MUX_PROPERTY_TYPE` で型を指定し、[実装側](../../src/controls/PullToRefresh/RefreshVisualizer/RefreshVisualizer.h#L27) にアクセサーを持つ。 |
+| どちらもない | 1 | [RefreshVisualizer.InfoProviderProperty](../../src/controls/PullToRefresh/RefreshVisualizer.idl#L64) は `MUX_PROPERTY_TYPE` で型を指定し、[実装側](../../src/controls/PullToRefresh/RefreshVisualizer/RefreshVisualizer.h#L27) にアクセサーを持つ。 |
 
-これは公開シグネチャの集計であり、全 DP の件数や自動生成できた件数を示すものではない。集計外にも [Expander.TemplateSettings](../../src/xaml/Microsoft.UI.Xaml.Controls/Expander/Expander.idl#L33) など、対応する公開 `XProperty` を持たず、個々のプロパティに `MUX_PROPERTY_NEEDS_DP_FIELD` が付いたものが 6 件あった。型全体への指定もあるため、[既存の生成規則](../../controls/tools/CustomTasks/DependencyPropertyCodeGen.cs#L186) と属性を突き合わせる必要がある。インストール済みの WinMD に `Microsoft.UI.Xaml.CustomAttributes` の 8 型も含まれていた。既存の公開属性を一律には削除できない。
+これは公開シグネチャの集計であり、全 DP の件数や自動生成できた件数を示すものではない。集計外にも [Expander.TemplateSettings](../../src/controls/Expander/Expander.idl#L33) など、対応する公開 `XProperty` を持たず、個々のプロパティに `MUX_PROPERTY_NEEDS_DP_FIELD` が付いたものが 6 件あった。型全体への指定もあるため、[既存の生成規則](../../controls/tools/CustomTasks/DependencyPropertyCodeGen.cs#L186) と属性を突き合わせる必要がある。インストール済みの WinMD に `Microsoft.UI.Xaml.CustomAttributes` の 8 型も含まれていた。既存の公開属性を一律には削除できない。
 
 **手書きしたテンプレートを生成コードに交換した試験。** 前の外部基底の例に `Amount`、`Step`、`Flyout` の 3 個の DP を宣言し、同じツール構成で再ビルドした。
 

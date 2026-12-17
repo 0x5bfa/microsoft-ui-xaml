@@ -1,0 +1,21 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/InkToolbar/InkToolbarToolButton.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [MUX_PREVIEW]
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    [MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
+    unsealed runtimeclass InkToolbarEraserButton
+        : Microsoft.UI.Xaml.Controls.InkToolbarToolButton
+    {
+        [method_name("CreateInstance")] InkToolbarEraserButton();
+        [MUX_DEFAULT_VALUE("true")]
+        Boolean IsClearAllVisible;
+        static Microsoft.UI.Xaml.DependencyProperty IsClearAllVisibleProperty{ get; };
+     };
+}

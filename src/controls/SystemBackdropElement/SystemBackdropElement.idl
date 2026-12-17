@@ -1,0 +1,23 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+
+[MUX_PUBLIC_V10]
+[webhosthidden]
+[MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+[MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
+unsealed runtimeclass SystemBackdropElement : Microsoft.UI.Xaml.FrameworkElement
+{
+    SystemBackdropElement();
+    Microsoft.UI.Xaml.Media.SystemBackdrop SystemBackdrop;
+    static Microsoft.UI.Xaml.DependencyProperty SystemBackdropProperty{ get; };
+    Microsoft.UI.Xaml.CornerRadius CornerRadius;
+    static Microsoft.UI.Xaml.DependencyProperty CornerRadiusProperty{ get; };
+}
+
+}

@@ -8,9 +8,8 @@ $ErrorActionPreference = 'Stop'
 $repositoryRoot = (Resolve-Path -LiteralPath $Repository).Path
 $outputRoot = [IO.Path]::GetFullPath($OutputDirectory)
 $legacyRoot = Join-Path $repositoryRoot 'eng/projection/idl'
-$controlsRoot = Join-Path $repositoryRoot 'src/xaml/Microsoft.UI.Xaml.Controls'
+$controlsRoot = Join-Path $repositoryRoot 'src/controls'
 $supportPath = Join-Path $controlsRoot 'MuxcIdlSupport.idl'
-$controlsPrefix = $controlsRoot + [IO.Path]::DirectorySeparatorChar
 $sources = @{}
 $controlNamespaces = @{}
 $fragments = @{}
@@ -43,7 +42,7 @@ function Write-Idl([string] $Path, [string] $Content, [bool] $HasBom) {
     [IO.File]::WriteAllText($Path, $Content, [Text.UTF8Encoding]::new($HasBom))
 }
 
-foreach ($directory in @('src/xaml', 'eng/projection')) {
+foreach ($directory in @('src', 'eng/projection')) {
     foreach ($source in Get-ChildItem -LiteralPath (Join-Path $repositoryRoot $directory) -Recurse -File -Filter '*.idl') {
         $relativePath = $source.FullName.Substring($repositoryRoot.TrimEnd('\', '/').Length + 1)
         $sources[$source.FullName] = Join-Path $outputRoot $relativePath
@@ -55,11 +54,12 @@ foreach ($alias in [regex]::Matches([IO.File]::ReadAllText($supportPath), '(?m)^
 
 # Controls sources own their namespace and imports. The aggregate already provides
 # their import context and keeps its original declaration and include order.
+$standaloneMarker = "// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation."
 $prepared = @{}
 foreach ($file in $sources.Keys) {
     $text = [IO.File]::ReadAllText($file)
-    if ($file.StartsWith($controlsPrefix, [StringComparison]::OrdinalIgnoreCase) -and $imports.IsMatch($text)) {
-        $text = $supportInclude.Replace($imports.Replace($text, ''), '').TrimStart()
+    if ($text.StartsWith($standaloneMarker, [StringComparison]::Ordinal) -and $imports.IsMatch($text)) {
+        $text = $supportInclude.Replace($imports.Replace($text.Substring($standaloneMarker.Length), ''), '').TrimStart()
         $envelope = $outerNamespace.Match($text.TrimEnd())
         if ($envelope.Success) {
             $controlNamespaces[$file] = $envelope.Groups['name'].Value

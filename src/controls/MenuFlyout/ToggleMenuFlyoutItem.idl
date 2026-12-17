@@ -1,0 +1,16 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/MenuFlyout/MenuFlyoutItem.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass ToggleMenuFlyoutItem
+        : Microsoft.UI.Xaml.Controls.MenuFlyoutItem
+    {
+        [method_name("CreateInstance")] ToggleMenuFlyoutItem();
+        Boolean IsChecked;
+        static Microsoft.UI.Xaml.DependencyProperty IsCheckedProperty{ get; };
+    };
+}

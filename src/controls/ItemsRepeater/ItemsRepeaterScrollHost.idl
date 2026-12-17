@@ -1,0 +1,24 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/ScrollViewer/ScrollViewer.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+[MUX_PUBLIC]
+[webhosthidden]
+[contentproperty("ScrollViewer")]
+runtimeclass ItemsRepeaterScrollHost : Microsoft.UI.Xaml.FrameworkElement
+{
+    ItemsRepeaterScrollHost();
+
+    Microsoft.UI.Xaml.Controls.ScrollViewer ScrollViewer { get; set; };
+
+    Microsoft.UI.Xaml.UIElement CurrentAnchor{ get; };
+
+    Double HorizontalAnchorRatio { get; set; };
+    Double VerticalAnchorRatio { get; set; };
+}
+}

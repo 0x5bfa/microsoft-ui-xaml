@@ -1,0 +1,18 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [MUX_PREVIEW]
+    [constructor_name("Microsoft.UI.Xaml.Controls.IInkToolbarCustomPenFactory")]
+    unsealed runtimeclass InkToolbarCustomPen
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        [method_name("CreateInstance")] protected InkToolbarCustomPen();
+        Windows.UI.Input.Inking.InkDrawingAttributes CreateInkDrawingAttributes(Microsoft.UI.Xaml.Media.Brush brush, Double strokeWidth);
+        overridable Windows.UI.Input.Inking.InkDrawingAttributes CreateInkDrawingAttributesCore(Microsoft.UI.Xaml.Media.Brush brush, Double strokeWidth);
+    };
+}

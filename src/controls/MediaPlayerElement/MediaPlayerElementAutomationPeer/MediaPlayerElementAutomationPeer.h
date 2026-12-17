@@ -1,0 +1,17 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+#pragma once
+
+#include "Automation.Peers.MediaPlayerElementAutomationPeer.mux.g.h"
+#include "controls/MediaTransportControls/MediaStrings.h"
+
+namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
+{
+    struct MediaPlayerElementAutomationPeer : generated::MediaPlayerElementAutomationPeerT<MediaPlayerElementAutomationPeer>
+    {
+        explicit MediaPlayerElementAutomationPeer(Controls::MediaPlayerElement const& value);
+        hstring GetClassNameCore() override;
+        hstring GetLocalizedControlTypeCore() override;
+    };
+}

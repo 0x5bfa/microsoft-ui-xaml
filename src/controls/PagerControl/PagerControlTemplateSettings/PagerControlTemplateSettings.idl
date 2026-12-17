@@ -1,0 +1,19 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+[MUX_PREVIEW]
+[webhosthidden]
+[MUX_PROPERTY_NEEDS_DP_FIELD]
+unsealed runtimeclass PagerControlTemplateSettings : Microsoft.UI.Xaml.DependencyObject
+{
+    PagerControlTemplateSettings();
+
+    Windows.Foundation.Collections.IVector<Object> Pages{ get; };
+    Windows.Foundation.Collections.IVector<Object> NumberPanelItems { get; };
+}
+}

@@ -1,0 +1,44 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/Grid/ColumnDefinitionCollection.idl";
+import "src/controls/Grid/RowDefinitionCollection.idl";
+import "src/controls/Panel/Panel.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass Grid
+        : Microsoft.UI.Xaml.Controls.Panel
+    {
+        [method_name("CreateInstance")] Grid();
+        Microsoft.UI.Xaml.Controls.RowDefinitionCollection RowDefinitions{ get; };
+        Microsoft.UI.Xaml.Controls.ColumnDefinitionCollection ColumnDefinitions{ get; };
+        Microsoft.UI.Xaml.Controls.BackgroundSizing BackgroundSizing;
+        Microsoft.UI.Xaml.Media.Brush BorderBrush;
+        Microsoft.UI.Xaml.Thickness BorderThickness;
+        Microsoft.UI.Xaml.CornerRadius CornerRadius;
+        Microsoft.UI.Xaml.Thickness Padding;
+        Double RowSpacing;
+        Double ColumnSpacing;
+        static Microsoft.UI.Xaml.DependencyProperty BackgroundSizingProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty BorderBrushProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty BorderThicknessProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty CornerRadiusProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty PaddingProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty RowSpacingProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ColumnSpacingProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty RowProperty{ get; };
+        static Int32 GetRow(Microsoft.UI.Xaml.FrameworkElement element);
+        static void SetRow(Microsoft.UI.Xaml.FrameworkElement element, Int32 value);
+        static Microsoft.UI.Xaml.DependencyProperty ColumnProperty{ get; };
+        static Int32 GetColumn(Microsoft.UI.Xaml.FrameworkElement element);
+        static void SetColumn(Microsoft.UI.Xaml.FrameworkElement element, Int32 value);
+        static Microsoft.UI.Xaml.DependencyProperty RowSpanProperty{ get; };
+        static Int32 GetRowSpan(Microsoft.UI.Xaml.FrameworkElement element);
+        static void SetRowSpan(Microsoft.UI.Xaml.FrameworkElement element, Int32 value);
+        static Microsoft.UI.Xaml.DependencyProperty ColumnSpanProperty{ get; };
+        static Int32 GetColumnSpan(Microsoft.UI.Xaml.FrameworkElement element);
+        static void SetColumnSpan(Microsoft.UI.Xaml.FrameworkElement element, Int32 value);
+    };
+}

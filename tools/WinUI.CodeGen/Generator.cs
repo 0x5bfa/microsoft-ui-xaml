@@ -580,7 +580,7 @@ internal sealed partial class Generator(GenerationInput input)
             automationIdentifiers.AppendLine($"template struct generated::{name}T<{name}>;");
             files.Add($"{stem}.automation.g.inl", $$"""
                 #include <uiautomation.h>
-                #include "xaml/Microsoft.UI.Xaml.Automation/AutomationProperty/AutomationProperty.h"
+                #include "automation/AutomationProperty/AutomationProperty.h"
 
                 namespace {{model.Namespace}}::implementation
                 {

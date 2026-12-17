@@ -1,0 +1,30 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/MenuBar/MenuBarItem.idl";
+import "src/controls/MenuBar/MenuBarItemFlyout/MenuBarItemFlyout.idl";
+import "src/controls/MenuFlyout/MenuFlyout.idl";
+import "src/controls/MenuFlyout/MenuFlyoutItemBase.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+
+// WinMD include "MenuBarItemFlyout/MenuBarItemFlyout.idl"
+
+// WinMD include "MenuBarItem.idl"
+
+[MUX_PUBLIC]
+[webhosthidden]
+[contentproperty("Items")]
+unsealed runtimeclass MenuBar : Microsoft.UI.Xaml.Controls.Control
+{
+    MenuBar();
+
+    Windows.Foundation.Collections.IVector<MenuBarItem> Items { get; };
+
+    static Microsoft.UI.Xaml.DependencyProperty ItemsProperty { get; };
+}
+
+}

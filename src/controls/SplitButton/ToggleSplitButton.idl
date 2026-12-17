@@ -1,0 +1,25 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/SplitButton/SplitButton.idl";
+import "src/controls/SplitButton/ToggleSplitButtonIsCheckedChangedEventArgs/ToggleSplitButtonIsCheckedChangedEventArgs.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+[MUX_PUBLIC]
+[webhosthidden]
+[MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+[MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
+unsealed runtimeclass ToggleSplitButton : SplitButton
+{
+    ToggleSplitButton();
+
+    Boolean IsChecked{ get; set; };
+
+    event Windows.Foundation.TypedEventHandler<ToggleSplitButton, ToggleSplitButtonIsCheckedChangedEventArgs> IsCheckedChanged;
+
+    static Microsoft.UI.Xaml.DependencyProperty IsCheckedProperty{ get; };
+}
+}

@@ -1,0 +1,18 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+#pragma once
+
+#include "controls/ScrollPresenter/SnapPointBase/SnapPointBase.h"
+#include "Controls.Primitives.ScrollSnapPointBase.g.h"
+
+namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
+{
+    struct ScrollSnapPointBase : ScrollSnapPointBaseT<ScrollSnapPointBase, SnapPointBase>
+    {
+        ScrollSnapPointsAlignment Alignment();
+
+    protected:
+        ScrollSnapPointsAlignment alignment{ ScrollSnapPointsAlignment::Near };
+    };
+}

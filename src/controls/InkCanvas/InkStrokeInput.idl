@@ -1,0 +1,22 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/InkCanvas/InkPresenter.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [MUX_PREVIEW]
+    runtimeclass InkStrokeInput
+    {
+        event Windows.Foundation.TypedEventHandler<InkStrokeInput, Windows.UI.Core.PointerEventArgs> StrokeStarted;
+        event Windows.Foundation.TypedEventHandler<InkStrokeInput, Windows.UI.Core.PointerEventArgs> StrokeContinued;
+        event Windows.Foundation.TypedEventHandler<InkStrokeInput, Windows.UI.Core.PointerEventArgs> StrokeEnded;
+        event Windows.Foundation.TypedEventHandler<InkStrokeInput, Windows.UI.Core.PointerEventArgs> StrokeCanceled;
+
+        // Back-pointer to the owning presenter (parity with UWP InkStrokeInput.InkPresenter). Returns
+        // our mirror InkPresenter, not the OS one, consistent with the wrapping model.
+        InkPresenter InkPresenter{ get; };
+    }
+}

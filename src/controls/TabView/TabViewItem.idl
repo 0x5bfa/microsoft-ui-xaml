@@ -1,0 +1,42 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/IconSource/IconSource.idl";
+import "src/controls/ListView/ListViewItem.idl";
+import "src/controls/TabView/TabViewTabCloseRequestedEventArgs.idl";
+import "src/controls/TabView/TabViewItemTemplateSettings/TabViewItemTemplateSettings.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+[MUX_PUBLIC]
+[webhosthidden]
+unsealed runtimeclass TabViewItem : Microsoft.UI.Xaml.Controls.ListViewItem
+{
+    TabViewItem();
+
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    Object Header{ get; set; };
+
+    Microsoft.UI.Xaml.DataTemplate HeaderTemplate{ get; set; };
+
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    IconSource IconSource{ get; set; };
+
+    [MUX_DEFAULT_VALUE("true")]
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    Boolean IsClosable{ get; set; };
+
+    TabViewItemTemplateSettings TabViewTemplateSettings{ get; };
+
+    event Windows.Foundation.TypedEventHandler<TabViewItem, TabViewTabCloseRequestedEventArgs> CloseRequested;
+
+    static Microsoft.UI.Xaml.DependencyProperty HeaderProperty{ get; };
+    static Microsoft.UI.Xaml.DependencyProperty HeaderTemplateProperty{ get; };
+    static Microsoft.UI.Xaml.DependencyProperty IconSourceProperty{ get; };
+    static Microsoft.UI.Xaml.DependencyProperty IsClosableProperty{ get; };
+    static Microsoft.UI.Xaml.DependencyProperty TabViewTemplateSettingsProperty{ get; };
+}
+}

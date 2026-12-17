@@ -1,0 +1,18 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/AnimatedIcon/AnimatedIcon.idl";
+import "src/controls/AnimatedIcon/AnimatedIconSource.idl";
+import "src/controls/IconSource/IconSource.idl";
+import "src/controls/ImageIcon/ImageIconSource.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+
+// WinMD include "../ImageIcon/ImageIconSource.idl"
+
+// WinMD include "../AnimatedIcon/AnimatedIconSource.idl"
+
+}

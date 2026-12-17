@@ -1,0 +1,119 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/framework/DataTemplate/DataTemplateSelector/DataTemplateSelector.idl";
+import "src/controls/ListView/ListView.idl";
+import "src/controls/ListView/ListViewItem.idl";
+import "src/framework/Style/StyleSelector/StyleSelector.idl";
+import "src/controls/TreeView/TreeViewCollapsedEventArgs.idl";
+import "src/controls/TreeView/TreeViewDragItemsCompletedEventArgs.idl";
+import "src/controls/TreeView/TreeViewDragItemsStartingEventArgs.idl";
+import "src/controls/TreeView/TreeViewExpandingEventArgs.idl";
+import "src/controls/TreeView/TreeViewItem.idl";
+import "src/controls/TreeView/TreeViewItemInvokedEventArgs.idl";
+import "src/controls/TreeView/TreeViewList.idl";
+import "src/controls/TreeView/TreeViewNode.idl";
+import "src/controls/TreeView/TreeViewSelectionChangedEventArgs.idl";
+import "src/controls/TreeView/TreeViewItemTemplateSettings/TreeViewItemTemplateSettings.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+
+[MUX_PUBLIC]
+[webhosthidden]
+enum TreeViewSelectionMode
+{
+    None = 0,
+    Single = 1,
+    Multiple = 2,
+};
+
+// WinMD include "TreeViewItemInvokedEventArgs.idl"
+
+// WinMD include "TreeViewNode.idl"
+
+// WinMD include "TreeViewExpandingEventArgs.idl"
+
+// WinMD include "TreeViewCollapsedEventArgs.idl"
+
+// WinMD include "TreeViewDragItemsStartingEventArgs.idl"
+
+// WinMD include "TreeViewDragItemsCompletedEventArgs.idl"
+
+// WinMD include "TreeViewSelectionChangedEventArgs.idl"
+
+// WinMD include "TreeViewList.idl"
+
+[MUX_PUBLIC]
+[webhosthidden]
+[MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
+unsealed runtimeclass TreeView : Microsoft.UI.Xaml.Controls.Control
+{
+    TreeView();
+
+    Windows.Foundation.Collections.IVector<TreeViewNode> RootNodes { get; };
+    [MUX_DEFAULT_VALUE("winrt::TreeViewSelectionMode::Single")]
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    TreeViewSelectionMode SelectionMode { get; set; };
+    Windows.Foundation.Collections.IVector<TreeViewNode> SelectedNodes { get; };
+    void Expand(TreeViewNode value);
+    void Collapse(TreeViewNode value);
+    void SelectAll();
+    event Windows.Foundation.TypedEventHandler<TreeView, TreeViewItemInvokedEventArgs> ItemInvoked;
+    event Windows.Foundation.TypedEventHandler<TreeView, TreeViewExpandingEventArgs> Expanding;
+    event Windows.Foundation.TypedEventHandler<TreeView, TreeViewCollapsedEventArgs> Collapsed;
+    [MUX_PUBLIC_V5]
+    {
+        event Windows.Foundation.TypedEventHandler<TreeView, TreeViewSelectionChangedEventArgs> SelectionChanged;
+    }
+    static Microsoft.UI.Xaml.DependencyProperty SelectedItemProperty{ get; };
+
+    static Microsoft.UI.Xaml.DependencyProperty SelectionModeProperty{ get; };
+
+    [MUX_PUBLIC]
+    {
+        TreeViewNode NodeFromContainer(Microsoft.UI.Xaml.DependencyObject container);
+        Microsoft.UI.Xaml.DependencyObject ContainerFromNode(TreeViewNode node);
+        Object ItemFromContainer(Microsoft.UI.Xaml.DependencyObject container);
+        Microsoft.UI.Xaml.DependencyObject ContainerFromItem(Object item);
+
+        [MUX_DEFAULT_VALUE("true")]
+        Boolean CanDragItems{ get; set; };
+        [MUX_DEFAULT_VALUE("true")]
+        Boolean CanReorderItems{ get; set; };
+        Microsoft.UI.Xaml.DataTemplate ItemTemplate{ get; set; };
+        Microsoft.UI.Xaml.Controls.DataTemplateSelector ItemTemplateSelector{ get; set; };
+        Microsoft.UI.Xaml.Style ItemContainerStyle{ get; set; };
+        Microsoft.UI.Xaml.Controls.StyleSelector ItemContainerStyleSelector{ get; set; };
+        Microsoft.UI.Xaml.Media.Animation.TransitionCollection ItemContainerTransitions{ get; set; };
+        [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+        Object ItemsSource{ get; set; };
+        event Windows.Foundation.TypedEventHandler<TreeView, TreeViewDragItemsStartingEventArgs> DragItemsStarting;
+        event Windows.Foundation.TypedEventHandler<TreeView, TreeViewDragItemsCompletedEventArgs> DragItemsCompleted;
+
+        static Microsoft.UI.Xaml.DependencyProperty CanDragItemsProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty CanReorderItemsProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ItemTemplateProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ItemTemplateSelectorProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ItemContainerStyleProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ItemContainerStyleSelectorProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ItemContainerTransitionsProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ItemsSourceProperty{ get; };
+    }
+
+    [MUX_PUBLIC]
+    {
+        TreeViewNode SelectedNode{ get; set; };
+        [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+        Object SelectedItem{ get; set; };
+        Windows.Foundation.Collections.IVector<Object> SelectedItems{ get; };
+    }
+}
+
+// WinMD include "TreeViewItemTemplateSettings/TreeViewItemTemplateSettings.idl"
+
+// WinMD include "TreeViewItem.idl"
+
+}

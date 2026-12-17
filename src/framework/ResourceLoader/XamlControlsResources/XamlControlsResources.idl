@@ -1,0 +1,26 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../../../controls/MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [webhosthidden]
+    [default_interface]
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    [MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
+    [MUX_PUBLIC]
+    runtimeclass XamlControlsResources : Microsoft.UI.Xaml.ResourceDictionary
+    {
+        XamlControlsResources();
+        static void EnsureRevealLights(Microsoft.UI.Xaml.UIElement element);
+
+        {
+            [MUX_DEFAULT_VALUE("false")]
+            Boolean UseCompactResources{ get; set; };
+
+            static Microsoft.UI.Xaml.DependencyProperty UseCompactResourcesProperty{ get; };
+        }
+    }
+}

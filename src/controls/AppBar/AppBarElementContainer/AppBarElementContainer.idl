@@ -1,0 +1,20 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/ContentControl/ContentControl.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    unsealed runtimeclass AppBarElementContainer
+        : Microsoft.UI.Xaml.Controls.ContentControl
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.Controls.ICommandBarElement
+    {
+        [method_name("CreateInstance")] AppBarElementContainer();
+        static Microsoft.UI.Xaml.DependencyProperty IsCompactProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsInOverflowProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty DynamicOverflowOrderProperty{ get; };
+    };
+}

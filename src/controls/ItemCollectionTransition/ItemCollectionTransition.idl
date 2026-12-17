@@ -1,0 +1,23 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/ItemCollectionTransition/ItemCollectionTransitionProgress.idl";
+import "src/controls/ItemsRepeater/ItemsRepeater.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+[MUX_PUBLIC_V5]
+[webhosthidden]
+runtimeclass ItemCollectionTransition
+{
+    ItemCollectionTransitionOperation Operation{ get; };
+    ItemCollectionTransitionTriggers Triggers{ get; };
+    Windows.Foundation.Rect OldBounds{ get; };
+    Windows.Foundation.Rect NewBounds{ get; };
+    Boolean HasStarted{ get; };
+
+    ItemCollectionTransitionProgress Start();
+}
+}

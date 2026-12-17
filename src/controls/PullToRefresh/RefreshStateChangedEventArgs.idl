@@ -1,0 +1,17 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/PullToRefresh/RefreshVisualizer.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+[MUX_PUBLIC]
+[webhosthidden]
+runtimeclass RefreshStateChangedEventArgs
+{
+    RefreshVisualizerState OldState { get; };
+    RefreshVisualizerState NewState { get; };
+}
+}

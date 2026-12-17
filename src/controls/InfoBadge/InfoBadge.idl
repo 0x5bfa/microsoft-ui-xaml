@@ -1,0 +1,35 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/IconElement/IconElement.idl";
+import "src/controls/IconSource/IconSource.idl";
+import "src/controls/InfoBadge/InfoBadgeTemplateSettings/InfoBadgeTemplateSettings.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+
+// WinMD include "InfoBadgeTemplateSettings/InfoBadgeTemplateSettings.idl"
+
+[MUX_PUBLIC_V3]
+[webhosthidden]
+[MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+[MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
+unsealed runtimeclass InfoBadge : Microsoft.UI.Xaml.Controls.Control
+{
+    InfoBadge();
+
+    [MUX_DEFAULT_VALUE("-1")]
+    Int32 Value;
+
+    IconSource IconSource;
+
+    InfoBadgeTemplateSettings TemplateSettings{ get; };
+
+    static Microsoft.UI.Xaml.DependencyProperty ValueProperty{ get; };
+    static Microsoft.UI.Xaml.DependencyProperty IconSourceProperty{ get; };
+    static Microsoft.UI.Xaml.DependencyProperty TemplateSettingsProperty{ get; };
+}
+
+}

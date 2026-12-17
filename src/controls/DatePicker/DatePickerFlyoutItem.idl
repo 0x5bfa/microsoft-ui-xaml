@@ -1,0 +1,18 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass DatePickerFlyoutItem
+        : Microsoft.UI.Xaml.DependencyObject
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.Data.ICustomPropertyProvider
+    {
+        String PrimaryText;
+        String SecondaryText;
+        static Microsoft.UI.Xaml.DependencyProperty PrimaryTextProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SecondaryTextProperty{ get; };
+    };
+}

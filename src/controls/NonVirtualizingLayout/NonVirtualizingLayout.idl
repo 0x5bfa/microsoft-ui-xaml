@@ -1,0 +1,21 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/NonVirtualizingLayout/NonVirtualizingLayoutContext.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+[MUX_PUBLIC]
+[webhosthidden]
+unsealed runtimeclass NonVirtualizingLayout : Layout
+{
+    NonVirtualizingLayout();
+
+    overridable void InitializeForContextCore(NonVirtualizingLayoutContext context);
+    overridable void UninitializeForContextCore(NonVirtualizingLayoutContext context);
+    overridable Windows.Foundation.Size MeasureOverride(NonVirtualizingLayoutContext context, Windows.Foundation.Size availableSize);
+    overridable Windows.Foundation.Size ArrangeOverride(NonVirtualizingLayoutContext context, Windows.Foundation.Size finalSize);
+}
+}

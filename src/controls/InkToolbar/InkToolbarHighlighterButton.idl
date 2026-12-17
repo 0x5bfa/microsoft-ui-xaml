@@ -1,0 +1,17 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/InkToolbar/InkToolbarPenButton.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [MUX_PREVIEW]
+    [default_interface]
+    unsealed runtimeclass InkToolbarHighlighterButton
+        : Microsoft.UI.Xaml.Controls.InkToolbarPenButton
+    {
+        [method_name("CreateInstance")] InkToolbarHighlighterButton();
+    };
+}

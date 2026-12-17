@@ -1,0 +1,20 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/Grid/Grid.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass SwapChainPanel
+        : Microsoft.UI.Xaml.Controls.Grid
+    {
+        [method_name("CreateInstance")] SwapChainPanel();
+        Single CompositionScaleX{ get; };
+        Single CompositionScaleY{ get; };
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.SwapChainPanel,Object> CompositionScaleChanged;
+        Microsoft.UI.Input.InputPointerSource CreateCoreIndependentInputSource(Microsoft.UI.Input.InputPointerSourceDeviceKinds deviceKinds);
+        static Microsoft.UI.Xaml.DependencyProperty CompositionScaleXProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty CompositionScaleYProperty{ get; };
+    };
+}

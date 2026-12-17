@@ -90,97 +90,97 @@ namespace Microsoft.UI.Xaml
 
 namespace Microsoft.UI.Xaml.Media.Animation
 {
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/CommonNavigationTransitionInfo/CommonNavigationTransitionInfo.idl"
+#include "../../../src/media/animation/CommonNavigationTransitionInfo/CommonNavigationTransitionInfo.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/ContinuumNavigationTransitionInfo/ContinuumNavigationTransitionInfo.idl"
+#include "../../../src/media/animation/ContinuumNavigationTransitionInfo/ContinuumNavigationTransitionInfo.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/DrillInNavigationTransitionInfo/DrillInNavigationTransitionInfo.idl"
+#include "../../../src/media/animation/DrillInNavigationTransitionInfo/DrillInNavigationTransitionInfo.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/EntranceNavigationTransitionInfo/EntranceNavigationTransitionInfo.idl"
+#include "../../../src/media/animation/EntranceNavigationTransitionInfo/EntranceNavigationTransitionInfo.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/NavigationThemeTransition/NavigationThemeTransition.idl"
+#include "../../../src/media/animation/NavigationThemeTransition/NavigationThemeTransition.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/SlideNavigationTransitionInfo/SlideNavigationTransitionInfo.idl"
+#include "../../../src/media/animation/SlideNavigationTransitionInfo/SlideNavigationTransitionInfo.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/SuppressNavigationTransitionInfo/SuppressNavigationTransitionInfo.idl"
+#include "../../../src/media/animation/SuppressNavigationTransitionInfo/SuppressNavigationTransitionInfo.idl"
 
 }
 namespace Microsoft.UI.Xaml.Controls
 {
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/Pivot/PivotItemEventArgs.idl"
+#include "../../../src/controls/Pivot/PivotItemEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/DatePicker/DatePickedEventArgs.idl"
+#include "../../../src/controls/DatePicker/DatePickedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/DatePicker/DatePickerFlyoutItem.idl"
+#include "../../../src/controls/DatePicker/DatePickerFlyoutItem.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ListPickerFlyout/ItemsPickedEventArgs.idl"
+#include "../../../src/controls/ListPickerFlyout/ItemsPickedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/PickerConfirmedEventArgs/PickerConfirmedEventArgs.idl"
+#include "../../../src/controls/PickerFlyout/PickerConfirmedEventArgs/PickerConfirmedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/TimePicker/TimePickedEventArgs.idl"
+#include "../../../src/controls/TimePicker/TimePickedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/DatePicker/DatePickerFlyout.idl"
+#include "../../../src/controls/DatePicker/DatePickerFlyout.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ListPickerFlyout/ListPickerFlyout.idl"
+#include "../../../src/controls/ListPickerFlyout/ListPickerFlyout.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/PickerFlyout/PickerFlyout.idl"
+#include "../../../src/controls/PickerFlyout/PickerFlyout.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/TimePicker/TimePickerFlyout.idl"
+#include "../../../src/controls/TimePicker/TimePickerFlyout.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/DatePicker/DatePickerFlyoutPresenter.idl"
+#include "../../../src/controls/DatePicker/DatePickerFlyoutPresenter.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ListPickerFlyout/ListPickerFlyoutPresenter.idl"
+#include "../../../src/controls/ListPickerFlyout/ListPickerFlyoutPresenter.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/TimePicker/TimePickerFlyoutPresenter.idl"
+#include "../../../src/controls/TimePicker/TimePickerFlyoutPresenter.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/PickerFlyout/PickerFlyoutPresenter.idl"
+#include "../../../src/controls/PickerFlyout/PickerFlyoutPresenter.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/Pivot/Pivot.idl"
+#include "../../../src/controls/Pivot/Pivot.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/Pivot/PivotItem.idl"
+#include "../../../src/controls/Pivot/PivotItem.idl"
 
 }
 namespace Microsoft.UI.Xaml.Controls.Primitives
 {
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/JumpListItemBackgroundConverter/JumpListItemBackgroundConverter.idl"
+#include "../../../src/controls/JumpListItemBackgroundConverter/JumpListItemBackgroundConverter.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/JumpListItemForegroundConverter/JumpListItemForegroundConverter.idl"
+#include "../../../src/controls/JumpListItemForegroundConverter/JumpListItemForegroundConverter.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/PickerFlyoutBase/PickerFlyoutBase.idl"
+#include "../../../src/controls/PickerFlyout/PickerFlyoutBase/PickerFlyoutBase.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/LoopingSelector/LoopingSelector.idl"
+#include "../../../src/controls/LoopingSelector/LoopingSelector.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/PivotPanel/PivotPanel.idl"
+#include "../../../src/controls/Pivot/PivotPanel/PivotPanel.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/LoopingSelectorItem/LoopingSelectorItem.idl"
+#include "../../../src/controls/LoopingSelector/LoopingSelectorItem/LoopingSelectorItem.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/LoopingSelectorPanel/LoopingSelectorPanel.idl"
+#include "../../../src/controls/LoopingSelector/LoopingSelectorPanel/LoopingSelectorPanel.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/PivotHeaderItem/PivotHeaderItem.idl"
+#include "../../../src/controls/Pivot/PivotHeaderItem/PivotHeaderItem.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/PivotHeaderPanel/PivotHeaderPanel.idl"
+#include "../../../src/controls/Pivot/PivotHeaderPanel/PivotHeaderPanel.idl"
 
 }
 namespace Microsoft.UI.Xaml.Automation.Peers
 {
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/LoopingSelectorItemDataAutomationPeer/LoopingSelectorItemDataAutomationPeer.idl"
+#include "../../../src/controls/LoopingSelector/LoopingSelectorItemDataAutomationPeer/LoopingSelectorItemDataAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/DatePickerFlyoutPresenterAutomationPeer/DatePickerFlyoutPresenterAutomationPeer.idl"
+#include "../../../src/controls/DatePicker/DatePickerFlyoutPresenterAutomationPeer/DatePickerFlyoutPresenterAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/ListPickerFlyoutPresenterAutomationPeer/ListPickerFlyoutPresenterAutomationPeer.idl"
+#include "../../../src/controls/ListPickerFlyout/ListPickerFlyoutPresenterAutomationPeer/ListPickerFlyoutPresenterAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/LoopingSelectorAutomationPeer/LoopingSelectorAutomationPeer.idl"
+#include "../../../src/controls/LoopingSelector/LoopingSelectorAutomationPeer/LoopingSelectorAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/LoopingSelectorItemAutomationPeer/LoopingSelectorItemAutomationPeer.idl"
+#include "../../../src/controls/LoopingSelector/LoopingSelectorItemAutomationPeer/LoopingSelectorItemAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/PickerFlyoutPresenterAutomationPeer/PickerFlyoutPresenterAutomationPeer.idl"
+#include "../../../src/controls/PickerFlyout/PickerFlyoutPresenterAutomationPeer/PickerFlyoutPresenterAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/PivotItemAutomationPeer/PivotItemAutomationPeer.idl"
+#include "../../../src/controls/Pivot/PivotItemAutomationPeer/PivotItemAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/PivotItemDataAutomationPeer/PivotItemDataAutomationPeer.idl"
+#include "../../../src/controls/Pivot/PivotItemDataAutomationPeer/PivotItemDataAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/TimePickerFlyoutPresenterAutomationPeer/TimePickerFlyoutPresenterAutomationPeer.idl"
+#include "../../../src/controls/TimePicker/TimePickerFlyoutPresenterAutomationPeer/TimePickerFlyoutPresenterAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/PivotAutomationPeer/PivotAutomationPeer.idl"
+#include "../../../src/controls/Pivot/PivotAutomationPeer/PivotAutomationPeer.idl"
 
 }

@@ -1,0 +1,18 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/controls/CheckBox/CheckBox.idl";
+import "src/controls/InkToolbar/InkToolbar.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [MUX_PREVIEW]
+    [constructor_name("Microsoft.UI.Xaml.Controls.IInkToolbarToggleButtonFactory")]
+    unsealed runtimeclass InkToolbarToggleButton
+        : Microsoft.UI.Xaml.Controls.CheckBox
+    {
+        Microsoft.UI.Xaml.Controls.InkToolbarToggle ToggleKind{ get; };
+    };
+}

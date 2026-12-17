@@ -1,0 +1,300 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/controls/ElementFactory/ElementFactory.idl";
+import "src/controls/FlowLayout/FlowLayout.idl";
+import "src/controls/FlowLayout/FlowLayoutState.idl";
+import "src/controls/IndexPath/IndexPath.idl";
+import "src/controls/ItemCollectionTransition/ItemCollectionTransition.idl";
+import "src/controls/ItemCollectionTransition/ItemCollectionTransitionCompletedEventArgs.idl";
+import "src/controls/ItemCollectionTransition/ItemCollectionTransitionProgress.idl";
+import "src/controls/ItemCollectionTransition/ItemCollectionTransitionProvider.idl";
+import "src/controls/ItemsRepeater/ItemsRepeaterElementClearingEventArgs.idl";
+import "src/controls/ItemsRepeater/ItemsRepeaterElementIndexChangedEventArgs.idl";
+import "src/controls/ItemsRepeater/ItemsRepeaterElementPreparedEventArgs.idl";
+import "src/controls/ItemsRepeater/ItemsRepeaterScrollHost.idl";
+import "src/controls/ItemsSourceView/ItemsSourceView.idl";
+import "src/controls/Layout/Layout.idl";
+import "src/controls/Layout/LayoutContext.idl";
+import "src/controls/LinedFlowLayout/LinedFlowLayout.idl";
+import "src/controls/LinedFlowLayout/LinedFlowLayoutItemsInfoRequestedEventArgs.idl";
+import "src/controls/LinedFlowLayout/LinedFlowLayoutItemCollectionTransitionProvider/LinedFlowLayoutItemCollectionTransitionProvider.idl";
+import "src/controls/NonVirtualizingLayout/NonVirtualizingLayout.idl";
+import "src/controls/NonVirtualizingLayout/NonVirtualizingLayoutContext.idl";
+import "src/controls/RecyclePool/RecyclePool.idl";
+import "src/controls/RecyclePool/SelectTemplateEventArgs.idl";
+import "src/controls/RecyclingElementFactory/RecyclingElementFactory.idl";
+import "src/controls/ScrollViewer/ScrollViewer.idl";
+import "src/controls/SelectionModel/SelectionModel.idl";
+import "src/controls/SelectionModel/SelectionModelChildrenRequestedEventArgs.idl";
+import "src/controls/SelectionModel/SelectionModelSelectionChangedEventArgs/SelectionModelSelectionChangedEventArgs.idl";
+import "src/controls/StackLayout/StackLayout.idl";
+import "src/controls/StackLayout/StackLayoutState.idl";
+import "src/controls/UniformGridLayout/UniformGridLayout.idl";
+import "src/controls/UniformGridLayout/UniformGridLayoutState.idl";
+import "src/controls/VirtualizingLayout/VirtualizingLayout.idl";
+import "src/controls/VirtualizingLayout/VirtualizingLayoutContext.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+
+runtimeclass ItemsSourceView;
+runtimeclass ItemsRepeater;
+runtimeclass ElementFactory;
+runtimeclass LayoutContext;
+runtimeclass VirtualizingLayoutContext;
+runtimeclass Layout;
+runtimeclass VirtualizingLayout;
+runtimeclass ItemCollectionTransition;
+runtimeclass ItemCollectionTransitionProgress;
+runtimeclass ItemCollectionTransitionProvider;
+runtimeclass LinedFlowLayoutItemCollectionTransitionProvider;
+runtimeclass ItemsRepeaterScrollHost;
+runtimeclass ItemsRepeaterElementPreparedEventArgs;
+runtimeclass ItemsRepeaterElementClearingEventArgs;
+runtimeclass ItemsRepeaterElementIndexChangedEventArgs;
+runtimeclass LinedFlowLayout;
+runtimeclass LinedFlowLayoutItemsInfoRequestedEventArgs;
+runtimeclass UniformGridLayoutState;
+runtimeclass UniformGridLayout;
+runtimeclass StackLayoutState;
+runtimeclass StackLayout;
+runtimeclass FlowLayoutState;
+runtimeclass FlowLayout;
+runtimeclass RecyclePool;
+runtimeclass SelectTemplateEventArgs;
+runtimeclass RecyclingElementFactory;
+runtimeclass IndexPath;
+runtimeclass SelectionModelSelectionChangedEventArgs;
+runtimeclass SelectionModelChildrenRequestedEventArgs;
+runtimeclass SelectionModel;
+
+[MUX_PUBLIC_V5]
+[webhosthidden]
+[flags]
+enum ItemCollectionTransitionTriggers
+{
+    CollectionChangeAdd = 1,
+    CollectionChangeRemove = 2,
+    CollectionChangeReset = 4,
+    LayoutTransition = 8,
+};
+
+[MUX_PUBLIC_V5]
+[webhosthidden]
+enum ItemCollectionTransitionOperation
+{
+    Add = 0,
+    Remove = 1,
+    Move = 2
+};
+
+[MUX_PUBLIC]
+[webhosthidden]
+[flags]
+enum ElementRealizationOptions
+{
+    None = 0,
+    ForceCreate = 1,
+    SuppressAutoRecycle = 2
+};
+
+[MUX_PUBLIC_V5]
+[webhosthidden]
+enum IndexBasedLayoutOrientation
+{
+    None = 0,
+    TopToBottom = 1,
+    LeftToRight = 2,
+};
+
+[MUX_PREVIEW]
+[webhosthidden]
+enum FlowLayoutLineAlignment
+{
+    Start = 0,
+    Center = 1,
+    End = 2,
+    SpaceAround = 3,
+    SpaceBetween = 4,
+    SpaceEvenly = 5
+};
+
+[MUX_PUBLIC]
+[webhosthidden]
+enum UniformGridLayoutItemsJustification
+{
+    Start = 0,
+    Center = 1,
+    End = 2,
+    SpaceAround = 3,
+    SpaceBetween = 4,
+    SpaceEvenly = 5
+};
+
+[MUX_PUBLIC]
+[webhosthidden]
+enum UniformGridLayoutItemsStretch
+{
+    None = 0,
+    Fill = 1,
+    Uniform = 2
+};
+
+[MUX_PUBLIC_V5]
+[webhosthidden]
+enum LinedFlowLayoutItemsJustification
+{
+    Start = 0,
+    Center = 1,
+    End = 2,
+    SpaceAround = 3,
+    SpaceBetween = 4,
+    SpaceEvenly = 5
+};
+
+[MUX_PUBLIC_V5]
+[webhosthidden]
+enum LinedFlowLayoutItemsStretch
+{
+    None = 0,
+    Fill = 1
+};
+
+[MUX_PUBLIC]
+[webhosthidden]
+interface IKeyIndexMapping
+{
+    String KeyFromIndex(Int32 index);
+    Int32 IndexFromKey(String key);
+}
+
+// WinMD include "../ItemsSourceView/ItemsSourceView.idl"
+
+[MUX_PUBLIC]
+[webhosthidden]
+[contentproperty("ItemTemplate")]
+[MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
+unsealed runtimeclass ItemsRepeater : Microsoft.UI.Xaml.FrameworkElement
+{
+    ItemsRepeater();
+
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    Object ItemsSource { get; set; };
+    ItemsSourceView ItemsSourceView { get; };
+
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    Object ItemTemplate { get; set; };
+
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    Layout Layout { get; set; };
+
+    [MUX_PUBLIC_V5]
+    {
+        [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+        ItemCollectionTransitionProvider ItemTransitionProvider{ get; set; };
+    }
+
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    [MUX_DEFAULT_VALUE("2.0")]
+    Double HorizontalCacheLength { get; set; };
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    [MUX_DEFAULT_VALUE("2.0")]
+    Double VerticalCacheLength { get; set; };
+
+    Microsoft.UI.Xaml.Media.Brush Background{ get; set; };
+
+    Int32 GetElementIndex(Microsoft.UI.Xaml.UIElement element);
+    Microsoft.UI.Xaml.UIElement TryGetElement(Int32 index);
+    Microsoft.UI.Xaml.UIElement GetOrCreateElement(Int32 index);
+    event Windows.Foundation.TypedEventHandler<ItemsRepeater, ItemsRepeaterElementPreparedEventArgs> ElementPrepared;
+    event Windows.Foundation.TypedEventHandler<ItemsRepeater, ItemsRepeaterElementClearingEventArgs> ElementClearing;
+    event Windows.Foundation.TypedEventHandler<ItemsRepeater, ItemsRepeaterElementIndexChangedEventArgs> ElementIndexChanged;
+
+    static Microsoft.UI.Xaml.DependencyProperty ItemsSourceProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty ItemTemplateProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty LayoutProperty { get; };
+    [MUX_PUBLIC_V5]
+    {
+        static Microsoft.UI.Xaml.DependencyProperty ItemTransitionProviderProperty { get; };
+    }
+    static Microsoft.UI.Xaml.DependencyProperty HorizontalCacheLengthProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty VerticalCacheLengthProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty BackgroundProperty{ get; };
+}
+
+// WinMD include "../ElementFactory/ElementFactory.idl"
+
+// WinMD include "../Layout/LayoutContext.idl"
+
+
+// WinMD include "../NonVirtualizingLayout/NonVirtualizingLayoutContext.idl"
+
+
+// WinMD include "../VirtualizingLayout/VirtualizingLayoutContext.idl"
+
+// WinMD include "../Layout/Layout.idl"
+
+// WinMD include "../NonVirtualizingLayout/NonVirtualizingLayout.idl"
+
+// WinMD include "../VirtualizingLayout/VirtualizingLayout.idl"
+
+// WinMD include "../ItemCollectionTransition/ItemCollectionTransition.idl"
+
+// WinMD include "../ItemCollectionTransition/ItemCollectionTransitionProgress.idl"
+
+// WinMD include "../ItemCollectionTransition/ItemCollectionTransitionCompletedEventArgs.idl"
+
+// WinMD include "../ItemCollectionTransition/ItemCollectionTransitionProvider.idl"
+
+// WinMD include "../LinedFlowLayout/LinedFlowLayoutItemCollectionTransitionProvider/LinedFlowLayoutItemCollectionTransitionProvider.idl"
+
+// WinMD include "ItemsRepeaterScrollHost.idl"
+
+// WinMD include "ItemsRepeaterElementPreparedEventArgs.idl"
+
+// WinMD include "ItemsRepeaterElementClearingEventArgs.idl"
+
+// WinMD include "ItemsRepeaterElementIndexChangedEventArgs.idl"
+
+[MUX_PREVIEW]
+[webhosthidden]
+struct FlowLayoutAnchorInfo
+{
+    Int32 Index;
+    Double Offset;
+};
+
+// WinMD include "../UniformGridLayout/UniformGridLayoutState.idl"
+
+// WinMD include "../UniformGridLayout/UniformGridLayout.idl"
+
+// WinMD include "../StackLayout/StackLayoutState.idl"
+
+// WinMD include "../StackLayout/StackLayout.idl"
+
+// WinMD include "../FlowLayout/FlowLayoutState.idl"
+
+// WinMD include "../FlowLayout/FlowLayout.idl"
+
+// WinMD include "../LinedFlowLayout/LinedFlowLayoutItemsInfoRequestedEventArgs.idl"
+
+// WinMD include "../LinedFlowLayout/LinedFlowLayout.idl"
+
+// WinMD include "../RecyclePool/RecyclePool.idl"
+
+// WinMD include "../RecyclePool/SelectTemplateEventArgs.idl"
+
+// WinMD include "../RecyclingElementFactory/RecyclingElementFactory.idl"
+
+// WinMD include "../IndexPath/IndexPath.idl"
+
+// WinMD include "../SelectionModel/SelectionModelSelectionChangedEventArgs/SelectionModelSelectionChangedEventArgs.idl"
+
+// WinMD include "../SelectionModel/SelectionModelChildrenRequestedEventArgs.idl"
+
+// WinMD include "../SelectionModel/SelectionModel.idl"
+
+}

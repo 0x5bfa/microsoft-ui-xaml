@@ -336,11 +336,11 @@ namespace Microsoft.UI.Xaml
         Windows.Foundation.Rect GetWindowContentBoundsForElement(Microsoft.UI.Xaml.DependencyObject element);
     };
 
-#include "../../../src/xaml/Microsoft.UI.Xaml/ColorDisplayNameHelper/ColorDisplayNameHelper.idl"
+#include "../../../src/media/color/ColorDisplayNameHelper/ColorDisplayNameHelper.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml/DxamlCoreTestHooks/DxamlCoreTestHooks.idl"
+#include "../../../src/runtime/diagnostics/DxamlCoreTestHooks/DxamlCoreTestHooks.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml/WindowChrome/WindowChrome.idl"
+#include "../../../src/hosting/Window/WindowChrome/WindowChrome.idl"
 
 }
 namespace Microsoft.UI.Xaml.Media
@@ -401,7 +401,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
         Boolean ParticipatesInTransition(Microsoft.UI.Xaml.UIElement element, Microsoft.UI.Xaml.TransitionTrigger transitonTrigger);
     };
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/ThemeAnimationBase/ThemeAnimationBase.idl"
+#include "../../../src/media/animation/ThemeAnimationBase/ThemeAnimationBase.idl"
 
 }
 namespace Microsoft.UI.Xaml.Input
@@ -425,9 +425,9 @@ namespace Microsoft.UI.Xaml.Input
         [method_name("SetFocusedElementWithDirection")] Boolean SetFocusedElement(Microsoft.UI.Xaml.DependencyObject element, Microsoft.UI.Xaml.FocusState focusState, Boolean animateIfBringIntoView, Boolean forceBringIntoView, Microsoft.UI.Xaml.Input.FocusNavigationDirection focusNavigationDirection, Boolean requestInputActivation);
     };
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Input/FocusedElementRemovedEventArgs/FocusedElementRemovedEventArgs.idl"
+#include "../../../src/input/FocusedElementRemovedEventArgs/FocusedElementRemovedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Input/InputManager/InputManager.idl"
+#include "../../../src/input/InputManager/InputManager.idl"
 
 }
 namespace Microsoft.UI.Xaml.Controls
@@ -610,20 +610,20 @@ namespace Microsoft.UI.Xaml.Controls
         Boolean EnsureRectVisibleEnabled;
     };
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/InputValidationCommand/InputValidationCommand.idl"
+#include "../../../src/controls/InputValidationCommand/InputValidationCommand.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/InputValidationContext/InputValidationContext.idl"
+#include "../../../src/controls/InputValidationContext/InputValidationContext.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/InputValidationError/InputValidationError.idl"
+#include "../../../src/controls/InputValidationError/InputValidationError.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/InputValidationError/InputValidationErrorEventArgs.idl"
+#include "../../../src/controls/InputValidationError/InputValidationErrorEventArgs.idl"
 
 }
 namespace Microsoft.UI.Xaml.Internal
 {
-#include "../../../src/xaml/Microsoft.UI.Xaml.Internal/LayoutTransitionElementUtilities/LayoutTransitionElementUtilities.idl"
+#include "../../../src/framework/VisualStateManager/LayoutTransitionElementUtilities/LayoutTransitionElementUtilities.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Internal/SecondaryContentRelationship/SecondaryContentRelationship.idl"
+#include "../../../src/framework/UIElement/SecondaryContentRelationship/SecondaryContentRelationship.idl"
 
 }
 namespace Microsoft.UI.Xaml.Media.Imaging
@@ -669,6 +669,6 @@ namespace Microsoft.UI.Xaml.Automation.Peers
 }
 namespace Microsoft.UI.Xaml.Hosting
 {
-#include "../../../src/xaml/Microsoft.UI.Xaml.Hosting/XamlIslandRoot/XamlIslandRoot.idl"
+#include "../../../src/hosting/XamlIsland/XamlIslandRoot/XamlIslandRoot.idl"
 
 }

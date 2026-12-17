@@ -1,0 +1,20 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/IconElement/IconElement.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+[MUX_PUBLIC_V8]
+[webhosthidden]
+unsealed runtimeclass TitleBarTemplateSettings : Microsoft.UI.Xaml.DependencyObject
+{
+    TitleBarTemplateSettings();
+
+    Microsoft.UI.Xaml.Controls.IconElement IconElement;
+
+    static Microsoft.UI.Xaml.DependencyProperty IconElementProperty{ get; };
+}
+}

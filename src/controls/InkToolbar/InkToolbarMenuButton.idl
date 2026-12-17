@@ -1,0 +1,21 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/controls/InkToolbar/InkToolbar.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [MUX_PREVIEW]
+    [constructor_name("Microsoft.UI.Xaml.Controls.IInkToolbarMenuButtonFactory")]
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    [MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
+    unsealed runtimeclass InkToolbarMenuButton
+        : Microsoft.UI.Xaml.Controls.Primitives.ToggleButton
+    {
+        Microsoft.UI.Xaml.Controls.InkToolbarMenuKind MenuKind{ get; };
+        Boolean IsExtensionGlyphShown;
+        static Microsoft.UI.Xaml.DependencyProperty IsExtensionGlyphShownProperty{ get; };
+    };
+}

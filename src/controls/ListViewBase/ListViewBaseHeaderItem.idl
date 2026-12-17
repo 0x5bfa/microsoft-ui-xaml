@@ -1,0 +1,15 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/ContentControl/ContentControl.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.Controls.IListViewBaseHeaderItemFactory")]
+    [default_interface]
+    unsealed runtimeclass ListViewBaseHeaderItem
+        : Microsoft.UI.Xaml.Controls.ContentControl
+    {
+    };
+}

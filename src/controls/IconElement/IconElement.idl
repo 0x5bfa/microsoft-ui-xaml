@@ -1,0 +1,15 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.Controls.IIconElementFactory")]
+    unsealed runtimeclass IconElement
+        : Microsoft.UI.Xaml.FrameworkElement
+    {
+        Microsoft.UI.Xaml.Media.Brush Foreground;
+        static Microsoft.UI.Xaml.DependencyProperty ForegroundProperty{ get; };
+    };
+}

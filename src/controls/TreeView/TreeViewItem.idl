@@ -1,0 +1,50 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/ListView/ListViewItem.idl";
+import "src/controls/TreeView/TreeViewItemTemplateSettings/TreeViewItemTemplateSettings.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+[MUX_PUBLIC]
+[webhosthidden]
+[MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
+unsealed runtimeclass TreeViewItem : Microsoft.UI.Xaml.Controls.ListViewItem
+{
+    TreeViewItem();
+
+    [MUX_DEFAULT_VALUE("1.0")]
+    Double GlyphOpacity { get; set; };
+    Microsoft.UI.Xaml.Media.Brush GlyphBrush { get; set; };
+    [MUX_DEFAULT_VALUE("\uE70D")]
+    String ExpandedGlyph { get; set; };
+    [MUX_DEFAULT_VALUE("\uE76C")]
+    String CollapsedGlyph { get; set; };
+    [MUX_DEFAULT_VALUE("8.0")]
+    Double GlyphSize { get; set; };
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    Boolean IsExpanded { get; set; };
+    TreeViewItemTemplateSettings TreeViewItemTemplateSettings { get; };
+
+    static Microsoft.UI.Xaml.DependencyProperty GlyphOpacityProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty GlyphBrushProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty ExpandedGlyphProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty CollapsedGlyphProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty GlyphSizeProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty IsExpandedProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty TreeViewItemTemplateSettingsProperty { get; };
+
+    [MUX_PUBLIC]
+    {
+        [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+        Boolean HasUnrealizedChildren{ get; set; };
+        [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+        Object ItemsSource{ get; set; };
+
+        static Microsoft.UI.Xaml.DependencyProperty HasUnrealizedChildrenProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ItemsSourceProperty{ get; };
+    }
+}
+}

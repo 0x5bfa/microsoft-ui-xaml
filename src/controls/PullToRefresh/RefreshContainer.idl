@@ -1,0 +1,41 @@
+﻿// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/controls/ContentControl/ContentControl.idl";
+import "src/controls/PullToRefresh/RefreshRequestedEventArgs.idl";
+import "src/controls/PullToRefresh/RefreshVisualizer.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+
+[MUX_PUBLIC]
+[webhosthidden]
+enum RefreshPullDirection
+{
+    LeftToRight = 0,
+    TopToBottom = 1,
+    RightToLeft = 2,
+    BottomToTop = 3,
+};
+
+[MUX_PUBLIC]
+[webhosthidden]
+[MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+[MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
+unsealed runtimeclass RefreshContainer : Microsoft.UI.Xaml.Controls.ContentControl
+{
+    RefreshContainer();
+
+    RefreshVisualizer Visualizer { get; set; };
+    [MUX_DEFAULT_VALUE("winrt::RefreshPullDirection::TopToBottom")]
+    RefreshPullDirection PullDirection { get; set; };
+    event Windows.Foundation.TypedEventHandler<RefreshContainer, RefreshRequestedEventArgs> RefreshRequested;
+    void RequestRefresh();
+
+    static Microsoft.UI.Xaml.DependencyProperty VisualizerProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty PullDirectionProperty { get; };
+}
+
+}

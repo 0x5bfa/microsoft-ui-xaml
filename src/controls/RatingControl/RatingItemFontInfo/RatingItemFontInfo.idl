@@ -1,0 +1,30 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/RatingControl/RatingItemInfo/RatingItemInfo.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+[MUX_PUBLIC]
+[webhosthidden]
+unsealed runtimeclass RatingItemFontInfo : RatingItemInfo
+{
+    RatingItemFontInfo();
+
+    String DisabledGlyph { get; set; };
+    String Glyph { get; set; };
+    String PointerOverGlyph { get; set; };
+    String PointerOverPlaceholderGlyph { get; set; };
+    String PlaceholderGlyph { get; set; };
+    String UnsetGlyph { get; set; };
+
+    static Microsoft.UI.Xaml.DependencyProperty DisabledGlyphProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty GlyphProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty PlaceholderGlyphProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty PointerOverGlyphProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty PointerOverPlaceholderGlyphProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty UnsetGlyphProperty { get; };
+}
+}

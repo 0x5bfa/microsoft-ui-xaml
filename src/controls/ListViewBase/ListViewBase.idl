@@ -1,0 +1,77 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes2.idl";
+import "src/controls/ListViewBase/ChoosingGroupHeaderContainerEventArgs.idl";
+import "src/controls/ListViewBase/ChoosingItemContainerEventArgs.idl";
+import "src/controls/ListViewBase/ContainerContentChangingEventArgs.idl";
+import "src/controls/ListViewBase/DragItemsCompletedEventArgs.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [constructor_name("Microsoft.UI.Xaml.Controls.IListViewBaseFactory")]
+    unsealed runtimeclass ListViewBase
+        : Microsoft.UI.Xaml.Controls.Primitives.Selector
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.Controls.ISemanticZoomInformation
+    {
+        [method_name("CreateInstance")] protected ListViewBase();
+        Windows.Foundation.Collections.IVector<Object> SelectedItems{ get; };
+        Microsoft.UI.Xaml.Controls.ListViewSelectionMode SelectionMode;
+        Boolean IsSwipeEnabled;
+        Boolean CanDragItems;
+        Boolean CanReorderItems;
+        Boolean IsItemClickEnabled;
+        Double DataFetchSize;
+        Double IncrementalLoadingThreshold;
+        Microsoft.UI.Xaml.Controls.IncrementalLoadingTrigger IncrementalLoadingTrigger;
+        Boolean ShowsScrollingPlaceholders;
+        Microsoft.UI.Xaml.Controls.ListViewReorderMode ReorderMode;
+        Windows.Foundation.Collections.IVectorView<Microsoft.UI.Xaml.Data.ItemIndexRange> SelectedRanges{ get; };
+        Boolean IsMultiSelectCheckBoxEnabled;
+        Boolean SingleSelectionFollowsFocus;
+        event Microsoft.UI.Xaml.Controls.ItemClickEventHandler ItemClick;
+        event Microsoft.UI.Xaml.Controls.DragItemsStartingEventHandler DragItemsStarting;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.ListViewBase,Microsoft.UI.Xaml.Controls.DragItemsCompletedEventArgs> DragItemsCompleted;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.ListViewBase,Microsoft.UI.Xaml.Controls.ContainerContentChangingEventArgs> ContainerContentChanging;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.ListViewBase,Microsoft.UI.Xaml.Controls.ChoosingItemContainerEventArgs> ChoosingItemContainer;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.ListViewBase,Microsoft.UI.Xaml.Controls.ChoosingGroupHeaderContainerEventArgs> ChoosingGroupHeaderContainer;
+        [method_name("ScrollIntoView")] void ScrollIntoView(Object item);
+        void SelectAll();
+        Windows.Foundation.IAsyncOperation<Microsoft.UI.Xaml.Data.LoadMoreItemsResult> LoadMoreItemsAsync();
+        [method_name("ScrollIntoViewWithAlignment")] void ScrollIntoView(Object item, Microsoft.UI.Xaml.Controls.ScrollIntoViewAlignment alignment);
+        void SetDesiredContainerUpdateDuration(Windows.Foundation.TimeSpan duration);
+        void SelectRange(Microsoft.UI.Xaml.Data.ItemIndexRange itemIndexRange);
+        void DeselectRange(Microsoft.UI.Xaml.Data.ItemIndexRange itemIndexRange);
+        Boolean IsDragSource();
+        Windows.Foundation.IAsyncOperation<Boolean> TryStartConnectedAnimationAsync(Microsoft.UI.Xaml.Media.Animation.ConnectedAnimation animation, Object item, String elementName);
+        Microsoft.UI.Xaml.Media.Animation.ConnectedAnimation PrepareConnectedAnimation(String key, Object item, String elementName);
+        Object Header;
+        Microsoft.UI.Xaml.DataTemplate HeaderTemplate;
+        Microsoft.UI.Xaml.Media.Animation.TransitionCollection HeaderTransitions;
+        Object Footer;
+        Microsoft.UI.Xaml.DataTemplate FooterTemplate;
+        Microsoft.UI.Xaml.Media.Animation.TransitionCollection FooterTransitions;
+        static Microsoft.UI.Xaml.DependencyProperty SelectionModeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsSwipeEnabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty CanDragItemsProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty CanReorderItemsProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsItemClickEnabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty DataFetchSizeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IncrementalLoadingThresholdProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IncrementalLoadingTriggerProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ShowsScrollingPlaceholdersProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ReorderModeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsMultiSelectCheckBoxEnabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SingleSelectionFollowsFocusProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SemanticZoomOwnerProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsActiveViewProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsZoomedInViewProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty HeaderProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty HeaderTemplateProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty HeaderTransitionsProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FooterProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FooterTemplateProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FooterTransitionsProperty{ get; };
+    };
+}

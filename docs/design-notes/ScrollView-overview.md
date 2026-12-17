@@ -90,27 +90,27 @@ These are paths for Microsoft.UI.Xaml.Controls.
 
 ## IScrollController
 
-- Product: \src\xaml\Microsoft.UI.Xaml.Controls.Primitives\ScrollPresenter\ScrollPresenterPrimitives.idl
+- Product: \src\controls\ScrollPresenter\ScrollPresenterPrimitives.idl
 - Test: \tests\controls\Microsoft.UI.Xaml.Controls.Primitives\ScrollPresenter\TestUI\*Controller*
 
 
 ## ScrollPresenter
 
-- Product: \src\xaml\Microsoft.UI.Xaml.Controls.Primitives\ScrollPresenter
+- Product: \src\controls\ScrollPresenter
 - Test: \src\controls\ScrollPresenter\APITest & InteractionTests
 
 
 ## ScrollView
 
-- Product: \src\xaml\Microsoft.UI.Xaml.Controls\ScrollView
+- Product: \src\controls\ScrollView
 - Test: \src\controls\ScrollView\APITest & InteractionTests
 
 
 # ScrollView XAML markup resources
 
-Style resources, including the control template, are located under \src\xaml\Microsoft.UI.Xaml.Controls\ScrollView:
-- \src\xaml\Microsoft.UI.Xaml.Controls\ScrollView\ScrollView_themeresources.xaml
-- \src\xaml\Microsoft.UI.Xaml.Controls\ScrollView\ScrollView.xaml
+Style resources, including the control template, are located under \src\controls\ScrollView:
+- \src\controls\ScrollView\ScrollView_themeresources.xaml
+- \src\controls\ScrollView\ScrollView.xaml
 
 
 # MuxControlsTestApp test pages

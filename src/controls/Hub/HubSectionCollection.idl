@@ -1,0 +1,13 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/Hub/HubSection.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass HubSectionCollection
+        :[default] Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.Controls.HubSection>
+    {
+    };
+}

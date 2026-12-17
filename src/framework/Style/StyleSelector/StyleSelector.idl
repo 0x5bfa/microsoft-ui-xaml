@@ -1,0 +1,14 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass StyleSelector
+    {
+        [method_name("CreateInstance")] StyleSelector();
+        Microsoft.UI.Xaml.Style SelectStyle(Object item, Microsoft.UI.Xaml.DependencyObject container);
+        overridable Microsoft.UI.Xaml.Style SelectStyleCore(Object item, Microsoft.UI.Xaml.DependencyObject container);
+    };
+}

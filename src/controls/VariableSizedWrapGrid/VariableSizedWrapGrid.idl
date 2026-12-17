@@ -1,0 +1,32 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/Panel/Panel.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass VariableSizedWrapGrid
+        : Microsoft.UI.Xaml.Controls.Panel
+    {
+        VariableSizedWrapGrid();
+        Double ItemHeight;
+        Double ItemWidth;
+        Microsoft.UI.Xaml.Controls.Orientation Orientation;
+        Microsoft.UI.Xaml.HorizontalAlignment HorizontalChildrenAlignment;
+        Microsoft.UI.Xaml.VerticalAlignment VerticalChildrenAlignment;
+        Int32 MaximumRowsOrColumns;
+        static Microsoft.UI.Xaml.DependencyProperty ItemHeightProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ItemWidthProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty OrientationProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty HorizontalChildrenAlignmentProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty VerticalChildrenAlignmentProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty MaximumRowsOrColumnsProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty RowSpanProperty{ get; };
+        static Int32 GetRowSpan(Microsoft.UI.Xaml.UIElement element);
+        static void SetRowSpan(Microsoft.UI.Xaml.UIElement element, Int32 value);
+        static Microsoft.UI.Xaml.DependencyProperty ColumnSpanProperty{ get; };
+        static Int32 GetColumnSpan(Microsoft.UI.Xaml.UIElement element);
+        static void SetColumnSpan(Microsoft.UI.Xaml.UIElement element, Int32 value);
+    };
+}

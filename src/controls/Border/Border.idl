@@ -1,0 +1,30 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("Child")]
+    runtimeclass Border
+        : Microsoft.UI.Xaml.FrameworkElement
+    {
+        Border();
+        Microsoft.UI.Xaml.Media.Brush BorderBrush;
+        Microsoft.UI.Xaml.Thickness BorderThickness;
+        Microsoft.UI.Xaml.Media.Brush Background;
+        Microsoft.UI.Xaml.Controls.BackgroundSizing BackgroundSizing;
+        Microsoft.UI.Xaml.CornerRadius CornerRadius;
+        Microsoft.UI.Xaml.Thickness Padding;
+        Microsoft.UI.Xaml.UIElement Child;
+        Microsoft.UI.Xaml.Media.Animation.TransitionCollection ChildTransitions;
+        Microsoft.UI.Xaml.BrushTransition BackgroundTransition;
+        static Microsoft.UI.Xaml.DependencyProperty BorderBrushProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty BorderThicknessProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty BackgroundProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty BackgroundSizingProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty CornerRadiusProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty PaddingProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ChildTransitionsProperty{ get; };
+    };
+}

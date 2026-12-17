@@ -1,0 +1,27 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("ZoomedInView")]
+    runtimeclass SemanticZoom
+        : Microsoft.UI.Xaml.Controls.Control
+    {
+        SemanticZoom();
+        Microsoft.UI.Xaml.Controls.ISemanticZoomInformation ZoomedInView;
+        Microsoft.UI.Xaml.Controls.ISemanticZoomInformation ZoomedOutView;
+        Boolean IsZoomedInViewActive;
+        Boolean CanChangeViews;
+        event Microsoft.UI.Xaml.Controls.SemanticZoomViewChangedEventHandler ViewChangeStarted;
+        event Microsoft.UI.Xaml.Controls.SemanticZoomViewChangedEventHandler ViewChangeCompleted;
+        void ToggleActiveView();
+        Boolean IsZoomOutButtonEnabled;
+        static Microsoft.UI.Xaml.DependencyProperty ZoomedInViewProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ZoomedOutViewProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsZoomedInViewActiveProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty CanChangeViewsProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsZoomOutButtonEnabledProperty{ get; };
+    };
+}

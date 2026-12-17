@@ -48,7 +48,7 @@
     -->
   <Import Project="$(WinUIRepository)eng\common.props" />
   <Import Project="$(WinUIRepository)eng\configuration.props" />
-  <Import Project="$(WinUIRepository)eng\versions.props" />
+  <Import Project="$(WinUIRepository)eng\Versions.props" />
   <Import Project="$(WinUIRepository)eng\sdkconfig.props" Condition = "'$(UseLocalSDK)' != 'true'" />
   <Import Project="$(WinUIRepository)eng\folderpaths.props" />
   <Import Project="$(WinUIRepository)eng\tempfolder.props"/>

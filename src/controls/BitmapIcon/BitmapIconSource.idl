@@ -1,0 +1,18 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/IconSource/IconSource.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass BitmapIconSource
+        : Microsoft.UI.Xaml.Controls.IconSource
+    {
+        [method_name("CreateInstance")] BitmapIconSource();
+        Windows.Foundation.Uri UriSource;
+        Boolean ShowAsMonochrome;
+        static Microsoft.UI.Xaml.DependencyProperty UriSourceProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ShowAsMonochromeProperty{ get; };
+    };
+}

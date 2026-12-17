@@ -1,0 +1,11 @@
+#include "MuxcIdlSupport.idl"
+
+namespace MU_X_XTI_NAMESPACE
+{
+#include "../markup/typeinfo/XamlControlsXamlMetaDataProvider/XamlControlsXamlMetaDataProvider.idl"
+}
+
+namespace MU_XC_NAMESPACE
+{
+#include "../framework/ResourceLoader/XamlControlsResources/XamlControlsResources.idl"
+}

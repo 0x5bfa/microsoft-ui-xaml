@@ -1,0 +1,19 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.PrivateApiContract, 1)]
+    [feature(Feature_InputValidation)]
+    [webhosthidden]
+    unsealed runtimeclass InputValidationCommand
+    {
+        [method_name("CreateInstance")] InputValidationCommand();
+        Microsoft.UI.Xaml.Controls.InputValidationMode InputValidationMode;
+        Microsoft.UI.Xaml.Controls.InputValidationKind InputValidationKind;
+        Boolean CanValidate(Microsoft.UI.Xaml.Controls.IInputValidationControl validationControl);
+        void Validate(Microsoft.UI.Xaml.Controls.IInputValidationControl validationControl);
+        overridable Boolean CanValidateCore(Microsoft.UI.Xaml.Controls.IInputValidationControl validationControl);
+        overridable void ValidateCore(Microsoft.UI.Xaml.Controls.IInputValidationControl validationControl);
+    };
+}

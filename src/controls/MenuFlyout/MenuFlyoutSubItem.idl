@@ -1,0 +1,21 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/IconElement/IconElement.idl";
+import "src/controls/MenuFlyout/MenuFlyoutItemBase.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("Items")]
+    runtimeclass MenuFlyoutSubItem
+        : Microsoft.UI.Xaml.Controls.MenuFlyoutItemBase
+    {
+        MenuFlyoutSubItem();
+        Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.Controls.MenuFlyoutItemBase> Items{ get; };
+        String Text;
+        Microsoft.UI.Xaml.Controls.IconElement Icon;
+        static Microsoft.UI.Xaml.DependencyProperty TextProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IconProperty{ get; };
+    };
+}

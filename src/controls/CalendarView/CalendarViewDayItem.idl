@@ -1,0 +1,18 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass CalendarViewDayItem
+        : Microsoft.UI.Xaml.Controls.Control
+    {
+        [method_name("CreateInstance")] CalendarViewDayItem();
+        Boolean IsBlackout;
+        Windows.Foundation.DateTime Date{ get; };
+        void SetDensityColors(Windows.Foundation.Collections.IIterable<Windows.UI.Color> colors);
+        static Microsoft.UI.Xaml.DependencyProperty IsBlackoutProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty DateProperty{ get; };
+    };
+}

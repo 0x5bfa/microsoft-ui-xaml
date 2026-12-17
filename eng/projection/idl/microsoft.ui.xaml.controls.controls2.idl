@@ -461,27 +461,27 @@ namespace Microsoft.UI.Xaml.Controls
 
 namespace Microsoft.UI.Xaml
 {
-#include "../../../src/xaml/Microsoft.UI.Xaml/DispatcherTimer/DispatcherTimer.idl"
+#include "../../../src/runtime/DispatcherTimer/DispatcherTimer.idl"
 
 }
 namespace Microsoft.UI.Xaml.Input
 {
-#include "../../../src/xaml/Microsoft.UI.Xaml.Input/CanExecuteRequestedEventArgs/CanExecuteRequestedEventArgs.idl"
+#include "../../../src/input/CanExecuteRequestedEventArgs/CanExecuteRequestedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Input/ExecuteRequestedEventArgs/ExecuteRequestedEventArgs.idl"
+#include "../../../src/input/ExecuteRequestedEventArgs/ExecuteRequestedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Input/XamlUICommand/XamlUICommand.idl"
+#include "../../../src/input/XamlUICommand/XamlUICommand.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Input/StandardUICommand/StandardUICommand.idl"
+#include "../../../src/input/StandardUICommand/StandardUICommand.idl"
 
 }
 namespace Microsoft.UI.Xaml.Documents
 {
-#include "../../../src/xaml/Microsoft.UI.Xaml.Documents/HyperlinkClickEventArgs/HyperlinkClickEventArgs.idl"
+#include "../../../src/documents/Hyperlink/HyperlinkClickEventArgs/HyperlinkClickEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Documents/Glyphs/Glyphs.idl"
+#include "../../../src/documents/Glyphs/Glyphs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Documents/Hyperlink/Hyperlink.idl"
+#include "../../../src/documents/Hyperlink/Hyperlink.idl"
 
 }
 namespace Microsoft.UI.Xaml.Controls
@@ -495,257 +495,257 @@ namespace Microsoft.UI.Xaml.Controls
         Int32 DynamicOverflowOrder;
     };
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ItemsRepeater/AnchorRequestedEventArgs.idl"
+#include "../../../src/controls/ItemsRepeater/AnchorRequestedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/CalendarDatePicker/CalendarDatePickerDateChangedEventArgs.idl"
+#include "../../../src/controls/CalendarDatePicker/CalendarDatePickerDateChangedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/CalendarView/CalendarViewDayItemChangingEventArgs.idl"
+#include "../../../src/controls/CalendarView/CalendarViewDayItemChangingEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/CalendarView/CalendarViewSelectedDatesChangedEventArgs.idl"
+#include "../../../src/controls/CalendarView/CalendarViewSelectedDatesChangedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/CommandingContainer/CommandingContextChangedEventArgs.idl"
+#include "../../../src/controls/CommandingContainer/CommandingContextChangedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ContentDialog/ContentDialogButtonClickDeferral.idl"
+#include "../../../src/controls/ContentDialog/ContentDialogButtonClickDeferral.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ContentDialog/ContentDialogButtonClickEventArgs.idl"
+#include "../../../src/controls/ContentDialog/ContentDialogButtonClickEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ContentDialog/ContentDialogClosedEventArgs.idl"
+#include "../../../src/controls/ContentDialog/ContentDialogClosedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ContentDialog/ContentDialogClosingDeferral.idl"
+#include "../../../src/controls/ContentDialog/ContentDialogClosingDeferral.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ContentDialog/ContentDialogClosingEventArgs.idl"
+#include "../../../src/controls/ContentDialog/ContentDialogClosingEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ContentDialogOpenedEventArgs/ContentDialogOpenedEventArgs.idl"
+#include "../../../src/controls/ContentDialog/ContentDialogOpenedEventArgs/ContentDialogOpenedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/DatePicker/DatePickerSelectedValueChangedEventArgs.idl"
+#include "../../../src/controls/DatePicker/DatePickerSelectedValueChangedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/DatePicker/DatePickerValueChangedEventArgs.idl"
+#include "../../../src/controls/DatePicker/DatePickerValueChangedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/CommandBar/DynamicOverflowItemsChangingEventArgs.idl"
+#include "../../../src/controls/CommandBar/DynamicOverflowItemsChangingEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/Hub/HubSectionCollection.idl"
+#include "../../../src/controls/Hub/HubSectionCollection.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/Hub/HubSectionHeaderClickEventArgs.idl"
+#include "../../../src/controls/Hub/HubSectionHeaderClickEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ListViewBase/ListViewPersistenceHelper.idl"
+#include "../../../src/controls/ListViewBase/ListViewPersistenceHelper.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/RichEditBox/RichEditBoxSelectionChangingEventArgs.idl"
+#include "../../../src/controls/RichEditBox/RichEditBoxSelectionChangingEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/RichEditBox/RichEditBoxTextChangingEventArgs.idl"
+#include "../../../src/controls/RichEditBox/RichEditBoxTextChangingEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewerView.idl"
+#include "../../../src/controls/ScrollViewer/ScrollViewerView.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewerViewChangedEventArgs.idl"
+#include "../../../src/controls/ScrollViewer/ScrollViewerViewChangedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewerViewChangingEventArgs.idl"
+#include "../../../src/controls/ScrollViewer/ScrollViewerViewChangingEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/Hub/SectionsInViewChangedEventArgs.idl"
+#include "../../../src/controls/Hub/SectionsInViewChangedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/SplitView/SplitViewPaneClosingEventArgs.idl"
+#include "../../../src/controls/SplitView/SplitViewPaneClosingEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/TimePicker/TimePickerSelectedValueChangedEventArgs.idl"
+#include "../../../src/controls/TimePicker/TimePickerSelectedValueChangedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/TimePicker/TimePickerValueChangedEventArgs.idl"
+#include "../../../src/controls/TimePicker/TimePickerValueChangedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/AutoSuggestBox/AutoSuggestBoxQuerySubmittedEventArgs.idl"
+#include "../../../src/controls/AutoSuggestBox/AutoSuggestBoxQuerySubmittedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/AutoSuggestBox/AutoSuggestBoxSuggestionChosenEventArgs.idl"
+#include "../../../src/controls/AutoSuggestBox/AutoSuggestBoxSuggestionChosenEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/AutoSuggestBox/AutoSuggestBoxTextChangedEventArgs.idl"
+#include "../../../src/controls/AutoSuggestBox/AutoSuggestBoxTextChangedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/IconSource/IconSource.idl"
+#include "../../../src/controls/IconSource/IconSource.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/BitmapIcon/BitmapIconSource.idl"
+#include "../../../src/controls/BitmapIcon/BitmapIconSource.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/Flyout/Flyout.idl"
+#include "../../../src/controls/Flyout/Flyout.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/FontIcon/FontIconSource.idl"
+#include "../../../src/controls/FontIcon/FontIconSource.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyout.idl"
+#include "../../../src/controls/MenuFlyout/MenuFlyout.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/PathIcon/PathIconSource.idl"
+#include "../../../src/controls/PathIcon/PathIconSource.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/SymbolIcon/SymbolIconSource.idl"
+#include "../../../src/controls/SymbolIcon/SymbolIconSource.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/IconElement/IconElement.idl"
+#include "../../../src/controls/IconElement/IconElement.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/MediaPlayerPresenter/MediaPlayerPresenter.idl"
+#include "../../../src/controls/MediaPlayerElement/MediaPlayerPresenter/MediaPlayerPresenter.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/AppBar/AppBarSeparator.idl"
+#include "../../../src/controls/AppBar/AppBarSeparator.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/BitmapIcon/BitmapIcon.idl"
+#include "../../../src/controls/BitmapIcon/BitmapIcon.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/CalendarDatePicker/CalendarDatePicker.idl"
+#include "../../../src/controls/CalendarDatePicker/CalendarDatePicker.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/CalendarView/CalendarView.idl"
+#include "../../../src/controls/CalendarView/CalendarView.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/CalendarView/CalendarViewDayItem.idl"
+#include "../../../src/controls/CalendarView/CalendarViewDayItem.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/CommandingContainer/CommandingContainer.idl"
+#include "../../../src/controls/CommandingContainer/CommandingContainer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/DatePicker/DatePicker.idl"
+#include "../../../src/controls/DatePicker/DatePicker.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/FontIcon/FontIcon.idl"
+#include "../../../src/controls/FontIcon/FontIcon.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/Hub/Hub.idl"
+#include "../../../src/controls/Hub/Hub.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/Hub/HubSection.idl"
+#include "../../../src/controls/Hub/HubSection.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/IconSourceElement/IconSourceElement.idl"
+#include "../../../src/controls/IconSourceElement/IconSourceElement.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ItemsStackPanel/ItemsStackPanel.idl"
+#include "../../../src/controls/ItemsStackPanel/ItemsStackPanel.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ItemsWrapGrid/ItemsWrapGrid.idl"
+#include "../../../src/controls/ItemsWrapGrid/ItemsWrapGrid.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/MediaPlayerElement/MediaPlayerElement.idl"
+#include "../../../src/controls/MediaPlayerElement/MediaPlayerElement.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutItemBase.idl"
+#include "../../../src/controls/MenuFlyout/MenuFlyoutItemBase.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/PathIcon/PathIcon.idl"
+#include "../../../src/controls/PathIcon/PathIcon.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/RichEditBox/RichEditBox.idl"
+#include "../../../src/controls/RichEditBox/RichEditBox.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ScrollContentPresenter/ScrollContentPresenter.idl"
+#include "../../../src/controls/ScrollViewer/ScrollContentPresenter/ScrollContentPresenter.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/SplitView/SplitView.idl"
+#include "../../../src/controls/SplitView/SplitView.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/SymbolIcon/SymbolIcon.idl"
+#include "../../../src/controls/SymbolIcon/SymbolIcon.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/TimePicker/TimePicker.idl"
+#include "../../../src/controls/TimePicker/TimePicker.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/AppBar/AppBar.idl"
+#include "../../../src/controls/AppBar/AppBar.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/AppBarElementContainer/AppBarElementContainer.idl"
+#include "../../../src/controls/AppBar/AppBarElementContainer/AppBarElementContainer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/AutoSuggestBox/AutoSuggestBox.idl"
+#include "../../../src/controls/AutoSuggestBox/AutoSuggestBox.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/CommandBar/CommandBarOverflowPresenter.idl"
+#include "../../../src/controls/CommandBar/CommandBarOverflowPresenter.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ContentDialog/ContentDialog.idl"
+#include "../../../src/controls/ContentDialog/ContentDialog.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/FlyoutPresenter/FlyoutPresenter.idl"
+#include "../../../src/controls/Flyout/FlyoutPresenter/FlyoutPresenter.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/Frame/Frame.idl"
+#include "../../../src/navigation/Frame/Frame.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutItem.idl"
+#include "../../../src/controls/MenuFlyout/MenuFlyoutItem.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutPresenter.idl"
+#include "../../../src/controls/MenuFlyout/MenuFlyoutPresenter.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutSeparator.idl"
+#include "../../../src/controls/MenuFlyout/MenuFlyoutSeparator.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutSubItem.idl"
+#include "../../../src/controls/MenuFlyout/MenuFlyoutSubItem.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/Page/Page.idl"
+#include "../../../src/navigation/Page/Page.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewer.idl"
+#include "../../../src/controls/ScrollViewer/ScrollViewer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/SwapChainBackgroundPanel/SwapChainBackgroundPanel.idl"
+#include "../../../src/controls/SwapChainBackgroundPanel/SwapChainBackgroundPanel.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/SwapChainPanel/SwapChainPanel.idl"
+#include "../../../src/controls/SwapChainPanel/SwapChainPanel.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/CommandBar/CommandBar.idl"
+#include "../../../src/controls/CommandBar/CommandBar.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/GridView/GridViewHeaderItem.idl"
+#include "../../../src/controls/GridView/GridViewHeaderItem.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/GridView/GridViewItem.idl"
+#include "../../../src/controls/GridView/GridViewItem.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ListView/ListViewHeaderItem.idl"
+#include "../../../src/controls/ListView/ListViewHeaderItem.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ListView/ListViewItem.idl"
+#include "../../../src/controls/ListView/ListViewItem.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/MenuFlyout/SplitMenuFlyoutItem.idl"
+#include "../../../src/controls/MenuFlyout/SplitMenuFlyoutItem.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/MenuFlyout/ToggleMenuFlyoutItem.idl"
+#include "../../../src/controls/MenuFlyout/ToggleMenuFlyoutItem.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/WrapGrid/WrapGrid.idl"
+#include "../../../src/controls/WrapGrid/WrapGrid.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/AppBar/AppBarButton.idl"
+#include "../../../src/controls/AppBar/AppBarButton.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/AppBar/AppBarToggleButton.idl"
+#include "../../../src/controls/AppBar/AppBarToggleButton.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/GridView/GridView.idl"
+#include "../../../src/controls/GridView/GridView.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ListView/ListView.idl"
+#include "../../../src/controls/ListView/ListView.idl"
 
 }
 namespace Microsoft.UI.Xaml.Controls.Primitives
 {
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/AppBarButtonTemplateSettings/AppBarButtonTemplateSettings.idl"
+#include "../../../src/controls/AppBar/AppBarButtonTemplateSettings/AppBarButtonTemplateSettings.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/AppBarTemplateSettings/AppBarTemplateSettings.idl"
+#include "../../../src/controls/AppBar/AppBarTemplateSettings/AppBarTemplateSettings.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/AppBarToggleButtonTemplateSettings/AppBarToggleButtonTemplateSettings.idl"
+#include "../../../src/controls/AppBar/AppBarToggleButtonTemplateSettings/AppBarToggleButtonTemplateSettings.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/CalendarViewTemplateSettings/CalendarViewTemplateSettings.idl"
+#include "../../../src/controls/CalendarView/CalendarViewTemplateSettings/CalendarViewTemplateSettings.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/CommandBarTemplateSettings/CommandBarTemplateSettings.idl"
+#include "../../../src/controls/CommandBar/CommandBarTemplateSettings/CommandBarTemplateSettings.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/MenuFlyoutItemTemplateSettings/MenuFlyoutItemTemplateSettings.idl"
+#include "../../../src/controls/MenuFlyout/MenuFlyoutItemTemplateSettings/MenuFlyoutItemTemplateSettings.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/SplitView/SplitViewTemplateSettings.idl"
+#include "../../../src/controls/SplitView/SplitViewTemplateSettings.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/CalendarPanel/CalendarPanel.idl"
+#include "../../../src/controls/CalendarView/CalendarPanel/CalendarPanel.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/GridViewItemPresenter/GridViewItemPresenter.idl"
+#include "../../../src/controls/GridView/GridViewItemPresenter/GridViewItemPresenter.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/ListViewItemPresenter/ListViewItemPresenter.idl"
+#include "../../../src/controls/ListView/ListViewItemPresenter/ListViewItemPresenter.idl"
 
 }
 namespace Microsoft.UI.Xaml.Automation.Peers
 {
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/AppBarAutomationPeer/AppBarAutomationPeer.idl"
+#include "../../../src/controls/AppBar/AppBarAutomationPeer/AppBarAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/AutoSuggestBoxAutomationPeer/AutoSuggestBoxAutomationPeer.idl"
+#include "../../../src/controls/AutoSuggestBox/AutoSuggestBoxAutomationPeer/AutoSuggestBoxAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/CalendarDatePickerAutomationPeer/CalendarDatePickerAutomationPeer.idl"
+#include "../../../src/controls/CalendarDatePicker/CalendarDatePickerAutomationPeer/CalendarDatePickerAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/DatePickerAutomationPeer/DatePickerAutomationPeer.idl"
+#include "../../../src/controls/DatePicker/DatePickerAutomationPeer/DatePickerAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/FlyoutPresenterAutomationPeer/FlyoutPresenterAutomationPeer.idl"
+#include "../../../src/controls/Flyout/FlyoutPresenterAutomationPeer/FlyoutPresenterAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/GridViewItemAutomationPeer/GridViewItemAutomationPeer.idl"
+#include "../../../src/controls/GridView/GridViewItemAutomationPeer/GridViewItemAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/HubAutomationPeer/HubAutomationPeer.idl"
+#include "../../../src/controls/Hub/HubAutomationPeer/HubAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/HubSectionAutomationPeer/HubSectionAutomationPeer.idl"
+#include "../../../src/controls/Hub/HubSectionAutomationPeer/HubSectionAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/ListViewBaseHeaderItemAutomationPeer/ListViewBaseHeaderItemAutomationPeer.idl"
+#include "../../../src/controls/ListViewBase/ListViewBaseHeaderItemAutomationPeer/ListViewBaseHeaderItemAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/ListViewItemAutomationPeer/ListViewItemAutomationPeer.idl"
+#include "../../../src/controls/ListView/ListViewItemAutomationPeer/ListViewItemAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/MediaPlayerElementAutomationPeer/MediaPlayerElementAutomationPeer.idl"
+#include "../../../src/controls/MediaPlayerElement/MediaPlayerElementAutomationPeer/MediaPlayerElementAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/MenuFlyoutItemAutomationPeer/MenuFlyoutItemAutomationPeer.idl"
+#include "../../../src/controls/MenuFlyout/MenuFlyoutItemAutomationPeer/MenuFlyoutItemAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/RichEditBoxAutomationPeer/RichEditBoxAutomationPeer.idl"
+#include "../../../src/controls/RichEditBox/RichEditBoxAutomationPeer/RichEditBoxAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/ScrollViewerAutomationPeer/ScrollViewerAutomationPeer.idl"
+#include "../../../src/controls/ScrollViewer/ScrollViewerAutomationPeer/ScrollViewerAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/SplitMenuFlyoutItemAutomationPeer/SplitMenuFlyoutItemAutomationPeer.idl"
+#include "../../../src/controls/MenuFlyout/SplitMenuFlyoutItemAutomationPeer/SplitMenuFlyoutItemAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/TimePickerAutomationPeer/TimePickerAutomationPeer.idl"
+#include "../../../src/controls/TimePicker/TimePickerAutomationPeer/TimePickerAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/ToggleMenuFlyoutItemAutomationPeer/ToggleMenuFlyoutItemAutomationPeer.idl"
+#include "../../../src/controls/MenuFlyout/ToggleMenuFlyoutItemAutomationPeer/ToggleMenuFlyoutItemAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/GridViewHeaderItemAutomationPeer/GridViewHeaderItemAutomationPeer.idl"
+#include "../../../src/controls/GridView/GridViewHeaderItemAutomationPeer/GridViewHeaderItemAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/GridViewItemDataAutomationPeer/GridViewItemDataAutomationPeer.idl"
+#include "../../../src/controls/GridView/GridViewItemDataAutomationPeer/GridViewItemDataAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/ListViewHeaderItemAutomationPeer/ListViewHeaderItemAutomationPeer.idl"
+#include "../../../src/controls/ListView/ListViewHeaderItemAutomationPeer/ListViewHeaderItemAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/ListViewItemDataAutomationPeer/ListViewItemDataAutomationPeer.idl"
+#include "../../../src/controls/ListView/ListViewItemDataAutomationPeer/ListViewItemDataAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/MenuFlyoutPresenterAutomationPeer/MenuFlyoutPresenterAutomationPeer.idl"
+#include "../../../src/controls/MenuFlyout/MenuFlyoutPresenterAutomationPeer/MenuFlyoutPresenterAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/AppBarButtonAutomationPeer/AppBarButtonAutomationPeer.idl"
+#include "../../../src/controls/AppBar/AppBarButtonAutomationPeer/AppBarButtonAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/AppBarToggleButtonAutomationPeer/AppBarToggleButtonAutomationPeer.idl"
+#include "../../../src/controls/AppBar/AppBarToggleButtonAutomationPeer/AppBarToggleButtonAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/ListViewBaseAutomationPeer/ListViewBaseAutomationPeer.idl"
+#include "../../../src/controls/ListViewBase/ListViewBaseAutomationPeer/ListViewBaseAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/GridViewAutomationPeer/GridViewAutomationPeer.idl"
+#include "../../../src/controls/GridView/GridViewAutomationPeer/GridViewAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/ListViewAutomationPeer/ListViewAutomationPeer.idl"
+#include "../../../src/controls/ListView/ListViewAutomationPeer/ListViewAutomationPeer.idl"
 
 }
 namespace Microsoft.UI.Xaml.Data
@@ -770,11 +770,11 @@ namespace Microsoft.UI.Xaml.Data
 }
 namespace Microsoft.UI.Xaml.Navigation
 {
-#include "../../../src/xaml/Microsoft.UI.Xaml.Navigation/PageStackEntry/PageStackEntry.idl"
+#include "../../../src/navigation/PageStackEntry/PageStackEntry.idl"
 
 }
 namespace Microsoft.UI.Xaml.Hosting
 {
-#include "../../../src/xaml/Microsoft.UI.Xaml.Hosting/ElementCompositionPreview/ElementCompositionPreview.idl"
+#include "../../../src/hosting/ElementCompositionPreview/ElementCompositionPreview.idl"
 
 }

@@ -1,0 +1,64 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/ContentControl/ContentControl.idl";
+import "src/controls/ContentDialog/ContentDialogButtonClickEventArgs.idl";
+import "src/controls/ContentDialog/ContentDialogClosedEventArgs.idl";
+import "src/controls/ContentDialog/ContentDialogClosingEventArgs.idl";
+import "src/controls/ContentDialog/ContentDialogOpenedEventArgs/ContentDialogOpenedEventArgs.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass ContentDialog
+        : Microsoft.UI.Xaml.Controls.ContentControl
+    {
+        [method_name("CreateInstance")] ContentDialog();
+        Object Title;
+        Microsoft.UI.Xaml.DataTemplate TitleTemplate;
+        Boolean FullSizeDesired;
+        String PrimaryButtonText;
+        String SecondaryButtonText;
+        String CloseButtonText;
+        Microsoft.UI.Xaml.Input.ICommand PrimaryButtonCommand;
+        Microsoft.UI.Xaml.Input.ICommand SecondaryButtonCommand;
+        Microsoft.UI.Xaml.Input.ICommand CloseButtonCommand;
+        Object PrimaryButtonCommandParameter;
+        Object SecondaryButtonCommandParameter;
+        Object CloseButtonCommandParameter;
+        Boolean IsPrimaryButtonEnabled;
+        Boolean IsSecondaryButtonEnabled;
+        Microsoft.UI.Xaml.Style PrimaryButtonStyle;
+        Microsoft.UI.Xaml.Style SecondaryButtonStyle;
+        Microsoft.UI.Xaml.Style CloseButtonStyle;
+        Microsoft.UI.Xaml.Controls.ContentDialogButton DefaultButton;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.ContentDialog,Microsoft.UI.Xaml.Controls.ContentDialogClosingEventArgs> Closing;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.ContentDialog,Microsoft.UI.Xaml.Controls.ContentDialogClosedEventArgs> Closed;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.ContentDialog,Microsoft.UI.Xaml.Controls.ContentDialogOpenedEventArgs> Opened;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.ContentDialog,Microsoft.UI.Xaml.Controls.ContentDialogButtonClickEventArgs> PrimaryButtonClick;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.ContentDialog,Microsoft.UI.Xaml.Controls.ContentDialogButtonClickEventArgs> SecondaryButtonClick;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.ContentDialog,Microsoft.UI.Xaml.Controls.ContentDialogButtonClickEventArgs> CloseButtonClick;
+        void Hide();
+        [method_name("ShowAsync")] Windows.Foundation.IAsyncOperation<Microsoft.UI.Xaml.Controls.ContentDialogResult> ShowAsync();
+        [method_name("ShowAsyncWithPlacement")] Windows.Foundation.IAsyncOperation<Microsoft.UI.Xaml.Controls.ContentDialogResult> ShowAsync(Microsoft.UI.Xaml.Controls.ContentDialogPlacement placement);
+        static Microsoft.UI.Xaml.DependencyProperty TitleProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty TitleTemplateProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty FullSizeDesiredProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty PrimaryButtonTextProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SecondaryButtonTextProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty CloseButtonTextProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty PrimaryButtonCommandProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SecondaryButtonCommandProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty CloseButtonCommandProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty PrimaryButtonCommandParameterProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SecondaryButtonCommandParameterProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty CloseButtonCommandParameterProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsPrimaryButtonEnabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsSecondaryButtonEnabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty PrimaryButtonStyleProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SecondaryButtonStyleProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty CloseButtonStyleProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty DefaultButtonProperty{ get; };
+    };
+}

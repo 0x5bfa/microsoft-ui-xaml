@@ -2,18 +2,18 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "xaml/Microsoft.UI.Xaml/ImageBrush/ImageBrush.h"
-#include "xaml/Microsoft.UI.Xaml.Media/LinearGradientBrush/LinearGradientBrush.h"
-#include "xaml/Microsoft.UI.Xaml/PopupHost/PopupHost.h"
-#include "xaml/Microsoft.UI.Xaml.Input/AccessKeyManager/AccessKeys.h"
-#include "xaml/Microsoft.UI.Xaml.Shapes/Shape/Shape.h"
-#include "xaml/Microsoft.UI.Xaml.Documents/Glyphs/Glyphs.h"
-#include "xaml/Microsoft.UI.Xaml/UIElement/UIElement.h"
+#include "media/brushes/ImageBrush/ImageBrush.h"
+#include "media/LinearGradientBrush/LinearGradientBrush.h"
+#include "hosting/PopupHost/PopupHost.h"
+#include "input/AccessKeyManager/AccessKeys.h"
+#include "shapes/Shape/Shape.h"
+#include "documents/Glyphs/Glyphs.h"
+#include "framework/UIElement/UIElement.h"
 #include "xaml/hosting/Host.h"
-#include "xaml/Microsoft.UI.Xaml.Markup/XamlBindingHelper/Rendering.h"
-#include "xaml/Microsoft.UI.Xaml.Media/XamlCompositionBrushBase/XamlCompositionBrushBase.h"
-#include "xaml/Microsoft.UI.Xaml/XamlRoot/XamlRoot.h"
-#include "xaml/Microsoft.UI.Xaml/XamlRootChangedEventArgs/XamlRootChangedEventArgs.h"
+#include "markup/XamlBindingHelper/Rendering.h"
+#include "media/XamlCompositionBrushBase/XamlCompositionBrushBase.h"
+#include "hosting/XamlRoot/XamlRoot.h"
+#include "hosting/XamlRoot/XamlRootChangedEventArgs/XamlRootChangedEventArgs.h"
 
 namespace mux::runtime
 {
@@ -366,6 +366,6 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     }
 
 #define WINUI_XAML_FROM_HOST
-#include "xaml/Microsoft.UI.Xaml/UIElement/UIElement.cpp"
+#include "framework/UIElement/UIElement.cpp"
 #undef WINUI_XAML_FROM_HOST
 }

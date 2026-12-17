@@ -1,0 +1,208 @@
+namespace MU_XC_NAMESPACE
+{
+
+[MUX_PREVIEW]
+[webhosthidden]
+enum TableViewFrozenEdge
+{
+    None = 0,
+    Leading = 1,
+};
+
+[MUX_PREVIEW]
+[webhosthidden]
+enum TableViewSelectionMode
+{
+    None = 0,
+    Single = 1,
+};
+
+[MUX_PREVIEW]
+[webhosthidden]
+[flags]
+enum TableViewHeadersVisibility
+{
+    None = 0,
+    Column = 1,
+};
+
+[MUX_PREVIEW]
+[webhosthidden]
+enum TableViewGridLinesVisibility
+{
+    All = 0,
+    Horizontal = 1,
+    None = 2,
+    Vertical = 3,
+};
+
+[MUX_PREVIEW]
+[webhosthidden]
+enum TableViewDensity
+{
+    Standard = 0,
+    Compact = 1,
+    Comfortable = 2,
+};
+
+[MUX_PREVIEW]
+[webhosthidden]
+enum TableViewSortCycle
+{
+    AscendingDescending = 0,
+    AscendingDescendingNone = 1,
+    DescendingAscending = 2,
+    DescendingAscendingNone = 3,
+};
+
+[MUX_PREVIEW]
+[webhosthidden]
+interface ITableViewSortComparer
+{
+    // Returns the ascending order as a consistent total order; only the sign is used, and the control flips it for Descending.
+    Int32 Compare(Object left, Object right);
+};
+
+#include "TableViewColumn/TableViewColumn.idl"
+
+#include "TableViewTemplateColumn/TableViewTemplateColumn.idl"
+
+#include "TableViewSortingEventArgs.idl"
+
+#include "TableViewSortedEventArgs.idl"
+
+#include "TableViewColumnReorderedEventArgs.idl"
+
+#include "TableViewGroupExpandingEventArgs.idl"
+
+#include "TableViewGroupCollapsedEventArgs.idl"
+
+#include "TableViewCellsPanel/TableViewCellsPanel.idl"
+
+#include "TableViewColumnHeader/TableViewColumnHeader.idl"
+
+#include "TableViewRow/TableViewRow.idl"
+
+#include "TableViewRowTemplateSelector/TableViewRowTemplateSelector.idl"
+
+#include "TableViewGroupInfo/TableViewGroupInfo.idl"
+
+#include "TableViewGroupHeader/TableViewGroupHeader.idl"
+
+[MUX_PREVIEW]
+[webhosthidden]
+[contentproperty("Columns")]
+unsealed runtimeclass TableView : Microsoft.UI.Xaml.Controls.Control
+{
+    TableView();
+
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    Object ItemsSource { get; set; };
+
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    Windows.Foundation.Collections.IVector<TableViewColumn> Columns { get; };
+
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    [MUX_DEFAULT_VALUE("winrt::TableViewHeadersVisibility::Column")]
+    TableViewHeadersVisibility HeadersVisibility { get; set; };
+
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    [MUX_DEFAULT_VALUE("winrt::TableViewGridLinesVisibility::All")]
+    TableViewGridLinesVisibility GridLinesVisibility { get; set; };
+
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    [MUX_DEFAULT_VALUE("true")]
+    Boolean CanUserResizeColumns { get; set; };
+
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    Microsoft.UI.Xaml.Media.Brush RowBackground { get; set; };
+
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    Microsoft.UI.Xaml.Media.Brush AlternatingRowBackground { get; set; };
+
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    Microsoft.UI.Xaml.DataTemplate EmptyTemplate { get; set; };
+
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    Microsoft.UI.Xaml.DataTemplate GroupHeaderTemplate { get; set; };
+
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    Microsoft.UI.Xaml.Style ColumnHeaderStyle { get; set; };
+
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    [MUX_DEFAULT_VALUE("winrt::TableViewDensity::Standard")]
+    TableViewDensity Density { get; set; };
+
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    [MUX_DEFAULT_VALUE("winrt::TableViewSelectionMode::Single")]
+    TableViewSelectionMode SelectionMode { get; set; };
+
+    Object SelectedItem { get; };
+
+    [MUX_DEFAULT_VALUE("-1")]
+    Int32 SelectedIndex { get; };
+
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    [MUX_DEFAULT_VALUE("true")]
+    Boolean CanUserSortColumns { get; set; };
+
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    [MUX_DEFAULT_VALUE("false")]
+    Boolean CanUserReorderColumns { get; set; };
+
+    void Select(Int32 index);
+    void Deselect(Int32 index);
+    Boolean IsSelected(Int32 index);
+    void DeselectAll();
+    Int32 IndexOf(Object item);
+    [default_overload]
+    [overload("StartBringItemIntoView")]
+    void StartBringItemIntoView(Int32 index, Microsoft.UI.Xaml.BringIntoViewOptions options);
+    void ExpandGroup(Object groupKey);
+    void CollapseGroup(Object groupKey);
+    void ExpandAllGroups();
+    void CollapseAllGroups();
+    Boolean SortByColumn(MU_XC_NAMESPACE.TableViewColumn column, SortDirection direction);
+    Boolean ToggleSortDirection(MU_XC_NAMESPACE.TableViewColumn column);
+    Boolean ClearSort();
+
+    event Windows.Foundation.TypedEventHandler<MU_XC_NAMESPACE.TableView, Microsoft.UI.Xaml.Controls.SelectionChangedEventArgs> SelectionChanged;
+    event Windows.Foundation.TypedEventHandler<MU_XC_NAMESPACE.TableView, MU_XC_NAMESPACE.TableViewSortingEventArgs> Sorting;
+    event Windows.Foundation.TypedEventHandler<MU_XC_NAMESPACE.TableView, MU_XC_NAMESPACE.TableViewSortedEventArgs> Sorted;
+    event Windows.Foundation.TypedEventHandler<MU_XC_NAMESPACE.TableView, MU_XC_NAMESPACE.TableViewGroupExpandingEventArgs> GroupExpanding;
+    event Windows.Foundation.TypedEventHandler<MU_XC_NAMESPACE.TableView, MU_XC_NAMESPACE.TableViewGroupCollapsedEventArgs> GroupCollapsed;
+    event Windows.Foundation.TypedEventHandler<MU_XC_NAMESPACE.TableView, MU_XC_NAMESPACE.TableViewColumnReorderedEventArgs> ColumnReordered;
+
+    // Appended after the existing members, so their slots do not move.
+    [overload("StartBringItemIntoView")]
+    void StartBringItemIntoViewByItem(Object item, Microsoft.UI.Xaml.BringIntoViewOptions options);
+
+    static Microsoft.UI.Xaml.DependencyProperty ItemsSourceProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty ColumnsProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty HeadersVisibilityProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty GridLinesVisibilityProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty CanUserResizeColumnsProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty RowBackgroundProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty AlternatingRowBackgroundProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty EmptyTemplateProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty GroupHeaderTemplateProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty ColumnHeaderStyleProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty DensityProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty SelectionModeProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty SelectedItemProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty SelectedIndexProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty CanUserSortColumnsProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty CanUserReorderColumnsProperty { get; };
+}
+
+#include "TableViewAutomationPeer/TableViewAutomationPeer.idl"
+
+#include "TableViewCellAutomationPeer/TableViewCellAutomationPeer.idl"
+
+#include "TableViewColumnHeaderAutomationPeer/TableViewColumnHeaderAutomationPeer.idl"
+
+#include "TableViewRowAutomationPeer/TableViewRowAutomationPeer.idl"
+
+#include "TableViewGroupHeaderAutomationPeer/TableViewGroupHeaderAutomationPeer.idl"
+
+}

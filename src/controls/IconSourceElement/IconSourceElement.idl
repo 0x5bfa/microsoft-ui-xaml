@@ -1,0 +1,18 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/IconElement/IconElement.idl";
+import "src/controls/IconSource/IconSource.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("IconSource")]
+    unsealed runtimeclass IconSourceElement
+        : Microsoft.UI.Xaml.Controls.IconElement
+    {
+        [method_name("CreateInstance")] IconSourceElement();
+        Microsoft.UI.Xaml.Controls.IconSource IconSource;
+        static Microsoft.UI.Xaml.DependencyProperty IconSourceProperty{ get; };
+    };
+}

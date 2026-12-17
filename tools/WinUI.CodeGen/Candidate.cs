@@ -57,10 +57,14 @@ internal static class Candidate
         foreach (var name in propertyInterfaces.Keys)
             if (!types.ContainsKey(name)) throw new InvalidDataException($"Unknown property owner {name}");
         string sourceDirectory = Path.Combine(source, "src");
-        string xamlDirectory = Path.Combine(sourceDirectory, "xaml");
-        var implementationHeaders = Directory.EnumerateFiles(xamlDirectory, "*.h", SearchOption.AllDirectories)
+        var runtimeDirectories = Directory.EnumerateDirectories(sourceDirectory)
+            .Where(directory => Path.GetFileName(directory) is not ("core" or "resources" or "thirdparty"))
+            .ToArray();
+        var implementationHeaders = runtimeDirectories
+            .SelectMany(directory => Directory.EnumerateFiles(directory, "*.h", SearchOption.AllDirectories))
             .ToLookup(Path.GetFileName, StringComparer.OrdinalIgnoreCase);
-        var factorySources = Directory.EnumerateFiles(xamlDirectory, "*.cpp", SearchOption.AllDirectories)
+        var factorySources = runtimeDirectories
+            .SelectMany(directory => Directory.EnumerateFiles(directory, "*.cpp", SearchOption.AllDirectories))
             .Where(file => File.ReadLines(file).Any(line => line.StartsWith("#include \"", StringComparison.Ordinal) &&
                 line.EndsWith(".factory.g.inl\"", StringComparison.Ordinal)))
             .Order(StringComparer.Ordinal).ToArray();

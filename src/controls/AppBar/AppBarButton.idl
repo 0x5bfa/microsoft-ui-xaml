@@ -1,0 +1,29 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/Button/Button.idl";
+import "src/controls/IconElement/IconElement.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass AppBarButton
+        : Microsoft.UI.Xaml.Controls.Button
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.Controls.ICommandBarElement
+    {
+        [method_name("CreateInstance")] AppBarButton();
+        String Label;
+        Microsoft.UI.Xaml.Controls.IconElement Icon;
+        Microsoft.UI.Xaml.Controls.CommandBarLabelPosition LabelPosition;
+        String KeyboardAcceleratorTextOverride;
+        Microsoft.UI.Xaml.Controls.Primitives.AppBarButtonTemplateSettings TemplateSettings{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty LabelProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IconProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty LabelPositionProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty KeyboardAcceleratorTextOverrideProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsCompactProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsInOverflowProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty DynamicOverflowOrderProperty{ get; };
+    };
+}

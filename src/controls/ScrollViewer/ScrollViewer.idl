@@ -1,0 +1,143 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/controls/ContentControl/ContentControl.idl";
+import "src/controls/ItemsRepeater/AnchorRequestedEventArgs.idl";
+import "src/controls/ScrollViewer/ScrollViewerViewChangedEventArgs.idl";
+import "src/controls/ScrollViewer/ScrollViewerViewChangingEventArgs.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass ScrollViewer
+        : Microsoft.UI.Xaml.Controls.ContentControl
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.Controls.IScrollAnchorProvider
+    {
+        ScrollViewer();
+        Microsoft.UI.Xaml.Controls.ScrollBarVisibility HorizontalScrollBarVisibility;
+        Microsoft.UI.Xaml.Controls.ScrollBarVisibility VerticalScrollBarVisibility;
+        Boolean IsHorizontalRailEnabled;
+        Boolean IsVerticalRailEnabled;
+        Boolean IsHorizontalScrollChainingEnabled;
+        Boolean IsVerticalScrollChainingEnabled;
+        Boolean IsZoomChainingEnabled;
+        Boolean IsScrollInertiaEnabled;
+        Boolean IsZoomInertiaEnabled;
+        Microsoft.UI.Xaml.Controls.ScrollMode HorizontalScrollMode;
+        Microsoft.UI.Xaml.Controls.ScrollMode VerticalScrollMode;
+        Microsoft.UI.Xaml.Controls.ZoomMode ZoomMode;
+        Microsoft.UI.Xaml.Controls.Primitives.SnapPointsAlignment HorizontalSnapPointsAlignment;
+        Microsoft.UI.Xaml.Controls.Primitives.SnapPointsAlignment VerticalSnapPointsAlignment;
+        Microsoft.UI.Xaml.Controls.SnapPointsType HorizontalSnapPointsType;
+        Microsoft.UI.Xaml.Controls.SnapPointsType VerticalSnapPointsType;
+        Microsoft.UI.Xaml.Controls.SnapPointsType ZoomSnapPointsType;
+        Double HorizontalOffset{ get; };
+        Double ViewportWidth{ get; };
+        Double ScrollableWidth{ get; };
+        Microsoft.UI.Xaml.Visibility ComputedHorizontalScrollBarVisibility{ get; };
+        Double ExtentWidth{ get; };
+        Double VerticalOffset{ get; };
+        Double ViewportHeight{ get; };
+        Double ScrollableHeight{ get; };
+        Microsoft.UI.Xaml.Visibility ComputedVerticalScrollBarVisibility{ get; };
+        Double ExtentHeight{ get; };
+        Single MinZoomFactor;
+        Single MaxZoomFactor;
+        Single ZoomFactor{ get; };
+        Windows.Foundation.Collections.IVector<Single> ZoomSnapPoints{ get; };
+        Microsoft.UI.Xaml.UIElement TopLeftHeader;
+        Microsoft.UI.Xaml.UIElement LeftHeader;
+        Microsoft.UI.Xaml.UIElement TopHeader;
+        Boolean ReduceViewportForCoreInputViewOcclusions;
+        Double HorizontalAnchorRatio;
+        Double VerticalAnchorRatio;
+        Boolean CanContentRenderOutsideBounds;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.ScrollViewer,Microsoft.UI.Xaml.Controls.AnchorRequestedEventArgs> AnchorRequested;
+        event Windows.Foundation.EventHandler<Microsoft.UI.Xaml.Controls.ScrollViewerViewChangingEventArgs> ViewChanging;
+        event Windows.Foundation.EventHandler<Microsoft.UI.Xaml.Controls.ScrollViewerViewChangedEventArgs> ViewChanged;
+        event Windows.Foundation.EventHandler<Object> DirectManipulationStarted;
+        event Windows.Foundation.EventHandler<Object> DirectManipulationCompleted;
+        [deprecated("ScrollToHorizontalOffset may be altered or unavailable for releases after Windows 8.1. Instead, use ChangeView.", deprecate, Microsoft.UI.Xaml.WinUIContract, 1)]
+        void ScrollToHorizontalOffset(Double offset);
+        [deprecated("ScrollToVerticalOffset may be altered or unavailable for releases after Windows 8.1. Instead, use ChangeView.", deprecate, Microsoft.UI.Xaml.WinUIContract, 1)]
+        void ScrollToVerticalOffset(Double offset);
+        [deprecated("ZoomToFactor may be altered or unavailable for releases after Windows 8.1. Instead, use ChangeView.", deprecate, Microsoft.UI.Xaml.WinUIContract, 1)]
+        void ZoomToFactor(Single factor);
+        [method_name("ChangeView")] Boolean ChangeView(Windows.Foundation.IReference<Double> horizontalOffset, Windows.Foundation.IReference<Double> verticalOffset, Windows.Foundation.IReference<Single> zoomFactor);
+        [method_name("ChangeViewWithOptionalAnimation")] Boolean ChangeView(Windows.Foundation.IReference<Double> horizontalOffset, Windows.Foundation.IReference<Double> verticalOffset, Windows.Foundation.IReference<Single> zoomFactor, Boolean disableAnimation);
+        void InvalidateScrollInfo();
+        Boolean IsDeferredScrollingEnabled;
+        Boolean BringIntoViewOnFocusChange;
+        static Microsoft.UI.Xaml.DependencyProperty HorizontalSnapPointsAlignmentProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty VerticalSnapPointsAlignmentProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty HorizontalSnapPointsTypeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty VerticalSnapPointsTypeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ZoomSnapPointsTypeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty HorizontalOffsetProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ViewportWidthProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ScrollableWidthProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ComputedHorizontalScrollBarVisibilityProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ExtentWidthProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty VerticalOffsetProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ViewportHeightProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ScrollableHeightProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ComputedVerticalScrollBarVisibilityProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ExtentHeightProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty MinZoomFactorProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty MaxZoomFactorProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ZoomFactorProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ZoomSnapPointsProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty TopLeftHeaderProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty LeftHeaderProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty TopHeaderProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ReduceViewportForCoreInputViewOcclusionsProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty HorizontalAnchorRatioProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty VerticalAnchorRatioProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty HorizontalScrollBarVisibilityProperty{ get; };
+        static Microsoft.UI.Xaml.Controls.ScrollBarVisibility GetHorizontalScrollBarVisibility(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetHorizontalScrollBarVisibility(Microsoft.UI.Xaml.DependencyObject element, Microsoft.UI.Xaml.Controls.ScrollBarVisibility horizontalScrollBarVisibility);
+        static Microsoft.UI.Xaml.DependencyProperty VerticalScrollBarVisibilityProperty{ get; };
+        static Microsoft.UI.Xaml.Controls.ScrollBarVisibility GetVerticalScrollBarVisibility(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetVerticalScrollBarVisibility(Microsoft.UI.Xaml.DependencyObject element, Microsoft.UI.Xaml.Controls.ScrollBarVisibility verticalScrollBarVisibility);
+        static Microsoft.UI.Xaml.DependencyProperty IsHorizontalRailEnabledProperty{ get; };
+        static Boolean GetIsHorizontalRailEnabled(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetIsHorizontalRailEnabled(Microsoft.UI.Xaml.DependencyObject element, Boolean isHorizontalRailEnabled);
+        static Microsoft.UI.Xaml.DependencyProperty IsVerticalRailEnabledProperty{ get; };
+        static Boolean GetIsVerticalRailEnabled(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetIsVerticalRailEnabled(Microsoft.UI.Xaml.DependencyObject element, Boolean isVerticalRailEnabled);
+        static Microsoft.UI.Xaml.DependencyProperty IsHorizontalScrollChainingEnabledProperty{ get; };
+        static Boolean GetIsHorizontalScrollChainingEnabled(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetIsHorizontalScrollChainingEnabled(Microsoft.UI.Xaml.DependencyObject element, Boolean isHorizontalScrollChainingEnabled);
+        static Microsoft.UI.Xaml.DependencyProperty IsVerticalScrollChainingEnabledProperty{ get; };
+        static Boolean GetIsVerticalScrollChainingEnabled(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetIsVerticalScrollChainingEnabled(Microsoft.UI.Xaml.DependencyObject element, Boolean isVerticalScrollChainingEnabled);
+        static Microsoft.UI.Xaml.DependencyProperty IsZoomChainingEnabledProperty{ get; };
+        static Boolean GetIsZoomChainingEnabled(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetIsZoomChainingEnabled(Microsoft.UI.Xaml.DependencyObject element, Boolean isZoomChainingEnabled);
+        static Microsoft.UI.Xaml.DependencyProperty IsScrollInertiaEnabledProperty{ get; };
+        static Boolean GetIsScrollInertiaEnabled(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetIsScrollInertiaEnabled(Microsoft.UI.Xaml.DependencyObject element, Boolean isScrollInertiaEnabled);
+        static Microsoft.UI.Xaml.DependencyProperty IsZoomInertiaEnabledProperty{ get; };
+        static Boolean GetIsZoomInertiaEnabled(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetIsZoomInertiaEnabled(Microsoft.UI.Xaml.DependencyObject element, Boolean isZoomInertiaEnabled);
+        static Microsoft.UI.Xaml.DependencyProperty HorizontalScrollModeProperty{ get; };
+        static Microsoft.UI.Xaml.Controls.ScrollMode GetHorizontalScrollMode(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetHorizontalScrollMode(Microsoft.UI.Xaml.DependencyObject element, Microsoft.UI.Xaml.Controls.ScrollMode horizontalScrollMode);
+        static Microsoft.UI.Xaml.DependencyProperty VerticalScrollModeProperty{ get; };
+        static Microsoft.UI.Xaml.Controls.ScrollMode GetVerticalScrollMode(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetVerticalScrollMode(Microsoft.UI.Xaml.DependencyObject element, Microsoft.UI.Xaml.Controls.ScrollMode verticalScrollMode);
+        static Microsoft.UI.Xaml.DependencyProperty ZoomModeProperty{ get; };
+        static Microsoft.UI.Xaml.Controls.ZoomMode GetZoomMode(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetZoomMode(Microsoft.UI.Xaml.DependencyObject element, Microsoft.UI.Xaml.Controls.ZoomMode zoomMode);
+        static Microsoft.UI.Xaml.DependencyProperty CanContentRenderOutsideBoundsProperty{ get; };
+        static Boolean GetCanContentRenderOutsideBounds(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetCanContentRenderOutsideBounds(Microsoft.UI.Xaml.DependencyObject element, Boolean canContentRenderOutsideBounds);
+        static Microsoft.UI.Xaml.DependencyProperty IsDeferredScrollingEnabledProperty{ get; };
+        static Boolean GetIsDeferredScrollingEnabled(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetIsDeferredScrollingEnabled(Microsoft.UI.Xaml.DependencyObject element, Boolean isDeferredScrollingEnabled);
+        static Microsoft.UI.Xaml.DependencyProperty BringIntoViewOnFocusChangeProperty{ get; };
+        static Boolean GetBringIntoViewOnFocusChange(Microsoft.UI.Xaml.DependencyObject element);
+        static void SetBringIntoViewOnFocusChange(Microsoft.UI.Xaml.DependencyObject element, Boolean bringIntoViewOnFocusChange);
+    };
+}

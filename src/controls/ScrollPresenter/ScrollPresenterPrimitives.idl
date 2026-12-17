@@ -1,0 +1,88 @@
+namespace MU_XCP_NAMESPACE
+{
+
+#ifdef ApplicableRangeType
+[MUX_PREVIEW]
+[webhosthidden]
+enum SnapPointApplicableRangeType
+{
+    Mandatory = 0,
+    Optional = 1,
+};
+#endif
+
+[MUX_PUBLIC_V5]
+[webhosthidden]
+enum ScrollSnapPointsAlignment
+{
+    Near = 0,
+    Center = 1,
+    Far = 2,
+};
+
+#include "SnapPointBase/SnapPointBase.idl"
+
+#include "ScrollSnapPointBase/ScrollSnapPointBase.idl"
+
+#include "ScrollSnapPoint/ScrollSnapPoint.idl"
+
+#include "RepeatedScrollSnapPoint/RepeatedScrollSnapPoint.idl"
+
+#include "ZoomSnapPointBase/ZoomSnapPointBase.idl"
+
+#include "ZoomSnapPoint/ZoomSnapPoint.idl"
+
+#include "RepeatedZoomSnapPoint/RepeatedZoomSnapPoint.idl"
+
+#include "ScrollControllerScrollToRequestedEventArgs/ScrollControllerScrollToRequestedEventArgs.idl"
+
+#include "ScrollControllerScrollByRequestedEventArgs/ScrollControllerScrollByRequestedEventArgs.idl"
+
+#include "ScrollControllerAddScrollVelocityRequestedEventArgs/ScrollControllerAddScrollVelocityRequestedEventArgs.idl"
+
+#include "ScrollControllerPanRequestedEventArgs/ScrollControllerPanRequestedEventArgs.idl"
+
+[MUX_PUBLIC_V5]
+[webhosthidden]
+interface IScrollControllerPanningInfo
+{
+    Boolean IsRailEnabled{ get; };
+    Microsoft.UI.Xaml.Controls.Orientation PanOrientation{ get; };
+    Microsoft.UI.Xaml.UIElement PanningElementAncestor{ get; };
+
+    void SetPanningElementExpressionAnimationSources(
+        Microsoft.UI.Composition.CompositionPropertySet propertySet,
+        String minOffsetPropertyName,
+        String maxOffsetPropertyName,
+        String offsetPropertyName,
+        String multiplierPropertyName);
+
+    event Windows.Foundation.TypedEventHandler<IScrollControllerPanningInfo, Object> Changed;
+    event Windows.Foundation.TypedEventHandler<IScrollControllerPanningInfo, ScrollControllerPanRequestedEventArgs> PanRequested;
+}
+
+[MUX_PUBLIC_V5]
+[webhosthidden]
+interface IScrollController
+{
+    IScrollControllerPanningInfo PanningInfo{ get; };
+    Boolean CanScroll{ get; };
+    Boolean IsScrollingWithMouse{ get; };
+    void SetIsScrollable(Boolean isScrollable);
+    void SetValues(Double minOffset, Double maxOffset, Double offset, Double viewportLength);
+    Microsoft.UI.Composition.CompositionAnimation GetScrollAnimation(
+        Int32 correlationId,
+        Windows.Foundation.Numerics.Vector2 startPosition,
+        Windows.Foundation.Numerics.Vector2 endPosition,
+        Microsoft.UI.Composition.CompositionAnimation defaultAnimation);
+    void NotifyRequestedScrollCompleted(Int32 correlationId);
+    event Windows.Foundation.TypedEventHandler<IScrollController, Object> CanScrollChanged;
+    event Windows.Foundation.TypedEventHandler<IScrollController, Object> IsScrollingWithMouseChanged;
+    event Windows.Foundation.TypedEventHandler<IScrollController, ScrollControllerScrollToRequestedEventArgs> ScrollToRequested;
+    event Windows.Foundation.TypedEventHandler<IScrollController, ScrollControllerScrollByRequestedEventArgs> ScrollByRequested;
+    event Windows.Foundation.TypedEventHandler<IScrollController, ScrollControllerAddScrollVelocityRequestedEventArgs> AddScrollVelocityRequested;
+}
+
+#include "ScrollPresenter.idl"
+
+}

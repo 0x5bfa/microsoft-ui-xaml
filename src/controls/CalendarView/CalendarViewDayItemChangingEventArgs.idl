@@ -1,0 +1,18 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/CalendarView/CalendarView.idl";
+import "src/controls/CalendarView/CalendarViewDayItem.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass CalendarViewDayItemChangingEventArgs
+    {
+        Boolean InRecycleQueue{ get; };
+        Microsoft.UI.Xaml.Controls.CalendarViewDayItem Item{ get; };
+        UInt32 Phase{ get; };
+        [method_name("RegisterUpdateCallback")] void RegisterUpdateCallback(Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.CalendarView,Microsoft.UI.Xaml.Controls.CalendarViewDayItemChangingEventArgs> callback);
+        [method_name("RegisterUpdateCallbackWithPhase")] void RegisterUpdateCallback(UInt32 callbackPhase, Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.CalendarView,Microsoft.UI.Xaml.Controls.CalendarViewDayItemChangingEventArgs> callback);
+    };
+}

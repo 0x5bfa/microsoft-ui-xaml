@@ -2,11 +2,11 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "xaml/Microsoft.UI.Xaml.Media/CompositionTarget/CompositionTarget.h"
+#include "rendering/CompositionTarget/CompositionTarget.h"
 #include "Host.h"
 #include "core/rendering/DrawingDevice.h"
 #include <d2d1_1.h>
-#include "xaml/Microsoft.UI.Xaml.Media.Imaging/SvgImageSource/SvgContext.h"
+#include "media/imaging/SvgImageSource/SvgContext.h"
 #include <windows.graphics.interop.h>
 #include <winrt/Microsoft.Graphics.DirectX.h>
 #include <winrt/Microsoft.UI.Composition.Interop.h>

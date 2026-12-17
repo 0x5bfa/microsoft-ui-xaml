@@ -1,0 +1,55 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/AutoSuggestBox/AutoSuggestBoxQuerySubmittedEventArgs.idl";
+import "src/controls/AutoSuggestBox/AutoSuggestBoxSuggestionChosenEventArgs.idl";
+import "src/controls/AutoSuggestBox/AutoSuggestBoxTextChangedEventArgs.idl";
+import "src/controls/IconElement/IconElement.idl";
+import "src/controls/ItemsControl/ItemsControl.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [inputproperty("Text")]
+    runtimeclass AutoSuggestBox
+        : Microsoft.UI.Xaml.Controls.ItemsControl
+    {
+        AutoSuggestBox();
+        Double MaxSuggestionListHeight;
+        Boolean IsSuggestionListOpen;
+        String TextMemberPath;
+        String Text;
+        Boolean UpdateTextOnSelect;
+        String PlaceholderText;
+        Object Header;
+        Boolean AutoMaximizeSuggestionArea;
+        Microsoft.UI.Xaml.Style TextBoxStyle;
+        Microsoft.UI.Xaml.Controls.IconElement QueryIcon;
+        Microsoft.UI.Xaml.Controls.LightDismissOverlayMode LightDismissOverlayMode;
+        Object Description;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.AutoSuggestBox,Microsoft.UI.Xaml.Controls.AutoSuggestBoxSuggestionChosenEventArgs> SuggestionChosen;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.AutoSuggestBox,Microsoft.UI.Xaml.Controls.AutoSuggestBoxTextChangedEventArgs> TextChanged;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.AutoSuggestBox,Microsoft.UI.Xaml.Controls.AutoSuggestBoxQuerySubmittedEventArgs> QuerySubmitted;
+        static Microsoft.UI.Xaml.DependencyProperty MaxSuggestionListHeightProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsSuggestionListOpenProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty TextMemberPathProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty TextProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty UpdateTextOnSelectProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty PlaceholderTextProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty HeaderProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty AutoMaximizeSuggestionAreaProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty TextBoxStyleProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty QueryIconProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty LightDismissOverlayModeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty DescriptionProperty{ get; };
+
+        [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        [feature(Feature_HeaderPlacement)]
+        [static_name("Microsoft.UI.Xaml.Controls.IAutoSuggestBoxStaticsFeature_HeaderPlacement")]
+        [interface_name("Microsoft.UI.Xaml.Controls.IAutoSuggestBoxFeature_HeaderPlacement")]
+        {
+            Microsoft.UI.Xaml.Controls.ControlHeaderPlacement HeaderPlacement;
+            static Microsoft.UI.Xaml.DependencyProperty HeaderPlacementProperty{ get; };
+        }
+    };
+}

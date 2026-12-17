@@ -61,7 +61,7 @@ classDiagram
 
 ### 既存の逆方向の依存をどう外すか
 
-**スタイルから値を取得する場合。** 現在は [DependencyObject](../../src/xaml/Microsoft.UI.Xaml/DependencyObject/DependencyObject.cpp) が [Control::GetAsControlNoRef](../../src/controls/Control/Control_Partial.h) で型を調べ、[XamlProperties](../../src/xaml/Services/XamlPropertiesOperations.cpp) を介して組み込みスタイルを読む。移行後は `Control` が既定スタイルの選択・変更時に、その参照を `FrameworkElement` のスタイル情報に設定する。プロパティの評価時は `DependencyObject` の内部仮想関数 `FindStyleValue` で候補を取得する。基底は `std::nullopt` を返し、`FrameworkElement` がこの関数をオーバーライドする。最終的な値の優先順位は共通のプロパティ処理で解決する。
+**スタイルから値を取得する場合。** 現在は [DependencyObject](../../src/framework/DependencyObject/DependencyObject.cpp) が [Control::GetAsControlNoRef](../../src/controls/Control/Control_Partial.h) で型を調べ、[XamlProperties](../../src/xaml/Services/XamlPropertiesOperations.cpp) を介して組み込みスタイルを読む。移行後は `Control` が既定スタイルの選択・変更時に、その参照を `FrameworkElement` のスタイル情報に設定する。プロパティの評価時は `DependencyObject` の内部仮想関数 `FindStyleValue` で候補を取得する。基底は `std::nullopt` を返し、`FrameworkElement` がこの関数をオーバーライドする。最終的な値の優先順位は共通のプロパティ処理で解決する。
 
 ```cpp
 // FrameworkElement がスタイル由来の候補を返す部分だけを示す。

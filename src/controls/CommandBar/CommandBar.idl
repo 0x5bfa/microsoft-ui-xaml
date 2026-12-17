@@ -1,0 +1,30 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/AppBar/AppBar.idl";
+import "src/controls/CommandBar/DynamicOverflowItemsChangingEventArgs.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("PrimaryCommands")]
+    unsealed runtimeclass CommandBar
+        : Microsoft.UI.Xaml.Controls.AppBar
+    {
+        [method_name("CreateInstance")] CommandBar();
+        Windows.Foundation.Collections.IObservableVector<Microsoft.UI.Xaml.Controls.ICommandBarElement> PrimaryCommands{ get; };
+        Windows.Foundation.Collections.IObservableVector<Microsoft.UI.Xaml.Controls.ICommandBarElement> SecondaryCommands{ get; };
+        Microsoft.UI.Xaml.Style CommandBarOverflowPresenterStyle;
+        Microsoft.UI.Xaml.Controls.Primitives.CommandBarTemplateSettings CommandBarTemplateSettings{ get; };
+        Microsoft.UI.Xaml.Controls.CommandBarDefaultLabelPosition DefaultLabelPosition;
+        Microsoft.UI.Xaml.Controls.CommandBarOverflowButtonVisibility OverflowButtonVisibility;
+        Boolean IsDynamicOverflowEnabled;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.CommandBar,Microsoft.UI.Xaml.Controls.DynamicOverflowItemsChangingEventArgs> DynamicOverflowItemsChanging;
+        static Microsoft.UI.Xaml.DependencyProperty PrimaryCommandsProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SecondaryCommandsProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty CommandBarOverflowPresenterStyleProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty DefaultLabelPositionProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty OverflowButtonVisibilityProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsDynamicOverflowEnabledProperty{ get; };
+    };
+}

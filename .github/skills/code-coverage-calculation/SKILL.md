@@ -233,7 +233,7 @@ You can run the steps one at a time. Each writes its state or results under `<Ou
 
 | File | TitleBar tests only (this skill) | CI coverage run (all tests) |
 |---|---|---|
-| `src\xaml\Microsoft.UI.Xaml.Controls\TitleBar\TitleBar.cpp` | **98.07 %** (507/517) | 10.64 % (55/517) |
+| `src\controls\TitleBar\TitleBar.cpp` | **98.07 %** (507/517) | 10.64 % (55/517) |
 | `src\controls\TitleBar\TitleBarAutomationPeer.cpp` | **100 %** (17/17) | 0 % (0/17) |
 | `src\controls\Generated\TitleBar.properties.cpp` | **90.23 %** (157/174) | 28.74 % (50/174) |
 | All 15 TitleBar source files | **81.03 %** (773/954) | 23.69 % (226/954) |

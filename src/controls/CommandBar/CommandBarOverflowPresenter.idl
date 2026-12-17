@@ -1,0 +1,15 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/controls/ItemsControl/ItemsControl.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [default_interface]
+    unsealed runtimeclass CommandBarOverflowPresenter
+        : Microsoft.UI.Xaml.Controls.ItemsControl
+    {
+        [method_name("CreateInstance")] CommandBarOverflowPresenter();
+    };
+}

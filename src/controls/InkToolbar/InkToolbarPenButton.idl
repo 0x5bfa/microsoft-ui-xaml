@@ -1,0 +1,30 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/InkToolbar/InkToolbarToolButton.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [MUX_PREVIEW]
+    [constructor_name("Microsoft.UI.Xaml.Controls.IInkToolbarPenButtonFactory")]
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    [MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
+    unsealed runtimeclass InkToolbarPenButton
+        : Microsoft.UI.Xaml.Controls.InkToolbarToolButton
+    {
+        Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.Media.Brush> Palette;
+        Double MinStrokeWidth;
+        Double MaxStrokeWidth;
+        Microsoft.UI.Xaml.Media.Brush SelectedBrush{ get; };
+        Int32 SelectedBrushIndex;
+        Double SelectedStrokeWidth;
+        static Microsoft.UI.Xaml.DependencyProperty PaletteProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty MinStrokeWidthProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty MaxStrokeWidthProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SelectedBrushProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SelectedBrushIndexProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SelectedStrokeWidthProperty{ get; };
+    };
+}

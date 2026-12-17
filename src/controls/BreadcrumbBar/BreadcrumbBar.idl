@@ -1,0 +1,32 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/controls/BreadcrumbBar/BreadcrumbBarItem.idl";
+import "src/controls/BreadcrumbBar/BreadcrumbBarItemClickedEventArgs.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+// WinMD include "BreadcrumbBarItemClickedEventArgs.idl"
+
+// WinMD include "BreadcrumbBarItem.idl"
+
+[MUX_PUBLIC]
+[webhosthidden]
+[MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+[MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
+unsealed runtimeclass BreadcrumbBar : Microsoft.UI.Xaml.Controls.Control
+{
+    BreadcrumbBar();
+
+    Object ItemsSource{ get; set; };
+    Object ItemTemplate{ get; set; };
+
+    event Windows.Foundation.TypedEventHandler<BreadcrumbBar, BreadcrumbBarItemClickedEventArgs> ItemClicked;
+
+    static Microsoft.UI.Xaml.DependencyProperty ItemsSourceProperty{ get; };
+    static Microsoft.UI.Xaml.DependencyProperty ItemTemplateProperty{ get; };
+}
+
+}

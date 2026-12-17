@@ -1,0 +1,29 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/ContentControl/ContentControl.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass ToolTip
+        : Microsoft.UI.Xaml.Controls.ContentControl
+    {
+        [method_name("CreateInstance")] ToolTip();
+        Double HorizontalOffset;
+        Boolean IsOpen;
+        Microsoft.UI.Xaml.Controls.Primitives.PlacementMode Placement;
+        Microsoft.UI.Xaml.UIElement PlacementTarget;
+        Windows.Foundation.IReference<Windows.Foundation.Rect> PlacementRect;
+        Double VerticalOffset;
+        Microsoft.UI.Xaml.Controls.Primitives.ToolTipTemplateSettings TemplateSettings{ get; };
+        event Microsoft.UI.Xaml.RoutedEventHandler Closed;
+        event Microsoft.UI.Xaml.RoutedEventHandler Opened;
+        static Microsoft.UI.Xaml.DependencyProperty HorizontalOffsetProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsOpenProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty PlacementProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty PlacementTargetProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty PlacementRectProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty VerticalOffsetProperty{ get; };
+    };
+}

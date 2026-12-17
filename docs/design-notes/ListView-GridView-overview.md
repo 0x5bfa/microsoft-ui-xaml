@@ -259,16 +259,16 @@ Inside the ListView / GridView control templates, we have four key nested elemen
 This list is not exhaustive.
 
 Core control code:
-- src/xaml/Microsoft.UI.Xaml.Controls/GridView/GridViewItemChrome.h
+- src/controls/GridView/GridViewItemChrome.h
 - src/controls/ItemsControl/ItemsControl.h
 - src/controls/ItemsPresenter/ItemsPresenter.h
 - src/controls/ItemsStackPanel/ItemsStackPanel.h
 - src/controls/ListViewBaseItem/ListViewBaseItem.h
 - src/controls/ListViewBaseItemChrome/ListViewBaseItemChrome.h
 - src/controls/ListViewBaseItem/ListViewBaseItemSecondaryChrome.h
-- src/xaml/Microsoft.UI.Xaml.Controls/ListView/ListViewItemChrome.h
-- src/xaml/Microsoft.UI.Xaml.Controls/ItemsControl/ItemsControl.cpp
-- src/xaml/Microsoft.UI.Xaml.Controls/ItemsPresenter/ItemsPresenter.cpp
+- src/controls/ListView/ListViewItemChrome.h
+- src/controls/ItemsControl/ItemsControl.cpp
+- src/controls/ItemsPresenter/ItemsPresenter.cpp
 - src/controls/ItemsStackPanel/ItemsStackPanel.cpp
 - src/controls/ListViewBaseItem/ListViewBaseItem.cpp
 - src/controls/ListViewBaseItemChrome/ListViewBaseItemChrome.cpp
@@ -337,7 +337,7 @@ Test code:
 
 A few files in MUXC as well:
 - Resources:
-  * \src\xaml\Microsoft.UI.Xaml.Controls\GridView\GridViewItem_themeresources.xaml
+  * \src\controls\GridView\GridViewItem_themeresources.xaml
   * \src\controls\CommonStyles\ListViewItem_themeresources
 
 - MuxControlsTestApp test pages:
@@ -356,7 +356,7 @@ A few files in MUXC as well:
 
 # XAML markup resources
 
-Control templates are defined in `dxaml/xcp/dxaml/themes/generic.xaml`, while item styles are in `src/xaml/Microsoft.UI.Xaml.Controls/CommonStyles` for WinUI 3.
+Control templates are defined in `dxaml/xcp/dxaml/themes/generic.xaml`, while item styles are in `src/controls/CommonStyles` for WinUI 3.
 
 
 # Key methods when debugging

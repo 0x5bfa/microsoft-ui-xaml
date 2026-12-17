@@ -1,0 +1,23 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/NavigationView/NavigationViewItemBase/NavigationViewItemBase.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+[MUX_PUBLIC]
+[webhosthidden]
+runtimeclass NavigationViewSelectionChangedEventArgs
+{
+    Object SelectedItem { get; };
+    Boolean IsSettingsSelected { get; };
+
+    [MUX_PUBLIC]
+    {
+        NavigationViewItemBase SelectedItemContainer { get; };
+        Microsoft.UI.Xaml.Media.Animation.NavigationTransitionInfo RecommendedNavigationTransitionInfo { get; };
+    }
+}
+}

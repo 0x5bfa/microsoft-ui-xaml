@@ -1,0 +1,17 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+#pragma once
+
+#include "Input.InputScope.mux.g.h"
+#include "framework/Collections/TrackedVector.h"
+
+namespace winrt::Microsoft::UI::Xaml::Input::implementation
+{
+    struct InputScope : generated::InputScopeT<InputScope>
+    {
+        using List = winrt::Windows::Foundation::Collections::IVector<Input::InputScopeName>;
+        List Names();
+        mux::runtime::tracker_ref<List> names{ tracking };
+    };
+}

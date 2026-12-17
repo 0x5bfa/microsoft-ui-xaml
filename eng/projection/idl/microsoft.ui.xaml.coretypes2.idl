@@ -563,7 +563,7 @@ namespace Microsoft.UI.Xaml
         Double Value;
         Microsoft.UI.Xaml.GridUnitType GridUnitType;
     };
-#include "../../../src/xaml/Microsoft.UI.Xaml/GridLengthHelper/GridLengthHelper.idl"
+#include "../../../src/framework/Layout/GridLengthHelper/GridLengthHelper.idl"
 }
 namespace Microsoft.UI.Xaml.Markup
 {
@@ -711,213 +711,213 @@ namespace Microsoft.UI.Xaml
         Object GetService(Windows.UI.Xaml.Interop.TypeName type);
     };
 
-#include "../../../src/xaml/Microsoft.UI.Xaml/BindingFailedEventArgs/BindingFailedEventArgs.idl"
+#include "../../../src/data/Binding/BindingFailedEventArgs/BindingFailedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml/DebugSettings/DebugSettings.idl"
+#include "../../../src/runtime/diagnostics/DebugSettings/DebugSettings.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml/ElementSoundPlayer/ElementSoundPlayer.idl"
+#include "../../../src/media/audio/ElementSoundPlayer/ElementSoundPlayer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml/Application/Application.idl"
+#include "../../../src/hosting/Application/Application.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml/FrameworkViewSource/FrameworkViewSource.idl"
+#include "../../../src/hosting/FrameworkView/FrameworkViewSource/FrameworkViewSource.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml/LaunchActivatedEventArgs/LaunchActivatedEventArgs.idl"
+#include "../../../src/hosting/Application/LaunchActivatedEventArgs/LaunchActivatedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml/PointHelper/PointHelper.idl"
+#include "../../../src/framework/Layout/PointHelper/PointHelper.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml/RectHelper/RectHelper.idl"
+#include "../../../src/framework/Layout/RectHelper/RectHelper.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml/SizeHelper/SizeHelper.idl"
+#include "../../../src/framework/Layout/SizeHelper/SizeHelper.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml/Window/Window.idl"
+#include "../../../src/hosting/Window/Window.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml/WindowActivatedEventArgs/WindowActivatedEventArgs.idl"
+#include "../../../src/hosting/Window/WindowActivatedEventArgs/WindowActivatedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml/WindowCreatedEventArgs/WindowCreatedEventArgs.idl"
+#include "../../../src/hosting/Window/WindowCreatedEventArgs/WindowCreatedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml/WindowEventArgs/WindowEventArgs.idl"
+#include "../../../src/hosting/Window/WindowEventArgs/WindowEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml/WindowSizeChangedEventArgs/WindowSizeChangedEventArgs.idl"
+#include "../../../src/hosting/Window/WindowSizeChangedEventArgs/WindowSizeChangedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml/WindowVisibilityChangedEventArgs/WindowVisibilityChangedEventArgs.idl"
+#include "../../../src/hosting/Window/WindowVisibilityChangedEventArgs/WindowVisibilityChangedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml/XamlResourceReferenceFailedEventArgs/XamlResourceReferenceFailedEventArgs.idl"
+#include "../../../src/framework/ResourceDictionary/XamlResourceReferenceFailedEventArgs/XamlResourceReferenceFailedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml/VisualStateManager/VisualStateManager.idl"
+#include "../../../src/framework/VisualStateManager/VisualStateManager.idl"
 
 }
 namespace Microsoft.UI.Xaml.Resources
 {
-#include "../../../src/xaml/Microsoft.UI.Xaml.Resources/CustomXamlResourceLoader/CustomXamlResourceLoader.idl"
+#include "../../../src/framework/ResourceLoader/CustomXamlResourceLoader/CustomXamlResourceLoader.idl"
 
 }
 namespace Microsoft.UI.Xaml.Media
 {
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media/GeometryCollection/GeometryCollection.idl"
+#include "../../../src/media/GeometryCollection/GeometryCollection.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media/GradientStopCollection/GradientStopCollection.idl"
+#include "../../../src/media/GradientStopCollection/GradientStopCollection.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media/LoadedImageSourceLoadCompletedEventArgs/LoadedImageSourceLoadCompletedEventArgs.idl"
+#include "../../../src/media/LoadedImageSourceLoadCompletedEventArgs/LoadedImageSourceLoadCompletedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media/LoadedImageSurface/LoadedImageSurface.idl"
+#include "../../../src/media/LoadedImageSurface/LoadedImageSurface.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media/PathFigureCollection/PathFigureCollection.idl"
+#include "../../../src/media/PathFigureCollection/PathFigureCollection.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media/PathSegmentCollection/PathSegmentCollection.idl"
+#include "../../../src/media/PathSegmentCollection/PathSegmentCollection.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media/GradientStop/GradientStop.idl"
+#include "../../../src/media/GradientStop/GradientStop.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media/PathFigure/PathFigure.idl"
+#include "../../../src/media/PathFigure/PathFigure.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media/ArcSegment/ArcSegment.idl"
+#include "../../../src/media/ArcSegment/ArcSegment.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media/BezierSegment/BezierSegment.idl"
+#include "../../../src/media/BezierSegment/BezierSegment.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media/EllipseGeometry/EllipseGeometry.idl"
+#include "../../../src/media/EllipseGeometry/EllipseGeometry.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media/GeometryGroup/GeometryGroup.idl"
+#include "../../../src/media/GeometryGroup/GeometryGroup.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media/GradientBrush/GradientBrush.idl"
+#include "../../../src/media/GradientBrush/GradientBrush.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media/LineGeometry/LineGeometry.idl"
+#include "../../../src/media/LineGeometry/LineGeometry.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media/LineSegment/LineSegment.idl"
+#include "../../../src/media/LineSegment/LineSegment.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media/PathGeometry/PathGeometry.idl"
+#include "../../../src/media/PathGeometry/PathGeometry.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media/PolyBezierSegment/PolyBezierSegment.idl"
+#include "../../../src/media/PolyBezierSegment/PolyBezierSegment.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media/PolyLineSegment/PolyLineSegment.idl"
+#include "../../../src/media/PolyLineSegment/PolyLineSegment.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media/PolyQuadraticBezierSegment/PolyQuadraticBezierSegment.idl"
+#include "../../../src/media/PolyQuadraticBezierSegment/PolyQuadraticBezierSegment.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media/QuadraticBezierSegment/QuadraticBezierSegment.idl"
+#include "../../../src/media/QuadraticBezierSegment/QuadraticBezierSegment.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media/TileBrush/TileBrush.idl"
+#include "../../../src/media/TileBrush/TileBrush.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media/XamlCompositionBrushBase/XamlCompositionBrushBase.idl"
+#include "../../../src/media/XamlCompositionBrushBase/XamlCompositionBrushBase.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml/ImageBrush/ImageBrush.idl"
+#include "../../../src/media/brushes/ImageBrush/ImageBrush.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media/LinearGradientBrush/LinearGradientBrush.idl"
+#include "../../../src/media/LinearGradientBrush/LinearGradientBrush.idl"
 
 }
 namespace Microsoft.UI.Xaml.Media.Animation
 {
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/ColorKeyFrameCollection/ColorKeyFrameCollection.idl"
+#include "../../../src/media/animation/ColorKeyFrameCollection/ColorKeyFrameCollection.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/ConnectedAnimation/ConnectedAnimation.idl"
+#include "../../../src/media/animation/ConnectedAnimation/ConnectedAnimation.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/ConnectedAnimationConfiguration/ConnectedAnimationConfiguration.idl"
+#include "../../../src/media/animation/ConnectedAnimationConfiguration/ConnectedAnimationConfiguration.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/ConnectedAnimationService/ConnectedAnimationService.idl"
+#include "../../../src/media/animation/ConnectedAnimationService/ConnectedAnimationService.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/PointKeyFrameCollection/PointKeyFrameCollection.idl"
+#include "../../../src/media/animation/PointKeyFrameCollection/PointKeyFrameCollection.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/BasicConnectedAnimationConfiguration/BasicConnectedAnimationConfiguration.idl"
+#include "../../../src/media/animation/BasicConnectedAnimationConfiguration/BasicConnectedAnimationConfiguration.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/ColorKeyFrame/ColorKeyFrame.idl"
+#include "../../../src/media/animation/ColorKeyFrame/ColorKeyFrame.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/DirectConnectedAnimationConfiguration/DirectConnectedAnimationConfiguration.idl"
+#include "../../../src/media/animation/DirectConnectedAnimationConfiguration/DirectConnectedAnimationConfiguration.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/GravityConnectedAnimationConfiguration/GravityConnectedAnimationConfiguration.idl"
+#include "../../../src/media/animation/GravityConnectedAnimationConfiguration/GravityConnectedAnimationConfiguration.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/PointKeyFrame/PointKeyFrame.idl"
+#include "../../../src/media/animation/PointKeyFrame/PointKeyFrame.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/ColorAnimationUsingKeyFrames/ColorAnimationUsingKeyFrames.idl"
+#include "../../../src/media/animation/ColorAnimationUsingKeyFrames/ColorAnimationUsingKeyFrames.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/DiscreteColorKeyFrame/DiscreteColorKeyFrame.idl"
+#include "../../../src/media/animation/DiscreteColorKeyFrame/DiscreteColorKeyFrame.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/DiscretePointKeyFrame/DiscretePointKeyFrame.idl"
+#include "../../../src/media/animation/DiscretePointKeyFrame/DiscretePointKeyFrame.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/DragItemThemeAnimation/DragItemThemeAnimation.idl"
+#include "../../../src/media/animation/DragItemThemeAnimation/DragItemThemeAnimation.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/DragOverThemeAnimation/DragOverThemeAnimation.idl"
+#include "../../../src/media/animation/DragOverThemeAnimation/DragOverThemeAnimation.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/DrillInThemeAnimation/DrillInThemeAnimation.idl"
+#include "../../../src/media/animation/DrillInThemeAnimation/DrillInThemeAnimation.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/DrillOutThemeAnimation/DrillOutThemeAnimation.idl"
+#include "../../../src/media/animation/DrillOutThemeAnimation/DrillOutThemeAnimation.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/DropTargetItemThemeAnimation/DropTargetItemThemeAnimation.idl"
+#include "../../../src/media/animation/DropTargetItemThemeAnimation/DropTargetItemThemeAnimation.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/EasingColorKeyFrame/EasingColorKeyFrame.idl"
+#include "../../../src/media/animation/EasingColorKeyFrame/EasingColorKeyFrame.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/EasingPointKeyFrame/EasingPointKeyFrame.idl"
+#include "../../../src/media/animation/EasingPointKeyFrame/EasingPointKeyFrame.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/FadeInThemeAnimation/FadeInThemeAnimation.idl"
+#include "../../../src/media/animation/FadeInThemeAnimation/FadeInThemeAnimation.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/FadeOutThemeAnimation/FadeOutThemeAnimation.idl"
+#include "../../../src/media/animation/FadeOutThemeAnimation/FadeOutThemeAnimation.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/LinearColorKeyFrame/LinearColorKeyFrame.idl"
+#include "../../../src/media/animation/LinearColorKeyFrame/LinearColorKeyFrame.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/LinearPointKeyFrame/LinearPointKeyFrame.idl"
+#include "../../../src/media/animation/LinearPointKeyFrame/LinearPointKeyFrame.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/PointAnimationUsingKeyFrames/PointAnimationUsingKeyFrames.idl"
+#include "../../../src/media/animation/PointAnimationUsingKeyFrames/PointAnimationUsingKeyFrames.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/PointerDownThemeAnimation/PointerDownThemeAnimation.idl"
+#include "../../../src/media/animation/PointerDownThemeAnimation/PointerDownThemeAnimation.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/PointerUpThemeAnimation/PointerUpThemeAnimation.idl"
+#include "../../../src/media/animation/PointerUpThemeAnimation/PointerUpThemeAnimation.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/PopInThemeAnimation/PopInThemeAnimation.idl"
+#include "../../../src/media/animation/PopInThemeAnimation/PopInThemeAnimation.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/PopOutThemeAnimation/PopOutThemeAnimation.idl"
+#include "../../../src/media/animation/PopOutThemeAnimation/PopOutThemeAnimation.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/RepositionThemeAnimation/RepositionThemeAnimation.idl"
+#include "../../../src/media/animation/RepositionThemeAnimation/RepositionThemeAnimation.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/SplineColorKeyFrame/SplineColorKeyFrame.idl"
+#include "../../../src/media/animation/SplineColorKeyFrame/SplineColorKeyFrame.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/SplinePointKeyFrame/SplinePointKeyFrame.idl"
+#include "../../../src/media/animation/SplinePointKeyFrame/SplinePointKeyFrame.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/SplitCloseThemeAnimation/SplitCloseThemeAnimation.idl"
+#include "../../../src/media/animation/SplitCloseThemeAnimation/SplitCloseThemeAnimation.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/SplitOpenThemeAnimation/SplitOpenThemeAnimation.idl"
+#include "../../../src/media/animation/SplitOpenThemeAnimation/SplitOpenThemeAnimation.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/SwipeBackThemeAnimation/SwipeBackThemeAnimation.idl"
+#include "../../../src/media/animation/SwipeBackThemeAnimation/SwipeBackThemeAnimation.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Animation/SwipeHintThemeAnimation/SwipeHintThemeAnimation.idl"
+#include "../../../src/media/animation/SwipeHintThemeAnimation/SwipeHintThemeAnimation.idl"
 
 }
 namespace Microsoft.UI.Xaml.Input
 {
-#include "../../../src/xaml/Microsoft.UI.Xaml.Input/FindNextElementOptions/FindNextElementOptions.idl"
+#include "../../../src/input/FindNextElementOptions/FindNextElementOptions.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Input/FocusManager/FocusManager.idl"
+#include "../../../src/input/FocusManager/FocusManager.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Input/FocusManagerGotFocusEventArgs/FocusManagerGotFocusEventArgs.idl"
+#include "../../../src/input/FocusManagerGotFocusEventArgs/FocusManagerGotFocusEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Input/FocusManagerLostFocusEventArgs/FocusManagerLostFocusEventArgs.idl"
+#include "../../../src/input/FocusManagerLostFocusEventArgs/FocusManagerLostFocusEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Input/FocusMovementResult/FocusMovementResult.idl"
+#include "../../../src/input/FocusMovementResult/FocusMovementResult.idl"
 
 }
 namespace Microsoft.UI.Xaml.Shapes
 {
-#include "../../../src/xaml/Microsoft.UI.Xaml.Shapes/Shape/Shape.idl"
+#include "../../../src/shapes/Shape/Shape.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Shapes/Ellipse/Ellipse.idl"
+#include "../../../src/shapes/Ellipse/Ellipse.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Shapes/Line/Line.idl"
+#include "../../../src/shapes/Line/Line.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Shapes/Path/Path.idl"
+#include "../../../src/shapes/Path/Path.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Shapes/Polygon/Polygon.idl"
+#include "../../../src/shapes/Polygon/Polygon.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Shapes/Polyline/Polyline.idl"
+#include "../../../src/shapes/Polyline/Polyline.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Shapes/Rectangle/Rectangle.idl"
+#include "../../../src/shapes/Rectangle/Rectangle.idl"
 
 }
 namespace Microsoft.UI.Xaml.Media.Imaging
 {
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Imaging/SvgImageSource/SvgImageSourceFailedEventArgs.idl"
+#include "../../../src/media/imaging/SvgImageSource/SvgImageSourceFailedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Imaging/SvgImageSourceOpenedEventArgs/SvgImageSourceOpenedEventArgs.idl"
+#include "../../../src/media/imaging/SvgImageSourceOpenedEventArgs/SvgImageSourceOpenedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Imaging/XamlRenderingBackgroundTask/XamlRenderingBackgroundTask.idl"
+#include "../../../src/rendering/XamlRenderingBackgroundTask/XamlRenderingBackgroundTask.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Imaging/SoftwareBitmapSource/SoftwareBitmapSource.idl"
+#include "../../../src/media/imaging/SoftwareBitmapSource/SoftwareBitmapSource.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Imaging/SvgImageSource/SvgImageSource.idl"
+#include "../../../src/media/imaging/SvgImageSource/SvgImageSource.idl"
 
 }
 namespace Microsoft.UI.Xaml.Automation.Provider
@@ -1028,26 +1028,26 @@ namespace Microsoft.UI.Xaml.Data
         Windows.Foundation.Collections.IIterable<Object> GetErrors(String propertyName);
     };
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Data/DataErrorsChangedEventArgs/DataErrorsChangedEventArgs.idl"
+#include "../../../src/data/DataErrorsChangedEventArgs/DataErrorsChangedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Data/CollectionViewSource/FilterEventArgs.idl"
+#include "../../../src/data/CollectionViewSource/FilterEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Data/ItemIndexRange/ItemIndexRange.idl"
+#include "../../../src/data/ItemIndexRange/ItemIndexRange.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Data/CollectionViewSource/CollectionViewSource.idl"
+#include "../../../src/data/CollectionViewSource/CollectionViewSource.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Data/GroupDescription/GroupDescription.idl"
+#include "../../../src/data/GroupDescription/GroupDescription.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Data/SortDescription/SortDescription.idl"
+#include "../../../src/data/SortDescription/SortDescription.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Data/PropertyGroupDescription/PropertyGroupDescription.idl"
+#include "../../../src/data/PropertyGroupDescription/PropertyGroupDescription.idl"
 
 }
 namespace Microsoft.UI.Xaml.Media.Media3D
 {
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Media3D/CompositeTransform3D/CompositeTransform3D.idl"
+#include "../../../src/media/transforms/CompositeTransform3D/CompositeTransform3D.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media.Media3D/PerspectiveTransform3D/PerspectiveTransform3D.idl"
+#include "../../../src/media/transforms/PerspectiveTransform3D/PerspectiveTransform3D.idl"
 
 }
 namespace Microsoft.UI.Xaml.Markup
@@ -1159,37 +1159,37 @@ namespace Microsoft.UI.Xaml.Markup
         Windows.UI.Xaml.Interop.TypeName Resolve(String qualifiedTypeName);
     };
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Markup/MarkupExtension/MarkupExtension.idl"
+#include "../../../src/markup/MarkupExtension/MarkupExtension.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Markup/ProvideValueTargetProperty/ProvideValueTargetProperty.idl"
+#include "../../../src/markup/ProvideValueTargetProperty/ProvideValueTargetProperty.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Markup/XamlBinaryWriter/XamlBinaryWriter.idl"
+#include "../../../src/markup/XamlBinaryWriter/XamlBinaryWriter.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Markup/XamlBindingHelper/XamlBindingHelper.idl"
+#include "../../../src/markup/XamlBindingHelper/XamlBindingHelper.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Markup/XamlMarkupHelper/XamlMarkupHelper.idl"
+#include "../../../src/markup/XamlMarkupHelper/XamlMarkupHelper.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Markup/XamlReader/XamlReader.idl"
+#include "../../../src/markup/XamlReader/XamlReader.idl"
 
 }
 namespace Microsoft.UI.Xaml.Hosting
 {
-#include "../../../src/xaml/Microsoft.UI.Xaml.Hosting/DesktopWindowXamlSource/DesktopWindowXamlSource.idl"
+#include "../../../src/hosting/DesktopWindowXamlSource/DesktopWindowXamlSource.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Hosting/DesktopWindowXamlSourceGotFocusEventArgs/DesktopWindowXamlSourceGotFocusEventArgs.idl"
+#include "../../../src/hosting/DesktopWindowXamlSource/DesktopWindowXamlSourceGotFocusEventArgs/DesktopWindowXamlSourceGotFocusEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Hosting/DesktopWindowXamlSourceTakeFocusRequestedEventArgs/DesktopWindowXamlSourceTakeFocusRequestedEventArgs.idl"
+#include "../../../src/hosting/DesktopWindowXamlSource/DesktopWindowXamlSourceTakeFocusRequestedEventArgs/DesktopWindowXamlSourceTakeFocusRequestedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media/WindowsXamlManager/WindowsXamlManager.idl"
+#include "../../../src/hosting/WindowsXamlManager/WindowsXamlManager.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Hosting/XamlSourceFocusNavigationRequest/XamlSourceFocusNavigationRequest.idl"
+#include "../../../src/hosting/DesktopWindowXamlSource/XamlSourceFocusNavigationRequest/XamlSourceFocusNavigationRequest.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Hosting/XamlSourceFocusNavigationResult/XamlSourceFocusNavigationResult.idl"
+#include "../../../src/hosting/DesktopWindowXamlSource/XamlSourceFocusNavigationResult/XamlSourceFocusNavigationResult.idl"
 
 }
 namespace Microsoft.UI.Xaml.Settings
 {
-#include "../../../src/xaml/Microsoft.UI.Xaml.Settings/XamlOptionalChanges/XamlOptionalChanges.idl"
+#include "../../../src/framework/XamlOptionalChanges/XamlOptionalChanges.idl"
 
 }
 

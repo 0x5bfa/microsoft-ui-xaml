@@ -54,7 +54,7 @@
 #include <set>
 // The PCH contains projections and shared support only. Implementation
 // headers belong to the source files that actually consume them.
-#include "xaml/Microsoft.UI.Xaml/DependencyProperty/Property.h"
+#include "framework/DependencyProperty/Property.h"
 #include "core/lifetime/Lifetime.h"
 
 namespace mux::runtime

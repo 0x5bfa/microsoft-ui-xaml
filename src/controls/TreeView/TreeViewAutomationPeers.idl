@@ -1,0 +1,16 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls2.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Automation.Peers
+{
+
+#include "TreeViewListAutomationPeer/TreeViewListAutomationPeer.idl"
+
+#include "TreeViewItemAutomationPeer/TreeViewItemAutomationPeer.idl"
+
+#include "TreeViewItemDataAutomationPeer/TreeViewItemDataAutomationPeer.idl"
+
+}

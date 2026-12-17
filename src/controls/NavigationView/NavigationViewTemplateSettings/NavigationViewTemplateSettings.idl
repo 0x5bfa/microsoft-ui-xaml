@@ -1,0 +1,49 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+[MUX_PUBLIC]
+[webhosthidden]
+unsealed runtimeclass NavigationViewTemplateSettings : Microsoft.UI.Xaml.DependencyObject
+{
+    NavigationViewTemplateSettings();
+
+    [MUX_DEFAULT_VALUE("0.0")]
+    Double TopPadding { get; };
+    [MUX_DEFAULT_VALUE("winrt::Visibility::Collapsed")]
+    Microsoft.UI.Xaml.Visibility OverflowButtonVisibility { get; };
+    [MUX_DEFAULT_VALUE("winrt::Visibility::Visible")]
+    Microsoft.UI.Xaml.Visibility PaneToggleButtonVisibility { get; };
+    [MUX_DEFAULT_VALUE("winrt::Visibility::Collapsed")]
+    Microsoft.UI.Xaml.Visibility BackButtonVisibility { get; };
+    [MUX_DEFAULT_VALUE("winrt::Visibility::Collapsed")]
+    Microsoft.UI.Xaml.Visibility TopPaneVisibility { get; };
+    [MUX_DEFAULT_VALUE("winrt::Visibility::Visible")]
+    Microsoft.UI.Xaml.Visibility LeftPaneVisibility { get; };
+    Boolean SingleSelectionFollowsFocus { get; };
+    Double PaneToggleButtonWidth{ get; };
+    Double SmallerPaneToggleButtonWidth{ get; };
+
+    static Microsoft.UI.Xaml.DependencyProperty TopPaddingProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty OverflowButtonVisibilityProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty PaneToggleButtonVisibilityProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty BackButtonVisibilityProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty TopPaneVisibilityProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty LeftPaneVisibilityProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty SingleSelectionFollowsFocusProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty PaneToggleButtonWidthProperty{ get; };
+    static Microsoft.UI.Xaml.DependencyProperty SmallerPaneToggleButtonWidthProperty{ get; };
+
+    [MUX_PUBLIC_V4]
+    {
+        [MUX_DEFAULT_VALUE("320.0")]
+        Double OpenPaneLength{ get; };
+
+        static Microsoft.UI.Xaml.DependencyProperty OpenPaneLengthProperty{ get; };
+    }
+}
+}

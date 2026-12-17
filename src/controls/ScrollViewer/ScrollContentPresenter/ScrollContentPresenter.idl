@@ -1,0 +1,42 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/controls/ContentPresenter/ContentPresenter.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass ScrollContentPresenter
+        : Microsoft.UI.Xaml.Controls.ContentPresenter
+    {
+        ScrollContentPresenter();
+        Boolean CanVerticallyScroll;
+        Boolean CanHorizontallyScroll;
+        Double ExtentWidth{ get; };
+        Double ExtentHeight{ get; };
+        Double ViewportWidth{ get; };
+        Double ViewportHeight{ get; };
+        Double HorizontalOffset{ get; };
+        Double VerticalOffset{ get; };
+        Object ScrollOwner;
+        Boolean CanContentRenderOutsideBounds;
+        Boolean SizesContentToTemplatedParent;
+        void LineUp();
+        void LineDown();
+        void LineLeft();
+        void LineRight();
+        void PageUp();
+        void PageDown();
+        void PageLeft();
+        void PageRight();
+        void MouseWheelUp();
+        void MouseWheelDown();
+        void MouseWheelLeft();
+        void MouseWheelRight();
+        void SetHorizontalOffset(Double offset);
+        void SetVerticalOffset(Double offset);
+        Windows.Foundation.Rect MakeVisible(Microsoft.UI.Xaml.UIElement visual, Windows.Foundation.Rect rectangle);
+        static Microsoft.UI.Xaml.DependencyProperty CanContentRenderOutsideBoundsProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SizesContentToTemplatedParentProperty{ get; };
+    };
+}

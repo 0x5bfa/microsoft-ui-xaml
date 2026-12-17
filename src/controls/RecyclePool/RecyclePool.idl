@@ -1,0 +1,32 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+[MUX_PREVIEW]
+[webhosthidden]
+[MUX_OVERRIDE_ENSURE_PROPERTIES]
+unsealed runtimeclass RecyclePool
+{
+    RecyclePool();
+
+    [method_name("PutElement")]
+    void PutElement(Microsoft.UI.Xaml.UIElement element, String key);
+    [method_name("PutElementWithOwner")]
+    void PutElement(Microsoft.UI.Xaml.UIElement element, String key, Microsoft.UI.Xaml.UIElement owner);
+    [method_name("TryGetElement")]
+    Microsoft.UI.Xaml.UIElement TryGetElement(String key);
+    [method_name("TryGetElementWithOwner")]
+    Microsoft.UI.Xaml.UIElement TryGetElement(String key, Microsoft.UI.Xaml.UIElement owner);
+
+    static Microsoft.UI.Xaml.DependencyProperty PoolInstanceProperty{ get; };
+    static RecyclePool GetPoolInstance(Microsoft.UI.Xaml.DataTemplate dataTemplate);
+    static void SetPoolInstance(Microsoft.UI.Xaml.DataTemplate dataTemplate, RecyclePool value);
+
+    overridable void PutElementCore(Microsoft.UI.Xaml.UIElement element, String key, Microsoft.UI.Xaml.UIElement owner);
+    overridable Microsoft.UI.Xaml.UIElement TryGetElementCore(String key, Microsoft.UI.Xaml.UIElement owner);
+}
+}

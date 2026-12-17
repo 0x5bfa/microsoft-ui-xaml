@@ -1,0 +1,24 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/SwipeControl/SwipeControl.idl";
+import "src/controls/SwipeControl/SwipeItem.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+[MUX_PUBLIC]
+[webhosthidden]
+[MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
+unsealed runtimeclass SwipeItems : Microsoft.UI.Xaml.DependencyObject, Windows.Foundation.Collections.IVector<SwipeItem>
+{
+    SwipeItems();
+
+    [MUX_DEFAULT_VALUE("winrt::SwipeMode::Reveal")]
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    SwipeMode Mode { get; set; };
+
+    static Microsoft.UI.Xaml.DependencyProperty ModeProperty { get; };
+}
+}

@@ -1,0 +1,31 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/Image/Image.idl";
+import "src/controls/RatingControl/RatingItemInfo/RatingItemInfo.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+[MUX_PUBLIC]
+[webhosthidden]
+unsealed runtimeclass RatingItemImageInfo : RatingItemInfo
+{
+    RatingItemImageInfo();
+
+    Microsoft.UI.Xaml.Media.ImageSource DisabledImage { get; set; };
+    Microsoft.UI.Xaml.Media.ImageSource Image { get; set; };
+    Microsoft.UI.Xaml.Media.ImageSource PlaceholderImage { get; set; };
+    Microsoft.UI.Xaml.Media.ImageSource PointerOverImage { get; set; };
+    Microsoft.UI.Xaml.Media.ImageSource PointerOverPlaceholderImage { get; set; };
+    Microsoft.UI.Xaml.Media.ImageSource UnsetImage { get; set; };
+
+    static Microsoft.UI.Xaml.DependencyProperty DisabledImageProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty ImageProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty PlaceholderImageProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty PointerOverImageProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty PointerOverPlaceholderImageProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty UnsetImageProperty { get; };
+}
+}

@@ -1,0 +1,36 @@
+﻿// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls2.idl";
+import "src/controls/MenuFlyout/MenuFlyoutItem.idl";
+import "src/controls/MenuFlyout/MenuFlyoutSubItem.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+
+[MUX_PUBLIC]
+[webhosthidden]
+[MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+[MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
+unsealed runtimeclass RadioMenuFlyoutItem : Microsoft.UI.Xaml.Controls.MenuFlyoutItem
+{
+    RadioMenuFlyoutItem();
+
+    Boolean IsChecked;
+    String GroupName;
+
+    static Microsoft.UI.Xaml.DependencyProperty IsCheckedProperty{ get; };
+    static Microsoft.UI.Xaml.DependencyProperty GroupNameProperty{ get; };
+
+    [MUX_PUBLIC_V2]
+    {
+        [MUX_DEFAULT_VALUE("false")]
+        [MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnAreCheckStatesEnabledPropertyChanged")]
+        static Microsoft.UI.Xaml.DependencyProperty AreCheckStatesEnabledProperty{ get; };
+        static void SetAreCheckStatesEnabled(Microsoft.UI.Xaml.Controls.MenuFlyoutSubItem object, Boolean value);
+        static Boolean GetAreCheckStatesEnabled(Microsoft.UI.Xaml.Controls.MenuFlyoutSubItem object);
+    }
+}
+
+}

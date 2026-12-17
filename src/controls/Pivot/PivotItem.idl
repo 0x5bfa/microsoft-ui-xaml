@@ -1,0 +1,16 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/controls/ContentControl/ContentControl.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass PivotItem
+        : Microsoft.UI.Xaml.Controls.ContentControl
+    {
+        [method_name("CreateInstance")] PivotItem();
+        Object Header;
+        static Microsoft.UI.Xaml.DependencyProperty HeaderProperty{ get; };
+    };
+}

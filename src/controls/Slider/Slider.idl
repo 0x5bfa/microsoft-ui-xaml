@@ -1,0 +1,44 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass Slider
+        : Microsoft.UI.Xaml.Controls.Primitives.RangeBase
+    {
+        [method_name("CreateInstance")] Slider();
+        Double IntermediateValue;
+        Double StepFrequency;
+        Microsoft.UI.Xaml.Controls.Primitives.SliderSnapsTo SnapsTo;
+        Double TickFrequency;
+        Microsoft.UI.Xaml.Controls.Primitives.TickPlacement TickPlacement;
+        Microsoft.UI.Xaml.Controls.Orientation Orientation;
+        Boolean IsDirectionReversed;
+        Boolean IsThumbToolTipEnabled;
+        Microsoft.UI.Xaml.Data.IValueConverter ThumbToolTipValueConverter;
+        Object Header;
+        Microsoft.UI.Xaml.DataTemplate HeaderTemplate;
+        static Microsoft.UI.Xaml.DependencyProperty IntermediateValueProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty StepFrequencyProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SnapsToProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty TickFrequencyProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty TickPlacementProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty OrientationProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsDirectionReversedProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsThumbToolTipEnabledProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ThumbToolTipValueConverterProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty HeaderProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty HeaderTemplateProperty{ get; };
+
+        [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        [feature(Feature_HeaderPlacement)]
+        [static_name("Microsoft.UI.Xaml.Controls.ISliderStaticsFeature_HeaderPlacement")]
+        [interface_name("Microsoft.UI.Xaml.Controls.ISliderFeature_HeaderPlacement")]
+        {
+            Microsoft.UI.Xaml.Controls.ControlHeaderPlacement HeaderPlacement;
+            static Microsoft.UI.Xaml.DependencyProperty HeaderPlacementProperty{ get; };
+        }
+    };
+}

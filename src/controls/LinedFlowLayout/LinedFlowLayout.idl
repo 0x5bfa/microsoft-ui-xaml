@@ -1,0 +1,47 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/ItemsRepeater/ItemsRepeater.idl";
+import "src/controls/LinedFlowLayout/LinedFlowLayoutItemsInfoRequestedEventArgs.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+[MUX_PUBLIC_V5]
+[webhosthidden]
+[MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+[MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
+unsealed runtimeclass LinedFlowLayout : VirtualizingLayout
+{
+    LinedFlowLayout();
+
+    event Windows.Foundation.TypedEventHandler<LinedFlowLayout, LinedFlowLayoutItemsInfoRequestedEventArgs> ItemsInfoRequested;
+    event Windows.Foundation.TypedEventHandler<LinedFlowLayout, Object> ItemsUnlocked;
+
+    [MUX_DEFAULT_VALUE("LinedFlowLayout::s_defaultItemsJustification")]
+    LinedFlowLayoutItemsJustification ItemsJustification{ get; set; };
+    [MUX_DEFAULT_VALUE("LinedFlowLayout::s_defaultItemsStretch")]
+    LinedFlowLayoutItemsStretch ItemsStretch{ get; set; };
+    [MUX_DEFAULT_VALUE("LinedFlowLayout::s_defaultMinItemSpacing")]
+    Double MinItemSpacing{ get; set; };
+    [MUX_DEFAULT_VALUE("LinedFlowLayout::s_defaultLineSpacing")]
+    Double LineSpacing{ get; set; };
+    [MUX_DEFAULT_VALUE("LinedFlowLayout::s_defaultLineHeight")]
+    Double LineHeight{ get; set; };
+    [MUX_DEFAULT_VALUE("LinedFlowLayout::s_defaultActualLineHeight")]
+    Double ActualLineHeight{ get; };
+    Int32 RequestedRangeStartIndex{ get; };
+    Int32 RequestedRangeLength{ get; };
+
+    void InvalidateItemsInfo();
+    Int32 LockItemToLine(Int32 itemIndex);
+
+    static Microsoft.UI.Xaml.DependencyProperty ItemsJustificationProperty{ get; };
+    static Microsoft.UI.Xaml.DependencyProperty ItemsStretchProperty{ get; };
+    static Microsoft.UI.Xaml.DependencyProperty MinItemSpacingProperty{ get; };
+    static Microsoft.UI.Xaml.DependencyProperty LineSpacingProperty{ get; };
+    static Microsoft.UI.Xaml.DependencyProperty LineHeightProperty{ get; };
+    static Microsoft.UI.Xaml.DependencyProperty ActualLineHeightProperty{ get; };
+}
+}

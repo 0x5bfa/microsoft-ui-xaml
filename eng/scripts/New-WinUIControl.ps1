@@ -10,8 +10,8 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $root = Join-Path $PSScriptRoot '../..' -Resolve
-$runtime = Join-Path $root 'src/xaml'
-$controlPath = "Microsoft.UI.Xaml.Controls\$Name"
+$runtime = Join-Path $root 'src'
+$controlPath = "controls\$Name"
 $controlDir = Join-Path $runtime $controlPath
 $component = Join-Path $root "eng/projection/components/$Name.json"
 $contracts = Join-Path $root 'eng/build/Controls.props'
@@ -38,7 +38,7 @@ function Add-ProjectItems([string]$Text, [string]$Items) {
 
 $contractItems = @'
   <ItemGroup>
-    <ControlIdl Include="$(WinUIRepository)src\xaml\{0}\{1}.idl" />
+    <ControlIdl Include="$(WinUIRepository)src\{0}\{1}.idl" />
   </ItemGroup>
 '@ -f $controlPath, $Name
 $resourceItems = @'
@@ -93,8 +93,8 @@ $files[(Join-Path $controlDir "$Name.cpp")] = @'
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "xaml/Microsoft.UI.Xaml.Controls/InfoBar/BarResources.h"
-#include "xaml/Microsoft.UI.Xaml.Controls/NEWCONTROL/NEWCONTROL.h"
+#include "controls/InfoBar/BarResources.h"
+#include "controls/NEWCONTROL/NEWCONTROL.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {

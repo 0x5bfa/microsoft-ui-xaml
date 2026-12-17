@@ -1,0 +1,44 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/InkCanvas/InkCanvas.idl";
+import "src/controls/InkCanvas/InkInputConfiguration.idl";
+import "src/controls/InkCanvas/InkInputProcessingConfiguration.idl";
+import "src/controls/InkCanvas/InkStrokeContainer.idl";
+import "src/controls/InkCanvas/InkStrokeInput.idl";
+import "src/controls/InkCanvas/InkStrokesCollectedEventArgs.idl";
+import "src/controls/InkCanvas/InkStrokesErasedEventArgs.idl";
+import "src/controls/InkCanvas/InkSynchronizer.idl";
+import "src/controls/InkCanvas/InkUnprocessedInput.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [MUX_PREVIEW]
+    runtimeclass InkPresenter
+    {
+        Windows.UI.Core.CoreInputDeviceTypes InputDeviceTypes;
+        Boolean IsInputEnabled;
+        void UpdateDefaultDrawingAttributes(Windows.UI.Input.Inking.InkDrawingAttributes drawingAttributes);
+        Windows.UI.Input.Inking.InkDrawingAttributes CopyDefaultDrawingAttributes();
+        void SetPredefinedConfiguration(Windows.UI.Input.Inking.InkPresenterPredefinedConfiguration configuration);
+
+        InkHighContrastAdjustment HighContrastAdjustment;
+
+        InkStrokeContainer StrokeContainer{ get; };
+        InkInputProcessingConfiguration InputProcessingConfiguration{ get; };
+        InkInputConfiguration InputConfiguration{ get; };
+        InkStrokeInput StrokeInput{ get; };
+        InkUnprocessedInput UnprocessedInput{ get; };
+
+        // Switches the presenter into custom-drying mode and returns the InkSynchronizer used to
+        // bracket the app's own rendering of committed strokes (parity with UWP
+        // InkPresenter.ActivateCustomDrying). Must be called before the canvas begins receiving
+        // input, i.e. during page construction or Loaded, before the first layout pass sizes it.
+        InkSynchronizer ActivateCustomDrying();
+
+        event Windows.Foundation.TypedEventHandler<InkPresenter, InkStrokesCollectedEventArgs> StrokesCollected;
+        event Windows.Foundation.TypedEventHandler<InkPresenter, InkStrokesErasedEventArgs> StrokesErased;
+    }
+}

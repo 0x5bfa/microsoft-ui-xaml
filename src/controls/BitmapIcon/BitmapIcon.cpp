@@ -1,0 +1,32 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+#include "Runtime.h"
+#include "controls/BitmapIcon/BitmapIcon.h"
+#include "controls/BitmapIcon/BitmapIconSource.h"
+#include "controls/Image/Image.h"
+
+namespace winrt::Microsoft::UI::Xaml::Controls::implementation
+{
+    void BitmapIcon::prepare()
+    {
+        IconElement::prepare();
+        auto image = child.get().try_as<Controls::Image>();
+        if (!image)
+        {
+            image = Controls::Image();
+            image.Source(Media::Imaging::BitmapImage());
+            set_child(image);
+        }
+        auto brush = Foreground();
+        if (ShowAsMonochrome() && !brush) brush = Media::SolidColorBrush({ 255, 0, 0, 0 });
+        get_self<Image>(image)->tint.set(ShowAsMonochrome() ? brush : nullptr);
+        image.Source().as<Media::Imaging::BitmapImage>().UriSource(UriSource());
+    }
+
+#define WINUI_XAML_BITMAPICON
+#include "controls/BitmapIcon/BitmapIconSource.cpp"
+#undef WINUI_XAML_BITMAPICON
+
+    bool BitmapIcon::DefaultShowAsMonochrome() { return true; }
+}

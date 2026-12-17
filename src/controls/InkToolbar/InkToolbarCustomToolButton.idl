@@ -1,0 +1,18 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/InkToolbar/InkToolbarToolButton.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [MUX_PREVIEW]
+    unsealed runtimeclass InkToolbarCustomToolButton
+        : Microsoft.UI.Xaml.Controls.InkToolbarToolButton
+    {
+        [method_name("CreateInstance")] InkToolbarCustomToolButton();
+        Microsoft.UI.Xaml.UIElement ConfigurationContent;
+        static Microsoft.UI.Xaml.DependencyProperty ConfigurationContentProperty{ get; };
+    };
+}

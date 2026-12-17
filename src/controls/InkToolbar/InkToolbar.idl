@@ -1,0 +1,162 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/controls/InkCanvas/InkCanvas.idl";
+import "src/controls/InkCanvas/InkPresenter.idl";
+import "src/controls/InkToolbar/InkToolbarBallpointPenButton.idl";
+import "src/controls/InkToolbar/InkToolbarCustomPen.idl";
+import "src/controls/InkToolbar/InkToolbarCustomPenButton.idl";
+import "src/controls/InkToolbar/InkToolbarCustomToggleButton.idl";
+import "src/controls/InkToolbar/InkToolbarCustomToolButton.idl";
+import "src/controls/InkToolbar/InkToolbarEraserButton.idl";
+import "src/controls/InkToolbar/InkToolbarFlyoutItem.idl";
+import "src/controls/InkToolbar/InkToolbarHighlighterButton.idl";
+import "src/controls/InkToolbar/InkToolbarIsStencilButtonCheckedChangedEventArgs.idl";
+import "src/controls/InkToolbar/InkToolbarMenuButton.idl";
+import "src/controls/InkToolbar/InkToolbarPenButton.idl";
+import "src/controls/InkToolbar/InkToolbarPenConfigurationControl.idl";
+import "src/controls/InkToolbar/InkToolbarPencilButton.idl";
+import "src/controls/InkToolbar/InkToolbarRulerButton.idl";
+import "src/controls/InkToolbar/InkToolbarStencilButton.idl";
+import "src/controls/InkToolbar/InkToolbarToggleButton.idl";
+import "src/controls/InkToolbar/InkToolbarToolButton.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [MUX_PREVIEW]
+    enum InkToolbarButtonFlyoutPlacement
+    {
+        Auto,
+        Top,
+        Bottom,
+        Left,
+        Right,
+    };
+
+    [MUX_PREVIEW]
+    enum InkToolbarFlyoutItemKind
+    {
+        Simple,
+        Radio,
+        Check,
+        RadioCheck,
+    };
+
+    [MUX_PREVIEW]
+    enum InkToolbarInitialControls
+    {
+        All,
+        None,
+        PensOnly,
+        AllExceptPens,
+    };
+
+    [MUX_PREVIEW]
+    enum InkToolbarMenuKind
+    {
+        Stencil,
+    };
+
+    [MUX_PREVIEW]
+    enum InkToolbarStencilKind
+    {
+        Ruler,
+        Protractor,
+    };
+
+    [MUX_PREVIEW]
+    enum InkToolbarToggle
+    {
+        Ruler,
+        Custom,
+    };
+
+    [MUX_PREVIEW]
+    enum InkToolbarTool
+    {
+        BallpointPen,
+        Pencil,
+        Highlighter,
+        Eraser,
+        CustomPen,
+        CustomTool,
+    };
+
+
+// WinMD include "InkToolbarIsStencilButtonCheckedChangedEventArgs.idl"
+
+// WinMD include "InkToolbarCustomPen.idl"
+
+    [MUX_PREVIEW]
+    [contentproperty("Children")]
+    [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+    [MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
+    unsealed runtimeclass InkToolbar
+        : Microsoft.UI.Xaml.Controls.Control
+    {
+        [method_name("CreateInstance")] InkToolbar();
+        Microsoft.UI.Xaml.Controls.InkToolbarInitialControls InitialControls;
+        Microsoft.UI.Xaml.DependencyObjectCollection Children{ get; };
+        Microsoft.UI.Xaml.Controls.InkToolbarToolButton ActiveTool;
+        Windows.UI.Input.Inking.InkDrawingAttributes InkDrawingAttributes{ get; };
+        Boolean IsRulerButtonChecked;
+        Microsoft.UI.Xaml.Controls.InkCanvas TargetInkCanvas;
+        Boolean IsStencilButtonChecked;
+        Microsoft.UI.Xaml.Controls.InkToolbarButtonFlyoutPlacement ButtonFlyoutPlacement;
+        [MUX_DEFAULT_VALUE("winrt::Orientation::Horizontal")]
+        Microsoft.UI.Xaml.Controls.Orientation Orientation;
+        Microsoft.UI.Xaml.Controls.InkPresenter TargetInkPresenter;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.InkToolbar,Object> ActiveToolChanged;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.InkToolbar,Object> InkDrawingAttributesChanged;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.InkToolbar,Object> EraseAllClicked;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.InkToolbar,Microsoft.UI.Xaml.Controls.InkToolbarIsStencilButtonCheckedChangedEventArgs> IsStencilButtonCheckedChanged;
+        Microsoft.UI.Xaml.Controls.InkToolbarToolButton GetToolButton(Microsoft.UI.Xaml.Controls.InkToolbarTool tool);
+        Microsoft.UI.Xaml.Controls.InkToolbarToggleButton GetToggleButton(Microsoft.UI.Xaml.Controls.InkToolbarToggle tool);
+        Microsoft.UI.Xaml.Controls.InkToolbarMenuButton GetMenuButton(Microsoft.UI.Xaml.Controls.InkToolbarMenuKind menu);
+        static Microsoft.UI.Xaml.DependencyProperty InitialControlsProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ChildrenProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ActiveToolProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty InkDrawingAttributesProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsRulerButtonCheckedProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty TargetInkCanvasProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsStencilButtonCheckedProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ButtonFlyoutPlacementProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty OrientationProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty TargetInkPresenterProperty{ get; };
+    };
+
+// WinMD include "InkToolbarPenConfigurationControl.idl"
+
+// WinMD include "InkToolbarFlyoutItem.idl"
+
+// WinMD include "InkToolbarMenuButton.idl"
+
+// WinMD include "InkToolbarStencilButton.idl"
+
+// WinMD include "InkToolbarToggleButton.idl"
+
+// WinMD include "InkToolbarToolButton.idl"
+
+// WinMD include "InkToolbarCustomToggleButton.idl"
+
+// WinMD include "InkToolbarRulerButton.idl"
+
+// WinMD include "InkToolbarCustomToolButton.idl"
+
+// WinMD include "InkToolbarEraserButton.idl"
+
+// WinMD include "InkToolbarPenButton.idl"
+
+// WinMD include "InkToolbarBallpointPenButton.idl"
+
+// WinMD include "InkToolbarCustomPenButton.idl"
+
+// WinMD include "InkToolbarHighlighterButton.idl"
+
+// WinMD include "InkToolbarPencilButton.idl"
+
+}
+
+

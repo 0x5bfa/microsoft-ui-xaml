@@ -1,0 +1,23 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+#pragma once
+
+#include "Controls.ContextMenuEventArgs.g.h"
+#include "framework/RoutedEvent/RoutedEventArgs/RoutedEventArgs.h"
+
+namespace winrt::Microsoft::UI::Xaml::Controls::implementation
+{
+    struct ContextMenuEventArgs : ContextMenuEventArgsT<ContextMenuEventArgs, Xaml::implementation::RoutedEventArgs>
+    {
+        explicit ContextMenuEventArgs(mux::runtime::Object const& sender, double x, double y);
+        double CursorLeft() const;
+        double CursorTop() const;
+        bool Handled() const;
+        void Handled(bool value);
+    private:
+        double const x;
+        double const y;
+        bool flag{};
+    };
+}

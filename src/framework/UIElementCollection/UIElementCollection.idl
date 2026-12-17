@@ -1,0 +1,17 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass UIElementCollection
+        :[default] Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.UIElement>
+    {
+
+        [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        {
+            void Move(UInt32 oldIndex, UInt32 newIndex);
+        }
+    };
+}

@@ -1,0 +1,16 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass AutoSuggestBoxTextChangedEventArgs
+        : Microsoft.UI.Xaml.DependencyObject
+    {
+        AutoSuggestBoxTextChangedEventArgs();
+        Microsoft.UI.Xaml.Controls.AutoSuggestionBoxTextChangeReason Reason;
+        Boolean CheckCurrent();
+        static Microsoft.UI.Xaml.DependencyProperty ReasonProperty{ get; };
+    };
+}

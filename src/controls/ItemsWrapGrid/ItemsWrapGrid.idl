@@ -1,0 +1,35 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/controls/Panel/Panel.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass ItemsWrapGrid
+        : Microsoft.UI.Xaml.Controls.Panel
+    {
+        [method_name("CreateInstance")] ItemsWrapGrid();
+        Microsoft.UI.Xaml.Thickness GroupPadding;
+        Microsoft.UI.Xaml.Controls.Orientation Orientation;
+        Int32 MaximumRowsOrColumns;
+        Double ItemWidth;
+        Double ItemHeight;
+        Int32 FirstCacheIndex{ get; };
+        Int32 FirstVisibleIndex{ get; };
+        Int32 LastVisibleIndex{ get; };
+        Int32 LastCacheIndex{ get; };
+        Microsoft.UI.Xaml.Controls.PanelScrollingDirection ScrollingDirection{ get; };
+        Microsoft.UI.Xaml.Controls.Primitives.GroupHeaderPlacement GroupHeaderPlacement;
+        Double CacheLength;
+        Boolean AreStickyGroupHeadersEnabled;
+        static Microsoft.UI.Xaml.DependencyProperty GroupPaddingProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty OrientationProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty MaximumRowsOrColumnsProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ItemWidthProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ItemHeightProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty GroupHeaderPlacementProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty CacheLengthProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty AreStickyGroupHeadersEnabledProperty{ get; };
+    };
+}

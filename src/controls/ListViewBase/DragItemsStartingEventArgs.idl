@@ -1,0 +1,15 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass DragItemsStartingEventArgs
+    {
+        DragItemsStartingEventArgs();
+        Boolean Cancel;
+        Windows.Foundation.Collections.IVector<Object> Items{ get; };
+        Windows.ApplicationModel.DataTransfer.DataPackage Data{ get; };
+    };
+}

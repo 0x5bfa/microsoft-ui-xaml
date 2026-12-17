@@ -1,0 +1,24 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/controls/ContentControl/ContentControl.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+[MUX_PUBLIC]
+[webhosthidden]
+[MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
+[default_interface]
+unsealed runtimeclass NavigationViewItemBase : Microsoft.UI.Xaml.Controls.ContentControl
+{
+    [MUX_PUBLIC]
+    {
+        [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+        Boolean IsSelected{ get; set; };
+
+        static Microsoft.UI.Xaml.DependencyProperty IsSelectedProperty { get; };
+    }
+}
+}

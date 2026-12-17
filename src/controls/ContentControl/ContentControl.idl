@@ -1,0 +1,27 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/framework/DataTemplate/DataTemplateSelector/DataTemplateSelector.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("Content")]
+    unsealed runtimeclass ContentControl
+        : Microsoft.UI.Xaml.Controls.Control
+    {
+        [method_name("CreateInstance")] ContentControl();
+        Object Content;
+        Microsoft.UI.Xaml.DataTemplate ContentTemplate;
+        Microsoft.UI.Xaml.Controls.DataTemplateSelector ContentTemplateSelector;
+        Microsoft.UI.Xaml.Media.Animation.TransitionCollection ContentTransitions;
+        Microsoft.UI.Xaml.UIElement ContentTemplateRoot{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ContentProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ContentTemplateProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ContentTemplateSelectorProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ContentTransitionsProperty{ get; };
+        overridable void OnContentChanged(Object oldContent, Object newContent);
+        overridable void OnContentTemplateChanged(Microsoft.UI.Xaml.DataTemplate oldContentTemplate, Microsoft.UI.Xaml.DataTemplate newContentTemplate);
+        overridable void OnContentTemplateSelectorChanged(Microsoft.UI.Xaml.Controls.DataTemplateSelector oldContentTemplateSelector, Microsoft.UI.Xaml.Controls.DataTemplateSelector newContentTemplateSelector);
+    };
+}

@@ -1,0 +1,26 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/framework/DataTemplate/DataTemplateSelector/DataTemplateSelector.idl";
+import "src/controls/ItemsPanelTemplate/ItemsPanelTemplate.idl";
+import "src/framework/Style/StyleSelector/StyleSelector.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    unsealed runtimeclass GroupStyle
+        : [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.Data.INotifyPropertyChanged
+    {
+        [method_name("CreateInstance")] GroupStyle();
+        Microsoft.UI.Xaml.Controls.ItemsPanelTemplate Panel;
+        [deprecated("ContainerStyle may be altered or unavailable for releases after Windows 8.1, and is not supported for ItemsControl.GroupStyle.", deprecate, Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.Style ContainerStyle;
+        Microsoft.UI.Xaml.Style HeaderContainerStyle;
+        [deprecated("ContainerStyleSelector may be altered or unavailable for releases after Windows 8.1, and is not supported for ItemsControl.GroupStyle.", deprecate, Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.Controls.StyleSelector ContainerStyleSelector;
+        Microsoft.UI.Xaml.DataTemplate HeaderTemplate;
+        Microsoft.UI.Xaml.Controls.DataTemplateSelector HeaderTemplateSelector;
+        Boolean HidesIfEmpty;
+    };
+}

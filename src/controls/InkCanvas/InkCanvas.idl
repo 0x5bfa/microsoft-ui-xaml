@@ -1,0 +1,94 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/InkCanvas/CoreWetStrokeUpdateSource.idl";
+import "src/controls/InkCanvas/InkInputConfiguration.idl";
+import "src/controls/InkCanvas/InkInputProcessingConfiguration.idl";
+import "src/controls/InkCanvas/InkPresenter.idl";
+import "src/controls/InkCanvas/InkStrokeContainer.idl";
+import "src/controls/InkCanvas/InkStrokeInput.idl";
+import "src/controls/InkCanvas/InkStrokesCollectedEventArgs.idl";
+import "src/controls/InkCanvas/InkStrokesErasedEventArgs.idl";
+import "src/controls/InkCanvas/InkSynchronizer.idl";
+import "src/controls/InkCanvas/InkUnprocessedInput.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    // Args for InkPresenter.StrokesCollected.
+// WinMD include "InkStrokesCollectedEventArgs.idl"
+
+    // Args for InkPresenter.StrokesErased.
+// WinMD include "InkStrokesErasedEventArgs.idl"
+
+    // Ink-thread-marshaled subset of Windows.UI.Input.Inking.InkStrokeContainer.
+// WinMD include "InkStrokeContainer.idl"
+
+    // Mirror of Windows.UI.Input.Inking.InkInputProcessingMode.
+    [MUX_PREVIEW]
+    enum InkInputProcessingMode
+    {
+        None = 0,
+        Inking = 1,
+        Erasing = 2,
+    };
+
+    // Mirror of Windows.UI.Input.Inking.InkInputRightDragAction.
+    [MUX_PREVIEW]
+    enum InkInputRightDragAction
+    {
+        LeaveUnprocessed = 0,
+        AllowProcessing = 1,
+    };
+
+    // Ink-thread-marshaled subset of Windows.UI.Input.Inking.InkInputProcessingConfiguration.
+// WinMD include "InkInputProcessingConfiguration.idl"
+
+    // Ink-thread-marshaled subset of Windows.UI.Input.Inking.InkInputConfiguration.
+// WinMD include "InkInputConfiguration.idl"
+
+    // Mirror of Windows.UI.Input.Inking.InkHighContrastAdjustment (identical values).
+    [MUX_PREVIEW]
+    enum InkHighContrastAdjustment
+    {
+        UseSystemColorsWhenNecessary = 0,
+        UseSystemColors = 1,
+        UseOriginalColors = 2,
+    };
+
+    // Ink-thread-marshaled mirror of Windows.UI.Input.Inking.InkStrokeInput. The OS object is
+    // thread-affine to the ink thread; the owning InkPresenter subscribes there and re-raises these
+    // events on the UI thread, passing the OS PointerEventArgs through.
+// WinMD include "InkStrokeInput.idl"
+
+    // Ink-thread-marshaled mirror of Windows.UI.Input.Inking.InkUnprocessedInput. Fires the raw
+    // pointer events the presenter did not turn into ink (used with InputProcessingMode.None, e.g.
+    // lasso selection). Re-raised on the UI thread, passing the OS PointerEventArgs through.
+// WinMD include "InkUnprocessedInput.idl"
+
+    // Ink-thread-marshaled mirror of Windows.UI.Input.Inking.InkSynchronizer. Returned by
+    // InkPresenter.ActivateCustomDrying; lets the app take over rendering of "dry" (committed) ink.
+    // BeginDry/EndDry bracket the app's own rendering of the strokes the presenter just committed, so
+    // the presenter does not also draw them. The OS synchronizer is thread-affine to the ink thread,
+    // so both calls marshal there through the owning InkPresenter.
+// WinMD include "InkSynchronizer.idl"
+
+    // Ink-thread-marshaled subset of Windows.UI.Input.Inking.InkPresenter.
+// WinMD include "InkPresenter.idl"
+
+    // Mirror of Windows.UI.Input.Inking.Core.CoreWetStrokeUpdateSource for a WinUI InkPresenter (UWP:
+    // CoreWetStrokeUpdateSource.Create(InkPresenter)). The OS source only accepts handlers on the ink thread
+    // that owns the OS presenter, so this mirror subscribes there and re-raises each event synchronously on
+    // the ink thread with the OS args: handlers can change or cancel the wet stroke as in UWP.
+// WinMD include "CoreWetStrokeUpdateSource.idl"
+
+    [MUX_PREVIEW]
+    unsealed runtimeclass InkCanvas : Microsoft.UI.Xaml.FrameworkElement
+    {
+        InkCanvas();
+
+        // All ink configuration flows through InkPresenter, mirroring WUXC InkCanvas.
+        InkPresenter InkPresenter{ get; };
+    };
+}

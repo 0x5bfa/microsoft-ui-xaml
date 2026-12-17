@@ -1,0 +1,22 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("ContentTemplate")]
+    unsealed runtimeclass HubSection
+        : Microsoft.UI.Xaml.Controls.Control
+    {
+        [method_name("CreateInstance")] HubSection();
+        Object Header;
+        Microsoft.UI.Xaml.DataTemplate HeaderTemplate;
+        Microsoft.UI.Xaml.DataTemplate ContentTemplate;
+        Boolean IsHeaderInteractive;
+        static Microsoft.UI.Xaml.DependencyProperty HeaderProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty HeaderTemplateProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ContentTemplateProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsHeaderInteractiveProperty{ get; };
+    };
+}

@@ -1,0 +1,53 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/Image/Image.idl";
+import "src/controls/RatingControl/RatingItemFontInfo/RatingItemFontInfo.idl";
+import "src/controls/RatingControl/RatingItemImageInfo/RatingItemImageInfo.idl";
+import "src/controls/RatingControl/RatingItemInfo/RatingItemInfo.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+
+// WinMD include "RatingItemInfo/RatingItemInfo.idl"
+
+// WinMD include "RatingItemFontInfo/RatingItemFontInfo.idl"
+
+// WinMD include "RatingItemImageInfo/RatingItemImageInfo.idl"
+
+[MUX_PUBLIC]
+[webhosthidden]
+[MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+[MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
+unsealed runtimeclass RatingControl : Microsoft.UI.Xaml.Controls.Control
+{
+    RatingControl();
+
+    String Caption { get; set; };
+    [MUX_DEFAULT_VALUE("1")]
+    Int32 InitialSetValue { get; set; };
+    [MUX_DEFAULT_VALUE("true")]
+    Boolean IsClearEnabled { get; set; };
+    Boolean IsReadOnly { get; set; };
+    [MUX_DEFAULT_VALUE("5")]
+    Int32 MaxRating { get; set; };
+    [MUX_DEFAULT_VALUE("-1")]
+    Double PlaceholderValue { get; set; };
+    RatingItemInfo ItemInfo { get; set; };
+    [MUX_DEFAULT_VALUE("-1")]
+    Double Value { get; set; };
+    event Windows.Foundation.TypedEventHandler<RatingControl, Object> ValueChanged;
+
+    static Microsoft.UI.Xaml.DependencyProperty CaptionProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty InitialSetValueProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty IsClearEnabledProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty IsReadOnlyProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty MaxRatingProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty PlaceholderValueProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty ItemInfoProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty ValueProperty { get; };
+}
+
+}

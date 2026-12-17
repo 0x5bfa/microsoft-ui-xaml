@@ -25,7 +25,7 @@
     <PrivateIdl Include="$(IdlRoot)microsoft.ui.xaml.private.idl" />
     <AuthoringIdl Include="$(IdlRoot)microsoft.ui.xaml.coretypes.idl" Define="MUX_BUILD_CORE_METADATA" />
     <AuthoringIdl Include="$(IdlRoot)microsoft.ui.xaml.controls.controls.idl" Define="MUX_BUILD_METADATA" />
-    <XamlIdl Include="$(WinUIRepository)src\xaml\**\*.idl" />
+    <XamlIdl Include="$(WinUIRepository)src\automation\**\*.idl;$(WinUIRepository)src\controls\**\*.idl;$(WinUIRepository)src\data\**\*.idl;$(WinUIRepository)src\documents\**\*.idl;$(WinUIRepository)src\framework\**\*.idl;$(WinUIRepository)src\hosting\**\*.idl;$(WinUIRepository)src\input\**\*.idl;$(WinUIRepository)src\markup\**\*.idl;$(WinUIRepository)src\media\**\*.idl;$(WinUIRepository)src\navigation\**\*.idl;$(WinUIRepository)src\printing\**\*.idl;$(WinUIRepository)src\rendering\**\*.idl;$(WinUIRepository)src\runtime\**\*.idl;$(WinUIRepository)src\shapes\**\*.idl;$(WinUIRepository)src\xaml\**\*.idl" />
     <ContractIdlSource Include="@(XamlIdl);$(WinUIRepository)eng\projection\**\*.idl" />
     <ContractInputs Include="@(XamlIdl);@(CoreIdl);@(PrivateIdl);$(IdlRoot)Windows.UI.Xaml.CustomAttributes.idl;$(IdlRoot)FeatureFlags.h;$(WinUIRepository)tools\WinUI.CodeGen\WinUI.Authoring.idl" />
     <ContractInputs Include="$(MSBuildThisFileFullPath);$(WinUIDirectory)Dependencies.props;$(WinUIRepository)Directory.Packages.props" />
@@ -44,7 +44,7 @@
   </Target>
 
   <Target Name="PrepareContractIdl" DependsOnTargets="TrackContractIdlSources"
-          Inputs="@(ContractIdlSource);$(WinUIRepository)src\xaml\Microsoft.UI.Xaml.Controls\MuxcIdlMacros.h;$(WinUIObj)contract-idl.list;$(WinUIDirectory)PrepareContractIdl.ps1;$(MSBuildThisFileFullPath)"
+          Inputs="@(ContractIdlSource);$(WinUIRepository)src\controls\MuxcIdlMacros.h;$(WinUIObj)contract-idl.list;$(WinUIDirectory)PrepareContractIdl.ps1;$(MSBuildThisFileFullPath)"
           Outputs="$(PreparedIdlRoot)prepared.stamp">
     <Exec Command="powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File &quot;$(WinUIDirectory)PrepareContractIdl.ps1&quot; -Repository &quot;$(WinUIRepository).&quot; -OutputDirectory &quot;$(PreparedIdlRoot).&quot;" />
     <Touch Files="$(PreparedIdlRoot)prepared.stamp" AlwaysCreate="true" />

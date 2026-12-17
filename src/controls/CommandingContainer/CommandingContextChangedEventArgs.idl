@@ -1,0 +1,15 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/controls/ItemsControl/ItemsControl.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [feature(Feature_CommandingImprovements)]
+    [webhosthidden]
+    runtimeclass CommandingContextChangedEventArgs
+    {
+        Microsoft.UI.Xaml.DependencyObject CommandTarget{ get; };
+        Microsoft.UI.Xaml.Controls.ItemsControl ListCommandTarget{ get; };
+    };
+}

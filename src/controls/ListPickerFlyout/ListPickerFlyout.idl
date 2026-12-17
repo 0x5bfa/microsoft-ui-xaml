@@ -1,0 +1,34 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/ListPickerFlyout/ItemsPickedEventArgs.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass ListPickerFlyout
+        : Microsoft.UI.Xaml.Controls.Primitives.PickerFlyoutBase
+    {
+        ListPickerFlyout();
+        Object ItemsSource;
+        Microsoft.UI.Xaml.DataTemplate ItemTemplate;
+        String DisplayMemberPath;
+        Microsoft.UI.Xaml.Controls.ListPickerFlyoutSelectionMode SelectionMode;
+        Int32 SelectedIndex;
+        Object SelectedItem;
+        Object SelectedValue;
+        String SelectedValuePath;
+        Windows.Foundation.Collections.IVector<Object> SelectedItems{ get; };
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.ListPickerFlyout,Microsoft.UI.Xaml.Controls.ItemsPickedEventArgs> ItemsPicked;
+        Windows.Foundation.IAsyncOperation<Windows.Foundation.Collections.IVectorView<Object> > ShowAtAsync(Microsoft.UI.Xaml.FrameworkElement target);
+        static Microsoft.UI.Xaml.DependencyProperty ItemsSourceProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty ItemTemplateProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty DisplayMemberPathProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SelectionModeProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SelectedIndexProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SelectedItemProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SelectedValueProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SelectedValuePathProperty{ get; };
+    };
+}

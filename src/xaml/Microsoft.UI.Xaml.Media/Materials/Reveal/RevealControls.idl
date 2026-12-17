@@ -1,6 +1,0 @@
-namespace MU_XC_NAMESPACE
-{
-
-#include "../../../Microsoft.UI.Xaml.Controls/ListView/RevealListViewItemPresenter.idl"
-
-}

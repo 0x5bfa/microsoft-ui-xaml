@@ -1,0 +1,23 @@
+﻿// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/AutoSuggestBox/AutoSuggestBox.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls.Primitives
+{
+
+[MUX_PUBLIC]
+[webhosthidden]
+[default_interface]
+runtimeclass AutoSuggestBoxHelper
+{
+    [MUX_DEFAULT_VALUE("false")]
+    [MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnKeepInteriorCornersSquarePropertyChanged")]
+    static Microsoft.UI.Xaml.DependencyProperty KeepInteriorCornersSquareProperty { get; };
+    static void SetKeepInteriorCornersSquare(Microsoft.UI.Xaml.Controls.AutoSuggestBox autoSuggestBox, Boolean value);
+    static Boolean GetKeepInteriorCornersSquare(Microsoft.UI.Xaml.Controls.AutoSuggestBox autoSuggestBox);
+};
+
+}

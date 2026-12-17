@@ -1,0 +1,19 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+#pragma once
+
+#include "controls/InkToolbar/InkToolbarResources.h"
+#include "Controls.InkToolbarCustomPenButton.mux.g.h"
+
+namespace winrt::Microsoft::UI::Xaml::Controls::implementation
+{
+    struct InkToolbarCustomPenButton : generated::InkToolbarCustomPenButtonT<InkToolbarCustomPenButton>
+    {
+        InkToolbarCustomPenButton();
+
+        // UWP InkToolbarCustomPenButton::CreateInkDrawingAttributes: delegate to the attached custom pen,
+        // passing the currently selected brush and the resolved stroke width.
+        winrt::Windows::UI::Input::Inking::InkDrawingAttributes CreateInkDrawingAttributes() override;
+    };
+}

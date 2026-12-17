@@ -1,0 +1,17 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes2.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+[MUX_PUBLIC]
+[webhosthidden]
+[MUX_PROPERTY_NEEDS_DP_FIELD]
+runtimeclass PersonPictureTemplateSettings : Microsoft.UI.Xaml.DependencyObject
+{
+    String ActualInitials { get; };
+    Microsoft.UI.Xaml.Media.ImageBrush ActualImageBrush { get; };
+}
+}

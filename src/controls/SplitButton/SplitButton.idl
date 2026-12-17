@@ -1,0 +1,41 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/controls/ContentControl/ContentControl.idl";
+import "src/controls/Flyout/Flyout.idl";
+import "src/controls/SplitButton/ToggleSplitButton.idl";
+import "src/controls/SplitButton/SplitButtonClickEventArgs/SplitButtonClickEventArgs.idl";
+import "src/controls/SplitButton/ToggleSplitButtonIsCheckedChangedEventArgs/ToggleSplitButtonIsCheckedChangedEventArgs.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+
+
+// WinMD include "SplitButtonClickEventArgs/SplitButtonClickEventArgs.idl"
+
+[MUX_PUBLIC]
+[webhosthidden]
+[MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+[MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
+unsealed runtimeclass SplitButton : Microsoft.UI.Xaml.Controls.ContentControl
+{
+    SplitButton();
+
+    Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase Flyout { get; set; };
+    Microsoft.UI.Xaml.Input.ICommand Command { get; set; };
+    Object CommandParameter { get; set; };
+
+    event Windows.Foundation.TypedEventHandler<SplitButton, SplitButtonClickEventArgs> Click;
+
+    static Microsoft.UI.Xaml.DependencyProperty FlyoutProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty CommandProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty CommandParameterProperty { get; };
+}
+
+// WinMD include "ToggleSplitButtonIsCheckedChangedEventArgs/ToggleSplitButtonIsCheckedChangedEventArgs.idl"
+
+// WinMD include "ToggleSplitButton.idl"
+
+}

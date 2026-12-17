@@ -1,0 +1,16 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    runtimeclass ChoosingItemContainerEventArgs
+    {
+        ChoosingItemContainerEventArgs();
+        Int32 ItemIndex{ get; };
+        Object Item{ get; };
+        Microsoft.UI.Xaml.Controls.Primitives.SelectorItem ItemContainer;
+        Boolean IsContainerPrepared;
+    };
+}

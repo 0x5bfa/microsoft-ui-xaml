@@ -594,49 +594,49 @@ namespace Microsoft.UI.Xaml
         Int32 ProcessBindings(Microsoft.UI.Xaml.Controls.ContainerContentChangingEventArgs arg);
     };
 
-#include "../../../src/xaml/Microsoft.UI.Xaml/DataTemplate/DataTemplate.idl"
+#include "../../../src/framework/DataTemplate/DataTemplate.idl"
 
 }
 namespace Microsoft.UI.Xaml.Media
 {
-#include "../../../src/xaml/Microsoft.UI.Xaml.Media/VisualTreeHelper/VisualTreeHelper.idl"
+#include "../../../src/framework/UIElement/VisualTreeHelper/VisualTreeHelper.idl"
 
 }
 namespace Microsoft.UI.Xaml.Documents
 {
-#include "../../../src/xaml/Microsoft.UI.Xaml.Documents/BlockCollection/BlockCollection.idl"
+#include "../../../src/documents/BlockCollection/BlockCollection.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Documents/InlineCollection/InlineCollection.idl"
+#include "../../../src/documents/InlineCollection/InlineCollection.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Documents/TextHighlighter/TextHighlighter.idl"
+#include "../../../src/documents/TextHighlighter/TextHighlighter.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Documents/TextPointer/TextPointer.idl"
+#include "../../../src/documents/TextPointer/TextPointer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Documents/Typography/Typography.idl"
+#include "../../../src/documents/Typography/Typography.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Documents/TextElement/TextElement.idl"
+#include "../../../src/documents/TextElement/TextElement.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Documents/TextHighlighterBase/TextHighlighterBase.idl"
+#include "../../../src/documents/TextHighlighterBase/TextHighlighterBase.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Documents/Block/Block.idl"
+#include "../../../src/documents/Block/Block.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Documents/Inline/Inline.idl"
+#include "../../../src/documents/Inline/Inline.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Documents/InlineUIContainer/InlineUIContainer.idl"
+#include "../../../src/documents/InlineUIContainer/InlineUIContainer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Documents/LineBreak/LineBreak.idl"
+#include "../../../src/documents/LineBreak/LineBreak.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Documents/Paragraph/Paragraph.idl"
+#include "../../../src/documents/Paragraph/Paragraph.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Documents/Run/Run.idl"
+#include "../../../src/documents/Run/Run.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Documents/Span/Span.idl"
+#include "../../../src/documents/Span/Span.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Documents/Bold/Bold.idl"
+#include "../../../src/documents/Bold/Bold.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Documents/Italic/Italic.idl"
+#include "../../../src/documents/Italic/Italic.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Documents/Underline/Underline.idl"
+#include "../../../src/documents/Underline/Underline.idl"
 
 }
 namespace Microsoft.UI.Xaml.Controls
@@ -690,161 +690,161 @@ namespace Microsoft.UI.Xaml.Controls
         void CompleteViewChangeTo(Microsoft.UI.Xaml.Controls.SemanticZoomLocation source, Microsoft.UI.Xaml.Controls.SemanticZoomLocation destination);
     };
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/TextBox/CandidateWindowBoundsChangedEventArgs.idl"
+#include "../../../src/controls/TextBox/CandidateWindowBoundsChangedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ListViewBase/ChoosingGroupHeaderContainerEventArgs.idl"
+#include "../../../src/controls/ListViewBase/ChoosingGroupHeaderContainerEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ListViewBase/ChoosingItemContainerEventArgs.idl"
+#include "../../../src/controls/ListViewBase/ChoosingItemContainerEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/Grid/ColumnDefinitionCollection.idl"
+#include "../../../src/controls/Grid/ColumnDefinitionCollection.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ComboBox/ComboBoxTextSubmittedEventArgs.idl"
+#include "../../../src/controls/ComboBox/ComboBoxTextSubmittedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ListViewBase/ContainerContentChangingEventArgs.idl"
+#include "../../../src/controls/ListViewBase/ContainerContentChangingEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/DataTemplateSelector/DataTemplateSelector.idl"
+#include "../../../src/framework/DataTemplate/DataTemplateSelector/DataTemplateSelector.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ListViewBase/DragItemsCompletedEventArgs.idl"
+#include "../../../src/controls/ListViewBase/DragItemsCompletedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ListViewBase/DragItemsStartingEventArgs.idl"
+#include "../../../src/controls/ListViewBase/DragItemsStartingEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ItemsControl/GroupStyle.idl"
+#include "../../../src/controls/ItemsControl/GroupStyle.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ItemsControl/GroupStyleSelector.idl"
+#include "../../../src/controls/ItemsControl/GroupStyleSelector.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/InputValidationError/HasValidationErrorsChangedEventArgs.idl"
+#include "../../../src/controls/InputValidationError/HasValidationErrorsChangedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/TextBlock/IsTextTrimmedChangedEventArgs.idl"
+#include "../../../src/controls/TextBlock/IsTextTrimmedChangedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ItemCollection/ItemCollection.idl"
+#include "../../../src/controls/ItemCollection/ItemCollection.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ItemsControl/ItemContainerGenerator.idl"
+#include "../../../src/controls/ItemsControl/ItemContainerGenerator.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/MediaTransportControlsHelper/MediaTransportControlsHelper.idl"
+#include "../../../src/controls/MediaTransportControls/MediaTransportControlsHelper/MediaTransportControlsHelper.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/PasswordBox/PasswordBoxPasswordChangingEventArgs.idl"
+#include "../../../src/controls/PasswordBox/PasswordBoxPasswordChangingEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/Grid/RowDefinitionCollection.idl"
+#include "../../../src/controls/Grid/RowDefinitionCollection.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/SemanticZoom/SemanticZoomLocation.idl"
+#include "../../../src/controls/SemanticZoom/SemanticZoomLocation.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/SemanticZoom/SemanticZoomViewChangedEventArgs.idl"
+#include "../../../src/controls/SemanticZoom/SemanticZoomViewChangedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/StyleSelector/StyleSelector.idl"
+#include "../../../src/framework/Style/StyleSelector/StyleSelector.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/TextBox/TextBoxBeforeTextChangingEventArgs.idl"
+#include "../../../src/controls/TextBox/TextBoxBeforeTextChangingEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/TextBox/TextBoxSelectionChangingEventArgs.idl"
+#include "../../../src/controls/TextBox/TextBoxSelectionChangingEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/TextBox/TextBoxTextChangingEventArgs.idl"
+#include "../../../src/controls/TextBox/TextBoxTextChangingEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/TextBox/TextCompositionChangedEventArgs.idl"
+#include "../../../src/controls/TextBox/TextCompositionChangedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/TextBox/TextCompositionEndedEventArgs.idl"
+#include "../../../src/controls/TextBox/TextCompositionEndedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/TextBox/TextCompositionStartedEventArgs.idl"
+#include "../../../src/controls/TextBox/TextCompositionStartedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/TextBox/TextControlCopyingToClipboardEventArgs.idl"
+#include "../../../src/controls/TextBox/TextControlCopyingToClipboardEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/TextBox/TextControlCuttingToClipboardEventArgs.idl"
+#include "../../../src/controls/TextBox/TextControlCuttingToClipboardEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/TextBox/TextControlPasteEventArgs.idl"
+#include "../../../src/controls/TextBox/TextControlPasteEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ToolTipService/ToolTipService.idl"
+#include "../../../src/controls/ToolTip/ToolTipService/ToolTipService.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/VirtualizingStackPanel/CleanUpVirtualizedItemEventArgs.idl"
+#include "../../../src/controls/VirtualizingStackPanel/CleanUpVirtualizedItemEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/Grid/ColumnDefinition.idl"
+#include "../../../src/controls/Grid/ColumnDefinition.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/TextBox/ContextMenuEventArgs.idl"
+#include "../../../src/controls/TextBox/ContextMenuEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ListViewBase/ItemClickEventArgs.idl"
+#include "../../../src/controls/ListViewBase/ItemClickEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/Grid/RowDefinition.idl"
+#include "../../../src/controls/Grid/RowDefinition.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/Selector/SelectionChangedEventArgs.idl"
+#include "../../../src/controls/Selector/SelectionChangedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/TextBox/TextChangedEventArgs.idl"
+#include "../../../src/controls/TextBox/TextChangedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ItemsPanelTemplate/ItemsPanelTemplate.idl"
+#include "../../../src/controls/ItemsPanelTemplate/ItemsPanelTemplate.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/Border/Border.idl"
+#include "../../../src/controls/Border/Border.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ContentPresenter/ContentPresenter.idl"
+#include "../../../src/controls/ContentPresenter/ContentPresenter.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/Image/Image.idl"
+#include "../../../src/controls/Image/Image.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ItemsPresenter/ItemsPresenter.idl"
+#include "../../../src/controls/ItemsPresenter/ItemsPresenter.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/Panel/Panel.idl"
+#include "../../../src/controls/Panel/Panel.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/RichTextBlock/RichTextBlock.idl"
+#include "../../../src/controls/RichTextBlock/RichTextBlock.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/RichTextBlock/RichTextBlockOverflow.idl"
+#include "../../../src/controls/RichTextBlock/RichTextBlockOverflow.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/TextBlock/TextBlock.idl"
+#include "../../../src/controls/TextBlock/TextBlock.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/Viewbox/Viewbox.idl"
+#include "../../../src/controls/Viewbox/Viewbox.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/Canvas/Canvas.idl"
+#include "../../../src/controls/Canvas/Canvas.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ContentControl/ContentControl.idl"
+#include "../../../src/controls/ContentControl/ContentControl.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/Grid/Grid.idl"
+#include "../../../src/controls/Grid/Grid.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ItemsControl/ItemsControl.idl"
+#include "../../../src/controls/ItemsControl/ItemsControl.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/MediaTransportControls/MediaTransportControls.idl"
+#include "../../../src/controls/MediaTransportControls/MediaTransportControls.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/PasswordBox/PasswordBox.idl"
+#include "../../../src/controls/PasswordBox/PasswordBox.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/RelativePanel/RelativePanel.idl"
+#include "../../../src/controls/RelativePanel/RelativePanel.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/SemanticZoom/SemanticZoom.idl"
+#include "../../../src/controls/SemanticZoom/SemanticZoom.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/StackPanel/StackPanel.idl"
+#include "../../../src/controls/StackPanel/StackPanel.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/TextBox/TextBox.idl"
+#include "../../../src/controls/TextBox/TextBox.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ToggleSwitch/ToggleSwitch.idl"
+#include "../../../src/controls/ToggleSwitch/ToggleSwitch.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/UserControl/UserControl.idl"
+#include "../../../src/controls/UserControl/UserControl.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/VariableSizedWrapGrid/VariableSizedWrapGrid.idl"
+#include "../../../src/controls/VariableSizedWrapGrid/VariableSizedWrapGrid.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/VirtualizingPanel/VirtualizingPanel.idl"
+#include "../../../src/controls/VirtualizingPanel/VirtualizingPanel.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ItemsControl/GroupItem.idl"
+#include "../../../src/controls/ItemsControl/GroupItem.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ListViewBase/ListViewBaseHeaderItem.idl"
+#include "../../../src/controls/ListViewBase/ListViewBaseHeaderItem.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/Slider/Slider.idl"
+#include "../../../src/controls/Slider/Slider.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ToolTip/ToolTip.idl"
+#include "../../../src/controls/ToolTip/ToolTip.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/Button/Button.idl"
+#include "../../../src/controls/Button/Button.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ComboBox/ComboBox.idl"
+#include "../../../src/controls/ComboBox/ComboBox.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ComboBox/ComboBoxItem.idl"
+#include "../../../src/controls/ComboBox/ComboBoxItem.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/FlipView/FlipView.idl"
+#include "../../../src/controls/FlipView/FlipView.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/FlipView/FlipViewItem.idl"
+#include "../../../src/controls/FlipView/FlipViewItem.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/HyperlinkButton/HyperlinkButton.idl"
+#include "../../../src/controls/HyperlinkButton/HyperlinkButton.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ListBox/ListBox.idl"
+#include "../../../src/controls/ListBox/ListBox.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ListBox/ListBoxItem.idl"
+#include "../../../src/controls/ListBox/ListBoxItem.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/ListViewBase/ListViewBase.idl"
+#include "../../../src/controls/ListViewBase/ListViewBase.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/VirtualizingStackPanel/VirtualizingStackPanel.idl"
+#include "../../../src/controls/VirtualizingStackPanel/VirtualizingStackPanel.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/CheckBox/CheckBox.idl"
+#include "../../../src/controls/CheckBox/CheckBox.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls/RadioButton/RadioButton.idl"
+#include "../../../src/controls/RadioButton/RadioButton.idl"
 
 }
 namespace Microsoft.UI.Xaml.Controls.Primitives
@@ -861,148 +861,148 @@ namespace Microsoft.UI.Xaml.Controls.Primitives
         [return_name("returnValue")] Single GetRegularSnapPoints(Microsoft.UI.Xaml.Controls.Orientation orientation, Microsoft.UI.Xaml.Controls.Primitives.SnapPointsAlignment alignment, out Single offset);
     };
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/ItemsChangedEventArgs/ItemsChangedEventArgs.idl"
+#include "../../../src/controls/ItemsControl/ItemsChangedEventArgs/ItemsChangedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/LayoutInformation/LayoutInformation.idl"
+#include "../../../src/framework/Layout/LayoutInformation/LayoutInformation.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/ComboBoxTemplateSettings/ComboBoxTemplateSettings.idl"
+#include "../../../src/controls/ComboBox/ComboBoxTemplateSettings/ComboBoxTemplateSettings.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/DragCompletedEventArgs/DragCompletedEventArgs.idl"
+#include "../../../src/controls/Thumb/DragCompletedEventArgs/DragCompletedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/DragDeltaEventArgs/DragDeltaEventArgs.idl"
+#include "../../../src/controls/Thumb/DragDeltaEventArgs/DragDeltaEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/DragStartedEventArgs/DragStartedEventArgs.idl"
+#include "../../../src/controls/Thumb/DragStartedEventArgs/DragStartedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/GridViewItemTemplateSettings/GridViewItemTemplateSettings.idl"
+#include "../../../src/controls/GridView/GridViewItemTemplateSettings/GridViewItemTemplateSettings.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/ListViewItemTemplateSettings/ListViewItemTemplateSettings.idl"
+#include "../../../src/controls/ListView/ListViewItemTemplateSettings/ListViewItemTemplateSettings.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/MenuFlyoutPresenterTemplateSettings/MenuFlyoutPresenterTemplateSettings.idl"
+#include "../../../src/controls/MenuFlyout/MenuFlyoutPresenterTemplateSettings/MenuFlyoutPresenterTemplateSettings.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/RangeBase/RangeBaseValueChangedEventArgs.idl"
+#include "../../../src/controls/RangeBase/RangeBaseValueChangedEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/ScrollBar/ScrollEventArgs.idl"
+#include "../../../src/controls/ScrollBar/ScrollEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/ToggleSwitchTemplateSettings/ToggleSwitchTemplateSettings.idl"
+#include "../../../src/controls/ToggleSwitch/ToggleSwitchTemplateSettings/ToggleSwitchTemplateSettings.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/ToolTipTemplateSettings/ToolTipTemplateSettings.idl"
+#include "../../../src/controls/ToolTip/ToolTipTemplateSettings/ToolTipTemplateSettings.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/Popup/Popup.idl"
+#include "../../../src/controls/Popup/Popup.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/TickBar/TickBar.idl"
+#include "../../../src/controls/Slider/TickBar/TickBar.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/RangeBase/RangeBase.idl"
+#include "../../../src/controls/RangeBase/RangeBase.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/Thumb/Thumb.idl"
+#include "../../../src/controls/Thumb/Thumb.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/ButtonBase/ButtonBase.idl"
+#include "../../../src/controls/Button/ButtonBase/ButtonBase.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/CarouselPanel/CarouselPanel.idl"
+#include "../../../src/controls/CarouselPanel/CarouselPanel.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/OrientedVirtualizingPanel/OrientedVirtualizingPanel.idl"
+#include "../../../src/controls/OrientedVirtualizingPanel/OrientedVirtualizingPanel.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/ScrollBar/ScrollBar.idl"
+#include "../../../src/controls/ScrollBar/ScrollBar.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/Selector/Selector.idl"
+#include "../../../src/controls/Selector/Selector.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/SelectorItem/SelectorItem.idl"
+#include "../../../src/controls/Selector/SelectorItem/SelectorItem.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/RepeatButton/RepeatButton.idl"
+#include "../../../src/controls/RepeatButton/RepeatButton.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/ToggleButton/ToggleButton.idl"
+#include "../../../src/controls/ToggleButton/ToggleButton.idl"
 
 }
 namespace Microsoft.UI.Xaml.Automation.Peers
 {
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/ItemAutomationPeer/ItemAutomationPeer.idl"
+#include "../../../src/automation/peers/ItemAutomationPeer/ItemAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/ButtonBaseAutomationPeer/ButtonBaseAutomationPeer.idl"
+#include "../../../src/controls/Button/ButtonBaseAutomationPeer/ButtonBaseAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/ComboBoxItemAutomationPeer/ComboBoxItemAutomationPeer.idl"
+#include "../../../src/controls/ComboBox/ComboBoxItemAutomationPeer/ComboBoxItemAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/FlipViewItemAutomationPeer/FlipViewItemAutomationPeer.idl"
+#include "../../../src/controls/FlipView/FlipViewItemAutomationPeer/FlipViewItemAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/GroupItemAutomationPeer/GroupItemAutomationPeer.idl"
+#include "../../../src/automation/peers/GroupItemAutomationPeer/GroupItemAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/ImageAutomationPeer/ImageAutomationPeer.idl"
+#include "../../../src/controls/Image/ImageAutomationPeer/ImageAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/ItemsControlAutomationPeer/ItemsControlAutomationPeer.idl"
+#include "../../../src/controls/ItemsControl/ItemsControlAutomationPeer/ItemsControlAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/ListBoxItemAutomationPeer/ListBoxItemAutomationPeer.idl"
+#include "../../../src/controls/ListBox/ListBoxItemAutomationPeer/ListBoxItemAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/MediaTransportControlsAutomationPeer/MediaTransportControlsAutomationPeer.idl"
+#include "../../../src/controls/MediaTransportControls/MediaTransportControlsAutomationPeer/MediaTransportControlsAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/PasswordBoxAutomationPeer/PasswordBoxAutomationPeer.idl"
+#include "../../../src/controls/PasswordBox/PasswordBoxAutomationPeer/PasswordBoxAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/RangeBaseAutomationPeer/RangeBaseAutomationPeer.idl"
+#include "../../../src/automation/peers/RangeBaseAutomationPeer/RangeBaseAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/RichTextBlockAutomationPeer/RichTextBlockAutomationPeer.idl"
+#include "../../../src/controls/RichTextBlock/RichTextBlockAutomationPeer/RichTextBlockAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/RichTextBlockOverflowAutomationPeer/RichTextBlockOverflowAutomationPeer.idl"
+#include "../../../src/controls/RichTextBlock/RichTextBlockOverflowAutomationPeer/RichTextBlockOverflowAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/SelectorItemAutomationPeer/SelectorItemAutomationPeer.idl"
+#include "../../../src/controls/Selector/SelectorItemAutomationPeer/SelectorItemAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/SemanticZoomAutomationPeer/SemanticZoomAutomationPeer.idl"
+#include "../../../src/controls/SemanticZoom/SemanticZoomAutomationPeer/SemanticZoomAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/TextBlockAutomationPeer/TextBlockAutomationPeer.idl"
+#include "../../../src/controls/TextBlock/TextBlockAutomationPeer/TextBlockAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/TextBoxAutomationPeer/TextBoxAutomationPeer.idl"
+#include "../../../src/controls/TextBox/TextBoxAutomationPeer/TextBoxAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/ThumbAutomationPeer/ThumbAutomationPeer.idl"
+#include "../../../src/controls/Thumb/ThumbAutomationPeer/ThumbAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/ToggleSwitchAutomationPeer/ToggleSwitchAutomationPeer.idl"
+#include "../../../src/controls/ToggleSwitch/ToggleSwitchAutomationPeer/ToggleSwitchAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/ButtonAutomationPeer/ButtonAutomationPeer.idl"
+#include "../../../src/controls/Button/ButtonAutomationPeer/ButtonAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/ComboBoxItemDataAutomationPeer/ComboBoxItemDataAutomationPeer.idl"
+#include "../../../src/controls/ComboBox/ComboBoxItemDataAutomationPeer/ComboBoxItemDataAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/FlipViewItemDataAutomationPeer/FlipViewItemDataAutomationPeer.idl"
+#include "../../../src/controls/FlipView/FlipViewItemDataAutomationPeer/FlipViewItemDataAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/HyperlinkButtonAutomationPeer/HyperlinkButtonAutomationPeer.idl"
+#include "../../../src/controls/HyperlinkButton/HyperlinkButtonAutomationPeer/HyperlinkButtonAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/ListBoxItemDataAutomationPeer/ListBoxItemDataAutomationPeer.idl"
+#include "../../../src/controls/ListBox/ListBoxItemDataAutomationPeer/ListBoxItemDataAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/RepeatButtonAutomationPeer/RepeatButtonAutomationPeer.idl"
+#include "../../../src/controls/RepeatButton/RepeatButtonAutomationPeer/RepeatButtonAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/ScrollBarAutomationPeer/ScrollBarAutomationPeer.idl"
+#include "../../../src/controls/ScrollBar/ScrollBarAutomationPeer/ScrollBarAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/SelectorAutomationPeer/SelectorAutomationPeer.idl"
+#include "../../../src/controls/Selector/SelectorAutomationPeer/SelectorAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/SliderAutomationPeer/SliderAutomationPeer.idl"
+#include "../../../src/controls/Slider/SliderAutomationPeer/SliderAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/ToggleButtonAutomationPeer/ToggleButtonAutomationPeer.idl"
+#include "../../../src/controls/ToggleButton/ToggleButtonAutomationPeer/ToggleButtonAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/CheckBoxAutomationPeer/CheckBoxAutomationPeer.idl"
+#include "../../../src/controls/CheckBox/CheckBoxAutomationPeer/CheckBoxAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/ComboBoxAutomationPeer/ComboBoxAutomationPeer.idl"
+#include "../../../src/controls/ComboBox/ComboBoxAutomationPeer/ComboBoxAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/FlipViewAutomationPeer/FlipViewAutomationPeer.idl"
+#include "../../../src/controls/FlipView/FlipViewAutomationPeer/FlipViewAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/ListBoxAutomationPeer/ListBoxAutomationPeer.idl"
+#include "../../../src/controls/ListBox/ListBoxAutomationPeer/ListBoxAutomationPeer.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/RadioButtonAutomationPeer/RadioButtonAutomationPeer.idl"
+#include "../../../src/controls/RadioButton/RadioButtonAutomationPeer/RadioButtonAutomationPeer.idl"
 
 }
 namespace Microsoft.UI.Xaml.Printing
 {
-#include "../../../src/xaml/Microsoft.UI.Xaml.Printing/PrintDocument/AddPagesEventArgs.idl"
+#include "../../../src/printing/PrintDocument/AddPagesEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Printing/PrintDocument/GetPreviewPageEventArgs.idl"
+#include "../../../src/printing/PrintDocument/GetPreviewPageEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Printing/PrintDocument/PaginateEventArgs.idl"
+#include "../../../src/printing/PrintDocument/PaginateEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Printing/PrintDocument/PrintDocument.idl"
+#include "../../../src/printing/PrintDocument/PrintDocument.idl"
 
 }
 namespace Microsoft.UI.Xaml.Navigation
 {
-#include "../../../src/xaml/Microsoft.UI.Xaml.Navigation/FrameNavigationOptions/FrameNavigationOptions.idl"
+#include "../../../src/navigation/FrameNavigationOptions/FrameNavigationOptions.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Navigation/NavigatingCancelEventArgs/NavigatingCancelEventArgs.idl"
+#include "../../../src/navigation/NavigatingCancelEventArgs/NavigatingCancelEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Navigation/NavigationEventArgs/NavigationEventArgs.idl"
+#include "../../../src/navigation/NavigationEventArgs/NavigationEventArgs.idl"
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Navigation/NavigationFailedEventArgs/NavigationFailedEventArgs.idl"
+#include "../../../src/navigation/NavigationFailedEventArgs/NavigationFailedEventArgs.idl"
 
 }
 namespace Microsoft.UI.Xaml.Interop
@@ -1067,6 +1067,6 @@ namespace Microsoft.UI.Xaml.Interop
         event Microsoft.UI.Xaml.Interop.NotifyCollectionChangedEventHandler CollectionChanged;
     };
 
-#include "../../../src/xaml/Microsoft.UI.Xaml.Interop/NotifyCollectionChangedEventArgs/NotifyCollectionChangedEventArgs.idl"
+#include "../../../src/data/NotifyCollectionChangedEventArgs/NotifyCollectionChangedEventArgs.idl"
 
 }

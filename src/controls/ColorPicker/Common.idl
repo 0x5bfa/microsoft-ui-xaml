@@ -1,0 +1,43 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/ColorPicker/ColorChangedEventArgs.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+
+[MUX_PUBLIC]
+[webhosthidden]
+enum ColorSpectrumShape
+{
+    Box = 0,
+    Ring = 1,
+};
+
+[MUX_PUBLIC]
+[webhosthidden]
+enum ColorSpectrumComponents
+{
+    HueValue = 0,
+    ValueHue = 1,
+    HueSaturation = 2,
+    SaturationHue = 3,
+    SaturationValue = 4,
+    ValueSaturation = 5,
+};
+
+[MUX_PUBLIC]
+[webhosthidden]
+enum ColorPickerHsvChannel
+{
+    Hue = 0,
+    Saturation = 1,
+    Value = 2,
+    Alpha = 3,
+};
+
+// WinMD include "ColorChangedEventArgs.idl"
+
+}

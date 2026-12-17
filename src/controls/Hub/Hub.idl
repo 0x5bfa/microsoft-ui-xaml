@@ -1,0 +1,35 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/controls/Hub/HubSection.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    [contentproperty("Sections")]
+    unsealed runtimeclass Hub
+        : Microsoft.UI.Xaml.Controls.Control
+        , [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+        Microsoft.UI.Xaml.Controls.ISemanticZoomInformation
+    {
+        [method_name("CreateInstance")] Hub();
+        Object Header;
+        Microsoft.UI.Xaml.DataTemplate HeaderTemplate;
+        Microsoft.UI.Xaml.Controls.Orientation Orientation;
+        Int32 DefaultSectionIndex;
+        Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.Controls.HubSection> Sections{ get; };
+        Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.Controls.HubSection> SectionsInView{ get; };
+        Windows.Foundation.Collections.IObservableVector<Object> SectionHeaders{ get; };
+        event Microsoft.UI.Xaml.Controls.HubSectionHeaderClickEventHandler SectionHeaderClick;
+        event Microsoft.UI.Xaml.Controls.SectionsInViewChangedEventHandler SectionsInViewChanged;
+        void ScrollToSection(Microsoft.UI.Xaml.Controls.HubSection section);
+        static Microsoft.UI.Xaml.DependencyProperty HeaderProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty HeaderTemplateProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty OrientationProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty DefaultSectionIndexProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty SemanticZoomOwnerProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsActiveViewProperty{ get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsZoomedInViewProperty{ get; };
+    };
+}

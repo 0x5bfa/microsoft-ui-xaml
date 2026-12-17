@@ -1,0 +1,246 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/controls/AutoSuggestBox/AutoSuggestBox.idl";
+import "src/controls/ContentControl/ContentControl.idl";
+import "src/framework/DataTemplate/DataTemplateSelector/DataTemplateSelector.idl";
+import "src/controls/IconElement/IconElement.idl";
+import "src/controls/InfoBadge/InfoBadge.idl";
+import "src/controls/NavigationView/NavigationViewDisplayModeChangedEventArgs.idl";
+import "src/controls/NavigationView/NavigationViewItem.idl";
+import "src/controls/NavigationView/NavigationViewItemCollapsedEventArgs.idl";
+import "src/controls/NavigationView/NavigationViewItemExpandingEventArgs.idl";
+import "src/controls/NavigationView/NavigationViewItemHeader.idl";
+import "src/controls/NavigationView/NavigationViewItemInvokedEventArgs.idl";
+import "src/controls/NavigationView/NavigationViewPaneClosingEventArgs.idl";
+import "src/controls/NavigationView/NavigationViewSelectionChangedEventArgs.idl";
+import "src/controls/NavigationView/NavigationViewBackRequestedEventArgs/NavigationViewBackRequestedEventArgs.idl";
+import "src/controls/NavigationView/NavigationViewItemBase/NavigationViewItemBase.idl";
+import "src/controls/NavigationView/NavigationViewItemSeparator/NavigationViewItemSeparator.idl";
+import "src/controls/NavigationView/NavigationViewTemplateSettings/NavigationViewTemplateSettings.idl";
+import "src/framework/Style/StyleSelector/StyleSelector.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
+
+[MUX_PUBLIC]
+[webhosthidden]
+enum NavigationViewDisplayMode
+{
+    Minimal = 0,
+    Compact = 1,
+    Expanded = 2,
+};
+
+[MUX_PUBLIC]
+[webhosthidden]
+enum NavigationViewBackButtonVisible
+{
+    Collapsed = 0,
+    Visible = 1,
+    Auto = 2,
+};
+
+[MUX_PUBLIC]
+[webhosthidden]
+enum NavigationViewPaneDisplayMode
+{
+    Auto = 0,
+    Left = 1,
+    Top = 2,
+    LeftCompact = 3,
+    LeftMinimal = 4
+};
+
+[MUX_PUBLIC]
+[webhosthidden]
+enum NavigationViewSelectionFollowsFocus
+{
+    Disabled = 0,
+    Enabled = 1
+};
+
+[MUX_PUBLIC]
+[webhosthidden]
+enum NavigationViewShoulderNavigationEnabled
+{
+    WhenSelectionFollowsFocus = 0,
+    Always = 1,
+    Never = 2
+};
+
+[MUX_PUBLIC]
+[webhosthidden]
+enum NavigationViewOverflowLabelMode
+{
+    MoreLabel = 0,
+    NoLabel = 1
+};
+
+// WinMD include "NavigationViewDisplayModeChangedEventArgs.idl"
+
+// WinMD include "NavigationViewSelectionChangedEventArgs.idl"
+
+// WinMD include "NavigationViewItemInvokedEventArgs.idl"
+
+// WinMD include "NavigationViewPaneClosingEventArgs.idl"
+
+// WinMD include "NavigationViewBackRequestedEventArgs/NavigationViewBackRequestedEventArgs.idl"
+
+// WinMD include "NavigationViewItemExpandingEventArgs.idl"
+
+// WinMD include "NavigationViewItemCollapsedEventArgs.idl"
+
+// WinMD include "NavigationViewTemplateSettings/NavigationViewTemplateSettings.idl"
+
+[MUX_PUBLIC]
+[webhosthidden]
+[MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
+[MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
+unsealed runtimeclass NavigationView : Microsoft.UI.Xaml.Controls.ContentControl
+{
+    NavigationView();
+
+    [MUX_DEFAULT_VALUE("true")]
+    Boolean IsPaneOpen { get; set; };
+    [MUX_DEFAULT_VALUE("641.0")]
+    [MUX_PROPERTY_VALIDATION_CALLBACK("CoerceToGreaterThanZero")]
+    Double CompactModeThresholdWidth { get; set; };
+    [MUX_DEFAULT_VALUE("1008.0")]
+    [MUX_PROPERTY_VALIDATION_CALLBACK("CoerceToGreaterThanZero")]
+    Double ExpandedModeThresholdWidth { get; set; };
+    Windows.Foundation.Collections.IVector<Object> FooterMenuItems{ get; };
+    Object FooterMenuItemsSource{ get; set; };
+    Microsoft.UI.Xaml.UIElement PaneFooter { get; set; };
+    Object Header { get; set; };
+    Microsoft.UI.Xaml.DataTemplate HeaderTemplate { get; set; };
+    [MUX_DEFAULT_VALUE("winrt::NavigationViewDisplayMode::Minimal")]
+    NavigationViewDisplayMode DisplayMode { get; };
+    [MUX_DEFAULT_VALUE("true")]
+    Boolean IsSettingsVisible { get; set; };
+    [MUX_DEFAULT_VALUE("true")]
+    Boolean IsPaneToggleButtonVisible { get; set; };
+    [MUX_DEFAULT_VALUE("true")]
+    Boolean AlwaysShowHeader { get; set; };
+    [MUX_DEFAULT_VALUE("48.0")]
+    [MUX_PROPERTY_VALIDATION_CALLBACK("CoerceToGreaterThanZero")]
+    Double CompactPaneLength { get; set; };
+    [MUX_DEFAULT_VALUE("320.0")]
+    [MUX_PROPERTY_VALIDATION_CALLBACK("CoerceToGreaterThanZero")]
+    Double OpenPaneLength { get; set; };
+    Microsoft.UI.Xaml.Style PaneToggleButtonStyle { get; set; };
+    Object SelectedItem { get; set; };
+    Windows.Foundation.Collections.IVector<Object> MenuItems { get; };
+    Object MenuItemsSource { get; set; };
+    Object SettingsItem { get; };
+    Microsoft.UI.Xaml.Controls.AutoSuggestBox AutoSuggestBox { get; set; };
+    Microsoft.UI.Xaml.DataTemplate MenuItemTemplate { get; set; };
+    Microsoft.UI.Xaml.Controls.DataTemplateSelector MenuItemTemplateSelector { get; set; };
+    Microsoft.UI.Xaml.Style MenuItemContainerStyle { get; set; };
+    Microsoft.UI.Xaml.Controls.StyleSelector MenuItemContainerStyleSelector { get; set; };
+    Object MenuItemFromContainer(Microsoft.UI.Xaml.DependencyObject container);
+    Microsoft.UI.Xaml.DependencyObject ContainerFromMenuItem(Object item);
+    event Windows.Foundation.TypedEventHandler<NavigationView, NavigationViewSelectionChangedEventArgs> SelectionChanged;
+    event Windows.Foundation.TypedEventHandler<NavigationView, NavigationViewItemInvokedEventArgs> ItemInvoked;
+    event Windows.Foundation.TypedEventHandler<NavigationView, NavigationViewDisplayModeChangedEventArgs> DisplayModeChanged;
+
+    static Microsoft.UI.Xaml.DependencyProperty IsPaneOpenProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty CompactModeThresholdWidthProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty ExpandedModeThresholdWidthProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty FooterMenuItemsProperty{ get; };
+    static Microsoft.UI.Xaml.DependencyProperty FooterMenuItemsSourceProperty{ get; };
+    static Microsoft.UI.Xaml.DependencyProperty PaneFooterProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty HeaderProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty HeaderTemplateProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty DisplayModeProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty IsSettingsVisibleProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty IsPaneToggleButtonVisibleProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty AlwaysShowHeaderProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty CompactPaneLengthProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty OpenPaneLengthProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty PaneToggleButtonStyleProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty MenuItemsProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty MenuItemsSourceProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty SelectedItemProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty SettingsItemProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty AutoSuggestBoxProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty MenuItemTemplateProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty MenuItemTemplateSelectorProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty MenuItemContainerStyleProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty MenuItemContainerStyleSelectorProperty { get; };
+
+    [MUX_PUBLIC]
+            {
+    [MUX_DEFAULT_VALUE("winrt::NavigationViewBackButtonVisible::Auto")]
+    NavigationViewBackButtonVisible IsBackButtonVisible { get; set; };
+    Boolean IsBackEnabled { get; set; };
+    String PaneTitle { get; set; };
+    event Windows.Foundation.TypedEventHandler<NavigationView, NavigationViewBackRequestedEventArgs> BackRequested;
+    event Windows.Foundation.TypedEventHandler<NavigationView, Object> PaneClosed;
+    event Windows.Foundation.TypedEventHandler<NavigationView, NavigationViewPaneClosingEventArgs> PaneClosing;
+    event Windows.Foundation.TypedEventHandler<NavigationView, Object> PaneOpened;
+    event Windows.Foundation.TypedEventHandler<NavigationView, Object> PaneOpening;
+
+    static Microsoft.UI.Xaml.DependencyProperty IsBackButtonVisibleProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty IsBackEnabledProperty { get; };
+    static Microsoft.UI.Xaml.DependencyProperty PaneTitleProperty { get; };
+    }
+
+    [MUX_PUBLIC]
+    {
+        [MUX_DEFAULT_VALUE("winrt::NavigationViewPaneDisplayMode::Auto")]
+        NavigationViewPaneDisplayMode PaneDisplayMode { get; set; };
+        [MUX_PROPERTY_CHANGED_CALLBACK(FALSE)]
+        Microsoft.UI.Xaml.UIElement PaneHeader { get; set; };
+        [MUX_PROPERTY_CHANGED_CALLBACK(FALSE)]
+        Microsoft.UI.Xaml.UIElement PaneCustomContent { get; set; };
+        [MUX_PROPERTY_CHANGED_CALLBACK(FALSE)]
+        Microsoft.UI.Xaml.UIElement ContentOverlay { get; set; };
+        [MUX_DEFAULT_VALUE("true")]
+        Boolean IsPaneVisible { get; set; };
+        [MUX_DEFAULT_VALUE("winrt::NavigationViewSelectionFollowsFocus::Disabled")]
+        NavigationViewSelectionFollowsFocus SelectionFollowsFocus { get; set; };
+        [MUX_PROPERTY_CHANGED_CALLBACK(FALSE)]
+        NavigationViewTemplateSettings TemplateSettings { get; };
+        [MUX_DEFAULT_VALUE("winrt::NavigationViewShoulderNavigationEnabled::Never")]
+        NavigationViewShoulderNavigationEnabled ShoulderNavigationEnabled { get; set; };
+        [MUX_DEFAULT_VALUE("winrt::NavigationViewOverflowLabelMode::MoreLabel")]
+        NavigationViewOverflowLabelMode OverflowLabelMode { get; set; };
+
+        static Microsoft.UI.Xaml.DependencyProperty PaneDisplayModeProperty { get; };
+        static Microsoft.UI.Xaml.DependencyProperty PaneHeaderProperty { get; };
+        static Microsoft.UI.Xaml.DependencyProperty PaneCustomContentProperty { get; };
+        static Microsoft.UI.Xaml.DependencyProperty ContentOverlayProperty { get; };
+        static Microsoft.UI.Xaml.DependencyProperty IsPaneVisibleProperty { get; };
+        static Microsoft.UI.Xaml.DependencyProperty SelectionFollowsFocusProperty { get; };
+        static Microsoft.UI.Xaml.DependencyProperty TemplateSettingsProperty { get; };
+        static Microsoft.UI.Xaml.DependencyProperty ShoulderNavigationEnabledProperty { get; };
+        static Microsoft.UI.Xaml.DependencyProperty OverflowLabelModeProperty { get; };
+    }
+
+    [MUX_DEFAULT_VALUE("true")]
+    Boolean IsTitleBarAutoPaddingEnabled { get; set; };
+
+    static Microsoft.UI.Xaml.DependencyProperty IsTitleBarAutoPaddingEnabledProperty { get; };
+    
+    [MUX_PUBLIC]
+    {
+        event Windows.Foundation.TypedEventHandler<NavigationView, NavigationViewItemExpandingEventArgs> Expanding;
+        event Windows.Foundation.TypedEventHandler<NavigationView, NavigationViewItemCollapsedEventArgs> Collapsed;
+
+        void Expand(NavigationViewItem item);
+        void Collapse(NavigationViewItem item);
+    }
+}
+
+// WinMD include "NavigationViewItemBase/NavigationViewItemBase.idl"
+
+// WinMD include "NavigationViewItem.idl"
+
+// WinMD include "NavigationViewItemSeparator/NavigationViewItemSeparator.idl"
+
+// WinMD include "NavigationViewItemHeader.idl"
+
+}
