@@ -15,8 +15,8 @@
     <ProjectReference Include="..\WinUIProfiler.Cli\WinUIProfiler.Cli.csproj" />
     <ProjectReference Include="..\WinUIProfiler.Mcp\WinUIProfiler.Mcp.csproj" />
     <ProjectReference Include="..\WinUIProfiler.Telemetry\WinUIProfiler.Telemetry.csproj" />
-    <ProjectReference Include="..\..\..\..\..\src\tests\performance\benchmarks\tooling\XamlTimeline\XamlTimeline.csproj" />
-    <Content Include="..\..\..\..\..\src\tests\performance\benchmarks\profiles\XAML.regions.complete.with.startup.xml"
+    <ProjectReference Include="..\..\..\..\..\tests\performance\benchmarks\tooling\XamlTimeline\XamlTimeline.csproj" />
+    <Content Include="..\..\..\..\..\tests\performance\benchmarks\profiles\XAML.regions.complete.with.startup.xml"
              Link="XAML.regions.complete.with.startup.xml" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

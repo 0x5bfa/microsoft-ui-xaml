@@ -1,0 +1,30 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project>
+  <PropertyGroup>
+    <WinUICandidateProject>true</WinUICandidateProject>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsTestProject>true</IsTestProject>
+    <IsPackable>false</IsPackable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(WinUIRepository)tools\WinUI.CodeGen\WinUI.CodeGen.csproj" />
+    <ProjectReference Include="$(WinUIRepository)tools\DumpXbf\DumpXbf.csproj" ReferenceOutputAssembly="false" Private="false" SkipGetTargetFrameworkProperties="true" />
+    <ProjectReference Include="$(WinUIRepository)eng\projection\WinUI.Projection.vcxproj" ReferenceOutputAssembly="false" Private="false" SkipGetTargetFrameworkProperties="true" />
+    <Compile Include="$(WinUICandidate)mux\WinUI.XbfIndexes.g.cs" Link="Generated\WinUI.XbfIndexes.g.cs" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="$(WinUITestSdkVersion)" />
+    <PackageReference Include="MSTest.TestAdapter" Version="$(WinUIMSTestVersion)" />
+    <PackageReference Include="MSTest.TestFramework" Version="$(WinUIMSTestVersion)" />
+    <ProjectReference Include="$(WinUIRepository)tests\runtime\CandidateTests.vcxproj" ReferenceOutputAssembly="false" Private="false" SkipGetTargetFrameworkProperties="true" />
+    <ProjectReference Include="$(WinUIRepository)tests\runtime\IntegrationTests.vcxproj" ReferenceOutputAssembly="false" Private="false" SkipGetTargetFrameworkProperties="true" />
+    <ProjectReference Include="$(WinUIRepository)tests\runtime\managed\LegacyTests.csproj" ReferenceOutputAssembly="false" Private="false" SkipGetTargetFrameworkProperties="true" />
+    <ProjectReference Include="$(WinUIRepository)tests\runtime\managed\LifetimeTests.csproj" ReferenceOutputAssembly="false" Private="false" SkipGetTargetFrameworkProperties="true" />
+    <ProjectReference Include="$(WinUIRepository)samples\Candidate\Candidate.vcxproj" ReferenceOutputAssembly="false" Private="false" SkipGetTargetFrameworkProperties="true" />
+    <ProjectReference Include="$(WinUIRepository)samples\WinUICppIslands\WinUICppIslands.vcxproj" ReferenceOutputAssembly="false" Private="false" SkipGetTargetFrameworkProperties="true" />
+  </ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

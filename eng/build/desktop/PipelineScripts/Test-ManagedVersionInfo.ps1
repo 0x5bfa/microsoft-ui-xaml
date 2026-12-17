@@ -332,7 +332,7 @@ try
     $escapedRoot = [System.Security.SecurityElement]::Escape($RepoRoot + '\')
     [System.IO.File]::WriteAllText((Join-Path $testRoot 'Directory.Build.props'),
         "<Project><PropertyGroup><ProjectRoot>$escapedRoot</ProjectRoot></PropertyGroup></Project>")
-    Copy-Item -LiteralPath (Join-Path $RepoRoot 'src\tools\xamlcompiler\Directory.Build.props') -Destination (Join-Path $testRoot 'compiler\Directory.Build.props')
+    Copy-Item -LiteralPath (Join-Path $RepoRoot 'tools\xamlcompiler\Directory.Build.props') -Destination (Join-Path $testRoot 'compiler\Directory.Build.props')
     [System.IO.File]::WriteAllText((Join-Path $testRoot 'Program.cs'),
         'internal static class VersionFixture { public static void Main() {} }')
     $failureSource = Join-Path $testRoot 'FailingResourceCompiler.cs'

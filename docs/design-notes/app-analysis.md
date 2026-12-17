@@ -9,7 +9,7 @@ same rule engine.
 From a Developer PowerShell at the repository root, build the CLI and its rule DLL.
 
 ```powershell
-msbuild src\tools\AppAnalysis\AppAnalysisTool.vcxproj /restore /p:Platform=x64 /p:Configuration=Debug
+msbuild tools\AppAnalysis\AppAnalysisTool.vcxproj /restore /p:Platform=x64 /p:Configuration=Debug
 ```
 
 The executable, DLL, WinMDs, stylesheet, and event manifest are placed under
@@ -66,4 +66,4 @@ The named runtime class in `CustomRuleSet.dll` supplies the rule set. Extra rule
 on the published IDL contracts and the event interfaces, while the executable owns ETW
 session control and report writing.
 
-[AppAnalysis sources](../../src/tools/AppAnalysis/)
+[AppAnalysis sources](../../tools/AppAnalysis/)

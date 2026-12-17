@@ -337,7 +337,7 @@ if ($Mode -eq "ScenarioTestSuite")
         Publish-Item "$($galleryTestDir.FullName)\Dependencies\$redistPlatform\*.msix" "$outpath\Test\"
     }
 
-    Publish-Item "$repoRoot\src\samples\apps\TestAutomation\scripts\*" "$outpath"
+    Publish-Item "$repoRoot\samples\apps\TestAutomation\scripts\*" "$outpath"
 }
 
 if ($Mode -eq "PGO")

@@ -14,7 +14,7 @@
     <!-- Keep the extension and its usage guide out of the app staging tree.
          Never distribute private PDBs, test fixtures or other host outputs. -->
     <RemoveDir Directories="$(_WinUIDebuggerStage)" />
-    <Copy SourceFiles="$(_WinUIDebuggerDll);$(WinUIRepository)src\tools\dbgext\README.md"
+    <Copy SourceFiles="$(_WinUIDebuggerDll);$(WinUIRepository)tools\dbgext\README.md"
           DestinationFolder="$(_WinUIDebuggerStage)" />
     <ZipDirectory SourceDirectory="$(_WinUIDebuggerStage)" DestinationFile="$(WinUIDebuggerPackage)" Overwrite="true" />
     <RemoveDir Directories="$(_WinUIDebuggerStage)" />

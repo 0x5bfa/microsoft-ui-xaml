@@ -61,10 +61,10 @@ msbuild -nologo -t:Restore $repoRoot\eng\RestoreComponentDependencies.csproj -v:
 
 Write-Host "Restoring additional packages..."
 $projectPackages = @(
-    'src\tests\performance\benchmarks\packages.config',
+    'tests\performance\benchmarks\packages.config',
     # This NuGet pass lands components under $(NugetPackageDirectory).
     'eng\RestoreComponentDependencies.csproj',
-    'src\tests\xamlcompiler\Tests\packages.config'
+    'tests\xamlcompiler\Tests\packages.config'
 )
 
 # Check if this is an OSS build. init.cmd sets the IsInternalWinUIBuild environment
@@ -74,7 +74,7 @@ $projectPackages = @(
 if ($env:IsInternalWinUIBuild -ne 'true')
 {
     # Use smaller perf config when building OSS
-    $projectPackages = $projectPackages | ForEach-Object { $_ -replace 'src\\tests\\performance\\benchmarks\\packages.config', 'src\tests\performance\benchmarks\packages.OSS.config' }
+    $projectPackages = $projectPackages | ForEach-Object { $_ -replace 'tests\\performance\\benchmarks\\packages.config', 'tests\performance\benchmarks\packages.OSS.config' }
 }
 
 $installed = 0

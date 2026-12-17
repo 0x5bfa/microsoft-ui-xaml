@@ -12,7 +12,7 @@
   </PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile>
-      <AdditionalIncludeDirectories>$(AppObj)generated;$(AppObj)projection;$(MSBuildThisFileDirectory)..\..\src\tests\compatibility\LegacyApp;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(AppObj)generated;$(AppObj)projection;$(MSBuildThisFileDirectory)..\..\tests\compatibility\LegacyApp;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>

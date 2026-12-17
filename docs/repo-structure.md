@@ -8,8 +8,10 @@
 - [/docs](#docs)
 - [/dxaml](#dxaml)
 - [/eng](#eng)
+- [/samples](#samples)
+- [/tests](#tests)
 - [/Helix](#helix)
-- [/src](#src)
+- [/tools](#tools)
 
 ## /build, /tools
 These folders contain scripts and other support machinery that you shouldn't 
@@ -38,9 +40,19 @@ for Microsoft.UI.Xaml.dll and Microsoft.UI.Xaml.Phone.dll.
 All build system and other engineering related files go in this directory.
 For more information on the build system, see the [build system design](building/build-system-design.md)
 
+The WinRT metadata and language projections live in [eng/projection](../eng/projection/).
+
+## /samples
+
+Sample apps and usage examples live in this directory.
+
+## /tests
+
+This directory contains runtime, compatibility, compiler, and performance tests.
+
 ## /Helix
 This folder contains scripts as it pertains to running tests in Helix. You shouldn't
 need to edit these for most changes, unless you are doing test infrastructure work.
 
-## /src
-The [XAML compiler](../src/tools/xamlcompiler/) lives under `src/tools/`, together with its MSBuild tasks, tests, and the command-line project used by `WinUI.slnx`.
+## /tools
+The [XAML compiler](../tools/xamlcompiler/) lives under `tools/`, together with its MSBuild tasks and the command-line project used by `WinUI.slnx`.

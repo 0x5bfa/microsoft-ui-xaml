@@ -32,13 +32,13 @@
 
   <!-- These ProjectReferences have metadata on them with the purpose of affect the actual build as little as possible -->
   <ItemGroup Condition="'$(EnsureProductBuild)'=='true'">
-    <ProjectReference Include="$(ProjectRoot)src\projection\Microsoft.WinUI.csproj"
+    <ProjectReference Include="$(ProjectRoot)eng\projection\Microsoft.WinUI.csproj"
                       Condition="'$(UsingMicrosoftNETSdk)' == 'true' and '$(IncludePrivateMetadata)' != 'true'"
                       ReferenceOutputAssembly="false" Private="false"/>
-    <ProjectReference Include="$(ProjectRoot)src\projection\private\Microsoft.WinUI.csproj"
+    <ProjectReference Include="$(ProjectRoot)eng\projection\private\Microsoft.WinUI.csproj"
                       Condition="'$(UsingMicrosoftNETSdk)' == 'true' and '$(IncludePrivateMetadata)' == 'true'" 
                       ReferenceOutputAssembly="false" Private="false" />
-    <ProjectReference Include="$(ProjectRoot)src\projection\mergedwinmd\MergedWinMD.vcxproj"
+    <ProjectReference Include="$(ProjectRoot)eng\projection\mergedwinmd\MergedWinMD.vcxproj"
                       Condition="'$(UsingMicrosoftNETSdk)' != 'true' and '$(MSBuildProjectExtension)'!='.wapproj'"
                       ReferenceOutputAssembly="false" Private="false" LinkLibraryDependencies="false"/>
   </ItemGroup>

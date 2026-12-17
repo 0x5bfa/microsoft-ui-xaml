@@ -34,7 +34,7 @@ The greatest drawback of manifest-based ETW events is the necessity of having a 
 TraceLogging is an alternative way of writing ETW events that has been used by components like Shell for years. It doesn't require a manifest at all, so the traces that are generated can be opened anywhere without messing with a .man file. TraceLogging events don't show up in the Event Viewer, which is a limitation that WinUI can live with for most of the events that we want to log. This is the way to add new ETW events into Xaml. We should also gradually convert existing manifest-based events to TraceLogging.
 
 The runtime's C++/WinRT ABI producers emit `PublicApiCall` for methods that match
-the [stable ETW method table](../../src/projection/indexes/StableEtwMethodIndexes.csv).
+the [stable ETW method table](../../eng/projection/indexes/StableEtwMethodIndexes.csv).
 CodeGen writes the instrumented headers to the candidate's `trace/winrt` directory.
 Use the Microsoft-Windows-XAML provider and the `ApiFunctionCall` event's level and
 keyword to enable these events. Each call emits a start and a stop with

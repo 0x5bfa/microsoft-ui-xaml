@@ -1,7 +1,7 @@
 <!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
 <Project>
   <ItemGroup Condition="'$(WinUIChannel)' == 'Preview'">
-    <TabularIdl Include="$(WinUIRepository)src\projection\Microsoft.UI.Xaml.Controls.Tabular.idl" />
+    <TabularIdl Include="$(WinUIRepository)eng\projection\Microsoft.UI.Xaml.Controls.Tabular.idl" />
     <TabularIdl Include="$(WinUIRepository)src\api\Microsoft.UI.Private.Controls\ResizeGripper\ResizeGripper.idl" />
     <TabularIdl Include="$(WinUIRepository)src\api\Microsoft.UI.Private.Controls\ResizeGripper\ResizeGripperAutomationPeer.idl" />
     <TabularIdl Include="$(WinUIRepository)src\api\Microsoft.UI.Xaml.Controls.Tabular\TabularShaping\SortDirection.idl" />

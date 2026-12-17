@@ -10,7 +10,7 @@
 | サンプル | C++ Islands サンプルのウィンドウ追加・削除・再作成と、WindowsXamlManager を終了してからの再起動 | Gallery、C# のデスクトップサンプルなどの全シナリオ。TableViewSampleApp はローカルパッケージを復元できるが、CollectionViewShapingPage の生成で WMC0610 が発生する。 |
 | 互換性 | XBF 2.0 の旧 Canvas を現行ランタイムで読み込み、背景色を検査する。既存の登録・旧アプリ・Islands 比較と配置試験も実行する。 | 旧 WPF ホストと TAEF テストアプリの移行。条件付き XBF はダンプの確認まで。 |
 | 実行基盤 | 現行 TestHost、UI Automation、ピクセル比較、通常の MSTest と TRX の件数検査を使用する。 | 旧 TAEF、Helix、旧ベースライン更新経路との接続。 |
-| 診断ツール | `src/tools/DumpXbf` を現行ビルドに組み込み、生成した XBF と旧 XBF を検査する。 | 旧 XAML コンパイラ回帰プロジェクト一式の実行入口。 |
+| 診断ツール | `tools/DumpXbf` を現行ビルドに組み込み、生成した XBF と旧 XBF を検査する。 | 旧 XAML コンパイラ回帰プロジェクト一式の実行入口。 |
 
 生成済みの XBF 2.x を調べるには、対象と同じビルドの `GenXbf.dll` を指定する。
 

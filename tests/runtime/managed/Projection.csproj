@@ -1,0 +1,27 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project>
+  <PropertyGroup>
+    <WinUICandidateProject>true</WinUICandidateProject>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.26100.1</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <!-- CsWinRT's merged projection includes WinUI value types for this assembly name. -->
+    <AssemblyName>Microsoft.WinUI</AssemblyName>
+    <CsWinRTGenerateReferenceProjection>true</CsWinRTGenerateReferenceProjection>
+    <CsWinRTGenerateInteropAssembly>false</CsWinRTGenerateInteropAssembly>
+    <CsWinRTIncludes>Microsoft</CsWinRTIncludes>
+    <CsWinRTExcludes>Windows</CsWinRTExcludes>
+  </PropertyGroup>
+  <Import Project="$(WinUIDirectory)Dependencies.props" />
+  <ItemGroup>
+    <ProjectReference Include="$(WinUIRepository)eng\projection\WinUI.Metadata.vcxproj" Condition="'$(WinUILifetimePublish)' != 'true'"
+                      ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" Private="false" />
+    <CsWinRTInputs Include="$(WinUIMetadata)core\Microsoft.UI.Xaml.winmd;$(WinUIMetadata)Microsoft.UI.Xaml.Controls.g.winmd" />
+    <CsWinRTInputs Include="$(WinUIMetadata)core\Microsoft.UI.winmd;$(WinUIMetadata)core\Microsoft.Foundation.winmd;$(WinUIMetadata)core\Microsoft.Graphics.winmd;@(DependencyMetadata)" />
+  </ItemGroup>
+  <Import Project="$(WinUIDirectory)CsWinRT.targets" />
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (c) Microsoft Corporation.
+ Licensed under the MIT License. -->
+<Project>
+  <Import Project="..\CompilerFixture.props" />
+  <PropertyGroup>
+    <RootNamespace>LibManagedWinmd</RootNamespace>
+    <AssemblyName>LibManagedWinmd</AssemblyName>
+    <!-- Authored as a C#/WinRT component so that the build produces both LibManagedWinmd.dll and
+         LibManagedWinmd.winmd. The unit tests consume the .winmd to cover the compiler's winmd
+         metadata resolution path (TestHelper.LibManagedWinmdName). -->
+    <CsWinRTComponent>true</CsWinRTComponent>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(WinUIRepository)tests\runtime\managed\Projection.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- C#/WinRT's authoring source generator resolves the Windows Runtime types this component's
+         public API exposes (Microsoft.UI.Xaml.Controls.Control) from Windows metadata rather than
+         from the projection assembly. Point it at the winmds this repo builds, so that the project
+         keeps the minimal dependency set of a unit-test library instead of taking the Windows App
+         SDK package. -->
+    <CsWinRTAuthoringWinMDs Include="$(WinUIMetadata)public\*.winmd" />
+  </ItemGroup>
+  <Import Project="$(WinUIDirectory)CsWinRT.targets" />
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

@@ -1,0 +1,21 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{52B2ED64-1CFC-401B-8C5B-6D1E1DEADF98}</ProjectGuid>
+    <ConfigurationType>Utility</ConfigurationType>
+    <WinUINativeProduct>true</WinUINativeProduct>
+    <IncludePrivateMetadata>true</IncludePrivateMetadata>
+    <IncludeIxpExtensions>true</IncludeIxpExtensions>
+    <IncludeMrtExtensions>true</IncludeMrtExtensions>
+    <IncludeStorageExtensions>true</IncludeStorageExtensions>
+  </PropertyGroup>
+  <Import Project="..\..\..\build\Native.Default.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <Import Project="$(WinUIDirectory)Native.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ItemGroup>
+    <ProjectReference Include="$(WinUIRepository)eng\projection\WinUI.Projection.vcxproj" ReferenceOutputAssembly="false" LinkLibraryDependencies="false" />
+  </ItemGroup>
+  <Import Project="$(WinUIRepository)eng\winrtclassregistration.targets" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

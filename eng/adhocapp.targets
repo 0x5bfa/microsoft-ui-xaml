@@ -10,7 +10,7 @@
           Condition="'$(IncludePrivateMetadata)' == 'true' and '$(MSBuildProjectExtension)'=='.csproj' and '$(UsingMicrosoftNETSdk)' == 'true'">
 
     <PropertyGroup>
-      <PrivateWinUIProjectionAssembly>$(ArtifactsObjDir)src\projection\private\Microsoft.WinUI.dll</PrivateWinUIProjectionAssembly>
+      <PrivateWinUIProjectionAssembly>$(ArtifactsObjDir)eng\projection\private\Microsoft.WinUI.dll</PrivateWinUIProjectionAssembly>
       <!-- Ensure ResolveAssemblyReferences does the right thing -->
       <AdditionalExplicitAssemblyReferences>$(PrivateWinUIProjectionAssembly);$(AdditionalExplicitAssemblyReferences)</AdditionalExplicitAssemblyReferences>
     </PropertyGroup>

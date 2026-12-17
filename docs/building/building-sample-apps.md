@@ -6,10 +6,10 @@
   - [Building apps against a WinUI component package or a published Microsoft.WindowsAppSDK nuget package](#building-apps-against-a-winui-component-package-or-a-published-microsoftwindowsappsdk-nuget-package)
 - [WinUIGallery](#winuigallery)
 
-The samples are under [`src/samples/`](../../src/samples/). `WinUI.slnx` includes the candidate app and C++ XAML Islands sample. The standalone SDK samples are in [`src/samples/apps/`](../../src/samples/apps/).
+The samples are under [`samples/`](../../samples/). `WinUI.slnx` includes the candidate app and C++ XAML Islands sample. The standalone SDK samples are in [`samples/apps/`](../../samples/apps/).
 
 The WinUIGallery (XCG) project is maintained in [a public GitHub repo](https://github.com/microsoft/WinUI-Gallery),
-where it can be built standalone. Initialize it here with `git submodule update --init src/samples/apps/WinUIGallery`.
+where it can be built standalone. Initialize it here with `git submodule update --init samples/apps/WinUIGallery`.
 
 There are also a number of simple apps that cover the different types of projects that we ship Visual Studio templates
 for (e.g. WinUICsDesktopSampleApp, etc.).

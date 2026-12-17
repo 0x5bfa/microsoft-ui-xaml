@@ -78,7 +78,7 @@ When this skill is invoked:
    | `src/api/Microsoft.UI.Xaml.Controls/**` (WinUI controls source) | `MUXControls.Test.dll`, `External.Controls` | None / WPF |
    | `controls/test/**` | `MUXControls.Test.dll` | None |
    | `controls/idl/**` | `MUXControls.Test.dll`, `External.Controls` | None / WPF |
-   | `src/tools/xamlcompiler/**` | `Isolated.Tools.XbfGenerator` | None |
+   | `tools/xamlcompiler/**` | `Isolated.Tools.XbfGenerator` | None |
    | `dxaml/xcp/dxaml/themes/**` | `External.Controls`, `External.Framework` | WPF |
    | `Samples/**` | ScenarioTestSuite (sample app tests, separate payload) | N/A |
    | `build/**`, `eng/**`, `packaging/**` | No functional tests needed (build/infra only) | N/A |
@@ -654,7 +654,7 @@ Useful when re-enabling a small subset of an excluded tree (e.g., excluding `:/t
 
 - **File exists in ADO under any mirrored path** (most product/test source, this skill, etc.) → edit in **ADO**, create an ADO PR. Editing the GitHub copy will be silently overwritten on the next mirror sync.
 - **File exists only on GitHub** (rare — typically OSS-only docs or samples added directly to the GitHub repo) → edit on GitHub.
-- **Submodules** — `src/samples/apps/WinUIGallery` is a submodule pointer to a separate repo. The submodule contents are **not** mirrored as plain files; only the pointer commit is.
+- **Submodules** — `samples/apps/WinUIGallery` is a submodule pointer to a separate repo. The submodule contents are **not** mirrored as plain files; only the pointer commit is.
 
 ## Cross-Category Pass-Rate Reference
 

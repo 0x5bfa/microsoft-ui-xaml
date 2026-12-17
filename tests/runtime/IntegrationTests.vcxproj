@@ -1,0 +1,61 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{18F80EB5-7C26-443E-A8FD-3155ED780083}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <ConfigurationType>Application</ConfigurationType>
+  </PropertyGroup>
+  <Import Project="..\..\eng\build\Native.Default.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <Import Project="$(WinUIDirectory)Native.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ItemGroup>
+    <ProjectReference Include="$(WinUIRepository)src\api\Microsoft.UI.Xaml.vcxproj" ReferenceOutputAssembly="false" LinkLibraryDependencies="false" />
+  </ItemGroup>
+  <Import Project="$(WinUIDirectory)Native.Code.props" />
+  <PropertyGroup>
+    <OutDir>$(WinUICandidate)</OutDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <Manifest>
+      <AdditionalManifestFiles>$(WinUIRepository)samples\Candidate\Platform.manifest;%(AdditionalManifestFiles)</AdditionalManifestFiles>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="IntegrationTests.cpp" />
+    <RegressionFixture Include="fixtures\GridAndStackPanel.xaml;fixtures\Path.xaml;fixtures\StyleNestedInStyle.xaml;fixtures\XamlLiteralImage.bmp" />
+    <RegressionFixture Include="fixtures\PageWithConditionalXaml.xbf;fixtures\SampleWithChecksum.xbf;fixtures\SampleXbf2.xbf;fixtures\TransformCollectionShorthand.xbf" />
+    <RegressionFixture Include="fixtures\PlatformEnumValues.xbf" />
+    <RegressionFixture Include="fixtures\XamlBindingHelperSetters.xbf" />
+    <StackPanelBaseline Include="layout\baselines\stackpanel\*.master.xml" />
+    <GridFixture Include="layout\fixtures\grid\*.xaml" />
+    <ContentPresenterFixture Include="controls\fixtures\contentpresenter\*.xaml" />
+    <ContentPresenterBaseline Include="controls\baselines\contentpresenter\*.master.xml" />
+    <GridBaseline Include="layout\baselines\grid\*.master.xml" />
+    <None Include="$(WinUIRepository)samples\Candidate\Platform.manifest" Link="Platform.manifest" />
+  </ItemGroup>
+  <Import Project="$(WinUIDirectory)Native.Tests.targets" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Target Name="StageTestPlatform" AfterTargets="Build">
+    <ItemGroup>
+      <TestPlatform Include="$(WinUIIXP)runtimes-framework\win-$(WinUIArchitecture)\native\*.dll;$(WinUIIXP)runtimes-framework\win-$(WinUIArchitecture)\native\*.pri" />
+      <TestPlatform Include="$(WinUIFoundation)runtimes-framework\win-$(WinUIArchitecture)\native\Microsoft.WindowsAppRuntime.dll;$(WinUIFoundation)runtimes-framework\win-$(WinUIArchitecture)\native\Microsoft.Windows.ApplicationModel.Resources.dll;$(WinUIFoundation)runtimes-framework\win-$(WinUIArchitecture)\native\MRM.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(TestPlatform)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(RegressionFixture)" DestinationFolder="$(OutDir)fixtures\" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(StackPanelBaseline)" DestinationFolder="$(OutDir)fixtures\stackpanel\" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(GridFixture);@(GridBaseline)" DestinationFolder="$(OutDir)fixtures\grid\" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(ContentPresenterFixture);@(ContentPresenterBaseline)" DestinationFolder="$(OutDir)fixtures\contentpresenter\" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="BuildEmbeddedXbfFixture" AfterTargets="StageTestPlatform"
+          Inputs="$(MSBuildProjectFullPath);fixtures\EmbeddedXbf.priconfig.xml;fixtures\SampleWithChecksum.xbf;fixtures\PlatformEnumValues.xbf;$(WinUISdkBin)makepri.exe"
+          Outputs="$(OutDir)fixtures\EmbeddedComponents.pri">
+    <PropertyGroup>
+      <_EmbeddedXbfLayout>$(IntDir)EmbeddedXbf\</_EmbeddedXbfLayout>
+    </PropertyGroup>
+    <Copy SourceFiles="fixtures\SampleWithChecksum.xbf;fixtures\PlatformEnumValues.xbf;fixtures\EmbeddedXbf.priconfig.xml"
+          DestinationFiles="$(_EmbeddedXbfLayout)fixtures\en-US\EmbeddedComponent.scale-100.xbf;$(_EmbeddedXbfLayout)fixtures\fr-FR\EmbeddedComponent.scale-200.xbf;$(_EmbeddedXbfLayout)priconfig.xml" />
+    <WriteLinesToFile File="$(_EmbeddedXbfLayout)xaml.resfiles" Lines="fixtures\en-US\EmbeddedComponent.scale-100.xbf;fixtures\fr-FR\EmbeddedComponent.scale-200.xbf" Overwrite="true" />
+    <Exec Command="&quot;$(WinUISdkBin)makepri.exe&quot; new /pr &quot;$(_EmbeddedXbfLayout).&quot; /cf &quot;$(_EmbeddedXbfLayout)priconfig.xml&quot; /in WinUIIntegrationFixtures /of &quot;$(OutDir)fixtures\EmbeddedComponents.pri&quot; /o" />
+  </Target>
+</Project>

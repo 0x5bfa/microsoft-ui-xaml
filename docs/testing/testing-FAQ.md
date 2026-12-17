@@ -573,7 +573,7 @@ these tests are compiled into MUXControls.Test.dll.
 
 ### How is the WinUI Gallery test data produced?
 WinUI Gallery test data is generated entirely from public repository content. Initialize the
-`src\samples\apps\WinUIGallery` submodule before building:
+`samples\apps\WinUIGallery` submodule before building:
 
 ```shell
 git submodule update --init --recursive
@@ -593,9 +593,9 @@ the section name, page name, and expected page description used by
 
 The standalone WinUI Gallery tests also consume the same public JSON directly:
 
-* `src\samples\apps\WinUIGallery\tests\WinUIGallery.UnitTests` verifies that the Gallery data source loads
+* `samples\apps\WinUIGallery\tests\WinUIGallery.UnitTests` verifies that the Gallery data source loads
   the expected groups.
-* `src\samples\apps\WinUIGallery\tests\WinUIGallery.UITests` copies the JSON to its output and uses it to
+* `samples\apps\WinUIGallery\tests\WinUIGallery.UITests` copies the JSON to its output and uses it to
   generate accessibility test cases for Gallery pages.
 
 No private test-data source or private storage location is required. If the submodule is not

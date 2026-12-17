@@ -10,11 +10,11 @@
     <ExternalServer Include="$(WinUIDetails)lib\uap10.0\Microsoft.UI.Xaml.Controls.Charts.winmd" />
     <GenerationInput Include="@(ExternalServer);$(WinUIUnion)\Windows.winmd" />
     <RuntimeImplementationHeader Include="$(WinUIRepository)src\api\**\*.h" />
-    <ComponentList Include="$(WinUIRepository)src\projection\components\*.json" />
-    <ComponentList Remove="$(WinUIRepository)src\projection\components\*.Preview.json" Condition="'$(WinUIChannel)' != 'Preview'" />
-    <GenerationInput Include="@(ComponentList);$(WinUIObj)components.list;$(WinUIRepository)src\projection\Components.json;$(WinUICodeGen);$(MSBuildThisFileFullPath)" />
-    <GenerationInput Include="$(WinUIRepository)src\projection\Components.Preview.json" Condition="'$(WinUIChannel)' == 'Preview'" />
-    <StableIndex Include="$(WinUIRepository)src\projection\indexes\Stable*Indexes.csv" />
+    <ComponentList Include="$(WinUIRepository)eng\projection\components\*.json" />
+    <ComponentList Remove="$(WinUIRepository)eng\projection\components\*.Preview.json" Condition="'$(WinUIChannel)' != 'Preview'" />
+    <GenerationInput Include="@(ComponentList);$(WinUIObj)components.list;$(WinUIRepository)eng\projection\Components.json;$(WinUICodeGen);$(MSBuildThisFileFullPath)" />
+    <GenerationInput Include="$(WinUIRepository)eng\projection\Components.Preview.json" Condition="'$(WinUIChannel)' == 'Preview'" />
+    <StableIndex Include="$(WinUIRepository)eng\projection\indexes\Stable*Indexes.csv" />
     <AuthoringInput Include="$(WinUIMetadata)authoring\microsoft.ui.xaml.coretypes.winmd;$(WinUIMetadata)authoring\microsoft.ui.xaml.controls.controls.winmd" />
   </ItemGroup>
   <Target Name="TrackComponentLists">
@@ -60,7 +60,7 @@
   <Target Name="GenerateTraceProjection" DependsOnTargets="GenerateCppProjection"
           Inputs="$(WinUIObj)projection.stamp;$(WinUICodeGen);@(StableIndex);$(MSBuildThisFileFullPath)"
           Outputs="$(WinUIObj)trace.stamp">
-    <Exec Command="dotnet &quot;$(WinUICodeGen)&quot; trace-projection &quot;$(WinUICandidate)gen&quot; &quot;$(WinUIRepository)src\projection\indexes&quot; &quot;$(WinUICandidate)trace&quot; @(ProjectionInput->'&quot;%(Identity)&quot;', ' ')" />
+    <Exec Command="dotnet &quot;$(WinUICodeGen)&quot; trace-projection &quot;$(WinUICandidate)gen&quot; &quot;$(WinUIRepository)eng\projection\indexes&quot; &quot;$(WinUICandidate)trace&quot; @(ProjectionInput->'&quot;%(Identity)&quot;', ' ')" />
     <Touch Files="$(WinUIObj)trace.stamp" AlwaysCreate="true" />
   </Target>
   <Target Name="GenerateCandidate" BeforeTargets="Build" DependsOnTargets="GenerateTraceProjection"

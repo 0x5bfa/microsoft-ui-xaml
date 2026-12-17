@@ -90,7 +90,7 @@ else
 
 $baseCommand = "msbuild.exe /p:platform=$arch /p:configuration=$configuration /restore /p:WindowsAppSdkPackageVersion=$windowsAppSdkVersion /p:UseStandalone=true /p:PublishProfile=$publishProfile $publish $muxFinalRelease $containedFlag"
 
-$samplesRoot = Join-Path $env:repoRoot 'src\samples\apps'
+$samplesRoot = Join-Path $env:repoRoot 'samples\apps'
 if ($sampleName -eq 'WinUIGallery') {
     $file = Join-Path $samplesRoot 'WinUIGallery\WinUIGallery.slnx'
 } elseif (Test-Path -LiteralPath $sampleName -PathType Leaf) {

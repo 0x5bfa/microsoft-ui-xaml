@@ -46,7 +46,7 @@ $xmldoc.Save($filename)
 write-host "Updated $filename"
 
 # update CsWinRT version in WinUIGallery's standalone.props 
-$filename = "$rootPath\src\samples\apps\WinUIGallery\standalone.props"
+$filename = "$rootPath\samples\apps\WinUIGallery\standalone.props"
 CheckFile $filename
 $xmldoc = [System.Xml.XmlDocument](Get-Content $filename)
 $xmldoc.Project.PropertyGroup.MicrosoftCsWinRTPackageVersion = $version

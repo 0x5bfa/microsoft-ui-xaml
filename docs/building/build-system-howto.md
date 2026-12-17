@@ -413,7 +413,7 @@ use the existing
 MSBuild SDK that gives us the same experience.
 
 For an example of how this works, see
-[NetCoreDesktopSample.csproj](../../src/samples/apps/WinUIDesktop/NetCoreDesktopSample/NetCoreDesktopSample.csproj)
+[NetCoreDesktopSample.csproj](../../samples/apps/WinUIDesktop/NetCoreDesktopSample/NetCoreDesktopSample.csproj)
 
 ## Building the VSIX
 
@@ -422,7 +422,7 @@ The WinUI 3 Project Templates VSIX is now obsolete.
 ## Building the C#/WinRT Interop Assembly
 
 The C#/WinRT interop assembly that goes into the Microsoft.WindowsAppSDK nuget is built from the
-[src\projection\Microsoft.WinUI.csproj](../../src/projection/Microsoft.WinUI.csproj) project. This project uses the
+[eng\projection\Microsoft.WinUI.csproj](../../eng/projection/Microsoft.WinUI.csproj) project. This project uses the
 built-in C#/WinRT support for generating the assembly, so please see the official
 C#/WinRT usage doc in https://github.com/microsoft/CsWinRT on how to build projections if you
 need to learn more.

@@ -380,7 +380,7 @@ and compiles into `MUXControls.Test.dll`.
 
 ### DisableXamlGeneratedMain tests
 
-`src\samples\apps\DisableXamlGeneratedMain` contains four minimal apps that define
+`samples\apps\DisableXamlGeneratedMain` contains four minimal apps that define
 `DISABLE_XAML_GENERATED_MAIN` and supply their own entry point. They exist to prove such apps
 still compile; `DisableXamlGeneratedMainSampleAppTests.cs` additionally proves that they
 *launch*. Each app records a marker in its entry point (`CustomMain`, or `CustomMain:42` for

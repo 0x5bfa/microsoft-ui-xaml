@@ -1,0 +1,25 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{1AC15B3C-6E79-438E-9717-8CCA5AE5977F}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <ConfigurationType>Application</ConfigurationType>
+  </PropertyGroup>
+  <Import Project="..\..\..\eng\build\Native.Default.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <Import Project="$(WinUIDirectory)Native.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ItemGroup>
+    <ProjectReference Include="$(WinUIRepository)tests\compatibility\LegacyApp\LegacyApp.vcxproj" ReferenceOutputAssembly="false" LinkLibraryDependencies="false" />
+  </ItemGroup>
+  <Import Project="$(WinUIDirectory)Native.Code.props" />
+  <Import Project="$(WinUIDirectory)Client.props" />
+  <ItemGroup>
+    <ClCompile Include="IslandApp.cpp" />
+    <ClCompile Include="Metadata.cpp" />
+    <ClInclude Include="DeploymentComponents.h" />
+    <ClInclude Include="DeploymentViews.inl" />
+    <ClInclude Include="WindowPixels.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

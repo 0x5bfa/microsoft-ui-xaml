@@ -89,7 +89,7 @@ Anything under these directories is **test** scope:
 - `controls/test/TestAppCX/`
 - `controls/test/IXMPTestApp/`
 - `controls/test/MUXTestInfra/` *(if present)*
-- `src/samples/apps/AppTestAutomationHelpers/`
+- `samples/apps/AppTestAutomationHelpers/`
 
 ## Common workflows
 

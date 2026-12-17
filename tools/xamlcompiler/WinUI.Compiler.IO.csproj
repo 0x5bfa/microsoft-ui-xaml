@@ -1,0 +1,22 @@
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+<Project>
+  <PropertyGroup>
+    <WinUICandidateProject>true</WinUICandidateProject>
+    <DirectoryBuildPropsPath>$(MSBuildThisFileDirectory)..\..\Directory.Build.props</DirectoryBuildPropsPath>
+    <DirectoryBuildTargetsPath>$(MSBuildThisFileDirectory)..\..\Directory.Build.targets</DirectoryBuildTargetsPath>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Microsoft.UI.Xaml.Markup.Compiler.IO</RootNamespace>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Exe\Microsoft.UI.Xaml.Markup.Compiler.IO\XamlCompiler\*.cs" />
+    <Compile Include="Exe\Microsoft.UI.Xaml.Markup.Compiler.MSBuildInterop\*.cs" />
+    <PackageReference Include="Microsoft.Build" Version="$(WinUIBuildVersion)" ExcludeAssets="runtime" />
+    <PackageReference Include="Microsoft.Build.Utilities.Core" Version="$(WinUIBuildVersion)" ExcludeAssets="runtime" />
+  </ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

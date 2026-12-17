@@ -226,7 +226,7 @@ static Microsoft.UI.Xaml.DependencyProperty FlyoutProperty { get; };
 ### 同じ IDL から公開契約と実装を生成する
 
 1. 同じ IDL と機能条件で `midlrt` を実行する。通常の WinMD を ABI の基準とし、新規の内部属性が必要な入力だけビルド専用の定義を有効にしてもう一度処理する。既に公開している `MUX` 属性は互換性の比較対象に含める。新しい内部属性とその型は投影・配布に含めない。
-2. `src/tools/` の WinUI 生成器が `System.Reflection.Metadata` で両方を読み、完全修飾名・メンバー・シグネチャで対応付ける。新しい内部属性を除いた契約が一致することを確認する。同じ属性がプロパティとアクセサーに繰り返し現れたら一つにまとめ、値が食い違えば失敗させる。
+2. `tools/` の WinUI 生成器が `System.Reflection.Metadata` で両方を読み、完全修飾名・メンバー・シグネチャで対応付ける。新しい内部属性を除いた契約が一致することを確認する。同じ属性がプロパティとアクセサーに繰り返し現れたら一つにまとめ、値が食い違えば失敗させる。
 3. 同じ検証済みの情報から、型別のアクセサー、イベント処理、クラスハンドラー、読み取り専用の組み込み型・DP 表、構築関数と XBF の対応表を生成する。アプリの DP は動的登録、外部型は `IXamlMetadataProvider` と `IXamlType` を使う。
 
 ### C++ の生成物を組み合わせる
@@ -287,7 +287,7 @@ flowchart TD
 
 ## リポジトリ構成
 
-Git で管理するルート直下のディレクトリは `.github/`、`docs/`、`eng/`、`src/` の四つに絞っている。`src/api/` に XAML の型実装を置き、`src/core/` に WinUI の型から独立した共通処理を置く。
+ルート直下に `.github/`、`docs/`、`eng/`、`samples/`、`src/`、`tests/`、`tools/` を置く。`src/api/` に XAML の型実装を置き、`src/core/` に WinUI の型から独立した共通処理を置く。
 
 ```text
 /
@@ -301,24 +301,24 @@ Git で管理するルート直下のディレクトリは `.github/`、`docs/`�
 │   ├── build/
 │   ├── ci/
 │   ├── packaging/
+│   ├── projection/
 │   └── scripts/
-└── src/
-    ├── api/
-    │   ├── activation/
-    │   ├── hosting/
-    │   ├── Microsoft.UI.Xaml/
-    │   ├── Microsoft.UI.Xaml.Controls/
-    │   └── …
-    ├── core/
-    │   ├── diagnostics/
-    │   ├── lifetime/
-    │   ├── properties/
-    │   └── rendering/
-    ├── projection/
-    ├── samples/
-    ├── tests/
-    ├── thirdparty/       # ソースの同梱が必要な場合のみ
-    └── tools/
+├── samples/
+├── src/
+│   ├── api/
+│   │   ├── activation/
+│   │   ├── hosting/
+│   │   ├── Microsoft.UI.Xaml/
+│   │   ├── Microsoft.UI.Xaml.Controls/
+│   │   └── …
+│   ├── core/
+│   │   ├── diagnostics/
+│   │   ├── lifetime/
+│   │   ├── properties/
+│   │   └── rendering/
+│   └── thirdparty/       # ソースの同梱が必要な場合のみ
+├── tests/
+└── tools/
 ```
 
 ディレクトリ名は原則として小文字に統一する。ルートには製品開発用のソリューションを一つ置き、共通設定、`global.json`、`NuGet.config`、`README.md`、ライセンスを置く。ビルドの中間生成物と出力は Git 管理外の `artifacts/` に構成・アーキテクチャ別に集約する。
@@ -327,8 +327,8 @@ Git で管理するルート直下のディレクトリは `.github/`、`docs/`�
 |---|---|
 | `build/`、`packaging/` | `eng/packaging/` に製品 NuGet の nuspec と SDK 統合ファイルを置き、旧ビルド資産は `eng/build/desktop/` に置く。 |
 | `Helix/`、`test/`、`tools/`、`scripts/` | 現行の CI は `eng/ci/` を使用する。Helix とテストペイロードは `eng/ci/`、開発用コマンドは `eng/scripts/` に置く。 |
-| `Samples/`、`perf/`、`dbgext/` | サンプルは `src/samples/apps/`、性能測定は `src/tests/performance/benchmarks/`、デバッガー拡張の補助ファイルは `src/tools/dbgext/extensions/` に置く。 |
-| `external/`、`MergedWinMD/`、`winrt/` | 外部ソースは `src/thirdparty/`、旧 WinMD プロジェクトと生成ヘッダーは `src/projection/` に置く。 |
+| `Samples/`、`perf/`、`dbgext/` | サンプルは `samples/apps/`、性能測定は `tests/performance/benchmarks/`、デバッガー拡張の補助ファイルは `tools/dbgext/extensions/` に置く。 |
+| `external/`、`MergedWinMD/`、`winrt/` | 外部ソースは `src/thirdparty/`、旧 WinMD プロジェクトと生成ヘッダーは `eng/projection/` に置く。 |
 | `PackageStore/` | ローカル NuGet フィードは `artifacts/package-store/` に置く。[利用手順](../package-store.md) |
 
 ### Visual Studio と MSBuild
@@ -355,8 +355,8 @@ Git で管理するルート直下のディレクトリは `.github/`、`docs/`�
 |---|---|
 | 依存パッケージの取得とバージョン指定 | NuGet の復元と `Directory.Packages.props` |
 | 生成順序、差分判定、成果物の配置、パッケージ作成 | MSBuild のプロジェクト参照、入力・出力、標準タスクと `Pack` ターゲット |
-| IDL や XAML の解析、コード生成、複雑な変換 | `src/tools/` や `src/tools/xamlcompiler/` のツール、または単体テスト可能な C# の MSBuild タスク |
-| 契約の照合、回帰試験、合否の判定 | `src/tests/` のテストプロジェクト。テスト エクスプローラーと CI で同じテストを実行する。 |
+| IDL や XAML の解析、コード生成、複雑な変換 | `tools/` や `tools/xamlcompiler/` のツール、または単体テスト可能な C# の MSBuild タスク |
+| 契約の照合、回帰試験、合否の判定 | `tests/` のテストプロジェクト。テスト エクスプローラーと CI で同じテストを実行する。 |
 | テストマシンの準備、Helix への投入、署名サービスとの連携 | 環境や外部サービスに依存する操作に限り、`eng/` 配下のスクリプトを使う。 |
 
 `.targets` にはツールの起動条件と入出力を記述する。長い処理を `Exec` のインラインスクリプトとして埋め込まない。診断や計測など独立して使うツールは通常のビルドから切り離す。[移行計画](./plan.md#スクリプトの削減) に削減目標と撤去の判定基準を示す。
@@ -377,14 +377,14 @@ Git で管理するルート直下のディレクトリは `.github/`、`docs/`�
 | `src/api/Microsoft.UI.Xaml.Controls/` | `Control` や `Panel` などの基底と各要素の実装、型ごとの IDL、テンプレート、テーマ、AutomationPeer、型固有のテスト |
 | `src/api/` | XAML の共通基底と名前空間別の実装、WinRT アクティベーション、XAML ホスト |
 | `src/core/` | 参照追跡、プロパティ値ストア、描画デバイス、トレース |
-| `src/tools/xamlcompiler/` | アプリ用 XAML コンパイラとビルドタスク。現在の `src/tools/xamlcompiler/` をここに統合する。 |
-| `src/projection/` | 各言語向けの WinRT 投影に必要なソースとプロジェクト |
-| `src/samples/` | 利用例とサンプルアプリ。WinUI Gallery の取得先は [.gitmodules](../../.gitmodules) に定義する。 |
-| `src/tests/` | 共通テスト基盤、複数の機能にまたがる統合テスト、性能テスト、検証用アプリと期待値を記録した XML や画像 |
+| `tools/xamlcompiler/` | アプリ用 XAML コンパイラとビルドタスク |
+| `eng/projection/` | 各言語向けの WinRT 投影に必要なソースとプロジェクト |
+| `samples/` | 利用例とサンプルアプリ。WinUI Gallery の取得先は [.gitmodules](../../.gitmodules) に定義する。 |
+| `tests/` | 共通テスト基盤、複数の機能にまたがる統合テスト、性能テスト、検証用アプリと期待値を記録した XML や画像 |
 | `src/thirdparty/` | パッケージで取得できず、同梱する必要がある外部ソース。出所、バージョン、ライセンス、変更内容を記録する。 |
-| `src/tools/` | WinUI のコード生成器、XBF ツール、プロファイラー、デバッガー拡張などのツール本体 |
+| `tools/` | WinUI のコード生成器、XBF ツール、プロファイラー、デバッガー拡張などのツール本体 |
 
-例えば、コード生成器の実装は `src/tools/`、それをどの入力でいつ実行するかを定める共通ビルド設定は `eng/`、生成結果は `artifacts/` に置く。互換性の基準となる XBF の安定インデックスは、再生成時にも必要な入力としてバージョン管理する。
+例えば、コード生成器の実装は `tools/`、それをどの入力でいつ実行するかを定める共通ビルド設定は `eng/`、生成結果は `artifacts/` に置く。互換性の基準となる XBF の安定インデックスは、再生成時にも必要な入力としてバージョン管理する。
 
 ### API と Core の依存方向
 

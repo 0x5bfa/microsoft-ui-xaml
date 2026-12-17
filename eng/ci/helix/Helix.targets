@@ -26,12 +26,12 @@
     <_HelixWorker Include="$(_HelixEntry)" TargetPath="RunPerfWorkItem.cmd" />
     <_HelixWorker Include="$(_HelixEntry)" TargetPath="RunPGOWorkitems.cmd" />
     <_HelixWorker Include="$(_HelixEntry)" TargetPath="testmachine-prerun.cmd" />
-    <_HelixTest Include="$(WinUIRepository)src\tests\helix\*.Tests.ps1" />
+    <_HelixTest Include="$(WinUIRepository)tests\helix\*.Tests.ps1" />
   </ItemGroup>
 
   <Target Name="_CheckHelixInputs">
     <Error Condition="!Exists('$(_HelixAssembly)')"
-           Text="Build src\tests\helix\WinUI.Helix.csproj for $(Configuration)|x64 before staging the worker." />
+           Text="Build tests\helix\WinUI.Helix.csproj for $(Configuration)|x64 before staging the worker." />
     <Error Condition="!Exists('%(_HelixWorker.Identity)')" Text="Missing Helix input: %(_HelixWorker.Identity)" />
   </Target>
 

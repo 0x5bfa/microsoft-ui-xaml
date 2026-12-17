@@ -101,9 +101,9 @@ if "%deletePackages%"=="1" (
         rd /s /q %reporoot%\src\packages
     )
     
-    if exist %reporoot%\src\tools\xamlcompiler\packages (
-        echo Deleting src\tools\xamlcompiler\packages...
-        rd /s /q %reporoot%\src\tools\xamlcompiler\packages
+    if exist %reporoot%\tools\xamlcompiler\packages (
+        echo Deleting tools\xamlcompiler\packages...
+        rd /s /q %reporoot%\tools\xamlcompiler\packages
     )
     
     echo Deleting %reporoot%\artifacts/package-store...
