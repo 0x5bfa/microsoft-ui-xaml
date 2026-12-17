@@ -1,11 +1,8 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/Panel/Panel.idl";
 
 namespace Microsoft.UI.Xaml.Controls
 {
-#endif
-
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     unsealed runtimeclass RelativePanel
@@ -71,7 +68,4 @@ namespace Microsoft.UI.Xaml.Controls
         static Microsoft.UI.Xaml.DependencyProperty CornerRadiusProperty{ get; };
         static Microsoft.UI.Xaml.DependencyProperty PaddingProperty{ get; };
     };
-
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 }
-#endif

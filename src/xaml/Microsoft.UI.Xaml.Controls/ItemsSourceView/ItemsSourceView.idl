@@ -1,6 +1,10 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#include "../ItemsRepeater/ItemsRepeater.idl"
-#else
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
 [MUX_PUBLIC]
 [webhosthidden]
 unsealed runtimeclass ItemsSourceView: Microsoft.UI.Xaml.Interop.INotifyCollectionChanged
@@ -15,4 +19,4 @@ unsealed runtimeclass ItemsSourceView: Microsoft.UI.Xaml.Interop.INotifyCollecti
     Int32 IndexFromKey(String key);
     Int32 IndexOf(IInspectable item);
 }
-#endif
+}

@@ -1,11 +1,28 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/InkCanvas/InkCanvas.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InkCanvas/InkPresenter.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarBallpointPenButton.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarCustomPen.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarCustomPenButton.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarCustomToggleButton.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarCustomToolButton.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarEraserButton.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarFlyoutItem.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarHighlighterButton.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarIsStencilButtonCheckedChangedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarMenuButton.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarPenButton.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarPenConfigurationControl.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarPencilButton.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarRulerButton.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarStencilButton.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarToggleButton.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarToolButton.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
 
-#include "../MuxcIdlSupport.idl"
-#endif
+#include "../MuxcIdlMacros.h"
 
-namespace MU_XC_NAMESPACE
+namespace Microsoft.UI.Xaml.Controls
 {
     [MUX_PREVIEW]
     enum InkToolbarButtonFlyoutPlacement
@@ -67,21 +84,9 @@ namespace MU_XC_NAMESPACE
     };
 
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "InkToolbarIsStencilButtonCheckedChangedEventArgs.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "InkToolbarIsStencilButtonCheckedChangedEventArgs.idl"
-#endif
+// WinMD include "InkToolbarIsStencilButtonCheckedChangedEventArgs.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "InkToolbarCustomPen.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "InkToolbarCustomPen.idl"
-#endif
+// WinMD include "InkToolbarCustomPen.idl"
 
     [MUX_PREVIEW]
     [contentproperty("Children")]
@@ -121,125 +126,35 @@ namespace MU_XC_NAMESPACE
         static Microsoft.UI.Xaml.DependencyProperty TargetInkPresenterProperty{ get; };
     };
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "InkToolbarPenConfigurationControl.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "InkToolbarPenConfigurationControl.idl"
-#endif
+// WinMD include "InkToolbarPenConfigurationControl.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "InkToolbarFlyoutItem.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "InkToolbarFlyoutItem.idl"
-#endif
+// WinMD include "InkToolbarFlyoutItem.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "InkToolbarMenuButton.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "InkToolbarMenuButton.idl"
-#endif
+// WinMD include "InkToolbarMenuButton.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "InkToolbarStencilButton.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "InkToolbarStencilButton.idl"
-#endif
+// WinMD include "InkToolbarStencilButton.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "InkToolbarToggleButton.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "InkToolbarToggleButton.idl"
-#endif
+// WinMD include "InkToolbarToggleButton.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "InkToolbarToolButton.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "InkToolbarToolButton.idl"
-#endif
+// WinMD include "InkToolbarToolButton.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "InkToolbarCustomToggleButton.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "InkToolbarCustomToggleButton.idl"
-#endif
+// WinMD include "InkToolbarCustomToggleButton.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "InkToolbarRulerButton.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "InkToolbarRulerButton.idl"
-#endif
+// WinMD include "InkToolbarRulerButton.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "InkToolbarCustomToolButton.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "InkToolbarCustomToolButton.idl"
-#endif
+// WinMD include "InkToolbarCustomToolButton.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "InkToolbarEraserButton.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "InkToolbarEraserButton.idl"
-#endif
+// WinMD include "InkToolbarEraserButton.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "InkToolbarPenButton.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "InkToolbarPenButton.idl"
-#endif
+// WinMD include "InkToolbarPenButton.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "InkToolbarBallpointPenButton.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "InkToolbarBallpointPenButton.idl"
-#endif
+// WinMD include "InkToolbarBallpointPenButton.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "InkToolbarCustomPenButton.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "InkToolbarCustomPenButton.idl"
-#endif
+// WinMD include "InkToolbarCustomPenButton.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "InkToolbarHighlighterButton.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "InkToolbarHighlighterButton.idl"
-#endif
+// WinMD include "InkToolbarHighlighterButton.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "InkToolbarPencilButton.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "InkToolbarPencilButton.idl"
-#endif
+// WinMD include "InkToolbarPencilButton.idl"
 
 }
 

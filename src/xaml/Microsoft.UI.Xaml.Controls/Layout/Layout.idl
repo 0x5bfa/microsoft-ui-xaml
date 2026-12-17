@@ -1,6 +1,13 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#include "../ItemsRepeater/ItemsRepeater.idl"
-#else
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ItemCollectionTransition/ItemCollectionTransitionProvider.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ItemsRepeater/ItemsRepeater.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/Layout/LayoutContext.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
 [MUX_PUBLIC]
 [webhosthidden]
 unsealed runtimeclass Layout : Microsoft.UI.Xaml.DependencyObject
@@ -27,4 +34,4 @@ unsealed runtimeclass Layout : Microsoft.UI.Xaml.DependencyObject
         overridable ItemCollectionTransitionProvider CreateDefaultItemTransitionProvider();
     }
 }
-#endif
+}

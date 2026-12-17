@@ -1,19 +1,17 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ContentControl/ContentControl.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/DataTemplateSelector/DataTemplateSelector.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ExpanderCollapsedEventArgs/ExpanderCollapsedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ExpanderExpandingEventArgs/ExpanderExpandingEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ExpanderTemplateSettings/ExpanderTemplateSettings.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
 
-#include "../MuxcIdlSupport.idl"
-#endif
+#include "../MuxcIdlMacros.h"
 
-namespace MU_XC_NAMESPACE
+namespace Microsoft.UI.Xaml.Controls
 {
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "../ExpanderTemplateSettings/ExpanderTemplateSettings.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "../ExpanderTemplateSettings/ExpanderTemplateSettings.idl"
-#endif
+// WinMD include "../ExpanderTemplateSettings/ExpanderTemplateSettings.idl"
 
 [MUX_PUBLIC]
 [webhosthidden]
@@ -54,20 +52,8 @@ enum ExpandDirection
     Up = 1
 };
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "../ExpanderExpandingEventArgs/ExpanderExpandingEventArgs.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "../ExpanderExpandingEventArgs/ExpanderExpandingEventArgs.idl"
-#endif
+// WinMD include "../ExpanderExpandingEventArgs/ExpanderExpandingEventArgs.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "../ExpanderCollapsedEventArgs/ExpanderCollapsedEventArgs.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "../ExpanderCollapsedEventArgs/ExpanderCollapsedEventArgs.idl"
-#endif
+// WinMD include "../ExpanderCollapsedEventArgs/ExpanderCollapsedEventArgs.idl"
 
 }

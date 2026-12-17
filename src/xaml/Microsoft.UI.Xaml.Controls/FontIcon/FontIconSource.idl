@@ -1,11 +1,8 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/IconSource/IconSource.idl";
 
 namespace Microsoft.UI.Xaml.Controls
 {
-#endif
-
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     unsealed runtimeclass FontIconSource
@@ -27,7 +24,4 @@ namespace Microsoft.UI.Xaml.Controls
         static Microsoft.UI.Xaml.DependencyProperty IsTextScaleFactorEnabledProperty{ get; };
         static Microsoft.UI.Xaml.DependencyProperty MirroredWhenRightToLeftProperty{ get; };
     };
-
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 }
-#endif

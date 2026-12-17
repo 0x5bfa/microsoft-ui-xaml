@@ -1,14 +1,12 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarCustomPen.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarPenButton.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
 
-#include "../MuxcIdlSupport.idl"
+#include "../MuxcIdlMacros.h"
 
 namespace Microsoft.UI.Xaml.Controls
 {
-#endif
-
     [MUX_PREVIEW]
     unsealed runtimeclass InkToolbarCustomPenButton
         : Microsoft.UI.Xaml.Controls.InkToolbarPenButton
@@ -19,7 +17,4 @@ namespace Microsoft.UI.Xaml.Controls
         static Microsoft.UI.Xaml.DependencyProperty CustomPenProperty{ get; };
         static Microsoft.UI.Xaml.DependencyProperty ConfigurationContentProperty{ get; };
     };
-
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 }
-#endif

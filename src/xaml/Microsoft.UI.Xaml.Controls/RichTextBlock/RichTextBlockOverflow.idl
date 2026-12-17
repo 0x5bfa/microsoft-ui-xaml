@@ -1,6 +1,9 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#include "../../../../eng/projection/idl/microsoft.ui.xaml.controls.controls.idl"
-#else
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/RichTextBlock/RichTextBlock.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/TextBlock/IsTextTrimmedChangedEventArgs.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     runtimeclass RichTextBlockOverflow
@@ -24,4 +27,4 @@
         static Microsoft.UI.Xaml.DependencyProperty MaxLinesProperty{ get; };
         static Microsoft.UI.Xaml.DependencyProperty IsTextTrimmedProperty{ get; };
     };
-#endif
+}

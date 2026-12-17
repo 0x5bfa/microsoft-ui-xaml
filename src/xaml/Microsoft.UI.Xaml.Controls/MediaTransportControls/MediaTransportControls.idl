@@ -1,10 +1,7 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
 
 namespace Microsoft.UI.Xaml.Controls
 {
-#endif
-
     [contract(Microsoft.UI.Xaml.WinUIContract, 3)]
     [webhosthidden]
     unsealed runtimeclass MediaTransportControls
@@ -65,7 +62,4 @@ namespace Microsoft.UI.Xaml.Controls
         static Microsoft.UI.Xaml.DependencyProperty IsRepeatEnabledProperty{ get; };
         static Microsoft.UI.Xaml.DependencyProperty IsRepeatButtonVisibleProperty{ get; };
     };
-
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 }
-#endif

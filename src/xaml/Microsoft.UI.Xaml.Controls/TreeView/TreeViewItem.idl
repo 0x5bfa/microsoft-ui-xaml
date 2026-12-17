@@ -1,14 +1,12 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/ListView/ListViewItem.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/TreeViewItemTemplateSettings/TreeViewItemTemplateSettings.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
 
-#include "../MuxcIdlSupport.idl"
+#include "../MuxcIdlMacros.h"
 
 namespace Microsoft.UI.Xaml.Controls
 {
-#endif
-
 [MUX_PUBLIC]
 [webhosthidden]
 [MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
@@ -48,7 +46,4 @@ unsealed runtimeclass TreeViewItem : Microsoft.UI.Xaml.Controls.ListViewItem
         static Microsoft.UI.Xaml.DependencyProperty ItemsSourceProperty{ get; };
     }
 }
-
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 }
-#endif

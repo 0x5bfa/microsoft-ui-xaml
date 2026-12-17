@@ -1,6 +1,10 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#include "../../../../eng/projection/idl/microsoft.ui.xaml.coretypes.idl"
-#else
+import "windows.foundation.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/Control/FocusDisengagedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/Control/FocusEngagedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ControlTemplate/ControlTemplate.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [constructor_name("Microsoft.UI.Xaml.Controls.IControlFactory")]
@@ -99,4 +103,4 @@
         overridable void OnDragOver(Microsoft.UI.Xaml.DragEventArgs e);
         overridable void OnDrop(Microsoft.UI.Xaml.DragEventArgs e);
     };
-#endif
+}

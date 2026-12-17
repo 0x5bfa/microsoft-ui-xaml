@@ -1,6 +1,17 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#include "../../../../eng/projection/idl/microsoft.ui.xaml.controls.controls.idl"
-#else
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "eng/projection/idl/microsoft.ui.xaml.coretypes2.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/TextBox/CandidateWindowBoundsChangedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/TextBox/TextBoxBeforeTextChangingEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/TextBox/TextBoxSelectionChangingEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/TextBox/TextBoxTextChangingEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/TextBox/TextCompositionChangedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/TextBox/TextCompositionEndedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/TextBox/TextCompositionStartedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/TextBox/TextControlCopyingToClipboardEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/TextBox/TextControlCuttingToClipboardEventArgs.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [inputproperty("Text")]
@@ -98,4 +109,4 @@
             static Microsoft.UI.Xaml.DependencyProperty HeaderPlacementProperty{ get; };
         }
     };
-#endif
+}

@@ -1,15 +1,13 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/IconSource/IconSource.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/SwipeControl/SwipeControl.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/SwipeControl/SwipeItemInvokedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
 
-#include "../MuxcIdlSupport.idl"
+#include "../MuxcIdlMacros.h"
 
 namespace Microsoft.UI.Xaml.Controls
 {
-#endif
-
 [MUX_PUBLIC]
 [webhosthidden]
 [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
@@ -36,7 +34,4 @@ unsealed runtimeclass SwipeItem : Microsoft.UI.Xaml.DependencyObject
     static Microsoft.UI.Xaml.DependencyProperty CommandParameterProperty { get; };
     static Microsoft.UI.Xaml.DependencyProperty BehaviorOnInvokedProperty { get; };
 }
-
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 }
-#endif

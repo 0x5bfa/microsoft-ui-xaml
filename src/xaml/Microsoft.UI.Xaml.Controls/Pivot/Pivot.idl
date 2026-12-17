@@ -1,11 +1,9 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ItemsControl/ItemsControl.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/Pivot/PivotItemEventArgs.idl";
 
 namespace Microsoft.UI.Xaml.Controls
 {
-#endif
-
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     unsealed runtimeclass Pivot
@@ -45,7 +43,4 @@ namespace Microsoft.UI.Xaml.Controls
         static Microsoft.UI.Xaml.Controls.PivotSlideInAnimationGroup GetSlideInAnimationGroup(Microsoft.UI.Xaml.FrameworkElement element);
         static void SetSlideInAnimationGroup(Microsoft.UI.Xaml.FrameworkElement element, Microsoft.UI.Xaml.Controls.PivotSlideInAnimationGroup value);
     };
-
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 }
-#endif

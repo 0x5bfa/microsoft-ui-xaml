@@ -1,12 +1,9 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/TimePicker/TimePickerSelectedValueChangedEventArgs.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/TimePicker/TimePickerValueChangedEventArgs.idl";
 
 namespace Microsoft.UI.Xaml.Controls
 {
-#endif
-
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [contentproperty("Header")]
@@ -40,7 +37,4 @@ namespace Microsoft.UI.Xaml.Controls
             static Microsoft.UI.Xaml.DependencyProperty HeaderPlacementProperty{ get; };
         }
     };
-
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 }
-#endif

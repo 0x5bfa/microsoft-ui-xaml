@@ -1,6 +1,11 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#include "../../../../eng/projection/idl/microsoft.ui.xaml.controls.controls.idl"
-#else
+import "eng/projection/idl/microsoft.ui.xaml.coretypes2.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ListViewBase/ChoosingGroupHeaderContainerEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ListViewBase/ChoosingItemContainerEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ListViewBase/ContainerContentChangingEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ListViewBase/DragItemsCompletedEventArgs.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [constructor_name("Microsoft.UI.Xaml.Controls.IListViewBaseFactory")]
@@ -68,4 +73,4 @@
         static Microsoft.UI.Xaml.DependencyProperty FooterTemplateProperty{ get; };
         static Microsoft.UI.Xaml.DependencyProperty FooterTransitionsProperty{ get; };
     };
-#endif
+}

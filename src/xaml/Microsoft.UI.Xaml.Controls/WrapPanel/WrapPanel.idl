@@ -1,10 +1,10 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+﻿import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/Panel/Panel.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
 
-#include "../MuxcIdlSupport.idl"
-#endif
+#include "../MuxcIdlMacros.h"
 
-namespace MU_XC_NAMESPACE
+namespace Microsoft.UI.Xaml.Controls
 {
 
 [MUX_PREVIEW]

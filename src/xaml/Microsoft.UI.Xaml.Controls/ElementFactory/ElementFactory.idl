@@ -1,6 +1,10 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#include "../ItemsRepeater/ItemsRepeater.idl"
-#else
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
 [MUX_PREVIEW]
 [webhosthidden]
 unsealed runtimeclass ElementFactory : Microsoft.UI.Xaml.DependencyObject, Microsoft.UI.Xaml.IElementFactory
@@ -10,4 +14,4 @@ unsealed runtimeclass ElementFactory : Microsoft.UI.Xaml.DependencyObject, Micro
     overridable Microsoft.UI.Xaml.UIElement GetElementCore(Microsoft.UI.Xaml.ElementFactoryGetArgs args);
     overridable void RecycleElementCore(Microsoft.UI.Xaml.ElementFactoryRecycleArgs args);
 }
-#endif
+}

@@ -1,10 +1,10 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.coretypes2.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/PersonPicture/PersonPictureTemplateSettings.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
 
-#include "../MuxcIdlSupport.idl"
-#endif
+#include "../MuxcIdlMacros.h"
 
-namespace MU_XC_NAMESPACE
+namespace Microsoft.UI.Xaml.Controls
 {
 
 [MUX_PUBLIC]
@@ -41,12 +41,6 @@ unsealed runtimeclass PersonPicture : Microsoft.UI.Xaml.Controls.Control
     static Microsoft.UI.Xaml.DependencyProperty ProfilePictureProperty { get; };
 }
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "PersonPictureTemplateSettings.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "PersonPictureTemplateSettings.idl"
-#endif
+// WinMD include "PersonPictureTemplateSettings.idl"
 
 }

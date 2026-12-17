@@ -1,13 +1,11 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarToolButton.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
 
-#include "../MuxcIdlSupport.idl"
+#include "../MuxcIdlMacros.h"
 
 namespace Microsoft.UI.Xaml.Controls
 {
-#endif
-
     [MUX_PREVIEW]
     unsealed runtimeclass InkToolbarCustomToolButton
         : Microsoft.UI.Xaml.Controls.InkToolbarToolButton
@@ -16,7 +14,4 @@ namespace Microsoft.UI.Xaml.Controls
         Microsoft.UI.Xaml.UIElement ConfigurationContent;
         static Microsoft.UI.Xaml.DependencyProperty ConfigurationContentProperty{ get; };
     };
-
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 }
-#endif

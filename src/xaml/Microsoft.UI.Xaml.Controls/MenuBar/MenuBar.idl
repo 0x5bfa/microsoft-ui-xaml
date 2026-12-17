@@ -1,29 +1,18 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MenuBar/MenuBarItem.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MenuBarItemFlyout/MenuBarItemFlyout.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyout.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutItemBase.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
 
-#include "../MuxcIdlSupport.idl"
-#endif
+#include "../MuxcIdlMacros.h"
 
-namespace MU_XC_NAMESPACE
+namespace Microsoft.UI.Xaml.Controls
 {
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "../MenuBarItemFlyout/MenuBarItemFlyout.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "../MenuBarItemFlyout/MenuBarItemFlyout.idl"
-#endif
+// WinMD include "../MenuBarItemFlyout/MenuBarItemFlyout.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "MenuBarItem.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "MenuBarItem.idl"
-#endif
+// WinMD include "MenuBarItem.idl"
 
 [MUX_PUBLIC]
 [webhosthidden]

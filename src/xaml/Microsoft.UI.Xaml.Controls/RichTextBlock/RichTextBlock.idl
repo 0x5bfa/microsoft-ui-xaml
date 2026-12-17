@@ -1,6 +1,10 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#include "../../../../eng/projection/idl/microsoft.ui.xaml.controls.controls.idl"
-#else
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "eng/projection/idl/microsoft.ui.xaml.coretypes2.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/RichTextBlock/RichTextBlockOverflow.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/TextBlock/IsTextTrimmedChangedEventArgs.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [contentproperty("Blocks")]
@@ -81,4 +85,4 @@
         static Microsoft.UI.Xaml.DependencyProperty SelectionFlyoutProperty{ get; };
         static Microsoft.UI.Xaml.DependencyProperty TextIndentProperty{ get; };
     };
-#endif
+}

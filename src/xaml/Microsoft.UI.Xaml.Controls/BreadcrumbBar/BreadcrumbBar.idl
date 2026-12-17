@@ -1,26 +1,15 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/BreadcrumbBar/BreadcrumbBarItem.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/BreadcrumbBar/BreadcrumbBarItemClickedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
 
-#include "../MuxcIdlSupport.idl"
-#endif
+#include "../MuxcIdlMacros.h"
 
-namespace MU_XC_NAMESPACE
+namespace Microsoft.UI.Xaml.Controls
 {
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "BreadcrumbBarItemClickedEventArgs.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "BreadcrumbBarItemClickedEventArgs.idl"
-#endif
+// WinMD include "BreadcrumbBarItemClickedEventArgs.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "BreadcrumbBarItem.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "BreadcrumbBarItem.idl"
-#endif
+// WinMD include "BreadcrumbBarItem.idl"
 
 [MUX_PUBLIC]
 [webhosthidden]

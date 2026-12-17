@@ -1,6 +1,7 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#include "../../../../eng/projection/idl/microsoft.ui.xaml.controls.controls.idl"
-#else
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     runtimeclass ChoosingItemContainerEventArgs
@@ -11,4 +12,4 @@
         Microsoft.UI.Xaml.Controls.Primitives.SelectorItem ItemContainer;
         Boolean IsContainerPrepared;
     };
-#endif
+}

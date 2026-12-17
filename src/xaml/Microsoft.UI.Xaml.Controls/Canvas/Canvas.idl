@@ -1,11 +1,8 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/Panel/Panel.idl";
 
 namespace Microsoft.UI.Xaml.Controls
 {
-#endif
-
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [default_interface]
@@ -25,7 +22,4 @@ namespace Microsoft.UI.Xaml.Controls
         static Int32 GetZIndex(Microsoft.UI.Xaml.UIElement element);
         static void SetZIndex(Microsoft.UI.Xaml.UIElement element, Int32 value);
     };
-
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 }
-#endif

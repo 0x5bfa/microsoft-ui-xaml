@@ -1,6 +1,15 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#include "TabView.idl"
-#else
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/IconSource/IconSource.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ListView/ListViewItem.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/TabView/TabViewTabCloseRequestedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/TabViewItemTemplateSettings/TabViewItemTemplateSettings.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
 [MUX_PUBLIC]
 [webhosthidden]
 unsealed runtimeclass TabViewItem : Microsoft.UI.Xaml.Controls.ListViewItem
@@ -29,4 +38,4 @@ unsealed runtimeclass TabViewItem : Microsoft.UI.Xaml.Controls.ListViewItem
     static Microsoft.UI.Xaml.DependencyProperty IsClosableProperty{ get; };
     static Microsoft.UI.Xaml.DependencyProperty TabViewTemplateSettingsProperty{ get; };
 }
-#endif
+}

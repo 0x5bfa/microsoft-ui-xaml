@@ -1,29 +1,18 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/IconElement/IconElement.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/ItemContainer/ItemContainer.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/SelectorBar/SelectorBarItem.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/SelectorBarSelectionChangedEventArgs/SelectorBarSelectionChangedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
 
-#include "../MuxcIdlSupport.idl"
-#endif
+#include "../MuxcIdlMacros.h"
 
-namespace MU_XC_NAMESPACE
+namespace Microsoft.UI.Xaml.Controls
 {
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "../SelectorBarSelectionChangedEventArgs/SelectorBarSelectionChangedEventArgs.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "../SelectorBarSelectionChangedEventArgs/SelectorBarSelectionChangedEventArgs.idl"
-#endif
+// WinMD include "../SelectorBarSelectionChangedEventArgs/SelectorBarSelectionChangedEventArgs.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "SelectorBarItem.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "SelectorBarItem.idl"
-#endif
+// WinMD include "SelectorBarItem.idl"
 
 [MUX_PUBLIC_V6]
 [webhosthidden]
@@ -45,7 +34,7 @@ unsealed runtimeclass SelectorBar : Microsoft.UI.Xaml.Controls.Control
 
 }
 
-namespace MU_XAP_NAMESPACE
+namespace Microsoft.UI.Xaml.Automation.Peers
 {
 
 #include "../../Microsoft.UI.Xaml.Automation.Peers/SelectorBarItemAutomationPeer/SelectorBarItemAutomationPeer.idl"

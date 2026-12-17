@@ -1,10 +1,15 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MapControl/MapControlMapServiceErrorOccurredEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MapControl/MapElementClickEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MapControl/MapElementsLayer.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MapElement/MapElement.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MapIcon/MapIcon.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MapLayer/MapLayer.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
 
-#include "../MuxcIdlSupport.idl"
-#endif
+#include "../MuxcIdlMacros.h"
 
-namespace MU_XC_NAMESPACE
+namespace Microsoft.UI.Xaml.Controls
 {
 
 [MUX_PUBLIC_V6]
@@ -31,52 +36,16 @@ unsealed runtimeclass MapControl : Microsoft.UI.Xaml.Controls.Control
     event Windows.Foundation.TypedEventHandler<MapControl, MapControlMapServiceErrorOccurredEventArgs> MapServiceErrorOccurred;
 }
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "../MapElement/MapElement.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "../MapElement/MapElement.idl"
-#endif
+// WinMD include "../MapElement/MapElement.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "../MapIcon/MapIcon.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "../MapIcon/MapIcon.idl"
-#endif
+// WinMD include "../MapIcon/MapIcon.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "../MapLayer/MapLayer.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "../MapLayer/MapLayer.idl"
-#endif
+// WinMD include "../MapLayer/MapLayer.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "MapElementsLayer.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "MapElementsLayer.idl"
-#endif
+// WinMD include "MapElementsLayer.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "MapElementClickEventArgs.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "MapElementClickEventArgs.idl"
-#endif
+// WinMD include "MapElementClickEventArgs.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "MapControlMapServiceErrorOccurredEventArgs.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "MapControlMapServiceErrorOccurredEventArgs.idl"
-#endif
+// WinMD include "MapControlMapServiceErrorOccurredEventArgs.idl"
 
 }

@@ -1,11 +1,8 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/SemanticZoom/SemanticZoomLocation.idl";
 
 namespace Microsoft.UI.Xaml.Controls
 {
-#endif
-
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     runtimeclass SemanticZoomViewChangedEventArgs
@@ -15,7 +12,4 @@ namespace Microsoft.UI.Xaml.Controls
         Microsoft.UI.Xaml.Controls.SemanticZoomLocation SourceItem;
         Microsoft.UI.Xaml.Controls.SemanticZoomLocation DestinationItem;
     };
-
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 }
-#endif

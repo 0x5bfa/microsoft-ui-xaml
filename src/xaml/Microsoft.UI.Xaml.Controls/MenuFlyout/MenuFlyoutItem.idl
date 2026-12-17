@@ -1,6 +1,9 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#include "../../../../eng/projection/idl/microsoft.ui.xaml.controls.controls2.idl"
-#else
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/IconElement/IconElement.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutItemBase.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [contentproperty("Text")]
@@ -21,4 +24,4 @@
         static Microsoft.UI.Xaml.DependencyProperty IconProperty{ get; };
         static Microsoft.UI.Xaml.DependencyProperty KeyboardAcceleratorTextOverrideProperty{ get; };
     };
-#endif
+}

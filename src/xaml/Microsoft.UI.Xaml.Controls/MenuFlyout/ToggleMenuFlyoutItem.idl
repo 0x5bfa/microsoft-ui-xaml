@@ -1,10 +1,8 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-import "eng/projection/idl/microsoft.ui.xaml.controls.controls2.idl";
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutItem.idl";
 
 namespace Microsoft.UI.Xaml.Controls
 {
-#endif
-
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     unsealed runtimeclass ToggleMenuFlyoutItem
@@ -14,7 +12,4 @@ namespace Microsoft.UI.Xaml.Controls
         Boolean IsChecked;
         static Microsoft.UI.Xaml.DependencyProperty IsCheckedProperty{ get; };
     };
-
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 }
-#endif

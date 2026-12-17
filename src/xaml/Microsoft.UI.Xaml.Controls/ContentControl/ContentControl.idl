@@ -1,6 +1,8 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#include "../../../../eng/projection/idl/microsoft.ui.xaml.controls.controls.idl"
-#else
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/DataTemplateSelector/DataTemplateSelector.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [contentproperty("Content")]
@@ -21,4 +23,4 @@
         overridable void OnContentTemplateChanged(Microsoft.UI.Xaml.DataTemplate oldContentTemplate, Microsoft.UI.Xaml.DataTemplate newContentTemplate);
         overridable void OnContentTemplateSelectorChanged(Microsoft.UI.Xaml.Controls.DataTemplateSelector oldContentTemplateSelector, Microsoft.UI.Xaml.Controls.DataTemplateSelector newContentTemplateSelector);
     };
-#endif
+}

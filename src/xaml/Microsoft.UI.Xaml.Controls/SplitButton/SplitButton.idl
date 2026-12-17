@@ -1,21 +1,18 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ContentControl/ContentControl.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/Flyout/Flyout.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/SplitButton/ToggleSplitButton.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/SplitButtonClickEventArgs/SplitButtonClickEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ToggleSplitButtonIsCheckedChangedEventArgs/ToggleSplitButtonIsCheckedChangedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
 
-#include "../MuxcIdlSupport.idl"
-#endif
+#include "../MuxcIdlMacros.h"
 
-namespace MU_XC_NAMESPACE
+namespace Microsoft.UI.Xaml.Controls
 {
 
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "../SplitButtonClickEventArgs/SplitButtonClickEventArgs.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "../SplitButtonClickEventArgs/SplitButtonClickEventArgs.idl"
-#endif
+// WinMD include "../SplitButtonClickEventArgs/SplitButtonClickEventArgs.idl"
 
 [MUX_PUBLIC]
 [webhosthidden]
@@ -36,20 +33,8 @@ unsealed runtimeclass SplitButton : Microsoft.UI.Xaml.Controls.ContentControl
     static Microsoft.UI.Xaml.DependencyProperty CommandParameterProperty { get; };
 }
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "../ToggleSplitButtonIsCheckedChangedEventArgs/ToggleSplitButtonIsCheckedChangedEventArgs.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "../ToggleSplitButtonIsCheckedChangedEventArgs/ToggleSplitButtonIsCheckedChangedEventArgs.idl"
-#endif
+// WinMD include "../ToggleSplitButtonIsCheckedChangedEventArgs/ToggleSplitButtonIsCheckedChangedEventArgs.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "ToggleSplitButton.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "ToggleSplitButton.idl"
-#endif
+// WinMD include "ToggleSplitButton.idl"
 
 }

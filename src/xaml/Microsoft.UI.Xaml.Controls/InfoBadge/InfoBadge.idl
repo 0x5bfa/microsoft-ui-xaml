@@ -1,21 +1,15 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/IconElement/IconElement.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/IconSource/IconSource.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InfoBadgeTemplateSettings/InfoBadgeTemplateSettings.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
 
-#include "../MuxcIdlSupport.idl"
-#endif
+#include "../MuxcIdlMacros.h"
 
-namespace MU_XC_NAMESPACE
+namespace Microsoft.UI.Xaml.Controls
 {
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "../InfoBadgeTemplateSettings/InfoBadgeTemplateSettings.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "../InfoBadgeTemplateSettings/InfoBadgeTemplateSettings.idl"
-#endif
+// WinMD include "../InfoBadgeTemplateSettings/InfoBadgeTemplateSettings.idl"
 
 [MUX_PUBLIC_V3]
 [webhosthidden]

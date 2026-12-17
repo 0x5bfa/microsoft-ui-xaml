@@ -1,10 +1,7 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
 
 namespace Microsoft.UI.Xaml.Controls
 {
-#endif
-
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     runtimeclass SemanticZoomLocation
@@ -13,7 +10,4 @@ namespace Microsoft.UI.Xaml.Controls
         Object Item;
         Windows.Foundation.Rect Bounds;
     };
-
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 }
-#endif

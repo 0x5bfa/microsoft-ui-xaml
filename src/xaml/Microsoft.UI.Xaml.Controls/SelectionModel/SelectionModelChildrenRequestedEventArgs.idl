@@ -1,6 +1,11 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#include "../ItemsRepeater/ItemsRepeater.idl"
-#else
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/IndexPath/IndexPath.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
 [MUX_PREVIEW]
 [webhosthidden]
 runtimeclass SelectionModelChildrenRequestedEventArgs
@@ -9,4 +14,4 @@ runtimeclass SelectionModelChildrenRequestedEventArgs
     IndexPath SourceIndex { get; };
     Object Children { get; set; };
 }
-#endif
+}

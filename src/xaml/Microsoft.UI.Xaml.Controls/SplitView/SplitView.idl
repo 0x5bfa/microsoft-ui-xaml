@@ -1,6 +1,9 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#include "../../../../eng/projection/idl/microsoft.ui.xaml.controls.controls2.idl"
-#else
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/SplitView/SplitViewPaneClosingEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/SplitView/SplitViewTemplateSettings.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [contentproperty("Content")]
@@ -33,4 +36,4 @@
         static Microsoft.UI.Xaml.DependencyProperty PaneBackgroundProperty{ get; };
         static Microsoft.UI.Xaml.DependencyProperty LightDismissOverlayModeProperty{ get; };
     };
-#endif
+}

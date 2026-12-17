@@ -1,6 +1,12 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#include "../ItemsRepeater/ItemsRepeater.idl"
-#else
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ItemCollectionTransition/ItemCollectionTransition.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ItemCollectionTransition/ItemCollectionTransitionCompletedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
 [MUX_PUBLIC_V5]
 [webhosthidden]
 unsealed runtimeclass ItemCollectionTransitionProvider
@@ -15,4 +21,4 @@ unsealed runtimeclass ItemCollectionTransitionProvider
 
     event Windows.Foundation.TypedEventHandler<ItemCollectionTransitionProvider, ItemCollectionTransitionCompletedEventArgs> TransitionCompleted;
 }
-#endif
+}

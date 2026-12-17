@@ -1,10 +1,10 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/NumberBox/NumberBoxValueChangedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
 
-#include "../MuxcIdlSupport.idl"
-#endif
+#include "../MuxcIdlMacros.h"
 
-namespace MU_XC_NAMESPACE
+namespace Microsoft.UI.Xaml.Controls
 {
 
 [MUX_PUBLIC]
@@ -24,13 +24,7 @@ enum NumberBoxValidationMode
     Disabled
 };
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "NumberBoxValueChangedEventArgs.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "NumberBoxValueChangedEventArgs.idl"
-#endif
+// WinMD include "NumberBoxValueChangedEventArgs.idl"
 
 [MUX_PUBLIC]
 [webhosthidden]
@@ -143,7 +137,7 @@ unsealed runtimeclass NumberBox : Microsoft.UI.Xaml.Controls.Control
 
 }
 
-namespace MU_XAP_NAMESPACE
+namespace Microsoft.UI.Xaml.Automation.Peers
 {
 
 #include "../../Microsoft.UI.Xaml.Automation.Peers/NumberBoxAutomationPeer/NumberBoxAutomationPeer.idl"

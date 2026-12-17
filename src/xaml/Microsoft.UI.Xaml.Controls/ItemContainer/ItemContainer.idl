@@ -1,10 +1,10 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ItemContainer/ItemContainerInvokedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
 
-#include "../MuxcIdlSupport.idl"
-#endif
+#include "../MuxcIdlMacros.h"
 
-namespace MU_XC_NAMESPACE
+namespace Microsoft.UI.Xaml.Controls
 {
 
 [MUX_INTERNAL]
@@ -51,13 +51,7 @@ enum ItemContainerUserSelectMode
     UserCannotSelect = 4,
 };
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "ItemContainerInvokedEventArgs.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "ItemContainerInvokedEventArgs.idl"
-#endif
+// WinMD include "ItemContainerInvokedEventArgs.idl"
 
 [MUX_PUBLIC_V5]
 [webhosthidden]
@@ -97,7 +91,7 @@ unsealed runtimeclass ItemContainer : Microsoft.UI.Xaml.Controls.Control
 
 }
 
-namespace MU_XAP_NAMESPACE
+namespace Microsoft.UI.Xaml.Automation.Peers
 {
 
 #include "../../Microsoft.UI.Xaml.Automation.Peers/ItemContainerAutomationPeer/ItemContainerAutomationPeer.idl"

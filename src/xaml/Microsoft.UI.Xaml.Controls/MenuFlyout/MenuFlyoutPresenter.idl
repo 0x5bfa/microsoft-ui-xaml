@@ -1,10 +1,8 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ItemsControl/ItemsControl.idl";
 
 namespace Microsoft.UI.Xaml.Controls
 {
-#endif
-
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     unsealed runtimeclass MenuFlyoutPresenter
@@ -21,7 +19,4 @@ namespace Microsoft.UI.Xaml.Controls
             static Microsoft.UI.Xaml.DependencyProperty SystemBackdropProperty{ get; };
         }
     };
-
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 }
-#endif

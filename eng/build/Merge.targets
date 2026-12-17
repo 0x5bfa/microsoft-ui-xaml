@@ -16,24 +16,32 @@
     <MergedName Include="@(CoreName);Microsoft.UI.Private.winmd" />
     <PublicControls Include="$(ControlContract);@(TabularContract);$(WinUIDetails)lib\uap10.0\Microsoft.UI.Xaml.Controls.Charts.winmd" />
   </ItemGroup>
+  <ItemGroup>
+    <ControlIdl Update="@(ControlIdl)">
+      <PreparedPath>$(PreparedIdlRoot)$([MSBuild]::MakeRelative('$(WinUIRepository)', '%(FullPath)'))</PreparedPath>
+    </ControlIdl>
+    <TabularIdl Update="@(TabularIdl)">
+      <PreparedPath>$(PreparedIdlRoot)$([MSBuild]::MakeRelative('$(WinUIRepository)', '%(FullPath)'))</PreparedPath>
+    </TabularIdl>
+  </ItemGroup>
   <PropertyGroup>
     <!-- Controls.g.idl supplies the existing declaration order and shared dependencies. -->
-    <ControlsOptions>$(MidlOptions) $(ControlFlags) /D WINUI_MUXC_AGGREGATE_IDL /I"$(WinUIRepository)src\xaml\Microsoft.UI.Xaml.Controls" /I"$(WinUIIXP)include" /I"$(WinUIUdk)" /ns_prefix /noattributename @Controls.rsp</ControlsOptions>
+    <ControlsOptions>$(MidlOptions) $(ControlFlags) /I"$(PreparedLegacyIdl)." /I"$(WinUIRepository)src\xaml\Microsoft.UI.Xaml.Controls" /I"$(WinUIIXP)include" /I"$(WinUIUdk)" /ns_prefix /noattributename @Controls.rsp</ControlsOptions>
   </PropertyGroup>
   <Target Name="CompileControlIdl" DependsOnTargets="CompileCoreIdl"
-          Inputs="$(MSBuildThisFileFullPath);@(ControlIdl);@(XamlIdl);$(WinUIDirectory)Controls.props;@(CoreIdl->'$(SourceMetadata)%(Filename).winmd');@(DependencyMetadata);$(WinUIRepository)src\xaml\Microsoft.UI.Xaml.Controls\DPCodeGenAttributes.idl"
+          Inputs="$(MSBuildThisFileFullPath);$(PreparedIdlRoot)prepared.stamp;@(ControlIdl);@(XamlIdl);$(WinUIDirectory)Controls.props;@(CoreIdl->'$(SourceMetadata)%(Filename).winmd');@(DependencyMetadata);$(WinUIRepository)src\xaml\Microsoft.UI.Xaml.Controls\DPCodeGenAttributes.idl"
           Outputs="$(ControlContract)">
     <ItemGroup>
       <ControlReference Include="@(PlatformMetadata);@(DependencyMetadata);$(SourceMetadata)*.controls*.winmd;$(SourceMetadata)*.coretypes*.winmd;$(WinUIContracts)\*.winmd" />
     </ItemGroup>
-    <WriteLinesToFile File="$(WinUIObj)Controls.g.idl" Lines="@(ControlIdl->'#include &lt;%(FullPath)&gt;')" Overwrite="true" />
+    <WriteLinesToFile File="$(WinUIObj)Controls.g.idl" Lines="@(ControlIdl->'#include &lt;%(PreparedPath)&gt;')" Overwrite="true" />
     <WriteLinesToFile File="$(WinUIObj)Controls.rsp" Lines="@(ControlReference->'/reference &quot;%(FullPath)&quot;')" Overwrite="true" />
     <Exec WorkingDirectory="$(WinUIObj)" Command="&quot;$(WinUISdkBin)midlrt.exe&quot; $(ControlsOptions) /winmd &quot;$(ControlContract)&quot; Controls.g.idl" />
   </Target>
 
   <Target Name="CompileTabularIdl" DependsOnTargets="CompileControlIdl" Condition="'@(TabularIdl)' != ''"
-          Inputs="@(TabularIdl);@(XamlIdl);$(ControlContract);$(MSBuildThisFileFullPath)" Outputs="@(TabularContract)">
-    <WriteLinesToFile File="$(WinUIObj)Tabular.g.idl" Lines="@(TabularIdl->'#include &lt;%(FullPath)&gt;')" Overwrite="true" />
+          Inputs="@(TabularIdl);@(XamlIdl);$(PreparedIdlRoot)prepared.stamp;$(ControlContract);$(MSBuildThisFileFullPath)" Outputs="@(TabularContract)">
+    <WriteLinesToFile File="$(WinUIObj)Tabular.g.idl" Lines="@(TabularIdl->'#include &lt;%(PreparedPath)&gt;')" Overwrite="true" />
     <Exec WorkingDirectory="$(WinUIObj)" Command="&quot;$(WinUISdkBin)midlrt.exe&quot; $(ControlsOptions) /reference &quot;$(ControlContract)&quot; /winmd &quot;@(TabularContract)&quot; Tabular.g.idl" />
   </Target>
 

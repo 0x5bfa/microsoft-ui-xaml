@@ -1,20 +1,14 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/AnimatedVisualPlayer/AnimatedVisualPlayer.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ProgressRingTemplateSettings/ProgressRingTemplateSettings.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
 
-#include "../MuxcIdlSupport.idl"
-#endif
+#include "../MuxcIdlMacros.h"
 
-namespace MU_XC_NAMESPACE
+namespace Microsoft.UI.Xaml.Controls
 {
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "../ProgressRingTemplateSettings/ProgressRingTemplateSettings.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "../ProgressRingTemplateSettings/ProgressRingTemplateSettings.idl"
-#endif
+// WinMD include "../ProgressRingTemplateSettings/ProgressRingTemplateSettings.idl"
 
 [MUX_PUBLIC]
 [webhosthidden]
@@ -70,7 +64,7 @@ unsealed runtimeclass ProgressRing : Microsoft.UI.Xaml.Controls.Control
 
 }
 
-namespace MU_XAP_NAMESPACE
+namespace Microsoft.UI.Xaml.Automation.Peers
 {
 
 #include "../../Microsoft.UI.Xaml.Automation.Peers/ProgressRingAutomationPeer/ProgressRingAutomationPeer.idl"

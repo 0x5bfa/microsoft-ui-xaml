@@ -1,10 +1,7 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
 
 namespace Microsoft.UI.Xaml.Controls
 {
-#endif
-
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [default_interface]
@@ -12,7 +9,4 @@ namespace Microsoft.UI.Xaml.Controls
         : Microsoft.UI.Xaml.RoutedEventArgs
     {
     };
-
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 }
-#endif

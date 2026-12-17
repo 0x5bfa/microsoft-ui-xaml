@@ -1,12 +1,16 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ContentControl/ContentControl.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/IconElement/IconElement.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/IconSource/IconSource.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/TeachingTip/TeachingTipClosedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/TeachingTip/TeachingTipClosingEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/TeachingTipOpenedEventArgs/TeachingTipOpenedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/TeachingTipTemplateSettings/TeachingTipTemplateSettings.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
 
-#include "../MuxcIdlSupport.idl"
-#endif
+#include "../MuxcIdlMacros.h"
 
-namespace MU_XC_NAMESPACE
+namespace Microsoft.UI.Xaml.Controls
 {
 
 [MUX_PUBLIC]
@@ -56,37 +60,13 @@ enum TeachingTipHeroContentPlacementMode
     Bottom,
 };
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "TeachingTipClosedEventArgs.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "TeachingTipClosedEventArgs.idl"
-#endif
+// WinMD include "TeachingTipClosedEventArgs.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "TeachingTipClosingEventArgs.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "TeachingTipClosingEventArgs.idl"
-#endif
+// WinMD include "TeachingTipClosingEventArgs.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "../TeachingTipOpenedEventArgs/TeachingTipOpenedEventArgs.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "../TeachingTipOpenedEventArgs/TeachingTipOpenedEventArgs.idl"
-#endif
+// WinMD include "../TeachingTipOpenedEventArgs/TeachingTipOpenedEventArgs.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "../TeachingTipTemplateSettings/TeachingTipTemplateSettings.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "../TeachingTipTemplateSettings/TeachingTipTemplateSettings.idl"
-#endif
+// WinMD include "../TeachingTipTemplateSettings/TeachingTipTemplateSettings.idl"
 
 [MUX_PUBLIC]
 [webhosthidden]

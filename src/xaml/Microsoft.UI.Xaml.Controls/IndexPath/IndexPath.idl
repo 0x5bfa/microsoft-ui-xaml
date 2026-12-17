@@ -1,6 +1,10 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#include "../ItemsRepeater/ItemsRepeater.idl"
-#else
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
 [MUX_PREVIEW]
 [webhosthidden]
 runtimeclass IndexPath : Windows.Foundation.IStringable
@@ -15,4 +19,4 @@ runtimeclass IndexPath : Windows.Foundation.IStringable
     static IndexPath CreateFrom(Int32 groupIndex, Int32 itemIndex);
     static IndexPath CreateFromIndices(Windows.Foundation.Collections.IVector<Int32> indices);
 }
-#endif
+}

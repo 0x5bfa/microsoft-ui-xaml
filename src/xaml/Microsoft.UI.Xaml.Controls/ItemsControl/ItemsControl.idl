@@ -1,6 +1,15 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#include "../../../../eng/projection/idl/microsoft.ui.xaml.controls.controls.idl"
-#else
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/DataTemplateSelector/DataTemplateSelector.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ItemCollection/ItemCollection.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ItemsControl/GroupStyle.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ItemsControl/GroupStyleSelector.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ItemsControl/ItemContainerGenerator.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ItemsPanelTemplate/ItemsPanelTemplate.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/Panel/Panel.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/StyleSelector/StyleSelector.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [contentproperty("Items")]
@@ -48,4 +57,4 @@
         overridable void OnItemTemplateSelectorChanged(Microsoft.UI.Xaml.Controls.DataTemplateSelector oldItemTemplateSelector, Microsoft.UI.Xaml.Controls.DataTemplateSelector newItemTemplateSelector);
         overridable void OnGroupStyleSelectorChanged(Microsoft.UI.Xaml.Controls.GroupStyleSelector oldGroupStyleSelector, Microsoft.UI.Xaml.Controls.GroupStyleSelector newGroupStyleSelector);
     };
-#endif
+}

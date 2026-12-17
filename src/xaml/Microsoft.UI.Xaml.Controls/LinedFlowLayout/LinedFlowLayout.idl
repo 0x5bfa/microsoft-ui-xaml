@@ -1,6 +1,12 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#include "../ItemsRepeater/ItemsRepeater.idl"
-#else
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ItemsRepeater/ItemsRepeater.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/LinedFlowLayout/LinedFlowLayoutItemsInfoRequestedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
 [MUX_PUBLIC_V5]
 [webhosthidden]
 [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
@@ -37,4 +43,4 @@ unsealed runtimeclass LinedFlowLayout : VirtualizingLayout
     static Microsoft.UI.Xaml.DependencyProperty LineHeightProperty{ get; };
     static Microsoft.UI.Xaml.DependencyProperty ActualLineHeightProperty{ get; };
 }
-#endif
+}

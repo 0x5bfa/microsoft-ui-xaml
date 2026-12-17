@@ -1,12 +1,23 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/DataTemplateSelector/DataTemplateSelector.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/ListView/ListView.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/ListView/ListViewItem.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/StyleSelector/StyleSelector.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/TreeView/TreeViewCollapsedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/TreeView/TreeViewDragItemsCompletedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/TreeView/TreeViewDragItemsStartingEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/TreeView/TreeViewExpandingEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/TreeView/TreeViewItem.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/TreeView/TreeViewItemInvokedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/TreeView/TreeViewList.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/TreeView/TreeViewNode.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/TreeView/TreeViewSelectionChangedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/TreeViewItemTemplateSettings/TreeViewItemTemplateSettings.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
 
-#include "../MuxcIdlSupport.idl"
-#endif
+#include "../MuxcIdlMacros.h"
 
-namespace MU_XC_NAMESPACE
+namespace Microsoft.UI.Xaml.Controls
 {
 
 [MUX_PUBLIC]
@@ -18,69 +29,21 @@ enum TreeViewSelectionMode
     Multiple = 2,
 };
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "TreeViewItemInvokedEventArgs.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "TreeViewItemInvokedEventArgs.idl"
-#endif
+// WinMD include "TreeViewItemInvokedEventArgs.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "TreeViewNode.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "TreeViewNode.idl"
-#endif
+// WinMD include "TreeViewNode.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "TreeViewExpandingEventArgs.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "TreeViewExpandingEventArgs.idl"
-#endif
+// WinMD include "TreeViewExpandingEventArgs.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "TreeViewCollapsedEventArgs.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "TreeViewCollapsedEventArgs.idl"
-#endif
+// WinMD include "TreeViewCollapsedEventArgs.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "TreeViewDragItemsStartingEventArgs.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "TreeViewDragItemsStartingEventArgs.idl"
-#endif
+// WinMD include "TreeViewDragItemsStartingEventArgs.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "TreeViewDragItemsCompletedEventArgs.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "TreeViewDragItemsCompletedEventArgs.idl"
-#endif
+// WinMD include "TreeViewDragItemsCompletedEventArgs.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "TreeViewSelectionChangedEventArgs.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "TreeViewSelectionChangedEventArgs.idl"
-#endif
+// WinMD include "TreeViewSelectionChangedEventArgs.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "TreeViewList.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "TreeViewList.idl"
-#endif
+// WinMD include "TreeViewList.idl"
 
 [MUX_PUBLIC]
 [webhosthidden]
@@ -148,20 +111,8 @@ unsealed runtimeclass TreeView : Microsoft.UI.Xaml.Controls.Control
     }
 }
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "../TreeViewItemTemplateSettings/TreeViewItemTemplateSettings.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "../TreeViewItemTemplateSettings/TreeViewItemTemplateSettings.idl"
-#endif
+// WinMD include "../TreeViewItemTemplateSettings/TreeViewItemTemplateSettings.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "TreeViewItem.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "TreeViewItem.idl"
-#endif
+// WinMD include "TreeViewItem.idl"
 
 }

@@ -1,13 +1,11 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/MapElement/MapElement.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
 
-#include "../MuxcIdlSupport.idl"
+#include "../MuxcIdlMacros.h"
 
 namespace Microsoft.UI.Xaml.Controls
 {
-#endif
-
 [MUX_PUBLIC_V6]
 [webhosthidden]
 runtimeclass MapElementClickEventArgs
@@ -15,7 +13,4 @@ runtimeclass MapElementClickEventArgs
     Windows.Devices.Geolocation.Geopoint Location{ get; };
     MapElement Element{ get; };
 }
-
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 }
-#endif

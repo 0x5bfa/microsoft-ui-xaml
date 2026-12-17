@@ -1,13 +1,11 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/IconSource/IconSource.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
 
-#include "../MuxcIdlSupport.idl"
+#include "../MuxcIdlMacros.h"
 
 namespace Microsoft.UI.Xaml.Controls
 {
-#endif
-
 [MUX_PUBLIC]
 [webhosthidden]
 unsealed runtimeclass ImageIconSource : Microsoft.UI.Xaml.Controls.IconSource
@@ -18,7 +16,4 @@ unsealed runtimeclass ImageIconSource : Microsoft.UI.Xaml.Controls.IconSource
 
     static Microsoft.UI.Xaml.DependencyProperty ImageSourceProperty{ get; };
 }
-
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 }
-#endif

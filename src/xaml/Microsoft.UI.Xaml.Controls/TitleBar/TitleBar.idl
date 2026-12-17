@@ -1,12 +1,13 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/IconElement/IconElement.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/IconSource/IconSource.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/TitleBar/TitleBarAutomationPeer.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/TitleBarTemplateSettings/TitleBarTemplateSettings.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
 
-#include "../MuxcIdlSupport.idl"
-#endif
+#include "../MuxcIdlMacros.h"
 
-namespace MU_XC_NAMESPACE
+namespace Microsoft.UI.Xaml.Controls
 {
 
 [MUX_PUBLIC_V8]
@@ -72,20 +73,8 @@ unsealed runtimeclass TitleBar : Microsoft.UI.Xaml.Controls.Control
     }
 }
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "../TitleBarTemplateSettings/TitleBarTemplateSettings.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "../TitleBarTemplateSettings/TitleBarTemplateSettings.idl"
-#endif
+// WinMD include "../TitleBarTemplateSettings/TitleBarTemplateSettings.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "TitleBarAutomationPeer.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "TitleBarAutomationPeer.idl"
-#endif
+// WinMD include "TitleBarAutomationPeer.idl"
 
 }

@@ -1,11 +1,8 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/ListViewBase/ListViewBaseHeaderItem.idl";
 
 namespace Microsoft.UI.Xaml.Controls
 {
-#endif
-
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [default_interface]
@@ -14,7 +11,4 @@ namespace Microsoft.UI.Xaml.Controls
     {
         [method_name("CreateInstance")] GridViewHeaderItem();
     };
-
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 }
-#endif

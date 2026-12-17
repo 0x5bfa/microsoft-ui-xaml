@@ -1,6 +1,19 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#include "InkCanvas.idl"
-#else
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InkCanvas/InkCanvas.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InkCanvas/InkInputConfiguration.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InkCanvas/InkInputProcessingConfiguration.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InkCanvas/InkStrokeContainer.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InkCanvas/InkStrokeInput.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InkCanvas/InkStrokesCollectedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InkCanvas/InkStrokesErasedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InkCanvas/InkSynchronizer.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InkCanvas/InkUnprocessedInput.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
     [MUX_PREVIEW]
     runtimeclass InkPresenter
     {
@@ -27,4 +40,4 @@
         event Windows.Foundation.TypedEventHandler<InkPresenter, InkStrokesCollectedEventArgs> StrokesCollected;
         event Windows.Foundation.TypedEventHandler<InkPresenter, InkStrokesErasedEventArgs> StrokesErased;
     }
-#endif
+}

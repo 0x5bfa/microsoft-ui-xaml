@@ -1,13 +1,12 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/CheckBox/CheckBox.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbar.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
 
-#include "../MuxcIdlSupport.idl"
+#include "../MuxcIdlMacros.h"
 
 namespace Microsoft.UI.Xaml.Controls
 {
-#endif
-
     [MUX_PREVIEW]
     [constructor_name("Microsoft.UI.Xaml.Controls.IInkToolbarToggleButtonFactory")]
     unsealed runtimeclass InkToolbarToggleButton
@@ -15,7 +14,4 @@ namespace Microsoft.UI.Xaml.Controls
     {
         Microsoft.UI.Xaml.Controls.InkToolbarToggle ToggleKind{ get; };
     };
-
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 }
-#endif

@@ -1,10 +1,12 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/AnnotatedScrollBar/AnnotatedScrollBarDetailLabelRequestedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/AnnotatedScrollBar/AnnotatedScrollBarLabel.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/AnnotatedScrollBar/AnnotatedScrollBarScrollingEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
 
-#include "../MuxcIdlSupport.idl"
-#endif
+#include "../MuxcIdlMacros.h"
 
-namespace MU_XC_NAMESPACE
+namespace Microsoft.UI.Xaml.Controls
 {
 
 [MUX_PUBLIC_V5]
@@ -17,29 +19,11 @@ enum AnnotatedScrollBarScrollingEventKind
     DecrementButton = 3,
 };
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "AnnotatedScrollBarDetailLabelRequestedEventArgs.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "AnnotatedScrollBarDetailLabelRequestedEventArgs.idl"
-#endif
+// WinMD include "AnnotatedScrollBarDetailLabelRequestedEventArgs.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "AnnotatedScrollBarScrollingEventArgs.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "AnnotatedScrollBarScrollingEventArgs.idl"
-#endif
+// WinMD include "AnnotatedScrollBarScrollingEventArgs.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "AnnotatedScrollBarLabel.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "AnnotatedScrollBarLabel.idl"
-#endif
+// WinMD include "AnnotatedScrollBarLabel.idl"
 
 
 [MUX_PUBLIC_V5]

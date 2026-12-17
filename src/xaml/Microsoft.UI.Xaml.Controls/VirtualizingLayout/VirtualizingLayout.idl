@@ -1,6 +1,11 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#include "../ItemsRepeater/ItemsRepeater.idl"
-#else
+import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/VirtualizingLayout/VirtualizingLayoutContext.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
 [MUX_PUBLIC]
 [webhosthidden]
 unsealed runtimeclass VirtualizingLayout : Layout
@@ -14,4 +19,4 @@ unsealed runtimeclass VirtualizingLayout : Layout
 
     overridable void OnItemsChangedCore(VirtualizingLayoutContext context, IInspectable source, Microsoft.UI.Xaml.Interop.NotifyCollectionChangedEventArgs args);
 }
-#endif
+}

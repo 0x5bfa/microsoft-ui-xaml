@@ -1,6 +1,7 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#include "../../../../eng/projection/idl/microsoft.ui.xaml.coretypes.idl"
-#else
+import "windows.foundation.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     runtimeclass FocusEngagedEventArgs
@@ -8,4 +9,4 @@
     {
         Boolean Handled;
     };
-#endif
+}

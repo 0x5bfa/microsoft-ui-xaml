@@ -1,10 +1,8 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ItemsControl/GroupStyle.idl";
 
 namespace Microsoft.UI.Xaml.Controls
 {
-#endif
-
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     unsealed runtimeclass GroupStyleSelector
@@ -13,7 +11,4 @@ namespace Microsoft.UI.Xaml.Controls
         Microsoft.UI.Xaml.Controls.GroupStyle SelectGroupStyle(Object group, UInt32 level);
         overridable Microsoft.UI.Xaml.Controls.GroupStyle SelectGroupStyleCore(Object group, UInt32 level);
     };
-
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 }
-#endif

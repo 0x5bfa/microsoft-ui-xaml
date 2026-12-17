@@ -1,6 +1,9 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#include "../../../../eng/projection/idl/microsoft.ui.xaml.controls.controls.idl"
-#else
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "eng/projection/idl/microsoft.ui.xaml.coretypes2.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/TextBlock/IsTextTrimmedChangedEventArgs.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [contentproperty("Inlines")]
@@ -77,4 +80,4 @@
         static Microsoft.UI.Xaml.DependencyProperty HorizontalTextAlignmentProperty{ get; };
         static Microsoft.UI.Xaml.DependencyProperty SelectionFlyoutProperty{ get; };
     };
-#endif
+}

@@ -1,11 +1,8 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/ContentDialog/ContentDialogButtonClickDeferral.idl";
 
 namespace Microsoft.UI.Xaml.Controls
 {
-#endif
-
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     runtimeclass ContentDialogButtonClickEventArgs
@@ -13,7 +10,4 @@ namespace Microsoft.UI.Xaml.Controls
         Boolean Cancel;
         Microsoft.UI.Xaml.Controls.ContentDialogButtonClickDeferral GetDeferral();
     };
-
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 }
-#endif

@@ -1,12 +1,11 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ContentControl/ContentControl.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
 
-#include "../MuxcIdlSupport.idl"
+#include "../MuxcIdlMacros.h"
 
 namespace Microsoft.UI.Xaml.Controls
 {
-#endif
-
 [MUX_PUBLIC]
 [webhosthidden]
 [MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
@@ -21,7 +20,4 @@ unsealed runtimeclass NavigationViewItemBase : Microsoft.UI.Xaml.Controls.Conten
         static Microsoft.UI.Xaml.DependencyProperty IsSelectedProperty { get; };
     }
 }
-
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 }
-#endif

@@ -1,6 +1,8 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#include "../../../../eng/projection/idl/microsoft.ui.xaml.controls.controls.idl"
-#else
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/VirtualizingStackPanel/CleanUpVirtualizedItemEventArgs.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     runtimeclass VirtualizingStackPanel
@@ -19,4 +21,4 @@
         static Boolean GetIsVirtualizing(Microsoft.UI.Xaml.DependencyObject o);
         overridable void OnCleanUpVirtualizedItem(Microsoft.UI.Xaml.Controls.CleanUpVirtualizedItemEventArgs e);
     };
-#endif
+}

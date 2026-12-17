@@ -1,6 +1,10 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#include "../ItemsRepeater/ItemsRepeater.idl"
-#else
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
 [MUX_PUBLIC]
 [webhosthidden]
 unsealed runtimeclass VirtualizingLayoutContext : LayoutContext
@@ -38,4 +42,4 @@ unsealed runtimeclass VirtualizingLayoutContext : LayoutContext
         overridable Windows.Foundation.Rect VisibleRectCore();
     }
 }
-#endif
+}

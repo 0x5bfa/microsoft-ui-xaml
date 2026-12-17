@@ -1,10 +1,10 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.controls.controls2.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/CommandBarFlyout/TextCommandBarFlyout.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
 
-#include "../MuxcIdlSupport.idl"
-#endif
+#include "../MuxcIdlMacros.h"
 
-namespace MU_XC_NAMESPACE
+namespace Microsoft.UI.Xaml.Controls
 {
 
 [MUX_PUBLIC]
@@ -23,12 +23,6 @@ unsealed runtimeclass CommandBarFlyout : Microsoft.UI.Xaml.Controls.Primitives.F
     Windows.Foundation.Collections.IObservableVector<Microsoft.UI.Xaml.Controls.ICommandBarElement> SecondaryCommands { get; };
 };
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "TextCommandBarFlyout.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "TextCommandBarFlyout.idl"
-#endif
+// WinMD include "TextCommandBarFlyout.idl"
 
 }

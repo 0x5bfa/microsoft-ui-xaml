@@ -1,6 +1,10 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#include "../ItemsRepeater/ItemsRepeater.idl"
-#else
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
 [MUX_PUBLIC]
 [webhosthidden]
 unsealed runtimeclass NonVirtualizingLayoutContext : LayoutContext
@@ -10,4 +14,4 @@ unsealed runtimeclass NonVirtualizingLayoutContext : LayoutContext
     Windows.Foundation.Collections.IVectorView<Microsoft.UI.Xaml.UIElement> Children { get; };
     overridable Windows.Foundation.Collections.IVectorView<Microsoft.UI.Xaml.UIElement> ChildrenCore { get; };
 }
-#endif
+}

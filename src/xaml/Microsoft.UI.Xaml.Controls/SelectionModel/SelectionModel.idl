@@ -1,6 +1,13 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#include "../ItemsRepeater/ItemsRepeater.idl"
-#else
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/IndexPath/IndexPath.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/SelectionModel/SelectionModelChildrenRequestedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/SelectionModelSelectionChangedEventArgs/SelectionModelSelectionChangedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
 [MUX_PREVIEW]
 [webhosthidden]
 unsealed runtimeclass SelectionModel : Microsoft.UI.Xaml.Data.INotifyPropertyChanged
@@ -53,4 +60,4 @@ unsealed runtimeclass SelectionModel : Microsoft.UI.Xaml.Data.INotifyPropertyCha
 
     protected void OnPropertyChanged(String propertyName);
 }
-#endif
+}

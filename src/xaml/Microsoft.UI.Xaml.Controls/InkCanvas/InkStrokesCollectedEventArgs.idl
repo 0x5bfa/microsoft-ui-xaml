@@ -1,9 +1,13 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#include "InkCanvas.idl"
-#else
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
     [MUX_PREVIEW]
     runtimeclass InkStrokesCollectedEventArgs
     {
         Windows.Foundation.Collections.IVectorView<Windows.UI.Input.Inking.InkStroke> Strokes{ get; };
     }
-#endif
+}

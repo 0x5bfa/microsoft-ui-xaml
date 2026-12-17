@@ -1,14 +1,12 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/IconElement/IconElement.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/ItemContainer/ItemContainer.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
 
-#include "../MuxcIdlSupport.idl"
+#include "../MuxcIdlMacros.h"
 
 namespace Microsoft.UI.Xaml.Controls
 {
-#endif
-
 [MUX_PUBLIC_V6]
 [webhosthidden]
 [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
@@ -23,7 +21,4 @@ unsealed runtimeclass SelectorBarItem : ItemContainer
     static Microsoft.UI.Xaml.DependencyProperty TextProperty{ get; };
     static Microsoft.UI.Xaml.DependencyProperty IconProperty{ get; };
 }
-
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 }
-#endif

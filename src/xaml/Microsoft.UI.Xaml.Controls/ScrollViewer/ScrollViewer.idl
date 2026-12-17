@@ -1,13 +1,11 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ContentControl/ContentControl.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/ItemsRepeater/AnchorRequestedEventArgs.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewerViewChangedEventArgs.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewerViewChangingEventArgs.idl";
 
 namespace Microsoft.UI.Xaml.Controls
 {
-#endif
-
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     runtimeclass ScrollViewer
@@ -141,7 +139,4 @@ namespace Microsoft.UI.Xaml.Controls
         static Boolean GetBringIntoViewOnFocusChange(Microsoft.UI.Xaml.DependencyObject element);
         static void SetBringIntoViewOnFocusChange(Microsoft.UI.Xaml.DependencyObject element, Boolean bringIntoViewOnFocusChange);
     };
-
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 }
-#endif

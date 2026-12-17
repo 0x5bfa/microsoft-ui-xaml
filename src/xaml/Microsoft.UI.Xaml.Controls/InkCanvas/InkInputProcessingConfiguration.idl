@@ -1,10 +1,15 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#include "InkCanvas.idl"
-#else
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InkCanvas/InkCanvas.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
     [MUX_PREVIEW]
     runtimeclass InkInputProcessingConfiguration
     {
         InkInputProcessingMode Mode;
         InkInputRightDragAction RightDragAction;
     }
-#endif
+}

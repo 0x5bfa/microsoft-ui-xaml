@@ -1,21 +1,16 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbar.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/InkToolbar/InkToolbarStencilButton.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
 
-#include "../MuxcIdlSupport.idl"
+#include "../MuxcIdlMacros.h"
 
 namespace Microsoft.UI.Xaml.Controls
 {
-#endif
-
     [MUX_PREVIEW]
     runtimeclass InkToolbarIsStencilButtonCheckedChangedEventArgs
     {
         Microsoft.UI.Xaml.Controls.InkToolbarStencilButton StencilButton{ get; };
         Microsoft.UI.Xaml.Controls.InkToolbarStencilKind StencilKind{ get; };
     };
-
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 }
-#endif

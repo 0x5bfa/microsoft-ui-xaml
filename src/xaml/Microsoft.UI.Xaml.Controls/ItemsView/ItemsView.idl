@@ -1,12 +1,15 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ItemCollectionTransition/ItemCollectionTransitionProvider.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/ItemsRepeater/ItemsRepeater.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ItemsView/ItemsViewItemInvokedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ItemsViewSelectionChangedEventArgs/ItemsViewSelectionChangedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/Layout/Layout.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/ScrollView/ScrollView.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
 
-#include "../MuxcIdlSupport.idl"
-#endif
+#include "../MuxcIdlMacros.h"
 
-namespace MU_XC_NAMESPACE
+namespace Microsoft.UI.Xaml.Controls
 {
 
 [MUX_PUBLIC_V5]
@@ -19,21 +22,9 @@ enum ItemsViewSelectionMode
     Extended = 3,
 };
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "ItemsViewItemInvokedEventArgs.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "ItemsViewItemInvokedEventArgs.idl"
-#endif
+// WinMD include "ItemsViewItemInvokedEventArgs.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "../ItemsViewSelectionChangedEventArgs/ItemsViewSelectionChangedEventArgs.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "../ItemsViewSelectionChangedEventArgs/ItemsViewSelectionChangedEventArgs.idl"
-#endif
+// WinMD include "../ItemsViewSelectionChangedEventArgs/ItemsViewSelectionChangedEventArgs.idl"
 
 [MUX_PUBLIC_V5]
 [webhosthidden]
@@ -84,7 +75,7 @@ unsealed runtimeclass ItemsView : Microsoft.UI.Xaml.Controls.Control
 
 }
 
-namespace MU_XAP_NAMESPACE
+namespace Microsoft.UI.Xaml.Automation.Peers
 {
 
 #include "../../Microsoft.UI.Xaml.Automation.Peers/ItemsViewAutomationPeer/ItemsViewAutomationPeer.idl"

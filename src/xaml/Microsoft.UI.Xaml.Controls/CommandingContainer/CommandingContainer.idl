@@ -1,11 +1,9 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/CommandingContainer/CommandingContextChangedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ContentPresenter/ContentPresenter.idl";
 
 namespace Microsoft.UI.Xaml.Controls
 {
-#endif
-
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [feature(Feature_CommandingImprovements)]
     [webhosthidden]
@@ -21,7 +19,4 @@ namespace Microsoft.UI.Xaml.Controls
         static void SetCommandingContainer(Microsoft.UI.Xaml.DependencyObject element, Microsoft.UI.Xaml.Controls.CommandingContainer value);
         static void NotifyContextChanged(Microsoft.UI.Xaml.DependencyObject commandTarget);
     };
-
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 }
-#endif

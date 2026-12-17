@@ -12,11 +12,6 @@
 //
 //------------------------------------------------------------------------
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_RESTORE_MICROSOFT_UI_XAML_CONTROLS_CONTROLS
-#endif
-
 #include "sdkddkver.h"
 #include <FeatureFlags.h>
 
@@ -1075,9 +1070,3 @@ namespace Microsoft.UI.Xaml.Interop
 #include "../../../src/xaml/Microsoft.UI.Xaml.Interop/NotifyCollectionChangedEventArgs/NotifyCollectionChangedEventArgs.idl"
 
 }
-
-
-#ifdef WINUI_MUXC_RESTORE_MICROSOFT_UI_XAML_CONTROLS_CONTROLS
-#undef WINUI_MUXC_RESTORE_MICROSOFT_UI_XAML_CONTROLS_CONTROLS
-#undef WINUI_MUXC_AGGREGATE_IDL
-#endif

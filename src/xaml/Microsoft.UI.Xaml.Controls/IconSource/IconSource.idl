@@ -1,11 +1,8 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/IconElement/IconElement.idl";
 
 namespace Microsoft.UI.Xaml.Controls
 {
-#endif
-
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [constructor_name("Microsoft.UI.Xaml.Controls.IIconSourceFactory")]
@@ -18,7 +15,4 @@ namespace Microsoft.UI.Xaml.Controls
         overridable Microsoft.UI.Xaml.Controls.IconElement CreateIconElementCore();
         overridable Microsoft.UI.Xaml.DependencyProperty GetIconElementPropertyCore(Microsoft.UI.Xaml.DependencyProperty iconSourceProperty);
     };
-
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 }
-#endif

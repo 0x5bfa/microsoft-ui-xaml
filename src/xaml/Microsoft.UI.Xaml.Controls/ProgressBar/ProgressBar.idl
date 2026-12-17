@@ -1,19 +1,13 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ProgressBarTemplateSettings/ProgressBarTemplateSettings.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
 
-#include "../MuxcIdlSupport.idl"
-#endif
+#include "../MuxcIdlMacros.h"
 
-namespace MU_XC_NAMESPACE
+namespace Microsoft.UI.Xaml.Controls
 {
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "../ProgressBarTemplateSettings/ProgressBarTemplateSettings.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "../ProgressBarTemplateSettings/ProgressBarTemplateSettings.idl"
-#endif
+// WinMD include "../ProgressBarTemplateSettings/ProgressBarTemplateSettings.idl"
 
 [MUX_PUBLIC]
 [webhosthidden]
@@ -40,7 +34,7 @@ unsealed runtimeclass ProgressBar : Microsoft.UI.Xaml.Controls.Primitives.RangeB
 
 }
 
-namespace MU_XAP_NAMESPACE
+namespace Microsoft.UI.Xaml.Automation.Peers
 {
 
 #include "../../Microsoft.UI.Xaml.Automation.Peers/ProgressBarAutomationPeer/ProgressBarAutomationPeer.idl"

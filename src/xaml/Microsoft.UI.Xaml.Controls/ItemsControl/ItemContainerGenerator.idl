@@ -1,6 +1,8 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#include "../../../../eng/projection/idl/microsoft.ui.xaml.controls.controls.idl"
-#else
+import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/Panel/Panel.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     runtimeclass ItemContainerGenerator
@@ -25,4 +27,4 @@
         Int32 IndexFromGeneratorPosition(Microsoft.UI.Xaml.Controls.Primitives.GeneratorPosition position);
         void Recycle(Microsoft.UI.Xaml.Controls.Primitives.GeneratorPosition position, Int32 count);
     };
-#endif
+}

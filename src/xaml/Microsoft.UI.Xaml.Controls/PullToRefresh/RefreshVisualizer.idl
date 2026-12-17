@@ -1,10 +1,12 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/PullToRefresh/RefreshInteractionRatioChangedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/PullToRefresh/RefreshRequestedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/PullToRefresh/RefreshStateChangedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
 
-#include "../MuxcIdlSupport.idl"
-#endif
+#include "../MuxcIdlMacros.h"
 
-namespace MU_XC_NAMESPACE
+namespace Microsoft.UI.Xaml.Controls
 {
 
 [MUX_PUBLIC]
@@ -28,29 +30,11 @@ enum RefreshVisualizerState
     Refreshing = 4,
 };
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "RefreshInteractionRatioChangedEventArgs.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "RefreshInteractionRatioChangedEventArgs.idl"
-#endif
+// WinMD include "RefreshInteractionRatioChangedEventArgs.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "RefreshRequestedEventArgs.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "RefreshRequestedEventArgs.idl"
-#endif
+// WinMD include "RefreshRequestedEventArgs.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "RefreshStateChangedEventArgs.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "RefreshStateChangedEventArgs.idl"
-#endif
+// WinMD include "RefreshStateChangedEventArgs.idl"
 
 [MUX_PUBLIC]
 [webhosthidden]

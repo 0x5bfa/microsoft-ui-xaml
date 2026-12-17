@@ -1,36 +1,20 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/Image/Image.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/RatingItemFontInfo/RatingItemFontInfo.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/RatingItemImageInfo/RatingItemImageInfo.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/RatingItemInfo/RatingItemInfo.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
 
-#include "../MuxcIdlSupport.idl"
-#endif
+#include "../MuxcIdlMacros.h"
 
-namespace MU_XC_NAMESPACE
+namespace Microsoft.UI.Xaml.Controls
 {
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "../RatingItemInfo/RatingItemInfo.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "../RatingItemInfo/RatingItemInfo.idl"
-#endif
+// WinMD include "../RatingItemInfo/RatingItemInfo.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "../RatingItemFontInfo/RatingItemFontInfo.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "../RatingItemFontInfo/RatingItemFontInfo.idl"
-#endif
+// WinMD include "../RatingItemFontInfo/RatingItemFontInfo.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "../RatingItemImageInfo/RatingItemImageInfo.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "../RatingItemImageInfo/RatingItemImageInfo.idl"
-#endif
+// WinMD include "../RatingItemImageInfo/RatingItemImageInfo.idl"
 
 [MUX_PUBLIC]
 [webhosthidden]

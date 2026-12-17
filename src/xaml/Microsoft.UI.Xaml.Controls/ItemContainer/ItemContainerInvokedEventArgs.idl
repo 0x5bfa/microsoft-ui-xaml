@@ -1,13 +1,11 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/ItemContainer/ItemContainer.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
 
-#include "../MuxcIdlSupport.idl"
+#include "../MuxcIdlMacros.h"
 
 namespace Microsoft.UI.Xaml.Controls
 {
-#endif
-
 [MUX_INTERNAL]
 [webhosthidden]
 runtimeclass ItemContainerInvokedEventArgs
@@ -16,7 +14,4 @@ runtimeclass ItemContainerInvokedEventArgs
     ItemContainerInteractionTrigger InteractionTrigger { get; };
     Boolean Handled{ get; set; };
 }
-
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 }
-#endif

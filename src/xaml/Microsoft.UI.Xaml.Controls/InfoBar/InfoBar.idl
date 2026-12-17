@@ -1,12 +1,15 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/IconElement/IconElement.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/IconSource/IconSource.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InfoBar/InfoBarClosedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InfoBar/InfoBarClosingEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InfoBarOpenedEventArgs/InfoBarOpenedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/InfoBarTemplateSettings/InfoBarTemplateSettings.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
 
-#include "../MuxcIdlSupport.idl"
-#endif
+#include "../MuxcIdlMacros.h"
 
-namespace MU_XC_NAMESPACE
+namespace Microsoft.UI.Xaml.Controls
 {
 
 [MUX_PUBLIC]
@@ -27,37 +30,13 @@ enum InfoBarSeverity
     Error = 3,
 };
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "InfoBarClosedEventArgs.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "InfoBarClosedEventArgs.idl"
-#endif
+// WinMD include "InfoBarClosedEventArgs.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "InfoBarClosingEventArgs.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "InfoBarClosingEventArgs.idl"
-#endif
+// WinMD include "InfoBarClosingEventArgs.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "../InfoBarOpenedEventArgs/InfoBarOpenedEventArgs.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "../InfoBarOpenedEventArgs/InfoBarOpenedEventArgs.idl"
-#endif
+// WinMD include "../InfoBarOpenedEventArgs/InfoBarOpenedEventArgs.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "../InfoBarTemplateSettings/InfoBarTemplateSettings.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "../InfoBarTemplateSettings/InfoBarTemplateSettings.idl"
-#endif
+// WinMD include "../InfoBarTemplateSettings/InfoBarTemplateSettings.idl"
 
 [MUX_PUBLIC]
 [webhosthidden]
@@ -130,7 +109,7 @@ unsealed runtimeclass InfoBar : Microsoft.UI.Xaml.Controls.Control
 
 }
 
-namespace MU_XCP_NAMESPACE
+namespace Microsoft.UI.Xaml.Controls.Primitives
 {
 
 #include "../../Microsoft.UI.Xaml.Controls.Primitives/InfoBarPanel/InfoBarPanel.idl"
@@ -138,7 +117,7 @@ namespace MU_XCP_NAMESPACE
 }
 
 
-namespace MU_XAP_NAMESPACE
+namespace Microsoft.UI.Xaml.Automation.Peers
 {
 
 #include "../../Microsoft.UI.Xaml.Automation.Peers/InfoBarAutomationPeer/InfoBarAutomationPeer.idl"

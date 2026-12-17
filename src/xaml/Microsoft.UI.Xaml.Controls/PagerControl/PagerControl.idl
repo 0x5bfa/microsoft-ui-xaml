@@ -1,11 +1,13 @@
-#ifndef WINUI_MUXC_AGGREGATE_IDL
 import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/ComboBox/ComboBox.idl";
 import "src/xaml/Microsoft.UI.Xaml.Controls/NumberBox/NumberBox.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/PagerControl/PagerControlSelectedIndexChangedEventArgs.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/PagerControlTemplateSettings/PagerControlTemplateSettings.idl";
+import "src/xaml/Microsoft.UI.Xaml.Controls/MuxcIdlSupport.idl";
 
-#include "../MuxcIdlSupport.idl"
-#endif
+#include "../MuxcIdlMacros.h"
 
-namespace MU_XC_NAMESPACE
+namespace Microsoft.UI.Xaml.Controls
 {
 [MUX_PREVIEW]
 [webhosthidden]
@@ -26,21 +28,9 @@ enum PagerControlButtonVisibility
     Hidden,
 };
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "PagerControlSelectedIndexChangedEventArgs.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "PagerControlSelectedIndexChangedEventArgs.idl"
-#endif
+// WinMD include "PagerControlSelectedIndexChangedEventArgs.idl"
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#include "../PagerControlTemplateSettings/PagerControlTemplateSettings.idl"
-#undef WINUI_MUXC_AGGREGATE_IDL
-#else
-#include "../PagerControlTemplateSettings/PagerControlTemplateSettings.idl"
-#endif
+// WinMD include "../PagerControlTemplateSettings/PagerControlTemplateSettings.idl"
 
 [MUX_PREVIEW]
 [webhosthidden]

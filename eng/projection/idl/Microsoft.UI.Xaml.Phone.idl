@@ -12,11 +12,6 @@
 //
 //------------------------------------------------------------------------
 
-#ifndef WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_AGGREGATE_IDL
-#define WINUI_MUXC_RESTORE_MICROSOFT_UI_XAML_PHONE
-#endif
-
 #include "sdkddkver.h"
 
 import "oaidl.idl";
@@ -189,9 +184,3 @@ namespace Microsoft.UI.Xaml.Automation.Peers
 #include "../../../src/xaml/Microsoft.UI.Xaml.Automation.Peers/PivotAutomationPeer/PivotAutomationPeer.idl"
 
 }
-
-
-#ifdef WINUI_MUXC_RESTORE_MICROSOFT_UI_XAML_PHONE
-#undef WINUI_MUXC_RESTORE_MICROSOFT_UI_XAML_PHONE
-#undef WINUI_MUXC_AGGREGATE_IDL
-#endif
