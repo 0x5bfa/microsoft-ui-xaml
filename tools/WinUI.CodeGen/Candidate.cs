@@ -57,7 +57,7 @@ internal static class Candidate
         foreach (var name in propertyInterfaces.Keys)
             if (!types.ContainsKey(name)) throw new InvalidDataException($"Unknown property owner {name}");
         string sourceDirectory = Path.Combine(source, "src");
-        var implementationHeaders = Directory.EnumerateFiles(Path.Combine(sourceDirectory, "api"), "*.h", SearchOption.AllDirectories)
+        var implementationHeaders = Directory.EnumerateFiles(Path.Combine(sourceDirectory, "xaml"), "*.h", SearchOption.AllDirectories)
             .ToLookup(Path.GetFileName, StringComparer.Ordinal);
         var components = types.Select(entry =>
         {

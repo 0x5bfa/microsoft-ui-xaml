@@ -61,7 +61,7 @@
     </Project>
   </Folder>
   <Folder Name="/Runtime/">
-    <Project Path="src/api/Microsoft.UI.Xaml.vcxproj">
+    <Project Path="src/xaml/Microsoft.UI.Xaml.vcxproj">
       <Platform Solution="*|Mixed Platforms" Project="x64" />
       <Platform Solution="*|x86" Project="Win32" />
     </Project>

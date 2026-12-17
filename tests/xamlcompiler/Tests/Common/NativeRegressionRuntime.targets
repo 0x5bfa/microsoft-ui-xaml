@@ -6,7 +6,7 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ProjectReference Include="$(WinUIRepository)src\api\Microsoft.UI.Xaml.vcxproj"
+    <ProjectReference Include="$(WinUIRepository)src\xaml\Microsoft.UI.Xaml.vcxproj"
                       Private="false" ReferenceOutputAssembly="false" LinkLibraryDependencies="false" />
   </ItemGroup>
   <Target Name="StageTestRuntime" AfterTargets="Build">

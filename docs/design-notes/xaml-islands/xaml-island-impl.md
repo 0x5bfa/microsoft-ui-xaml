@@ -221,4 +221,4 @@ on:
     }
 ```
 
-Let's look at the function this calls, `CDependencyObject::SetVisualTree` ([link](../../../src/api/DependencyObject/CDependencyObject.cpp)).
+Let's look at the function this calls, `CDependencyObject::SetVisualTree` ([link](../../../src/xaml/DependencyObject/CDependencyObject.cpp)).

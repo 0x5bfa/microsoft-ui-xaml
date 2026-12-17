@@ -33,7 +33,7 @@
     <Copy SourceFiles="@(Perf_mux)"
           DestinationFiles="@(Perf_mux->'$(PerfPGOBuild)candidate\mux\%(RecursiveDir)%(Filename)%(Extension)')"
           SkipUnchangedFiles="true" />
-    <MSBuild Projects="$(WinUIRepository)src\api\Microsoft.UI.Xaml.vcxproj" Targets="Build"
+    <MSBuild Projects="$(WinUIRepository)src\xaml\Microsoft.UI.Xaml.vcxproj" Targets="Build"
              Properties="Configuration=$(Configuration);Platform=x64;BuildProjectReferences=false;WinUIPerfInstrument=true;WinUICandidate=$(PerfPGOBuild)candidate\;WinUIObj=$(PerfPGOBuild)obj\;ForceImportBeforeCppTargets=$(MSBuildThisFileDirectory)InstrumentRuntime.targets" />
     <Error Condition="!Exists('$(PerfPGOBuild)candidate\WinUI.Candidate.pgd') or !Exists('$(PerfPGOBuild)candidate\WinUI.Candidate.dll')"
            Text="The isolated instrumented runtime build did not produce its DLL and PGD." />

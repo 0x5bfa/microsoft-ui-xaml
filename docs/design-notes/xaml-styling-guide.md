@@ -361,7 +361,7 @@ For example:
 
 - `NavigationView.MenuItemTemplate` is of type `DataTemplate` so takes a `DataTemplate` type as a settable property value:
 
-[NavigationView.idl](..\..\src\api\Microsoft.UI.Xaml.Controls\NavigationView\NavigationView.idl)
+[NavigationView.idl](..\..\src\xaml\Microsoft.UI.Xaml.Controls\NavigationView\NavigationView.idl)
 ```c#
 Microsoft.UI.Xaml.DataTemplate MenuItemTemplate { get; set; };
    
@@ -391,7 +391,7 @@ Microsoft.UI.Xaml.Controls.DataTemplateSelector MenuItemTemplateSelector { get; 
 
 Some control examples with repeated elements are `PipsPager` and `RatingControl`. They use DataTemplates to implement these elements.
 
-[PipsPager.xaml](..\..\src\api\Microsoft.UI.Xaml.Controls\PipsPager\PipsPager.xaml)
+[PipsPager.xaml](..\..\src\xaml\Microsoft.UI.Xaml.Controls\PipsPager\PipsPager.xaml)
 ```xml
 <ScrollViewer x:Name="PipsPagerScrollViewer" VerticalScrollBarVisibility="Hidden" VerticalScrollMode="Disabled" HorizontalScrollBarVisibility="Hidden" HorizontalScrollMode="Disabled" IsHorizontalScrollChainingEnabled="False" IsVerticalScrollChainingEnabled="False" HorizontalAlignment="Center" VerticalAlignment="Center">
     <controls:ItemsRepeater x:Name="PipsPagerItemsRepeater" ItemsSource="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TemplateSettings.PipsPagerItems}">
@@ -407,7 +407,7 @@ Some control examples with repeated elements are `PipsPager` and `RatingControl`
 </ScrollViewer>
 ```
 
-[RatingControl_themeresources.xaml](..\..\src\api\Microsoft.UI.Xaml.Controls\RatingControl\RatingControl_themeresources.xaml)
+[RatingControl_themeresources.xaml](..\..\src\xaml\Microsoft.UI.Xaml.Controls\RatingControl\RatingControl_themeresources.xaml)
 ```xml
 <DataTemplate x:Key="BackgroundGlyphDefaultTemplate">
     <TextBlock Foreground="{ThemeResource RatingControlUnselectedForeground}" Margin="-8,-8,0,0" FontSize="{StaticResource RatingControlFontSizeForRendering}" Text="&#xE734;" AutomationProperties.AccessibilityView="Raw" FontFamily="{ThemeResource SymbolThemeFontFamily}" />
@@ -422,7 +422,7 @@ It is best practice to never modify a control's visual with codebehind.
 By using binding to the exposed values from TemplateSettings, we ensure that the control
 remains customizable and re-templatable. 
 
-An example from [InfoBadge_themeresources.xaml](../../src/api/Microsoft.UI.Xaml.Controls/InfoBadge/InfoBadge_themeresources.xaml),
+An example from [InfoBadge_themeresources.xaml](../../src/xaml/Microsoft.UI.Xaml.Controls/InfoBadge/InfoBadge_themeresources.xaml),
 where `ContentHeight` is the calculated value of ExpanderContent's height. 
 
 ```xml
@@ -438,7 +438,7 @@ the animation is kept in the template, leveraging `ExpanderTemplateSettings.Cont
 TemplateSettings properties are APIs defined in a control's `*.idl` file. 
 They also need to undergo API reviews, much like overridable themeresources.
 
-[Expander.idl](..\..\src\api\Microsoft.UI.Xaml.Controls\Expander\Expander.idl)
+[Expander.idl](..\..\src\xaml\Microsoft.UI.Xaml.Controls\Expander\Expander.idl)
 ```c#
 runtimeclass ExpanderTemplateSettings : Microsoft.UI.Xaml.DependencyObject
 {
@@ -683,7 +683,7 @@ Run this from the repository root to start a new experimental control.
 ```
 
 The script creates the IDL, C++ implementation, default style, and theme dictionary in
-`src/api/Microsoft.UI.Xaml.Controls/MyControl/`. It registers the contract, component,
+`src/xaml/Microsoft.UI.Xaml.Controls/MyControl/`. It registers the contract, component,
 and theme inputs with the WinUI build. Pass `-WhatIf` to preview the operation.
 
 Build `WinUI.slnx` and try the control in an app that references the Preview SDK.

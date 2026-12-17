@@ -25,7 +25,7 @@ Charts は外部コンポーネントとして既存の登録と配布条件を�
 | 段階 | 主な成果物 | 完了の判定 |
 |---|---|---|
 | 0. 比較基準 | 正式版相当とプレビュー版の公開・プライベート WinMD、IID、vtable、ファクトリ、エクスポート、登録、安定番号、DLL・PRI・MUI の一覧と旧配布一式。旧アプリと旧 XBF を含む比較試験 | 同じソースとツールから旧版を再現でき、構成差と既存の失敗を説明できる。旧版への切り戻しに必要な一式を保存済み。 |
-| 1. 共通基底と生成器 | `tools/` の生成器、`src/api/` と `src/core/` の寿命管理と最小限の DP 処理、同じ実装基底で動く `Button` と `NavigationView` | [最初の実装順](#最初の実装順) を通す。`Button` は `ButtonBase` 経由、`NavigationView` は直接、同じ `ContentControl` 実装を継承し、`SolidColorBrush` の遅延公開・再公開も成立する。 |
+| 1. 共通基底と生成器 | `tools/` の生成器、`src/xaml/` と `src/core/` の寿命管理と最小限の DP 処理、同じ実装基底で動く `Button` と `NavigationView` | [最初の実装順](#最初の実装順) を通す。`Button` は `ButtonBase` 経由、`NavigationView` は直接、同じ `ContentControl` 実装を継承し、`SolidColorBrush` の遅延公開・再公開も成立する。 |
 | 2. 値から描画まで | `DependencyObject`、`UIElement`、`FrameworkElement` の機能を広げ、`Grid` と `Border` でツリー、バインディング、スタイル、リソース、計測・配置、描画とホストを接続 | 旧 XBF、WinRT、バインディングから同じ有効値と表示を得る。値のクリア、明示的な `null`、継承、再接続、複数ルートの更新と終了が旧版と一致する。 |
 | 3. 操作とコントロール | テンプレート、入力、ルーティングイベント、コマンド、外部オーバーライドと UI Automation を先行 2 型で統合し、他の型へ展開 | 各操作の通知順・回数と寿命が旧版と一致する。新規コントロールを共通コードの変更なしで追加できる。最後の利用元を移したら `ReferenceTracker` と `ForwardRefToBaseReferenceTracker` を外す。 |
 | 3.5. 開発環境とビルドの統一 | ルートの `WinUI.slnx`、候補版のプロジェクト、共通 MSBuild 定義、既存のソリューションとスクリプトの移行先 | [M3.5 の完了条件](#m35-の完了条件) を満たす。段階 3 までの候補版を Visual Studio から一度のビルドで作れ、CI で同じ結果を再現できる。 |
@@ -126,7 +126,7 @@ Charts は外部コンポーネントとして既存の登録と配布条件を�
 | `Helix/` | テスト環境の準備とジョブ実行を `eng/ci/helix/`、共通テストコードを `tests/` に移す。テスト配布物の作成元も更新して実行先での配置を確認する。 |
 | `MergedWinMD/` | 公開・非公開 WinMD の結合を `eng/build/` の共通ターゲットに移す。各構成で出力ファイル、契約、登録への入力を照合し、非公開型の混入と二重生成を防ぐ。 |
 | `build/`、`scripts/`、`packaging/` | 共通定義は `eng/build/`、配布処理は `eng/packaging/` に集約する。MSBuild の外で必要な環境準備などは `eng/scripts/` に置く。 |
-| `controls/`、`dxaml/`、`tools/` | 実装は `src/api/Microsoft.UI.Xaml.Controls/` と `src/api/`、コンパイラは `tools/xamlcompiler/`、ツールは `tools/` に移す。旧生成器は利用元がなくなった時点で廃止する。 |
+| `controls/`、`dxaml/`、`tools/` | 実装は `src/xaml/Microsoft.UI.Xaml.Controls/` と `src/xaml/`、コンパイラは `tools/xamlcompiler/`、ツールは `tools/` に移す。旧生成器は利用元がなくなった時点で廃止する。 |
 | `test/`、`perf/`、`Samples/` | `tests/`、`tests/performance/`、`samples/` に移す。WinUI Gallery のサブモジュールのパスと取得手順も更新する。 |
 | `PackageStore/`、復元先の `packages/` | 公開前のパッケージを試すローカル フィードは `artifacts/` 配下に置き、依存パッケージの復元には NuGet のキャッシュを使う。 |
 

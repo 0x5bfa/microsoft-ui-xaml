@@ -48,7 +48,7 @@ There are scripts in the scripts directory to update the reference to IXP and to
 * UpdateCSWinRT (updates eng/packages.config and eng\versions.props)
 
 There is also a script in the scripts directory to update the reference to the WebView2 SDK and Edge version:
-* [UpdateWebView2](../../src/api/Microsoft.UI.Xaml.Controls/WebView2/WebView2-update.md)
+* [UpdateWebView2](../../src/xaml/Microsoft.UI.Xaml.Controls/WebView2/WebView2-update.md)
     * Updates SDK reference in src\controls\dll\packages.config and
     [eng\versions.props](../../eng/Versions.props)
     * Updates Edge version in [packages.config](../../eng/packages.config),

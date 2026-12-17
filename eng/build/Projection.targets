@@ -9,7 +9,7 @@
     <ProjectionInputs Include="@(ProjectionInput);@(ProjectionReference);$(CppWinRTExe);$(MSBuildThisFileFullPath);$(WinUIRepository)Directory.Packages.props" />
     <ExternalServer Include="$(WinUIDetails)lib\uap10.0\Microsoft.UI.Xaml.Controls.Charts.winmd" />
     <GenerationInput Include="@(ExternalServer);$(WinUIUnion)\Windows.winmd" />
-    <RuntimeImplementationHeader Include="$(WinUIRepository)src\api\**\*.h" />
+    <RuntimeImplementationHeader Include="$(WinUIRepository)src\xaml\**\*.h" />
     <ComponentList Include="$(WinUIRepository)eng\projection\components\*.json" />
     <ComponentList Remove="$(WinUIRepository)eng\projection\components\*.Preview.json" Condition="'$(WinUIChannel)' != 'Preview'" />
     <GenerationInput Include="@(ComponentList);$(WinUIObj)components.list;$(WinUIRepository)eng\projection\Components.json;$(WinUICodeGen);$(MSBuildThisFileFullPath)" />

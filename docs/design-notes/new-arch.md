@@ -18,7 +18,7 @@
 
 ## オブジェクトモデルとランタイムの責務
 
-**一つの要素を一つの C++ オブジェクトで表す。** 要素は自分の値と振る舞いを持つ。`src/core/` は WinUI の型に依存しない共通処理を持つ。`src/api/` の実装クラスが要素の振る舞いとツリー全体の調整を担う。
+**一つの要素を一つの C++ オブジェクトで表す。** 要素は自分の値と振る舞いを持つ。`src/core/` は WinUI の型に依存しない共通処理を持つ。`src/xaml/` の実装クラスが要素の振る舞いとツリー全体の調整を担う。
 
 ### 基底クラスに何を持たせるか
 
@@ -40,14 +40,14 @@ classDiagram
 
 | 実装クラス | 配置先 | その型で初めて必要になる処理 |
 |---|---|---|
-| `DependencyObject` | `src/api/` | 依存関係プロパティの値と変更通知、所有する参照の追跡。ブラシにも使うため、ビジュアルツリーや入力の状態は持たせない。 |
-| `UIElement` | `src/api/` | ビジュアルツリーへの接続、入力イベントの経路、計測・配置・描画の無効化。 |
-| `FrameworkElement` | `src/api/` | 幅や余白などの共通レイアウト規則、スタイルとリソースの適用、`MeasureOverride`、`ArrangeOverride`、`OnApplyTemplate` の呼び出し。 |
-| `Control` | `src/api/Microsoft.UI.Xaml.Controls/` | 既定スタイルの選択、コントロールテンプレート、視覚状態、`OnPointerPressed` などの既定の入力処理。 |
-| `ContentControl`、`ButtonBase`、`Button` | `src/api/Microsoft.UI.Xaml.Controls/` | 順に、コンテンツの表示、押下とクリック・コマンドの処理、関連する Flyout の表示を担う。 |
-| `Panel`、`Grid`、`Border` | `src/api/Microsoft.UI.Xaml.Controls/` | 子要素の管理、行と列の計算、枠と余白の処理など、要素固有の動作を実装する。 |
+| `DependencyObject` | `src/xaml/` | 依存関係プロパティの値と変更通知、所有する参照の追跡。ブラシにも使うため、ビジュアルツリーや入力の状態は持たせない。 |
+| `UIElement` | `src/xaml/` | ビジュアルツリーへの接続、入力イベントの経路、計測・配置・描画の無効化。 |
+| `FrameworkElement` | `src/xaml/` | 幅や余白などの共通レイアウト規則、スタイルとリソースの適用、`MeasureOverride`、`ArrangeOverride`、`OnApplyTemplate` の呼び出し。 |
+| `Control` | `src/xaml/Microsoft.UI.Xaml.Controls/` | 既定スタイルの選択、コントロールテンプレート、視覚状態、`OnPointerPressed` などの既定の入力処理。 |
+| `ContentControl`、`ButtonBase`、`Button` | `src/xaml/Microsoft.UI.Xaml.Controls/` | 順に、コンテンツの表示、押下とクリック・コマンドの処理、関連する Flyout の表示を担う。 |
+| `Panel`、`Grid`、`Border` | `src/xaml/Microsoft.UI.Xaml.Controls/` | 子要素の管理、行と列の計算、枠と余白の処理など、要素固有の動作を実装する。 |
 
-`Control` を継承しない `Grid` や `Border` も `src/api/Microsoft.UI.Xaml.Controls/` に置く。共通のレイアウト処理はいつどの要素を計測するかを決め、`Grid` 自身が列幅を計算する。`FrameworkElement` から直接派生するアプリの要素も同じ計測経路を使う。
+`Control` を継承しない `Grid` や `Border` も `src/xaml/Microsoft.UI.Xaml.Controls/` に置く。共通のレイアウト処理はいつどの要素を計測するかを決め、`Grid` 自身が列幅を計算する。`FrameworkElement` から直接派生するアプリの要素も同じ計測経路を使う。
 
 共通基底にフィールドを足す前に、どの型がその値を必要とするかを確認する。状態を持たない計算には通常の関数を使う。更新待ちの要素の一覧など、複数の要素で共有する状態だけをルート側にまとめる。
 
@@ -61,7 +61,7 @@ classDiagram
 
 ### 既存の逆方向の依存をどう外すか
 
-**スタイルから値を取得する場合。** 現在は [DependencyObject](../../src/api/Microsoft.UI.Xaml/DependencyObject/DependencyObject.cpp) が [Control::GetAsControlNoRef](../../src/controls/Control/Control_Partial.h) で型を調べ、[XamlProperties](../../src/api/Services/XamlPropertiesOperations.cpp) を介して組み込みスタイルを読む。移行後は `Control` が既定スタイルの選択・変更時に、その参照を `FrameworkElement` のスタイル情報に設定する。プロパティの評価時は `DependencyObject` の内部仮想関数 `FindStyleValue` で候補を取得する。基底は `std::nullopt` を返し、`FrameworkElement` がこの関数をオーバーライドする。最終的な値の優先順位は共通のプロパティ処理で解決する。
+**スタイルから値を取得する場合。** 現在は [DependencyObject](../../src/xaml/Microsoft.UI.Xaml/DependencyObject/DependencyObject.cpp) が [Control::GetAsControlNoRef](../../src/controls/Control/Control_Partial.h) で型を調べ、[XamlProperties](../../src/xaml/Services/XamlPropertiesOperations.cpp) を介して組み込みスタイルを読む。移行後は `Control` が既定スタイルの選択・変更時に、その参照を `FrameworkElement` のスタイル情報に設定する。プロパティの評価時は `DependencyObject` の内部仮想関数 `FindStyleValue` で候補を取得する。基底は `std::nullopt` を返し、`FrameworkElement` がこの関数をオーバーライドする。最終的な値の優先順位は共通のプロパティ処理で解決する。
 
 ```cpp
 // FrameworkElement がスタイル由来の候補を返す部分だけを示す。
@@ -78,7 +78,7 @@ auto FrameworkElement::FindStyleValue(PropertyId id) const
 
 `PropertyId` はプロパティの識別子、`StyleValue` は値とその取得元を表す。どちらも提案する内部型の例である。明示的な `null` と値の未設定を区別し、スタイルの変更時は影響を受けた値を再評価する。スタイル情報は必要になった要素だけが持つ。これで `DependencyObject` から `m_pThisAsControlNoRef` と `m_bCastedAsControl` を削除できる。
 
-**ポインターを押した場合。** 現在は [DXamlCore](../../src/api/Services/DXamlCore.cpp) が [Control::FireEvent](../../src/controls/Control/Control_Partial.cpp) を呼ぶ。移行後は 共通の入力処理が対象を決め、イベント配信処理が経路と配信順を管理する。`Control` の型登録時に `PointerPressed` のクラスハンドラーを関連付け、そこから `OnPointerPressed` を呼ぶ。`ButtonBase` は押下状態を更新する。登録は型ごとに一度だけ行う。派生型も同じ登録を使うため、共通の配信処理に `Control` や `Button` の型判定を追加せずに済む。
+**ポインターを押した場合。** 現在は [DXamlCore](../../src/xaml/Services/DXamlCore.cpp) が [Control::FireEvent](../../src/controls/Control/Control_Partial.cpp) を呼ぶ。移行後は 共通の入力処理が対象を決め、イベント配信処理が経路と配信順を管理する。`Control` の型登録時に `PointerPressed` のクラスハンドラーを関連付け、そこから `OnPointerPressed` を呼ぶ。`ButtonBase` は押下状態を更新する。登録は型ごとに一度だけ行う。派生型も同じ登録を使うため、共通の配信処理に `Control` や `Button` の型判定を追加せずに済む。
 
 ### コントロールの宣言例
 
@@ -287,7 +287,7 @@ flowchart TD
 
 ## リポジトリ構成
 
-ルート直下に `.github/`、`docs/`、`eng/`、`samples/`、`src/`、`tests/`、`tools/` を置く。`src/api/` に XAML の型実装を置き、`src/core/` に WinUI の型から独立した共通処理を置く。
+ルート直下に `.github/`、`docs/`、`eng/`、`samples/`、`src/`、`tests/`、`tools/` を置く。`src/xaml/` に XAML の型実装を置き、`src/core/` に WinUI の型から独立した共通処理を置く。
 
 ```text
 /
@@ -305,7 +305,7 @@ flowchart TD
 │   └── scripts/
 ├── samples/
 ├── src/
-│   ├── api/
+│   ├── xaml/
 │   │   ├── activation/
 │   │   ├── hosting/
 │   │   ├── Microsoft.UI.Xaml/
@@ -374,8 +374,8 @@ flowchart TD
 | `.github/` | GitHub Actions のワークフロー、Issue やプルリクエストのテンプレートなど、GitHub 固有の設定 |
 | `docs/` | 技術ドキュメント、設計資料、移行計画。`new-arch.md` と `plan.md` は `docs/design-notes/` に置く。 |
 | `eng/` | 依存関係の復元、共通ビルド定義、CI、パッケージング、リリース。環境の準備や外部サービスとの連携に必要なスクリプトだけを残す。 |
-| `src/api/Microsoft.UI.Xaml.Controls/` | `Control` や `Panel` などの基底と各要素の実装、型ごとの IDL、テンプレート、テーマ、AutomationPeer、型固有のテスト |
-| `src/api/` | XAML の共通基底と名前空間別の実装、WinRT アクティベーション、XAML ホスト |
+| `src/xaml/Microsoft.UI.Xaml.Controls/` | `Control` や `Panel` などの基底と各要素の実装、型ごとの IDL、テンプレート、テーマ、AutomationPeer、型固有のテスト |
+| `src/xaml/` | XAML の共通基底と名前空間別の実装、WinRT アクティベーション、XAML ホスト |
 | `src/core/` | 参照追跡、プロパティ値ストア、描画デバイス、トレース |
 | `tools/xamlcompiler/` | アプリ用 XAML コンパイラとビルドタスク |
 | `eng/projection/` | 各言語向けの WinRT 投影に必要なソースとプロジェクト |
@@ -386,14 +386,14 @@ flowchart TD
 
 例えば、コード生成器の実装は `tools/`、それをどの入力でいつ実行するかを定める共通ビルド設定は `eng/`、生成結果は `artifacts/` に置く。互換性の基準となる XBF の安定インデックスは、再生成時にも必要な入力としてバージョン管理する。
 
-### API と Core の依存方向
+### XAML と Core の依存方向
 
-`src/api/` から `src/core/` を参照する。Core が扱う型は Windows、Windows App SDK、または Core 自身が定義する型とする。WinUI の実装型や生成型を扱うコードは API に置く。どちらのソースも `src/api/Microsoft.UI.Xaml.vcxproj` でコンパイルし、同じ DLL にリンクする。
+`src/xaml/` から `src/core/` を参照する。Core が扱う型は Windows、Windows App SDK、または Core 自身が定義する型とする。WinUI の実装型や生成型を扱うコードは XAML 側に置く。どちらのソースも `src/xaml/Microsoft.UI.Xaml.vcxproj` でコンパイルし、同じ DLL にリンクする。
 
 | 配置 | 担当する機能 |
 |---|---|
-| `src/api/Microsoft.UI.Xaml*/` | XAML の型実装と IDL。依存関係プロパティの登録、既定値、検証、変更通知は型実装から処理する。 |
-| `src/api/activation/`、`src/api/hosting/` | DLL のファクトリ、XAML Islands、型を使う描画とホスト処理。 |
+| `src/xaml/Microsoft.UI.Xaml*/` | XAML の型実装と IDL。依存関係プロパティの登録、既定値、検証、変更通知は型実装から処理する。 |
+| `src/xaml/activation/`、`src/xaml/hosting/` | DLL のファクトリ、XAML Islands、型を使う描画とホスト処理。 |
 | `src/core/lifetime/`、`src/core/properties/` | 参照追跡と最終解放、優先順位ごとのプロパティ値の格納と解決。 |
 | `src/core/rendering/`、`src/core/diagnostics/` | 描画デバイスの生成と再利用、ETW・WPP・プロファイラーの基盤。 |
 

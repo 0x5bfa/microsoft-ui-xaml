@@ -3,7 +3,7 @@
 ## Table of Contents
 
 - [/build, /tools](#build-tools)
-- [/src/api](#srcapi)
+- [/src/xaml](#srcxaml)
 - [/src/core](#srccore)
 - [/docs](#docs)
 - [/dxaml](#dxaml)
@@ -19,7 +19,7 @@ need to edit for most changes.
 
 In particular: /build/NuSpecs enables .nupkg generation
 
-## /src/api
+## /src/xaml
 
 XAML type implementations are grouped by namespace. Each control folder keeps its native implementation, control-specific event arguments, IDL, styles, and test assets together where applicable. Event arguments shared by multiple controls stay with their declaring namespace. The native project also contains the WinRT activation entry point and the XAML host.
 

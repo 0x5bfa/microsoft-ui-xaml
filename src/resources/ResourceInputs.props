@@ -2,7 +2,7 @@
 <Project>
   <!-- Preserve merge order. Later entries replace earlier resources with the same key in place. -->
   <PropertyGroup>
-    <_WinUIRuntimeRoot>$(WinUIRepository)src\api\</_WinUIRuntimeRoot>
+    <_WinUIRuntimeRoot>$(WinUIRepository)src\xaml\</_WinUIRuntimeRoot>
     <_WinUIResourceRoot>$(WinUIRepository)src\resources\</_WinUIResourceRoot>
   </PropertyGroup>
   <ItemGroup>

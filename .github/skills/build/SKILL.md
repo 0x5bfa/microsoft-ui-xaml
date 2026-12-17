@@ -14,6 +14,6 @@ msbuild WinUI.slnx /restore /m:2 @props
 msbuild eng\ci\WinUI.proj /t:Test @props
 ```
 
-Use `src/api/Microsoft.UI.Xaml.vcxproj` for a targeted runtime build. Build the solution before running the complete test suite. The runtime, metadata and projection projects also support Win32 and ARM64.
+Use `src/xaml/Microsoft.UI.Xaml.vcxproj` for a targeted runtime build. Build the solution before running the complete test suite. The runtime, metadata and projection projects also support Win32 and ARM64.
 
 The build and test guide describes packaging, compatibility comparison and deployment. [WinUI build and test guide](../../../docs/design-notes/m3-5.md)

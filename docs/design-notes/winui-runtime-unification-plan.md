@@ -7,7 +7,7 @@
 ## 合意済みの範囲
 
 - **`dxaml/` 配下の必要な機能をすべて `src/` に移行し、最終的にリポジトリ直下の `dxaml/` ディレクトリ自体を完全に削除する。** DXaml と Core の二層構造を解消し、`src/` では機能ごとに実装をまとめる。
-- **公開型ごとに実装クラスを一つにする。** Core と DXaml に分かれた状態と動作を統合する。組み込み型は C++ で直接継承し、内部ピアの生成、検索、切断を廃止する。 [NavigationView の IDL](../../src/api/Microsoft.UI.Xaml.Controls/NavigationView/NavigationView.idl) · [現在の実装](../../src/controls/NavigationView/NavigationView.h)
+- **公開型ごとに実装クラスを一つにする。** Core と DXaml に分かれた状態と動作を統合する。組み込み型は C++ で直接継承し、内部ピアの生成、検索、切断を廃止する。 [NavigationView の IDL](../../src/xaml/Microsoft.UI.Xaml.Controls/NavigationView/NavigationView.idl) · [現在の実装](../../src/controls/NavigationView/NavigationView.h)
 - **MUXC の `ReferenceTracker` を廃止する。** 弱参照、CLR の GC との連携、スレッドのチェック、最終解放は共通のランタイムが担う。
 - **コード生成を統一する。** 公開 API の定義は手書き IDL に集約する。そこから得た WinMD を C++/WinRT、依存関係プロパティ、XAML メタデータの生成で共有し、型ごとの手書き ABI と公開 API の二重定義をなくす。
 - **実装を一つの DLL に収録する。** `Microsoft.UI.Xaml.dll` が組み込み型の実装とファクトリを持つ。通常の起動、型の生成、終了処理はこの DLL 内で完結させる。
@@ -51,7 +51,7 @@
 
 ### 手書きするファイル
 
-`src/api/Microsoft.UI.Xaml.Controls/Button/` に `Button.idl`、`Button.h`、`Button.cpp`、`Button.xaml` とテーマリソースを置く。UI Automation の動作は `ButtonAutomationPeer` に記述する。`ButtonBase` と `NavigationView` もそれぞれのディレクトリで同じ構成を使う。レイアウトや描画の共通処理はランタイムから利用する。
+`src/xaml/Microsoft.UI.Xaml.Controls/Button/` に `Button.idl`、`Button.h`、`Button.cpp`、`Button.xaml` とテーマリソースを置く。UI Automation の動作は `ButtonAutomationPeer` に記述する。`ButtonBase` と `NavigationView` もそれぞれのディレクトリで同じ構成を使う。レイアウトや描画の共通処理はランタイムから利用する。
 
 以下は移行後の抜粋で、生成コードと型固有の処理の境界を示す。[現在の IDL](../../dxaml/xcp/dxaml/idl/winrt/controls/microsoft.ui.xaml.controls.controls.idl) から `Button` の宣言を `Button.idl` に移し、同じ名前空間と契約で一度だけコンパイルする。
 
@@ -149,7 +149,7 @@ void Button::OnPointerExited(winrt::PointerRoutedEventArgs const& args)
 
 ## ReferenceTracker の廃止と寿命管理
 
-[現在の `ReferenceTracker<D, ImplT>`](../../src/api/inc/RuntimeClassHelpers.h) は `m_inner` が空だと `IDependencyObjectFactory` を呼び、内側のオブジェクトから参照追跡機能を得る。`DependencyObject` 自身にこの経路を適用すると生成が再帰する。移行後は `DependencyObject` 自身が追跡に参加し、派生クラスはその機能を継承する。`ReferenceTracker` と `ForwardRefToBaseReferenceTracker` は全利用箇所の移行後に削除する。
+[現在の `ReferenceTracker<D, ImplT>`](../../src/xaml/inc/RuntimeClassHelpers.h) は `m_inner` が空だと `IDependencyObjectFactory` を呼び、内側のオブジェクトから参照追跡機能を得る。`DependencyObject` 自身にこの経路を適用すると生成が再帰する。移行後は `DependencyObject` 自身が追跡に参加し、派生クラスはその機能を継承する。`ReferenceTracker` と `ForwardRefToBaseReferenceTracker` は全利用箇所の移行後に削除する。
 
 | 現在の処理 | 移行後の担当と動作 |
 |---|---|
@@ -205,7 +205,7 @@ private:
 4. **最終解放を確定する。** 以後は新旧どちらの弱参照も解決できない。UI スレッドへの移送が必要ならスレッドごとの未処理リストに所有権を移してから `DispatcherQueue` に通知する。通知に失敗しても所有権はリストに残る。
 5. **終了時に処理する。** 通常の通知と終了処理のどちらか一方がリストから取り出して破棄する。生存中のオブジェクトは UI 依存の資源をスレッド終了前に切り離す。派生型の `tracker_ref` の破棄が終わるまでハンドルの所有者を有効に保つ。
 
-[現在の参照管理](../../dxaml/xcp/components/lifetime/lib/WeakReferenceSourceNoThreadId.cpp) · [tracker_ref の実装](../../src/api/inc/tracker_ref.h) · [CLR と XAML の循環参照](./xaml-object-lifetime.md) · [弱参照の回帰テスト](../../dxaml/xcp/components/lifetime/unittests/WeakReferenceUnitTests.cpp)
+[現在の参照管理](../../dxaml/xcp/components/lifetime/lib/WeakReferenceSourceNoThreadId.cpp) · [tracker_ref の実装](../../src/xaml/inc/tracker_ref.h) · [CLR と XAML の循環参照](./xaml-object-lifetime.md) · [弱参照の回帰テスト](../../dxaml/xcp/components/lifetime/unittests/WeakReferenceUnitTests.cpp)
 
 ## コード生成の統一
 
@@ -227,7 +227,7 @@ flowchart TD
     META --> TABLES["型・プロパティ・生成関数・XBF の対応表"]
 ```
 
-- **ABI とファクトリ。** `ButtonT` が提供する `IButton` と、ファクトリ側の `IButtonFactory`、`IButtonStatics` の実装を生成する。外部派生時の `CreateInstance` の動作、`IActivationFactory::ActivateInstance` の成否、スレッド制約、失敗時の HRESULT と出力引数を現行と照合する。標準生成コードで差が出る箇所は共通のファクトリ処理で補う。 [現行のファクトリ](../../src/api/Microsoft.UI.Xaml.Controls/Button/Button.cpp) · [アクティベーションの共通処理](../../dxaml/xcp/dxaml/lib/comTemplateLibrary.cpp)
+- **ABI とファクトリ。** `ButtonT` が提供する `IButton` と、ファクトリ側の `IButtonFactory`、`IButtonStatics` の実装を生成する。外部派生時の `CreateInstance` の動作、`IActivationFactory::ActivateInstance` の成否、スレッド制約、失敗時の HRESULT と出力引数を現行と照合する。標準生成コードで差が出る箇所は共通のファクトリ処理で補う。 [現行のファクトリ](../../src/xaml/Microsoft.UI.Xaml.Controls/Button/Button.cpp) · [アクティベーションの共通処理](../../dxaml/xcp/dxaml/lib/comTemplateLibrary.cpp)
 - **弱参照。** 派生型の `winrt::implements` が導入する `get_weak()` は基底の同名メソッドを隠す。各実装型の生成テンプレートから共通の弱参照取得処理を呼ぶ。これにより、公開型と実装型のどちらを使う場合も一時切断と最終解放の判定を共有できる。
 - **依存関係プロパティ。** [DependencyPropertyCodeGen](../../controls/tools/CustomTasks/DependencyPropertyCodeGen.cs) を拡張し、アクセサー、静的プロパティ、変更通知、初期化と終了処理を生成する。基底と派生で同名の `EnsureProperties` や `ClearProperties` は生成側で対象を明示する。 [NavigationView の生成例](../../src/controls/Generated/NavigationView.properties.cpp)
 - **メタデータ。** WinMD から決まらない格納方法や `IsExcludedFromVisualTree` などの内部情報だけを型名とメンバー名に対応付ける。公開シグネチャを [XamlOM の C# モデル](../../dxaml/xcp/tools/XCPTypesAutoGen/XamlOM/Model/Microsoft.UI.Xaml.Controls.cs)に再記述する必要をなくす。既存の XBF 番号は固定し、削除済みの番号を再利用しない。 [現在の生成範囲](./codegen.md)
@@ -235,7 +235,7 @@ flowchart TD
 ### Button.Flyout を一度だけ定義する
 
 1. `Button.idl` の `Flyout` と `FlyoutProperty` から `ButtonProperties::Flyout()`、セッター、`FlyoutProperty()` を生成する。`IButtonStatics` もこの静的アクセサーを使う。
-2. 組み込みの `Button_Flyout` は既存の `KnownPropertyIndex::Button_Flyout` から解決する。同じ名前で `DependencyProperty::Register` を再度呼ばない。動的登録が必要なプロパティだけ従来の [MUXC の登録処理](../../src/api/inc/CppWinRTHelpers.h)を使う。
+2. 組み込みの `Button_Flyout` は既存の `KnownPropertyIndex::Button_Flyout` から解決する。同じ名前で `DependencyProperty::Register` を再度呼ばない。動的登録が必要なプロパティだけ従来の [MUXC の登録処理](../../src/xaml/inc/CppWinRTHelpers.h)を使う。
 3. アプリのセッター、XAML/XBF、`SetValue(Button::FlyoutProperty(), value)` が同じ値を更新し、変更通知を重複させない。`Button::OpenAssociatedFlyout` は `Flyout()` からその値を取得する。ツリーへの追加と削除に伴う Flyout の処理は `Button` が引き継ぐ。 [現在の Enter / Leave](../../src/controls/ButtonBase/ButtonBase_Partial.cpp)
 4. 既存の XBF で [Button の型番号 540](../../dxaml/xcp/tools/XCPTypesAutoGen/XamlGen/StableXbfTypeIndexes.g.csv) と [Button_Flyout のプロパティ番号 1156](../../dxaml/xcp/tools/XCPTypesAutoGen/XamlGen/StableXbfPropertyIndexes.g.csv) を同じ公開型とプロパティに解決できることを確認する。
 
@@ -247,8 +247,8 @@ flowchart TD
 
 ## 現状
 
-- `f7f32300f` 時点で、Button 系など11型は `RuntimeControlObject` で公開と最終破棄を管理する。依然としてネイティブ側と WinRT 側の二つの基底を継承し、共通の初期化と終了処理は `OnManagedPeerCreated` と `DisconnectFrameworkPeerCore` を通る。 [共通オブジェクト](https://github.com/0x5bfa/microsoft-ui-xaml/blob/c5e3d0ce64d80b1f52a417b29aba010dc1eeaab8/src/runtime/DependencyObject/RuntimeControlObject.h) · [公開処理と終了処理](../../src/api/Microsoft.UI.Xaml/DependencyObject/DependencyObject.cpp)
-- 入力状態は `ButtonBase`、Flyout の再表示抑止は `Button` の手書き実装に移った。`IButton` は C++/WinRT のアダプターから `DirectUI::Button` に転送し、`IButtonFactory` と `IButtonStatics` は手書きの ABI 実装が担当する。最終解放を待つ間の参照取得には `4c868a7c1` で回帰テストを追加した。このリポジトリの `Button` の回帰テストは今回実行していない。 [Button の実装](../../src/api/Microsoft.UI.Xaml.Controls/Button/Button.cpp) · [入力状態](../../src/controls/ButtonBase/ButtonBase_Partial.h) · [弱参照テスト](../../dxaml/xcp/components/lifetime/unittests/WeakReferenceUnitTests.cpp)
+- `f7f32300f` 時点で、Button 系など11型は `RuntimeControlObject` で公開と最終破棄を管理する。依然としてネイティブ側と WinRT 側の二つの基底を継承し、共通の初期化と終了処理は `OnManagedPeerCreated` と `DisconnectFrameworkPeerCore` を通る。 [共通オブジェクト](https://github.com/0x5bfa/microsoft-ui-xaml/blob/c5e3d0ce64d80b1f52a417b29aba010dc1eeaab8/src/runtime/DependencyObject/RuntimeControlObject.h) · [公開処理と終了処理](../../src/xaml/Microsoft.UI.Xaml/DependencyObject/DependencyObject.cpp)
+- 入力状態は `ButtonBase`、Flyout の再表示抑止は `Button` の手書き実装に移った。`IButton` は C++/WinRT のアダプターから `DirectUI::Button` に転送し、`IButtonFactory` と `IButtonStatics` は手書きの ABI 実装が担当する。最終解放を待つ間の参照取得には `4c868a7c1` で回帰テストを追加した。このリポジトリの `Button` の回帰テストは今回実行していない。 [Button の実装](../../src/xaml/Microsoft.UI.Xaml.Controls/Button/Button.cpp) · [入力状態](../../src/controls/ButtonBase/ButtonBase_Partial.h) · [弱参照テスト](../../dxaml/xcp/components/lifetime/unittests/WeakReferenceUnitTests.cpp)
 - コピー・切り取り・貼り付けと画像読み込みのイベント引数6型を単一実装に移した。WinRT 引数をそのまま配信する経路は非ルーティングイベント向けで、バブリングとトンネリングは旧経路に依存している。 [イベント配信](../../dxaml/xcp/core/inc/eventmgr.h)
 - 旧テンプレートで確認できるネイティブ型と WinRT 実装型の組は486件、イベント引数の組は48件。手動登録や別のアダプターを含む残存箇所は調査対象に含める。 [棚卸しスクリプト](../../eng/scripts/tools/Get-XamlSplitImplementations.ps1)
 
@@ -256,7 +256,7 @@ flowchart TD
 
 1. **生成対象とツールを決める。** 移行前の公開 WinMD、XBF の番号、アクティベーションの契約を比較用に残す。`DependencyObject` から `Button` と `NavigationView` までを同じ実装対象にし、C++/WinRT 3.x で実装基底とファクトリを生成する。移行済みの型を旧生成器の出力から除外し、型とファクトリの重複を検出する。C#/WinRT 2.x と修正済み 3.x の検証アプリは別々に用意する。
 2. **共通基底を統合する。** `src/core/lifetime/` に参照追跡、弱参照、最終解放を実装し、`DependencyObject` とイベント引数の両方で確認する。`DependencyObject` にプロパティストアを集約し、`UIElement`、`FrameworkElement`、`Control`、`ContentControl` の順に入力、ツリー、レイアウト、テンプレート、コンテンツの状態を各基底に移す。移行済みの型に個別の転送クラスを増やさない。
-3. **Button の生成から最終解放までを移行する。** `ButtonBase` に入力とコマンド、`Button` に Flyout と UI Automation の処理を移す。`ButtonInterface`、`ButtonWithInterface`、手書きの `ButtonFactory`、`RuntimeControlObject<CButtonBase, ButtonWithInterface<Button>>` を外す。`AppBarButton` などが参照する基底も切り替え、最後の利用箇所がなくなったら `CButtonBase` と旧 `DirectUI` 実装を削除する。 [現行の基底](../../src/api/Microsoft.UI.Xaml.Controls.Primitives/ButtonBase/CButtonBase.h) · [旧二重継承](https://github.com/0x5bfa/microsoft-ui-xaml/blob/c5e3d0ce64d80b1f52a417b29aba010dc1eeaab8/src/runtime/DependencyObject/RuntimeControlObject.h)
+3. **Button の生成から最終解放までを移行する。** `ButtonBase` に入力とコマンド、`Button` に Flyout と UI Automation の処理を移す。`ButtonInterface`、`ButtonWithInterface`、手書きの `ButtonFactory`、`RuntimeControlObject<CButtonBase, ButtonWithInterface<Button>>` を外す。`AppBarButton` などが参照する基底も切り替え、最後の利用箇所がなくなったら `CButtonBase` と旧 `DirectUI` 実装を削除する。 [現行の基底](../../src/xaml/Microsoft.UI.Xaml.Controls.Primitives/ButtonBase/CButtonBase.h) · [旧二重継承](https://github.com/0x5bfa/microsoft-ui-xaml/blob/c5e3d0ce64d80b1f52a417b29aba010dc1eeaab8/src/runtime/DependencyObject/RuntimeControlObject.h)
 4. **NavigationView で共通化を確認する。** `ContentControl` を直接継承し、テンプレート適用、計測、キーボード操作、選択変更を確認する。`NavigationViewItemBase` とその派生型、イベント引数、AutomationPeer でも `ReferenceTracker` への依存を解消する。
 5. **他の型とイベント配信に広げる。** `SolidColorBrush` で再公開を扱う。ルーティングイベントでは元の送信元、`Handled`、バブリング、トンネリング、同期・非同期の順序を保つ。残りのコントロール、レイアウト、UI Automation、アニメーションとリソース、バインディングとテンプレート、ホスティングを依存順に移行する。
 6. **旧経路を削除する。** 棚卸しに加え、手動登録、内部生成、クローン、イベント配信、終了処理も調べる。全利用箇所の移行後に `RuntimeControlObject`、`UnifiedFrameworkObject`、`UnifiedEventArgs`、MUXC の `ReferenceTracker` と転送マクロ、Core/DXaml のペアを出力するテンプレートと生成処理を削除する。旧コードを再生成するビルド設定も外す。
@@ -266,7 +266,7 @@ flowchart TD
 
 再公開できる場合に限り、内部で必要なブラシのデータを保持し、WinRT への公開ごとに新たな COM オブジェクトと弱参照の発行元を用意する。旧トラッカーの登録は再公開前に解除する。以前の弱参照は失効したままにし、同じ公開期間中の一時切断からは復帰できる。外部集約したインスタンスは再公開しない。 [弱参照の状態](https://github.com/0x5bfa/microsoft-ui-xaml/blob/c5e3d0ce64d80b1f52a417b29aba010dc1eeaab8/dxaml/xcp/components/com/inc/WeakReferenceImpl.h) · [旧再公開処理](https://github.com/0x5bfa/microsoft-ui-xaml/blob/c5e3d0ce64d80b1f52a417b29aba010dc1eeaab8/src/runtime/DependencyObject/UnifiedFrameworkObject.h)
 
-通常生成、クローン、内部の透明ブラシを対象に含める。プロパティ変更コールバックなどを持つと参照追跡への参加状態が変わるため、再公開の可否は現在のインスタンス単位の条件を維持する。 [ブラシの生成経路](../../dxaml/xcp/core/core/elements/SolidColorBrush.cpp) · [追跡への参加条件](../../src/api/DependencyObject/CDependencyObject.cpp)
+通常生成、クローン、内部の透明ブラシを対象に含める。プロパティ変更コールバックなどを持つと参照追跡への参加状態が変わるため、再公開の可否は現在のインスタンス単位の条件を維持する。 [ブラシの生成経路](../../dxaml/xcp/core/core/elements/SolidColorBrush.cpp) · [追跡への参加条件](../../src/xaml/DependencyObject/CDependencyObject.cpp)
 
 ## `dxaml/` から `src/` への移行範囲
 
@@ -274,7 +274,7 @@ flowchart TD
 
 | 現在の場所 | `src/` での配置案 |
 |---|---|
-| `dxaml/xcp/` のコントロール、共通基底、`dxaml/phone/` の実装と IDL | コントロール固有の処理、IDL、テーマは `src/api/Microsoft.UI.Xaml.Controls/` の各型へ、共通基底とメタデータは `src/api/`、寿命管理は `src/core/lifetime/` に置く。 |
+| `dxaml/xcp/` のコントロール、共通基底、`dxaml/phone/` の実装と IDL | コントロール固有の処理、IDL、テーマは `src/xaml/Microsoft.UI.Xaml.Controls/` の各型へ、共通基底とメタデータは `src/xaml/`、寿命管理は `src/core/lifetime/` に置く。 |
 | `dxaml/xcp/` の描画、レイアウト、入力、XAML パーサー、ホスティング、プラットフォーム連携 | `src/` 配下で機能ごとにまとめる。`src/dxaml/` に旧階層を再現しない。 |
 | `dxaml/xcp/tools/` とコード生成の入力データ | 必要な生成器、XBF ツール、安定インデックスの対応表を `src/` 配下の生成処理と一緒に管理する。 |
 | `dxaml/test/` | 型固有のテストは各実装の近くに置き、共通テスト、テスト基盤、検証用リソースは `src/` 配下で共有する。 |
@@ -289,7 +289,7 @@ flowchart TD
 アプリが `Microsoft.UI.Xaml.Controls.NavigationView` をアクティベートすると、更新後のクラス登録から `Microsoft.UI.Xaml.dll` のファクトリに到達する。既存の公開型名で生成できることが互換性の条件になる。外部のツールやマニフェストが旧 DLL のファイル名を固定している場合は、その参照先も更新する必要がある。
 
 1. **生成とリンクの依存関係を整理する。** IDL から WinMD と C++/WinRT のコードを生成し、コントロールの実装を本体へリンクする。プロセスとスレッドの初期化、終了、トレース、モジュールの寿命管理を一つの入口にまとめる。 [本体のエントリーポイント](../../dxaml/xcp/dxaml/dllsrv/winrt/dllentry.cpp) · Controls のエントリーポイント
-2. **型ごとにファクトリを一意にする。** 本体の `DllGetActivationFactory` から組み込み型を直接解決する。移行中の既存登録と C++/WinRT の登録の重複を検出する。旧 DLL を相互検索する処理を外し、ファクトリを持たない型の照会、パッケージ判定、外部コンポーネントの解決を保つ。 [ファクトリの検索](../../src/api/Services/xcpcore.cpp) · NavigationView の生成元
+2. **型ごとにファクトリを一意にする。** 本体の `DllGetActivationFactory` から組み込み型を直接解決する。移行中の既存登録と C++/WinRT の登録の重複を検出する。旧 DLL を相互検索する処理を外し、ファクトリを持たない型の照会、パッケージ判定、外部コンポーネントの解決を保つ。 [ファクトリの検索](../../src/xaml/Services/xcpcore.cpp) · NavigationView の生成元
 3. **登録と配布を同時に切り替える。** 対象型の `ImplementationDll` とマニフェストの `InProcessServer` を本体に合わせる。配布物の検査、XBF 生成ツール、プロファイラー、サンプル、テストの旧 DLL 名への依存を更新する。既存のテーマとローカライズ用リソースが解決できることも確認する。 [製品メタデータ](../../eng/productmetadata.props) · [登録生成](../../controls/tools/CustomTasks/GenerateWinRTClassRegistrations.cs) · [配布物の検査](../../eng/consumebinaries.targets) · [リソースの取得](../../src/controls/ResourceHelper/ResourceAccessor.cpp)
 
 ### ビルドと配布での注意点
@@ -305,7 +305,7 @@ flowchart TD
 
 | 対象 | 移行内容と確認方法 |
 |---|---|
-| ランタイムのファクトリ検索 | `m_muxcModule` と DLL 間の探索を撤去し、本体内で直接解決する。ファクトリを持たない型の照会でエラー情報が残らず、再帰や二重登録が起きないことを確認する。 [検索処理](../../src/api/Services/xcpcore.cpp) · [既存の回帰テスト](../../dxaml/test/native/external/foundation/stowed/StowedExceptionTests.cpp) |
+| ランタイムのファクトリ検索 | `m_muxcModule` と DLL 間の探索を撤去し、本体内で直接解決する。ファクトリを持たない型の照会でエラー情報が残らず、再帰や二重登録が起きないことを確認する。 [検索処理](../../src/xaml/Services/xcpcore.cpp) · [既存の回帰テスト](../../dxaml/test/native/external/foundation/stowed/StowedExceptionTests.cpp) |
 | 終了と再初期化 | `DeinitializeMUXC` と `DeinitializeTabular` が担う型・依存関係プロパティ・静的状態の解放を本体に統合する。共有状態を一度だけ解放し、同じプロセスで XAML を再初期化できることを確認する。 Controls の解放処理 · Tabular の解放処理 · [サンプル](../../samples/apps/WinUICppIsland2SampleApp/WinUICppIsland2SampleApp/MainWindow.cpp) · [テスト基盤](../../dxaml/test/infra/client/lib/WindowHelper.cpp) |
 | XBF とアクティベーション | XBF テストツールと ABI テストが本体の `DllGetActivationFactory` を使うようにする。既存の型名、取得できるインターフェイス、生成失敗時の HRESULT と出力を照合する。 [XBF テストツール](../../dxaml/test/native/isolated/tools/XbfGenerator/SampleXbfMetadataProvider.cpp) · [ABI テスト](../../tests/controls/Microsoft.UI.Xaml.Controls/AnimatedVisualPlayer/APITests/AnimatedVisualPlayerTests.cs) |
 | 配布とテスト環境 | マニフェスト、アプリの依存ファイル、インストール時のハッシュ比較を本体にそろえる。新規配布と上書き更新の両方で、旧 DLL がなくても全対象型を生成できることを確認する。 [テストアプリ](../../controls/test/MUXControlsTestApp/Common.targets) · [インストール判定](../../controls/test/testinfra/MUXTestInfra/TestAppInstallHelper.cs) · [アクティベーションテスト](../../dxaml/test/native/external/activation/ActivationTests.cpp) |
