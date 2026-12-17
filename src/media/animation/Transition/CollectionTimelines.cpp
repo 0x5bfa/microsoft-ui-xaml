@@ -3,7 +3,7 @@
 
 #include "Runtime.h"
 #include "media/animation/Transition/Transition.h"
-#include "rendering/CompositionTarget/CompositionTarget.h"
+#include "framework/CompositionTarget/CompositionTarget.h"
 #include "framework/UIElement/UIElement.h"
 #include "ThemeTimelines.h"
 

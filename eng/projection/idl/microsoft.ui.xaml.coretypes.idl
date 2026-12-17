@@ -1661,7 +1661,7 @@ namespace Microsoft.UI.Xaml.Media
 {
 #include "../../../src/media/BrushCollection/BrushCollection.idl"
 
-#include "../../../src/rendering/CompositionTarget/CompositionTarget.idl"
+#include "../../../src/framework/CompositionTarget/CompositionTarget.idl"
 
 #include "../../../src/framework/Collections/DoubleCollection/DoubleCollection.idl"
 
@@ -1671,9 +1671,9 @@ namespace Microsoft.UI.Xaml.Media
 
 #include "../../../src/framework/Collections/PointCollection/PointCollection.idl"
 
-#include "../../../src/rendering/RenderedEventArgs/RenderedEventArgs.idl"
+#include "../../../src/framework/CompositionTarget/RenderedEventArgs/RenderedEventArgs.idl"
 
-#include "../../../src/rendering/RenderingEventArgs/RenderingEventArgs.idl"
+#include "../../../src/framework/CompositionTarget/RenderingEventArgs/RenderingEventArgs.idl"
 
 #include "../../../src/media/TransformCollection/TransformCollection.idl"
 

@@ -604,39 +604,39 @@ namespace Microsoft.UI.Xaml.Media
 }
 namespace Microsoft.UI.Xaml.Documents
 {
-#include "../../../src/documents/BlockCollection/BlockCollection.idl"
+#include "../../../src/text/BlockCollection/BlockCollection.idl"
 
-#include "../../../src/documents/InlineCollection/InlineCollection.idl"
+#include "../../../src/text/InlineCollection/InlineCollection.idl"
 
-#include "../../../src/documents/TextHighlighter/TextHighlighter.idl"
+#include "../../../src/text/TextHighlighter/TextHighlighter.idl"
 
-#include "../../../src/documents/TextPointer/TextPointer.idl"
+#include "../../../src/text/TextPointer/TextPointer.idl"
 
-#include "../../../src/documents/Typography/Typography.idl"
+#include "../../../src/text/Typography/Typography.idl"
 
-#include "../../../src/documents/TextElement/TextElement.idl"
+#include "../../../src/text/TextElement/TextElement.idl"
 
-#include "../../../src/documents/TextHighlighterBase/TextHighlighterBase.idl"
+#include "../../../src/text/TextHighlighterBase/TextHighlighterBase.idl"
 
-#include "../../../src/documents/Block/Block.idl"
+#include "../../../src/text/Block/Block.idl"
 
-#include "../../../src/documents/Inline/Inline.idl"
+#include "../../../src/text/Inline/Inline.idl"
 
-#include "../../../src/documents/InlineUIContainer/InlineUIContainer.idl"
+#include "../../../src/text/InlineUIContainer/InlineUIContainer.idl"
 
-#include "../../../src/documents/LineBreak/LineBreak.idl"
+#include "../../../src/text/LineBreak/LineBreak.idl"
 
-#include "../../../src/documents/Paragraph/Paragraph.idl"
+#include "../../../src/text/Paragraph/Paragraph.idl"
 
-#include "../../../src/documents/Run/Run.idl"
+#include "../../../src/text/Run/Run.idl"
 
-#include "../../../src/documents/Span/Span.idl"
+#include "../../../src/text/Span/Span.idl"
 
-#include "../../../src/documents/Bold/Bold.idl"
+#include "../../../src/text/Bold/Bold.idl"
 
-#include "../../../src/documents/Italic/Italic.idl"
+#include "../../../src/text/Italic/Italic.idl"
 
-#include "../../../src/documents/Underline/Underline.idl"
+#include "../../../src/text/Underline/Underline.idl"
 
 }
 namespace Microsoft.UI.Xaml.Controls
@@ -996,13 +996,13 @@ namespace Microsoft.UI.Xaml.Printing
 }
 namespace Microsoft.UI.Xaml.Navigation
 {
-#include "../../../src/navigation/FrameNavigationOptions/FrameNavigationOptions.idl"
+#include "../../../src/framework/Frame/FrameNavigationOptions/FrameNavigationOptions.idl"
 
-#include "../../../src/navigation/NavigatingCancelEventArgs/NavigatingCancelEventArgs.idl"
+#include "../../../src/framework/Frame/NavigatingCancelEventArgs/NavigatingCancelEventArgs.idl"
 
-#include "../../../src/navigation/NavigationEventArgs/NavigationEventArgs.idl"
+#include "../../../src/framework/Frame/NavigationEventArgs/NavigationEventArgs.idl"
 
-#include "../../../src/navigation/NavigationFailedEventArgs/NavigationFailedEventArgs.idl"
+#include "../../../src/framework/Frame/NavigationFailedEventArgs/NavigationFailedEventArgs.idl"
 
 }
 namespace Microsoft.UI.Xaml.Interop

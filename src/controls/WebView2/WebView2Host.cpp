@@ -4,7 +4,7 @@
 #include "Runtime.h"
 #include "controls/WebView2/WebView2.h"
 #include "controls/WebView2/WebView2Interop.h"
-#include "rendering/CompositionTarget/CompositionTarget.h"
+#include "framework/CompositionTarget/CompositionTarget.h"
 #include "framework/ElementCompositionPreview/ElementCompositionPreview.h"
 #include <winrt/Windows.UI.ViewManagement.h>
 #include <corewindow.h>

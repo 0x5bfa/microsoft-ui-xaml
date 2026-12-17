@@ -2,8 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "documents/Hyperlink/Hyperlink.h"
-#include "documents/Hyperlink/HyperlinkClickEventArgs/HyperlinkClickEventArgs.h"
+#include "text/Hyperlink/Hyperlink.h"
+#include "text/Hyperlink/HyperlinkClickEventArgs/HyperlinkClickEventArgs.h"
 #include "core/hosting/Host.h"
 #include "controls/TextBlock/TextBlock.h"
 #include "controls/RichTextBlock/RichTextBlock.h"

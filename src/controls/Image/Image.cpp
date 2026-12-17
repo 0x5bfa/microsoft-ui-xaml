@@ -53,7 +53,7 @@
         }
     }
 #else
-#include "rendering/AlphaMask.h"
+#include "core/rendering/AlphaMask.h"
 #include "controls/Image/Image.h"
 #include "framework/FrameworkElement/FrameworkElement.h"
 #include "media/ImageSource/ImageSource.h"

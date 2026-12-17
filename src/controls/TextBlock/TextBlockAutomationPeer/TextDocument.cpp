@@ -5,7 +5,7 @@
 #include "controls/TextBlock/TextBlockAutomationPeer/TextBlockAutomationPeer.h"
 #include "controls/RichTextBlock/RichTextBlockAutomationPeer/RichTextBlockAutomationPeer.h"
 #include "controls/RichTextBlock/RichTextBlockOverflowAutomationPeer/RichTextBlockOverflowAutomationPeer.h"
-#include "documents/Hyperlink/Hyperlink.h"
+#include "text/Hyperlink/Hyperlink.h"
 #include "controls/ItemsControl/ItemValues.h"
 #include "controls/TextBlock/TextBlock.h"
 #include "controls/RichTextBlock/RichTextBlock.h"

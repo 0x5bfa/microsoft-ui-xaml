@@ -246,15 +246,15 @@
         }
     }
 #else
-#include "rendering/AlphaMask.h"
+#include "core/rendering/AlphaMask.h"
 #include "controls/TextBlock/IsTextTrimmedChangedEventArgs.h"
 #include "controls/TextBlock/TextBlock.h"
 #include "media/FontFamily/FontFamily.h"
 #include "framework/FrameworkElement/FrameworkElement.h"
 #include "core/hosting/Host.h"
-#include "documents/InlineCollection/InlineCollection.h"
+#include "text/InlineCollection/InlineCollection.h"
 #include "framework/Collections/TrackedVector.h"
-#include "documents/TextHighlighter/TextHighlighter.h"
+#include "text/TextHighlighter/TextHighlighter.h"
 #include <d2d1_1.h>
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

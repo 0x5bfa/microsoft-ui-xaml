@@ -6056,7 +6056,7 @@
     <!-- Default style for Windows.UI.Xaml.Controls.GroupItem -->
     <!-- Include src/controls/ItemsControl/GroupItem.xaml#Default -->
     <!-- Default style for Windows.UI.Xaml.Controls.Frame -->
-    <!-- Include src/navigation/Frame/Frame.xaml#Default -->
+    <!-- Include src/framework/Frame/Frame.xaml#Default -->
     <!-- Default style for Windows.UI.Xaml.Controls.FlyoutPresenter -->
     <!-- Include src/controls/Flyout/FlyoutPresenter/FlyoutPresenter.xaml#Default -->
     <!-- Default style for Windows.UI.Xaml.Controls.ToggleMenuFlyoutItem -->

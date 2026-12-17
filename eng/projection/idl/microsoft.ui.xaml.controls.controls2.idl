@@ -477,11 +477,11 @@ namespace Microsoft.UI.Xaml.Input
 }
 namespace Microsoft.UI.Xaml.Documents
 {
-#include "../../../src/documents/Hyperlink/HyperlinkClickEventArgs/HyperlinkClickEventArgs.idl"
+#include "../../../src/text/Hyperlink/HyperlinkClickEventArgs/HyperlinkClickEventArgs.idl"
 
-#include "../../../src/documents/Glyphs/Glyphs.idl"
+#include "../../../src/text/Glyphs/Glyphs.idl"
 
-#include "../../../src/documents/Hyperlink/Hyperlink.idl"
+#include "../../../src/text/Hyperlink/Hyperlink.idl"
 
 }
 namespace Microsoft.UI.Xaml.Controls
@@ -625,7 +625,7 @@ namespace Microsoft.UI.Xaml.Controls
 
 #include "../../../src/controls/Flyout/FlyoutPresenter/FlyoutPresenter.idl"
 
-#include "../../../src/navigation/Frame/Frame.idl"
+#include "../../../src/framework/Frame/Frame.idl"
 
 #include "../../../src/controls/MenuFlyout/MenuFlyoutItem.idl"
 
@@ -635,7 +635,7 @@ namespace Microsoft.UI.Xaml.Controls
 
 #include "../../../src/controls/MenuFlyout/MenuFlyoutSubItem.idl"
 
-#include "../../../src/navigation/Page/Page.idl"
+#include "../../../src/framework/Page/Page.idl"
 
 #include "../../../src/controls/ScrollViewer/ScrollViewer.idl"
 
@@ -770,7 +770,7 @@ namespace Microsoft.UI.Xaml.Data
 }
 namespace Microsoft.UI.Xaml.Navigation
 {
-#include "../../../src/navigation/PageStackEntry/PageStackEntry.idl"
+#include "../../../src/framework/Frame/PageStackEntry/PageStackEntry.idl"
 
 }
 namespace Microsoft.UI.Xaml.Hosting

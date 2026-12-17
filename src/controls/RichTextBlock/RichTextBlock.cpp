@@ -13,7 +13,7 @@
 #include "controls/RichTextBlock/RichTextBlockOverflow.h"
 #include "controls/TextBlock/TextBlock.h"
 #include "controls/TextBlock/IsTextTrimmedChangedEventArgs.h"
-#include "documents/BlockCollection/BlockCollection.h"
+#include "text/BlockCollection/BlockCollection.h"
 #include "framework/RoutedEvent/RoutedEventArgs/RoutedEventArgs.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation

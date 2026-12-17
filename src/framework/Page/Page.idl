@@ -1,7 +1,7 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
 import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
 import "src/controls/AppBar/AppBar.idl";
-import "src/navigation/Frame/Frame.idl";
+import "src/framework/Frame/Frame.idl";
 import "src/controls/UserControl/UserControl.idl";
 
 namespace Microsoft.UI.Xaml.Controls

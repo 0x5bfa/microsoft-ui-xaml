@@ -1,8 +1,8 @@
 <!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
 <Project>
   <ItemGroup>
-    <ClCompile Include="..\automation\**\*.cpp;..\controls\**\*.cpp;..\data\**\*.cpp;..\documents\**\*.cpp;..\framework\**\*.cpp;..\input\**\*.cpp;..\markup\**\*.cpp;..\media\**\*.cpp;..\navigation\**\*.cpp;..\printing\**\*.cpp;..\rendering\**\*.cpp;..\shapes\**\*.cpp;**\*.cpp" Exclude="@(ClCompile)" />
-    <ClInclude Include="..\automation\**\*.h;..\controls\**\*.h;..\data\**\*.h;..\documents\**\*.h;..\framework\**\*.h;..\input\**\*.h;..\markup\**\*.h;..\media\**\*.h;..\navigation\**\*.h;..\printing\**\*.h;..\rendering\**\*.h;..\shapes\**\*.h;**\*.h;..\inc\*.h" />
-    <None Include="..\automation\**\*.idl;..\controls\**\*.idl;..\data\**\*.idl;..\documents\**\*.idl;..\framework\**\*.idl;..\input\**\*.idl;..\markup\**\*.idl;..\media\**\*.idl;..\navigation\**\*.idl;..\printing\**\*.idl;..\rendering\**\*.idl;..\shapes\**\*.idl;**\*.idl" />
+    <ClCompile Include="..\automation\**\*.cpp;..\controls\**\*.cpp;..\data\**\*.cpp;..\text\**\*.cpp;..\framework\**\*.cpp;..\input\**\*.cpp;..\markup\**\*.cpp;..\media\**\*.cpp;..\printing\**\*.cpp;..\shapes\**\*.cpp;**\*.cpp" Exclude="@(ClCompile)" />
+    <ClInclude Include="..\automation\**\*.h;..\controls\**\*.h;..\data\**\*.h;..\text\**\*.h;..\framework\**\*.h;..\input\**\*.h;..\markup\**\*.h;..\media\**\*.h;..\printing\**\*.h;..\shapes\**\*.h;**\*.h;..\inc\*.h" />
+    <None Include="..\automation\**\*.idl;..\controls\**\*.idl;..\data\**\*.idl;..\text\**\*.idl;..\framework\**\*.idl;..\input\**\*.idl;..\markup\**\*.idl;..\media\**\*.idl;..\printing\**\*.idl;..\shapes\**\*.idl;**\*.idl" />
   </ItemGroup>
 </Project>

@@ -15,7 +15,7 @@
 #include "framework/FrameworkElement/FrameworkElement.h"
 #include "framework/ResourceDictionary/ResourceDictionary.h"
 #include "framework/Style/Setter/Setter.h"
-#include "documents/TextElement/TextElement.h"
+#include "text/TextElement/TextElement.h"
 #include "framework/VisualStateManager/VisualState/VisualState.h"
 #include "framework/VisualStateManager/VisualStateGroup/VisualStateGroup.h"
 #include "media/animation/Storyboard/Storyboard.h"

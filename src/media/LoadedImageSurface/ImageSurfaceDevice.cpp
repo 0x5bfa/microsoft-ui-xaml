@@ -3,7 +3,7 @@
 
 #include "Runtime.h"
 #include "media/LoadedImageSurface/LoadedImageSurface.h"
-#include "rendering/CompositionTarget/CompositionTarget.h"
+#include "framework/CompositionTarget/CompositionTarget.h"
 #include <d3d11.h>
 #include <d2d1_1.h>
 #include <windows.graphics.interop.h>

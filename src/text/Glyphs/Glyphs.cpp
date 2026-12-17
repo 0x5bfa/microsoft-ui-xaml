@@ -2,7 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "documents/Glyphs/Glyphs.h"
+#include "text/Glyphs/Glyphs.h"
 #include "framework/FrameworkElement/FrameworkElement.h"
 #include <appmodel.h>
 #include <charconv>

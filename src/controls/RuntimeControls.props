@@ -43,7 +43,7 @@
       $(WinUIRepository)src\controls\Flyout\FlyoutBase;
       $(WinUIRepository)src\controls\Flyout\FlyoutPresenter;
       $(WinUIRepository)src\controls\FontIconSource;
-      $(WinUIRepository)src\navigation\Frame;
+      $(WinUIRepository)src\framework\Frame;
       $(ControlsSourcePath)\FullWindowMediaRoot;
       $(WinUIRepository)src\controls\Grid;
       $(WinUIRepository)src\controls\GridView;
@@ -88,7 +88,7 @@
       $(WinUIRepository)src\controls\MenuFlyoutSubItem;
       $(ControlsSourcePath)\ModernCollectionBasePanel;
       $(WinUIRepository)src\controls\OrientedVirtualizingPanel;
-      $(WinUIRepository)src\navigation\Page;
+      $(WinUIRepository)src\framework\Page;
       $(WinUIRepository)src\controls\Panel;
       $(WinUIRepository)src\controls\PasswordBox;
       $(ControlsSourcePath)\Path;
@@ -146,7 +146,7 @@
       $(WinUIRepository)src\controls\Viewbox;
       $(WinUIRepository)src\controls\VirtualizingPanel;
       $(WinUIRepository)src\controls\VirtualizingStackPanel;
-      $(WinUIRepository)src\core\hosting;$(WinUIRepository)src\rendering;
+      $(WinUIRepository)src\core\hosting;$(WinUIRepository)src\core\rendering;
       $(WinUIRepository)src\controls\WrapGrid;
     </RuntimeControlIncludePaths>
   </PropertyGroup>

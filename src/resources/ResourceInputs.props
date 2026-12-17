@@ -55,7 +55,7 @@
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)media\materials\Acrylic\AcrylicBrush_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)media\materials\Reveal\RevealBrush_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIResourceRoot)Controls\Deprecated_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)documents\Hyperlink\theme\Hyperlink_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
+    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)text\Hyperlink\theme\Hyperlink_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)controls\HyperlinkButton\HyperlinkButton_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)controls\RadioButton\RadioButton_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)controls\AppBar\AppBarButton_themeresources.xaml" Group="Controls" Kind="ThemeResources" />
@@ -175,7 +175,7 @@
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)media\materials\Acrylic\AcrylicBrush_themeresources.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)media\materials\Reveal\RevealBrush_themeresources_perf2026.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIResourceRoot)Controls\Deprecated_themeresources.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
-    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)documents\Hyperlink\theme\Hyperlink_themeresources.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
+    <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)text\Hyperlink\theme\Hyperlink_themeresources.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)controls\HyperlinkButton\HyperlinkButton_themeresources_perf2026.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)controls\RadioButton\RadioButton_themeresources_perf2026.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />
     <_WinUIThemeSource Include="$(_WinUIRuntimeRoot)controls\AppBar\AppBarButton_themeresources_perf2026.xaml" Group="Controls" Kind="ThemeResourcesPerf2026" />

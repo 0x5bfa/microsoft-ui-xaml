@@ -3,11 +3,11 @@
 
 #include "Runtime.h"
 #include "TextContent.h"
-#include "documents/BlockCollection/BlockCollection.h"
-#include "documents/InlineCollection/InlineCollection.h"
-#include "documents/Paragraph/Paragraph.h"
-#include "documents/Span/Span.h"
-#include "documents/TextPointer/TextPointer.h"
+#include "text/BlockCollection/BlockCollection.h"
+#include "text/InlineCollection/InlineCollection.h"
+#include "text/Paragraph/Paragraph.h"
+#include "text/Span/Span.h"
+#include "text/TextPointer/TextPointer.h"
 
 namespace winrt::Microsoft::UI::Xaml::Documents::implementation
 {
@@ -57,22 +57,22 @@ namespace winrt::Microsoft::UI::Xaml::Documents::implementation
     }
 
 #define WINUI_XAML_TEXTCONTENT
-#include "documents/InlineCollection/InlineCollection.cpp"
+#include "text/InlineCollection/InlineCollection.cpp"
 #undef WINUI_XAML_TEXTCONTENT
 #define WINUI_XAML_TEXTCONTENT
-#include "documents/BlockCollection/BlockCollection.cpp"
-#undef WINUI_XAML_TEXTCONTENT
-
-#define WINUI_XAML_TEXTCONTENT
-#include "documents/Span/Span.cpp"
+#include "text/BlockCollection/BlockCollection.cpp"
 #undef WINUI_XAML_TEXTCONTENT
 
 #define WINUI_XAML_TEXTCONTENT
-#include "documents/Paragraph/Paragraph.cpp"
+#include "text/Span/Span.cpp"
 #undef WINUI_XAML_TEXTCONTENT
 
 #define WINUI_XAML_TEXTCONTENT
-#include "documents/TextElement/TextElement.cpp"
+#include "text/Paragraph/Paragraph.cpp"
+#undef WINUI_XAML_TEXTCONTENT
+
+#define WINUI_XAML_TEXTCONTENT
+#include "text/TextElement/TextElement.cpp"
 #undef WINUI_XAML_TEXTCONTENT
 }
 

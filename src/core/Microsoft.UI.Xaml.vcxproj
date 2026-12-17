@@ -78,7 +78,7 @@
     <ClCompile Include="..\framework\UIElement\UIElementLayout.cpp" />
     <ClCompile Include="..\controls\Grid\LayoutControls.cpp" />
     <ClCompile Include="hosting\Host.cpp" />
-    <ClCompile Include="..\rendering\Surface.cpp" />
+    <ClCompile Include="rendering\Surface.cpp" />
     <ClCompile Include="..\framework\XamlIsland\Island.cpp" />
     <ClCompile Include="..\framework\UIElement\UIElement.cpp" />
     <ClCompile Include="..\media\imaging\RenderTargetBitmap\Bitmap.cpp" />

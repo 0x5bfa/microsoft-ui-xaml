@@ -5,10 +5,10 @@
 #include "controls/RichTextBlock/RichTextBlock.h"
 #include "controls/RichTextBlock/RichTextBlockOverflow.h"
 #include "controls/TextBlock/TextBlock.h"
-#include "documents/InlineCollection/InlineCollection.h"
+#include "text/InlineCollection/InlineCollection.h"
 #include "framework/RoutedEvent/RoutedEventArgs/RoutedEventArgs.h"
-#include "documents/TextElement/TextElement.h"
-#include "documents/TextPointer/TextPointer.h"
+#include "text/TextElement/TextElement.h"
+#include "text/TextPointer/TextPointer.h"
 
 namespace mux::runtime
 {
@@ -33,7 +33,7 @@ namespace mux::runtime
 namespace winrt::Microsoft::UI::Xaml::Documents::implementation
 {
 #define WINUI_XAML_TEXTSELECTION
-#include "documents/TextPointer/TextPointer.cpp"
+#include "text/TextPointer/TextPointer.cpp"
 #undef WINUI_XAML_TEXTSELECTION
 }
 

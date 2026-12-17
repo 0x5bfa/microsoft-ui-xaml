@@ -78,7 +78,7 @@
 #include "media/LoadedImageSurface/LoadedImageSurface.h"
 #include "media/ImageSource/WicTransforms.h"
 #include "media/LoadedImageSourceLoadCompletedEventArgs/LoadedImageSourceLoadCompletedEventArgs.h"
-#include "rendering/CompositionTarget/CompositionTarget.h"
+#include "framework/CompositionTarget/CompositionTarget.h"
 #include "framework/WindowsXamlManager/WindowsXamlManager.h"
 #include "framework/DesktopWindowXamlSource/DesktopWindowXamlSource.h"
 #include "framework/ResourceLoader/strings/ResourceStream.h"

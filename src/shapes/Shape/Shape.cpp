@@ -2,7 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "rendering/AlphaMask.h"
+#include "core/rendering/AlphaMask.h"
 #include "shapes/Shape/Shape.h"
 #include "media/Transform/Transform.h"
 

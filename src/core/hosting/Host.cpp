@@ -7,7 +7,7 @@
 #include "framework/PopupHost/PopupHost.h"
 #include "input/AccessKeyManager/AccessKeys.h"
 #include "shapes/Shape/Shape.h"
-#include "documents/Glyphs/Glyphs.h"
+#include "text/Glyphs/Glyphs.h"
 #include "framework/UIElement/UIElement.h"
 #include "core/hosting/Host.h"
 #include "markup/XamlBindingHelper/Rendering.h"

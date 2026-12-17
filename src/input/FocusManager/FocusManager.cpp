@@ -20,7 +20,7 @@
 #include "framework/XamlRoot/XamlRoot.h"
 #include "controls/TextBlock/TextBlock.h"
 #include "controls/RichTextBlock/RichTextBlock.h"
-#include "documents/Hyperlink/Hyperlink.h"
+#include "text/Hyperlink/Hyperlink.h"
 
 namespace winrt::Microsoft::UI::Xaml::Input::implementation
 {

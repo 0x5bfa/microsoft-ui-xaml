@@ -3,7 +3,7 @@
 
 #include "Runtime.h"
 #include "media/imaging/SurfaceImageSource/SurfaceImageSource.h"
-#include "rendering/CompositionTarget/CompositionTarget.h"
+#include "framework/CompositionTarget/CompositionTarget.h"
 #include <d3d11.h>
 #include <d3d10.h>
 #include <d2d1_3.h>

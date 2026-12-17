@@ -2,9 +2,9 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "rendering/CompositionTarget/CompositionTarget.h"
-#include "rendering/RenderedEventArgs/RenderedEventArgs.h"
-#include "rendering/RenderingEventArgs/RenderingEventArgs.h"
+#include "framework/CompositionTarget/CompositionTarget.h"
+#include "framework/CompositionTarget/RenderedEventArgs/RenderedEventArgs.h"
+#include "framework/CompositionTarget/RenderingEventArgs/RenderingEventArgs.h"
 #include "framework/WindowsXamlManager/WindowsXamlManager.h"
 #include "framework/DesktopWindowXamlSource/DesktopWindowXamlSource.h"
 #include "core/hosting/Host.h"

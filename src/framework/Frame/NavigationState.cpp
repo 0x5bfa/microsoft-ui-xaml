@@ -4,7 +4,7 @@
 #include "Runtime.h"
 #include "NavigationState.h"
 #include "framework/Application/Application.h"
-#include "navigation/PageStackEntry/PageStackEntry.h"
+#include "framework/Frame/PageStackEntry/PageStackEntry.h"
 #include "markup/XamlTypeMetadata/Metadata.h"
 #include <charconv>
 

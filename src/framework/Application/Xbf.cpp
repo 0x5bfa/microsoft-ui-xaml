@@ -27,7 +27,7 @@
 #include "core/hosting/Host.h"
 #include "markup/XamlReader/Syntax.h"
 #include "markup/XamlTypeMetadata/Metadata.h"
-#include "documents/TextElement/TextElement.h"
+#include "text/TextElement/TextElement.h"
 #include "WinUI.projections.g.h"
 #include <winrt/Microsoft.UI.Xaml.Interop.h>
 #include <winrt/Microsoft.Windows.ApplicationModel.Resources.h>

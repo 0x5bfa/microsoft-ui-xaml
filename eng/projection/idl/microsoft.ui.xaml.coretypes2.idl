@@ -913,7 +913,7 @@ namespace Microsoft.UI.Xaml.Media.Imaging
 
 #include "../../../src/media/imaging/SvgImageSourceOpenedEventArgs/SvgImageSourceOpenedEventArgs.idl"
 
-#include "../../../src/rendering/XamlRenderingBackgroundTask/XamlRenderingBackgroundTask.idl"
+#include "../../../src/media/imaging/XamlRenderingBackgroundTask/XamlRenderingBackgroundTask.idl"
 
 #include "../../../src/media/imaging/SoftwareBitmapSource/SoftwareBitmapSource.idl"
 

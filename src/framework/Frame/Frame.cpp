@@ -4,12 +4,12 @@
 #include "Runtime.h"
 #include "media/audio/ElementSoundPlayer/ElementSoundPlayer.h"
 #include "Frame.h"
-#include "navigation/Page/Page.h"
+#include "framework/Page/Page.h"
 #include "framework/Application/Application.h"
-#include "navigation/NavigatingCancelEventArgs/NavigatingCancelEventArgs.h"
-#include "navigation/NavigationEventArgs/NavigationEventArgs.h"
-#include "navigation/NavigationFailedEventArgs/NavigationFailedEventArgs.h"
-#include "navigation/PageStackEntry/PageStackEntry.h"
+#include "framework/Frame/NavigatingCancelEventArgs/NavigatingCancelEventArgs.h"
+#include "framework/Frame/NavigationEventArgs/NavigationEventArgs.h"
+#include "framework/Frame/NavigationFailedEventArgs/NavigationFailedEventArgs.h"
+#include "framework/Frame/PageStackEntry/PageStackEntry.h"
 #include "framework/Collections/TrackedVector.h"
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
