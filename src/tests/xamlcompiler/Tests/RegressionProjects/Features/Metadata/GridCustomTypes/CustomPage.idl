@@ -1,6 +1,7 @@
 // Copyright (c) Microsoft Corporation. Licensed under the MIT License.
 namespace Private.Tests.Controls.GridIntegrationTests
 {
+    [default_interface]
     runtimeclass CustomPage : Microsoft.UI.Xaml.Controls.Page
     {
         CustomPage();

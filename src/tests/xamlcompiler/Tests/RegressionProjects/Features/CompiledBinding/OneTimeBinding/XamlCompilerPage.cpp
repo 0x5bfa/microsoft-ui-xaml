@@ -1,6 +1,7 @@
 // Copyright (c) Microsoft Corporation. Licensed under the MIT License.
 #include "pch.h"
 #include "XamlCompilerPage.h"
+#include "XamlCompilerPage.xaml.g.hpp"
 #include "XamlCompilerPage.g.cpp"
 
 namespace winrt::CustomTypes::implementation
@@ -19,4 +20,6 @@ namespace winrt::CustomTypes::implementation
     {
         m_foo = value;
     }
+
+    template struct XamlCompilerPageT<XamlCompilerPage>;
 }

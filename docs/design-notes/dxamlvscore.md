@@ -3,7 +3,7 @@
 Dependency objects now allocate their native state and WinRT interfaces together. The runtime
 registers both forms of dependency object through the same reference tracker table. A stateless
 object can recreate its WinRT interfaces in its own storage after the previous weak reference
-source expires. The shared implementation lives in [src/runtime](../../src/runtime).
+source expires. The shared implementation lives in [src/api](../../src/api).
 
 The description below records the original division of responsibilities and the names still
 used by the runtime services and event dispatch code.
@@ -58,7 +58,7 @@ the two layers.
 ## Xaml Core
 
 The *Xaml core* - not to be confused with the Core *layer* in the Xaml code - is made up of 2 objects, each 
-corresponding to one of the layers: a [`DxamlCore`](../../src/runtime/Services/DXamlCore.h) object at the Dxaml layer
+corresponding to one of the layers: a [`DxamlCore`](../../src/api/Services/DXamlCore.h) object at the Dxaml layer
 and a [`CCoreServices`](https://github.com/0x5bfa/microsoft-ui-xaml/blob/c5e3d0ce64d80b1f52a417b29aba010dc1eeaab8/src/runtime/Services/corep.h) object at the Core layer. Together they make up a **Xaml
 instance**, which is one per-thread because WinUI is a single-threaded framework.
 

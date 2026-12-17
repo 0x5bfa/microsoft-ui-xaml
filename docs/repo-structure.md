@@ -3,7 +3,8 @@
 ## Table of Contents
 
 - [/build, /tools](#build-tools)
-- [/src/runtime](#srcruntime)
+- [/src/api](#srcapi)
+- [/src/core](#srccore)
 - [/docs](#docs)
 - [/dxaml](#dxaml)
 - [/eng](#eng)
@@ -16,11 +17,13 @@ need to edit for most changes.
 
 In particular: /build/NuSpecs enables .nupkg generation
 
-## /src/runtime
+## /src/api
 
-The WinUI runtime implementation is grouped by XAML namespace. Each control folder keeps its native implementation, control-specific event arguments, IDL, styles, and test assets together where applicable. Event arguments shared by multiple controls stay with their declaring namespace. The lifetime and WinRT infrastructure live in the lowercase lifetime and winrt folders.
+XAML type implementations are grouped by namespace. Each control folder keeps its native implementation, control-specific event arguments, IDL, styles, and test assets together where applicable. Event arguments shared by multiple controls stay with their declaring namespace. The native project also contains the WinRT activation entry point and the XAML host.
 
-Controls, control primitives, and Tabular controls have their own namespace folders. The layout organizes source files for the unified runtime project.
+## /src/core
+
+The reference tracker, dependency property value store, drawing device, and tracing are shared by the XAML implementation. Core may use Windows and Windows App SDK primitives. Its headers and sources are independent of the XAML implementation and its generated types. The native project compiles both directories into the same DLL.
 
 ## /docs
 This is where the repo documentation lives, including this document.

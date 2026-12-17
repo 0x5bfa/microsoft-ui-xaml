@@ -84,7 +84,7 @@
   <Target Name="GenerateWinUIResourceXaml" DependsOnTargets="_PrepareWinUIResources"
           Inputs="$(_WinUIResourceTargets);$(_WinUIResourceRoot)GenerateWinUIThemes.cs;$(_WinUIResourceRoot)ResourceInputs.props;$(_WinUIResourceObj)themes.txt;@(_WinUIRuntimeSource);@(_WinUIThemeSource);@(_WinUIDensitySource)"
           Outputs="@(_WinUIResourcePage);@(WinUIResourceDesign)">
-    <GenerateWinUIThemes ResourceRoot="$(_WinUIResourceRoot)" RuntimeRoot="$(_WinUIRuntimeRoot)" OutputRoot="$(_WinUIResourceXaml)" Channel="$(WinUIChannel)" Sources="@(_WinUIThemeSource)" />
+    <GenerateWinUIThemes ResourceRoot="$(_WinUIResourceRoot)" ApiRoot="$(_WinUIRuntimeRoot)" OutputRoot="$(_WinUIResourceXaml)" Channel="$(WinUIChannel)" Sources="@(_WinUIThemeSource)" />
     <Copy SourceFiles="@(_WinUIDensitySource)" DestinationFolder="$(_WinUIResourceXaml)Controls" />
     <Touch Files="@(_WinUIDensitySource->'$(_WinUIResourceXaml)Controls\%(Filename).xaml')" />
   </Target>

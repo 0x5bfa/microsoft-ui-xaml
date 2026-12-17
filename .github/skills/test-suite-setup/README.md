@@ -106,7 +106,7 @@ The skill uses a **hybrid approach** to map your code changes to the right tests
 
 A curated table in `SKILL.md` maps common source paths to their test DLLs. For example:
 - `dxaml/xcp/components/imaging/**` → `Isolated.Foundation.Imaging`
-- `src/runtime/Microsoft.UI.Xaml.Controls/**` → `MUXControls.Test.dll`
+- `src/api/Microsoft.UI.Xaml.Controls/**` → `MUXControls.Test.dll`
 - `dxaml/test/native/external/controls/**` → `External.Controls`
 
 This covers the most common areas and gives fast, accurate results.

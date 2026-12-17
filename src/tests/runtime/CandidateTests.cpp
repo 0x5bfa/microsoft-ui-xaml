@@ -2,8 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/Microsoft.UI.Xaml/DependencyObject/DependencyObject.h"
-#include "runtime/Microsoft.UI.Xaml.Media/SolidColorBrush/BrushResource.h"
+#include "api/Microsoft.UI.Xaml/DependencyObject/DependencyObject.h"
+#include "api/Microsoft.UI.Xaml.Media/SolidColorBrush/BrushResource.h"
 
 #include <cstdio>
 #include <thread>

@@ -13,3 +13,7 @@
 #include <winrt/Microsoft.UI.Xaml.Controls.Primitives.h>
 #include <winrt/Microsoft.UI.Xaml.Markup.h>
 #include <winrt/Microsoft.UI.Xaml.Media.h>
+
+#include "CustomGrid.h"
+#include "CustomPage.h"
+#include "CustomTestControl.h"

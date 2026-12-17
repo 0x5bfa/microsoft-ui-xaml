@@ -2,7 +2,7 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
-#include "runtime/lifetime/Lifetime.h"
+#include "core/lifetime/Lifetime.h"
 
 extern "C" HRESULT __stdcall DllGetActivationFactory(HSTRING, ::IActivationFactory**) noexcept;
 

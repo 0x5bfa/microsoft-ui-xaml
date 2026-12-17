@@ -1,6 +1,6 @@
 # WinUI の新しいアーキテクチャ
 
-[既存の統合計画](./winui-runtime-unification-plan.md) と `dxaml/` 全体の移行で目指す最終構造を示す。ルートと `src/` 直下の構成は決定済みとし、参照管理の方針をここに定める。`src/runtime/` 内の配置やクラス宣言は実装例である。
+[既存の統合計画](./winui-runtime-unification-plan.md) と `dxaml/` 全体の移行で目指す最終構造を示す。ルートと `src/` 直下の構成は決定済みとし、参照管理の方針をここに定める。クラス宣言の一部は実装例である。
 
 **一つの計画で機能ごとに実装と検証を進め、DLL・登録・配布はまとめて切り替える。** 手順と完了条件は [移行計画](./plan.md)、現行コードの根拠と実行結果は [調査記録](./winui-architecture-investigation.md) にまとめる。
 
@@ -18,7 +18,7 @@
 
 ## オブジェクトモデルとランタイムの責務
 
-**一つの要素を一つの C++ オブジェクトで表す。** 要素は自分の値と振る舞いを持つ。`runtime/` は複数の要素に共通する処理と、ツリー全体の調整を担う。`controls/` は各要素が何を表示し、操作にどう応答するかを実装する。
+**一つの要素を一つの C++ オブジェクトで表す。** 要素は自分の値と振る舞いを持つ。`src/core/` は WinUI の型に依存しない共通処理を持つ。`src/api/` の実装クラスが要素の振る舞いとツリー全体の調整を担う。
 
 ### 基底クラスに何を持たせるか
 
@@ -40,14 +40,14 @@ classDiagram
 
 | 実装クラス | 配置先 | その型で初めて必要になる処理 |
 |---|---|---|
-| `DependencyObject` | `src/runtime/` | 依存関係プロパティの値と変更通知、所有する参照の追跡。ブラシにも使うため、ビジュアルツリーや入力の状態は持たせない。 |
-| `UIElement` | `src/runtime/` | ビジュアルツリーへの接続、入力イベントの経路、計測・配置・描画の無効化。 |
-| `FrameworkElement` | `src/runtime/` | 幅や余白などの共通レイアウト規則、スタイルとリソースの適用、`MeasureOverride`、`ArrangeOverride`、`OnApplyTemplate` の呼び出し。 |
-| `Control` | `src/runtime/Microsoft.UI.Xaml.Controls/` | 既定スタイルの選択、コントロールテンプレート、視覚状態、`OnPointerPressed` などの既定の入力処理。 |
-| `ContentControl`、`ButtonBase`、`Button` | `src/runtime/Microsoft.UI.Xaml.Controls/` | 順に、コンテンツの表示、押下とクリック・コマンドの処理、関連する Flyout の表示を担う。 |
-| `Panel`、`Grid`、`Border` | `src/runtime/Microsoft.UI.Xaml.Controls/` | 子要素の管理、行と列の計算、枠と余白の処理など、要素固有の動作を実装する。 |
+| `DependencyObject` | `src/api/` | 依存関係プロパティの値と変更通知、所有する参照の追跡。ブラシにも使うため、ビジュアルツリーや入力の状態は持たせない。 |
+| `UIElement` | `src/api/` | ビジュアルツリーへの接続、入力イベントの経路、計測・配置・描画の無効化。 |
+| `FrameworkElement` | `src/api/` | 幅や余白などの共通レイアウト規則、スタイルとリソースの適用、`MeasureOverride`、`ArrangeOverride`、`OnApplyTemplate` の呼び出し。 |
+| `Control` | `src/api/Microsoft.UI.Xaml.Controls/` | 既定スタイルの選択、コントロールテンプレート、視覚状態、`OnPointerPressed` などの既定の入力処理。 |
+| `ContentControl`、`ButtonBase`、`Button` | `src/api/Microsoft.UI.Xaml.Controls/` | 順に、コンテンツの表示、押下とクリック・コマンドの処理、関連する Flyout の表示を担う。 |
+| `Panel`、`Grid`、`Border` | `src/api/Microsoft.UI.Xaml.Controls/` | 子要素の管理、行と列の計算、枠と余白の処理など、要素固有の動作を実装する。 |
 
-`Control` を継承しない `Grid` や `Border` も `controls/` に置く。例えば `runtime/layout/` はいつどの要素を計測するかを決め、`Grid` 自身が列幅を計算する。`FrameworkElement` から直接派生するアプリの要素も同じ計測経路を使う。
+`Control` を継承しない `Grid` や `Border` も `src/api/Microsoft.UI.Xaml.Controls/` に置く。共通のレイアウト処理はいつどの要素を計測するかを決め、`Grid` 自身が列幅を計算する。`FrameworkElement` から直接派生するアプリの要素も同じ計測経路を使う。
 
 共通基底にフィールドを足す前に、どの型がその値を必要とするかを確認する。状態を持たない計算には通常の関数を使う。更新待ちの要素の一覧など、複数の要素で共有する状態だけをルート側にまとめる。
 
@@ -57,11 +57,11 @@ classDiagram
 - **公開 IDL の `overridable`。** フレームワークからは `overridable().MeasureOverride(size)` や `overridable().OnPointerPressed(args)` を呼ぶ。C++/WinRT の生成コードが外部派生を確認し、外側がなければ内部実装に入る。外側からの `base` 呼び出しは内側の実装へ戻る。入口を普通の C++ 仮想呼び出しにすると C# のオーバーライドが呼ばれない。`OnClick` は内部専用の仮想関数なので、この入口を設けない。公開インターフェイスしか持たない場合は組み込みの実装型だと仮定しない。
 - **参照を保持する場合。** 非同期処理やイベントの再入をまたぐときは寿命を明示する。所有する追跡対象には `tracker_ref` を使い、所有しない通知先には弱参照を使う。コールバックから戻ったら、必要に応じて現在のルートを確認する。
 
-生成コードが ABI と型登録を担当する。手書きの `runtime/` は個々のコントロールのヘッダーを必要としない。生成した登録表とファクトリを本体 DLL にリンクする段階で、型とその構築処理を結び付ける。組み込み型の組み合わせごとに別のインターフェイスや転送クラスを作らない。
+生成コードが ABI と型登録を担当する。`src/core/` は WinUI の実装ヘッダーと生成型から独立させる。生成した登録表とファクトリを本体 DLL にリンクする段階で、型とその構築処理を結び付ける。組み込み型の組み合わせごとに別のインターフェイスや転送クラスを作らない。
 
 ### 既存の逆方向の依存をどう外すか
 
-**スタイルから値を取得する場合。** 現在は [DependencyObject](../../src/runtime/Microsoft.UI.Xaml/DependencyObject/DependencyObject.cpp) が [Control::GetAsControlNoRef](../../src/controls/Control/Control_Partial.h) で型を調べ、[XamlProperties](../../src/runtime/Services/XamlPropertiesOperations.cpp) を介して組み込みスタイルを読む。移行後は `Control` が既定スタイルの選択・変更時に、その参照を `FrameworkElement` のスタイル情報に設定する。プロパティの評価時は `DependencyObject` の内部仮想関数 `FindStyleValue` で候補を取得する。基底は `std::nullopt` を返し、`FrameworkElement` がこの関数をオーバーライドする。最終的な値の優先順位は共通のプロパティ処理で解決する。
+**スタイルから値を取得する場合。** 現在は [DependencyObject](../../src/api/Microsoft.UI.Xaml/DependencyObject/DependencyObject.cpp) が [Control::GetAsControlNoRef](../../src/controls/Control/Control_Partial.h) で型を調べ、[XamlProperties](../../src/api/Services/XamlPropertiesOperations.cpp) を介して組み込みスタイルを読む。移行後は `Control` が既定スタイルの選択・変更時に、その参照を `FrameworkElement` のスタイル情報に設定する。プロパティの評価時は `DependencyObject` の内部仮想関数 `FindStyleValue` で候補を取得する。基底は `std::nullopt` を返し、`FrameworkElement` がこの関数をオーバーライドする。最終的な値の優先順位は共通のプロパティ処理で解決する。
 
 ```cpp
 // FrameworkElement がスタイル由来の候補を返す部分だけを示す。
@@ -78,7 +78,7 @@ auto FrameworkElement::FindStyleValue(PropertyId id) const
 
 `PropertyId` はプロパティの識別子、`StyleValue` は値とその取得元を表す。どちらも提案する内部型の例である。明示的な `null` と値の未設定を区別し、スタイルの変更時は影響を受けた値を再評価する。スタイル情報は必要になった要素だけが持つ。これで `DependencyObject` から `m_pThisAsControlNoRef` と `m_bCastedAsControl` を削除できる。
 
-**ポインターを押した場合。** 現在は [DXamlCore](../../src/runtime/Services/DXamlCore.cpp) が [Control::FireEvent](../../src/controls/Control/Control_Partial.cpp) を呼ぶ。移行後は `runtime/input/` が対象を決め、`runtime/events/` が経路と配信順を管理する。`Control` の型登録時に `PointerPressed` のクラスハンドラーを関連付け、そこから `OnPointerPressed` を呼ぶ。`ButtonBase` は押下状態を更新する。登録は型ごとに一度だけ行う。派生型も同じ登録を使うため、共通の配信処理に `Control` や `Button` の型判定を追加せずに済む。
+**ポインターを押した場合。** 現在は [DXamlCore](../../src/api/Services/DXamlCore.cpp) が [Control::FireEvent](../../src/controls/Control/Control_Partial.cpp) を呼ぶ。移行後は 共通の入力処理が対象を決め、イベント配信処理が経路と配信順を管理する。`Control` の型登録時に `PointerPressed` のクラスハンドラーを関連付け、そこから `OnPointerPressed` を呼ぶ。`ButtonBase` は押下状態を更新する。登録は型ごとに一度だけ行う。派生型も同じ登録を使うため、共通の配信処理に `Control` や `Button` の型判定を追加せずに済む。
 
 ### コントロールの宣言例
 
@@ -154,7 +154,7 @@ UI スレッドごとのランタイムは、ルートの一覧とスレッド�
 
 ### 参照と寿命
 
-**組み込み型の継承階層全体で、一つの COM オブジェクトと一つの強参照カウントを共有する。** `winrt::implements` が通常の `QueryInterface`、`AddRef`、`Release` を担う。`src/runtime/lifetime/` に XAML 固有の参照追跡、弱参照の制御、最終解放を集める。コントロールごとに寿命管理のコードを書く必要はない。
+**組み込み型の継承階層全体で、一つの COM オブジェクトと一つの強参照カウントを共有する。** `winrt::implements` が通常の `QueryInterface`、`AddRef`、`Release` を担う。`src/core/lifetime/` に XAML 固有の参照追跡、弱参照の制御、最終解放を集める。コントロールごとに寿命管理のコードを書く必要はない。
 
 | 参照を使う場面 | 実装で使うもの | 保持する期間 |
 |---|---|---|
@@ -164,7 +164,7 @@ UI スレッドごとのランタイムは、ルートの一覧とスレッド�
 
 `DependencyObject` は参照追跡に必要な状態を一度だけ持つ。[イベント引数](../../src/controls/NavigationView/NavigationViewItemInvokedEventArgs.h)のように `DependencyObject` を継承しない型にも、必要なら同じ状態を組み込む。`tracker_ref` は所有者に直接ハンドルを要求する。追跡専用の `DependencyObject` や独立した COM オブジェクトを生成しない。MUXC の `ReferenceTracker` と転送マクロを廃止しても、`IReferenceTracker` と `ITrackerOwner` の契約は維持する。
 
-追跡対象の実装基底が `IReferenceTracker` と `ITrackerOwner` を一度提供し、派生実装は同じ所有者を使う。所有している参照を設定・交換・解除するときに追跡情報も更新する。派生型の生成コードはこれらのインターフェイスを再登録しない。参照の走査と最終解放の調整は `runtime/lifetime/` が担当し、型ごとの管理用オブジェクトを作らない。
+追跡対象の実装基底が `IReferenceTracker` と `ITrackerOwner` を一度提供し、派生実装は同じ所有者を使う。所有している参照を設定・交換・解除するときに追跡情報も更新する。派生型の生成コードはこれらのインターフェイスを再登録しない。参照の走査と最終解放の調整は `core/lifetime/` が担当し、型ごとの管理用オブジェクトを作らない。
 
 #### GC が使用中のオブジェクトを見分ける仕組み
 
@@ -287,7 +287,7 @@ flowchart TD
 
 ## リポジトリ構成
 
-Git で管理するルート直下のディレクトリは `.github/`、`docs/`、`eng/`、`src/` の四つに絞っている。`src/` 直下ではコントロールとランタイムを分け、描画、入力、レイアウトなどの内部機能は `src/runtime/` 配下にまとめる。
+Git で管理するルート直下のディレクトリは `.github/`、`docs/`、`eng/`、`src/` の四つに絞っている。`src/api/` に XAML の型実装を置き、`src/core/` に WinUI の型から独立した共通処理を置く。
 
 ```text
 /
@@ -303,17 +303,17 @@ Git で管理するルート直下のディレクトリは `.github/`、`docs/`�
 │   ├── packaging/
 │   └── scripts/
 └── src/
-    ├── controls/
-    ├── runtime/
-    │   ├── animation/
-    │   ├── binding/
-    │   ├── composition/
-    │   ├── input/
-    │   ├── layout/
-    │   ├── lifetime/
-    │   ├── rendering/
+    ├── api/
+    │   ├── activation/
+    │   ├── hosting/
+    │   ├── Microsoft.UI.Xaml/
+    │   ├── Microsoft.UI.Xaml.Controls/
     │   └── …
-    ├── compiler/
+    ├── core/
+    │   ├── diagnostics/
+    │   ├── lifetime/
+    │   ├── properties/
+    │   └── rendering/
     ├── projection/
     ├── samples/
     ├── tests/
@@ -374,8 +374,9 @@ Git で管理するルート直下のディレクトリは `.github/`、`docs/`�
 | `.github/` | GitHub Actions のワークフロー、Issue やプルリクエストのテンプレートなど、GitHub 固有の設定 |
 | `docs/` | 技術ドキュメント、設計資料、移行計画。`new-arch.md` と `plan.md` は `docs/design-notes/` に置く。 |
 | `eng/` | 依存関係の復元、共通ビルド定義、CI、パッケージング、リリース。環境の準備や外部サービスとの連携に必要なスクリプトだけを残す。 |
-| `src/runtime/Microsoft.UI.Xaml.Controls/` | `Control` や `Panel` などの基底と各要素の実装、型ごとの IDL、テンプレート、テーマ、AutomationPeer、型固有のテスト |
-| `src/runtime/` | XAML の共通基底と、コントロールやホストが共有する実行時の機能 |
+| `src/api/Microsoft.UI.Xaml.Controls/` | `Control` や `Panel` などの基底と各要素の実装、型ごとの IDL、テンプレート、テーマ、AutomationPeer、型固有のテスト |
+| `src/api/` | XAML の共通基底と名前空間別の実装、WinRT アクティベーション、XAML ホスト |
+| `src/core/` | 参照追跡、プロパティ値ストア、描画デバイス、トレース |
 | `src/tools/xamlcompiler/` | アプリ用 XAML コンパイラとビルドタスク。現在の `src/tools/xamlcompiler/` をここに統合する。 |
 | `src/projection/` | 各言語向けの WinRT 投影に必要なソースとプロジェクト |
 | `src/samples/` | 利用例とサンプルアプリ。WinUI Gallery の取得先は [.gitmodules](../../.gitmodules) に定義する。 |
@@ -385,20 +386,16 @@ Git で管理するルート直下のディレクトリは `.github/`、`docs/`�
 
 例えば、コード生成器の実装は `src/tools/`、それをどの入力でいつ実行するかを定める共通ビルド設定は `eng/`、生成結果は `artifacts/` に置く。互換性の基準となる XBF の安定インデックスは、再生成時にも必要な入力としてバージョン管理する。
 
-### ランタイム内部の分け方
+### API と Core の依存方向
 
-以下は `src/runtime/` 内の配置案。実行時に使う機能は、`src/runtime/Microsoft.UI.Xaml.Controls/` とともに本体 DLL にリンクする。ディレクトリの境界と DLL の境界は独立して決める。
+`src/api/` から `src/core/` を参照する。Core が扱う型は Windows、Windows App SDK、または Core 自身が定義する型とする。WinUI の実装型や生成型を扱うコードは API に置く。どちらのソースも `src/api/Microsoft.UI.Xaml.vcxproj` でコンパイルし、同じ DLL にリンクする。
 
-| `src/runtime/` からの相対パス | 担当する機能 |
+| 配置 | 担当する機能 |
 |---|---|
-| `elements/`、`properties/`、`events/` | `DependencyObject`、`UIElement`、`FrameworkElement`、依存関係プロパティ、イベント配信 |
-| `lifetime/`、`metadata/`、`activation/` | 参照追跡、弱参照、最終解放、型情報、ファクトリの解決 |
-| `parser/`、`resources/`、`binding/` | XAML/XBF の読み込み、テンプレートの展開、辞書とテーマの解決、バインディング |
-| `input/`、`layout/`、`automation/` | 入力、フォーカス、計測と配置、UI Automation の共通処理 |
-| `rendering/`、`composition/`、`animation/`、`text/`、`imaging/` | 描画、Composition との同期、アニメーション、テキスト、画像、印刷、キャプチャ |
-| `hosting/`、`platform/`、`diagnostics/` | UI スレッドの初期化と終了、ウィンドウ、XAML Islands、Windows API との接続、診断と計測 |
-
-同じ C++ 継承関係がディレクトリをまたぐ。例えば `src/runtime/layout/` が計測を開始すると、`FrameworkElement` の共通処理を経て `src/runtime/Microsoft.UI.Xaml.Controls/` の `NavigationView::MeasureOverride` が呼ばれる。
+| `src/api/Microsoft.UI.Xaml*/` | XAML の型実装と IDL。依存関係プロパティの登録、既定値、検証、変更通知は型実装から処理する。 |
+| `src/api/activation/`、`src/api/hosting/` | DLL のファクトリ、XAML Islands、型を使う描画とホスト処理。 |
+| `src/core/lifetime/`、`src/core/properties/` | 参照追跡と最終解放、優先順位ごとのプロパティ値の格納と解決。 |
+| `src/core/rendering/`、`src/core/diagnostics/` | 描画デバイスの生成と再利用、ETW・WPP・プロファイラーの基盤。 |
 
 `dxaml/msbuild/` や旧ソリューションの必要な設定は `src/` の各プロジェクトと `eng/` の共通ビルド定義に引き継ぐ。ビルド、テスト、パッケージ作成のいずれも旧ディレクトリを参照・再作成しない。
 
@@ -427,7 +424,7 @@ Git で管理するルート直下のディレクトリは `.github/`、`docs/`�
 | 論点 | 設計が成立したと判断できる条件 |
 |---|---|
 | 実装の直接継承と外部派生 | C++/WinRT 3.x で生成した二つの派生型が同じ基底実装を使える。既存アプリから型を生成でき、外部オーバーライドと COM 集約も機能する。 |
-| 依存方向 | 手書きの `runtime/` から `Control` の実装ヘッダーを参照せずに、既定スタイル、入力、計測が動作する。`Grid` と `Border` も同じ経路で計測できる。 |
+| 依存方向 | 既定スタイル、入力、計測で共通処理を使う場合、型実装から `src/core/` を参照する。`Grid` と `Border` も同じ経路で計測できる。 |
 | スタイルと入力 | スタイルに指定した `null` が既定値で上書きされない。組み込みスタイルの変更が反映される。入力イベントの処理順と `Handled` を維持し、外部オーバーライドを二重に呼び出さない。 |
 | 寿命管理 | C# の `new`、ネイティブで生成した値の受け取り、外部派生のいずれでも、使用中の参照を維持し、到達不能な循環を回収できる。イベント引数の参照追跡、別スレッドでの最終解放、ブラシの再公開に型別の転送クラスを必要としない。 |
 | 値の更新と描画 | 旧 XBF、WinRT、バインディングから同じ値を設定した場合に有効値とレイアウトが一致する。変更通知が重複せず、二つのルートのうち対象側だけが更新される。 |

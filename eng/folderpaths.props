@@ -28,8 +28,8 @@
     <TestPath>$(XamlSourcePath)\test</TestPath>
 
     <MuxControlsPath>$(ProjectRoot)controls</MuxControlsPath>
-    <ControlsSourcePath>$(ProjectRoot)src\runtime\Microsoft.UI.Xaml.Controls</ControlsSourcePath>
-    <RuntimeSourcePath>$(ProjectRoot)src\runtime</RuntimeSourcePath>
+    <ControlsSourcePath>$(ProjectRoot)src\api\Microsoft.UI.Xaml.Controls</ControlsSourcePath>
+    <RuntimeSourcePath>$(ProjectRoot)src\api</RuntimeSourcePath>
   </PropertyGroup>
 
  <!-- Build artifacts related paths -->

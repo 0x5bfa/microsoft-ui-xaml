@@ -75,7 +75,7 @@ When this skill is invoked:
    | `dxaml/test/native/external/tools/**` | `External.Tools` | WPF |
    | `dxaml/test/resources/**` (images, GIFs, masters) | `Isolated.Foundation.Imaging`, `External.Foundation` | None / WPF |
    | `dxaml/test/managed/**` | `Managed.*` | WPF |
-   | `src/runtime/Microsoft.UI.Xaml.Controls/**` (WinUI controls source) | `MUXControls.Test.dll`, `External.Controls` | None / WPF |
+   | `src/api/Microsoft.UI.Xaml.Controls/**` (WinUI controls source) | `MUXControls.Test.dll`, `External.Controls` | None / WPF |
    | `controls/test/**` | `MUXControls.Test.dll` | None |
    | `controls/idl/**` | `MUXControls.Test.dll`, `External.Controls` | None / WPF |
    | `src/tools/xamlcompiler/**` | `Isolated.Tools.XbfGenerator` | None |
@@ -97,7 +97,7 @@ When this skill is invoked:
       - Changed `dxaml/xcp/components/<area>/**` → look for `*Isolated.<Area>*` or `*External.<Area>*`
       - Changed `dxaml/test/native/external/<area>/**` → match `*External.<Area>*`
       - Changed `dxaml/test/native/isolated/<area>/**` → match `*Isolated.<Area>*`
-      - Changed `src/runtime/Microsoft.UI.Xaml.Controls/<ControlName>/**` → match `*MUXControls*` and `*<ControlName>*`
+      - Changed `src/api/Microsoft.UI.Xaml.Controls/<ControlName>/**` → match `*MUXControls*` and `*<ControlName>*`
 
    3. **Use TAEF metadata** for fine-grained matching when the DLL is found but you want to narrow to specific tests:
       ```powershell
@@ -506,7 +506,7 @@ All test DLLs are in `TestPayload\<platform><config>\Test\`. Here is the complet
 | Source files changed in | Test DLL to run |
 |---|---|
 | `dxaml/xcp/**` (core runtime) | `External.Foundation`, `External.Framework`, `External.Controls` |
-| `src/runtime/Microsoft.UI.Xaml.Controls/**` (WinUI controls) | `MUXControls.Test.dll`, `External.Controls` |
+| `src/api/Microsoft.UI.Xaml.Controls/**` (WinUI controls) | `MUXControls.Test.dll`, `External.Controls` |
 | `dxaml/xcp/components/imaging/**` | `Isolated.Foundation.Imaging` |
 | `dxaml/test/native/external/<area>/**` | `External.<Area>` |
 | `dxaml/test/resources/` (GIF/image assets) | `Isolated.Foundation.Imaging`, `External.Foundation` |

@@ -1,7 +1,7 @@
 <!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
 <Project>
   <ItemGroup>
-    <ClCompile Include="Microsoft.UI.Xaml*\**\*.cpp;Microsoft.UI.Private.*\**\*.cpp;winrt\*.cpp" Exclude="@(ClCompile)" />
-    <ClInclude Include="Microsoft.UI.Xaml*\**\*.h;Microsoft.UI.Private.*\**\*.h;winrt\*.h;lifetime\*.h;inc\*.h" />
+    <ClCompile Include="Microsoft.UI.Xaml*\**\*.cpp;Microsoft.UI.Private.*\**\*.cpp;activation\*.cpp;diagnostics\*.cpp;hosting\*.cpp" Exclude="@(ClCompile)" />
+    <ClInclude Include="Microsoft.UI.Xaml*\**\*.h;Microsoft.UI.Private.*\**\*.h;hosting\*.h;inc\*.h;..\core\**\*.h" />
   </ItemGroup>
 </Project>

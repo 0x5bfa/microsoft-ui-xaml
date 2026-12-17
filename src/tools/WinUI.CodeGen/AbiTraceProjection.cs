@@ -102,7 +102,7 @@ internal sealed partial class Generator
             if (rewritten == original) continue;
             string name = Path.GetFileName(header);
             emitted.Add(name);
-            rewritten = rewritten.Replace("#pragma once\n", "#pragma once\n#include \"XamlApiTrace.h\"\n" +
+            rewritten = rewritten.Replace("#pragma once\n", "#pragma once\n#include \"core/diagnostics/XamlApiTrace.h\"\n" +
                 string.Concat(declarations), StringComparison.Ordinal);
             string path = Path.Combine(output, name);
             if (!File.Exists(path) || File.ReadAllText(path) != rewritten)

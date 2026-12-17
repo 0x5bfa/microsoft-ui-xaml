@@ -30,12 +30,13 @@
             auto children = grid.Children();
             for (int index = 0; index < 3; ++index)
             {
-                Grid::SetRow(children.GetAt(index), index);
-                Grid::SetColumn(children.GetAt(index), 0);
+                auto child = children.GetAt(index).as<ui::FrameworkElement>();
+                Grid::SetRow(child, index);
+                Grid::SetColumn(child, 0);
             }
             compare(host, master, 2);
-            Grid::SetRowSpan(children.GetAt(3), 1);
-            Grid::SetColumnSpan(children.GetAt(4), 1);
+            Grid::SetRowSpan(children.GetAt(3).as<ui::FrameworkElement>(), 1);
+            Grid::SetColumnSpan(children.GetAt(4).as<ui::FrameworkElement>(), 1);
             compare(host, master, 3);
             CHECK(grid.DesiredSize().Width == 150 && grid.DesiredSize().Height == 150);
         });

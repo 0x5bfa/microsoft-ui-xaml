@@ -75,15 +75,15 @@
         panel.AreScrollSnapPointsRegular(false);
         auto verify_irregular = [&](uint32_t count)
         {
-            auto near = panel.GetIrregularSnapPoints(orientation, Alignment::Near);
+            auto nearPoints = panel.GetIrregularSnapPoints(orientation, Alignment::Near);
             auto center = panel.GetIrregularSnapPoints(orientation, Alignment::Center);
-            auto far = panel.GetIrregularSnapPoints(orientation, Alignment::Far);
-            CHECK(near.Size() == count && center.Size() == count && far.Size() == count);
+            auto farPoints = panel.GetIrregularSnapPoints(orientation, Alignment::Far);
+            CHECK(nearPoints.Size() == count && center.Size() == count && farPoints.Size() == count);
             for (uint32_t index = 0; index < count; ++index)
             {
-                CHECK(near.GetAt(index) == interval * index);
+                CHECK(nearPoints.GetAt(index) == interval * index);
                 CHECK(center.GetAt(index) == interval * (index + 0.5f));
-                CHECK(far.GetAt(index) == interval * (index + 1));
+                CHECK(farPoints.GetAt(index) == interval * (index + 1));
             }
         };
         verify_irregular(2);
@@ -270,7 +270,7 @@
             host.render();
             verify_stack_positions(panel, expected);
         };
-        constexpr StackChild variableVertical[]{ { 50, 100 }, { 300, 200, false }, { 200, 25 }, { 100, 75 } };
+        static constexpr StackChild variableVertical[]{ { 50, 100 }, { 300, 200, false }, { 200, 25 }, { 100, 75 } };
         run(L"stack-panel-variable-items-horizontal", [&]
         {
             constexpr StackChild items[]{ { 100, 50 }, { 300, 200, false }, { 25, 200 }, { 75, 100 } };
