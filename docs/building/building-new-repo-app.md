@@ -39,6 +39,8 @@ Notice the lack of `Version` being specified. This is intentional, and so add th
 <Sdk Name="Microsoft.Build.CentralPackageVersions" Version="2.0.1" />
 ```
 
+The legacy SDK uses [eng/Packages.props](../../eng/Packages.props) by default. A nearer `Packages.props` can override that configuration.
+
 ## For C++ apps
 
 Ensure that the import of `Microsoft.WindowsAppSDK.props` is moved below the reading of version variables here:

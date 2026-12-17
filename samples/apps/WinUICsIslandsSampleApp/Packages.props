@@ -4,5 +4,5 @@
     <WindowsAppSdkPackageVersion Condition="'$(WindowsAppSdkPackageVersion)' == ''">2.4.0</WindowsAppSdkPackageVersion>
   </PropertyGroup>
 
-  <Import Project="..\..\..\Packages.props" />
+  <Import Project="..\..\..\eng\Packages.props" />
 </Project>

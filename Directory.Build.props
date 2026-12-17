@@ -2,6 +2,8 @@
 <Project>
   <PropertyGroup>
     <WinUIRepository>$(MSBuildThisFileDirectory)</WinUIRepository>
+    <CentralPackagesFile Condition="'$(CentralPackagesFile)' == ''">$([MSBuild]::GetPathOfFileAbove('Packages.props', '$(MSBuildProjectDirectory)'))</CentralPackagesFile>
+    <CentralPackagesFile Condition="'$(CentralPackagesFile)' == ''">$(WinUIRepository)eng\Packages.props</CentralPackagesFile>
   </PropertyGroup>
   <Import Project="eng\build\WinUI.props" Condition="'$(WinUICandidateProject)' == 'true'" />
   <Import Project="eng\build\Directory.props" Condition="'$(WinUICandidateProject)' != 'true'" />
